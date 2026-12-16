@@ -75,8 +75,9 @@ unit. Each step is a unit, in spoken order: `{text, status, heard, hints}` with 
 `partly`. `byReading` says whether readings were compared.
 
 **Hints** (stage 4, `{kind, expected, heard, tip}`): in Chinese, for a substituted syllable, the `initial`, the
-`final` (ü written ü, also after j, q, x and y) and the `tone` that differ (no `initial` hint when either side is y
-or w, which only spell a final; the `final` hint says it); tips name known learner difficulties:
+`final` and the `tone` that differ. y and w are not initials: they spell a final (yan is `ian`, wei `ui`, yu `ü`,
+wu `u`, with no initial), finals are written as after an initial (iou as `iu`, uei as `ui`, uen as `un`) and ü as ü,
+also after j, q and x; tips name known learner difficulties:
 `retroflex` (zh/z, ch/c, sh/s), `palatal` (j/q/x against zh/ch/sh or z/c/s), `aspiration` (b/p, d/t, g/k, j/q, z/c,
 zh/ch), `n_l`, `r_l`, `f_h`, `nasal` (-n against -ng), `umlaut` (ü against u), `tone`. In Japanese: a missed or extra
 っ (`geminate`), ん (`moraic_n`) or vowel that lengthens the mora before it (`length`: the same vowel, う after an

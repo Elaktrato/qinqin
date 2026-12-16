@@ -154,6 +154,87 @@
     }
    },
    {
+    "name": "Chinese, w spells a final: wan against huan differs in the initial",
+    "lang": "zh",
+    "target": "万",
+    "targetReading": "wàn",
+    "heard": "换",
+    "heardReading": "huàn",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "万",
+       "status": "different",
+       "heard": "换",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "h",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, y spells a final: yan against jian differs in the initial",
+    "lang": "zh",
+    "target": "眼",
+    "targetReading": "yǎn",
+    "heard": "剪",
+    "heardReading": "jiǎn",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "眼",
+       "status": "different",
+       "heard": "剪",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "j",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, yu is ü: yu against ju differs in the initial",
+    "lang": "zh",
+    "target": "鱼",
+    "targetReading": "yú",
+    "heard": "局",
+    "heardReading": "jú",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "鱼",
+       "status": "different",
+       "heard": "局",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "j",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
     "name": "Chinese, a missed and an extra syllable",
     "lang": "zh-TW",
     "target": "我是學生",

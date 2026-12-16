@@ -8,11 +8,14 @@ import (
 	"qinqin/internal/pinyin"
 )
 
-// zhInitials are the pinyin initials, two-letter ones first.
-var zhInitials = []string{"zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s", "y", "w"}
+// zhInitials are the pinyin initials, two-letter ones first. y and w are
+// not among them: they only spell a final that begins with i, u or ü.
+var zhInitials = []string{"zh", "ch", "sh", "b", "p", "m", "f", "d", "t", "n", "l", "g", "k", "h", "j", "q", "x", "r", "z", "c", "s"}
 
-// zhSyllable is a numbered syllable split: initial ("" none), final (ü
-// written ü, also after j, q, x and y) and tone (1-5).
+// zhSyllable is a numbered syllable split: initial ("" none), final and
+// tone (1-5). The final is written one way whatever spells it: ü as ü
+// (also after j, q and x), y and w spelled out (yan → ian, wei → ui, yu →
+// ü), and iou, uei and uen shortened as after an initial (iu, ui, un).
 type zhSyllable struct {
 	initial, final string
 	tone           byte
@@ -38,14 +41,44 @@ func splitZh(s string) (zhSyllable, bool) {
 		}
 	}
 	sy.final = body[len(sy.initial):]
+	if sy.initial == "" {
+		sy.final = glideFinal(sy.final)
+	}
 	switch sy.initial {
-	case "j", "q", "x", "y":
+	case "j", "q", "x":
 		if strings.HasPrefix(sy.final, "u") {
 			sy.final = "v" + sy.final[1:]
 		}
 	}
 	sy.final = strings.ReplaceAll(sy.final, "v", "ü")
+	switch sy.final {
+	case "iou":
+		sy.final = "iu"
+	case "uei":
+		sy.final = "ui"
+	case "uen":
+		sy.final = "un"
+	}
 	return sy, true
+}
+
+// glideFinal spells out the y or w of a syllable with no initial: yi, yin
+// and ying drop the y; yu… is ü…; other y… are i…; wu is u; other w… are
+// u… (ya → ia, you → iou, wan → uan, wei → uei).
+func glideFinal(f string) string {
+	switch {
+	case f == "yi" || f == "yin" || f == "ying":
+		return f[1:]
+	case strings.HasPrefix(f, "yu"), strings.HasPrefix(f, "yv"):
+		return "v" + f[2:]
+	case strings.HasPrefix(f, "y"):
+		return "i" + f[1:]
+	case f == "wu":
+		return "u"
+	case strings.HasPrefix(f, "w"):
+		return "u" + f[1:]
+	}
+	return f
 }
 
 func (s zhSyllable) toneless() string { return s.initial + s.final }
@@ -115,8 +148,7 @@ func zhHints(t, h, _ *unit) (Status, []Hint) {
 		return StatusSameSound, nil
 	}
 	var hints []Hint
-	// y and w only spell a final that starts with i or u: the final's hint says it.
-	if a.initial != b.initial && !glide(a.initial) && !glide(b.initial) {
+	if a.initial != b.initial {
 		hints = append(hints, Hint{Kind: "initial", Expected: a.initial, Heard: b.initial, Tip: zhInitialTip(a.initial, b.initial)})
 	}
 	if a.final != b.final {
@@ -130,10 +162,6 @@ func zhHints(t, h, _ *unit) (Status, []Hint) {
 	}
 	return StatusDifferent, hints
 }
-
-// glide reports whether initial is y or w, which pinyin writes for a final
-// beginning with i, u or ü rather than for a sound of its own.
-func glide(initial string) bool { return initial == "y" || initial == "w" }
 
 // pairIn reports whether {a, b} is one of pairs (either order).
 func pairIn(a, b string, pairs ...[2]string) bool {

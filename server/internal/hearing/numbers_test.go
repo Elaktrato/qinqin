@@ -40,15 +40,6 @@ func TestSpelledNumbersCompare(t *testing.T) {
 	}
 }
 
-func TestGlideInitialsGiveNoInitialHint(t *testing.T) {
-	r := Compare("zh", Text{Written: "眼", Reading: "yan3"}, Text{Written: "年", Reading: "nian2"})
-	for _, h := range r.Units[0].Hints {
-		if h.Kind == "initial" {
-			t.Errorf("y against n gave an initial hint: %+v", h)
-		}
-	}
-}
-
 func TestHasUnits(t *testing.T) {
 	for s, want := range map[string]bool{"!!": false, "😀": false, "。": false, "你好": true, "a": true, "かな": true} {
 		if HasUnits(s) != want {
