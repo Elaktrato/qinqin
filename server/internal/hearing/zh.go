@@ -115,7 +115,8 @@ func zhHints(t, h, _ *unit) (Status, []Hint) {
 		return StatusSameSound, nil
 	}
 	var hints []Hint
-	if a.initial != b.initial {
+	// y and w only spell a final that starts with i or u: the final's hint says it.
+	if a.initial != b.initial && !glide(a.initial) && !glide(b.initial) {
 		hints = append(hints, Hint{Kind: "initial", Expected: a.initial, Heard: b.initial, Tip: zhInitialTip(a.initial, b.initial)})
 	}
 	if a.final != b.final {
@@ -129,6 +130,10 @@ func zhHints(t, h, _ *unit) (Status, []Hint) {
 	}
 	return StatusDifferent, hints
 }
+
+// glide reports whether initial is y or w, which pinyin writes for a final
+// beginning with i, u or ü rather than for a sound of its own.
+func glide(initial string) bool { return initial == "y" || initial == "w" }
 
 // pairIn reports whether {a, b} is one of pairs (either order).
 func pairIn(a, b string, pairs ...[2]string) bool {

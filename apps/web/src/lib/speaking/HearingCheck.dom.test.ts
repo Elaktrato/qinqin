@@ -83,6 +83,25 @@ describe('HearingCheck', () => {
 		expect((await screen.findByTestId('speak-hearing-none')).textContent).toContain('Settings → AI');
 	});
 
+	it('names the neutral tone instead of numbering it', async () => {
+		const neutral: HearingAnswer = {
+			...answer,
+			units: [
+				{
+					text: '子',
+					status: 'tone',
+					heard: '紫',
+					hints: [{ kind: 'tone', expected: '5', heard: '3', tip: 'tone' }]
+				}
+			]
+		};
+		setup({ check: vi.fn(async () => neutral) });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Check if it was understood' }));
+		expect((await screen.findByTestId('speak-hearing-issues')).textContent).toContain(
+			'Tone 3 instead of the neutral tone.'
+		);
+	});
+
 	it('points to the administrator when the person may not add a key', async () => {
 		setup({ capabilities: async () => ({ ...caps, available: false, reason: 'no_hearing_server' }) });
 		const note = (await screen.findByTestId('speak-hearing-none')).textContent ?? '';

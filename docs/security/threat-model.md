@@ -20,10 +20,11 @@ optional native helpers run as child processes of the server, never inside it: T
 (`server/internal/journal/ocr.go`) and the natural voice's speech engine (`speech-engine/`, record
 [0012](../architecture/0012-server-speech-engine.md)). PDFs and videos are opened in the browser and never uploaded; a
 photo or a scanned page sent for a lookup is kept only for the request (`server/internal/recognize`; Tesseract reads
-it on standard input, `server/internal/journal/ocr.go`), and so is a speaking take sent to be transcribed (#430,
-`server/internal/hearing`: a WAV checked by its header and passed to the chosen AI provider, never parsed further). Both run as their own user (uid 10002) through a launcher
-the root entry step starts (`server/cmd/qinqin/helper.go`, `server/internal/helperproc`); the speech engine gets its
-pack's files as descriptors the server opened (`server/internal/speech/engine/packfiles.go`).
+it on standard input, `server/internal/journal/ocr.go`). Both helpers run as their own user (uid 10002) through a
+launcher the root entry step starts (`server/cmd/qinqin/helper.go`, `server/internal/helperproc`); the speech engine
+gets its pack's files as descriptors the server opened (`server/internal/speech/engine/packfiles.go`). A speaking take
+sent to be transcribed (#430, `server/internal/hearing`) is kept only for the request as well: a WAV checked by its
+header and passed to the chosen AI provider, never parsed further and run through no helper.
 
 ## Assets
 

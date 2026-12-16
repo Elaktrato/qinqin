@@ -54,7 +54,7 @@ Both texts are split into **units**: each Han character, kana or Hangul block is
 digits (a Latin word) one, case-folded; punctuation and spaces are dropped (NFKC first). A target with no unit at all
 (only punctuation or emoji) is refused with 422 `invalid_request`. In Chinese and Japanese, when the target has no
 digits, a run of one to four digits in what was heard is spelled as Han numerals first (`25` → 二十五, Japanese `110` →
-百十), since recognisers often write numbers as digits; the answer's `heard` stays as the recogniser wrote it.
+百十; a leading 2 is 两 when the Chinese target has 两), since recognisers often write numbers as digits; the answer's `heard` stays as the recogniser wrote it.
 
 - **Chinese**, when both sides have a reading of one pinyin syllable per Han character (the target's from the card,
   else the server's dictionaries; the answer's from the dictionaries: the longest form at each position): the units
@@ -75,7 +75,8 @@ unit. Each step is a unit, in spoken order: `{text, status, heard, hints}` with 
 `partly`. `byReading` says whether readings were compared.
 
 **Hints** (stage 4, `{kind, expected, heard, tip}`): in Chinese, for a substituted syllable, the `initial`, the
-`final` (ü written ü, also after j, q, x and y) and the `tone` that differ; tips name known learner difficulties:
+`final` (ü written ü, also after j, q, x and y) and the `tone` that differ (no `initial` hint when either side is y
+or w, which only spell a final; the `final` hint says it); tips name known learner difficulties:
 `retroflex` (zh/z, ch/c, sh/s), `palatal` (j/q/x against zh/ch/sh or z/c/s), `aspiration` (b/p, d/t, g/k, j/q, z/c,
 zh/ch), `n_l`, `r_l`, `f_h`, `nasal` (-n against -ng), `umlaut` (ü against u), `tone`. In Japanese: a missed or extra
 っ (`geminate`), ん (`moraic_n`) or vowel that lengthens the mora before it (`length`: the same vowel, う after an

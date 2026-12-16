@@ -30,8 +30,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   recogniser and shows what it heard, unit by unit, with the sound that differed where it can tell (pinyin initial,
   final and tone; Japanese long vowels, っ, ん and voicing) and a short tip. It uses OpenAI or Google Gemini with your
   key, the server's AI key, or a Whisper server your administrator adds as a custom endpoint with the new
-  **Transcription model** field. The provider is named before anything is sent; the take is kept nowhere and the
-  text you meant is not sent. Transcriptions have their own limit (120 an hour). Research notes for real sound-level
+  **Transcription model** field. The provider is named before anything is sent; qinqin keeps nothing of the take
+  (the provider's own data policy applies) and the text you meant is not sent. Transcriptions have their own limit (120 an hour). Research notes for real sound-level
   scoring: [Pronunciation scoring research](https://github.com/Elaktrato/qinqin/wiki/Pronunciation-scoring-research).
 - **German and Japanese read more consistently.** Every string of both interfaces was checked again: 95 German and
   122 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,

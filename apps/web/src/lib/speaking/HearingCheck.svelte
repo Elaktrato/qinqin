@@ -125,6 +125,9 @@
 			case 'final':
 				return t('study.speaking.hearing.hint.final', v);
 			case 'tone':
+				// Tone 5 is the neutral tone, which has a name rather than a number.
+				if (h.heard === '5') return t('study.speaking.hearing.hint.toneNeutralHeard', v);
+				if (h.expected === '5') return t('study.speaking.hearing.hint.toneNeutralExpected', v);
 				return t('study.speaking.hearing.hint.tone', v);
 			case 'length':
 				return h.expected

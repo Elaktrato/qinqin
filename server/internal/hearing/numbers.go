@@ -42,6 +42,14 @@ func SpellNumbers(language, target, heard string) string {
 		return heard
 	}
 	heard = norm.NFKC.String(heard)
+	// 两 is how 2 is said before a measure word, 百, 千 or 万: when the
+	// target says it so, a leading 2 is written 两 (2个 → 两个, 2000 → 两千).
+	liang := ""
+	for _, form := range []string{"两", "兩"} {
+		if lang == "zh" && strings.Contains(target, form) {
+			liang = form
+		}
+	}
 	var b strings.Builder
 	for i := 0; i < len(heard); {
 		j := i
@@ -54,7 +62,7 @@ func SpellNumbers(language, target, heard string) string {
 			i += len(string(r))
 			continue
 		}
-		b.WriteString(spellRun(lang, heard[i:j]))
+		b.WriteString(spellRun(lang, heard[i:j], liang))
 		i = j
 	}
 	return b.String()
@@ -65,8 +73,9 @@ func isDigit(r rune) bool { return r >= '0' && r <= '9' }
 var hanDigits = []string{"零", "一", "二", "三", "四", "五", "六", "七", "八", "九"}
 
 // spellRun is one digit run as Han numerals, or the run itself when it is
-// longer than four digits or has a leading zero.
-func spellRun(lang, run string) string {
+// longer than four digits or has a leading zero; liang, when set, is how a
+// leading 2 is written.
+func spellRun(lang, run, liang string) string {
 	if run == "0" {
 		if lang == "zh" {
 			return "零"
@@ -93,7 +102,11 @@ func spellRun(lang, run string) string {
 		// No 一 before 十 at the start (十五), and none before 十, 百 or 千
 		// anywhere in Japanese (千百十).
 		bare := d == 1 && place != "" && (lang == "ja" || k == 0 && place == "十")
-		if !bare {
+		switch {
+		case bare:
+		case liang != "" && k == 0 && d == 2 && place != "十":
+			b.WriteString(liang)
+		default:
 			b.WriteString(hanDigits[d])
 		}
 		b.WriteString(place)

@@ -25,7 +25,7 @@
 	} from '#lib/features/flashcards/cards/speaking.ts';
 	import SlideCompare from './SlideCompare.svelte';
 	import HearingCheck from './HearingCheck.svelte';
-	import { hearingReading, type HearingCapabilities, checkTake } from './hearing';
+	import { hearingReading, MAX_TEXT_RUNES, type HearingCapabilities, checkTake } from './hearing';
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
 	import { compareContours } from './compare';
@@ -113,6 +113,8 @@
 	let lastTake = $state.raw<{ samples: Float32Array; sampleRate: number } | null>(null);
 	const workspaceId = $derived(app?.session?.workspaces.current?.id ?? null);
 	const online = $derived(app?.offline.online ?? false);
+	// A sentence longer than a check takes is not offered: its cut text would not match the whole take.
+	const checkable = $derived(Array.from(written.trim()).length <= MAX_TEXT_RUNES);
 	let outcome = $state<TakeOutcome | null>(null);
 	let busy = $state(false);
 	let earlierUrl: string | null = null;
@@ -411,7 +413,7 @@
 	{#if advice}
 		<p class="advice" data-testid="speak-advice" aria-live="polite">{adviceText(advice)}</p>
 	{/if}
-	{#if lastTake && workspaceId !== null && online}
+	{#if lastTake && workspaceId !== null && online && checkable}
 		<HearingCheck
 			{workspaceId}
 			{language}
