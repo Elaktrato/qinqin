@@ -26,5 +26,6 @@
 	"sources.speech.lede": "First paragraph of the Sources page's Natural voice section: where the voice is made (on the server, from packs an admin installs), that the browser only plays audio, and that the packs are downloaded by the server from pinned files, never bundled.",
 	"sources.speech.none": "Shown in the Natural voice section instead of the pack table when the server offers no natural voice (no pack, no engine, or switched off by the admin).",
 	"sources.speech.signedOut": "Shown in the Natural voice section instead of the pack table to a signed-out visitor: the list of speech packs needs a session.",
-	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro models). Same term as settings.audio.natural.title and admin.speech.title."
+	"sources.speech.title": "Heading of the Sources page section that credits the natural voice (the speech the qinqin server makes itself with the Kokoro models). Same term as settings.audio.natural.title and admin.speech.title.",
+	"sources.table": "Added after a section heading to name the scrolling table region for screen readers (\"Installed dictionaries table\")."
 }

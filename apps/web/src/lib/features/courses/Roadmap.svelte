@@ -230,7 +230,7 @@
 						<li
 							class="step"
 							class:big={item.state === 'current'}
-							style:left="{layout.points[i].x}px"
+							style:left="{(layout.points[i].x / STREAM_WIDTH) * 100}%"
 							style:top="{layout.points[i].y}px"
 						>
 							<StreamStep

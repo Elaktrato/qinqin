@@ -36,7 +36,7 @@
 </script>
 
 {#if workspace && hasConjugationSettings(workspace.language)}
-	<Section title={t('settings.conjugation.title')} level={4}>
+	<Section title={t('settings.conjugation.title')}>
 		<p class="note">{t('settings.conjugation.intro')}</p>
 		<p class="note">{t('settings.conjugation.later')}</p>
 		{#each CONJUGATION_FAMILIES as family (family)}

@@ -132,7 +132,12 @@
 				/>
 			{:else}
 				{#if list.length === 0}
-					<StateNote kind="empty" layout="inline" level={level === 2 ? 3 : 4} title={emptyTitle} />
+					<StateNote
+						kind="empty"
+						layout="inline"
+						level={heading ? (level === 2 ? 3 : 4) : level}
+						title={emptyTitle}
+					/>
 				{:else}
 					<ul class="reports" aria-label={t('safety.queue.title')}>
 						{#each list as r (r.id)}

@@ -142,7 +142,7 @@
 	}
 </script>
 
-<Section title={t('settings.audio.title')} level={4}>
+<Section title={t('settings.audio.title')}>
 	<div class="audio" aria-busy={saving}>
 		<label>
 			<input
@@ -177,7 +177,7 @@
 </Section>
 
 {#if offered}
-	<Section title={t('settings.audio.natural.title')} level={4}>
+	<Section title={t('settings.audio.natural.title')}>
 		<div class="natural" aria-busy={saving || sampleBusy}>
 			<RadioList
 				label={t('settings.audio.natural.title')}

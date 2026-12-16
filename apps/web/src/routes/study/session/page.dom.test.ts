@@ -514,7 +514,7 @@ describe('the open page (#101)', () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-		const good = await screen.findByRole('button', { name: /^Good, next review/ });
+		const good = await screen.findByRole('button', { name: /^Good\b/, description: /^next review/ });
 		await fireEvent.click(good);
 		await waitFor(() => expect(recorded).toBeDefined());
 		const r = recorded!;
@@ -542,7 +542,7 @@ describe('the open page (#101)', () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-		await fireEvent.click(await screen.findByRole('button', { name: /^Good, next review/ }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Good\b/, description: /^next review/ }));
 		const live = await waitFor(() => {
 			const el = document.querySelector('.graded[role="status"]');
 			expect(el?.textContent).toBe('Good. Next review in 10 minutes.');
@@ -556,13 +556,13 @@ describe('the open page (#101)', () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-		await fireEvent.click(await screen.findByRole('button', { name: /^Again, next review/ }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Again\b/, description: /^next review/ }));
 		await waitFor(() => expect(screen.getByText(/Again, look 2 of/)).toBeTruthy());
 		expect(screen.getByText(/Again, look 2 of/).getAttribute('data-tag')).toBe('neutral'); // an outline tag (#286)
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
 		await screen.findByRole('group', { name: 'Grade this card' });
 		expect(shown()).toEqual(Array(4).fill('practice'));
-		await fireEvent.click(screen.getByRole('button', { name: /^Good, practice only/ }));
+		await fireEvent.click(screen.getByRole('button', { name: /^Good\b/, description: /^practice only/ }));
 		await waitFor(() =>
 			expect(document.querySelector('.graded[role="status"]')?.textContent).toBe(
 				'Good. Practice only, not counted.'
@@ -576,7 +576,7 @@ describe('the open page (#101)', () => {
 		render(Page, { context: ctx.context });
 		await screen.findByLabelText('Recognise card');
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
-		await fireEvent.click(await screen.findByRole('button', { name: /^Good, next review/ }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^Good\b/, description: /^next review/ }));
 		await waitFor(() => expect(document.activeElement?.getAttribute('aria-label')).toBe('Recognise card, 2 of 3'));
 		expect(document.activeElement?.tagName).toBe('H1');
 	});
@@ -589,10 +589,10 @@ describe('the open page (#101)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
 		await screen.findByRole('group', { name: 'Grade this card' });
 		// Hard is the suggestion (a self-graded card has none otherwise), and the review carries the count.
-		await screen.findByRole('button', { name: /^Hard \(suggested\)/ });
+		await screen.findByRole('button', { name: /^Hard\b/, description: /^suggested,/ });
 		// A click right after the suggestion took focus is ignored on purpose (shouldIgnoreGrade): retry until it counts.
 		await waitFor(async () => {
-			await fireEvent.click(screen.getByRole('button', { name: /^Hard \(suggested\)/ }));
+			await fireEvent.click(screen.getByRole('button', { name: /^Hard\b/, description: /^suggested,/ }));
 			expect(recordReview).toHaveBeenCalledTimes(1);
 		});
 		expect(recordReview).toHaveBeenCalledWith(1, 'c-vocab-11', 2, 'vocab', expect.objectContaining({ hints: 1 }));
@@ -604,8 +604,8 @@ describe('the open page (#101)', () => {
 		await screen.findByLabelText('Recognise card');
 		await fireEvent.click(screen.getByRole('button', { name: 'Show answer' }));
 		await screen.findByRole('group', { name: 'Grade this card' });
-		expect(screen.queryByRole('button', { name: /\(suggested\)/ })).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: /^Good, next review/ }));
+		expect(screen.queryByRole('button', { description: /^suggested,/ })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: /^Good\b/, description: /^next review/ }));
 		await waitFor(() => expect(recordReview).toHaveBeenCalledTimes(1));
 		expect(vi.mocked(recordReview).mock.calls[0][4]).not.toHaveProperty('hints');
 	});

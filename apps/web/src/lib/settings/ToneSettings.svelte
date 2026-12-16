@@ -45,7 +45,7 @@
 </script>
 
 {#if workspace && hasToneSettings(workspace.language)}
-	<Section title={t('settings.tones.title')} level={4}>
+	<Section title={t('settings.tones.title')}>
 		<p class="note">{t('settings.tones.intro')}</p>
 		{#each TONE_SETTINGS_MEMBERS as member (member)}
 			<div class="switch" data-tone-setting={member}>

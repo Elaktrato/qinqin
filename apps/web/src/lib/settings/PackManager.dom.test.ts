@@ -183,7 +183,9 @@ describe('Settings > Data in the lighter look (#106)', () => {
 		}) as never);
 		show();
 		await screen.findByText('Hanzi Writer stroke data', { selector: '.label' });
-		const labels = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.trim());
+		const labels = [...document.querySelectorAll('h2[id^="packs-"]')]
+			.filter((h) => h.id !== 'packs-available' && h.id !== 'packs-upload')
+			.map((h) => h.textContent?.trim());
 		expect(labels).toEqual(['Dictionaries', 'Sentences', 'Stroke data', 'Themes']);
 		const stroke = screen.getByRole('heading', { name: 'Stroke data' }).closest('section')!;
 		expect(within(stroke).getByText('Hanzi Writer stroke data', { selector: '.label' })).toBeTruthy();

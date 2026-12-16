@@ -226,7 +226,7 @@
 			/>
 
 			{#each SLOTS as slot (slot)}
-				<Section title={t(SLOT_LABELS[slot])} level={3}>
+				<Section title={t(SLOT_LABELS[slot])}>
 					<fieldset class="themes">
 						<legend class="visually-hidden">{t(SLOT_LABELS[slot])}</legend>
 						{#each slotThemeGroups(store.themes, slot, draft[slot].theme) as group (group.own ? 'own' : `family:${group.family}`)}
@@ -274,7 +274,7 @@
 
 		<!-- The water (#357, design §7; the SettingsAppearance board): the koi behind Study and the course, and whether
 		     the ripples and koi move (they are still under reduced motion either way). -->
-		<Section title={t('settings.appearance.water.title')} level={3}>
+		<Section title={t('settings.appearance.water.title')}>
 			<SwitchRow
 				label={t('settings.appearance.koi.label')}
 				sub={t('settings.appearance.koi.sub')}
@@ -289,7 +289,7 @@
 			/>
 		</Section>
 
-		<Section title={t('settings.appearance.layout.title')} level={3}>
+		<Section title={t('settings.appearance.layout.title')}>
 			<InlineChoice
 				label={t('settings.appearance.corners.legend')}
 				value={draft.corners}
@@ -314,7 +314,7 @@
 			{/if}
 		</Section>
 
-		<Section title={t('settings.appearance.more.title')} level={3}>
+		<Section title={t('settings.appearance.more.title')}>
 			{#if themeAllowed}<Row label={t('settings.appearance.makeTheme')} href="/settings/themes" />{/if}
 			<Row label={t('app.home.edit.title')} href={homeEditHref()} />
 			<Row
@@ -390,7 +390,7 @@
 		/>
 	{/if}
 
-	<Section title={t('settings.appearance.preview.title')} level={3}>
+	<Section title={t('settings.appearance.preview.title')}>
 		<div class="sample">
 			<p>{t('settings.appearance.preview.text')}</p>
 			<p class="muted">{t('settings.appearance.preview.muted')}</p>

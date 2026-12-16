@@ -9,6 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { axeFindings, axeFrameFindings, type AxeFinding } from '../support/axe';
 import { repoRoot } from '../support/build';
 import { expect, test, type Learner } from '../support/fixtures';
 import { PHONE, expectNoSidewaysScroll } from '../support/layout';
@@ -364,4 +365,43 @@ test('the toolbar panel: not set up, then its switch stops lookups on open pages
 	} finally {
 		await ctx.close();
 	}
+});
+
+test('the add-on’s pages pass the accessibility audit (axe, as axe.spec.ts audits the app)', async ({
+	server,
+	learner
+}) => {
+	const token = await makeToken(learner);
+	const ctx = await launch();
+	const found: AxeFinding[] = [];
+	try {
+		const panel = await ctx.newPage();
+		await panel.goto(`chrome-extension://${ADDON_ID}/popup.html`);
+		await expect(panel.getByRole('heading', { name: 'Not set up yet' })).toBeVisible();
+		found.push(...(await axeFindings(panel, 'toolbar panel, not set up')));
+
+		const options = await ctx.newPage();
+		await options.goto(`chrome-extension://${ADDON_ID}/options.html`);
+		await expect(options.getByLabel('Server address')).toBeVisible();
+		found.push(...(await axeFindings(options, 'options page, empty')));
+		await options.close();
+		const connected = await signIn(ctx, server.url, token);
+		found.push(...(await axeFindings(connected, 'options page, connected')));
+
+		await panel.reload();
+		await expect(panel.getByRole('switch', { name: 'Look up words' })).toBeChecked();
+		found.push(...(await axeFindings(panel, 'toolbar panel, set up')));
+
+		const page = await openSite(ctx);
+		await page.keyboard.down('Shift');
+		await hover(page, '#b', '水');
+		const frame = await addonFrame(page);
+		await expect(frame.getByRole('dialog', { name: /水/ })).toContainText('water');
+		await page.keyboard.up('Shift');
+		// The lookup frame on its own: the test page around it is not the add-on's.
+		found.push(...(await axeFrameFindings(frame, 'lookup popup')));
+	} finally {
+		await ctx.close();
+	}
+	expect(found, 'axe violations').toEqual([]);
 });

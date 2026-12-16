@@ -105,6 +105,7 @@
 	"sources.speech.title": "Natural voice",
 	"sources.strokes.notice": "Stroke-order animations and the writing cards draw from this data. It is served by this server from an installed stroke pack, unmodified; the licence text ships with the app.",
 	"sources.strokes.title": "Stroke data",
+	"sources.table": "table",
 	"sources.themes.builtin": "Built into the app",
 	"sources.themes.colOrigin": "Origin",
 	"sources.themes.colThemes": "Themes",

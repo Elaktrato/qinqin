@@ -170,7 +170,7 @@
 			/>
 		{/if}
 
-		<SectionHeading text={t('admin.aiServer.spent.title')} id="ai-spent-head" level={4} />
+		<SectionHeading text={t('admin.aiServer.spent.title')} id="ai-spent-head" level={3} />
 		<p class="hint">
 			{t('admin.aiServer.spent.intro', { date: formatDate(answer.resetsAt, { timeZone: 'UTC' }) })}
 		</p>
