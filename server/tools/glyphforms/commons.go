@@ -144,8 +144,7 @@ func (b *build) usable(ctx context.Context, p *page) bool {
 		}
 	}
 	if st.Reason != "" {
-		key, _, _ := strings.Cut(st.Reason, ":")
-		b.dropped[key]++
+		b.dropped[st.Reason]++
 		return false
 	}
 	return true

@@ -642,6 +642,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/entries/{id}/glyph-forms",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/entries/{id}/homophones",
 			"class": "read"
 		},
@@ -691,6 +695,10 @@
 		},
 		{
 			"pattern": "GET /api/friends/nudges",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/glyph-form-packs",
 			"class": "read"
 		},
 		{

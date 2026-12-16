@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## #312 — historical character forms (contract 186)
+
+- **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format
+  `glyph-forms-svg`, registry `glyph_form_packs`, no language, uploadable, no data package;
+  `packages/pack-types.json`): drawings of a character in oracle bone, bronze, seal and clerical script, each with its
+  author, licence (public domain, CC0, CC BY or CC BY-SA 2.0-4.0) and Wikimedia Commons file page.
+- **New routes:** `GET /api/entries/{id}/glyph-forms` (signed in, no tokens): `{"forms": [...]}`, oldest script
+  first, `[]` when there are none; `GET /api/glyph-form-packs` (public): the installed packs' credits. A client shows
+  each drawing's author, licence and file page with it.
+
 ## #456 — the Android app's bundled web app (contract 185)
 
 - **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at

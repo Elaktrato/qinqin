@@ -164,6 +164,18 @@ Read the report (records by kind, entries without a recognised glyph origin and 
 
 **Any language:** `go run ./tools/wiktionary dictionary --extract <name> --id <pack-id> --name <title>` converts another pinned extract (add it to `pin.json` with its kaikki.org name, language code and URL, then `pin --extract <name>`) into a dictionary pack in the `json` format under `plugins/upstream/wiktionary/packs/`, which `qinqin seed --packs` or an upload installs. Nothing of it is bundled in v0.10.0 (#201).
 
+## Historical character forms (Wikimedia Commons)
+
+The oracle bone, bronze, seal and clerical script drawings under a character's origin (#312) come from Wikimedia Commons' [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project). The licence of each Commons file is its own, so it is read from the file's own page when a snapshot is taken: only public domain, CC0, CC BY and CC BY-SA 2.0-4.0 files are kept, each with its author, licence and file page in `forms.tsv`, and the app shows that credit with the drawing. The pack `glyph-forms` is a remote pack, versioned by the snapshot date; its `ATTRIBUTION.md` counts the drawings by licence and lists what was left out and why, and `REPORT.md` gives the coverage of HSK 1-4 and JLPT N5-N3. Format and route: `docs/contracts/glyph-forms/`. Details: `docs/sources.md`, "Historical character forms".
+
+**Taking a new snapshot** (maintainers): run the `glyph-forms` workflow by hand (Actions → glyph-forms → Run workflow), or locally from `server/` with the remote packs fetched (`make data`, for Unihan's variants) and Commons reachable:
+
+```sh
+go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 20 minutes, one request per 0.2 s)
+```
+
+The workflow uploads the pack folder as the artifact `glyph-forms` and shows `REPORT.md` and `ATTRIBUTION.md` in its summary. Read both, look at a sample of drawings, put the folder at `plugins/data/glyph-forms`, and publish it as in [Refreshing a remote pack](#refreshing-a-remote-pack).
+
 ## Pitch accents from Wiktionary
 
 A second Japanese pitch-accent pack, `wiktionary-pitch` (#451), takes the Tokyo accent that Wiktionary's Japanese entries state (the `acc=` number of the `ja-pron` template) and nothing else of Wiktionary. It reads the templates from [Wikimedia's dump](https://dumps.wikimedia.org/enwiktionary/) of English Wiktionary (the `pages-articles` file). Wiktionary's text is CC BY-SA 4.0 (and GFDL); the pack is CC BY-SA 4.0 with the legal code as `LICENSE`, credits "Wiktionary contributors" with the dump date and URL, and is shared under the same licence (ShareAlike). The pack is **a remote pack** (#421): built from the Wikimedia dump of 2026-12-01 (pinned in `scripts/wiktionary-pitch.pin.json`, SHA-256 `beceef25e518abf8f5df86368da2523cc10d060e545c7fb9efdd7878769b9921`). It holds 47,515 rows from 54,280 Tokyo accents in 65,427 `ja-pron` templates on 178,702 Japanese pages; 723 compound or phrase accents and 132 accents of other places were left out, nothing else.

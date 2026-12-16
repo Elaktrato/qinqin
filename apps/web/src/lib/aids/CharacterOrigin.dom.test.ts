@@ -2,12 +2,18 @@ import { testContext } from '#lib/testing/context.ts';
 import { cleanup, render, waitFor } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/origins/answer.json';
+import formsFixture from '../../../../../docs/contracts/glyph-forms/answer.json';
 import { decodeOriginAnswer } from '#lib/origins/answer.ts';
+import { decodeGlyphForms } from '#lib/origins/glyphForms.ts';
 
-const { getEntryOrigin } = vi.hoisted(() => ({ getEntryOrigin: vi.fn() }));
+const { getEntryOrigin, getEntryGlyphForms } = vi.hoisted(() => ({
+	getEntryOrigin: vi.fn(),
+	getEntryGlyphForms: vi.fn()
+}));
 vi.mock('#lib/api/origins.ts', async (original) => ({
 	...(await original<typeof import('#lib/api/origins.ts')>()),
-	getEntryOrigin
+	getEntryOrigin,
+	getEntryGlyphForms
 }));
 
 import CharacterOrigin from './CharacterOrigin.svelte';
@@ -22,7 +28,13 @@ function open(props: Record<string, unknown> = {}, options: { user?: null } = {}
 	});
 }
 
-beforeEach(() => getEntryOrigin.mockReset());
+const horseForms = decodeGlyphForms(formsFixture.cases[0].answer);
+
+beforeEach(() => {
+	getEntryOrigin.mockReset();
+	getEntryGlyphForms.mockReset();
+	getEntryGlyphForms.mockResolvedValue([]);
+});
 afterEach(cleanup);
 
 describe('CharacterOrigin (#230)', () => {
@@ -75,6 +87,47 @@ describe('CharacterOrigin (#230)', () => {
 		open({ written: '好人' });
 		view = open({}, { user: null });
 		expect(getEntryOrigin).toHaveBeenCalledTimes(2);
+		expect(view.queryByTestId('origin')).toBeNull();
+	});
+
+	it('draws the historical forms under the origin, oldest first, each with its script, period and credit (#312)', async () => {
+		getEntryOrigin.mockResolvedValue(ma);
+		getEntryGlyphForms.mockResolvedValue(horseForms);
+		const view = open({ written: '马' });
+		const list = await view.findByRole('list', { name: 'Historical forms' });
+		const items = [...list.querySelectorAll('li')];
+		expect(items.map((li) => li.querySelector('.script')?.textContent)).toEqual([
+			'Oracle bone script',
+			'Seal script'
+		]);
+		expect(items[0].textContent).toContain('Shang, c. 1300–1046 BCE');
+		expect(items[0].textContent).toContain('Drawn for 馬');
+		const drawing = view.getByRole('img', { name: 'Oracle bone script form of 馬' });
+		expect(drawing.querySelector('svg path')).toBeTruthy();
+		const credit = view.getByRole('link', { name: 'Ex' });
+		expect(credit.getAttribute('href')).toBe(horseForms[1].page);
+		expect(credit.getAttribute('rel')).toContain('noopener');
+		expect(view.getAllByRole('link', { name: 'CC BY-SA 4.0' }).length).toBe(2);
+		expect(getEntryGlyphForms).toHaveBeenCalledWith(7);
+	});
+
+	it('shows the forms without an origin, and says nothing of the variant for the drawn character itself', async () => {
+		getEntryOrigin.mockResolvedValue(null);
+		getEntryGlyphForms.mockResolvedValue(horseForms);
+		const view = open({ written: '馬' });
+		const section = await view.findByTestId('origin');
+		await view.findByRole('list', { name: 'Historical forms' });
+		expect(section.textContent).not.toContain('Drawn for');
+		expect(section.textContent).not.toContain('Wiktionary');
+	});
+
+	it('leaves out a drawing the picture gate refuses (no section of a title alone)', async () => {
+		getEntryGlyphForms.mockResolvedValue([
+			{ ...horseForms[0], svg: '<svg xmlns="http://www.w3.org/2000/svg"><script/></svg>' }
+		]);
+		getEntryOrigin.mockResolvedValue(null);
+		const view = open({ written: '馬' });
+		await waitFor(() => expect(getEntryGlyphForms).toHaveBeenCalledTimes(1));
 		expect(view.queryByTestId('origin')).toBeNull();
 	});
 });

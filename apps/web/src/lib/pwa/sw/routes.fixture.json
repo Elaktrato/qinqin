@@ -640,6 +640,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/entries/{id}/glyph-forms",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/entries/{id}/homophones",
 		"access": "user"
 	},
@@ -690,6 +694,10 @@
 	{
 		"pattern": "GET /api/friends/nudges",
 		"access": "user"
+	},
+	{
+		"pattern": "GET /api/glyph-form-packs",
+		"access": "public"
 	},
 	{
 		"pattern": "GET /api/grammar",

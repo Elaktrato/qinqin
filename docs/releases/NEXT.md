@@ -26,6 +26,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Ancient script forms of characters (#312).** A character's page (and its card in a course lesson) shows, under
+  its origin, how it was written in oracle bone, bronze, seal and clerical script, as far as Wikimedia Commons' Ancient
+  Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
+  text colour. They come as the new data pack `glyph-forms`, downloaded like the other large packs (`make data`, the
+  image's data stage); Sources lists the credits.
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per

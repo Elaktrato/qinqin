@@ -1,0 +1,129 @@
+{
+ "version": 1,
+ "rule": "glyph-forms/forms",
+ "doc": "The forms.tsv of a glyph-forms pack (#312): header, one row per character and script, sorted by code point, then script in the order of scripts. file and page are derived from of and script; license is one of the allowed Commons licence names. Go: server/internal/glyphforms/glyphforms_test.go.",
+ "header": "char\tscript\tfile\tof\tauthor\tlicense\tpage\trevised",
+ "scripts": [
+  "oracle",
+  "bronze",
+  "seal",
+  "clerical"
+ ],
+ "limits": {
+  "rows": 60000,
+  "indexBytes": 16777216,
+  "authorBytes": 300,
+  "drawingBytes": 262144,
+  "drawingsBytes": 100663296
+ },
+ "licences": {
+  "allowed": [
+   "Public domain",
+   "public domain",
+   "CC0",
+   "CC0 1.0",
+   "CC BY 2.0",
+   "CC BY 2.5",
+   "CC BY 3.0",
+   "CC BY 4.0",
+   "CC BY-SA 2.0",
+   "CC BY-SA 2.5 es",
+   "CC BY-SA 3.0",
+   "CC BY-SA 3.0 de",
+   "CC BY-SA 4.0"
+  ],
+  "refused": [
+   "",
+   "CC BY-NC 4.0",
+   "CC BY-NC-SA 3.0",
+   "CC BY-ND 4.0",
+   "CC BY-SA 1.0",
+   "GFDL",
+   "Attribution",
+   "CC BY-SA 4.0 international license",
+   "Public domain (copyright expired)"
+  ]
+ },
+ "files": [
+  {
+   "of": "馬",
+   "script": "oracle",
+   "file": "forms/99ac-oracle.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg"
+  },
+  {
+   "of": "𠀀",
+   "script": "seal",
+   "file": "forms/20000-seal.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:%F0%A0%80%80-seal.svg"
+  },
+  {
+   "of": "人",
+   "script": "clerical",
+   "file": "forms/4eba-clerical.svg",
+   "page": "https://commons.wikimedia.org/wiki/File:%E4%BA%BA-clerical.svg"
+  }
+ ],
+ "rows": {
+  "valid": [
+   {
+    "name": "a simplified character shown the drawing of its traditional form",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a CC BY-SA drawing with its author",
+    "line": "人\tbronze\tforms/4eba-bronze.svg\t人\tEx\tCC BY-SA 4.0\thttps://commons.wikimedia.org/wiki/File:%E4%BA%BA-bronze.svg\t2020-01-02T03:04:05Z"
+   }
+  ],
+  "invalid": [
+   {
+    "name": "seven fields",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg"
+   },
+   {
+    "name": "not one Han character",
+    "line": "马马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a script outside the list",
+    "line": "马\tsilk\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a file that does not follow of and script",
+    "line": "马\toracle\tforms/9a6c-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a path in file",
+    "line": "马\toracle\t../99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a page that is not the file's Commons page",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://example.com/x\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a licence outside the allow-list",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tCC BY-NC 4.0\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "an empty author",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\t\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "an author with a control character",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tA\u0007B\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "an author with a bidi override",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tA‮B\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T12:00:00Z"
+   },
+   {
+    "name": "a time that is not UTC RFC 3339",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01 12:00"
+   },
+   {
+    "name": "a time with an offset",
+    "line": "马\toracle\tforms/99ac-oracle.svg\t馬\tAncient Chinese characters project contributors\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E9%A6%AC-oracle.svg\t2024-05-01T14:00:00+02:00"
+   }
+  ]
+ }
+}
