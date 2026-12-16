@@ -1,6 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import fx from '../../../../../docs/contracts/hearing/hearing.json';
-import { checkTake, hearingReading, MAX_TEXT_RUNES, type HintKind, type Understood, type UnitStatus } from './hearing';
+import {
+	checkTake,
+	hearingReading,
+	MAX_READING_RUNES,
+	MAX_TEXT_RUNES,
+	type HintKind,
+	type Understood,
+	type UnitStatus
+} from './hearing';
 import { HEARING_MAX_MS, HEARING_MIN_MS, HEARING_RATE } from './wav';
 
 // docs/contracts/hearing/hearing.json (the server's side: internal/hearing/contract_test.go, handlers_hearing_test.go).
@@ -12,6 +20,7 @@ describe('the hearing contract', () => {
 		expect(HEARING_MIN_MS).toBe(fx.limits.minMillis);
 		expect(HEARING_MAX_MS).toBe(fx.limits.maxMillis);
 		expect(MAX_TEXT_RUNES).toBe(fx.limits.maxTextRunes);
+		expect(MAX_READING_RUNES).toBe(fx.limits.maxReadingRunes);
 		// The longest WAV the client writes fits the server's cap.
 		expect(44 + (HEARING_MAX_MS * HEARING_RATE * 2) / 1000).toBeLessThanOrEqual(fx.limits.maxBytes);
 	});
@@ -43,6 +52,18 @@ describe('the hearing contract', () => {
 		const file = form.get('file') as File;
 		expect(file.type).toBe('audio/wav');
 		expect(file.size).toBe(44 + 32000);
+	});
+
+	it('sends a long reading whole, and none past the limit rather than a cut one', async () => {
+		const fetch = vi.fn(async () => new Response(JSON.stringify(fx.answer), { status: 200 }));
+		vi.stubGlobal('fetch', fetch);
+		const take = { samples: new Float32Array(16000), sampleRate: 16000 };
+		const long = 'shì '.repeat(40).trim();
+		await checkTake(7, take, { text: '是'.repeat(40), reading: long });
+		await checkTake(7, take, { text: '是', reading: 'a'.repeat(MAX_READING_RUNES + 1) });
+		const forms = fetch.mock.calls.map((c) => (c as unknown as [string, RequestInit])[1].body as FormData);
+		expect(forms[0].get('reading')).toBe(long);
+		expect(forms[1].has('reading')).toBe(false);
 	});
 
 	it('sends nothing for a take shorter than the minimum', async () => {

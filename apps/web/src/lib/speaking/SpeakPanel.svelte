@@ -411,11 +411,12 @@
 	{#if advice}
 		<p class="advice" data-testid="speak-advice" aria-live="polite">{adviceText(advice)}</p>
 	{/if}
-	{#if lastTake && workspaceId !== null && online && !busy && !recording}
+	{#if lastTake && workspaceId !== null && online}
 		<HearingCheck
 			{workspaceId}
 			{language}
 			take={lastTake}
+			disabled={busy || recording}
 			target={{ text: written, reading: hearingReading(language, readings) }}
 			capabilities={hearingCapabilities}
 			check={hearingCheck}

@@ -191,7 +191,7 @@ func scanCustom(s rowScanner) (ProviderSpec, error) {
 		sp.MaxOutputTokens = int(max.Int64)
 	}
 	if hearing != "" {
-		sp.Hearing = &HearingSpec{DefaultModel: hearing, Models: []ModelSpec{{ID: hearing, Label: hearing}}}
+		sp.Hearing = customHearing(hearing)
 	}
 	return sp, nil
 }
@@ -309,7 +309,7 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 		} else if !ValidModelID(*in.HearingModel) {
 			return ProviderSpec{}, invalid("transcription model is not a valid model id")
 		} else {
-			cur.Hearing = &HearingSpec{DefaultModel: *in.HearingModel}
+			cur.Hearing = customHearing(*in.HearingModel)
 		}
 	}
 	if in.Structured != nil {
@@ -418,4 +418,10 @@ func hearingModel(sp ProviderSpec) string {
 		return ""
 	}
 	return sp.Hearing.DefaultModel
+}
+
+// customHearing is the hearing spec of a custom endpoint whose
+// transcription model is model: that one model.
+func customHearing(model string) *HearingSpec {
+	return &HearingSpec{DefaultModel: model, Models: []ModelSpec{{ID: model, Label: model}}}
 }

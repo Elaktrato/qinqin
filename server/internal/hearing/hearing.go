@@ -35,8 +35,11 @@ const (
 	MaxMillis = 15000
 	// MaxBytes is the largest WAV: the header room and MaxMillis of audio.
 	MaxBytes = 1024 + MaxMillis*SampleRate*2/1000
-	// MaxTextRunes caps the target text and its reading.
+	// MaxTextRunes caps the target text.
 	MaxTextRunes = 100
+	// MaxReadingRunes caps its reading: pinyin takes up to about six code
+	// points a character, so a full-length target's reading still fits.
+	MaxReadingRunes = 8 * MaxTextRunes
 	// MaxHeardRunes caps what is kept of a recogniser's answer.
 	MaxHeardRunes = 200
 )
@@ -126,12 +129,16 @@ func Clean(s string) string {
 	return b.String()
 }
 
-// Readable reports whether s is a target or reading the route takes:
-// valid UTF-8, 1 to MaxTextRunes code points after trimming, no control
-// characters.
-func Readable(s string) bool {
+// Readable reports whether s is a target the route takes: valid UTF-8,
+// 1 to MaxTextRunes code points after trimming, no control characters.
+func Readable(s string) bool { return readable(s, MaxTextRunes) }
+
+// ReadableReading is Readable for a reading, at most MaxReadingRunes.
+func ReadableReading(s string) bool { return readable(s, MaxReadingRunes) }
+
+func readable(s string, most int) bool {
 	s = strings.TrimSpace(s)
-	if !utf8.ValidString(s) || s == "" || utf8.RuneCountInString(s) > MaxTextRunes {
+	if !utf8.ValidString(s) || s == "" || utf8.RuneCountInString(s) > most {
 		return false
 	}
 	for _, r := range s {

@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"math"
 	"mime/multipart"
 	"net/http"
 	"net/textproto"
@@ -99,15 +100,34 @@ func (o *OpenAICompat) Hear(ctx context.Context, cr Credentials, r HearRequest) 
 	var rep struct {
 		Text  *string `json:"text"`
 		Usage struct {
-			Input  int64 `json:"input_tokens"`
-			Output int64 `json:"output_tokens"`
+			Type    string  `json:"type"`
+			Input   int64   `json:"input_tokens"`
+			Output  int64   `json:"output_tokens"`
+			Seconds float64 `json:"seconds"`
 		} `json:"usage"`
 	}
 	if err := json.Unmarshal(raw, &rep); err != nil || rep.Text == nil {
 		log.Printf("ai: hear provider=%s status=200 code=bad_reply", spec.ID)
 		return HearReply{}, ErrBadReply
 	}
-	return HearReply{Text: *rep.Text, Model: cr.Model, Usage: Usage{InputTokens: rep.Usage.Input, OutputTokens: rep.Usage.Output}}, nil
+	use := Usage{InputTokens: rep.Usage.Input, OutputTokens: rep.Usage.Output}
+	if rep.Usage.Type == "duration" && use.InputTokens == 0 {
+		use.InputTokens = audioTokens(rep.Usage.Seconds)
+	}
+	return HearReply{Text: *rep.Text, Model: cr.Model, Usage: use}, nil
+}
+
+// AudioTokensPerSecond is what a second of audio counts on the server's
+// budget when a Whisper-style endpoint reports its usage as a duration
+// rather than tokens (Gemini's rate for audio).
+const AudioTokensPerSecond = 32
+
+// audioTokens is the token estimate for seconds of audio, rounded up.
+func audioTokens(seconds float64) int64 {
+	if seconds <= 0 || seconds > 3600 {
+		return 0
+	}
+	return int64(math.Ceil(seconds * AudioTokensPerSecond))
 }
 
 // hearInstruction asks a chat model that hears audio for a verbatim

@@ -160,8 +160,6 @@ func openAISpeech() *SpeechSpec {
 	}
 }
 
-// geminiSpeech: generateContent with the AUDIO modality. UNVERIFIED
-// 2026-11-30 as above: the preview speech models and prebuilt voices.
 // openAIHearing: the transcription models of POST /audio/transcriptions
 // (verified 2026-12-16 developers.openai.com API reference, audio
 // transcriptions: gpt-transcribe; gpt-4o-mini-transcribe is deprecated with
@@ -189,6 +187,8 @@ func geminiHearing() *HearingSpec {
 	}
 }
 
+// geminiSpeech: generateContent with the AUDIO modality. UNVERIFIED
+// 2026-11-30 as above: the preview speech models and prebuilt voices.
 func geminiSpeech() *SpeechSpec {
 	return &SpeechSpec{
 		DefaultModel: "gemini-2.5-flash-preview-tts",

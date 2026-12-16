@@ -22,12 +22,22 @@
 		/** The take to check (a new one clears the last answer). */
 		take: { samples: Float32Array; sampleRate: number };
 		target: HearingTarget;
+		/** True while a take is being recorded or played: the button waits. */
+		disabled?: boolean;
 		/** Test seams: the two routes. */
 		capabilities?: (workspaceId: number) => Promise<HearingCapabilities>;
 		check?: typeof checkTake;
 	}
 
-	let { workspaceId, language, take, target, capabilities = getHearing, check = checkTake }: Props = $props();
+	let {
+		workspaceId,
+		language,
+		take,
+		target,
+		disabled = false,
+		capabilities = getHearing,
+		check = checkTake
+	}: Props = $props();
 
 	const uid = $props.id();
 	let caps = $state<HearingCapabilities | null>(null);
@@ -60,7 +70,7 @@
 	});
 
 	async function run(): Promise<void> {
-		if (checking) return;
+		if (checking || disabled) return;
 		checking = true;
 		failure = '';
 		const sent = take;
@@ -180,7 +190,7 @@
 	<section class="hearing" aria-labelledby="{uid}-h" data-testid="speak-hearing">
 		<h4 id="{uid}-h" class="visually-hidden">{t('study.speaking.hearing.title')}</h4>
 		{#if !answer}
-			<Button busy={checking} onclick={() => void run()} data-testid="speak-hearing-check">
+			<Button busy={checking} {disabled} onclick={() => void run()} data-testid="speak-hearing-check">
 				{checking ? t('study.speaking.hearing.checking') : t('study.speaking.hearing.check')}
 			</Button>
 			<p class="note">{t('study.speaking.hearing.sends', { provider: caps.providerName, model: caps.model })}</p>
@@ -233,6 +243,8 @@
 	</section>
 {:else if caps?.reason === 'no_hearing'}
 	<p class="note" data-testid="speak-hearing-none">{t('study.speaking.hearing.unavailable')}</p>
+{:else if caps?.reason === 'no_hearing_server'}
+	<p class="note" data-testid="speak-hearing-none">{t('study.speaking.hearing.unavailableServer')}</p>
 {/if}
 
 <style>

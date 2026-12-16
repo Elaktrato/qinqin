@@ -223,6 +223,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	speech_no_reading: 'apiError.speechNoReading',
 	speech_too_long: 'apiError.speechTooLong',
 	no_hearing: 'apiError.noHearing',
+	no_hearing_server: 'apiError.noHearingServer',
 	recording_too_long: 'apiError.recordingTooLong',
 	recording_too_short: 'apiError.recordingTooShort',
 	unsupported_audio: 'apiError.unsupportedAudio',

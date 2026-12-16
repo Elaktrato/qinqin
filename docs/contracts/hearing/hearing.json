@@ -8,6 +8,7 @@
   "maxMillis": 15000,
   "maxBytes": 481024,
   "maxTextRunes": 100,
+  "maxReadingRunes": 800,
   "maxHeardRunes": 200,
   "hearPerHour": 120
  },
@@ -495,6 +496,68 @@
          "tip": "voicing"
         }
        ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, p against b is voicing",
+    "lang": "ja",
+    "target": "ぱん",
+    "heard": "ばん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "ぱ",
+       "status": "different",
+       "heard": "ば",
+       "hints": [
+        {
+         "kind": "voicing",
+         "expected": "ぱ",
+         "heard": "ば",
+         "tip": "voicing"
+        }
+       ]
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, p against h is another sound",
+    "lang": "ja",
+    "target": "ぱん",
+    "heard": "はん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "ぱ",
+       "status": "different",
+       "heard": "は",
+       "hints": [
+        {
+         "kind": "sound",
+         "expected": "ぱ",
+         "heard": "は",
+         "tip": ""
+        }
+       ]
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
       }
      ]
     }

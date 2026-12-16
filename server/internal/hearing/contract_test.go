@@ -14,15 +14,16 @@ import (
 
 type fixture struct {
 	Limits struct {
-		SampleRate    int `json:"sampleRate"`
-		Channels      int `json:"channels"`
-		BitsPerSample int `json:"bitsPerSample"`
-		MinMillis     int `json:"minMillis"`
-		MaxMillis     int `json:"maxMillis"`
-		MaxBytes      int `json:"maxBytes"`
-		MaxTextRunes  int `json:"maxTextRunes"`
-		MaxHeardRunes int `json:"maxHeardRunes"`
-		HearPerHour   int `json:"hearPerHour"`
+		SampleRate      int `json:"sampleRate"`
+		Channels        int `json:"channels"`
+		BitsPerSample   int `json:"bitsPerSample"`
+		MinMillis       int `json:"minMillis"`
+		MaxMillis       int `json:"maxMillis"`
+		MaxBytes        int `json:"maxBytes"`
+		MaxTextRunes    int `json:"maxTextRunes"`
+		MaxReadingRunes int `json:"maxReadingRunes"`
+		MaxHeardRunes   int `json:"maxHeardRunes"`
+		HearPerHour     int `json:"hearPerHour"`
 	} `json:"limits"`
 	Statuses   []Status     `json:"statuses"`
 	Understood []Understood `json:"understood"`
@@ -60,8 +61,8 @@ func loadFixture(t *testing.T) fixture {
 
 func TestContractLimits(t *testing.T) {
 	l := loadFixture(t).Limits
-	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxHeardRunes, ai.HearingHourlyLimit}
-	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxHeardRunes, l.HearPerHour}
+	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxReadingRunes, MaxHeardRunes, ai.HearingHourlyLimit}
+	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxReadingRunes, l.MaxHeardRunes, l.HearPerHour}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("limits = %v, fixture %v", got, want)
 	}

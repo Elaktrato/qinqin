@@ -86,7 +86,7 @@ type unit struct {
 // Compare compares what was heard with the target in language (a client
 // tag: "zh", "zh-TW", "ja", ...).
 func Compare(language string, target, heard Text) Result {
-	lang := strings.ToLower(strings.SplitN(language, "-", 2)[0])
+	lang := baseLanguage(language)
 	tw, hw := units(target.Written), units(heard.Written)
 	if len(hw) == 0 {
 		res := Result{Units: make([]Unit, 0, len(tw)), Understood: UnderstoodNothing}

@@ -7,6 +7,7 @@ import (
 	"mime/multipart"
 	"net/http"
 	"strconv"
+	"strings"
 	"testing"
 
 	"qinqin/internal/ai"
@@ -41,8 +42,13 @@ func (e journalEnv) hear(t *testing.T, token string, ws int64, wav []byte, field
 
 func (e journalEnv) hearingCaps(t *testing.T, ws int64) map[string]any {
 	t.Helper()
+	return e.hearingCapsOf(t, e.token, ws)
+}
+
+func (e journalEnv) hearingCapsOf(t *testing.T, token string, ws int64) map[string]any {
+	t.Helper()
 	var c map[string]any
-	decodeJSON(t, doJSON(t, http.MethodGet, e.url, "/api/hearing?workspace="+strconv.FormatInt(ws, 10), e.token, nil), &c)
+	decodeJSON(t, doJSON(t, http.MethodGet, e.url, "/api/hearing?workspace="+strconv.FormatInt(ws, 10), token, nil), &c)
 	return c
 }
 
@@ -83,7 +89,7 @@ func TestHearingPicksAProviderThatHears(t *testing.T) {
 	if c["available"] != true || c["provider"] != "openai" || c["providerName"] != "OpenAI" || c["model"] != "gpt-transcribe" || c["source"] != "own" {
 		t.Fatalf("with openai: %v", c)
 	}
-	resp, out = e.hear(t, e.token, e.ws, testWAV(1000), map[string]string{"text": " 你好！ ", "reading": "nǐ hǎo"})
+	resp, out = e.hear(t, e.token, e.ws, testWAV(1000), map[string]string{"text": " 你好！ ", "reading": "nǐ hǎo " + strings.Repeat("ā", 200)})
 	if resp.StatusCode != 200 || out["heard"] != "你好" || out["understood"] != "all" || out["provider"] != "openai" || out["model"] != "gpt-transcribe" || out["source"] != "own" {
 		t.Fatalf("heard: %d %v", resp.StatusCode, out)
 	}
@@ -140,6 +146,8 @@ func TestHearingRefusals(t *testing.T) {
 	}{
 		{"no text", e.ws, testWAV(1000), nil, 422, "invalid_request"},
 		{"text too long", e.ws, testWAV(1000), map[string]string{"text": string(bytes.Repeat([]byte("好"), 101))}, 422, "invalid_request"},
+		{"text of symbols only", e.ws, testWAV(1000), map[string]string{"text": "!!😀"}, 422, "invalid_request"},
+		{"reading too long", e.ws, testWAV(1000), map[string]string{"text": "你好", "reading": strings.Repeat("a", 801)}, 422, "invalid_request"},
 		{"not a WAV", e.ws, testJPEG(t, 40, 30), map[string]string{"text": "你好"}, 415, "unsupported_audio"},
 		{"stereo", e.ws, stereo, map[string]string{"text": "你好"}, 415, "unsupported_audio"},
 		{"too short", e.ws, testWAV(200), map[string]string{"text": "你好"}, 422, "recording_too_short"},
@@ -157,5 +165,30 @@ func TestHearingRefusals(t *testing.T) {
 	}
 	if resp, _ := e.hear(t, "", e.ws, testWAV(1000), map[string]string{"text": "你好"}); resp.StatusCode != 401 {
 		t.Errorf("signed out: %d", resp.StatusCode)
+	}
+}
+
+// Someone who may not add keys is pointed to the administrator when the
+// server's provider cannot hear, and is served by it when it can.
+func TestHearingWithTheServerKey(t *testing.T) {
+	e := newServerAIEnv(t)
+	e.allow(t, "aiServerKey", "allow")
+	e.allow(t, "aiOwnKey", "deny")
+	e.storeServerKey(t, "anthropic")
+	if c := e.hearingCapsOf(t, e.bob, e.bobWS); c["available"] != false || c["reason"] != "no_hearing_server" {
+		t.Fatalf("anthropic server key: %v", c)
+	}
+	if resp, out := e.hear(t, e.bob, e.bobWS, testWAV(1000), map[string]string{"text": "你好"}); resp.StatusCode != http.StatusConflict || out["error"] != "no_hearing_server" {
+		t.Fatalf("anthropic server key: %d %v", resp.StatusCode, out)
+	}
+	e.storeServerKey(t, "openai")
+	if c := e.hearingCapsOf(t, e.bob, e.bobWS); c["available"] != true || c["source"] != "server" || c["provider"] != "openai" {
+		t.Fatalf("openai server key: %v", c)
+	}
+	if resp, out := e.hear(t, e.bob, e.bobWS, testWAV(1000), map[string]string{"text": "你好"}); resp.StatusCode != 200 || out["source"] != "server" || out["understood"] != "all" {
+		t.Fatalf("openai server key: %d %v", resp.StatusCode, out)
+	}
+	if calls, _ := e.spent(t); calls != 1 {
+		t.Errorf("spent %d calls on the server's budget, want 1", calls)
 	}
 }

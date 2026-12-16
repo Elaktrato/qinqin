@@ -35,20 +35,29 @@ const answer: HearingAnswer = {
 
 const take = { samples: new Float32Array(16000), sampleRate: 16000 };
 
-function setup(over: { capabilities?: () => Promise<HearingCapabilities>; check?: ReturnType<typeof vi.fn> } = {}) {
+interface Over {
+	capabilities?: () => Promise<HearingCapabilities>;
+	check?: ReturnType<typeof vi.fn>;
+	disabled?: boolean;
+}
+
+function props(over: Over, check: ReturnType<typeof vi.fn>, theTake = take) {
+	return {
+		workspaceId: 7,
+		language: 'zh',
+		take: theTake,
+		target: { text: '是', reading: 'shì' },
+		disabled: over.disabled ?? false,
+		capabilities: over.capabilities ?? (async () => caps),
+		check: check as never
+	};
+}
+
+function setup(over: Over = {}) {
 	const check = over.check ?? vi.fn(async () => answer);
 	// `target` is also a render option: the props go under `props`.
-	render(HearingCheck, {
-		props: {
-			workspaceId: 7,
-			language: 'zh',
-			take,
-			target: { text: '是', reading: 'shì' },
-			capabilities: over.capabilities ?? (async () => caps),
-			check: check as never
-		}
-	});
-	return check;
+	const view = render(HearingCheck, { props: props(over, check) });
+	return Object.assign(check, { view, over });
 }
 
 describe('HearingCheck', () => {
@@ -72,6 +81,28 @@ describe('HearingCheck', () => {
 	it('says how to get it when no provider can hear, and nothing for other reasons', async () => {
 		setup({ capabilities: async () => ({ ...caps, available: false, reason: 'no_hearing' }) });
 		expect((await screen.findByTestId('speak-hearing-none')).textContent).toContain('Settings → AI');
+	});
+
+	it('points to the administrator when the person may not add a key', async () => {
+		setup({ capabilities: async () => ({ ...caps, available: false, reason: 'no_hearing_server' }) });
+		const note = (await screen.findByTestId('speak-hearing-none')).textContent ?? '';
+		expect(note).toContain('administrator');
+		expect(note).not.toContain('Settings');
+	});
+
+	it('waits while a take is recorded, and a new take clears the answer', async () => {
+		const capabilities = vi.fn(async () => caps);
+		const check = setup({ capabilities, disabled: true });
+		const button = await screen.findByRole('button', { name: 'Check if it was understood' });
+		expect((button as HTMLButtonElement).disabled).toBe(true);
+		await check.view.rerender(props({ capabilities }, check));
+		await fireEvent.click(button);
+		await screen.findByTestId('speak-hearing-summary');
+		await check.view.rerender(
+			props({ capabilities }, check, { samples: new Float32Array(16000), sampleRate: 16000 })
+		);
+		await screen.findByRole('button', { name: 'Check if it was understood' });
+		expect(screen.queryByTestId('speak-hearing-summary')).toBeNull();
 	});
 
 	it('shows nothing when the AI is not set up on the server', async () => {

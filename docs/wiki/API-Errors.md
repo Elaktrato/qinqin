@@ -156,6 +156,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
 | `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
 | `no_hearing` | 409 | GET and POST /api/hearing: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
+| `no_hearing_server` | 409 | GET and POST /api/hearing: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |

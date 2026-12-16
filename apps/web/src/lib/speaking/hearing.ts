@@ -7,8 +7,10 @@
 import { api } from '#lib/api/client.ts';
 import { wavOf } from './wav';
 
-/** The most code points the target and its reading may have (hearing.json limits.maxTextRunes). */
+/** The most code points the target may have (hearing.json limits.maxTextRunes). */
 export const MAX_TEXT_RUNES = 100;
+/** The most code points its reading may have (limits.maxReadingRunes); a longer one is not sent. */
+export const MAX_READING_RUNES = 800;
 
 export type UnitStatus = 'ok' | 'same_sound' | 'tone' | 'different' | 'missed' | 'extra';
 export type Understood = 'all' | 'partly' | 'none' | 'nothing_heard';
@@ -33,7 +35,7 @@ export interface HeardUnit {
 /** Whether a take can be checked here, and by whom (GET /api/hearing). */
 export interface HearingCapabilities {
 	available: boolean;
-	/** Why not: an error code (no_hearing, permission_denied, no_secret, ...); "" when available. */
+	/** Why not: an error code (no_hearing, no_hearing_server, permission_denied, no_secret, ...); "" when available. */
 	reason: string;
 	provider: string;
 	providerName: string;
@@ -75,14 +77,12 @@ export async function checkTake(
 	if (!wav) return null;
 	const form = new FormData();
 	form.set('workspace', String(workspaceId));
-	form.set('text', clip(target.text));
-	if (target.reading) form.set('reading', clip(target.reading));
+	form.set('text', Array.from(target.text.trim()).slice(0, MAX_TEXT_RUNES).join(''));
+	// A cut reading would no longer fit the text: past the limit the server's dictionaries give the reading.
+	const reading = target.reading.trim();
+	if (reading && Array.from(reading).length <= MAX_READING_RUNES) form.set('reading', reading);
 	form.set('file', new Blob([wav], { type: 'audio/wav' }), 'take.wav');
 	return api<HearingAnswer, 'POST /api/hearing'>('/api/hearing', { method: 'POST', body: form, signal });
-}
-
-function clip(s: string): string {
-	return Array.from(s.trim()).slice(0, MAX_TEXT_RUNES).join('');
 }
 
 /** hearingReading: the reading a check sends with a word: its pinyin (Chinese) or kana (Japanese); "" none. */

@@ -68,6 +68,27 @@ func TestOpenAIHearSendsTheRecordingOnly(t *testing.T) {
 	}
 }
 
+// A Whisper-style server reports seconds, not tokens: they count on the
+// server's budget at AudioTokensPerSecond.
+func TestOpenAIHearDurationUsage(t *testing.T) {
+	rig := newOARig(t, func(_ int, w http.ResponseWriter, _ *http.Request, _ seenReq) {
+		writeJSON200(w, `{"text":"你好","usage":{"type":"duration","seconds":2.5}}`)
+	})
+	ad, sp := oaAdapter(rig, nil)
+	rep, err := ad.Hear(context.Background(), oaCreds(sp, "whisper-1"), HearRequest{Audio: []byte("RIFF....WAVE"), Language: "zh"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if rep.Usage.InputTokens != 80 || rep.Usage.OutputTokens != 0 {
+		t.Errorf("usage = %+v, want 80 input tokens", rep.Usage)
+	}
+	for sec, want := range map[float64]int64{0: 0, -1: 0, 0.01: 1, 15: 480, 7200: 0} {
+		if got := audioTokens(sec); got != want {
+			t.Errorf("audioTokens(%v) = %d, want %d", sec, got, want)
+		}
+	}
+}
+
 func TestOpenAIHearErrors(t *testing.T) {
 	cases := []struct {
 		status int
@@ -209,6 +230,11 @@ func TestCustomHearingModel(t *testing.T) {
 	empty := ""
 	if sp, err = cs.Update(ctx, 1, sp.ID, CustomPatch{HearingModel: &empty}); err != nil || sp.Hearing != nil {
 		t.Fatalf("cleared = %v %+v", err, sp.Hearing)
+	}
+	other := "whisper-large"
+	if sp, err = cs.Update(ctx, 1, sp.ID, CustomPatch{HearingModel: &other}); err != nil || sp.Hearing == nil ||
+		len(sp.Hearing.Models) != 1 || sp.Hearing.Models[0].ID != other {
+		t.Fatalf("patched = %v %+v", err, sp.Hearing)
 	}
 	bad := "bad model id with spaces"
 	if _, err := cs.Update(ctx, 1, sp.ID, CustomPatch{HearingModel: &bad}); !errors.Is(err, ErrInvalidEndpoint) {

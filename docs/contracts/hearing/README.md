@@ -20,7 +20,7 @@ A signed-in user (never an access token); another user's or an unknown workspace
 | Route | |
 | --- | --- |
 | `GET /api/hearing?workspace=` | whether a take can be checked: `{available, reason, provider, providerName, model, source}` (`capabilities` in the fixture); `reason` is the error code `POST` would answer (`no_hearing`, `permission_denied`, `ai_disabled`, ...), `""` when available |
-| `POST /api/hearing` | multipart: `file` (the take), `workspace`, `text` (what the learner meant to say, 1 to 100 code points), `reading` (optional: its pinyin or kana, at most 100) |
+| `POST /api/hearing` | multipart: `file` (the take), `workspace`, `text` (what the learner meant to say, 1 to 100 code points with at least one unit), `reading` (optional: its pinyin or kana, at most 800; used only when it fits the text, one pinyin syllable a Han character or kana, else the server's dictionaries give the reading) |
 
 The answer (`answer` in the fixture; every key always present; `Cache-Control: no-store`):
 `{heard, understood, byReading, units, provider, providerName, model, source}`. `heard` is the recogniser's text,
@@ -43,14 +43,18 @@ cleaned (below); `model` the model that answered; `source` `own` or `server` (wh
   415 `unsupported_audio`; too short: 422 `recording_too_short`; too long or too large: 413 `recording_too_long`.
 - **Limits.** A transcription is one AI call of kind `hear`, on its own lane: 120 an hour (`ai.HearingHourlyLimit`),
   one in flight, apart from the journal's 30 and the AI voices' 200. With the server's key it counts on the
-  person's monthly budget.
+  person's monthly budget. A Whisper-style endpoint that reports its usage as seconds of audio rather than tokens
+  counts 32 input tokens a second (`ai.AudioTokensPerSecond`, Gemini's rate for audio).
 - **Cleaning** (`clean`): the answer is untrusted text. Invalid UTF-8, control, format and private-use characters
   are dropped; NFC; white space collapsed to one space and trimmed; at most 200 code points.
 
 ## The comparison (`compare`)
 
 Both texts are split into **units**: each Han character, kana or Hangul block is one, a run of other letters and
-digits (a Latin word) one, case-folded; punctuation and spaces are dropped (NFKC first).
+digits (a Latin word) one, case-folded; punctuation and spaces are dropped (NFKC first). A target with no unit at all
+(only punctuation or emoji) is refused with 422 `invalid_request`. In Chinese and Japanese, when the target has no
+digits, a run of one to four digits in what was heard is spelled as Han numerals first (`25` → 二十五, Japanese `110` →
+百十), since recognisers often write numbers as digits; the answer's `heard` stays as the recogniser wrote it.
 
 - **Chinese**, when both sides have a reading of one pinyin syllable per Han character (the target's from the card,
   else the server's dictionaries; the answer's from the dictionaries: the longest form at each position): the units
@@ -76,7 +80,8 @@ unit. Each step is a unit, in spoken order: `{text, status, heard, hints}` with 
 zh/ch), `n_l`, `r_l`, `f_h`, `nasal` (-n against -ng), `umlaut` (ü against u), `tone`. In Japanese: a missed or extra
 っ (`geminate`), ん (`moraic_n`) or vowel that lengthens the mora before it (`length`: the same vowel, う after an
 o-row mora, い after an e-row one), with `expected` set when it was missed and `heard` when it was extra; a
-substituted mora is `voicing` when only the (han)dakuten differs, else `sound`. The tips repeat the kind for the
+substituted mora is `voicing` when it differs only in voicing (a dakuten more or less, が/か, or ぱ against ば), else
+`sound` (ぱ against は is p against h, not voicing). The tips repeat the kind for the
 Japanese hints.
 
 These hints come from what a speech recogniser wrote down, so they are a first, cheap version of sound-level

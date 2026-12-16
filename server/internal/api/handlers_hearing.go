@@ -34,7 +34,8 @@ type hearingPick struct {
 // their groups allow aiOwnKey) the active provider when it can hear, else
 // the first of their other readable keys whose provider can; else the
 // server's key (aiServerKey) when its provider can hear. ErrNoHearing
-// when none can; a permission error when the person may use no AI.
+// when none can, errNoServerHearing when none can and the person may not
+// add a key; a permission error when the person may use no AI.
 func (s *server) hearingChoice(ctx context.Context, userID int64) (hearingPick, error) {
 	if err := s.aiUsable(); err != nil {
 		return hearingPick{}, err
@@ -84,6 +85,9 @@ func (s *server) hearingChoice(ctx context.Context, userID int64) (hearingPick, 
 		if err == nil && spec.Hearing != nil {
 			return hearingPick{spec: spec, source: ai.SourceServer, model: spec.Hearing.DefaultModel}, nil
 		}
+	}
+	if !own.Allowed {
+		return hearingPick{}, errNoServerHearing
 	}
 	return hearingPick{}, ai.ErrNoHearing
 }
@@ -173,8 +177,8 @@ func (s *studyAPI) handleHearing(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	text, reading := strings.TrimSpace(formField(up, r, "text")), strings.TrimSpace(formField(up, r, "reading"))
-	if !hearing.Readable(text) || (reading != "" && !hearing.Readable(reading)) {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "text must be 1 to 100 characters, and reading at most 100.")
+	if !hearing.Readable(text) || !hearing.HasUnits(text) || (reading != "" && !hearing.ReadableReading(reading)) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_request", "text must be 1 to 100 characters with at least one letter, and reading at most 800.")
 		return
 	}
 	switch _, err := hearing.CheckWAV(up.Data); {
@@ -199,8 +203,9 @@ func (s *studyAPI) handleHearing(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	heard := hearing.Clean(reply.Text)
+	spelled := hearing.SpellNumbers(lang, text, heard) // 25 heard against 二十五 meant
 	res := hearing.Compare(lang, hearing.Text{Written: text, Reading: s.readingFor(r.Context(), lang, text, reading)},
-		hearing.Text{Written: heard, Reading: s.readingFor(r.Context(), lang, heard, "")})
+		hearing.Text{Written: spelled, Reading: s.readingFor(r.Context(), lang, spelled, "")})
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, hearingAnswer{Heard: heard, Understood: res.Understood, ByReading: res.ByReading, Units: res.Units,
 		Provider: pick.spec.ID, ProviderName: pick.spec.Name, Model: reply.Model, Source: pick.source})
@@ -245,10 +250,10 @@ func (s *studyAPI) hearFresh(r *http.Request, userID int64, pick hearingPick, re
 }
 
 // readingFor is the reading Compare uses for text: given (the card's own
-// reading of the target) when set, else the server's dictionaries' reading
-// (hearing.ReadingOf), else "" (compared as written).
+// reading of the target) when it fits the text, else the server's
+// dictionaries' reading (hearing.ReadingOf), else "" (compared as written).
 func (s *server) readingFor(ctx context.Context, lang, text, given string) string {
-	if given != "" {
+	if given != "" && hearing.ReadingFits(lang, text, given) {
 		return given
 	}
 	store := lexicon.Store{DB: s.db, NoLocal: pack.LocalHidden(ctx)}

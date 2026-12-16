@@ -126,21 +126,30 @@ func stripPunct(s string) string {
 	}, norm.NFKC.String(s))
 }
 
-// unvoiced drops the (han)dakuten of every kana (が → か, ぱ → は).
-func unvoiced(s string) string {
-	return strings.Map(func(r rune) rune {
-		if r == '゙' || r == '゚' {
-			return -1
-		}
-		return r
-	}, norm.NFD.String(s))
+// voicingPair reports whether morae a and b differ only in voicing: one
+// has the dakuten the other lacks (が/か), or one has the handakuten where
+// the other has the dakuten (ぱ/ば, p against b). ぱ against は is not one:
+// p against h is another sound.
+func voicingPair(a, b string) bool {
+	if a == b {
+		return false
+	}
+	a, b = norm.NFD.String(a), norm.NFD.String(b)
+	if stripDakuten(a) == stripDakuten(b) {
+		return true
+	}
+	toDakuten := func(s string) string { return strings.ReplaceAll(s, "\u309a", "\u3099") }
+	return toDakuten(a) == b || toDakuten(b) == a
 }
+
+// stripDakuten drops the combining dakuten (U+3099) of an NFD string.
+func stripDakuten(s string) string { return strings.ReplaceAll(s, "\u3099", "") }
 
 func jaCost(t, h unit) float64 {
 	switch {
 	case t.text == h.text:
 		return 0
-	case unvoiced(t.text) == unvoiced(h.text):
+	case voicingPair(t.text, h.text):
 		return 0.6
 	case moraVowel(t.text) != 0 && moraVowel(t.text) == moraVowel(h.text):
 		return 0.8
@@ -191,7 +200,7 @@ func jaHints(t, h, prev *unit) (Status, []Hint) {
 		return StatusExtra, jaDropHint(h.text, prev, false)
 	case t.text == h.text:
 		return StatusOK, nil
-	case unvoiced(t.text) == unvoiced(h.text):
+	case voicingPair(t.text, h.text):
 		return StatusDifferent, []Hint{{Kind: "voicing", Expected: t.text, Heard: h.text, Tip: "voicing"}}
 	}
 	return StatusDifferent, []Hint{{Kind: "sound", Expected: t.text, Heard: h.text}}
