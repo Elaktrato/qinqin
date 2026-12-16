@@ -107,7 +107,7 @@
 	"app.maintenance.readingUntil": "Voraussichtlich bis etwa {time}. Du kannst weiter lesen und nachschlagen; Wiederholungen, die du jetzt machst, werden danach gesendet.",
 	"app.maintenance.title": "Wartung: Änderungen sind gerade nicht möglich",
 	"app.maintenance.updateHeld": "Ein Update wurde nicht abgeschlossen. Änderungen bleiben pausiert, bis eine Administratorin oder ein Administrator den Server geprüft und die Wartung beendet hat.",
-	"app.maintenance.updating": "Update auf Version {version}. Änderungen sind für einige Minuten pausiert.",
+	"app.maintenance.updating": "Update auf Version {version} läuft. Änderungen sind für einige Minuten pausiert.",
 	"app.name": "qinqin",
 	"app.notice.dismiss": "Ausblenden",
 	"app.setup.failed": "Das ist fehlgeschlagen. Prüf deine Verbindung und versuch es noch einmal.",

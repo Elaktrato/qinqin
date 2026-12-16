@@ -1,5 +1,61 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Sweep of the whole catalogue (2026-12-15, v0.14)
+Every Japanese string was read again by native-Japanese teacher agents (`general-purpose` subagents, no person): the
+362 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and
+Say it drafts of 2026-12-09/10, and every key added since 2026-12-13) at the bar of a first review, the server's mail
+catalogue and the Android strings with them, and the other ~7,900 strings in seven parts at a light bar (only what a
+careful reviewer would change: English left, wrong, clumsy, against the glossary). **Agent reviews only; no person has
+reviewed these strings.** The sections above marked "not reviewed yet" are covered by this run. No English was left.
+Applied (115): `admin.health.f.database.migrations.newer`, `admin.inactivity.confirmText`,
+`admin.inactivity.reason.admin`, `admin.inactivity.reason.disabledByAdmin`, `admin.offsite.keepFewer`,
+`admin.offsite.keepMore`, `admin.offsite.status.pausedByRestore`, `admin.security.registration.approvalHint`,
+`admin.speech.cacheNote`, `admin.speech.cpu`, `admin.speech.engineFailed`, `admin.speech.engineMissing`,
+`admin.speech.intro`, `admin.speech.memory`, `admin.speech.offerSub`, `admin.speech.secretInvalid`,
+`admin.speech.secretMissing`, `admin.storage.clear.title`, `admin.storage.clearAIAudio`, `admin.storage.clearNamed`,
+`admin.storage.quota.intro`, `admin.user.removePicture`, `admin.user.removePicture.text`,
+`admin.user.removePicture.title`, `admin.user.resetLink`, `admin.user.resetLink.title`, `admin.user.revokeLink`,
+`admin.users.sub`, `apiError.noEmailStep`, `apiError.packFetchDisabled`, `app.home.noWidgets`,
+`app.maintenance.updating`, `challenges.card.yours`, `challenges.list.yourPart`, `challenges.page.yourPart`,
+`challenges.tab.running`, `community.shared.byVotes`, `courses.build.sentence`, `courses.build.wrong`,
+`courses.choose.later`, `courses.choose.romaji.showNote`, `courses.choose.saveFailed`,
+`courses.choose.script.simplifiedNote`, `courses.choose.script.traditionalNote`, `courses.page.checksSkipped`,
+`courses.status.current`, `entry.corrections.form.reviewed`, `entry.corrections.tab.all`, `entry.stats.lapses`,
+`flashcards.anki.another`, `flashcards.anki.doneTitle`, `flashcards.anki.field`, `flashcards.anki.import`,
+`flashcards.anki.importing`, `flashcards.anki.nothing`, `flashcards.anki.reading`, `flashcards.anki.title`,
+`flashcards.title.anki`, `groups.admin.activity`, `groups.admin.intro`, `groups.class.page.title`,
+`groups.dashboard.closedDays`, `groups.dashboard.openReports`, `groups.dashboard.pending`,
+`groups.dashboard.pendingCorrections`, `groups.dashboard.tooFew`, `groups.members.you`, `groups.sub.activity`,
+`groups.sub.title`, `inbox.item.studyTogether`, `journal.list.empty`, `mail:mail.confirmChange.body`,
+`mail:mail.passwordChangeRequired.body`, `milestones.page.count`, `packs.available.cancelNamed`,
+`packs.available.installNamed`, `packs.available.installed`, `packs.available.off`, `packs.available.progressLabel`,
+`packs.contrast.color.chrome`, `packs.contrast.color.panel`, `packs.contrast.color.raised`,
+`profile.sharedItems.deck`, `profile.sharedItems.rating`, `reader.addon.popup.signedIn`, `reader.book.photo.alt`,
+`reader.comprehension.check`, `reader.comprehension.intro`, `reader.comprehension.level`,
+`reader.comprehension.notQuite`, `reader.comprehension.wrongChoice`, `reader.comprehension.yourAnswer`,
+`reader.pdf.drawing`, `reader.pdf.reading`, `reader.pdf.recognising`, `reader.pdf.scannedAll`,
+`safety.block.alsoReport`, `safety.block.short`, `scripts.keyboard.bopomofo`, `settings.ai.banner.keyUndecryptable`,
+`settings.audio.ai.lede`, `settings.features.scopeWorkspaceSub`, `settings.known.markTitle`,
+`sources.speech.credit.onnxRuntime`, `sources.speech.lede`, `sources.speech.signedOut`, `stats.forecast.noWorkspace`,
+`stats.map.studyLevels`, `stats.overview.noWorkspace`, `study.limits.reviews`, `study.outbox.items.reviews`,
+`study.speaking.privacy.natural`, `study.speaking.status.recording`, `weekly.page.comparedBefore`,
+`weekly.term.counting`.
+Main lines: no spaces between Latin text or `{args}` and Japanese; no あなた outside the chat labels (自分の, お使いの);
+／ as the row separator and （n） for tab counts; インポート for the Anki import; 不正解。 for "Not quite"; ログイン (not
+サインイン); 通報, 訂正, 未承諾 in the group dashboard; 難易度 and 答え合わせ in the comprehension check; 〜中… for status
+lines; サーバー管理者 beside グループ管理者; プロフィール画像; リセット用リンク; the theme colours of the contrast check as
+in the theme editor. `reader.comprehension.showEnglish`/`hideEnglish` were retired for `showTranslation` 「訳を表示」 and
+`hideTranslation` 「訳を隠す」: the translations follow the journal's explanation language now.
+After the first PR review: `reader.comprehension.intro` 「選んだ難易度に合わせてAIプロバイダーが作成します」; プロフィール画像 in
+`settings.account.storage.hint`; インポート in `apiError.ankiImportRunning`; 復習#回 in `study.outbox.queuedNotSaved`,
+`account.data.droppedReviews`. The stats separators keep ` · ` (recorded below as deliberate).
+After the second PR review: 「アカウント」 (the section's name) in `admin.overview.detail.manage`, `admin.email.dependents`
+and `safety.queue.suspendWhat`, which now names サーバー管理者; the English source says Accounts there too.
+After merging develop (2026-12-16): ログイン (not サインイン) in the new `admin.signin.rules.hint`,
+`admin.signups.approveWhatProvider`, `apiError.oidcProviderDisabled`; ご自身 in `admin.branding.termsOn`.
+Not taken: `admin.user.new.adminSub` (あなた自身 chosen on purpose on 2026-12-05) and `groups.page.youAdmin`
+(「自分はグループ管理者」 reads worse than the reviewed form).
+
 ## 動画へのリンク (2026-12-13, #554)
 1 new key (`reader.video.chooseAgainAt`, the choose-again step of the video page opened from a sentence's source link:
 `chooseAgain` plus where the video opens), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort

@@ -411,7 +411,7 @@
 	"admin.overview.detail.dayLine": "One bar of the chart; {day} is a formatted date.",
 	"admin.overview.detail.lastSignIn": "{date} is a date and time.",
 	"admin.overview.detail.lastUsed": "Lower case in English: follows admin.overview.detail.tokenLine after a dot.",
-	"admin.overview.detail.manage": "Link to Settings → Admin → Users, where the actions are.",
+	"admin.overview.detail.manage": "Link to Settings → Server admin → Accounts, where the actions are.",
 	"admin.overview.detail.neverUsed": "Lower case in English: follows admin.overview.detail.tokenLine after a dot.",
 	"admin.overview.detail.noSignIn": "No sign-in history is kept: after signing out everywhere this shows.",
 	"admin.overview.detail.sessionLine": "{device} is a label such as \"Firefox on Linux\"; {start} a date, {used} a date and time.",
