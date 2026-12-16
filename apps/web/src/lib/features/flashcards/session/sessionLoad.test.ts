@@ -7,6 +7,7 @@ vi.mock('#lib/notes/store.ts', () => ({ loadNotes: vi.fn(), loadNoteCfg: vi.fn()
 
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase, Scheme } from '#lib/api/types.ts';
+import { t } from '#lib/i18n/index.ts';
 import { loadNoteCfg, loadNotes } from '#lib/notes/store.ts';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
@@ -90,14 +91,19 @@ describe('sessionConfigPresent', () => {
 });
 
 describe('levelEntriesRequest', () => {
+	let d: SessionDeps;
+	beforeEach(() => {
+		d = { session: testContext().session } as SessionDeps;
+	});
+
 	it('asks for nothing in decks mode', async () => {
-		await expect(levelEntriesRequest(controller(), 'ja')).resolves.toEqual({ entries: [], unit: 'word' });
+		await expect(levelEntriesRequest(controller(), d, 'ja')).resolves.toEqual({ entries: [], unit: 'word' });
 		expect(getSchemes).not.toHaveBeenCalled();
 	});
 
 	it('refuses a levels session without a level', async () => {
 		const c = controller({ mode: 'levels', schemeId: 4, levelName: null });
-		await expect(levelEntriesRequest(c, 'ja')).rejects.toMatchObject({ key: 'study.session.levelUnset' });
+		await expect(levelEntriesRequest(c, d, 'ja')).rejects.toMatchObject({ key: 'study.session.levelUnset' });
 	});
 
 	it("loads the level's entries in its scheme's unit and names the level", async () => {
@@ -105,17 +111,18 @@ describe('levelEntriesRequest', () => {
 		vi.mocked(getSchemes).mockResolvedValue([scheme()]);
 		vi.mocked(getSchemeEntries).mockResolvedValue(entries);
 		const c = controller({ mode: 'levels', schemeId: 4, levelName: 'N5' });
-		await expect(levelEntriesRequest(c, 'ja')).resolves.toEqual({ entries, unit: 'character' });
+		await expect(levelEntriesRequest(c, d, 'ja')).resolves.toEqual({ entries, unit: 'character' });
+		expect(getSchemes).toHaveBeenCalledWith(d.session.caches.schemeList);
 		expect(getSchemeEntries).toHaveBeenCalledWith(4, 'N5');
-		expect(c.sessionLevel).not.toBe('');
+		expect(c.sessionLevel).toBe(t('study.session.levelName', { scheme: 'JLPT', level: 'N5' }));
 		vi.mocked(getSchemes).mockResolvedValue([scheme({ unit: 'word' })]);
-		await expect(levelEntriesRequest(c, 'ja')).resolves.toMatchObject({ unit: 'word' });
+		await expect(levelEntriesRequest(c, d, 'ja')).resolves.toMatchObject({ unit: 'word' });
 	});
 
 	it("refuses a scheme of another workspace's language", async () => {
 		vi.mocked(getSchemes).mockResolvedValue([scheme({ language: 'zh' })]);
 		const c = controller({ mode: 'levels', schemeId: 4, levelName: 'N5' });
-		const err = await levelEntriesRequest(c, 'ja').catch((e: unknown) => e);
+		const err = await levelEntriesRequest(c, d, 'ja').catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(LevelWorkspaceMismatch);
 		expect(err).toMatchObject({ key: 'study.session.schemeMissing' });
 		expect(c.sessionLevel).toBe('');
@@ -124,7 +131,7 @@ describe('levelEntriesRequest', () => {
 	it('refuses a level the scheme no longer has', async () => {
 		vi.mocked(getSchemes).mockResolvedValue([scheme()]);
 		const c = controller({ mode: 'levels', schemeId: 4, levelName: 'N1' });
-		const err = await levelEntriesRequest(c, 'ja').catch((e: unknown) => e);
+		const err = await levelEntriesRequest(c, d, 'ja').catch((e: unknown) => e);
 		expect(err).toBeInstanceOf(LevelWorkspaceMismatch);
 		expect(err).toMatchObject({ key: 'study.session.levelGone', args: { level: 'N1', scheme: 'JLPT' } });
 		expect(getSchemeEntries).not.toHaveBeenCalled();
