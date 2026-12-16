@@ -67,15 +67,19 @@ export async function deviceFileCount(factory: IDBFactory): Promise<number> {
 	return n;
 }
 
-/** reportDeviceFiles tells the shell how many files this origin keeps only on the phone; after each one kept. */
-export async function reportDeviceFiles(): Promise<void> {
+/**
+ * reportDeviceFiles tells the shell how many files this origin keeps only on the phone; after each one kept (`kept`:
+ * a count that fails then still reports 1, a safe lower bound) and each one deleted.
+ */
+export async function reportDeviceFiles(options: { kept?: boolean } = {}): Promise<void> {
 	if (!isShell()) return;
 	const factory = webIndexedDB();
-	if (factory === null) return tell({ files: 0 }); // no database: nothing can be kept
+	if (factory === null) return tell({ files: options.kept ? 1 : 0 }); // no database: nothing can be kept
 	try {
 		await tell({ files: await deviceFileCount(factory) });
 	} catch {
-		// Not counted: the shell keeps the last count.
+		// Not counted: the shell keeps the last count, unless a file was just kept.
+		if (options.kept) await tell({ files: 1 });
 	}
 }
 

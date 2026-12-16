@@ -379,12 +379,18 @@ export function pendingElsewhere(local: Storage | null): number {
 export async function deviceOutboxSize(deps: OutboxStoreDeps): Promise<number> {
 	const local = new LocalStore(deps.local).items().length + pendingElsewhere(storageOf(deps.local));
 	if (deps.indexedDB === null) return local;
-	// A database that cannot be read rejects: an unknown count must not pass for 0 (the caller keeps the last one).
-	const db = await open(deps.indexedDB);
+	// A database that cannot be read rejects when nothing else waits: an unknown count must not pass for 0 (the caller
+	// keeps the last one). When something else waits, that is a safe lower bound: any count above 0 holds the switch.
 	try {
-		return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
-	} finally {
-		db.close();
+		const db = await open(deps.indexedDB);
+		try {
+			return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
+		} finally {
+			db.close();
+		}
+	} catch (err) {
+		if (local > 0) return local;
+		throw err;
 	}
 }
 
@@ -399,10 +405,11 @@ export function reportingStore(
 	report: (count: number) => void
 ): OutboxStore {
 	// A store that wanted IndexedDB but fell back to localStorage cannot see what an earlier session left in the
-	// database: it tells nothing, and the shell keeps its last count.
+	// database: it tells only a count above 0 (a safe lower bound), never 0, and otherwise the shell keeps its last one.
 	const wanted = store.kind;
 	const tell = () => {
-		if (store.kind === wanted) report(store.items().length + pendingElsewhere(storageOf(local)));
+		const n = store.items().length + pendingElsewhere(storageOf(local));
+		if (store.kind === wanted || n > 0) report(n);
 	};
 	return {
 		get kind() {

@@ -11,7 +11,9 @@ import {
 	createOutboxStore,
 	deviceOutboxSize,
 	pendingElsewhere,
-	reportingStore
+	reportingStore,
+	type OutboxStore,
+	type OutboxStoreKind
 } from './outboxStore';
 
 function item(id: string, userId: number | null = 1, queuedAt = '2026-11-25T08:00:00.000Z'): EventItem {
@@ -292,6 +294,41 @@ describe('the device outbox size for the Android shell (#456)', () => {
 			}
 		} as unknown as IDBFactory;
 		await expect(deviceOutboxSize({ indexedDB: broken, local: () => null })).rejects.toThrow('blocked');
+		// What waits elsewhere is a safe lower bound: a count above 0 is told even so.
+		const local = memoryStorage({ [OUTBOX_KEY_V2]: JSON.stringify([item('C')]) });
+		expect(await deviceOutboxSize({ indexedDB: broken, local: () => local })).toBe(1);
+	});
+
+	it('reportingStore, after falling back from IndexedDB, tells only a count above 0', async () => {
+		const counts: number[] = [];
+		let held: OutboxItem[] = [];
+		let kind: OutboxStoreKind = 'indexedDB';
+		const fallen: OutboxStore = {
+			get kind() {
+				return kind;
+			},
+			items: () => held,
+			load: async () => {
+				kind = 'localStorage';
+			},
+			put: async (i) => {
+				held = [...held, i];
+			},
+			remove: async () => {
+				held = [];
+			}
+		};
+		const store = reportingStore(
+			fallen,
+			() => null,
+			(n) => counts.push(n)
+		);
+		await store.load();
+		expect(counts).toEqual([]);
+		await store.put(item('A'));
+		expect(counts).toEqual([1, 1]);
+		await store.remove(['A']);
+		expect(counts).toEqual([1, 1]);
 	});
 
 	it('reportingStore tells the count after every change, at once on a put', async () => {

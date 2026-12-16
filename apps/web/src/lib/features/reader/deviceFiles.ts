@@ -121,7 +121,7 @@ export function deviceFileStore(
 				for (const p of drop) tx.objectStore(kind.store).delete(p.id);
 				await done(tx);
 				// A file only this phone has holds the Android app on this web app's origin (#456).
-				void reportDeviceFiles();
+				void reportDeviceFiles({ kept: true });
 			} catch {
 				// A full or blocked storage keeps no file; the book's text is on the server either way.
 			}
@@ -150,6 +150,7 @@ export async function forgetDeviceFiles(kind: DeviceFileKind, factory: IDBFactor
 		for (const id of ids) tx.objectStore(kind.store).delete(id);
 		await done(tx);
 		db.close();
+		void reportDeviceFiles();
 	} catch {
 		// Nothing kept, nothing to forget.
 	}
