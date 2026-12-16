@@ -5,8 +5,11 @@
 # importers read .gz/.zip directly, so nothing is decompressed here); the
 # Jiten frequency list is converted to freq-csv by
 # scripts/fetch-jiten-frequency.sh, which needs python3. The results are
-# committed to the repo, so a fresh clone/deploy seeds offline. This script
-# exists to reproduce or refresh the bundle, by hand.
+# remote packs (#421): zips on a `data-*` release, pinned in
+# plugins/data/remote-packs.tsv, which `make data` and the image download, so a
+# fresh deploy still seeds offline. This script exists to reproduce or refresh
+# the bundle, by hand; publish the refreshed packs as in
+# docs/wiki/Data-and-licences.md, "Refreshing a remote pack".
 #
 # The Jiten step requires JITEN_LICENCE_CHECKED and JITEN_TERMS_VERSION
 # (see scripts/fetch-jiten-frequency.sh: re-check Jiten's licence first).
@@ -97,11 +100,11 @@ attribution "$dest/kanjidic2" "KANJIDIC2" \
 
 # Checksum manifest: the SHA-256 of every file this script redistributes
 # unmodified from upstream (the Jiten list is converted, so it is not listed).
-# Commit it with the refreshed bundle; CI verifies the committed files against
-# it (scripts/check-archives.sh), so a refresh is auditable and a silent
-# change or corruption of a bundled payload fails the build. The rolling
+# Commit it with the refreshed list (remote-packs.tsv); CI verifies the fetched
+# packs against it (scripts/check-archives.sh), so a refresh is auditable and a
+# silent change or corruption of a bundled payload fails the build. The rolling
 # dictionaries change upstream daily, so the manifest pins the snapshot that
-# was committed, not "the" upstream file.
+# was published, not "the" upstream file.
 # UniDic's BSD text (unidic-pitch/LICENSE, rebuilt by fetch-unidic-pitch.sh)
 # stays pinned the same way.
 # KanjiVG's COPYING (kanjivg-components/LICENSE) stays pinned too; the

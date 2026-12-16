@@ -146,7 +146,7 @@ go run ./tools/tatoeba pin --licence-checked <YYYY-MM-DD>   # downloads into plu
 go run ./tools/tatoeba build                                 # writes plugins/data/{zh,ja}-sentences-tatoeba and a report
 ```
 
-Review `plugins/upstream/tatoeba/sample-*.tsv` and `report-*.txt` (match rate, readings share, pack sizes), tune `rules.json`, rebuild, run `node scripts/check-sources.mjs` commit `pin.json` and `rules.json`, and publish both packs as in [Refreshing a remote pack](#refreshing-a-remote-pack). The same pinned export, rules and dictionaries always give the same files; keep the downloaded archives, because Tatoeba replaces its export every week. A build without a pin is refused, and so is a pack file above 24 MiB unless `--allow-size` is given (recorded in `ATTRIBUTION.md`). Once `pin.json` is pinned, `node scripts/check-sources.mjs` requires both packs at the pinned export date. Details: `docs/sources.md`, "Example sentences (Tatoeba)".
+Review `plugins/upstream/tatoeba/sample-*.tsv` and `report-*.txt` (match rate, readings share, pack sizes), tune `rules.json`, rebuild, run `node scripts/check-sources.mjs`, commit `pin.json` and `rules.json`, and publish both packs as in [Refreshing a remote pack](#refreshing-a-remote-pack). The same pinned export, rules and dictionaries always give the same files; keep the downloaded archives, because Tatoeba replaces its export every week. A build without a pin is refused, and so is a pack file above 24 MiB unless `--allow-size` is given (recorded in `ATTRIBUTION.md`). Once `pin.json` is pinned, `node scripts/check-sources.mjs` requires both packs at the pinned export date. Details: `docs/sources.md`, "Example sentences (Tatoeba)".
 
 ## Character origins (Wiktionary)
 
