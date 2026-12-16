@@ -3,6 +3,7 @@
 // the shell suite), the load timeline of Home, the card flip latency over a study session, five client-side route
 // transitions, the JS heap after the session and a long chapter, and jank from `dumpsys gfxinfo` while a long
 // reader chapter is scrolled with real swipes. Everything lands in summary.json (numbers.perf) and perf.json.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OUT, adb, sleep, waitFor } from '../lib.mjs';
@@ -85,6 +86,7 @@ export async function run(ctx) {
 			const c = await ctx.coldStart(`perf${i + 1}`);
 			ctx.cdp = c.cdp;
 			runs.push({ amStartTotalMs: c.totalTimeMs, amStartWaitMs: c.waitTimeMs, toRenderedPageMs: c.renderMs });
+			// Measurement hygiene, not a wait: the app's start-up work (sync, widgets) runs out before the next cold start.
 			await sleep(2500);
 		}
 		const timeline = await ctx.cdp.eval(`(async () => {
@@ -118,6 +120,7 @@ export async function run(ctx) {
 				timeout: 20_000,
 				interval: 250
 			});
+			// Measurement hygiene: the previous card's work is over before the flip is timed.
 			await sleep(400);
 			const ms = await ctx.cdp.eval(`(async () => {
 				const b = ${find.named('Show answer')};
@@ -141,6 +144,7 @@ export async function run(ctx) {
 		async () => {
 			await ctx.cdp.eval("location.assign('/')");
 			await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
+			// Measurement hygiene: Home's own loading is over before the transitions are timed.
 			await sleep(1500);
 			// The places of the bar (#356), and the logo for Home (Home is not in the bar).
 			const hops = [
@@ -156,7 +160,7 @@ export async function run(ctx) {
 				window.__nav = {};
 				addEventListener('click', () => { __nav.t0 = performance.now(); }, { capture: true, once: true });
 				const tick = () => {
-					if (location.pathname === ${JSON.stringify(path)} && (document.querySelector('main, h1')?.innerText || '').trim().length > 0) requestAnimationFrame(() => requestAnimationFrame(() => { __nav.t1 = performance.now(); }));
+					if (location.pathname === ${jsLiteral(path)} && (document.querySelector('main, h1')?.innerText || '').trim().length > 0) requestAnimationFrame(() => requestAnimationFrame(() => { __nav.t1 = performance.now(); }));
 					else requestAnimationFrame(tick);
 				};
 				requestAnimationFrame(tick);
@@ -171,6 +175,7 @@ export async function run(ctx) {
 					{ timeout: 15_000, interval: 150 }
 				);
 				(times[`${label} (${path})`] ||= []).push(t);
+				// Measurement hygiene: the page's after-load work runs out before the next transition is timed.
 				await sleep(700);
 			}
 			perf.routeTransitionsMs = times;
@@ -185,6 +190,7 @@ export async function run(ctx) {
 			await ctx.cdp.eval(`location.assign('/reader/book/${P.bookId}/0')`);
 			await waitText(ctx.cdp, /1。私は学校に行きます/, { timeout: 60_000 });
 			const loadMs = Date.now() - t0;
+			// Measurement hygiene: the chapter's layout work runs out before the heap and the swipes are measured.
 			await sleep(1500);
 			const cal = await calibrate(ctx.cdp);
 			const height = cal.size.h;
@@ -195,8 +201,10 @@ export async function run(ctx) {
 			);
 			for (let i = 0; i < 14; i++) {
 				swipe(cal, { x, y: height * 0.75 }, { x, y: height * 0.25 }, 220);
+				// The pace of a person's swipes: the frames measured are those of this rhythm.
 				await sleep(250);
 			}
+			// The last fling's frames end before gfxinfo is read (no signal for a fling's end in gfxinfo).
 			await sleep(600);
 			const frames = gfxinfo(ctx.PKG);
 			const scrolled = await ctx.cdp.eval(

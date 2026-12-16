@@ -3,7 +3,9 @@
 // through DevTools: no horizontal overflow, no uncaught error, the bottom bar covering nothing at the end of the
 // page, header text not clipped, tap targets of the bar and the top bar at least 44 px (other small targets are
 // listed in the summary, not failed). The theme is switched with the real control (Settings, Appearance).
-import { screenshot, sleep, waitFor } from '../lib.mjs';
+import { jsLiteral } from '../jsLiteral.mjs';
+import { screenshot, waitFor } from '../lib.mjs';
+import { FRAMES, steady } from '../waits.mjs';
 import { clickNamed, click, collectErrors, find, waitText, workspaceRow, NAV } from '../page.mjs';
 import { addBook, addCards, setMode, useLearner } from './common.mjs';
 
@@ -101,9 +103,17 @@ export async function run(ctx) {
 	/** Looks at the page as it is now: screenshot + invariants; records failures. */
 	const inspect = async (theme, name) => {
 		const before = errors.length;
-		await sleep(1200); // fonts, widgets and the data of the page settle
+		// Fonts, widgets and the data of the page settle: the fonts are loaded and the page's text and height held for
+		// three readings in a row (was a fixed 1.2 s).
+		await ctx.cdp.eval('document.fonts.ready.then(() => true)');
+		await steady(
+			`${name} to settle`,
+			() => ctx.cdp.eval('[document.body.innerText.length, document.documentElement.scrollHeight]'),
+			{ times: 3, interval: 300, timeout: 15_000 }
+		).catch(() => null); // a page that never holds still (a clock, an animation) is inspected as it is
 		const inv = await ctx.cdp.eval(INVARIANTS);
-		await sleep(150);
+		// INVARIANTS scrolled to the end and back: the screenshot waits until that is painted.
+		await ctx.cdp.eval(FRAMES);
 		screenshot(`pages-${theme}-${name}`);
 		const problems = [];
 		if (inv.scheme !== (theme === 'night' ? 'dark' : 'light')) problems.push(`scheme ${inv.scheme}`);
@@ -112,7 +122,7 @@ export async function run(ctx) {
 		if (inv.covered > 2 && !name.startsWith('overlay-'))
 			smallTargets[`${theme}/${name}/barCoversEnd`] = inv.covered; // heuristic (nested scrollers): listed, checked by eye on the screenshot
 		if (inv.clipped.length > 0) smallTargets[`${theme}/${name}/clipped`] = inv.clipped; // listed for the hand checklist, not failed: a label may be cut on purpose
-		if (inv.barSmall.length > 0) problems.push(`bar targets under 44px: ${JSON.stringify(inv.barSmall)}`);
+		if (inv.barSmall.length > 0) problems.push(`bar targets under 44px: ${jsLiteral(inv.barSmall)}`);
 		if (inv.headerSmall.length > 0) smallTargets[`${theme}/${name}/header`] = inv.headerSmall;
 		if (inv.textLength < 10) problems.push('the page is empty');
 		const newErrors = errors.slice(before);
@@ -135,7 +145,7 @@ export async function run(ctx) {
 			const seen = [];
 			for (const [name, url] of routes()) {
 				try {
-					await ctx.cdp.eval(`location.assign(${JSON.stringify(url)})`);
+					await ctx.cdp.eval(`location.assign(${jsLiteral(url)})`);
 					await waitFor(
 						`${name} to render`,
 						async () =>
@@ -159,7 +169,6 @@ export async function run(ctx) {
 				const views = [];
 				await ctx.cdp.eval("location.assign('/')");
 				await waitFor('Home', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-				await sleep(800);
 				// The bottom bar holds the five places, so no More (#356): the sheet seen here is the workspace flag's.
 				await clickNamed(ctx.cdp, 'Workspace:');
 				await waitFor(
@@ -180,7 +189,14 @@ export async function run(ctx) {
 					code: 'Escape',
 					windowsVirtualKeyCode: 27
 				});
-				await sleep(500);
+				await waitFor(
+					'the sheet to close',
+					async () => !(await ctx.cdp.eval(`!!(${find.dialog('Workspaces')})`)),
+					{
+						timeout: 10_000,
+						interval: 200
+					}
+				);
 				await clickNamed(ctx.cdp, 'Account menu');
 				await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
 				await inspect(theme, 'overlay-account-menu');

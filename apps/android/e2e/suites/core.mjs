@@ -12,6 +12,7 @@
 //      the open chapter ("Offline match", books are not kept offline) and Add to deck; then in airplane mode a cold
 //      start, search ("Offline results"), the entry ("Offline copy") and a study session; back online the server
 //      holds the card once and its review once.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { adb, appPid, connectPage, screenshot, sleep, waitFor } from '../lib.mjs';
 import {
 	back,
@@ -34,18 +35,20 @@ import {
 import { addBook, addCards, apiLogin, resilient, reviewsOf, setBar } from './common.mjs';
 import { navigationBarTop, statusBarBottom, underNavigationBar } from '../chrome.mjs';
 import { actionsOpenScreens, placeWidget, shellRule, widgetWhen } from './widget.mjs';
+import { newDocument, radiosOn, resendWindow, writeLocalStorage } from '../app.mjs';
+import { steady } from '../waits.mjs';
 
 const WORDS = ['私', '学校', '行く', '飲む'];
 
 const cardWord = (cdp) =>
 	cdp.eval(
-		`(${JSON.stringify(WORDS)}).find((w) => (document.querySelector('article')?.innerText || '').includes(w)) || null`
+		`(${jsLiteral(WORDS)}).find((w) => (document.querySelector('article')?.innerText || '').includes(w)) || null`
 	);
 const hasButton = (cdp, label) => cdp.eval(`!!(${find.named(label)})`);
 /** The page box of a control, `{ name, y, h }` in CSS px of the viewport (#483), or null. */
 const boxOf = (cdp, finder, name) =>
 	cdp.eval(
-		`(() => { const e = ${finder}; if (!e) return null; const r = e.getBoundingClientRect(); return { name: ${JSON.stringify(name)}, y: r.top, h: r.height }; })()`
+		`(() => { const e = ${finder}; if (!e) return null; const r = e.getBoundingClientRect(); return { name: ${jsLiteral(name)}, y: r.top, h: r.height }; })()`
 	);
 
 export async function run(ctx) {
@@ -68,8 +71,8 @@ export async function run(ctx) {
 
 	await rec.step('sign in: a wrong password is refused with a sentence, the right one lands on Home', async () => {
 		await resilient(ctx, 'sign-out', async () => {
-			ctx.cdp.eval("location.assign('/')").catch(() => {});
-			await sleep(1500);
+			// Not awaited: the answer of an evaluate that navigates may never come. newDocument waits for Home's document.
+			await newDocument(ctx.cdp, async () => void ctx.cdp.eval("location.assign('/')").catch(() => {}), 'Home');
 			await clickNamed(ctx.cdp, 'Account menu');
 			await click(ctx.cdp, find.named('Sign out'));
 		});
@@ -190,7 +193,7 @@ export async function run(ctx) {
 			const counted = reviews.filter((r) => !replaced.has(r.id));
 			const ids = new Set(reviews.map((r) => r.id));
 			if (replacements.length !== 1 || replacements[0].payload.grade !== 3)
-				throw new Error(`replacements: ${JSON.stringify(replacements.map((r) => r.payload))}`);
+				throw new Error(`replacements: ${jsLiteral(replacements.map((r) => r.payload))}`);
 			if (ids.size !== reviews.length) throw new Error('a review id appears twice');
 			if (
 				reviews.length !== WORDS.length + 1 ||
@@ -228,7 +231,7 @@ export async function run(ctx) {
 					w.counts.streak === 1
 			);
 			if (!(num.widgetAfter.counts.staleAt > num.widgetAfter.counts.takenAt))
-				throw new Error(`the day's end: ${JSON.stringify(num.widgetAfter)}`);
+				throw new Error(`the day's end: ${jsLiteral(num.widgetAfter)}`);
 			return num.widgetAfter;
 		}
 	);
@@ -259,7 +262,6 @@ export async function run(ctx) {
 	await rec.step('reader: a real tap on a word opens the sheet with its dictionary entry', async () => {
 		await ctx.cdp.eval(`location.assign('/reader/book/${B.bookId}/0')`);
 		await waitText(ctx.cdp, /私は学校に行きます/, { timeout: 40_000 });
-		await sleep(800);
 		const cal = await calibrate(ctx.cdp);
 		num.touchCalibration = cal;
 		const wordPoint = (ch) =>
@@ -267,14 +269,13 @@ export async function run(ctx) {
 			const p = [...document.querySelectorAll('p, div, span')].find((e) => e.children.length === 0 && e.textContent.includes('私は学校に行きます'));
 			p.scrollIntoView({ block: 'center' });
 			const n = document.createTreeWalker(p, NodeFilter.SHOW_TEXT).nextNode();
-			const i = n.data.indexOf(${JSON.stringify(ch)});
+			const i = n.data.indexOf(${jsLiteral(ch)});
 			const r = document.createRange(); r.setStart(n, i); r.setEnd(n, i + 1);
 			const b = r.getBoundingClientRect();
 			return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
 		})()`);
-		await wordPoint('学');
-		await sleep(500); // the scroll settles
-		const at2 = await wordPoint('学');
+		// The word is scrolled to the middle; tap once its place holds still.
+		const at2 = await steady('the word to hold still', () => wordPoint('学'));
 		tap(cal, at2);
 		const sheet = await waitFor(
 			'the lookup sheet',
@@ -308,7 +309,6 @@ export async function run(ctx) {
 			if (navTop === null) return { skipped: 'dumpsys window names no navigation bar at the bottom' };
 			await ctx.cdp.eval("location.assign('/')");
 			await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-			await sleep(800);
 			const cal = await calibrate(ctx.cdp);
 			const barBoxes = await ctx.cdp.eval(
 				`[...(${NAV}).querySelectorAll('a, button')].map((a) => { const r = a.getBoundingClientRect(); return { name: 'bar ' + a.textContent.trim(), y: r.top, h: r.height }; })`
@@ -358,9 +358,9 @@ export async function run(ctx) {
 					{ timeout: 30_000, interval: 300 }
 				);
 			} catch (err) {
-				throw new Error(`bar items: ${JSON.stringify(await barNow().catch(() => null))}`, { cause: err });
+				throw new Error(`bar items: ${jsLiteral(await barNow().catch(() => null))}`, { cause: err });
 			}
-			if (bar.more) throw new Error(`More with only the five places: ${JSON.stringify(bar)}`);
+			if (bar.more) throw new Error(`More with only the five places: ${jsLiteral(bar)}`);
 			// Edge to edge: the bar's band reaches the bottom of the viewport (its own padding keeps the items above the
 			// system bar), so its bottom is the viewport's within a pixel of rounding either way.
 			if (Math.abs(bar.bottom - bar.innerHeight) > 1)
@@ -408,6 +408,8 @@ export async function run(ctx) {
 			// press once more when the overlay is still there after a few seconds (a second press never closes anything twice:
 			// the check happens before it).
 			const closeByBack = async (finder) => {
+				// Inherent pause: the page wires its Back handler (Capacitor's backButton listener) in its own time and the
+				// driver sees no signal for it; a BACK before that is lost. The repeat below covers a slower page.
 				await sleep(1500);
 				back();
 				const closed = await waitFor(
@@ -434,7 +436,7 @@ export async function run(ctx) {
 			await gone(find.css('dialog[open], [role=dialog]'));
 			trail.push(['more-sheet', (await where(ctx.cdp)).path]);
 			if ((await where(ctx.cdp)).path !== '/reader')
-				throw new Error(`BACK with the sheet open changed the page: ${JSON.stringify(trail)}`);
+				throw new Error(`BACK with the sheet open changed the page: ${jsLiteral(trail)}`);
 			// The account menu (the avatar in the top bar).
 			await clickNamed(ctx.cdp, 'Account menu');
 			await waitFor('the menu', () => ctx.cdp.eval(`!!(${find.css('[role=menu]')})`), { timeout: 10_000 });
@@ -442,7 +444,7 @@ export async function run(ctx) {
 			await gone(find.css('[role=menu]'));
 			trail.push(['account-menu', (await where(ctx.cdp)).path]);
 			if ((await where(ctx.cdp)).path !== '/reader')
-				throw new Error(`BACK with the menu open changed the page: ${JSON.stringify(trail)}`);
+				throw new Error(`BACK with the menu open changed the page: ${jsLiteral(trail)}`);
 			// The logo goes Home.
 			await click(ctx.cdp, LOGO);
 			await waitFor('/', async () => (await where(ctx.cdp)).path === '/', { timeout: 15_000 });
@@ -453,7 +455,7 @@ export async function run(ctx) {
 			await closeByBack(find.dialog('Study'));
 			trail.push(['study-dialog', (await where(ctx.cdp)).path]);
 			if ((await where(ctx.cdp)).path !== '/study')
-				throw new Error(`BACK with the study modal open changed the page: ${JSON.stringify(trail)}`);
+				throw new Error(`BACK with the study modal open changed the page: ${jsLiteral(trail)}`);
 			// History: Study -> Decks (pinned) -> Read; BACK twice returns to the page before Decks.
 			await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
 			await click(ctx.cdp, barLink('Decks'));
@@ -476,8 +478,16 @@ export async function run(ctx) {
 			trail.push(['history-2', (await where(ctx.cdp)).path]);
 			// BACK until the history is used up: the app must leave to the background (alive, not crashed).
 			for (let i = 0; i < 25 && resumedActivity().includes(ctx.PKG); i++) {
+				const before = await where(ctx.cdp).catch(() => null);
 				back();
-				await sleep(1000);
+				// One BACK is handled once the page moved on in its history or the app left the front.
+				await waitFor(
+					'BACK to be handled',
+					async () =>
+						!resumedActivity().includes(ctx.PKG) ||
+						(await where(ctx.cdp).catch(() => null))?.href !== before?.href,
+					{ timeout: 5000, interval: 250 }
+				).catch(() => null);
 			}
 			const top = resumedActivity();
 			const alive = appPid();
@@ -537,8 +547,10 @@ async function offlineDictionary(ctx, B) {
 		B.eatId = hits.find((h) => h.written === '食べる')?.id;
 		if (!B.eatId) throw new Error('no entry 食べる');
 		B.eatBook = await addBook(ctx, B, 'ja', 'パンの本', [PARAGRAPH]);
-		await ctx.cdp.eval(
-			`localStorage.setItem('qinqin.workspace', ${JSON.stringify(String(B.ws.ja))}); location.assign('/settings?tab=data')`
+		await writeLocalStorage(ctx, () =>
+			ctx.cdp.eval(
+				`localStorage.setItem('qinqin.workspace', ${jsLiteral(String(B.ws.ja))}); location.assign('/settings?tab=data')`
+			)
 		);
 		const keep = find.named('Japanese mini dictionary (sample)', '[role=switch]');
 		await waitFor('the keep switch', () => ctx.cdp.eval(`!!(${keep})`), { timeout: 40_000, interval: 500 });
@@ -574,7 +586,7 @@ async function offlineDictionary(ctx, B) {
 			const cal = await calibrate(ctx.cdp);
 			const point = () =>
 				ctx.cdp.eval(`(() => {
-			const p = [...document.querySelectorAll('p, div, span')].find((e) => e.children.length === 0 && e.textContent.includes(${JSON.stringify(PARAGRAPH)}));
+			const p = [...document.querySelectorAll('p, div, span')].find((e) => e.children.length === 0 && e.textContent.includes(${jsLiteral(PARAGRAPH)}));
 			p.scrollIntoView({ block: 'center' });
 			const n = document.createTreeWalker(p, NodeFilter.SHOW_TEXT).nextNode();
 			const i = n.data.indexOf('食');
@@ -582,9 +594,7 @@ async function offlineDictionary(ctx, B) {
 			const b = r.getBoundingClientRect();
 			return { x: b.left + b.width / 2, y: b.top + b.height / 2 };
 		})()`);
-			await point();
-			await sleep(500); // the scroll settles
-			tap(cal, await point());
+			tap(cal, await steady('the word to hold still', point));
 			const sheet = await waitFor(
 				'the offline sheet',
 				() => ctx.cdp.eval(`(() => { const d = ${find.dialog('食べる')}; return d ? d.innerText : ''; })()`),
@@ -610,9 +620,10 @@ async function offlineDictionary(ctx, B) {
 	await rec.step(
 		'offline dictionaries: airplane mode on, the app opens from its cache with the card waiting',
 		async () => {
-			const a = ctx.airplane(true);
-			// The radios' restart kills the app about 20 s later: wait it out, then start the app cold.
-			await sleep(45_000);
+			const off = await ctx.airplaneOn();
+			const a = off.command;
+			// The radios' restart kills the app about 20 s later: wait it out (app.mjs airplaneOn), then start the app cold.
+			num.offlineDictGmsRestart = await off.rideOut();
 			ctx.cdp.close();
 			ctx.cdp = (await ctx.coldStart('offline_dict')).cdp;
 			await ctx.cdp.eval("location.assign('/study')");
@@ -627,7 +638,7 @@ async function offlineDictionary(ctx, B) {
 				},
 				{ timeout: 40_000, interval: 500 }
 			).catch(() => {
-				throw new Error(`offline note: ${JSON.stringify(seen)}`);
+				throw new Error(`offline note: ${jsLiteral(seen)}`);
 			});
 			return { airplane: a, onLine: await ctx.cdp.eval('navigator.onLine'), note };
 		}
@@ -675,9 +686,7 @@ async function offlineDictionary(ctx, B) {
 	await rec.step(
 		'offline dictionaries: back online, the server holds the card once and its review once',
 		async () => {
-			ctx.airplane(false);
-			adb(['shell', 'svc', 'wifi', 'enable'], { soft: true });
-			adb(['shell', 'svc', 'data', 'enable'], { soft: true });
+			radiosOn();
 			await ctx.startServer();
 			await waitFor(
 				'"Everything saved offline is sent."',
@@ -697,14 +706,16 @@ async function offlineDictionary(ctx, B) {
 				},
 				{ timeout: 60_000, interval: 1000 }
 			);
-			if (held.cards !== 1 || held.reviews !== 1) throw new Error(`server holds ${JSON.stringify(held)}`);
+			if (held.cards !== 1 || held.reviews !== 1) throw new Error(`server holds ${jsLiteral(held)}`);
 			// A restart sends nothing twice.
 			ctx.cdp.close();
 			ctx.cdp = (await ctx.coldStart('online_dict_restart')).cdp;
-			await sleep(10_000); // the outbox flushes on open
+			// The server already held the card and its review, so the open-time flush may have nothing to send and no
+			// end to wait for: watch for a second send for RESEND_WINDOW_MS (app.mjs), then count.
+			await resendWindow(ctx.cdp);
 			const again = await serverHolds(B, B.eatId);
 			if (again.cards !== 1 || again.reviews !== 1)
-				throw new Error(`after a restart the server holds ${JSON.stringify(again)}`);
+				throw new Error(`after a restart the server holds ${jsLiteral(again)}`);
 			num.offlineDictionary = again;
 			return again;
 		}

@@ -6,6 +6,7 @@
 // reflows while composing), Enter during composition does nothing, the committed text arrives whole (no lost or
 // doubled characters), and Enter after the commit does what it should. The manual keyboards (Gboard Pinyin, Gboard
 // Japanese, handwriting) are in docs/superpowers/checklists/android-ime.md.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { screenshot, sleep, waitFor } from '../lib.mjs';
 import { addCards, setCardTypes, useLearner } from './common.mjs';
 import {
@@ -24,6 +25,16 @@ import {
 } from '../page.mjs';
 
 const value = (cdp, finder) => cdp.eval(`(${finder}).value`);
+/** Waits (3 s at most) until the field's value passes `ok`, after a commit re-rendered it; the caller checks it again. */
+const settled = (cdp, finder, ok) =>
+	waitFor('the committed text in the field', async () => ok(await value(cdp, finder)), {
+		timeout: 3000,
+		interval: 100
+	}).catch(() => null);
+
+// The pauses left in this suite are the test itself: a composition is HELD OPEN while time passes (the page reflows,
+// the editor autosaves) to show that nothing rewrites the pre-edit text, and after an Enter during composition the
+// suite watches for a submit or a check that must NOT come (a negative has no event to wait for). Each says which.
 
 export async function run(ctx) {
 	const { rec, num } = ctx;
@@ -48,12 +59,12 @@ export async function run(ctx) {
 			await focusField(ctx.cdp, field);
 			await watchIme(ctx.cdp);
 			await compose(ctx.cdp, 'gakkou');
-			await sleep(1200); // the page reflows meanwhile (workspace, widgets): the pre-edit text must stay
+			await sleep(1200); // held open: the page reflows meanwhile (workspace, widgets): the pre-edit text must stay
 			const composing = await value(ctx.cdp, field);
 			await press(ctx.cdp, 'Enter', { vk: 229 });
 			await compose(ctx.cdp, 'がっこう');
 			await press(ctx.cdp, 'Enter', { vk: 229 });
-			await sleep(700);
+			await sleep(700); // observation window: a submit that must not come
 			const w = await where(ctx.cdp);
 			if (/q=/.test(w.search)) throw new Error(`Enter during composition submitted the search: ${w.href}`);
 			const midLog = await imeLog(ctx.cdp);
@@ -66,7 +77,7 @@ export async function run(ctx) {
 				);
 			}
 			await commit(ctx.cdp, '学校');
-			await sleep(300);
+			await settled(ctx.cdp, field, (v) => v === '学校');
 			const committed = await value(ctx.cdp, field);
 			if (committed !== '学校')
 				throw new Error(`committed text is "${committed}" (composing was "${composing}")`);
@@ -100,17 +111,24 @@ export async function run(ctx) {
 	await rec.step('ime: typing card - Enter during composition does not check; commit then Enter checks', async () => {
 		await ctx.cdp.eval("location.assign('/study')");
 		await waitFor('the study dialog', () => ctx.cdp.eval(`!!(${find.dialog('Study')})`), { timeout: 40_000 });
-		// The deck switches Reverse on, and an opt-in chip starts CHECKED (setupKinds): clicking it would uncheck it and
-		// the session would serve the Recognise card. Put each chip in the wanted state instead of toggling blindly:
-		// Reverse on, Vocab off.
-		const chipScope = 'label.chip';
+		// The deck switches Reverse on, and an opt-in kind starts CHECKED (setupKinds): clicking it would uncheck it and
+		// the session would serve the Recognise card. Put each kind in the wanted state instead of toggling blindly:
+		// Reverse on, Vocab off. Since #358 the kinds are switch rows (`button[role=switch]`, aria-checked) under "Mix
+		// in", no longer `label.chip` checkboxes. They are disabled until the saved setup is known; the last checked
+		// kind stays disabled (locked), so a switch already in the wanted state is never clicked.
+		const scope = '[role=dialog] [role=switch], dialog[open] [role=switch]';
+		await waitFor(
+			'the study setup (a card-kind switch enabled)',
+			() => ctx.cdp.eval(`[...document.querySelectorAll(${jsLiteral(scope)})].some((x) => !x.disabled)`),
+			{ timeout: 40_000, interval: 300 }
+		);
 		for (const [name, want] of [
 			['Reverse', true],
 			['Vocab', false]
 		]) {
-			const chip = find.named(name, chipScope);
-			await waitFor(`the ${name} chip`, () => ctx.cdp.eval(`!!(${chip})`), { timeout: 40_000 });
-			const checked = () => ctx.cdp.eval(`!!(${chip}).querySelector('input').checked`);
+			const chip = find.switch(name, scope);
+			await waitFor(`the ${name} switch`, () => ctx.cdp.eval(`!!(${chip})`), { timeout: 40_000 });
+			const checked = async () => (await ctx.cdp.eval(`(${chip}).getAttribute('aria-checked')`)) === 'true';
 			if ((await checked()) !== want) {
 				await click(ctx.cdp, chip);
 				await waitFor(
@@ -131,11 +149,11 @@ export async function run(ctx) {
 		await focusField(ctx.cdp, field);
 		await watchIme(ctx.cdp);
 		await compose(ctx.cdp, 'gakkou');
-		await sleep(800);
+		await sleep(800); // held open: the card re-renders meanwhile; the pre-edit text must stay
 		await press(ctx.cdp, 'Enter', { vk: 229 });
 		await compose(ctx.cdp, 'がっこう');
 		await press(ctx.cdp, 'Enter', { vk: 229 });
-		await sleep(600);
+		await sleep(600); // observation window: a check that must not come
 		let text = await bodyText(ctx.cdp);
 		if (/Correct|Not quite/.test(text))
 			throw new Error(`the card was checked during composition: ${text.slice(0, 200)}`);
@@ -165,24 +183,22 @@ export async function run(ctx) {
 			await focusField(ctx.cdp, field);
 			await watchIme(ctx.cdp);
 			await compose(ctx.cdp, 'jintian');
-			await sleep(1000);
+			await sleep(1000); // held open: the editor re-renders meanwhile
 			await press(ctx.cdp, 'Enter', { vk: 229 });
 			await commit(ctx.cdp, '今天');
-			await sleep(400);
+			await settled(ctx.cdp, field, (v) => v.endsWith('今天'));
 			await compose(ctx.cdp, 'wo');
-			await sleep(1500); // the editor autosaves while the composition is open: it must not rewrite the field
+			await sleep(1500); // held open: the editor autosaves while the composition is open; it must not rewrite the field
 			const during = await value(ctx.cdp, field);
 			await press(ctx.cdp, 'Enter', { vk: 229 });
 			await commit(ctx.cdp, '我');
-			await sleep(400);
+			await settled(ctx.cdp, field, (v) => v.endsWith('我'));
 			await compose(ctx.cdp, 'qu');
 			await commit(ctx.cdp, '去了学校。');
-			await sleep(400);
+			await settled(ctx.cdp, field, (v) => v === '今天我去了学校。');
 			const text = await value(ctx.cdp, field);
 			if (text !== '今天我去了学校。')
-				throw new Error(
-					`the editor holds ${JSON.stringify(text)} (during composition: ${JSON.stringify(during)})`
-				);
+				throw new Error(`the editor holds ${jsLiteral(text)} (during composition: ${jsLiteral(during)})`);
 			await waitText(ctx.cdp, /Saved/, { timeout: 20_000 });
 			const saved = await waitFor(
 				'the entry on the server',

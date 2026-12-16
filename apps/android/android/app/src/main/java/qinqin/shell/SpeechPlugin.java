@@ -20,6 +20,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.RejectedExecutionException;
 
 /**
  * The "device voice": Android's own TextToSpeech engine (the WebView's speechSynthesis is unreliable). No
@@ -27,6 +30,12 @@ import java.util.concurrent.ConcurrentHashMap;
  * exists (zh-CN, zh-TW, ja-JP ...) and speaks with that language's voice at a rate. It can also speak a word into a
  * WAV file in the app's cache directory and hand it back as base64 (#519: the model's sound wave in Say it); the file
  * is deleted as soon as it is read, nothing leaves the device.
+ *
+ * Threads (#594): the engine is started on the main thread (its callback lands there), and everything that talks to
+ * it afterwards (the language check, speak, synthesize, stop) runs in order on the plugin's own worker thread, so the
+ * up to three isLanguageAvailable calls of a check never block the UI. The check's answer is remembered per language
+ * (VoiceCache) and forgotten when the engine starts and whenever the app comes back to the foreground (a voice may have
+ * been installed in the system's voice settings meanwhile).
  */
 @CapacitorPlugin(name = "QinqinSpeech")
 public class SpeechPlugin extends Plugin {
@@ -39,6 +48,10 @@ public class SpeechPlugin extends Plugin {
     /** The synthesize() calls waiting for their file, by utterance id. */
     private final Map<String, Synthesis> synthesizing = new ConcurrentHashMap<>();
     private final Handler main = new Handler(Looper.getMainLooper());
+    /** The one thread that talks to the engine once it is up. */
+    private final ExecutorService worker = Executors.newSingleThreadExecutor(r -> new Thread(r, "qinqin-speech"));
+    /** Which voice the engine has per language (#594). */
+    private final VoiceCache voices = new VoiceCache();
     private boolean swept;
     private int counter;
 
@@ -58,19 +71,23 @@ public class SpeechPlugin extends Plugin {
         // Lazily: starting an engine costs time and memory that most sessions never need.
     }
 
-    /** Runs `then` once the engine is up (or failed: the callback gets null). Always on the main thread. */
+    /**
+     * Runs `then` once the engine is up (or failed: the callback gets null), on the worker thread. The calls reach the
+     * worker in the order they were made.
+     */
     private void withEngine(java.util.function.Consumer<TextToSpeech> then) {
         getActivity().runOnUiThread(() -> {
             if (ready) {
-                then.accept(tts);
+                onWorker(then, tts);
                 return;
             }
             if (failed) {
-                then.accept(null);
+                onWorker(then, null);
                 return;
             }
-            waiting.add(() -> then.accept(ready ? tts : null));
+            waiting.add(() -> onWorker(then, ready ? tts : null));
             if (tts != null) return;
+            voices.clear();
             tts = new TextToSpeech(getContext().getApplicationContext(), status -> getActivity().runOnUiThread(() -> {
                 ready = status == TextToSpeech.SUCCESS;
                 failed = !ready;
@@ -82,17 +99,23 @@ public class SpeechPlugin extends Plugin {
         });
     }
 
-    /** The first candidate locale the engine can speak, or null. */
-    private static Locale pick(TextToSpeech engine, String lang) {
-        for (String tag : SpeechLangs.candidates(lang)) {
-            Locale l = Locale.forLanguageTag(tag);
-            int r = engine.isLanguageAvailable(l);
-            if (r == TextToSpeech.LANG_AVAILABLE || r == TextToSpeech.LANG_COUNTRY_AVAILABLE
-                || r == TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE) {
-                return l;
-            }
+    /** Hands the engine to `then` on the worker; after handleOnDestroy (worker shut down) it runs right here. */
+    private void onWorker(java.util.function.Consumer<TextToSpeech> then, TextToSpeech engine) {
+        try {
+            worker.execute(() -> then.accept(engine));
+        } catch (RejectedExecutionException closed) {
+            then.accept(engine);
         }
-        return null;
+    }
+
+    /** The first candidate locale the engine can speak, or null; the engine is asked once per language. Worker thread. */
+    private Locale pick(TextToSpeech engine, String lang) {
+        String tag = voices.pick(lang, t -> {
+            int r = engine.isLanguageAvailable(Locale.forLanguageTag(t));
+            return r == TextToSpeech.LANG_AVAILABLE || r == TextToSpeech.LANG_COUNTRY_AVAILABLE
+                || r == TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE;
+        });
+        return tag == null ? null : Locale.forLanguageTag(tag);
     }
 
     /** `{lang}` -> `{available, tag, engine}`: whether a voice for the language is installed. */
@@ -229,9 +252,16 @@ public class SpeechPlugin extends Plugin {
 
     @PluginMethod
     public void stop(PluginCall call) {
+        // Never starts an engine; through the worker when there is one, so a stop never overtakes an earlier speak().
         getActivity().runOnUiThread(() -> {
-            if (tts != null && ready) tts.stop();
-            call.resolve();
+            if (tts == null || !ready) {
+                call.resolve();
+                return;
+            }
+            onWorker(engine -> {
+                engine.stop();
+                call.resolve();
+            }, tts);
         });
     }
 
@@ -287,8 +317,16 @@ public class SpeechPlugin extends Plugin {
         call.resolve(r);
     }
 
+    /** Back in the foreground: a voice may have been installed or removed meanwhile (the system's voice settings). */
+    @Override
+    protected void handleOnResume() {
+        voices.clear();
+    }
+
     @Override
     protected void handleOnDestroy() {
+        worker.shutdown();
+        voices.clear();
         main.removeCallbacksAndMessages(null);
         for (String id : new ArrayList<>(synthesizing.keySet())) finishSynthesis(id, false, "closed");
         if (tts != null) {

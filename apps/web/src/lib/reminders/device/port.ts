@@ -18,6 +18,12 @@ export interface DevicePort {
 	permissionStatus(): Promise<PermissionState>;
 	requestPermission(): Promise<PermissionState>;
 	schedule(items: DeviceNotification[]): Promise<void>;
+	/**
+	 * Makes `items` the whole planned set (#594): what is no longer planned goes, new and changed ones are scheduled,
+	 * unchanged ones stay. A notification already shown goes, so no old count stays in the shade.
+	 */
+	replaceAll(items: DeviceNotification[]): Promise<void>;
+	/** Cancels every planned notification and clears the ones shown (reminders off, sign-out). */
 	cancelAll(): Promise<void>;
 }
 
@@ -33,6 +39,7 @@ export const devicePort: DevicePort = {
 	permissionStatus: async () => (installed ? installed.permissionStatus() : 'unsupported'),
 	requestPermission: async () => (installed ? installed.requestPermission() : 'unsupported'),
 	schedule: async (items) => void (await installed?.schedule(items)),
+	replaceAll: async (items) => void (await installed?.replaceAll(items)),
 	cancelAll: async () => void (await installed?.cancelAll())
 };
 
@@ -42,7 +49,7 @@ export interface FakePort extends DevicePort {
 	requestResult: PermissionState;
 	/** The notifications currently scheduled. */
 	scheduled: DeviceNotification[];
-	/** Every call in order, as "name" (schedule adds its count). */
+	/** Every call in order, as "name" (schedule and replaceAll add their count). */
 	calls: string[];
 }
 
@@ -65,6 +72,10 @@ export function fakePort(permission: PermissionState = 'granted'): FakePort {
 		async schedule(items) {
 			port.calls.push(`schedule:${items.length}`);
 			port.scheduled = [...port.scheduled.filter((s) => !items.some((i) => i.id === s.id)), ...items];
+		},
+		async replaceAll(items) {
+			port.calls.push(`replaceAll:${items.length}`);
+			port.scheduled = [...items];
 		},
 		async cancelAll() {
 			port.calls.push('cancelAll');

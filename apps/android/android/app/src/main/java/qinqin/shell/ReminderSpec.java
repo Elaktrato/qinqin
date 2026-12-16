@@ -54,8 +54,14 @@ final class ReminderSpec {
         return new ReminderSpec((int) id, cap(t, 100), cap(b, 500), at, channelId, cap(n, 60), r);
     }
 
-    private static String cap(String s, int max) {
-        return s.length() > max ? s.substring(0, max) : s;
+    /**
+     * At most `max` chars, never cutting a surrogate pair (an emoji) in half: a lone half would not survive the stored
+     * form unchanged, so the stored copy would never equal the wanted one and every replan would arm it again (#594).
+     */
+    static String cap(String s, int max) {
+        if (s.length() <= max) return s;
+        boolean splitsPair = Character.isHighSurrogate(s.charAt(max - 1)) && Character.isLowSurrogate(s.charAt(max));
+        return s.substring(0, splitsPair ? max - 1 : max);
     }
 
     /** One line: url-encoded fields joined by '|'. */
