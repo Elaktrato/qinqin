@@ -8,6 +8,7 @@ import {
 	installCatalogue,
 	labelRecord,
 	loadCatalogue,
+	loadedCatalogueLanguages,
 	needsEnglish,
 	resetCatalogue,
 	t,
@@ -77,6 +78,14 @@ describe('loadCatalogue', () => {
 		await loadCatalogue('zz', ['zz-ZZ']);
 		expect(getLanguage()).toBe('en');
 		expect(getFormatLocale()).toBe('en-GB');
+	});
+
+	it('names the loaded catalogues for the service worker: the language, and English when it is loaded too', async () => {
+		await loadCatalogue('en', ['en-GB']);
+		expect(loadedCatalogueLanguages()).toEqual(['en']);
+		// Outside a build English is always there (the eager import), so German comes with it.
+		await loadCatalogue('de', ['de-DE']);
+		expect(loadedCatalogueLanguages()).toEqual(['de', 'en']);
 	});
 
 	it('the default before any catalogue is loaded formats like en-GB', () => {

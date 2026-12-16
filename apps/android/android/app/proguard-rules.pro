@@ -1,21 +1,11 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# R8 rules of the shell's release build (app/build.gradle). Capacitor's own consumer rules
+# (node_modules/@capacitor/android/capacitor/proguard-rules.pro) keep every @CapacitorPlugin class with its
+# @PluginMethod and callback methods, which the bridge finds by reflection; the manifest keeps the activities,
+# receivers and the widget provider.
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+# The shell's own code, whole: it is small, so this costs little, and no reflection path of ours can be missed.
+# The size win is in the libraries (AndroidX, Capacitor), which R8 still shrinks.
+-keep class qinqin.shell.** { *; }
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+# Readable stack traces: file names and line numbers stay; mapping.txt maps the renamed library classes back.
+-keepattributes SourceFile,LineNumberTable
