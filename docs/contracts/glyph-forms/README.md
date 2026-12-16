@@ -36,7 +36,8 @@ most 60,000 rows and 16 MiB.
 Each drawing is at most 256 KiB and passes the picture gate of the images packs (`images/svg.json`: an allow-list of
 elements and attributes, no script, no external reference); what is stored and served is its canonical form. All
 drawings of a pack are at most 96 MiB together. An `id` is unique across all drawings of a pack, since a page shows
-several of them inline (the builder prefixes each drawing's ids with `gf-<hex>-<script>-`).
+several of them inline (the builder prefixes each drawing's ids with `gf-<hex>-<script>-`). Drawings of different packs
+can share a page too, so a client also scopes each drawing's ids, and the references to them, when it draws it.
 
 ## The entry's forms (`GET /api/entries/{id}/glyph-forms`)
 

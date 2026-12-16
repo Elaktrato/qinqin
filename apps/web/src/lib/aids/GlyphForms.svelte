@@ -8,7 +8,7 @@
 	import { svgElement } from '#lib/api/svg.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { SCRIPT_KEYS, type GlyphForm } from '#lib/origins/glyphForms.ts';
+	import { SCRIPT_KEYS, scopeSvgIds, type GlyphForm } from '#lib/origins/glyphForms.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 
@@ -23,10 +23,13 @@
 		language: string;
 	} = $props();
 
+	// Ids are scoped per instance and drawing: the drawings of one row may come from different packs, and the same
+	// character can be shown twice on a page.
+	const uid = $props.id();
 	const shown = $derived(
 		forms.flatMap((f) => {
 			const el = svgElement(themeSvg(f.svg));
-			return el ? [{ form: f, el, licence: licenseUrl(f.license) }] : [];
+			return el ? [{ form: f, el: scopeSvgIds(el, `${uid}-${f.script}-`), licence: licenseUrl(f.license) }] : [];
 		})
 	);
 

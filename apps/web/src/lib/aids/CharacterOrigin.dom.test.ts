@@ -143,4 +143,23 @@ describe('CharacterOrigin (#230)', () => {
 		const drawing = await view.findByRole('img', { name: 'Oracle bone script form of 馬' });
 		expect(drawing.querySelector('path')?.getAttribute('fill')).toBe('currentColor');
 	});
+
+	it('scopes the ids of each drawing, so two drawings with the same id each keep their own', async () => {
+		getEntryOrigin.mockResolvedValue(null);
+		const svg =
+			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><defs><clipPath id="a"><rect width="5" height="5"/></clipPath></defs><path d="M0 0L5 5" clip-path="url(#a)"/></svg>';
+		getEntryGlyphForms.mockResolvedValue([
+			{ ...horseForms[0], script: 'oracle', svg, packId: 'one' },
+			{ ...horseForms[0], script: 'seal', svg, packId: 'two' }
+		]);
+		const view = open({ written: '馬' });
+		const oracle = await view.findByRole('img', { name: 'Oracle bone script form of 馬' });
+		const seal = view.getByRole('img', { name: 'Seal script form of 馬' });
+		const ids = [oracle, seal].map((d) => d.querySelector('clipPath')?.getAttribute('id'));
+		expect(ids[0]).not.toBe(ids[1]);
+		for (const [i, d] of [oracle, seal].entries()) {
+			expect(ids[i]).toMatch(/a$/);
+			expect(d.querySelector('path')?.getAttribute('clip-path')).toBe(`url(#${ids[i]})`);
+		}
+	});
 });

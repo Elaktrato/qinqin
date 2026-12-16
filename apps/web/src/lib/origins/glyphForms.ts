@@ -76,3 +76,33 @@ export const SCRIPT_KEYS: Record<GlyphScript, { name: MessageKey; period: Messag
 	seal: { name: 'entry.origin.script.seal', period: 'entry.origin.period.seal' },
 	clerical: { name: 'entry.origin.script.clerical', period: 'entry.origin.period.clerical' }
 };
+
+/**
+ * Prefixes every id in a drawing (and the references to them: `href="#id"` and `url(#id)`) with `prefix`. A page shows
+ * several drawings inline, possibly from different packs, and ids are global to a document: without this one drawing's
+ * `url(#a)` could reach into another's `id="a"`. A reference to an id the drawing does not define is left as it is.
+ */
+export function scopeSvgIds(el: Element, prefix: string): Element {
+	const nodes = [el, ...el.querySelectorAll('*')];
+	const ids = new Set<string>();
+	for (const n of nodes) {
+		const id = n.getAttribute('id');
+		if (id !== null) ids.add(id);
+	}
+	if (ids.size === 0) return el;
+	const ref = (id: string) => (ids.has(id) ? prefix + id : id);
+	for (const n of nodes) {
+		for (const a of [...n.attributes]) {
+			let v = a.value;
+			if (a.localName === 'id') v = prefix + v;
+			else if (a.localName === 'href' && v.startsWith('#')) v = '#' + ref(v.slice(1));
+			else
+				v = v.replace(
+					/url\(\s*(['"]?)#([^'")\s]+)\1\s*\)/g,
+					(_m, q: string, id: string) => `url(${q}#${ref(id)}${q})`
+				);
+			if (v !== a.value) n.setAttributeNS(a.namespaceURI, a.name, v);
+		}
+	}
+	return el;
+}
