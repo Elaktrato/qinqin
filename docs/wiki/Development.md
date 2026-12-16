@@ -79,7 +79,7 @@ errcheck's eye). `.editorconfig` sets the basics for every editor. The one commi
   | `QINQIN_IMAGES_PACKS` (comma list of directories `scripts/prepare-images-pack.mjs` built; `QINQIN_IMAGES_PACKAGES_OUT` copies the packages for the web test `imagesPackage.real.test.ts`) | `go test ./internal/images ./internal/datapkg -v` | Every picture passes the SVG check, every pack imports, the packages stay within their size budget |
   | `QINQIN_OFFLINE_FILES_OUT` (a directory) | `go test ./internal/offlinedict -run TestRealPackSizes -v` | Writes the offline dictionary files for the web's device-size test `deviceSize.real.test.ts` |
   | `QINQIN_SEARCH_BENCH` (`QINQIN_SEARCH_BENCH_DB_ZH` / `_JA` keep the imported dictionaries) | `go test ./internal/search -run Bench -v` | Search import and query times on the full dictionaries |
-  | `QINQIN_SEGMENT_BENCH` (`QINQIN_SEGMENT_BENCH_DB` / `_ZH_DB` keep the databases, `QINQIN_SEGMENT_BENCH_DUMP` writes the tokens) | `go test ./internal/segment -run Real -v` | The segmenter's speed and token counts on real text |
+  | `QINQIN_SEGMENT_BENCH` (`QINQIN_SEGMENT_BENCH_DB` / `_ZH_DB` keep the databases, `QINQIN_SEGMENT_BENCH_DUMP` writes the tokens) | `go test ./internal/segment -run BenchLongChapter -v` | The segmenter's speed and token counts on real text |
 
   `QINQIN_TEST_DROP_CHILD` and `QINQIN_TEST_HELPER_BIN` are internal to the run-as tests of `cmd/qinqin`, which
   re-run the test binary as a child; never set them yourself.

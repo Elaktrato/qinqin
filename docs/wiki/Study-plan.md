@@ -50,6 +50,6 @@ first, and neither follows the plan afterwards. Nothing else changes.
   the words a day, and nothing while no target is set.
 - **Progress → Goals:** the target with its status and pace, or **Set an exam target** while there is none.
 - **Progress → Forecast:** a row with the target and whether you are on track.
-- **Stats → Week:** for the current week, "This week: 15 of 40 new words".
+- **Your week** (`/stats/week`, from Progress → Overview → **Time this week**): for the current week, "This week: 15 of 40 new words".
 
 The rules are the contract `docs/contracts/studyplan/`.
