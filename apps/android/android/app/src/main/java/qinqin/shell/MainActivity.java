@@ -69,6 +69,7 @@ public class MainActivity extends BridgeActivity {
     protected void load() {
         // The launcher shortcut "Change server" (ChangeServerActivity): forget the saved server, show the form.
         if (ServerChange.consume()) ServerStore.forget(this);
+        ServerStore.noteInstall(this);
         server = ServerStore.get(this);
         String failure = server == null ? null : ServerStore.takeError();
         // Old WebViews lack the message listener and the document-start script: Capacitor then exposes its

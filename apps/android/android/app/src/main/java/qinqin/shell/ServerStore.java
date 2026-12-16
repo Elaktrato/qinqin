@@ -13,11 +13,13 @@ final class ServerStore {
     private static final String KEY_SERVER = "server_url";
     private static final String KEY_LAST = "last_url";
     // The bundled web app's state per server (#456, BundleMode), under "bundle|<origin>|": the mode the server last
-    // ran in ("new" after its first save, nothing for a server saved before #456: SERVER), what each mode's web app
+    // ran in ("new" after its first save on an install from #456 on, nothing for any server of an older install: SERVER), what each mode's web app
     // last reported waiting in its outbox, and the verdict and contract of the last check. Each server's two web apps
     // keep their data in origins of their own (the server's, and BundleMode.hostFor's), so this state stays when
     // another server is saved and applies again when the person comes back to this one.
     private static final String BUNDLE = "bundle|";
+    // Whether this install used a server before #456 ("before") or not ("fresh"): see noteInstall.
+    private static final String KEY_INSTALL = "bundle_install";
 
     /** Set when the saved server could not be reached: the next load shows the first-run screen with this kind. */
     private static volatile String pendingError = null;
@@ -39,10 +41,27 @@ final class ServerStore {
         return prefs(c).getString(KEY_LAST, null);
     }
 
+    /**
+     * Notes once whether this install already used a server before #456 (an address saved or last used then): its
+     * servers' own origins may hold data a "new" first save would strand, so on such an install no server is "new".
+     * Called at every start (MainActivity.load) and before every save, so it runs before the first one of either.
+     */
+    static void noteInstall(Context c) {
+        SharedPreferences p = prefs(c);
+        if (p.contains(KEY_INSTALL)) return;
+        boolean before = p.contains(KEY_SERVER) || p.contains(KEY_LAST);
+        p.edit().putString(KEY_INSTALL, before ? "before" : "fresh").apply();
+    }
+
     static void set(Context c, String url) {
+        noteInstall(c);
         SharedPreferences p = prefs(c);
         SharedPreferences.Editor e = p.edit().putString(KEY_SERVER, url).putString(KEY_LAST, url);
-        if (!p.contains(key(url, "mode"))) e.putString(key(url, "mode"), "new");
+        // A server this install never opened: its first start may go straight to the bundled web app. On an install
+        // from before #456 the server's own origin may already hold data: it starts as SERVER (no key) and moves
+        // only once that web app reports nothing waiting (BundleMode.decide).
+        boolean fresh = "fresh".equals(p.getString(KEY_INSTALL, null));
+        if (fresh && !p.contains(key(url, "mode"))) e.putString(key(url, "mode"), "new");
         e.apply();
         pendingError = null;
     }

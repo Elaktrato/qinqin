@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { IDBFactory } from 'fake-indexeddb';
 import { describe, expect, it } from 'vitest';
 import { DEVICE_FILE_DATABASES, deviceFileCount } from './handover';
@@ -13,9 +13,28 @@ describe('device files', () => {
 			'features/reader/bookPhotos.ts',
 			'features/reader/pdf/bookPdfs.ts',
 			'features/reader/video/secondSubtitle.ts',
-			'speaking/recordings.ts'
+			'speaking/recordings.ts',
+			'features/reader/video/lineClips.ts'
 		];
 		DEVICE_FILE_DATABASES.forEach((name, i) => expect(source(modules[i])).toContain(`'${name}'`));
+	});
+
+	it('knows every IndexedDB database of the web app: a file only this phone has must hold the switch', () => {
+		// What else the web app keeps in IndexedDB, and why moving to the other origin loses nothing.
+		const elsewhere: Record<string, string> = {
+			'qinqin-outbox': 'counted as the outbox (studycore/outboxStore.ts)',
+			'qinqin-offline-v1': "the server's dictionaries, downloaded again (offline/db.ts)"
+		};
+		const known = new Set<string>([...DEVICE_FILE_DATABASES, ...Object.keys(elsewhere)]);
+		const names = new Set<string>();
+		const pattern = /(?:dbName:\s*|\b\w*(?:DB|DB_NAME)\s*=\s*)'(qinqin-[a-z0-9-]+)'/g;
+		const files = readdirSync(new URL('../', import.meta.url), { recursive: true, encoding: 'utf8' });
+		for (const file of files) {
+			if (!/\.(ts|svelte)$/.test(file) || /\.test\.ts$/.test(file)) continue;
+			for (const m of source(file).matchAll(pattern)) names.add(m[1]);
+		}
+		expect(names.size).toBeGreaterThanOrEqual(known.size);
+		expect([...names].filter((n) => !known.has(n))).toEqual([]);
 	});
 
 	it('counts every store of the databases that exist, and creates none', async () => {

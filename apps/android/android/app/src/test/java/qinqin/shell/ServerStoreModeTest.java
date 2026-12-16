@@ -33,6 +33,28 @@ public class ServerStoreModeTest {
     }
 
     @Test
+    public void onAnInstallFromBeforeTheBundleNoServerIsNew() {
+        // Used server A before #456, then "Change server": only the last address is left.
+        prefs.values.put("last_url", A);
+        ServerStore.noteInstall(c);
+        ServerStore.set(c, A);
+        assertEquals("A's own origin may hold data", BundleMode.Mode.SERVER, ServerStore.lastMode(c, A));
+        ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
+        assertNull("waits for A's report", ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+        ServerStore.set(c, B);
+        assertEquals(BundleMode.Mode.SERVER, ServerStore.lastMode(c, B));
+    }
+
+    @Test
+    public void theFirstStartOfAFreshInstallKeepsItFresh() {
+        ServerStore.noteInstall(c);
+        ServerStore.set(c, A);
+        ServerStore.noteInstall(c);
+        ServerStore.set(c, B);
+        assertNull(ServerStore.lastMode(c, B));
+    }
+
+    @Test
     public void savingTheSameOrAnotherServerKeepsEachServersState() {
         ServerStore.set(c, A);
         ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);

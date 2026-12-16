@@ -1,7 +1,7 @@
 // The Android app runs a plain-http server's own web app or the one built into the APK (#456, BundleMode.java in
 // apps/android). The two keep their data in different origins, so the shell changes between them only once the running
 // one says nothing waits in its outbox and it keeps no file of its own on the phone (a Reader book's photo or PDF, a
-// second subtitle, a kept recording: never uploaded, they would stay behind in the old origin). This page tells it,
+// second subtitle, a video line's clip, a kept recording: never uploaded, they would stay behind in the old origin). This page tells it,
 // at start and whenever either changes. A browser has no shell: nothing happens.
 
 import { webIndexedDB, webStorage } from '#lib/context/deps.ts';
@@ -10,13 +10,16 @@ import { isShell, shellPlugin } from './shell';
 
 /**
  * The databases of the files kept only on this device (features/reader/bookPhotos.ts, pdf/bookPdfs.ts,
- * video/secondSubtitle.ts, speaking/recordings.ts; handover.test.ts holds them to those modules).
+ * video/secondSubtitle.ts, speaking/recordings.ts, video/lineClips.ts; handover.test.ts holds them to those modules
+ * and every other IndexedDB database of the web app to a list of what the server holds). Only whether the count is
+ * above 0 matters: a database with two stores per file counts each twice.
  */
 export const DEVICE_FILE_DATABASES = [
 	'qinqin-book-photos',
 	'qinqin-book-pdfs',
 	'qinqin-video-subtitles',
-	'qinqin-recordings'
+	'qinqin-recordings',
+	'qinqin-video-clips'
 ] as const;
 
 function valid(n: number | undefined): boolean {
