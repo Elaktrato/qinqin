@@ -141,6 +141,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with a squashed lotus in some browsers; they spread over the row again.
 - **The Study all switches no longer flicker in a level session.** Each switch read the level again, and while it
   loaded every card type showed for a moment; the level is now read only when it changes.
+- **Accessibility.** The grade buttons are named by what they show ("Good 10m"), so voice control finds them by
+  what you see; screen readers still hear the next review and the key after it. The Settings and admin screens'
+  headings follow the page outline (no level skipped), the Sources tables and the conversation partner's topic ideas
+  no longer share a region name with their section, and the course roadmap fits a 320 px window (400 % zoom)
+  without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
+  the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
+  and the browser add-on's pages.
 
 ## Security
 

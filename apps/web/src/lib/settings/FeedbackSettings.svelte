@@ -28,7 +28,7 @@
 </script>
 
 {#if available && workspace}
-	<Section title={t('settings.feedback.title')} level={4}>
+	<Section title={t('settings.feedback.title')}>
 		<label>
 			<input type="checkbox" checked={pending ?? current} onchange={(e) => change(e.currentTarget.checked)} />
 			{t('settings.feedback.haptics')}

@@ -7,25 +7,32 @@ import source from '#lib/ui/GradeRow.svelte?raw';
 
 afterEach(cleanup);
 
+/** Each grade button's description, read after its visible name. */
+const descriptions = () =>
+	screen
+		.getAllByRole('button')
+		.map((b) => document.getElementById(b.getAttribute('aria-describedby') ?? '')?.textContent ?? null);
+
 const MIN = 60_000;
 const DAY = 86_400_000;
 // A new card with the default weights (next-intervals.json "a new card").
 const NEW_CARD = { 1: MIN, 2: 6 * MIN, 3: 10 * MIN, 4: 8 * DAY };
 
 describe('GradeBar (#101)', () => {
-	it('four buttons in grade order named with grade, next review and key', () => {
+	it('four buttons named by their visible text, described with next review and key (WCAG 2.5.3)', () => {
 		render(GradeBar, {
 			intervals: { 1: MIN, 2: 6 * MIN, 3: DAY, 4: 4 * DAY },
 			suggested: null,
 			busy: false,
 			ongrade: vi.fn()
 		});
-		const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
-		expect(names).toEqual([
-			'Again, next review in 1 minute, key 1',
-			'Hard, next review in 6 minutes, key 2',
-			'Good, next review in 1 day, key 3',
-			'Easy, next review in 4 days, key 4'
+		expect(screen.getAllByRole('button').every((b) => !b.hasAttribute('aria-label'))).toBe(true);
+		expect(screen.getByRole('button', { name: 'Good 1d' })).toBeTruthy();
+		expect(descriptions()).toEqual([
+			'next review in 1 minute, key 1',
+			'next review in 6 minutes, key 2',
+			'next review in 1 day, key 3',
+			'next review in 4 days, key 4'
 		]);
 	});
 
@@ -41,18 +48,21 @@ describe('GradeBar (#101)', () => {
 		]);
 	});
 
-	it('the suggested one is named "(suggested)" and carries data-suggested', () => {
+	it('the suggested one is described "suggested" and carries data-suggested', () => {
 		render(GradeBar, { intervals: NEW_CARD, suggested: 3, busy: false, ongrade: vi.fn() });
-		const good = screen.getByRole('button', { name: 'Good (suggested), next review in 10 minutes, key 3' });
+		const good = screen.getByRole('button', {
+			name: 'Good 10m',
+			description: 'suggested, next review in 10 minutes, key 3'
+		});
 		expect(good.hasAttribute('data-suggested')).toBe(true);
 		expect(document.querySelectorAll('[data-suggested]')).toHaveLength(1);
 	});
 
-	it('practice: names say practice only and the interval text is "practice"', () => {
+	it('practice: descriptions say practice only and the interval text is "practice"', () => {
 		render(GradeBar, { intervals: null, suggested: 1, busy: false, ongrade: vi.fn() });
 		const buttons = screen.getAllByRole('button');
-		expect(buttons[1].getAttribute('aria-label')).toBe('Hard, practice only, key 2');
-		expect(buttons[0].getAttribute('aria-label')).toBe('Again (suggested), practice only, key 1');
+		expect(descriptions()[1]).toBe('practice only, key 2');
+		expect(descriptions()[0]).toBe('suggested, practice only, key 1');
 		expect(buttons.map((b) => b.querySelector('.detail')!.textContent)).toEqual(Array(4).fill('practice'));
 	});
 
@@ -120,18 +130,17 @@ describe('GradeBar (#101)', () => {
 			},
 			context: ctx.context
 		});
-		const names = screen.getAllByRole('button').map((b) => b.getAttribute('aria-label'));
-		expect(names).toEqual([
-			'Again (suggested), next review in 1 minute',
-			'Hard, next review in 6 minutes, key 2',
-			'Good, next review in 1 day, key J',
-			'Easy, next review in 4 days, key 4'
+		expect(descriptions()).toEqual([
+			'suggested, next review in 1 minute',
+			'next review in 6 minutes, key 2',
+			'next review in 1 day, key J',
+			'next review in 4 days, key 4'
 		]);
 		cleanup();
 		render(GradeBar, {
 			props: { intervals: null, suggested: null, busy: false, ongrade: vi.fn() },
 			context: ctx.context
 		});
-		expect(screen.getAllByRole('button')[0].getAttribute('aria-label')).toBe('Again, practice only');
+		expect(descriptions()[0]).toBe('practice only');
 	});
 });

@@ -307,7 +307,7 @@
 			{#snippet panel()}
 				{#each shown as group (group.type)}
 					<section aria-labelledby="packs-{group.type}">
-						<SectionHeading text={group.label} level={3} id="packs-{group.type}" />
+						<SectionHeading text={group.label} id="packs-{group.type}" />
 						<ul class="pack-list">
 							{#each group.packs as pack (pack.packId)}
 								{@const lic = licenceLine(pack.license)}

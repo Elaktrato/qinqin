@@ -48,7 +48,7 @@
 	</Row>
 	{#each SETTINGS_LIST(admin) as section (section.id)}
 		{#if section.id !== 'workspace' || workspace}
-			<Section title={sectionTitle(section.id)} level={heading === 1 ? 2 : 3}>
+			<Section title={sectionTitle(section.id)} level={heading === 1 ? 2 : 3} group>
 				{#snippet actions()}{#if section.id === 'workspace' && workspace}<WorkspaceLabel
 							{workspace}
 							list={session.workspaces.list}

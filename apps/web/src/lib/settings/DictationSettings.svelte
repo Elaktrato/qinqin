@@ -41,7 +41,7 @@
 </script>
 
 {#if workspace}
-	<Section title={t('settings.dictation.title')} level={4}>
+	<Section title={t('settings.dictation.title')}>
 		<p class="note">{t('settings.dictation.intro')}</p>
 		<div class="switch" data-dictation-setting="slow">
 			<label>

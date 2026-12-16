@@ -102,6 +102,7 @@
 	"sources.speech.title": "自然语音",
 	"sources.strokes.notice": "笔顺动画和手写卡片使用这些数据。数据由本服务器从已安装的笔画数据包中原样提供；许可协议文本随应用一起提供。",
 	"sources.strokes.title": "笔画数据",
+	"sources.table": "表格",
 	"sources.themes.builtin": "应用内置",
 	"sources.themes.colOrigin": "来源",
 	"sources.themes.colThemes": "主题",
