@@ -2143,6 +2143,8 @@ export interface AdminOIDCBody {
 	enabled: boolean | null;
 	allowSignup: boolean | null;
 	trustMfa: boolean | null;
+	groupsClaim: string | null;
+	groupRules: OIDCGroupRuleInput[] | null;
 	currentPassword: string;
 	code: string;
 	passkeyConfirmation: string;
@@ -4261,6 +4263,18 @@ export interface NumberReadings {
 	mistakes: CountersAnswer[];
 }
 
+export interface OIDCGroupRule {
+	value: string;
+	group: NameRef | null;
+	admin: boolean;
+}
+
+export interface OIDCGroupRuleInput {
+	value: string;
+	groupId: number | null;
+	admin: boolean;
+}
+
 export interface OIDCLink {
 	id: number;
 	providerId: number;
@@ -4282,6 +4296,8 @@ export interface OIDCProvider {
 	enabled: boolean;
 	allowSignup: boolean;
 	trustMfa: boolean;
+	groupsClaim: string;
+	groupRules: OIDCGroupRule[];
 	createdAt: string;
 	updatedAt: string;
 	links: number;
@@ -4863,6 +4879,9 @@ export interface RegistrationRequest {
 	createdAt: string;
 	expiresAt: string;
 	group: NameRef | null;
+	provider: NameRef | null;
+	providerGroups: NameRef[];
+	providerAdmin: boolean;
 }
 
 export interface Related {
