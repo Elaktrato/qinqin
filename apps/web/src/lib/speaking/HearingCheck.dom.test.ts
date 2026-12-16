@@ -1,0 +1,90 @@
+import { fireEvent, render, screen } from '@testing-library/svelte';
+import { describe, expect, it, vi } from 'vitest';
+import HearingCheck from './HearingCheck.svelte';
+import type { HearingAnswer, HearingCapabilities } from './hearing';
+
+// Was it understood? (#430): the recogniser is named before anything is sent, a press sends the take, and the answer
+// shows what was heard, the hints, and that recognition can be wrong.
+
+const caps: HearingCapabilities = {
+	available: true,
+	reason: '',
+	provider: 'openai',
+	providerName: 'OpenAI',
+	model: 'gpt-transcribe',
+	source: 'own'
+};
+
+const answer: HearingAnswer = {
+	heard: '四',
+	understood: 'none',
+	byReading: true,
+	units: [
+		{
+			text: '是',
+			status: 'different',
+			heard: '四',
+			hints: [{ kind: 'initial', expected: 'sh', heard: 's', tip: 'retroflex' }]
+		}
+	],
+	provider: 'openai',
+	providerName: 'OpenAI',
+	model: 'gpt-transcribe',
+	source: 'own'
+};
+
+const take = { samples: new Float32Array(16000), sampleRate: 16000 };
+
+function setup(over: { capabilities?: () => Promise<HearingCapabilities>; check?: ReturnType<typeof vi.fn> } = {}) {
+	const check = over.check ?? vi.fn(async () => answer);
+	// `target` is also a render option: the props go under `props`.
+	render(HearingCheck, {
+		props: {
+			workspaceId: 7,
+			language: 'zh',
+			take,
+			target: { text: '是', reading: 'shì' },
+			capabilities: over.capabilities ?? (async () => caps),
+			check: check as never
+		}
+	});
+	return check;
+}
+
+describe('HearingCheck', () => {
+	it('names the recogniser, sends nothing before the press, then shows the answer', async () => {
+		const check = setup();
+		const button = await screen.findByRole('button', { name: 'Check if it was understood' });
+		expect(screen.getByText(/Sends this recording to OpenAI \(gpt-transcribe\)/)).not.toBeNull();
+		expect(check).not.toHaveBeenCalled();
+		await fireEvent.click(button);
+		expect(check).toHaveBeenCalledWith(7, take, { text: '是', reading: 'shì' });
+		expect((await screen.findByTestId('speak-hearing-summary')).textContent).toContain(
+			'Not understood as you meant it.'
+		);
+		const issues = screen.getByTestId('speak-hearing-issues').textContent ?? '';
+		expect(issues).toContain('是: heard as 四.');
+		expect(issues).toContain('The start sounded like s instead of sh.');
+		expect(screen.getByText(/tip of the tongue curled back/)).not.toBeNull();
+		expect(screen.getByTestId('speak-hearing-caveat').textContent).toContain('Speech recognition can be wrong');
+	});
+
+	it('says how to get it when no provider can hear, and nothing for other reasons', async () => {
+		setup({ capabilities: async () => ({ ...caps, available: false, reason: 'no_hearing' }) });
+		expect((await screen.findByTestId('speak-hearing-none')).textContent).toContain('Settings → AI');
+	});
+
+	it('shows nothing when the AI is not set up on the server', async () => {
+		const got = vi.fn(async () => ({ ...caps, available: false, reason: 'ai_disabled' }));
+		setup({ capabilities: got });
+		await vi.waitFor(() => expect(got).toHaveBeenCalled());
+		expect(screen.queryByTestId('speak-hearing')).toBeNull();
+		expect(screen.queryByTestId('speak-hearing-none')).toBeNull();
+	});
+
+	it('says when a take is too short to send', async () => {
+		setup({ check: vi.fn(async () => null) });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Check if it was understood' }));
+		expect((await screen.findByTestId('speak-hearing-failure')).textContent).toContain('too short');
+	});
+});

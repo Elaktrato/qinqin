@@ -8,7 +8,8 @@
   "maxMillis": 15000,
   "maxBytes": 481024,
   "maxTextRunes": 100,
-  "maxHeardRunes": 200
+  "maxHeardRunes": 200,
+  "hearPerHour": 120
  },
  "statuses": [
   "ok",

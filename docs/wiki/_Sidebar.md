@@ -77,6 +77,7 @@
 - [Data and licences](Data-and-licences)
 - [Dictionary data model](Dictionary-data-model)
 - [Courses data model](Courses-data-model)
+- [Pronunciation scoring research](Pronunciation-scoring-research)
 - [Troubleshooting](Troubleshooting)
 - [FAQ](FAQ)
 

@@ -8,6 +8,7 @@ import (
 	"reflect"
 	"testing"
 
+	"qinqin/internal/ai"
 	"qinqin/internal/intake"
 )
 
@@ -21,6 +22,7 @@ type fixture struct {
 		MaxBytes      int `json:"maxBytes"`
 		MaxTextRunes  int `json:"maxTextRunes"`
 		MaxHeardRunes int `json:"maxHeardRunes"`
+		HearPerHour   int `json:"hearPerHour"`
 	} `json:"limits"`
 	Statuses   []Status     `json:"statuses"`
 	Understood []Understood `json:"understood"`
@@ -58,8 +60,8 @@ func loadFixture(t *testing.T) fixture {
 
 func TestContractLimits(t *testing.T) {
 	l := loadFixture(t).Limits
-	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxHeardRunes}
-	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxHeardRunes}
+	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxHeardRunes, ai.HearingHourlyLimit}
+	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxHeardRunes, l.HearPerHour}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("limits = %v, fixture %v", got, want)
 	}

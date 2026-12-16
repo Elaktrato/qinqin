@@ -26,6 +26,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Was it understood? (#430).** After a speaking take, **Check if it was understood** sends the take to a speech
+  recogniser and shows what it heard, unit by unit, with the sound that differed where it can tell (pinyin initial,
+  final and tone; Japanese long vowels, っ, ん and voicing) and a short tip. It uses OpenAI or Google Gemini with your
+  key, the server's AI key, or a Whisper server your administrator adds as a custom endpoint with the new
+  **Transcription model** field. The provider is named before anything is sent; the take is kept nowhere and the
+  text you meant is not sent. Transcriptions have their own limit (120 an hour). Research notes for real sound-level
+  scoring: [Pronunciation scoring research](https://github.com/Elaktrato/qinqin/wiki/Pronunciation-scoring-research).
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
