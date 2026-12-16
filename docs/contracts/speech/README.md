@@ -154,7 +154,8 @@ nine naist-jdic files as `g2p-dict`, and the `licence` files.
 Server-internal: the Go server talks to `qinqin-speech` over its stdin and stdout. Each frame is a u32 little-endian
 length, a JSON header of that length (at most 64 KiB), then an optional binary payload whose length the header states
 (at most 32 MiB). The sidecar opens no socket, reads only `ORT_DYLIB_PATH` from its environment, gets the pack's files
-as absolute paths in `load`, and answers every bad input with an error frame, never a panic. A protocol other than 1
+as absolute paths in `load` (from the server, `/proc/self/fd/N`: files it opened and handed over, so the sidecar can
+run as a user without access to the data directory), and answers every bad input with an error frame, never a panic. A protocol other than 1
 on `hello` hides the feature.
 
 ## Changelog

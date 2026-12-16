@@ -4,11 +4,13 @@ import (
 	"bufio"
 	"bytes"
 	"errors"
+	"fmt"
 	"os"
-	"os/exec"
 	"sync"
 	"sync/atomic"
 	"time"
+
+	"qinqin/internal/helperproc"
 )
 
 // waitDelay is how long Wait waits for the stderr copy after the sidecar
@@ -60,12 +62,17 @@ func (c *capBuffer) counts() (int64, int64) {
 // owns (not exec's copies), so a kill can interrupt a blocked read or write
 // at once with a deadline.
 type proc struct {
-	cmd    *exec.Cmd
+	hp *helperproc.Process
+	// pack is the files it was started with (packFiles.key); paths maps a
+	// load's paths to the sidecar's own (/proc/self/fd/N).
+	pack   string
+	paths  map[string]string
 	in     *os.File // the write end of the sidecar's stdin
 	outR   *os.File // the read end of its stdout
 	out    *bufio.Reader
 	stderr *capBuffer
 	done   chan struct{} // closed once the sidecar is reaped
+	exit   int           // its exit status once done (-1: killed by a signal or unknown)
 	// killed and timedOut say why it ended, for the error and the log line.
 	killed   atomic.Bool
 	timedOut atomic.Bool
@@ -73,8 +80,10 @@ type proc struct {
 }
 
 // startProc starts the sidecar at path with only ORT_DYLIB_PATH in its
-// environment, in the root directory, with no arguments.
-func startProc(path, ortDylib string) (*proc, error) {
+// environment, in the root directory, with no arguments, and with the
+// pack's files open from fd 3 on (pf; the caller closes its copies). It
+// runs as the helpers' user when the helper launcher runs it (#622).
+func startProc(path, ortDylib string, pf *packFiles) (*proc, error) {
 	inR, inW, err := os.Pipe()
 	if err != nil {
 		return nil, err
@@ -85,16 +94,10 @@ func startProc(path, ortDylib string) (*proc, error) {
 		inW.Close()
 		return nil, err
 	}
-	p := &proc{in: inW, outR: outR, out: bufio.NewReaderSize(outR, 64*1024), stderr: &capBuffer{max: maxStderrBytes}, done: make(chan struct{})}
-	cmd := exec.Command(path)
-	cmd.Env = Env(ortDylib)
-	cmd.Dir = "/"
-	cmd.Stdin = inR
-	cmd.Stdout = outW
-	cmd.Stderr = p.stderr
-	cmd.WaitDelay = waitDelay
-	p.cmd = cmd
-	err = cmd.Start()
+	p := &proc{pack: pf.key, paths: pf.paths, in: inW, outR: outR, out: bufio.NewReaderSize(outR, 64*1024),
+		stderr: &capBuffer{max: maxStderrBytes}, done: make(chan struct{}), exit: -1}
+	hp, err := helperproc.Start(helperproc.Cmd{Tool: Tool, Path: path, Env: Env(ortDylib), Stdin: inR, Stdout: outW,
+		Stderr: p.stderr, ExtraFiles: pf.files, WaitDelay: waitDelay})
 	// The child holds its own copies of these ends now.
 	inR.Close()
 	outW.Close()
@@ -103,8 +106,16 @@ func startProc(path, ortDylib string) (*proc, error) {
 		outR.Close()
 		return nil, err
 	}
+	p.hp = hp
 	go func() {
-		_ = cmd.Wait()
+		err := hp.Wait()
+		var exitErr *helperproc.ExitError
+		switch {
+		case err == nil:
+			p.exit = 0
+		case errors.As(err, &exitErr):
+			p.exit = exitErr.Code
+		}
 		close(p.done)
 	}()
 	return p, nil
@@ -124,9 +135,7 @@ func (p *proc) exited() bool {
 // that waits on it. Safe to call more than once and from any goroutine.
 func (p *proc) kill() {
 	p.killed.Store(true)
-	if p.cmd.Process != nil {
-		_ = p.cmd.Process.Kill()
-	}
+	p.hp.Kill()
 	now := time.Now()
 	_ = p.outR.SetReadDeadline(now)
 	_ = p.in.SetWriteDeadline(now)
@@ -214,10 +223,43 @@ func (p *proc) stop(timeout time.Duration) {
 func helloOrUnload(kind string) helloRequest { return helloRequest{Type: kind} }
 
 // exitCode is the sidecar's exit status once reaped (-1 when it was
-// killed by a signal or is still running).
+// killed by a signal here, or is still running; 137 when the launcher
+// killed it).
 func (p *proc) exitCode() int {
-	if !p.exited() || p.cmd.ProcessState == nil {
+	if !p.exited() {
 		return -1
 	}
-	return p.cmd.ProcessState.ExitCode()
+	return p.exit
+}
+
+// local is load with the sidecar's paths for the pack's files.
+func (p *proc) local(load loadRequest) (loadRequest, error) {
+	at := func(path string) (string, error) {
+		if path == "" {
+			return "", nil
+		}
+		if fd, ok := p.paths[path]; ok {
+			return fd, nil
+		}
+		return "", fmt.Errorf("%w: a load names a file the sidecar was not started with", ErrBadRequest)
+	}
+	out := load
+	var err error
+	if out.Model, err = at(load.Model); err != nil {
+		return loadRequest{}, err
+	}
+	if out.Dict, err = at(load.Dict); err != nil {
+		return loadRequest{}, err
+	}
+	if load.Voices != nil {
+		v := *load.Voices
+		if v.Female, err = at(v.Female); err != nil {
+			return loadRequest{}, err
+		}
+		if v.Male, err = at(v.Male); err != nil {
+			return loadRequest{}, err
+		}
+		out.Voices = &v
+	}
+	return out, nil
 }

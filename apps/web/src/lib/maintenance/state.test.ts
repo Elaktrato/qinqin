@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import fixture from '../../../../../docs/contracts/maintenance/maintenance.json';
+import enApp from '../i18n/messages/en/app.json';
 import { fakeApi, fakeDocument, fakeWindow, manualTimers } from '#lib/testing/context.ts';
 import {
 	MAINTENANCE_POLL_OFF_MS,
@@ -7,6 +8,7 @@ import {
 	MaintenanceState,
 	maintenanceEndText,
 	maintenanceMessageText,
+	UPDATE_HELD,
 	parseMaintenance
 } from './state.svelte';
 
@@ -127,6 +129,8 @@ describe('maintenanceMessageText', () => {
 			'An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.'
 		);
 		expect(held).not.toBe('');
+		expect(UPDATE_HELD).toBe(held);
+		expect(UPDATE_HELD).toBe(enApp['app.maintenance.updateHeld']);
 		expect(maintenanceMessageText('Updating to version 0.13.0. Changes are paused for a few minutes.')).toBe(
 			'Updating to version 0.13.0. Changes are paused for a few minutes.'
 		);

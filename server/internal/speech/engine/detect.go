@@ -9,7 +9,12 @@ import (
 	"io/fs"
 	"os/exec"
 	"time"
+
+	"qinqin/internal/helperproc"
 )
+
+// Tool is the sidecar's name for the helper launcher (cmd/qinqin, #622).
+const Tool = "qinqin-speech"
 
 // DefaultORTDylib is where the sidecar loads ONNX Runtime from when the
 // operator sets no ORT_DYLIB_PATH: Alpine's onnxruntime package.
@@ -71,21 +76,19 @@ func Detect(ctx context.Context, path, ortDylib string) Status {
 	}
 	ctx, cancel := context.WithTimeout(ctx, detectTimeout)
 	defer cancel()
-	cmd := exec.CommandContext(ctx, path, "--version")
-	cmd.Env = Env(ortDylib)
-	cmd.WaitDelay = 2 * time.Second
 	out := &capBuffer{max: maxHelloBytes}
-	cmd.Stdout = out
-	cmd.Stderr = &capBuffer{max: 0} // drained, never shown
-	if err := cmd.Run(); err != nil {
-		var exitErr *exec.ExitError
+	err := helperproc.Run(ctx, helperproc.Cmd{Tool: Tool, Path: path, Args: []string{"--version"}, Env: Env(ortDylib),
+		Stdout: out, Stderr: &capBuffer{max: 0}, // drained, never shown
+		WaitDelay: 2 * time.Second})
+	if err != nil {
+		var exitErr *helperproc.ExitError
 		switch {
 		case errors.Is(err, exec.ErrNotFound) || errors.Is(err, fs.ErrNotExist):
 			return Status{Code: ReasonMissing, Reason: fmt.Sprintf("the speech engine is not installed (%s not found)", path)}
 		case ctx.Err() != nil:
 			return Status{Code: ReasonFailed, Reason: "the speech engine did not answer --version within 10 s"}
 		case errors.As(err, &exitErr):
-			return Status{Code: ReasonFailed, Reason: fmt.Sprintf("the speech engine failed to start (exit status %d)", exitErr.ExitCode())}
+			return Status{Code: ReasonFailed, Reason: fmt.Sprintf("the speech engine failed to start (exit status %d)", exitErr.Code)}
 		default:
 			return Status{Code: ReasonFailed, Reason: "the speech engine cannot be run: " + err.Error()}
 		}

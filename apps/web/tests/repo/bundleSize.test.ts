@@ -1,7 +1,7 @@
 // Stroke-order data is a package served by the server (/hanzi/...), not part of
 // the web bundle (v0.4.0 prep, item 5). These checks keep it out.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const web = join(__dirname, '..', '..');
@@ -68,5 +68,33 @@ describe('stroke data is not bundled', () => {
 				e.isDirectory() ? [e.name, ...names(join(dir, e.name))] : [e.name]
 			);
 		expect(names(build).filter((n) => !/^[\x21-\x7e]+$/.test(n))).toEqual([]);
+	});
+});
+
+describe('interface languages', () => {
+	// English is a lazy chunk like every other language (#592): its texts are in exactly one script, which only a dynamic
+	// import() reaches.
+	const build = join(web, 'build');
+	it.skipIf(!existsSync(build))('the English catalogue is one lazy chunk, outside the first load', () => {
+		const english = JSON.parse(readFileSync(join(web, 'src', 'lib', 'i18n', 'messages', 'en', 'app.json'), 'utf8'))[
+			'app.maintenance.updating'
+		] as string;
+		const scripts = (dir: string): string[] =>
+			readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+				e.isDirectory() ? scripts(join(dir, e.name)) : e.name.endsWith('.js') ? [join(dir, e.name)] : []
+			);
+		const holding = scripts(join(build, '_app', 'immutable')).filter((f) =>
+			readFileSync(f, 'utf8').includes(english)
+		);
+		expect(holding).toHaveLength(1);
+		expect(holding[0]).toContain(join('_app', 'immutable', 'chunks'));
+		// A static import would make the bundler move English into a chunk the first load imports, still one file: so
+		// every script that names the English chunk names it only in a dynamic import().
+		const name = basename(holding[0]);
+		const count = (text: string, part: string): number => text.split(part).length - 1;
+		for (const f of scripts(join(build, '_app', 'immutable'))) {
+			const text = readFileSync(f, 'utf8');
+			expect(count(text, name), f).toBe(count(text, `import(\`./${name}\`)`));
+		}
 	});
 });
