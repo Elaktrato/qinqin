@@ -50,7 +50,7 @@
 	"scripts.mode.typeHint": "用键盘输入字母",
 	"scripts.mode.write": "书写",
 	"scripts.mode.writeHint": "一笔一画地写出字母",
-	"scripts.mode.writeMissing": "书写需要服务器上安装日语笔画数据（KanjiVG）：请管理员在“设置”中的“数据包”里安装。",
+	"scripts.mode.writeMissing": "书写需要服务器上安装日语笔画数据（KanjiVG）：请管理员在“设置”中的“词典与数据包”里安装。",
 	"scripts.noSystems": "这种语言没有可在此练习的文字。",
 	"scripts.noSystemsTitle": "没有文字",
 	"scripts.pendingDropped": "{count, plural, other {离线时积压的答案过多，有 # 个待发送的答案已被丢弃。它们不会计入你的进度。}}",

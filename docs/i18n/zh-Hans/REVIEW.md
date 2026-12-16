@@ -32,3 +32,5 @@ knowing that nobody who reads Chinese is available to review it; a native reader
 - **PR review round 1.** The level deck is 分级牌组 everywhere (`groups.defaults.decks.*` had 级别牌组); the sign-in
   provider's groups are 用户组 (`admin.signin.field.groupsClaim*`, `admin.signin.rules.adminWarning`, `.none`,
   `admin.signups.providerAdmin`), so they read apart from qinqin's own 小组 on the same screen.
+- **PR review round 2.** Level sessions are 级别学习 (`courses.graduation.levels.title`); the packs screen is quoted as
+  “词典与数据包” (`study.order.noPack`, `scripts.mode.writeMissing`).

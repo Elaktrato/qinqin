@@ -274,7 +274,7 @@
 	"study.order.loadFailed": "无法加载顺序选项。请稍后重试。",
 	"study.order.missingLevels": "此顺序所需的分级词表未安装；改为按添加顺序。",
 	"study.order.mixed": "你的牌组使用不同的顺序：按添加顺序。",
-	"study.order.noPack": "未安装{language}的词频表。管理员可以在“设置”中的“数据”添加；请参阅“数据与许可协议”。",
+	"study.order.noPack": "未安装{language}的词频表。管理员可以在“设置”中的“词典与数据包”添加；请参阅“数据与许可协议”。",
 	"study.order.noPackFallback": "未安装{language}的词频表；改为按添加顺序。",
 	"study.order.notAvailable": "{order}（不可用）",
 	"study.order.offline": "词频顺序需要联网；改为按添加顺序。",

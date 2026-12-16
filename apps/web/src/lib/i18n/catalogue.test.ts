@@ -63,8 +63,8 @@ describe('key scheme', () => {
 });
 
 describe('the catalogue folders (#477)', () => {
-	it('holds en, de, ja and notes, and nothing but folders', () => {
-		expect(folders).toEqual(expect.arrayContaining(['en', 'de', 'ja', 'notes']));
+	it('holds en, de, ja, zh-Hans and notes, and nothing but folders', () => {
+		expect(folders).toEqual(expect.arrayContaining(['en', 'de', 'ja', 'zh-Hans', 'notes']));
 		expect(readdirSync(dir).filter((f) => !folders.includes(f))).toEqual([]);
 	});
 

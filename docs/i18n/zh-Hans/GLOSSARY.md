@@ -188,6 +188,7 @@ Rows added while translating go into the sections above or a new section, with t
 | natural voice | 自然语音 | |
 | word tiles | 词块 | |
 | level scheme | 分级体系 | |
+| level session | 级别学习 | |
 | forecast | 复习预测 (Progress tab: 预测) | |
 | quota | 配额 | |
 | terms of use / privacy policy | 使用条款 / 隐私政策 | |
