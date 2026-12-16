@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"net/http"
 	"os"
+	"strings"
 	"testing"
 
 	"qinqin/internal/lang"
@@ -41,6 +42,18 @@ func getWithLanguage(t *testing.T, tsURL, path, token, language string) (*http.R
 		t.Fatalf("GET %s: %v", path, err)
 	}
 	return resp, body
+}
+
+// wantVaryOnLanguage: an answer whose glosses follow glossPreference says
+// so in Vary, so no cache hands one language's body to another.
+func wantVaryOnLanguage(t *testing.T, what string, resp *http.Response) {
+	t.Helper()
+	vary := strings.Join(resp.Header.Values("Vary"), ", ")
+	for _, h := range []string{"X-Qinqin-Interface-Language", "Accept-Language"} {
+		if !strings.Contains(vary, h) {
+			t.Errorf("%s: Vary %q lacks %s", what, vary, h)
+		}
+	}
 }
 
 func TestCharactersFollowInterfaceLanguageHeader(t *testing.T) {
@@ -114,6 +127,7 @@ func TestFrequencyTopFollowsInterfaceLanguageHeader(t *testing.T) {
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("%s: status %d", language, resp.StatusCode)
 		}
+		wantVaryOnLanguage(t, "frequency top", resp)
 		var got struct {
 			Entries []struct {
 				Rank  int    `json:"rank"`
@@ -202,7 +216,14 @@ func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
 			GlossLanguage string   `json:"glossLanguage"`
 		} `json:"senseGroups"`
 	}
-	decodeJSON(t, doJSON(t, http.MethodGet, tsURL, fmt.Sprintf("/api/entries/%d", id), "", nil), &got)
+	resp, body := getWithLanguage(t, tsURL, fmt.Sprintf("/api/entries/%d", id), "", "es")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("entry: status %d: %s", resp.StatusCode, body)
+	}
+	wantVaryOnLanguage(t, "entry", resp)
+	if err := json.Unmarshal(body, &got); err != nil {
+		t.Fatal(err)
+	}
 	langs := map[string]string{}
 	for _, s := range got.Senses {
 		langs[s.Gloss] = s.GlossLanguage
@@ -215,4 +236,21 @@ func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
 	if langs["hacer"] != "es" || langs["to do"] != "en" {
 		t.Errorf("gloss languages = %v, want hacer es, to do en", langs)
 	}
+}
+
+// TestSearchAndStarterSetVaryOnLanguage: the search hits' first glosses
+// and a starter set's glosses follow glossPreference, so both vary on it.
+func TestSearchAndStarterSetVaryOnLanguage(t *testing.T) {
+	ts, _, _ := newServerWithDir(t)
+	token := registerUser(t, ts.URL, "alice", "")
+	resp, body := getWithLanguage(t, ts.URL, "/api/search?q=hao&lang=zh", "", "es")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("search: status %d: %s", resp.StatusCode, body)
+	}
+	wantVaryOnLanguage(t, "search", resp)
+	resp, body = getWithLanguage(t, ts.URL, "/api/starter-sets/starter-ja", token, "es")
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("starter set: status %d: %s", resp.StatusCode, body)
+	}
+	wantVaryOnLanguage(t, "starter set", resp)
 }

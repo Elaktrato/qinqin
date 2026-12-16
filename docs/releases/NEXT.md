@@ -23,6 +23,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
+  re-import one whose meanings are in another language to get its meaning language.
 
 ## Changed
 

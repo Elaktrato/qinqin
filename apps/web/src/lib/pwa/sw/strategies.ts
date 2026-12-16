@@ -122,6 +122,9 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	if (credential === null) return d.fetch(req);
 	const name = await d.digest(credential);
 	const key = new URL(apiCacheKey(req.url, req.headers.get(LANGUAGE_HEADER)), d.origin).href;
+	// The key without the language: a copy saved before the read was kept per language (an older worker) answers
+	// until the language's own copy replaces it.
+	const plain = new URL(apiCacheKey(req.url, null), d.origin).href;
 	// A session signed out on this device: open() would re-create its partition.
 	if (await revoked(d, name)) return d.fetch(req);
 	const cache = await d.caches.open(name);
@@ -130,7 +133,7 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 		d,
 		d.timeouts.api,
 		async () => {
-			const hit = await cache.match(key);
+			const hit = (await cache.match(key)) ?? (key !== plain ? await cache.match(plain) : undefined);
 			return hit ? marked(hit) : undefined;
 		},
 		async (res) => {
@@ -156,6 +159,7 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 				}
 				headers.delete('content-length');
 				await cache.put(key, new Response(body, { status: 200, statusText: copy.statusText, headers }));
+				if (key !== plain) await cache.delete(plain);
 			} catch {
 				// Quota or a closed cache: the live response is still returned.
 			}

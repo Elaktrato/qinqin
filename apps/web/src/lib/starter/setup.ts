@@ -232,20 +232,3 @@ export function meaningStep(
 	if (wanted === null || wanted.join() === ws.storedOrder.join()) return null;
 	return wanted;
 }
-
-/**
- * storedGlossChoice: the meaning language a stored order chose for a study language: the gloss language of its first
- * dictionary of that language; undefined when the order names none.
- */
-export function storedGlossChoice(
-	dictionaries: readonly SetupDictionary[],
-	language: string,
-	order: readonly number[]
-): string | undefined {
-	const mine = ofLanguage(dictionaries, language);
-	for (const id of order) {
-		const d = mine.find((x) => x.id === id);
-		if (d !== undefined) return glossLanguageOf(d);
-	}
-	return undefined;
-}

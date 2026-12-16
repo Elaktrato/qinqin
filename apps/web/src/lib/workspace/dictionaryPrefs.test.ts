@@ -164,6 +164,28 @@ describe('the default order: dictionaries in the interface language first', () =
 		expect(moveDictionaryTo(dicts, [], 1, 3, 'es')).toEqual([2, 4, 3, 1]);
 	});
 
+	it("without the installed list (loading, or the browser add-on) the senses' own glossLanguage ranks them", () => {
+		const glossed = [
+			{ dictionaryId: 1, dictionaryName: 'd1', gloss: 'eat', glossLanguage: 'en' },
+			{ dictionaryId: 2, dictionaryName: 'd2', gloss: 'comer', glossLanguage: 'es' },
+			{ dictionaryId: 3, dictionaryName: 'd3', gloss: 'essen', glossLanguage: 'de' }
+		];
+		const empty = dictionaryPrefs(ws({}), { dictionaries: [], language: 'es' });
+		expect(empty.defaultLanguage).toBe('es');
+		expect(lookupSenses(glossed, empty).map((s) => s.dictionaryId)).toEqual([2, 1, 3]);
+		expect(entrySenses(glossed, empty).map((s) => s.dictionaryId)).toEqual([2, 1, 3]);
+		// The list knows 1 and 3 only: 2 (unknown to it) still ranks by its senses' language.
+		const partial = dictionaryPrefs(ws({}), {
+			dictionaries: [{ id: 3, glossLanguage: 'de' }, { id: 1 }],
+			language: 'es'
+		});
+		expect(entrySenses(glossed, partial).map((s) => s.dictionaryId)).toEqual([2, 1, 3]);
+		// A stored order wins over the senses' languages.
+		const stored = dictionaryPrefs(ws({ [DICTIONARY_ORDER_KEY]: [3] }), { dictionaries: [], language: 'es' });
+		expect(stored.defaultLanguage).toBeUndefined();
+		expect(entrySenses(glossed, stored).map((s) => s.dictionaryId)).toEqual([3, 1, 2]);
+	});
+
 	it('without the installed dictionaries nothing changes', () => {
 		const prefs = dictionaryPrefs(ws({}));
 		expect(prefs.order).toEqual([]);

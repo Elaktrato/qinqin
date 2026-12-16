@@ -111,6 +111,26 @@ describe('api: an entry is kept per interface language', () => {
 	});
 });
 
+describe('api: an entry saved before it was kept per language', () => {
+	it('answers for any language until the language copy replaces it, then is gone', async () => {
+		const cache = await caches.open(await partitionName('Bearer a'));
+		// An older worker kept the entry under its plain key.
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'school' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a' }));
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7`]);
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const old = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect(old.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await old.json()).meaning).toBe('school');
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'escuela' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7?_interfaceLanguage=es`]);
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const es = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect((await es.json()).meaning).toBe('escuela');
+	});
+});
+
 describe('api: network-first, partitioned by credential', () => {
 	const URL1 = '/api/workspaces';
 

@@ -14,7 +14,7 @@ import {
 	type OfflineDictionaryRow,
 	type Overlay
 } from '#lib/api/offline.ts';
-import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
+import { glossLanguageUpdates, metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
 import { OfflineDB, type DictionaryRecord, type InstalledRevision, type StrokeFileRecord } from './db';
@@ -186,6 +186,8 @@ export class OfflineDictionaries {
 			});
 			for (const step of steps) await this.#apply(db, step);
 			if (local === null) await db.ensureInstance(cat.instanceId);
+			if (steps.every((s) => s.kind !== 'reset'))
+				for (const rec of glossLanguageUpdates(cat, await db.dictionaries())) await db.putDictionary(rec);
 			await this.load();
 			await this.#refreshOverlays(db, userId);
 			await this.#syncRules();

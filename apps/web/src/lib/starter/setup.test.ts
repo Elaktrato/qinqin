@@ -7,7 +7,6 @@ import {
 	PACES,
 	defaultGlossChoice,
 	meaningStep,
-	storedGlossChoice,
 	endTarget,
 	featureChoices,
 	glossChoices,
@@ -216,13 +215,6 @@ describe('the meaning language (step 2)', () => {
 		expect(meaningStep(dicts, { language: 'ja', storedOrder: [3, 1, 2, 9] }, [9], 'en', 'en')).toEqual([
 			1, 2, 3, 9
 		]);
-	});
-
-	it("the stored choice: the gloss language of the first of the language's dictionaries in the order", () => {
-		expect(storedGlossChoice(dicts, 'ja', [9, 3, 1, 2])).toBe('de');
-		expect(storedGlossChoice(dicts, 'ja', [1, 2])).toBe('en');
-		expect(storedGlossChoice(dicts, 'ja', [5])).toBeUndefined();
-		expect(storedGlossChoice(dicts, 'ja', [])).toBeUndefined();
 	});
 
 	it('an empty order is written only as a reset', () => {

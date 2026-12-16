@@ -6,7 +6,8 @@
 	// Step 2 also asks, per language whose dictionaries offer meanings in more than one language and whose workspace
 	// has no dictionary order yet, which one to show first (the workspace's dictionary order, written only when the
 	// choice differs from the default order; setup.ts asksMeaning, meaningWrite). A workspace whose order Setup wrote
-	// in this run is asked again after going back, its choice preselected (meaningStep, storedGlossChoice).
+	// in this run is asked again after going back (meaningStep), the choice made then still selected: it is kept in
+	// this screen's state, which going back within the same mount keeps (a reload starts from the default again).
 	//
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
@@ -56,7 +57,6 @@
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
-		storedGlossChoice,
 		type MeaningWorkspace,
 		type StartChoice
 	} from './setup';
@@ -137,14 +137,11 @@
 	const dictionaries = $derived(session.dictionaries.list);
 	let meanings = $state<Record<number, string>>({});
 	// The workspaces whose order Setup itself wrote in this run, each with its stored order before that: after going
-	// back they are asked again (from that order), the stored choice preselected.
+	// back they are asked again (from that order). Setup writes an order only for a choice made here, so `meanings`
+	// still holds it then.
 	let wrote = $state<Record<number, number[]>>({});
 	const meaningOf = (ws: Workspace): string =>
-		meanings[ws.id] ??
-		(wrote[ws.id] !== undefined
-			? storedGlossChoice(dictionaries, ws.language, dictionaryPrefs(ws).order)
-			: undefined) ??
-		defaultGlossChoice(glossChoices(dictionaries, ws.language), getLanguage());
+		meanings[ws.id] ?? defaultGlossChoice(glossChoices(dictionaries, ws.language), getLanguage());
 	const meaningWorkspace = (ws: Workspace): MeaningWorkspace => ({
 		language: ws.language,
 		storedOrder: wrote[ws.id] ?? dictionaryPrefs(ws).order

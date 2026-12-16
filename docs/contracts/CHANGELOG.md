@@ -28,9 +28,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
   language (a workspace's own included) on its own-origin API requests, never cross-origin (the Android app, the
   add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
-  unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers vary on it (`Vary:
+  unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers (search, the
+  compounds, homophones and measure-word words answers included) vary on it (`Vary:
   X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` per
-  language (`pwa/README.md`).
+  language, a copy saved before under the plain key answering until the language's own replaces it (`pwa/README.md`).
+- A client without the installed dictionaries' list (still loading, or the browser add-on, which does not read
+  `GET /api/dictionaries`) ranks the senses of an entry or a lookup by each sense's own `glossLanguage` when the
+  person has not ordered their dictionaries. An offline dictionary kept before this version gets the catalogue row's
+  `glossLanguage` at the next check, without a download.
 - **Changed: every sense names its gloss language.** `glossLanguage` on each row of `senses` and `senseGroups` of
   `GET`/`PUT /api/entries/{id}`, on each sense of `GET /api/lookup`, and on each of the `glosses` of
   `GET /api/search` and the homophones and compounds answers (`dictionary/*.json`); a client sets a gloss's `lang`

@@ -133,7 +133,7 @@ describe('Setup', () => {
 			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
 		});
 
-		it('after going back, a workspace whose order Setup wrote is asked again with its choice, and can change it', async () => {
+		it('after going back (the same mount), a workspace whose order Setup wrote is asked again, the choice kept in its state', async () => {
 			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
 			// The write lands in the workspace's settings, as the real one does.
 			deps.setDictionaryOrder = vi.fn(async (id: number, order: number[]) => {
@@ -148,6 +148,9 @@ describe('Setup', () => {
 			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
 			setUrl('/setup?step=3&ws=13');
 			await screen.findByRole('radio', { name: 'Serious · 40 min' });
+			// The stored order changes meanwhile (English first): the screen shows the choice it keeps, not the store's.
+			const english = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [english], current: english }));
 			// Back.
 			setUrl('/setup?step=2&ws=13');
 			await waitFor(() => expect(meanings()).toBeTruthy());

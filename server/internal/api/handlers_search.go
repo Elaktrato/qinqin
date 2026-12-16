@@ -62,6 +62,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	gloss := s.glossPreference(r)
+	varyGlossPreference(w)
 	out := make([]searchHit, len(hits))
 	for i, h := range hits {
 		if h.Source == "written" && h.Entry.Language == "ja" {
