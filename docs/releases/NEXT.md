@@ -26,6 +26,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
+  English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
+  dictionaries come first for people whose interface language they match, also for the one meaning on cards, lessons
+  and search rows, until you order your dictionaries yourself; Setup asks which language the meanings should be in
+  when a language's dictionaries offer more than one, and Settings → Dictionaries names each one's meaning language.
+  The packs themselves come later (contract 191, migration 137).
 - **Ancient script forms of characters (#312).** A character's page (and its card in a course lesson) shows, under
   its origin, how it was written in oracle bone, bronze, seal and clerical script, as far as Wikimedia Commons' Ancient
   Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
