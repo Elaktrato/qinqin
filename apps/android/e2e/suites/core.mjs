@@ -345,10 +345,21 @@ export async function run(ctx) {
 			return { names: [...n.querySelectorAll('a')].map((a) => a.textContent.trim()), more: !![...n.querySelectorAll('button')].find((b) => b.textContent.trim().startsWith('More')), bottom: r.bottom, innerHeight, width: innerWidth };
 		})()`);
 			await ctx.cdp.eval("location.assign('/')");
-			await waitFor('the bar', () => ctx.cdp.eval(`!!${NAV}`), { timeout: 30_000 });
-			const bar = await barNow();
-			if (bar.names.join() !== 'Study,Read,Dictionary,Progress,Community')
-				throw new Error(`bar items: ${JSON.stringify(bar)}`);
+			// The bar is there before the feature switches have loaded (Study, Read and Progress follow them), and the
+			// old page's bar can answer before the reload: wait for the five places, as for the pinned bar below.
+			let bar;
+			try {
+				bar = await waitFor(
+					'the five places',
+					async () => {
+						const b = await barNow();
+						return b.names.join() === 'Study,Read,Dictionary,Progress,Community' ? b : null;
+					},
+					{ timeout: 30_000, interval: 300 }
+				);
+			} catch (err) {
+				throw new Error(`bar items: ${JSON.stringify(await barNow().catch(() => null))}`, { cause: err });
+			}
 			if (bar.more) throw new Error(`More with only the five places: ${JSON.stringify(bar)}`);
 			// Edge to edge: the bar's band reaches the bottom of the viewport (its own padding keeps the items above the
 			// system bar), so its bottom is the viewport's within a pixel of rounding either way.
