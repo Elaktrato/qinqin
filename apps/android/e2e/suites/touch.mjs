@@ -5,6 +5,7 @@
 // pointercancel, the page did not scroll, no text selection and no context menu appeared, and the stroke was
 // judged (the outline of the stroke turns filled; the tone pad's label names the tone). Finally an informational
 // probe of the screen edge (the back gesture zone) is recorded.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { adb, screenshot, waitFor } from '../lib.mjs';
 import { addCards, useLearner } from './common.mjs';
 import { BOX, INSTRUMENT, READ, padProblems, sameBox } from '../touchcheck.mjs';
@@ -218,7 +219,7 @@ export async function run(ctx) {
 			screenshot('touch-03-tone-pad');
 			const problems = inst === null ? ['no tone pad'] : padProblems(inst, t, count);
 			if (labelsAfter.some((l, i) => l === labelsBefore[i]))
-				problems.push(`labels did not change: ${JSON.stringify(labelsAfter)}`);
+				problems.push(`labels did not change: ${jsLiteral(labelsAfter)}`);
 			num.tonePad = { pads: count, labelsBefore, labelsAfter, events: t };
 			if (problems.length > 0) throw new Error(problems.join('; '));
 			await clickNamed(ctx.cdp, 'Check');

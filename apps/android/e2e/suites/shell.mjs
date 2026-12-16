@@ -3,6 +3,7 @@
 // offline study session of the first learner's four cards, a restart with the reviews unsent, going online, and the
 // exactly-once check on the server (also after two more restarts). recoverOnline() puts the device back online for
 // the suites after it, whatever step this one ended on.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { PKG, adb, appPid, connectPage, screenshot, waitFor } from '../lib.mjs';
 import { airplaneOn, bodyText, launch, outboxCount, radiosOn, rendered, resendWindow, stopped } from '../app.mjs';
 import { SW_STATE } from '../diagnose.mjs';
@@ -43,7 +44,7 @@ const FILL = (cap, chunk) => `(async () => {
 /** Clicks the first enabled button whose text starts with `label` (an element click, not a touch); false when none. */
 const clickButton = (cdp, label, scope = 'button') =>
 	cdp.eval(
-		`(() => { const b = [...document.querySelectorAll(${JSON.stringify(scope)})].find((x) => x.textContent.trim().startsWith(${JSON.stringify(label)}) && !x.disabled); if (!b) return false; b.click(); return true; })()`
+		`(() => { const b = [...document.querySelectorAll(${jsLiteral(scope)})].find((x) => x.textContent.trim().startsWith(${jsLiteral(label)}) && !x.disabled); if (!b) return false; b.click(); return true; })()`
 	);
 
 /** The Capacitor bridge's log lines for one plugin method so far (logcat, tag Capacitor). */
@@ -74,16 +75,16 @@ export async function run(ctx) {
 			return { kinds, zh, ja, perm, pending, buzz, lan };
 		})()`);
 			for (const [n, k] of Object.entries(r.kinds))
-				if (k === 'undefined') throw new Error(`${n} is missing: ${JSON.stringify(r)}`);
+				if (k === 'undefined') throw new Error(`${n} is missing: ${jsLiteral(r)}`);
 			if (typeof r.zh.available !== 'boolean' || typeof r.ja.available !== 'boolean')
-				throw new Error(`speech answers: ${JSON.stringify(r)}`);
+				throw new Error(`speech answers: ${jsLiteral(r)}`);
 			if (!['granted', 'denied', 'prompt'].includes(r.perm.state) || !Array.isArray(r.pending.ids))
 				throw new Error(JSON.stringify(r));
 			// Android 17's local network permission (#459) does not exist below API 37: the shell must say "granted",
 			// or a server on the home network would be held back on every older phone.
 			const api = Number(adb(['shell', 'getprop', 'ro.build.version.sdk']));
 			if (api < 37 ? r.lan.state !== 'granted' : !['granted', 'denied', 'prompt'].includes(r.lan.state))
-				throw new Error(`local network permission on API ${api}: ${JSON.stringify(r.lan)}`);
+				throw new Error(`local network permission on API ${api}: ${jsLiteral(r.lan)}`);
 			num.nativePlugins = r;
 			return r;
 		}
@@ -187,12 +188,12 @@ export async function run(ctx) {
 					`attempt ${attempt}: ${alive ? 'app alive' : 'app was dead, relaunched'}, replan seen: ${!!replan}`
 				);
 				const perm = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinNotifications.permission()');
-				if (perm.state !== 'granted') throw new Error(`permission: ${JSON.stringify(perm)}`);
+				if (perm.state !== 'granted') throw new Error(`permission: ${jsLiteral(perm)}`);
 				await ctx.cdp.eval(
 					`window.Capacitor.Plugins.QinqinNotifications.schedule({ id: 4242, title: 'qinqin e2e reminder', body: 'ready', at: Date.now() + 4000, channel: { id: 'e2e', name: 'E2E' }, route: '/stats' })`
 				);
 				const pending = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinNotifications.pending()');
-				if (!pending.ids.includes(4242)) throw new Error(`not pending: ${JSON.stringify(pending)}`);
+				if (!pending.ids.includes(4242)) throw new Error(`not pending: ${jsLiteral(pending)}`);
 				const scheduledPid = appPid();
 				const got = await waitFor(
 					'the notification',
@@ -228,7 +229,7 @@ export async function run(ctx) {
 			]);
 			const forgedRoute = async () => {
 				const queued = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinShare.takeIncoming()');
-				if ((queued?.items || []).some((i) => i.kind === 'route')) return `queued: ${JSON.stringify(queued)}`;
+				if ((queued?.items || []).some((i) => i.kind === 'route')) return `queued: ${jsLiteral(queued)}`;
 				return before !== '/stats' && (await ctx.cdp.eval('location.pathname')) === '/stats' ? 'opened' : false;
 			};
 			const forged =
@@ -438,7 +439,7 @@ export async function run(ctx) {
 			);
 			if (state === 'done') break;
 			const word = await ctx.cdp.eval(
-				`(${JSON.stringify(WORDS)}).find((w) => (document.querySelector("article")?.innerText || "").includes(w)) || null`
+				`(${jsLiteral(WORDS)}).find((w) => (document.querySelector("article")?.innerText || "").includes(w)) || null`
 			);
 			if (!word) throw new Error('could not read the card word');
 			const first = !seen.has(word);
@@ -462,7 +463,7 @@ export async function run(ctx) {
 			);
 			screenshot('06-offline-session-done-failed');
 			throw new Error(
-				`${e.message}; offline note: ${JSON.stringify(note)}; page: ${JSON.stringify((await bodyText(ctx.cdp)).slice(0, 300))}`
+				`${e.message}; offline note: ${jsLiteral(note)}; page: ${jsLiteral((await bodyText(ctx.cdp)).slice(0, 300))}`
 			);
 		});
 		screenshot('06-offline-session-done');

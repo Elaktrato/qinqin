@@ -6,6 +6,7 @@
 // reflows while composing), Enter during composition does nothing, the committed text arrives whole (no lost or
 // doubled characters), and Enter after the commit does what it should. The manual keyboards (Gboard Pinyin, Gboard
 // Japanese, handwriting) are in docs/superpowers/checklists/android-ime.md.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { screenshot, sleep, waitFor } from '../lib.mjs';
 import { addCards, setCardTypes, useLearner } from './common.mjs';
 import {
@@ -118,7 +119,7 @@ export async function run(ctx) {
 		const scope = '[role=dialog] [role=switch], dialog[open] [role=switch]';
 		await waitFor(
 			'the study setup (a card-kind switch enabled)',
-			() => ctx.cdp.eval(`[...document.querySelectorAll(${JSON.stringify(scope)})].some((x) => !x.disabled)`),
+			() => ctx.cdp.eval(`[...document.querySelectorAll(${jsLiteral(scope)})].some((x) => !x.disabled)`),
 			{ timeout: 40_000, interval: 300 }
 		);
 		for (const [name, want] of [
@@ -197,9 +198,7 @@ export async function run(ctx) {
 			await settled(ctx.cdp, field, (v) => v === '今天我去了学校。');
 			const text = await value(ctx.cdp, field);
 			if (text !== '今天我去了学校。')
-				throw new Error(
-					`the editor holds ${JSON.stringify(text)} (during composition: ${JSON.stringify(during)})`
-				);
+				throw new Error(`the editor holds ${jsLiteral(text)} (during composition: ${jsLiteral(during)})`);
 			await waitText(ctx.cdp, /Saved/, { timeout: 20_000 });
 			const saved = await waitFor(
 				'the entry on the server',

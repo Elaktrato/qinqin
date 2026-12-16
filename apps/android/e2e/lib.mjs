@@ -1,5 +1,6 @@
 // Helpers of the emulator job (#35): adb, a dependency-free Chrome DevTools Protocol client over Node's global
 // WebSocket, and a step recorder that prints a machine-readable summary. No Playwright, no `ws`.
+import { jsLiteral } from './jsLiteral.mjs';
 import { execFileSync, spawn } from 'node:child_process';
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -225,7 +226,7 @@ export async function connectPage(prefix, { timeout = 60_000 } = {}) {
 				await cdp.send('Runtime.evaluate', { expression: '1+1', returnByValue: true }, 8_000);
 			} catch (err) {
 				console.log(
-					`target ${pages[0].url} did not answer (${err.message}); targets: ${JSON.stringify(pages.map((p) => p.url))}`
+					`target ${pages[0].url} did not answer (${err.message}); targets: ${jsLiteral(pages.map((p) => p.url))}`
 				);
 				cdp.close();
 				return null;
@@ -274,7 +275,7 @@ export async function waitForPage(cdp, origin, what, fn, opts, record = () => {}
 	} catch (err) {
 		const state = await pageState(cdp, origin);
 		record(state);
-		throw new Error(`${err.message}; page: ${state.reading}; ${JSON.stringify({ ...state, reading: undefined })}`, {
+		throw new Error(`${err.message}; page: ${state.reading}; ${jsLiteral({ ...state, reading: undefined })}`, {
 			cause: err
 		});
 	}

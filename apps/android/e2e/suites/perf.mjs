@@ -3,6 +3,7 @@
 // the shell suite), the load timeline of Home, the card flip latency over a study session, five client-side route
 // transitions, the JS heap after the session and a long chapter, and jank from `dumpsys gfxinfo` while a long
 // reader chapter is scrolled with real swipes. Everything lands in summary.json (numbers.perf) and perf.json.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OUT, adb, sleep, waitFor } from '../lib.mjs';
@@ -159,7 +160,7 @@ export async function run(ctx) {
 				window.__nav = {};
 				addEventListener('click', () => { __nav.t0 = performance.now(); }, { capture: true, once: true });
 				const tick = () => {
-					if (location.pathname === ${JSON.stringify(path)} && (document.querySelector('main, h1')?.innerText || '').trim().length > 0) requestAnimationFrame(() => requestAnimationFrame(() => { __nav.t1 = performance.now(); }));
+					if (location.pathname === ${jsLiteral(path)} && (document.querySelector('main, h1')?.innerText || '').trim().length > 0) requestAnimationFrame(() => requestAnimationFrame(() => { __nav.t1 = performance.now(); }));
 					else requestAnimationFrame(tick);
 				};
 				requestAnimationFrame(tick);

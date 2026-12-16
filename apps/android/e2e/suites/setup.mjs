@@ -2,6 +2,7 @@
 // the APK, the first-run screen (address, the plain-http warning, Open), the web app on the server's origin, the
 // title-bar check (#283) on both screens, and the first sign-in with the service worker in control. A failure here
 // ends the run (rec.failed): every suite needs a signed-in app.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { execFileSync } from 'node:child_process';
 import { join } from 'node:path';
 import { PKG, adb, connectPage, gmsSettled, screenshot, waitFor } from '../lib.mjs';
@@ -144,7 +145,7 @@ export async function run(ctx) {
 		for (let attempt = 1; ; attempt++) {
 			try {
 				await ctx.cdp.eval(
-					`(() => { const i = document.getElementById("address"); i.value = ${JSON.stringify(ctx.ORIGIN)}; document.getElementById("form").requestSubmit(); })()`
+					`(() => { const i = document.getElementById("address"); i.value = ${jsLiteral(ctx.ORIGIN)}; document.getElementById("form").requestSubmit(); })()`
 				);
 				await waitFor(
 					'the check to finish',
@@ -206,7 +207,7 @@ export async function run(ctx) {
 		const appToken = await appSessionToken(ctx.HOST, learnerA.username, learnerA.password);
 		await newDocument(
 			ctx.cdp,
-			() => ctx.cdp.eval(`localStorage.setItem('qinqin.token', ${JSON.stringify(appToken)}); location.reload()`),
+			() => ctx.cdp.eval(`localStorage.setItem('qinqin.token', ${jsLiteral(appToken)}); location.reload()`),
 			'the signed-in page',
 			{ timeout: 60_000 }
 		);

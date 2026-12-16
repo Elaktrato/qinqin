@@ -3,6 +3,7 @@
 // through DevTools: no horizontal overflow, no uncaught error, the bottom bar covering nothing at the end of the
 // page, header text not clipped, tap targets of the bar and the top bar at least 44 px (other small targets are
 // listed in the summary, not failed). The theme is switched with the real control (Settings, Appearance).
+import { jsLiteral } from '../jsLiteral.mjs';
 import { screenshot, waitFor } from '../lib.mjs';
 import { FRAMES, steady } from '../waits.mjs';
 import { clickNamed, click, collectErrors, find, waitText, workspaceRow, NAV } from '../page.mjs';
@@ -121,7 +122,7 @@ export async function run(ctx) {
 		if (inv.covered > 2 && !name.startsWith('overlay-'))
 			smallTargets[`${theme}/${name}/barCoversEnd`] = inv.covered; // heuristic (nested scrollers): listed, checked by eye on the screenshot
 		if (inv.clipped.length > 0) smallTargets[`${theme}/${name}/clipped`] = inv.clipped; // listed for the hand checklist, not failed: a label may be cut on purpose
-		if (inv.barSmall.length > 0) problems.push(`bar targets under 44px: ${JSON.stringify(inv.barSmall)}`);
+		if (inv.barSmall.length > 0) problems.push(`bar targets under 44px: ${jsLiteral(inv.barSmall)}`);
 		if (inv.headerSmall.length > 0) smallTargets[`${theme}/${name}/header`] = inv.headerSmall;
 		if (inv.textLength < 10) problems.push('the page is empty');
 		const newErrors = errors.slice(before);
@@ -144,7 +145,7 @@ export async function run(ctx) {
 			const seen = [];
 			for (const [name, url] of routes()) {
 				try {
-					await ctx.cdp.eval(`location.assign(${JSON.stringify(url)})`);
+					await ctx.cdp.eval(`location.assign(${jsLiteral(url)})`);
 					await waitFor(
 						`${name} to render`,
 						async () =>

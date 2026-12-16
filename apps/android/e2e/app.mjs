@@ -1,5 +1,6 @@
 // The app on the emulator (#35, #594): start, stop and cold-start it, attach to its page again after an unplanned
 // relaunch, airplane mode, the title-bar check, and the waits that stand where fixed pauses used to.
+import { jsLiteral } from './jsLiteral.mjs';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { OUT, PKG, adb, appPid, connectPage, pidofProbe } from './lib.mjs';
@@ -213,7 +214,7 @@ export async function noTitleBar(ctx, where, relaunch) {
 			adb(['shell', 'dumpsys', 'webviewupdate'], { soft: true })
 		)?.[1] ?? 'unknown';
 	const r = { ...windowChrome(xml, PKG, statusBarBottom(windows, xml)), webview };
-	if (!r.ok) throw new Error(`title bar check (${where}): ${JSON.stringify(r)}`);
+	if (!r.ok) throw new Error(`title bar check (${where}): ${jsLiteral(r)}`);
 	return r;
 }
 

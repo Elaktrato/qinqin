@@ -1,4 +1,5 @@
 // Shared by the suites of the emulator driver (#37): seed data through the API and a generated strokes pack.
+import { jsLiteral } from '../jsLiteral.mjs';
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
@@ -107,7 +108,7 @@ export async function appSessionToken(host, username, password) {
 	});
 	const body = await res.json();
 	if (body.status !== 'ok' || !body.token)
-		throw new Error(`app login ${username}: ${JSON.stringify({ ...body, token: undefined })}`);
+		throw new Error(`app login ${username}: ${jsLiteral({ ...body, token: undefined })}`);
 	return body.token;
 }
 
@@ -120,7 +121,7 @@ export async function apiLogin(ctx, user) {
 	});
 	const body = await res.json();
 	if (body.status !== 'ok' || !body.token)
-		throw new Error(`login ${user.username}: ${JSON.stringify({ ...body, token: undefined })}`);
+		throw new Error(`login ${user.username}: ${jsLiteral({ ...body, token: undefined })}`);
 	user.token = body.token;
 	user.api = ctx.api(body.token);
 	user.ws = Object.fromEntries((await user.api('/api/workspaces')).map((w) => [w.language, w.id]));
@@ -281,7 +282,7 @@ export async function useLearner(ctx, user) {
 	await ctx.cdp.eval(`(async () => {
 		localStorage.clear();
 		for (const d of (await indexedDB.databases?.()) || []) indexedDB.deleteDatabase(d.name);
-		localStorage.setItem('qinqin.token', ${JSON.stringify(await appSessionToken(ctx.HOST, user.username, user.password))});
+		localStorage.setItem('qinqin.token', ${jsLiteral(await appSessionToken(ctx.HOST, user.username, user.password))});
 		location.assign('/');
 	})()`);
 	await waitFor(
@@ -317,7 +318,7 @@ export async function setMode(ctx, mode, click) {
 		`the ${mode} scheme`,
 		() =>
 			ctx.cdp.eval(
-				`document.documentElement.dataset.scheme === ${JSON.stringify(mode === 'dark' ? 'dark' : 'light')}`
+				`document.documentElement.dataset.scheme === ${jsLiteral(mode === 'dark' ? 'dark' : 'light')}`
 			),
 		{ timeout: 15_000, interval: 300 }
 	);

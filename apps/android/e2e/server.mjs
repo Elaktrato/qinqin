@@ -1,5 +1,6 @@
 // The driver's own qinqin server (#35): started from E2E_BIN on 127.0.0.1:<port> over a throw-away data directory,
 // stopped and started again by the offline steps, and an API client per token.
+import { jsLiteral } from './jsLiteral.mjs';
 import { spawn } from 'node:child_process';
 import { createWriteStream } from 'node:fs';
 import { join } from 'node:path';
@@ -66,7 +67,7 @@ export async function login(host, username, password, deviceName) {
 		})
 	).json();
 	if (body.status !== 'ok' || !body.token)
-		throw new Error(`login ${username}: ${JSON.stringify({ ...body, token: undefined })}`);
+		throw new Error(`login ${username}: ${jsLiteral({ ...body, token: undefined })}`);
 	return body.token;
 }
 

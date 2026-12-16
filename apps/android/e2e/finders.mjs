@@ -3,7 +3,9 @@
 // them in jsdom. find.radio and find.switch also run against the real InlineChoice and SwitchRow in the web app's
 // apps/web/src/lib/ui/e2eFinders.dom.test.ts, which imports this file (its parameters carry JSDoc types for that
 // project's type check).
-const J = (/** @type {string} */ s) => JSON.stringify(s);
+import { jsLiteral } from './jsLiteral.mjs';
+
+const J = (/** @type {string} */ s) => jsLiteral(s);
 
 /**
  * The visible bottom bar (#356): the five places Study, Read, Dictionary, Progress, Community, or four and More when

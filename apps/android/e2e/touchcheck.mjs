@@ -6,6 +6,7 @@
 // done (the suggested grade button takes focus, the card's height changes). Until #594 the counters were installed
 // before the driver's scrollIntoView and counted every scroll event of the page, so a writing card taller than the
 // screen failed with "the page scrolled" although the strokes moved nothing.
+import { jsLiteral } from './jsLiteral.mjs';
 
 /**
  * INSTRUMENT: installs counters on every element matching `sel` and on the page; returns the state before the
@@ -14,7 +15,7 @@
  * handles the up), so a scroll whose event comes a frame late still counts (`movedDuringStroke`).
  */
 export const INSTRUMENT = (sel) => `(() => {
-	const els = [...document.querySelectorAll(${JSON.stringify(sel)})];
+	const els = [...document.querySelectorAll(${jsLiteral(sel)})];
 	const el = els[0];
 	const c = { down: 0, move: 0, up: 0, cancel: 0, types: [], contextmenu: 0, selectionchange: 0, scrolls: 0, scrollsDuringStroke: 0, movedDuringStroke: 0, scrolled: [], touchmovePrevented: 0 };
 	window.__t = c;
@@ -54,7 +55,7 @@ export const READ = `({ ...window.__t, selection: String(getSelection()), scroll
  * the screen (a stroke must start on the pad, so the pad must be on screen).
  */
 export const BOX = (sel, { index = 0, center = false } = {}) =>
-	`(() => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${index}]; if (!el) return null; ${center ? "el.scrollIntoView({ block: 'center' }); " : ''}const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; })()`;
+	`(() => { const el = document.querySelectorAll(${jsLiteral(sel)})[${index}]; if (!el) return null; ${center ? "el.scrollIntoView({ block: 'center' }); " : ''}const r = el.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height }; })()`;
 
 /** sameBox: two boxes within half a CSS pixel of each other (a pad that stopped moving). */
 export const sameBox = (a, b) =>
@@ -67,12 +68,12 @@ export const sameBox = (a, b) =>
 export function padProblems(before, t, strokes) {
 	const problems = [];
 	if (before.touchAction !== 'none') problems.push(`touch-action ${before.touchAction}`);
-	if (t.down < strokes || t.up < strokes) problems.push(`pointer events: ${JSON.stringify(t)}`);
+	if (t.down < strokes || t.up < strokes) problems.push(`pointer events: ${jsLiteral(t)}`);
 	if (t.cancel > 0) problems.push(`pointercancel fired ${t.cancel} times`);
 	if (!t.types.every((x) => x === 'touch')) problems.push(`pointer types ${t.types}`);
 	if (t.scrollsDuringStroke > 0 || t.movedDuringStroke > 0)
 		problems.push(
-			`the page scrolled during the strokes (${t.scrollsDuringStroke} scroll events, ${t.movedDuringStroke} strokes moved the page: ${JSON.stringify(t.scrolled)})`
+			`the page scrolled during the strokes (${t.scrollsDuringStroke} scroll events, ${t.movedDuringStroke} strokes moved the page: ${jsLiteral(t.scrolled)})`
 		);
 	if (t.selection !== '' || t.contextmenu > 0)
 		problems.push(`selection "${t.selection}" / context menu ${t.contextmenu}`);
