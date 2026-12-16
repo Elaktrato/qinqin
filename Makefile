@@ -84,6 +84,7 @@ docs-check:
 	node scripts/check-sources.mjs
 	node scripts/gen-api-docs.mjs --check
 	cd server && go run ./tools/schemadoc --check
+	cd server && go run ./tools/apitypes --check
 	cd apps/web && npx vitest run tests/repo/
 
 # As CI's e2e job runs it: the web build, then the suite reusing that build. Chromium must be installed

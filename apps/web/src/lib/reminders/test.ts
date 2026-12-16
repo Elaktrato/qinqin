@@ -20,7 +20,7 @@ const MESSAGES: Record<string, MessageKey> = {
 /** sendReminderTest asks the server for a test message; never throws. */
 export async function sendReminderTest(channel: TestChannel, api: typeof defaultApi = defaultApi): Promise<TestResult> {
 	try {
-		await api('/api/reminders/test', { method: 'POST', body: { channel } });
+		await api<void, 'POST /api/reminders/test'>('/api/reminders/test', { method: 'POST', body: { channel } });
 		return { ok: true };
 	} catch (err) {
 		const code = err instanceof ApiError ? err.code : undefined;

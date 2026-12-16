@@ -5,6 +5,8 @@ import { api } from './client';
 
 /** getCompounds: the entry's compound groups; an answer that is not a list is none. */
 export async function getCompounds(entryId: number): Promise<CompoundGroup[]> {
-	const body = await api<{ compounds?: CompoundGroup[] }>(`/api/entries/${entryId}/compounds`);
+	const body = await api<{ compounds?: CompoundGroup[] }, 'GET /api/entries/{id}/compounds'>(
+		`/api/entries/${entryId}/compounds`
+	);
 	return Array.isArray(body?.compounds) ? body.compounds : [];
 }

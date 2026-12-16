@@ -48,5 +48,5 @@ export interface FontList {
  */
 export async function getFonts(): Promise<FontList> {
 	if (!getToken()) return { faces: [], packs: [] };
-	return api<FontList>('/api/fonts');
+	return api<FontList, 'GET /api/fonts'>('/api/fonts');
 }

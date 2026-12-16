@@ -13,7 +13,7 @@ export interface CardExportReply {
 
 /** Asks for a one-time download link of the export. */
 export function requestCardExport(body: ExportRequest): Promise<CardExportReply> {
-	return api('/api/export/cards', { method: 'POST', body });
+	return api<CardExportReply, 'POST /api/export/cards'>('/api/export/cards', { method: 'POST', body });
 }
 
 /** Exports: asks for the link, then starts the download. */

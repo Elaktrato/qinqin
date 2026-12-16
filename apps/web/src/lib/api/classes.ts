@@ -73,5 +73,5 @@ export async function assignmentProgress(groupId: number): Promise<StudentProgre
 }
 
 export async function myAssignments(): Promise<Assignment[]> {
-	return (await api<{ assignments: Assignment[] }>('/api/assignments')).assignments ?? [];
+	return (await api<{ assignments: Assignment[] }, 'GET /api/assignments'>('/api/assignments')).assignments ?? [];
 }

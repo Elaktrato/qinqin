@@ -157,7 +157,7 @@ func (s *adminAPI) handleAdminUserOverviewDetail(w http.ResponseWriter, r *http.
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{
-		"computedAt": overviewStamp(at), "storageComputedAt": storageAt, "user": row, "days": days, "activeDays30": active,
+		"computedAt": overviewStamp(at), "storageComputedAt": storageAt, "user": *row, "days": days, "activeDays30": active,
 		"sessions": sessions, "tokens": tokens,
 	})
 }

@@ -88,6 +88,8 @@ export async function removeScopedDictionary(base: string, id: number): Promise<
 }
 
 export async function listAdminScopedDictionaries(): Promise<AdminScopedDictionary[]> {
-	const r = await api<{ dictionaries: AdminScopedDictionary[] }>('/api/admin/dictionaries/scoped');
+	const r = await api<{ dictionaries: AdminScopedDictionary[] }, 'GET /api/admin/dictionaries/scoped'>(
+		'/api/admin/dictionaries/scoped'
+	);
 	return Array.isArray(r?.dictionaries) ? r.dictionaries : [];
 }

@@ -163,30 +163,39 @@ export async function loadChallenge(id: number): Promise<ChallengeDetail | null>
 }
 
 export async function createChallenge(groupId: number, c: NewChallenge): Promise<Challenge> {
-	const out = await api<{ challenge: Challenge }>(`/api/groups/${groupId}/challenges`, { method: 'POST', body: c });
+	const out = await api<{ challenge: Challenge }, 'POST /api/groups/{id}/challenges'>(
+		`/api/groups/${groupId}/challenges`,
+		{ method: 'POST', body: c }
+	);
 	return decodeOne(out.challenge);
 }
 
 export async function setMembersCreate(groupId: number, membersCreate: boolean): Promise<boolean> {
-	const out = await api<{ membersCreate: boolean }>(`/api/groups/${groupId}/challenge-settings`, {
-		method: 'PUT',
-		body: { membersCreate }
-	});
+	const out = await api<{ membersCreate: boolean }, 'PUT /api/groups/{id}/challenge-settings'>(
+		`/api/groups/${groupId}/challenge-settings`,
+		{
+			method: 'PUT',
+			body: { membersCreate }
+		}
+	);
 	return out.membersCreate;
 }
 
 export function deleteChallenge(id: number): Promise<void> {
-	return api(`/api/challenges/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/challenges/{id}'>(`/api/challenges/${id}`, { method: 'DELETE' });
 }
 
 export function joinChallenge(id: number, target: TargetInput): Promise<void> {
-	return api(`/api/challenges/${id}/me`, { method: 'PUT', body: target });
+	return api<void, 'PUT /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'PUT', body: target });
 }
 
 export function leaveChallenge(id: number): Promise<void> {
-	return api(`/api/challenges/${id}/me`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/challenges/{id}/me'>(`/api/challenges/${id}/me`, { method: 'DELETE' });
 }
 
 export function seeChallengeNotice(id: number, notice: ChallengeNotice): Promise<void> {
-	return api(`/api/challenges/${id}/seen`, { method: 'POST', body: { notice } });
+	return api<void, 'POST /api/challenges/{id}/seen'>(`/api/challenges/${id}/seen`, {
+		method: 'POST',
+		body: { notice }
+	});
 }

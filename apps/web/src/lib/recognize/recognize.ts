@@ -54,7 +54,7 @@ export function parseAnswer(raw: unknown): RecognizeAnswer {
 
 /** getReadingCapabilities: GET /api/recognize?workspace=. */
 export function getReadingCapabilities(workspaceId: number, signal?: AbortSignal): Promise<ReadingCapabilities> {
-	return api<ReadingCapabilities>(`/api/recognize?workspace=${workspaceId}`, { signal });
+	return api<ReadingCapabilities, 'GET /api/recognize'>(`/api/recognize?workspace=${workspaceId}`, { signal });
 }
 
 /** recognizePhoto: POST /api/recognize with one photo; the server reads it and keeps nothing. */

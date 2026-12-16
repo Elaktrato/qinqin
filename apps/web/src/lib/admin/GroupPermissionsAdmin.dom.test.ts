@@ -11,14 +11,21 @@ vi.mock('#lib/api/permissions.ts', () => ({
 }));
 
 import * as api from '#lib/api/permissions.ts';
-import type { GroupPermissions } from '#lib/api/permissions.ts';
+import type { GroupPermission, GroupPermissions, PermissionKey } from '#lib/api/permissions.ts';
 import GroupPermissionsAdmin from './GroupPermissionsAdmin.svelte';
+
+/** One key of an answer (the fixture has every key). */
+function at(a: GroupPermissions, key: PermissionKey): GroupPermission {
+	const p = a.permissions[key];
+	if (!p) throw new Error(`no ${key} in the fixture`);
+	return p;
+}
 
 let ctx: TestContext = testContext();
 const answer = () => structuredClone(fx.group.answer) as GroupPermissions;
 const denied = () => {
 	const a = answer();
-	a.permissions.changeTheme = { ...a.permissions.changeTheme, value: 'deny', given: false, effective: false };
+	a.permissions.changeTheme = { ...at(a, 'changeTheme'), value: 'deny', given: false, effective: false };
 	return a;
 };
 function deferred<T>(): { promise: Promise<T>; resolve: (v: T) => void; reject: (e: unknown) => void } {
@@ -92,7 +99,7 @@ describe('GroupPermissionsAdmin (the server administrator)', () => {
 		await pick(theme(), 'allow');
 		expect(screen.getByRole('status').textContent).toBe('Saved.');
 		const allowed = answer();
-		allowed.permissions.changeTheme = { ...allowed.permissions.changeTheme, value: 'allow' };
+		allowed.permissions.changeTheme = { ...at(allowed, 'changeTheme'), value: 'allow' };
 		second.resolve(allowed);
 		await waitFor(() => expect(theme().disabled).toBe(false));
 		expect(screen.getByRole('status').textContent).toBe('Saved.');

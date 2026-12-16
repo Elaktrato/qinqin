@@ -86,7 +86,7 @@
 	async function loadAudio(): Promise<void> {
 		audioError = '';
 		try {
-			audioPacks = await api<AudioPackInfo[]>('/api/audio-packs', { auth: false });
+			audioPacks = await api<AudioPackInfo[], 'GET /api/audio-packs'>('/api/audio-packs', { auth: false });
 		} catch (err) {
 			audioPacks = [];
 			audioError = message(err, t('sources.error.audio'));
@@ -123,7 +123,7 @@
 		try {
 			// The list endpoint is public; a stale token must not turn a
 			// credits page into a login redirect.
-			dictionaries = await api<Dictionary[]>('/api/dictionaries', { auth: false });
+			dictionaries = await api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries', { auth: false });
 		} catch (err) {
 			dictionaries = [];
 			error = message(err, t('sources.error.dictionaries'));
@@ -136,7 +136,9 @@
 		frequencyLoading = true;
 		frequencyError = '';
 		try {
-			frequencyPacks = await api<FrequencyPack[]>('/api/frequency-packs', { auth: false });
+			frequencyPacks = await api<FrequencyPack[], 'GET /api/frequency-packs'>('/api/frequency-packs', {
+				auth: false
+			});
 		} catch (err) {
 			frequencyPacks = [];
 			frequencyError = message(err, t('sources.error.frequency'));
@@ -275,7 +277,7 @@
 		schemesLoading = true;
 		schemesError = '';
 		try {
-			schemes = await api<Scheme[]>('/api/schemes', { auth: false });
+			schemes = await api<Scheme[], 'GET /api/schemes'>('/api/schemes', { auth: false });
 		} catch (err) {
 			schemes = [];
 			schemesError = message(err, t('sources.error.levels'));
