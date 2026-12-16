@@ -11,7 +11,8 @@ import {
 	rulesInput,
 	providerReauthNeeded,
 	providerUpdate,
-	providerCreate
+	providerCreate,
+	withKind
 } from './signInAdminView';
 
 const stored = oidc.admin_list.body.providers[0] as AdminProvider;
@@ -50,6 +51,7 @@ describe('providerCreate', () => {
 		};
 		expect(providerCreate(d)).toEqual({
 			slug: 'kc',
+			kind: 'oidc',
 			name: 'Keycloak',
 			issuer: 'https://id.example.org/realms/main',
 			clientId: 'qinqin',
@@ -61,6 +63,43 @@ describe('providerCreate', () => {
 			groupRules: []
 		});
 		expect(providerCreate({ ...d, clientSecret: 's' }).clientSecret).toBe('s');
+	});
+});
+
+describe('provider kinds (#343)', () => {
+	const github = oidc.admin_create_github.body.providers[0] as AdminProvider;
+	it('sends an adapter without an issuer or group rules, as the contract asks', () => {
+		const d = {
+			...withKind(blankDraft(), 'github'),
+			clientId: 'Ov23liExampleClient',
+			clientSecret: 'example-secret'
+		};
+		const req = oidc.admin_create_github.request.body;
+		expect(providerCreate(d)).toEqual({
+			slug: req.slug,
+			kind: req.kind,
+			name: req.name,
+			clientId: req.clientId,
+			clientSecret: req.clientSecret,
+			scopes: req.scopes,
+			enabled: true,
+			allowSignup: req.allowSignup,
+			trustMfa: req.trustMfa
+		});
+	});
+	it('fills the names of an adapter only while they are empty or another kind’s', () => {
+		const d = withKind(blankDraft(), 'discord');
+		expect(d).toMatchObject({ kind: 'discord', name: 'Discord', slug: 'discord' });
+		expect(withKind(d, 'x')).toMatchObject({ kind: 'x', name: 'X', slug: 'x' });
+		const typed = withKind({ ...d, name: 'Our Discord', slug: 'dc' }, 'github');
+		expect(typed).toMatchObject({ kind: 'github', name: 'Our Discord', slug: 'dc' });
+		expect(withKind(d, 'oidc')).toMatchObject({ kind: 'oidc', name: '', slug: '' });
+	});
+	it('never sends group rules for an adapter, and reads a provider without a kind as OpenID Connect', () => {
+		const d = draftOf(github);
+		expect(d.kind).toBe('github');
+		expect(providerUpdate(github, { ...d, groupsClaim: 'groups' })).toEqual({});
+		expect(draftOf({ ...stored, kind: undefined }).kind).toBe('oidc');
 	});
 });
 

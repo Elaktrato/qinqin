@@ -15,7 +15,7 @@ vi.mock('#lib/api/oidc.ts', () => ({
 		.mockResolvedValue({ available: true, providers: [], links: [], hasPassword: true, passkeys: 0 }),
 	startProviderConfirm: vi.fn()
 }));
-import { adminListProviders, adminUpdateProvider } from '#lib/api/oidc.ts';
+import { adminCreateProvider, adminListProviders, adminUpdateProvider } from '#lib/api/oidc.ts';
 import SignInAdmin from './SignInAdmin.svelte';
 import { confirmWithPassword } from './testing/confirm';
 
@@ -66,5 +66,36 @@ describe('SignInAdmin', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() => expect(adminUpdateProvider).toHaveBeenCalledWith(1, { name: 'Corp SSO' }));
 		expect(screen.queryByRole('dialog')).toBeNull();
+	});
+
+	it('adds GitHub without an issuer or group rules (#343)', async () => {
+		vi.mocked(adminListProviders).mockResolvedValue(oidc.admin_list.body as never);
+		vi.mocked(adminCreateProvider).mockResolvedValue(oidc.admin_create_github.body as never);
+		show();
+		await fireEvent.click(await screen.findByRole('button', { name: 'Add a sign-in service' }));
+		expect(screen.getByLabelText('Issuer URL')).toBeTruthy();
+		expect(screen.getByLabelText('Groups claim')).toBeTruthy();
+		await fireEvent.change(screen.getByLabelText('Service'), { target: { value: 'github' } });
+		expect(screen.queryByLabelText('Issuer URL')).toBeNull();
+		expect(screen.queryByLabelText('Groups claim')).toBeNull();
+		expect((screen.getByLabelText('Button name') as HTMLInputElement).value).toBe('GitHub');
+		expect(screen.getByText(/read:user user:email are always asked for/)).toBeTruthy();
+		await fireEvent.input(screen.getByLabelText('Client ID'), { target: { value: 'Ov23liExampleClient' } });
+		await fireEvent.input(screen.getByLabelText('Client secret'), { target: { value: 'example-secret' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+		await confirmWithPassword('Add this provider?', 'Save', 'pw');
+		await waitFor(() =>
+			expect(adminCreateProvider).toHaveBeenCalledWith(
+				expect.objectContaining({
+					kind: 'github',
+					slug: 'github',
+					clientId: 'Ov23liExampleClient',
+					currentPassword: 'pw'
+				})
+			)
+		);
+		const sent = vi.mocked(adminCreateProvider).mock.calls[0][0];
+		expect(sent).not.toHaveProperty('issuer');
+		expect(sent).not.toHaveProperty('groupRules');
 	});
 });

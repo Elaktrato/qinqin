@@ -58,7 +58,8 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 ## Sign-in services (OpenID Connect)
 
 Admin → **Sign-in** lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
-Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come later (#343).
+Authentik or Authelia, or Google or Microsoft (#337), and with GitHub, Discord or X, which qinqin knows itself (#343,
+see [GitHub, Discord and X](#github-discord-and-x) below).
 
 - **Needs `QINQIN_PUBLIC_URL`** with an `https://` address and a domain name (or `http://localhost` for testing). The
   page shows the **callback URL** (`<QINQIN_PUBLIC_URL>/api/auth/oidc/callback`): register it as the redirect URI of
@@ -95,6 +96,21 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
 - **Not stored:** the service's tokens. A link holds the service's account id and the email it showed at linking.
 - **The Android app** does not offer these sign-ins yet (the service's page would open in the system browser); use a
   browser.
+
+### GitHub, Discord and X
+
+GitHub, Discord and X (#343) don't speak OpenID Connect; pick them as the
+**Service** when adding one, and qinqin uses their fixed addresses (no issuer, no discovery). Register an app at
+the service with the callback URL: GitHub *Settings › Developer settings › OAuth Apps*, Discord *Developer Portal ›
+OAuth2 › Redirects*, X *Developer Portal › User authentication settings* (type Web App). qinqin always asks for
+`read:user user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
+account id is what gets linked; the email is GitHub's primary address, Discord's address, or X's confirmed address
+(only with `users.email` added to the extra scopes and "Request email from users" on at X), and each says whether
+it is verified. The access token only reads the account and is revoked at the service right away. These services
+have no groups claim, so they have no group rules. One difference to OpenID Connect: they don't tell qinqin when
+someone last signed in, so confirming a sensitive action with them (instead of a password or passkey) proves the
+account in this browser, not a fresh sign-in; GitHub shows its account picker and Discord its consent screen
+again for it.
 
 ## Passwords, sessions and tokens
 

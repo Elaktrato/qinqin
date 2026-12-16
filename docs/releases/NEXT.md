@@ -26,6 +26,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Sign in with GitHub, Discord or X (#343).** Server admin → Sign-in has a **Service** choice when adding one:
+  OpenID Connect as before, or GitHub, Discord or X, which need only the client ID and secret of an app registered at
+  the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts
+  only where allowed, qinqin's own second step unless trusted); their tokens are revoked right after reading the
+  account.
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
