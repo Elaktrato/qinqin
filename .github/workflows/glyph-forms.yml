@@ -31,7 +31,11 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      - uses: ./.github/actions/data-packs
+      # Only Unihan (for the variants): the other remote packs are not needed, and glyph-forms itself may be pinned
+      # before its zip is published.
+      - name: Download and check Unihan
+        working-directory: server
+        run: go run ./tools/datapacks fetch unihan
       - name: Build the pack from Commons
         working-directory: server
         run: |
@@ -45,6 +49,8 @@ jobs:
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
+          # This snapshot replaces the pinned one (which may not be published yet, as on the PR that pins it).
+          sed -i '/^glyph-forms\t/d' ../plugins/data/remote-packs.tsv
           go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" glyph-forms
           pin="$(grep -P '^glyph-forms\t' ../plugins/data/remote-packs.tsv)"
           printf 'pin: %s\n' "$pin"

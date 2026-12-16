@@ -174,7 +174,7 @@ The oracle bone, bronze, seal and clerical script drawings under a character's o
 go run ./tools/glyphforms                 # writes plugins/data/glyph-forms (about 75 minutes: at most one request per 0.2 s, and Commons answers about one drawing a second)
 ```
 
-The workflow uploads the pack folder as the artifact `glyph-forms` and its release zip as `glyph-forms-release`, and shows `REPORT.md`, `ATTRIBUTION.md` and the `remote-packs.tsv` line that pins the zip (to a `data-<run date>` release) in its summary. Read both, look at a sample of drawings, replace the `glyph-forms` line of `plugins/data/remote-packs.tsv` with the new one, and upload that run's `glyph-forms.zip` to the release, as in [Refreshing a remote pack](#refreshing-a-remote-pack). Commons changes, so only the zip of the same run matches its pin.
+The workflow uploads the pack folder as the artifact `glyph-forms` and its release zip as `glyph-forms-release`, and shows `REPORT.md`, `ATTRIBUTION.md` and the `remote-packs.tsv` line that pins the zip (to a `data-<run date>` release) in its summary. Read both, look at a sample of drawings, replace the `glyph-forms` line of `plugins/data/remote-packs.tsv` with the new one, and upload that run's `glyph-forms.zip` to the release, as in [Refreshing a remote pack](#refreshing-a-remote-pack). Commons changes, so only the zip of the same run matches its pin. The run pins to `data-<run date>`: when that release already serves a `glyph-forms.zip`, run it on another day or pin by hand to a new tag (`datapacks pack --release`).
 
 ## Pitch accents from Wiktionary
 
