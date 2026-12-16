@@ -12,6 +12,8 @@ import (
 	"net/url"
 	"regexp"
 	"strings"
+	"sync"
+	"sync/atomic"
 	"time"
 	"unicode/utf8"
 
@@ -36,8 +38,10 @@ type page struct {
 
 // fileState is one downloaded and checked drawing, or why it is left out.
 type fileState struct {
-	SVG    []byte
-	Reason string // "" when usable
+	SVG        []byte
+	Reason     string // "" when usable
+	recoloured bool
+	counted    bool // in dropped or recolor
 }
 
 // build is one run: the pages, the drawings, the rows and the counts.
@@ -49,6 +53,7 @@ type build struct {
 	rows    []glyphforms.Row
 	dropped map[string]int // reason -> files
 	recolor int
+	logMu   sync.Mutex
 }
 
 func newBuild(c config, log io.Writer) *build {
@@ -86,11 +91,14 @@ func (b *build) collect(ctx context.Context, chars []string, variants map[string
 			fmt.Fprintf(b.log, "  %d of %d titles\n", start+batch, len(titles))
 		}
 	}
+	if err := b.prefetch(ctx, chars, cands); err != nil {
+		return err
+	}
 	for _, c := range chars {
 		for _, s := range glyphforms.Scripts {
 			for _, v := range cands[c] {
 				p := b.pages[title(v, s)]
-				if p == nil || !p.Exists {
+				if p == nil || !p.Exists || p.Script != s {
 					continue
 				}
 				if !b.usable(ctx, p) {
@@ -107,48 +115,125 @@ func (b *build) collect(ctx context.Context, chars []string, variants map[string
 }
 
 // usable reports whether p's file may be bundled: its licence and credit,
-// then (once per file) its download, checksum and the picture gate.
+// then (once per file, unless prefetch did it) its download, checksum and
+// the picture gate. A file is counted in dropped or recolor once.
 func (b *build) usable(ctx context.Context, p *page) bool {
 	name := glyphforms.FileName(p.Of, p.Script)
-	if st, done := b.files[name]; done {
-		return st.Reason == ""
+	st, done := b.files[name]
+	if !done {
+		st = b.check(ctx, p)
+		b.files[name] = st
 	}
+	if !st.counted {
+		st.counted = true
+		if st.Reason != "" {
+			b.dropped[st.Reason]++
+		} else if st.recoloured {
+			b.recolor++
+		}
+	}
+	return st.Reason == ""
+}
+
+// check works out one file's state; it touches nothing of b but the log
+// (under logMu), so prefetch runs it from several goroutines.
+func (b *build) check(ctx context.Context, p *page) *fileState {
 	st := &fileState{}
-	b.files[name] = st
+	if st.Reason = precheck(p); st.Reason != "" {
+		return st
+	}
+	raw, err := b.get(ctx, p.URL, maxRawBytes)
+	switch {
+	case err != nil:
+		st.Reason = "download failed"
+		b.logf("  %s: %v\n", p.URL, err)
+	case sha1Hex(raw) != p.SHA1:
+		st.Reason = "checksum differs from Commons"
+	default:
+		svg, recoloured, err := clean(raw, idPrefix(p.Of, p.Script))
+		if err != nil {
+			st.Reason = "refused by the picture gate"
+			b.logf("  %s: %v\n", title(p.Of, p.Script), err)
+		} else {
+			st.SVG, st.recoloured = svg, recoloured
+		}
+	}
+	return st
+}
+
+// precheck is why p's file is left out before any download, or "".
+func precheck(p *page) string {
 	switch {
 	case !glyphforms.AllowedLicence(p.Licence):
-		st.Reason = "licence not allowed: " + p.Licence
+		return "licence not allowed: " + p.Licence
 	case p.Author == "":
-		st.Reason = "no author for " + p.Licence
+		return "no author for " + p.Licence
 	case !strings.HasPrefix(p.URL, "https://upload.wikimedia.org/"):
-		st.Reason = "file URL not on upload.wikimedia.org"
+		return "file URL not on upload.wikimedia.org"
 	}
-	if st.Reason == "" {
-		raw, err := b.get(ctx, p.URL, maxRawBytes)
-		switch {
-		case err != nil:
-			st.Reason = "download failed"
-			fmt.Fprintf(b.log, "  %s: %v\n", p.URL, err)
-		case sha1Hex(raw) != p.SHA1:
-			st.Reason = "checksum differs from Commons"
-		default:
-			svg, recoloured, err := clean(raw, idPrefix(p.Of, p.Script))
-			if err != nil {
-				st.Reason = "refused by the picture gate"
-				fmt.Fprintf(b.log, "  %s: %v\n", title(p.Of, p.Script), err)
-			} else {
-				st.SVG = svg
-				if recoloured {
-					b.recolor++
+	return ""
+}
+
+// workers is how many downloads run at once.
+const workers = 4
+
+// prefetch downloads and checks, with a few workers, the file each
+// character would take per script (its first candidate that passes
+// precheck); collect then needs a download only where one of them failed.
+func (b *build) prefetch(ctx context.Context, chars []string, cands map[string][]string) error {
+	var todo []*page
+	seen := map[string]bool{}
+	for _, c := range chars {
+		for _, s := range glyphforms.Scripts {
+			for _, v := range cands[c] {
+				p := b.pages[title(v, s)]
+				if p == nil || !p.Exists || precheck(p) != "" {
+					continue
 				}
+				if name := glyphforms.FileName(p.Of, p.Script); !seen[name] {
+					seen[name] = true
+					todo = append(todo, p)
+				}
+				break
 			}
 		}
 	}
-	if st.Reason != "" {
-		b.dropped[st.Reason]++
-		return false
+	b.logf("downloading %d drawings\n", len(todo))
+	states := make([]*fileState, len(todo))
+	next := make(chan int)
+	var wg sync.WaitGroup
+	var done atomic.Int64
+	for range workers {
+		wg.Go(func() {
+			for i := range next {
+				states[i] = b.check(ctx, todo[i])
+				if n := done.Add(1); n%500 == 0 {
+					b.logf("  %d of %d drawings\n", n, len(todo))
+				}
+			}
+		})
 	}
-	return true
+	for i := range todo {
+		select {
+		case next <- i:
+		case <-ctx.Done():
+		}
+	}
+	close(next)
+	wg.Wait()
+	if err := ctx.Err(); err != nil {
+		return err
+	}
+	for i, p := range todo {
+		b.files[glyphforms.FileName(p.Of, p.Script)] = states[i]
+	}
+	return nil
+}
+
+func (b *build) logf(format string, args ...any) {
+	b.logMu.Lock()
+	defer b.logMu.Unlock()
+	fmt.Fprintf(b.log, format, args...)
 }
 
 func sha1Hex(b []byte) string {
