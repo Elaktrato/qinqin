@@ -21,42 +21,27 @@
 	// stored ids of other languages or of a switched-off feature keep their places (editor.ts).
 	import { onMount, tick, untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
-	import type { MessageKey } from '#lib/i18n/index.ts';
-	import Msg from '#lib/ui/Msg.svelte';
-	import {
-		ActionPair,
-		Button,
-		ConfirmSheet,
-		Icon,
-		IconButton,
-		InlineChoice,
-		Row,
-		Sheet,
-		Tabs,
-		UndoStrip
-	} from '#lib/ui/index.ts';
-	import { LONG_PRESS_MS, LONG_PRESS_SLOP } from '#lib/ui/longPress.ts';
+	import { ActionPair, Button, ConfirmSheet, Icon, IconButton, Tabs, UndoStrip } from '#lib/ui/index.ts';
 	import { PHONE_MEDIA_QUERY, followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import NavLayoutEditor, { type NavSaveStatus } from '#lib/frame/NavLayoutEditor.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { allWidgets } from '../registry';
 	import { DEFAULT_LAYOUT, homeEmptyReason, placeWidgets, resolveLayout } from '../layout';
 	import { addWidgetAt, editableLayout, moveWidgetTo, resetLayout, toggleWidget } from '../editor';
-	import { DEFAULT_HEATMAP_LAYOUT, HEATMAP_LAYOUTS, type HeatmapLayout } from '../options';
+	import { DEFAULT_HEATMAP_LAYOUT } from '../options';
 	import { heldOptions, refreshOptions } from '../homeData';
 	import type { WidgetDef } from '../types';
-	import { insertIndex, nearestIndex } from './gridDrag';
+	import AddWidgetSheet from './AddWidgetSheet.svelte';
+	import HeatmapOption from './HeatmapOption.svelte';
+	import HiddenWidgetList from './HiddenWidgetList.svelte';
+	import { HomeDrag } from './homeDrag.svelte.ts';
+	import HomeEditStatus from './HomeEditStatus.svelte';
+	import HomeEmpty from './HomeEmpty.svelte';
+	import { SaveWaiters, clampSlot, focusAfterMove, restoreAt, type UndoEntry } from './homeEdits';
 	import { HeatmapChoice, type HomeLayout } from './homeLayout.svelte.ts';
 	import type { HomeEditPart } from './editRequest.svelte.ts';
 	import type { HomeSection } from './homeSection.ts';
-	import {
-		defaultLayoutTitles,
-		measureGrid,
-		parkedWidgets,
-		pointerAt,
-		previewWidgets,
-		type Drag
-	} from './homeWidgetsView';
+	import { defaultLayoutTitles, parkedWidgets, previewWidgets } from './homeWidgetsView';
 
 	let {
 		layout,
@@ -101,136 +86,22 @@
 	// The default layout's titles, for the reset confirmation.
 	const defaultTitles = $derived(defaultLayoutTitles());
 
-	// ---- The drag ----------------------------------------------------------------------------------------------
-	let drag = $state<Drag | null>(null);
-	let grid = $state<HTMLElement | null>(null);
-	// Changes wait while the layout is read again (HomeLayout.canEdit).
-	const locked = $derived(!layout.canEdit);
+	// ---- The drag (homeDrag.svelte.ts) -------------------------------------------------------------------------
+	const pointerDrag = new HomeDrag({
+		// Changes wait while the layout is read again (HomeLayout.canEdit).
+		locked: () => !layout.canEdit,
+		listed: () => listed,
+		onmove: (id, to) => {
+			// The dragged widget by its id: the layout may have changed under the drag.
+			const widget = onHome.find((w) => w.id === id);
+			if (widget) void move(widget, to);
+		},
+		onadd: (widget, to) => void add(widget, to)
+	});
+	const drag = $derived(pointerDrag.drag);
 
 	const shown = $derived(previewWidgets(onHome, drag));
 	const placed = $derived(placeWidgets(shown));
-
-	// The element that started a drag keeps the pointer (a release outside the window still ends the drag).
-	function capture(el: Element | null, pointer: number): void {
-		try {
-			el?.setPointerCapture?.(pointer);
-		} catch {
-			// The pointer is gone already: its pointerup / pointercancel ends the drag.
-		}
-	}
-
-	function beginMove(id: string, pointer: number, el: Element | null): void {
-		if (locked) return;
-		const from = listed.indexOf(id);
-		if (from < 0 || listed.length < 2) return;
-		const { boxes, area } = measureGrid(grid);
-		capture(el, pointer);
-		drag = { kind: 'move', id, from, to: from, pointer, boxes, origin: area };
-	}
-
-	function beginAdd(widget: WidgetDef, pointer: number, x: number, y: number, el: Element | null): void {
-		if (locked) return;
-		const { boxes, area } = measureGrid(grid);
-		capture(el, pointer);
-		drag = { kind: 'add', widget, to: null, pointer, boxes, area, origin: area, x, y };
-	}
-
-	// The handle: a drag at once, with any pointer (a finger too: the handle takes no scroll).
-	function grab(event: PointerEvent, id: string): void {
-		if (event.button !== 0) return;
-		event.preventDefault();
-		event.stopPropagation();
-		beginMove(id, event.pointerId, event.currentTarget as Element);
-	}
-
-	// A hidden widget in the side panel: dragged into the grid at a place. A mouse or pen drags at once; a finger
-	// holds first (as on a phone card) unless it is on the handle, so the panel still scrolls on a wide touch screen.
-	function grabHidden(event: PointerEvent, widget: WidgetDef): void {
-		const target = event.target as Element;
-		if (event.button !== 0 || target.closest('button')) return;
-		const el = event.currentTarget as Element;
-		if (event.pointerType === 'touch' && !target.closest('.grip')) {
-			holdThen(event, () => beginAdd(widget, event.pointerId, event.clientX, event.clientY, el));
-			return;
-		}
-		event.preventDefault();
-		beginAdd(widget, event.pointerId, event.clientX, event.clientY, el);
-	}
-
-	// A long press starts the drag; moving first is a scroll.
-	let press: { pointer: number; x: number; y: number; timer: ReturnType<typeof setTimeout> } | null = null;
-
-	function holdThen(event: PointerEvent, begin: () => void): void {
-		clearPress();
-		const timer = setTimeout(() => {
-			const held = press;
-			press = null;
-			if (held) begin();
-		}, LONG_PRESS_MS);
-		press = { pointer: event.pointerId, x: event.clientX, y: event.clientY, timer };
-	}
-
-	function pressStart(event: PointerEvent, id: string): void {
-		if (event.pointerType === 'mouse' || (event.target as Element).closest('button, a, input, [role="radio"]'))
-			return;
-		const el = event.currentTarget as Element;
-		holdThen(event, () => beginMove(id, event.pointerId, el));
-	}
-
-	function clearPress(): void {
-		if (press) clearTimeout(press.timer);
-		press = null;
-	}
-
-	const NEAR = 32; // px around the grid that still drops into it
-
-	function pointerMove(event: PointerEvent): void {
-		if (press && event.pointerId === press.pointer) {
-			if (Math.hypot(event.clientX - press.x, event.clientY - press.y) > LONG_PRESS_SLOP) clearPress();
-			return;
-		}
-		if (!drag || event.pointerId !== drag.pointer) return;
-		const { x, y } = pointerAt(grid, event, drag.origin);
-		if (drag.kind === 'move') {
-			const to = nearestIndex(x, y, drag.boxes);
-			if (to >= 0 && to !== drag.to) drag = { ...drag, to };
-			return;
-		}
-		const { area } = drag;
-		const inside =
-			area !== null &&
-			x >= area.left - NEAR &&
-			x <= area.left + area.width + NEAR &&
-			y >= area.top - NEAR &&
-			y <= area.top + Math.max(area.height, 1) + NEAR;
-		drag = { ...drag, x: event.clientX, y: event.clientY, to: inside ? insertIndex(x, y, drag.boxes) : null };
-	}
-
-	function pointerUp(event: PointerEvent): void {
-		if (press && event.pointerId === press.pointer) clearPress();
-		if (!drag || event.pointerId !== drag.pointer) return;
-		const done = drag;
-		drag = null;
-		if (done.kind === 'move') {
-			// The dragged widget by its id: the layout may have changed under the drag.
-			const widget = onHome.find((w) => w.id === done.id);
-			if (widget && done.to !== done.from) void move(widget, done.to);
-		} else if (done.to !== null) {
-			void add(done.widget, done.to);
-		}
-	}
-
-	function pointerCancel(): void {
-		clearPress();
-		drag = null;
-	}
-
-	function keydown(event: KeyboardEvent): void {
-		if (drag && event.key === 'Escape') {
-			event.preventDefault();
-			drag = null;
-		}
-	}
 
 	onMount(() => {
 		const stopPhone = followPhoneFrame((matches) => (phone = matches));
@@ -248,17 +119,14 @@
 			stopPhone();
 			document.removeEventListener('touchmove', noScroll);
 			document.removeEventListener('visibilitychange', back);
-			clearPress();
+			pointerDrag.dispose();
 		};
 	});
 
 	// ---- Changes ---------------------------------------------------------------------------------------------
 	let announcement = $state('');
-	// `index`: the widget's slot in the whole stored layout (ids of other workspaces and switched-off features too);
-	// `section`: a part outside the grid was taken off instead (it comes back to its own place).
-	let undo = $state<{ message: string; id: string; title: string; index: number; section?: HomeSection } | null>(
-		null
-	);
+	// What Undo brings back (homeEdits.ts): a widget into its slot of the whole stored layout, or a part outside the grid.
+	let undo = $state<UndoEntry | null>(null);
 	let confirmingReset = $state(false);
 	let sheetOpen = $state(false);
 	let panelTab = $state<string>('widgets');
@@ -271,7 +139,7 @@
 
 	function widgetEl(id: string): HTMLElement | null {
 		// Widget ids are plain words with dashes ('activity-heatmap').
-		return grid?.querySelector<HTMLElement>(`:scope > [data-widget="${id}"]`) ?? null;
+		return pointerDrag.grid?.querySelector<HTMLElement>(`:scope > [data-widget="${id}"]`) ?? null;
 	}
 
 	function focusAction(id: string, action: 'up' | 'down' | 'remove' | 'name'): void {
@@ -281,13 +149,12 @@
 
 	async function move(widget: WidgetDef, index: number, viaButton?: -1 | 1): Promise<void> {
 		const count = listed.length;
-		const at = Math.max(0, Math.min(count - 1, index));
+		const at = clampSlot(index, count);
 		if (!layout.set(moveWidgetTo(layout.stored, widget.id, at, listed))) return;
 		say(t('common.sort.moved', { item: widget.title, position: at + 1, count }));
 		if (viaButton === undefined) return;
 		await tick();
-		const atEnd = viaButton === -1 ? at === 0 : at === count - 1;
-		focusAction(widget.id, (viaButton === -1) !== atEnd ? 'up' : 'down');
+		focusAction(widget.id, focusAfterMove(viaButton, at, count));
 	}
 
 	// Where focus goes when no widget is left to take it: Add widget (phone), the panel's first Add while its widget
@@ -362,9 +229,7 @@
 			return;
 		}
 		// Back into its exact slot of the stored layout; anything changed since keeps its place.
-		const ids = editableLayout(layout.stored).filter((id) => id !== last.id);
-		ids.splice(Math.max(0, Math.min(ids.length, last.index)), 0, last.id);
-		if (!layout.set(ids)) return;
+		if (!layout.set(restoreAt(layout.stored, last.id, last.index))) return;
 		say(t('app.home.edit.restored', { widget: last.title }));
 		await tick();
 		// Out of edit mode the widget has nothing to focus: the Edit home page button stays the place to be.
@@ -374,7 +239,7 @@
 
 	async function add(widget: WidgetDef, index?: number): Promise<void> {
 		const count = listed.length + 1;
-		const at = index === undefined ? count - 1 : Math.max(0, Math.min(count - 1, index));
+		const at = index === undefined ? count - 1 : clampSlot(index, count);
 		if (!layout.set(addWidgetAt(layout.stored, widget.id, index, listed))) return;
 		say(t('settings.home.added', { widget: widget.title, position: at + 1, count }));
 		await tick();
@@ -398,24 +263,9 @@
 	}
 
 	// ---- The heatmap's layout (a widget option) ---------------------------------------------------------------
-	const LAYOUT_TEXT: Record<HeatmapLayout, MessageKey> = {
-		garden: 'settings.home.layout.garden',
-		month: 'settings.home.layout.month',
-		week: 'settings.home.layout.week'
-	};
 	const heatmap = new HeatmapChoice(session, heldOptions(session)?.heatmapLayout ?? DEFAULT_HEATMAP_LAYOUT);
-	// The heatmap on Home reads the saved layout when it mounts: a saved choice mounts it again.
+	// The heatmap on Home reads the saved layout when it mounts: a saved choice mounts it again (HeatmapOption).
 	let heatmapVersion = $state(0);
-
-	async function chooseHeatmap(next: HeatmapLayout): Promise<void> {
-		const saved = await heatmap.choose(next);
-		if (saved) {
-			heatmapVersion += 1;
-			say(t('settings.home.layoutSaved', { layout: t(LAYOUT_TEXT[heatmap.saved]) }));
-		} else if (heatmap.error) {
-			say(heatmap.error);
-		}
-	}
 
 	// ---- Entering and leaving -------------------------------------------------------------------------------
 	// The bottom bar editor's save state (NavLayoutEditor): Done waits for its save as for the layout's.
@@ -474,23 +324,20 @@
 	}
 
 	// Saves still under way: resolved once neither the layout nor the bar is saving.
-	let settledWaiters: (() => void)[] = [];
+	const waiters = new SaveWaiters();
 	$effect(() => {
 		if (layout.saveStatus === 'saving' || barStatus === 'saving') return;
-		const waiting = settledWaiters;
-		settledWaiters = [];
-		for (const resolve of waiting) resolve();
+		waiters.release();
 	});
 
 	function settled(): Promise<void> {
-		if (layout.saveStatus !== 'saving' && barStatus !== 'saving') return Promise.resolve();
-		return new Promise((resolve) => settledWaiters.push(resolve));
+		return waiters.wait(layout.saveStatus === 'saving' || barStatus === 'saving');
 	}
 
 	// Done waits for a save under way ("Saving…" shows meanwhile); a failed one keeps edit mode open with its
 	// Retry / Discard, so Home never shows a layout that is not saved without saying so.
 	async function done(): Promise<void> {
-		drag = null;
+		pointerDrag.cancel();
 		sheetOpen = false;
 		closing = true;
 		await settled();
@@ -518,42 +365,23 @@
 </script>
 
 <svelte:window
-	onpointermove={pointerMove}
-	onpointerup={pointerUp}
-	onpointercancel={pointerCancel}
-	onkeydown={keydown}
+	onpointermove={(event) => pointerDrag.pointerMove(event)}
+	onpointerup={(event) => pointerDrag.pointerUp(event)}
+	onpointercancel={() => pointerDrag.pointerCancel()}
+	onkeydown={(event) => pointerDrag.keydown(event)}
 />
 
 <p class="visually-hidden" role="status">{announcement}</p>
 
-{#if editing}
-	<div class="edit-head">
-		<h2 id="home-edit-heading" class="edit-title" tabindex="-1">{t('app.home.edit.title')}</h2>
-		<Button variant="primary" onclick={done}>{t('common.action.done')}</Button>
-		<p class="hint">{t('app.home.edit.hint')}</p>
-		<p class="save-status" class:failed={layout.saveStatus === 'error'}>
-			{#if layout.syncing}{t('app.home.edit.loading')}{:else if layout.saveStatus === 'saving' || closing}{t(
-					'common.state.saving'
-				)}{:else if layout.saveStatus === 'saved'}{t('settings.home.saved')}{/if}
-		</p>
-		{#if layout.syncError !== ''}
-			<div class="save-error" role="alert">
-				<p>{t('app.home.edit.loadFailed', { reason: layout.syncError })}</p>
-				<Button onclick={() => void syncFresh()}>{t('settings.home.retry')}</Button>
-			</div>
-		{/if}
-	</div>
-{/if}
-
-<!-- In and out of edit mode (a save can fail after Done, an Undo after it too): Home never shows a layout that is
-     not saved without saying so. -->
-{#if layout.saveStatus === 'error'}
-	<div class="save-error" class:outside={!editing} role="alert" data-home-save-error>
-		<p>{t('settings.home.saveFailed', { reason: layout.saveError })}</p>
-		<Button onclick={() => void retrySave()}>{t('settings.home.retry')}</Button>
-		<Button variant="plain" onclick={() => void discardSave()}>{t('settings.home.discard')}</Button>
-	</div>
-{/if}
+<HomeEditStatus
+	{layout}
+	{editing}
+	{closing}
+	ondone={done}
+	onsync={() => void syncFresh()}
+	onretry={() => void retrySave()}
+	ondiscard={() => void discardSave()}
+/>
 
 <div class="edit-layout" class:editing class:wide={editing && !phone}>
 	<div class="main">
@@ -587,7 +415,7 @@
 				data-widget-slot="home"
 				role={editing ? 'list' : undefined}
 				aria-label={editing ? t('app.home.edit.listLabel') : undefined}
-				bind:this={grid}
+				bind:this={pointerDrag.grid}
 			>
 				{#each placed as { widget, span }, index (widget.id)}
 					{@const Widget = widget.homeComponent ?? widget.component}
@@ -601,7 +429,9 @@
 							data-widget={widget.id}
 							role={editing ? 'listitem' : undefined}
 							aria-label={editing ? widget.title : undefined}
-							onpointerdown={editing && phone ? (event) => pressStart(event, widget.id) : undefined}
+							onpointerdown={editing && phone
+								? (event) => pointerDrag.pressStart(event, widget.id)
+								: undefined}
 							oncontextmenu={editing && phone ? (event) => event.preventDefault() : undefined}
 						>
 							{#if editing}
@@ -609,7 +439,7 @@
 									<span
 										class="grip"
 										aria-hidden="true"
-										onpointerdown={(event) => grab(event, widget.id)}
+										onpointerdown={(event) => pointerDrag.grab(event, widget.id)}
 									>
 										<Icon name="grip" />
 									</span>
@@ -641,19 +471,7 @@
 								</div>
 								{#if phone}<p class="description">{widget.description}</p>{/if}
 								{#if widget.id === 'activity-heatmap'}
-									<div class="option">
-										<InlineChoice
-											label={t('settings.home.heatmapLayout')}
-											sub={t('settings.home.layoutStats')}
-											value={heatmap.value}
-											options={HEATMAP_LAYOUTS.map((option) => ({
-												value: option,
-												label: t(LAYOUT_TEXT[option])
-											}))}
-											onchange={(value) => void chooseHeatmap(value as HeatmapLayout)}
-										/>
-										{#if heatmap.error}<p class="error">{heatmap.error}</p>{/if}
-									</div>
+									<HeatmapOption {heatmap} onsaved={() => (heatmapVersion += 1)} onsay={say} />
 								{/if}
 							{/if}
 							<div class="content" inert={editing} hidden={editing && phone}>
@@ -671,14 +489,7 @@
 				<p class="hint empty-edit">{t('app.home.edit.empty')}</p>
 			{/if}
 		{:else if switchesSettled}
-			<p class="empty">
-				{emptyReason === 'none-chosen' ? t('app.home.noWidgets') : t('app.home.noWidgetsHere')}
-				<Msg key="app.home.edit.emptyLink">
-					{#snippet link(text: string)}<button type="button" class="link" onclick={() => void start()}>
-							{text}
-						</button>{/snippet}
-				</Msg>
-			</p>
+			<HomeEmpty reason={emptyReason} onedit={() => void start()} />
 		{/if}
 
 		{#if editing && phone}
@@ -706,7 +517,16 @@
 				<!-- Both parts stay mounted, the other one hidden: switching tabs never reloads the bar editor (its read
 				     could land on top of a pin still saving) nor drops a change that failed to save. -->
 				{#snippet panel(id)}
-					<div hidden={id !== 'widgets'}>{@render hiddenList()}</div>
+					<div hidden={id !== 'widgets'}>
+						<HiddenWidgetList
+							{hidden}
+							sections={hiddenSections}
+							{parked}
+							ongrab={(event, widget) => pointerDrag.grabHidden(event, widget)}
+							onadd={(widget) => void add(widget)}
+							onrestore={(section) => void restoreSection(section)}
+						/>
+					</div>
 					<div hidden={id !== 'bar'} data-home-edit-bar>
 						<NavLayoutEditor level={3} bind:status={barStatus} />
 					</div>
@@ -735,38 +555,15 @@
 	</div>
 {/if}
 
-<Sheet
+<AddWidgetSheet
 	bind:open={sheetOpen}
-	label={t('app.home.edit.add')}
-	title={t('app.home.edit.add')}
+	{hidden}
+	sections={hiddenSections}
+	{parked}
 	returnFocus={() => addButton ?? null}
->
-	{#if hidden.length === 0 && hiddenSections.length === 0}
-		<p class="hint">{t('app.home.edit.allShown')}</p>
-	{:else}
-		<ul class="sheet-list">
-			{#each hiddenSections as section (section.id)}
-				<li data-hidden-section={section.id}>
-					<Row
-						label={section.title}
-						sub={section.description}
-						onclick={() => void restoreSectionFromSheet(section)}
-					>
-						{#snippet lead()}<Icon name="add" />{/snippet}
-					</Row>
-				</li>
-			{/each}
-			{#each hidden as widget (widget.id)}
-				<li>
-					<Row label={widget.title} sub={widget.description} onclick={() => addFromSheet(widget)}>
-						{#snippet lead()}<Icon name="add" />{/snippet}
-					</Row>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-	{@render parkedNote()}
-</Sheet>
+	onadd={(widget) => void addFromSheet(widget)}
+	onrestore={(section) => void restoreSectionFromSheet(section)}
+/>
 
 <ConfirmSheet
 	bind:open={confirmingReset}
@@ -783,72 +580,6 @@
 {#if drag?.kind === 'add'}
 	<div class="chip" aria-hidden="true" style:left="{drag.x}px" style:top="{drag.y}px">{drag.widget.title}</div>
 {/if}
-
-{#snippet hiddenList()}
-	<h3 class="list-title">{t('settings.home.off')}</h3>
-	{#if session.features.status === 'loading' || session.features.status === 'idle'}
-		<p class="hint">{t('settings.home.loadingFeatures')}</p>
-	{:else if session.features.status === 'error'}
-		<p class="hint">
-			{t('settings.home.featuresFailed')}
-			<Button variant="plain" onclick={() => session.features.load()}>{t('settings.home.retry')}</Button>
-		</p>
-	{/if}
-	{#if hidden.length === 0 && hiddenSections.length === 0}
-		<p class="hint">{t('app.home.edit.allShown')}</p>
-	{:else}
-		<ul class="hidden-list">
-			<!-- A part above the head comes back to its own place: Add only, no drag into the grid. -->
-			{#each hiddenSections as section (section.id)}
-				<li class="fixed" data-hidden-section={section.id}>
-					<span class="grip-space" aria-hidden="true"></span>
-					<span class="text">
-						<span class="title">{section.title}</span>
-						{#if section.description}<span class="description">{section.description}</span>{/if}
-					</span>
-					<Button
-						variant="plain"
-						icon="add"
-						data-action="add"
-						aria-label={t('app.home.edit.addNamed', { widget: section.title })}
-						onclick={() => void restoreSection(section)}
-					>
-						{t('app.home.edit.addShort')}
-					</Button>
-				</li>
-			{/each}
-			{#each hidden as widget (widget.id)}
-				<li data-hidden-widget={widget.id} onpointerdown={(event) => grabHidden(event, widget)}>
-					<span class="grip" aria-hidden="true"><Icon name="grip" /></span>
-					<span class="text">
-						<span class="title">{widget.title}</span>
-						<span class="description">{widget.description}</span>
-					</span>
-					<Button
-						variant="plain"
-						icon="add"
-						data-action="add"
-						aria-label={t('app.home.edit.addNamed', { widget: widget.title })}
-						onclick={() => void add(widget)}
-					>
-						{t('app.home.edit.addShort')}
-					</Button>
-				</li>
-			{/each}
-		</ul>
-	{/if}
-	{@render parkedNote()}
-{/snippet}
-
-{#snippet parkedNote()}
-	{#if parked.length > 0}
-		<p class="hint parked">
-			{#each parked as widget, index (widget.id)}{index > 0 ? ', ' : ''}<strong>{widget.title}</strong>
-				({widget.feature}){/each}
-			{t('settings.home.parked', { count: parked.length })}
-		</p>
-	{/if}
-{/snippet}
 
 <style>
 	/* One column on phones, two from ~900 px; wide widgets and a normal
@@ -885,21 +616,6 @@
 		font-size: var(--font-size-s);
 	}
 
-	.empty {
-		margin-top: var(--space-6);
-		color: var(--readable-muted);
-	}
-
-	.link {
-		padding: 0;
-		border: 0;
-		background: none;
-		color: var(--accent);
-		font: inherit;
-		text-decoration: underline;
-		cursor: pointer;
-	}
-
 	.edit-entry {
 		display: flex;
 		justify-content: center;
@@ -907,63 +623,6 @@
 	}
 
 	/* ---- Edit mode ---- */
-	.edit-head {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
-		align-items: center;
-		gap: var(--space-1) var(--space-3);
-	}
-
-	.edit-head .hint,
-	.edit-head .save-status,
-	.edit-head .save-error {
-		grid-column: 1 / -1;
-	}
-
-	.edit-title {
-		margin: 0;
-		font-size: var(--font-size-l);
-		font-weight: var(--weight-heavy);
-	}
-
-	.edit-title:focus {
-		outline: none;
-	}
-
-	.save-status {
-		margin: 0;
-		min-height: 1.2em;
-		color: var(--readable-muted);
-		font-size: var(--font-size-s);
-	}
-
-	.save-status.failed {
-		color: var(--readable-bad);
-	}
-
-	.save-error {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
-
-	.save-error.outside {
-		margin-top: var(--space-6);
-	}
-
-	.save-error p {
-		flex-basis: 100%;
-		margin: 0;
-		color: var(--readable-bad);
-	}
-
-	.error {
-		margin: var(--space-1) 0 0;
-		color: var(--readable-bad);
-		font-size: var(--font-size-s);
-	}
-
 	.widgets.editing {
 		gap: var(--space-4);
 	}
@@ -1037,10 +696,6 @@
 		inline-size: var(--hit);
 	}
 
-	.hidden-list li.fixed {
-		cursor: default;
-	}
-
 	.widget.dragging .grip {
 		cursor: grabbing;
 	}
@@ -1063,10 +718,6 @@
 		margin: 0 0 0 calc(var(--hit) + var(--space-1));
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
-	}
-
-	.option {
-		margin-block: var(--space-2);
 	}
 
 	/* A phone card is pressed and held to drag it: no text selection or system menu meanwhile. */
@@ -1116,53 +767,6 @@
 		border: 1px solid var(--line);
 		border-radius: var(--radius-large);
 		background: var(--panel);
-	}
-
-	.list-title {
-		margin: var(--space-3) 0 var(--space-2);
-		font-size: var(--font-size-label);
-		color: var(--readable-muted);
-	}
-
-	.hidden-list,
-	.sheet-list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-	}
-
-	.hidden-list li {
-		display: flex;
-		align-items: center;
-		gap: var(--space-1);
-		min-height: var(--row-min);
-		border-bottom: 1px solid var(--hair);
-		cursor: grab;
-		/* A finger scrolls the panel; it holds (or takes the handle, which takes no scroll) to drag. */
-		user-select: none;
-		-webkit-user-select: none;
-		-webkit-touch-callout: none;
-	}
-
-	.hidden-list .text {
-		display: grid;
-		flex: 1 1 auto;
-		min-width: 0;
-		padding-block: var(--space-2);
-	}
-
-	.hidden-list .title {
-		font-weight: var(--weight-heavy);
-		font-size: var(--font-size-s);
-	}
-
-	.hidden-list .description {
-		margin: 0;
-		font-size: var(--font-size-xs);
-	}
-
-	.parked {
-		margin-top: var(--space-3);
 	}
 
 	/* The hidden widget under the pointer while it is dragged in (placed at the pointer by its style). */
