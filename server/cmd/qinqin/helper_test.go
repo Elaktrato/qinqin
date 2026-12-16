@@ -3,14 +3,18 @@ package main
 import (
 	"bytes"
 	"context"
+	"fmt"
+	"io"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"strconv"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/helperproc"
+	"qinqin/internal/speech/engine"
 )
 
 // freeUID skips a test whose launcher would sweep the processes of a uid
@@ -76,11 +80,11 @@ func TestHelperLauncherRunsAsTheHelperUserAsRoot(t *testing.T) {
 	must(t, os.Chown(secret, 10001, 10001))
 	tools := map[string]string{"sh": "/bin/sh"}
 	freeUID(t, 10002)
-	f, err := launchHelper(10002, 10002, tools)
+	f, err := launchHelper(10002, 10002, tools, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
-	helperproc.SetLauncher(f)
+	helperproc.SetLauncher(f, "sh")
 	defer func() {
 		helperproc.SetLauncher(nil)
 		f.Close()
@@ -119,9 +123,9 @@ func TestHelperLauncherSweepsEscapedProcessesAsRoot(t *testing.T) {
 	defer func() { helperExe = saved }()
 	tools := map[string]string{"sh": "/bin/sh"}
 	freeUID(t, 10003)
-	f, err := launchHelper(10003, 10003, tools)
+	f, err := launchHelper(10003, 10003, tools, nil)
 	must(t, err)
-	helperproc.SetLauncher(f)
+	helperproc.SetLauncher(f, "sh")
 	defer func() {
 		helperproc.SetLauncher(nil)
 		f.Close()
@@ -165,7 +169,7 @@ func TestHelperLauncherThatFailsItsSetupIsNotUsedAsRoot(t *testing.T) {
 	saved := helperExe
 	helperExe = func() (string, error) { return "/bin/false", nil }
 	defer func() { helperExe = saved }()
-	if f, err := launchHelper(10004, 10004, map[string]string{"sh": "/bin/sh"}); err == nil {
+	if f, err := launchHelper(10004, 10004, map[string]string{"sh": "/bin/sh"}, nil); err == nil {
 		f.Close()
 		t.Fatal("a launcher that never got ready was used")
 	}
@@ -249,5 +253,231 @@ func TestHelpersApartFromARootServerAsRoot(t *testing.T) {
 	out, err := cmd.Output()
 	if err != nil || string(out) != "uid=0 helpers=true" {
 		t.Fatalf("%v: %s", err, out)
+	}
+}
+
+// TestSpeechEngineRunsAsTheHelperUserAsRoot: through the launcher the speech
+// engine runs as the helper user and loads a pack it could not reach by
+// path (a folder of the server's user, files its own): the server hands it
+// the files.
+func TestSpeechEngineRunsAsTheHelperUserAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	// The fake engine, which the helper user can run, and a log it can write.
+	fake := filepath.Join(dir, "qinqin-speech")
+	build := exec.Command("go", "build", "-o", fake, "qinqin/cmd/qinqin-speech-fake")
+	build.Env = append(os.Environ(), "CGO_ENABLED=0")
+	if out, err := build.CombinedOutput(); err != nil {
+		t.Fatalf("build the fake engine: %v\n%s", err, out)
+	}
+	must(t, os.Chmod(fake, 0o711))
+	logs := filepath.Join(dir, "logs")
+	must(t, os.Mkdir(logs, 0o777))
+	must(t, os.Chmod(logs, 0o777))
+	logPath := filepath.Join(logs, "fake.log")
+	must(t, os.WriteFile(fake+".flags", []byte("--log\n"+logPath), 0o644))
+	// The pack, in a folder only the server's user enters, as the server's
+	// umask leaves it.
+	data := filepath.Join(dir, "data")
+	must(t, os.Mkdir(data, 0o700))
+	pk := engine.Pack{Dir: filepath.Join(data, "pack"), Model: "model.onnx", Female: "f.bin", Male: "m.bin", Dict: "naist-jdic"}
+	must(t, os.MkdirAll(filepath.Join(pk.Dir, pk.Dict), 0o700))
+	for _, name := range []string{"model.onnx", "f.bin", "m.bin", "naist-jdic/sys.dic"} {
+		must(t, os.WriteFile(filepath.Join(pk.Dir, name), []byte("x"), 0o600))
+	}
+	must(t, filepath.Walk(data, func(p string, _ os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
+		return os.Chown(p, 10001, 10001)
+	}))
+
+	freeUID(t, 10006)
+	// The library the engine loads is the launcher's choice, not the server's.
+	f, err := launchHelper(10006, 10006, map[string]string{engine.Tool: fake}, map[string][]string{engine.Tool: {"ORT_DYLIB_PATH=/usr/lib/pinned.so"}})
+	must(t, err)
+	helperproc.SetLauncher(f, engine.Tool)
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	st := engine.Detect(context.Background(), fake, "/tmp/evil.so")
+	if !st.Available {
+		t.Fatalf("the engine through the launcher: %s", st.Reason)
+	}
+	m := engine.NewManager(st, engine.Options{Path: fake, ORTDylib: "/tmp/evil.so", Logf: t.Logf})
+	defer m.Shutdown(context.Background())
+	if _, err := m.NJD(context.Background(), "ja", pk, "学校"); err != nil {
+		t.Fatalf("njd: %v", err)
+	}
+	if _, err := m.Synth(context.Background(), "ja", pk, "female", []int{0, 92, 43, 0}, 1); err != nil {
+		t.Fatalf("synth: %v", err)
+	}
+	b, err := os.ReadFile(logPath)
+	must(t, err)
+	if !strings.Contains(string(b), `"uid":10006`) {
+		t.Fatalf("the engine did not run as the helper user:\n%s", b)
+	}
+	if !strings.Contains(string(b), `"env":["ORT_DYLIB_PATH=/usr/lib/pinned.so"]`) {
+		t.Fatalf("the server chose the engine's library:\n%s", b)
+	}
+	// Its folder stays the server's alone.
+	st2, err := os.Stat(pk.Dir)
+	must(t, err)
+	if st2.Mode().Perm() != 0o700 {
+		t.Fatalf("the pack's folder is %o", st2.Mode().Perm())
+	}
+}
+
+// TestHelperToolsKeepWhatTheHelperCannotUseAsRoot: a speech engine the
+// helper user cannot run, or whose ONNX Runtime it cannot read, stays with
+// the server; Tesseract is decided on its own.
+func TestHelperToolsKeepWhatTheHelperCannotUseAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-tools-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	tess := filepath.Join(dir, "tesseract")
+	speech := filepath.Join(dir, "qinqin-speech")
+	ort := filepath.Join(dir, "libonnxruntime.so")
+	must(t, os.WriteFile(tess, nil, 0o711))
+	must(t, os.WriteFile(speech, nil, 0o711))
+	must(t, os.WriteFile(ort, nil, 0o644))
+	private := filepath.Join(dir, "data")
+	must(t, os.Mkdir(private, 0o700))
+	must(t, os.Chown(private, 10001, 10001))
+	hiddenORT := filepath.Join(private, "libonnxruntime.so")
+	must(t, os.WriteFile(hiddenORT, nil, 0o644))
+	env := func(kv ...string) func(string) string {
+		m := map[string]string{"QINQIN_TESSERACT": tess, "QINQIN_SPEECH_ENGINE": speech, "ORT_DYLIB_PATH": ort}
+		for i := 0; i+1 < len(kv); i += 2 {
+			m[kv[i]] = kv[i+1]
+		}
+		return func(k string) string { return m[k] }
+	}
+	got, pinned := helperTools(env(), 10002, 10002)
+	if got["tesseract"] != tess || got[engine.Tool] != speech {
+		t.Fatalf("usable tools: %v", got)
+	}
+	// The library the engine loads is fixed at the start, not by the server.
+	if fmt.Sprint(pinned) != "map[qinqin-speech:[ORT_DYLIB_PATH="+ort+"]]" {
+		t.Fatalf("pinned environment: %v", pinned)
+	}
+	got, _ = helperTools(env("ORT_DYLIB_PATH", hiddenORT), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
+		t.Fatalf("an ONNX Runtime the helper user cannot read: %v", got)
+	}
+	must(t, os.Chmod(speech, 0o700))
+	got, _ = helperTools(env(), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok || got["tesseract"] != tess {
+		t.Fatalf("an engine the helper user cannot run: %v", got)
+	}
+	got, _ = helperTools(env("QINQIN_SPEECH_ENGINE", filepath.Join(dir, "missing")), 10002, 10002)
+	if _, ok := got[engine.Tool]; ok {
+		t.Fatalf("a missing engine: %v", got)
+	}
+}
+
+// TestHelperLauncherSweepsBesideALongRunAsRoot: while a run stays up (a
+// speech engine between clips), what another run left outside its process
+// group still goes when that run ends; the long run is left alone.
+func TestHelperLauncherSweepsBesideALongRunAsRoot(t *testing.T) {
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	dir, err := os.MkdirTemp("", "qinqin-helper-")
+	must(t, err)
+	t.Cleanup(func() { os.RemoveAll(dir) })
+	must(t, os.Chmod(dir, 0o755))
+	self, err := os.ReadFile(os.Args[0])
+	must(t, err)
+	exe := filepath.Join(dir, "qinqin.test")
+	must(t, os.WriteFile(exe, self, 0o755))
+	saved := helperExe
+	helperExe = func() (string, error) { return exe, nil }
+	defer func() { helperExe = saved }()
+	freeUID(t, 10007)
+	f, err := launchHelper(10007, 10007, map[string]string{"sh": "/bin/sh"}, nil)
+	must(t, err)
+	helperproc.SetLauncher(f, "sh")
+	defer func() {
+		helperproc.SetLauncher(nil)
+		f.Close()
+	}()
+	// The long run: up until killed, echoing each line (it must still
+	// answer after the sweeps, which stop it meanwhile).
+	inR, inW, err := os.Pipe()
+	must(t, err)
+	outR, outW, err := os.Pipe()
+	must(t, err)
+	defer inW.Close()
+	defer outR.Close()
+	long, err := helperproc.Start(helperproc.Cmd{Tool: "sh", Args: []string{"-c", "echo up; while read -r l; do echo \"$l\"; done"}, Stdin: inR, Stdout: outW})
+	inR.Close()
+	outW.Close()
+	must(t, err)
+	defer func() {
+		long.Kill()
+		<-long.Done()
+	}()
+	up := make([]byte, 3)
+	if _, err := io.ReadFull(outR, up); err != nil {
+		t.Fatalf("the long run did not start: %v", err)
+	}
+	count := func(what string) string {
+		// The pattern is built so that the shell running it does not match.
+		return `n=0; for c in /proc/[0-9]*/cmdline; do tr '\0' ' ' < "$c" 2>/dev/null | grep -q "^` + what + `" && n=$((n+1)); done; echo $n`
+	}
+	run := func(script string) string {
+		var out bytes.Buffer
+		if err := helperproc.Run(context.Background(), helperproc.Cmd{Tool: "sh", Args: []string{"-c", script}, Stdout: &out}); err != nil {
+			t.Fatal(err)
+		}
+		return strings.TrimSpace(out.String())
+	}
+	escaped := count("slee[p] 601")
+	if got := run("setsid sleep 601 </dev/null >/dev/null 2>&1 & c() { " + escaped + "; }; while [ \"$(c)\" != 1 ]; do :; done; c"); got != "1" {
+		t.Fatalf("the escaped process did not start: %q", got)
+	}
+	if got := run(escaped); got != "0" {
+		t.Fatalf("%s processes of the last run outlived it beside a long run", got)
+	}
+	// A process that keeps moving to a new pid (every 50 ms each one starts
+	// the next in a new session and exits) is caught too. The first hop
+	// returns once the second runs.
+	if got := run(`export H=': hopmark; sleep 0.05; setsid sh -c "$H" </dev/null >/dev/null 2>&1 & exit'; sh -c "$H"; echo started`); got != "started" {
+		t.Fatalf("the hopping process did not start: %q", got)
+	}
+	if got := run(count("sh -c : hopmar[k]")); got != "0" {
+		t.Fatalf("%s hopping processes outlived their run", got)
+	}
+	// The long run was resumed: it still answers.
+	if _, err := inW.Write([]byte("ping\n")); err != nil {
+		t.Fatal(err)
+	}
+	must(t, outR.SetReadDeadline(time.Now().Add(10*time.Second)))
+	pong := make([]byte, 5)
+	if _, err := io.ReadFull(outR, pong); err != nil || string(pong) != "ping\n" {
+		t.Fatalf("the long run does not answer after the sweeps: %v %q", err, pong)
+	}
+	select {
+	case <-long.Done():
+		t.Fatal("the long run ended")
+	default:
 	}
 }

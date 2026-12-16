@@ -4,7 +4,9 @@
 // end-to-end tests point QINQIN_SPEECH_ENGINE at it.
 //
 // It speaks the protocol as speech-engine/src/protocol.rs does: hello, load
-// (absolute paths without .., the files must exist; a dict-only load loads
+// (absolute paths without .., the files must open and the dictionary's folder
+// exist: the server names them /proc/self/fd/N, which opens with the file's
+// own mode; a dict-only load loads
 // the dictionary alone), njd (canned NJD lines, needs the dictionary), synth
 // (a 220 Hz sine of 0.5 s, 12,000 samples, whatever the ids: api.json's
 // seconds 0.5; needs a model) and unload; refused
@@ -28,7 +30,9 @@
 //	--nan-once             the first synth answers only NaN samples
 //	--slow DURATION        wait before answering each synth
 //	--ignore-eof           keep running at the end of input (to be killed)
-//	--log FILE             append one JSON line per start (its environment) and per request (its type)
+//	--load-fails           answer every load with a load_failed error frame
+//	--log FILE             append one JSON line per start (its environment and uid) and per request (its type; a
+//	                       load's paths and the files they lead to)
 //	--stderr-lines N       write N lines to stderr at start
 //	--echo-stderr          write each njd request's text to stderr (a chatty engine; the server must never echo it)
 package main
@@ -66,6 +70,7 @@ var (
 	nanOnce     = flag.Bool("nan-once", false, "the first synth answers NaN")
 	slow        = flag.Duration("slow", 0, "delay before each synth answer")
 	ignoreEOF   = flag.Bool("ignore-eof", false, "keep running at end of input")
+	loadFails   = flag.Bool("load-fails", false, "refuse every load with load_failed")
 	logFile     = flag.String("log", "", "append JSON lines of starts and requests")
 	stderrLines = flag.Int("stderr-lines", 0, "lines written to stderr at start")
 	echoStderr  = flag.Bool("echo-stderr", false, "write each njd text to stderr")
@@ -93,7 +98,7 @@ func main() {
 		fmt.Println(string(b))
 		return
 	}
-	record(map[string]any{"start": true, "env": os.Environ(), "pid": os.Getpid()})
+	record(map[string]any{"start": true, "env": os.Environ(), "pid": os.Getpid(), "uid": os.Getuid()})
 	for i := 0; i < *stderrLines; i++ {
 		fmt.Fprintf(os.Stderr, "qinqin-speech-fake: diagnostic line %d\n", i)
 	}
@@ -183,7 +188,21 @@ func loadPaths(req map[string]any) map[string]any {
 	if req["type"] != "load" {
 		return nil
 	}
-	return map[string]any{"model": req["model"], "voices": req["voices"], "dict": req["dict"], "threads": req["threads"]}
+	targets := map[string]string{}
+	add := func(p any) {
+		if s, ok := p.(string); ok {
+			if to, err := os.Readlink(s); err == nil {
+				targets[s] = to
+			}
+		}
+	}
+	add(req["model"])
+	add(req["dict"])
+	if v, ok := req["voices"].(map[string]any); ok {
+		add(v["female"])
+		add(v["male"])
+	}
+	return map[string]any{"model": req["model"], "voices": req["voices"], "dict": req["dict"], "threads": req["threads"], "targets": targets}
 }
 
 func atEOF(code int) int {
@@ -261,9 +280,21 @@ func (e *engine) load(req map[string]any) map[string]any {
 		if !strings.HasPrefix(s, "/") || strings.Contains(s, "\x00") || containsDotDot(s) {
 			return errFrame("path_not_absolute", "a path is not absolute or contains a .. segment")
 		}
-		if _, err := os.Stat(s); err != nil {
+		// As the engine reads them: a file is opened, the dictionary's
+		// folder only searched (its files are opened by name).
+		st, err := os.Stat(s)
+		if err == nil && !st.IsDir() {
+			var f *os.File
+			if f, err = os.Open(s); err == nil {
+				f.Close()
+			}
+		}
+		if err != nil {
 			return errFrame("load_failed", "a file cannot be read")
 		}
+	}
+	if *loadFails {
+		return errFrame("load_failed", "the model cannot be loaded")
 	}
 	e.model, e.dict = hasModel, hasDict
 	return map[string]any{"type": "loaded", "ms": 1}
