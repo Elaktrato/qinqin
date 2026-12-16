@@ -19,9 +19,10 @@ const ORIGIN = 'https://qinqin.example';
 const SHELL = 'qinqin-shell-v1';
 const shellUrls = new Set(['/_app/immutable/a.js', '/_app/immutable/chunks/ja.js', '/_app/immutable/chunks/old.js']);
 
-function request(path: string, init: { auth?: string; mode?: string } = {}): Request {
+function request(path: string, init: { auth?: string; mode?: string; language?: string } = {}): Request {
 	const headers: Record<string, string> = {};
 	if (init.auth) headers.authorization = init.auth;
+	if (init.language) headers['x-qinqin-interface-language'] = init.language;
 	const req = new Request(ORIGIN + path, { headers });
 	if (init.mode === 'navigate') Object.defineProperty(req, 'mode', { value: 'navigate' });
 	return req;
@@ -91,6 +92,22 @@ describe('api: the lookup history never reaches Cache Storage (#72)', () => {
 		expect(texts.join('\n')).not.toContain('"lookup"');
 		expect(texts.join('\n')).toContain('known:5');
 		expect(texts.join('\n')).toContain('review');
+	});
+});
+
+describe('api: an entry is kept per interface language', () => {
+	it("one language's saved entry never answers another", async () => {
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'school' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'escuela' }));
+		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect((await caches.open(await partitionName('Bearer a'))).entries.size).toBe(2);
+		fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
+		const es = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect(es.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await es.json()).meaning).toBe('escuela');
+		const en = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		expect((await en.json()).meaning).toBe('school');
 	});
 });
 

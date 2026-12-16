@@ -1,7 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import routes from './routes.fixture.json';
 import permissions from '../../../../../../docs/contracts/auth/permissions.json';
-import { CACHEABLE_PULL_COLLECTIONS, classify, normalizeUrl, type ReqLike } from './classify';
+import { INTERFACE_LANGUAGE_HEADER } from '#lib/api/client.ts';
+import {
+	CACHEABLE_PULL_COLLECTIONS,
+	LANGUAGE_HEADER,
+	apiCacheKey,
+	classify,
+	normalizeUrl,
+	type ReqLike
+} from './classify';
 import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
 
 const ORIGIN = 'https://qinqin.example';
@@ -24,6 +32,20 @@ describe('normalizeUrl', () => {
 			normalizeUrl(`${ORIGIN}/api/events?since=1970-01-01T00:00:00Z&workspace=2`)
 		);
 		expect(normalizeUrl(`${ORIGIN}/api/x`)).toBe('/api/x');
+	});
+});
+
+describe('apiCacheKey', () => {
+	it('keeps an entry per interface language; other reads by their URL alone', () => {
+		expect(apiCacheKey(`${ORIGIN}/api/entries/7`, 'es')).toBe('/api/entries/7?_interfaceLanguage=es');
+		expect(apiCacheKey(`${ORIGIN}/api/entries/7`, 'en')).not.toBe(apiCacheKey(`${ORIGIN}/api/entries/7`, 'es'));
+		expect(apiCacheKey('/api/entries/7', null)).toBe('/api/entries/7');
+		expect(apiCacheKey(`${ORIGIN}/api/workspaces`, 'es')).toBe('/api/workspaces');
+		expect(apiCacheKey(`${ORIGIN}/api/events?workspace=2&limit=5`, 'es')).toBe('/api/events?limit=5&workspace=2');
+	});
+
+	it('reads the header the client sends', () => {
+		expect(LANGUAGE_HEADER).toBe(INTERFACE_LANGUAGE_HEADER);
 	});
 });
 

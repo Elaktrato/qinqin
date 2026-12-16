@@ -124,6 +124,16 @@ describe('the default order: dictionaries in the interface language first', () =
 		expect(defaultDictionaryOrder(dicts, 'ja')).toEqual([1, 2, 3, 4]);
 	});
 
+	it('then English, then the rest: the same ranking as the server (lexicon.PreferGlossLanguage)', () => {
+		// The server lists the Spanish JMdict before the English one (installed first).
+		const esFirst = [{ id: 7, glossLanguage: 'es' }, { id: 8 }];
+		expect(defaultDictionaryOrder(esFirst, 'ja')).toEqual([8, 7]);
+		expect(defaultDictionaryOrder(esFirst, 'es')).toEqual([7, 8]);
+		const mixed = [{ id: 9, glossLanguage: 'de' }, { id: 10, glossLanguage: 'es' }, { id: 11 }];
+		expect(defaultDictionaryOrder(mixed, 'ja')).toEqual([11, 9, 10]);
+		expect(defaultDictionaryOrder(mixed, 'es')).toEqual([10, 11, 9]);
+	});
+
 	it('a dictionary that states no gloss language is English', () => {
 		expect(glossLanguageOf({ id: 1 })).toBe('en');
 		expect(glossLanguageOf({ id: 1, glossLanguage: '' })).toBe('en');

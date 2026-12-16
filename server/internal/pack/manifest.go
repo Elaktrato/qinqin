@@ -199,7 +199,8 @@ func (m Manifest) Gloss() string {
 }
 
 // validateGlossLanguage checks the optional glossLanguage: dictionary packs
-// only, and a valid language code.
+// only, a valid language code, and other than en only for a format that
+// honours it (glossFormats).
 func (m Manifest) validateGlossLanguage() error {
 	if strings.TrimSpace(m.GlossLanguage) == "" {
 		return nil
@@ -210,8 +211,18 @@ func (m Manifest) validateGlossLanguage() error {
 	if !validLanguage(m.GlossLanguage) {
 		return fmt.Errorf("manifest: glossLanguage %q must be a code like es or pt-br", m.GlossLanguage)
 	}
+	if m.Gloss() != DefaultGlossLanguage && !slices.Contains(glossFormats, m.Format) {
+		return fmt.Errorf("manifest: glossLanguage %q is for the %s formats only; a %s dictionary's meanings are English (a Yomitan file names its own, index.json targetLanguage)",
+			m.GlossLanguage, orList(glossFormats), m.Format)
+	}
 	return nil
 }
+
+// glossFormats are the dictionary formats that honour glossLanguage: the
+// importer keeps (jmdict) or stores (cedict, json) the language of the
+// meanings. KANJIDIC2 and Unihan carry English meanings; a Yomitan file
+// names its own language.
+var glossFormats = []string{FormatJMdict, FormatCedict, FormatJSON}
 
 // validLanguage reports whether code is already in the normalized
 // language code form (lowercase, "-" separators, e.g. es or pt-br).

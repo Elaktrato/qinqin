@@ -94,7 +94,7 @@ func firstGlosses(e lexicon.Entry, glossLanguage string) []searchGloss {
 			continue
 		}
 		seen[id] = true
-		out = append(out, searchGloss{DictionaryID: id, Gloss: u.Glosses[0]})
+		out = append(out, searchGloss{DictionaryID: id, Gloss: u.Glosses[0], GlossLanguage: senseGlossLanguage(senses[u.Sense])})
 	}
 	return out
 }

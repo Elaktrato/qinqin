@@ -27,17 +27,26 @@ func TestGlossPreference(t *testing.T) {
 		name   string
 		user   int64
 		accept string
+		header string
 		want   string
 	}{
-		{"anonymous, no header", 0, "", "en"},
-		{"anonymous, Spanish browser", 0, "es-MX,es;q=0.9,en;q=0.5", "es"},
-		{"anonymous, unsupported language", 0, "fr", "en"},
-		{"account setting wins", de, "es", "de"},
-		{"no account setting: the browser", none, "ja", "ja"},
+		{"anonymous, no header", 0, "", "", "en"},
+		{"anonymous, Spanish browser", 0, "es-MX,es;q=0.9,en;q=0.5", "", "es"},
+		{"anonymous, unsupported language", 0, "fr", "", "en"},
+		{"account setting wins", de, "es", "", "de"},
+		{"no account setting: the browser", none, "", "ja", "ja"},
+		{"the web app's interface language wins", de, "es", "ja", "ja"},
+		{"the header negotiated", 0, "", "es-MX", "es"},
+		{"the header in English", de, "", "en", "en"},
+		{"an unknown header is ignored", de, "", "fr", "de"},
+		{"a malformed header is ignored", 0, "es", "!!", "es"},
 	} {
 		r := httptest.NewRequest("GET", "/api/search", nil)
 		if c.accept != "" {
 			r.Header.Set("Accept-Language", c.accept)
+		}
+		if c.header != "" {
+			r.Header.Set(InterfaceLanguageHeader, c.header)
 		}
 		if got := s.glossPreferenceOf(r, c.user); got != c.want {
 			t.Errorf("%s: glossPreference = %q, want %q", c.name, got, c.want)

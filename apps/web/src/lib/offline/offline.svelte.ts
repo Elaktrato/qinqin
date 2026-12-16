@@ -58,6 +58,8 @@ export interface OfflineDeps {
 	rules?: (language: string) => Promise<LemmaTable | null>;
 	/** Keeps the lemma-rules package of a kept dictionary's language up to date (the packages catalogue). */
 	syncRules?: (language: string) => Promise<unknown>;
+	/** The interface language: a word's character meanings prefer it, as the server's do. */
+	language?: () => string;
 }
 
 /** Progress of a download in bytes, keyed `d<id>` or `s<language>`. */
@@ -400,7 +402,7 @@ export class OfflineDictionaries {
 	/** entry: an entry from the kept dictionaries with the person's overlay, marked offline; null when none keeps it. */
 	async entry(id: number, userId: number | null): Promise<OfflineMarked<Entry> | null> {
 		if (this.#db === null || this.#disposed) return null;
-		return offlineEntry(this.#db, id, userId);
+		return offlineEntry(this.#db, id, userId, this.#deps.language?.());
 	}
 
 	/** stroke: a character's stroke data from the kept stroke files; null when none has it. */

@@ -73,8 +73,11 @@ export type StepInput =
 	| {
 			step: 2;
 			starts: readonly { workspace: number; choice: StartChoice; upTo: number }[];
-			/** The dictionary order of each workspace whose meaning language was asked (`meaningOrder`). */
-			meanings?: readonly { workspace: number; order: number[] }[];
+			/**
+			 * The dictionary order of each workspace whose meaning language was asked (`meaningStep`). An empty order
+			 * is written only with `reset` (back to no order of its own, after going back); otherwise it is nothing.
+			 */
+			meanings?: readonly { workspace: number; order: number[]; reset?: boolean }[];
 	  }
 	| { step: 3; workspaces: readonly number[]; minutes: number; remind: boolean }
 	| { step: 4; off: readonly string[] };
@@ -98,7 +101,7 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 				.filter((s) => s.choice === 'some' && s.upTo > 0)
 				.map((s) => ({ kind: 'known', workspace: s.workspace, upTo: s.upTo }));
 			for (const m of input.meanings ?? [])
-				if (m.order.length > 0)
+				if (m.order.length > 0 || m.reset === true)
 					out.push({ kind: 'dictionaryOrder', workspace: m.workspace, order: [...m.order] });
 			return out;
 		}
@@ -206,4 +209,43 @@ export function meaningWrite(
 	if (ws.storedOrder.length === 0) return chosen.join() === shown.join() ? null : chosen;
 	const merged = [...chosen, ...ws.storedOrder.filter((id) => !chosen.includes(id))];
 	return merged.join() === ws.storedOrder.join() ? null : merged;
+}
+
+/**
+ * meaningStep: what step 2 stores for a workspace's meaning choice, or null for nothing. `before` is the workspace's
+ * stored order before Setup first wrote it in this run (undefined: Setup has not written it), so going back and
+ * choosing again starts from the order the workspace had, not from Setup's own: the order meaningWrite gives against
+ * it, else that order itself (back to it when the choice now is the default); null when that is what is stored now
+ * (`ws.storedOrder`).
+ */
+export function meaningStep(
+	dictionaries: readonly SetupDictionary[],
+	ws: MeaningWorkspace,
+	before: readonly number[] | undefined,
+	gloss: string,
+	interfaceLanguage: string
+): number[] | null {
+	const base = before ?? ws.storedOrder;
+	const wanted =
+		meaningWrite(dictionaries, { language: ws.language, storedOrder: base }, gloss, interfaceLanguage) ??
+		(before === undefined ? null : [...before]);
+	if (wanted === null || wanted.join() === ws.storedOrder.join()) return null;
+	return wanted;
+}
+
+/**
+ * storedGlossChoice: the meaning language a stored order chose for a study language: the gloss language of its first
+ * dictionary of that language; undefined when the order names none.
+ */
+export function storedGlossChoice(
+	dictionaries: readonly SetupDictionary[],
+	language: string,
+	order: readonly number[]
+): string | undefined {
+	const mine = ofLanguage(dictionaries, language);
+	for (const id of order) {
+		const d = mine.find((x) => x.id === id);
+		if (d !== undefined) return glossLanguageOf(d);
+	}
+	return undefined;
 }

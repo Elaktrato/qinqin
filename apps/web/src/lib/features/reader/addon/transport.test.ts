@@ -70,6 +70,13 @@ describe('addonFetch', () => {
 		expect(headers.get('authorization')).toBe('Bearer qq_pat_x');
 	});
 
+	it("drops the web app's interface-language header: it goes to the app's own origin only", async () => {
+		const base = vi.fn(async (_url: string, _init?: RequestInit) => ok());
+		const f = addonFetch(base as unknown as typeof fetch, () => ({ server, token: 'qq_pat_x' }));
+		await f('/api/workspaces', { headers: { 'x-qinqin-interface-language': 'es' } });
+		expect(new Headers(base.mock.calls[0][1]?.headers).has('x-qinqin-interface-language')).toBe(false);
+	});
+
 	it.each([
 		['a route not in the list', '/api/segment', 'POST'],
 		['a session-only route', '/api/auth/me', 'GET'],

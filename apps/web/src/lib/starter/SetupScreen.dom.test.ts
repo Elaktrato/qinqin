@@ -133,6 +133,35 @@ describe('Setup', () => {
 			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
 		});
 
+		it('after going back, a workspace whose order Setup wrote is asked again with its choice, and can change it', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			// The write lands in the workspace's settings, as the real one does.
+			deps.setDictionaryOrder = vi.fn(async (id: number, order: number[]) => {
+				const stored = { ...ws(id, 'ja'), settings: { dictionaryOrder: order } } as Workspace;
+				updateWorkspaces(ctx.session.workspaces, () => ({ list: [stored], current: stored }));
+			});
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /Spanish/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
+			setUrl('/setup?step=3&ws=13');
+			await screen.findByRole('radio', { name: 'Serious · 40 min' });
+			// Back.
+			setUrl('/setup?step=2&ws=13');
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			expect(
+				within(meanings()!)
+					.getByRole('radio', { name: /Spanish/ })
+					.getAttribute('aria-checked')
+			).toBe('true');
+			// English again: the workspace goes back to the order it had (none of its own).
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /English/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenLastCalledWith(13, []));
+		});
+
 		it('a workspace that has a dictionary order is not asked, and its order is not touched', async () => {
 			const ordered = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
 			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ordered], current: ordered }));

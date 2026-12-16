@@ -18,5 +18,8 @@ export function dictionaryGlossLanguage(d: Pick<Dictionary, 'id' | 'glossLanguag
 
 /** dictionaryRowSub: a dictionary row's second line: who it is installed for and its meaning language. */
 export function dictionaryRowSub(d: Pick<Dictionary, 'id' | 'scope' | 'groupName' | 'glossLanguage'>): string {
-	return `${dictionaryScopeLabel(d)} · ${t('settings.dictionary.meaningsInLanguage', { language: dictionaryGlossLanguage(d) })}`;
+	return t('settings.dictionary.rowSub', {
+		scope: dictionaryScopeLabel(d),
+		meanings: t('settings.dictionary.meaningsInLanguage', { language: dictionaryGlossLanguage(d) })
+	});
 }

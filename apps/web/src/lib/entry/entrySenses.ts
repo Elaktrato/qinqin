@@ -20,6 +20,8 @@ export interface EntrySense {
 	xrefs: string[];
 	/** A Yomitan sense's structured content, tag notes and kanji info (richGloss.ts); absent otherwise. */
 	rich?: unknown;
+	/** The language of the glosses (the dictionary's gloss language); absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
 	scope?: DictionaryScope;
 	/** An approved dictionary correction changed or added this sense (#333); absent otherwise. */
@@ -52,8 +54,22 @@ export function entrySenses(entry: Pick<Entry, 'senses' | 'senseGroups'>): Entry
 		pos: [],
 		tags: [],
 		glosses: [s.gloss],
-		xrefs: []
+		xrefs: [],
+		...(s.glossLanguage ? { glossLanguage: s.glossLanguage } : {})
 	}));
+}
+
+/**
+ * senseGlossLanguage: the language of a sense's glosses, its `lang`: the answer's own `glossLanguage`; for an answer
+ * without it (one saved before contract 191, an offline record that predates it: `''`), the dictionary's meaning
+ * language from `known` (the installed list); undefined when neither knows (the glosses then carry no `lang`).
+ */
+export function senseGlossLanguage(
+	sense: { dictionaryId: number; glossLanguage?: string },
+	known?: (dictionaryId: number) => string | undefined
+): string | undefined {
+	const own = sense.glossLanguage?.trim();
+	return own ? own : known?.(sense.dictionaryId);
 }
 
 /** A display unit with the sense it comes from; firstOfSense: the sense's first unit (it carries the xrefs). */

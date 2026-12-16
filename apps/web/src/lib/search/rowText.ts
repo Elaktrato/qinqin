@@ -37,5 +37,9 @@ export function rowGloss(
 	dictionaries: Pick<InstalledDictionaries, 'glossLanguage'>
 ): RowGloss {
 	const first = firstGlossOf(hit, hidden, order);
-	return { text: first?.gloss ?? '', lang: first && dictionaries.glossLanguage(first.dictionaryId) };
+	// The hit names its gloss's language; an answer without it (saved before contract 191), the installed list.
+	return {
+		text: first?.gloss ?? '',
+		lang: first && (first.glossLanguage?.trim() || dictionaries.glossLanguage(first.dictionaryId))
+	};
 }

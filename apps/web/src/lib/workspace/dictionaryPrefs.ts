@@ -54,11 +54,19 @@ export function glossLanguageOf(dictionary: GlossDictionary): string {
 
 /**
  * defaultDictionaryOrder: the order without a stored one: the ids of the dictionaries whose meanings are in
- * `language` first, then the rest, each part in the given (server) order.
+ * `language` (the interface language) first, then those in English, then the rest, each part in the given (server)
+ * order. The server ranks so too (lexicon.PreferGlossLanguage), and so does Setup's default (defaultGlossChoice).
  */
 export function defaultDictionaryOrder(dictionaries: readonly GlossDictionary[], language: string): number[] {
-	const own = dictionaries.filter((d) => sameLanguage(glossLanguageOf(d), language));
-	return [...own, ...dictionaries.filter((d) => !own.includes(d))].map((d) => d.id);
+	const rank = (d: GlossDictionary) => {
+		const gloss = glossLanguageOf(d);
+		if (sameLanguage(gloss, language)) return 0;
+		return sameLanguage(gloss, 'en') ? 1 : 2;
+	};
+	return dictionaries
+		.map((d, i) => ({ d, i }))
+		.sort((a, b) => rank(a.d) - rank(b.d) || a.i - b.i)
+		.map((x) => x.d.id);
 }
 
 function ids(raw: unknown): number[] {

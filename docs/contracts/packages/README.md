@@ -17,7 +17,7 @@ Fixtures:
 - `catalogue.json` — valid and invalid catalogues of `GET /api/packages`.
 - `manifest.json` — valid manifests (one per type) and invalid ones.
 - `versioning.json` — `server` cases (pack operations → catalogue rows) and `client` cases (`packageAction`).
-- `schemas.json` — the exact `data.sqlite` schema per type (format 1; the `sentences` type is format 2), and the row order of each table.
+- `schemas.json` — the exact `data.sqlite` schema per type (format 1; the `lexicon` and `sentences` types are format 2), and the row order of each table.
 - `../images/package.qqpkg` and `../images/package.json` — an `images` package the server's builder wrote and its rows,
   read by Go and by the web's zip and package-database reader.
 - `pack-types.json` — every data **pack** type (the manifest `type` of a pack an administrator installs) and
@@ -27,7 +27,7 @@ Fixtures:
 
 | Type | Id | Source rows | `requires` |
 | --- | --- | --- | --- |
-| `lexicon` | `lexicon.<lang>` | every live entry of the language (forms, readings), its links, the senses of every live dictionary of the language, those dictionaries | — |
+| `lexicon` | `lexicon.<lang>` | every live entry of the language (forms, readings), its links, the senses of every live dictionary of the language, those dictionaries (each with its `gloss_language`). Format 2 | — |
 | `levels` | `levels.<packId>` | one level scheme, its levels and members | `lexicon.<lang>` |
 | `sentences` | `sentences.<packId>` | the pack's live sentences, each with its credit (`credit_id`, `credit_owner`, `credit_tr_id`, `credit_tr_owner`; `0` and `""` when it has none; the link is the source's page of the id, Tatoeba: `https://tatoeba.org/en/sentences/show/<id>`); `pinyin` may be `""` (no reading: the pack left it out rather than guess; show no reading line). Format 2 | `lexicon.<lang>` |
 | `frequency` | `frequency.<packId>` | the pack's frequency rows | — |
@@ -155,7 +155,7 @@ change.
 
 ## Versioning
 
-- `formatVersion` — the schema of `data.sqlite` for the type (1, except `sentences`: 2). A client accepts exactly
+- `formatVersion` — the schema of `data.sqlite` for the type (1, except `lexicon` and `sentences`: 2). A client accepts exactly
   the versions it knows.
 - `contentHash` — `sha256:` over a canonical stream of the package content (type, format version, every data
   table in `schemas.json` order with rows in its `order`, `qq_sources`, the licence texts); not over

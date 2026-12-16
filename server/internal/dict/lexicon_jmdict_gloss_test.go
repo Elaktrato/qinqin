@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"os"
 	"path/filepath"
 	"reflect"
@@ -329,5 +330,95 @@ func TestCedictGlossLanguageGerman(t *testing.T) {
 	var gloss string
 	if err := sqlDB.QueryRow(`SELECT gloss_language FROM dictionaries WHERE pack_id = 'handedict-sample'`).Scan(&gloss); err != nil || gloss != "de" {
 		t.Errorf("gloss_language = %q (err %v), want de", gloss, err)
+	}
+}
+
+// jmdictLangSenses is shaped like the real multilingual JMdict: each other
+// language's glosses in <sense> elements of their own, after the English
+// ones, mostly without <pos>.
+const jmdictLangSenses = "testdata/jmdict-langsenses.xml"
+
+func importLangSenses(t *testing.T, sqlDB *sql.DB, id, glossLanguage string) {
+	t.Helper()
+	xml, err := os.ReadFile(jmdictLangSenses)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := dict.ImportLexicon(context.Background(), sqlDB, glossPackOf(t, id, glossLanguage, string(xml))); err != nil {
+		t.Fatalf("import %s: %v", id, err)
+	}
+}
+
+// senseView is one sense's glosses, part of speech and tags.
+type senseView struct {
+	Glosses, POS, Tags []string
+}
+
+func senseViews(e lexicon.Entry) []senseView {
+	var out []senseView
+	for _, s := range e.Senses {
+		out = append(out, senseView{s.Glosses, s.POS, s.Tags})
+	}
+	return out
+}
+
+// TestJMdictGlossSensesPartOfSpeech: a non-English sense inherits <pos>
+// only from a kept sense before it; with none stated it gets the entry's
+// every part of speech (first seen first), so a Spanish-only install still
+// deinflects. Misc tags stay on their own sense. The English pack is as
+// before: a sense inherits from the sense before it.
+func TestJMdictGlossSensesPartOfSpeech(t *testing.T) {
+	es := dbtest.Open(t)
+	importLangSenses(t, es, "jmdict-es", "es")
+	want := []senseView{
+		{[]string{"comer"}, []string{"v1", "vt"}, []string{}},
+		{[]string{"vivir de"}, []string{"v1", "vt"}, []string{"col"}},
+	}
+	if got := senseViews(lexiconEntry(t, es, "1358280")); !reflect.DeepEqual(got, want) {
+		t.Errorf("食べる (es) senses = %+v, want %+v", got, want)
+	}
+	// 同じ: the Spanish sense that states n passes it on; the union
+	// (adj-na, n) is only for a sense with none stated before it.
+	want = []senseView{
+		{[]string{"lo mismo"}, []string{"n"}, []string{}},
+		{[]string{"igual"}, []string{"n"}, []string{}},
+	}
+	if got := senseViews(lexiconEntry(t, es, "1004290")); !reflect.DeepEqual(got, want) {
+		t.Errorf("同じ (es) senses = %+v, want %+v", got, want)
+	}
+
+	en := dbtest.Open(t)
+	importLangSenses(t, en, "jmdict", "")
+	want = []senseView{
+		{[]string{"to eat"}, []string{"v1", "vt"}, []string{}},
+		{[]string{"to live on (e.g. a salary)"}, []string{"v1", "vt"}, []string{}},
+	}
+	if got := senseViews(lexiconEntry(t, en, "1358280")); !reflect.DeepEqual(got, want) {
+		t.Errorf("食べる (en) senses = %+v, want %+v", got, want)
+	}
+}
+
+// TestJMdictGlossPackWithoutItsLanguage: JMdict_e (English only) under a
+// Spanish manifest fails the import instead of registering an empty
+// dictionary.
+func TestJMdictGlossPackWithoutItsLanguage(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	englishOnly := `<?xml version="1.0" encoding="UTF-8"?>
+<JMdict>
+<entry>
+<ent_seq>1412300</ent_seq>
+<k_ele><keb>学校</keb></k_ele>
+<r_ele><reb>がっこう</reb></r_ele>
+<sense><gloss>school</gloss></sense>
+</entry>
+</JMdict>
+`
+	_, err := dict.ImportLexicon(context.Background(), sqlDB, glossPackOf(t, "jmdict-es", "es", englishOnly))
+	if !errors.Is(err, pack.ErrInvalidPack) || !strings.Contains(err.Error(), "no es glosses: use the full multilingual JMdict.gz") {
+		t.Fatalf("import = %v, want ErrInvalidPack naming the missing es glosses", err)
+	}
+	var n int
+	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM dictionaries WHERE pack_id = 'jmdict-es'`).Scan(&n); err != nil || n != 0 {
+		t.Errorf("dictionaries jmdict-es = %d (err %v), want none", n, err)
 	}
 }

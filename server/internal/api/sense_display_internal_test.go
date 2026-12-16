@@ -26,7 +26,7 @@ func TestListGlossesFollowTheSenseDisplayRule(t *testing.T) {
 	if g := firstEntryGloss(e, "en"); g != "fowl" {
 		t.Errorf("firstEntryGloss = %q, want fowl", g)
 	}
-	want := []searchGloss{{DictionaryID: 1, Gloss: "fowl"}, {DictionaryID: 3, Gloss: "hen"}}
+	want := []searchGloss{{DictionaryID: 1, Gloss: "fowl", GlossLanguage: "en"}, {DictionaryID: 3, Gloss: "hen", GlossLanguage: "en"}}
 	if got := firstGlosses(e, "en"); !reflect.DeepEqual(got, want) {
 		t.Errorf("firstGlosses = %+v, want %+v", got, want)
 	}
@@ -54,7 +54,7 @@ func TestListGlossesWithAShortSense(t *testing.T) {
 	if g := firstGloss(e, "en"); g != "to meet" {
 		t.Errorf("firstGloss = %q, want the short one", g)
 	}
-	want := []searchGloss{{DictionaryID: 1, Gloss: "to encounter"}, {DictionaryID: 2, Gloss: "to meet"}}
+	want := []searchGloss{{DictionaryID: 1, Gloss: "to encounter", GlossLanguage: "en"}, {DictionaryID: 2, Gloss: "to meet", GlossLanguage: "en"}}
 	if got := firstGlosses(e, "en"); !reflect.DeepEqual(got, want) {
 		t.Errorf("firstGlosses = %+v, want %+v", got, want)
 	}

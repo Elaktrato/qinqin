@@ -362,6 +362,7 @@
 	"settings.dictionary.positionSub": "Kleinere Zahlen kommen zuerst",
 	"settings.dictionary.removeText": "Das Wörterbuch wird von diesem Server gelöscht. Deine Karten bleiben erhalten.",
 	"settings.dictionary.removeTitle": "{name} entfernen?",
+	"settings.dictionary.rowSub": "{scope} · {meanings}",
 	"settings.dictionary.saveFailed": "Die Änderung konnte nicht gespeichert werden. Versuch es noch einmal.",
 	"settings.dictionary.scopeGroup": "Eine Gruppe",
 	"settings.dictionary.scopePersonal": "Nur du",

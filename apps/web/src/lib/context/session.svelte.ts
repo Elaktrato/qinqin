@@ -137,7 +137,10 @@ export class Session {
 			// The workspace's own switches (the settings key `features`); workspaces is set further down.
 			workspaceSettings: () => (this.workspaces as Workspaces | undefined)?.current?.settings
 		});
-		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.offlineDictionaries = new OfflineDictionaries({
+			...browserOfflineDeps(deps.indexedDB ?? null),
+			language: getLanguage
+		});
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());

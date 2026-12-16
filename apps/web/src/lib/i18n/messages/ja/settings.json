@@ -362,6 +362,7 @@
 	"settings.dictionary.positionSub": "数字が小さいほど先に表示されます",
 	"settings.dictionary.removeText": "このサーバーから削除されます。カードは残ります。",
 	"settings.dictionary.removeTitle": "「{name}」を削除しますか？",
+	"settings.dictionary.rowSub": "{scope}／{meanings}",
 	"settings.dictionary.saveFailed": "保存できませんでした。もう一度お試しください。",
 	"settings.dictionary.scopeGroup": "グループ",
 	"settings.dictionary.scopePersonal": "自分だけ",

@@ -59,6 +59,12 @@ const installed = (rev: number, hash: string): DictionaryRecord => ({
 	}
 });
 
+describe('keepRecord', () => {
+	it("keeps the catalogue row's meaning language", () => {
+		expect(keepRecord({ ...ready, glossLanguage: 'es' }, 1).glossLanguage).toBe('es');
+	});
+});
+
 describe('planChecks', () => {
 	const opts = { metered: false, knownFormats: [1] };
 	it('installs a dictionary switched on and keeps one up to date', () => {

@@ -218,6 +218,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
+	varyGlossPreference(w)
 	servePayload(w, r, p)
 }
 

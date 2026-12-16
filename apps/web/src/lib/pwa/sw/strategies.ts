@@ -2,7 +2,7 @@
 // caches, fetch, the digest and the clock are injected, so every rule is
 // tested with fakes (src/lib/testing/fakeCaches.ts).
 
-import { normalizeUrl, type Kind } from './classify';
+import { LANGUAGE_HEADER, apiCacheKey, type Kind } from './classify';
 import { scrubForCache } from './scrub';
 import { immutableResponse } from './lifecycle';
 import { REVOKED_CACHE, requestCredential, revokedKey } from './partition';
@@ -121,7 +121,7 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	// classify() never sends such a request here; stay safe if one arrives.
 	if (credential === null) return d.fetch(req);
 	const name = await d.digest(credential);
-	const key = new URL(normalizeUrl(req.url), d.origin).href;
+	const key = new URL(apiCacheKey(req.url, req.headers.get(LANGUAGE_HEADER)), d.origin).href;
 	// A session signed out on this device: open() would re-create its partition.
 	if (await revoked(d, name)) return d.fetch(req);
 	const cache = await d.caches.open(name);

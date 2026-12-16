@@ -159,6 +159,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.glossPreferenceOf(r, userOf(r).ID)}
+	varyGlossPreference(w)
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
 		return

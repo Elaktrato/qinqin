@@ -24,6 +24,16 @@ and built-in manifest text (below).
   stored setting if set, else the triggering request's `Accept-Language` (by q-value), negotiated against the
   languages with a mail catalogue; `en` when nothing matches. The Go formatter (`server/internal/i18n`) decodes the
   same fixtures as the web.
+- The web app sends its resolved interface language (the workspace's own, else the account's, else the browser's:
+  `getLanguage()`) as `X-Qinqin-Interface-Language` on every request to its own origin's API
+  (`apps/web/src/lib/api/client.ts`); never on a cross-origin request (the Android app's bundled web app, the browser
+  add-on), whose CORS allows none of it. Where the server picks one gloss of a word (a character list's meaning, a
+  frequency or starter deck's gloss, a search hit's glosses, an entry's characters) it prefers the dictionaries
+  glossed in that language: the header negotiated against the interface languages (an unknown or malformed value is
+  ignored), else the account's stored setting, else `Accept-Language`, else `en`
+  (`server/internal/api/gloss_preference.go`). Those answers carry `Vary: X-Qinqin-Interface-Language,
+  Accept-Language`, and the service worker keeps a saved `/api/entries/{id}` per language
+  (`apps/web/src/lib/pwa/sw/classify.ts` `apiCacheKey`).
 - A key missing from a non-English catalogue falls back to `en` per key (a half-translated language stays
   usable). Every non-`en` key must exist in `en` with the same argument names, the same tags and the same
   plural-ness; its plural has exactly the categories `Intl.PluralRules(lang)` (CLDR) lists for the language.

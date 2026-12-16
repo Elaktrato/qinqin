@@ -35,6 +35,30 @@ export function normalizeUrl(url: string): string {
 }
 
 /**
+ * The cached reads whose body depends on the interface language the request names (X-Qinqin-Interface-Language,
+ * lib/api/client.ts): an entry's characters carry meanings in that language first. Their saved copy is kept per
+ * language, so one language's copy never answers another.
+ */
+const LANGUAGE_KEYED = /^\/api\/entries\/[0-9]+$/;
+/** The request header naming the interface language (lib/api/client.ts INTERFACE_LANGUAGE_HEADER). */
+export const LANGUAGE_HEADER = 'x-qinqin-interface-language';
+/** The query key apiCacheKey adds; no route takes it (a leading underscore). */
+export const LANGUAGE_KEY_PARAM = '_interfaceLanguage';
+
+/**
+ * apiCacheKey: the cache key of an API request (normalizeUrl), with the interface language it was asked in for the
+ * reads that depend on it (LANGUAGE_KEYED; `language` null or empty: none sent).
+ */
+export function apiCacheKey(url: string, language: string | null): string {
+	const parsed = new URL(url, 'https://x.invalid');
+	if (language && LANGUAGE_KEYED.test(parsed.pathname)) {
+		parsed.searchParams.set(LANGUAGE_KEY_PARAM, language);
+		return normalizeUrl(parsed.href);
+	}
+	return normalizeUrl(url);
+}
+
+/**
  * The pull collections an offline copy may hold: the keyed rows and the typed
  * study rows (docs/contracts/study/); never the dictionary.
  */

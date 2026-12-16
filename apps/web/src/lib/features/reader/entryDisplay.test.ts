@@ -45,6 +45,7 @@ const sense = (patch: Partial<LookupResult['senses'][number]>) => ({
 	tags: [],
 	glosses: ['to do'],
 	xrefs: [],
+	glossLanguage: 'en',
 	...patch
 });
 

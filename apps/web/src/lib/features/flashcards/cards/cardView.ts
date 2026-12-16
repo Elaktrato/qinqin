@@ -8,7 +8,7 @@
 
 import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
-import { entrySenses, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
+import { entrySenses, senseGlossLanguage, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
 import {
@@ -45,12 +45,12 @@ export function cardDictionaries(
 }
 
 /**
- * shownGlossesLang: the `lang` of the glosses `shownGlosses(units, max)` shows: the meaning language of their
- * dictionaries when they all share one known language; undefined when they mix languages or one is unknown (the
+ * shownGlossesLang: the `lang` of the glosses `shownGlosses(units, max)` shows: their senses' meaning language
+ * (senseGlossLanguage: the answer's, else the dictionary's) when they all share one known language; undefined when they mix languages or one is unknown (the
  * glosses then carry no `lang` of their own).
  */
 export function shownGlossesLang(
-	units: readonly UnitOf<Pick<EntrySense, 'dictionaryId'>>[],
+	units: readonly UnitOf<Pick<EntrySense, 'dictionaryId' | 'glossLanguage'>>[],
 	max: number,
 	dicts?: Pick<DictionaryPrefs, 'glossLanguages'>
 ): string | undefined {
@@ -59,7 +59,7 @@ export function shownGlossesLang(
 	for (const unit of units) {
 		if (count >= max) break;
 		if (unit.folded || unit.glosses.length === 0) continue;
-		langs.add(dicts?.glossLanguages.get(unit.of.dictionaryId));
+		langs.add(senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id)));
 		count += unit.glosses.length;
 	}
 	const [only] = langs;
@@ -175,7 +175,7 @@ function groupGlosses(
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
 		if (group === undefined) {
-			const lang = dicts?.glossLanguages.get(unit.of.dictionaryId);
+			const lang = senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id));
 			group =
 				lang === undefined
 					? { dictionaryName: name, glosses: [] }

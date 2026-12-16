@@ -14,7 +14,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (alone, without another dictionary's senses on an entry, it owns the entry like the English pack).
 - **Changed: `GET /api/dictionaries`** and the install answer carry `glossLanguage` on every dictionary.
 - **Changed: `offline/catalogue.json`.** Every dictionary row carries `glossLanguage` (in `dictionaryKeys`).
-- **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column.
+- **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column
+  (format 2, below).
 - A client shows the dictionaries whose gloss language is the interface language first when the person has not
   ordered them, and names each dictionary's meaning language.
 - **Changed: the one gloss a server answer picks** (the `gloss` of `GET /api/frequency-packs/{id}/top`,
@@ -24,6 +25,23 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   rest; before, from the lowest dictionary id. `GET /api/characters`' ETag names that language.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
+- **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
+  language (a workspace's own included) on its own-origin API requests, never cross-origin (the Android app, the
+  add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
+  unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers vary on it (`Vary:
+  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` per
+  language (`pwa/README.md`).
+- **Changed: every sense names its gloss language.** `glossLanguage` on each row of `senses` and `senseGroups` of
+  `GET`/`PUT /api/entries/{id}`, on each sense of `GET /api/lookup`, and on each of the `glosses` of
+  `GET /api/search` and the homophones and compounds answers (`dictionary/*.json`); a client sets a gloss's `lang`
+  from it.
+- **Changed: which formats take `glossLanguage`.** Only `jmdict`, `cedict` and `json` take one other than `en`;
+  `kanjidic2` and `unihan` refuse it. A Yomitan dictionary's gloss language is its `index.json` `targetLanguage`
+  (normalised; `en` when absent or not a language code). A non-English `jmdict` pack whose file has no gloss in
+  that language at all (`JMdict_e`) is refused (`ErrInvalidPack`: use the full multilingual `JMdict.gz`). In such a
+  pack a sense without `<pos>` takes the part of speech of the kept sense before it, else the union of the entry's.
+- **Changed: `packages/schemas.json`.** The `lexicon` package is format 2 (its `dictionaries` table has
+  `gloss_language`); a format 1 lexicon package is rebuilt at the next reconcile.
 
 ## #312 — historical character forms (contract 190)
 

@@ -1,0 +1,218 @@
+package api_test
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"net/http"
+	"os"
+	"testing"
+
+	"qinqin/internal/lang"
+	"qinqin/internal/lexicon"
+	"qinqin/internal/pack"
+)
+
+// The web app names its resolved interface language (which may be a
+// workspace's own) in X-Qinqin-Interface-Language; the server answers
+// that pick one gloss of a word prefer the dictionaries glossed in it
+// (glossPreference).
+
+// getWithLanguage requests path with the interface-language header (and
+// the token when given).
+func getWithLanguage(t *testing.T, tsURL, path, token, language string) (*http.Response, []byte) {
+	t.Helper()
+	req, err := http.NewRequest(http.MethodGet, tsURL+path, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("X-Qinqin-Interface-Language", language)
+	if token != "" {
+		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	client := &http.Client{Transport: &http.Transport{DisableCompression: true}}
+	resp, err := client.Do(req)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var body json.RawMessage
+	if err := json.NewDecoder(resp.Body).Decode(&body); err != nil {
+		t.Fatalf("GET %s: %v", path, err)
+	}
+	return resp, body
+}
+
+func TestCharactersFollowInterfaceLanguageHeader(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	ids := seedCharacters(t, sqlDB)
+	var es int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+		VALUES ('d-es', 'd es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es') RETURNING id`).Scan(&es); err != nil {
+		t.Fatal(err)
+	}
+	st := lexicon.Store{DB: sqlDB}
+	e, err := st.Get(context.Background(), ids.nichi)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.Senses = []lexicon.Sense{{Glosses: []string{"sol"}}}
+	if _, err := st.Put(context.Background(), e, es); err != nil {
+		t.Fatal(err)
+	}
+	meaning := func(language string) (string, string) {
+		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", "", language)
+		var got struct {
+			Chars []struct {
+				I int64  `json:"i"`
+				M string `json:"m"`
+			} `json:"chars"`
+		}
+		if err := json.Unmarshal(body, &got); err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range got.Chars {
+			if c.I == ids.nichi {
+				return c.M, resp.Header.Get("ETag")
+			}
+		}
+		t.Fatalf("%s: 日 missing from %s", language, body)
+		return "", ""
+	}
+	enGloss, enTag := meaning("en")
+	esGloss, esTag := meaning("es")
+	if enGloss != "day" || esGloss != "sol" {
+		t.Errorf("日 = %q (en), %q (es); want day, sol", enGloss, esGloss)
+	}
+	if enTag == esTag {
+		t.Errorf("en and es share the ETag %s", enTag)
+	}
+	if fr, _ := meaning("fr"); fr != "day" {
+		t.Errorf("an unknown language: 日 = %q, want day", fr)
+	}
+}
+
+func TestFrequencyTopFollowsInterfaceLanguageHeader(t *testing.T) {
+	tsURL, sqlDB, packID := seedRanks(t)
+	alice := registerUser(t, tsURL, "alice", "")
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "jmdict-es-test", Name: "JMdict es test", Version: "1", Type: "dictionary", Language: "ja",
+		License: "CC BY-SA 4.0", Attribution: "EDRDG", Format: "jmdict", GlossLanguage: "es",
+	}, "jmdict.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<JMdict>
+<entry>
+<ent_seq>1157170</ent_seq>
+<k_ele><keb>為る</keb></k_ele>
+<r_ele><reb>する</reb></r_ele>
+<sense><gloss xml:lang="spa">hacer</gloss></sense>
+</entry>
+</JMdict>
+`)
+	path := fmt.Sprintf("/api/frequency-packs/%d/top?size=500", packID)
+	gloss := func(language string) (string, string) {
+		resp, body := getWithLanguage(t, tsURL, path, alice, language)
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("%s: status %d", language, resp.StatusCode)
+		}
+		var got struct {
+			Entries []struct {
+				Rank  int    `json:"rank"`
+				Gloss string `json:"gloss"`
+			} `json:"entries"`
+		}
+		if err := json.Unmarshal(body, &got); err != nil || len(got.Entries) == 0 || got.Entries[0].Rank != 1 {
+			t.Fatalf("%s: top = %s (%v)", language, body, err)
+		}
+		return got.Entries[0].Gloss, string(body)
+	}
+	enGloss, enBody := gloss("en")
+	esGloss, esBody := gloss("es")
+	if enGloss != "to do" || esGloss != "hacer" {
+		t.Errorf("する = %q (en), %q (es); want to do, hacer", enGloss, esGloss)
+	}
+	if enBody == esBody {
+		t.Error("the en and es answers are the same body")
+	}
+	// The kept bodies are per gloss language: en again is the en body.
+	if again, _ := gloss("en"); again != "to do" {
+		t.Errorf("en again: する = %q", again)
+	}
+}
+
+// TestSpanishOnlyLookup: a Spanish JMdict installed alone, its senses
+// shaped like the real file (no <pos> of their own), still deinflects
+// (the senses carry the entry's parts of speech) and names the senses'
+// gloss language.
+func TestSpanishOnlyLookup(t *testing.T) {
+	lang.Register(lang.Ja{})
+	ts, sqlDB := newServer(t)
+	xml, err := os.ReadFile("../dict/testdata/jmdict-langsenses.xml")
+	if err != nil {
+		t.Fatal(err)
+	}
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "jmdict-es-test", Name: "JMdict es test", Version: "1", Type: "dictionary", Language: "ja",
+		License: "CC BY-SA 4.0", Attribution: "EDRDG", Format: "jmdict", GlossLanguage: "es",
+	}, "jmdict.xml", string(xml))
+	var got struct {
+		Results []struct {
+			Term    string   `json:"term"`
+			Reasons []string `json:"reasons"`
+			Senses  []struct {
+				Glosses       []string `json:"glosses"`
+				GlossLanguage string   `json:"glossLanguage"`
+			} `json:"senses"`
+		} `json:"results"`
+	}
+	decodeJSON(t, doJSON(t, http.MethodGet, ts.URL, lookupPath("ja", "食べた", "0"), "", nil), &got)
+	if len(got.Results) == 0 || got.Results[0].Term != "食べる" || len(got.Results[0].Reasons) == 0 {
+		t.Fatalf("lookup 食べた = %+v, want 食べる deinflected", got.Results)
+	}
+	s := got.Results[0].Senses
+	if len(s) != 2 || s[0].Glosses[0] != "comer" || s[0].GlossLanguage != "es" || s[1].GlossLanguage != "es" {
+		t.Errorf("食べる senses = %+v, want the Spanish ones, glossLanguage es", s)
+	}
+}
+
+// TestEntrySensesNameTheirGlossLanguage: GET /api/entries/{id} names each
+// sense's gloss language, per dictionary.
+func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
+	tsURL, sqlDB, _ := seedRanks(t)
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "jmdict-es-test", Name: "JMdict es test", Version: "1", Type: "dictionary", Language: "ja",
+		License: "CC BY-SA 4.0", Attribution: "EDRDG", Format: "jmdict", GlossLanguage: "es",
+	}, "jmdict.xml", `<?xml version="1.0" encoding="UTF-8"?>
+<JMdict>
+<entry>
+<ent_seq>1157170</ent_seq>
+<k_ele><keb>為る</keb></k_ele>
+<r_ele><reb>する</reb></r_ele>
+<sense><gloss xml:lang="spa">hacer</gloss></sense>
+</entry>
+</JMdict>
+`)
+	id := lexID(t, sqlDB, "ja", "word", "j:1157170")
+	var got struct {
+		Senses []struct {
+			Gloss         string `json:"gloss"`
+			GlossLanguage string `json:"glossLanguage"`
+		} `json:"senses"`
+		SenseGroups []struct {
+			Glosses       []string `json:"glosses"`
+			GlossLanguage string   `json:"glossLanguage"`
+		} `json:"senseGroups"`
+	}
+	decodeJSON(t, doJSON(t, http.MethodGet, tsURL, fmt.Sprintf("/api/entries/%d", id), "", nil), &got)
+	langs := map[string]string{}
+	for _, s := range got.Senses {
+		langs[s.Gloss] = s.GlossLanguage
+	}
+	for _, g := range got.SenseGroups {
+		if g.GlossLanguage != langs[g.Glosses[0]] {
+			t.Errorf("sense group %v: glossLanguage %q, its gloss rows %q", g.Glosses, g.GlossLanguage, langs[g.Glosses[0]])
+		}
+	}
+	if langs["hacer"] != "es" || langs["to do"] != "en" {
+		t.Errorf("gloss languages = %v, want hacer es, to do en", langs)
+	}
+}

@@ -29,6 +29,38 @@ export type OfflineEntry = OfflineMarked<Entry>;
 const MAX_CHARACTERS = 8;
 const HAN = /\p{Script=Han}/u;
 
+/** glossLanguageOf: a kept dictionary's meaning language; undefined when its record predates it. */
+export function glossLanguageOf(d: DictionaryRecord | undefined): string | undefined {
+	const language = d?.glossLanguage?.trim();
+	return language ? language : undefined;
+}
+
+function primary(code: string): string {
+	return code.trim().toLowerCase().split(/[-_]/)[0] ?? '';
+}
+
+/**
+ * preferGlossLanguage: the senses of dictionaries glossed in `preferred` (the interface language) first, then those
+ * in English (a record that names no language counts as English), then the rest, each part in its given order: the
+ * server's ranking where it picks one gloss (lexicon.PreferGlossLanguage).
+ */
+export function preferGlossLanguage<T extends { dict: number }>(
+	senses: readonly T[],
+	dicts: ReadonlyMap<number, DictionaryRecord>,
+	preferred: string | undefined
+): T[] {
+	const want = primary(preferred ?? '');
+	const rank = (s: T) => {
+		const l = primary(glossLanguageOf(dicts.get(s.dict)) ?? 'en');
+		if (want !== '' && l === want) return 0;
+		return l === 'en' ? 1 : 2;
+	};
+	return senses
+		.map((s, i) => ({ s, i }))
+		.sort((a, b) => rank(a.s) - rank(b.s) || a.i - b.i)
+		.map((x) => x.s);
+}
+
 /** The kept dictionaries by id (the active ones). */
 export async function keptDictionaries(db: OfflineDB): Promise<Map<number, DictionaryRecord>> {
 	return new Map((await db.dictionaries()).filter((d) => d.active !== null).map((d) => [d.id, d]));
@@ -183,7 +215,8 @@ async function charactersOf(
 	db: OfflineDB,
 	dicts: Map<number, DictionaryRecord>,
 	language: string,
-	written: string
+	written: string,
+	glossLanguage: string | undefined
 ): Promise<EntryCharacter[]> {
 	const out: EntryCharacter[] = [];
 	const seen = new Set<number>();
@@ -205,7 +238,8 @@ async function charactersOf(
 			id: picked.id,
 			written: ch,
 			reading: reading ? { type: reading.type, value: reading.value } : null,
-			gloss: senses.flatMap((s) => s.glosses)[0] ?? '',
+			// As the server: the interface language's dictionaries first, then English.
+			gloss: preferGlossLanguage(senses, dicts, glossLanguage).flatMap((s) => s.glosses)[0] ?? '',
 			radical: radical ? { id: radical.id, written: radical.written } : null,
 			strokes: Number.isFinite(strokes) ? strokes : 0,
 			levels: []
@@ -218,7 +252,12 @@ async function charactersOf(
  * offlineEntry: the entry `id` from the kept dictionaries with the signed-in person's corrections overlay, or null
  * when no kept dictionary has it.
  */
-export async function offlineEntry(db: OfflineDB, id: number, userId: number | null): Promise<OfflineEntry | null> {
+export async function offlineEntry(
+	db: OfflineDB,
+	id: number,
+	userId: number | null,
+	glossLanguage?: string
+): Promise<OfflineEntry | null> {
 	const dicts = await keptDictionaries(db);
 	const records = (await recordsOf(db, id)).filter((r) => dicts.has(r.dict));
 	if (records.length === 0) return null;
@@ -247,6 +286,8 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 			glosses: [...s.glosses],
 			xrefs: pack ? [...pack.xrefs] : []
 		};
+		const gl = glossLanguageOf(d);
+		if (gl !== undefined) group.glossLanguage = gl;
 		const rich = richOf(s.rich);
 		if (rich !== undefined) group.rich = rich;
 		const scope = scopeOf(d);
@@ -256,7 +297,8 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 			group.correctionId = mark.id;
 		}
 		senseGroups.push(group);
-		for (const gloss of s.glosses) flat.push({ ...credit, gloss });
+		for (const gloss of s.glosses)
+			flat.push(gl === undefined ? { ...credit, gloss } : { ...credit, gloss, glossLanguage: gl });
 	});
 	const variants: EntryBase[] = [];
 	for (const v of await linkTargets(db, records, 'variant')) {
@@ -285,7 +327,9 @@ export async function offlineEntry(db: OfflineDB, id: number, userId: number | n
 		),
 		senseGroups,
 		characters:
-			base.kind === 'word' && usesHan(language) ? await charactersOf(db, dicts, language, base.written) : [],
+			base.kind === 'word' && usesHan(language)
+				? await charactersOf(db, dicts, language, base.written, glossLanguage)
+				: [],
 		// The server adds its own key first; the device has the forms (and a kana word's readings), which the images
 		// packages map too.
 		pictureTargets:

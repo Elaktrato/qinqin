@@ -49,4 +49,18 @@ func TestManifestGlossLanguage(t *testing.T) {
 	if err := other.Validate(); err == nil || !strings.Contains(err.Error(), "glossLanguage") {
 		t.Errorf("sentences pack with glossLanguage: Validate = %v, want a glossLanguage error", err)
 	}
+	// Only the formats that honour it take another language than en.
+	for format, ok := range map[string]bool{"jmdict": true, "cedict": true, "json": true, "kanjidic2": false, "unihan": false, "yomitan": false} {
+		for _, gloss := range []string{"de", "en"} {
+			m := fixtureManifest
+			m.Format, m.GlossLanguage = format, gloss
+			err := m.Validate()
+			if want := ok || gloss == "en"; (err == nil) != want {
+				t.Errorf("%s dictionary with glossLanguage %s: Validate = %v, want ok %v", format, gloss, err, want)
+			}
+			if err != nil && !strings.Contains(err.Error(), "glossLanguage") {
+				t.Errorf("%s dictionary with glossLanguage %s: %v, want a glossLanguage error", format, gloss, err)
+			}
+		}
+	}
 }

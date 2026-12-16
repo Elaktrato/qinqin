@@ -34,7 +34,7 @@ describe('InstalledDictionaries', () => {
 		expect(d.prefs(ws({ dictionaryOrder: [1] })).order).toEqual([1]);
 	});
 
-	it('a failed load or a late answer keeps the server order and English', async () => {
+	it('a failed load or a late answer keeps the server order, the meaning languages unknown', async () => {
 		const failed = installed(new Error('offline'));
 		await failed.load();
 		expect(failed.list).toEqual([]);
