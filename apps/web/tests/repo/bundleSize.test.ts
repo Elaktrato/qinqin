@@ -115,8 +115,13 @@ describe('the service worker knows each catalogue chunk', () => {
 		expect(Object.keys(files).sort()).toEqual(langs.sort());
 		for (const [lang, file] of Object.entries(files)) {
 			expect(existsSync(join(build, file)), lang).toBe(true);
-			// The map entry itself (`de:"/_app/…"`), not only the path, which the precache list names anyway.
-			expect(worker.includes(`${lang}:\`${file}\``) || worker.includes(`${lang}:"${file}"`), lang).toBe(true);
+			// The map entry itself (`de:"/_app/…"`; a tag with a hyphen is a quoted key, `"zh-Hans":"/_app/…"`), not only
+			// the path, which the precache list names anyway.
+			const keys = [lang, `"${lang}"`];
+			expect(
+				keys.some((k) => worker.includes(`${k}:\`${file}\``) || worker.includes(`${k}:"${file}"`)),
+				lang
+			).toBe(true);
 		}
 	});
 });

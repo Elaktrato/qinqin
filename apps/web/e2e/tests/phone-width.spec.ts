@@ -94,7 +94,7 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	// The chromium-de/-ja projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// The chromium-de/-ja/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
 	// that language, so a check of an English page cannot pass for it.
 	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
@@ -671,12 +671,12 @@ test('a new leech fits a 360 px phone: the note in the session, the summary, the
 			.getByRole('button', { name: startButton() })
 			.click();
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、]`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.again')}[,、，]`) }).click();
 		await expect(page.locator('[data-leech-note]')).toHaveText(msg('study.session.leech.tagged', { count: 8 }));
 		await expectNoSidewaysScroll(page, '/study/session (leech note)');
 		// The re-show of the Again, then the summary with the leech line.
 		await page.getByRole('button', { name: msg('flashcards.card.showAnswer') }).click();
-		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、]`) }).click();
+		await page.getByRole('button', { name: new RegExp(`^${msg('study.grade.good')}[,、，]`) }).click();
 		await expect(page.locator('[data-new-leeches]')).toContainText(msg('study.done.leeches', { count: 1 }));
 		await expectNoSidewaysScroll(page, '/study/session (summary with a new leech)');
 	});

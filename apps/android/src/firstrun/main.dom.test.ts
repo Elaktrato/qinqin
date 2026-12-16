@@ -26,11 +26,11 @@ vi.mock('@capacitor/core', () => ({ CapacitorHttp: http, registerPlugin: () => s
 vi.mock('@capacitor/app', () => ({ App: app }));
 
 import { readLanguage } from '../../../web/scripts/catalogue.mjs';
-import { inlineMessages, pickMessages } from './generate';
+import { FIRST_RUN_LANGUAGES, inlineMessages, pickMessages } from './generate';
 
 // The page as build-first-run.mjs makes it: the web catalogue's first-run messages inlined (#405).
 const catalogue = (lang: string) => readLanguage(lang);
-const messages = pickMessages({ en: catalogue('en'), de: catalogue('de'), ja: catalogue('ja') });
+const messages = pickMessages(Object.fromEntries(FIRST_RUN_LANGUAGES.map((l) => [l, catalogue(l)])));
 const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
 const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };
 

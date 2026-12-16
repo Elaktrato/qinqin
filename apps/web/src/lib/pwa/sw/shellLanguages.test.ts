@@ -55,6 +55,13 @@ describe('deviceLanguage', () => {
 		expect(deviceLanguage(['fr'], catalogues)).toBeNull();
 		expect(deviceLanguage([], catalogues)).toBeNull();
 	});
+	it('reads a Chinese device language by its script (#146)', () => {
+		const catalogues = { en: '/en.js', ja: '/ja.js', 'zh-Hans': '/zh.js' };
+		expect(deviceLanguage(['zh-CN'], catalogues)).toBe('zh-Hans');
+		expect(deviceLanguage(['zh'], catalogues)).toBe('zh-Hans');
+		expect(deviceLanguage(['zh-Hans-HK'], catalogues)).toBe('zh-Hans');
+		expect(deviceLanguage(['zh-TW', 'ja'], catalogues)).toBe('ja');
+	});
 });
 
 describe('precacheList', () => {

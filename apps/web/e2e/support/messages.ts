@@ -1,5 +1,5 @@
 // The interface text a spec looks for, in the language of the project that runs it (playwright.config.ts: the
-// chromium project is English; chromium-de/-ja run some specs in a translated interface, #144/#145). A spec that
+// chromium project is English; chromium-de/-ja/-zh run some specs in a translated interface, #144/#145/#146). A spec that
 // finds elements by their visible text calls msg(key) instead of writing the English, so it runs in every language.
 
 import { test } from '@playwright/test';
@@ -18,7 +18,9 @@ function catalogue(lang: string): Record<string, string> {
 
 /** The interface language of the running project (en for the default project). */
 export function interfaceLang(): string {
-	return (test.info().project.use.locale ?? 'en').split('-')[0];
+	const lang = (test.info().project.use.locale ?? 'en').split('-')[0];
+	// A zh browser is negotiated to its script's catalogue (chromium-zh is zh-CN: zh-Hans, #146).
+	return lang === 'zh' ? 'zh-Hans' : lang;
 }
 
 /**

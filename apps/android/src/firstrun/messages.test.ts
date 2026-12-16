@@ -9,6 +9,14 @@ describe('chooseLanguage', () => {
 		expect(chooseLanguage(['fr'], ['en', 'de', 'ja'])).toBe('en');
 		expect(chooseLanguage([], ['en', 'de', 'ja'])).toBe('en');
 	});
+	it('reads a Chinese device language by its script (#146)', () => {
+		const available = ['en', 'de', 'ja', 'zh-Hans'];
+		expect(chooseLanguage(['zh-CN'], available)).toBe('zh-Hans');
+		expect(chooseLanguage(['zh'], available)).toBe('zh-Hans');
+		expect(chooseLanguage(['zh-Hans-HK'], available)).toBe('zh-Hans');
+		expect(chooseLanguage(['zh-TW', 'ja'], available)).toBe('ja');
+		expect(chooseLanguage(['zh_HK'], available)).toBe('en');
+	});
 });
 
 describe('translator', () => {
