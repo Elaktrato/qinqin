@@ -41,8 +41,10 @@
 #                    this file; plain compose only, a relative path is
 #                    unreliable in Portainer) or an absolute path such as
 #                    /srv/qinqin/data. The container gives it to its own
-#                    user (uid 10001) at the first start; one another non-root
-#                    user owns must be chowned to 10001:10001 first.
+#                    user (uid 10001) at the first start. A directory another
+#                    non-root user owns is used as that user: before the
+#                    first start, chown -R the directory, with what an older
+#                    root server wrote in it, to that user or to 10001:10001.
 #   QINQIN_SECRET_PREVIOUS  only while rotating: the OLD secret, for one restart
 #                    or `qinqin secret rotate` (docs/wiki/Admin-secrets.md).
 #   QINQIN_TOKEN_DAYS       default lifetime of a personal access token (90).
@@ -105,6 +107,10 @@
 #                    browsers. "none" = no add-on. Or a comma list of exact
 #                    chrome-extension://<id> and moz-extension://<uuid>
 #                    addresses (Firefox: each installation has its own).
+#   QINQIN_APP_ORIGINS  which addresses the Android app's built-in web app may
+#                    call the API from (CORS; used on plain-http servers).
+#                    Empty = http://*.localhost (the Android app: one name
+#                    under localhost per server). "none" = off.
 #   QINQIN_AUTO_SEED  0, false or off stops the first start from installing the
 #                    bundled packs (default on; the demo packs are never
 #                    installed this way). See the wiki page Admin-deploying,
@@ -173,6 +179,7 @@ services:
       QINQIN_AI_PROVIDER: ${QINQIN_AI_PROVIDER:-}
       QINQIN_TRUSTED_PROXIES: ${QINQIN_TRUSTED_PROXIES:-none}
       QINQIN_EXTENSION_ORIGINS: ${QINQIN_EXTENSION_ORIGINS:-}
+      QINQIN_APP_ORIGINS: ${QINQIN_APP_ORIGINS:-}
       QINQIN_UPDATE_TOKEN: ${QINQIN_UPDATE_TOKEN:-}
       # The image this container runs, so Settings, Admin, Updates knows its tag.
       QINQIN_IMAGE: ${QINQIN_IMAGE:-ghcr.io/elaktrato/qinqin:latest}

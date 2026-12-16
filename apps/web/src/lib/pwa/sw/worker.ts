@@ -2,6 +2,7 @@
 // ServiceWorkerGlobalScope can drive it in tests. src/service-worker/index.ts
 // (the SvelteKit entry) only passes the real scope and the build lists.
 
+import { exactOrigin } from '#lib/api/origin.ts';
 import { classify } from './classify';
 import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
 import { partitionName } from './partition';
@@ -41,7 +42,7 @@ export interface SwScope {
 	};
 	caches: CacheStorageLike;
 	fetch(request: Request, init?: { signal?: AbortSignal }): Promise<Response>;
-	location: { origin: string };
+	location: { origin: string; search?: string };
 }
 
 export interface WorkerConfig {
@@ -86,8 +87,18 @@ export function shellLists(
 	};
 }
 
+/**
+ * apiOriginOf: the server origin a bundled web app (#456) named in the worker's script URL (`?api=`, register.svelte.ts
+ * `workerScript`), or null: none, not an exact http(s) origin, or the worker's own origin.
+ */
+export function apiOriginOf(search: string, own: string): string | null {
+	const named = exactOrigin(new URLSearchParams(search).get('api'));
+	return named === null || named === own ? null : named;
+}
+
 export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	const origin = scope.location.origin;
+	const apiOrigin = apiOriginOf(scope.location.search ?? '', origin);
 	const shellUrls = [...config.build, ...config.files];
 	const shellSet = new Set(shellUrls);
 	const deps: Deps = {
@@ -112,7 +123,7 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 		onMessage(event.data, () => void scope.skipWaiting());
 	});
 	scope.addEventListener('fetch', (event) => {
-		const kind = classify(event.request, { origin, shellUrls: shellSet });
+		const kind = classify(event.request, { origin, apiOrigin, shellUrls: shellSet });
 		// Not ours: no respondWith, the browser does what it always did.
 		if (kind === 'bypass') return;
 		event.respondWith(handleFetch(kind, event.request, deps));

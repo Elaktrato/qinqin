@@ -57,6 +57,12 @@ test('a pack without manifest, or with empty license/attribution, is reported', 
 	assert.match(out, /plugins\/samples\/mini\/manifest\.json: "attribution" is missing or empty/);
 });
 
+test("a dot-folder under plugins/data is a tool's state, not a pack (#421)", () => {
+	const p = okPacks();
+	p['plugins/data/.fetched'] = null;
+	assert.deepEqual(checkSources(repo(p)), []);
+});
+
 test('a bundled pack missing from the docs is reported; a sample need not be', () => {
 	const p = okPacks();
 	p['plugins/data/pack-c'] = { id: 'pack-c', ...GOOD };

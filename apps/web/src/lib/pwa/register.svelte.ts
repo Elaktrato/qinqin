@@ -2,6 +2,8 @@
 // notices an update waiting behind the running worker, and applies it on the
 // user's say-so. The worker never takes over by itself (see sw/lifecycle.ts).
 
+import { apiOrigin } from '#lib/api/origin.ts';
+
 interface WorkerLike extends EventTarget {
 	state: string;
 	postMessage(message: unknown): void;
@@ -24,6 +26,15 @@ export interface RegistrationEnv {
 }
 
 const HOUR_MS = 3_600_000;
+
+/**
+ * workerScript: the worker's script URL. A web app bundled in the Android app (#456) names its server's origin in
+ * the query, so the worker knows which cross-origin requests are its API (sw/worker.ts, `apiOriginOf`); a new server
+ * is a new script URL, so the worker updates with it.
+ */
+export function workerScript(api: string): string {
+	return api === '' ? '/service-worker.js' : `/service-worker.js?api=${encodeURIComponent(api)}`;
+}
 
 export interface WorkerRegistration {
 	/** True while a new version is installed and waiting for the user's Reload. */
@@ -50,7 +61,7 @@ export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistrati
 			// update. Without a controller it is the first install (nothing to offer).
 			const hadController = container.controller !== null;
 			wasControlled = hadController;
-			registration = await container.register('/service-worker.js', { scope: '/', updateViaCache: 'none' });
+			registration = await container.register(workerScript(apiOrigin()), { scope: '/', updateViaCache: 'none' });
 			const reg = registration;
 			if (hadController && reg.waiting) available = true;
 			reg.addEventListener('updatefound', () => {

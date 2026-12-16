@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverHost } from '#lib/api/origin.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { tick } from 'svelte';
 	import { apiErrorBody } from '#lib/api/client.ts';
@@ -26,7 +27,7 @@
 	let {
 		options,
 		forced = false,
-		site = location.host,
+		site = serverHost(),
 		onfinished
 	}: { options: AuthOptions | null; forced?: boolean; site?: string; onfinished: () => void } = $props();
 

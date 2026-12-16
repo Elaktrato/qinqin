@@ -19,7 +19,8 @@ import { Warnings } from '#lib/safety/warnings.svelte.ts';
 import type { Connectivity } from '../pwa/offlineState.svelte';
 import { createStudyState, type StudyState } from '#lib/studycore/data.ts';
 import { ReviewOutbox } from '#lib/studycore/events.ts';
-import { createOutboxStore } from '#lib/studycore/outboxStore.ts';
+import { reportOutbox } from '#lib/native/index.ts';
+import { createOutboxStore, reportingStore } from '#lib/studycore/outboxStore.ts';
 import { flushQueuedRows } from '#lib/studycore/rowFlush.ts';
 import { sendPush } from '#lib/sync/push.ts';
 import { clearRecentSent, rememberSent } from '#lib/studycore/recentSent.ts';
@@ -182,7 +183,12 @@ export class Session {
 		this.outbox = new ReviewOutbox({
 			post: (events) => this.events.post(events),
 			local,
-			store: createOutboxStore({ indexedDB: deps.indexedDB ?? null, local }),
+			// The Android shell hears the device's outbox size after every change (#456, lib/native/handover.ts).
+			store: reportingStore(
+				createOutboxStore({ indexedDB: deps.indexedDB ?? null, local }),
+				local,
+				(n) => void reportOutbox(n)
+			),
 			now,
 			timers: deps.timers,
 			window: deps.window,

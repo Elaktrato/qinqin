@@ -347,3 +347,33 @@ describe('classify: the server route table', () => {
 		}
 	});
 });
+
+describe('classify: the server of a bundled web app (#456)', () => {
+	const SERVER = 'http://192.168.1.20:8080';
+	const bundled = { origin: 'http://localhost', apiOrigin: SERVER, shellUrls: ctx.shellUrls };
+	const kind = (url: string, init?: Parameters<typeof req>[1]) => classify(req(url, init), bundled);
+
+	it('keeps its API reads, stroke and font files as the own origin would', () => {
+		expect(kind(`${SERVER}/api/auth/me`)).toBe('api');
+		expect(kind(`${SERVER}/hanzi/U4E00.json`)).toBe('hanzi');
+		expect(kind(`${SERVER}/fonts/${'a'.repeat(64)}.woff2`)).toBe('font');
+	});
+
+	it('never a navigation, a page or a file of the server: the app is the own origin', () => {
+		expect(kind(`${SERVER}/study`, { mode: 'navigate' })).toBe('bypass');
+		expect(kind(`${SERVER}/`)).toBe('bypass');
+		expect(kind(`${SERVER}/manifest.webmanifest`)).toBe('bypass');
+		expect(kind(`${SERVER}/_app/immutable/entry/start.abc.js`)).toBe('bypass');
+	});
+
+	it('the rules of the API still hold: no credential, a write or an unlisted read is not kept', () => {
+		expect(kind(`${SERVER}/api/auth/me`, { auth: false })).toBe('bypass');
+		expect(kind(`${SERVER}/api/auth/me`, { method: 'POST' })).toBe('bypass');
+		expect(kind(`${SERVER}/api/admin/users`)).toBe('bypass');
+	});
+
+	it('another origin is never the server', () => {
+		expect(kind('http://192.168.1.21:8080/api/auth/me')).toBe('bypass');
+		expect(classify(req(`${SERVER}/api/auth/me`), { ...bundled, apiOrigin: null })).toBe('bypass');
+	});
+});

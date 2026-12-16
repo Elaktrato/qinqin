@@ -699,6 +699,74 @@ func TestNoWalkAfterTheHandOverAsRoot(t *testing.T) {
 	}
 }
 
+// TestRootDatabaseAfterTheHandOverAsRoot: the way back from an update restores
+// a pre-update server backup as root into the directory 10001 already owns; the
+// next start of the new image names the root-owned database and the chown that
+// fixes it instead of failing later on "unable to open database file", and
+// hands nothing over by itself.
+func TestRootDatabaseAfterTheHandOverAsRoot(t *testing.T) {
+	if os.Getenv("QINQIN_TEST_DROP_CHILD") == "15" {
+		if err := dropRoot(os.Getenv); err != nil {
+			os.Stdout.WriteString("error: " + err.Error())
+			os.Exit(1)
+		}
+		os.Stdout.WriteString("uid=" + strconv.Itoa(os.Geteuid()))
+		os.Exit(0)
+	}
+	if os.Getuid() != 0 {
+		t.Skip("needs root")
+	}
+	for _, c := range []struct {
+		name, rootFile string
+		viaLink        bool
+	}{
+		{"the database", "qinqin.db", false},
+		{"its write-ahead log", "qinqin.db-wal", false},
+		{"its shared memory", "qinqin.db-shm", false},
+		{"QINQIN_DATA through a link", "qinqin.db", true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			base := t.TempDir()
+			must(t, os.Chmod(base, 0o755))
+			data := filepath.Join(base, "data")
+			must(t, os.MkdirAll(data, 0o700))
+			must(t, os.Chown(data, 10001, 10001))
+			for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
+				must(t, os.WriteFile(filepath.Join(data, name), nil, 0o600))
+				if name != c.rootFile {
+					must(t, os.Chown(filepath.Join(data, name), 10001, 10001))
+				}
+			}
+			env := data
+			if c.viaLink {
+				env = filepath.Join(base, "link")
+				must(t, os.Symlink(data, env))
+			}
+			run := func() (string, error) {
+				cmd := exec.Command(os.Args[0], "-test.run=^TestRootDatabaseAfterTheHandOverAsRoot$")
+				cmd.Env = append(os.Environ(), "QINQIN_TEST_DROP_CHILD=15", "QINQIN_RUN_AS=10001:10001", "QINQIN_DATA="+env)
+				out, err := cmd.Output()
+				return string(out), err
+			}
+			out, err := run()
+			if err == nil || !strings.Contains(out, "data directory "+data+", but "+c.rootFile+" in it belongs to uid 0") || !strings.Contains(out, "chown -R 10001:10001") {
+				t.Fatalf("%v: %s", err, out)
+			}
+			root := filepath.Join(data, c.rootFile)
+			st, err := os.Lstat(root)
+			must(t, err)
+			if owner(st) != 0 {
+				t.Fatal("the start handed the file over itself")
+			}
+			// Given back, the next start drops as before.
+			must(t, os.Chown(root, 10001, 10001))
+			if out, err := run(); err != nil || out != "uid=10001" {
+				t.Fatalf("%v: %s", err, out)
+			}
+		})
+	}
+}
+
 // TestHostDirAddedAfterTheHandOverAsRoot: a fresh volume (the image gives
 // /data to 10001) with root-owned agent and backup directories from the host:
 // the directories themselves are handed over, the data directory is not walked.

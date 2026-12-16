@@ -24,8 +24,8 @@ import {
 	waitFor
 } from './waits.mjs';
 
-/** The shell's first-run screen (its own origin inside the APK). */
-export const FIRST_RUN = 'https://localhost/';
+/** The shell's first-run screen (served from the APK at http://localhost; a bundled web app gets a name of its own). */
+export const FIRST_RUN = 'http://localhost/first-run/index.html';
 
 export const bodyText = (cdp) => cdp.eval('document.body ? document.body.innerText : ""');
 

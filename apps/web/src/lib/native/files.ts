@@ -3,6 +3,7 @@
 // "save as" screen and the bytes are handed over in chunks. Everything that saves goes through saveFile or
 // downloadUrl, never through a link of its own.
 import { plugin } from './shell';
+import { apiUrl } from '#lib/api/origin.ts';
 
 export interface FilesPlugin {
 	begin(options: { name: string; mime: string }): Promise<{ id?: string; cancelled?: boolean }>;
@@ -84,14 +85,14 @@ export function fileNameFrom(header: string | null, fallback: string): string {
 export async function downloadUrl(
 	url: string,
 	fallbackName: string,
-	assign: (url: string) => void = (u) => location.assign(u)
+	assign: (url: string) => void = (u) => location.assign(apiUrl(u))
 ): Promise<SaveResult> {
 	if (files() === null) {
 		assign(url);
 		return 'saved';
 	}
 	try {
-		const res = await fetch(url);
+		const res = await fetch(apiUrl(url));
 		if (!res.ok) return 'failed';
 		const blob = await res.blob();
 		const name = fileNameFrom(res.headers.get('Content-Disposition'), fallbackName);

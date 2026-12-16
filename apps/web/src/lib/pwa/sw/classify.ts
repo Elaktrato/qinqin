@@ -15,6 +15,11 @@ export interface ReqLike {
 
 export interface ClassifyCtx {
 	origin: string;
+	/**
+	 * The server origin of a web app bundled in the Android app (#456), whose API, stroke and font files the worker
+	 * keeps as it keeps its own origin's (under its own origin's keys); null or absent: none.
+	 */
+	apiOrigin?: string | null;
 	/** Pathnames of the precached build files (`$service-worker` build + files). */
 	shellUrls: ReadonlySet<string>;
 }
@@ -148,7 +153,8 @@ export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 	} catch {
 		return 'bypass';
 	}
-	if (url.origin !== ctx.origin) return 'bypass';
+	const fromServer = ctx.apiOrigin != null && url.origin === ctx.apiOrigin;
+	if (url.origin !== ctx.origin && !fromServer) return 'bypass';
 	const { pathname } = url;
 
 	if (pathname.startsWith('/api/') || pathname === '/api') {
@@ -156,9 +162,11 @@ export function classify(req: ReqLike, ctx: ClassifyCtx): Kind {
 		if (req.mode === 'navigate' || requestCredential(req.headers) === null) return 'bypass';
 		return apiAllowed(url) ? 'api' : 'bypass';
 	}
-	if (req.mode === 'navigate') return 'navigate';
+	if (req.mode === 'navigate') return fromServer ? 'bypass' : 'navigate';
 	if (HANZI.test(pathname)) return 'hanzi';
 	if (FONT.test(pathname)) return 'font';
+	// The bundled web app's pages and files are its own origin's; nothing else of the server is kept.
+	if (fromServer) return 'bypass';
 	if (
 		ctx.shellUrls.has(pathname) ||
 		pathname === '/' ||

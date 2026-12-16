@@ -3,6 +3,7 @@
 // progress meanwhile. The event id is made once, so a retry is a duplicate the server ignores.
 
 import type { StudyEventBody } from '#lib/api/types.ts';
+import { reportDeviceOutbox } from '#lib/native/index.ts';
 
 type Store = Pick<Storage, 'getItem' | 'setItem' | 'removeItem'>;
 
@@ -53,6 +54,19 @@ export function writePending(store: Store | null, workspaceId: number, list: rea
 	} catch {
 		// Private mode or full storage: the answer is still sent now; only the retry is lost.
 		return 0;
+	} finally {
+		// The Android app moves a plain-http server to another web app only while nothing waits here (#456).
+		void reportDeviceOutbox();
+	}
+}
+
+/** forgetPending: a deleted workspace's waiting answers and drop counter go (workspace/workspaceDelete.ts). */
+export function forgetPending(store: Store | null, workspaceId: number): void {
+	try {
+		store?.removeItem(key(workspaceId));
+		store?.removeItem(droppedKey(workspaceId));
+	} catch {
+		// Blocked storage: nothing to forget.
 	}
 }
 

@@ -27,7 +27,8 @@ every static file and the service worker script) carries the **app policy**; it 
   `default` (`apps/web/src/lib/security/trustedTypes.ts`, installed by `hooks.client.ts`), which passes only the
   empty string and SvelteKit's last-resort error page (`src/error.html`, no script or style, a status and an escaped
   message: what SvelteKit parses when the app cannot start) to an HTML sink and only this origin's `/_app/immutable/…/*.js` and `/service-worker.js` as script
-  URLs (the optimizer worker, the worker registration), and refuses script text; and `qinqin-inert-parse`, used only
+  URLs (the optimizer worker, the worker registration; in the web app bundled in the Android app, #456, the worker's
+  one query `?api=<encoded bare origin>`), and refuses script text; and `qinqin-inert-parse`, used only
   for `DOMParser.parseFromString` of pack pictures (`lib/api/svg.ts`), whose parsed document runs nothing and is
   walked against an allowlist into new nodes. No `{@html}`, no `innerHTML` of the app's own.
 - **Images and media:** `'self'` and `blob:` (pictures, photos, avatars and audio clips are fetched with the token

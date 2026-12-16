@@ -52,6 +52,7 @@ func (s *dictAPI) handleStrokeFile(w http.ResponseWriter, r *http.Request) {
 	h := w.Header()
 	setFileHeaders(h, "application/json") // nosniff: the 404s carry it too
 	h.Set("Cache-Control", "public, max-age=86400")
+	varyOrigin(h)
 	h.Set("ETag", `"`+hex.EncodeToString(sum[:16])+`"`)
 	serveContent(w, r, time.Time{}, strings.NewReader(string(data)))
 }

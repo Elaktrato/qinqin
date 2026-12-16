@@ -12,6 +12,14 @@ final class ServerStore {
     private static final String FILE = "qinqin_shell";
     private static final String KEY_SERVER = "server_url";
     private static final String KEY_LAST = "last_url";
+    // The bundled web app's state per server (#456, BundleMode), under "bundle|<origin>|": the mode the server last
+    // ran in ("new" after its first save on an install from #456 on, nothing for any server of an older install: SERVER), what each mode's web app
+    // last reported waiting in its outbox, and the verdict and contract of the last check. Each server's two web apps
+    // keep their data in origins of their own (the server's, and BundleMode.hostFor's), so this state stays when
+    // another server is saved and applies again when the person comes back to this one.
+    private static final String BUNDLE = "bundle|";
+    // Whether this install used a server before #456 ("before") or not ("fresh"): see noteInstall.
+    private static final String KEY_INSTALL = "bundle_install";
 
     /** Set when the saved server could not be reached: the next load shows the first-run screen with this kind. */
     private static volatile String pendingError = null;
@@ -33,14 +41,127 @@ final class ServerStore {
         return prefs(c).getString(KEY_LAST, null);
     }
 
+    /**
+     * Notes once whether this install already used a server before #456 (an address saved or last used then): its
+     * servers' own origins may hold data a "new" first save would strand, so on such an install no server is "new".
+     * Called at every start (MainActivity.load) and before every save, so it runs before the first one of either.
+     */
+    static void noteInstall(Context c) {
+        SharedPreferences p = prefs(c);
+        if (p.contains(KEY_INSTALL)) return;
+        boolean before = p.contains(KEY_SERVER) || p.contains(KEY_LAST);
+        p.edit().putString(KEY_INSTALL, before ? "before" : "fresh").apply();
+    }
+
     static void set(Context c, String url) {
-        prefs(c).edit().putString(KEY_SERVER, url).putString(KEY_LAST, url).apply();
+        noteInstall(c);
+        SharedPreferences p = prefs(c);
+        SharedPreferences.Editor e = p.edit().putString(KEY_SERVER, url).putString(KEY_LAST, url);
+        // A server this install never opened: its first start may go straight to the bundled web app. On an install
+        // from before #456 the server's own origin may already hold data: it starts as SERVER (no key) and moves
+        // only once that web app reports nothing waiting (BundleMode.decide).
+        boolean fresh = "fresh".equals(p.getString(KEY_INSTALL, null));
+        if (fresh && !p.contains(key(url, "mode"))) e.putString(key(url, "mode"), "new");
+        e.apply();
         pendingError = null;
     }
 
     static void clear(Context c) {
         prefs(c).edit().remove(KEY_SERVER).apply();
         pendingError = null;
+    }
+
+    private static String key(String origin, String what) {
+        return BUNDLE + origin + "|" + what;
+    }
+
+    private static String outboxKey(String origin, BundleMode.Mode mode) {
+        return key(origin, mode == BundleMode.Mode.BUNDLED ? "outbox_bundled" : "outbox_server");
+    }
+
+    private static String filesKey(String origin, BundleMode.Mode mode) {
+        return key(origin, mode == BundleMode.Mode.BUNDLED ? "files_bundled" : "files_server");
+    }
+
+    /** The mode `origin` last ran in: null when nothing has run for it yet, SERVER for a server saved before #456. */
+    static BundleMode.Mode lastMode(Context c, String origin) {
+        return modeOf(prefs(c).getString(key(origin, "mode"), null));
+    }
+
+    static BundleMode.Mode modeOf(String stored) {
+        if ("new".equals(stored)) return null;
+        return "bundled".equals(stored) ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
+    }
+
+    /**
+     * Records the mode this start runs `origin` in. On its very first start nothing has run in either of its origins,
+     * so that mode's outbox starts empty (its web app's report replaces it); on a change of mode the new mode's old
+     * report is dropped (it waits for a fresh one).
+     */
+    static void ranIn(Context c, String origin, BundleMode.Mode mode) {
+        SharedPreferences p = prefs(c);
+        String stored = p.getString(key(origin, "mode"), null);
+        if (stored != null && modeOf(stored) == mode) return;
+        SharedPreferences.Editor e = p.edit().putString(key(origin, "mode"), mode == BundleMode.Mode.BUNDLED ? "bundled" : "server");
+        if ("new".equals(stored)) e.putInt(outboxKey(origin, mode), 0).putInt(filesKey(origin, mode), 0);
+        else e.remove(outboxKey(origin, mode)).remove(filesKey(origin, mode));
+        e.apply();
+    }
+
+    /**
+     * What holds `origin` in `mode`: what its web app last reported waiting in its outbox plus the files it keeps only
+     * on the phone; null until it reported both.
+     */
+    static Integer outbox(Context c, String origin, BundleMode.Mode mode) {
+        SharedPreferences p = prefs(c);
+        String k = outboxKey(origin, mode);
+        String f = filesKey(origin, mode);
+        return p.contains(k) && p.contains(f) ? p.getInt(k, -1) + p.getInt(f, -1) : null;
+    }
+
+    /** Keeps what the web app of `mode` reported; a null part keeps its last value. */
+    static void reportOutbox(Context c, String origin, BundleMode.Mode mode, Integer count, Integer files) {
+        SharedPreferences.Editor e = prefs(c).edit();
+        if (count != null) e.putInt(outboxKey(origin, mode), count);
+        if (files != null) e.putInt(filesKey(origin, mode), files);
+        e.apply();
+    }
+
+    /** The last check's verdict for `origin` as stored (against the bundle of the app that ran it). */
+    static BundleMode.Compat compat(Context c, String origin) {
+        try {
+            return BundleMode.Compat.valueOf(prefs(c).getString(key(origin, "compat"), "UNKNOWN"));
+        } catch (IllegalArgumentException e) {
+            return BundleMode.Compat.UNKNOWN;
+        }
+    }
+
+    /**
+     * The last check's verdict for `origin` against the bundle of THIS app, `bundled`: an app update may bring a web
+     * app built against a newer contract, so the stored server contract is compared again (BundleMode.compat). A
+     * refused origin stays refused; a verdict without a contract stays what it was.
+     */
+    static BundleMode.Compat compat(Context c, String origin, int bundled) {
+        BundleMode.Compat stored = compat(c, origin);
+        if (stored == BundleMode.Compat.UNKNOWN || stored == BundleMode.Compat.NO_CORS) return stored;
+        Integer contract = contract(c, origin);
+        return contract == null ? stored : BundleMode.compat(contract, bundled, true);
+    }
+
+    /** The server's contract at the last check, or null. */
+    static Integer contract(Context c, String origin) {
+        SharedPreferences p = prefs(c);
+        String k = key(origin, "contract");
+        return p.contains(k) ? p.getInt(k, 0) : null;
+    }
+
+    /** Keeps the last check's verdict (and the contract, when the answer had one) for `origin`. */
+    static void checked(Context c, String origin, BundleMode.Compat compat, Integer contract) {
+        SharedPreferences.Editor e = prefs(c).edit().putString(key(origin, "compat"), compat.name());
+        // An answer without a contract (a server older than contracts, or downgraded) drops the one kept before.
+        if (contract != null) e.putInt(key(origin, "contract"), contract);
+        else e.remove(key(origin, "contract"));
+        e.apply();
     }
 
     /**

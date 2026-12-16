@@ -355,6 +355,7 @@ func (in *instance) apiOptions() []api.Option {
 		api.WithBackgroundGroup(&in.apiJobs),
 		api.WithTrustedProxies(cfg.TrustedProxies),
 		api.WithExtensionOrigins(cfg.ExtensionOrigins),
+		api.WithAppOrigins(cfg.AppOrigins),
 		api.WithPublicURL(cfg.PublicURL),
 		api.WithCommonPasswords(cfg.CommonPasswords),
 		api.WithPackages(in.pkgs),

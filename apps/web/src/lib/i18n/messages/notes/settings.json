@@ -3,6 +3,7 @@
 	"settings.about.data": "Section heading on Settings → About (#366): the dictionaries and their licences follow.",
 	"settings.about.source": "Row on Settings → About (#366); opens the project's code.",
 	"settings.about.sourceSub": "Sub line of 'Source code' (#366).",
+	"settings.about.updateApp": "Hint on Settings → About in the Android app when it runs its built-in web app (#456) against a server newer than that web app.",
 	"settings.account.delete.cannotUndo": "<download> wraps a button that downloads the user's data.",
 	"settings.account.delete.typeToConfirm": "Label of a text field; {name} is the user's own username, which they must type exactly.",
 	"settings.account.email.recoveryCode": "Changing one's own email address when the account's second step is a passkey: the password plus an unused recovery code (or confirm with the passkey instead).",

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverHost } from '#lib/api/origin.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import { onMount } from 'svelte';
@@ -90,7 +91,7 @@
 	<p class="hint">{choices.totpWhy} {choices.emailWhy}</p>
 {/if}
 {#if fresh}
-	<RecoveryCodes codes={fresh} site={location.host} oncontinue={() => (fresh = null)} />
+	<RecoveryCodes codes={fresh} site={serverHost()} oncontinue={() => (fresh = null)} />
 {:else if action === 'setup'}
 	<TwoFactorSetup {options} onfinished={() => open('none')} />
 {:else if action === 'disable' || action === 'regen' || action === 'emailOff'}
