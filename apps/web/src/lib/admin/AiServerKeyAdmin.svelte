@@ -12,7 +12,7 @@
 	import { formatDateTime } from '#lib/i18n/format.ts';
 	import { Button, Field, Row, SectionHeading, Select } from '#lib/ui/index.ts';
 	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
-	import { ActionFailed, AdminConfirm, type AdminAction } from './adminConfirm.svelte';
+	import { ActionFailed, AdminConfirm, confirmRefusal, type AdminAction } from './adminConfirm.svelte';
 	import { adminSectionHref } from './sections';
 
 	let { onchange }: { onchange?: () => void } = $props();
@@ -108,6 +108,8 @@
 				try {
 					view = await putServerAI(input, proof ?? { currentPassword: '' });
 				} catch (err) {
+					// The proof's own refusals stay the sheet's (its sentence and the field to fix).
+					if (confirmRefusal(err).reauth) throw err;
 					const own = aiErrorView(err, 'review');
 					if (own.text !== t('journal.ai.generic')) throw new ActionFailed(own.text);
 					throw err;

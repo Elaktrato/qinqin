@@ -142,6 +142,19 @@ describe('Server admin → AI for everyone', () => {
 		expect(await within(sheet).findByText(/rejected/i)).toBeTruthy();
 	});
 
+	it('a wrong password stays the refusal of the confirm sheet', async () => {
+		s.putServerAI.mockRejectedValue(
+			new ApiError(401, JSON.stringify({ error: 'wrong_password', message: 'Wrong password.' }))
+		);
+		show();
+		await fireEvent.change(await screen.findByLabelText('Provider'), { target: { value: 'anthropic' } });
+		await fireEvent.input(screen.getByLabelText('API key'), { target: { value: 'sk-ant-0123456789abcdefghij' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Save key' }));
+		const sheet = await confirmWithPassword('Use Anthropic for everyone?', 'Save key');
+		expect(await within(sheet).findByText('Your password is wrong.')).toBeTruthy();
+		expect(within(sheet).queryByText(/AI calls for this hour/)).toBeNull();
+	});
+
 	it('removes the stored key after the administrator confirms', async () => {
 		s.getServerAI.mockResolvedValueOnce(STORED).mockResolvedValue(NONE);
 		s.deleteServerAI.mockResolvedValue();
