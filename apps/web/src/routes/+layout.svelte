@@ -32,6 +32,7 @@
 	import ShortcutsOverlay from '#lib/shortcuts/ShortcutsOverlay.svelte';
 	import { applyHanziVars, hanziVars } from '#lib/fonts/hanziVars.ts';
 	import { applyReading, readingVars, saveLastReading } from '#lib/theme/reading.ts';
+	import { watchTitle } from '#lib/branding/tabTitle.ts';
 	import '../app.css';
 	import '#lib/fonts/hanzi.css';
 	import { existingApp, provideApp } from '#lib/context/context.ts';
@@ -127,6 +128,9 @@
 		session !== null && session.workspaces.loaded && !workspaceError && session.workspaces.list.length === 0
 	);
 
+	// The server's own name in the tab, next to qinqin (#339).
+	$effect(() => watchTitle(document, app.branding.name, APP_NAME));
+
 	// A navigation the study modal did not start (Back in the browser, a link
 	// elsewhere) closes it; the modal's own navigations close it first and
 	// reopen it once they land (session.studyModal.show after goto).
@@ -144,6 +148,8 @@
 		void persistOnceNow();
 		// The theme list and the device's light/dark switch, signed in or out.
 		void app.theme.start();
+		// The server's own name, logo and legal pages (#339), signed in or out.
+		void app.branding.load();
 		// The saved `me` of this session first (#485): the app shows at once and `me` refreshes it behind.
 		if (await app.auth.restore().catch(() => false)) booted = true;
 		// Rehydrate the session (qinqin.sessionKey; a legacy qinqin.token moves to the cookie) before guarding.

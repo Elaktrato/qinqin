@@ -14,6 +14,7 @@ import { createThemeStore, type ThemeStore } from '../theme/store.svelte';
 import { ShortcutStore } from '../shortcuts/store.svelte';
 import { Connectivity } from '../pwa/offlineState.svelte';
 import { MaintenanceState } from '../maintenance/state.svelte';
+import { BrandingState } from '../branding/state.svelte';
 import { createWorkerRegistration, type WorkerRegistration } from '../pwa/register.svelte';
 import { Auth, type AuthState } from '#lib/auth/auth.svelte.ts';
 import type { AppDeps } from './deps';
@@ -27,6 +28,8 @@ export class AppContext {
 	readonly offline: Connectivity;
 	/** The server's maintenance mode (#340): the banner, and what ends it. */
 	readonly maintenance: MaintenanceState;
+	/** The server's own name, accent colour and logo, and its legal pages (#339). */
+	readonly branding: BrandingState;
 	/** The deferred browser install prompt. */
 	readonly install = new InstallPrompt();
 	/** The service worker's registration and its waiting update. */
@@ -65,6 +68,7 @@ export class AppContext {
 				void this.#session?.lookups.recorder.flush();
 			}
 		});
+		this.branding = new BrandingState({ api: deps.api });
 		this.worker = createWorkerRegistration(
 			deps.worker ?? {
 				isSecureContext: false,

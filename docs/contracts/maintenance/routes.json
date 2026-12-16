@@ -50,6 +50,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/branding/logo",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/dictionaries/{id}",
 			"class": "write"
 		},
@@ -338,6 +342,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/branding",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/corrections",
 			"class": "read"
 		},
@@ -551,6 +559,14 @@
 		},
 		{
 			"pattern": "GET /api/avatars/{user}/{hash}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/branding",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/branding/logo",
 			"class": "read"
 		},
 		{
@@ -819,6 +835,10 @@
 		},
 		{
 			"pattern": "GET /api/languages",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/legal/{kind}",
 			"class": "read"
 		},
 		{
@@ -1114,6 +1134,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PATCH /api/admin/branding",
+			"class": "write"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
 			"class": "write"
 		},
@@ -1242,6 +1266,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/account/terms",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/account/tokens",
 			"class": "write"
 		},
@@ -1252,6 +1280,10 @@
 		{
 			"pattern": "POST /api/admin/backup",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/branding/logo",
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/admin/corrections/{id}/decision",
@@ -1827,6 +1859,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/legal/{kind}",
 			"class": "write"
 		},
 		{

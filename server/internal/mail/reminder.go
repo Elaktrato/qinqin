@@ -81,7 +81,7 @@ func (s *Service) SendReminder(ctx context.Context, userID int64, to string, d R
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", KindReminder, userID)
 		return ErrCapped
 	}
-	d.Site = cfg.Site()
+	d.Site = s.site(ctx, cfg)
 	lang := Language(i18n.CommonSetting(s.accountSetting(ctx, userID), d.Workspaces), "")
 	msg, err := RenderReminder(lang, d)
 	if err != nil {

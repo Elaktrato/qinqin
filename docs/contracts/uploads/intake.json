@@ -152,6 +152,30 @@
    "quota": "avatars"
   },
   {
+   "name": "logo",
+   "route": "POST /api/admin/branding/logo",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 5242880,
+   "types": [
+    "jpeg",
+    "png",
+    "webp"
+   ],
+   "fields": [],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "photo_too_large"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_image"
+   },
+   "quota": ""
+  },
+  {
    "name": "photo",
    "route": "POST /api/journal/photos",
    "field": "file",

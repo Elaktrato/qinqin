@@ -70,6 +70,9 @@ var auditKeys = map[string]bool{
 	// Group books (#583): the shared book's row id (never its title); the
 	// group goes in "groupId".
 	"bookId": true,
+	// Branding and legal pages (#339): the published version of the terms
+	// (a legal page's kind goes in "kind", its language count in "count").
+	"termsVersion": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

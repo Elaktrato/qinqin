@@ -113,6 +113,39 @@ describe('register page', () => {
 		expect(register).toHaveBeenCalledWith('newbie', 'long-enough-pw', { email: '', invite: '', website: '' });
 	});
 
+	it('asks to accept the terms of use when the server requires them, and sends their version (#339)', async () => {
+		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'open' }) as never);
+		vi.mocked(register).mockResolvedValue({ kind: 'pending' } as never);
+		ctx.app.branding.adopt({
+			name: 'Acme',
+			accentColor: '',
+			logoUrl: null,
+			pages: ['terms'],
+			termsRequired: true,
+			termsVersion: 3
+		});
+		render(Page, { context: ctx.context });
+		await fireEvent.input(await screen.findByLabelText('Username'), { target: { value: 'newbie' } });
+		await fireEvent.input(screen.getByLabelText('Password'), { target: { value: 'long-enough-pw' } });
+		expect(screen.getByRole('link', { name: 'Read' }).getAttribute('href')).toBe('/legal/terms');
+		await fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+		expect((await screen.findByRole('alert')).textContent).toMatch(/Accept the terms of use/);
+		expect(register).not.toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('checkbox', { name: /I accept the terms of use/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Create account' }));
+		await waitFor(() =>
+			expect(register).toHaveBeenCalledWith('newbie', 'long-enough-pw', {
+				email: '',
+				invite: '',
+				website: '',
+				acceptTerms: 3
+			})
+		);
+		// The server's name sits over the title; its legal pages are linked at the foot.
+		expect(screen.getByText('Acme')).toBeTruthy();
+		expect(screen.getByRole('navigation', { name: 'Legal' })).toBeTruthy();
+	});
+
 	it('asks for an invite link in invite mode without one', async () => {
 		vi.mocked(getAuthOptions).mockResolvedValue(opts({ registration: 'invite' }) as never);
 		render(Page, { context: ctx.context });

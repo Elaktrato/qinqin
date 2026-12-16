@@ -54,7 +54,14 @@ describe('admin sections (#367)', () => {
 			'updates',
 			'health'
 		]);
-		expect(ADMIN_GROUPS[2].tiles).toEqual(['defaults', 'storage', 'reports', 'announcements', 'inactivity']);
+		expect(ADMIN_GROUPS[2].tiles).toEqual([
+			'defaults',
+			'storage',
+			'reports',
+			'announcements',
+			'inactivity',
+			'branding'
+		]);
 	});
 
 	it('gives tiles their badges from the server totals only', () => {

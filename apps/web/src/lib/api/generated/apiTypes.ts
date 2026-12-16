@@ -157,6 +157,7 @@ export interface ApiAnswers {
 		near: State[];
 		full: State[];
 	};
+	'POST /api/account/terms': void;
 	'DELETE /api/account/tokens': {
 		revoked: number;
 	};
@@ -196,6 +197,10 @@ export interface ApiAnswers {
 		expiresInSeconds: number;
 		include: string[];
 	};
+	'GET /api/admin/branding': AdminBrandingView;
+	'PATCH /api/admin/branding': AdminBrandingView;
+	'DELETE /api/admin/branding/logo': AdminBrandingView;
+	'POST /api/admin/branding/logo': AdminBrandingView;
 	'GET /api/admin/corrections': {
 		corrections: CorrectionsItem[];
 	};
@@ -269,6 +274,7 @@ export interface ApiAnswers {
 	'POST /api/admin/languages': LanguageInfo;
 	'GET /api/admin/languages/usage': UsageJSON[];
 	'DELETE /api/admin/languages/{code}': void;
+	'PUT /api/admin/legal/{kind}': AdminBrandingView;
 	'GET /api/admin/maintenance': AdminMaintenanceView;
 	'PUT /api/admin/maintenance': AdminMaintenanceView;
 	'GET /api/admin/offsite-backup': OffsiteView;
@@ -740,6 +746,7 @@ export interface ApiAnswers {
 	'POST /api/auth/session/cookie': {
 		session: string;
 	};
+	'GET /api/branding': Branding;
 	'GET /api/challenges': {
 		groups: ChallengeGroupView[];
 		challenges: ChallengeView[];
@@ -1059,6 +1066,7 @@ export interface ApiAnswers {
 	};
 	'GET /api/journal/watch-out/{pack}/{lesson}': WatchOutAnswer;
 	'GET /api/languages': LanguageInfo[];
+	'GET /api/legal/{kind}': BrandingPage;
 	'GET /api/lemma-packs': LemmaPackBody[];
 	'GET /api/library/books': Book[];
 	'DELETE /api/library/books/{id}': void;
@@ -1360,6 +1368,9 @@ export interface ApiBodies {
 	'POST /api/account/sessions/revoke': {
 		scope: string;
 	};
+	'POST /api/account/terms': {
+		version: number;
+	};
 	'POST /api/account/tokens': TokenCreateBody;
 	'PUT /api/activity/sharing': {
 		kinds: KindSet | null;
@@ -1373,6 +1384,11 @@ export interface ApiBodies {
 		passkeyConfirmation: string;
 		providerConfirmation: string;
 		include: string[];
+	};
+	'PATCH /api/admin/branding': {
+		name: string | null;
+		accentColor: string | null;
+		termsRequired: boolean | null;
 	};
 	'POST /api/admin/corrections/{id}/decision': CorrectionsDecision;
 	'PUT /api/admin/defaults': {
@@ -1449,6 +1465,10 @@ export interface ApiBodies {
 		code: string;
 	};
 	'DELETE /api/admin/languages/{code}': AdminProof;
+	'PUT /api/admin/legal/{kind}': {
+		translations: BrandingText[];
+		newVersion: boolean;
+	};
 	'PUT /api/admin/maintenance': {
 		active: boolean | null;
 		message: string;
@@ -2043,6 +2063,7 @@ export type ApiOtherRoutes =
 	| 'GET /api/audio/clips/{file}'
 	| 'GET /api/auth/oidc/callback'
 	| 'GET /api/avatars/{user}/{hash}'
+	| 'GET /api/branding/logo'
 	| 'GET /api/characters'
 	| 'GET /api/components'
 	| 'GET /api/courses/{id}'
@@ -2116,6 +2137,16 @@ export interface ActivityfeedItem {
 export interface ActivityfeedSharing {
 	kinds: KindSet;
 	groups: number[];
+}
+
+export interface AdminBrandingView {
+	name: string;
+	accentColor: string;
+	logoUrl: string | null;
+	pages: string[];
+	termsRequired: boolean;
+	termsVersion: number;
+	legalPages: PageSet[];
 }
 
 export interface AdminMFA {
@@ -2270,7 +2301,7 @@ export interface Announcement {
 	lang: string;
 	title: string;
 	body: string;
-	translations: Text[];
+	translations: AnnouncementsText[];
 	startsAt: string;
 	endsAt: string | null;
 	email: boolean;
@@ -2287,7 +2318,7 @@ export interface AnnouncementsInput {
 	lang: string;
 	title: string;
 	body: string;
-	translations: Text[];
+	translations: AnnouncementsText[];
 	startsAt: string | null;
 	endsAt: string | null;
 	email: boolean;
@@ -2300,7 +2331,7 @@ export interface AnnouncementsItem {
 	lang: string;
 	title: string;
 	body: string;
-	translations: Text[];
+	translations: AnnouncementsText[];
 	startsAt: string;
 	endsAt: string | null;
 	active: boolean;
@@ -2314,10 +2345,16 @@ export interface AnnouncementsPatch {
 	lang: string | null;
 	title: string | null;
 	body: string | null;
-	translations: Text[] | null;
+	translations: AnnouncementsText[] | null;
 	startsAt: string | null;
 	endsAt: string | null;
 	email: boolean | null;
+}
+
+export interface AnnouncementsText {
+	lang: string;
+	title: string;
+	body: string;
 }
 
 export interface AnswerJSON {
@@ -2598,6 +2635,29 @@ export interface Bookmark {
 	label: string;
 	createdAt: string;
 	updatedAt: string;
+}
+
+export interface Branding {
+	name: string;
+	accentColor: string;
+	logoUrl: string | null;
+	pages: string[];
+	termsRequired: boolean;
+	termsVersion: number;
+}
+
+export interface BrandingPage {
+	kind: string;
+	lang: string;
+	body: string;
+	updatedAt: string;
+	langs: string[];
+	version: number;
+}
+
+export interface BrandingText {
+	lang: string;
+	body: string;
 }
 
 export interface BridgeView {
@@ -2973,6 +3033,7 @@ export interface Credentials {
 	deviceName: string;
 	email: string | null;
 	invite: string;
+	acceptTerms: number;
 	website: string;
 }
 
@@ -4510,6 +4571,13 @@ export interface PackInfo {
 	lessons?: LessonSummary[];
 }
 
+export interface PageSet {
+	kind: string;
+	translations: BrandingText[];
+	updatedAt: string | null;
+	version: number;
+}
+
 export interface Passkey {
 	id: number;
 	name: string;
@@ -4758,7 +4826,7 @@ export interface PublicItem {
 	lang: string;
 	title: string;
 	body: string;
-	translations: Text[];
+	translations: AnnouncementsText[];
 	startsAt: string;
 	endsAt: string | null;
 }
@@ -5784,12 +5852,6 @@ export interface Table {
 export interface TargetView {
 	version: string;
 	tag: string;
-}
-
-export interface Text {
-	lang: string;
-	title: string;
-	body: string;
 }
 
 export interface ThemeBody {
