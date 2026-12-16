@@ -29,3 +29,6 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   `apps/android/android/app/src/main/res/values-b+zh+Hans/strings.xml` were written with the web catalogue's terms
   (登录验证码, 两步验证码, 通行密钥, 访问令牌, 异地备份, “设置”>“服务器管理”, 待复习, 连续学习); the Android first-run screen
   takes its strings from the web catalogue.
+- **PR review round 1.** The level deck is 分级牌组 everywhere (`groups.defaults.decks.*` had 级别牌组); the sign-in
+  provider's groups are 用户组 (`admin.signin.field.groupsClaim*`, `admin.signin.rules.adminWarning`, `.none`,
+  `admin.signups.providerAdmin`), so they read apart from qinqin's own 小组 on the same screen.

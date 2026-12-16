@@ -12,7 +12,7 @@ qinqin's interface speaks English, German, Japanese and Simplified Chinese (`zh-
 
 Each translated language keeps a glossary and a review record in `docs/i18n/<lang>/` (`GLOSSARY.md`, `REVIEW.md`).
 
-No machine bulk translation is ever committed: a translation is reviewed by someone who reads the language. Product names, dictionary and pack names, licences, attributions and book data are never translated.
+A translation is reviewed before it is committed: by someone who reads the language, or, where nobody is available, by agents acting as native teachers, which the language's `docs/i18n/<lang>/REVIEW.md` then says plainly (German, Japanese and Simplified Chinese have only agent reviews so far). Product names, dictionary and pack names, licences, attributions and book data are never translated.
 
 ## The message format
 

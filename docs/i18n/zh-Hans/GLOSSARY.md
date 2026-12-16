@@ -226,7 +226,7 @@ Rows added while translating go into the sections above or a new section, with t
 | Reading aids / Visual aids / Easier reading | 阅读辅助 / 视觉辅助 / 易读设置 | 阅读辅助 matches earlier chunks |
 | Sans / Serif / Kai (reader font) | 黑体 / 宋体 / 楷体 | |
 | Simplified form (character origin) | 简化字 | |
-| Starter deck / level deck | 入门牌组 / 级别牌组 | |
+| Starter deck / level deck | 入门牌组 / 分级牌组 | |
 | Starter mode / Starter words | 入门模式 / 入门词 | follows earlier chunks |
 | Terms of use / Privacy policy | 使用条款 / 隐私政策 | |
 | active (day, weekly stats) | 有学习 / 学习天数 | not 活跃 |
@@ -251,7 +251,7 @@ Rows added while translating go into the sections above or a new section, with t
 | calls (AI budget) | 调用次数 | |
 | catch-up lesson | 补习 | |
 | challenge (group) | 挑战 | make a challenge = 发起挑战; your part = 我的目标 / 我的进度 |
-| claim / scope / issuer / client secret / Client ID (OIDC) | claim / scope / issuer / secret / Client ID | OIDC technical terms left in English |
+| claim / scope / issuer / Client secret / Client ID (OIDC) | claim / scope / issuer / Client secret / Client ID | OIDC technical terms left in English, as on the provider's console; the provider's groups = 用户组 (never 小组, which is qinqin's Groups) |
 | comment / rating / star | 评论 / 评分 / 星 | |
 | contrast: dark / light scheme | 深色 / 浅色 | |
 | conversation partner (journal talk) | 对话伙伴 | open conversations = 进行中的对话 |
