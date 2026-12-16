@@ -583,7 +583,7 @@ func (w *authzWorld) multipart(t *testing.T, path, token string, fields map[stri
 type authzProbe struct {
 	path, body string
 	form       map[string]string
-	file       string // with form: "jpeg" or "epub" sends a valid file of that kind (the intake checks it first)
+	file       string // with form: "jpeg", "epub" or "wav" sends a valid file of that kind (the intake checks it first)
 	want       int
 }
 
@@ -680,6 +680,8 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/journal/photos":                  {{path: "/api/journal/photos", form: map[string]string{"workspace": "{wsB}"}, file: "jpeg"}},
 	"GET /api/recognize":                        {{path: "/api/recognize?workspace={wsB}"}},
 	"POST /api/recognize":                       {{path: "/api/recognize", form: map[string]string{"workspace": "{wsB}", "engine": "offline"}, file: "jpeg"}},
+	"GET /api/hearing":                          {{path: "/api/hearing?workspace={wsB}"}},
+	"POST /api/hearing":                         {{path: "/api/hearing", form: map[string]string{"workspace": "{wsB}", "text": "你好"}, file: "wav"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
@@ -894,6 +896,8 @@ func (w *authzWorld) send(t *testing.T, method string, p authzProbe, token strin
 			name, data = "page.jpg", testJPEG(t, 40, 30)
 		case "epub":
 			name, data = "book.epub", tinyEpub(t, "zh")
+		case "wav":
+			name, data = "take.wav", testWAV(1000)
 		}
 		resp = w.multipart(t, path, token, fields, "file", name, data)
 	} else {

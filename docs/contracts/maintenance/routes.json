@@ -770,6 +770,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/hearing",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/image-packs",
 			"class": "read"
 		},
@@ -1663,6 +1667,10 @@
 		},
 		{
 			"pattern": "POST /api/groups/{id}/reports/{reportId}/actions",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/hearing",
 			"class": "write"
 		},
 		{

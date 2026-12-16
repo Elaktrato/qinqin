@@ -1005,6 +1005,8 @@ export interface ApiAnswers {
 		report: { id: number; target: SafetyTarget; subject: NameRef; group: NameRef | null; reason: string; note: string; status: string; resolution: string | null; hidden: boolean; hiddenHere: boolean; createdAt: string; resolvedAt: string | null; reporter?: NameRef | null };
 	};
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
+	'GET /api/hearing': HearingCapabilities;
+	'POST /api/hearing': HearingAnswer;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
 		picture: null;
@@ -1689,6 +1691,7 @@ export interface ApiBodies {
 		baseUrl: string;
 		defaultModel: string;
 		vision: boolean;
+		hearingModel: string;
 		keyRequired: boolean;
 		structured: string;
 		maxOutputTokens: number | null;
@@ -3828,6 +3831,31 @@ export interface GroupsView {
 	joinedAt: string | null;
 }
 
+export interface HearingAnswer {
+	heard: string;
+	understood: string;
+	byReading: boolean;
+	units: Unit[];
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
+}
+
+export interface HearingCapabilities {
+	available: boolean;
+	reason: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
+}
+
+export interface HearingSpec {
+	defaultModel: string;
+	models: ModelSpec[];
+}
+
 export interface Highlight {
 	id: number;
 	bookId: number;
@@ -3846,6 +3874,13 @@ export interface Highlights {
 	enabled: boolean;
 	show: boolean;
 	highlights: Authored[];
+}
+
+export interface Hint {
+	kind: string;
+	expected: string;
+	heard: string;
+	tip: string;
 }
 
 export interface Image {
@@ -4880,6 +4915,7 @@ export interface ProviderOut {
 	vision: boolean;
 	maxOutputTokens?: number;
 	speech?: SpeechSpec;
+	hearing?: HearingSpec;
 	host?: string;
 }
 
@@ -4897,6 +4933,7 @@ export interface ProviderSpec {
 	vision: boolean;
 	maxOutputTokens?: number;
 	speech?: SpeechSpec;
+	hearing?: HearingSpec;
 }
 
 export interface ProviderStatus {
@@ -6055,6 +6092,13 @@ export interface TokenInfo {
 export interface Total {
 	kind: string;
 	amount: number;
+}
+
+export interface Unit {
+	text: string;
+	status: string;
+	heard: string;
+	hints: Hint[];
 }
 
 export interface Unresolved {

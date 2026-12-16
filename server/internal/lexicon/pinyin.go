@@ -113,13 +113,15 @@ func (s Store) Pinyin(ctx context.Context, text string) (string, error) {
 // only a search form (sK) after the real ones, and the local dictionaries'
 // headwords left out as Store.NoLocal and the caller's scope say. inMark is
 // replaced by the IN list.
+// After the forms its arguments are the language, NoLocal and the reading
+// type (KanaReadings reads Japanese kana with it, #430).
 const pinyinReadingsQuery = `
 	SELECT f.text, r.value FROM forms f
 	CROSS JOIN entries e ON e.id = f.entry_id
 	JOIN readings r ON r.entry_id = e.id
 	WHERE f.text IN (` + inMark + `) AND f.deleted_at IS NULL
-	  AND e.language = 'zh' AND e.deleted_at IS NULL` + localFilter + `
-	  AND r.type = 'pinyin' AND r.deleted_at IS NULL
+	  AND e.language = ? AND e.deleted_at IS NULL` + localFilter + `
+	  AND r.type = ? AND r.deleted_at IS NULL
 	ORDER BY f.text, ` + searchOnlyLast + `, e.pri DESC, e.id, r.ord`
 
 // inMark stands for a query's IN list until it is known.
@@ -133,14 +135,25 @@ const inMark = `/*in*/`
 // It is the natural voice's dictionary lookup (frontend.ZhLookup): the
 // forms come from a learner's text, so no error names them.
 func (s Store) PinyinReadings(ctx context.Context, forms []string) (map[string]string, error) {
+	return s.firstReadings(ctx, "zh", "pinyin", forms)
+}
+
+// KanaReadings is PinyinReadings for Japanese: the first kana reading of
+// the best-ranked active ja entry written with each form (#430, hearing a
+// recording: 学校 → "がっこう"). Forms no entry has are absent.
+func (s Store) KanaReadings(ctx context.Context, forms []string) (map[string]string, error) {
+	return s.firstReadings(ctx, "ja", "kana", forms)
+}
+
+func (s Store) firstReadings(ctx context.Context, language, readingType string, forms []string) (map[string]string, error) {
 	out := map[string]string{}
 	for start := 0; start < len(forms); start += childChunk {
 		chunk := forms[start:min(start+childChunk, len(forms))]
-		args := make([]any, 0, len(chunk)+1)
+		args := make([]any, 0, len(chunk)+3)
 		for _, f := range chunk {
 			args = append(args, f)
 		}
-		args = append(args, s.NoLocal)
+		args = append(args, language, s.NoLocal, readingType)
 		query := scoped(ctx, strings.Replace(pinyinReadingsQuery, inMark, placeholders(len(chunk)), 1))
 		rows, err := s.DB.QueryContext(ctx, query, args...)
 		if err != nil {

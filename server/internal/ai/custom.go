@@ -31,8 +31,12 @@ func invalid(format string, a ...any) error {
 type CustomInput struct {
 	Name, BaseURL, DefaultModel string
 	Vision, KeyRequired         bool
-	Structured                  Structured // empty means json_object
-	MaxOutputTokens             *int
+	// HearingModel is the endpoint's transcription model (#430; "" none):
+	// an OpenAI-compatible POST /audio/transcriptions such as a Whisper
+	// server.
+	HearingModel    string
+	Structured      Structured // empty means json_object
+	MaxOutputTokens *int
 }
 
 // CustomPatch changes the mutable fields; the URL, name and key-required
@@ -40,6 +44,7 @@ type CustomInput struct {
 type CustomPatch struct {
 	DefaultModel    *string
 	Vision          *bool
+	HearingModel    *string // "" removes it
 	Structured      *Structured
 	MaxOutputTokens *int
 	// ClearMaxOutputTokens removes the cap (a JSON null in the PATCH body).
@@ -166,14 +171,14 @@ func (c *CustomStore) now() time.Time {
 	return time.Now().UTC()
 }
 
-const customColumns = `id, name, base_url, default_model, vision, structured, max_output_tokens, key_required`
+const customColumns = `id, name, base_url, default_model, vision, structured, max_output_tokens, key_required, hearing_model`
 
 func scanCustom(s rowScanner) (ProviderSpec, error) {
 	var sp ProviderSpec
 	var vision, keyReq int
 	var max sql.NullInt64
-	var structured string
-	if err := s.Scan(&sp.ID, &sp.Name, &sp.BaseURL, &sp.DefaultModel, &vision, &structured, &max, &keyReq); err != nil {
+	var structured, hearing string
+	if err := s.Scan(&sp.ID, &sp.Name, &sp.BaseURL, &sp.DefaultModel, &vision, &structured, &max, &keyReq, &hearing); err != nil {
 		return sp, err
 	}
 	sp.Kind, sp.Vision, sp.KeyRequired = KindOpenAI, vision != 0, keyReq != 0
@@ -184,6 +189,9 @@ func scanCustom(s rowScanner) (ProviderSpec, error) {
 	sp.ValidateBy = "models"
 	if max.Valid {
 		sp.MaxOutputTokens = int(max.Int64)
+	}
+	if hearing != "" {
+		sp.Hearing = &HearingSpec{DefaultModel: hearing, Models: []ModelSpec{{ID: hearing, Label: hearing}}}
 	}
 	return sp, nil
 }
@@ -212,6 +220,9 @@ func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput)
 	if err := checkTokens(in.MaxOutputTokens); err != nil {
 		return ProviderSpec{}, err
 	}
+	if in.HearingModel != "" && !ValidModelID(in.HearingModel) {
+		return ProviderSpec{}, invalid("transcription model is not a valid model id")
+	}
 	var max any
 	if in.MaxOutputTokens != nil {
 		max = *in.MaxOutputTokens
@@ -219,9 +230,9 @@ func (c *CustomStore) Create(ctx context.Context, adminID int64, in CustomInput)
 	for attempt := 0; attempt < 5; attempt++ {
 		id := newCustomID()
 		err := c.insertAudited(ctx, adminID, id, func(tx *sql.Tx) error {
-			_, err := tx.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, created_by, created_at)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-				id, name, nameKey, u.String(), in.DefaultModel, b2i(in.Vision), string(in.Structured), max, b2i(in.KeyRequired), adminID, stamp(c.now()))
+			_, err := tx.ExecContext(ctx, `INSERT INTO ai_custom_providers (id, name, name_key, base_url, default_model, vision, structured, max_output_tokens, key_required, hearing_model, created_by, created_at)
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+				id, name, nameKey, u.String(), in.DefaultModel, b2i(in.Vision), string(in.Structured), max, b2i(in.KeyRequired), in.HearingModel, adminID, stamp(c.now()))
 			return err
 		})
 		if err != nil && strings.Contains(err.Error(), "UNIQUE") {
@@ -292,6 +303,15 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 	if in.Vision != nil {
 		cur.Vision = *in.Vision
 	}
+	if in.HearingModel != nil {
+		if *in.HearingModel == "" {
+			cur.Hearing = nil
+		} else if !ValidModelID(*in.HearingModel) {
+			return ProviderSpec{}, invalid("transcription model is not a valid model id")
+		} else {
+			cur.Hearing = &HearingSpec{DefaultModel: *in.HearingModel}
+		}
+	}
 	if in.Structured != nil {
 		if !in.Structured.valid() {
 			return ProviderSpec{}, invalid("structured mode must be json_schema, json_object or prompt")
@@ -311,8 +331,8 @@ func (c *CustomStore) Update(ctx context.Context, adminID int64, id string, in C
 	if cur.MaxOutputTokens > 0 {
 		max = cur.MaxOutputTokens
 	}
-	res, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ? WHERE id = ?`,
-		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, id)
+	res, err := tx.ExecContext(ctx, `UPDATE ai_custom_providers SET default_model = ?, vision = ?, structured = ?, max_output_tokens = ?, hearing_model = ? WHERE id = ?`,
+		cur.DefaultModel, b2i(cur.Vision), string(cur.Structured), max, hearingModel(cur), id)
 	if err != nil {
 		return ProviderSpec{}, err
 	}
@@ -337,6 +357,9 @@ func changedMembers(was, now ProviderSpec) string {
 	var m []string
 	if was.DefaultModel != now.DefaultModel {
 		m = append(m, "defaultModel")
+	}
+	if hearingModel(was) != hearingModel(now) {
+		m = append(m, "hearingModel")
 	}
 	if was.MaxOutputTokens != now.MaxOutputTokens {
 		m = append(m, "maxOutputTokens")
@@ -387,4 +410,12 @@ func (c *CustomStore) Get(ctx context.Context, id string) (ProviderSpec, error) 
 		return ProviderSpec{}, ErrUnknownProvider
 	}
 	return sp, err
+}
+
+// hearingModel is a spec's transcription model ("" none).
+func hearingModel(sp ProviderSpec) string {
+	if sp.Hearing == nil {
+		return ""
+	}
+	return sp.Hearing.DefaultModel
 }

@@ -70,6 +70,7 @@ var aiMessages = map[string]string{
 	"unknown_provider":  "That provider does not exist.",
 	"provider_disabled": "This provider is turned off by the server.",
 	"no_speech":         "This provider has no AI voices. Choose OpenAI or Google Gemini.",
+	"no_hearing":        "None of your AI providers can transcribe speech. Add an OpenAI or Google Gemini key, or ask your administrator for a transcription endpoint.",
 	"endpoint_blocked":  "That address is not allowed.",
 	"forbidden":         "Only an admin can do that.",
 	"invalid_endpoint":  "That endpoint is not valid.",
@@ -108,7 +109,7 @@ func writeAIError(w http.ResponseWriter, r *http.Request, err error) {
 	}
 	status := http.StatusUnprocessableEntity
 	switch code {
-	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "provider_disabled":
+	case "no_key", "ai_disabled", "key_undecryptable", "in_flight", "no_selection", "no_vision", "no_speech", "no_hearing", "provider_disabled":
 		status = http.StatusConflict
 	case "unknown_provider":
 		status = http.StatusNotFound

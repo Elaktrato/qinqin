@@ -61,6 +61,8 @@ type ProviderSpec struct {
 	Extra           map[string]any `json:"-"` // fixed request fields
 	// Speech marks a provider that can speak (#301): its speech models and voices.
 	Speech *SpeechSpec `json:"speech,omitempty"`
+	// Hearing marks a provider that can transcribe a recording (#430): its models.
+	Hearing *HearingSpec `json:"hearing,omitempty"`
 }
 
 // VisionFor reports whether model reads photos: a registry override wins,
@@ -99,14 +101,14 @@ func Builtins() []ProviderSpec {
 				{ID: "gpt-6-astra", Label: "GPT-6 Astra"},
 				{ID: "gpt-6-luna", Label: "GPT-6 Luna"}, // verified 2026-11-15 developers.openai.com/api/docs/models/gpt-6-luna (text+image in, Chat Completions, structured outputs)
 			},
-			Structured: StructuredSchema, Strict: true, Vision: true, TokenField: "max_completion_tokens", ValidateBy: "models", Speech: openAISpeech()}, // verified 2026-11-15 chat reference: image_url.url is "Either a URL of the image or the base64 encoded image data"
+			Structured: StructuredSchema, Strict: true, Vision: true, TokenField: "max_completion_tokens", ValidateBy: "models", Speech: openAISpeech(), Hearing: openAIHearing()}, // verified 2026-11-15 chat reference: image_url.url is "Either a URL of the image or the base64 encoded image data"
 		{ID: "gemini", Name: "Google Gemini", Kind: KindGemini, BaseURL: "https://generativelanguage.googleapis.com/v1beta", KeyRequired: true,
 			KeyURL: "https://aistudio.google.com/apikey", DefaultModel: "gemini-3.8-flash",
 			Models: []ModelSpec{
 				{ID: "gemini-3.8-flash", Label: "Gemini 3.8 Flash"},
 				{ID: "gemini-3.5-flash-lite", Label: "Gemini 3.5 Flash-Lite"},
 			},
-			Structured: StructuredSchema, Vision: true, ValidateBy: "model", Speech: geminiSpeech()}, // UNVERIFIED 2026-11-15: generationConfig.responseJsonSchema is listed in the reference, but the REST guide example uses generationConfig.responseFormat.text{mimeType,schema} instead; inlineData, GET /models/{model} and finish/block reasons verified 2026-11-15 aistudio.google.com/api-reference
+			Structured: StructuredSchema, Vision: true, ValidateBy: "model", Speech: geminiSpeech(), Hearing: geminiHearing()}, // UNVERIFIED 2026-11-15: generationConfig.responseJsonSchema is listed in the reference, but the REST guide example uses generationConfig.responseFormat.text{mimeType,schema} instead; inlineData, GET /models/{model} and finish/block reasons verified 2026-11-15 aistudio.google.com/api-reference
 		{ID: "deepseek", Name: "DeepSeek", Kind: KindOpenAI, BaseURL: "https://api.deepseek.com", KeyRequired: true,
 			KeyURL: "https://platform.deepseek.com/api_keys", DefaultModel: "deepseek-flash",
 			Models: []ModelSpec{
@@ -160,6 +162,33 @@ func openAISpeech() *SpeechSpec {
 
 // geminiSpeech: generateContent with the AUDIO modality. UNVERIFIED
 // 2026-11-30 as above: the preview speech models and prebuilt voices.
+// openAIHearing: the transcription models of POST /audio/transcriptions
+// (verified 2026-12-16 developers.openai.com API reference, audio
+// transcriptions: gpt-transcribe; gpt-4o-mini-transcribe is deprecated with
+// a shutdown date of 2027-02-26).
+func openAIHearing() *HearingSpec {
+	return &HearingSpec{
+		DefaultModel: "gpt-transcribe",
+		Models: []ModelSpec{
+			{ID: "gpt-transcribe", Label: "GPT Transcribe"},
+			{ID: "gpt-4o-mini-transcribe", Label: "GPT-4o mini Transcribe"},
+		},
+	}
+}
+
+// geminiHearing: Gemini's chat models take audio inline (verified
+// 2026-12-16 ai.google.dev audio understanding: audio/wav among the types,
+// 20 MB per request, 32 tokens a second).
+func geminiHearing() *HearingSpec {
+	return &HearingSpec{
+		DefaultModel: "gemini-3.8-flash",
+		Models: []ModelSpec{
+			{ID: "gemini-3.8-flash", Label: "Gemini 3.8 Flash"},
+			{ID: "gemini-3.5-flash-lite", Label: "Gemini 3.5 Flash-Lite"},
+		},
+	}
+}
+
 func geminiSpeech() *SpeechSpec {
 	return &SpeechSpec{
 		DefaultModel: "gemini-2.5-flash-preview-tts",
