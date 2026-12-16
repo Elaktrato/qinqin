@@ -1023,7 +1023,7 @@
 	"admin.signin.new": "New provider",
 	"admin.signin.noSecret": "Without QINQIN_SECRET no client secret can be stored: only public clients (without a secret) work.",
 	"admin.signin.none": "No sign-in service yet.",
-	"admin.signin.oauthConfirmNote": "GitHub, Discord and X don’t tell qinqin when someone last signed in there, so confirming an action with them proves the account, not a fresh sign-in.",
+	"admin.signin.oauthConfirmNote": "GitHub, Discord and X don’t tell qinqin when someone last signed in there, so confirming an action with them proves the account, not a fresh sign-in. Such a confirmation never counts as the second step, even when this service’s two-step sign-in is trusted.",
 	"admin.signin.onlyMethod": "{count, plural, one {# person signs in only with this service} other {# people sign in only with this service}}",
 	"admin.signin.providers": "Providers",
 	"admin.signin.reauthText": "This opens a way into accounts on this server.",

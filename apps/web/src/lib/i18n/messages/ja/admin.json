@@ -1023,7 +1023,7 @@
 	"admin.signin.new": "新しいプロバイダー",
 	"admin.signin.noSecret": "QINQIN_SECRETが設定されていないため、クライアントシークレットを保存できません。シークレットなしの公開クライアントのみ使用できます。",
 	"admin.signin.none": "ログイン用サービスはまだありません。",
-	"admin.signin.oauthConfirmNote": "GitHub、Discord、Xは最後にログインした時刻をqinqinに伝えません。そのため、これらによる確認はアカウントの所有を示すだけで、直前のログインを示すものではありません。",
+	"admin.signin.oauthConfirmNote": "GitHub、Discord、Xは最後にログインした時刻をqinqinに伝えません。そのため、これらによる確認はアカウントの所有を示すだけで、直前のログインを示すものではありません。そのため、この確認は、サービスの2段階認証を信頼する設定でも2段階目としては扱われません。",
 	"admin.signin.onlyMethod": "{count, plural, other {このサービスでしかログインできないユーザーが#人います}}",
 	"admin.signin.providers": "プロバイダー",
 	"admin.signin.reauthText": "このサーバーのアカウントにログインする新しい手段が加わります。",

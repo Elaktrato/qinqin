@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
@@ -570,5 +571,44 @@ func TestOAuthAdapterAdminRules(t *testing.T) {
 	r = doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(e.providerID), e.owner, map[string]any{"groupsClaim": "groups", "currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 422 {
 		t.Fatalf("groups claim on an adapter = %d", r.StatusCode)
+	}
+}
+
+// A provider trusted for two-step sign-in still needs the account's own
+// second step for a confirmation through an adapter: GitHub, Discord and X
+// make nobody sign in again (#343).
+func TestOAuthAdapterConfirmationNeverStandsForTheSecondStep(t *testing.T) {
+	e := newOAuthEnv(t, auth.KindGitHub, map[string]any{"trustMfa": true})
+	acct := fakeAccount{id: 99, username: "owner-gh"}
+	e.link(t, e.owner, "owner", acct)
+	var ownerID int64
+	e.db.QueryRow(`SELECT id FROM users WHERE username = 'owner'`).Scan(&ownerID)
+	if _, err := e.db.Exec(`INSERT INTO passkeys (user_id, credential_id, public_key, sign_count, name, created_at)
+		VALUES (?, x'0102030405060708090a0b0c0d0e0f10', x'02', 0, 'key', 't')`, ownerID); err != nil {
+		t.Fatal(err)
+	}
+	codes, err := auth.NewRecoveryCodes(context.Background(), e.db, ownerID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	confirm := func() string {
+		t.Helper()
+		s := e.start(t, "/api/account/oidc/"+e.slug()+"/confirm", e.owner, nil)
+		_, _, frag := e.run(t, s, acct)
+		r, conf := e.complete(t, e.owner, frag.Get("oidc"), s.Binding)
+		if r.StatusCode != 200 || conf["status"] != "confirmed" {
+			t.Fatalf("confirm = %d %v", r.StatusCode, conf)
+		}
+		return conf["confirmation"].(string)
+	}
+	registerUser(t, e.url, "carol", e.owner)
+	var carol string
+	e.db.QueryRow(`SELECT id FROM users WHERE username = 'carol'`).Scan(&carol)
+	revoke := "/api/admin/users/" + carol + "/sessions/revoke"
+	if r, code := pkStatus(t, doJSON(t, "POST", e.url, revoke, e.owner, map[string]any{"providerConfirmation": confirm()})); r != 403 || code != "code_invalid" {
+		t.Fatalf("a trusted adapter without the code = %d %s", r, code)
+	}
+	if r := doJSON(t, "POST", e.url, revoke, e.owner, map[string]any{"providerConfirmation": confirm(), "code": codes[0]}); r.StatusCode != 200 {
+		t.Fatalf("adapter + recovery code = %d %s", r.StatusCode, readBody(t, r.Body))
 	}
 }

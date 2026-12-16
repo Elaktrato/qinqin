@@ -643,8 +643,10 @@ func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *aut
 		return
 	}
 	token := auth.NewOpaqueToken()
+	// An adapter's confirmation never stands for the second step: nothing
+	// made the person sign in again there (#343).
 	if err := s.oidcFlows.put(s.now(), token, oidcEntry{kind: oidcKindConfirmed, userID: p.User.ID, sessionID: p.SessionID,
-		providerID: prov.ID, twoFactor: prov.TrustMFA}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
+		providerID: prov.ID, twoFactor: prov.TrustMFA && !isOAuthKind(prov)}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
 		writeBusy(w)
 		return
 	} else if err != nil {

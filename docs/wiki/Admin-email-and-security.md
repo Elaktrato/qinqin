@@ -111,7 +111,8 @@ and is revoked at the service right away (a refresh token too, if one came). The
 have no groups claim, so they have no group rules. One difference to OpenID Connect: they don't tell qinqin when
 someone last signed in, so confirming a sensitive action with them (instead of a password or passkey) proves the
 account in this browser, not a fresh sign-in; GitHub shows its account picker and Discord its consent screen
-again for it.
+again for it. So such a confirmation never stands for the second step: even with **Trust this service's two-step
+sign-in** on, an account with a second step also gives its code (the trust still applies to signing in).
 
 ## Passwords, sessions and tokens
 

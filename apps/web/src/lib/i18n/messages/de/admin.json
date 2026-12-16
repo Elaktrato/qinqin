@@ -1023,7 +1023,7 @@
 	"admin.signin.new": "Neuer Anmeldedienst",
 	"admin.signin.noSecret": "Ohne QINQIN_SECRET kann kein Client-Secret gespeichert werden: Es funktionieren nur öffentliche Clients (ohne Secret).",
 	"admin.signin.none": "Noch kein Anmeldedienst.",
-	"admin.signin.oauthConfirmNote": "GitHub, Discord und X teilen qinqin nicht mit, wann sich jemand zuletzt dort angemeldet hat. Eine Bestätigung über sie beweist also das Konto, keine frische Anmeldung.",
+	"admin.signin.oauthConfirmNote": "GitHub, Discord und X teilen qinqin nicht mit, wann sich jemand zuletzt dort angemeldet hat. Eine Bestätigung über sie beweist also das Konto, keine frische Anmeldung. Eine solche Bestätigung zählt nie als zweiter Schritt, auch wenn der zweistufigen Anmeldung des Dienstes vertraut wird.",
 	"admin.signin.onlyMethod": "{count, plural, one {# Person meldet sich nur über diesen Dienst an} other {# Personen melden sich nur über diesen Dienst an}}",
 	"admin.signin.providers": "Anmeldedienste",
 	"admin.signin.reauthText": "Damit entsteht ein neuer Zugang zu Konten auf diesem Server.",
