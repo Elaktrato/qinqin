@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -115,7 +116,7 @@ func writePack(t *testing.T, id string, lines ...string) pack.Pack {
 	files := map[string]string{"manifest.json": m, glyphforms.File: glyphforms.Header + "\n" + strings.Join(lines, "\n") + "\n"}
 	for _, l := range lines {
 		f := strings.Split(l, "\t")[2]
-		files[f] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5" id="` + id + `"/></svg>`
+		files[f] = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5" id="` + id + `-` + path.Base(f) + `"/></svg>`
 	}
 	for name, body := range files {
 		if err := os.WriteFile(filepath.Join(dir, name), []byte(body), 0o644); err != nil {
@@ -167,7 +168,7 @@ func TestImportAndLookup(t *testing.T) {
 	if char != "馬" || strings.Join(got, " ") != "oracle:a-forms bronze:b-forms seal:a-forms" {
 		t.Fatalf("馬 = %s %v (oldest script first, the lowest pack id wins a script)", char, got)
 	}
-	if !strings.Contains(forms[0].SVG, `id="a-forms"`) {
+	if !strings.Contains(forms[0].SVG, `id="a-forms-`) {
 		t.Errorf("drawing of the wrong pack: %s", forms[0].SVG)
 	}
 	if forms, _, _ := glyphforms.Lookup(ctx, db, nil); forms != nil {
@@ -198,6 +199,16 @@ func TestImportRefusesABadPack(t *testing.T) {
 	}
 	if _, err := glyphforms.Import(context.Background(), db, p); err == nil || !strings.Contains(err.Error(), "script") {
 		t.Fatalf("a drawing with a script: %v", err)
+	}
+	shared := writePack(t, "shared", line("馬", "oracle", "馬", "Public domain"), line("馬", "seal", "馬", "Public domain"))
+	for _, script := range []string{"oracle", "seal"} {
+		d := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5" id="stroke"/></svg>`
+		if err := os.WriteFile(filepath.Join(shared.Dir, glyphforms.FileName("馬", script)), []byte(d), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := glyphforms.Import(context.Background(), db, shared); err == nil || !strings.Contains(err.Error(), "unique") {
+		t.Fatalf("an id in two drawings: %v", err)
 	}
 	if err := os.Remove(f); err != nil {
 		t.Fatal(err)

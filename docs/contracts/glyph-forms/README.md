@@ -3,7 +3,7 @@
 The forms a Han character had before the modern script: oracle bone (甲骨文), bronze (金文), small seal (小篆) and
 clerical (隸書) script, as drawings (#312). The bundled pack is a snapshot of the
 [Ancient Chinese characters project](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters_project) on
-Wikimedia Commons, built by `server/tools/glyphforms`. Contract 187.
+Wikimedia Commons, built by `server/tools/glyphforms`. Contract 190.
 
 | Fixture | Rule | Go | Web |
 |---|---|---|---|
@@ -35,7 +35,8 @@ most 60,000 rows and 16 MiB.
 
 Each drawing is at most 256 KiB and passes the picture gate of the images packs (`images/svg.json`: an allow-list of
 elements and attributes, no script, no external reference); what is stored and served is its canonical form. All
-drawings of a pack are at most 96 MiB together.
+drawings of a pack are at most 96 MiB together. An `id` is unique across all drawings of a pack, since a page shows
+several of them inline (the builder prefixes each drawing's ids with `gf-<hex>-<script>-`).
 
 ## The entry's forms (`GET /api/entries/{id}/glyph-forms`)
 

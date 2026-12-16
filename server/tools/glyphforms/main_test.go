@@ -86,7 +86,7 @@ func TestParseVariants(t *testing.T) {
 
 // fakeCommons answers the API and serves the files of files (title ->
 // licence, artist, body); a body "" is a missing page.
-type fakeFile struct{ licence, artist, body, sha string }
+type fakeFile struct{ licence, artist, body, sha, attribution string }
 
 func fakeCommons(t *testing.T, files map[string]fakeFile, redirects map[string]string) http.RoundTripper {
 	mux := http.NewServeMux()
@@ -129,6 +129,9 @@ func fakeCommons(t *testing.T, files map[string]fakeFile, redirects map[string]s
 			meta := map[string]map[string]any{"LicenseShortName": {"value": f.licence}}
 			if f.artist != "" {
 				meta["Artist"] = map[string]any{"value": f.artist}
+			}
+			if f.attribution != "" {
+				meta["Attribution"] = map[string]any{"value": f.attribution}
 			}
 			ans.Query.Pages = append(ans.Query.Pages, pg{Title: tt, ImageInfo: []ii{{
 				URL: "https://upload.wikimedia.org/x/" + url.PathEscape(strings.TrimPrefix(tt, "File:")), SHA1: sha,
@@ -194,8 +197,8 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 	transport = fakeCommons(t, map[string]fakeFile{
 		"File:馬-oracle.svg":   {licence: "Public domain", body: drawing},
 		"File:馬-seal.svg":     {licence: "CC BY-NC-SA 4.0", artist: "Someone", body: drawing},
-		"File:人-bronze.svg":   {licence: "CC BY-SA 4.0", artist: `<a href="https://commons.wikimedia.org/wiki/User:Ex">Ex</a>`, body: drawing},
-		"File:人-oracle.svg":   {licence: "CC BY 4.0", body: drawing}, // no author
+		"File:人-bronze.svg":   {licence: "CC BY-SA 4.0", artist: `<a href="https://commons.wikimedia.org/wiki/User:Ex">Ex</a>`, body: drawing, attribution: "<i>Drawn by</i> Ex &amp; Y"}, // its own attribution wins
+		"File:人-oracle.svg":   {licence: "CC BY 4.0", body: drawing},                                                                                                                      // no author
 		"File:人-seal.svg":     {licence: "Public domain", body: drawing, sha: "00"},
 		"File:山-clerical.svg": {licence: "Public domain", body: `<svg xmlns="http://www.w3.org/2000/svg"><foreignObject/></svg>`},
 		"File:山-seal.svg":     {licence: "CC0", body: drawing},
@@ -220,7 +223,7 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 		got = append(got, r.Char+" "+r.Script+" "+r.Of+" "+r.License+" "+r.Author)
 	}
 	want := []string{
-		"人 bronze 人 CC BY-SA 4.0 Ex",
+		"人 bronze 人 CC BY-SA 4.0 Drawn by Ex & Y",
 		"山 bronze 山 Public domain " + anonymous,
 		"山 seal 山 CC0 " + anonymous,
 		"気 bronze 氣 Public domain " + anonymous,
@@ -248,7 +251,7 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 
 func TestAuthorIsCutOnARuneBoundary(t *testing.T) {
 	for _, n := range []int{99, 101, 110, 200} {
-		a := author(strings.Repeat("漢", n), "CC BY 4.0")
+		a := author("", strings.Repeat("漢", n), "CC BY 4.0")
 		if len(a) > maxAuthor || !utf8.ValidString(a) {
 			t.Errorf("%d runes: %d bytes, valid %v", n, len(a), utf8.ValidString(a))
 		}

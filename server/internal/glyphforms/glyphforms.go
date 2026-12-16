@@ -238,6 +238,7 @@ func Load(dir string) (Content, error) {
 		return Content{}, err
 	}
 	svgs := map[string][]byte{}
+	idFile := map[string]string{}
 	total := 0
 	for _, r := range rows {
 		if _, done := svgs[r.File]; done {
@@ -254,10 +255,22 @@ func Load(dir string) (Content, error) {
 		if total += len(canon); total > maxTotalBytes {
 			return Content{}, fmt.Errorf("%s: the drawings are larger than %d MiB together", Dir, maxTotalBytes>>20)
 		}
+		// A page shows several drawings inline, so an id in two of them would
+		// let one drawing's url(#id) reach into the other.
+		for _, m := range idRe.FindAllSubmatch(canon, -1) {
+			if other, ok := idFile[string(m[1])]; ok && other != r.File {
+				return Content{}, fmt.Errorf("%s: id %q is also in %s: ids must be unique across the drawings of a pack", r.File, m[1], other)
+			}
+			idFile[string(m[1])] = r.File
+		}
 		svgs[r.File] = canon
 	}
 	return Content{Rows: rows, SVGs: svgs}, nil
 }
+
+// idRe finds the ids of a canonical drawing, which writes every attribute
+// as ` name="value"` with quotes in values escaped.
+var idRe = regexp.MustCompile(` id="([^"]*)"`)
 
 // readCapped reads a regular pack file of at most limit bytes.
 func readCapped(path string, limit int) ([]byte, error) {

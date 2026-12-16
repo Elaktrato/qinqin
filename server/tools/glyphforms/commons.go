@@ -274,7 +274,7 @@ func (b *build) query(ctx context.Context, titles []string) error {
 	v := url.Values{
 		"action": {"query"}, "format": {"json"}, "formatversion": {"2"}, "redirects": {"1"}, "maxlag": {"5"},
 		"prop": {"imageinfo"}, "iiprop": {"url|sha1|timestamp|extmetadata"},
-		"iiextmetadatafilter": {"LicenseShortName|Artist"}, "titles": {strings.Join(titles, "|")},
+		"iiextmetadatafilter": {"LicenseShortName|Artist|Attribution"}, "titles": {strings.Join(titles, "|")},
 	}
 	var ans apiAnswer
 	for attempt := 0; ; attempt++ {
@@ -337,7 +337,7 @@ func (b *build) query(ctx context.Context, titles []string) error {
 		pg.Of, pg.Script, pg.Exists = m[1], m[2], true
 		pg.URL, pg.SHA1, pg.Revised = ii.URL, strings.ToLower(ii.SHA1), ts.UTC().Format(time.RFC3339)
 		pg.Licence = metaText(ii.ExtMetadata["LicenseShortName"].Value)
-		pg.Author = author(metaText(ii.ExtMetadata["Artist"].Value), pg.Licence)
+		pg.Author = author(metaText(ii.ExtMetadata["Attribution"].Value), metaText(ii.ExtMetadata["Artist"].Value), pg.Licence)
 	}
 	return nil
 }
@@ -366,12 +366,15 @@ func cutBytes(s string, limit int) string {
 // author: the project that made it.
 const anonymous = "Ancient Chinese characters project contributors"
 
-// author is the credit of a file: its Artist field, else for public domain
-// and CC0 the project; a CC BY file without an author has none (left out).
-func author(artist, licence string) string {
-	artist = cutBytes(artist, maxAuthor)
-	if artist != "" {
-		return artist
+// author is the credit of a file: the attribution its page asks for (the
+// Attribution field: CC BY asks for credit "in the manner specified"), else
+// its Artist field, else for public domain and CC0 the project; a CC BY file
+// without either has none (left out).
+func author(attribution, artist, licence string) string {
+	for _, credit := range []string{attribution, artist} {
+		if credit = cutBytes(credit, maxAuthor); credit != "" {
+			return credit
+		}
 	}
 	l := strings.ToLower(licence)
 	if l == "public domain" || strings.HasPrefix(l, "cc0") {
