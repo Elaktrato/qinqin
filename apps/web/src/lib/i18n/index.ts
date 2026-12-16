@@ -133,6 +133,14 @@ export async function loadCatalogue(lang: string, device: readonly string[] = de
 	fmtLocale = formatLocale(chosen, device);
 }
 
+/**
+ * The languages whose catalogues this page loaded: the active one, and English when it came along as the fallback. The
+ * service worker precaches only these (lib/pwa/sw/shellLanguages.ts).
+ */
+export function loadedCatalogueLanguages(): string[] {
+	return language !== DEFAULT_LANGUAGE && Object.keys(english).length > 0 ? [language, DEFAULT_LANGUAGE] : [language];
+}
+
 /** Tests and the pseudo-locale harness: installs a catalogue directly. */
 export function installCatalogue(
 	lang: string,

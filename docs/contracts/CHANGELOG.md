@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #312 — historical character forms (contract 187)
+## #312 — historical character forms (contract 189)
 
 - **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format
   `glyph-forms-svg`, registry `glyph_form_packs`, no language, uploadable, no data package;
@@ -14,6 +14,23 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New routes:** `GET /api/entries/{id}/glyph-forms` (signed in, no tokens): `{"forms": [...]}`, oldest script
   first, `[]` when there are none; `GET /api/glyph-form-packs` (public): the installed packs' credits. A client shows
   each drawing's author, licence and file page with it.
+
+## The journal explains in the interface language by default (contract 188)
+
+- **`GET /api/journal/settings`** (`journal/`): with no settings stored for the workspace, `explanationLanguage` is now
+  the interface language (the workspace's `interfaceLanguage` setting, else the account's, else `Accept-Language`,
+  negotiated against the new fixture list `interfaceLanguages`) when the journal lists it, else `en` (fixture
+  `settings.defaultLanguages`). The AI calls that use the journal settings (reviews, ideas, conversations, follow-ups,
+  translation practice) follow it. Stored settings are unchanged. A client needs no change: it shows what it reads.
+
+## #343 — sign in with GitHub, Discord and X (contract 187)
+
+- **`auth/oidc.json`: providers have a `kind`.** `oidc` (OpenID Connect, as before) or a built-in OAuth 2.0 adapter:
+  `github`, `discord` or `x`. The admin routes answer `kind` on every provider; `POST /api/admin/oidc/providers` takes
+  it (default `oidc`) and a PUT cannot change it (422 `invalid_provider`, field `kind`). GitHub needs a client secret
+  (field `clientSecret`). An adapter has a fixed issuer (send it or leave `issuer` out), needs no discovery and has
+  no groups claim or group rules (422 `invalid_provider`, field `kind`). New case `admin_create_github`. The sign-in
+  flow and its answers are unchanged: a client needs no change to sign in with an adapter.
 
 ## Comprehension in the explanation language (contract 186)
 

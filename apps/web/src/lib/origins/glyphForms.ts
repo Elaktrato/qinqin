@@ -1,4 +1,4 @@
-// GET /api/entries/{id}/glyph-forms (#312, contract 187, docs/contracts/glyph-forms/answer.json): the historical
+// GET /api/entries/{id}/glyph-forms (#312, contract 189, docs/contracts/glyph-forms/answer.json): the historical
 // forms of a character (oracle bone, bronze, seal, clerical script), each drawing with its author, licence and
 // Wikimedia Commons file page. The decode is lenient: unknown keys are ignored, a malformed form is dropped.
 

@@ -132,8 +132,9 @@ export function keyedData(workspace: number | null, call: typeof api = api): Key
 		async get<T>(key: string): Promise<T | null> {
 			const path = keyedPath(key, workspace);
 			try {
-				const row = await call<{ data?: unknown } | undefined>(path, { method: 'GET' });
-				return row === undefined || row === null ? null : ((decodeKeyedData(row.data) ?? null) as T | null);
+				const row = await call<unknown>(path, { method: 'GET' });
+				if (typeof row !== 'object' || row === null) return null;
+				return (decodeKeyedData((row as { data?: unknown }).data) ?? null) as T | null;
 			} catch (err) {
 				if (err instanceof ApiError && err.status === 404) return null;
 				throw err;
@@ -157,7 +158,7 @@ export function keyedData(workspace: number | null, call: typeof api = api): Key
 			const query: string[] = [];
 			if (workspace !== null) query.push(`workspace=${workspace}`);
 			if (prefix !== undefined) query.push(`prefix=${encodeURIComponent(prefix)}`);
-			const rows = await call<unknown[] | undefined>(`${BASE}${query.length ? `?${query.join('&')}` : ''}`);
+			const rows = await call<unknown>(`${BASE}${query.length ? `?${query.join('&')}` : ''}`);
 			const out: KeyedRow<T>[] = [];
 			let skipped = 0;
 			for (const raw of Array.isArray(rows) ? rows : []) {
@@ -171,7 +172,7 @@ export function keyedData(workspace: number | null, call: typeof api = api): Key
 		async delete(key) {
 			const path = keyedPath(key, workspace);
 			try {
-				await call(path, { method: 'DELETE' });
+				await call<unknown>(path, { method: 'DELETE' });
 			} catch (err) {
 				// Only a missing row is done already; a missing workspace (workspace_not_found) is an error.
 				if (err instanceof ApiError && err.status === 404 && err.code === 'not_found') return;

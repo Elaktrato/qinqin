@@ -80,7 +80,7 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 		Ceremony   string          `json:"ceremony"`
 		Credential json.RawMessage `json:"credential"`
 	}
-	if !decodeBody(w, r, &req, maxPasskeyBody, true) {
+	if !decodeBody(w, r, &req, maxPasskeyRegisterBody, true) {
 		return
 	}
 	pc, ok := s.ceremonies.take(s.now(), req.Ceremony, ceremonyRegister)
@@ -130,17 +130,16 @@ func (s *authAPI) handlePasskeyRegisterFinish(w http.ResponseWriter, r *http.Req
 	writeJSON(w, http.StatusCreated, body)
 }
 
-// passkeyCredentialParameters lists ML-DSA-44 and ML-DSA-65 first, so an
-// authenticator that has one makes a post-quantum passkey, then the
-// library's default list unchanged (ES256 first), so every authenticator
-// that registered before still does (#423). ML-DSA-87 is left out: its
-// public key (2,592 bytes) is over the passkeys table's 2,048-byte bound,
-// so a device that picked it could never register.
+// passkeyCredentialParameters lists the post-quantum ML-DSA-44, -65 and -87
+// first, so an authenticator that has one makes a post-quantum passkey, then
+// the library's default list unchanged (ES256 first), so every authenticator
+// that registered before still does (#423). An ML-DSA-87 COSE key is 2,602
+// bytes; the passkeys table holds keys up to 4,096 (migration 134).
 func passkeyCredentialParameters() []protocol.CredentialParameter {
 	pq := []protocol.CredentialParameter{}
 	for _, p := range webauthn.CredentialParametersPQCRecommendedL3() {
 		switch p.Algorithm {
-		case webauthncose.AlgMLDSA44, webauthncose.AlgMLDSA65:
+		case webauthncose.AlgMLDSA44, webauthncose.AlgMLDSA65, webauthncose.AlgMLDSA87:
 			pq = append(pq, p)
 		}
 	}

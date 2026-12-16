@@ -1,5 +1,15 @@
 # Review record: German interface catalogue (de, #144)
 
+## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
+- **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
+  `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,
+  `search.photo.readByAi`, `settings.audio.ai.serverModel`) now says „API-Schlüssel“, as the AI settings' field did;
+  the glossary follows. This settles the open note of the 2026-12-15 sweep below.
+- **„sperren“ / „gesperrt“ for a disabled account, never „deaktivieren“:** the inactivity rule's steps, settings,
+  preview and audit lines (`admin.inactivity.*`, `admin.audit.action.inactive*`) and the mails `mail.inactiveDisableOn`
+  and `mail.inactiveDisabled` now say „gesperrt“ like the user list, its filter and the sign-in error („entsperren“
+  for the way back). Not reviewed by a person.
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362
 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and Say

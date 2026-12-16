@@ -31,12 +31,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
   text colour. They come as the new data pack `glyph-forms`, downloaded like the other large packs (`make data`, the
   image's data stage); Sources lists the credits.
+- **Sign in with GitHub, Discord or X (#343).** Server admin → Sign-in has a **Service** choice when adding one:
+  OpenID Connect as before, or GitHub, Discord or X, which need only the client ID and secret of an app registered at
+  the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts
+  only where allowed, qinqin's own second step unless trusted); their tokens are revoked right after reading the
+  account.
 - **German and Japanese read more consistently.** Every string of both interfaces was checked again: 95 German and
   122 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,
   ログイン, インポート and others), and a few that were wrong or clumsy were fixed, among them the PDF and photo
   lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the
   Reader now shows its translations and explanations in the journal's explanation language (the Journal page's
   settings) instead of always in English.
+- **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
+  settings, the journal, translation practice and **Check my understanding** explain in your interface language
+  (German or Japanese when the interface is German or Japanese) instead of English. A language you chose stays.
+- **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
+  „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
+  (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
@@ -112,12 +123,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   re-plans the study reminders; this used to cancel every reminder and schedule them all again. Now only the
   reminders whose time or text changed are rescheduled, in one step. Re-planning still removes the reminders already
   showing, so no old count stays in the shade. With an older app version the reminders are re-planned as before.
+- **A smaller Android app.** The release APK is now shrunk (R8 removes the unused library code and resources). The
+  emulator check in CI runs a build shrunk the same way, so a part the app needs that the shrinking removed fails there.
+  The release script also keeps the shrinking's mapping file (`dist/qinqin-<version>-mapping.txt`), which turns a crash
+  report from that APK back into readable names; keep it, it is not uploaded.
+- **Less offline storage for the interface languages (#592).** The app used to save the texts of every interface
+  language for offline use (about 0.6 MB each). It now saves only the languages this device used in the last 30 days;
+  another language downloads the first time you switch to it online and then works offline too.
 
 ## Security
 
-- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65 signatures
-  first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device
-  makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
+- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
+  signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
+  other device makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

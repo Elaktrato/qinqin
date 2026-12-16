@@ -35,6 +35,6 @@ with their names; tap one to jump there.
 ## For administrators
 
 The **Shared library** permission (`shareTexts`) switches the feature off per group or by default
-([Users, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is off cannot share, cannot open books others
+([Accounts, registration and invites](Admin-users-and-registration#permissions-per-group)). A person whose permission is off cannot share, cannot open books others
 shared, and is out of reach for others there. Blocking someone hides their shared books and
 highlights both ways.

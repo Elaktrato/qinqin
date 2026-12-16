@@ -53,7 +53,12 @@ const (
 	// a new one replaces its oldest.
 	maxCeremoniesPerUser = 16
 	maxPasskeyBody       = 16 << 10
-	passkeyRPName        = "qinqin"
+	// A registration carries the public key two or three times over (the
+	// attestation object, authenticatorData, publicKey) and may carry a
+	// self-attestation signature: with ML-DSA-87 (2,602-byte key, 4,627-byte
+	// signature) and a long credential id that passes 16 KiB (#423).
+	maxPasskeyRegisterBody = 64 << 10
+	passkeyRPName          = "qinqin"
 )
 
 // passkeyCeremony is one ceremony in flight (or a finished confirmation).

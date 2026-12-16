@@ -12,6 +12,7 @@ import (
 
 	"qinqin/internal/ai"
 	"qinqin/internal/journal"
+	"qinqin/internal/mail"
 	"qinqin/internal/workspaces"
 )
 
@@ -43,7 +44,7 @@ func (s *server) journalTarget(w http.ResponseWriter, r *http.Request, userID, w
 		writeInternal(w, r, err)
 		return aiTarget{}, false
 	}
-	settings, err := journal.GetSettings(r.Context(), s.db, userID, workspaceID)
+	settings, err := journal.GetSettingsFor(r.Context(), s.db, userID, workspaceID, r.Header.Get("Accept-Language"), mail.Languages())
 	if err != nil {
 		writeInternal(w, r, err)
 		return aiTarget{}, false

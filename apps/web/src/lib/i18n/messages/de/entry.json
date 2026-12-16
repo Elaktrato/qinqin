@@ -94,7 +94,7 @@
 	"entry.examples.keep": "Behalten",
 	"entry.examples.kept": "Behalten. Es erscheint jetzt bei den Beispielen und auf deinen Karten.",
 	"entry.examples.level": "Dein Niveau",
-	"entry.examples.noKey": "Um Beispiele zu erzeugen, füge zuerst deinen eigenen KI-Schlüssel hinzu.",
+	"entry.examples.noKey": "Um Beispiele zu erzeugen, füge zuerst deinen eigenen API-Schlüssel hinzu.",
 	"entry.examples.noneKept": "Keiner der Sätze enthielt das Wort in einer Form, die die App erkennt. Versuch es noch einmal oder mit einem anderen Niveau.",
 	"entry.examples.reason.inappropriate": "Unangemessen",
 	"entry.examples.reason.missingWord": "Das Wort fehlt",

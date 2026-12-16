@@ -105,9 +105,13 @@ export function setFirstPassword(newPassword: string, proof: ProviderProof): Pro
 
 // ── Admin ───────────────────────────────────────────────────────────────
 
+/** What a provider speaks (#343): OpenID Connect, or a built-in OAuth 2.0 adapter. */
+export type ProviderKind = 'oidc' | 'github' | 'discord' | 'x';
+
 export interface AdminProvider {
 	id: number;
 	slug: string;
+	kind: ProviderKind;
 	name: string;
 	issuer: string;
 	clientId: string;
@@ -149,6 +153,8 @@ export interface AdminProviders {
 
 export interface ProviderInput {
 	slug?: string;
+	/** POST only; never changes. */
+	kind?: ProviderKind;
 	name?: string;
 	issuer?: string;
 	clientId?: string;

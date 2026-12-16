@@ -65,7 +65,7 @@ export async function prepareActiveWorkspace(app: AppContext): Promise<void> {
 		weights: (data) => activeWeights(data),
 		fetchEntry: (id) => getEntry(id),
 		fetchStroke: (ch) => fetchStrokeData(session.caches.strokes, ch, undefined, ws.language),
-		fetchApi: (path) => (session.alive ? api(path) : Promise.reject(new Error('the session ended'))),
+		fetchApi: (path) => (session.alive ? api<unknown>(path) : Promise.reject(new Error('the session ended'))),
 		pullPages: (id) => studyPullPages(session.study, id),
 		// The images packages (#274): kept for offline pictures while the workspace shows pictures.
 		syncPictures: async () => {

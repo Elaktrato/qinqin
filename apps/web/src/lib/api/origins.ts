@@ -1,6 +1,6 @@
 // Character origins (#230, contract 74, docs/contracts/origins/): an entry's origin (GET
 // /api/entries/{id}/origin, signed in) and the installed packs' credits (GET /api/origin-packs, public). Historical
-// forms (#312, contract 187, docs/contracts/glyph-forms/): GET /api/entries/{id}/glyph-forms and /api/glyph-form-packs.
+// forms (#312, contract 189, docs/contracts/glyph-forms/): GET /api/entries/{id}/glyph-forms and /api/glyph-form-packs.
 import { api } from './client';
 import { decodeOriginAnswer, type EntryOrigin } from '#lib/origins/answer.ts';
 import { decodeGlyphForms, type GlyphForm } from '#lib/origins/glyphForms.ts';

@@ -40,7 +40,7 @@
 	"account.data.downloadBefore": "Meine vorherigen Daten herunterladen",
 	"account.data.downloadCurrent": "Erst meine aktuellen Daten sichern",
 	"account.data.downloadFailed": "Der Download konnte nicht starten.",
-	"account.data.downloadHint": "Ein Download enthält deine Arbeitsbereiche, deinen Lernverlauf, Karten, Wortänderungen, eigene Sätze und deine Bibliothek. Er enthält nie dein Passwort, deine Anmeldesitzungen, Zwei-Faktor-Geheimnisse oder KI-Schlüssel; nach einem Umzug auf einen anderen Server gibst du die KI-Schlüssel neu ein.",
+	"account.data.downloadHint": "Ein Download enthält deine Arbeitsbereiche, deinen Lernverlauf, Karten, Wortänderungen, eigene Sätze und deine Bibliothek. Er enthält nie dein Passwort, deine Anmeldesitzungen, Zwei-Faktor-Geheimnisse oder API-Schlüssel; nach einem Umzug auf einen anderen Server gibst du die API-Schlüssel neu ein.",
 	"account.data.dropAck": "Weglassen und den Rest wiederherstellen",
 	"account.data.droppedReviews": "{count, plural, one {# Wiederholung, die auf diesem Gerät für die alten Arbeitsbereiche wartete, wurde verworfen.} other {# Wiederholungen, die auf diesem Gerät für die alten Arbeitsbereiche warteten, wurden verworfen.}}",
 	"account.data.failed": "Die Wiederherstellung ist fehlgeschlagen.",

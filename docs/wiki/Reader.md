@@ -110,8 +110,8 @@ With your own AI key ([Journal and AI](Journal-and-AI#setting-up-a-provider)), t
 **Check my understanding**: pick your level and your AI provider writes up to five questions about the chapter in
 its language, with a translation on tap. Multiple choice is graded on your device; a short answer is judged by the AI
 with a short, kind explanation, and both quote the passage that answers the question. The translations and the
-explanation are in the explanation language of the [journal settings](Journal-and-AI) (English until you choose
-another). Only the chapter's text (its first 6,000 characters), your level and that language are sent, the provider and model are named, and the usual AI limits apply.
+explanation are in the explanation language of the [journal settings](Journal-and-AI) (your interface language until
+you choose another). Only the chapter's text (its first 6,000 characters), your level and that language are sent, the provider and model are named, and the usual AI limits apply.
 Nothing is saved. Not in vertical text yet.
 
 ## Read next

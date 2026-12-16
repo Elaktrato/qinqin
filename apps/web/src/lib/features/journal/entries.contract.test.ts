@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { EXPLANATION_LANGUAGES } from './languages';
 import { ENTRY_MAX_CHARS, ENTRY_TITLE_MAX } from './editorLogic';
 import { DEFAULT_SETTINGS, parseEntry, parseSettings } from './store';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 
 const fixture = JSON.parse(
 	readFileSync(resolve(__dirname, '../../../../../../docs/contracts/journal/entries.json'), 'utf8')
@@ -13,6 +14,7 @@ const fixture = JSON.parse(
 	settings: {
 		defaults: unknown;
 		explanationLanguages: string[];
+		interfaceLanguages: string[];
 		reads: { name: string; stored: unknown; expect: unknown }[];
 	};
 };
@@ -29,6 +31,12 @@ describe('docs/contracts/journal/entries.json', () => {
 
 	it('offers exactly the listed explanation languages', () => {
 		expect(EXPLANATION_LANGUAGES.map((l) => l.code)).toEqual(fixture.settings.explanationLanguages);
+	});
+
+	it('names the interface languages the server negotiates the default explanation language against', () => {
+		expect(fixture.settings.interfaceLanguages).toEqual(
+			[...new Set([DEFAULT_LANGUAGE, ...SUPPORTED_LANGUAGES])].sort()
+		);
 	});
 
 	it('has the documented defaults', () => {

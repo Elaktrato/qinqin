@@ -141,7 +141,7 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
   [Browser add-on](https://github.com/Elaktrato/qinqin/wiki/Browser-Add-on).
 - **Running a server**: [Deploying](https://github.com/Elaktrato/qinqin/wiki/Admin-deploying),
   [Upgrading](https://github.com/Elaktrato/qinqin/wiki/Admin-upgrading),
-  [Users and registration](https://github.com/Elaktrato/qinqin/wiki/Admin-users-and-registration),
+  [Accounts and registration](https://github.com/Elaktrato/qinqin/wiki/Admin-users-and-registration),
   [Email and security](https://github.com/Elaktrato/qinqin/wiki/Admin-email-and-security),
   [Proxy and rate limiting](https://github.com/Elaktrato/qinqin/wiki/Admin-proxy-and-rate-limiting),
   [Backup and recovery](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery),

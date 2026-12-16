@@ -56,9 +56,7 @@ describe('ScopedDictionaries', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Remove' }));
 		expect(api.removeScopedDictionary).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Remove for good' }));
-		await vi.waitFor(() =>
-			expect(api.removeScopedDictionary).toHaveBeenCalledWith('/api/groups/7/dictionaries', 4)
-		);
+		await vi.waitFor(() => expect(api.removeScopedDictionary).toHaveBeenCalledWith(7, 4));
 		expect(await screen.findByTestId('scoped-dictionaries-empty')).toBeTruthy();
 		// Its senses are gone: course lessons read their glosses again.
 		expect(ctx.session.caches.courses.glosses.size).toBe(0);

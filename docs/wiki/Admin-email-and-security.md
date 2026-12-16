@@ -32,7 +32,7 @@ A change that lowers a protection (turning the requirement off, allowing sign-in
 
 A password reset or reset link never removes two-step sign-in, and a reset link or emailed code is never accepted as a second step after itself. People whose only second step is an emailed code are protected by their mailbox alone, by construction: while email does not work they cannot sign in (503), and Admin → Email says how many people that is. Their sensitive changes (an access token, a passkey or authenticator, linking an account, the email address, restoring a backup, deleting the account, turning emailed codes off) ask for a code mailed for the change too. While email does not work, those changes are refused like their sign-in (they wait for mail, or for you to reset their two-step sign-in). Give them an authenticator app. Changing one's email address asks for the authenticator code too. A confirmed address only changes after the old address agrees through a link mailed to it and the new one is confirmed with a code (a password alone is not enough to move someone's recovery address); when it changes or is removed, open reset links are cancelled and the old address is told. A removal waits for the old address to agree; if you set the email policy to "required" before it does, the removal is cancelled instead (the link page says so), so no account loses its address under that policy. People who lost their old mailbox ask you: set the address under Server admin → Accounts (that cancels their pending change). Each step is in the audit log (`email_change_requested`, `email_change_old_confirmed`, `email_change_new_confirmed`, `email_changed`, `email_change_cancelled`, `email_change_expired`).
 
-Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Server admin → Accounts; see [Users, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
+Locked-out users: a recovery code, an administrator's **Reset two-step sign-in** (Server admin → Accounts; see [Accounts, registration and invites](Admin-users-and-registration)), or `qinqin recover --username NAME --reset-mfa`.
 
 ## Passkeys
 
@@ -58,7 +58,8 @@ fingerprint, face or PIN, so it is a complete sign-in and also the second step a
 ## Sign-in services (OpenID Connect)
 
 Admin → **Sign-in** lets people sign in with an account at an OpenID Connect service: a self-hosted Keycloak,
-Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come later (#343).
+Authentik or Authelia, or Google or Microsoft (#337), and with GitHub, Discord or X, which qinqin knows itself (#343,
+see [GitHub, Discord and X](#github-discord-and-x) below).
 
 - **Needs `QINQIN_PUBLIC_URL`** with an `https://` address and a domain name (or `http://localhost` for testing). The
   page shows the **callback URL** (`<QINQIN_PUBLIC_URL>/api/auth/oidc/callback`): register it as the redirect URI of
@@ -72,7 +73,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
 - **New accounts** through a service need both the registration mode (open, invite only with an invite link, or with
   approval) and the service's **Allow new accounts** switch (off by default). Such accounts have no password until
   the person sets one, and their email address is stored unverified. With approval (#379), the sign-up waits in
-  **Sign-ups** like a password one ([Admin users and registration](Admin-users-and-registration#sign-ups-admin--sign-ups));
+  **Sign-ups** like a password one ([Accounts and registration](Admin-users-and-registration#sign-ups-admin--sign-up));
   each later sign-in with the service says it still waits, and approving links the new account to the service.
 - **Groups from the service** (#379): name the service's **Groups claim** (the claim of its ID token that lists the
   person's groups, often `groups`; Keycloak needs a group mapper that adds it, Authentik and Authelia send it with the
@@ -81,7 +82,7 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
   service group called `admin` gives nothing without an administrator rule. The rules apply when an account is made
   through the service (the person joins the groups, and becomes an administrator with such a rule), not at later
   sign-ins. With approval, the mapped groups are pre-selected when you approve, and an administrator rule is only
-  shown: approving never makes an administrator, so promote the account under **Users** if that is meant. Changing
+  shown: approving never makes an administrator, so promote the account under **Accounts** if that is meant. Changing
   the claim or the rules asks for your own password (and code). Deleting a group deletes its rules.
 - **Two-step sign-in:** after a service, qinqin asks for its own second step (authenticator, passkey, recovery code;
   never an emailed code). **Trust this service's two-step sign-in** (off by default) skips it: turn it on only if
@@ -95,6 +96,23 @@ Authentik or Authelia, or Google or Microsoft (#337). GitHub, Discord and X come
 - **Not stored:** the service's tokens. A link holds the service's account id and the email it showed at linking.
 - **The Android app** does not offer these sign-ins yet (the service's page would open in the system browser); use a
   browser.
+
+### GitHub, Discord and X
+
+GitHub, Discord and X (#343) don't speak OpenID Connect; pick them as the
+**Service** when adding one, and qinqin uses their fixed addresses (no issuer, no discovery). Register an app at
+the service with the callback URL: GitHub *Settings › Developer settings › OAuth Apps*, Discord *Developer Portal ›
+OAuth2 › Redirects*, X *Developer Portal › User authentication settings* (type Web App). qinqin always asks for
+`user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
+account id is what gets linked; the email is GitHub's primary address, Discord's address, or X's confirmed address
+(only with `users.email` added to the extra scopes and "Request email from users" on at X), and each says whether
+it is verified. GitHub needs the client secret (it has no public clients). The access token only reads the account
+and is revoked at the service right away (a refresh token too, if one came). These services
+have no groups claim, so they have no group rules. One difference to OpenID Connect: they don't tell qinqin when
+someone last signed in, so confirming a sensitive action with them (instead of a password or passkey) proves the
+account in this browser, not a fresh sign-in; GitHub shows its account picker and Discord its consent screen
+again for it. So such a confirmation never stands for the second step: even with **Trust this service's two-step
+sign-in** on, an account with a second step also gives its code (the trust still applies to signing in).
 
 ## Passwords, sessions and tokens
 

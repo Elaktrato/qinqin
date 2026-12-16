@@ -84,20 +84,26 @@ export async function listAvailable(): Promise<AvailablePacks> {
 	return { enabled: out.enabled === true, packs: out.enabled === true ? out.packs : [] };
 }
 
-const path = (id: string) => `/api/admin/packs/available/${encodeURIComponent(id)}`;
-
 /** startFetch starts fetching a pack; `license` is the recipe's licence exactly as shown (the administrator ticked the box). */
 export function startFetch(id: string, license: string): Promise<FetchProgress> {
-	return api<FetchProgress>(path(id), { method: 'POST', body: { license } });
+	return api<FetchProgress, 'POST /api/admin/packs/available/{id}'>(
+		`/api/admin/packs/available/${encodeURIComponent(id)}`,
+		{ method: 'POST', body: { license } }
+	);
 }
 
 export function fetchProgress(id: string, signal?: AbortSignal): Promise<FetchProgress> {
-	return api<FetchProgress>(path(id), { signal });
+	return api<FetchProgress, 'GET /api/admin/packs/available/{id}'>(
+		`/api/admin/packs/available/${encodeURIComponent(id)}`,
+		{ signal }
+	);
 }
 
 /** cancelFetch stops a running fetch (the server removes what it downloaded); 204 also when none runs. */
 export async function cancelFetch(id: string): Promise<void> {
-	await api<void>(path(id), { method: 'DELETE' });
+	await api<void, 'DELETE /api/admin/packs/available/{id}'>(`/api/admin/packs/available/${encodeURIComponent(id)}`, {
+		method: 'DELETE'
+	});
 }
 
 function abortError(): DOMException {

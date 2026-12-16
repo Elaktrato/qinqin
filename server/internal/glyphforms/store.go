@@ -10,7 +10,7 @@ import (
 	"qinqin/internal/pack"
 )
 
-// The store of installed glyph-forms packs (migration 133): the registry
+// The store of installed glyph-forms packs (migration 135): the registry
 // glyph_form_packs, one glyph_forms row per (character, script) and one
 // glyph_form_svgs row per drawing, which several rows may share (马 and 馬
 // show the drawing of 馬).
