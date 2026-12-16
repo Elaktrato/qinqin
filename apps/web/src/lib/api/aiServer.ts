@@ -86,22 +86,22 @@ export interface ServerKeyInput {
 }
 
 export function getServerAI(): Promise<ServerAIAdmin> {
-	return api<ServerAIAdmin>('/api/admin/ai/server');
+	return api<ServerAIAdmin, 'GET /api/admin/ai/server'>('/api/admin/ai/server');
 }
 
 /** Stores the server key (checked with one call to the provider) or changes its model; the administrator re-authenticates. */
 export function putServerAI(input: ServerKeyInput, reauth: Reauth): Promise<ServerAIAdmin> {
 	const body: Record<string, unknown> = { provider: input.provider, model: input.model, ...reauth };
 	if (input.key !== '') body.key = input.key;
-	return api<ServerAIAdmin>('/api/admin/ai/server', { method: 'PUT', body });
+	return api<ServerAIAdmin, 'PUT /api/admin/ai/server'>('/api/admin/ai/server', { method: 'PUT', body });
 }
 
 export async function deleteServerAI(reauth: Reauth): Promise<void> {
-	await api('/api/admin/ai/server', { method: 'DELETE', body: { ...reauth } });
+	await api<void, 'DELETE /api/admin/ai/server'>('/api/admin/ai/server', { method: 'DELETE', body: { ...reauth } });
 }
 
 export function getAIBudgets(): Promise<AIBudgets> {
-	return api<AIBudgets>('/api/admin/ai/budgets');
+	return api<AIBudgets, 'GET /api/admin/ai/budgets'>('/api/admin/ai/budgets');
 }
 
 function budgetPath(target: BudgetTarget): string {
