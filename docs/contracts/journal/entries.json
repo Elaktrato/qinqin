@@ -39,7 +39,7 @@
    {"name": "anything but an object reads as the defaults", "stored": 42, "expect": {"guidance": "", "explanationLanguage": "en"}}
   ],
   "defaultLanguageNote": "GET with nothing stored: the defaults, but explanationLanguage is the interface language (the workspace's own interfaceLanguage setting, else the account's, else Accept-Language, negotiated against interfaceLanguages) when explanationLanguages lists it, else en.",
-  "interfaceLanguages": ["de", "en", "ja", "zh-Hans"],
+  "interfaceLanguages": ["de", "en", "es", "ja", "zh-Hans"],
   "defaultLanguages": [
    {"name": "no setting anywhere: the browser's language", "workspace": "", "account": "", "acceptLanguage": "de-DE,de;q=0.9,en;q=0.8", "expect": "de"},
    {"name": "the account's language wins over the browser", "workspace": "", "account": "ja", "acceptLanguage": "de-DE", "expect": "ja"},

@@ -1,0 +1,33 @@
+# Review record: Spanish interface catalogue (es)
+
+## First catalogue (2026-12-16, v0.14)
+
+**Agent translation and agent reviews only; no person has reviewed these strings.** The owner asked for Spanish as the
+next interface language; a native reader's pass is still wanted.
+
+- **Draft.** The 8,505 web strings were drafted in 15 chunks of 567 keys by translator agents (`general-purpose`
+  subagents, no person), each with the English, the reviewed German as a second view of the meaning, the translator
+  notes, the glossary ([GLOSSARY.md](GLOSSARY.md)) and the app's source for context. Each chunk passed the catalogue's
+  parity check (arguments, tags, and Spanish's three plural categories `one`, `many`, `other`) before it was accepted.
+- **Terms settled across chunks.** The drafters listed the recurring terms they chose; where chunks disagreed the
+  decision is in the glossary's "Settled" sections (card types and session tasks in the tú imperative, «Lee la
+  oración»; Scripts = «Escrituras»; modo Inicial / mazo inicial / palabras iniciales; sistema de niveles; fase for
+  the study tiers; puntos débiles; pautas de corrección; video without an accent; denuncia for moderation reports,
+  aviso for content errors and announcements; amistad for friends).
+- **First review.** Every chunk was read again by a second agent acting as a native teacher of Chinese and Japanese
+  who localises software (meaning, natural neutral Spanish, glossary, tú, quoted labels matching the real control,
+  length on a 360 px phone, gender-neutral wording where cheap). 276 strings changed, applied by script only where
+  the reviewed text was still the draft. Recurring fixes: settings paths quoted as on screen («Ajustes → Diccionarios
+  y paquetes», «Ajustes → Teclado y consulta», «Ajustes → Admin del servidor → …»); no grammatical gender on an
+  argument of unknown gender («Se instaló {name}.»); `one` branches without «1» where it read badly; «Casi» (label)
+  versus «No exactamente.» (feedback); calques of "corrected to", "repeat reviews", "out of reach".
+- **Coordinator decisions after the review.** `admin.section.home` is «Admin del servidor» (as `settings.screens.admin`);
+  the dictionaries screen is quoted as «Diccionarios y paquetes» (`search.coverage.noDictionaryAdmin`,
+  `scripts.mode.writeMissing`); the weekly view is «Progreso → Tu semana» (`widgets.activity.week.link`).
+- **Language list.** Spanish names itself «español» in lower case; the interface-language choices now upper-case the
+  first letter of each language's own name (`autonym` in `lib/i18n/format.ts`), so the list reads «Español».
+- **Mails and Android.** `server/internal/mail/messages/es.json` and
+  `apps/android/android/app/src/main/res/values-es/strings.xml` were written with the web catalogue's terms (código de
+  inicio de sesión, código de verificación en dos pasos, llave de acceso, token de acceso, copia de seguridad externa,
+  racha, tarjetas pendientes); settings paths in mails follow the English commas («Ajustes», «Notificaciones»). The
+  Android first-run screen takes its strings from the web catalogue.
