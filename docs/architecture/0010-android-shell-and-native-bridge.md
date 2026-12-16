@@ -49,7 +49,7 @@ UI in native code.
 - **Plain-http servers get the web app from the APK (#456, `docs/contracts/app-origin/`).** A plain-http origin is
   no secure context, so the server's own web app there gets no service worker and no offline start. For a saved
   server that is http on a private, non-loopback host (`BundleMode.eligible`), the shell runs the web app built
-  into the APK (`apps/android/scripts/build-first-run.mjs` copies `apps/web/build` into `www/` with a meta CSP from
+  into the APK (`apps/android/scripts/build-first-run.mjs` copies the web app's build into `www/` with a meta CSP from
   `apps/web/scripts/android-bundle.mjs`, and writes `www/bundle.json` with the contract it was built against) at
   a name of its own under localhost (`http://s<hash>.localhost`, `BundleMode.hostFor`), a secure context, so each
   server's session, data and outbox stay apart as they did in the server's own origin. That page reaches the server

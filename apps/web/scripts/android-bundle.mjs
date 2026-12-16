@@ -11,10 +11,13 @@
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
-/** The sha256 sources of the inline scripts (no src) of an HTML page, as the server's webdist.InlineScriptHashes. */
+/**
+ * The sha256 sources of the inline scripts (no src) of an HTML page, as the server's webdist.InlineScriptHashes. The
+ * page is the web app's own build, not untrusted input; an end tag may still carry spaces (`</script >`).
+ */
 export function inlineScriptHashes(html) {
 	const out = [];
-	for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script>/gi)) {
+	for (const m of html.matchAll(/<script(\s[^>]*)?>([\s\S]*?)<\/script\b[^>]*>/gi)) {
 		if (/\ssrc\s*=/i.test(m[1] ?? '') || m[2] === '') continue;
 		out.push(`'sha256-${createHash('sha256').update(m[2], 'utf8').digest('base64')}'`);
 	}

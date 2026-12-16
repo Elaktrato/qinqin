@@ -27,6 +27,8 @@ const sha = (text: string) => `'sha256-${createHash('sha256').update(text).diges
 describe('the bundled web app', () => {
 	it('hashes the inline scripts only', () => {
 		expect(inlineScriptHashes(PAGE)).toEqual([sha('\n\t\t\tstart();\n\t\t')]);
+		// An end tag with a space ends the script too, as in the HTML tokenizer the server uses.
+		expect(inlineScriptHashes('<script>a()</script ><script>b()</script>')).toEqual([sha('a()'), sha('b()')]);
 	});
 
 	it('puts the policy after the charset and before every script', () => {

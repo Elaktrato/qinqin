@@ -32,6 +32,13 @@ if (process.env.QINQIN_WITHOUT_WEB_APP !== '1') {
 		fileURLToPath(new URL('../../../server/internal/api/version.go', import.meta.url))
 	);
 	await writeFile(`${www}/bundle.json`, `${JSON.stringify({ contract })}\n`);
+} else {
+	// `cap sync` wants a www/index.html; without the web app it only points at the first-run screen.
+	await mkdir(www, { recursive: true });
+	await writeFile(
+		`${www}/index.html`,
+		'<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=/first-run/index.html">\n'
+	);
 }
 
 await mkdir(out, { recursive: true });
