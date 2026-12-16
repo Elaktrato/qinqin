@@ -6,8 +6,8 @@
 //
 //	go run ./tools/glyphforms [--out <dir>] [--limit N] [--date YYYY-MM-DD]
 //
-// For each character it tries the character itself, then its traditional
-// and Z variants (Unihan), and takes per script the first one Commons has a
+// For each character it tries the character itself, then its traditional,
+// Japanese old and Z variants (Unihan), and takes per script the first one Commons has a
 // file for. Every file's licence is read from its own Commons page
 // (extmetadata LicenseShortName) and only public domain, CC0, CC BY and
 // CC BY-SA 2.0-4.0 pass (glyphforms.AllowedLicence); anything else, a

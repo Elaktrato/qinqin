@@ -274,14 +274,16 @@ func TestCleanRefusesAStylesheet(t *testing.T) {
 
 func TestCleanScopesIDs(t *testing.T) {
 	in := `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">` +
-		`<defs><clipPath id="c1"><rect width="5" height="5"/></clipPath><path id="p1" d="M0 0L5 5"/></defs>` +
-		`<g id="layer1" clip-path="url(#c1)"><use xlink:href="#p1"/><path id="path10" d="M1 1L2 2"/></g></svg>`
+		`<defs><clipPath id="c1"><rect width="5" height="5"/></clipPath><path id="p1" d="M0 0L5 5"/>` +
+		`<clipPath id="c2"><rect width="4" height="4"/></clipPath></defs>` +
+		`<g id="layer1" clip-path="url(#c1)"><use xlink:href="#p1"/><path id="path10" d="M1 1L2 2" clip-path="URL(' #c2')"/></g></svg>`
 	svg, _, err := clean([]byte(in), "gf-99ac-seal-")
 	if err != nil {
 		t.Fatal(err)
 	}
 	s := string(svg)
-	for _, want := range []string{`id="gf-99ac-seal-c1"`, `clip-path="url(#gf-99ac-seal-c1)"`, `href="#gf-99ac-seal-p1"`, `id="gf-99ac-seal-p1"`} {
+	for _, want := range []string{`id="gf-99ac-seal-c1"`, `clip-path="url(#gf-99ac-seal-c1)"`, `href="#gf-99ac-seal-p1"`, `id="gf-99ac-seal-p1"`,
+		`id="gf-99ac-seal-c2"`, `clip-path="url(#gf-99ac-seal-c2)"`} {
 		if !strings.Contains(s, want) {
 			t.Errorf("no %s in %s", want, s)
 		}

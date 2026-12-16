@@ -268,8 +268,9 @@ func idPrefix(char, script string) string {
 	return fmt.Sprintf("gf-%x-%s-", r, script)
 }
 
-// idRef finds same-document references in an attribute value: url(#id).
-var idRef = regexp.MustCompile(`url\(\s*['"]?#([A-Za-z0-9_.:-]+)['"]?\s*\)`)
+// idRef finds same-document references in an attribute value: url(#id), in
+// any case and with spaces inside the quotes, as the picture gate allows.
+var idRef = regexp.MustCompile(`(?i:url)\(\s*['"]?\s*#([A-Za-z0-9_.:-]+)\s*['"]?\s*\)`)
 
 // scopeIDs drops every id nothing refers to and prefixes the others and
 // their references (href="#id", url(#id)).

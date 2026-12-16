@@ -17,6 +17,11 @@ on:
 permissions:
   contents: read
 
+# One crawl of Commons at a time per branch: a newer push replaces a running pull-request build.
+concurrency:
+  group: glyph-forms-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
