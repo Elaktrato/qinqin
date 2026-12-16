@@ -54,6 +54,9 @@ export async function onInstall(
 	}
 }
 
+/** The Reload that activates a version waits for the top-up: a stalled network may hold it this long at most. */
+const TOP_UP_TIMEOUT_MS = 3000;
+
 /**
  * topUpShell: before this version takes over, adds to its shell cache the files of `urls` it lacks (interface
  * catalogues of a language the page recorded after the install, shellLanguages.ts): a copy an older shell holds, else
@@ -76,7 +79,10 @@ export async function topUpShell(
 					const url = new URL(path, d.origin).href;
 					if (await cache.match(url)) return;
 					const res =
-						(await firstMatch(previous, url)) ?? (await d.fetch(new Request(url, { cache: 'reload' })));
+						(await firstMatch(previous, url)) ??
+						(await d.fetch(
+							new Request(url, { cache: 'reload', signal: AbortSignal.timeout(TOP_UP_TIMEOUT_MS) })
+						));
 					if (res.ok && immutableResponse(res)) await cache.put(url, res);
 				})
 				.map((p) => p.catch(() => undefined))

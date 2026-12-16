@@ -31,11 +31,17 @@ function waitable(): { waited: Promise<unknown>[]; ev: SwEv } {
 	return { waited, ev: { waitUntil: (p) => void waited.push(p) } };
 }
 
-function fetchEvent(req: Request): { ev: FetchEv; responded: () => Promise<Response> | undefined } {
+function fetchEvent(req: Request): {
+	ev: FetchEv;
+	responded: () => Promise<Response> | undefined;
+	kept: Promise<unknown>[];
+} {
 	let r: Promise<Response> | undefined;
+	const kept: Promise<unknown>[] = [];
 	return {
-		ev: { request: req, waitUntil: () => {}, respondWith: (p) => void (r = Promise.resolve(p)) },
-		responded: () => r
+		ev: { request: req, waitUntil: (p) => void kept.push(p), respondWith: (p) => void (r = Promise.resolve(p)) },
+		responded: () => r,
+		kept
 	};
 }
 
@@ -75,9 +81,12 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		expect(fetched).not.toContain(ja);
 		// The left-out catalogue is still a shell file: fetched once on demand, then kept.
 		const shell = await caches.open('qinqin-shell-v9');
-		const { ev: fev, responded } = fetchEvent(new Request(`${ORIGIN}${ja}`));
+		const { ev: fev, responded, kept } = fetchEvent(new Request(`${ORIGIN}${ja}`));
 		emit('fetch', fev);
 		expect(await (await responded())!.text()).toBe(ja);
+		// The copy is written under the event's waitUntil.
+		expect(kept).toHaveLength(1);
+		await Promise.all(kept);
 		expect(shell.entries.has(`${ORIGIN}${ja}`)).toBe(true);
 	});
 

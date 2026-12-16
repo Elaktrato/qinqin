@@ -161,7 +161,7 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 		const kind = classify(event.request, { origin, apiOrigin, shellUrls: shellSet });
 		// Not ours: no respondWith, the browser does what it always did.
 		if (kind === 'bypass') return;
-		event.respondWith(handleFetch(kind, event.request, deps));
+		event.respondWith(handleFetch(kind, event.request, { ...deps, keep: (work) => event.waitUntil(work) }));
 	});
 	// Push (#139): the payload is text-free; the notification text is the page's stored map (pushTexts.ts).
 	// Nothing here is cached, and no fetch is involved.

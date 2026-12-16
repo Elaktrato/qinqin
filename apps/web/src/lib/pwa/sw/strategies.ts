@@ -40,6 +40,8 @@ export interface Deps {
 	shellCache: string;
 	origin: string;
 	timeouts: { navigate: number; api: number };
+	/** Keeps the worker alive for work that outlives the answer (the fetch event's waitUntil). */
+	keep?(work: Promise<unknown>): void;
 }
 
 /** A gateway or availability failure: the server is unreachable in effect. */
@@ -204,8 +206,9 @@ async function shellRequest(req: Request, d: Deps): Promise<Response> {
 	// Only a copy the server marked immutable: a server newer than this worker answers an unknown path with the SPA
 	// entry, also a 200.
 	if (res.status === 200 && IMMUTABLE_FILE.test(pathname) && immutableResponse(res)) {
-		// Not awaited: the page's import need not wait for the copy to be written.
-		void cache.put(key, res.clone()).catch(() => undefined);
+		// Not awaited: the page's import need not wait for the copy to be written; the event waits for it instead.
+		const put = cache.put(key, res.clone()).catch(() => undefined);
+		d.keep?.(put);
 	}
 	return res;
 }
