@@ -27,7 +27,7 @@ func (s *Service) SendAnnouncement(ctx context.Context, userID int64, to, link s
 	}
 	setting := s.accountSetting(ctx, userID)
 	title, text := pick(setting)
-	msg, err := Render(KindAnnouncement, Language(setting, ""), TemplateData{Site: cfg.Site(), Link: link, Title: title, Text: text})
+	msg, err := Render(KindAnnouncement, Language(setting, ""), TemplateData{Site: s.site(ctx, cfg), Link: link, Title: title, Text: text})
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=template", KindAnnouncement, userID)
 		return err

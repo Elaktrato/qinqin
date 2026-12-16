@@ -32,13 +32,21 @@ jobs:
           cache-dependency-path: |
             apps/web/package-lock.json
             apps/android/package-lock.json
-      # Cheap consistency checks first; they use the setup-node Node above and
-      # need no install, network or data download.
+      # Go for the remote packs' download (and, below, the embed smoke test's binary); go vet and go test run in the
+      # `go` job beside this one.
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      # The large bundled packs are release zips, not git files (#421): the script tests and the archive check read
+      # them.
+      - uses: ./.github/actions/data-packs
+      # Cheap consistency checks first; they use the setup-node Node above and need no install.
       - name: Check sources and script tests
         run: |
           node scripts/check-sources.mjs
           node --test scripts/*.test.mjs
-      # Committed seed archives are readable and match the checksum manifest.
+      # The seed archives are readable and match the upstream checksum manifest.
       - name: Check seed archives
         run: scripts/check-archives.sh
       - name: Install web dependencies
@@ -70,11 +78,6 @@ jobs:
         run: |
           npm --prefix scripts/fonts ci
           node --test scripts/prepare-font-pack.test.mjs
-      # Go is only needed here for the embed smoke test's binary; go vet and go test run in the `go` job beside this one.
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
-        with:
-          go-version-file: server/go.mod
-          cache-dependency-path: server/go.sum
       - name: Build web
         working-directory: apps/web
         run: npm run build
@@ -124,6 +127,8 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
+      # The tests that read the real dictionaries, sentences and pitch data need the remote packs (#421).
+      - uses: ./.github/actions/data-packs
       # The journal's offline OCR test must run for real in CI: with
       # QINQIN_REQUIRE_TESSERACT=1 a missing binary fails it instead of skipping.
       # tesseract-ocr-jpn-vert is for the vertical Japanese test (#152); the Chinese and Japanese models for the photo
@@ -149,6 +154,10 @@ jobs:
       - name: Schema page
         working-directory: server
         run: go run ./tools/schemadoc --check
+      # The TypeScript API types generated from the route table (#458).
+      - name: API types
+        working-directory: server
+        run: go run ./tools/apitypes --check
 
   # Browser end-to-end tests (#157, apps/web/e2e): the real binary with the
   # built SPA embedded, one throw-away data directory and port per worker,

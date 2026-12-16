@@ -25,6 +25,7 @@ a test fails when a new one is not. The secrets:
 | Column | What |
 |---|---|
 | `ai_keys.ciphertext` | A user's AI provider key (bound to the user, the provider and a custom endpoint's address) |
+| `ai_server_key.ciphertext` | The server's own AI provider key, which members may use within their budget (#342; bound to the provider and a custom endpoint's address) |
 | `mfa_totp.secret_ct` | A confirmed authenticator (TOTP) secret |
 | `mfa_totp.pending_ct` | An authenticator secret being set up (10 minutes) |
 | `smtp_settings.password_ct` | The SMTP password |

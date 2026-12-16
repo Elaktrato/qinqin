@@ -18,6 +18,7 @@ vi.mock('#lib/api/ai.ts', () => ({
 import * as ai from '#lib/api/ai.ts';
 import { ApiError } from '#lib/api/client.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
+import { testContext } from '#lib/testing/context.ts';
 import AiSettings from './AiSettings.svelte';
 
 const m = vi.mocked(ai);
@@ -102,6 +103,9 @@ function status(over: Partial<AiStatus> = {}): AiStatus {
 		usage: { callsLastHour: 0, limitPerHour: 30, inputTokens: 0, outputTokens: 0 },
 		available: false,
 		reason: 'no_key',
+		source: '',
+		server: null,
+		budget: null,
 		...over
 	};
 }
@@ -128,7 +132,7 @@ const configured = status({
 function setup(st: AiStatus, pr: ProvidersResponse = providers()) {
 	m.getAiStatus.mockResolvedValue(st);
 	m.getAiProviders.mockResolvedValue(pr);
-	return render(AiSettings);
+	return render(AiSettings, { context: testContext().context });
 }
 
 beforeEach(() => vi.clearAllMocks());
@@ -415,5 +419,34 @@ describe('Settings → AI', () => {
 	it('flags the fake provider', async () => {
 		setup(status({ fake: true }));
 		expect(await screen.findByText('Test provider — no real AI')).toBeTruthy();
+	});
+
+	it('shows the AI the server provides with its budget, and no key form without aiOwnKey (#342)', async () => {
+		const ctx = testContext();
+		ctx.session.permissions.set({ aiOwnKey: { allowed: false, reason: 'group' } });
+		m.getAiStatus.mockResolvedValue(
+			status({
+				available: false,
+				reason: 'budget_exhausted',
+				source: 'server',
+				provider: 'anthropic',
+				active: active('anthropic', 'Anthropic', 'claude-haiku-5-5'),
+				server: { ...active('anthropic', 'Anthropic', 'claude-haiku-5-5'), speech: false },
+				budget: {
+					month: '2026-12',
+					resetsAt: '2027-01-01T00:00:00Z',
+					calls: { used: 100, limit: 100 },
+					tokens: { used: 5000, limit: 0 },
+					exhausted: 'person'
+				}
+			})
+		);
+		m.getAiProviders.mockResolvedValue(providers());
+		render(AiSettings, { context: ctx.context });
+		const panel = await screen.findByTestId('ai-server-panel');
+		expect(within(panel).getByText('Anthropic')).toBeTruthy();
+		expect(within(panel).getByText('100 of 100 calls')).toBeTruthy();
+		expect(screen.getByRole('alert').textContent).toMatch(/You have used your AI budget for this month/);
+		expect(screen.queryByLabelText('Provider')).toBeNull();
 	});
 });

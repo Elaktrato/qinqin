@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { pagedPull } from '#lib/testing/legacyCodec.ts';
 import type { AddonBrowser } from './browserApi';
 import { acceptPort, frameKey, popupRects, startFrame, watchConnection } from './frame';
 import { FrameHost } from './frameHost.svelte';
@@ -338,5 +339,115 @@ describe('startFrame settings watch', () => {
 		});
 		store.write({ ...stored });
 		expect(reload).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('startFrame study history (#595)', () => {
+	// Every tab has a frame: its start reads the workspaces, and the workspace's study history (the full card pull
+	// and the review log) only once the tab shows a popup.
+	const stored = {
+		server: 'https://qinqin.example',
+		token: 'qq_fake_token_for_tests',
+		workspaceId: 3,
+		trigger: 'shift'
+	};
+	const anchor = { x: 1, y: 2, w: 3, h: 4 };
+	const isHistory = (path: string): boolean => path.includes('/api/sync/pull') || path.includes('/api/events');
+
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+	});
+
+	async function boot() {
+		const paths: string[] = [];
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async (input: RequestInfo | URL) => {
+				const path = String(input instanceof Request ? input.url : input).replace(stored.server, '');
+				paths.push(path);
+				if (path === '/api/workspaces')
+					return Response.json([{ id: 3, language: 'zh', name: '', settings: {} }]);
+				if (path.startsWith('/api/lookup'))
+					return Response.json({
+						results: [
+							{
+								entryId: 7,
+								kind: 'word',
+								term: '学生',
+								matched: '学生',
+								start: 0,
+								end: 2,
+								forms: [],
+								readings: [],
+								reasons: [],
+								tags: [],
+								frequencies: [],
+								senses: [],
+								levels: []
+							}
+						]
+					});
+				if (path.startsWith('/api/sync/pull')) return Response.json(pagedPull({ rows: [] }));
+				if (path.startsWith('/api/events')) return Response.json([]);
+				return Response.json({});
+			})
+		);
+		const events = new EventTarget();
+		const win = {
+			location: { hash: '#historykey', reload: vi.fn() },
+			parent: window.parent,
+			navigator: window.navigator,
+			document,
+			fetch: vi.fn(async () => new Response('[]')),
+			open: vi.fn(),
+			addEventListener: events.addEventListener.bind(events),
+			removeEventListener: events.removeEventListener.bind(events),
+			dispatchEvent: events.dispatchEvent.bind(events)
+		} as unknown as Window;
+		const browser = {
+			loadSettings: vi.fn(async () => stored),
+			saveSettings: vi.fn(async () => undefined),
+			onSettingsChange: vi.fn(() => () => undefined),
+			url: (path: string) => `chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg/${path}`,
+			claimFrame: vi.fn(async () => true)
+		} as unknown as AddonBrowser;
+		// The popup measures itself.
+		vi.stubGlobal(
+			'ResizeObserver',
+			class {
+				observe() {}
+				unobserve() {}
+				disconnect() {}
+			}
+		);
+		const target = document.createElement('div');
+		const started = startFrame(browser, target, win);
+		const c = new MessageChannel();
+		win.dispatchEvent(connectEvent({ qinqin: 1, type: 'connect', key: 'historykey' }, window.parent, c.port2));
+		await started;
+		return { paths, target, port: c.port1 };
+	}
+
+	async function settle(): Promise<void> {
+		for (let i = 0; i < 10; i++) await new Promise((r) => setTimeout(r, 0));
+	}
+
+	it('a frame start reads the workspaces and no study history', async () => {
+		const { paths, port } = await boot();
+		await settle();
+		expect(paths).toContain('/api/workspaces');
+		expect(paths.filter(isHistory)).toEqual([]);
+		port.close();
+	});
+
+	it('the first popup reads the history and shows the word’s state line', async () => {
+		const { paths, port, target } = await boot();
+		await settle();
+		port.postMessage(frameMessage({ type: 'point', sentence: '学生', offset: 0, anchor }));
+		await vi.waitFor(() => expect(target.textContent).toContain('学生'));
+		await vi.waitFor(() => expect(target.querySelector('.state')?.textContent).toBe('New word'));
+		expect(paths.some((p) => p.startsWith('/api/sync/pull'))).toBe(true);
+		port.close();
 	});
 });

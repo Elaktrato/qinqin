@@ -44,6 +44,8 @@ func gone(table string) rule {
 var deleteRules = []rule{
 	gone("group_members"),
 	gone("invites"),
+	// A provider's group rules that grant this group (#379).
+	gone("oidc_group_rules"),
 	// A waiting sign-up from a group admin's invite stays in the queue
 	// without its group (#321).
 	{Rule: Rule{Table: "registration_requests", Keep: "a waiting sign-up stays in the queue without its group (#321)"},
@@ -98,6 +100,8 @@ var deleteRules = []rule{
 	gone("journal_share_targets"),
 	// Its storage quota (#317, migration 090).
 	{Rule: Rule{Table: "storage_quotas"}, sql: []string{`DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?1`}},
+	// Its AI budget (#342, migration 132).
+	{Rule: Rule{Table: "ai_budgets"}, sql: []string{`DELETE FROM ai_budgets WHERE scope = 'group' AND group_id = ?1`}},
 	// Its shared notes (#332, migration 096) with their votes, reports and
 	// hidden marks.
 	{Rule: Rule{Table: "shared_notes"}, sql: []string{

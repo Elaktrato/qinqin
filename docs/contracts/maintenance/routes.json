@@ -46,7 +46,15 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "DELETE /api/admin/ai/server",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/announcements/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/branding/logo",
 			"class": "write"
 		},
 		{
@@ -326,6 +334,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/ai/budgets",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/ai/server",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/announcements",
 			"class": "read"
 		},
@@ -335,6 +351,10 @@
 		},
 		{
 			"pattern": "GET /api/admin/backup/{ticket}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/branding",
 			"class": "read"
 		},
 		{
@@ -551,6 +571,14 @@
 		},
 		{
 			"pattern": "GET /api/avatars/{user}/{hash}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/branding",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/branding/logo",
 			"class": "read"
 		},
 		{
@@ -819,6 +847,10 @@
 		},
 		{
 			"pattern": "GET /api/languages",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/legal/{kind}",
 			"class": "read"
 		},
 		{
@@ -1114,6 +1146,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PATCH /api/admin/branding",
+			"class": "write"
+		},
+		{
 			"pattern": "PATCH /api/admin/groups/{id}",
 			"class": "write"
 		},
@@ -1242,6 +1278,10 @@
 			"class": "allow"
 		},
 		{
+			"pattern": "POST /api/account/terms",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/account/tokens",
 			"class": "write"
 		},
@@ -1252,6 +1292,10 @@
 		{
 			"pattern": "POST /api/admin/backup",
 			"class": "allow"
+		},
+		{
+			"pattern": "POST /api/admin/branding/logo",
+			"class": "write"
 		},
 		{
 			"pattern": "POST /api/admin/corrections/{id}/decision",
@@ -1810,6 +1854,26 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/server",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/total",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/server",
+			"class": "write"
+		},
+		{
 			"pattern": "PUT /api/admin/defaults",
 			"class": "write"
 		},
@@ -1827,6 +1891,10 @@
 		},
 		{
 			"pattern": "PUT /api/admin/inactivity",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/admin/legal/{kind}",
 			"class": "write"
 		},
 		{

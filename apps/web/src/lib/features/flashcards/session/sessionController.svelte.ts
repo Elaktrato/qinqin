@@ -533,7 +533,7 @@ export class StudySessionController {
 	};
 
 	levelEntriesRequest = (language: string | null): Promise<LevelRequest> =>
-		sessionLoad.levelEntriesRequest(this, language);
+		sessionLoad.levelEntriesRequest(this, this.#deps, language);
 
 	loadSessionNotes = (workspaceId: number, seq: number): Promise<void> =>
 		sessionLoad.loadSessionNotes(this, this.#deps, workspaceId, seq);

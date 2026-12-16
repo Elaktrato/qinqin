@@ -1,6 +1,5 @@
 // Setup's writes (#368): each SetupWrite done the way its Settings screen does it, so Setup and the starter flow
 // leave the same rows behind. The dependencies are injected (setupRun.test.ts); setupDeps() wires the real ones.
-import { getSchemes } from '#lib/api/schemes.ts';
 import type { Scheme, Workspace } from '#lib/api/types.ts';
 import { newUlid } from '#lib/events/ulid.ts';
 import { PRIMARY_GOAL, planGoalsEdit } from '#lib/goals/goals.ts';
@@ -90,7 +89,7 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 export async function firstSchemeLevels(
 	language: string,
 	load: (scheme: Scheme) => Promise<SchemeLevels>,
-	schemes: () => Promise<Scheme[]> = getSchemes
+	schemes: () => Promise<Scheme[]>
 ): Promise<{ scheme: Scheme; data: SchemeLevels } | null> {
 	const scheme = declarableSchemes(language, await schemes())[0];
 	if (scheme === undefined) return null;

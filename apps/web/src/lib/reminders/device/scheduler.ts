@@ -108,8 +108,8 @@ export function createDeviceScheduler(deps: DeviceSchedulerDeps): DeviceSchedule
 					route: ROUTE
 				};
 			});
-		await deps.port.cancelAll();
-		if (items.length > 0) await deps.port.schedule(items);
+		// One call: only the alarms that changed are cancelled or scheduled; the shown ones are dismissed (#594).
+		await deps.port.replaceAll(items);
 		if (!factsFailed) stale = false;
 	}
 

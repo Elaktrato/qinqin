@@ -21,21 +21,28 @@ function exerciseOf(value: unknown): Exercise {
 
 /** At most ten prompts of a source the workspace has not exercised. */
 export async function listPrompts(workspaceId: number, source: 'tatoeba' | 'course'): Promise<Prompt[]> {
-	const v = await api<{ prompts?: unknown }>(`/api/translation/prompts${q(workspaceId)}&source=${source}`);
+	const v = await api<{ prompts?: unknown }, 'GET /api/translation/prompts'>(
+		`/api/translation/prompts${q(workspaceId)}&source=${source}`
+	);
 	return list(v?.prompts, parseCandidate);
 }
 
 export async function listDrafts(workspaceId: number): Promise<Draft[]> {
-	const v = await api<{ drafts?: unknown }>(`/api/translation/prompts/ai${q(workspaceId)}`);
+	const v = await api<{ drafts?: unknown }, 'GET /api/translation/prompts/ai'>(
+		`/api/translation/prompts/ai${q(workspaceId)}`
+	);
 	return list(v?.drafts, parseDraft);
 }
 
 /** One AI call: new prompts at a level, replacing the workspace's drafts. */
 export async function generateDrafts(workspaceId: number, level: string, signal?: AbortSignal): Promise<Draft[]> {
-	const v = await api<{ drafts?: unknown }>(`/api/translation/prompts/ai${q(workspaceId)}`, {
-		body: { level },
-		signal
-	});
+	const v = await api<{ drafts?: unknown }, 'POST /api/translation/prompts/ai'>(
+		`/api/translation/prompts/ai${q(workspaceId)}`,
+		{
+			body: { level },
+			signal
+		}
+	);
 	return list(v?.drafts, parseDraft);
 }
 

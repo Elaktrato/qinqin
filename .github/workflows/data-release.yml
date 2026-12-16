@@ -1,0 +1,103 @@
+name: data-release
+
+# Publishes the data packs plugins/data/remote-packs.tsv pins (#421): each pinned pack is a zip on a `data-*` GitHub
+# release, and this job makes sure every one is there and matches its pin. For a pinned zip the release already
+# serves, it downloads it and checks its size and SHA-256. For one it does not serve yet, it rebuilds the zip from the
+# pack directory, refuses it unless it is byte for byte the pinned zip (`go run ./tools/datapacks check`), and
+# uploads it. The pack folders are gitignored since #421, so that directory comes from `source_ref` in a run by hand (a
+# throwaway branch with the folder added by `git add -f`); a push only checks. The release is created first
+# when needed, as a pre-release that is never marked latest, so the app's own releases stay what visitors see first.
+# A pinned zip with neither a published copy nor a pack directory fails the run: upload it by hand
+# (docs/wiki/Data-and-licences.md, "Refreshing a remote pack").
+on:
+  push:
+    branches: [develop, main]
+    paths:
+      - plugins/data/remote-packs.tsv
+      - .github/workflows/data-release.yml
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: A branch whose plugins/data holds the packs to upload, added with git add -f (default the branch the run is started on)
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: data-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # contents: write creates the release and uploads its assets; nothing else is written.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check out the pack source
+        if: ${{ inputs.source_ref != '' }}
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.source_ref }}
+          path: source
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Publish the missing zips, check the published ones
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          lock="$PWD/plugins/data/remote-packs.tsv"
+          packs="$PWD/plugins/data"
+          if [ -d source/plugins/data ]; then packs="$PWD/source/plugins/data"; fi
+          built="$RUNNER_TEMP/built"
+          mkdir -p "$built"
+          # The list is read on descriptor 3, so no command in the loop can swallow it from stdin.
+          while IFS=$'\t' read -r -u 3 id version bytes sum url; do
+            case "$id" in ''|'#'*) continue ;; esac
+            tag="$(basename "$(dirname "$url")")"
+            case "$url" in "https://github.com/$REPO/releases/download/$tag/$id.zip") ;; *)
+              echo "::error::$id: $url is not an asset of this repository's releases"; exit 1 ;;
+            esac
+            # Only "release not found" means not published; any other API failure stops the run.
+            if assets="$(gh release view "$tag" --repo "$REPO" --json assets --jq '.assets[].name' 2>"$RUNNER_TEMP/view.err")"; then
+              if grep -qxF "$id.zip" <<<"$assets"; then
+                echo "$id: published in $tag"
+                continue
+              fi
+              release_exists=1
+            elif grep -qi 'release not found' "$RUNNER_TEMP/view.err"; then
+              release_exists=0
+            else
+              cat "$RUNNER_TEMP/view.err" >&2
+              echo "::error::could not read release $tag"
+              exit 1
+            fi
+            if [ ! -d "$packs/$id" ]; then
+              echo "::error::$id is pinned to $url, which is not published, and $packs/$id is missing: upload the zip by hand"
+              exit 1
+            fi
+            (cd server && go run ./tools/datapacks check --lock "$lock" --packs "$packs" --out "$built" "$id") </dev/null
+            if [ "$release_exists" = 0 ]; then
+              gh release create "$tag" --repo "$REPO" --target "$SHA" --prerelease --latest=false \
+                --title "qinqin data $tag" \
+                --notes "Data packs for qinqin's seed (#421), pinned by size and SHA-256 in plugins/data/remote-packs.tsv. Each zip holds one pack folder with its manifest.json, LICENSE and ATTRIBUTION.md; the licences differ per pack (docs/sources.md). \`make data\` downloads and checks them; Settings → Data installs a zip as it is." </dev/null
+            fi
+            gh release upload "$tag" "$built/$id.zip" --repo "$REPO" </dev/null
+            echo "$id: uploaded to $tag"
+          done 3< "$lock"
+      # Every pinned zip, downloaded the way a checkout and the image get it, matches its pin.
+      - name: Fetch every pinned pack
+        working-directory: server
+        run: go run ./tools/datapacks fetch --packs "$RUNNER_TEMP/fetched"

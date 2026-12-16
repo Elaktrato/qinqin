@@ -4,6 +4,7 @@
 // here. A clip is never uploaded, synced or backed up; it goes with its text from this device's library and on
 // sign-out, as the second subtitles and the Reader's photos and PDFs do (deviceFiles.ts). Where a clip is not here
 // (another device, cleared), nothing is shown and the card does what it did before.
+import { reportDeviceFiles } from '#lib/native/index.ts';
 import { done, request } from '../deviceFiles';
 
 /** The longest clip: a line longer than this keeps its first 15 seconds. */
@@ -137,6 +138,8 @@ export function lineClipStore(deps: { indexedDB: IDBFactory | null; user: number
 					tx.objectStore(DATA).delete(d);
 				}
 				await done(tx);
+				// A clip only this phone has holds the Android app on this web app's origin (#456).
+				void reportDeviceFiles({ kept: true });
 				return true;
 			} catch {
 				// A full or blocked storage keeps no clip; the card plays as it did before.
@@ -151,6 +154,7 @@ export function lineClipStore(deps: { indexedDB: IDBFactory | null; user: number
 					base,
 					(await metaOf(base, deps.user)).filter((m) => m.bookId === bookId).map((m) => m.id)
 				);
+				void reportDeviceFiles();
 			} catch {
 				// Nothing to delete where nothing could be kept.
 			}
@@ -169,6 +173,7 @@ export async function forgetLineClips(factory: IDBFactory | null, user: number):
 			(await metaOf(db, user)).map((m) => m.id)
 		);
 		db.close();
+		void reportDeviceFiles();
 	} catch {
 		// Nothing kept, nothing to forget.
 	}

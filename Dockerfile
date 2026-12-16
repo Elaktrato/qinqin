@@ -51,6 +51,18 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
     && mkdir -p /out/licenses/std && cp "$(go env GOROOT)/LICENSE" /out/licenses/std/LICENSE \
     && rm -rf /tmp/tools
 
+# Data: the remote packs (#421), the large bundled packs that are not in git (the dictionaries, the example sentences,
+# the Jiten frequency list, the pitch accents and the KanjiVG parts). plugins/data/remote-packs.tsv pins each as a zip
+# on a `data-*` release by size and SHA-256; server/tools/datapacks downloads them, refuses any zip that differs from
+# its pin and unpacks them into /out/packs, which the runtime stage puts beside the committed packs, so the image still
+# seeds offline. The tool imports nothing outside Go's standard library, so no module is downloaded. About 43 MB.
+FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS data
+WORKDIR /src/server
+COPY server/go.mod server/go.sum ./
+COPY server/tools/datapacks ./tools/datapacks
+COPY plugins/data/remote-packs.tsv /src/plugins/data/remote-packs.tsv
+RUN go run ./tools/datapacks fetch --root /src --packs /out/packs && rm -rf /out/packs/.fetched
+
 # Audio: the Kanji alive example-word pack (CC BY 4.0, about 69 MB), fetched
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
@@ -182,7 +194,8 @@ RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
     fi
 COPY --from=build /out/qinqin /usr/local/bin/qinqin
 COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
-# The bundled seed packs (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
+# The bundled seed packs, the committed ones from plugins/data and the remote packs from the data stage (#421)
+# (CC-CEDICT, Unihan, JMdict, KANJIDIC2, the Jiten
 # frequency list, the HSK 3.0 character and word level lists, the
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
@@ -200,6 +213,8 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # how the optional JLPT vocabulary pack (not bundled, licence chain
 # unverified) is installed.
 COPY plugins/data /opt/qinqin/packs
+# The remote packs (#421), downloaded and checked in the data stage, into the same root.
+COPY --from=data /out/packs /opt/qinqin/packs
 # The Kanji alive audio pack, when built with WITH_AUDIO=1 (the default); an
 # empty directory otherwise.
 COPY --from=audio /out /opt/qinqin/audio

@@ -71,6 +71,7 @@ type server struct {
 	untrustedOnce sync.Once       // logs the first ignored one from a private peer while none is trusted
 	trusted       []netip.Prefix  // proxies whose X-Forwarded-For is believed; nil: DefaultTrustedProxies
 	extOrigins    map[string]bool // add-on origins CORS allows (cors.go); nil: DefaultExtensionOrigins
+	appOrigins    map[string]bool // the Android app's bundled web app origins (appcors.go); nil: DefaultAppOrigins
 
 	authPolicy  *AuthPolicy       // nil: DefaultAuthPolicy
 	limits      *authLimits       // sign-in throttling state, built by New
@@ -490,7 +491,7 @@ func (s *server) coreRoutes() []route {
 		{"POST /api/client-errors", s.handleClientError, accUser, nil, noTok, ownSelf},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
-		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},
 	}
 }
 

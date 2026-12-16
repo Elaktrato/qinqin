@@ -21,6 +21,7 @@
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { canChangeServer, changeServer } from '#lib/native/index.ts';
+	import { serverHost, serverOrigin } from '#lib/api/origin.ts';
 	import type { SignInResult } from '#lib/auth/auth.svelte.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import ProviderButtons from '#lib/account/ProviderButtons.svelte';
@@ -51,8 +52,9 @@
 	let live = $state('');
 	let screenRef: AuthScreen | undefined = $state();
 	// The Android shell has a server to change (the Login board's server line); a browser is on its server.
-	const shellServer = typeof window !== 'undefined' && canChangeServer() ? location.host : '';
-	const secure = typeof window !== 'undefined' && location.protocol === 'https:';
+	// The server's address: the page's own, or the server a bundled web app reaches (#456, lib/api/origin.ts).
+	const shellServer = typeof window !== 'undefined' && canChangeServer() ? serverHost() : '';
+	const secure = typeof window !== 'undefined' && serverOrigin().startsWith('https:');
 	let timer: ReturnType<typeof setInterval> | undefined;
 
 	const attrs = $derived(otpAttrs(method));

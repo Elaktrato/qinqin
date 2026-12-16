@@ -58,6 +58,14 @@ var (
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP picture."},
 		Quota:    "avatars",
 	}
+	// Logo is POST /api/admin/branding/logo (#339): the server's logo,
+	// drawn again as a PNG (internal/branding). Server data: no quota.
+	Logo = Rule{
+		Name: "logo", Field: "file", MaxBytes: 5 << 20, Types: []Type{TypeJPEG, TypePNG, TypeWebP},
+		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "photo_too_large", "That picture is larger than 5 MB."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_image", "Choose a JPEG, PNG or WebP picture."},
+	}
 	// Photo is POST /api/journal/photos.
 	Photo = Rule{
 		Name: "photo", Field: "file", MaxBytes: 10 << 20, Types: []Type{TypeJPEG, TypePNG, TypeWebP}, Fields: []string{"workspace"},
@@ -104,7 +112,7 @@ var (
 
 // Rules lists every upload rule, in the contract's order.
 func Rules() []Rule {
-	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Photo, Backup, Theme, Anki, Recognize}
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Logo, Photo, Backup, Theme, Anki, Recognize}
 }
 
 // The archive limits by kind (docs/contracts/uploads/intake.json

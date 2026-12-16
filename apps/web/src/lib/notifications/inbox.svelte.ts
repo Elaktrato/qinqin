@@ -37,7 +37,9 @@ export class InboxState {
 	async refresh(): Promise<void> {
 		if (!this.#started) return;
 		try {
-			const out = await this.#deps.api<{ unread?: unknown }>('/api/notifications/unread');
+			const out = await this.#deps.api<{ unread?: unknown }, 'GET /api/notifications/unread'>(
+				'/api/notifications/unread'
+			);
 			if (!this.#deps.alive()) return;
 			const n = out?.unread;
 			this.#unread = typeof n === 'number' && Number.isInteger(n) && n >= 0 ? n : 0;

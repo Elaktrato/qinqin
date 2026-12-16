@@ -8,9 +8,12 @@ type Api = typeof apiFn;
  * `{"<id>": ["sentence", "tone", "reverse", "cloze"]}`, 1 to 500 ids.
  */
 export async function fetchEligibility(api: Api, ids: readonly number[]): Promise<Record<string, string[]>> {
-	const { entries } = await api<{ entries: Record<string, string[]> }>('/api/study/eligibility', {
-		method: 'POST',
-		body: { ids }
-	});
+	const { entries } = await api<{ entries: Record<string, string[]> }, 'POST /api/study/eligibility'>(
+		'/api/study/eligibility',
+		{
+			method: 'POST',
+			body: { ids }
+		}
+	);
 	return entries ?? {};
 }

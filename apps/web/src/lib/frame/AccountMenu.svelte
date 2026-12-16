@@ -18,7 +18,10 @@
 	import Avatar from './Avatar.svelte';
 	import ThemeMenuItems from './ThemeMenuItems.svelte';
 	import { useApp, useOptionalSession } from '#lib/context/context.ts';
+	import { LEGAL_KINDS } from '#lib/api/branding.ts';
+	import { legalLabel } from '#lib/branding/legal.ts';
 	const app = useApp();
+	const legalKinds = $derived(LEGAL_KINDS.filter((k) => app.branding.hasPage(k)));
 	// #319: no quick theme switch when the caller's groups fix the theme.
 	const optionalSession = useOptionalSession();
 	const themeAllowed = $derived(optionalSession?.permissions.can('changeTheme') ?? true);
@@ -119,6 +122,10 @@
 				{/if}
 				<!-- The open Sources page, for a restricted session too. -->
 				<MenuItem href="/sources" icon="library">{t('nav.sources')}</MenuItem>
+				<!-- The server's legal pages (#339), open to a restricted session too. -->
+				{#each legalKinds as kind (kind)}
+					<MenuItem href="/legal/{kind}" icon="info">{legalLabel(kind)}</MenuItem>
+				{/each}
 				<!-- Only the Android app has a server address to change (lib/native); it returns to the app's first-run screen. -->
 				{#if canChangeServer()}
 					<MenuItem icon="repeat" onselect={() => void changeServer()}>

@@ -9,6 +9,7 @@
 
 import { getFonts, type FontList, type InstalledFontFace } from '#lib/api/fonts.ts';
 import { installedFaces, packFamily, type InstalledFaces } from './hanzi';
+import { apiUrl } from '#lib/api/origin.ts';
 
 /** The slice of a FontFaceSet (document.fonts) used here. */
 export interface FontFaceSetLike {
@@ -55,7 +56,7 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 				const key = `${family}|${f.weight}|${f.style}|${s.url}|${s.unicodeRange}`;
 				out.set(key, {
 					family,
-					source: `url("${s.url}") format("woff2")`,
+					source: `url("${apiUrl(s.url)}") format("woff2")`,
 					descriptors: { unicodeRange: s.unicodeRange, weight: f.weight, style: f.style, display: 'swap' }
 				});
 			}

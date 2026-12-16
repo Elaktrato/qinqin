@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverOrigin } from '#lib/api/origin.ts';
 	// One account (#367; AdminUser board): who it is, then every account action the server has — the server role,
 	// the groups, a new password at the next sign-in, a reset link, the two-step reset, signing out everywhere, the
 	// profile picture, the storage limit (in Storage), disabling — and deleting the account and its data as red text
@@ -173,7 +174,7 @@
 					true,
 					async (p) => {
 						const out = await issueResetLink(u.id, proof(p));
-						resetLink = { url: location.origin + out.path, expiresAt: out.expiresAt };
+						resetLink = { url: serverOrigin() + out.path, expiresAt: out.expiresAt };
 						copied = false;
 					}
 				);

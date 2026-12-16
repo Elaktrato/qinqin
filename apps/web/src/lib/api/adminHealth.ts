@@ -43,9 +43,12 @@ export interface RepairAnswer {
 }
 
 export function getHealth(): Promise<HealthAnswer> {
-	return api('/api/admin/health');
+	return api<HealthAnswer, 'GET /api/admin/health'>('/api/admin/health');
 }
 
 export function runRepair(repair: HealthRepair): Promise<RepairAnswer> {
-	return api('/api/admin/health/repair', { method: 'POST', body: { repair } });
+	return api<RepairAnswer, 'POST /api/admin/health/repair'>('/api/admin/health/repair', {
+		method: 'POST',
+		body: { repair }
+	});
 }

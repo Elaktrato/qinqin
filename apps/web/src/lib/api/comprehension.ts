@@ -32,7 +32,7 @@ export interface ComprehensionVerdict {
 	quote: string;
 }
 
-/** The optional `explanationLanguage` member: left out for English, which a server before contract 182 rejects. */
+/** The optional `explanationLanguage` member: left out for English, which a server before contract 186 rejects. */
 function explanationOf(language: string): { explanationLanguage?: string } {
 	return language === 'en' ? {} : { explanationLanguage: language };
 }
@@ -44,7 +44,7 @@ export function askQuestions(
 	text: string,
 	explanationLanguage = 'en'
 ): Promise<ComprehensionSet> {
-	return api('/api/reader/comprehension', {
+	return api<ComprehensionSet, 'POST /api/reader/comprehension'>('/api/reader/comprehension', {
 		method: 'POST',
 		body: { language, level, text, ...explanationOf(explanationLanguage) }
 	});
@@ -58,7 +58,7 @@ export function judgeAnswer(
 	answer: string,
 	explanationLanguage = 'en'
 ): Promise<ComprehensionVerdict> {
-	return api('/api/reader/comprehension/judge', {
+	return api<ComprehensionVerdict, 'POST /api/reader/comprehension/judge'>('/api/reader/comprehension/judge', {
 		method: 'POST',
 		body: {
 			language,

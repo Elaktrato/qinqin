@@ -76,7 +76,7 @@ func (s *studyAPI) handleComprehension(w http.ResponseWriter, r *http.Request) {
 		Language            string `json:"language"`
 		Level               string `json:"level"`
 		Text                string `json:"text"`
-		ExplanationLanguage string `json:"explanationLanguage"`
+		ExplanationLanguage string `json:"explanationLanguage,omitempty"`
 	}
 	if !decodeBody(w, r, &in, maxComprehensionBody, true) || !explanationLanguageOK(w, in.ExplanationLanguage) {
 		return
@@ -130,7 +130,7 @@ func (s *studyAPI) handleComprehensionJudge(w http.ResponseWriter, r *http.Reque
 		Quote    string `json:"quote"`
 		Answer   string `json:"answer"`
 
-		ExplanationLanguage string `json:"explanationLanguage"`
+		ExplanationLanguage string `json:"explanationLanguage,omitempty"`
 	}
 	if !decodeBody(w, r, &in, maxComprehensionBody, true) || !explanationLanguageOK(w, in.ExplanationLanguage) {
 		return

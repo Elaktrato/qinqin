@@ -35,7 +35,7 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
 | Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
 | Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
-| Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential and the VAPID private key (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host |
+| Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential, the VAPID private key and the AI key the server provides to members (#342) (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host, the administrator's AI account (spending it is capped by the monthly budgets, #342) |
 | Device-side data | The Android shell's saved server and widget counts (`SharedPreferences`, private to the app), its WebView's session cookie and session key; the add-on's settings, its access token among them (`storage.local`, which web pages cannot read; never sent to the content script) | A token on a device is the account until revoked |
 | Server-made content | The natural voice's clip cache (keys are an HMAC under `QINQIN_SECRET`), AI voice clips per user (`server/internal/aispeech`), client error reports (scrubbed, at most 2 KB, `server/internal/clienterror`), announcements | Clips and reports must not leak who asked for what; announcements reach every user's screen |
 | Backups | Server archives (database with hashes and sealed values, avatars, books, packs, audio), `qinqin backup` output, off-site `.age` archives and their wrapped key, personal exports, `backups/pre-restore/` | A server archive plus `QINQIN_SECRET` is everything |
@@ -55,7 +55,7 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
 | Another app on the phone | Sends intents to the shell's exported components (share, text selection, the launcher, widget updates) | Change the saved server, push content into the shell, read the widget's data |
 | A compromised dependency or image | Go modules, npm packages (web, add-on, Android shell), the Gradle wrapper, base images, GitHub Actions | Code in the build, the image or the browser |
 | A network attacker | Sees or alters traffic between client and proxy, or between the server and an outbound target | Tokens in transit, a downgrade to HTTP, a forged answer from a provider |
-| A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery |
+| A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery; with an admin group rule (#379), administrator rights for an account it signs up |
 | A malicious outbound endpoint | An AI provider or custom endpoint, a mail server, an S3/WebDAV target, a push service, a site the text import fetches | Huge or slow answers, redirects into the LAN, secrets echoed into logs |
 
 ## Trust boundaries
@@ -66,7 +66,11 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
    Android shell, reaches the native bridge), which is why the CSP and Trusted Types (#326) stay the main control. The
    cookie counts only together with its key in the `X-Qinqin-Csrf` header, without `Authorization`, and never on a
    request the browser marks same-site or cross-site (`server/internal/api/sessioncookie.go`).
-   CORS is closed except for the add-on's origins (`server/internal/api/cors.go`, `QINQIN_EXTENSION_ORIGINS`).
+   CORS is closed except for the add-on's origins (`server/internal/api/cors.go`, `QINQIN_EXTENSION_ORIGINS`) and the
+   Android app's bundled web app (`http://<name>.localhost`, `server/internal/api/appcors.go`, `QINQIN_APP_ORIGINS`, #456),
+   which gets CORS without credentials: no cookie crosses, so a request from that origin carries a bearer token or
+   is anonymous. Any page served at a name under `localhost` (a developer's own machine) can read what an anonymous client
+   can read already, and nothing more without a token.
 2. **Android WebView shell bridge.** The shell loads the server's origin and exposes Capacitor plugins (`ShellPlugin`,
    `FilesPlugin`, `SharePlugin`, `SpeechPlugin`, `NotificationsPlugin` in
    `apps/android/android/app/src/main/java/qinqin/shell/`) to that origin and the bundled first-run page only; other
@@ -115,7 +119,7 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
 | Pictures | Pack SVGs parsed and rebuilt against an element and attribute allowlist on the server and again in the client, never through `innerHTML` | `server/internal/images/svg.go`, `apps/web/src/lib/api/svg.ts`, `docs/contracts/images/` |
 | Session cookie (#377) | Cookie and key are each half of the token, useless alone; the cookie counts only without `Authorization` and not from another site; the move of a legacy bearer replaces the token in place and keeps only the old token's SHA-256 as the row's pending old token: a bearer only, retired by the new cookie's first request (no time window), ended with the session, by every credential revocation and by a password change, so a move whose answer is lost neither signs out nor leaves a second live cookie token | `server/internal/api/sessioncookie.go`, `server/internal/auth/session_cookie.go`, `session.go`, `docs/contracts/auth/session-cookie.json`, `docs/superpowers/plans/2026-12-07-377-cookie-move-race.md` |
 | Accounts and sessions (#325, #316) | argon2id; session tokens of 256 random bits stored as SHA-256, idle 90 days, absolute 365 days; enumeration-safe registration, reset and address change; TOTP with replay refusal, recovery codes, passkeys, emailed codes; re-authentication for admin changes that lower protection; the password policy; layered sign-in throttles with a hash gate | `server/internal/auth`, `server/internal/api/authlimit.go`, `admin_reauth_rules.go`, `server/internal/ratelimit`, `docs/contracts/auth/` |
-| OIDC (#337) | Strict issuer; no account found or linked by email; links made only by the signed-in user; qinqin's own second step unless the admin trusts the service's; guarded client | `server/internal/auth/oidc.go`, `server/internal/api/oidc.go`, `oidc_client.go` |
+| OIDC (#337) | Strict issuer; no account found or linked by email; links made only by the signed-in user; qinqin's own second step unless the admin trusts the service's; guarded client; group claims (#379) grant only through an allow-list of exact values the admin set (re-authenticated), only when an account is made, and an approval never grants admin | `server/internal/auth/oidc.go`, `oidc_groups.go`, `server/internal/api/oidc.go`, `oidc_client.go` |
 | Browser headers (#326) | A strict CSP (SvelteKit's start-up script by hash, no inline script or eval, `frame-ancestors 'none'`, Trusted Types with a `default` policy that allows almost nothing); a nothing-allowed CSP on API answers; `nosniff`, `no-referrer`, COOP/CORP, `Permissions-Policy`; HSTS when `QINQIN_PUBLIC_URL` is https; violations logged | `server/internal/secheaders`, `docs/contracts/headers/`, `apps/web/src/lib/security/trustedTypes.ts` |
 | Supply chain (#327) | `go mod verify`, `govulncheck`, `npm audit` with registry signatures, licence checks, the Gradle wrapper check, Trivy on the image; actions pinned to commits, base images to digests; Dependabot; SBOMs and provenance on release images; dated exceptions | `.github/workflows/security.yml`, `build.yml`, `.github/dependabot.yml`, `.github/vulnerability-exceptions.json` |
 | Code scanning | CodeQL on the Go server, the TypeScript and JavaScript, and the Android shell's Java, on every pull request and push and weekly | `.github/workflows/codeql.yml`, `.github/codeql/codeql-config.yml` |
@@ -158,7 +162,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | Another origin calls the native plugins | Plugins answer only the server's origin and the bundled first-run page; other hosts open in the system browser | What script on the origin can do once there (accepted) |
+| S | Another origin calls the native plugins | Plugins answer only the server's origin, the bundled first-run page and, for a plain-http server, the web app bundled in the APK at the server's own name under `localhost` (#456; it cannot call setServer); other hosts open in the system browser | What script on the origin can do once there (accepted) |
+| T | A plain-http network rewrites the web app | For a plain-http server the shell runs the web app built into the APK (signed with the app), with a meta CSP and Trusted Types like the server's; only API answers cross the network | API answers on a hostile home network (accepted, as above) |
 | T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
 | I | Another app, a backup or a device transfer reads the widget, the saved server or the session | `SharedPreferences` private to the app; cloud backup off (`android:allowBackup="false"`) and, from Android 12, every domain excluded from cloud backup and device-to-device transfer (`apps/android/android/app/src/main/res/xml/data_extraction_rules.xml`, #581); the widget holds no card, word or session | A rooted phone, or someone with the unlocked phone (out of scope) |
 | I | Plain HTTP to a server on the internet | Plain HTTP accepted only for a private host, on the first-run screen and again natively (`ServerStore.isAllowedOrigin`) | A hostile home network on plain HTTP (accepted: the self-hoster's TLS choice) |
@@ -184,6 +189,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
 | E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
+| E | An admin's legal page (#339) runs script for every visitor, signed in or not | The Markdown is parsed into a tree and drawn as text, never as HTML (`apps/web/src/lib/branding/markdown.ts`); a link keeps only an `http:`, `https:`, `mailto:` or same-site address; the logo is redrawn as a PNG (`server/internal/branding/logo.go`) and served with `nosniff` | none |
 | I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
 
 ### 5. Admin-only surfaces
@@ -393,7 +399,7 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
 - Packs and dictionaries: `server/internal/pack`, `packs`, `dict`, `yomitan`, `lemmapack`, `datapkg`, `fonts`;
   `handlers_packs.go`, `handlers_packs_install.go`.
 - Pictures: `server/internal/images/svg.go` and `apps/web/src/lib/api/svg.ts` (the v0.8.0 stored XSS came from an
-  images pack), `server/internal/imaging`, `server/internal/avatar`.
+  images pack), `server/internal/imaging`, `server/internal/avatar`, the server logo (`server/internal/branding/logo.go`).
 - Reader input: `server/internal/library/epub`, `server/internal/library/textimport` (`html.go`, `subtitles.go`,
   `decode.go`, `fetch.go`), `server/internal/library/sources`.
 - Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`): a personal archive is
@@ -426,16 +432,18 @@ Can content reach script, or a token leave the browser?
 - The CSP and Trusted Types: `server/internal/secheaders/secheaders.go`, `report.go`,
   `apps/web/src/lib/security/trustedTypes.ts`, `apps/web/src/hooks.client.ts`, `docs/contracts/headers/policy.json`.
 - Rendering of shared and pack content: shared journal entries and comments, shared notes, corrections, books in the
-  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes.
+  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes, the server's legal
+  pages (`apps/web/src/lib/branding/markdown.ts`, `Markdown.svelte`).
 - Files parsed in the browser: PDFs (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`), videos and subtitles
   (`apps/web/src/lib/features/reader/video/video.ts`), text imports (`apps/web/src/lib/features/reader/textImport.ts`).
 - The service worker: `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,
   `strategies.ts`, `lifecycle.ts`); sign-out and account switches on a shared device.
 - The Android bridge: `apps/android/android/app/src/main/java/qinqin/shell/` (`ShellPlugin.java`, `FilesPlugin.java`,
-  `SharePlugin.java`, `ShellWebViewClient.java`, `MainActivity.java`), `apps/android/src/firstrun/`,
+  `SharePlugin.java`, `ShellWebViewClient.java`, `MainActivity.java`, `BundleMode.java`), `apps/android/src/firstrun/`,
+  `apps/web/scripts/android-bundle.mjs` (the bundled page's CSP),
   `docs/architecture/0010-android-shell-and-native-bridge.md`.
 - The browser add-on and CORS: `apps/extension/src/background.ts`, `apps/web/src/lib/features/reader/addon/`
-  (`pageAgent.ts`, `worker.ts`, `frameHost.svelte.ts`), `server/internal/api/cors.go`.
+  (`pageAgent.ts`, `worker.ts`, `frameHost.svelte.ts`), `server/internal/api/cors.go`, `appcors.go`.
 
 ### 5. Infrastructure
 

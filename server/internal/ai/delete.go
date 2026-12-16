@@ -28,8 +28,8 @@ func DeleteUserKey(ctx context.Context, sqlDB *sql.DB, userID int64, provider st
 }
 
 // DeleteCustomProvider removes a custom endpoint with every user's key for
-// it and every selection on it, in one transaction; ErrUnknownProvider
-// when there is no such endpoint.
+// it, every selection on it and the server's key when it is for it (#342),
+// in one transaction; ErrUnknownProvider when there is no such endpoint.
 func DeleteCustomProvider(ctx context.Context, sqlDB *sql.DB, id string) error {
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -43,10 +43,17 @@ func DeleteCustomProvider(ctx context.Context, sqlDB *sql.DB, id string) error {
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrUnknownProvider
 	}
-	for _, q := range []string{`DELETE FROM ai_keys WHERE provider = ?`, `DELETE FROM ai_selection WHERE provider = ?`} {
+	for _, q := range []string{`DELETE FROM ai_keys WHERE provider = ?`, `DELETE FROM ai_selection WHERE provider = ?`, `DELETE FROM ai_server_key WHERE provider = ?`} {
 		if _, err := tx.ExecContext(ctx, q, id); err != nil {
 			return err
 		}
 	}
 	return tx.Commit()
+}
+
+// DeleteServerKey removes the server's key (#342). It works straight on the
+// table: removing needs no usable secret. Removing nothing is fine.
+func DeleteServerKey(ctx context.Context, sqlDB *sql.DB) error {
+	_, err := sqlDB.ExecContext(ctx, `DELETE FROM ai_server_key`)
+	return err
 }

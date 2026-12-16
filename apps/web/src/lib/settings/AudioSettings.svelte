@@ -58,13 +58,17 @@
 
 	// In the Android app the device voice is the phone's text-to-speech engine, and it may have no Chinese or
 	// Japanese voice installed: say so, with where to fix it. Nothing is asked in a browser.
+	// Asked again when the learner comes back from the system's voice settings (#594): a voice installed there shows.
 	let missing = $state<string[]>([]);
-	onMount(async () => {
-		void natural?.getSpeechStatus();
+	async function checkVoices(): Promise<void> {
 		if (nativeSpeech() === null) return;
 		const out: string[] = [];
 		for (const lang of ['zh', 'ja']) if ((await probeVoice(lang)) === 'missing') out.push(lang);
 		missing = out;
+	}
+	onMount(() => {
+		void natural?.getSpeechStatus();
+		void checkVoices();
 	});
 
 	// The natural voice: shown only while the server offers it for this language (GET /api/speech).
@@ -160,7 +164,11 @@
 			<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
 		{/each}
 		{#if missing.length > 0}
-			<p><Button onclick={() => void openVoiceSettings()}>{t('settings.audio.voiceSettings')}</Button></p>
+			<p>
+				<Button onclick={() => void openVoiceSettings({ onReturn: () => void checkVoices() })}>
+					{t('settings.audio.voiceSettings')}
+				</Button>
+			</p>
 		{/if}
 		{#if error}
 			<p class="error" role="alert">{error}</p>

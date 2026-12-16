@@ -32,7 +32,7 @@ export interface ActivityResponse {
  */
 export function fetchActivity(from: string, to: string, workspace?: number): Promise<ActivityResponse> {
 	const scope = workspace === undefined ? '' : `&workspace=${encodeURIComponent(String(workspace))}`;
-	return api<ActivityResponse>(
+	return api<ActivityResponse, 'GET /api/stats/activity'>(
 		`/api/stats/activity?from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}${scope}`
 	);
 }

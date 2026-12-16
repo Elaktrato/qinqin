@@ -232,7 +232,7 @@ func (s *studyAPI) handleJournalTranscribe(w http.ResponseWriter, r *http.Reques
 	if req.Engine == "ai" {
 		// A model that cannot see photos is refused before any provider call
 		// (a bad selection or key surfaces from runAI as usual).
-		if spec, model, err := s.ai.ActiveSpec(r.Context(), u.ID); err == nil && !spec.VisionFor(model) {
+		if spec, model, err := s.activeSpec(r.Context(), u.ID); err == nil && !spec.VisionFor(model) {
 			writeAIError(w, r, errNoVision(model, spec.Name))
 			return
 		}

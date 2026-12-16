@@ -27,11 +27,21 @@ const (
 
 // maintenanceClasses is the class of every route pattern.
 var maintenanceClasses = map[string]maintClass{
-	"GET /healthz":                               mRead,
-	"GET /api/version":                           mRead,
-	"GET /api/maintenance":                       mRead,
-	"GET /api/admin/maintenance":                 mRead,
-	"PUT /api/admin/maintenance":                 mAllow, // ends (or changes) maintenance
+	"GET /healthz":               mRead,
+	"GET /api/version":           mRead,
+	"GET /api/maintenance":       mRead,
+	"GET /api/admin/maintenance": mRead,
+	"PUT /api/admin/maintenance": mAllow, // ends (or changes) maintenance
+	// Branding and legal pages (#339): the public reads, the settings.
+	"GET /api/branding":                          mRead,
+	"GET /api/branding/logo":                     mRead,
+	"GET /api/legal/{kind}":                      mRead,
+	"GET /api/admin/branding":                    mRead,
+	"PATCH /api/admin/branding":                  mWrite,
+	"POST /api/admin/branding/logo":              mWrite,
+	"DELETE /api/admin/branding/logo":            mWrite,
+	"PUT /api/admin/legal/{kind}":                mWrite,
+	"POST /api/account/terms":                    mWrite,
 	"GET /api/admin/update":                      mRead,
 	"PATCH /api/admin/update/settings":           mWrite,
 	"POST /api/admin/update/check":               mAllow, // updates are maintenance work (#153)
@@ -164,6 +174,14 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/admin/storage/refresh":                              mAllow, // a storage scan only reads (#310)
 	"GET /api/admin/storage/users":                                 mRead,
 	"DELETE /api/admin/storage/users/{id}/ai-audio":                mWrite,
+	"GET /api/admin/ai/server":                                     mRead,
+	"PUT /api/admin/ai/server":                                     mWrite,
+	"DELETE /api/admin/ai/server":                                  mWrite,
+	"GET /api/admin/ai/budgets":                                    mRead,
+	"PUT /api/admin/ai/budgets/server":                             mWrite,
+	"PUT /api/admin/ai/budgets/total":                              mWrite,
+	"PUT /api/admin/ai/budgets/groups/{id}":                        mWrite,
+	"PUT /api/admin/ai/budgets/users/{id}":                         mWrite,
 	"POST /api/admin/storage/backups/prune":                        mWrite,
 	"GET /api/admin/storage/quotas":                                mRead,
 	"PUT /api/admin/storage/quotas/server":                         mWrite,

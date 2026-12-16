@@ -1,5 +1,7 @@
 {
 	"journal.ai.badRequest": "Der Anbieter hat die Anfrage abgelehnt.",
+	"journal.ai.budgetPerson": "Du hast dein KI-Budget für diesen Monat aufgebraucht. Es beginnt am {date} neu.",
+	"journal.ai.budgetTotal": "Das KI-Budget dieses Servers ist für diesen Monat aufgebraucht. Es beginnt am {date} neu.",
 	"journal.ai.busy": "Der Anbieter ist ausgelastet. Versuch es gleich noch einmal.",
 	"journal.ai.busyWait": "Der Anbieter ist ausgelastet. Versuch es in {wait} noch einmal.",
 	"journal.ai.draftExpired": "Dieser Fotoentwurf ist abgelaufen. Wähle das Foto noch einmal.",

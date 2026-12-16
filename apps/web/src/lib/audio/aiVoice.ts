@@ -8,6 +8,8 @@ export const AI_VOICE_SPEEDS = [0.75, 0.9, 1, 1.25] as const;
 export const DEFAULT_AI_SPEED = 1;
 /** How long the AI voice is skipped after a failure (a rate limit: its Retry-After instead). */
 export const AI_VOICE_COOLDOWN_MS = 60_000;
+/** The longest cool-down after a used-up AI budget (#342): its Retry-After counts to next month. */
+export const AI_VOICE_BUDGET_COOLDOWN_MS = 10 * 60_000;
 /** The longest text one request may carry (the server's limit). */
 export const AI_VOICE_MAX_TEXT = 300;
 

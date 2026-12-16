@@ -5,13 +5,81 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Comprehension in the explanation language (contract 182)
+## Comprehension in the explanation language (contract 186)
 
 - **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
   the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
   language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
   explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
-  182 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
+  186 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
+
+## #456 — the Android app's bundled web app (contract 185)
+
+- **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
+  `http://s<hash>.localhost` (one name per server) and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://*.localhost`, `none`
+  turns it off) gets CORS answers on every `/api/`, `/fonts/` and `/hanzi/` route, without credentials
+  (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
+  the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the
+  server's own web app are unchanged.
+
+## #342 — admin-provided AI with monthly budgets (contract 184)
+
+- **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
+  uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
+- **New permission key `aiServerKey`** (`group-permissions/keys.json`, `api.json`), the first one **off** by default.
+  The AI call routes are no longer gated as whole routes by `aiOwnKey`: every AI call checks `aiOwnKey` for the
+  person's own key and `aiServerKey` for the server's (`keys.json` parts). A person with neither still gets 403
+  `permission_denied` with `permission: "aiOwnKey"`. Saving, testing and choosing one's own key stay gated by
+  `aiOwnKey` as before.
+- **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
+  and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
+  voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 184).
+- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
+  `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
+- **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
+  `GET /api/admin/ai/budgets`, `PUT /api/admin/ai/budgets/{server,total}`, `/groups/{id}` and `/users/{id}`.
+- **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
+  action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
+  `calls`.
+
+## #339 — branding and legal pages (contract 183)
+
+- **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
+  `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
+  `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
+  of `branding.json` "markdown", never as HTML.
+- **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, move to the cookie
+  (`POST /api/auth/session/cookie`), accept the terms, export its data
+  (`POST /api/account/export`) and delete the account (`GET /api/account/deletion-preview`, `DELETE /api/account`,
+  `POST /api/account/passkeys/confirm/{begin,finish}`, `POST /api/account/confirm/code`).
+- **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
+  server requires its terms and it is missing or old. New error codes `invalid_branding`, `terms_missing`,
+  `terms_changed`, `terms_not_required`.
+- **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
+  `termsVersion`); the detail vocabulary gains `termsVersion`.
+- **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
+
+## #379 — provider sign-ups in the approval queue, group claims (contract 182)
+
+- **`POST /api/auth/oidc/complete`** (`auth/oidc.json`): in the approval registration mode, a sign-up through a
+  provider that allows sign-ups waits for an administrator like a password one: 403 `account_pending` (then and at
+  every later sign-in while it waits), behind the sign-up throttles and the queue cap. A server admin's invite makes
+  the account at once, a group admin's queues it. `provider_account_exists` is told in the approval mode as in the
+  open mode. A client shows `account_pending` as it does for a password sign-in.
+- **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
+  null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
+  makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
+  role. A client reads missing members as null, `[]` and false.
+- **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
+  (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`
+  (`[{value, groupId} | {value, admin: true}]`, a PUT replaces them all). Only an exact value a rule names grants
+  anything, applied when an account is made through the provider. 422 `invalid_provider` with field `groupsClaim` or
+  `groupRules`. A changed claim or rules need re-authentication (`auth/admin-reauth.json` oidcProvider).
+- **Activity log:** a sign-up through a provider that maps to groups or the admin role logs `group_member_added`
+  (`groupId`, `provider`) and `admin_granted` (`provider`), with the new account as actor and target.
 
 ## #583 — audit gaps (contract 181)
 

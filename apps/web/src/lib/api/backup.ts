@@ -1,6 +1,7 @@
 import { api } from './client';
 import { uploadWithProgress, type UploadProgress } from './upload';
 import type { StageView } from '#lib/account/backupView.ts';
+import { apiUrl } from './origin';
 
 export interface TicketReply {
 	url: string;
@@ -9,12 +10,12 @@ export interface TicketReply {
 
 /** Asks for a one-time download link of the caller's own data. */
 export function requestExport(): Promise<TicketReply> {
-	return api('/api/account/export', { method: 'POST' });
+	return api<TicketReply, 'POST /api/account/export'>('/api/account/export', { method: 'POST' });
 }
 
 /** Starts the download: the ticket URL needs no bearer token. */
 export async function downloadMyData(
-	assign: (url: string) => void | Promise<void> = (u) => location.assign(u)
+	assign: (url: string) => void | Promise<void> = (u) => location.assign(apiUrl(u))
 ): Promise<void> {
 	const t = await requestExport();
 	await assign(t.url);
@@ -25,7 +26,7 @@ export function uploadRestore(file: Blob, onProgress?: (p: UploadProgress) => vo
 }
 
 export function restoreStatus(token: string): Promise<StageView> {
-	return api(`/api/account/restore/${encodeURIComponent(token)}`);
+	return api<StageView, 'GET /api/account/restore/{token}'>(`/api/account/restore/${encodeURIComponent(token)}`);
 }
 
 export interface ApplyBody {
@@ -38,15 +39,22 @@ export interface ApplyBody {
 }
 
 export function applyRestore(token: string, body: ApplyBody): Promise<{ status: string }> {
-	return api(`/api/account/restore/${encodeURIComponent(token)}`, { method: 'POST', body });
+	return api<{ status: string }, 'POST /api/account/restore/{token}'>(
+		`/api/account/restore/${encodeURIComponent(token)}`,
+		{ method: 'POST', body }
+	);
 }
 
 export function discardRestore(token: string): Promise<void> {
-	return api(`/api/account/restore/${encodeURIComponent(token)}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/account/restore/{token}'>(`/api/account/restore/${encodeURIComponent(token)}`, {
+		method: 'DELETE'
+	});
 }
 
 export function safetyExportTicket(): Promise<TicketReply> {
-	return api('/api/account/restore/safety-export', { method: 'POST' });
+	return api<TicketReply, 'POST /api/account/restore/safety-export'>('/api/account/restore/safety-export', {
+		method: 'POST'
+	});
 }
 
 export interface ServerBackupBody {
@@ -59,5 +67,8 @@ export interface ServerBackupBody {
 }
 
 export function createServerBackup(body: ServerBackupBody): Promise<TicketReply & { include: string[] }> {
-	return api('/api/admin/backup', { method: 'POST', body });
+	return api<TicketReply & { include: string[] }, 'POST /api/admin/backup'>('/api/admin/backup', {
+		method: 'POST',
+		body
+	});
 }

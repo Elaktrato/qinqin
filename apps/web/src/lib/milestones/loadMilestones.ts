@@ -143,7 +143,7 @@ async function loadLevels(
 	const names = new Map<string, string>();
 	let decks;
 	try {
-		decks = levelDecks(await getSchemes(), language);
+		decks = levelDecks(await getSchemes(session.caches.schemeList), language);
 	} catch {
 		return { levels, names };
 	}

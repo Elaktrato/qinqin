@@ -6,8 +6,18 @@ import { installDefaultPolicy } from '#lib/security/trustedTypes.ts';
 import { retryFailedStart } from '#lib/pwa/bootRetry.ts';
 import { appReporter } from '#lib/errors/report.ts';
 import { isShell } from '#lib/native/shell.ts';
+import { bundledServer } from '#lib/native/bundled.ts';
+import { setApiOrigin } from '#lib/api/origin.ts';
 
 installDefaultPolicy();
+
+/**
+ * Before the app starts: the web app bundled in the Android app (#456) learns its server's origin from the shell, so
+ * the first request already goes there (lib/api/origin.ts). Everywhere else this answers null at once.
+ */
+export const init = async (): Promise<void> => {
+	setApiOrigin(await bundledServer());
+};
 
 const report = appReporter(version, () => (isShell() ? 'android' : 'web'));
 

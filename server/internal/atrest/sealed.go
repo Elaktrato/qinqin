@@ -44,6 +44,22 @@ func columns(custom map[string]string) []sealedValue {
 				}
 				return "", ai.ErrUnknownProvider
 			}}},
+		{"server AI key", secretbox.Column{Table: "ai_server_key", Keys: []string{"id", "provider"}, Ct: "ciphertext", Nonce: "nonce", FP: "secret_fp",
+			AAD: func(keys []any) (string, error) {
+				provider, ok := keys[1].(string)
+				if !ok {
+					return "", errors.New("bad key columns")
+				}
+				for _, b := range ai.Builtins() {
+					if b.ID == provider {
+						return ai.ServerKeyAAD(provider), nil
+					}
+				}
+				if base, ok := custom[provider]; ok {
+					return ai.ServerKeyAADCustom(provider, base), nil
+				}
+				return "", ai.ErrUnknownProvider
+			}}},
 		{"authenticator secrets", secretbox.Column{Table: "mfa_totp", Keys: []string{"user_id"}, Ct: "secret_ct", Nonce: "secret_nonce", FP: "secret_fp", AAD: userAAD}},
 		{"authenticator secrets being set up", secretbox.Column{Table: "mfa_totp", Keys: []string{"user_id"}, Ct: "pending_ct", Nonce: "pending_nonce", FP: "pending_fp", AAD: userAAD}},
 		{"SMTP password", secretbox.Column{Table: "smtp_settings", Keys: []string{"id"}, Ct: "password_ct", Nonce: "password_nonce", FP: "secret_fp",
@@ -309,6 +325,7 @@ func Forget(ctx context.Context, db *sql.DB, current, previous *secretbox.Sealer
 		after              string
 	}{
 		{"AI keys", "ai_keys.ciphertext", `DELETE FROM ai_keys WHERE ` + unknown("secret_fp", "ciphertext"), ""},
+		{"server AI key", "ai_server_key.ciphertext", `DELETE FROM ai_server_key WHERE ` + unknown("secret_fp", "ciphertext"), ""},
 		{"authenticator secrets being set up", "mfa_totp.pending_ct",
 			`UPDATE mfa_totp SET pending_ct = NULL, pending_nonce = NULL, pending_fp = NULL, pending_at = NULL WHERE ` + unknown("pending_fp", "pending_ct"), ""},
 		{"SMTP password", "smtp_settings.password_ct",

@@ -56,3 +56,22 @@ test-results/
 
 # Trivy ignore file, generated in CI from .github/vulnerability-exceptions.json (scripts/vuln-gate.mjs)
 /.trivyignore.yaml
+
+# The remote packs (#421): zips on `data-*` releases, pinned in plugins/data/remote-packs.tsv and unpacked here by
+# `make data`; never committed (scripts/remote-packs.test.mjs keeps this list equal to the pinned one).
+/plugins/data/cedict/
+/plugins/data/ja-glosses-openjlpt/
+/plugins/data/ja-sentences-openjlpt/
+/plugins/data/ja-sentences-tatoeba/
+/plugins/data/jiten-frequency/
+/plugins/data/jmdict/
+/plugins/data/kanjidic2/
+/plugins/data/kanjivg-components/
+/plugins/data/unidic-pitch/
+/plugins/data/unihan/
+/plugins/data/wiktionary-pitch/
+/plugins/data/zh-sentences-tatoeba/
+# Pack state of `go run ./tools/datapacks` (#421): which pinned zip each fetched pack came from.
+/plugins/data/.fetched/
+# Its work folders, beside the pack root (removed when it ends; left behind only by a killed run).
+/plugins/.datapacks-*/

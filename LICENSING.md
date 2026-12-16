@@ -224,12 +224,15 @@ server makes from them is cached on that server only, holds no text and no accou
 code that runs them is credited above (the speech front ends, the sidecar's crates, Alpine's ONNX Runtime). See
 `docs/sources.md`, "Speech packs (natural voice)".
 
-### Pitch accents (UniDic): BSD 3-clause
+### Pitch accents (UniDic: BSD 3-clause; Wiktionary: CC BY-SA 4.0)
 
 The Japanese pitch-accent pack (`unidic-pitch`, #182) is extracted from UniDic 2.1.2 (© The UniDic Consortium), which
 is offered under the GPL, the LGPL or the BSD licence; the pack uses the BSD 3-clause licence and carries its text and
 copyright notice. Like the other data it stays a data pack served by the running server. Kanjium's CC BY-SA 4.0 accent
-list names no source for its accents and is not bundled (local-only). See `docs/sources.md`, "Pitch accent".
+list names no source for its accents and is not bundled (local-only). The second pitch pack (`wiktionary-pitch`)
+holds the accents of the readings UniDic lacks, taken from English Wiktionary's pronunciation sections (Wiktionary
+contributors, CC BY-SA 4.0); the pack is derived from them and stays under CC BY-SA 4.0, with its licence text and an
+`ATTRIBUTION.md`. See `docs/sources.md`, "Pitch accent".
 
 ### Stroke-order data (KanjiVG): CC BY-SA 3.0, accepted
 

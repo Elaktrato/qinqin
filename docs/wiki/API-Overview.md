@@ -37,7 +37,7 @@ A script uses a personal access token instead of a session: `qq_pat_` plus 64 he
 
 ### Restricted sessions
 
-`GET /api/auth/me` returns the user plus `restriction`: empty (full), `password_change` (an administrator set a temporary password), or `mfa_enrollment` (two-step sign-in is required and not set up). A restricted session may only call routes of access class "Any session" ([API routes](API-Routes)); everything else answers 403 `password_change_required` or `mfa_enrollment_required`, and the token stays valid.
+`GET /api/auth/me` returns the user plus `restriction`: empty (full), `password_change` (an administrator set a temporary password), `mfa_enrollment` (two-step sign-in is required and not set up), or `terms_acceptance` (the server requires its current terms of use, #339). A restricted session may only call routes of access class "Any session" that allow its restriction ([API routes](API-Routes)); everything else answers 403 `password_change_required`, `mfa_enrollment_required` or `terms_acceptance_required`, and the token stays valid. A session held at the terms may also download its data and delete its account.
 
 ### Throttling
 

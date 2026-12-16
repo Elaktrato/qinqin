@@ -54,6 +54,13 @@ export interface ShellPlugin {
 	clearWidget(): Promise<void>;
 	/** Raises the keyboard for the focused field of the page. */
 	showKeyboard(): Promise<void>;
+	/**
+	 * The saved server of the web app bundled in the APK (#456): its origin while the page is the bundled web app on
+	 * a plain-http server, else null. A shell before #456 has no such method (the call rejects).
+	 */
+	bundledServer(): Promise<{ server?: string | null; newerServer?: boolean }>;
+	/** How many items wait in this origin's outbox (#456, handover.ts). */
+	reportOutbox(options: { count?: number; files?: number }): Promise<void>;
 }
 
 export interface AppPlugin {

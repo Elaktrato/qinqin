@@ -68,6 +68,23 @@ describe('the default Trusted Types policy (#326)', () => {
 		}
 	});
 
+	it('passes the bundled web app’s worker URL only with a bare origin as written by workerScript (#456)', () => {
+		const api = '/service-worker.js?api=' + encodeURIComponent('http://192.168.1.20:8080');
+		expect(allowedScriptUrl(api, origin)).toBe(`${origin}${api}`);
+		for (const url of [
+			'/service-worker.js?api=http://192.168.1.20:8080',
+			'/service-worker.js?api=' + encodeURIComponent('http://192.168.1.20:8080/x'),
+			'/service-worker.js?api=' + encodeURIComponent('javascript:alert(1)'),
+			'/service-worker.js?api=' + encodeURIComponent('http://192.168.1.20:8080') + '&x=1',
+			'/service-worker.js?api=' + encodeURIComponent('http://192.168.1.20:8080') + '#x',
+			'/service-worker.js?api=',
+			'//evil.example/service-worker.js?api=' + encodeURIComponent('http://192.168.1.20:8080'),
+			'/_app/immutable/x.js?api=' + encodeURIComponent('http://192.168.1.20:8080')
+		]) {
+			expect(allowedScriptUrl(url, origin), url).toBeNull();
+		}
+	});
+
 	it('is the policy name the content security policy allows, beside Svelte’s', () => {
 		expect(policy.trustedTypesPolicies).toEqual(['svelte-trusted-html', POLICY_NAME, INERT_POLICY_NAME]);
 	});

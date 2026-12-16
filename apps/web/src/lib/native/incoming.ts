@@ -38,8 +38,9 @@ export function routeHref(raw: unknown): string | null {
 	if (typeof raw !== 'string' || raw.length === 0 || raw.length > MAX_ROUTE) return null;
 	if (!/^\/[\x21-\x7e]*$/.test(raw) || raw.startsWith('//') || raw.includes('\\')) return null;
 	if (raw.includes('..') || /%2e|%5c/i.test(raw)) return null;
-	if (raw.split(/[?#]/, 1)[0].split('/').includes('.')) return null;
-	if (raw === '/api' || raw.startsWith('/api/') || raw.startsWith('/api?')) return null;
+	const path = raw.split(/[?#]/, 1)[0];
+	if (path.split('/').includes('.')) return null;
+	if (path === '/api' || path.startsWith('/api/')) return null;
 	return raw;
 }
 

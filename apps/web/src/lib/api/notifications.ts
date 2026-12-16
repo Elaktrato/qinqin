@@ -85,5 +85,8 @@ export async function unreadCount(): Promise<number> {
 
 /** markRead marks items read: the ids given, or every one. */
 export function markRead(which: number[] | 'all'): Promise<void> {
-	return api('/api/notifications/read', { method: 'POST', body: which === 'all' ? { all: true } : { ids: which } });
+	return api<void, 'POST /api/notifications/read'>('/api/notifications/read', {
+		method: 'POST',
+		body: which === 'all' ? { all: true } : { ids: which }
+	});
 }

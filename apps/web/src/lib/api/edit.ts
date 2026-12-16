@@ -64,7 +64,7 @@ export function buildPatch(original: Entry, draft: EntryDraft): EntryPatch {
  */
 export async function updateEntry(bases: EntryBasesCache, id: number, patch: EntryPatch): Promise<EntryDetail> {
 	try {
-		return await api<EntryDetail>(`/api/entries/${id}`, {
+		return await api<EntryDetail, 'PUT /api/entries/{id}'>(`/api/entries/${id}`, {
 			method: 'PUT',
 			body: patch
 		});

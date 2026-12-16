@@ -78,7 +78,7 @@ export function fetchRunning(state: FetchState): boolean {
 
 /** listAvailable reads Available to install; an answer that is not one lists nothing (fetching off). */
 export async function listAvailable(): Promise<AvailablePacks> {
-	const out = await api<AvailablePacks>('/api/admin/packs/available');
+	const out = await api<AvailablePacks, 'GET /api/admin/packs/available'>('/api/admin/packs/available');
 	if (out === null || typeof out !== 'object' || Array.isArray(out) || !Array.isArray(out.packs))
 		return { enabled: false, packs: [] };
 	return { enabled: out.enabled === true, packs: out.enabled === true ? out.packs : [] };
@@ -127,15 +127,15 @@ export async function waitForFetch(
 }
 
 export function getSpeechAdmin(): Promise<SpeechAdmin> {
-	return api<SpeechAdmin>('/api/admin/speech');
+	return api<SpeechAdmin, 'GET /api/admin/speech'>('/api/admin/speech');
 }
 
 /** putSpeechAdmin sets the switch "Offer the natural voice"; the answer is the whole Speech state. */
 export function putSpeechAdmin(enabled: boolean): Promise<SpeechAdmin> {
-	return api<SpeechAdmin>('/api/admin/speech', { method: 'PUT', body: { enabled } });
+	return api<SpeechAdmin, 'PUT /api/admin/speech'>('/api/admin/speech', { method: 'PUT', body: { enabled } });
 }
 
 /** clearSpeechCache empties the clip cache (every clip is made again when it is next played). */
 export async function clearSpeechCache(): Promise<void> {
-	await api<void>('/api/admin/speech/cache', { method: 'DELETE' });
+	await api<void, 'DELETE /api/admin/speech/cache'>('/api/admin/speech/cache', { method: 'DELETE' });
 }

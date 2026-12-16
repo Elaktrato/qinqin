@@ -261,6 +261,8 @@
 	"groups.permissions.heading": "権限",
 	"groups.permissions.key.aiOwnKey.hint": "自分のAIキーを保存して、日記の添削、会話、例文、翻訳、AI音声に使います。",
 	"groups.permissions.key.aiOwnKey.label": "自分のAIキーによるAI機能の利用",
+	"groups.permissions.key.aiServerKey.hint": "管理者がサーバー用に保存した AI キーを、月間予算の範囲で日記の添削、会話、例文、翻訳、AI 音声に使えます。グループか既定値で許可されるまでオフです。",
+	"groups.permissions.key.aiServerKey.label": "サーバーの AI",
 	"groups.permissions.key.changeLanguage.hint": "アカウント全体またはワークスペースごとに、メニューやボタンの言語を選びます。",
 	"groups.permissions.key.changeLanguage.label": "表示言語の変更",
 	"groups.permissions.key.changeTheme.hint": "ライトモード・ダークモード、テーマ、アクセントカラーを選びます。読みやすさとアクセシビリティの設定は常に変更できます。",

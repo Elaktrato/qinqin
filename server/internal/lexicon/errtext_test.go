@@ -23,6 +23,14 @@ func TestErrorsLeaveOutTypedText(t *testing.T) {
 		"BestWordReadingID": func() error { _, err := s.BestWordReadingID(ctx, "ja", typed, typed); return err },
 		"KanaOnlyWordID":    func() error { _, err := s.KanaOnlyWordID(ctx, "ja", typed); return err },
 		"Search":            func() error { _, err := s.Search(ctx, lexicon.SearchQuery{Text: typed, Lang: "zh"}); return err },
+		"CompoundCandidates": func() error {
+			_, err := s.CompoundCandidates(ctx, "zh", "隱"+typed, "", 0)
+			return err
+		},
+		"Put": func() error {
+			_, err := s.Put(ctx, &lexicon.Entry{Language: "zh", Kind: "word", Key: typed}, 1)
+			return err
+		},
 	} {
 		err := call()
 		if err == nil {

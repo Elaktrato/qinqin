@@ -46,6 +46,11 @@ type NewUser struct {
 	Admin         bool
 	MustChange    bool // admin-created: the temporary password must be changed
 	EmailVerified bool // an address an admin entered counts as verified
+	// TermsVersion is the version of the terms of use accepted on sign-up
+	// (#339), recorded with the account when it is still the current one;
+	// 0 for none. TermsAcceptedAt is when (RFC 3339; "": now).
+	TermsVersion    int
+	TermsAcceptedAt string
 }
 
 // CreateUserWith inserts nu through ex (a *sql.Tx so the insert can share a
@@ -82,6 +87,20 @@ func CreateUserWith(ctx context.Context, ex dbx.Execer, nu NewUser) (model.User,
 	id, err := res.LastInsertId()
 	if err != nil {
 		return model.User{}, fmt.Errorf("insert user: last insert id: %w", err)
+	}
+	if nu.TermsVersion > 0 {
+		at := nu.TermsAcceptedAt
+		if at == "" {
+			at = created
+		}
+		// Only the current version is recorded: terms published since the
+		// person read them are asked for at the first sign-in instead.
+		if _, err := ex.ExecContext(ctx, `
+			INSERT INTO terms_acceptances (user_id, version, accepted_at)
+			SELECT ?1, ?2, ?3 WHERE EXISTS (SELECT 1 FROM branding WHERE id = 1 AND terms_version = ?2)`,
+			id, nu.TermsVersion, at); err != nil {
+			return model.User{}, fmt.Errorf("record terms acceptance: %w", err)
+		}
 	}
 	return model.User{ID: id, Username: nu.Username, Admin: nu.Admin, Email: nu.Email,
 		EmailVerified: verified != nil, MustChangePassword: nu.MustChange, CreatedAt: created}, nil

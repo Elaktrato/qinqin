@@ -10,7 +10,6 @@
 	"app.firstRun.failure.redirect": "{target} is the origin the address redirects to.",
 	"app.firstRun.failure.unreachable": "Android first-run screen: the address could not be reached.",
 	"app.firstRun.found": "Android first-run screen, after the check; {version} like 0.11.0.",
-	"app.firstRun.httpOffline": "Android shell, first screen and the \"can't reach\" screen, when the saved address is http:// (#455).",
 	"app.firstRun.intro": "Android first-run screen, under the title.",
 	"app.firstRun.localNetwork.allow": "Android first-run screen (Android 17+): the primary button that shows the system dialog for the local network permission (#459).",
 	"app.firstRun.localNetwork.maybe": "Android first-run screen (Android 17+): after a public address timed out while the local network permission is missing; it may point at a home server.",

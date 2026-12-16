@@ -138,3 +138,27 @@ func TestSendReminderFollowsTheWorkspacesLanguage(t *testing.T) {
 		}
 	}
 }
+
+// The server's own name (#339, internal/branding) names the site in the
+// mails instead of the host of the public URL.
+func TestMailsNameTheServerByItsBrandedName(t *testing.T) {
+	fake, _ := mailtest.New(mailtest.Options{})
+	defer fake.Close()
+	svc := svcFor(t, fake, &logSink{})
+	send := func() string {
+		if err := svc.SendReminder(context.Background(), 0, "ann@example.org", ReminderData{Items: []ReminderItem{{Kind: "due", Count: 3}}}); err != nil {
+			t.Fatal(err)
+		}
+		got := fake.Messages()
+		return got[len(got)-1].Data
+	}
+	if got := send(); !strings.Contains(got, "words.example.org") {
+		t.Fatalf("without a name the host names the site: %s", got)
+	}
+	if _, err := svc.Store.DB.Exec(`UPDATE branding SET name = 'Acme Chinese' WHERE id = 1`); err != nil {
+		t.Fatal(err)
+	}
+	if got := send(); !strings.Contains(got, "Acme Chinese") {
+		t.Fatalf("the name names the site: %s", got)
+	}
+}

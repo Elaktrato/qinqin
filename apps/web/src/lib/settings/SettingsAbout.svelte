@@ -7,18 +7,24 @@
 	import type { Dictionary } from '#lib/api/types.ts';
 	import { getVersion } from '#lib/api/version.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { appOutdated } from '#lib/native/index.ts';
 	import AppSection from '#lib/pwa/AppSection.svelte';
 	import { Row, Section, resource } from '#lib/ui/index.ts';
 
 	const SOURCE_URL = 'https://github.com/Elaktrato/qinqin';
 
 	const version = resource(() => getVersion());
-	const dictionaries = resource(() => api<Dictionary[]>('/api/dictionaries'));
+	// The Android app's built-in web app (#456) against a newer server: it still works, but misses what is new.
+	const outdated = resource(() => appOutdated());
+	const dictionaries = resource(() => api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries'));
 </script>
 
 <Section>
 	<Row label={t('app.name')} value={version.value?.version} />
 	<Row label={t('settings.about.source')} sub={t('settings.about.sourceSub')} href={SOURCE_URL} />
+	{#if outdated.value === true}
+		<p class="hint">{t('settings.about.updateApp')}</p>
+	{/if}
 </Section>
 
 {#if (dictionaries.value ?? []).length > 0}

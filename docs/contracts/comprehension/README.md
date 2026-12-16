@@ -19,7 +19,7 @@ row), the per-user AI limits of every AI call (`rate_limited`, `in_flight`), and
 - `language` is a language code; `level` one of `levels` (400 otherwise). `text` is the passage, trimmed: empty is
   422 `empty`, more than `passageRunes` code points 413 `too_long`. The web sends the chapter's text, a paragraph a
   line, cut at `passageRunes`.
-- `explanationLanguage` (optional, contract 182) is the language of every `translation` and of the verdict's
+- `explanationLanguage` (optional, contract 186) is the language of every `translation` and of the verdict's
   `explanation`: one of the journal's `explanationLanguages` (`../journal/entries.json`); missing or `""` is `en`, an
   unlisted one 400. The web sends the workspace's journal explanation language (the Journal page's settings).
 - **Only the passage is sent** to the provider, with the level, the language and the explanation language: no study

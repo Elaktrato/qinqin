@@ -18,19 +18,34 @@ import com.getcapacitor.CapConfig;
  * - a saved server: serverUrl is that origin, and only that origin gets the bridge (the document-start script
  *   and the message listener are limited to the server URL's origin; links to other hosts open in the system
  *   browser, Bridge.launchIntent);
+ * - a saved plain-http server on the home network (#456, BundleMode): the web app built into the APK at
+ *   http://s<hash>.localhost (a name of its own per server, BundleMode.hostFor), which reaches the server
+ *   cross-origin; the bridge stays with that bundled origin, never the server;
  * - none (first run, after Change server, or the saved server failed): the bundled first-run screen at
- *   https://localhost, with the failure kind in its query;
+ *   http://localhost/first-run/, with the failure kind in its query;
  * - a saved server on the home network while Android 17's local network permission is missing (#459): the
  *   first-run screen with error=localNetwork, which says why and asks (the WebView would only time out).
  * Capacitor never reads capacitor.config.json here: the options the shell relies on are in ShellConfig.
  */
 public class MainActivity extends BridgeActivity {
+    /** Where the first-run screen lives in the bundle (www/first-run/, scripts/build-first-run.mjs). */
+    static final String FIRST_RUN_PATH = "/first-run/index.html";
+
     private String server;
+    /** The saved server this start runs the bundled web app for (#456, BundleMode); null in every other case. */
+    private String bundledServer;
     private boolean failing;
+    /** Set once this start has asked to start again in the other mode (switchIfDue). */
+    private boolean switching;
 
     /** True while the bundled first-run screen is the page: no server is open (set in load()). */
     boolean isFirstRunScreen() {
-        return server == null;
+        return server == null && bundledServer == null;
+    }
+
+    /** The saved server while the page is the bundled web app, else null (ShellPlugin.bundledServer). */
+    String bundledServer() {
+        return bundledServer;
     }
 
     @Override
@@ -54,6 +69,7 @@ public class MainActivity extends BridgeActivity {
     protected void load() {
         // The launcher shortcut "Change server" (ChangeServerActivity): forget the saved server, show the form.
         if (ServerChange.consume()) ServerStore.forget(this);
+        ServerStore.noteInstall(this);
         server = ServerStore.get(this);
         String failure = server == null ? null : ServerStore.takeError();
         // Old WebViews lack the message listener and the document-start script: Capacitor then exposes its
@@ -67,11 +83,27 @@ public class MainActivity extends BridgeActivity {
         // (configChanges), so a Day / Night switch keeps this colour until the next recreate; it only shows before the
         // page's first paint.
         CapConfig.Builder b = ShellConfig.builder(this, debuggable, ContextCompat.getColor(this, R.color.qq_chrome));
+        bundledServer = null;
+        BundleMode.Mode mode = BundleMode.Mode.SERVER;
         if (server != null && failure == null) {
+            Integer bundle = BundleInfo.contract(this);
+            if (bundle != null) {
+                BundleMode.Mode last = ServerStore.lastMode(this, server);
+                Integer outbox = last == null ? null : ServerStore.outbox(this, server, last);
+                mode = BundleMode.decide(server, ServerStore.compat(this, server, bundle), last, outbox);
+            }
+            ServerStore.ranIn(this, server, mode);
+        }
+        if (server != null && failure == null && mode == BundleMode.Mode.BUNDLED) {
+            // The web app built into the APK, at this server's own name under localhost; it asks for the server
+            // through the plugin.
+            bundledServer = server;
+            b.setHostname(BundleMode.hostFor(server)).setStartPath("/");
+        } else if (server != null && failure == null) {
             b.setServerUrl(server);
         } else {
             String shown = server != null ? server : ServerStore.last(this);
-            StringBuilder start = new StringBuilder("/index.html");
+            StringBuilder start = new StringBuilder(FIRST_RUN_PATH);
             String sep = "?";
             if (failure != null) {
                 start.append(sep).append("error=").append(failure);
@@ -84,9 +116,11 @@ public class MainActivity extends BridgeActivity {
         }
         config = b.create();
         super.load();
-        if (server != null) {
+        if (bundledServer != null) {
+            recheckServer(bundledServer, true);
+        } else if (server != null) {
             getBridge().setWebViewClient(new ShellWebViewClient(getBridge(), this, server));
-            recheckServer(server);
+            recheckServer(server, false);
         }
     }
 
@@ -108,16 +142,62 @@ public class MainActivity extends BridgeActivity {
     /**
      * On an online start, ask the saved server who it is, off the main thread. A real answer that is not
      * qinqin's (error page, parked domain, captive portal) offers the first-run screen; no answer at all is
-     * left alone, so the service worker still opens the app offline.
+     * left alone, so the service worker still opens the app offline. A qinqin answer also says whether the server
+     * takes the bundled web app (#456): its verdict is kept, and when it changes the mode this start should have,
+     * the activity starts again in that mode (BundleMode's outbox rule still applies).
      */
-    private void recheckServer(String origin) {
+    private void recheckServer(String origin, boolean bundled) {
         new Thread(() -> {
-            if (ServerCheck.check(origin) == ServerCheck.Result.NOT_QINQIN) showFirstRunError("notQinqin");
+            ServerCheck.Answer a = ServerCheck.check(origin, BundleMode.appOrigin(origin));
+            if (a.result == ServerCheck.Result.NOT_QINQIN) {
+                showFirstRunError("notQinqin");
+                return;
+            }
+            Integer contract = BundleInfo.contract(this);
+            if (a.result != ServerCheck.Result.QINQIN || contract == null) return;
+            BundleMode.Compat compat = BundleMode.compat(a.contract, contract, a.corsAllowed);
+            ServerStore.checked(this, origin, compat, a.contract);
+            switchIfDue(origin, bundled);
         }, "qinqin-server-check").start();
     }
 
     /**
-     * The session is an HttpOnly cookie (#377): write the WebView's cookies to disk whenever the app leaves the
+     * Starts again in the other mode when BundleMode says so now: after a check changed the verdict, or once the
+     * running web app reported an empty outbox. Any thread; at most once per start. Only out of the bundled web app
+     * (it cannot reach the server any more); into it, the next start's load() decides, so a page in use (a file
+     * picker or the camera open over it) is never torn down under the person, who signs in again there.
+     */
+    private void switchIfDue(String origin, boolean bundled) {
+        if (!bundled || !due(origin, true)) return;
+        synchronized (this) {
+            if (switching) return;
+            switching = true;
+        }
+        runOnUiThread(this::recreate);
+    }
+
+    /** Whether BundleMode wants the other mode for `origin` now, from what is stored (any thread). */
+    private boolean due(String origin, boolean bundled) {
+        Integer bundle = BundleInfo.contract(this);
+        if (bundle == null) return false;
+        BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
+        BundleMode.Compat compat = ServerStore.compat(this, origin, bundle);
+        return BundleMode.decide(origin, compat, now, ServerStore.outbox(this, origin, now)) != now;
+    }
+
+    /**
+     * The web app of the running mode says how many items wait in its outbox (lib/native/handover.ts): the mode may
+     * change only once it is 0 (BundleMode).
+     */
+    void reportOutbox(Integer count, Integer files) {
+        String origin = bundledServer != null ? bundledServer : server;
+        if (origin == null || !origin.equals(ServerStore.get(this))) return;
+        ServerStore.reportOutbox(this, origin, bundledServer != null ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER, count, files);
+        if (BundleInfo.contract(this) != null) switchIfDue(origin, bundledServer != null);
+    }
+
+    /**
+     * On an https server the session is an HttpOnly cookie (#377): write the WebView's cookies to disk whenever the app leaves the
      * front, so a sign-in survives the app being killed right after it.
      */
     @Override

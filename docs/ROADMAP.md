@@ -94,9 +94,6 @@ Technical debt and docs from the survey of 2026-12-04, worked through between th
 driving, before v1.0:
 
 - The owner's drawings: lotus stages, level badges and day markers (#107).
-- Privacy clean-up (no issue yet; found while building the natural voice): the lexicon errors that still quote a
-  form or a search text (`server/internal/lexicon`: `search.go`, the best-entry lookups in `lexicon.go`,
-  `compounds.go`) should name a count instead, as `Store.Pinyin`'s errors now do.
 
 ### v1.0 — ready to show others
 

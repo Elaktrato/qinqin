@@ -48,6 +48,9 @@ on:
     paths:
       - "apps/android/**"
       - "apps/web/src/lib/native/**"
+      - "apps/web/src/lib/api/**"
+      - "apps/web/src/hooks.client.ts"
+      - "apps/web/scripts/android-bundle.mjs"
       - "apps/web/src/lib/audio/**"
       - "apps/web/src/routes/+layout.svelte"
       - "docs/contracts/version/**"

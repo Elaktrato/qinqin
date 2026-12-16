@@ -13,6 +13,20 @@ plugins/data-audio
 plugins/data-fonts
 plugins/data-images
 plugins/data-speech
+plugins/data/.fetched
+# The remote packs (#421): the image downloads and checks them in its own stage, never from the build context.
+plugins/data/cedict
+plugins/data/ja-glosses-openjlpt
+plugins/data/ja-sentences-openjlpt
+plugins/data/ja-sentences-tatoeba
+plugins/data/jiten-frequency
+plugins/data/jmdict
+plugins/data/kanjidic2
+plugins/data/kanjivg-components
+plugins/data/unidic-pitch
+plugins/data/unihan
+plugins/data/wiktionary-pitch
+plugins/data/zh-sentences-tatoeba
 speech-engine/target
 plugins/upstream
 scripts/fonts/node_modules

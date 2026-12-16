@@ -76,6 +76,11 @@ func newWorld(t *testing.T, s *secretbox.Sealer, other map[string]*secretbox.Sea
 			w.user, p.provider, ct, n, sl.Fingerprint())
 	}
 	w.plain["ai_keys.ciphertext"] = "canary-ai-anthropic-key"
+	sl0 := by("ai_server_key.ciphertext")
+	sct, sn := seal(t, sl0, "canary-ai-server-key", ai.ServerKeyAADCustom("custom-x", "https://ai.example/v1"))
+	exec(t, db, `INSERT INTO ai_server_key (id, provider, ciphertext, nonce, secret_fp, hint, model, created_at, updated_at) VALUES (1, 'custom-x', ?, ?, ?, 'h', 'm', 't', 't')`,
+		sct, sn, sl0.Fingerprint())
+	w.plain["ai_server_key.ciphertext"] = "canary-ai-server-key"
 	sl := by("mfa_totp.secret_ct")
 	ct, n := seal(t, sl, "canary-totp", auth.TOTPAAD(w.user))
 	pl := by("mfa_totp.pending_ct")
@@ -185,8 +190,8 @@ func TestRotateReSealsEverySealedValueInOneGo(t *testing.T) {
 			t.Errorf("%s: %+v", c.Column, c)
 		}
 	}
-	if moved != 8 { // two AI keys and one value in each other column
-		t.Errorf("moved %d values, want 8 (%+v)", moved, counts)
+	if moved != 9 { // two AI keys and one value in each other column
+		t.Errorf("moved %d values, want 9 (%+v)", moved, counts)
 	}
 	for col, plain := range w.plain {
 		var table, ct string
@@ -282,8 +287,8 @@ func TestRotateWithoutOldChecks(t *testing.T) {
 	for _, c := range counts {
 		n += c.Current
 	}
-	if n != 8 {
-		t.Errorf("checked %d, want 8", n)
+	if n != 9 {
+		t.Errorf("checked %d, want 9", n)
 	}
 }
 
@@ -294,8 +299,8 @@ func TestStatusCountsUnreadableValues(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if n := Unreadable(st); n != 8 {
-		t.Errorf("unreadable = %d, want 8 (%+v)", n, st)
+	if n := Unreadable(st); n != 9 {
+		t.Errorf("unreadable = %d, want 9 (%+v)", n, st)
 	}
 	st, _ = Status(context.Background(), w.db, sealer(100), sealer(1))
 	for _, c := range st {

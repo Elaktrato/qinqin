@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { serverOrigin } from '#lib/api/origin.ts';
 	// A group's invite links (#313; #364 GroupManage "Invite link" and GroupInvite boards), for its group admins: make
 	// one (how many uses, an expiry of 1 to 90 days — a group invite always expires — and a note), shown once in full
 	// with Copy, then listed with its state, uses and expiry, and revoked as text. The register link appears only when
@@ -54,8 +55,8 @@
 				note: p.note
 			});
 			created = {
-				join: inviteLink(location.origin, out.joinPath),
-				register: out.registerPath ? inviteLink(location.origin, out.registerPath) : null
+				join: inviteLink(serverOrigin(), out.joinPath),
+				register: out.registerPath ? inviteLink(serverOrigin(), out.registerPath) : null
 			};
 			copied = '';
 			note = '';

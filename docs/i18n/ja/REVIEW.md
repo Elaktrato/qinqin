@@ -51,6 +51,8 @@ After the first PR review: `reader.comprehension.intro` 「選んだ難易度に
 `account.data.droppedReviews`. The stats separators keep ` · ` (recorded below as deliberate).
 After the second PR review: 「アカウント」 (the section's name) in `admin.overview.detail.manage`, `admin.email.dependents`
 and `safety.queue.suspendWhat`, which now names サーバー管理者; the English source says Accounts there too.
+After merging develop (2026-12-16): ログイン (not サインイン) in the new `admin.signin.rules.hint`,
+`admin.signups.approveWhatProvider`, `apiError.oidcProviderDisabled`; ご自身 in `admin.branding.termsOn`.
 Not taken: `admin.user.new.adminSub` (あなた自身 chosen on purpose on 2026-12-05) and `groups.page.youAdmin`
 (「自分はグループ管理者」 reads worse than the reviewed form).
 

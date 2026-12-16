@@ -30,6 +30,8 @@
 	"mail.passwordChangeRequired.subject": "Choose a new qinqin password",
 	"mail.registrationApproved.body": "Your sign-up on {site} was approved. You can sign in now with the username and password you chose.\n{note}\nIf you did not sign up, ignore this message.\n",
 	"mail.registrationApproved.subject": "Your qinqin account was approved",
+	"mail.registrationApprovedProvider.body": "Your sign-up on {site} was approved. Sign in now with {provider}, as you did when you signed up.\n{note}\nIf you did not sign up, ignore this message.\n",
+	"mail.registrationApprovedProvider.subject": "Your qinqin account was approved",
 	"mail.registrationDenied.body": "Your sign-up on {site} was not approved, and what you entered was deleted.\n{note}\nIf you did not sign up, ignore this message.\n",
 	"mail.registrationDenied.subject": "Your qinqin sign-up was not approved",
 	"mail.registrationNote.body": "\nA message from the administrator:\n\n{message}\n",

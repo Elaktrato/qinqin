@@ -9,6 +9,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   have upgrade steps, under Security below (#574, #582).
 - **First start:** the update builds two database indexes once (#588, #589); on a large server it can take a few
   seconds.
+- **From v0.12.x, tested end to end (#425):** an in-app update through the host agent and a manual one (new
+  `QINQIN_IMAGE`, same compose file) keep accounts, sessions, cards, reviews, books, profile pictures and the off-site
+  backups; the server then runs as uid 10001 (see *Non-root server* under Security). Nothing to do for a named volume
+  or a bind mount root owns. A bind-mounted data directory your own account owns needs `chown -R` of what the old
+  server wrote in it before the first start, or the container restarts with a log line naming the file and the `chown`.
+- **The way back after an update** (previous image, pre-update server backup) now ends with a `chown`
+  ([Backup, recovery and the command line](https://github.com/Elaktrato/qinqin/wiki/Admin-backup-and-recovery#restoring-a-server-backup-offline)):
+  a server backup stores no owner, so one restored as root (any backup, old or new) leaves root's database in the
+  directory uid 10001 owns, and the new image then refuses to
+  start with a log line that names the file and the `chown` to run. After running an older image on the data, stop it
+  and run that `chown -R` before you start the new one again: files the older image wrote as root are not all checked.
+- **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
+  `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
+  the Updates page refreshes installed packs only.
 
 ## Changed
 
@@ -18,8 +32,40 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the
   Reader now shows its translations and explanations in the journal's explanation language (the Journal page's
   settings) instead of always in English.
+- **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
+  Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
+  default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per
+  group and for the whole server, and the page shows this month's spending. Learners see in Settings → AI that their
+  AI comes from the server, their budget, and that their text goes to the provider through the server's account. A
+  learner's own key still comes first and never counts toward a budget.
+- **Your server's own name, logo and legal pages (#339).** Server admin → Branding sets a name, a logo and an accent
+  colour for the sign-in screens, the browser tab (next to qinqin) and the mails, and holds the terms of use, privacy
+  policy and imprint, in each interface language. They are linked from the sign-in screens and the account menu. An
+  administrator can require acceptance of the terms: new users accept them when they sign up, and everyone else,
+  including people already signed in, before they can go on using the app, again with each new version of the terms.
+- **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
+  registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
+  sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.
+  Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
+  group or the server administrator role when the account is made. Only the listed values do anything, and an approval
+  never makes an administrator.
+- **The Android app works offline on a plain-http server (#456).** On a server reached over plain `http://` on
+  your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
+  offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a
+  session token instead of the cookie and follows the app's version, so update the app with the server. An https
+  server is unchanged. An app that already used such a server (or was installed before this version) moves over once nothing waits to be sent and it keeps no file only on the phone (Reader photos
+  or PDFs, second subtitles, video line clips, kept recordings), the next time it
+  starts; you then sign in once more. Servers allow the app with the new `QINQIN_APP_ORIGINS` (on by default; `none` turns it off).
 - **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
   texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
+- **The browser add-on downloads less in every tab (#595).** Each open page used to download your whole study
+  history (every card and every review of the workspace) as soon as it loaded. Now a page reads it only when you first
+  look up a word there, which the popup's word state needs; a page you never look anything up in downloads none of it.
+- **The repository no longer carries the large data files (#421).** The dictionaries, example sentences, frequency
+  list, pitch accents and KanjiVG parts are now zips on `data-*` releases, each with its licence and attribution
+  inside, pinned by SHA-256 in `plugins/data/remote-packs.tsv`. Nothing changes for servers: the image downloads and
+  checks them when it is built and still seeds offline. From a checkout, run `make data` once before seeding or
+  testing. A server without internet can install a pack's zip in Settings → Data.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.
@@ -50,8 +96,23 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   server exiting.
 - **Deleting a group clears its accepted-correction notices (#591).** A member's inbox no longer keeps "your
   correction was accepted" items for a deleted group's corrections, which opened nothing and named the gone group.
+- **Card browser fixes (#593).** The undo toast always closes again after you use Undo. Switching workspace during a
+  bulk change no longer shows the old workspace's cards or its undo, and a saved filter you pick right after typing
+  in the search field is no longer replaced by what you typed. A saved filter stored while you switch workspace stays
+  with its own workspace.
+- **Android app: a voice you install shows at once (#594).** After Settings, Audio, Open voice settings, coming back
+  to the app asks the phone again: a Chinese or Japanese voice installed there is used without reloading the app.
+  Checking which voice the phone has also no longer runs on the screen's thread.
+- **Android app: re-planning reminders reschedules only what changed (#594).** Opening the app, or coming back to it,
+  re-plans the study reminders; this used to cancel every reminder and schedule them all again. Now only the
+  reminders whose time or text changed are rescheduled, in one step. Re-planning still removes the reminders already
+  showing, so no old count stays in the shade. With an older app version the reminders are re-planned as before.
 
 ## Security
+
+- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65 signatures
+  first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device
+  makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

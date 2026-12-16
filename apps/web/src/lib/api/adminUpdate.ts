@@ -29,15 +29,18 @@ export interface UpdateStatus {
 }
 
 export function getUpdateStatus(): Promise<UpdateStatus> {
-	return api('/api/admin/update');
+	return api<UpdateStatus, 'GET /api/admin/update'>('/api/admin/update');
 }
 
 export function patchUpdateSettings(patch: Partial<UpdateStatus['settings']>): Promise<UpdateStatus> {
-	return api('/api/admin/update/settings', { method: 'PATCH', body: patch });
+	return api<UpdateStatus, 'PATCH /api/admin/update/settings'>('/api/admin/update/settings', {
+		method: 'PATCH',
+		body: patch
+	});
 }
 
 export function checkUpdateNow(): Promise<UpdateStatus> {
-	return api('/api/admin/update/check', { method: 'POST' });
+	return api<UpdateStatus, 'POST /api/admin/update/check'>('/api/admin/update/check', { method: 'POST' });
 }
 
 // Applying an update through the deployment provider (#153, #155, docs/contracts/updates/apply.json).
@@ -118,17 +121,25 @@ export interface ApplyRequest {
 }
 
 export function getApplyStatus(): Promise<ApplyStatus> {
-	return api('/api/admin/update/apply');
+	return api<ApplyStatus, 'GET /api/admin/update/apply'>('/api/admin/update/apply');
 }
 
 export function applyUpdate(body: ApplyRequest): Promise<{ attempt: UpdateAttempt; waitSeconds: number }> {
-	return api('/api/admin/update/apply', { method: 'POST', body });
+	return api<{ attempt: UpdateAttempt; waitSeconds: number }, 'POST /api/admin/update/apply'>(
+		'/api/admin/update/apply',
+		{ method: 'POST', body }
+	);
 }
 
 export function testUpdateProvider(): Promise<{ ok: boolean; reason?: ProviderFailure }> {
-	return api('/api/admin/update/provider/test', { method: 'POST' });
+	return api<{ ok: boolean; reason?: ProviderFailure }, 'POST /api/admin/update/provider/test'>(
+		'/api/admin/update/provider/test',
+		{ method: 'POST' }
+	);
 }
 
 export function runSeed(): Promise<{ seed: ApplyStatus['seed'] }> {
-	return api('/api/admin/update/seed', { method: 'POST' });
+	return api<{ seed: ApplyStatus['seed'] }, 'POST /api/admin/update/seed'>('/api/admin/update/seed', {
+		method: 'POST'
+	});
 }

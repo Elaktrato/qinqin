@@ -129,6 +129,11 @@ func attaches(m pack.Manifest) bool {
 // error. Then the data packages of the seeded packs are built (and any
 // other package a reconcile finds missing or stale) before seed returns.
 func seed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, out io.Writer) error {
+	for _, root := range roots {
+		if w := remotePacksWarning(root); w != "" {
+			fmt.Fprintln(out, w)
+		}
+	}
 	found, err := findPacks(roots)
 	if err != nil {
 		return err

@@ -48,5 +48,5 @@ export function searchOwn(workspaceId: number, q: string, opts: OwnSearchOptions
 	if (opts.source) params.set('source', opts.source);
 	if (opts.limit !== undefined) params.set('limit', String(opts.limit));
 	if (opts.offset) params.set('offset', String(opts.offset));
-	return api<OwnAnswer>(`/api/search/own?${params.toString()}`);
+	return api<OwnAnswer, 'GET /api/search/own'>(`/api/search/own?${params.toString()}`);
 }

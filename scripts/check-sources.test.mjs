@@ -57,6 +57,18 @@ test('a pack without manifest, or with empty license/attribution, is reported', 
 	assert.match(out, /plugins\/samples\/mini\/manifest\.json: "attribution" is missing or empty/);
 });
 
+test('a pinned remote pack that is not fetched is one problem naming make data (#421)', () => {
+	const root = repo(okPacks());
+	writeFileSync(join(root, 'plugins/data/remote-packs.tsv'), '# id\tversion\n' + 'pack-a\t1\t1\tx\ty\nghost\t1\t1\tx\ty\n');
+	assert.deepEqual(checkSources(root), ['plugins/data: the remote packs ghost are missing; run make data']);
+});
+
+test("a dot-folder under plugins/data is a tool's state, not a pack (#421)", () => {
+	const p = okPacks();
+	p['plugins/data/.fetched'] = null;
+	assert.deepEqual(checkSources(repo(p)), []);
+});
+
 test('a bundled pack missing from the docs is reported; a sample need not be', () => {
 	const p = okPacks();
 	p['plugins/data/pack-c'] = { id: 'pack-c', ...GOOD };

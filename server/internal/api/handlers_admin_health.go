@@ -89,7 +89,7 @@ func (s *adminAPI) handleAdminHealth(w http.ResponseWriter, r *http.Request) {
 	if r.Context().Err() != nil {
 		return
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"report": rep, "repairing": s.health.list()})
+	writeJSON(w, http.StatusOK, map[string]any{"report": *rep, "repairing": s.health.list()})
 }
 
 // handleAdminHealthRepair serves POST /api/admin/health/repair

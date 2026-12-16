@@ -17,3 +17,8 @@ export function relatedWords(entry: Entry): string[] {
 	}
 	return out;
 }
+
+/** A character's words (#361): the search hits that start with it, never the character itself, at most `max`. */
+export function wordsStartingWith<T extends { written: string }>(hits: readonly T[], char: string, max: number): T[] {
+	return hits.filter((h) => h.written !== char && h.written.startsWith(char)).slice(0, max);
+}

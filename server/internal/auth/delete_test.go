@@ -80,10 +80,15 @@ var seedSQL = map[string][]string{
 	"dictionaries": {`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, scope, owner_user_id, installed_by, local)
 		VALUES ('~u' || ?1 || '.seed', 'd', '1', 'CC0', 'a', 't', 'personal', ?1, ?1, 1)`},
 	"user_storage_quotas": {`INSERT INTO user_storage_quotas (user_id, total_bytes, updated_at) VALUES (?1, 100, 't')`},
+	// #342: an AI budget for the account and its use of the server's key.
+	"user_ai_budgets": {`INSERT INTO user_ai_budgets (user_id, calls, updated_at) VALUES (?1, 10, 't')`},
+	"ai_server_usage": {`INSERT INTO ai_server_usage (user_id, month, calls) VALUES (?1, '2026-12', 1)`},
 	// #320: an announcement the user wrote (kept, author cleared) and the
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
 		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
+	// #339: the user accepted the first version of the terms.
+	"terms_acceptances": {`INSERT INTO terms_acceptances (user_id, version, accepted_at) VALUES (?1, 1, 't')`},
 	// #329: the user blocks the first account and has a warning; reports and
 	// hidden content are kept tables (internal/safety's deletion test).
 	"user_blocks":     {`INSERT INTO user_blocks (user_id, target_id, created_at) SELECT ?1, MIN(id), 't' FROM users WHERE id <> ?1 HAVING MIN(id) IS NOT NULL`},
@@ -456,6 +461,12 @@ func TestExportAndRestoreDecisionsPerTable(t *testing.T) {
 			// #314: bookkeeping of what a default wrote; after a restore every value counts as the user's own.
 			if tb.Export != auth.ExportSkip || tb.Restore != auth.RestoreDrop {
 				t.Errorf("default_marks: skip export (bookkeeping), drop on restore")
+			}
+		case tb.Name == "terms_acceptances":
+			// #339: the record of the terms the person accepted, listed in the
+			// export for information; a restore never changes what this server recorded.
+			if tb.Export != auth.ExportRows || tb.Restore != auth.RestoreKeep {
+				t.Errorf("%s: exported for information, kept on restore", tb.Name)
 			}
 		case tb.Name == "user_blocks" || tb.Name == "safety_warnings":
 			// #329: listed in account.json for information (the ids are this

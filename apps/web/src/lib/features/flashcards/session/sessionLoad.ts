@@ -76,14 +76,18 @@ export function sessionConfigPresent(): boolean {
 }
 
 /** levelEntriesRequest loads the configured level, or nothing in decks mode. */
-export async function levelEntriesRequest(c: StudySessionController, language: string | null): Promise<LevelRequest> {
+export async function levelEntriesRequest(
+	c: StudySessionController,
+	d: SessionDeps,
+	language: string | null
+): Promise<LevelRequest> {
 	const config = c.config;
 	if (config.mode !== 'levels') return { entries: [], unit: 'word' };
 	if (config.schemeId === null || config.levelName === null) {
 		return Promise.reject(new UserError('study.session.levelUnset'));
 	}
 
-	const schemes = await getSchemes();
+	const schemes = await getSchemes(d.session.caches.schemeList);
 	const scheme = schemes.find((candidate) => candidate.id === config.schemeId && candidate.language === language);
 	if (scheme !== undefined && config.levelName !== null) {
 		c.sessionLevel = t('study.session.levelName', { scheme: scheme.name, level: config.levelName });
@@ -161,7 +165,7 @@ export async function newCardOrder(
 		},
 		{
 			packs: getFrequencyPacks,
-			schemes: getSchemes,
+			schemes: () => getSchemes(session.caches.schemeList),
 			ranks: (language, ids) => loadRanks(session.caches.ranks, language, ids),
 			levelKeys: (scheme) => loadLevelKeys(session.caches.levelItems, scheme)
 		}

@@ -255,3 +255,22 @@ func (r *Registry) AADFor(userID int64, provider string) (string, error) {
 	}
 	return KeyAADCustom(userID, provider, sp.BaseURL), nil
 }
+
+// ServerAADFor is the ServerKeyStore hook (#342): built-in ids use
+// ServerKeyAAD, custom ids bind their current base URL, anything else is an
+// error that leaves the key undecryptable.
+func (r *Registry) ServerAADFor(provider string) (string, error) {
+	for _, b := range Builtins() {
+		if b.ID == provider {
+			return ServerKeyAAD(provider), nil
+		}
+	}
+	if r.Custom == nil || !strings.HasPrefix(provider, customIDPrefix) {
+		return "", ErrUnknownProvider
+	}
+	sp, err := r.Custom.Get(context.Background(), provider)
+	if err != nil {
+		return "", err
+	}
+	return ServerKeyAADCustom(provider, sp.BaseURL), nil
+}

@@ -44,12 +44,15 @@ jobs:
             ~/.gradle/wrapper
           key: gradle-${{ runner.os }}-${{ hashFiles('apps/android/android/**/*.gradle', 'apps/android/android/gradle/wrapper/gradle-wrapper.properties', 'apps/android/package-lock.json') }}
           restore-keys: gradle-${{ runner.os }}-
-      # cap sync writes the Capacitor plugins' Gradle projects the app module includes; the first-run screen it copies
-      # is the shell's own small page (scripts/build-first-run.mjs), not the web app. Maven Central answers 429 to
+      # cap sync writes the Capacitor plugins' Gradle projects the app module includes; the unit tests need no page,
+      # so it copies only the shell's own first-run screen, not the web app (QINQIN_WITHOUT_WEB_APP,
+      # scripts/build-first-run.mjs). Maven Central answers 429 to
       # shared runner addresses now and then: a build that failed on the network is tried again (twice), as in
       # android-emulator.yml; any other failure (a compile error, a failing test) stops at once.
       - name: Java unit tests
         working-directory: apps/android
+        env:
+          QINQIN_WITHOUT_WEB_APP: "1"
         run: |
           set -o pipefail
           npm ci

@@ -4,6 +4,7 @@
  * the URL is computed rather than shipped as a map. It is not in the web bundle.
  */
 import type { StrokeCache } from '#lib/context/caches.ts';
+import { apiUrl } from '#lib/api/origin.ts';
 
 /**
  * usableLang is the language code the route accepts (two or three lower-case letters), else null: a profile
@@ -50,7 +51,7 @@ export function fetchStrokeData(
 	const pending = (async (): Promise<StrokeResult> => {
 		let response: Response;
 		try {
-			response = await fetchFn(strokeUrl(ch, lang));
+			response = await fetchFn(apiUrl(strokeUrl(ch, lang)));
 		} catch {
 			return { kind: 'error', unreachable: true };
 		}

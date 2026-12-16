@@ -13,7 +13,9 @@
 	} from '#lib/api/ai.ts';
 	import { aiErrorView } from '#lib/features/journal/aiErrors.ts';
 	import { t } from '#lib/i18n/index.ts';
+	import { useSession } from '#lib/context/context.ts';
 	import AiProviderForm from './AiProviderForm.svelte';
+	import AiServerPanel from './AiServerPanel.svelte';
 	import { aiSettingsView, modelSuggestions } from './aiSettingsView';
 	import { Button, ConfirmSheet, Field, Row, Section, Tag } from '#lib/ui/index.ts';
 
@@ -27,7 +29,10 @@
 	let editingModel = $state<string | null>(null);
 	let modelDraft = $state('');
 
-	const view = $derived(status && registry ? aiSettingsView(status, registry) : null);
+	const session = useSession();
+	const view = $derived(
+		status && registry ? aiSettingsView(status, registry, session.permissions.can('aiOwnKey')) : null
+	);
 	const removingRow = $derived(view?.rows.find((r) => r.id === confirmingRemove) ?? null);
 
 	async function load(): Promise<void> {
@@ -123,6 +128,9 @@
 	{/if}
 	{#if view.banner}
 		<p class="banner">{view.banner}</p>
+	{/if}
+	{#if view.server}
+		<AiServerPanel panel={view.server} />
 	{/if}
 
 	{#if view.rows.length > 0}

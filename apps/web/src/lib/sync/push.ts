@@ -62,7 +62,7 @@ export function stampOf(nowMs: number, knownAt: string | undefined): string {
 
 /** sendPush posts one push body. */
 export function sendPush(body: Record<string, unknown>): Promise<PushResult> {
-	return api<PushResult>('/api/sync/push', { method: 'POST', body });
+	return api<PushResult, 'POST /api/sync/push'>('/api/sync/push', { method: 'POST', body });
 }
 
 /** skippedOf: the rows of a push answer that were not applied. */

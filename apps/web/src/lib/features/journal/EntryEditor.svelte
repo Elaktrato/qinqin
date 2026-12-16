@@ -1,38 +1,26 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
-	import { formatDate, formatDay, formatNumber } from '#lib/i18n/format.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { onDestroy, onMount, tick, untrack } from 'svelte';
 	import { beforeNavigate, goto } from '$app/navigation';
-	import OverallReview from './OverallReview.svelte';
-	import ReviewText from './ReviewText.svelte';
 	import JournalMargin from './JournalMargin.svelte';
 	import CorrectionSheet from './CorrectionSheet.svelte';
+	import EntryWriteForm from './EntryWriteForm.svelte';
+	import EntryReviewView from './EntryReviewView.svelte';
 	import { corrections } from './corrections';
 	import { journalEntriesFor } from './journalEntries.svelte';
-	import Field from '#lib/ui/Field.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { ConfirmSheet, IconButton, Sheet } from '#lib/ui/index.ts';
-	import { aiErrorView, type AiErrorView } from './aiErrors';
+	import type { AiErrorView } from './aiErrors';
 	import { anchorAnnotations, isOutdated, originalCounts } from './anchor';
 	import { requestReview } from './api';
-	import { AUTOSAVE_MS, MAX_REVIEW_CHARS, codePoints, journalEventDue } from './entryDraft';
-	import {
-		ENTRY_MAX_CHARS,
-		aiButtonGate,
-		entryTitle,
-		plainText,
-		canGotoAfterFirstSave,
-		editorTarget,
-		isEntryGone,
-		navigationPlan,
-		tooLongHint,
-		reviewAnnouncement,
-		saveStatusText,
-		type SaveState
-	} from './editorLogic';
-	import { pollForReview } from './reviewPoll';
+	import { codePoints, journalEventDue } from './entryDraft';
+	import { EntryDraft } from './entryDraftState.svelte';
+	import { aiButtonGate, entryTitle, canGotoAfterFirstSave, editorTarget, reviewAnnouncement } from './editorLogic';
+	import { LeaveGuard } from './leaveGuard';
+	import { runEntryReview } from './reviewRun';
 	import { journalHref, newEntryHref } from './route';
 	import { followPhoneFrame } from '#lib/frame/breakpoint.ts';
 	import {
@@ -44,13 +32,12 @@
 		recordJournalEvent,
 		saveEntry
 	} from './store';
-	import type { JournalEntry, Review } from './types';
+	import type { Review } from './types';
 	import { useSession } from '#lib/context/context.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { romanisationsOf } from '#lib/languages/romanisation.ts';
 	import { loadProviderNames } from './providerNames';
-	import FollowupThread from './followups/FollowupThread.svelte';
 	import { askFollowup, getFollowups, markNotMistake } from './followups/api';
 	import { hidesRomanisation } from './followups/followups';
 	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
@@ -81,22 +68,33 @@
 	const aborter = new AbortController();
 	let destroyed = false;
 	let internalNav = false; // our own address change after the first save
-	let gone = false; // the entry was deleted: stop saving it
 
-	let entry = $state<JournalEntry | null>(null);
+	// The entry, its fields and the autosave (entryDraftState.svelte.ts).
+	const draft = new EntryDraft({
+		timers: session.deps.timers,
+		save: (snapshot, opts) => saveEntry(ws, snapshot, opts),
+		saved: async (saved, { firstSave, textChanged }) => {
+			journalEntriesFor(session.caches.journalEntries, ws).upsert(saved);
+			if (textChanged) void recordEvent(saved.id);
+			if (firstSave && canGotoAfterFirstSave({ destroyed, routeEntryId: entryId })) {
+				// The address now names the entry, so a reload comes back to it.
+				internalNav = true;
+				try {
+					await goto(journalHref({ view: 'entry', id: saved.id }), {
+						replace: true,
+						reset: false
+					});
+				} finally {
+					internalNav = false;
+				}
+			}
+		},
+		errorText: (err) => errorText(err, t('journal.save.error'))
+	});
+	const flush = (opts: { keepalive?: boolean } = {}): Promise<boolean> => draft.flush(opts);
+
 	let originals = $state<Record<string, number>>({});
 	let loadState = $state<'loading' | 'ready' | 'notfound' | 'error'>('loading');
-	let title = $state('');
-	let text = $state('');
-	let date = $state('');
-	let persisted = $state(false); // the entry exists on the server
-	let savedText = '';
-	let dirty = false;
-	let saveState = $state<SaveState>('idle');
-	/** Why the last save failed (catalogue text, record 0001). */
-	let saveError = $state('');
-	let timer: ReturnType<typeof setTimeout> | undefined;
-	let saveChain: Promise<boolean> = Promise.resolve(true);
 
 	let mode = $state<'edit' | 'review'>('edit');
 	let review = $state<Review | null>(null);
@@ -109,10 +107,9 @@
 
 	let textarea = $state<HTMLTextAreaElement>();
 	let heading = $state<HTMLHeadingElement>();
-	let reviewHeading = $state<HTMLHeadingElement>();
 	// The entry's share sheet (#362: opened from the share icon in the head).
 	let shareOpen = $state(false);
-	let reviewText = $state<{ focusAnnotation(id: string): Promise<void> }>();
+	let reviewView = $state<{ focusHeading(): void; focusAnnotation(id: string): Promise<void> | undefined }>();
 	let openCorrectionId = $state<string | null>(null);
 	let explanationLang = $state('en');
 	let phone = $state(false);
@@ -120,11 +117,11 @@
 	let ideasSheet = $state(false);
 	let margin = $state<HTMLElement | null>(null);
 
-	const chars = $derived(codePoints(text));
+	const chars = $derived(codePoints(draft.text));
 	const reviewGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true }));
 	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false }));
-	const anchoring = $derived(review ? anchorAnnotations(text, review.annotations, originals) : null);
-	const outdated = $derived(review ? isOutdated(text, review) : false);
+	const anchoring = $derived(review ? anchorAnnotations(draft.text, review.annotations, originals) : null);
+	const outdated = $derived(review ? isOutdated(draft.text, review) : false);
 	const correctionsList = $derived(review && anchoring ? corrections(review, anchoring) : []);
 
 	// The follow-up questions of the current review (#298): one state per
@@ -132,9 +129,9 @@
 	let followups = $state<FollowupsState | null>(null);
 	let providerNames = $state<Map<string, string> | null>(null);
 	$effect(() => {
-		const id = entry?.id;
+		const id = draft.entry?.id;
 		const at = review?.createdAt;
-		if (!id || !at || !persisted) {
+		if (!id || !at || !draft.persisted) {
 			followups = null;
 			return;
 		}
@@ -159,70 +156,9 @@
 	});
 	const askContext = $derived<AskContext | undefined>(
 		followups
-			? { state: followups, textOf: () => text, available: aiAvailable, banner: aiBanner, providerNames }
+			? { state: followups, textOf: () => draft.text, available: aiAvailable, banner: aiBanner, providerNames }
 			: undefined
 	);
-	function touch(): void {
-		dirty = true;
-		saveState = 'dirty';
-		clearTimeout(timer);
-		timer = setTimeout(() => void flush(), AUTOSAVE_MS);
-	}
-
-	/** Saves now if there is anything unsaved; resolves false when the save failed. */
-	function flush(opts: { keepalive?: boolean } = {}): Promise<boolean> {
-		clearTimeout(timer);
-		saveChain = saveChain.then(() => doSave(opts));
-		return saveChain;
-	}
-
-	async function doSave(opts: { keepalive?: boolean } = {}): Promise<boolean> {
-		if (!entry || !dirty || gone) return true;
-		// Nothing typed yet: an untouched new entry is never created.
-		if (!persisted && title.trim() === '' && text.trim() === '') {
-			dirty = false;
-			saveState = 'idle';
-			return true;
-		}
-		dirty = false;
-		saveState = 'saving';
-		// The server refuses control characters and a title over its limit: send what it takes.
-		const snapshot: JournalEntry = {
-			...entry,
-			title: entryTitle(title),
-			text: plainText(text),
-			date: date || entry.date
-		};
-		const textChanged = snapshot.text !== savedText;
-		try {
-			const saved = await saveEntry(ws, snapshot, opts);
-			journalEntriesFor(session.caches.journalEntries, ws).upsert(saved);
-			entry = saved;
-			savedText = saved.text;
-			const firstSave = !persisted;
-			persisted = true;
-			if (textChanged) void recordEvent(saved.id);
-			saveState = dirty ? 'dirty' : 'saved';
-			if (firstSave && canGotoAfterFirstSave({ destroyed, routeEntryId: entryId })) {
-				// The address now names the entry, so a reload comes back to it.
-				internalNav = true;
-				try {
-					await goto(journalHref({ view: 'entry', id: saved.id }), {
-						replace: true,
-						reset: false
-					});
-				} finally {
-					internalNav = false;
-				}
-			}
-			return true;
-		} catch (err) {
-			dirty = true;
-			saveError = errorText(err, t('journal.save.error'));
-			saveState = 'error';
-			return false;
-		}
-	}
 
 	async function recordEvent(id: string): Promise<void> {
 		const now = new Date();
@@ -236,7 +172,6 @@
 	}
 
 	async function load(id: string | null): Promise<void> {
-		clearTimeout(timer);
 		await flush();
 		mode = 'edit';
 		review = null;
@@ -247,18 +182,11 @@
 		failure = null;
 		confirmingDelete = false;
 		deleteError = '';
-		saveState = 'idle';
-		dirty = false;
-		gone = false;
+		draft.reset();
 		originals = {};
 		if (id === null) {
 			const fresh = newEntry('typed', session.zone.day());
-			entry = fresh;
-			title = entryTitle(initialTitle);
-			text = '';
-			date = fresh.date;
-			persisted = false;
-			savedText = '';
+			draft.startNew(fresh, entryTitle(initialTitle));
 			loadState = 'ready';
 			await tick();
 			(initialTitle ? textarea : heading)?.focus();
@@ -268,29 +196,24 @@
 		try {
 			const found = await getEntry(ws, id);
 			if (!found) {
-				entry = null;
+				draft.clear();
 				loadState = 'notfound';
 				return;
 			}
-			entry = found;
-			title = found.title;
-			text = found.text;
-			date = found.date;
-			persisted = true;
-			savedText = found.text;
+			draft.startLoaded(found);
 			loadState = 'ready';
 			getReview(ws, id).then(
 				(r) => {
-					if (entry?.id !== id) return;
+					if (draft.entry?.id !== id) return;
 					review = r;
 					// The reviewed text is only known while the text is unchanged.
-					originals = r && !isOutdated(text, r) ? originalCounts(text, r.annotations) : {};
-					if (r && !isOutdated(text, r)) mode = 'review';
+					originals = r && !isOutdated(draft.text, r) ? originalCounts(draft.text, r.annotations) : {};
+					if (r && !isOutdated(draft.text, r)) mode = 'review';
 				},
 				() => {}
 			);
 		} catch {
-			entry = null;
+			draft.clear();
 			loadState = 'error';
 		}
 	}
@@ -302,7 +225,7 @@
 		// Read so that a new title (Ideas → Start an entry) re-runs the effect.
 		void editorTarget(entryId, initialTitle);
 		untrack(() => {
-			if (id !== null && id === entry?.id) return;
+			if (id !== null && id === draft.entry?.id) return;
 			void load(id);
 		});
 	});
@@ -311,62 +234,31 @@
 		review = r;
 		openCorrectionId = null;
 		correctionSheet = false;
-		if (entry) journalEntriesFor(session.caches.journalEntries, ws).setReview(entry.id, r);
+		if (draft.entry) journalEntriesFor(session.caches.journalEntries, ws).setReview(draft.entry.id, r);
 		mode = 'review';
-		originals = isOutdated(text, r) ? {} : originalCounts(text, r.annotations);
-		const a = anchorAnnotations(text, r.annotations, originals);
+		originals = isOutdated(draft.text, r) ? {} : originalCounts(draft.text, r.annotations);
+		const a = anchorAnnotations(draft.text, r.annotations, originals);
 		reviewStatus = reviewAnnouncement(a.placed.length + a.listOnly.length, a.missing.length);
-		void tick().then(() => reviewHeading?.focus());
+		void tick().then(() => reviewView?.focusHeading());
 	}
 
 	async function runReview(): Promise<void> {
-		if (!entry || reviewing || !reviewGate.enabled) return;
-		const id = entry.id;
-		failure = null;
-		reviewStatus = '';
-		if (!(await flush())) {
-			failure = {
-				text: t('journal.editor.notSent'),
-				settingsLink: false,
-				offlineInstead: false,
-				poll: false
-			};
-			return;
-		}
-		reviewing = true;
-		reviewStatus = t('journal.editor.reviewing');
-		const since = review?.createdAt ?? '';
-		try {
-			const r = await requestReview(ws, id, aborter.signal);
-			if (entry?.id === id) setReview(r);
-		} catch (err) {
-			if (destroyed) return;
-			const view = aiErrorView(err, 'review');
-			if (isEntryGone(err) && view.text === t('journal.ai.entryGone')) markGone();
-			if (view.poll) {
-				reviewStatus = t('journal.editor.stillWaiting');
-				const late = await pollForReview(() => getReview(ws, id), since, {
-					signal: aborter.signal
-				});
-				if (destroyed) return;
-				if (late) {
-					if (entry?.id === id) setReview(late);
-					return;
-				}
-			}
-			reviewStatus = '';
-			if (entry?.id === id) failure = view;
-		} finally {
-			reviewing = false;
-		}
-	}
-
-	/** The entry no longer exists on the server: keep the text on screen, but stop saving. */
-	function markGone(): void {
-		gone = true;
-		dirty = false;
-		clearTimeout(timer);
-		saveState = 'idle';
+		if (!draft.entry || reviewing || !reviewGate.enabled) return;
+		const id = draft.entry.id;
+		await runEntryReview({
+			flush: () => flush(),
+			request: (signal) => requestReview(ws, id, signal),
+			stored: () => getReview(ws, id),
+			since: () => review?.createdAt ?? '',
+			signal: aborter.signal,
+			destroyed: () => destroyed,
+			current: () => draft.entry?.id === id,
+			busy: (on) => (reviewing = on),
+			status: (text) => (reviewStatus = text),
+			failure: (view) => (failure = view),
+			apply: setReview,
+			gone: () => draft.markGone()
+		});
 	}
 
 	async function backToEdit(): Promise<void> {
@@ -379,7 +271,7 @@
 
 	function showReview(): void {
 		mode = 'review';
-		void tick().then(() => reviewHeading?.focus());
+		void tick().then(() => reviewView?.focusHeading());
 	}
 
 	async function startFromIdea(ideaTitle: string): Promise<void> {
@@ -394,43 +286,28 @@
 	}
 
 	async function confirmDelete(): Promise<void> {
+		const entry = draft.entry;
 		if (!entry || deleting) return;
-		clearTimeout(timer);
-		dirty = false;
 		deleting = true;
 		deleteError = '';
-		gone = true;
 		try {
-			// A save that is already on its way must land before the delete, not after.
-			await saveChain.catch(() => false);
-			if (persisted) await deleteEntry(ws, entry.id);
+			await draft.stopForDelete();
+			if (draft.persisted) await deleteEntry(ws, entry.id);
 			journalEntriesFor(session.caches.journalEntries, ws).remove(entry.id);
 			await goto(journalHref({ view: 'list' }));
 		} catch {
-			gone = false;
+			draft.deleteFailed();
 			deleteError = t('journal.editor.deleteFailed');
 			deleting = false;
 		}
 	}
 
-	let leaving = false;
-	beforeNavigate((nav) => {
-		// Closing the tab or reloading cannot wait; pagehide sends a keepalive save.
-		if (nav.type === 'leave' || leaving || internalNav || deleting || navigationPlan(saveState) === 'proceed') {
-			void flush();
-			return;
-		}
-		// Moving inside the app: finish the save first, and ask if it fails.
-		const target = nav.to?.url;
-		nav.cancel();
-		leaving = true;
-		void flush().then(async (ok) => {
-			if (ok || confirm(t('journal.editor.leaveUnsaved'))) {
-				if (target) await goto(target);
-			}
-			leaving = false;
-		});
+	const leaveGuard = new LeaveGuard({
+		flush: () => flush(),
+		confirm: () => confirm(t('journal.editor.leaveUnsaved')),
+		goto: (url) => goto(url)
 	});
+	beforeNavigate((nav) => leaveGuard.before(nav, draft.saveState, internalNav || deleting));
 
 	onDestroy(() => {
 		destroyed = true;
@@ -446,7 +323,7 @@
 		openCorrectionId = id;
 		if (id === null) return;
 		if (phone) correctionSheet = true;
-		else void reviewText?.focusAnnotation(id);
+		else void reviewView?.focusAnnotation(id);
 	}
 
 	const sheetCorrections = $derived(correctionsList.filter((c) => c.state === 'placed'));
@@ -487,9 +364,9 @@
 	<div class="page">
 		<div class="head">
 			<IconButton icon="back" label={t('journal.editor.back')} href={journalHref({ view: 'list' })} />
-			{#if entry && loadState === 'ready'}
-				<span class="day">{formatDay(date, { day: 'numeric', month: 'long' })}</span>
-				{#if persisted && session.permissions.can('shareJournal')}
+			{#if draft.entry && loadState === 'ready'}
+				<span class="day">{formatDay(draft.date, { day: 'numeric', month: 'long' })}</span>
+				{#if draft.persisted && session.permissions.can('shareJournal')}
 					<IconButton icon="share" label={t('journalShare.panel.title')} onclick={() => (shareOpen = true)} />
 				{/if}
 			{/if}
@@ -501,182 +378,59 @@
 			<h1>{t('journal.editor.notFound')}</h1>
 			<p>{t('journal.editor.notFoundHint')}</p>
 			<p><a href={journalHref({ view: 'list' })}>{t('journal.editor.backToList')}</a></p>
-		{:else if loadState === 'error' || !entry}
+		{:else if loadState === 'error' || !draft.entry}
 			<p class="error" role="alert">{t('journal.editor.loadFailed')}</p>
 			<Button variant="secondary" onclick={() => load(entryId)}>{t('journal.list.retry')}</Button>
 		{:else}
 			<h1 bind:this={heading} tabindex="-1" class="visually-hidden">
-				{persisted ? t('journal.editor.entry') : t('journal.editor.new')}
+				{draft.persisted ? t('journal.editor.entry') : t('journal.editor.new')}
 			</h1>
 
 			{#if mode === 'edit'}
-				<form class="editor" onsubmit={(e) => e.preventDefault()}>
-					<div class="top">
-						<Field
-							label={t('journal.editor.date')}
-							type="date"
-							bind:value={date}
-							required
-							oninput={touch}
-							onblur={() => void flush()}
-						/>
-						<Field
-							label={t('journal.editor.titleLabel')}
-							data-testid="journal-title"
-							lang={studyLanguage}
-							bind:value={title}
-							maxlength={200}
-							oninput={touch}
-							onblur={() => void flush()}
-						/>
-					</div>
-					<Field
-						label={t('journal.editor.entry')}
-						multiline
-						lang={studyLanguage}
-						data-testid="journal-entry"
-						bind:value={text}
-						bind:element={textarea}
-						maxlength={ENTRY_MAX_CHARS}
-						style="min-height: 18rem; line-height: 1.9"
-						aria-describedby="entry-count"
-						oninput={touch}
-						onblur={() => void flush()}
-					/>
-					<p id="entry-count" class="count" class:over={chars > MAX_REVIEW_CHARS}>
-						{t('journal.editor.count', { count: formatNumber(chars), max: formatNumber(MAX_REVIEW_CHARS) })}
-					</p>
-					{#if chars > MAX_REVIEW_CHARS}
-						<p class="count over">{tooLongHint(chars)}</p>
-					{/if}
-					{#if text.length >= ENTRY_MAX_CHARS}
-						<p class="count over">{t('journal.editor.longest')}</p>
-					{/if}
-				</form>
-				<p class="foot" aria-live="polite">
-					{saveStatusText(saveState)
-						? t('journal.editor.foot', {
-								count: formatNumber(chars),
-								status: saveState === 'error' ? saveError : saveStatusText(saveState)
-							})
-						: formatNumber(chars)}
-				</p>
-				{#if saveState === 'error'}
-					<Button variant="plain" onclick={() => void flush()}>{t('journal.editor.save')}</Button>
-				{/if}
-				<!-- #362 part 2 (JournalEditor board): Review as the one wide primary, the rest as quiet text actions. -->
-				<Button
-					variant="primary"
-					wide
-					onclick={runReview}
-					disabled={reviewing || !reviewGate.enabled}
-					aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
-				>
-					{reviewing ? t('journal.editor.reviewingShort') : t('journal.editor.review')}
-				</Button>
-				<div class="actions">
-					<Button variant="plain" href={journalHref({ view: 'photo' })}>{t('journal.editor.photo')}</Button>
-					<Button
-						variant="plain"
-						onclick={openIdeas}
-						disabled={!ideasGate.enabled}
-						aria-describedby={ideasGate.hint ? 'ideas-hint' : undefined}
-					>
-						{t('journal.ideas.title')}
-					</Button>
-					{#if review}
-						<Button variant="plain" onclick={showReview}>
-							{t('journal.margin.corrections', { count: correctionsList.length })}
-						</Button>
-					{/if}
-				</div>
-				{#if reviewGate.hint && !reviewGate.enabled}
-					<p id="review-hint" class="hint">
-						{reviewGate.hint}{#if reviewGate.settingsLink}
-							{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-					</p>
-				{/if}
-				{#if ideasGate.hint && !ideasGate.enabled}
-					<p id="ideas-hint" class="hint">{ideasGate.hint}</p>
-				{/if}
-				{#if review && outdated}
-					<div class="outdated">
-						<p>{t('journal.editor.outdated')}</p>
-						<Button variant="plain" onclick={runReview} disabled={reviewing || !reviewGate.enabled}>
-							{t('journal.editor.reviewAgain')}
-						</Button>
-						<Button variant="plain" onclick={showReview}>
-							{t('journal.margin.corrections', { count: correctionsList.length })}
-						</Button>
-					</div>
-				{/if}
-			{:else if review && anchoring}
-				<!-- #362 part 2 (JournalReview board): the review of the entry, its corrections in the text, the overall
-				     review under section headings, Edit and Review again as quiet text actions. -->
-				<h2 class="review-title" bind:this={reviewHeading} tabindex="-1">{t('journal.editor.review')}</h2>
-				<p class="meta">
-					{formatDay(date, { dateStyle: 'full' })}{#if title.trim()}
-						· <span lang={studyLanguage}>{title.trim()}</span>{/if}
-				</p>
-				{#if outdated}
-					<div class="outdated">
-						<p>{t('journal.editor.outdated')}</p>
-						<Button
-							variant="plain"
-							onclick={runReview}
-							disabled={reviewing || !reviewGate.enabled}
-							aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
-						>
-							{t('journal.editor.reviewAgain')}
-						</Button>
-					</div>
-				{/if}
-				{#if phone && sheetCorrections.length > 0}
-					<Button
-						variant="plain"
-						onclick={() => {
-							openCorrection(sheetCorrections[0].annotation.id);
-							correctionSheet = true;
-						}}
-					>
-						{t('journal.sheet.open', { count: sheetCorrections.length })}
-					</Button>
-				{/if}
-				<ReviewText
-					bind:this={reviewText}
-					{text}
-					placed={anchoring.placed}
-					annotations={review.annotations}
-					openId={openCorrectionId}
-					onopen={openCorrection}
-					studyLang={studyLanguage ?? language}
+				<EntryWriteForm
+					{draft}
+					bind:textarea
+					{chars}
+					{studyLanguage}
+					{reviewGate}
+					{ideasGate}
+					{reviewing}
+					hasReview={review !== null}
+					{outdated}
+					correctionCount={correctionsList.length}
+					onreview={runReview}
+					onideas={openIdeas}
+					onshowreview={showReview}
 				/>
-				<OverallReview {review} {explanationLang} />
-				{#if followups}
-					<FollowupThread
-						state={followups}
-						annotationId=""
-						kind={null}
-						currentText={text}
-						available={aiAvailable}
-						banner={aiBanner}
-						{providerNames}
-						studyLang={studyLanguage ?? language}
-						{explanationLang}
-						heading={t('journal.followup.reviewHeading')}
-					/>
-				{/if}
-				<p class="foot">
-					{t('journal.editor.reviewedAt', { time: formatDate(review.createdAt) })}
-				</p>
-				<div class="actions">
-					<Button variant="plain" onclick={backToEdit}>{t('journal.editor.edit')}</Button>
-					{#if !outdated}
-						<Button variant="plain" onclick={runReview} disabled={reviewing || !reviewGate.enabled}>
-							{t('journal.editor.reviewAgain')}
-						</Button>
-					{/if}
-				</div>
+			{:else if review && anchoring}
+				<EntryReviewView
+					bind:this={reviewView}
+					{review}
+					{anchoring}
+					text={draft.text}
+					title={draft.title}
+					date={draft.date}
+					studyLang={studyLanguage ?? language}
+					{studyLanguage}
+					{explanationLang}
+					{outdated}
+					{reviewing}
+					{reviewGate}
+					{phone}
+					sheetCount={sheetCorrections.length}
+					openId={openCorrectionId}
+					{followups}
+					available={aiAvailable}
+					banner={aiBanner}
+					{providerNames}
+					onopen={openCorrection}
+					onopensheet={() => {
+						openCorrection(sheetCorrections[0].annotation.id);
+						correctionSheet = true;
+					}}
+					onreview={runReview}
+					onedit={backToEdit}
+				/>
 			{/if}
 
 			<div class="live" aria-live="polite">{reviewStatus}</div>
@@ -727,8 +481,8 @@
 	{/if}
 </div>
 
-{#if entry}
-	{@const current = entry}
+{#if draft.entry}
+	{@const current = draft.entry}
 	<ConfirmSheet
 		bind:open={confirmingDelete}
 		title={t('journal.editor.deleteQuestion')}
@@ -738,7 +492,7 @@
 		error={deleteError}
 		onconfirm={() => void confirmDelete()}
 	/>
-	{#if shareOpen && persisted}
+	{#if shareOpen && draft.persisted}
 		<Sheet bind:open={shareOpen} title={t('journalShare.panel.title')} label={t('journalShare.panel.title')}>
 			{#key current.id}<EntrySharePanel {workspaceId} entryId={current.id} />{/key}
 		</Sheet>
@@ -778,8 +532,7 @@
 {/if}
 
 <style>
-	h1:focus,
-	h2:focus {
+	h1:focus {
 		outline: none;
 	}
 
@@ -820,61 +573,9 @@
 		justify-content: center;
 		margin-top: var(--space-6);
 	}
-	.editor {
-		display: grid;
-		gap: var(--space-3);
-	}
-	.top {
-		display: grid;
-		grid-template-columns: minmax(9rem, auto) minmax(0, 1fr);
-		gap: var(--space-3);
-		align-items: end;
-	}
-	.count,
-	.foot {
-		margin: 0;
-		color: var(--readable-muted);
-		font-size: var(--font-size-label);
-	}
-	.count.over {
-		color: var(--readable-bad);
-		font-weight: var(--weight-strong);
-	}
 	.live {
 		min-height: 1.4em;
 		font-size: var(--font-size-label);
-	}
-	.actions {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2) var(--space-3);
-	}
-	.outdated {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2) var(--space-4);
-		border-inline-start: 3px solid var(--warn);
-		padding: var(--space-1) var(--space-3);
-	}
-	.outdated p {
-		margin: 0;
-		font-weight: var(--weight-strong);
-	}
-	.meta {
-		margin: 0;
-		color: var(--readable-muted);
-		font-size: var(--font-size-label);
-		overflow-wrap: anywhere;
-	}
-	.review-title {
-		margin: 0;
-		font-size: var(--font-size-xl);
-		font-weight: var(--weight-heavy);
-	}
-	.hint {
-		color: var(--readable-muted);
 	}
 	.error {
 		color: var(--readable-bad);
