@@ -62,4 +62,16 @@ public class ServerStoreModeTest {
         ServerStore.ranIn(c, A, BundleMode.Mode.BUNDLED);
         assertNull(ServerStore.outbox(c, A, BundleMode.Mode.BUNDLED));
     }
+
+    @Test
+    public void aVerdictIsWeighedAgainAgainstTheBundleOfThisApp() {
+        ServerStore.set(c, A);
+        assertEquals(BundleMode.Compat.UNKNOWN, ServerStore.compat(c, A, 185));
+        ServerStore.checked(c, A, BundleMode.Compat.OK, 185);
+        assertEquals(BundleMode.Compat.OK, ServerStore.compat(c, A, 185));
+        // An app update whose web app needs contract 190: the same server is too old now.
+        assertEquals(BundleMode.Compat.TOO_OLD, ServerStore.compat(c, A, 190));
+        ServerStore.checked(c, A, BundleMode.Compat.NO_CORS, 190);
+        assertEquals(BundleMode.Compat.NO_CORS, ServerStore.compat(c, A, 100));
+    }
 }

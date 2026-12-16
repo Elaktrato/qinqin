@@ -89,10 +89,11 @@ public class MainActivity extends BridgeActivity {
         bundledServer = null;
         BundleMode.Mode mode = BundleMode.Mode.SERVER;
         if (server != null && failure == null) {
-            if (BundleInfo.contract(this) != null) {
+            Integer bundle = BundleInfo.contract(this);
+            if (bundle != null) {
                 BundleMode.Mode last = ServerStore.lastMode(this, server);
                 Integer outbox = last == null ? null : ServerStore.outbox(this, server, last);
-                mode = BundleMode.decide(server, ServerStore.compat(this, server), last, outbox);
+                mode = BundleMode.decide(server, ServerStore.compat(this, server, bundle), last, outbox);
             }
             ServerStore.ranIn(this, server, mode);
         }
@@ -170,9 +171,7 @@ public class MainActivity extends BridgeActivity {
      * in use is never torn down under the person, who signs in again there.
      */
     private void switchIfDue(String origin, boolean bundled) {
-        BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
-        BundleMode.Mode next = BundleMode.decide(origin, ServerStore.compat(this, origin), now, ServerStore.outbox(this, origin, now));
-        if (next == now) return;
+        if (!due(origin, bundled)) return;
         synchronized (this) {
             if (switching) return;
             switching = true;
@@ -181,6 +180,15 @@ public class MainActivity extends BridgeActivity {
             if (bundled || stopped) recreate();
             else switchOnStop = true;
         });
+    }
+
+    /** Whether BundleMode wants the other mode for `origin` now, from what is stored (any thread). */
+    private boolean due(String origin, boolean bundled) {
+        Integer bundle = BundleInfo.contract(this);
+        if (bundle == null) return false;
+        BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
+        BundleMode.Compat compat = ServerStore.compat(this, origin, bundle);
+        return BundleMode.decide(origin, compat, now, ServerStore.outbox(this, origin, now)) != now;
     }
 
     @Override
@@ -195,7 +203,14 @@ public class MainActivity extends BridgeActivity {
         stopped = true;
         if (switchOnStop) {
             switchOnStop = false;
-            recreate();
+            // Asked again: a review written since (the page reports every outbox change) keeps this mode.
+            if (server != null && due(server, false)) {
+                recreate();
+            } else {
+                synchronized (this) {
+                    switching = false;
+                }
+            }
         }
     }
 

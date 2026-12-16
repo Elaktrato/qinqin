@@ -96,12 +96,25 @@ final class ServerStore {
         prefs(c).edit().putInt(outboxKey(origin, mode), count).apply();
     }
 
+    /** The last check's verdict for `origin` as stored (against the bundle of the app that ran it). */
     static BundleMode.Compat compat(Context c, String origin) {
         try {
             return BundleMode.Compat.valueOf(prefs(c).getString(key(origin, "compat"), "UNKNOWN"));
         } catch (IllegalArgumentException e) {
             return BundleMode.Compat.UNKNOWN;
         }
+    }
+
+    /**
+     * The last check's verdict for `origin` against the bundle of THIS app, `bundled`: an app update may bring a web
+     * app built against a newer contract, so the stored server contract is compared again (BundleMode.compat). A
+     * refused origin stays refused; a verdict without a contract stays what it was.
+     */
+    static BundleMode.Compat compat(Context c, String origin, int bundled) {
+        BundleMode.Compat stored = compat(c, origin);
+        if (stored == BundleMode.Compat.UNKNOWN || stored == BundleMode.Compat.NO_CORS) return stored;
+        Integer contract = contract(c, origin);
+        return contract == null ? stored : BundleMode.compat(contract, bundled, true);
     }
 
     /** The server's contract at the last check, or null. */

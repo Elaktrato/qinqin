@@ -330,10 +330,42 @@ export function createOutboxStore(deps: OutboxStoreDeps): OutboxStore {
 /**
  * deviceOutboxSize: how many items wait in this origin's outbox, for every user (not only the signed-in one). The
  * Android app moves a plain-http server between its own web app and the one built into the APK, whose data live in
- * different origins, only while this is 0 (#456, lib/native/handover.ts).
+ * different origins, only while this is 0 (#456, lib/native/handover.ts). It only reads: no migration, and the
+ * database connection is closed again. An item in both the database and the localStorage array counts twice, which
+ * errs on the side of waiting.
  */
 export async function deviceOutboxSize(deps: OutboxStoreDeps): Promise<number> {
-	const store = createOutboxStore(deps);
-	await store.load();
-	return store.items().length;
+	const local = new LocalStore(deps.local).items().length;
+	if (deps.indexedDB === null) return local;
+	try {
+		const db = await open(deps.indexedDB);
+		try {
+			return local + (await request(db.transaction(OUTBOX_STORE).objectStore(OUTBOX_STORE).count()));
+		} finally {
+			db.close();
+		}
+	} catch {
+		return local;
+	}
+}
+
+/**
+ * reportingStore: `store`, telling `report` how many items it holds after every load, put and remove, so the
+ * Android shell's count (#456) never lags behind a review written to the outbox, even one still being sent.
+ */
+export function reportingStore(store: OutboxStore, report: (count: number) => void): OutboxStore {
+	const tell = () => report(store.items().length);
+	return {
+		get kind() {
+			return store.kind;
+		},
+		items: () => store.items(),
+		load: () => store.load().finally(tell),
+		put: (item) => {
+			const done = store.put(item);
+			tell();
+			return done.finally(tell);
+		},
+		remove: (ids) => store.remove(ids).finally(tell)
+	};
 }

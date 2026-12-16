@@ -3,7 +3,7 @@ import fixture from '../../../../../docs/contracts/pwa/outbox-v3.json';
 import { describe, expect, it } from 'vitest';
 import { isRowItem, itemKey, type EventItem, type OutboxItem, type RowItem } from './outbox';
 import fixtureV4 from '../../../../../docs/contracts/pwa/outbox-v4.json';
-import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore } from './outboxStore';
+import { OUTBOX_DB, OUTBOX_KEY_V2, createOutboxStore, deviceOutboxSize, reportingStore } from './outboxStore';
 
 function item(id: string, userId: number | null = 1, queuedAt = '2026-11-25T08:00:00.000Z'): EventItem {
 	return {
@@ -258,5 +258,35 @@ describe('the contract fixture (docs/contracts/pwa/outbox-v4.json)', () => {
 				.items()
 				.map(itemKey)
 		).toEqual([row.row.key, 'E1']);
+	});
+});
+
+describe('the device outbox size for the Android shell (#456)', () => {
+	it('counts every user and both stores, and only reads', async () => {
+		const factory = new IDBFactory();
+		const store = createOutboxStore({ indexedDB: factory, local: () => null });
+		await store.load();
+		await store.put(item('A', 1));
+		await store.put(item('B', 2));
+		const local = memoryStorage({ [OUTBOX_KEY_V2]: JSON.stringify([item('C')]) });
+		expect(await deviceOutboxSize({ indexedDB: factory, local: () => local })).toBe(3);
+		// Nothing migrated: the localStorage array is where it was.
+		expect(local.getItem(OUTBOX_KEY_V2)).not.toBeNull();
+		expect((await persisted(factory)).map(itemKey).sort()).toEqual(['A', 'B']);
+		expect(await deviceOutboxSize({ indexedDB: null, local: () => local })).toBe(1);
+	});
+
+	it('reportingStore tells the count after every change, at once on a put', async () => {
+		const counts: number[] = [];
+		const store = reportingStore(createOutboxStore({ indexedDB: new IDBFactory(), local: () => null }), (n) =>
+			counts.push(n)
+		);
+		await store.load();
+		const pending = store.put(item('A'));
+		expect(counts).toEqual([0, 1]);
+		await pending;
+		await store.remove(['A']);
+		expect(counts).toEqual([0, 1, 1, 0]);
+		expect(store.kind).toBe('indexedDB');
 	});
 });

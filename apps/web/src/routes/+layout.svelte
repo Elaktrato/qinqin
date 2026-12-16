@@ -337,9 +337,9 @@
 	});
 
 	// The Android app changes a plain-http server between its own web app and the one in the APK only while nothing
-	// waits in the outbox here (#456, lib/native/handover.ts): told at start and whenever the waiting count changes.
+	// waits in the outbox here (#456, lib/native/handover.ts): told once at start, also with no one signed in; a
+	// session's outbox store then tells it after every change (reportingStore, context/session.svelte.ts).
 	$effect(() => {
-		void app.offline.queued;
 		if (!isShell()) return;
 		untrack(
 			() =>
