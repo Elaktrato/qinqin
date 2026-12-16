@@ -1060,7 +1060,7 @@
 	"admin.signups.noMailServer": "Es wird keine E-Mail gesendet: Auf diesem Server ist kein E-Mail-Versand eingerichtet.",
 	"admin.signups.none": "Es warten keine Registrierungen.",
 	"admin.signups.notInApproval": "Die Registrierung steht nicht auf „Mit Freigabe“, deshalb kommen hier keine neuen Registrierungen an. Über die wartenden kannst du trotzdem entscheiden.",
-	"admin.signups.providerAdmin": "{provider} führt die Person in einer Administratorgruppe. Die Freigabe macht sie nicht zum Administrator: Hebe das Konto danach unter Benutzer hoch, wenn das gewollt ist.",
+	"admin.signups.providerAdmin": "{provider} führt die Person in einer Administratorgruppe. Die Freigabe macht sie nicht zum Administrator: Mach das Konto danach unter Konten zum Administrator, wenn das gewollt ist.",
 	"admin.signups.providerAdminChip": "Administrator bei {provider}",
 	"admin.signups.signIn": "Passwörter und Anmeldung",
 	"admin.signups.title": "Wartende Registrierungen",

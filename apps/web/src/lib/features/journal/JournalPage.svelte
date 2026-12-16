@@ -67,8 +67,8 @@
 	let settingsSeq = 0;
 	$effect(() => {
 		const id = workspace?.id;
-		explanationLang = 'en';
-		if (id === undefined) return;
+		// Read again whenever the view changes, so a language just chosen in the settings view applies on return.
+		if (id === undefined || route.view === 'settings') return;
 		const mine = ++settingsSeq;
 		getJournalSettings(id).then(
 			(s) => {

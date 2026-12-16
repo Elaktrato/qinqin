@@ -1060,7 +1060,7 @@
 	"admin.signups.noMailServer": "No email will be sent: email is not set up on this server.",
 	"admin.signups.none": "No sign-ups are waiting.",
 	"admin.signups.notInApproval": "Registration is not set to “With approval”, so no new sign-ups arrive here. You can still decide the ones that wait.",
-	"admin.signups.providerAdmin": "{provider} lists them in an administrator group. Approving does not make them an administrator: promote the account under Users afterwards if that is meant.",
+	"admin.signups.providerAdmin": "{provider} lists them in an administrator group. Approving does not make them an administrator: promote the account under Accounts afterwards if that is meant.",
 	"admin.signups.providerAdminChip": "Administrator at {provider}",
 	"admin.signups.signIn": "Passwords and sign-in",
 	"admin.signups.title": "Sign-ups waiting for approval",

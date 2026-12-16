@@ -1060,7 +1060,7 @@
 	"admin.signups.noMailServer": "メールは送信されません。このサーバーではメール送信が設定されていません。",
 	"admin.signups.none": "承認待ちの申請はありません。",
 	"admin.signups.notInApproval": "登録が「承認制」に設定されていないため、新しい申請は届きません。承認待ちの申請は引き続き処理できます。",
-	"admin.signups.providerAdmin": "{provider}ではこの人は管理者グループに入っています。承認しても管理者にはなりません。必要なら承認後に「ユーザー」で昇格してください。",
+	"admin.signups.providerAdmin": "{provider}ではこの人は管理者グループに入っています。承認しても管理者にはなりません。必要なら承認後に「アカウント」で昇格してください。",
 	"admin.signups.providerAdminChip": "{provider}で管理者",
 	"admin.signups.signIn": "パスワードとログイン",
 	"admin.signups.title": "承認待ちの登録申請",
