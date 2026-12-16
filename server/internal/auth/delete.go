@@ -359,6 +359,12 @@ var userTables = []UserTable{
 	// account, not the user's data.
 	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
+	// Admin-provided AI (#342, migration 132): an administrator's budget for
+	// the account and what the account spent of the server's key.
+	{Name: "user_ai_budgets", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_ai_budgets WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "an administrator's AI budget for the account", Restore: RestoreKeep},
+	{Name: "ai_server_usage", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM ai_server_usage WHERE user_id = ?1`},
+		Export: ExportSkip, ExportReason: "this server's record of the account's use of its AI key", Restore: RestoreKeep},
 	{Name: "inactivity_marks", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM inactivity_marks WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "the inactive account policy's state for the account", Restore: RestoreKeep},
 	// Shared decks (#142, migration 098): what the user published goes with

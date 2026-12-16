@@ -51,11 +51,16 @@
 	let saving = $state(false);
 	let busy = $state(false);
 	let denied = $state(false);
+	// #342: the providers the person's own readable keys speak for, and the server key's provider.
+	let ownKeyed = $state.raw<Set<string>>(new Set());
+	let serverProvider = $state('');
 	let error = $state('');
 	let status = $state('');
 
 	const provider = $derived(providers.find((p) => p.id === shown.provider) ?? null);
 	const speech = $derived(provider?.speech ?? null);
+	// The server's key speaks with the provider's default model: no model to choose then.
+	const onServer = $derived(provider !== null && !ownKeyed.has(provider.id) && provider.id === serverProvider);
 	const sample = $derived(aiVoiceSample(language));
 	const mb = (bytes: number) =>
 		formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
@@ -63,7 +68,14 @@
 	onMount(async () => {
 		try {
 			const [list, st] = await Promise.all([getAiProviders(), getAiStatus()]);
-			const keyed = new Set(st.keys.filter((k) => k.state === 'ok').map((k) => k.provider));
+			// #342: the server's key speaks too when its provider can; own keys only with aiOwnKey.
+			const own = session.permissions.can('aiOwnKey') ? st.keys.filter((k) => k.state === 'ok') : [];
+			const keyed = new Set(own.map((k) => k.provider));
+			ownKeyed = new Set(keyed);
+			if (st.server?.speech) {
+				keyed.add(st.server.provider);
+				serverProvider = st.server.provider;
+			}
 			// #319: the caller's groups do not allow AI: no provider can speak.
 			denied = st.reason === 'permission_denied';
 			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
@@ -141,7 +153,7 @@
 
 <Section title={t('settings.audio.ai.title')} level={4}>
 	<div class="ai-voice" aria-busy={saving || busy}>
-		<p class="hint">{t('settings.audio.ai.lede')}</p>
+		<p class="hint">{t(onServer ? 'settings.audio.ai.ledeServer' : 'settings.audio.ai.lede')}</p>
 		{#if loaded && denied}
 			<p class="hint">{t('groups.permissions.off.aiOwnKey')}</p>
 		{:else if loaded && providers.length === 0}
@@ -176,7 +188,9 @@
 					options={speech.voices.map((v) => ({ value: v.id, label: v.label }))}
 					onchange={(event) => void change({ voice: event.currentTarget.value })}
 				/>
-				{#if speech.models.length > 1}
+				{#if onServer}
+					<p class="hint">{t('settings.audio.ai.serverModel')}</p>
+				{:else if speech.models.length > 1}
 					<Select
 						label={t('settings.audio.ai.model')}
 						value={shown.model || speech.defaultModel}
@@ -198,7 +212,11 @@
 						<Button onclick={() => void listen()} disabled={busy}>{t('settings.audio.ai.listen')}</Button>
 					</p>
 				{/if}
-				<p class="note">{t('settings.audio.ai.privacy', { provider: provider?.name ?? '' })}</p>
+				<p class="note">
+					{t(onServer ? 'settings.audio.ai.privacyServer' : 'settings.audio.ai.privacy', {
+						provider: provider?.name ?? ''
+					})}
+				</p>
 			{/if}
 		{/if}
 		<p class="note">{t('settings.audio.ai.madeByAi')}</p>

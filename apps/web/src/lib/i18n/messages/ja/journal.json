@@ -1,5 +1,7 @@
 {
 	"journal.ai.badRequest": "プロバイダーがリクエストを拒否しました。",
+	"journal.ai.budgetPerson": "今月の AI 予算を使い切りました。{date} にリセットされます。",
+	"journal.ai.budgetTotal": "このサーバーの今月の AI 予算は使い切られました。{date} にリセットされます。",
 	"journal.ai.busy": "プロバイダーが混み合っています。少し待ってからもう一度お試しください。",
 	"journal.ai.busyWait": "プロバイダーが混み合っています。{wait}後にもう一度お試しください。",
 	"journal.ai.draftExpired": "この写真の下書きは期限切れになりました。もう一度写真を選んでください。",

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #456 — the Android app's bundled web app (contract 184)
+## #456 — the Android app's bundled web app (contract 185)
 
 - **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
   `http://s<hash>.localhost` (one name per server) and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://*.localhost`, `none`
@@ -13,6 +13,28 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
   the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the
   server's own web app are unchanged.
+
+## #342 — admin-provided AI with monthly budgets (contract 184)
+
+- **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
+  uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
+- **New permission key `aiServerKey`** (`group-permissions/keys.json`, `api.json`), the first one **off** by default.
+  The AI call routes are no longer gated as whole routes by `aiOwnKey`: every AI call checks `aiOwnKey` for the
+  person's own key and `aiServerKey` for the server's (`keys.json` parts). A person with neither still gets 403
+  `permission_denied` with `permission: "aiOwnKey"`. Saving, testing and choosing one's own key stay gated by
+  `aiOwnKey` as before.
+- **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
+  and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
+  voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 184).
+- **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
+  `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
+- **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
+  `GET /api/admin/ai/budgets`, `PUT /api/admin/ai/budgets/{server,total}`, `/groups/{id}` and `/users/{id}`.
+- **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
+  action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
+  `calls`.
+
 ## #339 — branding and legal pages (contract 183)
 
 - **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,

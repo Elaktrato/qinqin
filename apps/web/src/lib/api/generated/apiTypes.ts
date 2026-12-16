@@ -177,6 +177,35 @@ export interface ApiAnswers {
 	'PUT /api/activity/sharing': {
 		sharing: ActivityfeedSharing;
 	};
+	'GET /api/admin/ai/budgets': {
+		server: AibudgetLimits;
+		total: AibudgetLimits;
+		groups: Named[];
+		users: Named[];
+		month: string;
+		resetsAt: string;
+		nearShare: number;
+		spent: {
+			total: Spent;
+			people: PersonSpent[];
+			groups: GroupSpent[];
+		};
+	};
+	'PUT /api/admin/ai/budgets/groups/{id}': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/server': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/total': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/users/{id}': {
+		limits: AibudgetLimits;
+	};
+	'DELETE /api/admin/ai/server': void;
+	'GET /api/admin/ai/server': ServerAIView;
+	'PUT /api/admin/ai/server': ServerAIView;
 	'GET /api/admin/announcements': {
 		announcements: Announcement[];
 		mail: boolean;
@@ -415,20 +444,20 @@ export interface ApiAnswers {
 		bytes: number;
 	};
 	'GET /api/admin/storage/quotas': {
-		server: Limits;
+		server: StorageLimits;
 		groups: NamedQuota[];
 		users: NamedQuota[];
 		categories: string[];
 		nearShare: number;
 	};
 	'PUT /api/admin/storage/quotas/groups/{id}': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'PUT /api/admin/storage/quotas/server': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'PUT /api/admin/storage/quotas/users/{id}': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'POST /api/admin/storage/refresh': {
 		scan: StorageStatus;
@@ -1376,6 +1405,28 @@ export interface ApiBodies {
 		kinds: KindSet | null;
 		groups: number[] | null;
 	};
+	'PUT /api/admin/ai/budgets/groups/{id}': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/server': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/total': {
+		limits: AibudgetLimits;
+	};
+	'PUT /api/admin/ai/budgets/users/{id}': {
+		limits: AibudgetLimits;
+	};
+	'DELETE /api/admin/ai/server': AdminProof;
+	'PUT /api/admin/ai/server': {
+		provider: string;
+		key: string;
+		model: string;
+		currentPassword: string;
+		code: string;
+		passkeyConfirmation: string;
+		providerConfirmation: string;
+	};
 	'POST /api/admin/announcements': AnnouncementsInput;
 	'PATCH /api/admin/announcements/{id}': AnnouncementsPatch;
 	'POST /api/admin/backup': {
@@ -1549,13 +1600,13 @@ export interface ApiBodies {
 	'POST /api/admin/storage/backups/prune': AdminProof;
 	'POST /api/admin/storage/orphans/remove': AdminProof;
 	'PUT /api/admin/storage/quotas/groups/{id}': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'PUT /api/admin/storage/quotas/server': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'PUT /api/admin/storage/quotas/users/{id}': {
-		limits: Limits;
+		limits: StorageLimits;
 	};
 	'DELETE /api/admin/storage/users/{id}/ai-audio': AdminProof;
 	'POST /api/admin/update/apply': {
@@ -2228,6 +2279,11 @@ export interface AgentStatus {
 	message?: string;
 }
 
+export interface AibudgetLimits {
+	calls: number | null;
+	tokens: number | null;
+}
+
 export interface AnkiPreviewBody {
 	format: string;
 	noteTypes: AnkiPreviewType[];
@@ -2668,6 +2724,19 @@ export interface BridgeView {
 export interface Bucket {
 	at: string;
 	count: number;
+}
+
+export interface BudgetMeter {
+	used: number;
+	limit: number;
+}
+
+export interface BudgetStatus {
+	month: string;
+	resetsAt: string;
+	calls: BudgetMeter;
+	tokens: BudgetMeter;
+	exhausted: string;
 }
 
 export interface BulkScopeBody {
@@ -3249,6 +3318,11 @@ export interface DropCounts {
 	tooMany: number;
 }
 
+export interface Effective {
+	calls: number;
+	tokens: number;
+}
+
 export interface EmailChangeView {
 	newEmail: string | null;
 	newConfirmed: boolean;
@@ -3715,6 +3789,12 @@ export interface GroupQueues {
 	pendingCorrections: number;
 }
 
+export interface GroupSpent {
+	id: number;
+	name: string;
+	spent: Spent;
+}
+
 export interface GroupsGroup {
 	id: number;
 	name: string;
@@ -4049,13 +4129,6 @@ export interface LibraryshareShare {
 	groups: LibraryshareGroup[];
 }
 
-export interface Limits {
-	total: number | null;
-	books: number | null;
-	journalPhotos: number | null;
-	avatars: number | null;
-}
-
 export interface Line {
 	start: number;
 	end: number;
@@ -4257,10 +4330,16 @@ export interface NameRef {
 	name: string;
 }
 
+export interface Named {
+	id: number;
+	name: string;
+	limits: AibudgetLimits;
+}
+
 export interface NamedQuota {
 	id: number;
 	name: string;
-	limits: Limits;
+	limits: StorageLimits;
 }
 
 export interface Note {
@@ -4620,6 +4699,13 @@ export interface PermissionsDecision {
 
 export interface PersonAnswer {
 	profile: ProfilesView;
+}
+
+export interface PersonSpent {
+	id: number;
+	name: string;
+	spent: Spent;
+	limits: Effective;
 }
 
 export interface PictureJSON {
@@ -5315,6 +5401,34 @@ export interface SentencesDraft {
 	createdAt: string;
 }
 
+export interface ServerAI {
+	provider: string;
+	name: string;
+	model: string;
+	vision: boolean;
+	structured: string;
+	speech: boolean;
+}
+
+export interface ServerAIView {
+	key: ServerKeyInfo | null;
+	providerName: string;
+	usable: boolean;
+	reason: string;
+	month: string;
+	spent: Spent;
+}
+
+export interface ServerKeyInfo {
+	provider: string;
+	hint: string;
+	model: string;
+	state: string;
+	createdAt: string;
+	updatedAt: string;
+	lastUsedAt?: string;
+}
+
 export interface Session {
 	device: string;
 	createdAt: string;
@@ -5565,6 +5679,12 @@ export interface SpeechStatusLanguage {
 	pack: SpeechPackBody;
 }
 
+export interface Spent {
+	calls: number;
+	inputTokens: number;
+	outputTokens: number;
+}
+
 export interface StageError {
 	code: string;
 	message: string;
@@ -5678,6 +5798,9 @@ export interface Status {
 	available: boolean;
 	reason: string;
 	disabledProviders?: string[];
+	source: string;
+	server?: ServerAI;
+	budget?: BudgetStatus;
 }
 
 export interface StatusUsage {
@@ -5697,6 +5820,13 @@ export interface StorageItem {
 	userId: number;
 	bytes: number;
 	username: string;
+}
+
+export interface StorageLimits {
+	total: number | null;
+	books: number | null;
+	journalPhotos: number | null;
+	avatars: number | null;
 }
 
 export interface StoragePack {

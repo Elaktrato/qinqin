@@ -145,4 +145,22 @@ describe('plain-text 404', () => {
 				.text
 		).toBe('This workspace no longer exists.');
 	});
+
+	it('words a used-up AI budget (#342) without a wait, with the settings link', () => {
+		const body = (scope: string) =>
+			JSON.stringify({
+				error: 'budget_exhausted',
+				message: 'x',
+				scope,
+				key: 'calls',
+				used: 10,
+				limit: 10,
+				resetsAt: '2027-01-01T00:00:00Z'
+			});
+		const person = aiErrorView(new ApiError(429, body('person'), 1_300_000), 'review');
+		expect(person.text).toMatch(/^You have used your AI budget for this month\. It starts again on .*2027/);
+		expect(person).toMatchObject({ settingsLink: true, poll: false });
+		expect(person.retryAfterSeconds).toBeUndefined();
+		expect(aiErrorView(new ApiError(429, body('total'), 60), 'ideas').text).toMatch(/This server's AI budget/);
+	});
 });

@@ -100,6 +100,8 @@ var deleteRules = []rule{
 	gone("journal_share_targets"),
 	// Its storage quota (#317, migration 090).
 	{Rule: Rule{Table: "storage_quotas"}, sql: []string{`DELETE FROM storage_quotas WHERE scope = 'group' AND group_id = ?1`}},
+	// Its AI budget (#342, migration 132).
+	{Rule: Rule{Table: "ai_budgets"}, sql: []string{`DELETE FROM ai_budgets WHERE scope = 'group' AND group_id = ?1`}},
 	// Its shared notes (#332, migration 096) with their votes, reports and
 	// hidden marks.
 	{Rule: Rule{Table: "shared_notes"}, sql: []string{

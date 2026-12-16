@@ -74,6 +74,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "DELETE /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/announcements/{id}",
 			"access": "admin",
 			"token": null,
@@ -516,6 +522,18 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/admin/ai/budgets",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "GET /api/admin/announcements",
@@ -2991,6 +3009,36 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/groups/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/total",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/budgets/users/{id}",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "PUT /api/admin/ai/server",
+			"access": "admin-signed-in",
+			"token": null,
+			"owner": "admin"
 		},
 		{
 			"pattern": "PUT /api/admin/defaults",

@@ -88,9 +88,12 @@ func TestDefaultsAreBuiltinUntilChanged(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, k := range permissions.Keys() {
-		if !d[k] {
-			t.Errorf("%s default off out of the box", k)
+		if d[k] != permissions.BuiltinDefault(k) {
+			t.Errorf("%s default %v out of the box, want the built-in %v", k, d[k], permissions.BuiltinDefault(k))
 		}
+	}
+	if d[permissions.AIServerKey] {
+		t.Error("aiServerKey (#342) is on out of the box: it spends the administrator's account")
 	}
 	if err := w.p.SetDefaults(ctx, w.root, map[permissions.Key]bool{permissions.AIOwnKey: false, permissions.UploadTexts: true}); err != nil {
 		t.Fatal(err)

@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "rule": "ai-server/budget",
+  "_doc": "Monthly budgets of the server's AI key (#342, README.md 'Budgets'). A limit is null (not set here: inherit), 0 (no limit, set explicitly) or a number; an effective limit of 0 is no limit. tokens counts input and output together. Go: server/internal/aibudget/contract_test.go; web: apps/web/src/lib/admin/aiBudgetView.test.ts.",
+  "keys": ["calls", "tokens"],
+  "nearShare": 0.9,
+  "keepMonths": 13,
+  "refusal": { "status": 429, "code": "budget_exhausted", "members": ["scope", "key", "used", "limit", "resetsAt"], "totalMembers": ["scope", "key", "resetsAt"], "_note": "scope total leaves out used and limit: they are the administrator's numbers" },
+  "resolution": [
+    { "name": "nothing set: no limit", "server": {}, "groups": [], "user": {}, "want": { "calls": 0, "tokens": 0 } },
+    { "name": "the server default", "server": { "calls": 100 }, "groups": [], "user": {}, "want": { "calls": 100, "tokens": 0 } },
+    { "name": "the most generous group, 0 beats a number", "server": { "tokens": 5000 }, "groups": [{ "tokens": 1000, "calls": 10 }, { "tokens": 8000, "calls": 0 }], "user": {}, "want": { "calls": 0, "tokens": 8000 } },
+    { "name": "a group beats a stricter or looser default", "server": { "calls": 500 }, "groups": [{ "calls": 50 }], "user": {}, "want": { "calls": 50, "tokens": 0 } },
+    { "name": "a group that sets nothing leaves the default", "server": { "calls": 500 }, "groups": [{ "tokens": 20 }], "user": {}, "want": { "calls": 500, "tokens": 20 } },
+    { "name": "the person's override beats everything, 0 is no limit", "server": { "calls": 100 }, "groups": [{ "calls": 200, "tokens": 300 }], "user": { "calls": 0, "tokens": 50 }, "want": { "calls": 0, "tokens": 50 } }
+  ],
+  "check": [
+    { "name": "no limits: allowed", "person": { "calls": 0, "tokens": 0 }, "spent": { "calls": 900, "inputTokens": 90000, "outputTokens": 9000 }, "total": { "calls": 0, "tokens": 0 }, "spentTotal": { "calls": 900, "inputTokens": 90000, "outputTokens": 9000 }, "want": null },
+    { "name": "below every limit: allowed", "person": { "calls": 10, "tokens": 1000 }, "spent": { "calls": 9, "inputTokens": 500, "outputTokens": 499 }, "total": { "calls": 100, "tokens": 0 }, "spentTotal": { "calls": 99, "inputTokens": 0, "outputTokens": 0 }, "want": null },
+    { "name": "the person's calls are used up", "person": { "calls": 10, "tokens": 0 }, "spent": { "calls": 10, "inputTokens": 0, "outputTokens": 0 }, "total": { "calls": 0, "tokens": 0 }, "spentTotal": { "calls": 10, "inputTokens": 0, "outputTokens": 0 }, "want": { "scope": "person", "key": "calls", "used": 10, "limit": 10 } },
+    { "name": "tokens count input and output together", "person": { "calls": 0, "tokens": 1000 }, "spent": { "calls": 3, "inputTokens": 600, "outputTokens": 400 }, "total": { "calls": 0, "tokens": 0 }, "spentTotal": { "calls": 3, "inputTokens": 600, "outputTokens": 400 }, "want": { "scope": "person", "key": "tokens", "used": 1000, "limit": 1000 } },
+    { "name": "a month can end over a limit: the crossing request was not cut short", "person": { "calls": 0, "tokens": 1000 }, "spent": { "calls": 3, "inputTokens": 900, "outputTokens": 700 }, "total": { "calls": 0, "tokens": 0 }, "spentTotal": { "calls": 3, "inputTokens": 900, "outputTokens": 700 }, "want": { "scope": "person", "key": "tokens", "used": 1600, "limit": 1000 } },
+    { "name": "the person's calls come before their tokens", "person": { "calls": 5, "tokens": 10 }, "spent": { "calls": 5, "inputTokens": 10, "outputTokens": 0 }, "total": { "calls": 0, "tokens": 0 }, "spentTotal": { "calls": 5, "inputTokens": 10, "outputTokens": 0 }, "want": { "scope": "person", "key": "calls", "used": 5, "limit": 5 } },
+    { "name": "the server total is used up by everyone together", "person": { "calls": 0, "tokens": 0 }, "spent": { "calls": 1, "inputTokens": 0, "outputTokens": 0 }, "total": { "calls": 0, "tokens": 50000 }, "spentTotal": { "calls": 80, "inputTokens": 40000, "outputTokens": 10000 }, "want": { "scope": "total", "key": "tokens", "used": 50000, "limit": 50000 } },
+    { "name": "the person's limit comes before the total", "person": { "calls": 2, "tokens": 0 }, "spent": { "calls": 2, "inputTokens": 0, "outputTokens": 0 }, "total": { "calls": 2, "tokens": 0 }, "spentTotal": { "calls": 2, "inputTokens": 0, "outputTokens": 0 }, "want": { "scope": "person", "key": "calls", "used": 2, "limit": 2 } }
+  ],
+  "months": [
+    { "name": "a month", "at": "2026-12-15T21:59:04Z", "month": "2026-12", "resetsAt": "2027-01-01T00:00:00Z" },
+    { "name": "the last second of a month", "at": "2026-02-28T23:59:59Z", "month": "2026-02", "resetsAt": "2026-03-01T00:00:00Z" },
+    { "name": "UTC, whatever the person's zone", "at": "2026-07-01T00:30:00+02:00", "month": "2026-06", "resetsAt": "2026-07-01T00:00:00Z" }
+  ],
+  "meter": [
+    { "name": "no limit", "used": 500, "limit": 0, "want": "none" },
+    { "name": "below the near share", "used": 89, "limit": 100, "want": "ok" },
+    { "name": "at the near share", "used": 90, "limit": 100, "want": "near" },
+    { "name": "used up", "used": 100, "limit": 100, "want": "full" },
+    { "name": "over it", "used": 130, "limit": 100, "want": "full" }
+  ]
+}

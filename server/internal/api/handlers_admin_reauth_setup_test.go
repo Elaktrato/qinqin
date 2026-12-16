@@ -150,6 +150,8 @@ func TestAdminReauthContractRoutesAskForTheProof(t *testing.T) {
 		case "POST /api/admin/users/bulk":
 			id, _ := strconv.ParseInt(uid, 10, 64)
 			body = map[string]any{"scope": map[string]any{"userIds": []int64{id}}, "signOut": true}
+		case "PUT /api/admin/ai/server":
+			body = map[string]any{"provider": "anthropic", "key": "sk-ant-test-key-0123456789"}
 		case "PUT /api/admin/settings/smtp":
 			body = e.smtpPayload()
 			delete(body, "currentPassword")

@@ -116,6 +116,35 @@ export interface AiStatus {
 	reason: string;
 	/** Providers with a stored key that the server turned off. */
 	disabledProviders?: string[];
+	/** Whose key AI calls use (#342): "own", "server" (the administrator's), "" (none). */
+	source: AiSource;
+	/** The administrator's key, when this person may use it now (also beside an own key: AI voices may speak with it). */
+	server?: ServerAI | null;
+	/** This month's budget of the server's key, when source is "server". */
+	budget?: BudgetStatus | null;
+}
+
+export type AiSource = 'own' | 'server' | '';
+
+/** The AI the administrator provides (docs/contracts/ai-server/README.md). */
+export interface ServerAI extends ActiveInfo {
+	/** The provider can speak with the server's key. */
+	speech: boolean;
+}
+
+/** One budget meter: used this month, limit 0 means no limit. */
+export interface BudgetMeter {
+	used: number;
+	limit: number;
+}
+
+export interface BudgetStatus {
+	month: string;
+	resetsAt: string;
+	calls: BudgetMeter;
+	tokens: BudgetMeter;
+	/** "", or the scope that ran out: "person" or "total". */
+	exhausted: '' | 'person' | 'total';
 }
 
 export interface CustomInput {

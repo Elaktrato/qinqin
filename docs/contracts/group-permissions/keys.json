@@ -15,22 +15,20 @@
    "routes": [
     "PUT /api/ai/keys/{provider}",
     "POST /api/ai/keys/{provider}/test",
-    "PUT /api/ai/active",
-    "POST /api/ai/speech",
-    "POST /api/entries/{id}/examples",
-    "POST /api/entries/{id}/sentences/{sentenceId}/translation/ai",
-    "POST /api/journal/review",
-    "POST /api/journal/suggestions",
-    "POST /api/journal/conversations/{id}/turn",
-    "POST /api/journal/entries/{id}/followups/ask",
-    "POST /api/journal/conversations/{id}/followups/ask",
-    "POST /api/translation/prompts/ai",
-    "POST /api/translation/exercises",
-    "POST /api/translation/exercises/{id}/followups/ask"
+    "PUT /api/ai/active"
    ],
    "parts": [
-    "every call to the AI provider (POST /api/journal/transcribe with engine ai included) answers 403 permission_denied",
-    "GET /api/ai/status and the journal capabilities report available false with reason permission_denied"
+    "every call to the AI provider with the person's own key answers 403 permission_denied (permission aiOwnKey) unless aiServerKey sends it with the server's key (#342): POST /api/ai/speech, POST /api/entries/{id}/examples, POST /api/entries/{id}/sentences/{sentenceId}/translation/ai, POST /api/journal/review, POST /api/journal/suggestions, POST /api/journal/conversations/{id}/turn, POST /api/journal/entries/{id}/followups/ask, POST /api/journal/conversations/{id}/followups/ask, POST /api/translation/prompts/ai, POST /api/translation/exercises, POST /api/translation/exercises/{id}/followups/ask, POST /api/journal/transcribe with engine ai, POST /api/recognize with engine ai, POST /api/reader/comprehension and POST /api/reader/comprehension/judge",
+    "GET /api/ai/status and the journal capabilities report available false with reason permission_denied while neither key can be used"
+   ]
+  },
+  {
+   "key": "aiServerKey",
+   "default": false,
+   "routes": [],
+   "parts": [
+    "a person with no key of their own selected (or whose aiOwnKey is denied) sends every AI call with the key the administrator stored for the server (ai-server/README.md), within their monthly budget; without aiServerKey those calls stay with their own key (or answer 403 permission_denied, permission aiOwnKey, as before #342)",
+    "GET /api/ai/status reports source server, the server's provider and the person's budget only while it is granted"
    ]
   },
   {
