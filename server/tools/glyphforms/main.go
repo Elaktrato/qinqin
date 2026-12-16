@@ -32,8 +32,6 @@ import (
 	"path/filepath"
 	"syscall"
 	"time"
-
-	"qinqin/internal/glyphforms"
 )
 
 func main() {
@@ -104,12 +102,5 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 	if err := b.collect(ctx, chars, variants); err != nil {
 		return err
 	}
-	if err := b.write(lists); err != nil {
-		return err
-	}
-	// The pack must load as the server will load it.
-	if _, err := glyphforms.Load(c.out); err != nil {
-		return fmt.Errorf("the written pack does not load: %w", err)
-	}
-	return nil
+	return b.write(lists)
 }

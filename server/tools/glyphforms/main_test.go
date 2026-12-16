@@ -14,6 +14,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"qinqin/internal/glyphforms"
 )
@@ -32,7 +33,7 @@ const inkscape = `<?xml version="1.0" encoding="UTF-8" standalone="no"?>
 </svg>`
 
 func TestCleanStripsEditorDataAndRecolours(t *testing.T) {
-	svg, recoloured, err := clean([]byte(inkscape))
+	svg, recoloured, err := clean([]byte(inkscape), "p-")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -44,7 +45,7 @@ func TestCleanStripsEditorDataAndRecolours(t *testing.T) {
 
 func TestCleanKeepsAColouredDrawing(t *testing.T) {
 	in := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#fff"/><path d="M0 0L5 5" stroke="black"/></svg>`
-	svg, recoloured, err := clean([]byte(in))
+	svg, recoloured, err := clean([]byte(in), "p-")
 	if err != nil || recoloured {
 		t.Fatalf("clean: %v, recoloured %v", err, recoloured)
 	}
@@ -60,7 +61,7 @@ func TestCleanRefusesWhatIsNotADrawing(t *testing.T) {
 		`<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0" fill="url(https://example.com/x)"/></svg>`,
 		`not xml`,
 	} {
-		if _, _, err := clean([]byte(in)); err == nil {
+		if _, _, err := clean([]byte(in), "p-"); err == nil {
 			t.Errorf("clean(%q) passed", in)
 		}
 	}
@@ -200,7 +201,8 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 		"File:山-seal.svg":     {licence: "CC0", body: drawing},
 		"File:氣-bronze.svg":   {licence: "Public domain", body: drawing},
 		"File:気-oracle.svg":   {licence: "Public domain", body: drawing}, // redirected away from the scheme
-	}, map[string]string{"File:気-oracle.svg": "File:Ki old.svg"})
+		"File:山-bronze.svg":   {licence: "Public domain", body: drawing}, // reached only through a redirect from 山-oracle
+	}, map[string]string{"File:気-oracle.svg": "File:Ki old.svg", "File:山-oracle.svg": "File:山-bronze.svg"})
 	t.Cleanup(func() { transport = nil })
 
 	var log bytes.Buffer
@@ -219,6 +221,7 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 	}
 	want := []string{
 		"人 bronze 人 CC BY-SA 4.0 Ex",
+		"山 bronze 山 Public domain " + anonymous,
 		"山 seal 山 CC0 " + anonymous,
 		"気 bronze 氣 Public domain " + anonymous,
 		"马 oracle 馬 Public domain " + anonymous,
@@ -240,5 +243,68 @@ func TestRunBuildsAPackWithCheckedLicences(t *testing.T) {
 	rep, _ := os.ReadFile(filepath.Join(out, "REPORT.md"))
 	if !strings.Contains(string(rep), "| HSK 1-4 | 3 | 3 (100%) |") || !strings.Contains(string(rep), "| JLPT N5-N3 | 2 | 2 (100%) |") {
 		t.Errorf("REPORT.md:\n%s", rep)
+	}
+}
+
+func TestAuthorIsCutOnARuneBoundary(t *testing.T) {
+	for _, n := range []int{99, 101, 110, 200} {
+		a := author(strings.Repeat("漢", n), "CC BY 4.0")
+		if len(a) > maxAuthor || !utf8.ValidString(a) {
+			t.Errorf("%d runes: %d bytes, valid %v", n, len(a), utf8.ValidString(a))
+		}
+		if n*3 > maxAuthor && !strings.HasSuffix(a, "…") {
+			t.Errorf("%d runes: no ellipsis", n)
+		}
+	}
+}
+
+func TestCleanRefusesAStylesheet(t *testing.T) {
+	in := `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style>.s{fill:none;stroke:#000}</style><path class="s" d="M0 0L5 5"/></svg>`
+	if _, _, err := clean([]byte(in), "p-"); err == nil {
+		t.Fatal("a drawing styled by a stylesheet passed")
+	}
+	in = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><style> </style><path d="M0 0L5 5"/></svg>`
+	if _, _, err := clean([]byte(in), "p-"); err != nil {
+		t.Fatalf("an empty <style>: %v", err)
+	}
+}
+
+func TestCleanScopesIDs(t *testing.T) {
+	in := `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 10 10">` +
+		`<defs><clipPath id="c1"><rect width="5" height="5"/></clipPath><path id="p1" d="M0 0L5 5"/></defs>` +
+		`<g id="layer1" clip-path="url(#c1)"><use xlink:href="#p1"/><path id="path10" d="M1 1L2 2"/></g></svg>`
+	svg, _, err := clean([]byte(in), "gf-99ac-seal-")
+	if err != nil {
+		t.Fatal(err)
+	}
+	s := string(svg)
+	for _, want := range []string{`id="gf-99ac-seal-c1"`, `clip-path="url(#gf-99ac-seal-c1)"`, `href="#gf-99ac-seal-p1"`, `id="gf-99ac-seal-p1"`} {
+		if !strings.Contains(s, want) {
+			t.Errorf("no %s in %s", want, s)
+		}
+	}
+	if strings.Contains(s, "layer1") || strings.Contains(s, "path10") {
+		t.Errorf("an id nothing refers to was kept: %s", s)
+	}
+}
+
+func TestAFailedWriteKeepsTheOldPack(t *testing.T) {
+	out := filepath.Join(t.TempDir(), "pack")
+	if err := os.MkdirAll(out, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(out, "old"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	b := newBuild(config{out: out, date: "2026-12-16"}, io.Discard)
+	file := glyphforms.FileName("馬", "seal")
+	b.files[file] = &fileState{SVG: []byte(`<svg xmlns="http://www.w3.org/2000/svg"><path d="M0 0"/></svg>`)}
+	b.rows = []glyphforms.Row{{Char: "馬", Script: "seal", File: file, Of: "馬", Author: "", License: "Public domain",
+		Page: glyphforms.PageURL("馬", "seal"), Revised: "2024-05-01T12:00:00Z"}}
+	if err := b.write([]list{{Name: "x", Chars: []string{"馬"}}}); err == nil {
+		t.Fatal("a pack with an empty author was written")
+	}
+	if _, err := os.Stat(filepath.Join(out, "old")); err != nil {
+		t.Fatalf("the old pack is gone: %v", err)
 	}
 }

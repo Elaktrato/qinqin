@@ -486,7 +486,8 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
   check does not rely on it. A CC BY-SA drawing stays under its own licence, with its own notice, and is never
   relicensed.
 - **Attribution.** Each drawing is shown with its author (the file's Artist field; for a public-domain file without
-  one, "Ancient Chinese characters project contributors"), its licence linked to the licence text and a link to its
+  one, "Ancient Chinese characters project contributors"), its licence (linked to the licence text, except public
+  domain) and a link to its
   Commons file page, whose history lists everyone who edited it. A CC BY or CC BY-SA file without an author is left
   out. The Sources page shows the pack's notice; `forms.tsv` records the credit of every drawing.
 - **Changes.** Editor metadata (Inkscape, Sodipodi, RDF), comments and text are removed, a fixed width and height give

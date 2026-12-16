@@ -79,6 +79,11 @@ func (b *build) write(lists []list) error {
 			return err
 		}
 	}
+	// The new pack must load as the server will load it before it replaces the old one; a
+	// refused one stays in tmp for a look.
+	if _, err := glyphforms.Load(tmp); err != nil {
+		return fmt.Errorf("the new pack in %s does not load (the old pack is kept): %w", tmp, err)
+	}
 	if err := os.RemoveAll(b.cfg.out); err != nil {
 		return err
 	}

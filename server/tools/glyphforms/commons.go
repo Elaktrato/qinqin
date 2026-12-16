@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"strings"
 	"time"
+	"unicode/utf8"
 
 	"qinqin/internal/glyphforms"
 	"qinqin/internal/lexicon"
@@ -131,7 +132,7 @@ func (b *build) usable(ctx context.Context, p *page) bool {
 		case sha1Hex(raw) != p.SHA1:
 			st.Reason = "checksum differs from Commons"
 		default:
-			svg, recoloured, err := clean(raw)
+			svg, recoloured, err := clean(raw, idPrefix(p.Of, p.Script))
 			if err != nil {
 				st.Reason = "refused by the picture gate"
 				fmt.Fprintf(b.log, "  %s: %v\n", title(p.Of, p.Script), err)
@@ -230,9 +231,10 @@ func (b *build) query(ctx context.Context, titles []string) error {
 		pg := &page{}
 		b.pages[t] = pg
 		m := titleRe.FindStringSubmatch(final)
+		asked := titleRe.FindStringSubmatch(t)
 		i, ok := byTitle[final]
-		if m == nil || !lexicon.IsHan(m[1]) || !ok {
-			continue // a redirect to a file outside the naming scheme is not followed
+		if m == nil || asked == nil || m[2] != asked[2] || !lexicon.IsHan(m[1]) || !ok {
+			continue // a redirect outside the naming scheme, or to another script, is not followed
 		}
 		p := ans.Query.Pages[i]
 		if p.Missing || p.Invalid || len(p.ImageInfo) == 0 {
@@ -251,6 +253,26 @@ func (b *build) query(ctx context.Context, titles []string) error {
 	return nil
 }
 
+// maxAuthor is the longest credit a row may hold (glyphforms: 300 bytes).
+const maxAuthor = 300
+
+// cutBytes shortens s to at most limit bytes on a rune boundary, ending in
+// "…" when it was cut.
+func cutBytes(s string, limit int) string {
+	if len(s) <= limit {
+		return s
+	}
+	budget := limit - len("…")
+	end := 0
+	for i, r := range s {
+		if i+utf8.RuneLen(r) > budget {
+			break
+		}
+		end = i + utf8.RuneLen(r)
+	}
+	return strings.TrimSpace(s[:end]) + "…"
+}
+
 // anonymous is the credit of a public-domain drawing whose page names no
 // author: the project that made it.
 const anonymous = "Ancient Chinese characters project contributors"
@@ -258,9 +280,7 @@ const anonymous = "Ancient Chinese characters project contributors"
 // author is the credit of a file: its Artist field, else for public domain
 // and CC0 the project; a CC BY file without an author has none (left out).
 func author(artist, licence string) string {
-	if len(artist) > 300 {
-		artist = strings.TrimSpace(string([]rune(artist)[:120])) + "…"
-	}
+	artist = cutBytes(artist, maxAuthor)
 	if artist != "" {
 		return artist
 	}

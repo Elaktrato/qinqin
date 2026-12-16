@@ -6,8 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"regexp"
 	"strconv"
 	"strings"
+	"unicode/utf8"
 
 	"qinqin/internal/images"
 )
@@ -30,13 +32,18 @@ type node struct {
 // currentColor when it is drawn in black alone (recoloured reports it), the
 // fixed width and height give way to the viewBox, and the result must pass
 // the gate (images.CanonicalSVG), whose canonical form is returned.
-func clean(raw []byte) (svg []byte, recoloured bool, err error) {
+//
+// prefix is put before every id the drawing keeps (and its references), so
+// the ids of drawings inlined into one page never clash; an id nothing
+// refers to is dropped.
+func clean(raw []byte, prefix string) (svg []byte, recoloured bool, err error) {
 	d := xml.NewDecoder(bytes.NewReader(raw))
 	d.Strict = true
 	d.Entity = nil
 	var root *node
 	var stack []*node
-	skip := 0 // depth inside a dropped element
+	skip := 0        // depth inside a dropped element
+	inStyle := false // inside a dropped <style>
 	for {
 		tok, err := d.Token()
 		if errors.Is(err, io.EOF) {
@@ -57,6 +64,7 @@ func clean(raw []byte) (svg []byte, recoloured bool, err error) {
 			}
 			if !keep {
 				skip = 1
+				inStyle = t.Name.Local == "style"
 				continue
 			}
 			n := &node{name: t.Name.Local, attrs: keepAttrs(t.Attr)}
@@ -68,9 +76,18 @@ func clean(raw []byte) (svg []byte, recoloured bool, err error) {
 				return nil, false, errors.New("content after the root element")
 			}
 			stack = append(stack, n)
+		case xml.CharData:
+			// A stylesheet would be lost with its element, and the drawing would look different
+			// (outlines filled black): such a file is refused, not cleaned.
+			if inStyle && len(bytes.TrimSpace(t)) > 0 {
+				return nil, false, errors.New("styled by a <style> sheet")
+			}
 		case xml.EndElement:
 			if skip > 0 {
 				skip--
+				if skip == 0 {
+					inStyle = false
+				}
 				continue
 			}
 			stack = stack[:len(stack)-1]
@@ -83,6 +100,7 @@ func clean(raw []byte) (svg []byte, recoloured bool, err error) {
 		return nil, false, errors.New("nothing is drawn once the disallowed parts are removed")
 	}
 	fitViewBox(root)
+	scopeIDs(root, prefix)
 	recoloured = recolour(root)
 	var out bytes.Buffer
 	write(&out, root, true)
@@ -242,4 +260,53 @@ func write(w *bytes.Buffer, n *node, root bool) {
 		write(w, k, false)
 	}
 	w.WriteString("</" + n.name + ">")
+}
+
+// idPrefix is the id prefix of the drawing of char in script: gf-<hex>-<script>-.
+func idPrefix(char, script string) string {
+	r, _ := utf8.DecodeRuneInString(char)
+	return fmt.Sprintf("gf-%x-%s-", r, script)
+}
+
+// idRef finds same-document references in an attribute value: url(#id).
+var idRef = regexp.MustCompile(`url\(\s*['"]?#([A-Za-z0-9_.:-]+)['"]?\s*\)`)
+
+// scopeIDs drops every id nothing refers to and prefixes the others and
+// their references (href="#id", url(#id)).
+func scopeIDs(root *node, prefix string) {
+	used := map[string]bool{}
+	var walk func(n *node, f func(n *node))
+	walk = func(n *node, f func(n *node)) {
+		f(n)
+		for _, k := range n.kids {
+			walk(k, f)
+		}
+	}
+	walk(root, func(n *node) {
+		for _, a := range n.attrs {
+			if a[0] == "href" {
+				used[strings.TrimPrefix(a[1], "#")] = true
+			}
+			for _, m := range idRef.FindAllStringSubmatch(a[1], -1) {
+				used[m[1]] = true
+			}
+		}
+	})
+	walk(root, func(n *node) {
+		kept := n.attrs[:0]
+		for _, a := range n.attrs {
+			switch {
+			case a[0] == "id" && !used[a[1]]:
+				continue
+			case a[0] == "id":
+				a[1] = prefix + a[1]
+			case a[0] == "href":
+				a[1] = "#" + prefix + strings.TrimPrefix(a[1], "#")
+			default:
+				a[1] = idRef.ReplaceAllString(a[1], "url(#"+prefix+"$1)")
+			}
+			kept = append(kept, a)
+		}
+		n.attrs = kept
+	})
 }
