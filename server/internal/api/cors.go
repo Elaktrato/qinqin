@@ -101,7 +101,7 @@ func (s *server) cors(mux *http.ServeMux, rules map[string]tokenRule, next http.
 	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		origin := r.Header.Get("Origin")
-		if origin != "" && apps[origin] {
+		if appOriginAllowed(apps, origin) {
 			s.appCORS(mux, origin, w, r, next)
 			return
 		}

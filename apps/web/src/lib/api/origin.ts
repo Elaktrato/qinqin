@@ -1,6 +1,7 @@
 // Where the API is (#456, docs/contracts/app-origin/). In a browser, and in the Android app on an https server, the
 // web app is served by the qinqin server itself and reaches its API with same-origin paths: the API origin is ''.
-// On a plain-http server the Android app runs the web app built into the APK at its own origin (http://localhost),
+// On a plain-http server the Android app runs the web app built into the APK at its own origin (a name per server
+// under localhost, http://s<hash>.localhost),
 // because a plain-http origin gets no service worker; it then reaches the server cross-origin, and every server path
 // the web app fetches (`/api/...`, `/fonts/...`, `/hanzi/...`) is made absolute with apiUrl. The origin is set once,
 // before the app starts (hooks.client.ts `init`), from the shell (lib/native/bundled.ts), and never changes while

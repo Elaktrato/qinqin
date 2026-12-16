@@ -102,7 +102,7 @@ public class ShellPlugin extends Plugin {
             return;
         }
         Integer bundled = BundleInfo.contract(getContext());
-        Integer serverContract = ServerStore.contract(getContext());
+        Integer serverContract = ServerStore.contract(getContext(), server);
         r.put("server", server);
         r.put("newerServer", bundled != null && serverContract != null && serverContract > bundled);
         call.resolve(r);

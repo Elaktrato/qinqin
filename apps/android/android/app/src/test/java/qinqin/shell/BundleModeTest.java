@@ -64,6 +64,14 @@ public class BundleModeTest {
     }
 
     @Test
+    public void eachServerGetsANameOfItsOwnUnderLocalhost() {
+        // docs/contracts/app-origin/README.md: "s" and the first 8 bytes of the SHA-256 of the origin, in hex.
+        assertEquals("s2f44a8eb9e5d9a57.localhost", BundleMode.hostFor(LAN));
+        assertEquals("see3f430c54174ea0.localhost", BundleMode.hostFor("http://nas.local"));
+        assertEquals("http://s2f44a8eb9e5d9a57.localhost", BundleMode.appOrigin(LAN));
+    }
+
+    @Test
     public void storedModes() {
         assertNull(ServerStore.modeOf("new"));
         assertEquals(BundleMode.Mode.BUNDLED, ServerStore.modeOf("bundled"));

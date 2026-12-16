@@ -53,7 +53,7 @@ var Reference = []Var{
 	{"QINQIN_UPDATE_AGENT_DIR", TableServer, "/data/updates", "config"},
 	{"QINQIN_TRUSTED_PROXIES", TableServer, "private", "config"},
 	{"QINQIN_EXTENSION_ORIGINS", TableServer, "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "config"},
-	{"QINQIN_APP_ORIGINS", TableServer, "http://localhost", "config"},
+	{"QINQIN_APP_ORIGINS", TableServer, "http://*.localhost", "config"},
 	{"QINQIN_SMTP_ALLOW_PRIVATE", TableServer, "", "config"},
 	{"QINQIN_OIDC_ALLOW_PRIVATE", TableServer, "", "config"},
 	{"QINQIN_IMPORT_ALLOW_PRIVATE", TableServer, "", "config"},

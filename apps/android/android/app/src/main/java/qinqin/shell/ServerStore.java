@@ -12,14 +12,12 @@ final class ServerStore {
     private static final String FILE = "qinqin_shell";
     private static final String KEY_SERVER = "server_url";
     private static final String KEY_LAST = "last_url";
-    // The bundled web app's mode for the saved server (#456, BundleMode): the mode it last ran in ("new" after a save,
-    // nothing for a server saved before #456: SERVER), what each mode's web app last reported waiting in its outbox,
-    // and the verdict and contract of the last check. All of it belongs to the saved server: a save or a clear drops it.
-    private static final String KEY_MODE = "bundle_mode";
-    private static final String KEY_OUTBOX_SERVER = "outbox_server";
-    private static final String KEY_OUTBOX_BUNDLED = "outbox_bundled";
-    private static final String KEY_COMPAT = "bundle_compat";
-    private static final String KEY_CONTRACT = "server_contract";
+    // The bundled web app's state per server (#456, BundleMode), under "bundle|<origin>|": the mode the server last
+    // ran in ("new" after its first save, nothing for a server saved before #456: SERVER), what each mode's web app
+    // last reported waiting in its outbox, and the verdict and contract of the last check. Each server's two web apps
+    // keep their data in origins of their own (the server's, and BundleMode.hostFor's), so this state stays when
+    // another server is saved and applies again when the person comes back to this one.
+    private static final String BUNDLE = "bundle|";
 
     /** Set when the saved server could not be reached: the next load shows the first-run screen with this kind. */
     private static volatile String pendingError = null;
@@ -42,22 +40,29 @@ final class ServerStore {
     }
 
     static void set(Context c, String url) {
-        dropMode(prefs(c).edit()).putString(KEY_SERVER, url).putString(KEY_LAST, url).putString(KEY_MODE, "new").apply();
+        SharedPreferences p = prefs(c);
+        SharedPreferences.Editor e = p.edit().putString(KEY_SERVER, url).putString(KEY_LAST, url);
+        if (!p.contains(key(url, "mode"))) e.putString(key(url, "mode"), "new");
+        e.apply();
         pendingError = null;
     }
 
     static void clear(Context c) {
-        dropMode(prefs(c).edit()).remove(KEY_SERVER).apply();
+        prefs(c).edit().remove(KEY_SERVER).apply();
         pendingError = null;
     }
 
-    private static SharedPreferences.Editor dropMode(SharedPreferences.Editor e) {
-        return e.remove(KEY_MODE).remove(KEY_OUTBOX_SERVER).remove(KEY_OUTBOX_BUNDLED).remove(KEY_COMPAT).remove(KEY_CONTRACT);
+    private static String key(String origin, String what) {
+        return BUNDLE + origin + "|" + what;
     }
 
-    /** The mode the saved server last ran in: null after a fresh save, SERVER for a server saved before #456. */
-    static BundleMode.Mode lastMode(Context c) {
-        return modeOf(prefs(c).getString(KEY_MODE, null));
+    private static String outboxKey(String origin, BundleMode.Mode mode) {
+        return key(origin, mode == BundleMode.Mode.BUNDLED ? "outbox_bundled" : "outbox_server");
+    }
+
+    /** The mode `origin` last ran in: null when nothing has run for it yet, SERVER for a server saved before #456. */
+    static BundleMode.Mode lastMode(Context c, String origin) {
+        return modeOf(prefs(c).getString(key(origin, "mode"), null));
     }
 
     static BundleMode.Mode modeOf(String stored) {
@@ -65,44 +70,51 @@ final class ServerStore {
         return "bundled".equals(stored) ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
     }
 
-    /** Records the mode this start runs in; an outbox report of the other mode no longer applies to it. */
-    static void ranIn(Context c, BundleMode.Mode mode) {
+    /**
+     * Records the mode this start runs `origin` in. On its very first start nothing has run in either of its origins,
+     * so that mode's outbox starts empty (its web app's report replaces it); on a change of mode the new mode's old
+     * report is dropped (it waits for a fresh one).
+     */
+    static void ranIn(Context c, String origin, BundleMode.Mode mode) {
         SharedPreferences p = prefs(c);
-        if (modeOf(p.getString(KEY_MODE, null)) == mode && p.contains(KEY_MODE)) return;
-        p.edit().putString(KEY_MODE, mode == BundleMode.Mode.BUNDLED ? "bundled" : "server")
-            .remove(mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER)
-            .apply();
+        String stored = p.getString(key(origin, "mode"), null);
+        if (stored != null && modeOf(stored) == mode) return;
+        SharedPreferences.Editor e = p.edit().putString(key(origin, "mode"), mode == BundleMode.Mode.BUNDLED ? "bundled" : "server");
+        if ("new".equals(stored)) e.putInt(outboxKey(origin, mode), 0);
+        else e.remove(outboxKey(origin, mode));
+        e.apply();
     }
 
-    /** What the web app of `mode` last reported waiting in its outbox, or null. */
-    static Integer outbox(Context c, BundleMode.Mode mode) {
-        String key = mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER;
+    /** What the web app of `mode` last reported waiting in its outbox for `origin`, or null. */
+    static Integer outbox(Context c, String origin, BundleMode.Mode mode) {
         SharedPreferences p = prefs(c);
-        return p.contains(key) ? p.getInt(key, -1) : null;
+        String k = outboxKey(origin, mode);
+        return p.contains(k) ? p.getInt(k, -1) : null;
     }
 
-    static void reportOutbox(Context c, BundleMode.Mode mode, int count) {
-        prefs(c).edit().putInt(mode == BundleMode.Mode.BUNDLED ? KEY_OUTBOX_BUNDLED : KEY_OUTBOX_SERVER, count).apply();
+    static void reportOutbox(Context c, String origin, BundleMode.Mode mode, int count) {
+        prefs(c).edit().putInt(outboxKey(origin, mode), count).apply();
     }
 
-    static BundleMode.Compat compat(Context c) {
+    static BundleMode.Compat compat(Context c, String origin) {
         try {
-            return BundleMode.Compat.valueOf(prefs(c).getString(KEY_COMPAT, "UNKNOWN"));
+            return BundleMode.Compat.valueOf(prefs(c).getString(key(origin, "compat"), "UNKNOWN"));
         } catch (IllegalArgumentException e) {
             return BundleMode.Compat.UNKNOWN;
         }
     }
 
     /** The server's contract at the last check, or null. */
-    static Integer contract(Context c) {
+    static Integer contract(Context c, String origin) {
         SharedPreferences p = prefs(c);
-        return p.contains(KEY_CONTRACT) ? p.getInt(KEY_CONTRACT, 0) : null;
+        String k = key(origin, "contract");
+        return p.contains(k) ? p.getInt(k, 0) : null;
     }
 
-    /** Keeps the last check's verdict (and the contract, when the answer had one) for the saved server. */
-    static void checked(Context c, BundleMode.Compat compat, Integer contract) {
-        SharedPreferences.Editor e = prefs(c).edit().putString(KEY_COMPAT, compat.name());
-        if (contract != null) e.putInt(KEY_CONTRACT, contract);
+    /** Keeps the last check's verdict (and the contract, when the answer had one) for `origin`. */
+    static void checked(Context c, String origin, BundleMode.Compat compat, Integer contract) {
+        SharedPreferences.Editor e = prefs(c).edit().putString(key(origin, "compat"), compat.name());
+        if (contract != null) e.putInt(key(origin, "contract"), contract);
         e.apply();
     }
 

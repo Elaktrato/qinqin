@@ -11,22 +11,27 @@ import (
 
 // CORS for the Android app's bundled web app (#456, docs/contracts/app-origin/).
 // On a server reached over plain http the Android app runs the web app built
-// into the APK at its own origin (http://localhost), because a plain-http
-// origin gets no service worker and so no offline use. That web app calls this
+// into the APK at an origin of its own, because a plain-http origin gets no
+// service worker and so no offline use. That origin is one name under
+// localhost per server (http://s<hash>.localhost, a secure context), so two
+// servers never share the device's storage. That web app calls this
 // server cross-origin, with the session token as a bearer: the whole API is
 // its API, so every API route (and the public font and stroke files) answers
 // an allowed app origin. No credentials are allowed: the token is the only
 // credential, so an allowed origin without one is an anonymous caller, and the
 // session cookie never counts for it (a cross-site request, cookieToken).
 
-// DefaultAppOrigins is the origin the Android app serves its bundled web app
-// from (Capacitor's local server, scheme http). QINQIN_APP_ORIGINS overrides it.
-var DefaultAppOrigins = []string{"http://localhost"}
+// DefaultAppOrigins are the origins the Android app serves its bundled web app
+// from (Capacitor's local server, scheme http, one name under localhost per
+// server). QINQIN_APP_ORIGINS overrides them.
+var DefaultAppOrigins = []string{"http://*.localhost"}
 
 // ParseAppOrigins parses QINQIN_APP_ORIGINS: "" gives DefaultAppOrigins,
 // "none" an empty set, otherwise a comma list of origins: http or https, a
 // host and an optional port, nothing else (no path, query, user or trailing
-// slash); duplicates once, in first order. An error names the bad item.
+// slash), where the host may start with "*." for any one name in front of the
+// rest (appOriginAllowed); duplicates once, in first order. An error names the
+// bad item.
 func ParseAppOrigins(v string) ([]string, error) {
 	v = strings.TrimSpace(v)
 	if v == "" {
@@ -42,8 +47,8 @@ func ParseAppOrigins(v string) ([]string, error) {
 		if item == "" {
 			continue
 		}
-		if !isPlainOrigin(item) {
-			return nil, fmt.Errorf("app origins: bad item %q: want http://host[:port] or https://host[:port]", item)
+		if !isPlainOrigin(item) && !isWildcardOrigin(item) {
+			return nil, fmt.Errorf("app origins: bad item %q: want http(s)://host[:port] or http(s)://*.host[:port]", item)
 		}
 		if !seen[item] {
 			seen[item] = true
@@ -63,7 +68,42 @@ func isPlainOrigin(s string) bool {
 		return false
 	}
 	return u.User == nil && u.Path == "" && u.RawQuery == "" && u.Fragment == "" && !u.ForceQuery &&
-		u.Opaque == "" && s == u.Scheme+"://"+u.Host && strings.ToLower(s) == s
+		u.Opaque == "" && s == u.Scheme+"://"+u.Host && strings.ToLower(s) == s && !strings.Contains(s, "*")
+}
+
+// isWildcardOrigin: s is scheme://*.rest where scheme://x.rest is a plain
+// origin and rest holds no other "*".
+func isWildcardOrigin(s string) bool {
+	scheme, rest, ok := strings.Cut(s, "://*.")
+	return ok && rest != "" && rest[0] != '.' && rest[0] != ':' && !strings.Contains(rest, "*") &&
+		isPlainOrigin(scheme+"://x."+rest)
+}
+
+// appOriginAllowed: origin is one of origins, or matches a wildcard entry
+// scheme://*.rest with exactly one DNS label (lower-case letters, digits and
+// inner hyphens, at most 63) in place of the "*".
+func appOriginAllowed(origins map[string]bool, origin string) bool {
+	if origin == "" || origins[origin] {
+		return origin != ""
+	}
+	scheme, host, ok := strings.Cut(origin, "://")
+	if !ok {
+		return false
+	}
+	label, rest, ok := strings.Cut(host, ".")
+	return ok && isDNSLabel(label) && origins[scheme+"://*."+rest]
+}
+
+func isDNSLabel(l string) bool {
+	if l == "" || len(l) > 63 || l[0] == '-' || l[len(l)-1] == '-' {
+		return false
+	}
+	for _, c := range l {
+		if (c < 'a' || c > 'z') && (c < '0' || c > '9') && c != '-' {
+			return false
+		}
+	}
+	return true
 }
 
 // WithAppOrigins sets the app origins CORS allows; nil keeps

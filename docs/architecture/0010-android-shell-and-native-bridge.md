@@ -51,14 +51,18 @@ UI in native code.
   server that is http on a private, non-loopback host (`BundleMode.eligible`), the shell runs the web app built
   into the APK (`apps/android/scripts/build-first-run.mjs` copies `apps/web/build` into `www/` with a meta CSP from
   `apps/web/scripts/android-bundle.mjs`, and writes `www/bundle.json` with the contract it was built against) at
-  `http://localhost`, a secure context. That page reaches the server cross-origin (`lib/api/origin.ts`, told the
+  a name of its own under localhost (`http://s<hash>.localhost`, `BundleMode.hostFor`), a secure context, so each
+  server's session, data and outbox stay apart as they did in the server's own origin. That page reaches the server
+  cross-origin (`lib/api/origin.ts`, told the
   server by `QinqinShell.bundledServer`) with a bearer session token and no cookie; the server allows the app
-  origin by CORS (`QINQIN_APP_ORIGINS`, default `http://localhost`). https servers and loopback servers keep the
-  server's web app. The native `/api/version` re-check sends `Origin: http://localhost` and stores whether the
+  origin by CORS (`QINQIN_APP_ORIGINS`, default `http://*.localhost`). https servers and loopback servers keep the
+  server's web app. The native `/api/version` re-check sends that bundled origin as `Origin` and stores whether the
   server allows it and its contract (`ServerCheck.java`, `ServerStore.checked`); a server that refuses the origin
   or is older than the bundle's contract gets its own web app again. The two web apps keep their data in different
   origins, so the mode changes only once the web app of the current mode reported an empty outbox
-  (`QinqinShell.reportOutbox`, `lib/native/handover.ts`), or on a fresh save (`BundleMode.decide`). The bundled
+  (`QinqinShell.reportOutbox`, `lib/native/handover.ts`; the activity starts again as soon as it does), or on a
+  server's very first start (`BundleMode.decide`). That state is kept per server (`ServerStore.java`, its keys under `bundle|<origin>|`),
+  so saving another server and coming back finds it again. The bundled
   page is not the first-run screen: it cannot call setServer or retry.
 - **`apps/web/src/lib/native` is the web app's only door to the shell.** Every function does nothing in a
   normal browser (it checks `window.Capacitor.isNativePlatform()`), and nothing else in the web app mentions
@@ -96,7 +100,7 @@ UI in native code.
   rely on a shell behaviour an older shell lacks.
 - **Offline and storage stay in the WebView (#35, measured in an emulator, `docs/superpowers/specs/2026-11-23-android-shell-design.md`).**
   The service worker registers over `http://localhost` or https (and, for a plain-http server, in the bundled web app
-  at `http://localhost`, its script URL naming the API origin) and the app starts offline from its cache; the
+  at its name under localhost, its script URL naming the API origin) and the app starts offline from its cache; the
   quota is about 60 % of the disk and the web app stores 5 to 20 MB, so there is no native file storage. The session
   token stays in `localStorage` (no Keystore plugin). The manifest declares the network-state permission so the page's
   online and offline events fire. The emulator job (`.github/workflows/android-emulator.yml`) is the only place

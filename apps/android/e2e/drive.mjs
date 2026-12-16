@@ -64,7 +64,7 @@ const BIN = resolve(process.env.E2E_BIN || '');
 const APK = resolve(process.env.E2E_APK || '');
 const PORT = Number(process.env.E2E_PORT || 8085);
 const ORIGIN = `http://localhost:${PORT}`;
-/** The shell's first-run screen (served from the APK at http://localhost, beside the bundled web app). */
+/** The shell's first-run screen (served from the APK at http://localhost; a bundled web app gets a name of its own). */
 const FIRST_RUN = 'http://localhost/first-run/index.html';
 const HOST = `http://127.0.0.1:${PORT}`;
 const REPO = resolve(new URL('../../..', import.meta.url).pathname);

@@ -67,9 +67,9 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
    cookie counts only together with its key in the `X-Qinqin-Csrf` header, without `Authorization`, and never on a
    request the browser marks same-site or cross-site (`server/internal/api/sessioncookie.go`).
    CORS is closed except for the add-on's origins (`server/internal/api/cors.go`, `QINQIN_EXTENSION_ORIGINS`) and the
-   Android app's bundled web app (`http://localhost`, `server/internal/api/appcors.go`, `QINQIN_APP_ORIGINS`, #456),
+   Android app's bundled web app (`http://<name>.localhost`, `server/internal/api/appcors.go`, `QINQIN_APP_ORIGINS`, #456),
    which gets CORS without credentials: no cookie crosses, so a request from that origin carries a bearer token or
-   is anonymous. Any page served at `http://localhost` (a developer's own machine) can read what an anonymous client
+   is anonymous. Any page served at a name under `localhost` (a developer's own machine) can read what an anonymous client
    can read already, and nothing more without a token.
 2. **Android WebView shell bridge.** The shell loads the server's origin and exposes Capacitor plugins (`ShellPlugin`,
    `FilesPlugin`, `SharePlugin`, `SpeechPlugin`, `NotificationsPlugin` in
@@ -162,7 +162,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 
 | | Threat | Control | Left |
 |---|---|---|---|
-| S | Another origin calls the native plugins | Plugins answer only the server's origin, the bundled first-run page and, for a plain-http server, the web app bundled in the APK at `http://localhost` (#456; it cannot call setServer); other hosts open in the system browser | What script on the origin can do once there (accepted) |
+| S | Another origin calls the native plugins | Plugins answer only the server's origin, the bundled first-run page and, for a plain-http server, the web app bundled in the APK at the server's own name under `localhost` (#456; it cannot call setServer); other hosts open in the system browser | What script on the origin can do once there (accepted) |
 | T | A plain-http network rewrites the web app | For a plain-http server the shell runs the web app built into the APK (signed with the app), with a meta CSP and Trusted Types like the server's; only API answers cross the network | API answers on a hostile home network (accepted, as above) |
 | T | Another app changes the saved server or injects a route | Only the first-run page may `setServer`; the change-server shortcut targets an activity that is not exported; notification taps come only through the app's own `PendingIntent` | none |
 | I | Another app, a backup or a device transfer reads the widget, the saved server or the session | `SharedPreferences` private to the app; cloud backup off (`android:allowBackup="false"`) and, from Android 12, every domain excluded from cloud backup and device-to-device transfer (`apps/android/android/app/src/main/res/xml/data_extraction_rules.xml`, #581); the widget holds no card, word or session | A rooted phone, or someone with the unlocked phone (out of scope) |

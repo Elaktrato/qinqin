@@ -19,14 +19,20 @@ const www = `${root}www`;
 const out = `${www}/first-run`;
 await rm(www, { recursive: true, force: true });
 
-// The web app's build, first: the first-run screen's folder goes beside it.
+// The web app's build, first: the first-run screen's folder goes beside it. QINQIN_WITHOUT_WEB_APP=1 leaves it out
+// (the Java unit-test job, which needs the Gradle projects `cap sync` writes but no page): without www/bundle.json the
+// app has no bundled web app and every server gets its own (BundleInfo.java).
 const webBuild = `${web}build`;
-if (!existsSync(`${webBuild}/index.html`))
-	throw new Error(`no web app build in ${webBuild}: run \`npm run build\` in apps/web first (#456)`);
-await cp(webBuild, www, { recursive: true, filter: (path) => !skipInBundle(path) });
-await writeFile(`${www}/index.html`, bundledIndexHtml(await readFile(`${webBuild}/index.html`, 'utf8')));
-const contract = contractVersion(fileURLToPath(new URL('../../../server/internal/api/version.go', import.meta.url)));
-await writeFile(`${www}/bundle.json`, `${JSON.stringify({ contract })}\n`);
+if (process.env.QINQIN_WITHOUT_WEB_APP !== '1') {
+	if (!existsSync(`${webBuild}/index.html`))
+		throw new Error(`no web app build in ${webBuild}: run \`npm run build\` in apps/web first (#456)`);
+	await cp(webBuild, www, { recursive: true, filter: (path) => !skipInBundle(path) });
+	await writeFile(`${www}/index.html`, bundledIndexHtml(await readFile(`${webBuild}/index.html`, 'utf8')));
+	const contract = contractVersion(
+		fileURLToPath(new URL('../../../server/internal/api/version.go', import.meta.url))
+	);
+	await writeFile(`${www}/bundle.json`, `${JSON.stringify({ contract })}\n`);
+}
 
 await mkdir(out, { recursive: true });
 

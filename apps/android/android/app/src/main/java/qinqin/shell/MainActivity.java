@@ -19,7 +19,8 @@ import com.getcapacitor.CapConfig;
  *   and the message listener are limited to the server URL's origin; links to other hosts open in the system
  *   browser, Bridge.launchIntent);
  * - a saved plain-http server on the home network (#456, BundleMode): the web app built into the APK at
- *   http://localhost, which reaches the server cross-origin; the bridge stays with http://localhost, never the server;
+ *   http://s<hash>.localhost (a name of its own per server, BundleMode.hostFor), which reaches the server
+ *   cross-origin; the bridge stays with that bundled origin, never the server;
  * - none (first run, after Change server, or the saved server failed): the bundled first-run screen at
  *   http://localhost/first-run/, with the failure kind in its query;
  * - a saved server on the home network while Android 17's local network permission is missing (#459): the
@@ -27,8 +28,6 @@ import com.getcapacitor.CapConfig;
  * Capacitor never reads capacitor.config.json here: the options the shell relies on are in ShellConfig.
  */
 public class MainActivity extends BridgeActivity {
-    /** The bundled pages' origin: Capacitor's local server with the http scheme (#456; the first-run screen too). */
-    static final String BUNDLED_ORIGIN = "http://localhost";
     /** Where the first-run screen lives in the bundle (www/first-run/, scripts/build-first-run.mjs). */
     static final String FIRST_RUN_PATH = "/first-run/index.html";
 
@@ -36,6 +35,8 @@ public class MainActivity extends BridgeActivity {
     /** The saved server this start runs the bundled web app for (#456, BundleMode); null in every other case. */
     private String bundledServer;
     private boolean failing;
+    /** Set once this start has asked to start again in the other mode (switchIfDue). */
+    private boolean switching;
 
     /** True while the bundled first-run screen is the page: no server is open (set in load()). */
     boolean isFirstRunScreen() {
@@ -85,16 +86,17 @@ public class MainActivity extends BridgeActivity {
         BundleMode.Mode mode = BundleMode.Mode.SERVER;
         if (server != null && failure == null) {
             if (BundleInfo.contract(this) != null) {
-                BundleMode.Mode last = ServerStore.lastMode(this);
-                Integer outbox = last == null ? null : ServerStore.outbox(this, last);
-                mode = BundleMode.decide(server, ServerStore.compat(this), last, outbox);
+                BundleMode.Mode last = ServerStore.lastMode(this, server);
+                Integer outbox = last == null ? null : ServerStore.outbox(this, server, last);
+                mode = BundleMode.decide(server, ServerStore.compat(this, server), last, outbox);
             }
-            ServerStore.ranIn(this, mode);
+            ServerStore.ranIn(this, server, mode);
         }
         if (server != null && failure == null && mode == BundleMode.Mode.BUNDLED) {
-            // The web app built into the APK, at the bundled origin; it asks for the server through the plugin.
+            // The web app built into the APK, at this server's own name under localhost; it asks for the server
+            // through the plugin.
             bundledServer = server;
-            b.setStartPath("/");
+            b.setHostname(BundleMode.hostFor(server)).setStartPath("/");
         } else if (server != null && failure == null) {
             b.setServerUrl(server);
         } else {
@@ -144,7 +146,7 @@ public class MainActivity extends BridgeActivity {
      */
     private void recheckServer(String origin, boolean bundled) {
         new Thread(() -> {
-            ServerCheck.Answer a = ServerCheck.check(origin, BUNDLED_ORIGIN);
+            ServerCheck.Answer a = ServerCheck.check(origin, BundleMode.appOrigin(origin));
             if (a.result == ServerCheck.Result.NOT_QINQIN) {
                 showFirstRunError("notQinqin");
                 return;
@@ -152,11 +154,24 @@ public class MainActivity extends BridgeActivity {
             Integer contract = BundleInfo.contract(this);
             if (a.result != ServerCheck.Result.QINQIN || contract == null) return;
             BundleMode.Compat compat = BundleMode.compat(a.contract, contract, a.corsAllowed);
-            ServerStore.checked(this, compat, a.contract);
-            BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
-            BundleMode.Mode next = BundleMode.decide(origin, compat, now, ServerStore.outbox(this, now));
-            if (next != now) runOnUiThread(this::recreate);
+            ServerStore.checked(this, origin, compat, a.contract);
+            switchIfDue(origin, bundled);
         }, "qinqin-server-check").start();
+    }
+
+    /**
+     * Starts again in the other mode when BundleMode says so now: after a check changed the verdict, or once the
+     * running web app reported an empty outbox. Any thread; at most once per start.
+     */
+    private void switchIfDue(String origin, boolean bundled) {
+        BundleMode.Mode now = bundled ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER;
+        BundleMode.Mode next = BundleMode.decide(origin, ServerStore.compat(this, origin), now, ServerStore.outbox(this, origin, now));
+        if (next == now) return;
+        synchronized (this) {
+            if (switching) return;
+            switching = true;
+        }
+        runOnUiThread(this::recreate);
     }
 
     /**
@@ -164,8 +179,10 @@ public class MainActivity extends BridgeActivity {
      * change only once it is 0 (BundleMode).
      */
     void reportOutbox(int count) {
-        if (ServerStore.get(this) == null || isFirstRunScreen()) return;
-        ServerStore.reportOutbox(this, bundledServer != null ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER, count);
+        String origin = bundledServer != null ? bundledServer : server;
+        if (origin == null || !origin.equals(ServerStore.get(this))) return;
+        ServerStore.reportOutbox(this, origin, bundledServer != null ? BundleMode.Mode.BUNDLED : BundleMode.Mode.SERVER, count);
+        if (BundleInfo.contract(this) != null) switchIfDue(origin, bundledServer != null);
     }
 
     /**

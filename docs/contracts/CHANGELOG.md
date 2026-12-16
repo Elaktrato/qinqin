@@ -8,7 +8,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## #456 — the Android app's bundled web app (contract 184)
 
 - **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
-  `http://localhost` and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://localhost`, `none`
+  `http://s<hash>.localhost` (one name per server) and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://*.localhost`, `none`
   turns it off) gets CORS answers on every `/api/`, `/fonts/` and `/hanzi/` route, without credentials
   (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
   the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the

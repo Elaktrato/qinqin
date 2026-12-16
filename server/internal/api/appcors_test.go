@@ -144,15 +144,16 @@ func TestAppCORSDefaultAndNone(t *testing.T) {
 		h.ServeHTTP(w, r)
 		return w.Header().Get("Access-Control-Allow-Origin")
 	}
+	const app = "http://s0123456789abcdef.localhost" // a name under DefaultAppOrigins' http://*.localhost
 	_, def, _, _, _ := newGateServerFresh(t)
-	if got := probe(def, DefaultAppOrigins[0]); got != DefaultAppOrigins[0] {
+	if got := probe(def, app); got != app {
 		t.Errorf("default server: Allow-Origin %q", got)
 	}
 	if got := probe(def, DefaultExtensionOrigins[0]); got != "" {
 		t.Errorf("the add-on on a session-only route: Allow-Origin %q", got)
 	}
 	_, none, _, _, _ := newGateServerFresh(t, WithAppOrigins([]string{}))
-	if got := probe(none, DefaultAppOrigins[0]); got != "" {
+	if got := probe(none, app); got != "" {
 		t.Errorf("no origins: Allow-Origin %q", got)
 	}
 }
@@ -161,7 +162,7 @@ func TestAppCORSDefaultAndNone(t *testing.T) {
 // cookie: the request is cross-site and carries no X-Qinqin-Csrf (wantsCookie).
 func TestAppOriginSignInAnswersToken(t *testing.T) {
 	r := httptest.NewRequest(http.MethodPost, "/api/auth/login", nil)
-	r.Header.Set("Origin", "http://localhost")
+	r.Header.Set("Origin", "http://s0123456789abcdef.localhost")
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	if wantsCookie(r) {
 		t.Fatal("a cross-site sign-in without X-Qinqin-Csrf asks for cookie mode")

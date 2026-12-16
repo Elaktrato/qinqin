@@ -1,12 +1,14 @@
 package qinqin.shell;
 
 import java.net.URI;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.util.Locale;
 
 /**
  * Which web app the shell runs for the saved server (#456, docs/contracts/app-origin/): the server's own (SERVER, the
- * page is the server's origin) or the one built into the APK (BUNDLED, the page is http://localhost and reaches the
- * server cross-origin). The decisions are pure (BundleModeTest); MainActivity and ServerStore feed them.
+ * page is the server's origin) or the one built into the APK (BUNDLED, the page is http://{hostFor(server)}, a name
+ * of its own under localhost, and reaches the server cross-origin). The decisions are pure (BundleModeTest); MainActivity and ServerStore feed them.
  *
  * - Eligible: a plain-http server on a private, non-loopback host. Its origin is no secure context, so the server's
  *   own web app gets no service worker and no offline start; an https server and http://localhost (a secure context)
@@ -20,6 +22,27 @@ import java.util.Locale;
  */
 final class BundleMode {
     enum Mode { SERVER, BUNDLED }
+
+    /**
+     * The host the bundled web app runs at for `origin`: "s" and the first 8 bytes of the SHA-256 of the origin, in
+     * hex, under localhost. A name under localhost is a secure context; one name per server keeps each server's
+     * session, data and outbox apart in the WebView, as the server's own origin did.
+     */
+    static String hostFor(String origin) {
+        try {
+            byte[] d = MessageDigest.getInstance("SHA-256").digest(origin.getBytes(StandardCharsets.UTF_8));
+            StringBuilder h = new StringBuilder("s");
+            for (int i = 0; i < 8; i++) h.append(String.format(Locale.ROOT, "%02x", d[i] & 0xff));
+            return h.append(".localhost").toString();
+        } catch (java.security.NoSuchAlgorithmException e) {
+            throw new IllegalStateException(e);
+        }
+    }
+
+    /** The bundled web app's origin for `origin` (what the server's CORS sees). */
+    static String appOrigin(String origin) {
+        return "http://" + hostFor(origin);
+    }
 
     /** The ServerCheck verdict kept for the saved server. */
     enum Compat { UNKNOWN, OK, NO_CORS, TOO_OLD }

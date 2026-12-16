@@ -1,0 +1,65 @@
+package qinqin.shell;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNull;
+
+import android.content.Context;
+import org.junit.Test;
+
+/** #456: the bundled web app's state is kept per server and survives saving another one. */
+public class ServerStoreModeTest {
+    private static final String A = "http://192.168.1.20:8085";
+    private static final String B = "http://192.168.1.30:8085";
+    private final FakePrefs prefs = new FakePrefs();
+    private final Context c = FakePrefs.context(prefs);
+
+    @Test
+    public void aFirstSaveIsNewAndItsFirstModeStartsWithAnEmptyOutbox() {
+        ServerStore.set(c, A);
+        assertNull(ServerStore.lastMode(c, A));
+        ServerStore.ranIn(c, A, BundleMode.Mode.BUNDLED);
+        assertEquals(BundleMode.Mode.BUNDLED, ServerStore.lastMode(c, A));
+        assertEquals(Integer.valueOf(0), ServerStore.outbox(c, A, BundleMode.Mode.BUNDLED));
+        // A check that refuses the app switches at once: nothing ran in the bundled origin yet.
+        assertEquals(BundleMode.Mode.SERVER, BundleMode.decide(A, BundleMode.Compat.NO_CORS, BundleMode.Mode.BUNDLED, 0));
+    }
+
+    @Test
+    public void aServerSavedBeforeTheBundleRanInServerMode() {
+        prefs.values.put("server_url", A);
+        assertEquals(BundleMode.Mode.SERVER, ServerStore.lastMode(c, A));
+        ServerStore.ranIn(c, A, BundleMode.Mode.BUNDLED);
+        assertNull("no report from the new mode yet", ServerStore.outbox(c, A, BundleMode.Mode.BUNDLED));
+    }
+
+    @Test
+    public void savingTheSameOrAnotherServerKeepsEachServersState() {
+        ServerStore.set(c, A);
+        ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.SERVER, 3);
+        ServerStore.checked(c, A, BundleMode.Compat.TOO_OLD, 180);
+
+        ServerStore.clear(c);
+        ServerStore.set(c, A);
+        assertEquals(BundleMode.Mode.SERVER, ServerStore.lastMode(c, A));
+        assertEquals(Integer.valueOf(3), ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+
+        ServerStore.set(c, B);
+        assertNull(ServerStore.lastMode(c, B));
+        assertEquals(BundleMode.Compat.UNKNOWN, ServerStore.compat(c, B));
+        ServerStore.set(c, A);
+        assertEquals(BundleMode.Mode.SERVER, ServerStore.lastMode(c, A));
+        assertEquals(Integer.valueOf(3), ServerStore.outbox(c, A, BundleMode.Mode.SERVER));
+        assertEquals(BundleMode.Compat.TOO_OLD, ServerStore.compat(c, A));
+        assertEquals(Integer.valueOf(180), ServerStore.contract(c, A));
+    }
+
+    @Test
+    public void aChangeOfModeWaitsForTheNewModesOwnReport() {
+        ServerStore.set(c, A);
+        ServerStore.ranIn(c, A, BundleMode.Mode.SERVER);
+        ServerStore.reportOutbox(c, A, BundleMode.Mode.BUNDLED, 0);
+        ServerStore.ranIn(c, A, BundleMode.Mode.BUNDLED);
+        assertNull(ServerStore.outbox(c, A, BundleMode.Mode.BUNDLED));
+    }
+}
