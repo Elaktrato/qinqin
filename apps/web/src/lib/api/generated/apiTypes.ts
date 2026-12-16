@@ -2032,6 +2032,7 @@ export interface ApiBodies {
 		language: string;
 		level: string;
 		text: string;
+		explanationLanguage?: string;
 	};
 	'POST /api/reader/comprehension/judge': {
 		language: string;
@@ -2040,6 +2041,7 @@ export interface ApiBodies {
 		expected: string;
 		quote: string;
 		answer: string;
+		explanationLanguage?: string;
 	};
 	'PUT /api/reminders/facts': Facts;
 	'POST /api/reminders/test': {

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #430 — was a recording understood (contract 186)
+## #430 — was a recording understood (contract 187)
 
 - **New folder `hearing/`** (`README.md`, `hearing.json`): `GET`/`POST /api/hearing`, the provider that transcribes a
   take, the 16 kHz WAV it takes and its limits, the hearing lane (120 an hour, kind `hear`) and the comparison with
@@ -15,6 +15,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: AI providers.** A provider spec may carry `hearing` (its transcription models); a custom endpoint takes
   `hearingModel` on create and PATCH. New error codes `no_hearing`, `recording_too_long`, `recording_too_short`,
   `unsupported_audio`. The journal's hourly count leaves out `hear` calls as it leaves out `speak` calls.
+
+## Comprehension in the explanation language (contract 186)
+
+- **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of
+  the journal's `explanationLanguages`, `journal/entries.json`; missing or `""` is `en`, an unlisted one 400) names the
+  language of the questions' `translation` and of the verdict's `explanation`. The web sends the workspace's journal
+  explanation language, so a German or Japanese learner who chose it there no longer reads English. A server before
+  186 rejects the unknown member (400 `bad_request`), so the web leaves it out for English.
 
 ## #456 — the Android app's bundled web app (contract 185)
 

@@ -21,7 +21,7 @@
 	"lookups.deckSheet.title": "Zu einem Deck hinzufügen",
 	"lookups.emptyText": "Zeige im Reader auf ein Wort oder markiere es – oder öffne ein Suchergebnis.",
 	"lookups.emptyTitle": "Noch nichts nachgeschlagen",
-	"lookups.eventsNotDeleted": "Der Verlauf ist gelöscht, aber die alten Suchdaten ließen sich nicht löschen. Tippe noch einmal auf Verlauf löschen.",
+	"lookups.eventsNotDeleted": "Der Verlauf ist gelöscht, aber die alten Suchdaten ließen sich nicht löschen. Tippe noch einmal auf „Verlauf löschen“.",
 	"lookups.filter.noCard": "Noch ohne Karte",
 	"lookups.forget": "{count, plural, one {Entfernen} other {Entfernen}}",
 	"lookups.last": "zuletzt am {day}",

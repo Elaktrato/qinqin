@@ -102,7 +102,7 @@
 	"journal.list.allEntries": "すべての日記",
 	"journal.list.chars": "{count, plural, other {#文字}}",
 	"journal.list.count": "{count, plural, other {日記#件}}",
-	"journal.list.empty": "日記はまだありません。学習中の言語で数行書いてみましょう。「添削」を押すと、AIが訂正箇所に下線を引きます。",
+	"journal.list.empty": "日記はまだありません。学習言語で数行書いてみましょう。「添削」を押すと、AIが訂正箇所に下線を引きます。",
 	"journal.list.entries": "日記一覧",
 	"journal.list.ideasToday": "今日のアイデア",
 	"journal.list.loadFailed": "日記を読み込めませんでした。もう一度お試しください。",

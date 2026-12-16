@@ -105,6 +105,7 @@
 			language={reader.book.language}
 			text={passageOf(content.data.paragraphs)}
 			textLang={reader.textLang}
+			workspaceId={reader.studyWorkspaceId}
 		/>
 	{/key}
 {/if}
