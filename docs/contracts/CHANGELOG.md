@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The journal explains in the interface language by default (contract 187)
+
+- **`GET /api/journal/settings`** (`journal/`): with no settings stored for the workspace, `explanationLanguage` is now
+  the interface language (the workspace's `interfaceLanguage` setting, else the account's, else `Accept-Language`,
+  negotiated against the new fixture list `interfaceLanguages`) when the journal lists it, else `en` (fixture
+  `settings.defaultLanguages`). The AI calls that use the journal settings (reviews, ideas, conversations, follow-ups,
+  translation practice) follow it. Stored settings are unchanged. A client needs no change: it shows what it reads.
+
 ## Comprehension in the explanation language (contract 186)
 
 - **`POST /api/reader/comprehension`** and **`/judge`** (`comprehension/`): an optional `explanationLanguage` (one of

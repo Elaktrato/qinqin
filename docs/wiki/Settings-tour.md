@@ -80,7 +80,7 @@ The Account screen is a list of rows: **Name and profile** (your [profile](Accou
 ## Privacy and blocked people
 
 Under Account. 
-**Blocked people** (#329): the people you blocked, with **Unblock**. You block someone where the app shows them (Report or Block next to a group's admins on the group's page, and next to members for a group admin). A block works both ways and silently: neither of you can reach the other or see what the other shares, and they are not told. See [Users, registration and invites](Admin-users-and-registration#reports-and-blocking).
+**Blocked people** (#329): the people you blocked, with **Unblock**. You block someone where the app shows them (Report or Block next to a group's admins on the group's page, and next to members for a group admin). A block works both ways and silently: neither of you can reach the other or see what the other shares, and they are not told. See [Accounts, registration and invites](Admin-users-and-registration#reports-and-blocking).
 
 ## Dictionaries and packs
 
@@ -94,7 +94,7 @@ Other users do not see these two parts. What it changes reaches everyone: a new 
 
 ## Server admin (administrators)
 
-Sections Dashboard (totals for the whole server, #338), Users, Overview, Groups, Announcements, Reports, Invites, Sign-ups (waiting registrations, #321), Email, Security, Sign-in, Inactive accounts, Backup, Storage, Health and Updates (`/settings?tab=admin&section=dashboard` and so on; without a section, Users). See [Users, registration and invites](Admin-users-and-registration) (also the user overview, groups, announcements and reports), [Email, two-step sign-in and security](Admin-email-and-security), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage), [Health checks](Admin-health) and [Updates and the release check](Admin-updates).
+Sections Dashboard (totals for the whole server, #338), Users, Overview, Groups, Announcements, Reports, Invites, Sign-ups (waiting registrations, #321), Email, Security, Sign-in, Inactive accounts, Backup, Storage, Health and Updates (`/settings?tab=admin&section=dashboard` and so on; without a section, Users). See [Accounts, registration and invites](Admin-users-and-registration) (also the user overview, groups, announcements and reports), [Email, two-step sign-in and security](Admin-email-and-security), [Backup, recovery and the command line](Admin-backup-and-recovery), [Storage overview](Admin-storage), [Health checks](Admin-health) and [Updates and the release check](Admin-updates).
 
 ## About and licences
 

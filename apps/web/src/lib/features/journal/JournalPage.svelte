@@ -19,6 +19,7 @@
 	import TalkPage from './conversation/TalkPage.svelte';
 	import ConversationView from './conversation/ConversationView.svelte';
 	import { getCapabilities } from './api';
+	import { getJournalSettings } from './store';
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
@@ -59,6 +60,22 @@
 					}
 				)
 			);
+	});
+
+	// The language the ideas' prompts are written in (the journal settings; with none stored, the interface language).
+	let explanationLang = $state('en');
+	let settingsSeq = 0;
+	$effect(() => {
+		const id = workspace?.id;
+		explanationLang = 'en';
+		if (id === undefined) return;
+		const mine = ++settingsSeq;
+		getJournalSettings(id).then(
+			(s) => {
+				if (mine === settingsSeq) explanationLang = s.explanationLanguage;
+			},
+			() => undefined
+		);
 	});
 
 	// An entry belongs to one workspace: switching the workspace in the
@@ -193,7 +210,7 @@
 							gate={ideasGate}
 							onstart={startIdea}
 							studyLang={studyLang(workspace.language) ?? workspace.language}
-							explanationLang="en"
+							{explanationLang}
 						/>
 					{/key}
 				</div>
@@ -213,7 +230,7 @@
 		gate={ideasGate}
 		onstart={startIdea}
 		studyLang={studyLang(workspace.language) ?? workspace.language}
-		explanationLang="en"
+		{explanationLang}
 	/>
 {/if}
 

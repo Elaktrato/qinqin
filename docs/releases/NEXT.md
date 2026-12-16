@@ -32,6 +32,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   lookup texts, the natural voice and the e-mail that confirms an account change. **Check my understanding** in the
   Reader now shows its translations and explanations in the journal's explanation language (the Journal page's
   settings) instead of always in English.
+- **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
+  settings, the journal, translation practice and **Check my understanding** explain in your interface language
+  (German or Japanese when the interface is German or Japanese) instead of English. A language you chose stays.
+- **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
+  „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
+  (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).
 - **AI provided by the server, with monthly budgets (#342).** An administrator can store one AI key for the server in
   Server admin → AI and let chosen groups use it (the new group permission "AI from the server", off by
   default): their members need no key of their own. Monthly limits of calls and tokens can be set per person, per

@@ -192,7 +192,7 @@ The rules are `docs/contracts/auth/` (start with its README); [API overview](API
 
 ## Administration
 
-Administrator sessions only, never an access token. Re-authentication rules: [Users, registration and invites](Admin-users-and-registration#re-authentication).
+Administrator sessions only, never an access token. Re-authentication rules: [Accounts, registration and invites](Admin-users-and-registration#re-authentication).
 
 | Route | Purpose |
 |---|---|

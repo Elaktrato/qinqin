@@ -1,6 +1,6 @@
 # Accounts and sign-in
 
-This page is the user's side: signing in, sessions, two-step sign-in and your password. Registration modes, invites, account management and the mail setup are for administrators: see [Users, registration and invites](Admin-users-and-registration) and [Email, two-step sign-in and security](Admin-email-and-security).
+This page is the user's side: signing in, sessions, two-step sign-in and your password. Registration modes, invites, account management and the mail setup are for administrators: see [Accounts, registration and invites](Admin-users-and-registration) and [Email, two-step sign-in and security](Admin-email-and-security).
 
 ## Signing in
 
@@ -113,7 +113,7 @@ If the server has email, the sign-in page links "Forgot password?" and sends a o
 
 ## Deleting your account
 
-Settings → Account → Your data → Delete my account. The dialog shows what is removed: workspaces, study history, flashcards, journal entries, reader settings, your dictionary edits and sentences, library books with bookmarks and highlights and their files, the search index of your own texts, your profile picture, photo drafts, AI keys and usage, time-zone history, sessions, reset links and invites you created. Confirm with your password and by typing your username. Kept: admin-registered AI endpoints, installed packs and languages, and the audit log (your name becomes `deleted user #id`). The last active administrator cannot delete themselves. The full list, also for an administrator deleting someone else's account, is on [Users, registration and invites](Admin-users-and-registration#what-deleting-an-account-removes). Consider downloading [your data](Your-data) first.
+Settings → Account → Your data → Delete my account. The dialog shows what is removed: workspaces, study history, flashcards, journal entries, reader settings, your dictionary edits and sentences, library books with bookmarks and highlights and their files, the search index of your own texts, your profile picture, photo drafts, AI keys and usage, time-zone history, sessions, reset links and invites you created. Confirm with your password and by typing your username. Kept: admin-registered AI endpoints, installed packs and languages, and the audit log (your name becomes `deleted user #id`). The last active administrator cannot delete themselves. The full list, also for an administrator deleting someone else's account, is on [Accounts, registration and invites](Admin-users-and-registration#what-deleting-an-account-removes). Consider downloading [your data](Your-data) first.
 
 ## Sign-in throttling
 

@@ -91,7 +91,7 @@ cannot reach its own address (common where the server cannot resolve or route to
   that lower protection, the server backup and updates then ask for it. With email set up you can require two-step
   sign-in for everyone ([Email, two-step sign-in and security](Admin-email-and-security#two-step-sign-in)).
 - **Registration** is closed by default; open it only as far as you need, or use invites or the approval mode
-  ([Users and registration](Admin-users-and-registration)).
+  ([Accounts and registration](Admin-users-and-registration)).
 
 ## `QINQIN_SECRET`
 
