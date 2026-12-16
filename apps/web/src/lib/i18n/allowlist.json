@@ -303,5 +303,10 @@
 		"file": "lib/errors/report.ts",
 		"text": "{ name, message } = error",
 		"reason": "The same report: the name and message of a thrown non-Error object, scrubbed, for the server log only (#490); never shown."
+	},
+	{
+		"file": "lib/maintenance/state.svelte.ts",
+		"text": "An update did not finish. Changes stay paused until an administrator has checked the server and ends maintenance.",
+		"reason": "The fixed English message the server stores after a failed update (server/internal/update HeldMessage), matched to show app.maintenance.updateHeld instead; never shown itself (a test holds it equal to the Go string and the English catalogue)."
 	}
 ]

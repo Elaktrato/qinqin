@@ -12,6 +12,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
+  texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

@@ -53,13 +53,21 @@ export function cataloguePlugin() {
 			const file = id.split('?')[0];
 			if (!INDEX.test(file)) return null;
 			const dir = dirname(file);
-			for (const f of areaFiles(dir)) this.addWatchFile(f);
+			// `missing` counts against English too.
+			for (const f of [...areaFiles(dir), ...areaFiles(join(dirname(dir), 'en'))]) this.addWatchFile(f);
 			return catalogueModule(dir);
 		}
 	};
 }
 
-/** The module source `cataloguePlugin` gives the `index.ts` of the catalogue folder `dir`. */
+/**
+ * The module source `cataloguePlugin` gives the `index.ts` of the catalogue folder `dir`: the catalogue, and how many
+ * keys of the English catalogue beside it it lacks (`missing`; 0 for English). The app loads English for a language
+ * only when that count is not 0 (#592: the per-key fallback, src/lib/i18n/index.ts).
+ */
 export function catalogueModule(dir) {
-	return `export default ${JSON.stringify(readCatalogue(dir))};\n`;
+	const catalogue = readCatalogue(dir);
+	const english = readCatalogue(join(dirname(dir), 'en'));
+	const missing = Object.keys(english).filter((k) => !(k in catalogue)).length;
+	return `export default ${JSON.stringify(catalogue)};\nexport const missing = ${missing};\n`;
 }
