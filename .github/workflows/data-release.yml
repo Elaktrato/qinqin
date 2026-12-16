@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       source_ref:
-        description: A branch, tag or commit whose plugins/data holds the packs to upload (default the run's commit)
+        description: A branch whose plugins/data holds the packs to upload, added with git add -f (default the branch the run is started on)
         required: false
         default: ""
 

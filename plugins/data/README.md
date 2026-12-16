@@ -244,8 +244,8 @@ clone commands are in its header; only its JSON lists and `LICENSE` are read)
 and the bundled `kanjidic2/kanjidic2.xml.gz`; `--calibrate <openjlpt-dir>`
 prints the evaluation of its gap-fill thresholds.
 
-The importers read the compressed files directly, so a fresh clone or the
-Docker image seeds with no network and no decompression step. Run
+The importers read the compressed files directly, so the Docker image (and a
+checkout after `make data`) seeds with no network and no decompression step. Run
 `scripts/fetch-seeds.sh` to refresh the bundle; it rewrites these pack
 directories in the bundled layout and removes any legacy decompressed
 payloads (`dictionary.txt`, `jmdict.xml`, `kanjidic2.xml`). The Jiten pack

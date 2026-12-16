@@ -96,10 +96,11 @@ seeds offline, as before.
    --title "qinqin data data-YYYY-MM-DD" --notes "Data packs for qinqin (#421)" dist/data/<id>.zip` (or `gh release
    upload` to a release that exists), then commit the list. A pinned zip is never replaced: a rebuilt pack goes under
    a new tag (`data-YYYY-MM-DD.2` on the same day). When the list changes on `develop` or `main`, the `data-release`
-   workflow checks every published zip against its pin and fails on a pin nobody uploaded. Without upload rights, run
-   it by hand with `source_ref` naming a throwaway branch where the pack folder was added with `git add -f`: it
-   rebuilds the missing zips from there, checks them against their pins and uploads them. Delete that branch
-   afterwards; it never merges.
+   workflow checks every published zip against its pin and fails on a pin nobody uploaded. Without upload rights, push
+   a throwaway branch that holds both the new list and the pack folder (added with `git add -f`) and start the workflow
+   by hand on that branch (GitHub offers that once the workflow is on `main`, the default branch), before the pull request with the new list merges (its CI downloads the pinned zip): it
+   rebuilds the missing zips there, checks them against their pins and uploads them. Delete that branch afterwards; it
+   never merges.
 
 `make data` replaces only a pack folder it unpacked itself and nobody changed since. A folder it did not unpack, a
 local build pinned with `pack`, or a fetched pack changed afterwards is kept or refused with a message; `--force`

@@ -297,7 +297,7 @@ function generatedProblems(root, versions) {
 			} else if (!st.pinned && present) {
 				out.push(`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`);
 			} else if (st.pinned && !present) {
-				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and commit the pack`);
+				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and publish it as a remote pack (or run make data)`);
 			} else if (st.pinned && versions.get(id) !== st.version) {
 				out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`);
 			}

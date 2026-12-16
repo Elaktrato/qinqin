@@ -38,8 +38,8 @@ it is a local copy; it is never in a data package or a backup and never shown to
 `server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
 
 The repository bundles four upstream dictionaries (and a short-meanings dictionary from OpenJLPT), one frequency list and
-four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` so that a fresh clone or Docker image
-seeds offline (`qinqin seed`):
+four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` (the large ones as remote packs, fetched by `make data` and by the image build) so that the
+Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 
 **Japanese**
 
