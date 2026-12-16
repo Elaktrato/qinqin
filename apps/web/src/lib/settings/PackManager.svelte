@@ -24,6 +24,7 @@
 	import type { UploadProgress } from '#lib/api/upload.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { listLanguages } from '#lib/api/languages.ts';
+	import { forgetSchemes } from '#lib/api/schemes.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
@@ -94,6 +95,13 @@
 	let poll: AbortController | null = null;
 
 	const app = useApp();
+
+	/** changed: the installed packs changed; the session forgets the schemes it read, then the list reloads. */
+	async function changed(): Promise<void> {
+		if (app.session !== null) forgetSchemes(app.session.caches);
+		await load();
+		onchange?.();
+	}
 	const confirm = new AdminConfirm({ here: () => adminSectionHref('packs'), mfa: () => app.auth.user?.mfa });
 	let tab = $state('all');
 	// The packs of Available to install: an installed one whose files are gone (a restored backup) is marked below.
@@ -220,8 +228,7 @@
 					summary: result.summary ?? t('packs.installedDone')
 				});
 				if (result.warning) error = result.warning;
-				await load();
-				onchange?.();
+				await changed();
 			} else {
 				error = result.error ?? t('packs.error.importFailed');
 			}
@@ -252,8 +259,7 @@
 				await uninstallPack(pack.type, pack.packId, proof ?? { currentPassword: '' });
 				notice = t('packs.uninstalled', { name });
 				error = '';
-				await load();
-				onchange?.();
+				await changed();
 			}
 		};
 	}
@@ -359,13 +365,7 @@
 		</Tabs>
 	{/if}
 
-	<AvailablePacks
-		onlist={(packs) => (available = packs)}
-		oninstalled={() => {
-			void load();
-			onchange?.();
-		}}
-	/>
+	<AvailablePacks onlist={(packs) => (available = packs)} oninstalled={() => void changed()} />
 
 	<section aria-labelledby="packs-upload">
 		<SectionHeading text={t('packs.upload.title')} id="packs-upload" />

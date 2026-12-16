@@ -12,6 +12,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Your server's own name, logo and legal pages (#339).** Server admin → Branding sets a name, a logo and an accent
+  colour for the sign-in screens, the browser tab (next to qinqin) and the mails, and holds the terms of use, privacy
+  policy and imprint, in each interface language. They are linked from the sign-in screens and the account menu. An
+  administrator can require acceptance of the terms: new users accept them when they sign up, and everyone else,
+  including people already signed in, before they can go on using the app, again with each new version of the terms.
+- **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
+  registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
+  sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.
+  Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
+  group or the server administrator role when the account is made. Only the listed values do anything, and an approval
+  never makes an administrator.
 - **The Android app works offline on a plain-http server (#456).** On a server reached over plain `http://` on
   your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
   offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a
@@ -51,6 +62,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   correction was accepted" items for a deleted group's corrections, which opened nothing and named the gone group.
 
 ## Security
+
+- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65 signatures
+  first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device
+  makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

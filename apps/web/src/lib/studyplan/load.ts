@@ -105,7 +105,7 @@ export async function loadStudyPlan(
 	if (row === undefined) return { kind: 'none' };
 	if (row === 'newer') return { kind: 'newer' };
 
-	const scheme = targetScheme(await getSchemes(), workspace.language, row.scheme);
+	const scheme = targetScheme(await getSchemes(session.caches.schemeList), workspace.language, row.scheme);
 	const decks = scheme === null ? [] : levelDecks([scheme], workspace.language);
 	const targetDeck = decks.find((deck) => deck.ord === row.level);
 	if (scheme === null || targetDeck === undefined) return { kind: 'unavailable', row };

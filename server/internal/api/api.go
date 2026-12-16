@@ -491,7 +491,7 @@ func (s *server) coreRoutes() []route {
 		{"POST /api/client-errors", s.handleClientError, accUser, nil, noTok, ownSelf},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
-		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment}, noTok, ownSelf},
+		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},
 	}
 }
 

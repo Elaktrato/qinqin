@@ -57,7 +57,7 @@ about 5 s after grading lost reviews that localStorage had not yet written):
   another user's items on the same browser stay.
 - A flush sends only the current user's items, oldest first, one event per request.
   A 401 (revoked or expired session) or a 403 whose body names a restriction
-  (`password_change_required`, `mfa_enrollment_required`) stops the flush and keeps
+  (`password_change_required`, `mfa_enrollment_required`, `terms_acceptance_required`) stops the flush and keeps
   everything; other permanent 4xx drop that item; 5xx, 408, 429 and network errors
   keep it.
 - Items of another user are kept 30 days from `queuedAt`, never sent for anyone

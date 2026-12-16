@@ -27,7 +27,7 @@ import type { AppDeps } from '#lib/context/deps.ts';
 import type { SessionEndReason } from '#lib/context/session.svelte.ts';
 
 /** Why a session may not use the whole app yet; null for a full session. */
-export type Restriction = 'password_change' | 'mfa_enrollment';
+export type Restriction = 'password_change' | 'mfa_enrollment' | 'terms_acceptance';
 
 /** What registering led to: an account (signed in), or a sign-up waiting for approval (#321). */
 export type RegisterResult = { kind: 'created'; user: User } | { kind: 'pending' };
@@ -283,12 +283,14 @@ export class Auth {
 	async register(
 		username: string,
 		password: string,
-		extra: { email?: string; invite?: string; website?: string } = {}
+		extra: { email?: string; invite?: string; website?: string; acceptTerms?: number } = {}
 	): Promise<RegisterResult> {
-		const body: Record<string, string> = { username, password };
+		const body: Record<string, string | number> = { username, password };
 		if (extra.email) body.email = extra.email;
 		if (extra.invite) body.invite = extra.invite;
 		if (extra.website) body.website = extra.website;
+		// The version of the terms of use accepted on the form (#339).
+		if (extra.acceptTerms) body.acceptTerms = extra.acceptTerms;
 		const created = await this.#deps.api<User | { status?: unknown }, 'POST /api/auth/register'>(
 			'/api/auth/register',
 			{

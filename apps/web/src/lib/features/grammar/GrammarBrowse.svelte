@@ -40,7 +40,10 @@
 		data = null;
 		error = '';
 		topic = '';
-		void Promise.all([loadReview(session, ws, now), getSchemes().catch(() => [] as Scheme[])]).then(
+		void Promise.all([
+			loadReview(session, ws, now),
+			getSchemes(session.caches.schemeList).catch(() => [] as Scheme[])
+		]).then(
 			([d, s]) => {
 				if (mine !== seq) return;
 				data = d;

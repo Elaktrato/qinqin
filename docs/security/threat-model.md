@@ -55,7 +55,7 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
 | Another app on the phone | Sends intents to the shell's exported components (share, text selection, the launcher, widget updates) | Change the saved server, push content into the shell, read the widget's data |
 | A compromised dependency or image | Go modules, npm packages (web, add-on, Android shell), the Gradle wrapper, base images, GitHub Actions | Code in the build, the image or the browser |
 | A network attacker | Sees or alters traffic between client and proxy, or between the server and an outbound target | Tokens in transit, a downgrade to HTTP, a forged answer from a provider |
-| A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery |
+| A malicious identity provider | An OIDC service an admin configured, or one that was compromised | Account takeover through a crafted ID token or an email claim matching another account, SSRF through discovery; with an admin group rule (#379), administrator rights for an account it signs up |
 | A malicious outbound endpoint | An AI provider or custom endpoint, a mail server, an S3/WebDAV target, a push service, a site the text import fetches | Huge or slow answers, redirects into the LAN, secrets echoed into logs |
 
 ## Trust boundaries
@@ -115,7 +115,7 @@ pack's files as descriptors the server opened (`server/internal/speech/engine/pa
 | Pictures | Pack SVGs parsed and rebuilt against an element and attribute allowlist on the server and again in the client, never through `innerHTML` | `server/internal/images/svg.go`, `apps/web/src/lib/api/svg.ts`, `docs/contracts/images/` |
 | Session cookie (#377) | Cookie and key are each half of the token, useless alone; the cookie counts only without `Authorization` and not from another site; the move of a legacy bearer replaces the token in place and keeps only the old token's SHA-256 as the row's pending old token: a bearer only, retired by the new cookie's first request (no time window), ended with the session, by every credential revocation and by a password change, so a move whose answer is lost neither signs out nor leaves a second live cookie token | `server/internal/api/sessioncookie.go`, `server/internal/auth/session_cookie.go`, `session.go`, `docs/contracts/auth/session-cookie.json`, `docs/superpowers/plans/2026-12-07-377-cookie-move-race.md` |
 | Accounts and sessions (#325, #316) | argon2id; session tokens of 256 random bits stored as SHA-256, idle 90 days, absolute 365 days; enumeration-safe registration, reset and address change; TOTP with replay refusal, recovery codes, passkeys, emailed codes; re-authentication for admin changes that lower protection; the password policy; layered sign-in throttles with a hash gate | `server/internal/auth`, `server/internal/api/authlimit.go`, `admin_reauth_rules.go`, `server/internal/ratelimit`, `docs/contracts/auth/` |
-| OIDC (#337) | Strict issuer; no account found or linked by email; links made only by the signed-in user; qinqin's own second step unless the admin trusts the service's; guarded client | `server/internal/auth/oidc.go`, `server/internal/api/oidc.go`, `oidc_client.go` |
+| OIDC (#337) | Strict issuer; no account found or linked by email; links made only by the signed-in user; qinqin's own second step unless the admin trusts the service's; guarded client; group claims (#379) grant only through an allow-list of exact values the admin set (re-authenticated), only when an account is made, and an approval never grants admin | `server/internal/auth/oidc.go`, `oidc_groups.go`, `server/internal/api/oidc.go`, `oidc_client.go` |
 | Browser headers (#326) | A strict CSP (SvelteKit's start-up script by hash, no inline script or eval, `frame-ancestors 'none'`, Trusted Types with a `default` policy that allows almost nothing); a nothing-allowed CSP on API answers; `nosniff`, `no-referrer`, COOP/CORP, `Permissions-Policy`; HSTS when `QINQIN_PUBLIC_URL` is https; violations logged | `server/internal/secheaders`, `docs/contracts/headers/`, `apps/web/src/lib/security/trustedTypes.ts` |
 | Supply chain (#327) | `go mod verify`, `govulncheck`, `npm audit` with registry signatures, licence checks, the Gradle wrapper check, Trivy on the image; actions pinned to commits, base images to digests; Dependabot; SBOMs and provenance on release images; dated exceptions | `.github/workflows/security.yml`, `build.yml`, `.github/dependabot.yml`, `.github/vulnerability-exceptions.json` |
 | Code scanning | CodeQL on the Go server, the TypeScript and JavaScript, and the Android shell's Java, on every pull request and push and weekly | `.github/workflows/codeql.yml`, `.github/codeql/codeql-config.yml` |
@@ -184,6 +184,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | E | Code execution through a parser | Pure-Go parsers fuzzed in CI (`fuzz.yml`); the only native parsers run as child processes (boundary 9) | Native helper bugs (boundary 9, accepted) |
 | E | A crafted PDF, epub or subtitle file runs script on the app's origin (in the browser, where the session key and the Android bridge are) | pdf.js without system fonts, font faces or XFA and with page and image caps (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`); the CSP with no eval; Trusted Types; no HTML sink for file content | Focus area 4 |
 | D | Zip bombs, decompression and pixel bombs | Caps while reading, decoded-byte caps for images (`server/internal/imaging`), deadlines | none |
+| E | An admin's legal page (#339) runs script for every visitor, signed in or not | The Markdown is parsed into a tree and drawn as text, never as HTML (`apps/web/src/lib/branding/markdown.ts`); a link keeps only an `http:`, `https:`, `mailto:` or same-site address; the logo is redrawn as a PNG (`server/internal/branding/logo.go`) and served with `nosniff` | none |
 | I | A pack or theme serves script | Recorded content types, `nosniff`, the API's nothing-allowed CSP, SVG rebuilt from an allowlist | Focus area 2 |
 
 ### 5. Admin-only surfaces
@@ -393,7 +394,7 @@ Can a file make the server crash, hang, write outside its directory, or serve sc
 - Packs and dictionaries: `server/internal/pack`, `packs`, `dict`, `yomitan`, `lemmapack`, `datapkg`, `fonts`;
   `handlers_packs.go`, `handlers_packs_install.go`.
 - Pictures: `server/internal/images/svg.go` and `apps/web/src/lib/api/svg.ts` (the v0.8.0 stored XSS came from an
-  images pack), `server/internal/imaging`, `server/internal/avatar`.
+  images pack), `server/internal/imaging`, `server/internal/avatar`, the server logo (`server/internal/branding/logo.go`).
 - Reader input: `server/internal/library/epub`, `server/internal/library/textimport` (`html.go`, `subtitles.go`,
   `decode.go`, `fetch.go`), `server/internal/library/sources`.
 - Personal restore (`server/internal/backup/restore.go`, `handlers_backup_restore.go`): a personal archive is
@@ -426,7 +427,8 @@ Can content reach script, or a token leave the browser?
 - The CSP and Trusted Types: `server/internal/secheaders/secheaders.go`, `report.go`,
   `apps/web/src/lib/security/trustedTypes.ts`, `apps/web/src/hooks.client.ts`, `docs/contracts/headers/policy.json`.
 - Rendering of shared and pack content: shared journal entries and comments, shared notes, corrections, books in the
-  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes.
+  reader, display names, pictures (`apps/web/src/lib/api/svg.ts`, `images.ts`), imported themes, the server's legal
+  pages (`apps/web/src/lib/branding/markdown.ts`, `Markdown.svelte`).
 - Files parsed in the browser: PDFs (`apps/web/src/lib/features/reader/pdf/pdfjs.ts`), videos and subtitles
   (`apps/web/src/lib/features/reader/video/video.ts`), text imports (`apps/web/src/lib/features/reader/textImport.ts`).
 - The service worker: `apps/web/src/service-worker/index.ts`, `apps/web/src/lib/pwa/sw/` (`partition.ts`, `scrub.ts`,

@@ -95,7 +95,7 @@ func (s *Service) SendInactivity(ctx context.Context, kind Kind, userID int64, t
 		s.logf("mail: dropped kind=%s user=%d reason=hourly_cap", kind, userID)
 		return ErrCapped
 	}
-	msg, err := RenderInactivity(kind, Language(s.accountSetting(ctx, userID), ""), cfg.Site(), d)
+	msg, err := RenderInactivity(kind, Language(s.accountSetting(ctx, userID), ""), s.site(ctx, cfg), d)
 	if err != nil {
 		s.logf("mail: failed kind=%s user=%d category=template", kind, userID)
 		return err

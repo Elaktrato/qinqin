@@ -104,6 +104,50 @@ func webpAnimated(b []byte) bool {
 	return false
 }
 
+// Decode checks an uploaded picture and decodes it: the type sniffed from
+// the content (JPEG, PNG, WebP; anything else, SVG and GIF included, is
+// ErrUnsupported), animation refused (ErrAnimated), the size checked from the
+// header before any pixel is decoded (ErrTooLarge: bytes, pixels, sides and
+// the decoded bytes), the decode in one of the shared decode slots
+// (imaging.AcquireDecode; ctx ends the wait). It answers the picture, the
+// EXIF orientation of a JPEG (1 otherwise) and the release of the decode
+// slot, which the caller calls once it is done with the pixels. The server's
+// logo (internal/branding) is read the same way.
+func Decode(ctx context.Context, data []byte) (image.Image, int, func(), error) {
+	if len(data) > MaxBytes {
+		return nil, 0, nil, ErrTooLarge
+	}
+	k := sniff(data)
+	switch {
+	case k == kindNone:
+		return nil, 0, nil, ErrUnsupported
+	case k == kindPNG && pngAnimated(data), k == kindWebP && webpAnimated(data):
+		return nil, 0, nil, ErrAnimated
+	}
+	cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
+	if err != nil || cfg.Width <= 0 || cfg.Height <= 0 {
+		return nil, 0, nil, ErrUnsupported
+	}
+	px := int64(cfg.Width) * int64(cfg.Height)
+	if cfg.Width > MaxSide || cfg.Height > MaxSide || px > MaxPixels || px*imaging.BytesPerPixel(cfg.ColorModel) > MaxDecodedBytes {
+		return nil, 0, nil, ErrTooLarge
+	}
+	release, err := imaging.AcquireDecode(ctx)
+	if err != nil {
+		return nil, 0, nil, err
+	}
+	src, _, err := image.Decode(bytes.NewReader(data))
+	if err != nil {
+		release()
+		return nil, 0, nil, ErrUnsupported
+	}
+	orientation := 1
+	if k == kindJPEG {
+		orientation = imaging.JPEGOrientation(data)
+	}
+	return src, orientation, release, nil
+}
+
 // Normalize turns an upload into the two stored files: the type sniffed
 // from the content (JPEG, PNG, WebP; anything else, SVG and GIF included, is
 // ErrUnsupported), animation refused (ErrAnimated), the size checked from
@@ -115,37 +159,11 @@ func webpAnimated(b []byte) bool {
 // each encoded as a new JPEG. EXIF, XMP, ICC profiles and text chunks do not
 // survive: only pixels are copied.
 func Normalize(ctx context.Context, data []byte) (Images, error) {
-	if len(data) > MaxBytes {
-		return Images{}, ErrTooLarge
-	}
-	k := sniff(data)
-	switch {
-	case k == kindNone:
-		return Images{}, ErrUnsupported
-	case k == kindPNG && pngAnimated(data), k == kindWebP && webpAnimated(data):
-		return Images{}, ErrAnimated
-	}
-	cfg, _, err := image.DecodeConfig(bytes.NewReader(data))
-	if err != nil || cfg.Width <= 0 || cfg.Height <= 0 {
-		return Images{}, ErrUnsupported
-	}
-	px := int64(cfg.Width) * int64(cfg.Height)
-	if cfg.Width > MaxSide || cfg.Height > MaxSide || px > MaxPixels || px*imaging.BytesPerPixel(cfg.ColorModel) > MaxDecodedBytes {
-		return Images{}, ErrTooLarge
-	}
-	release, err := imaging.AcquireDecode(ctx)
+	src, orientation, release, err := Decode(ctx, data)
 	if err != nil {
 		return Images{}, err
 	}
 	defer release()
-	src, _, err := image.Decode(bytes.NewReader(data))
-	if err != nil {
-		return Images{}, ErrUnsupported
-	}
-	orientation := 1
-	if k == kindJPEG {
-		orientation = imaging.JPEGOrientation(data)
-	}
 	// Every orientation turns or flips about the centre, so the centre
 	// square of the upright picture is the centre square of the source.
 	b := src.Bounds()

@@ -128,7 +128,7 @@
 
 	async function loadSchemeList(): Promise<Scheme[]> {
 		try {
-			return await getSchemes();
+			return await getSchemes(session.caches.schemeList);
 		} catch (err) {
 			// The built-in groupings work without the scheme list.
 			schemesError = errorText(err, t('stats.map.schemesFailed'));

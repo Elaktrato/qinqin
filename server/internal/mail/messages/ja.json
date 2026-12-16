@@ -30,6 +30,8 @@
 	"mail.passwordChangeRequired.subject": "qinqinの新しいパスワードを設定してください",
 	"mail.registrationApproved.body": "{site}での登録申請が承認されました。申請時に入力したユーザー名とパスワードでログインできます。\n{note}\nお心当たりがない場合は、このメールを無視してください。\n",
 	"mail.registrationApproved.subject": "qinqinのアカウントが承認されました",
+	"mail.registrationApprovedProvider.body": "{site}での登録申請が承認されました。登録時と同じく{provider}でログインしてください。\n{note}\nお心当たりがない場合は、このメールを無視してください。\n",
+	"mail.registrationApprovedProvider.subject": "qinqinのアカウントが承認されました",
 	"mail.registrationDenied.body": "{site}での登録申請は承認されませんでした。入力された内容は削除されました。\n{note}\nお心当たりがない場合は、このメールを無視してください。\n",
 	"mail.registrationDenied.subject": "qinqinの登録申請は承認されませんでした",
 	"mail.registrationNote.body": "\n管理者からのメッセージ：\n\n{message}\n",

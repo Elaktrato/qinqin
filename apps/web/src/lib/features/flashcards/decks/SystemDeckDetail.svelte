@@ -53,7 +53,7 @@
 			deck = null;
 			return;
 		}
-		getSchemes()
+		getSchemes(session.caches.schemeList)
 			.then(async (schemes) => {
 				const found =
 					levelDecks(schemes, language).find((d) => d.packId === wanted.packId && d.level === wanted.level) ??

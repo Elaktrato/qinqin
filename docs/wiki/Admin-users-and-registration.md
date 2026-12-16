@@ -33,6 +33,7 @@ With registration set to **With approval** (#321), a person who fills in the reg
 - **Approve** creates the account with the username, password and address the person chose (the address stays unconfirmed until they confirm it) and can add it to groups; a group admin's invite pre-selects its group. **Deny** deletes what they entered; they can sign up again. Both can send an optional **message** (up to 500 characters) in the decision email, when mail is set up and the person gave an address. The message is sent, never stored.
 - **Expiry:** a sign-up nobody decides is deleted after 30 days, without an email.
 - **Invites in this mode:** an administrator's invite link makes the account at once; a group admin's link (of a group that allows new accounts) puts the person in the queue with its group pre-selected.
+- **Sign-ups through a sign-in service** (#379): with a service that allows new accounts ([Sign-in services](Admin-email-and-security#sign-in-services-openid-connect)), signing up there waits here too, marked **Through** the service. Approving makes an account without a password, linked to the service account, with the groups the service's group rules map to pre-selected. A rule that maps to the administrator role is shown (**Administrator at** the service) but never applied by the approval: promote the account under **Users** afterwards if that is meant.
 - **Spam protection:** the form has a hidden field that only bots fill (they get the same answer and nothing is stored); at most 3 sign-ups an hour from one address and 30 an hour in all are accepted; at most 200 may wait. There is no CAPTCHA and no third party sees your visitors.
 - **Audit log:** approvals (naming the new account), denials and expiries (naming nobody: the person never had an account). The message is never logged.
 - **Stored data:** waiting sign-ups are server data: they are in the server backup and in nobody's personal export. Their client address is never stored.
@@ -138,6 +139,25 @@ daily limits and card kinds, the daily goal).
 - Turning off **Change the theme** or **Change the interface language** does not lock the default: a member who has
   not chosen gets the group's default and keeps it; one who chose keeps theirs.
 - Deleting a group deletes its defaults; the server backup holds them.
+
+## Branding and legal pages (Server admin → Branding)
+
+Your server's own name, logo and accent colour, and its legal pages (#339).
+
+- **Name, logo, colour**: the name and logo show on the sign-in screens, the name also in the browser tab next to
+  qinqin and in mails (without a name, mails name the server by its web address). The logo is redrawn as a PNG of at
+  most 512 px; the colour (`#rrggbb`) draws a band across the top of the sign-in screens. The qinqin name and licences stay on About and Sources.
+- **Legal pages**: terms of use, privacy policy and imprint, in Markdown (headings, lists, bold, italics, links, quotes;
+  HTML shows as text), one text per interface language (at most 8). Readers get their own language, else English,
+  else the first one written. Each page that has a text is linked from the sign-in screens and the account menu, and
+  is open to anyone at `/legal/terms`, `/legal/privacy` and `/legal/imprint`.
+- **Require acceptance of the terms**: new users tick the terms when they sign up; everyone else, you included, is
+  asked to accept them straight away: open sessions show the terms screen at their next step, and access tokens stop
+  working until their owner accepts. A person who does not accept can still
+  download their data and delete their account from that screen. When you change the terms, tick **New
+  version** to ask everyone again; a fix that changes nothing (a typo) keeps the version. Each acceptance is kept with
+  its version and time, goes into the person's backup and is deleted with the account.
+- Every change is in the activity log (`branding_changed`, `legal_page_changed`).
 
 ## Inactive accounts (Admin → Inactive accounts)
 

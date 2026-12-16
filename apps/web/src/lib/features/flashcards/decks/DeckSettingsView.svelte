@@ -72,7 +72,7 @@
 		getFrequencyPacks()
 			.then((list) => (packs = Array.isArray(list) ? list : []))
 			.catch(() => (listsFailed = true));
-		getSchemes()
+		getSchemes(session.caches.schemeList)
 			.then((list) => (schemes = Array.isArray(list) ? list : []))
 			.catch(() => (listsFailed = true));
 	});

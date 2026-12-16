@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #456 — the Android app's bundled web app (contract 182)
+## #456 — the Android app's bundled web app (contract 184)
 
 - **New: `app-origin/`.** On a plain-http server the Android app runs the web app built into the APK at
   `http://localhost` and calls the server cross-origin. `QINQIN_APP_ORIGINS` (default `http://localhost`, `none`
@@ -13,6 +13,43 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (`origins.json`, `cors.json`). Such a client signs in with a bearer session token (it sends no `X-Qinqin-Csrf`, so
   the sign-in answers `token`, `auth/session-cookie.json`) and never moves it to the cookie. A browser and the
   server's own web app are unchanged.
+## #339 — branding and legal pages (contract 183)
+
+- **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
+  `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
+  `PUT /api/admin/legal/{kind}` (admin); `POST /api/account/terms`. Clients draw a legal page with the Markdown subset
+  of `branding.json` "markdown", never as HTML.
+- **New restriction `terms_acceptance`** (403 `terms_acceptance_required`, home `/account/terms`), after
+  `password_change` and `mfa_enrollment`; the session may only sign out, read `/api/auth/me`, move to the cookie
+  (`POST /api/auth/session/cookie`), accept the terms, export its data
+  (`POST /api/account/export`) and delete the account (`GET /api/account/deletion-preview`, `DELETE /api/account`,
+  `POST /api/account/passkeys/confirm/{begin,finish}`, `POST /api/account/confirm/code`).
+- **`POST /api/auth/register`** takes `acceptTerms` (the current terms version); 422 `terms_not_accepted` when the
+  server requires its terms and it is missing or old. New error codes `invalid_branding`, `terms_missing`,
+  `terms_changed`, `terms_not_required`.
+- **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
+  `termsVersion`); the detail vocabulary gains `termsVersion`.
+- **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
+
+## #379 — provider sign-ups in the approval queue, group claims (contract 182)
+
+- **`POST /api/auth/oidc/complete`** (`auth/oidc.json`): in the approval registration mode, a sign-up through a
+  provider that allows sign-ups waits for an administrator like a password one: 403 `account_pending` (then and at
+  every later sign-in while it waits), behind the sign-up throttles and the queue cap. A server admin's invite makes
+  the account at once, a group admin's queues it. `provider_account_exists` is told in the approval mode as in the
+  open mode. A client shows `account_pending` as it does for a password sign-in.
+- **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
+  null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
+  makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
+  role. A client reads missing members as null, `[]` and false.
+- **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
+  (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`
+  (`[{value, groupId} | {value, admin: true}]`, a PUT replaces them all). Only an exact value a rule names grants
+  anything, applied when an account is made through the provider. 422 `invalid_provider` with field `groupsClaim` or
+  `groupRules`. A changed claim or rules need re-authentication (`auth/admin-reauth.json` oidcProvider).
+- **Activity log:** a sign-up through a provider that maps to groups or the admin role logs `group_member_added`
+  (`groupId`, `provider`) and `admin_granted` (`provider`), with the new account as actor and target.
 
 ## #583 — audit gaps (contract 181)
 

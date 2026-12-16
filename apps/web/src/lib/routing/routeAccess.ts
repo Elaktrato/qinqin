@@ -18,7 +18,15 @@ const AUTH_ONLY: ReadonlySet<string> = new Set(['/login', '/register']);
 // /reset is open: a signed-in person opening a reset link must not be bounced
 // home; a successful reset replaces the stored token. /email-change (#378) is
 // the old address's link of an address change: it works signed in or out.
-const OPEN: ReadonlySet<string> = new Set(['/sources', '/reset', '/email-change']);
+// The legal pages (#339) are open: the terms must be readable before signing up and by a session held at them.
+const OPEN: ReadonlySet<string> = new Set([
+	'/sources',
+	'/reset',
+	'/email-change',
+	'/legal/terms',
+	'/legal/privacy',
+	'/legal/imprint'
+]);
 
 /** normalizePath drops trailing slashes; the root stays `/`. */
 export function normalizePath(path: string): string {
@@ -62,17 +70,19 @@ export function redirectTarget(path: string, signedIn: boolean): '/' | '/login' 
 	}
 }
 
-// Restricted sessions. A session that must change its password, or must
-// enrol a second factor, may use exactly its own page and the open Sources
-// page (credits must stay reachable); every other path sends it there. The
+// Restricted sessions. A session that must change its password, must enrol
+// a second factor or must accept the terms of use (#339) may use exactly its
+// own page and the open pages (credits and the legal pages must stay
+// reachable); every other path sends it there. The
 // server refuses everything else with 403 as well: this is only the
 // friendly half of the gate.
 
-export type SessionRestriction = 'password_change' | 'mfa_enrollment';
+export type SessionRestriction = 'password_change' | 'mfa_enrollment' | 'terms_acceptance';
 
 const RESTRICTED_HOME: Readonly<Record<SessionRestriction, string>> = {
 	password_change: '/account/password',
-	mfa_enrollment: '/account/two-factor-setup'
+	mfa_enrollment: '/account/two-factor-setup',
+	terms_acceptance: '/account/terms'
 };
 
 /**
