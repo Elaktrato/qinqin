@@ -22,7 +22,9 @@ describe('Settings → Sound and speaking: Speaking (#136, SettingsSound)', () =
 		expect(screen.getByRole('heading', { name: 'Speaking' })).toBeTruthy();
 		expect(screen.getByText('Microphone')).toBeTruthy();
 		expect(screen.getByText('Allowed')).toBeTruthy();
-		expect(screen.getByText('Recordings stay on this device')).toBeTruthy();
+		expect(
+			screen.getByText('Recordings stay on this device unless you check whether one was understood')
+		).toBeTruthy();
 		expect(keep().getAttribute('aria-checked')).toBe('false');
 	});
 

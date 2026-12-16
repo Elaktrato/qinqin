@@ -299,6 +299,32 @@
     "code": "unsupported_image"
    },
    "quota": ""
+  },
+  {
+   "name": "hearing",
+   "route": "POST /api/hearing",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 481024,
+   "types": [
+    "wav"
+   ],
+   "fields": [
+    "workspace",
+    "text",
+    "reading"
+   ],
+   "storage": "memory",
+   "totalSeconds": 120,
+   "tooLarge": {
+    "status": 413,
+    "code": "recording_too_long"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_audio"
+   },
+   "quota": ""
   }
  ],
  "archives": {
@@ -382,7 +408,7 @@
   },
   {
    "head": "52494646100000005741564566",
-   "type": "binary"
+   "type": "wav"
   },
   {
    "head": "255044462d312e37",

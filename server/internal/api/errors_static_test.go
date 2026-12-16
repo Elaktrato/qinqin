@@ -111,7 +111,7 @@ var dynamicCodeWriters = map[string][]string{
 	// and badType code and the shared ones (TestIntakeCodesAreListed).
 	"writeUploadError": {"bad_request", "upload_timeout", "too_large", "photo_too_large", "backup_too_large",
 		"pack_invalid", "epub_unreadable", "import_unsupported", "unsupported_image", "backup_invalid", "theme_invalid",
-		"anki_import_unsupported"},
+		"anki_import_unsupported", "recording_too_long", "unsupported_audio"},
 	// The Anki import's refusals (handlers_anki_import.go): the codes of ankiimport.Error.
 	"writeAnkiImportError": {"anki_import_unreadable", "anki_import_empty", "anki_import_too_large"},
 	// The AI error mapper (handlers_ai.go): the codes of ai.Error.

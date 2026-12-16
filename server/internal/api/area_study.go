@@ -114,6 +114,9 @@ func (s *studyAPI) routes() []route {
 		// Reading a photo for a lookup (#467, docs/contracts/recognize/): the photo is read and dropped.
 		{"GET /api/recognize", s.handleRecognizeCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/recognize", s.handleRecognize, accUser, nil, noTok, ownWorkspace},
+		// Was a recording understood (#430, docs/contracts/hearing/): transcribed and compared, nothing kept.
+		{"GET /api/hearing", s.handleHearingCapabilities, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/hearing", s.handleHearing, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},

@@ -1,0 +1,924 @@
+{
+ "rule": "Pronunciation feedback stages 3 and 4 (#430): a recording is transcribed by a speech recogniser and compared with the text the learner meant to say. README.md holds the rules.",
+ "limits": {
+  "sampleRate": 16000,
+  "channels": 1,
+  "bitsPerSample": 16,
+  "minMillis": 300,
+  "maxMillis": 15000,
+  "maxBytes": 481024,
+  "maxTextRunes": 100,
+  "maxReadingRunes": 800,
+  "maxHeardRunes": 200,
+  "hearPerHour": 120
+ },
+ "statuses": [
+  "ok",
+  "same_sound",
+  "tone",
+  "different",
+  "missed",
+  "extra"
+ ],
+ "understood": [
+  "all",
+  "partly",
+  "none",
+  "nothing_heard"
+ ],
+ "hintKinds": [
+  "initial",
+  "final",
+  "tone",
+  "length",
+  "geminate",
+  "moraic_n",
+  "voicing",
+  "sound"
+ ],
+ "tips": [
+  "retroflex",
+  "palatal",
+  "aspiration",
+  "n_l",
+  "r_l",
+  "f_h",
+  "nasal",
+  "umlaut",
+  "tone",
+  "length",
+  "geminate",
+  "moraic_n",
+  "voicing"
+ ],
+ "compare": {
+  "cases": [
+   {
+    "name": "Chinese, all heard",
+    "lang": "zh",
+    "target": "你好",
+    "targetReading": "nǐ hǎo",
+    "heard": "你好",
+    "heardReading": "nǐ hǎo",
+    "want": {
+     "understood": "all",
+     "byReading": true,
+     "units": [
+      {
+       "text": "你",
+       "status": "ok",
+       "heard": "你",
+       "hints": []
+      },
+      {
+       "text": "好",
+       "status": "ok",
+       "heard": "好",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, a homophone is the same sound",
+    "lang": "zh",
+    "target": "她",
+    "targetReading": "tā",
+    "heard": "他",
+    "heardReading": "tā",
+    "want": {
+     "understood": "all",
+     "byReading": true,
+     "units": [
+      {
+       "text": "她",
+       "status": "same_sound",
+       "heard": "他",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, another tone",
+    "lang": "zh",
+    "target": "买",
+    "targetReading": "mǎi",
+    "heard": "卖",
+    "heardReading": "mài",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "买",
+       "status": "tone",
+       "heard": "卖",
+       "hints": [
+        {
+         "kind": "tone",
+         "expected": "3",
+         "heard": "4",
+         "tip": "tone"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, sh heard as s",
+    "lang": "zh",
+    "target": "是",
+    "targetReading": "shì",
+    "heard": "四",
+    "heardReading": "sì",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "是",
+       "status": "different",
+       "heard": "四",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "sh",
+         "heard": "s",
+         "tip": "retroflex"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, w spells a final: wan against huan differs in the initial",
+    "lang": "zh",
+    "target": "万",
+    "targetReading": "wàn",
+    "heard": "换",
+    "heardReading": "huàn",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "万",
+       "status": "different",
+       "heard": "换",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "h",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, y spells a final: yan against jian differs in the initial",
+    "lang": "zh",
+    "target": "眼",
+    "targetReading": "yǎn",
+    "heard": "剪",
+    "heardReading": "jiǎn",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "眼",
+       "status": "different",
+       "heard": "剪",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "j",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, yu is ü: yu against ju differs in the initial",
+    "lang": "zh",
+    "target": "鱼",
+    "targetReading": "yú",
+    "heard": "局",
+    "heardReading": "jú",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "鱼",
+       "status": "different",
+       "heard": "局",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "",
+         "heard": "j",
+         "tip": ""
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, a missed and an extra syllable",
+    "lang": "zh-TW",
+    "target": "我是學生",
+    "targetReading": "wǒ shì xué shēng",
+    "heard": "我學生了",
+    "heardReading": "wǒ xué shēng le",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "我",
+       "status": "ok",
+       "heard": "我",
+       "hints": []
+      },
+      {
+       "text": "是",
+       "status": "missed",
+       "heard": "",
+       "hints": []
+      },
+      {
+       "text": "學",
+       "status": "ok",
+       "heard": "學",
+       "hints": []
+      },
+      {
+       "text": "生",
+       "status": "ok",
+       "heard": "生",
+       "hints": []
+      },
+      {
+       "text": "了",
+       "status": "extra",
+       "heard": "了",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, -ng heard as -n",
+    "lang": "zh",
+    "target": "想",
+    "targetReading": "xiǎng",
+    "heard": "显",
+    "heardReading": "xiǎn",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "想",
+       "status": "different",
+       "heard": "显",
+       "hints": [
+        {
+         "kind": "final",
+         "expected": "iang",
+         "heard": "ian",
+         "tip": "nasal"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, wen against weng is the nasal pair (un against ueng)",
+    "lang": "zh",
+    "target": "问",
+    "targetReading": "wèn",
+    "heard": "瓮",
+    "heardReading": "wèng",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "问",
+       "status": "different",
+       "heard": "瓮",
+       "hints": [
+        {
+         "kind": "final",
+         "expected": "un",
+         "heard": "ueng",
+         "tip": "nasal"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, ü heard as u",
+    "lang": "zh",
+    "target": "女",
+    "targetReading": "nǚ",
+    "heard": "努",
+    "heardReading": "nǔ",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "女",
+       "status": "different",
+       "heard": "努",
+       "hints": [
+        {
+         "kind": "final",
+         "expected": "ü",
+         "heard": "u",
+         "tip": "umlaut"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese, ü after j heard as u after zh",
+    "lang": "zh",
+    "target": "去",
+    "targetReading": "qù",
+    "heard": "处",
+    "heardReading": "chù",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "去",
+       "status": "different",
+       "heard": "处",
+       "hints": [
+        {
+         "kind": "initial",
+         "expected": "q",
+         "heard": "ch",
+         "tip": "palatal"
+        },
+        {
+         "kind": "final",
+         "expected": "ü",
+         "heard": "u",
+         "tip": "umlaut"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Chinese without readings is compared as written",
+    "lang": "zh",
+    "target": "你好！",
+    "heard": "你们",
+    "want": {
+     "understood": "partly",
+     "byReading": false,
+     "units": [
+      {
+       "text": "你",
+       "status": "ok",
+       "heard": "你",
+       "hints": []
+      },
+      {
+       "text": "好",
+       "status": "different",
+       "heard": "们",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Nothing heard",
+    "lang": "zh",
+    "target": "你好",
+    "targetReading": "nǐ hǎo",
+    "heard": "。",
+    "heardReading": "",
+    "want": {
+     "understood": "nothing_heard",
+     "byReading": false,
+     "units": [
+      {
+       "text": "你",
+       "status": "missed",
+       "heard": "",
+       "hints": []
+      },
+      {
+       "text": "好",
+       "status": "missed",
+       "heard": "",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, a long vowel heard short",
+    "lang": "ja",
+    "target": "おばあさん",
+    "heard": "おばさん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "お",
+       "status": "ok",
+       "heard": "お",
+       "hints": []
+      },
+      {
+       "text": "ば",
+       "status": "ok",
+       "heard": "ば",
+       "hints": []
+      },
+      {
+       "text": "あ",
+       "status": "missed",
+       "heard": "",
+       "hints": [
+        {
+         "kind": "length",
+         "expected": "あ",
+         "heard": "",
+         "tip": "length"
+        }
+       ]
+      },
+      {
+       "text": "さ",
+       "status": "ok",
+       "heard": "さ",
+       "hints": []
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, a short vowel heard long",
+    "lang": "ja",
+    "target": "おばさん",
+    "heard": "おばあさん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "お",
+       "status": "ok",
+       "heard": "お",
+       "hints": []
+      },
+      {
+       "text": "ば",
+       "status": "ok",
+       "heard": "ば",
+       "hints": []
+      },
+      {
+       "text": "あ",
+       "status": "extra",
+       "heard": "あ",
+       "hints": [
+        {
+         "kind": "length",
+         "expected": "",
+         "heard": "あ",
+         "tip": "length"
+        }
+       ]
+      },
+      {
+       "text": "さ",
+       "status": "ok",
+       "heard": "さ",
+       "hints": []
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, a small tsu missed",
+    "lang": "ja",
+    "target": "きって",
+    "heard": "きて",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "き",
+       "status": "ok",
+       "heard": "き",
+       "hints": []
+      },
+      {
+       "text": "っ",
+       "status": "missed",
+       "heard": "",
+       "hints": [
+        {
+         "kind": "geminate",
+         "expected": "っ",
+         "heard": "",
+         "tip": "geminate"
+        }
+       ]
+      },
+      {
+       "text": "て",
+       "status": "ok",
+       "heard": "て",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, voicing",
+    "lang": "ja",
+    "target": "かぎ",
+    "heard": "かき",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "か",
+       "status": "ok",
+       "heard": "か",
+       "hints": []
+      },
+      {
+       "text": "ぎ",
+       "status": "different",
+       "heard": "き",
+       "hints": [
+        {
+         "kind": "voicing",
+         "expected": "ぎ",
+         "heard": "き",
+         "tip": "voicing"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, p against b is voicing",
+    "lang": "ja",
+    "target": "ぱん",
+    "heard": "ばん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "ぱ",
+       "status": "different",
+       "heard": "ば",
+       "hints": [
+        {
+         "kind": "voicing",
+         "expected": "ぱ",
+         "heard": "ば",
+         "tip": "voicing"
+        }
+       ]
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, p against h is another sound",
+    "lang": "ja",
+    "target": "ぱん",
+    "heard": "はん",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "ぱ",
+       "status": "different",
+       "heard": "は",
+       "hints": [
+        {
+         "kind": "sound",
+         "expected": "ぱ",
+         "heard": "は",
+         "tip": ""
+        }
+       ]
+      },
+      {
+       "text": "ん",
+       "status": "ok",
+       "heard": "ん",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, a youon is one mora",
+    "lang": "ja",
+    "target": "きょう",
+    "heard": "きよう",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "き",
+       "status": "extra",
+       "heard": "き",
+       "hints": []
+      },
+      {
+       "text": "きょ",
+       "status": "different",
+       "heard": "よ",
+       "hints": [
+        {
+         "kind": "sound",
+         "expected": "きょ",
+         "heard": "よ",
+         "tip": ""
+        }
+       ]
+      },
+      {
+       "text": "う",
+       "status": "ok",
+       "heard": "う",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, kanji read by the target's reading",
+    "lang": "ja",
+    "target": "学校",
+    "targetReading": "がっこう",
+    "heard": "がこう",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "が",
+       "status": "ok",
+       "heard": "が",
+       "hints": []
+      },
+      {
+       "text": "っ",
+       "status": "missed",
+       "heard": "",
+       "hints": [
+        {
+         "kind": "geminate",
+         "expected": "っ",
+         "heard": "",
+         "tip": "geminate"
+        }
+       ]
+      },
+      {
+       "text": "こ",
+       "status": "ok",
+       "heard": "こ",
+       "hints": []
+      },
+      {
+       "text": "う",
+       "status": "ok",
+       "heard": "う",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, the same kanji",
+    "lang": "ja",
+    "target": "学校",
+    "targetReading": "がっこう",
+    "heard": "学校。",
+    "want": {
+     "understood": "all",
+     "byReading": false,
+     "units": [
+      {
+       "text": "学",
+       "status": "ok",
+       "heard": "学",
+       "hints": []
+      },
+      {
+       "text": "校",
+       "status": "ok",
+       "heard": "校",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, katakana with a long-vowel mark",
+    "lang": "ja",
+    "target": "コーヒー",
+    "heard": "コヒー",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "こ",
+       "status": "ok",
+       "heard": "こ",
+       "hints": []
+      },
+      {
+       "text": "お",
+       "status": "missed",
+       "heard": "",
+       "hints": [
+        {
+         "kind": "length",
+         "expected": "お",
+         "heard": "",
+         "tip": "length"
+        }
+       ]
+      },
+      {
+       "text": "ひ",
+       "status": "ok",
+       "heard": "ひ",
+       "hints": []
+      },
+      {
+       "text": "い",
+       "status": "ok",
+       "heard": "い",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Japanese, the moraic n missed",
+    "lang": "ja",
+    "target": "かんじ",
+    "heard": "かじ",
+    "want": {
+     "understood": "partly",
+     "byReading": true,
+     "units": [
+      {
+       "text": "か",
+       "status": "ok",
+       "heard": "か",
+       "hints": []
+      },
+      {
+       "text": "ん",
+       "status": "missed",
+       "heard": "",
+       "hints": [
+        {
+         "kind": "moraic_n",
+         "expected": "ん",
+         "heard": "",
+         "tip": "moraic_n"
+        }
+       ]
+      },
+      {
+       "text": "じ",
+       "status": "ok",
+       "heard": "じ",
+       "hints": []
+      }
+     ]
+    }
+   },
+   {
+    "name": "Another language compares words",
+    "lang": "en",
+    "target": "Hello world",
+    "heard": "hello, word",
+    "want": {
+     "understood": "partly",
+     "byReading": false,
+     "units": [
+      {
+       "text": "hello",
+       "status": "ok",
+       "heard": "hello",
+       "hints": []
+      },
+      {
+       "text": "world",
+       "status": "different",
+       "heard": "word",
+       "hints": []
+      }
+     ]
+    }
+   }
+  ]
+ },
+ "clean": [
+  {
+   "in": "  你好\u0000 ​吗\n\n ",
+   "out": "你好 吗"
+  },
+  {
+   "in": "a\tb   c",
+   "out": "a b c"
+  },
+  {
+   "in": "﻿",
+   "out": ""
+  }
+ ],
+ "answer": {
+  "heard": "我學生了",
+  "understood": "partly",
+  "byReading": true,
+  "units": [
+   {
+    "text": "我",
+    "status": "ok",
+    "heard": "我",
+    "hints": []
+   }
+  ],
+  "provider": "openai",
+  "providerName": "OpenAI",
+  "model": "gpt-transcribe",
+  "source": "own"
+ },
+ "capabilities": {
+  "available": true,
+  "reason": "",
+  "provider": "openai",
+  "providerName": "OpenAI",
+  "model": "gpt-transcribe",
+  "source": "own"
+ }
+}
