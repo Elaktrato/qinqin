@@ -17,7 +17,7 @@
 	import { useSession } from '#lib/context/context.ts';
 	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
 	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
-	import { languageName } from '#lib/i18n/format.ts';
+	import { autonym } from '#lib/i18n/format.ts';
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
@@ -105,7 +105,7 @@
 	let installed = $state.raw<Language[] | null>(null);
 	let languagesFailed = $state(false);
 	let chosen = $state<string[]>([]);
-	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: languageName(code, code) }));
+	const appLanguages = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }));
 	let appLanguage = $state(getLanguage());
 	// Every language of the server: a new account already has a workspace for each (the server's defaults); the
 	// ones picked here are the ones Setup sets up, a missing one is made. Setup never deletes a workspace.

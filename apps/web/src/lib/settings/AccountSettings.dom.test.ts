@@ -271,6 +271,7 @@ describe('Settings → Account: interface language', () => {
 			'Browser default (English)',
 			'English',
 			'Deutsch',
+			'Español',
 			'日本語',
 			'简体中文'
 		]);

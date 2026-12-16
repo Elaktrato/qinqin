@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Spanish. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Cambiar de servidor</string>
+    <string name="lookup_in_qinqin">Consultar en qinqin</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">Estudiar</string>
+    <string name="shortcut_look_up">Consultar</string>
+    <string name="shortcut_add_word">Añadir una palabra</string>
+    <string name="widget_label">Estudio de hoy</string>
+    <string name="widget_description">Tarjetas pendientes, tarjetas nuevas que quedan hoy y tu racha, con los botones «Consultar» y «Añadir una palabra».</string>
+    <string name="widget_due">pendientes</string>
+    <string name="widget_new">nuevas</string>
+    <string name="widget_streak_preview">días seguidos</string>
+    <string name="widget_open_to_update">Abrir para actualizar</string>
+    <string name="widget_updated">Actualizado: %1$s</string>
+    <string name="widget_look_up">Consultar</string>
+    <string name="widget_add_word">Añadir una palabra</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Abre «Estudiar».</string>
+    <string name="widget_a11y_stale">%1$s: abrir para actualizar. Abre «Estudiar».</string>
+    <plurals name="widget_streak">
+        <item quantity="one">día seguido</item>
+        <item quantity="many">días seguidos</item>
+        <item quantity="other">días seguidos</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d tarjeta pendiente</item>
+        <item quantity="many">%d de tarjetas pendientes</item>
+        <item quantity="other">%d tarjetas pendientes</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">hoy queda %d tarjeta nueva</item>
+        <item quantity="many">hoy quedan %d de tarjetas nuevas</item>
+        <item quantity="other">hoy quedan %d tarjetas nuevas</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Racha: %d día</item>
+        <item quantity="many">Racha: %d de días</item>
+        <item quantity="other">Racha: %d días</item>
+    </plurals>
+</resources>

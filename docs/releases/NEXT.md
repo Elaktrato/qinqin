@@ -26,6 +26,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The interface in Spanish.** qinqin now speaks español: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Spanish gets it by default; anyone can choose
+  it in Settings → Account (Interface language) or per workspace, where the languages are now listed with a capital
+  (Español). Translated and reviewed by AI agents acting as native teachers; no person has reviewed it yet
+  (`docs/i18n/es/`).
 - **Ancient script forms of characters (#312).** A character's page (and its card in a course lesson) shows, under
   its origin, how it was written in oracle bone, bronze, seal and clerical script, as far as Wikimedia Commons' Ancient
   Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
@@ -55,7 +60,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   settings) instead of always in English.
 - **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
   settings, the journal, translation practice and **Check my understanding** explain in your interface language
-  (German, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
+  (German, Spanish, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
 - **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
   „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
   (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).

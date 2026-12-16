@@ -12,7 +12,8 @@ import {
 	formatRelativeFrom,
 	formatTime,
 	formatWeekday,
-	languageName
+	languageName,
+	autonym
 } from './format';
 import { installCatalogue, resetCatalogue } from './index';
 import en from './messages/en';
@@ -159,6 +160,12 @@ describe('lists and language names', () => {
 		inLocale('en-US');
 		expect(formatList(['a', 'b', 'c'])).toBe('a, b, and c');
 		expect(formatList(['a', 'b'], 'disjunction')).toBe('a or b');
+	});
+	it('autonym: a language named in itself with a capital first letter', () => {
+		expect(autonym('es')).toBe('Español');
+		expect(autonym('de')).toBe('Deutsch');
+		expect(autonym('zh-Hans')).toBe('简体中文');
+		expect(autonym('xx-broken-')).toBe('xx-broken-');
 	});
 	it('languageName in the interface language, the code for unknown or broken codes', () => {
 		expect(languageName('ja')).toBe('Japanese');

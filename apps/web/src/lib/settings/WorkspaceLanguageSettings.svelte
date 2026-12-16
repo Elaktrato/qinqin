@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { languageName } from '#lib/i18n/format.ts';
+	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { mirrorWorkspaceLanguage, resolveInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { resolveWorkspaceLanguage, workspaceLanguagePatch, workspaceSetting } from '#lib/i18n/workspaceLanguage.ts';
@@ -20,7 +20,7 @@
 	const browser = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
 	const account = $derived(app.auth.user?.interfaceLanguage ?? '');
 	const accountLanguage = $derived(resolveInterfaceLanguage(account, browser));
-	const choices = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: languageName(code, code) }));
+	const choices = SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }));
 
 	let draft = $state('');
 	let draftFor = $state<number | null>(null);

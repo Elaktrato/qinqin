@@ -183,3 +183,13 @@ export function languageName(
 		return code;
 	}
 }
+
+/**
+ * A language's name in itself, as a list of interface languages shows it: `de` → `Deutsch`, `es` → `Español`. The
+ * first letter is upper-cased in that language, since some name themselves in lower case (`español`, `français`) and
+ * a choice in a list starts with a capital.
+ */
+export function autonym(code: string): string {
+	const name = languageName(code, code);
+	return name === code ? name : name.charAt(0).toLocaleUpperCase(code) + name.slice(1);
+}
