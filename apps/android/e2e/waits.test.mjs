@@ -1,6 +1,18 @@
 // The driver's waits (#594): conditions with deadlines instead of fixed pauses.
 import { describe, expect, it } from 'vitest';
-import { ended, parsePidof, phases, pidofCommand, restarted, steady, waitFor, withDeadline } from './waits.mjs';
+import {
+	baseline,
+	ended,
+	gone,
+	parsePidof,
+	phases,
+	pidofCommand,
+	restarted,
+	rideOutPhases,
+	steady,
+	waitFor,
+	withDeadline
+} from './waits.mjs';
 
 const fast = { timeout: 500, interval: 1 };
 
@@ -102,5 +114,82 @@ describe('parsePidof, restarted, ended', () => {
 		expect(ended(ran('200'), '100')).toBe(true);
 		expect(ended(ran('100'), '100')).toBe(false);
 		expect(ended(hiccup, '100')).toBe(false);
+	});
+	it('ended: never without a pid from before', () => {
+		expect(ended(ran(null), null)).toBe(false);
+		expect(ended(ran('200'), null)).toBe(false);
+		expect(ended(ran(null), undefined)).toBe(false);
+	});
+	it('gone: only an answer of no such process', () => {
+		expect(gone(ran(null))).toBe(true);
+		expect(gone(ran('100'))).toBe(false);
+		expect(gone(hiccup)).toBe(false);
+	});
+});
+
+describe('baseline, rideOutPhases', () => {
+	const ran = (pid) => ({ ran: true, pid });
+	const hiccup = { ran: false, pid: null };
+	const quick = { timeout: 5, interval: 1 };
+	const reader = (answers) => {
+		let i = 0;
+		const read = () => answers[Math.min(i++, answers.length - 1)];
+		read.calls = () => i;
+		return read;
+	};
+	it('baseline: skips hiccups and takes the first answer of pidof', async () => {
+		const probe = reader([hiccup, hiccup, ran('100')]);
+		await expect(baseline(probe, fast)).resolves.toEqual(ran('100'));
+		expect(probe.calls()).toBe(3);
+		await expect(baseline(reader([hiccup, ran(null)]), fast)).resolves.toEqual(ran(null));
+	});
+	it('baseline: null when pidof never answered', async () => {
+		await expect(baseline(reader([hiccup]), { timeout: 10, interval: 1 })).resolves.toBeNull();
+	});
+	it('both baselines: the restart, then the end of the old app process', async () => {
+		const { list, skipped } = rideOutPhases(
+			{ gms: ran('10'), app: ran('100') },
+			{
+				probeGms: reader([ran('10'), hiccup, ran('11')]),
+				probeApp: reader([ran('100'), ran(null)]),
+				gmsWait: fast,
+				appWait: fast
+			}
+		);
+		expect(skipped).toEqual([]);
+		await expect(phases(list)).resolves.toMatchObject({
+			reached: ['Google Play services to restart', 'the app to be killed'],
+			missed: null
+		});
+	});
+	it('no gms baseline: its phase is skipped and named, never passed by a hiccup', async () => {
+		const probeGms = reader([ran('11')]);
+		const { list, skipped } = rideOutPhases(
+			{ gms: null, app: ran('100') },
+			{ probeGms, probeApp: reader([ran(null)]), gmsWait: fast, appWait: fast }
+		);
+		expect(skipped).toEqual(['Google Play services to restart (no baseline: pidof never answered)']);
+		expect(list.map(([what]) => what)).toEqual(['the app to be killed']);
+		await expect(phases(list)).resolves.toMatchObject({ reached: ['the app to be killed'], missed: null });
+		expect(probeGms.calls()).toBe(0);
+	});
+	it('no app baseline: a running app is not an end, only no process is', async () => {
+		const still = rideOutPhases(
+			{ gms: ran('10'), app: null },
+			{ probeGms: reader([ran('11')]), probeApp: reader([ran('100')]), gmsWait: fast, appWait: quick }
+		);
+		await expect(phases(still.list)).resolves.toMatchObject({ missed: 'the app to be killed' });
+		const died = rideOutPhases(
+			{ gms: ran('10'), app: ran(null) },
+			{ probeGms: reader([ran('11')]), probeApp: reader([hiccup, ran(null)]), gmsWait: fast, appWait: fast }
+		);
+		await expect(phases(died.list)).resolves.toMatchObject({ missed: null });
+	});
+	it('a hiccup passes no phase', async () => {
+		const { list } = rideOutPhases(
+			{ gms: ran('10'), app: ran('100') },
+			{ probeGms: reader([hiccup]), probeApp: reader([hiccup]), gmsWait: quick, appWait: quick }
+		);
+		await expect(phases(list)).resolves.toMatchObject({ reached: [], missed: 'Google Play services to restart' });
 	});
 });

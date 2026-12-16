@@ -213,6 +213,8 @@ export async function run(ctx) {
 			// (IncomingStore.take, through the bridge) can prove the extra was dropped. A negative has no end signal: 4 s
 			// is the observation window (the old fixed pause), and within it the queue is polled and must never hold a
 			// route item, and the page must never open /stats (the page may take a queued route before the poll does).
+			// A poll that throws (the page died) only ends that poll; the final read after the window does not catch, so
+			// a dead page fails the step, and a route queued at the very end of the window is still seen.
 			adb([
 				'shell',
 				'am',
@@ -224,18 +226,16 @@ export async function run(ctx) {
 				'qinqin.shell.ROUTE',
 				'/stats'
 			]);
-			const forged = await waitFor(
-				'a forged route to be queued or opened',
-				async () => {
-					const queued = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinShare.takeIncoming()');
-					if ((queued?.items || []).some((i) => i.kind === 'route'))
-						return `queued: ${JSON.stringify(queued)}`;
-					return before !== '/stats' && (await ctx.cdp.eval('location.pathname')) === '/stats'
-						? 'opened'
-						: false;
-				},
-				{ timeout: 4000, interval: 200 }
-			).catch(() => false);
+			const forgedRoute = async () => {
+				const queued = await ctx.cdp.eval('window.Capacitor.Plugins.QinqinShare.takeIncoming()');
+				if ((queued?.items || []).some((i) => i.kind === 'route')) return `queued: ${JSON.stringify(queued)}`;
+				return before !== '/stats' && (await ctx.cdp.eval('location.pathname')) === '/stats' ? 'opened' : false;
+			};
+			const forged =
+				(await waitFor('a forged route to be queued or opened', forgedRoute, {
+					timeout: 4000,
+					interval: 200
+				}).catch(() => false)) || (await forgedRoute());
 			if (forged) throw new Error(`a route extra sent to MainActivity was honoured (${forged})`);
 			// The real tap: open the shade and tap the notification (its PendingIntent starts the non-exported trampoline).
 			// The shade animates open, so the notification's bounds are taken from two equal view dumps in a row (a dump
@@ -358,7 +358,7 @@ export async function run(ctx) {
 	});
 
 	await rec.step('go offline: airplane mode on, server stopped', async () => {
-		const off = airplaneOn();
+		const off = await airplaneOn();
 		const a = off.command;
 		await ctx.stopServer();
 		let stillOnLine = await waitFor(

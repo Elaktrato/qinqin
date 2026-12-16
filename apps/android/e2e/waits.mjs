@@ -1,5 +1,5 @@
-// The driver's waits (#594): every pause waits for a condition with a deadline (record 0007: no fixed sleeps, no
-// retries). Pure: no adb and no DevTools here, so waits.test.mjs runs them without an emulator; the conditions are
+// The driver's waits (#594): every pause waits for a condition with a deadline (record 0007: no fixed sleeps). No
+// test is retried; only a device action may be tried again, and the comment at that action names why. Pure: no adb and no DevTools here, so waits.test.mjs runs them without an emulator; the conditions are
 // passed in. lib.mjs re-exports waitFor and sleep for the suites.
 
 /** sleep: the poll interval of the waits below. Not a wait on its own: a step that sleeps says why next to it. */
@@ -102,8 +102,55 @@ export function parsePidof(out) {
 /** restarted: a process answered with a numeric pid that is not `before` (a hiccup or no process is not a restart). */
 export const restarted = (probe, before) => probe.ran && probe.pid !== null && probe.pid !== before;
 
-/** ended: pidof really ran, and the process is gone or has a new numeric pid (a hiccup is neither). */
-export const ended = (probe, before) => probe.ran && (probe.pid === null || probe.pid !== before);
+/**
+ * ended: pidof really ran, there is a pid from before to compare with, and the process is gone or has a new numeric
+ * pid (a hiccup is neither; without a baseline nothing can be told from a pid, see gone).
+ */
+export const ended = (probe, before) =>
+	probe.ran && before !== null && before !== undefined && (probe.pid === null || probe.pid !== before);
+
+/** gone: pidof really ran and found no such process. */
+export const gone = (probe) => probe.ran && probe.pid === null;
+
+/**
+ * baseline: the first answer of `probe` (a pidofProbe) in which pidof really ran, polled every `interval` ms for
+ * `timeout` ms at most; null when every try was an adb hiccup. A hiccup is never a baseline: a null pid from one
+ * would make any later answer look like a restart or an end.
+ */
+export async function baseline(probe, { timeout = 3000, interval = 250 } = {}) {
+	return waitFor(
+		'an answer of pidof',
+		() => {
+			const p = probe();
+			return p.ran ? p : null;
+		},
+		{ timeout, interval }
+	).catch(() => null);
+}
+
+/**
+ * rideOutPhases: the phases (see phases) that ride out airplane mode, from the baselines taken before the toggle
+ * (baseline: `{ ran, pid }` or null). Without a baseline for Google Play services its restart cannot be told, so
+ * that phase is left out and named in `skipped`. The app's phase waits for `ended` when its baseline has a pid, and
+ * for `gone` (no process) otherwise. Answers `{ list, skipped }`.
+ */
+export function rideOutPhases(
+	{ gms, app },
+	{ probeGms, probeApp, gmsWait = { timeout: 45_000, interval: 1000 }, appWait = { timeout: 40_000, interval: 1000 } }
+) {
+	const list = [];
+	const skipped = [];
+	const GMS = 'Google Play services to restart';
+	if (gms) list.push([GMS, () => restarted(probeGms(), gms.pid), gmsWait]);
+	else skipped.push(`${GMS} (no baseline: pidof never answered)`);
+	const appPid = app?.pid ?? null;
+	list.push([
+		'the app to be killed',
+		appPid === null ? () => gone(probeApp()) : () => ended(probeApp(), appPid),
+		appWait
+	]);
+	return { list, skipped };
+}
 
 // ---- page expressions (evaluated through DevTools) ---------------------------------------------------------------
 

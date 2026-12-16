@@ -36,6 +36,8 @@ describe('the driver finds InlineChoice options', () => {
 		expect(dark?.getAttribute('aria-checked')).toBe('false');
 		expect(ev(find.radio('Mode', 'Light'))?.getAttribute('aria-checked')).toBe('true');
 		expect(ev(find.radio('Mode', 'Dar'))).toBeNull();
+		expect(ev(find.radio('Mod', 'Dark'))).toBeNull();
+		expect(ev(find.radio('Theme', 'Dark'))).toBeNull();
 	});
 
 	it('with a sub line, and with a hidden label (the group named by aria-label)', () => {

@@ -617,7 +617,7 @@ async function offlineDictionary(ctx, B) {
 	await rec.step(
 		'offline dictionaries: airplane mode on, the app opens from its cache with the card waiting',
 		async () => {
-			const off = ctx.airplaneOn();
+			const off = await ctx.airplaneOn();
 			const a = off.command;
 			// The radios' restart kills the app about 20 s later: wait it out (app.mjs airplaneOn), then start the app cold.
 			num.offlineDictGmsRestart = await off.rideOut();

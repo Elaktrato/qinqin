@@ -9,9 +9,9 @@ import {
 	MARK_DOCUMENT,
 	NEW_DOCUMENT,
 	OUTBOX_COUNT,
-	ended,
+	baseline,
 	phases,
-	restarted,
+	rideOutPhases,
 	sleep,
 	steady,
 	waitFor
@@ -74,22 +74,23 @@ export function radiosOn() {
  * later (the run of 2026-11-25). rideOut() waits for that restart (45 s at most: none may come) and then for the
  * app's process to end (40 s at most), where a fixed 45 s pause used to be; it compares with the pids from before
  * the toggle, so what happened before it is called counts. Call it once the checks that need the page are done.
+ * The pids from before come only from answers of pidof (waits.mjs baseline): with none for Google Play services its
+ * phase is skipped, with none for the app only "no process" counts (waits.mjs rideOutPhases); both go in the answer.
  */
-export function airplaneOn() {
+export async function airplaneOn() {
 	const GMS = 'com.google.android.gms.persistent';
-	const gmsBefore = pidofProbe(GMS).pid;
-	const appBefore = pidofProbe(PKG).pid;
+	const probeGms = () => pidofProbe(GMS);
+	const probeApp = () => pidofProbe(PKG);
+	const gms = await baseline(probeGms);
+	const app = await baseline(probeApp);
 	const command = airplane(true);
-	// Only an answer of pidof counts (waits.mjs restarted, ended): an adb hiccup is neither a restart nor a death.
-	const rideOut = () =>
-		phases([
-			[
-				'Google Play services to restart',
-				() => restarted(pidofProbe(GMS), gmsBefore),
-				{ timeout: 45_000, interval: 1000 }
-			],
-			['the app to be killed', () => ended(pidofProbe(PKG), appBefore), { timeout: 40_000, interval: 1000 }]
-		]);
+	// Only an answer of pidof counts (waits.mjs restarted, ended, gone): an adb hiccup is neither a restart nor a death.
+	const { list, skipped } = rideOutPhases({ gms, app }, { probeGms, probeApp });
+	const rideOut = async () => ({
+		...(await phases(list)),
+		skipped,
+		baseline: { gms: gms?.pid ?? null, app: app?.pid ?? null }
+	});
 	return { command, rideOut };
 }
 
