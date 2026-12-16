@@ -33,7 +33,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
 - [Maintenance mode](Admin-maintenance): read-only with a message before an update or a restore; Server admin → Announcements → Maintenance, `qinqin maintenance` and `QINQIN_MAINTENANCE`.
 - [Environment variables](Admin-environment-variables)
-- [Users, registration and invites](Admin-users-and-registration)
+- [Accounts, registration and invites](Admin-users-and-registration)
 - [Email, two-step sign-in and security](Admin-email-and-security)
 - [Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)
 - [Backup, recovery and the command line](Admin-backup-and-recovery)

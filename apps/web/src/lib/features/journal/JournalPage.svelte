@@ -19,6 +19,7 @@
 	import TalkPage from './conversation/TalkPage.svelte';
 	import ConversationView from './conversation/ConversationView.svelte';
 	import { getCapabilities } from './api';
+	import { getJournalSettings } from './store';
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
@@ -59,6 +60,22 @@
 					}
 				)
 			);
+	});
+
+	// The language the ideas' prompts are written in (the journal settings; with none stored, the interface language).
+	let explanationLang = $state('en');
+	let settingsSeq = 0;
+	$effect(() => {
+		const id = workspace?.id;
+		// Read again whenever the view changes, so a language just chosen in the settings view applies on return.
+		if (id === undefined || route.view === 'settings') return;
+		const mine = ++settingsSeq;
+		getJournalSettings(id).then(
+			(s) => {
+				if (mine === settingsSeq) explanationLang = s.explanationLanguage;
+			},
+			() => undefined
+		);
 	});
 
 	// An entry belongs to one workspace: switching the workspace in the
@@ -120,6 +137,7 @@
 				workspaceId={workspace.id}
 				gate={ideasGate}
 				studyLang={studyLang(workspace.language) ?? workspace.language}
+				{explanationLang}
 			/>
 		{/key}
 	{:else if route.view === 'conversation'}
@@ -193,7 +211,7 @@
 							gate={ideasGate}
 							onstart={startIdea}
 							studyLang={studyLang(workspace.language) ?? workspace.language}
-							explanationLang="en"
+							{explanationLang}
 						/>
 					{/key}
 				</div>
@@ -213,7 +231,7 @@
 		gate={ideasGate}
 		onstart={startIdea}
 		studyLang={studyLang(workspace.language) ?? workspace.language}
-		explanationLang="en"
+		{explanationLang}
 	/>
 {/if}
 

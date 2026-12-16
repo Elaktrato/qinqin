@@ -21,7 +21,7 @@ reading position.
    text stays) and the player opens. The same video and subtitles again open the text made the first time.
 
 Adding a video text needs the group permission **Upload books and texts**, as any import does
-([Users and registration](Admin-users-and-registration)).
+([Accounts and registration](Admin-users-and-registration)).
 
 ## Watching
 
