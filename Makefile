@@ -5,7 +5,7 @@
 .PHONY: help install data test test-race quick lint lint-web lint-go format format-check docs-check e2e build speech-engine
 
 help:
-	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts, then make data"
+	@echo "make install     make data, then npm ci in apps/web, apps/android and scripts/fonts"
 	@echo "make data        download and check the remote packs plugins/data/remote-packs.tsv pins (test and lint run it)"
 	@echo "make test        the script tests, the web, Android and font pack tests, go test"
 	@echo "make test-race   go test with the race detector (CI runs it nightly, race.yml)"
@@ -40,7 +40,7 @@ test: data
 
 # The fast local loop (#477), not a CI gate: vitest related for the changed web files, go vet and go test for the
 # packages with a changed .go file, node --test for the changed script tests (scripts/quick.sh says what it skips).
-quick:
+quick: data
 	scripts/quick.sh
 
 # The race detector (#410): every Go test with -race. CI runs it nightly (race.yml), not on every pull request. Under -race
@@ -88,7 +88,7 @@ format-check:
 	apps/web/node_modules/.bin/prettier --check --log-level warn apps/web apps/extension
 	apps/android/node_modules/.bin/prettier --check --log-level warn apps/android
 
-docs-check:
+docs-check: data
 	node scripts/check-sources.mjs
 	node scripts/gen-api-docs.mjs --check
 	cd server && go run ./tools/schemadoc --check

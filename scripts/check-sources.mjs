@@ -442,7 +442,6 @@ export function noticeProblems(raw) {
 
 const codePoint = (c) => `U+${c.toString(16).toUpperCase().padStart(4, '0')}`;
 
-/** packDirs lists the subdirectories of dir (none when dir is missing). */
 /** remotePackIds lists the packs plugins/data/remote-packs.tsv pins (#421); none without the file. */
 export function remotePackIds(root) {
 	const file = join(root, 'plugins/data/remote-packs.tsv');
@@ -453,6 +452,7 @@ export function remotePackIds(root) {
 		.map((l) => l.split('\t')[0]);
 }
 
+/** packDirs lists the subdirectories of dir (none when dir is missing). */
 function packDirs(dir) {
 	if (!existsSync(dir)) return [];
 	// A dot-folder is a tool's state, not a pack (plugins/data/.fetched, server/tools/datapacks, #421).

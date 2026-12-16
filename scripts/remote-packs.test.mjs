@@ -8,21 +8,14 @@ import { readFileSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { remotePackIds } from './check-sources.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
 /** The largest file git may track under plugins/data (the biggest written lessons are about 1.5 MB). */
 export const MAX_TRACKED_BYTES = 2 * 1024 * 1024;
 
-/** pinnedIds reads the pack ids of a remote-packs.tsv text. */
-export function pinnedIds(text) {
-	return text
-		.split('\n')
-		.filter((l) => l.trim() !== '' && !l.startsWith('#'))
-		.map((l) => l.split('\t')[0]);
-}
-
-const ids = pinnedIds(readFileSync(join(root, 'plugins/data/remote-packs.tsv'), 'utf8'));
+const ids = remotePackIds(root);
 const lines = (file) =>
 	readFileSync(join(root, file), 'utf8')
 		.split('\n')
@@ -30,10 +23,6 @@ const lines = (file) =>
 const tracked = execFileSync('git', ['ls-files', '-z', 'plugins/data'], { cwd: root, encoding: 'utf8' })
 	.split('\0')
 	.filter(Boolean);
-
-test('pinnedIds reads the ids and skips comments', () => {
-	assert.deepEqual(pinnedIds('# id\tversion\ncedict\t1\t2\tx\ty\n\njmdict\t1\t2\tx\ty\n'), ['cedict', 'jmdict']);
-});
 
 test('the list pins packs', () => {
 	assert.ok(ids.length > 0);

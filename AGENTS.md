@@ -15,7 +15,7 @@ Start with [Architecture overview](docs/wiki/Architecture-overview.md) and [Proj
 Node 26 (`.nvmrc`) and the Go of `server/go.mod`. All targets run what CI runs ([Makefile](Makefile)):
 
 ```sh
-make install      # npm ci in apps/web, apps/android, scripts/fonts (once), then make data
+make install      # make data, then npm ci in apps/web, apps/android, scripts/fonts (once)
 make data         # download and check the remote packs (dictionaries, sentences...; not in git, #421)
 make test         # script tests, web, Android, font pack, go test
 make test-race    # go test -race (CI runs it nightly, race.yml; slow)
