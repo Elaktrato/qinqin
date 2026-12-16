@@ -190,7 +190,7 @@
 	"apiError.restoreRunning": "你的数据恢复已在进行中。",
 	"apiError.reviewChanged": "这篇日记在此期间已被重新批改。请针对新的批改提问。",
 	"apiError.secretReentryRequired": "目标已更改：请重新输入密钥或密码。",
-	"apiError.secretRequired": "请输入目标的私有访问密钥或密码。",
+	"apiError.secretRequired": "请输入目标的秘密访问密钥或密码。",
 	"apiError.secretUnavailable": "服务器未针对此功能进行设置。请联系管理员。",
 	"apiError.seedRunning": "已有种子数据正在生成。",
 	"apiError.selfTarget": "不能在此处对自己的账户执行此操作。请使用“设置”中的“账户”。",

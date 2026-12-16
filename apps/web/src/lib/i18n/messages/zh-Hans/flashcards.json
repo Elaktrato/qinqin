@@ -316,7 +316,7 @@
 	"flashcards.list.yourDecks": "你的牌组",
 	"flashcards.listening.front": "要听的词",
 	"flashcards.listening.homophones": "同音词",
-	"flashcards.listening.noSound.noClip": "已安装的音频包中没有这个词的录音。",
+	"flashcards.listening.noSound.noClip": "已安装的音频数据包中没有这个词的录音。",
 	"flashcards.listening.noSound.noVoice": "此设备没有这种语言的语音；你可以在设备的文字转语音设置中添加。",
 	"flashcards.listening.noSound.offline": "离线时无法播放录音。",
 	"flashcards.listening.noSound.title": "此设备上无法播放这个词的声音",

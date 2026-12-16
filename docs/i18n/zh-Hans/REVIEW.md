@@ -54,3 +54,5 @@ knowing that nobody who reads Chinese is available to review it; a native reader
   known" marks the level's words; group admins see activity 只能以数字形式; a dictionary correction's status is 已批准.
 - **PR review round 9.** No code findings. The last settings paths written with > use → (the add-on token hint and
   two mails); the About screen is quoted as “关于与许可”.
+- **PR review round 10.** No code findings. Server totals is 服务器统计 everywhere (the section said 服务器总览); the
+  S3 secret is 秘密访问密钥 in its error too; 音频数据包; suspended cards 不会出现在复习中.

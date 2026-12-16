@@ -898,7 +898,7 @@
 	"admin.section.audit": "活动日志",
 	"admin.section.backup": "备份",
 	"admin.section.branding": "品牌与法律页面",
-	"admin.section.dashboard": "服务器总览",
+	"admin.section.dashboard": "服务器统计",
 	"admin.section.defaults": "默认设置",
 	"admin.section.email": "邮件",
 	"admin.section.groups": "小组",

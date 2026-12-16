@@ -173,7 +173,7 @@
 	"stats.summary.recallLater": "{count, plural, other {重复复习 # 次后显示}}",
 	"stats.summary.streak": "连续天数",
 	"stats.summary.studied": "本月学习天数",
-	"stats.summary.suspended": "{count, plural, other {# 张卡片已暂停：它们不计入你的复习和记忆保持率。}}",
+	"stats.summary.suspended": "{count, plural, other {# 张卡片已暂停：它们不会出现在复习中，也不计入记忆保持率。}}",
 	"stats.summary.wordsKnown": "熟词",
 	"stats.tabs.characters": "汉字",
 	"stats.tabs.forecast": "预测",
