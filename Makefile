@@ -5,8 +5,8 @@
 .PHONY: help install data test test-race quick lint lint-web lint-go format format-check docs-check e2e build speech-engine
 
 help:
-	@echo "make install     npm ci in apps/web, apps/android and scripts/fonts"
-	@echo "make data        download and check the data packs plugins/data/remote-packs.tsv pins (once per change)"
+	@echo "make install     make data, then npm ci in apps/web, apps/android and scripts/fonts"
+	@echo "make data        download and check the remote packs plugins/data/remote-packs.tsv pins (test and lint run it)"
 	@echo "make test        the script tests, the web, Android and font pack tests, go test"
 	@echo "make test-race   go test with the race detector (CI runs it nightly, race.yml)"
 	@echo "make quick       only the tests of what changed against origin/develop (not a CI gate)"
@@ -19,18 +19,19 @@ help:
 	@echo "make build       the web app and the browser add-on (dist/addon)"
 	@echo "make speech-engine  the natural voice's speech engine (speech-engine/target/release/qinqin-speech)"
 
-install:
+install: data
 	cd apps/web && npm ci
 	cd apps/android && npm ci
 	npm --prefix scripts/fonts ci
 
-# The large bundled packs (dictionaries, sentences, frequency, pitch, components) are zips on `data-*` releases,
-# pinned in plugins/data/remote-packs.tsv (#421): this downloads the missing or outdated ones into plugins/data and
-# checks each by size and SHA-256. A pack already in place is kept.
+# The large bundled packs (dictionaries, sentences, frequency, pitch, components) are not in git but zips on `data-*`
+# releases, pinned in plugins/data/remote-packs.tsv (#421): this downloads the missing or outdated ones into
+# plugins/data and checks each by size and SHA-256. A pack already in place is kept, so a second run costs a second
+# and no network. The tests, the seed and the archive check read them.
 data:
 	cd server && go run ./tools/datapacks fetch
 
-test:
+test: data
 	node --test scripts/*.test.mjs
 	cd apps/web && npm test
 	cd apps/android && npm test
@@ -39,7 +40,7 @@ test:
 
 # The fast local loop (#477), not a CI gate: vitest related for the changed web files, go vet and go test for the
 # packages with a changed .go file, node --test for the changed script tests (scripts/quick.sh says what it skips).
-quick:
+quick: data
 	scripts/quick.sh
 
 # The race detector (#410): every Go test with -race. CI runs it nightly (race.yml), not on every pull request. Under -race
@@ -47,10 +48,10 @@ quick:
 # dictionaries take far longer than go test's default 10 minutes: internal/offlinedict's size test of the real
 # CC-CEDICT, JMdict and KANJIDIC2 about 36 minutes on CI's 4 cores, internal/api about 28. The race run has a budget of
 # its own, which only stops a hung binary; plain `go test` (make test) keeps the default.
-test-race:
+test-race: data
 	cd server && go test -race -timeout 60m ./...
 
-lint: lint-web lint-go
+lint: data lint-web lint-go
 	scripts/check-archives.sh
 
 # Type checks (apps/web's `npm run check` covers the web app, its service worker and e2e suite, and the add-on through
@@ -87,7 +88,7 @@ format-check:
 	apps/web/node_modules/.bin/prettier --check --log-level warn apps/web apps/extension
 	apps/android/node_modules/.bin/prettier --check --log-level warn apps/android
 
-docs-check:
+docs-check: data
 	node scripts/check-sources.mjs
 	node scripts/gen-api-docs.mjs --check
 	cd server && go run ./tools/schemadoc --check

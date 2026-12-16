@@ -8,6 +8,11 @@ Go 1.27.5 or newer (the version in `server/go.mod`; pure Go, no CGO) and Node.js
 
 ## Running from a checkout
 
+First get the remote packs, the dictionaries, sentences, frequency and pitch data that are not in git (#421): from
+the repository root, `make data` downloads them (about 43 MB, once) into `plugins/data` and checks each by its pinned
+SHA-256 ([Remote packs](Data-and-licences#remote-packs-release-assets)). `make install`, `make test` and `make lint`
+run it too, and the first start's auto-seed and `seed` warn when a pack is missing.
+
 Run the API; it also serves the embedded web app when one has been built:
 
 ```sh
