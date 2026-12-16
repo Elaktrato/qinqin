@@ -17,6 +17,9 @@ It is not in the Chrome Web Store or on addons.mozilla.org: you install the zip 
   from the one you point at (as the reader does), and **Add to deck**, **Save this sentence** and **Reading card**
   send that sentence. The page's address, title and other text are never sent. A sentence saved from a web page has
   no "where it was read" link.
+- When a page opens, the add-on reads your list of workspaces from your server. Your cards and review history (what
+  the popup's word state, ring and deck buttons are made from) are read only when you first look up a word on that
+  page.
 - Nothing is shown on the page itself (no furigana or pinyin over the page): the popup is the only thing the add-on
   draws, and the word you point at is lightly highlighted while its popup is open.
 - Lookups from the add-on are not added to your lookup history yet.
