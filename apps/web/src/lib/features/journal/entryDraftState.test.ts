@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { manualTimers, type ManualTimers } from '#lib/testing/context.ts';
 import { AUTOSAVE_MS } from './entryDraft';
 import { EntryDraft, type EntryDraftDeps } from './entryDraftState.svelte';
@@ -17,15 +17,14 @@ function entry(over: Partial<JournalEntry> = {}): JournalEntry {
 	};
 }
 
-function setup(over: Partial<EntryDraftDeps> = {}) {
+type SaveFn = EntryDraftDeps['save'];
+
+function setup(over: { save?: Mock<SaveFn> } = {}) {
 	const timers: ManualTimers = manualTimers();
-	const deps = {
-		timers,
-		save: vi.fn(async (e: JournalEntry) => ({ ...e, updatedAt: 'later' })),
-		saved: vi.fn(),
-		errorText: vi.fn(() => 'Not saved.'),
-		...over
-	};
+	const save: Mock<SaveFn> = over.save ?? vi.fn<SaveFn>(async (e) => ({ ...e, updatedAt: 'later' }));
+	const saved: Mock<EntryDraftDeps['saved']> = vi.fn<EntryDraftDeps['saved']>();
+	const errorText: Mock<EntryDraftDeps['errorText']> = vi.fn<EntryDraftDeps['errorText']>(() => 'Not saved.');
+	const deps = { timers, save, saved, errorText };
 	return { draft: new EntryDraft(deps), deps, timers };
 }
 
@@ -84,7 +83,7 @@ describe('EntryDraft', () => {
 	});
 
 	it('a failed save keeps the change, says why and resolves false', async () => {
-		const { draft, deps } = setup({ save: vi.fn(async () => Promise.reject(new Error('down'))) });
+		const { draft, deps } = setup({ save: vi.fn<SaveFn>(async () => Promise.reject(new Error('down'))) });
 		draft.startLoaded(entry());
 		draft.touch();
 		expect(await draft.flush()).toBe(false);
@@ -107,7 +106,7 @@ describe('EntryDraft', () => {
 
 	it('a delete waits for the save on its way and stops later saves; a failed delete saves again', async () => {
 		let release: (e: JournalEntry) => void = () => {};
-		const save = vi.fn((e: JournalEntry) => new Promise<JournalEntry>((r) => (release = () => r(e))));
+		const save = vi.fn<SaveFn>((e) => new Promise<JournalEntry>((r) => (release = () => r(e))));
 		const { draft } = setup({ save });
 		draft.startLoaded(entry());
 		draft.touch();
@@ -128,6 +127,29 @@ describe('EntryDraft', () => {
 		await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(2));
 		release(entry());
 		expect(await saving).toBe(true);
+	});
+
+	it('typing while a save is in flight leaves the draft dirty and saves again', async () => {
+		let release: () => void = () => {};
+		const save = vi.fn<SaveFn>((e) => new Promise<JournalEntry>((r) => (release = () => r(e))));
+		const { draft, timers } = setup({ save });
+		draft.startLoaded(entry());
+		draft.text = '我今天去学校。';
+		draft.touch();
+		const first = draft.flush();
+		await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(1));
+		expect(draft.saveState).toBe('saving');
+		draft.text = '我今天去学校了。';
+		draft.touch();
+		release();
+		expect(await first).toBe(true);
+		expect(draft.saveState).toBe('dirty');
+		expect(timers.pending()).toBe(1);
+		timers.advance(AUTOSAVE_MS);
+		await vi.waitFor(() => expect(save).toHaveBeenCalledTimes(2));
+		expect(save.mock.calls[1][0].text).toBe('我今天去学校了。');
+		release();
+		await vi.waitFor(() => expect(draft.saveState).toBe('saved'));
 	});
 
 	it('reset forgets the unsaved state', async () => {

@@ -19,10 +19,19 @@ function review(createdAt: string): Review {
 function deps(over: Partial<ReviewRunDeps> = {}) {
 	const log: string[] = [];
 	const d = {
-		flush: vi.fn(async () => true),
-		request: vi.fn(async () => review('2')),
+		flush: vi.fn(async () => {
+			log.push('flush');
+			return true;
+		}),
+		request: vi.fn(async () => {
+			log.push('request');
+			return review('2');
+		}),
 		stored: vi.fn(async () => null as Review | null),
-		since: () => '1',
+		since: () => {
+			log.push('since');
+			return '1';
+		},
 		signal: new AbortController().signal,
 		destroyed: () => false,
 		current: () => true,
@@ -43,7 +52,15 @@ describe('runEntryReview', () => {
 		await runEntryReview(d);
 		expect(d.failure).toHaveBeenCalledWith(null);
 		expect(d.apply).toHaveBeenCalledWith(review('2'));
-		expect(log).toEqual(['status ', 'busy true', `status ${t('journal.editor.reviewing')}`, 'busy false']);
+		expect(log).toEqual([
+			'status ',
+			'flush',
+			'busy true',
+			`status ${t('journal.editor.reviewing')}`,
+			'since',
+			'request',
+			'busy false'
+		]);
 	});
 
 	it('a failed save sends nothing and says so', async () => {

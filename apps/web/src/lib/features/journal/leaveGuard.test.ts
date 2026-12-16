@@ -1,10 +1,10 @@
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it, vi, type Mock } from 'vitest';
 import { LeaveGuard, type LeaveGuardDeps, type LeavingNavigation } from './leaveGuard';
 
 const to = new URL('http://localhost/grammar');
 
-function nav(type = 'link'): LeavingNavigation & { cancel: ReturnType<typeof vi.fn> } {
-	return { type, to: { url: to }, cancel: vi.fn() };
+function nav(type = 'link'): LeavingNavigation & { cancel: Mock<() => void> } {
+	return { type, to: { url: to }, cancel: vi.fn<() => void>() };
 }
 
 function setup(over: Partial<LeaveGuardDeps> = {}) {
@@ -27,13 +27,16 @@ describe('LeaveGuard', () => {
 	});
 
 	it('closing the tab and the editor moving itself are never held', () => {
-		const { guard } = setup();
+		const { guard, deps } = setup();
 		const leave = nav('leave');
 		guard.before(leave, 'dirty', false);
+		expect(leave.cancel).not.toHaveBeenCalled();
+		expect(deps.flush).toHaveBeenCalledTimes(1);
 		const own = nav();
 		guard.before(own, 'dirty', true);
-		expect(leave.cancel).not.toHaveBeenCalled();
 		expect(own.cancel).not.toHaveBeenCalled();
+		expect(deps.flush).toHaveBeenCalledTimes(2);
+		expect(deps.goto).not.toHaveBeenCalled();
 	});
 
 	it('an unsaved entry is saved first, then the app moves on', async () => {
