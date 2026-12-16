@@ -102,6 +102,11 @@ func TestOIDCContractFixturesMatchTheServer(t *testing.T) {
 	decodeJSON(t, doJSON(t, "GET", e.url, "/api/account/oidc", carol, nil), &list)
 	check("unlink_last", doJSON(t, "DELETE", e.url, "/api/account/oidc/links/"+itoa(list.Links[0].ID), carol, map[string]any{}))
 
+	// An OAuth adapter (#343): a fixed issuer, no discovery.
+	check("admin_create_github", doJSON(t, "POST", e.url, "/api/admin/oidc/providers", e.owner, map[string]any{"slug": "github",
+		"kind": "github", "name": "GitHub", "clientId": "Ov23liExampleClient", "clientSecret": "example-secret", "scopes": "",
+		"enabled": true, "allowSignup": false, "trustMfa": false, "currentPassword": pw}))
+
 	for name := range fx {
 		if !strings.HasPrefix(name, "_") && !seen[name] {
 			t.Errorf("oidc.json/%s is not exercised", name)

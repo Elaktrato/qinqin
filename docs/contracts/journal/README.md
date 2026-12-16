@@ -23,7 +23,7 @@ the first write's (the client's when it sent one) and never changes. Anything el
 Settings: `explanationLanguage` is one of the fixture's `explanationLanguages` (a PUT of anything else is 400);
 a stored value that is no longer listed reads as `en`, and `guidance` (at most 2000 code points) is cut to
 that length when read. With nothing stored, `GET` answers the defaults with the explanation language of the
-interface (contract 187): the workspace's own `interfaceLanguage` setting, else the account's, else the request's
+interface (contract 188): the workspace's own `interfaceLanguage` setting, else the account's, else the request's
 `Accept-Language`, negotiated against the fixture's `interfaceLanguages` (the server's mail catalogues, the web's
 catalogues), when `explanationLanguages` lists it, else `en` (`defaultLanguages`). A stored setting is read as stored.
 

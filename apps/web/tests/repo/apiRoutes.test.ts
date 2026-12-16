@@ -1,13 +1,23 @@
-// The api() calls name their routes (#458). A call's second type argument names the route of the server's route
+// The api() calls name their routes (#458, #593). A call's second type argument names the route of the server's route
 // table it reaches, and the type check then holds the call's answer type to the Go answer (lib/api/client.ts,
 // lib/api/generated/). This guard keeps the names true and complete: a named route has the call's method and path,
-// and a call whose literal path and method match exactly one JSON route names it, unless it reads the answer as
-// unknown (it decodes the answer itself).
+// and every call names its route, unless it reads the answer as unknown (it decodes the answer itself) or reaches a
+// route whose answer is not typed JSON (a file, JSON written ahead of time; ApiOtherRoutes). A call that names no
+// route and reads a type is an unchecked cast, so its path and method must be literals the guard can match.
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { answerRoutes, apiCalls, literalPath, matchingRoutes, methodOf, patternKey, type ApiCall } from './apiCalls';
+import {
+	answerRoutes,
+	apiCalls,
+	literalPath,
+	matchingRoutes,
+	methodOf,
+	otherRoutes,
+	patternKey,
+	type ApiCall
+} from './apiCalls';
 
 const root = resolve(__dirname, '../../../..');
 
@@ -20,7 +30,7 @@ function sources(): string[] {
 }
 
 /** The findings for the calls against the JSON routes. */
-export function routeFindings(calls: ApiCall[], routes: string[]): string[] {
+export function routeFindings(calls: ApiCall[], routes: string[], others: string[] = []): string[] {
 	const out: string[] = [];
 	for (const c of calls) {
 		const at = `${c.file}:${c.line}`;
@@ -38,15 +48,29 @@ export function routeFindings(calls: ApiCall[], routes: string[]): string[] {
 			}
 			continue;
 		}
-		if (c.answer.trim() === 'unknown' || c.path === null || c.method === null) continue;
+		if (c.answer.trim() === 'unknown') continue;
+		if (c.path === null || c.method === null) {
+			out.push(
+				`${at}: reads ${c.answer || 'an inferred type'} unchecked; send a literal path and method and name the route, or read unknown and decode it`
+			);
+			continue;
+		}
 		const m = matchingRoutes(routes, c.method, c.path);
-		if (m.length === 1) out.push(`${at}: reaches ${m[0]}; name it: api<${c.answer || 'T'}, '${m[0]}'>(...)`);
+		if (m.length === 1) {
+			out.push(`${at}: reaches ${m[0]}; name it: api<${c.answer || 'T'}, '${m[0]}'>(...)`);
+			continue;
+		}
+		if (m.length === 0 && matchingRoutes(others, c.method, c.path).length > 0) continue;
+		const which = m.length > 1 ? `more than one route (${m.join(', ')})` : 'no route of the table';
+		out.push(`${at}: reads ${c.answer || 'an inferred type'} from ${c.method} ${c.path}, which matches ${which}`);
 	}
 	return out;
 }
 
 describe('api() route names', () => {
-	const routes = answerRoutes(readFileSync(resolve(root, 'apps/web/src/lib/api/generated/apiTypes.ts'), 'utf8'));
+	const generated = readFileSync(resolve(root, 'apps/web/src/lib/api/generated/apiTypes.ts'), 'utf8');
+	const routes = answerRoutes(generated);
+	const others = otherRoutes(generated);
 	const calls = sources().flatMap((f) => apiCalls(f, readFileSync(resolve(root, f), 'utf8')));
 
 	it('reads the route table and the calls', () => {
@@ -55,7 +79,8 @@ describe('api() route names', () => {
 	});
 
 	it('every named route matches its call, and every call that can name its route does', () => {
-		expect(routeFindings(calls, routes)).toEqual([]);
+		expect(others.length).toBeGreaterThan(10);
+		expect(routeFindings(calls, routes, others)).toEqual([]);
 	});
 
 	it('flags a wrong method, a wrong path and a call that should name its route', () => {
@@ -77,6 +102,26 @@ describe('api() route names', () => {
 			"f.ts:7: reaches GET /api/y; name it: api<A, 'GET /api/y'>(...)",
 			"f.ts:7: reaches GET /api/y; name it: api<A, 'GET /api/y'>(...)",
 			"f.ts:7: reaches GET /api/y; name it: api<T, 'GET /api/y'>(...)"
+		]);
+	});
+
+	it('flags a typed call it cannot match, and lets a decoded or untyped-route call be', () => {
+		const routesHere = ['GET /api/x/{id}'];
+		const others = ['GET /api/file'];
+		const src = [
+			'api<A>(path);',
+			'api(`/api/x/${id}`, { method });',
+			'api<unknown>(path);',
+			"api<A>('/api/file');",
+			"api<A>('/api/nowhere');",
+			"api<void>(`/api/x/${id}`, { method: 'DELETE' });",
+			'get #api(): Api { return call(); }'
+		].join('\n');
+		expect(routeFindings(apiCalls('f.ts', src), routesHere, others)).toEqual([
+			'f.ts:1: reads A unchecked; send a literal path and method and name the route, or read unknown and decode it',
+			'f.ts:2: reads an inferred type unchecked; send a literal path and method and name the route, or read unknown and decode it',
+			'f.ts:5: reads A from GET /api/nowhere, which matches no route of the table',
+			'f.ts:6: reads void from DELETE /api/x/{}, which matches no route of the table'
 		]);
 	});
 

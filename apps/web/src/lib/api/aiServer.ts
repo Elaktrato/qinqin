@@ -104,19 +104,29 @@ export function getAIBudgets(): Promise<AIBudgets> {
 	return api<AIBudgets, 'GET /api/admin/ai/budgets'>('/api/admin/ai/budgets');
 }
 
-function budgetPath(target: BudgetTarget): string {
-	switch (target.scope) {
-		case 'server':
-		case 'total':
-			return `/api/admin/ai/budgets/${target.scope}`;
-		case 'group':
-			return `/api/admin/ai/budgets/groups/${target.id}`;
-		case 'user':
-			return `/api/admin/ai/budgets/users/${target.id}`;
-	}
-}
-
 /** Sets a budget; both null removes it. */
 export function setAIBudget(target: BudgetTarget, limits: BudgetLimits): Promise<{ limits: BudgetLimits }> {
-	return api<{ limits: BudgetLimits }>(budgetPath(target), { method: 'PUT', body: { limits } });
+	type Out = { limits: BudgetLimits };
+	switch (target.scope) {
+		case 'server':
+			return api<Out, 'PUT /api/admin/ai/budgets/server'>('/api/admin/ai/budgets/server', {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'total':
+			return api<Out, 'PUT /api/admin/ai/budgets/total'>('/api/admin/ai/budgets/total', {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'group':
+			return api<Out, 'PUT /api/admin/ai/budgets/groups/{id}'>(`/api/admin/ai/budgets/groups/${target.id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'user':
+			return api<Out, 'PUT /api/admin/ai/budgets/users/{id}'>(`/api/admin/ai/budgets/users/${target.id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+	}
 }

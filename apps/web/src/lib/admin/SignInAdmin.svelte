@@ -1,5 +1,6 @@
 <script lang="ts">
-	// Server admin → Sign-in providers (#337; AdminSignIn board, #367): OpenID Connect providers. The providers as rows
+	// Server admin → Sign-in providers (#337; AdminSignIn board, #367): OpenID Connect providers, and GitHub, Discord
+	// and X through built-in adapters (#343: picked when adding; no issuer and no group rules). The providers as rows
 	// (state, issuer, linked accounts) that open their form; "Add a provider"; the callback URL each needs at the
 	// provider. Creating and deleting a provider, and turning on what opens a way in, go through the confirm sheet with
 	// the administrator's re-authentication (admin-reauth.json oidcProvider); delete is red text at the end of the
@@ -15,16 +16,19 @@
 		adminListProviders,
 		adminUpdateProvider,
 		type AdminProvider,
-		type AdminProviders
+		type AdminProviders,
+		type ProviderKind
 	} from '#lib/api/oidc.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { Button, Field, Icon, Row, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
+	import { Button, Field, Icon, Row, SectionHeading, Select, SwitchRow } from '#lib/ui/index.ts';
 	import { useApp } from '#lib/context/context.ts';
 	import AdminConfirmSheet from './AdminConfirmSheet.svelte';
 	import ProviderGroupRules from './ProviderGroupRules.svelte';
 	import { AdminConfirm, type AdminAction } from './adminConfirm.svelte.ts';
 	import { adminSectionHref } from './sections';
 	import {
+		PROVIDER_KINDS,
+		adapterScopes,
 		availabilityKey,
 		blankDraft,
 		draftOf,
@@ -32,6 +36,7 @@
 		providerCreate,
 		providerReauthNeeded,
 		providerUpdate,
+		withKind,
 		type ProviderDraft
 	} from './signInAdminView';
 
@@ -49,6 +54,8 @@
 	let busy = $state(false);
 
 	const unavailable = $derived(list ? availabilityKey(list) : null);
+	const kindOptions = $derived(PROVIDER_KINDS.map((k) => ({ value: k.kind, label: t(k.label) })));
+	const fixedScopes = $derived(adapterScopes(draft.kind));
 
 	async function load() {
 		try {
@@ -197,6 +204,15 @@
 		<section aria-labelledby="signin-form">
 			<SectionHeading text={editing ? editing.name : t('admin.signin.new')} id="signin-form" />
 			<form class="stack" onsubmit={save}>
+				{#if !editing}
+					<Select
+						label={t('admin.signin.field.kind')}
+						hint={t('admin.signin.field.kindHint')}
+						options={kindOptions}
+						value={draft.kind}
+						onchange={(e) => (draft = withKind(draft, e.currentTarget.value as ProviderKind))}
+					/>
+				{/if}
 				<Field
 					label={t('admin.signin.field.name')}
 					hint={t('admin.signin.field.nameHint')}
@@ -214,14 +230,16 @@
 						bind:value={draft.slug}
 						required
 					/>
-					<Field
-						label={t('admin.signin.field.issuer')}
-						hint={t('admin.signin.field.issuerHint')}
-						type="url"
-						spellcheck="false"
-						bind:value={draft.issuer}
-						required
-					/>
+					{#if draft.kind === 'oidc'}
+						<Field
+							label={t('admin.signin.field.issuer')}
+							hint={t('admin.signin.field.issuerHint')}
+							type="url"
+							spellcheck="false"
+							bind:value={draft.issuer}
+							required
+						/>
+					{/if}
 				{:else}
 					<Row label={t('admin.signin.field.issuer')} sub={editing.issuer} />
 				{/if}
@@ -236,17 +254,22 @@
 					label={t('admin.signin.field.clientSecret')}
 					hint={editing && editing.secret !== 'none'
 						? t('admin.signin.field.secretKeep')
-						: t('admin.signin.field.secretHint')}
+						: draft.kind === 'github'
+							? t('admin.signin.field.secretHintGitHub')
+							: t('admin.signin.field.secretHint')}
 					type="password"
 					autocomplete="off"
+					required={draft.kind === 'github' && (!editing || editing.secret === 'none')}
 					bind:value={draft.clientSecret}
 				/>
-				{#if editing && editing.secret !== 'none'}
+				{#if editing && editing.secret !== 'none' && draft.kind !== 'github'}
 					<SwitchRow label={t('admin.signin.field.removeSecret')} bind:checked={draft.removeSecret} />
 				{/if}
 				<Field
 					label={t('admin.signin.field.scopes')}
-					hint={t('admin.signin.field.scopesHint')}
+					hint={fixedScopes
+						? t('admin.signin.field.scopesHintOAuth', { scopes: fixedScopes })
+						: t('admin.signin.field.scopesHint')}
 					spellcheck="false"
 					bind:value={draft.scopes}
 				/>
@@ -261,7 +284,16 @@
 					sub={t('admin.signin.field.trustMfaHint')}
 					bind:checked={draft.trustMfa}
 				/>
-				<ProviderGroupRules bind:claim={draft.groupsClaim} bind:rules={draft.rules} {groups} {groupsFailed} />
+				{#if draft.kind === 'oidc'}
+					<ProviderGroupRules
+						bind:claim={draft.groupsClaim}
+						bind:rules={draft.rules}
+						{groups}
+						{groupsFailed}
+					/>
+				{:else}
+					<p class="hint">{t('admin.signin.oauthConfirmNote')}</p>
+				{/if}
 				{#if error}<p class="error" role="alert">{error}</p>{/if}
 				<Button type="submit" variant="primary" wide {busy}>
 					{busy ? t('common.state.saving') : t('common.action.save')}
@@ -304,6 +336,14 @@
 				<li>{t('admin.signin.help.google')}</li>
 				<li>{t('admin.signin.help.microsoft')}</li>
 				<li>{t('admin.signin.help.private')}</li>
+			</ul>
+		</details>
+		<details class="help">
+			<summary>{t('admin.signin.help.oauthTitle')}</summary>
+			<ul>
+				<li>{t('admin.signin.help.github')}</li>
+				<li>{t('admin.signin.help.discord')}</li>
+				<li>{t('admin.signin.help.x')}</li>
 			</ul>
 		</details>
 	</section>

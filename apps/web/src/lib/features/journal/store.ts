@@ -102,7 +102,12 @@ export function newEntry(source: 'typed' | 'photo', day: StudyDay, today: Date =
 /** Deletes the entry with its review; a missing entry is fine. */
 export async function deleteEntry(workspaceId: number, id: string): Promise<void> {
 	try {
-		await api(entryPath(workspaceId, id), { method: 'DELETE' });
+		await api<void, 'DELETE /api/journal/entries/{id}'>(
+			`/api/journal/entries/${encodeURIComponent(id)}${q(workspaceId)}`,
+			{
+				method: 'DELETE'
+			}
+		);
 	} catch (err) {
 		if (err instanceof ApiError && err.status === 404 && err.code === 'not_found') return;
 		throw err;

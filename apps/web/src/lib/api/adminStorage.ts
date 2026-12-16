@@ -203,8 +203,24 @@ export function getQuotas(): Promise<QuotasAnswer> {
 
 /** Replaces a quota; all limits null removes it. */
 export function putQuota(scope: QuotaScope, id: number, limits: QuotaLimits): Promise<{ limits: QuotaLimits }> {
-	const path = scope === 'server' ? 'server' : `${scope === 'group' ? 'groups' : 'users'}/${id}`;
-	return api(`/api/admin/storage/quotas/${path}`, { method: 'PUT', body: { limits } });
+	type Out = { limits: QuotaLimits };
+	switch (scope) {
+		case 'server':
+			return api<Out, 'PUT /api/admin/storage/quotas/server'>('/api/admin/storage/quotas/server', {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'group':
+			return api<Out, 'PUT /api/admin/storage/quotas/groups/{id}'>(`/api/admin/storage/quotas/groups/${id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+		case 'user':
+			return api<Out, 'PUT /api/admin/storage/quotas/users/{id}'>(`/api/admin/storage/quotas/users/${id}`, {
+				method: 'PUT',
+				body: { limits }
+			});
+	}
 }
 
 export function getStorageFiles(q: StorageFilesQuery): Promise<StorageFilesPage> {

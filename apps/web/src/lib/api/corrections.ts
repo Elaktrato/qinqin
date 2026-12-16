@@ -96,7 +96,14 @@ export function withdrawCorrection(id: number): Promise<void> {
 }
 
 export async function correctionQueue(scope: CorrectionScope, status: QueueStatus): Promise<Correction[]> {
-	return (await api<{ corrections?: Correction[] }>(`${base(scope)}?status=${status}`)).corrections ?? [];
+	type Out = { corrections?: Correction[] };
+	const out =
+		scope.kind === 'server'
+			? await api<Out, 'GET /api/admin/corrections'>(`/api/admin/corrections?status=${status}`)
+			: await api<Out, 'GET /api/groups/{id}/corrections'>(
+					`/api/groups/${scope.groupId}/corrections?status=${status}`
+				);
+	return out.corrections ?? [];
 }
 
 export function decideCorrection(
@@ -104,10 +111,15 @@ export function decideCorrection(
 	id: number,
 	decision: { action: DecisionAction; patch?: CorrectionPatch; note: string }
 ): Promise<Correction> {
-	return api<Correction>(`${base(scope)}/${id}/decision`, {
-		method: 'POST',
-		body: decision
-	});
+	return scope.kind === 'server'
+		? api<Correction, 'POST /api/admin/corrections/{id}/decision'>(`/api/admin/corrections/${id}/decision`, {
+				method: 'POST',
+				body: decision
+			})
+		: api<Correction, 'POST /api/groups/{id}/corrections/{correctionId}/decision'>(
+				`/api/groups/${scope.groupId}/corrections/${id}/decision`,
+				{ method: 'POST', body: decision }
+			);
 }
 
 /** The scope's approved corrections as the export file's JSON. */
