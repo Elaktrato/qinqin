@@ -176,7 +176,7 @@ ARG WITH_SPEECH=1
 RUN --mount=type=bind,from=speech,source=/out,target=/tmp/speech \
     if [ "$WITH_SPEECH" = "1" ]; then \
       apk add --no-cache onnxruntime \
-      && install -D -m 0755 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
+      && install -D -m 0711 /tmp/speech/qinqin-speech /usr/libexec/qinqin/qinqin-speech \
       && mkdir -p /usr/share/licenses/qinqin-speech && cp -R /tmp/speech/licenses/. /usr/share/licenses/qinqin-speech/ \
       && /usr/libexec/qinqin/qinqin-speech --version | grep -q '"ortVersion":"1\.30\.'; \
     fi
@@ -219,10 +219,11 @@ COPY --from=kanjivg /out /opt/qinqin/kanjivg
 # from before #574; then every command drops to it for good before it does anything else
 # (server/cmd/qinqin/runas.go). A container started as another user (`user:`) is left as it is; an empty
 # QINQIN_RUN_AS keeps root (rootless Docker and Podman want that: their root is the host user). /data belongs to the user already, so a new volume starts out right.
-# The helpers' user: before the drop, `serve` starts a launcher as this user, which runs Tesseract for the server
-# (server/cmd/qinqin/helper.go), so a photo that exploits it lands where /data and the server's process are out of
-# reach. The tesseract binary is 0711 (above): a process running a binary its user cannot read is not dumpable, so one
-# run cannot attach to another. An empty QINQIN_HELPER_AS runs the helpers as the server's user.
+# The helpers' user: before the drop, `serve` starts a launcher as this user, which runs Tesseract and the speech
+# engine for the server (server/cmd/qinqin/helper.go), so a photo or a text that exploits one lands where /data and the
+# server's process are out of reach; the speech engine gets its pack's files as descriptors the server opened. The
+# tesseract and qinqin-speech binaries are 0711 (above): a process running a binary its user cannot read is not
+# dumpable, so one run cannot attach to another. An empty QINQIN_HELPER_AS runs the helpers as the server's user.
 RUN addgroup -S -g 10001 qinqin \
     && adduser -S -D -H -u 10001 -G qinqin -h /data -s /sbin/nologin qinqin \
     && addgroup -S -g 10002 qinqin-helper \

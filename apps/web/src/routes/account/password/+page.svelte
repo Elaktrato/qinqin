@@ -48,7 +48,7 @@
 		}
 		busy = true;
 		try {
-			await api('/api/account/password', {
+			await api<void, 'POST /api/account/password'>('/api/account/password', {
 				method: 'POST',
 				body: {
 					newPassword: next,

@@ -137,7 +137,7 @@ export async function getJournalSettings(workspaceId: number): Promise<JournalSe
 }
 
 export async function saveJournalSettings(workspaceId: number, s: JournalSettings): Promise<void> {
-	await api(`/api/journal/settings${q(workspaceId)}`, { method: 'PUT', body: s });
+	await api<void, 'PUT /api/journal/settings'>(`/api/journal/settings${q(workspaceId)}`, { method: 'PUT', body: s });
 }
 
 /** Records the once-per-day `journal` study event for an entry; rejects on failure. */

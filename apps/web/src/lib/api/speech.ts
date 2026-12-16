@@ -105,7 +105,7 @@ export async function fetchSpeechStatus(call: Api = api): Promise<SpeechStatus> 
 
 /** requestSpeech asks POST /api/speech for a clip; the text goes in the body only. Throws the server's refusal. */
 export async function requestSpeech(body: SpeakBody, call: Api = api): Promise<SpeakAnswer> {
-	const answer = await call<SpeakAnswer>('/api/speech', { method: 'POST', body });
+	const answer = await call<SpeakAnswer, 'POST /api/speech'>('/api/speech', { method: 'POST', body });
 	if (!isClipPath(answer?.clip)) throw new Error('speech: the answer has no clip path');
 	return { clip: answer.clip, seconds: typeof answer.seconds === 'number' ? answer.seconds : 0 };
 }

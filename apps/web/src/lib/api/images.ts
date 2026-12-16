@@ -69,9 +69,12 @@ export const safeSvg: (svg: unknown) => string | null = sanitizeSvg;
  */
 export async function entryPicture(entryId: number, opts: EntryPictureOptions = {}): Promise<EntryPicture | null> {
 	const query = opts.sense && opts.sense > 0 ? `?sense=${Math.floor(opts.sense)}` : '';
-	const body = await api<{ picture: EntryPicture | null } | null>(`/api/images/entries/${entryId}${query}`, {
-		signal: opts.signal
-	});
+	const body = await api<{ picture: EntryPicture | null } | null, 'GET /api/images/entries/{id}'>(
+		`/api/images/entries/${entryId}${query}`,
+		{
+			signal: opts.signal
+		}
+	);
 	const p = body?.picture;
 	if (!p) return null;
 	const svg = safeSvg(p.svg);
@@ -80,7 +83,7 @@ export async function entryPicture(entryId: number, opts: EntryPictureOptions = 
 
 /** imagePacks reads GET /api/image-packs: the installed images packs (public). */
 export function imagePacks(): Promise<ImagePackInfo[]> {
-	return api<ImagePackInfo[]>('/api/image-packs', { auth: false });
+	return api<ImagePackInfo[], 'GET /api/image-packs'>('/api/image-packs', { auth: false });
 }
 
 const BLACK = '(?:#000000|#000|black)';

@@ -9,20 +9,23 @@ export interface ChangePasswordBody {
 }
 
 export function changePassword(body: ChangePasswordBody): Promise<{ status: 'ok' }> {
-	return api('/api/account/password', { method: 'POST', body });
+	return api<{ status: 'ok' }, 'POST /api/account/password'>('/api/account/password', { method: 'POST', body });
 }
 
 export async function listSessions(): Promise<SessionDto[]> {
-	const out = await api<{ sessions: SessionDto[] }>('/api/account/sessions');
+	const out = await api<{ sessions: SessionDto[] }, 'GET /api/account/sessions'>('/api/account/sessions');
 	return Array.isArray(out?.sessions) ? out.sessions : [];
 }
 
 export function revokeSession(id: number): Promise<void> {
-	return api(`/api/account/sessions/${id}`, { method: 'DELETE' });
+	return api<void, 'DELETE /api/account/sessions/{id}'>(`/api/account/sessions/${id}`, { method: 'DELETE' });
 }
 
 export function revokeSessions(scope: 'others' | 'all'): Promise<{ revoked: number }> {
-	return api('/api/account/sessions/revoke', { method: 'POST', body: { scope } });
+	return api<{ revoked: number }, 'POST /api/account/sessions/revoke'>('/api/account/sessions/revoke', {
+		method: 'POST',
+		body: { scope }
+	});
 }
 
 /** The password policy a form shows before submit (#316, docs/contracts/auth/password-policy.json). */
@@ -58,21 +61,32 @@ export interface AuthOptions {
 
 /** The public instance switches the sign-in pages need before anyone is signed in. */
 export function getAuthOptions(): Promise<AuthOptions> {
-	return api('/api/auth/options', { auth: false });
+	return api<AuthOptions, 'GET /api/auth/options'>('/api/auth/options', { auth: false });
 }
 
 export function checkInvite(
 	invite: string
 ): Promise<{ expiresAt: string | null; emailPolicy: AuthOptions['emailPolicy'] }> {
-	return api('/api/auth/invite/check', { method: 'POST', body: { invite }, auth: false });
+	return api<{ expiresAt: string | null; emailPolicy: AuthOptions['emailPolicy'] }, 'POST /api/auth/invite/check'>(
+		'/api/auth/invite/check',
+		{ method: 'POST', body: { invite }, auth: false }
+	);
 }
 
 export function checkReset(token: string): Promise<{ username: string; expiresAt: string }> {
-	return api('/api/auth/reset/check', { method: 'POST', body: { token }, auth: false });
+	return api<{ username: string; expiresAt: string }, 'POST /api/auth/reset/check'>('/api/auth/reset/check', {
+		method: 'POST',
+		body: { token },
+		auth: false
+	});
 }
 
 export function useReset(token: string, password: string): Promise<LoginBody> {
-	return api('/api/auth/reset', { method: 'POST', body: { token, password }, auth: false });
+	return api<LoginBody, 'POST /api/auth/reset'>('/api/auth/reset', {
+		method: 'POST',
+		body: { token, password },
+		auth: false
+	});
 }
 
 export interface PutEmailResult {
@@ -105,12 +119,12 @@ export interface EmailChangeLinkResult {
 }
 
 export function getEmailChange(): Promise<EmailChangeState> {
-	return api('/api/account/email/change');
+	return api<EmailChangeState, 'GET /api/account/email/change'>('/api/account/email/change');
 }
 
 /** The session cancels its own pending change (204, also when there is none). */
 export function cancelEmailChange(): Promise<void> {
-	return api('/api/account/email/change', { method: 'DELETE' });
+	return api<void, 'DELETE /api/account/email/change'>('/api/account/email/change', { method: 'DELETE' });
 }
 
 /** The old address's link: agree to the change (once) or cancel it. No session needed. */
@@ -126,7 +140,7 @@ export function putEmail(
 	code?: string,
 	passkeyConfirmation?: string
 ): Promise<PutEmailResult> {
-	return api('/api/account/email', {
+	return api<PutEmailResult, 'PUT /api/account/email'>('/api/account/email', {
 		method: 'PUT',
 		body: {
 			email,
@@ -186,7 +200,7 @@ export interface SelfDeletionPreview {
 }
 
 export function accountDeletionPreview(): Promise<SelfDeletionPreview> {
-	return api('/api/account/deletion-preview');
+	return api<SelfDeletionPreview, 'GET /api/account/deletion-preview'>('/api/account/deletion-preview');
 }
 
 export function deleteAccount(
@@ -198,5 +212,5 @@ export function deleteAccount(
 	const body = passkeyConfirmation
 		? { confirm, passkeyConfirmation }
 		: { password, confirm, ...(code ? { code } : {}) };
-	return api('/api/account', { method: 'DELETE', body });
+	return api<void, 'DELETE /api/account'>('/api/account', { method: 'DELETE', body });
 }

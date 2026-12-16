@@ -175,7 +175,7 @@ export class EventLog {
 		try {
 			// A request that never answers would pin a review that is only in memory
 			// (or in flight in the outbox) for good: give up and let the retry take it.
-			await this.#deps.api('/api/events/batch', {
+			await this.#deps.api<void, 'POST /api/events/batch'>('/api/events/batch', {
 				method: 'POST',
 				body: { events },
 				signal: timeoutSignal(EVENT_WRITE_TIMEOUT_MS)

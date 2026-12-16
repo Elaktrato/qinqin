@@ -172,7 +172,8 @@ test('the image builds the speech engine in its own stage and installs it with W
 	const install = /RUN --mount=type=bind,from=speech,source=\/out,target=\/tmp\/speech \\\n\s+if \[ "\$WITH_SPEECH" = "1" \]; then \\\n([\s\S]*?)\n\s+fi\n/.exec(runtime);
 	assert.ok(install, 'the speech install is conditional on WITH_SPEECH');
 	assert.match(install[1], /apk add --no-cache onnxruntime \\/);
-	assert.match(install[1], /install -D -m 0755 \/tmp\/speech\/qinqin-speech \/usr\/libexec\/qinqin\/qinqin-speech/);
+	// 0711: it runs as the helpers' user (#622), and an unreadable binary keeps one run from attaching to another.
+	assert.match(install[1], /install -D -m 0711 \/tmp\/speech\/qinqin-speech \/usr\/libexec\/qinqin\/qinqin-speech/);
 	assert.match(install[1], /cp -R \/tmp\/speech\/licenses\/\. \/usr\/share\/licenses\/qinqin-speech\//);
 	const outside = runtime.replace(install[0], '').replace(/^#.*\n/gm, '');
 	assert.doesNotMatch(outside, /onnxruntime|qinqin-speech/, 'nothing of the engine outside the WITH_SPEECH branch');
@@ -211,7 +212,7 @@ test('the image names an unprivileged user the server drops to, and /data belong
 	assert.match(df, /adduser -S -D -H -u 10001 -G qinqin /);
 	assert.match(df, /chown 10001:10001 \/data && chmod 0700 \/data/);
 	assert.match(df, /^ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002$/m);
-	// The helpers' user (Tesseract), apart from the server's and without /data.
+	// The helpers' user (Tesseract, the speech engine), apart from the server's and without /data.
 	assert.match(df, /addgroup -S -g 10002 qinqin-helper/);
 	assert.match(df, /adduser -S -D -H -u 10002 -G qinqin-helper -h \/ /);
 	assert.match(df, /chmod 0711 "\$\(command -v tesseract\)"/, 'an unreadable binary keeps one run from attaching to another');

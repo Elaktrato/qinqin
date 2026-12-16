@@ -29,5 +29,5 @@ apps/web/src/lib/writing/fixtures/
 # Generated files (regenerate them; the generator's own output is the format).
 apps/web/src/lib/ui/icons/lucide.ts
 
-# Generated from the Go answer types by server/internal/api/apitypes_test.go (#458); that test is its check.
+# Generated from the Go route table by server/tools/apitypes (#458); `go run ./tools/apitypes --check` is its check.
 apps/web/src/lib/api/generated/apiTypes.ts

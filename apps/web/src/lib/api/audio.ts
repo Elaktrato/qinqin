@@ -36,7 +36,9 @@ export function getEntryAudio(cache: AudioCache, id: number): Promise<AudioResol
 	if (hit) return Promise.resolve(hit);
 	let p = cache.pending.get(id);
 	if (!p) {
-		const mine: Promise<AudioResolution> = api<AudioResolution>(`/api/audio/entries/${id}`)
+		const mine: Promise<AudioResolution> = api<AudioResolution, 'GET /api/audio/entries/{id}'>(
+			`/api/audio/entries/${id}`
+		)
 			.then((r) => {
 				cache.cache.set(id, r);
 				return r;
@@ -62,7 +64,7 @@ export async function resolveAudio(cache: AudioCache, ids: number[]): Promise<Re
 	for (let i = 0; i < missing.length; i += CHUNK) {
 		const chunk = missing.slice(i, i + CHUNK);
 		try {
-			const got = await api<Record<string, AudioResolution>>('/api/audio/resolve', {
+			const got = await api<Record<string, AudioResolution>, 'POST /api/audio/resolve'>('/api/audio/resolve', {
 				method: 'POST',
 				body: { entryIds: chunk }
 			});

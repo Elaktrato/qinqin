@@ -11,6 +11,8 @@ export interface Homophone extends EntryBase {
 
 /** getHomophones: the entry's homophones; an answer that is not a list is none. */
 export async function getHomophones(entryId: number): Promise<Homophone[]> {
-	const body = await api<{ homophones?: Homophone[] }>(`/api/entries/${entryId}/homophones`);
+	const body = await api<{ homophones?: Homophone[] }, 'GET /api/entries/{id}/homophones'>(
+		`/api/entries/${entryId}/homophones`
+	);
 	return Array.isArray(body?.homophones) ? body.homophones : [];
 }

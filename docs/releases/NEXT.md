@@ -79,3 +79,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
     on standard input instead of a temporary file (#574). **Upgrading:** nothing to do with the image's own models. A
     `QINQIN_TESSERACT` or `TESSDATA_PREFIX` of your own (models in `/data`, say) must be usable by uid 10002; until it
     is, the log says so and Tesseract runs as the server's user as before.
+  - *The natural voice as its own user:* the speech engine runs as that same user too (#622). The server opens the
+    speech pack's files and hands them to it, so it needs no access to the data. **Upgrading:** nothing to do with the
+    image's own engine. A `QINQIN_SPEECH_ENGINE` or `ORT_DYLIB_PATH` of your own must be usable by uid 10002; until it
+    is, the log says so and the engine runs as the server's user as before.

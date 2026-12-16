@@ -64,8 +64,9 @@ The rules that follow:
   `server/internal/speech/frontend/`), Kokoro's tokens and voice style, the quality guard, WAV, the clip cache, the
   queue and the limits.
 - **The boundary is narrow.** The `Manager` (`NewManager`) starts one process per language on its first request, with
-  an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it passes only absolute paths under the
-  pack's directory (`PackFromManifest`); frames are size-capped on both sides; a request is killed after 30 seconds, a
+  an empty environment except `ORT_DYLIB_PATH`, in `/`, with no arguments; it opens the pack's files itself
+  (`openPack`, `server/internal/speech/engine/packfiles.go`) and hands them over as descriptors from fd 3 on, which a load names `/proc/self/fd/N`, so the
+  process needs no access to the data directory and runs as the helpers' user (#622, `server/internal/helperproc`); frames are size-capped on both sides; a request is killed after 30 seconds, a
   process unloads after `QINQIN_SPEECH_IDLE` without use, and `Shutdown` kills every process when the server stops.
   The sidecar opens no socket, reads no other variable and writes nothing but its frames; its error messages are
   dropped and only codes are logged.
@@ -84,9 +85,10 @@ The rules that follow:
 - The Go build, the development setup and the end-to-end stack are unchanged: CI runs the feature with a fake engine
   (`server/cmd/qinqin-speech-fake`), never a model.
 - A crash or leak in ONNX Runtime or the model parser stays in the sidecar; the server answers 502 `speech_failed` and
-  starts a fresh process on the next request. An exploit runs outside the server process but as its user, so it reaches
-  the server's files and environment, and its memory on hosts that allow same-user ptrace (an accepted risk in
-  `docs/security/threat-model.md`; a separate user is planned, #574).
+  starts a fresh process on the next request. An exploit runs outside the server process and, in the image, as the
+  helpers' user (uid 10002, #622), with no access to the data directory, the server's environment or its memory. Only
+  when `QINQIN_HELPER_AS` is empty, or that user cannot run the binary or read `ORT_DYLIB_PATH`, does the engine run as
+  the server's user, and an exploit then reaches what the server holds (`docs/security/threat-model.md`).
 - The image grows by about 57.7 MB (Alpine's `onnxruntime` and its libraries, about 21 MB to download) unless built with
   `WITH_SPEECH=0`, and the image scan now covers those packages. A non-Docker install needs Rust to build the engine
   (`make speech-engine`) and a system ONNX Runtime 1.30.

@@ -12,7 +12,7 @@ import type { SchemeCache, SchemeListCache, SessionCaches } from '../context/cac
  * errors are not cached. Callers share the answer: never change it.
  */
 export function getSchemes(cache: SchemeListCache): Promise<Scheme[]> {
-	return cache.load('all', () => api<Scheme[]>('/api/schemes'));
+	return cache.load('all', () => api<Scheme[], 'GET /api/schemes'>('/api/schemes'));
 }
 
 /**
@@ -40,7 +40,9 @@ export function getSchemeEntries(schemeId: number, level?: string): Promise<Entr
 	const params = new URLSearchParams();
 	if (level !== undefined) params.set('level', level);
 	const query = params.toString();
-	return api<EntryBase[]>(`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`);
+	return api<EntryBase[], 'GET /api/schemes/{id}/entries'>(
+		`/api/schemes/${schemeId}/entries${query ? `?${query}` : ''}`
+	);
 }
 
 /** The body of GET /api/schemes/{id}/characters, as served. */

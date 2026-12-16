@@ -34,7 +34,10 @@ export interface ComprehensionVerdict {
 
 /** POST /api/reader/comprehension. */
 export function askQuestions(language: string, level: ExampleLevel, text: string): Promise<ComprehensionSet> {
-	return api('/api/reader/comprehension', { method: 'POST', body: { language, level, text } });
+	return api<ComprehensionSet, 'POST /api/reader/comprehension'>('/api/reader/comprehension', {
+		method: 'POST',
+		body: { language, level, text }
+	});
 }
 
 /** POST /api/reader/comprehension/judge: whether a short answer answers the question. */
@@ -44,7 +47,7 @@ export function judgeAnswer(
 	q: Pick<ComprehensionQuestion, 'question' | 'answer' | 'quote'>,
 	answer: string
 ): Promise<ComprehensionVerdict> {
-	return api('/api/reader/comprehension/judge', {
+	return api<ComprehensionVerdict, 'POST /api/reader/comprehension/judge'>('/api/reader/comprehension/judge', {
 		method: 'POST',
 		body: { language, text, question: q.question, expected: q.answer, quote: q.quote, answer }
 	});

@@ -104,15 +104,15 @@ export function overviewSearch(q: OverviewQuery): string {
 }
 
 export function getUserOverview(q: OverviewQuery): Promise<OverviewUsersPage> {
-	return api(`/api/admin/user-overview${overviewSearch(q)}`);
+	return api<OverviewUsersPage, 'GET /api/admin/user-overview'>(`/api/admin/user-overview${overviewSearch(q)}`);
 }
 
 export function getUserOverviewDetail(id: number): Promise<OverviewDetail> {
-	return api(`/api/admin/user-overview/${id}`);
+	return api<OverviewDetail, 'GET /api/admin/user-overview/{id}'>(`/api/admin/user-overview/${id}`);
 }
 
 export function getGroupOverview(groupId: number, q: OverviewQuery): Promise<OverviewMembersPage> {
-	return api(
+	return api<OverviewMembersPage, 'GET /api/groups/{id}/overview'>(
 		`/api/groups/${groupId}/overview${overviewSearch({ ...q, group: undefined, noTwoStep: undefined, q: undefined })}`
 	);
 }

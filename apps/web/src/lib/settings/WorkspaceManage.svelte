@@ -27,7 +27,7 @@
 	let dictionaries = $state<Dictionary[] | null>(null);
 	let schemes = $state<Scheme[] | null>(null);
 	$effect(() => {
-		api<Dictionary[]>('/api/dictionaries').then(
+		api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries').then(
 			(l) => (dictionaries = l),
 			() => {}
 		);

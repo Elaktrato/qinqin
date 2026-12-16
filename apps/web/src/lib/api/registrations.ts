@@ -21,7 +21,7 @@ export interface RegistrationList {
 }
 
 export async function listRegistrations(): Promise<RegistrationList> {
-	const out = await api<RegistrationList>('/api/admin/registrations');
+	const out = await api<RegistrationList, 'GET /api/admin/registrations'>('/api/admin/registrations');
 	return { requests: Array.isArray(out?.requests) ? out.requests : [], max: out?.max ?? 0 };
 }
 
@@ -30,9 +30,15 @@ export function approveRegistration(
 	id: number,
 	body: { groupIds: number[]; message: string }
 ): Promise<{ user: User; notified: boolean }> {
-	return api(`/api/admin/registrations/${id}/approve`, { method: 'POST', body });
+	return api<{ user: User; notified: boolean }, 'POST /api/admin/registrations/{id}/approve'>(
+		`/api/admin/registrations/${id}/approve`,
+		{ method: 'POST', body }
+	);
 }
 
 export function denyRegistration(id: number, message: string): Promise<{ notified: boolean }> {
-	return api(`/api/admin/registrations/${id}/deny`, { method: 'POST', body: { message } });
+	return api<{ notified: boolean }, 'POST /api/admin/registrations/{id}/deny'>(
+		`/api/admin/registrations/${id}/deny`,
+		{ method: 'POST', body: { message } }
+	);
 }

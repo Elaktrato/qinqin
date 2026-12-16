@@ -32,10 +32,10 @@ export interface StarterSetBody extends Omit<StarterSetInfo, 'wordCount'> {
 
 /** starterSets lists the shipped sets (public). */
 export function starterSets(): Promise<StarterSetInfo[]> {
-	return api<StarterSetInfo[]>('/api/starter-sets', { auth: false });
+	return api<StarterSetInfo[], 'GET /api/starter-sets'>('/api/starter-sets', { auth: false });
 }
 
 /** starterSet loads one set's resolved words, in the set's order. */
 export function starterSet(id: string): Promise<StarterSetBody> {
-	return api<StarterSetBody>(`/api/starter-sets/${encodeURIComponent(id)}`);
+	return api<StarterSetBody, 'GET /api/starter-sets/{id}'>(`/api/starter-sets/${encodeURIComponent(id)}`);
 }

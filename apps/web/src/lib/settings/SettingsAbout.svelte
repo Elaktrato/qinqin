@@ -13,7 +13,7 @@
 	const SOURCE_URL = 'https://github.com/Elaktrato/qinqin';
 
 	const version = resource(() => getVersion());
-	const dictionaries = resource(() => api<Dictionary[]>('/api/dictionaries'));
+	const dictionaries = resource(() => api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries'));
 </script>
 
 <Section>
