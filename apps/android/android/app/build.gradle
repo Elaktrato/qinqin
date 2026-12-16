@@ -62,7 +62,8 @@ android {
         // R8 shrinks the code and unused resources away (v0.14). The plugins are found by reflection: Capacitor's
         // consumer rules keep every @CapacitorPlugin class and its methods, and proguard-rules.pro keeps the shell's
         // own package whole. The `minified` build type below, which the emulator job drives, checks the keep rules
-        // (shrinking and renaming; being debuggable, it skips R8's optimizations, which the release also runs); app/build/outputs/mapping/release/mapping.txt turns a release stack trace back into names.
+        // (shrinking and renaming; being debuggable, it skips R8's optimizations, which the release also runs).
+        // app/build/outputs/mapping/release/mapping.txt turns a release stack trace back into names.
         release {
             if (canSign) signingConfig signingConfigs.release
             minifyEnabled true

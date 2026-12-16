@@ -116,8 +116,8 @@ jobs:
 
       # The app: the first-run screen, cap sync, the `minified` APK (R8 shrinking and renaming as in the release, in a
       # debuggable build signed with the debug key, app/build.gradle), so a missing keep rule fails here. Maven Central
-      # answers 429 to shared runner addresses now and then: the dependencies are cached, and a build that failed on the network is tried again (twice);
-      # any other failure (a compile error, a unit test) stops at once.
+      # answers 429 to shared runner addresses now and then: the dependencies are cached, and a build that failed on
+      # the network is tried again (twice); any other failure (a compile error, a unit test) stops at once.
       - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: |
@@ -142,8 +142,9 @@ jobs:
           exit 1
       - name: Locate the APK
         run: |
-          echo "APK=$(realpath apps/android/android/app/build/outputs/apk/minified/app-minified.apk)" >> "$GITHUB_ENV"
-          echo "APK size: $(stat -c %s apps/android/android/app/build/outputs/apk/minified/app-minified.apk) bytes (minified)" >> "$GITHUB_STEP_SUMMARY"
+          apk=$(realpath apps/android/android/app/build/outputs/apk/minified/app-minified.apk)
+          echo "APK=$apk" >> "$GITHUB_ENV"
+          echo "APK size: $(stat -c %s "$apk") bytes (minified)" >> "$GITHUB_STEP_SUMMARY"
 
       # KVM for the emulator on the Linux runner.
       - name: Enable KVM

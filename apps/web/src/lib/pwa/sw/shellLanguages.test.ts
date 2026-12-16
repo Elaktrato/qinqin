@@ -4,6 +4,7 @@ import {
 	SHELL_LANGUAGES_CACHE,
 	SHELL_LANGUAGES_URL,
 	SHELL_LANGUAGE_TTL_MS,
+	deviceLanguage,
 	precacheList,
 	readShellLanguages,
 	recordShellLanguages
@@ -44,6 +45,15 @@ describe('recording and reading the languages in use', () => {
 		await cache.put(SHELL_LANGUAGES_URL, new Response('[1,2]'));
 		await recordShellLanguages(caches, ['de', 'not a language'], T0);
 		expect(await readShellLanguages(caches, T0)).toEqual(new Set(['de']));
+	});
+});
+
+describe('deviceLanguage', () => {
+	it('is the first device language with a catalogue, by its primary subtag', () => {
+		const catalogues = { de: '/de.js', en: '/en.js', ja: '/ja.js' };
+		expect(deviceLanguage(['fr-FR', 'ja-JP', 'de'], catalogues)).toBe('ja');
+		expect(deviceLanguage(['fr'], catalogues)).toBeNull();
+		expect(deviceLanguage([], catalogues)).toBeNull();
 	});
 });
 

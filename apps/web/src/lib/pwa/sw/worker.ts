@@ -4,11 +4,11 @@
 
 import { exactOrigin } from '#lib/api/origin.ts';
 import { classify } from './classify';
-import { onActivate, onInstall, onMessage, shellCacheName } from './lifecycle';
+import { onActivate, onInstall, onMessage, shellCacheName, topUpShell } from './lifecycle';
 import { partitionName } from './partition';
 import { onNotificationClick, onPush, type ClickEv, type ClientLike, type PushEv } from './push';
 import { readPushTexts } from './pushTexts';
-import { precacheList, readShellLanguages } from './shellLanguages';
+import { deviceLanguage, precacheList, readShellLanguages } from './shellLanguages';
 import { handleFetch, type CacheStorageLike, type Deps } from './strategies';
 
 export interface SwEv {
@@ -44,6 +44,7 @@ export interface SwScope {
 	caches: CacheStorageLike;
 	fetch(request: Request, init?: { signal?: AbortSignal }): Promise<Response>;
 	location: { origin: string; search?: string };
+	navigator?: { languages?: readonly string[] };
 }
 
 export interface WorkerConfig {
@@ -109,6 +110,14 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	const apiOrigin = apiOriginOf(scope.location.search ?? '', origin);
 	const shellUrls = [...config.build, ...config.files];
 	const shellSet = new Set(shellUrls);
+	const catalogues = config.catalogues ?? {};
+	/** The recorded languages plus the device's own (null: no record, keep every catalogue). */
+	const usedLanguages = async (): Promise<ReadonlySet<string> | null> => {
+		const used = await readShellLanguages(scope.caches, Date.now());
+		if (used === null) return null;
+		const device = deviceLanguage(scope.navigator?.languages ?? [], catalogues);
+		return device === null ? used : new Set([...used, device]);
+	};
 	const deps: Deps = {
 		caches: scope.caches,
 		fetch: (req, init) => scope.fetch(req, init),
@@ -121,17 +130,29 @@ export function startWorker(scope: SwScope, config: WorkerConfig): void {
 
 	scope.addEventListener('install', (event) => {
 		event.waitUntil(
-			readShellLanguages(scope.caches, Date.now()).then((used) =>
+			usedLanguages().then((used) =>
 				onInstall(
 					{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
 					config.version,
-					precacheList(shellUrls, config.catalogues ?? {}, used, config.incompleteCatalogues)
+					precacheList(shellUrls, catalogues, used, config.incompleteCatalogues)
 				)
 			)
 		);
 	});
 	scope.addEventListener('activate', (event) => {
-		event.waitUntil(onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version));
+		// A language recorded while this version waited (the page switched language) joins the shell before the old
+		// shells, which may hold its only copy, are removed.
+		event.waitUntil(
+			usedLanguages()
+				.then((used) =>
+					topUpShell(
+						{ caches: scope.caches, fetch: (r) => scope.fetch(r), origin },
+						config.version,
+						precacheList(Object.values(catalogues), catalogues, used, config.incompleteCatalogues)
+					)
+				)
+				.then(() => onActivate({ caches: scope.caches, claim: () => scope.clients.claim() }, config.version))
+		);
 	});
 	scope.addEventListener('message', (event) => {
 		onMessage(event.data, () => void scope.skipWaiting());

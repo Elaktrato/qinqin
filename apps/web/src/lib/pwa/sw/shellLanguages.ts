@@ -26,6 +26,8 @@ const ENGLISH = 'en';
 const LANG = /^[a-z]{2,3}(-[A-Za-z0-9]+)?$/;
 
 async function readSeen(caches: CacheStorageLike): Promise<Seen> {
+	// keys() first: open() would create the cache (the worker reads it at every install and activate).
+	if (!(await caches.keys()).includes(SHELL_LANGUAGES_CACHE)) return {};
 	const hit = await (await caches.open(SHELL_LANGUAGES_CACHE)).match(SHELL_LANGUAGES_URL);
 	if (hit === undefined) return {};
 	const raw = (await hit.json()) as unknown;
@@ -75,6 +77,23 @@ export async function readShellLanguages(caches: CacheStorageLike, now: number):
 	} catch {
 		return null;
 	}
+}
+
+/**
+ * deviceLanguage: the catalogue language a signed-out start on this device would pick from its languages (the
+ * page's negotiate in lib/i18n, reduced to the primary subtag), or null. The install keeps it too, so a language the
+ * new build adds is there offline for a device set to it.
+ */
+export function deviceLanguage(
+	languages: readonly string[],
+	catalogues: Readonly<Record<string, string>>
+): string | null {
+	for (const tag of languages) {
+		if (typeof tag !== 'string') continue;
+		const primary = tag.split('-')[0].toLowerCase();
+		if (primary in catalogues) return primary;
+	}
+	return null;
 }
 
 /**

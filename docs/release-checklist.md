@@ -64,7 +64,8 @@ verified, signer SHA-256 printed, debug certificate refused), compares the certi
 `apps/android/release-fingerprint.txt`, checks versionCode and versionName with `aapt2`, writes
 `dist/qinqin-<version>.apk` and `dist/qinqin-<version>.apk.sha256` (`dist/` is not committed) and prints the upload
 command. The release build is shrunk by R8, so it also keeps `dist/qinqin-<version>-mapping.txt`, which turns a stack
-trace from that APK back into class names: keep it with the release, do not upload it. The passwords are never printed, logged or written to disk; keystore files are gitignored.
+trace from that APK back into class names: keep it with the release, do not upload it. The passwords are never
+printed, logged or written to disk; keystore files are gitignored.
 
 ## Before tagging
 

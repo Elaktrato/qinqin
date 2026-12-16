@@ -116,6 +116,44 @@ describe('startWorker with a fake ServiceWorkerGlobalScope', () => {
 		expect(fetched).toEqual(expect.arrayContaining([de, en]));
 	});
 
+	it('a language recorded while the new version waited joins its shell at activate', async () => {
+		const immutable = { headers: { 'Cache-Control': 'max-age=31536000, immutable' } };
+		const { scope, caches, emit } = fakeScope(async (req) => new Response(new URL(req.url).pathname, immutable));
+		await recordShellLanguages(caches, ['de'], Date.now());
+		const de = '/_app/immutable/chunks/de.js';
+		const ja = '/_app/immutable/chunks/ja.js';
+		startWorker(scope, { ...config, build: [...config.build, de, ja], catalogues: { de, ja } });
+		const install = waitable();
+		emit('install', install.ev);
+		await Promise.all(install.waited);
+		const shell = await caches.open('qinqin-shell-v9');
+		expect(shell.entries.has(`${ORIGIN}${ja}`)).toBe(false);
+		await recordShellLanguages(caches, ['ja'], Date.now());
+		const activate = waitable();
+		emit('activate', activate.ev);
+		await Promise.all(activate.waited);
+		expect(shell.entries.has(`${ORIGIN}${ja}`)).toBe(true);
+	});
+
+	it('install keeps the catalogue of the device language too', async () => {
+		const fetched: string[] = [];
+		const { scope, caches, emit } = fakeScope(async (req) => {
+			fetched.push(new URL(req.url).pathname);
+			return new Response('x');
+		});
+		scope.navigator = { languages: ['ja-JP', 'en'] };
+		await recordShellLanguages(caches, ['de'], Date.now());
+		const de = '/_app/immutable/chunks/de.js';
+		const ja = '/_app/immutable/chunks/ja.js';
+		const en = '/_app/immutable/chunks/en.js';
+		startWorker(scope, { ...config, build: [...config.build, de, ja, en], catalogues: { de, ja, en } });
+		const { waited, ev } = waitable();
+		emit('install', ev);
+		await Promise.all(waited);
+		expect(fetched).toEqual(expect.arrayContaining([de, ja]));
+		expect(fetched).not.toContain(en);
+	});
+
 	it('install precaches every catalogue when no language is recorded', async () => {
 		const { scope, caches, emit } = fakeScope(async (req) => new Response(new URL(req.url).pathname));
 		const de = '/_app/immutable/chunks/de.js';

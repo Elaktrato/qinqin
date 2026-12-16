@@ -33,6 +33,8 @@ export interface RegistrationEnv {
 }
 
 const HOUR_MS = 3_600_000;
+const RECORD_WAIT_MS = 2_000;
+const wait = (ms: number): Promise<void> => new Promise((resolve) => setTimeout(resolve, ms));
 
 /**
  * workerScript: the worker's script URL. A web app bundled in the Android app (#456) names its server's origin in
@@ -68,8 +70,8 @@ export function createWorkerRegistration(env: RegistrationEnv): WorkerRegistrati
 			// update. Without a controller it is the first install (nothing to offer).
 			const hadController = container.controller !== null;
 			wasControlled = hadController;
-			// Before registering: a first install reads it too.
-			await env.recordLanguages?.();
+			// Before registering, so a first install reads it too; a Cache API that hangs delays registration by 2 s at most.
+			if (env.recordLanguages) await Promise.race([env.recordLanguages(), wait(RECORD_WAIT_MS)]);
 			registration = await container.register(workerScript(apiOrigin()), { scope: '/', updateViaCache: 'none' });
 			const reg = registration;
 			if (hadController && reg.waiting) available = true;

@@ -204,7 +204,8 @@ async function shellRequest(req: Request, d: Deps): Promise<Response> {
 	// Only a copy the server marked immutable: a server newer than this worker answers an unknown path with the SPA
 	// entry, also a 200.
 	if (res.status === 200 && IMMUTABLE_FILE.test(pathname) && immutableResponse(res)) {
-		await cache.put(key, res.clone()).catch(() => undefined);
+		// Not awaited: the page's import need not wait for the copy to be written.
+		void cache.put(key, res.clone()).catch(() => undefined);
 	}
 	return res;
 }
