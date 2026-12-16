@@ -88,7 +88,7 @@ export const PROVIDER_KINDS: readonly { kind: ProviderKind; label: MessageKey; n
 export function adapterScopes(kind: ProviderKind): string | null {
 	switch (kind) {
 		case 'github':
-			return 'read:user user:email';
+			return 'user:email';
 		case 'discord':
 			return 'identify email';
 		case 'x':

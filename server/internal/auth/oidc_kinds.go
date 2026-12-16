@@ -34,7 +34,8 @@ type OAuthKind struct {
 // (its e-mail only when the extra scope users.email is added and the app
 // may ask for it).
 var OAuthKinds = map[string]OAuthKind{
-	KindGitHub:  {Issuer: "https://github.com", Scopes: []string{"read:user", "user:email"}},
+	// GitHub: /user needs no scope; user:email reads the addresses.
+	KindGitHub:  {Issuer: "https://github.com", Scopes: []string{"user:email"}},
 	KindDiscord: {Issuer: "https://discord.com", Scopes: []string{"identify", "email"}},
 	KindX:       {Issuer: "https://x.com", Scopes: []string{"users.read", "tweet.read"}},
 }

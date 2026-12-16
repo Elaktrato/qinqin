@@ -103,7 +103,7 @@ GitHub, Discord and X (#343) don't speak OpenID Connect; pick them as the
 **Service** when adding one, and qinqin uses their fixed addresses (no issuer, no discovery). Register an app at
 the service with the callback URL: GitHub *Settings › Developer settings › OAuth Apps*, Discord *Developer Portal ›
 OAuth2 › Redirects*, X *Developer Portal › User authentication settings* (type Web App). qinqin always asks for
-`read:user user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
+`user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
 account id is what gets linked; the email is GitHub's primary address, Discord's address, or X's confirmed address
 (only with `users.email` added to the extra scopes and "Request email from users" on at X), and each says whether
 it is verified. GitHub needs the client secret (it has no public clients). The access token only reads the account

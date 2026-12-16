@@ -188,7 +188,7 @@ func (f *fakeOAuth) token(w http.ResponseWriter, r *http.Request, kind string) {
 	f.mu.Unlock()
 	if kind == auth.KindGitHub {
 		w.Header().Set("Content-Type", "application/x-www-form-urlencoded")
-		io.WriteString(w, url.Values{"access_token": {tok}, "scope": {"read:user,user:email"}, "token_type": {"bearer"}}.Encode())
+		io.WriteString(w, url.Values{"access_token": {tok}, "scope": {"user:email"}, "token_type": {"bearer"}}.Encode())
 		return
 	}
 	out := map[string]any{"access_token": tok, "token_type": "bearer", "expires_in": 7200}
@@ -315,7 +315,7 @@ func TestOAuthAdaptersLinkAndSignIn(t *testing.T) {
 		acct         fakeAccount
 		wantScope    string
 	}{
-		{auth.KindGitHub, "", fakeAccount{id: 583231, username: "octo", email: "octo@example.org", verified: true}, "read:user user:email"},
+		{auth.KindGitHub, "", fakeAccount{id: 583231, username: "octo", email: "octo@example.org", verified: true}, "user:email"},
 		{auth.KindDiscord, "", fakeAccount{id: "80351110224678912", username: "nelly", email: "nelly@example.org", verified: true}, "identify email"},
 		{auth.KindX, "users.email", fakeAccount{id: "2244994945", username: "xdev", email: "x@example.org", verified: true}, "users.read tweet.read users.email"},
 	}

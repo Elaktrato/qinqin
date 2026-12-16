@@ -992,7 +992,7 @@
 	"admin.signin.field.removeSecret": "保存済みのシークレットを削除",
 	"admin.signin.field.scopes": "追加のスコープ",
 	"admin.signin.field.scopesHint": "スペースで区切ります。openid、email、profileは常に要求されます。",
-	"admin.signin.field.scopesHintOAuth": "スペースで区切ります。{scopes}は常に要求されます。",
+	"admin.signin.field.scopesHintOAuth": "スペースで区切ります。常に要求されるスコープ：{scopes}",
 	"admin.signin.field.secretHint": "公開クライアントの場合は空欄にします。暗号化して保存され、二度と表示されません。",
 	"admin.signin.field.secretHintGitHub": "必須です。GitHubには公開クライアントがありません。暗号化して保存され、再表示されません。",
 	"admin.signin.field.secretKeep": "保存済みのシークレットをそのまま使う場合は空欄にします。",

@@ -140,10 +140,14 @@ func (s *authAPI) finishAdapter(ctx context.Context, prov auth.OIDCProvider, flo
 		return oidcEntry{}, "exchange"
 	}
 	id, err := s.readIdentity(ctx, prov, tok.AccessToken)
-	s.revokeToken(ctx, prov, secret, tok.AccessToken, "access_token")
+	// One deadline for every revocation: a slow provider delays the
+	// sign-in by oauthRevokeTimeout at most.
+	rctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), oauthRevokeTimeout)
+	defer cancel()
+	s.revokeToken(rctx, prov, secret, tok.AccessToken, "access_token")
 	if tok.RefreshToken != "" {
 		// offline.access (X) or an expiring GitHub App token: forget it too.
-		s.revokeToken(ctx, prov, secret, tok.RefreshToken, "refresh_token")
+		s.revokeToken(rctx, prov, secret, tok.RefreshToken, "refresh_token")
 	}
 	if err != nil {
 		return oidcEntry{}, "identity"
@@ -273,16 +277,13 @@ func (s *authAPI) readIdentity(ctx context.Context, prov auth.OIDCProvider, toke
 	return oauthIdentity{}, errIdentity
 }
 
-// oauthRevokeTimeout bounds the revocation, which nobody waits on for
-// anything but the answer to the sign-in.
+// oauthRevokeTimeout bounds the revocations of one sign-in together.
 const oauthRevokeTimeout = 3 * time.Second
 
 // revokeToken asks the provider to forget the access token (best effort:
 // the token was only used to read the identity, and the server never
 // stores it).
 func (s *authAPI) revokeToken(ctx context.Context, prov auth.OIDCProvider, secret, token, hint string) {
-	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), oauthRevokeTimeout)
-	defer cancel()
 	e := s.endpointsOf(prov.Kind)
 	var req *http.Request
 	var err error

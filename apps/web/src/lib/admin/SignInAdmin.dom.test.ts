@@ -79,7 +79,7 @@ describe('SignInAdmin', () => {
 		expect(screen.queryByLabelText('Issuer URL')).toBeNull();
 		expect(screen.queryByLabelText('Groups claim')).toBeNull();
 		expect((screen.getByLabelText('Button name') as HTMLInputElement).value).toBe('GitHub');
-		expect(screen.getByText(/read:user user:email are always asked for/)).toBeTruthy();
+		expect(screen.getByText(/Always asked for: user:email/)).toBeTruthy();
 		expect(screen.getByText(/GitHub has no public clients/)).toBeTruthy();
 		expect((screen.getByLabelText('Client secret') as HTMLInputElement).required).toBe(true);
 		await fireEvent.input(screen.getByLabelText('Client ID'), { target: { value: 'Ov23liExampleClient' } });
