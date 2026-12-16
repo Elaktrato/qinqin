@@ -21,8 +21,8 @@ export interface NotificationsPlugin {
 	schedule(options: NativeNotification): Promise<void>;
 	/**
 	 * The whole planned set (#594): only the alarms that changed are cancelled or armed; a notification already shown
-	 * is dismissed when `items` no longer has it or has other text for it, and stays when unchanged. Missing in an app
-	 * from before it (Capacitor answers UNIMPLEMENTED).
+	 * is dismissed unless `items` still has its id (it has fired, `items` holds future slots: in practice all go).
+	 * Missing in an app from before it (Capacitor answers UNIMPLEMENTED).
 	 */
 	replaceAll(options: {
 		items: NativeNotification[];
@@ -126,8 +126,8 @@ function unimplemented(err: unknown): boolean {
 
 /**
  * replaceAllNotifications makes `list` the whole set of scheduled notifications in one call (#594): the shell
- * cancels and arms only what changed, and dismisses a shown notification only when `list` no longer has it or has
- * other text for it (record 0011: nothing rather than old counts). Invalid and past entries are
+ * cancels and arms only what changed, and dismisses every shown notification whose id `list` does not have (record
+ * 0011: nothing rather than old counts). Invalid and past entries are
  * left out, as scheduleNotification refuses them. 'unsupported' outside the shell and in an app from before the
  * call (the caller cancels and schedules one by one instead); 'failed' when the shell refused it.
  */

@@ -73,9 +73,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Checking which voice the phone has also no longer runs on the screen's thread.
 - **Android app: re-planning reminders reschedules only what changed (#594).** Opening the app, or coming back to it,
   re-plans the study reminders; this used to cancel every reminder and schedule them all again. Now only the
-  reminders whose time or text changed are rescheduled, in one step. A reminder already showing is removed when the
-  new plan no longer has it or has other numbers for it, so no old count stays in the shade; one the plan still has
-  unchanged stays. With an older app version the reminders are re-planned as before.
+  reminders whose time or text changed are rescheduled, in one step. Re-planning still removes the reminders already
+  showing, so no old count stays in the shade. With an older app version the reminders are re-planned as before.
 
 ## Security
 

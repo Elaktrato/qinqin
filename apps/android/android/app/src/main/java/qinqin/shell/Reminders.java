@@ -9,15 +9,12 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.os.Build;
-import android.os.Bundle;
 import android.service.notification.StatusBarNotification;
 import androidx.core.app.NotificationCompat;
 import androidx.core.app.NotificationManagerCompat;
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
-import java.util.Map;
 import java.util.Set;
 
 /**
@@ -93,12 +90,17 @@ final class Reminders {
      * Replaces the stored reminders by `wanted` (one replan of the web app, #594) and touches only what changed:
      * removed ones lose their alarm, new and changed ones are armed, unchanged ones keep theirs. An unchanged one whose
      * alarm is gone (the app was force-stopped) is armed again. The stored set is written only when it changes. A
-     * notification already shown is dismissed when the plan no longer has it or has other text for it (record 0011:
-     * nothing rather than old counts) and stays when unchanged; when the shown ones cannot be read, all are dismissed.
+     * notification already shown is dismissed unless the plan still has its id (record 0011: nothing rather than old
+     * counts); a shown one has fired and the plan has only future slots, so every replan in practice dismisses them
+     * all. When the shown ones cannot be read, all are dismissed.
+     *
+     * The class lock is held across the binder calls (AlarmManager, NotificationManager, PendingIntent lookups) on
+     * purpose: post and forget must not see the stored set half replaced. That is acceptable because a plan holds a
+     * few slots (a week of them at most), so the whole call takes tens of milliseconds.
      */
     static synchronized ReminderDiff replaceAll(Context c, List<ReminderSpec> wanted) {
-        Map<Integer, String> shown = shown(c);
-        ReminderDiff d = ReminderDiff.of(all(c), wanted, shown == null ? new HashMap<>() : shown);
+        Set<Integer> shown = shown(c);
+        ReminderDiff d = ReminderDiff.of(all(c), wanted, shown == null ? new HashSet<>() : shown);
         AlarmManager am = (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
         for (int id : d.removed) am.cancel(alarmIntent(c, id));
         for (ReminderSpec s : d.armed) {
@@ -118,19 +120,15 @@ final class Reminders {
     }
 
     /**
-     * The notifications in the shade, id -> ReminderDiff.text of their title and text; null when they cannot be read.
-     * Only reminders post notifications in this app (untagged, by their id).
+     * The ids of the notifications in the shade; null when they cannot be read. Only reminders post notifications in
+     * this app (untagged, by their id).
      */
-    private static Map<Integer, String> shown(Context c) {
+    private static Set<Integer> shown(Context c) {
         try {
             NotificationManager nm = c.getSystemService(NotificationManager.class);
-            Map<Integer, String> out = new HashMap<>();
+            Set<Integer> out = new HashSet<>();
             for (StatusBarNotification n : nm.getActiveNotifications()) {
-                if (n.getTag() != null) continue;
-                Bundle x = n.getNotification().extras;
-                CharSequence title = x == null ? null : x.getCharSequence(Notification.EXTRA_TITLE);
-                CharSequence body = x == null ? null : x.getCharSequence(Notification.EXTRA_TEXT);
-                out.put(n.getId(), ReminderDiff.text(title, body));
+                if (n.getTag() == null) out.add(n.getId());
             }
             return out;
         } catch (RuntimeException unavailable) {
@@ -180,7 +178,12 @@ final class Reminders {
         }
     }
 
-    /** Posts the notification of a stored reminder (ReminderReceiver) and forgets it (unless a replan replaced it). */
+    /**
+     * Posts the notification of a stored reminder (ReminderReceiver) and forgets it. ReminderReceiver read `spec`
+     * before this call; a replan may have replaced or dropped it since. So the check, the notify and the forget happen
+     * under the class lock that replaceAll takes: when the stored copy is gone or differs, nothing is shown (its old
+     * text would be an old count).
+     */
     static void post(Context c, ReminderSpec spec) {
         ensureChannel(c, spec.channelId, spec.channelName);
         Intent open = new Intent(c, NotificationTapActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
@@ -193,11 +196,16 @@ final class Reminders {
             .setStyle(new NotificationCompat.BigTextStyle().bigText(spec.body))
             .setContentIntent(tap)
             .setAutoCancel(true);
-        try {
-            NotificationManagerCompat.from(c).notify(spec.id, b.build());
-        } catch (SecurityException denied) {
-            // POST_NOTIFICATIONS revoked since it was scheduled: nothing to show.
+        Notification n = b.build();
+        synchronized (Reminders.class) {
+            ReminderSpec stored = get(c, spec.id);
+            if (stored == null || !stored.encode().equals(spec.encode())) return;
+            try {
+                NotificationManagerCompat.from(c).notify(spec.id, n);
+            } catch (SecurityException denied) {
+                // POST_NOTIFICATIONS revoked since it was scheduled: nothing to show.
+            }
+            forget(c, spec.id, spec);
         }
-        forget(c, spec.id, spec);
     }
 }

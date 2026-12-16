@@ -109,9 +109,9 @@ public class NotificationsPlugin extends Plugin {
     /**
      * `{items}` -> `{armed, removed, kept, dismissed}` (#594): the whole planned set in one call. The stored reminders
      * become the valid future ones of `items` (an invalid or past entry is skipped, as schedule() refuses it); only the
-     * alarms that changed are cancelled or armed. A notification already shown is dismissed when `items` no longer has
-     * it or has other text for it, and stays when unchanged (cancelAll would clear them all). Rejects when `items` is
-     * not a list.
+     * alarms that changed are cancelled or armed. A notification already shown is dismissed unless `items` still has
+     * its id; a shown one has fired and `items` holds only future slots, so in practice every one goes. Rejects when
+     * `items` is not a list.
      */
     @PluginMethod
     public void replaceAll(PluginCall call) {

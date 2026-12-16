@@ -6,15 +6,17 @@ import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.TreeMap;
+import java.util.Set;
+import java.util.TreeSet;
 
 /**
  * What a replan changes (#594): the stored reminders against the ones the web app wants now. A stored one that is no
  * longer wanted is removed (its alarm cancelled), a new one or one whose time or text changed is armed, and an
- * unchanged one is kept: its alarm stays. A notification already shown is dismissed when the plan no longer has its id
- * or has other text for it (record 0011: show nothing rather than old counts), and left alone when its text is still
- * the planned one. Two wanted entries with the same id: the later wins. Pure, so it is tested without Android
- * (Reminders.replaceAll applies it).
+ * unchanged one is kept: its alarm stays. A notification already shown is dismissed unless the plan still has its id
+ * (record 0011: show nothing rather than old counts). Slot ids are per (day, kind) and the plan holds only future
+ * slots, while a shown one has already fired, so in practice every replan dismisses everything shown; its text is not
+ * compared, as a planned id is not yet shown. Two wanted entries with the same id: the later wins. Pure, so it is
+ * tested without Android (Reminders.replaceAll applies it).
  */
 final class ReminderDiff {
     /** Ids stored but not wanted: their alarms are cancelled. */
@@ -25,7 +27,7 @@ final class ReminderDiff {
     final List<ReminderSpec> kept;
     /** The set to store afterwards: every wanted one, in the order wanted. */
     final List<ReminderSpec> next;
-    /** Ids of notifications in the shade that are no longer planned or whose text changed: dismissed, in id order. */
+    /** Ids of notifications in the shade that the plan does not have: dismissed, in id order. */
     final List<Integer> dismissed;
 
     private ReminderDiff(
@@ -38,18 +40,13 @@ final class ReminderDiff {
         this.dismissed = Collections.unmodifiableList(dismissed);
     }
 
-    /** What a shown notification is compared by: its title and text (a null is empty). */
-    static String text(CharSequence title, CharSequence body) {
-        return (title == null ? "" : title.toString()) + "\0" + (body == null ? "" : body.toString());
-    }
-
     /** Nothing shown. */
     static ReminderDiff of(List<ReminderSpec> stored, List<ReminderSpec> wanted) {
-        return of(stored, wanted, Collections.emptyMap());
+        return of(stored, wanted, Collections.emptySet());
     }
 
-    /** `shown`: the notifications in the shade, id -> text(title, body). */
-    static ReminderDiff of(List<ReminderSpec> stored, List<ReminderSpec> wanted, Map<Integer, String> shown) {
+    /** `shown`: the ids of the (untagged) notifications in the shade. */
+    static ReminderDiff of(List<ReminderSpec> stored, List<ReminderSpec> wanted, Set<Integer> shown) {
         Map<Integer, ReminderSpec> want = new LinkedHashMap<>();
         for (ReminderSpec s : wanted) {
             want.remove(s.id);
@@ -67,10 +64,7 @@ final class ReminderDiff {
             else armed.add(s);
         }
         List<Integer> dismissed = new ArrayList<>();
-        for (Map.Entry<Integer, String> e : new TreeMap<>(shown).entrySet()) {
-            ReminderSpec now = want.get(e.getKey());
-            if (now == null || !text(now.title, now.body).equals(e.getValue())) dismissed.add(e.getKey());
-        }
+        for (int id : new TreeSet<>(shown)) if (!want.containsKey(id)) dismissed.add(id);
         return new ReminderDiff(removed, armed, kept, new ArrayList<>(want.values()), dismissed);
     }
 
