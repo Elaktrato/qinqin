@@ -188,7 +188,23 @@ func tables(ctx context.Context, db *sql.DB) (map[string]bool, error) {
 			out[strings.ToLower(name)] = true
 		}
 	}
-	return out, rs.Err()
+	if err := rs.Err(); err != nil {
+		return nil, err
+	}
+	rs.Close()
+	// A generated column runs an expression the file chose each time a row
+	// is read (a few bytes can build a string of a gigabyte per row). Anki
+	// never writes one, so a collection that has one is refused.
+	var generated int
+	err = db.QueryRowContext(ctx, `SELECT count(*) FROM sqlite_master m, pragma_table_xinfo(m.name) x
+		WHERE m.type = 'table' AND x.hidden IN (2, 3)`).Scan(&generated)
+	if err != nil {
+		return nil, err
+	}
+	if generated > 0 {
+		return nil, unreadable("This is not an Anki collection (a table has generated columns).", nil)
+	}
+	return out, nil
 }
 
 func readCollection(ctx context.Context, path string) (col *Collection, err error) {
@@ -476,7 +492,7 @@ func readNotes(ctx context.Context, db *sql.DB, col *Collection) error {
 	for i, nt := range col.NoteTypes {
 		types[nt.ID] = i
 	}
-	rs, err := db.QueryContext(ctx, `SELECT id, guid, mid,
+	rs, err := db.QueryContext(ctx, `SELECT id, CASE WHEN length(CAST(guid AS BLOB)) <= 256 THEN guid ELSE '' END, mid,
 		CASE WHEN length(CAST(flds AS BLOB)) <= ? THEN flds END,
 		CASE WHEN length(tags) <= 4096 THEN tags END
 		FROM notes ORDER BY id LIMIT ?`, MaxFieldsBytes, MaxNotes+1)

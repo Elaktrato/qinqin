@@ -10,6 +10,7 @@ import (
 
 	"qinqin/internal/auth"
 	"qinqin/internal/dbx"
+	"qinqin/internal/permissions"
 	"qinqin/internal/workspaces"
 )
 
@@ -324,7 +325,19 @@ func (s *Store) ApplyExisting(ctx context.Context, actorID int64, groupID *int64
 	}
 	out := ExistingResult{Applied: !preview}
 	for _, id := range ids {
-		n, err := s.Apply(ctx, id, Options{Fields: fields, Shape: &shape, Preview: preview})
+		f := fields
+		if groupID != nil && id == actorID {
+			// A group admin's own theme and language stay behind the keys
+			// that gate changing them directly (#319): their group's
+			// defaults are not a way around a denial.
+			if f, err = ownFields(ctx, s.DB, actorID, fields); err != nil {
+				return out, err
+			}
+			if len(f) == 0 {
+				continue
+			}
+		}
+		n, err := s.Apply(ctx, id, Options{Fields: f, Shape: &shape, Preview: preview})
 		if err != nil {
 			return out, err
 		}
@@ -348,6 +361,33 @@ func (s *Store) ApplyExisting(ctx context.Context, actorID int64, groupID *int64
 		if err := auth.Audit(ctx, s.DB, auth.AuditEvent{Action: "defaults_applied", ActorID: actorID, Detail: detail}); err != nil {
 			return out, err
 		}
+	}
+	return out, nil
+}
+
+// fieldKeys are the fields whose direct change a permission key gates.
+var fieldKeys = map[string]permissions.Key{
+	"appearance":        permissions.ChangeTheme,
+	"interfaceLanguage": permissions.ChangeLanguage,
+}
+
+// ownFields drops from fields (nil: all) those whose key userID is denied.
+func ownFields(ctx context.Context, q dbx.Querier, userID int64, fields []string) ([]string, error) {
+	if fields == nil {
+		fields = Fields
+	}
+	out := make([]string, 0, len(fields))
+	for _, f := range fields {
+		if k, ok := fieldKeys[f]; ok {
+			d, err := permissions.AllowedUser(ctx, q, userID, k)
+			if err != nil {
+				return nil, err
+			}
+			if !d.Allowed {
+				continue
+			}
+		}
+		out = append(out, f)
 	}
 	return out, nil
 }

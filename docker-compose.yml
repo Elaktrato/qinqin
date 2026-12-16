@@ -90,7 +90,9 @@
 #                    private network (a Watchtower sidecar, Portainer on the
 #                    LAN); plain http is then allowed to private addresses only.
 #   QINQIN_UPDATE_AGENT_DIR  the host agent's shared directory (default
-#                    /data/updates).
+#                    /data/updates). For the host agent mount a host
+#                    directory outside the data volume here (/updates): the
+#                    agent refuses one inside it (deploy/host-agent).
 #   QINQIN_TRUSTED_PROXIES  which peers may tell the server a client's address
 #                    through X-Forwarded-For (sign-in limits are per client).
 #                    Default here: "none", the header is ignored. Docker's

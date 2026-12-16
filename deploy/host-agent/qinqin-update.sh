@@ -40,6 +40,28 @@ SIGNER_ISSUER=${SIGNER_ISSUER:-https://token.actions.githubusercontent.com}
 # following it.
 req="$UPDATES_DIR/request.json"
 [ -e "$req" ] || [ -L "$req" ] || exit 0
+
+# The shared directory's own path must not be the container's either: if it
+# sat in a directory the container owns (inside the data volume), the
+# container could swap it for a link and steer the moves below into any host
+# directory. So UPDATES_DIR is an absolute path, not a link, and every
+# directory above it is no link and belongs to root (or the agent's own user).
+shared_dir_ok() {
+	case $UPDATES_DIR in /*) ;; *) return 1 ;; esac
+	[ -d "$UPDATES_DIR" ] && [ ! -L "$UPDATES_DIR" ] || return 1
+	me=$(id -u)
+	d=$UPDATES_DIR
+	while [ "$d" != / ]; do
+		d=$(dirname -- "$d")
+		[ ! -L "$d" ] || return 1
+		owner=$(stat -c %u -- "$d") || return 1
+		[ "$owner" = 0 ] || [ "$owner" = "$me" ] || return 1
+	done
+}
+if ! shared_dir_ok; then
+	echo "qinqin-update: refusing UPDATES_DIR=$UPDATES_DIR: it must be a real directory whose parents all belong to root (keep it outside the data volume)" >&2
+	exit 1
+fi
 umask 077
 mkdir -p "$STATE_DIR"
 taken="$STATE_DIR/request.$$"
