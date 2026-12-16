@@ -36,11 +36,28 @@ jobs:
         working-directory: server
         run: |
           set -euo pipefail
-          go run ./tools/glyphforms --out "$RUNNER_TEMP/glyph-forms"
-          cat "$RUNNER_TEMP/glyph-forms/REPORT.md" "$RUNNER_TEMP/glyph-forms/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+          go run ./tools/glyphforms --out "$RUNNER_TEMP/packs/glyph-forms"
+          cat "$RUNNER_TEMP/packs/glyph-forms/REPORT.md" "$RUNNER_TEMP/packs/glyph-forms/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
+      # The zip a data release serves and the line that pins it in plugins/data/remote-packs.tsv: the pack is built
+      # from Commons as it is today, so only this run's zip matches this run's pin line.
+      - name: Build the release zip and its pin
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" glyph-forms
+          pin="$(grep -P '^glyph-forms\t' ../plugins/data/remote-packs.tsv)"
+          printf 'pin: %s\n' "$pin"
+          printf '\n## Pin\n\nUpload `glyph-forms.zip` from the `glyph-forms-release` artifact to the pre-release `%s`, and pin it with this line in plugins/data/remote-packs.tsv:\n\n```\n%s\n```\n' "$release" "$pin" >> "$GITHUB_STEP_SUMMARY"
       - name: Upload the pack
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: glyph-forms
-          path: ${{ runner.temp }}/glyph-forms
+          path: ${{ runner.temp }}/packs/glyph-forms
+          retention-days: 30
+      - name: Upload the release zip
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: glyph-forms-release
+          path: ${{ runner.temp }}/release/glyph-forms.zip
           retention-days: 30

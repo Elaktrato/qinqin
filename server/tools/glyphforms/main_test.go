@@ -310,7 +310,7 @@ func TestAFailedWriteKeepsTheOldPack(t *testing.T) {
 }
 
 func TestMetaTextDecodesEntities(t *testing.T) {
-	got := metaText(`<a href="x">O&#039;Neil</a>&#160;&amp;&nbsp;Co &lt;3&gt;` + "‮")
+	got := metaText(`<a href="x">O&#039;Neil</a>&#160;&amp;&nbsp;Co &lt;3&gt;` + "\u202e")
 	if got != "O'Neil & Co <3>" {
 		t.Fatalf("metaText = %q", got)
 	}
