@@ -155,6 +155,27 @@ describe('AiVoiceSettings', () => {
 		expect(onChange).toHaveBeenCalledWith({ aiVoice: { enabled: true, provider: 'openai' } });
 	});
 
+	it('on the server key no voice model is offered (#342)', async () => {
+		ctx.session.permissions.set({ aiOwnKey: { allowed: false, reason: 'group' } });
+		m.getAiStatus.mockResolvedValue(
+			status([], {
+				provider: 'openai',
+				name: 'OpenAI',
+				model: 'm',
+				vision: true,
+				structured: 'json_schema',
+				speech: true
+			})
+		);
+		render(AiVoiceSettings, {
+			props: { settings: { aiVoice: { enabled: true, provider: 'openai' } }, language: 'zh', onChange: vi.fn() },
+			context: ctx.context
+		});
+		expect(await screen.findByText(/default voice model/)).toBeTruthy();
+		expect(screen.queryByRole('combobox', { name: 'Model' })).toBeNull();
+		expect(screen.getByRole('combobox', { name: 'Voice' })).toBeTruthy();
+	});
+
 	it('clears the AI audio and says so', async () => {
 		setup({ aiVoice: { enabled: true, provider: 'openai' } }, ['openai']);
 		const button = await screen.findByRole('button', { name: 'Clear AI audio' });

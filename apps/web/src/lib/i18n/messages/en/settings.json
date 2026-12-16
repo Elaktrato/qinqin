@@ -299,6 +299,7 @@
 	"settings.audio.ai.privacy": "Only the text to be spoken is sent to {provider}, with your key. Nothing else about you or your study is sent.",
 	"settings.audio.ai.provider": "Provider",
 	"settings.audio.ai.sampleFailed": "The AI voice could not play the sample. Try again later.",
+	"settings.audio.ai.serverModel": "Your administrator's AI key speaks with this provider's default voice model.",
 	"settings.audio.ai.speed": "Speed",
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Each clip is made once and kept on this server for you, up to 200 MB in total; when that is full, the clips played least recently are removed first. AI audio is not part of server backups or exports and is deleted with your account.",

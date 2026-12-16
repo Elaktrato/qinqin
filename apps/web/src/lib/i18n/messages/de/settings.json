@@ -299,6 +299,7 @@
 	"settings.audio.ai.privacy": "Nur der Text, der vorgelesen werden soll, wird mit deinem Schlüssel an {provider} gesendet. Sonst wird nichts über dich oder dein Lernen gesendet.",
 	"settings.audio.ai.provider": "Anbieter",
 	"settings.audio.ai.sampleFailed": "Der Beispielsatz ließ sich mit der KI-Stimme nicht abspielen. Versuch es später noch einmal.",
+	"settings.audio.ai.serverModel": "Der KI-Schlüssel deiner Administration spricht mit dem Standard-Sprachmodell dieses Anbieters.",
 	"settings.audio.ai.speed": "Sprechtempo",
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Jeder Clip wird einmal erzeugt und für dich auf diesem Server gespeichert, insgesamt bis zu 200 MB; ist das voll, werden die am längsten nicht abgespielten Clips zuerst entfernt. KI-Audio ist nicht Teil von Serversicherungen oder Exporten und wird mit deinem Konto gelöscht.",

@@ -299,6 +299,7 @@
 	"settings.audio.ai.privacy": "{provider}に送信されるのは、読み上げるテキストとAPIキーだけです。それ以外の情報（アカウントや学習内容など）は送信されません。",
 	"settings.audio.ai.provider": "プロバイダー",
 	"settings.audio.ai.sampleFailed": "AIの読み上げ音声で例文を再生できませんでした。しばらくしてからもう一度お試しください。",
+	"settings.audio.ai.serverModel": "管理者の AI キーでは、このプロバイダーの既定の音声モデルで読み上げます。",
 	"settings.audio.ai.speed": "速度",
 	"settings.audio.ai.speedValue": "{speed}倍",
 	"settings.audio.ai.storage": "音声はテキストごとに一度だけ作成され、ご自身専用としてお使いのサーバーに合計200 MBまで保存されます。上限を超えると、最近再生されていないものから順に削除されます。保存されたAI音声はサーバーのバックアップやエクスポートには含まれず、アカウントを削除すると一緒に削除されます。",

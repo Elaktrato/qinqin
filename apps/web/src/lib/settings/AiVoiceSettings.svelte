@@ -51,11 +51,16 @@
 	let saving = $state(false);
 	let busy = $state(false);
 	let denied = $state(false);
+	// #342: the providers the person's own readable keys speak for, and the server key's provider.
+	let ownKeyed = $state.raw<Set<string>>(new Set());
+	let serverProvider = $state('');
 	let error = $state('');
 	let status = $state('');
 
 	const provider = $derived(providers.find((p) => p.id === shown.provider) ?? null);
 	const speech = $derived(provider?.speech ?? null);
+	// The server's key speaks with the provider's default model: no model to choose then.
+	const onServer = $derived(provider !== null && !ownKeyed.has(provider.id) && provider.id === serverProvider);
 	const sample = $derived(aiVoiceSample(language));
 	const mb = (bytes: number) =>
 		formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
@@ -66,7 +71,11 @@
 			// #342: the server's key speaks too when its provider can; own keys only with aiOwnKey.
 			const own = session.permissions.can('aiOwnKey') ? st.keys.filter((k) => k.state === 'ok') : [];
 			const keyed = new Set(own.map((k) => k.provider));
-			if (st.server?.speech) keyed.add(st.server.provider);
+			ownKeyed = new Set(keyed);
+			if (st.server?.speech) {
+				keyed.add(st.server.provider);
+				serverProvider = st.server.provider;
+			}
 			// #319: the caller's groups do not allow AI: no provider can speak.
 			denied = st.reason === 'permission_denied';
 			providers = denied ? [] : list.providers.filter((p) => p.speech !== undefined && keyed.has(p.id));
@@ -179,7 +188,9 @@
 					options={speech.voices.map((v) => ({ value: v.id, label: v.label }))}
 					onchange={(event) => void change({ voice: event.currentTarget.value })}
 				/>
-				{#if speech.models.length > 1}
+				{#if onServer}
+					<p class="hint">{t('settings.audio.ai.serverModel')}</p>
+				{:else if speech.models.length > 1}
 					<Select
 						label={t('settings.audio.ai.model')}
 						value={shown.model || speech.defaultModel}
