@@ -286,7 +286,7 @@ Terms drafters add while translating go under a new heading at the end, with the
 | Settings → Keyboard / Stats → Week | «Ajustes → Teclado» / «Estadísticas → Semana» | assumed tab names |
 | Starter deck | el mazo Inicial | matches «modo Inicial» |
 | Starter words | las palabras iniciales | follows "modo Inicial" from chunks 01–05 |
-| Study (nav section) | Estudio | settings.appearance.koi.sub, «Ajustes > Estudio > Ayudas visuales» |
+| Study (nav section) | Estudiar | nav.study; «Ajustes → Estudio» is the settings screen |
 | Take a photo | Hacer una foto | |
 | Time off (settings screen) | Descansos | unsure: chosen for the screen name; vacation itself = vacaciones |
 | Type / Write (script modes) | Teclear / Escribir | Teclear keeps keyboard typing apart from handwriting |

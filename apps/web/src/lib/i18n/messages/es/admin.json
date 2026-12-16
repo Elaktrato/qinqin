@@ -609,7 +609,7 @@
 	"admin.inactivity.preview.exempt": "{count, plural, one {# cuenta está exenta.} many {# de cuentas están exentas.} other {# cuentas están exentas.}}",
 	"admin.inactivity.preview.exemptList": "{count, plural, one {# cuenta exenta} many {# de cuentas exentas} other {# cuentas exentas}}",
 	"admin.inactivity.preview.later": "{count, plural, one {# cuenta tiene un paso previsto más adelante.} many {# de cuentas tienen un paso previsto más adelante.} other {# cuentas tienen un paso previsto más adelante.}}",
-	"admin.inactivity.preview.now": "Pendiente ahora: {warn} avisos, {disable} por bloquear, {delete} por eliminar.",
+	"admin.inactivity.preview.now": "Pendiente ahora: {warn} por avisar, {disable} por bloquear, {delete} por eliminar.",
 	"admin.inactivity.preview.run": "Vista previa",
 	"admin.inactivity.preview.stale": "Los pasos han cambiado desde esta vista previa. Vuelve a generarla antes de activar la política.",
 	"admin.inactivity.preview.title": "A quién afectaría",
