@@ -8,10 +8,17 @@ import (
 )
 
 // The gloss language a server list prefers: the account's interface
-// language, else Accept-Language, against the interface languages; en.
+// language, else Accept-Language, against the interface languages; en,
+// also when no live dictionary is glossed in the language picked.
 func TestGlossPreference(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	s := &server{db: sqlDB}
+	for _, l := range []string{"en", "de", "es", "ja"} {
+		if _, err := sqlDB.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+			VALUES (?, ?, '1', 'x', 'x', 't', ?)`, "d-"+l, "d-"+l, l); err != nil {
+			t.Fatal(err)
+		}
+	}
 	res, err := sqlDB.Exec(`INSERT INTO users (username, hash, admin, updated_at, created_at, interface_language)
 		VALUES ('gloss-de', 'x', 0, 't', 't', 'de')`)
 	if err != nil {
@@ -40,6 +47,7 @@ func TestGlossPreference(t *testing.T) {
 		{"the header in English", de, "", "en", "en"},
 		{"an unknown header is ignored", de, "", "fr", "de"},
 		{"a malformed header is ignored", 0, "es", "!!", "es"},
+		{"no dictionary glossed in it: English", 0, "", "zh-Hans", "en"},
 	} {
 		r := httptest.NewRequest("GET", "/api/search", nil)
 		if c.accept != "" {

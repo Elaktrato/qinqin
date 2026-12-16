@@ -22,7 +22,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `GET /api/starter-sets/{id}` and the measure-word drill's nouns, a character's `gloss` on `GET /api/entries/{id}`,
   a character's `m` on `GET /api/characters`) comes from the dictionaries glossed in the caller's interface language
   first (the account's setting, else `Accept-Language`, negotiated as a mail's language), then English, then the
-  rest; before, from the lowest dictionary id. `GET /api/characters`' ETag names that language.
+  rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has a gloss, so an
+  English short sense does not beat a Spanish reader's Spanish sense); before, from the lowest dictionary id. A
+  language no live dictionary is glossed in counts as English, so such a reader gets the English answer and ETag.
+  `GET /api/characters`' ETag names that language.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
@@ -30,8 +33,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
   unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers (search, the
   compounds, homophones and measure-word words answers included) vary on it (`Vary:
-  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` per
-  language, a copy saved before under the plain key answering until the language's own replaces it (`pwa/README.md`).
+  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` under
+  its language, one copy per entry: while the language's own is missing, a copy saved before under the plain key or
+  under another language answers, and saving the language's own deletes them (`pwa/README.md`).
 - A client without the installed dictionaries' list (still loading, or the browser add-on, which does not read
   `GET /api/dictionaries`) ranks the senses of an entry or a lookup by each sense's own `glossLanguage` when the
   person has not ordered their dictionaries. An offline dictionary kept before this version gets the catalogue row's

@@ -8,6 +8,7 @@ import {
 	apiCacheKey,
 	classify,
 	normalizeUrl,
+	withoutLanguageKey,
 	type ReqLike
 } from './classify';
 import { STUDY_COLLECTIONS } from '#lib/studycore/rows.ts';
@@ -42,6 +43,12 @@ describe('apiCacheKey', () => {
 		expect(apiCacheKey('/api/entries/7', null)).toBe('/api/entries/7');
 		expect(apiCacheKey(`${ORIGIN}/api/workspaces`, 'es')).toBe('/api/workspaces');
 		expect(apiCacheKey(`${ORIGIN}/api/events?workspace=2&limit=5`, 'es')).toBe('/api/events?limit=5&workspace=2');
+	});
+
+	it('withoutLanguageKey gives the key back without its language', () => {
+		expect(withoutLanguageKey(`${ORIGIN}/api/entries/7?_interfaceLanguage=es`)).toBe('/api/entries/7');
+		expect(withoutLanguageKey('/api/entries/7?b=2&_interfaceLanguage=ja&a=1')).toBe('/api/entries/7?a=1&b=2');
+		expect(withoutLanguageKey('/api/entries/7')).toBe('/api/entries/7');
 	});
 
 	it('reads the header the client sends', () => {

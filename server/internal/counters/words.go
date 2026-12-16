@@ -63,7 +63,7 @@ func chinese(language string) bool { return language == "zh" || strings.HasPrefi
 // word entries of the counters table. Unknown and other-language entries,
 // Japanese kanji entries and nouns without data are absent. A noun's gloss
 // prefers the dictionaries glossed in glossLanguage, then English
-// (lexicon.PreferGlossLanguage).
+// (lexicon.PreferredDisplayGloss, ShownGloss).
 func Words(ctx context.Context, db *sql.DB, userID int64, ids []int64, glossLanguage string) (WordsAnswer, error) {
 	out := WordsAnswer{Words: []DrillNoun{}, Pools: map[string][]Measure{}}
 	entries, err := lexicon.Store{DB: db}.GetMany(ctx, ids)
@@ -77,14 +77,13 @@ func Words(ctx context.Context, db *sql.DB, userID int64, ids []int64, glossLang
 			continue
 		}
 		seen[e.ID] = true
-		e.Senses = lexicon.PreferGlossLanguage(e.Senses, glossLanguage)
 		var noun DrillNoun
 		var ok bool
 		switch {
 		case chinese(e.Language):
-			noun, ok = chineseNoun(e)
+			noun, ok = chineseNoun(e, glossLanguage)
 		case e.Language == "ja":
-			noun, ok = japaneseNoun(e)
+			noun, ok = japaneseNoun(e, glossLanguage)
 		}
 		if !ok {
 			continue
@@ -129,9 +128,9 @@ func chineseMeasure(m ChineseMeasure) Measure {
 	return out
 }
 
-func chineseNoun(e lexicon.Entry) (DrillNoun, bool) {
+func chineseNoun(e lexicon.Entry, glossLanguage string) (DrillNoun, bool) {
 	written := e.Headword()
-	ms, gloss, fallback, ok := ChineseNoun(simplifiedOf(e, written), e.Senses)
+	ms, gloss, fallback, ok := ChineseNoun(simplifiedOf(e, written), e.Senses, glossLanguage)
 	if !ok {
 		return DrillNoun{}, false
 	}
@@ -208,12 +207,12 @@ func tableNoun(e lexicon.Entry) (Noun, bool) {
 	return Noun{}, false
 }
 
-func japaneseNoun(e lexicon.Entry) (DrillNoun, bool) {
+func japaneseNoun(e lexicon.Entry, glossLanguage string) (DrillNoun, bool) {
 	n, ok := tableNoun(e)
 	if !ok {
 		return DrillNoun{}, false
 	}
-	noun := DrillNoun{ID: e.ID, Language: e.Language, Written: e.Headword(), Gloss: lexicon.DisplayGloss(e.Senses, n.Reading)}
+	noun := DrillNoun{ID: e.ID, Language: e.Language, Written: e.Headword(), Gloss: lexicon.PreferredDisplayGloss(e.Senses, glossLanguage, n.Reading)}
 	for _, id := range n.Counters {
 		if c, ok := CounterByID(id); ok {
 			noun.Measures = append(noun.Measures, japaneseMeasure(c))

@@ -75,7 +75,7 @@ workspace languages; `all` lists every package. A row is listed when any of its 
 ```jsonc
 {"format": 1, "instanceId": "<ULID>", "languages": ["zh"], "building": false,
  "packages": [ /* sorted by id */ {
-   "id": "lexicon.zh", "type": "lexicon", "languages": ["zh"], "formatVersion": 1,
+   "id": "lexicon.zh", "type": "lexicon", "languages": ["zh"], "formatVersion": 2,
    "revision": 3, "contentHash": "sha256:<64 hex>", "sha256": "<64 hex>", "bytes": 24117248,
    "url": "/api/packages/lexicon.zh/3", "state": "ready", "builtAt": "2026-11-16T10:00:00Z",
    "requires": [], "optional": false, "licenseTexts": true,

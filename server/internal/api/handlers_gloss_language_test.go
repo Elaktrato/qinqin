@@ -239,7 +239,9 @@ func TestEntrySensesNameTheirGlossLanguage(t *testing.T) {
 }
 
 // TestSearchAndStarterSetVaryOnLanguage: the search hits' first glosses
-// and a starter set's glosses follow glossPreference, so both vary on it.
+// and a starter set's glosses follow glossPreference, so both answers name
+// it in Vary (this test checks the header only; the starter glosses
+// themselves: TestStarterSetGlossFollowsInterfaceLanguage).
 func TestSearchAndStarterSetVaryOnLanguage(t *testing.T) {
 	ts, _, _ := newServerWithDir(t)
 	token := registerUser(t, ts.URL, "alice", "")
@@ -253,4 +255,114 @@ func TestSearchAndStarterSetVaryOnLanguage(t *testing.T) {
 		t.Fatalf("starter set: status %d: %s", resp.StatusCode, body)
 	}
 	wantVaryOnLanguage(t, "starter set", resp)
+}
+
+// TestStarterSetGlossFollowsInterfaceLanguage: a starter set's one gloss
+// comes from the reader's gloss language first: an English short sense
+// (ja-glosses-openjlpt) does not beat a Spanish reader's everyday Spanish
+// sense, and an English reader still gets the short one.
+func TestStarterSetGlossFollowsInterfaceLanguage(t *testing.T) {
+	ts, sqlDB, _ := newServerWithDir(t)
+	token := registerUser(t, ts.URL, "alice", "")
+	dictionary := func(packID, glossLanguage string) int64 {
+		var id int64
+		if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+			VALUES (?, ?, '1', 'x', 'x', '2026-01-01T00:00:00Z', ?) RETURNING id`, packID, packID, glossLanguage).Scan(&id); err != nil {
+			t.Fatal(err)
+		}
+		return id
+	}
+	en, short, es := dictionary("jmdict", "en"), dictionary("ja-glosses-openjlpt", "en"), dictionary("jmdict-es", "es")
+	st := lexicon.Store{DB: sqlDB}
+	e := &lexicon.Entry{Language: "ja", Kind: "word", Key: "j:1", Forms: []lexicon.Form{{Text: "犬"}},
+		Readings: []lexicon.Reading{{Type: "kana", Value: "いぬ", Plain: "いぬ"}}}
+	for _, d := range []struct {
+		id    int64
+		sense lexicon.Sense
+	}{
+		{es, lexicon.Sense{Glosses: []string{"perro"}}},
+		{en, lexicon.Sense{Glosses: []string{"dog (Canis familiaris)"}}},
+		{short, lexicon.Sense{Tags: []string{lexicon.TagShort}, Glosses: []string{"dog"}}},
+	} {
+		e.Senses = []lexicon.Sense{d.sense}
+		if _, err := st.Put(context.Background(), e, d.id); err != nil {
+			t.Fatal(err)
+		}
+	}
+	gloss := func(language string) string {
+		resp, body := getWithLanguage(t, ts.URL, "/api/starter-sets/starter-ja", token, language)
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("%s: status %d: %s", language, resp.StatusCode, body)
+		}
+		var got struct {
+			Entries []struct {
+				Written string `json:"written"`
+				Gloss   string `json:"gloss"`
+			} `json:"entries"`
+		}
+		if err := json.Unmarshal(body, &got); err != nil || len(got.Entries) != 1 || got.Entries[0].Written != "犬" {
+			t.Fatalf("%s: body %s (%v)", language, body, err)
+		}
+		return got.Entries[0].Gloss
+	}
+	if got := gloss("es"); got != "perro" {
+		t.Errorf("es: 犬 = %q, want perro", got)
+	}
+	if got := gloss("en"); got != "dog" {
+		t.Errorf("en: 犬 = %q, want the short dog", got)
+	}
+}
+
+// TestGlossPreferenceFallsBackToEnglishWithoutADictionary: on a server
+// whose dictionaries are all English, a Spanish reader gets the English
+// payload itself (one cached body and ETag, not one per interface
+// language); once a Spanish dictionary is installed, the Spanish one.
+func TestGlossPreferenceFallsBackToEnglishWithoutADictionary(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	ids := seedCharacters(t, sqlDB)
+	etag := func(language string) (string, string) {
+		resp, body := getWithLanguage(t, ts.URL, "/api/characters?language=ja", "", language)
+		var got struct {
+			Chars []struct {
+				I int64  `json:"i"`
+				M string `json:"m"`
+			} `json:"chars"`
+		}
+		if err := json.Unmarshal(body, &got); err != nil {
+			t.Fatal(err)
+		}
+		for _, c := range got.Chars {
+			if c.I == ids.nichi {
+				return c.M, resp.Header.Get("ETag")
+			}
+		}
+		t.Fatalf("%s: 日 missing from %s", language, body)
+		return "", ""
+	}
+	_, enTag := etag("en")
+	if _, esTag := etag("es"); esTag != enTag {
+		t.Errorf("English-only server: es ETag %s, en %s; want one payload", esTag, enTag)
+	}
+	var es int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+		VALUES ('d-es', 'd es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es') RETURNING id`).Scan(&es); err != nil {
+		t.Fatal(err)
+	}
+	st := lexicon.Store{DB: sqlDB}
+	e, err := st.Get(context.Background(), ids.nichi)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.Senses = []lexicon.Sense{{Glosses: []string{"sol"}}}
+	if _, err := st.Put(context.Background(), e, es); err != nil {
+		t.Fatal(err)
+	}
+	esGloss, esTag := etag("es")
+	enGloss, enTag := etag("en")
+	if esGloss != "sol" || enGloss != "day" || esTag == enTag {
+		t.Errorf("with a Spanish dictionary: es %q %s, en %q %s; want sol and day, two ETags", esGloss, esTag, enGloss, enTag)
+	}
+	if _, deTag := etag("de"); deTag != enTag {
+		t.Errorf("no German dictionary: de ETag %s, en %s", deTag, enTag)
+	}
 }

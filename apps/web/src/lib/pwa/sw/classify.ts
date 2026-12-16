@@ -36,8 +36,9 @@ export function normalizeUrl(url: string): string {
 
 /**
  * The cached reads whose body depends on the interface language the request names (X-Qinqin-Interface-Language,
- * lib/api/client.ts): an entry's characters carry meanings in that language first. Their saved copy is kept per
- * language, so one language's copy never answers another.
+ * lib/api/client.ts): an entry's characters carry meanings in that language first. Their saved copy is kept under
+ * the language it was asked in, one copy per read: a language's own copy answers it, and another language's copy only
+ * while its own is missing (strategies.ts).
  */
 const LANGUAGE_KEYED = /^\/api\/entries\/[0-9]+$/;
 /** The request header naming the interface language (lib/api/client.ts INTERFACE_LANGUAGE_HEADER). */
@@ -56,6 +57,13 @@ export function apiCacheKey(url: string, language: string | null): string {
 		return normalizeUrl(parsed.href);
 	}
 	return normalizeUrl(url);
+}
+
+/** withoutLanguageKey: the cache key `url` (apiCacheKey) without the interface language it was kept under. */
+export function withoutLanguageKey(url: string): string {
+	const parsed = new URL(url, 'https://x.invalid');
+	parsed.searchParams.delete(LANGUAGE_KEY_PARAM);
+	return normalizeUrl(parsed.href);
 }
 
 /**

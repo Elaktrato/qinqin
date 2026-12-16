@@ -291,19 +291,62 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 // slice given is not changed.
 func PreferGlossLanguage(senses []Sense, preferred string) []Sense {
 	want := primaryLanguage(preferred)
-	rank := func(s Sense) int {
-		l := cmp.Or(primaryLanguage(s.GlossLanguage), "en")
-		switch {
-		case l == want:
-			return 0
-		case l == "en":
-			return 1
-		}
-		return 2
-	}
 	out := slices.Clone(senses)
-	slices.SortStableFunc(out, func(a, b Sense) int { return rank(a) - rank(b) })
+	slices.SortStableFunc(out, func(a, b Sense) int { return senseGlossTier(a, want) - senseGlossTier(b, want) })
 	return out
+}
+
+// senseGlossTier is s's tier for the preferred primary subtag want: 0 glossed in
+// want, 1 in English ("" read as en), 2 the rest.
+func senseGlossTier(s Sense, want string) int {
+	l := cmp.Or(primaryLanguage(s.GlossLanguage), "en")
+	switch {
+	case l == want:
+		return 0
+	case l == "en":
+		return 1
+	}
+	return 2
+}
+
+// GlossTiers splits senses into those glossed in preferred, those glossed
+// in English and the rest (as PreferGlossLanguage), each in its given
+// order; an empty tier is left out.
+func GlossTiers(senses []Sense, preferred string) [][]Sense {
+	want := primaryLanguage(preferred)
+	var tiers [3][]Sense
+	for _, s := range senses {
+		t := senseGlossTier(s, want)
+		tiers[t] = append(tiers[t], s)
+	}
+	out := make([][]Sense, 0, len(tiers))
+	for _, t := range tiers {
+		if len(t) > 0 {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+// PreferredDisplayGloss is the one gloss a server list shows for senses in
+// the gloss language preferred (pinned as in DisplaySenses): DisplayGloss
+// within the first tier of GlossTiers that gives one. DisplayGloss over
+// PreferGlossLanguage alone would not do: it picks a short unit across
+// every sense first, so an English short sense (ja-glosses-openjlpt) would
+// beat a Spanish reader's everyday Spanish sense. The reading pin narrows
+// every tier alike, before the split.
+func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
+	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {
+		return len(s.Glosses) > 0 && ofReading(s, key)
+	}) {
+		senses = slices.DeleteFunc(slices.Clone(senses), func(s Sense) bool { return !ofReading(s, key) })
+	}
+	for _, tier := range GlossTiers(senses, preferred) {
+		if g := DisplayGloss(tier, ""); g != "" {
+			return g
+		}
+	}
+	return ""
 }
 
 // primaryLanguage is the primary subtag of a language code, lower case

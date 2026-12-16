@@ -111,9 +111,9 @@ type starterEntryBody struct {
 // firstGloss is the one gloss a list shows for e (the sense display rule,
 // docs/contracts/senses: never a folded slang or vulgar line), from the
 // dictionaries glossed in glossLanguage first, then English
-// (lexicon.PreferGlossLanguage); "" without one.
+// (lexicon.PreferredDisplayGloss); "" without one.
 func firstGloss(e lexicon.Entry, glossLanguage string) string {
-	return lexicon.DisplayGloss(lexicon.PreferGlossLanguage(e.Senses, glossLanguage), "")
+	return lexicon.PreferredDisplayGloss(e.Senses, glossLanguage, "")
 }
 
 // handleFrequencyTop serves GET /api/frequency-packs/{id}/top?size=: the

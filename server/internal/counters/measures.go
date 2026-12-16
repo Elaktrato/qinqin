@@ -146,8 +146,21 @@ func parseItem(item string) (ChineseMeasure, bool) {
 // the glosses before the note (CC-CEDICT writes the note after the
 // meanings it counts), nouns before verbs ("to …"), the note itself taken
 // out (it would give the answer away). Without such a gloss, the rule over
-// every gloss without its notes.
-func ShownGloss(senses []lexicon.Sense) string {
+// every gloss without its notes. The rule runs within the first tier of
+// lexicon.GlossTiers (glossLanguage, then English, then the rest) that
+// gives a gloss, so a reader's own language answers before an English
+// counted gloss.
+func ShownGloss(senses []lexicon.Sense, glossLanguage string) string {
+	for _, tier := range lexicon.GlossTiers(senses, glossLanguage) {
+		if g := shownGlossOf(tier); g != "" {
+			return g
+		}
+	}
+	return ""
+}
+
+// shownGlossOf is ShownGloss within one tier.
+func shownGlossOf(senses []lexicon.Sense) string {
 	counted := make([]lexicon.Sense, 0, len(senses))
 	all := make([]lexicon.Sense, len(senses))
 	for i, s := range senses {
@@ -256,8 +269,8 @@ func appendMeasure(list []ChineseMeasure, m ChineseMeasure) []ChineseMeasure {
 // words (MeasuresOf) through the corrections (a noun left out, a list
 // replaced or extended), 个 added after a people word (AsPeople), each
 // equivalent added after its twin, the gloss shown (a corrected one, else
-// ShownGloss) and the 个 fallback. ok is false when the noun is not drilled.
-func ChineseNoun(written string, senses []lexicon.Sense) (measures []ChineseMeasure, gloss string, fallback, ok bool) {
+// ShownGloss in glossLanguage) and the 个 fallback. ok is false when the noun is not drilled.
+func ChineseNoun(written string, senses []lexicon.Sense, glossLanguage string) (measures []ChineseMeasure, gloss string, fallback, ok bool) {
 	if slices.Contains(zhCorrections.Exclude, written) {
 		return nil, "", false, false
 	}
@@ -287,7 +300,7 @@ func ChineseNoun(written string, senses []lexicon.Sense) (measures []ChineseMeas
 	}
 	gloss = fix.Gloss
 	if gloss == "" {
-		gloss = ShownGloss(senses)
+		gloss = ShownGloss(senses, glossLanguage)
 	}
 	return measures, gloss, HasFallback(written, measures), true
 }

@@ -96,18 +96,30 @@ describe('api: the lookup history never reaches Cache Storage (#72)', () => {
 });
 
 describe('api: an entry is kept per interface language', () => {
-	it("one language's saved entry never answers another", async () => {
+	it("a language's own copy answers it; a copy in another language replaces it and answers while offline", async () => {
+		const cache = await caches.open(await partitionName('Bearer a'));
 		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'school' }));
 		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const en = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		expect(en.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await en.json()).meaning).toBe('school');
+		// The interface language changed while offline: the English copy still answers.
+		fetchMock.mockRejectedValueOnce(new TypeError('Failed to fetch'));
+		const offlineEs = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
+		expect(offlineEs.headers.get(OFFLINE_HEADER)).toBe('1');
+		expect((await offlineEs.json()).meaning).toBe('school');
+		// Online again: the Spanish copy replaces the English one (one copy per entry).
 		fetchMock.mockResolvedValueOnce(json({ id: 7, meaning: 'escuela' }));
 		await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
-		expect((await caches.open(await partitionName('Bearer a'))).entries.size).toBe(2);
+		expect([...cache.entries.keys()]).toEqual([`${ORIGIN}/api/entries/7?_interfaceLanguage=es`]);
 		fetchMock.mockRejectedValue(new TypeError('Failed to fetch'));
 		const es = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'es' }));
-		expect(es.headers.get(OFFLINE_HEADER)).toBe('1');
 		expect((await es.json()).meaning).toBe('escuela');
-		const en = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
-		expect((await en.json()).meaning).toBe('school');
+		const backToEn = await run(request('/api/entries/7', { auth: 'Bearer a', language: 'en' }));
+		expect((await backToEn.json()).meaning).toBe('escuela');
+		// Another entry's copy never answers.
+		await expect(run(request('/api/entries/70', { auth: 'Bearer a', language: 'en' }))).rejects.toThrow();
 	});
 });
 
