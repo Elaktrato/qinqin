@@ -232,11 +232,17 @@ func (s *authAPI) enabledProvider(w http.ResponseWriter, r *http.Request) (auth.
 // beginFlow discovers the provider and answers the authorization URL and
 // the binding secret.
 func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCProvider, e oidcEntry) {
-	rt, err := s.discover(r.Context(), p)
-	if err != nil {
-		log.Printf("oidc: discovery of provider %q failed: %s", p.Slug, discoveryKind(err))
-		writeError(w, http.StatusBadGateway, "provider_unavailable", "The sign-in provider could not be reached. Try again later or ask an administrator.")
-		return
+	var cfg *oauth2.Config
+	if isOAuthKind(p) {
+		cfg = s.adapterConfig(p, "")
+	} else {
+		rt, err := s.discover(r.Context(), p)
+		if err != nil {
+			log.Printf("oidc: discovery of provider %q failed: %s", p.Slug, discoveryKind(err))
+			writeError(w, http.StatusBadGateway, "provider_unavailable", "The sign-in provider could not be reached. Try again later or ask an administrator.")
+			return
+		}
+		cfg = s.oauthConfig(p, rt, "")
 	}
 	state := auth.NewOpaqueToken()
 	binding := auth.NewOpaqueToken()
@@ -253,12 +259,18 @@ func (s *authAPI) beginFlow(w http.ResponseWriter, r *http.Request, p auth.OIDCP
 		writeInternal(w, r, err)
 		return
 	}
-	opts := []oauth2.AuthCodeOption{oauth2.S256ChallengeOption(e.verifier), oidc.Nonce(e.nonce)}
-	if e.purpose == oidcConfirm {
+	opts := []oauth2.AuthCodeOption{oauth2.S256ChallengeOption(e.verifier)}
+	switch {
+	case isOAuthKind(p) && e.purpose == oidcConfirm:
+		opts = append(opts, adapterConfirmParams(p.Kind)...)
+	case isOAuthKind(p):
+	case e.purpose == oidcConfirm:
 		// A confirmation is a fresh sign-in at the provider.
-		opts = append(opts, oauth2.SetAuthURLParam("prompt", "login"), oauth2.SetAuthURLParam("max_age", "0"))
+		opts = append(opts, oidc.Nonce(e.nonce), oauth2.SetAuthURLParam("prompt", "login"), oauth2.SetAuthURLParam("max_age", "0"))
+	default:
+		opts = append(opts, oidc.Nonce(e.nonce))
 	}
-	authURL := s.oauthConfig(p, rt, "").AuthCodeURL(state, opts...)
+	authURL := cfg.AuthCodeURL(state, opts...)
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{"url": authURL, "binding": binding,
 		"expiresAt": s.now().Add(oidcFlowTTL).UTC().Format(time.RFC3339)})
@@ -470,6 +482,9 @@ func (s *authAPI) redirectFragment(w http.ResponseWriter, to string) {
 // party, the nonce, and for a confirmation a fresh auth_time. It returns
 // the handoff, or a failure kind for the log (never a token or a claim).
 func (s *authAPI) finishCode(ctx context.Context, prov auth.OIDCProvider, flow oidcEntry, code string) (oidcEntry, string) {
+	if isOAuthKind(prov) {
+		return s.finishAdapter(ctx, prov, flow, code)
+	}
 	rt, err := s.discover(ctx, prov)
 	if err != nil {
 		return oidcEntry{}, "discovery"
@@ -628,8 +643,10 @@ func (s *authAPI) completeConfirm(w http.ResponseWriter, r *http.Request, p *aut
 		return
 	}
 	token := auth.NewOpaqueToken()
+	// An adapter's confirmation never stands for the second step: nothing
+	// made the person sign in again there (#343).
 	if err := s.oidcFlows.put(s.now(), token, oidcEntry{kind: oidcKindConfirmed, userID: p.User.ID, sessionID: p.SessionID,
-		providerID: prov.ID, twoFactor: prov.TrustMFA}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
+		providerID: prov.ID, twoFactor: prov.TrustMFA && !isOAuthKind(prov)}, oidcConfirmTTL); errors.Is(err, errOIDCStoreFull) {
 		writeBusy(w)
 		return
 	} else if err != nil {

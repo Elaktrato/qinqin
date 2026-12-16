@@ -27,7 +27,6 @@ const (
 	oidcMaxBody       = 1 << 20
 	oidcDiscoveryTTL  = time.Hour
 	oidcCallbackPath  = "/api/auth/oidc/callback"
-	oidcScopesAlways  = "openid email profile"
 	oidcAppReturnBase = "qinqin://oidc"
 )
 
@@ -218,13 +217,12 @@ func oidcErrorKind(err error) string {
 
 // oauthConfig is the authorization code configuration of a provider.
 func (s *authAPI) oauthConfig(p auth.OIDCProvider, rt oidcRuntime, secret string) *oauth2.Config {
-	scopes := strings.Fields(oidcScopesAlways + " " + p.Scopes)
 	return &oauth2.Config{
 		ClientID:     p.ClientID,
 		ClientSecret: secret,
 		Endpoint:     rt.provider.Endpoint(),
 		RedirectURL:  s.oidcRedirectURI(),
-		Scopes:       scopes,
+		Scopes:       providerScopes(p),
 	}
 }
 

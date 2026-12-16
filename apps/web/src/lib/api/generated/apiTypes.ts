@@ -2224,6 +2224,7 @@ export interface AdminOIDCBody {
 	slug: string;
 	name: string | null;
 	issuer: string;
+	kind: string;
 	clientId: string | null;
 	clientSecret: string | null;
 	scopes: string | null;
@@ -4465,6 +4466,7 @@ export interface OIDCLink {
 export interface OIDCProvider {
 	id: number;
 	slug: string;
+	kind: string;
 	name: string;
 	issuer: string;
 	clientId: string;

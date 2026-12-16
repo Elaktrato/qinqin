@@ -33,6 +33,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   **Transcription model** field. The provider is named before anything is sent; qinqin keeps nothing of the take
   (the provider's own data policy applies) and the text you meant is not sent. Transcriptions have their own limit (120 an hour). Research notes for real sound-level
   scoring: [Pronunciation scoring research](https://github.com/Elaktrato/qinqin/wiki/Pronunciation-scoring-research).
+- **Sign in with GitHub, Discord or X (#343).** Server admin → Sign-in has a **Service** choice when adding one:
+  OpenID Connect as before, or GitHub, Discord or X, which need only the client ID and secret of an app registered at
+  the service. They follow the same rules as the other sign-in services (linking only while signed in, new accounts
+  only where allowed, qinqin's own second step unless trusted); their tokens are revoked right after reading the
+  account.
 - **German and Japanese read more consistently.** Every string of both interfaces was checked again: 95 German and
   122 Japanese texts now use the same terms as the rest of the app (two-factor sign-in, sign-in services, „Deck“,
   ログイン, インポート and others), and a few that were wrong or clumsy were fixed, among them the PDF and photo
