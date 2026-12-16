@@ -11,7 +11,7 @@
 	"safety.block.short": "Dejas de ver lo suyo y esa persona deja de ver lo tuyo; no se le avisa.",
 	"safety.block.silent": "El bloqueo es discreto: no se le avisa.",
 	"safety.block.title": "¿Bloquear a {name}?",
-	"safety.block.undo": "Puedes desbloquear a esta persona cuando quieras en «Ajustes → Privacidad».",
+	"safety.block.undo": "Puedes desbloquear a esta persona cuando quieras en «Ajustes → Privacidad y personas bloqueadas».",
 	"safety.block.what": "Se corta todo contacto: ni solicitudes de amistad, ni comentarios, ni contenido compartido, y ninguna de las dos partes ve lo que comparte la otra.",
 	"safety.blocked.intro": "Las personas que bloqueaste no pueden contactarte ni ver lo que compartes, y tú no ves lo que comparten. No se les avisa.",
 	"safety.blocked.none": "No has bloqueado a nadie.",

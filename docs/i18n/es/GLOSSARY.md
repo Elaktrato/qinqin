@@ -15,7 +15,7 @@ licence name stay as they are.
 - Opening marks: ¿…? and ¡…! always.
 - Quotes: angular quotes «…» for a feature, button, screen or setting quoted in running text (pulsa «Guardar»);
   nested “…” inside «…».
-- Settings paths in running text: «Ajustes» > «Cuenta» (follow the English: "Settings → AI" = «Ajustes → IA»).
+- Settings paths in running text: one pair of quotes with arrows, «Ajustes → Cuenta» ("Settings → AI" = «Ajustes → IA»).
 - Ellipsis: one `…` character as in the English (Cargando…, Guardando…).
 - Dash: a spaced en dash ` – ` where the English uses a spaced em dash; ranges unspaced (1–5).
 - `{label}: {value}` stays with a colon and a space; the ` · ` separator of stats rows stays ` · `.

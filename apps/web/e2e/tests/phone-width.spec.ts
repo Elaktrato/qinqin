@@ -94,7 +94,7 @@ const LONG = 'x'.repeat(120);
 async function open(page: Page, path: string): Promise<void> {
 	await page.goto(path);
 	await expect(page.getByRole('heading', { level: 1 }).first()).toBeVisible();
-	// The chromium-de/-ja/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
+	// The chromium-de/-es/-ja/-zh projects (playwright.config.ts) run this spec in a translated interface: the page must be in
 	// that language, so a check of an English page cannot pass for it.
 	await expect(page.locator('html')).toHaveAttribute('lang', interfaceLang());
 	await page.waitForLoadState('networkidle');
