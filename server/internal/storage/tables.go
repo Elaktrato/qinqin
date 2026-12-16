@@ -76,6 +76,7 @@ var serverTables = []string{
 	"group_usage_days",                         // #382: a group dashboard's kept closed days, totals only; no user column
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"oidc_providers",                           // #337: the sign-in providers an administrator configured; the links are user data
+	"oidc_group_rules",                         // #379: a provider's groups claim mapped to groups and the admin role; no user column
 	"user_groups",                              // #313: the groups themselves; their memberships are user data
 	"permission_defaults", "group_permissions", // #319: server defaults and what each group gives; no user column
 	"reports", "hidden_content", // #329: moderation records; blocks and warnings are user data

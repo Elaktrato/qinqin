@@ -24,8 +24,12 @@ export function deviceOfflinePictures(): OfflinePictures {
 		},
 		entry: (id) => getEntry(id),
 		reported: async () =>
-			(await api<{ reports: { entryId: number; packId: string; concept: string }[] }>('/api/images/reports'))
-				.reports
+			(
+				await api<
+					{ reports: { entryId: number; packId: string; concept: string }[] },
+					'GET /api/images/reports'
+				>('/api/images/reports')
+			).reports
 	});
 }
 
@@ -98,7 +102,8 @@ export async function reportPicture(
 	entryId: number,
 	picture: Pick<EntryPicture, 'packId' | 'concept'>,
 	reason: PictureReportReason,
-	send: (body: unknown) => Promise<unknown> = (body) => api('/api/images/reports', { method: 'POST', body })
+	send: (body: unknown) => Promise<unknown> = (body) =>
+		api<void, 'POST /api/images/reports'>('/api/images/reports', { method: 'POST', body })
 ): Promise<void> {
 	await send({ entryId, packId: picture.packId, concept: picture.concept, reason });
 	cache.offline.noteReported(entryId, picture.packId, picture.concept);

@@ -18,7 +18,7 @@ export interface VersionInfo {
 
 /** Not called by a screen today; the Android first-run screen (apps/android) does this check itself. */
 export function getVersion(): Promise<VersionInfo> {
-	return api('/api/version');
+	return api<VersionInfo, 'GET /api/version'>('/api/version');
 }
 
 export type BridgeStatus = 'ok' | 'shellOutdated' | 'serverOutdated';

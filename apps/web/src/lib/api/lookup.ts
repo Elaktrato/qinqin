@@ -28,7 +28,7 @@ export async function lookupAt(
 	if (window === null) return [];
 	const query = new URLSearchParams({ lang, text: window, offset: '0' });
 	for (const kind of kinds ?? []) query.append('kind', kind);
-	const body = await api<{ results?: LookupResult[] | null }>(`/api/lookup?${query}`, { signal });
+	const body = await api<{ results?: LookupResult[] | null }, 'GET /api/lookup'>(`/api/lookup?${query}`, { signal });
 	return (body?.results ?? []).map((r) => ({
 		...r,
 		forms: r.forms ?? [],

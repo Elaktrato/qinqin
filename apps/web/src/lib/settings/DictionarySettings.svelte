@@ -26,7 +26,7 @@
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 
-	const installed = resource(() => api<Dictionary[]>('/api/dictionaries'));
+	const installed = resource(() => api<Dictionary[], 'GET /api/dictionaries'>('/api/dictionaries'));
 
 	const prefs = $derived(dictionaryPrefs(workspace));
 	const hidden = $derived(hiddenDictionaries(workspace));

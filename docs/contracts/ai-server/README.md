@@ -1,4 +1,4 @@
-# Admin-provided AI (#342, contract 182)
+# Admin-provided AI (#342, contract 183)
 
 An administrator can store one AI provider key for the whole server. Members whose groups allow it, and who have no
 key of their own, send their AI requests (journal reviews, conversations, examples, translations, AI voices, photo
@@ -7,7 +7,7 @@ endpoints, permissions per group (`group-permissions/`, #319) and storage quotas
 
 Owner code: Go `server/internal/ai/serverkey.go`, `serverservice.go` (the key, sealed like a person's),
 `server/internal/aibudget/` (budgets and spending), `server/internal/api/ai_server.go` (whose key a request uses,
-the budget check, the status) and `handlers_admin_ai_server.go` (the admin routes); migration 130. Web:
+the budget check, the status) and `handlers_admin_ai_server.go` (the admin routes); migration 131. Web:
 `apps/web/src/lib/admin/AiServerAdmin.svelte`, `aiBudgetView.ts`, `lib/api/aiServer.ts`, and the status in
 `lib/settings/AiSettings.svelte`.
 

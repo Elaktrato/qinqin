@@ -160,7 +160,7 @@ export async function enablePush(deps: PushDeps): Promise<EnableResult> {
 	if (permission !== 'granted') return { ok: false, reason: 'denied' };
 	let fresh: SubscriptionLike | null = null;
 	try {
-		const answer = await api<{ publicKey?: unknown }>('/api/push/vapid-key');
+		const answer = await api<{ publicKey?: unknown }, 'GET /api/push/vapid-key'>('/api/push/vapid-key');
 		if (typeof answer?.publicKey !== 'string') return { ok: false, reason: 'failed' };
 		const key = urlBase64ToBytes(answer.publicKey);
 		const { pushManager } = await env.registration();
@@ -173,7 +173,7 @@ export async function enablePush(deps: PushDeps): Promise<EnableResult> {
 			subscription = fresh = await pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
 		}
 		const json = subscription.toJSON() as { endpoint?: string; keys?: { p256dh?: string; auth?: string } };
-		const saved = await api<{ id?: unknown }>('/api/push/subscriptions', {
+		const saved = await api<{ id?: unknown }, 'POST /api/push/subscriptions'>('/api/push/subscriptions', {
 			method: 'POST',
 			body: { endpoint: json.endpoint, keys: json.keys, label: env.deviceLabel() }
 		});
@@ -200,7 +200,7 @@ async function localSubscription(env: PushEnv): Promise<SubscriptionLike | null>
 
 async function deleteOnServer(api: PushDeps['api'], id: number): Promise<void> {
 	try {
-		await api(`/api/push/subscriptions/${id}`, { method: 'DELETE' });
+		await api<void, 'DELETE /api/push/subscriptions/{id}'>(`/api/push/subscriptions/${id}`, { method: 'DELETE' });
 	} catch (err) {
 		// Gone already (404) is done; anything else (offline) is for the caller.
 		if (!(err instanceof ApiError && err.status === 404)) throw err;
@@ -232,7 +232,9 @@ export interface PushDevice {
 
 /** listDevices: the account's subscribed devices (never their endpoints), this one marked. */
 export async function listDevices(deps: PushDeps): Promise<PushDevice[]> {
-	const answer = await deps.api<{ subscriptions?: unknown }>('/api/push/subscriptions');
+	const answer = await deps.api<{ subscriptions?: unknown }, 'GET /api/push/subscriptions'>(
+		'/api/push/subscriptions'
+	);
 	const mine = storedId(deps.env, deps.user);
 	const list = Array.isArray(answer?.subscriptions) ? (answer.subscriptions as unknown[]) : [];
 	return list.flatMap((raw) => {

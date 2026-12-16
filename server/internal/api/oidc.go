@@ -74,6 +74,7 @@ type oidcEntry struct {
 	// handoff
 	subject, email, username string
 	emailVerified            bool
+	groups                   []string // the provider's groups claim (#379), a sign-in's only
 	// confirmed
 	twoFactor bool
 	expires   time.Time
@@ -524,6 +525,13 @@ func (s *authAPI) finishCode(ctx context.Context, prov auth.OIDCProvider, flow o
 	h.email = strings.TrimSpace(c.Email)
 	h.emailVerified = c.verified()
 	h.username = c.PreferredUsername
+	if flow.purpose == oidcLogin && prov.GroupsClaim != "" {
+		var raw map[string]any
+		if err := idt.Claims(&raw); err != nil {
+			return oidcEntry{}, "claims"
+		}
+		h.groups = auth.OIDCClaimValues(raw[prov.GroupsClaim])
+	}
 	return h, ""
 }
 
@@ -728,71 +736,4 @@ func (s *authAPI) oidcSession(w http.ResponseWriter, r *http.Request, prov auth.
 		}
 	}
 	s.respondSignIn(w, r, u, plan, token, device, factorProvider)
-}
-
-// newAccountHold is the hook of #321's approval queue: whether a new
-// account from source ("register", "oidc") waits for an administrator.
-// It never holds: oidcSignUp makes accounts only in the open and invite
-// modes, so #321's approval mode refuses a provider sign-up with
-// oidc_not_linked and makes nothing (plan Ruling: a queued request would
-// need the provider's subject stored for the link at approval, a new
-// column and an approval path for links; refusing is the smaller safe
-// change). Wiring it later: submit through auth.SubmitRegistration here.
-func (s *authAPI) newAccountHold(ctx context.Context, source string) (bool, error) {
-	return false, nil
-}
-
-// oidcSignUp creates an account for an unlinked provider subject when the
-// instance and the provider allow new accounts (auth.OIDCSignUpAdmit).
-func (s *authAPI) oidcSignUp(w http.ResponseWriter, r *http.Request, prov auth.OIDCProvider, h oidcEntry, device string) {
-	notLinked := func() {
-		writeError(w, http.StatusForbidden, "oidc_not_linked", "No qinqin account is linked to this provider account. Sign in another way and link it under Settings, Account.")
-	}
-	su := auth.OIDCSignUp{ProviderID: prov.ID, AllowSignup: prov.AllowSignup, Subject: h.subject,
-		Username: h.username, Email: h.email, EmailVerified: h.emailVerified, Invite: h.invite}
-	set, err := auth.OIDCSignUpAdmit(r.Context(), s.db, su)
-	switch {
-	case errors.Is(err, auth.ErrOIDCNotLinked):
-		notLinked()
-		return
-	case errors.Is(err, auth.ErrOIDCAccountExists):
-		writeError(w, http.StatusConflict, "provider_account_exists", "An account with this email address already exists. Sign in to it and link this provider under Settings, Account.")
-		return
-	case err != nil:
-		writeInternal(w, r, err)
-		return
-	}
-	// No new account during maintenance (#340): it would be a write.
-	if refused, err := s.signInRefused(r.Context(), model.User{}); err != nil {
-		writeInternal(w, r, err)
-		return
-	} else if refused {
-		s.writeSignInMaintenance(w, r)
-		return
-	}
-	if held, err := s.newAccountHold(r.Context(), "oidc"); err != nil {
-		writeInternal(w, r, err)
-		return
-	} else if held {
-		notLinked()
-		return
-	}
-	u, err := auth.CreateOIDCSignUp(r.Context(), s.db, set, su)
-	switch {
-	case errors.Is(err, auth.ErrOIDCEmailRequired):
-		writeError(w, http.StatusUnprocessableEntity, "email_required", "An email address is required, and the provider did not send a usable one.")
-		return
-	case errors.Is(err, auth.ErrInviteInvalid):
-		writeError(w, http.StatusForbidden, "invite_invalid", inviteInvalidMessage)
-		return
-	case errors.Is(err, auth.ErrOIDCSubjectTaken):
-		writeError(w, http.StatusConflict, "oidc_subject_taken", "This provider account is already linked to another qinqin account.")
-		return
-	case err != nil:
-		writeInternal(w, r, err)
-		return
-	}
-	// The administrator's defaults for new accounts (#314).
-	s.applyNewAccountDefaults(r.Context(), u.ID)
-	s.oidcSession(w, r, prov, u, device)
 }

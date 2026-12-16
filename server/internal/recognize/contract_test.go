@@ -116,7 +116,14 @@ func TestContractAnswerKeys(t *testing.T) {
 			}
 		}
 	}
-	got := Answer{Result: Clean("x"), Engine: EngineOffline}.JSON()
+	raw, err := json.Marshal(Answer{Result: Clean("x"), Engine: EngineOffline}.JSON())
+	if err != nil {
+		t.Fatal(err)
+	}
+	var got map[string]any
+	if err := json.Unmarshal(raw, &got); err != nil {
+		t.Fatal(err)
+	}
 	if len(got) != len(a.Keys) {
 		t.Errorf("Answer.JSON has %d keys, want %v", len(got), a.Keys)
 	}

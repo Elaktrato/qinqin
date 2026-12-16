@@ -40,6 +40,8 @@ describe('lookupHref and routeHref', () => {
 			'/a\nb',
 			'/api/me',
 			'/api',
+			'/api#x',
+			'/api?x=1',
 			'',
 			null,
 			7,

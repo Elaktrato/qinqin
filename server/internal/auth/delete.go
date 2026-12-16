@@ -354,7 +354,7 @@ var userTables = []UserTable{
 	// account, not the user's data.
 	{Name: "user_storage_quotas", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_storage_quotas WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's storage limit for the account", Restore: RestoreKeep},
-	// Admin-provided AI (#342, migration 130): an administrator's budget for
+	// Admin-provided AI (#342, migration 131): an administrator's budget for
 	// the account and what the account spent of the server's key.
 	{Name: "user_ai_budgets", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM user_ai_budgets WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "an administrator's AI budget for the account", Restore: RestoreKeep},

@@ -163,13 +163,16 @@ type Answer struct {
 	Unreadable bool
 }
 
-// JSON is the answer's body (recognize.json "answer").
-func (a Answer) JSON() map[string]any {
-	return map[string]any{
-		"text":       a.Text,
-		"engine":     a.Engine,
-		"model":      a.Model,
-		"unreadable": a.Unreadable || a.Text == "",
-		"truncated":  a.Truncated,
-	}
+// AnswerJSON is the answer's body (recognize.json "answer").
+type AnswerJSON struct {
+	Text       string `json:"text"`
+	Engine     string `json:"engine"`
+	Model      string `json:"model"`
+	Unreadable bool   `json:"unreadable"`
+	Truncated  bool   `json:"truncated"`
+}
+
+// JSON is the answer's body.
+func (a Answer) JSON() AnswerJSON {
+	return AnswerJSON{Text: a.Text, Engine: a.Engine, Model: a.Model, Unreadable: a.Unreadable || a.Text == "", Truncated: a.Truncated}
 }

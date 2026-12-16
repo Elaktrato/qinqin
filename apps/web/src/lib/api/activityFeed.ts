@@ -35,19 +35,33 @@ export interface FeedItem {
 }
 
 export async function loadFeedSharing(): Promise<FeedSharing> {
-	return (await api<{ sharing: FeedSharing }>('/api/activity/sharing')).sharing;
+	return (await api<{ sharing: FeedSharing }, 'GET /api/activity/sharing'>('/api/activity/sharing')).sharing;
 }
 
 export async function saveFeedSharing(sharing: FeedSharing): Promise<FeedSharing> {
-	return (await api<{ sharing: FeedSharing }>('/api/activity/sharing', { method: 'PUT', body: sharing })).sharing;
+	return (
+		await api<{ sharing: FeedSharing }, 'PUT /api/activity/sharing'>('/api/activity/sharing', {
+			method: 'PUT',
+			body: sharing
+		})
+	).sharing;
 }
 
 export async function groupFeed(groupId: number): Promise<FeedItem[]> {
-	return (await api<{ items?: FeedItem[] }>(`/api/groups/${groupId}/activity`)).items ?? [];
+	return (
+		(await api<{ items?: FeedItem[] }, 'GET /api/groups/{id}/activity'>(`/api/groups/${groupId}/activity`)).items ??
+		[]
+	);
 }
 
 export async function feedPreview(groupId: number): Promise<FeedItem[]> {
-	return (await api<{ items?: FeedItem[] }>(`/api/groups/${groupId}/activity/preview`)).items ?? [];
+	return (
+		(
+			await api<{ items?: FeedItem[] }, 'GET /api/groups/{id}/activity/preview'>(
+				`/api/groups/${groupId}/activity/preview`
+			)
+		).items ?? []
+	);
 }
 
 export function reactToItem(
@@ -55,8 +69,11 @@ export function reactToItem(
 	item: FeedItem,
 	reacted: boolean
 ): Promise<{ reactions: number; reacted: boolean }> {
-	return api<{ reactions: number; reacted: boolean }>(`/api/groups/${groupId}/activity/reaction`, {
-		method: 'PUT',
-		body: { userId: item.userId, item: item.id, reacted }
-	});
+	return api<{ reactions: number; reacted: boolean }, 'PUT /api/groups/{id}/activity/reaction'>(
+		`/api/groups/${groupId}/activity/reaction`,
+		{
+			method: 'PUT',
+			body: { userId: item.userId, item: item.id, reacted }
+		}
+	);
 }

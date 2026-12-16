@@ -18,6 +18,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   group and for the whole server, and the page shows this month's spending. Learners see in Settings → AI that their
   AI comes from the server, their budget, and that their text goes to the provider through the server's account. A
   learner's own key still comes first and never counts toward a budget.
+- **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
+  registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
+  sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.
+  Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
+  group or the server administrator role when the account is made. Only the listed values do anything, and an approval
+  never makes an administrator.
 - **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
   texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
@@ -52,6 +58,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   correction was accepted" items for a deleted group's corrections, which opened nothing and named the gone group.
 
 ## Security
+
+- **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44 and ML-DSA-65 signatures
+  first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every other device
+  makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

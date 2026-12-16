@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #342 — admin-provided AI with monthly budgets (contract 182)
+## #342 — admin-provided AI with monthly budgets (contract 183)
 
 - **New folder `ai-server/`** (`README.md`, `budget.json`, `api.json`): the server's own AI key, whose key a request
   uses, and monthly budgets per person (server default, groups, an override) and for the server in total.
@@ -17,7 +17,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/ai/status`** (and the journal and photo-reading capabilities) gain `source` (`own`, `server` or `""`),
   and, whenever the person may use the server's key and it can be used (also beside `source: "own"`, for AI
   voices), `server` and `budget`; while the source is the server `active` describes the server's provider and model,
-  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 182).
+  and `reason` can be `budget_exhausted`. A client reads a missing `source` as own-key behaviour (a server before 183).
 - **New error `budget_exhausted`** (429, `auth/errors.json`) with `scope`, `key` and `resetsAt`, plus `used` and
   `limit` for scope `person` (scope `total` leaves out the administrator's numbers).
 - **New routes** `GET|PUT|DELETE /api/admin/ai/server` (PUT and DELETE re-authenticate: `auth/admin-reauth.json`),
@@ -25,6 +25,26 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Activity log:** `settings_changed` with `field: "aiServerKey"` (`to` saved or removed, `provider`) and the new
   action `ai_budget_changed` (`scope`, `groupId` or the target, `calls`, `tokens`); the detail vocabulary gains
   `calls`.
+
+## #379 — provider sign-ups in the approval queue, group claims (contract 182)
+
+- **`POST /api/auth/oidc/complete`** (`auth/oidc.json`): in the approval registration mode, a sign-up through a
+  provider that allows sign-ups waits for an administrator like a password one: 403 `account_pending` (then and at
+  every later sign-in while it waits), behind the sign-up throttles and the queue cap. A server admin's invite makes
+  the account at once, a group admin's queues it. `provider_account_exists` is told in the approval mode as in the
+  open mode. A client shows `account_pending` as it does for a password sign-in.
+- **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
+  null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
+  makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
+  role. A client reads missing members as null, `[]` and false.
+- **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
+  (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`
+  (`[{value, groupId} | {value, admin: true}]`, a PUT replaces them all). Only an exact value a rule names grants
+  anything, applied when an account is made through the provider. 422 `invalid_provider` with field `groupsClaim` or
+  `groupRules`. A changed claim or rules need re-authentication (`auth/admin-reauth.json` oidcProvider).
+- **Activity log:** a sign-up through a provider that maps to groups or the admin role logs `group_member_added`
+  (`groupId`, `provider`) and `admin_granted` (`provider`), with the new account as actor and target.
 
 ## #583 — audit gaps (contract 181)
 

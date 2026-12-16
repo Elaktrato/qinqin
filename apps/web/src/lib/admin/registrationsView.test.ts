@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { RegistrationList, RegistrationRequest } from '#lib/api/registrations.ts';
 import { API_ERROR_KEYS } from '#lib/api/apiErrors.ts';
 import fixture from '../../../../../docs/contracts/auth/registrations.json';
-import { decidedText, noMailReason, preselectedGroups, registrationRows } from './registrationsView';
+import { decidedText, noMailReason, preselectedGroups, preselectedWhy, registrationRows } from './registrationsView';
 
 const req = (o: Partial<RegistrationRequest> = {}): RegistrationRequest => ({
 	id: 1,
@@ -32,6 +32,29 @@ describe('sign-ups view (#321)', () => {
 		expect(decidedText('approve', 'newbie', true)).toMatch(/email was sent/);
 		expect(decidedText('deny', 'newbie', false)).toMatch(/deleted/);
 		expect(decidedText('deny', 'newbie', true)).toMatch(/email was sent/);
+	});
+	it('names the provider of a provider sign-up and its administrator group (#379)', () => {
+		const [row] = registrationRows([
+			req({ provider: { id: 1, name: 'Keycloak' }, providerGroups: [], providerAdmin: true })
+		]);
+		expect(row).toMatchObject({ provider: 'Keycloak', providerAdmin: true });
+		const [plain] = registrationRows([req()]);
+		expect(plain).toMatchObject({ provider: null, providerAdmin: false });
+	});
+	it('pre-selects the groups the provider maps to, once, while they exist (#379)', () => {
+		const r = req({
+			group: { id: 3, name: 'Class' },
+			provider: { id: 1, name: 'Keycloak' },
+			providerGroups: [
+				{ id: 3, name: 'Class' },
+				{ id: 5, name: 'Staff' },
+				{ id: 9, name: 'Gone' }
+			]
+		});
+		expect(preselectedGroups(r, [1, 3, 5])).toEqual([3, 5]);
+		expect(preselectedWhy(r, 3)).toBe('from the invite');
+		expect(preselectedWhy(r, 5)).toBe('from Keycloak');
+		expect(preselectedWhy(r, 1)).toBe('');
 	});
 	it('pre-selects the invite group only while it exists', () => {
 		const r = req({ group: { id: 3, name: 'Class' } });
