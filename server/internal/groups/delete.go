@@ -44,6 +44,8 @@ func gone(table string) rule {
 var deleteRules = []rule{
 	gone("group_members"),
 	gone("invites"),
+	// A provider's group rules that grant this group (#379).
+	gone("oidc_group_rules"),
 	// A waiting sign-up from a group admin's invite stays in the queue
 	// without its group (#321).
 	{Rule: Rule{Table: "registration_requests", Keep: "a waiting sign-up stays in the queue without its group (#321)"},

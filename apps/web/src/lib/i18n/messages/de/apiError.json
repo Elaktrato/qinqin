@@ -134,6 +134,7 @@
 	"apiError.oidcAlreadyLinked": "Dein Konto ist bereits mit diesem Dienst verknüpft.",
 	"apiError.oidcHandoffInvalid": "Diese Anmeldung ist abgelaufen oder wurde woanders begonnen. Fang noch einmal an.",
 	"apiError.oidcNotLinked": "Mit diesem Konto ist noch kein qinqin-Konto verknüpft. Melde dich auf andere Weise an und verknüpfe dieses Konto unter Einstellungen, Konto.",
+	"apiError.oidcProviderDisabled": "Der Anmeldedienst dieser Registrierung ist ausgeschaltet, daher könnte sich das Konto nicht anmelden. Schalte den Dienst wieder ein oder lehne die Registrierung ab.",
 	"apiError.oidcSubjectTaken": "Dieses Konto ist bereits mit einem anderen qinqin-Konto verknüpft.",
 	"apiError.oidcUnavailable": "Anmeldedienste sind auf diesem Server nicht verfügbar.",
 	"apiError.oidcWrongAccount": "Das war ein anderes Konto. Bestätige mit dem Konto, das mit qinqin verknüpft ist.",

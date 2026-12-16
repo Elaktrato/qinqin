@@ -134,6 +134,7 @@
 	"apiError.oidcAlreadyLinked": "このサービスはすでに連携済みです。",
 	"apiError.oidcHandoffInvalid": "このログインは期限切れか、別のタブやブラウザで開始されたものです。最初からやり直してください。",
 	"apiError.oidcNotLinked": "このサービスのアカウントは、まだどのqinqinアカウントとも連携していません。別の方法でログインし、「設定」の「アカウント」で連携してください。",
+	"apiError.oidcProviderDisabled": "この申請のサインインサービスはオフになっているため、アカウントはサインインできません。サービスをオンに戻すか、申請を却下してください。",
 	"apiError.oidcSubjectTaken": "このサービスのアカウントは、すでに別のqinqinアカウントと連携しています。",
 	"apiError.oidcUnavailable": "このサーバーではログイン用サービスを使用できません。",
 	"apiError.oidcWrongAccount": "別のアカウントでログインしました。qinqinと連携しているアカウントで確認してください。",

@@ -11,7 +11,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `bad_credentials` | 401 | Wrong username or password at sign-in (anonymous step, not a lost session). |
 | `forbidden` | 403 | The route needs an administrator, or (on a group's group-admin routes, #313) a group admin of that group; a plain member of the group gets it, anyone outside the group gets not_found. |
 | `registration_closed` | 403 | Registration is closed: only an administrator creates accounts (the instance already has users and the mode is closed). |
-| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. |
+| `account_pending` | 403 | Sign-in with the right password of a sign-up that waits for an administrator's approval (#321, registrations.json): no session. Only after the right password; a wrong one is bad_credentials. Also POST /api/auth/oidc/complete for a provider account whose sign-up waits (#379, oidc.json), the first time and after. |
 | `queue_full` | 503 | Registration in the approval mode: 200 sign-ups already wait for approval (#321). Try again later. |
 | `invalid_message` | 422 | An administrator's message in a registration decision is longer than 500 characters or has control characters other than line breaks and tabs (#321). |
 | `invite_invalid` | 403 | The invite link is unknown, expired, used up or revoked (one code and one body for all four, so a guesser learns nothing). |
@@ -62,6 +62,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `invalid_provider` | 422 | A sign-in provider's settings are not valid; field names the slug, name, issuer (https without query or fragment; it cannot change), clientId or scopes. |
 | `provider_slug_taken` | 409 | Another sign-in provider already uses this short name. |
 | `provider_discovery_failed` | 422 | Saving an enabled provider: its issuer could not be discovered over HTTPS with the same issuer, an HTTPS token endpoint and keys, and S256 PKCE when it lists methods; reason is a word (issuer_mismatch, insecure, blocked, timeout, document, no_pkce, failed). Save it disabled to keep the settings. |
+| `oidc_provider_disabled` | 409 | Approving a sign-up through a sign-in provider that is turned off now (#379, registrations.json): the account could not sign in. Turn the provider on again, or deny the sign-up. |
 | `provider_has_links` | 409 | A sign-in provider with linked accounts cannot be deleted (links counts them); disable it instead. |
 | `confirmation_invalid` | 403 | The passkeyConfirmation or providerConfirmation (#337) of a sensitive action is unknown, expired (5 minutes), already used, or from another session or user. Confirm again. |
 | `email_login_unavailable` | 409 | Sign-in by emailed code is switched off (or the server has no mail): use the password. |

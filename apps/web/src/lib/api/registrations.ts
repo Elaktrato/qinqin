@@ -12,6 +12,12 @@ export interface RegistrationRequest {
 	expiresAt: string;
 	/** The group of a group admin's invite, pre-selected on approval. */
 	group: { id: number; name: string } | null;
+	/** The sign-in provider of a provider sign-up (#379); null (or missing, before contract 182) for a password one. */
+	provider?: { id: number; name: string } | null;
+	/** The groups the provider's groups claim maps to, pre-selected on approval. */
+	providerGroups?: { id: number; name: string }[];
+	/** The claim maps to the admin role, which an approval never gives. */
+	providerAdmin?: boolean;
 }
 
 export interface RegistrationList {

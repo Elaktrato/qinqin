@@ -6,7 +6,7 @@
 	import type { AdminGroup } from '#lib/api/groups.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { ActionPair, Button, Field, Sheet, SwitchRow } from '#lib/ui/index.ts';
-	import { MAX_MESSAGE, noMailReason, preselectedGroups } from './registrationsView';
+	import { MAX_MESSAGE, noMailReason, preselectedGroups, preselectedWhy } from './registrationsView';
 
 	let {
 		kind,
@@ -72,13 +72,24 @@
 
 <Sheet bind:open label={title} {title} onclose={() => !busy && finish(null)}>
 	<form class="stack" onsubmit={submit}>
-		<p class="muted">{approving ? t('admin.signups.approveWhat') : t('admin.signups.denyWhat')}</p>
+		<p class="muted">
+			{#if !approving}
+				{t('admin.signups.denyWhat')}
+			{:else if request.provider}
+				{t('admin.signups.approveWhatProvider', { provider: request.provider.name })}
+			{:else}
+				{t('admin.signups.approveWhat')}
+			{/if}
+		</p>
+		{#if approving && request.provider && request.providerAdmin}
+			<p class="muted" role="note">{t('admin.signups.providerAdmin', { provider: request.provider.name })}</p>
+		{/if}
 		{#if approving && groups.length > 0}
 			<div class="groups" role="group" aria-label={t('admin.signups.groups')}>
 				{#each groups as g (g.id)}
 					<SwitchRow
 						label={g.name}
-						sub={request.group?.id === g.id ? t('admin.signups.fromInvite') : undefined}
+						sub={preselectedWhy(request, g.id) || undefined}
 						checked={picked.includes(g.id)}
 						onchange={(on) => toggle(g.id, on)}
 					/>

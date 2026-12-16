@@ -12,6 +12,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Sign-ups through a sign-in provider wait for approval, and provider groups can map to qinqin groups (#379).** With
+  registration set to “With approval”, signing up through a provider that allows sign-ups now puts the person in the
+  sign-up queue like a password sign-up, instead of refusing them; approving links the new account to the provider.
+  Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
+  group or the server administrator role when the account is made. Only the listed values do anything, and an approval
+  never makes an administrator.
 - **A German or Japanese interface starts with less to download (#592).** The app no longer waits for the English
   texts (about 140 KB compressed) before it starts, except as a fallback for a language that is missing some texts.
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,

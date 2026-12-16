@@ -37,6 +37,9 @@ var (
 	ErrOIDCLinkNotFound     = errors.New("oidc link not found")
 	ErrOIDCSubjectTaken     = errors.New("oidc subject linked to another account")
 	ErrOIDCAlreadyLinked    = errors.New("account already linked to this provider")
+	// ErrOIDCProviderDisabled: a provider sign-up waits for a provider that
+	// is turned off now; its account could not sign in (#379).
+	ErrOIDCProviderDisabled = errors.New("oidc provider disabled")
 	ErrLastSignInMethod     = errors.New("last sign-in method")
 	// ErrNoSealer: a client secret cannot be stored without QINQIN_SECRET.
 	ErrNoSealer = errors.New("no QINQIN_SECRET to seal with")
@@ -82,8 +85,12 @@ type OIDCProvider struct {
 	Enabled     bool        `json:"enabled"`
 	AllowSignup bool        `json:"allowSignup"`
 	TrustMFA    bool        `json:"trustMfa"`
-	CreatedAt   string      `json:"createdAt"`
-	UpdatedAt   string      `json:"updatedAt"`
+	// GroupsClaim names the ID token claim read for GroupRules (#379); ""
+	// reads none.
+	GroupsClaim string          `json:"groupsClaim"`
+	GroupRules  []OIDCGroupRule `json:"groupRules"`
+	CreatedAt   string          `json:"createdAt"`
+	UpdatedAt   string          `json:"updatedAt"`
 	// Links counts the accounts linked to the provider; OnlyMethod those
 	// for whom it is the only way to sign in (no password, passkey or
 	// other link).
@@ -99,6 +106,8 @@ type OIDCProviderInput struct {
 	Scopes                       string
 	Enabled, AllowSignup         bool
 	TrustMFA                     bool
+	GroupsClaim                  string
+	GroupRules                   []OIDCGroupRuleInput
 }
 
 // OIDCProviderUpdate changes the fields that are set. The issuer and the
@@ -111,6 +120,9 @@ type OIDCProviderUpdate struct {
 	Enabled      *bool
 	AllowSignup  *bool
 	TrustMFA     *bool
+	GroupsClaim  *string
+	// GroupRules, when set, replace every rule.
+	GroupRules *[]OIDCGroupRuleInput
 }
 
 // OIDCProviders is the provider store with the sealers of QINQIN_SECRET
@@ -207,7 +219,7 @@ func cleanOIDCScopes(scopes string) (string, error) {
 }
 
 const oidcProviderCols = `p.id, p.slug, p.name, p.issuer, p.client_id, p.secret_ct, p.secret_nonce, p.secret_fp, p.scopes,
-	p.enabled, p.allow_signup, p.trust_mfa, p.created_at, p.updated_at,
+	p.enabled, p.allow_signup, p.trust_mfa, p.groups_claim, p.created_at, p.updated_at,
 	(SELECT COUNT(*) FROM oidc_links l WHERE l.provider_id = p.id),
 	(SELECT COUNT(*) FROM oidc_links l JOIN users u ON u.id = l.user_id
 	 WHERE l.provider_id = p.id AND u.hash = ''
@@ -224,11 +236,12 @@ func (s *OIDCProviders) scan(sc interface{ Scan(...any) error }) (oidcRow, error
 	var r oidcRow
 	var fp sql.NullString
 	err := sc.Scan(&r.p.ID, &r.p.Slug, &r.p.Name, &r.p.Issuer, &r.p.ClientID, &r.ct, &r.nonce, &fp, &r.p.Scopes,
-		&r.p.Enabled, &r.p.AllowSignup, &r.p.TrustMFA, &r.p.CreatedAt, &r.p.UpdatedAt, &r.p.Links, &r.p.OnlyMethod)
+		&r.p.Enabled, &r.p.AllowSignup, &r.p.TrustMFA, &r.p.GroupsClaim, &r.p.CreatedAt, &r.p.UpdatedAt, &r.p.Links, &r.p.OnlyMethod)
 	if err != nil {
 		return r, err
 	}
 	r.fp = fp.String
+	r.p.GroupRules = []OIDCGroupRule{}
 	r.p.Secret = SecretNone
 	if len(r.ct) > 0 {
 		r.p.Secret = SecretSet
@@ -267,7 +280,19 @@ func (s *OIDCProviders) List(ctx context.Context) ([]OIDCProvider, error) {
 		}
 		out = append(out, r.p)
 	}
-	return out, rows.Err()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	rules, err := oidcGroupRules(ctx, s.DB)
+	if err != nil {
+		return nil, err
+	}
+	for i := range out {
+		if rs := rules[out[i].ID]; rs != nil {
+			out[i].GroupRules = rs
+		}
+	}
+	return out, nil
 }
 
 func (s *OIDCProviders) row(ctx context.Context, where string, arg any) (oidcRow, error) {
@@ -277,6 +302,13 @@ func (s *OIDCProviders) row(ctx context.Context, where string, arg any) (oidcRow
 	}
 	if err != nil {
 		return oidcRow{}, fmt.Errorf("load oidc provider: %w", err)
+	}
+	rules, err := oidcGroupRules(ctx, s.DB)
+	if err != nil {
+		return oidcRow{}, err
+	}
+	if rs := rules[r.p.ID]; rs != nil {
+		r.p.GroupRules = rs
 	}
 	return r, nil
 }
@@ -352,6 +384,14 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	if err != nil {
 		return OIDCProvider{}, err
 	}
+	claim, err := cleanOIDCGroupsClaim(in.GroupsClaim)
+	if err != nil {
+		return OIDCProvider{}, err
+	}
+	rules, err := cleanOIDCGroupRules(ctx, s.DB, in.GroupRules)
+	if err != nil {
+		return OIDCProvider{}, err
+	}
 	if in.ClientSecret != nil && *in.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer
 	}
@@ -361,8 +401,8 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	}
 	defer tx.Rollback()
 	at := now()
-	res, err := tx.ExecContext(ctx, `INSERT INTO oidc_providers (slug, name, issuer, client_id, scopes, enabled, allow_signup, trust_mfa, created_at, updated_at)
-		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, slug, name, in.Issuer, clientID, scopes, in.Enabled, in.AllowSignup, in.TrustMFA, at, at)
+	res, err := tx.ExecContext(ctx, `INSERT INTO oidc_providers (slug, name, issuer, client_id, scopes, enabled, allow_signup, trust_mfa, groups_claim, created_at, updated_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`, slug, name, in.Issuer, clientID, scopes, in.Enabled, in.AllowSignup, in.TrustMFA, claim, at, at)
 	if isUniqueViolation(err) {
 		return OIDCProvider{}, ErrOIDCSlugTaken
 	}
@@ -370,6 +410,9 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 		return OIDCProvider{}, fmt.Errorf("insert oidc provider: %w", err)
 	}
 	id, _ := res.LastInsertId()
+	if err := replaceOIDCGroupRules(ctx, tx, id, rules); err != nil {
+		return OIDCProvider{}, err
+	}
 	if in.ClientSecret != nil && *in.ClientSecret != "" {
 		if err := s.sealSecret(ctx, tx, id, *in.ClientSecret); err != nil {
 			return OIDCProvider{}, err
@@ -411,6 +454,17 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 	if up.TrustMFA != nil {
 		cur.TrustMFA = *up.TrustMFA
 	}
+	if up.GroupsClaim != nil {
+		if cur.GroupsClaim, err = cleanOIDCGroupsClaim(*up.GroupsClaim); err != nil {
+			return OIDCProvider{}, err
+		}
+	}
+	var rules []OIDCGroupRuleInput
+	if up.GroupRules != nil {
+		if rules, err = cleanOIDCGroupRules(ctx, s.DB, *up.GroupRules); err != nil {
+			return OIDCProvider{}, err
+		}
+	}
 	if up.ClientSecret != nil && *up.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer
 	}
@@ -420,8 +474,14 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 	}
 	defer tx.Rollback()
 	if _, err := tx.ExecContext(ctx, `UPDATE oidc_providers SET name = ?, client_id = ?, scopes = ?, enabled = ?, allow_signup = ?,
-		trust_mfa = ?, updated_at = ? WHERE id = ?`, cur.Name, cur.ClientID, cur.Scopes, cur.Enabled, cur.AllowSignup, cur.TrustMFA, now(), id); err != nil {
+		trust_mfa = ?, groups_claim = ?, updated_at = ? WHERE id = ?`, cur.Name, cur.ClientID, cur.Scopes, cur.Enabled, cur.AllowSignup, cur.TrustMFA,
+		cur.GroupsClaim, now(), id); err != nil {
 		return OIDCProvider{}, fmt.Errorf("update oidc provider: %w", err)
+	}
+	if up.GroupRules != nil {
+		if err := replaceOIDCGroupRules(ctx, tx, id, rules); err != nil {
+			return OIDCProvider{}, err
+		}
 	}
 	if up.ClientSecret != nil {
 		if err := s.sealSecret(ctx, tx, id, *up.ClientSecret); err != nil {
@@ -436,16 +496,28 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 
 // Delete removes a provider without links (ErrOIDCProviderHasLinks
 // otherwise: unlinking is each person's decision, and it could strand a
-// provider-only account).
+// provider-only account), with its group rules and the sign-ups through it
+// that wait for approval (they could never sign in).
 func (s *OIDCProviders) Delete(ctx context.Context, id int64) error {
-	res, err := s.DB.ExecContext(ctx, `DELETE FROM oidc_providers WHERE id = ?1
+	tx, err := s.DB.BeginTx(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("begin delete oidc provider: %w", err)
+	}
+	defer tx.Rollback()
+	res, err := tx.ExecContext(ctx, `DELETE FROM oidc_providers WHERE id = ?1
 		AND NOT EXISTS (SELECT 1 FROM oidc_links WHERE provider_id = ?1)`, id)
 	if err != nil {
 		return fmt.Errorf("delete oidc provider: %w", err)
 	}
 	if n, _ := res.RowsAffected(); n == 1 {
-		return nil
+		for _, q := range []string{`DELETE FROM oidc_group_rules WHERE provider_id = ?`, `DELETE FROM registration_requests WHERE oidc_provider_id = ?`} {
+			if _, err := tx.ExecContext(ctx, q, id); err != nil {
+				return fmt.Errorf("delete oidc provider: %w", err)
+			}
+		}
+		return tx.Commit()
 	}
+	tx.Rollback()
 	if _, err := s.Get(ctx, id); err != nil {
 		return err
 	}
@@ -678,9 +750,13 @@ func HasPassword(ctx context.Context, q dbx.Querier, userID int64) (bool, error)
 
 // CreateOIDCUser creates a password-less account linked to a provider's
 // subject in one transaction, spending invite when it is not "" (a group
-// invite joins the group). The email is stored unverified. Audited
-// oidc_user_created.
-func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUser, providerID int64, subject string, email *string) (model.User, error) {
+// invite joins the group). The email is stored unverified. groups are the
+// values of the provider's groups claim (#379): what the rules map them to
+// is read inside the transaction, after its first write (so a rule removed
+// meanwhile grants nothing), its groups joined and the admin role given
+// when a rule says so. ErrOIDCNotLinked when the provider was disabled or
+// closed to sign-ups meanwhile. Audited oidc_user_created.
+func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUser, providerID int64, subject string, email *string, groups []string) (model.User, error) {
 	nu.Hash, nu.EmailVerified, nu.Admin, nu.MustChange = "", false, false, false
 	tx, err := sqlDB.BeginTx(ctx, nil)
 	if err != nil {
@@ -699,15 +775,26 @@ func CreateOIDCUser(ctx context.Context, sqlDB *sql.DB, invite string, nu NewUse
 	if _, err := addOIDCLink(ctx, tx, u.ID, providerID, subject, email); err != nil {
 		return model.User{}, err
 	}
-	slug, err := providerSlug(ctx, tx, providerID)
+	var slug string
+	switch err := tx.QueryRowContext(ctx, `SELECT slug FROM oidc_providers WHERE id = ? AND enabled = 1 AND allow_signup = 1`, providerID).Scan(&slug); {
+	case errors.Is(err, sql.ErrNoRows):
+		return model.User{}, ErrOIDCNotLinked
+	case err != nil:
+		return model.User{}, fmt.Errorf("check provider: %w", err)
+	}
+	grant, err := MapOIDCGroups(ctx, tx, providerID, groups)
 	if err != nil {
 		return model.User{}, err
 	}
 	if err := Audit(ctx, tx, AuditEvent{Action: "oidc_user_created", ActorID: u.ID, TargetID: &u.ID, Detail: map[string]any{"provider": slug}}); err != nil {
 		return model.User{}, err
 	}
+	if err := applyOIDCGrant(ctx, tx, u.ID, slug, grant); err != nil {
+		return model.User{}, err
+	}
 	if err := tx.Commit(); err != nil {
 		return model.User{}, fmt.Errorf("commit oidc registration: %w", err)
 	}
+	u.Admin = u.Admin || grant.Admin
 	return u, nil
 }
