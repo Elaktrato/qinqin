@@ -516,15 +516,24 @@ func ownerOf(path string) (int, bool) {
 	return owner(st), true
 }
 
+// foreignDatabase reports the first of the database's files (qinqin.db and
+// its -wal and -shm) in dir that uid does not own.
+func foreignDatabase(dir string, uid int) (string, int, bool) {
+	for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
+		if o, ok := ownerOf(filepath.Join(dir, name)); ok && o != uid {
+			return name, o, true
+		}
+	}
+	return "", 0, false
+}
+
 // foreignEntry reports the first database file directly in dir (no link
 // followed) that uid does not own, with its owner: the server cannot run
 // without writing those. Other entries another user owns (a mount point such
 // as backups/ or updates/, lost+found) are only logged.
 func foreignEntry(dir string, uid int) (string, int, bool) {
-	for _, name := range []string{"qinqin.db", "qinqin.db-wal", "qinqin.db-shm"} {
-		if o, ok := ownerOf(filepath.Join(dir, name)); ok && o != uid {
-			return name, o, true
-		}
+	if name, o, found := foreignDatabase(dir, uid); found {
+		return name, o, true
 	}
 	entries, err := os.ReadDir(dir)
 	if err != nil {
