@@ -67,6 +67,29 @@ describe('SavedFiltersStore.store', () => {
 		expect(options).toMatchObject({ method: 'PUT', body: { filters: [verbs] } });
 	});
 
+	it('keeps the list of the workspace shown when a write for another one lands', async () => {
+		let current = 7;
+		const api = fakeApi({ [`PUT /api/rows/${CARD_FILTERS_KEY}`]: () => void (current = 8) });
+		const store = new SavedFiltersStore(api, () => current);
+		expect(await store.store(7, [verbs])).toBe('stored');
+		expect(store.list).toEqual([]);
+	});
+
+	it('a slow read that lands after a write does not replace the stored list', async () => {
+		let answer!: (rows: unknown) => void;
+		const nouns: SavedFilter = { id: 'f2', name: 'Nouns', query: 'tag=nouns' };
+		const api = fakeApi({
+			'GET /api/rows': () => new Promise((res) => (answer = res)),
+			[`PUT /api/rows/${CARD_FILTERS_KEY}`]: null
+		});
+		const store = new SavedFiltersStore(api, () => 7);
+		store.load(7);
+		expect(await store.store(7, [verbs, nouns])).toBe('stored');
+		answer(listed(7, [verbs]));
+		await settle();
+		expect(store.list).toEqual([verbs, nouns]);
+	});
+
 	it('stores nothing without a workspace', async () => {
 		const api = fakeApi();
 		const store = new SavedFiltersStore(api, () => null);

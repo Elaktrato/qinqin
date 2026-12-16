@@ -16,6 +16,7 @@ function setup(over: Partial<BulkRunDeps> = {}) {
 		reload: vi.fn<BulkRunDeps['reload']>(async () => undefined),
 		deckName: (id: string) => `Deck ${id}`,
 		onDeleted: vi.fn<BulkRunDeps['onDeleted']>(),
+		current: () => 7 as number | null,
 		...over
 	};
 	return { timers, deps, bulk: new BulkRun(deps) };
@@ -121,10 +122,45 @@ describe('BulkRun.run', () => {
 	});
 
 	it('clears the last error and undo when a new change starts', async () => {
-		const { bulk } = setup();
+		let seen: unknown = 'unset';
+		const { bulk } = setup({
+			bulk: async () => {
+				seen = { error: bulk.error, undo: bulk.undo };
+				return [];
+			}
+		});
 		bulk.error = 'old';
+		bulk.undo = { ws: 7, rows: [card({ id: 'z' })], revive: false, text: 'old' };
 		await bulk.run(7, { type: 'suspend' }, ['a']);
+		expect(seen).toEqual({ error: '', undo: null });
 		expect(bulk.error).toBe('');
+		expect(bulk.undo).toBeNull();
+	});
+
+	it('neither reloads nor offers the undo when the workspace changed during the write', async () => {
+		let current: number | null = 7;
+		const { deps, bulk } = setup({
+			current: () => current,
+			bulk: async (_ws, ids) => {
+				current = 8;
+				return ids.map((id) => card({ id }));
+			}
+		});
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		expect(deps.reload).not.toHaveBeenCalled();
+		expect(bulk.undo).toBeNull();
+	});
+});
+
+describe('BulkRun.follow', () => {
+	it("drops the undo of another workspace's change and keeps its own", async () => {
+		const { timers, bulk } = setup();
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		bulk.follow(7);
+		expect(bulk.undo).not.toBeNull();
+		bulk.follow(8);
+		expect(bulk.undo).toBeNull();
+		expect(timers.pending()).toBe(0);
 	});
 });
 
@@ -151,13 +187,6 @@ describe('the undo toast', () => {
 		expect(bulk.undo).toBeNull();
 	});
 
-	it('arms no timer for a change made while paused', async () => {
-		const { timers, bulk } = setup();
-		bulk.pause();
-		await bulk.run(7, { type: 'suspend' }, ['a']);
-		expect(timers.pending()).toBe(0);
-	});
-
 	it('undoLast writes the rows back and reloads', async () => {
 		const { timers, deps, bulk } = setup();
 		await bulk.run(7, { type: 'delete' }, ['a']);
@@ -166,6 +195,39 @@ describe('the undo toast', () => {
 		expect(bulk.undo).toBeNull();
 		expect(timers.pending()).toBe(0);
 		expect(deps.reload).toHaveBeenCalledTimes(2);
+	});
+
+	it('a toast paused by the Undo click does not keep the next toast from going', async () => {
+		// Clicking Undo enters the toast (pause) and then removes it: no pointerleave or focusout follows.
+		const { timers, bulk } = setup();
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		bulk.pause();
+		await bulk.undoLast();
+		await bulk.run(7, { type: 'suspend' }, ['b']);
+		timers.advance(UNDO_MS);
+		expect(bulk.undo).toBeNull();
+	});
+
+	it('a new change does not inherit the pause of the toast it replaces', async () => {
+		// The bulk bar is outside the toast: a change starts after the pointer and the focus left it.
+		const { timers, bulk } = setup();
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		bulk.pause();
+		await bulk.run(7, { type: 'suspend' }, ['b']);
+		timers.advance(UNDO_MS);
+		expect(bulk.undo).toBeNull();
+	});
+
+	it('undoLast does not reload a workspace no longer shown', async () => {
+		let current: number | null = 7;
+		const restore = vi.fn<BulkRunDeps['restore']>(async () => {
+			current = 8;
+		});
+		const { deps, bulk } = setup({ current: () => current, restore });
+		await bulk.run(7, { type: 'suspend' }, ['a']);
+		await bulk.undoLast();
+		expect(restore).toHaveBeenCalled();
+		expect(deps.reload).toHaveBeenCalledTimes(1);
 	});
 
 	it('undoLast without an undo does nothing', async () => {

@@ -57,6 +57,19 @@ describe('SearchBox', () => {
 		expect(box.text).toBe('typed');
 	});
 
+	it('a saved filter set within the pause is not replaced by the pending keystroke', () => {
+		const { timers, commit, box } = setup();
+		box.input('ca');
+		box.set('tag:verbs');
+		timers.advance(SEARCH_PAUSE_MS);
+		expect(commit).not.toHaveBeenCalled();
+		expect(box.text).toBe('tag:verbs');
+		// The address following the filter is the page's own write: what is typed by then stays.
+		box.input('tag:verbs ca');
+		box.follow('tag:verbs');
+		expect(box.text).toBe('tag:verbs ca');
+	});
+
 	it('dispose cancels the pending write', () => {
 		const { timers, box } = setup();
 		box.input('c');

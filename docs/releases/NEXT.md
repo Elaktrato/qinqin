@@ -50,6 +50,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   server exiting.
 - **Deleting a group clears its accepted-correction notices (#591).** A member's inbox no longer keeps "your
   correction was accepted" items for a deleted group's corrections, which opened nothing and named the gone group.
+- **Card browser fixes (#593).** The undo toast always closes again after you use Undo. Switching workspace during a
+  bulk change no longer shows the old workspace's cards or its undo, and a saved filter you pick right after typing
+  in the search field is no longer replaced by what you typed.
 
 ## Security
 

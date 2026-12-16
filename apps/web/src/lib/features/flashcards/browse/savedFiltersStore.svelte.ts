@@ -13,6 +13,8 @@ export class SavedFiltersStore {
 	list = $state.raw<SavedFilter[]>([]);
 	#api: Api;
 	#current: () => number | null;
+	/** Counts the reads and writes: only the latest one's list is kept (a slow read must not undo a write). */
+	#seq = 0;
 
 	/** `current` is the workspace shown now: an answer for another one is dropped. */
 	constructor(api: Api, current: () => number | null) {
@@ -22,12 +24,13 @@ export class SavedFiltersStore {
 
 	/** Reads workspace `ws`'s saved filters (none until they arrive; none on a failure). */
 	load(ws: number | null): void {
+		const mine = ++this.#seq;
 		this.list = [];
 		if (ws === null) return;
 		keyedData(ws, this.#api)
 			.find(CARD_FILTERS_KEY)
 			.then((value) => {
-				if (ws === this.#current()) this.list = parseSavedFilters(value);
+				if (mine === this.#seq && ws === this.#current()) this.list = parseSavedFilters(value);
 			})
 			.catch(() => undefined);
 	}
@@ -37,7 +40,10 @@ export class SavedFiltersStore {
 		if (ws === null) return 'no-workspace';
 		try {
 			await keyedData(ws, this.#api).put(CARD_FILTERS_KEY, savedFiltersData(next));
-			this.list = next;
+			if (ws === this.#current()) {
+				this.#seq++;
+				this.list = next;
+			}
 			return 'stored';
 		} catch (err) {
 			return { error: errorText(err, t('flashcards.browse.saved.failed')) };

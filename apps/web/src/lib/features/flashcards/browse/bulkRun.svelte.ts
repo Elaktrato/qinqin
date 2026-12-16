@@ -26,6 +26,8 @@ export interface BulkRunDeps {
 	restore(ws: number, rows: readonly StudyCard[], opts: { revive: boolean } & BulkOptions): Promise<void>;
 	/** Reloads the workspace's cards after a write (forced). */
 	reload(ws: number): Promise<void>;
+	/** The workspace shown now: a write that ends after a switch neither reloads nor offers its undo. */
+	current(): number | null;
 	/** A deck's name, for the toast of a move. */
 	deckName(id: string): string;
 	/** The cards a delete removed (they leave the selection). */
@@ -45,6 +47,25 @@ export class BulkRun {
 		this.#deps = deps;
 	}
 
+	/** Offers the undo of `slot`, unless the workspace changed while it was written. */
+	#offer(slot: UndoSlot): void {
+		if (slot.ws !== this.#deps.current()) return;
+		this.undo = slot;
+		this.#arm();
+	}
+
+	/** Reloads `ws`, unless another workspace is shown now (its cards must not replace the new ones). */
+	async #reload(ws: number): Promise<void> {
+		if (ws === this.#deps.current()) await this.#deps.reload(ws);
+	}
+
+	/** The toast is gone: nothing holds it any more (an Undo click leaves no pointerleave or focusout behind). */
+	#dropToast(): void {
+		this.undo = null;
+		this.#paused = false;
+		this.#deps.timers.clear(this.#timer);
+	}
+
 	#arm(): void {
 		this.#deps.timers.clear(this.#timer);
 		if (!this.#paused) this.#timer = this.#deps.timers.set(() => (this.undo = null), UNDO_MS);
@@ -57,38 +78,35 @@ export class BulkRun {
 		if (ws === null || ids.length === 0 || this.busy) return;
 		this.busy = true;
 		this.error = '';
-		this.undo = null;
-		this.#deps.timers.clear(this.#timer);
+		this.#dropToast();
 		const asked = new Set(ids);
 		const target = change.type === 'move' ? this.#deps.deckName(change.deckId) : '';
 		try {
 			const before = await this.#deps.bulk(ws, ids, change, { onProgress: this.#onProgress });
 			const count = before.filter((row) => asked.has(row.id)).length || before.length;
 			if (before.length > 0) {
-				this.undo = {
+				this.#offer({
 					ws,
 					rows: before,
 					revive: change.type === 'delete',
 					text: doneText(change, count, target)
-				};
-				this.#arm();
+				});
 			}
 			if (change.type === 'delete') this.#deps.onDeleted(asked);
 		} catch (err) {
 			this.error = errorText(err, t('flashcards.browse.failed'));
 			if (err instanceof PartialCardsError && err.rows.length > 0) {
-				this.undo = {
+				this.#offer({
 					ws,
 					rows: err.rows,
 					revive: change.type === 'delete',
 					text: doneText(change, err.rows.length, target)
-				};
-				this.#arm();
+				});
 			}
 		} finally {
 			this.busy = false;
 			this.progress = null;
-			await this.#deps.reload(ws);
+			await this.#reload(ws);
 		}
 	}
 
@@ -96,8 +114,7 @@ export class BulkRun {
 	async undoLast(): Promise<void> {
 		const slot = this.undo;
 		if (slot === null || this.busy) return;
-		this.undo = null;
-		this.#deps.timers.clear(this.#timer);
+		this.#dropToast();
 		this.busy = true;
 		try {
 			await this.#deps.restore(slot.ws, slot.rows, { revive: slot.revive, onProgress: this.#onProgress });
@@ -106,7 +123,7 @@ export class BulkRun {
 		} finally {
 			this.busy = false;
 			this.progress = null;
-			await this.#deps.reload(slot.ws);
+			await this.#reload(slot.ws);
 		}
 	}
 
@@ -120,6 +137,11 @@ export class BulkRun {
 	resume(): void {
 		this.#paused = false;
 		this.#arm();
+	}
+
+	/** The page now shows workspace `ws`: the undo of another workspace's change goes. */
+	follow(ws: number | null): void {
+		if (this.undo !== null && this.undo.ws !== ws) this.#dropToast();
 	}
 
 	dispose(): void {

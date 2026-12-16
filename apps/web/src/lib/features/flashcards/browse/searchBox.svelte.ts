@@ -30,6 +30,13 @@ export class SearchBox {
 		this.#timer = this.#timers.set(() => this.#commit(value), SEARCH_PAUSE_MS);
 	}
 
+	/** A saved filter sets the text: a pending keystroke's write must not replace it. */
+	set(q: string): void {
+		this.#timers.clear(this.#timer);
+		this.text = q;
+		this.#sent = q;
+	}
+
 	/** The page is writing `q` to the address. */
 	sent(q: string): void {
 		this.#sent = q;

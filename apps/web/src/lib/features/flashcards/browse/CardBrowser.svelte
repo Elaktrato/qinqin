@@ -203,8 +203,13 @@
 		bulk: (ws, ids, change, opts) => bulkCards(session.study, ws, ids, change, opts),
 		restore: (ws, rows, opts) => bulkRestore(session.study, ws, rows, opts),
 		reload: (ws) => store.load(ws, true),
+		current: () => workspaceId,
 		deckName: (id) => deckName(id),
 		onDeleted: (ids) => selection.drop(ids)
+	});
+	$effect(() => {
+		const ws = workspaceId;
+		untrack(() => bulk.follow(ws));
 	});
 	const run = (change: BulkChange, ids: readonly string[]): Promise<void> =>
 		bulk.run(data?.workspaceId ?? null, change, ids);
@@ -252,7 +257,7 @@
 		const next = choiceQuery(id, saved.list);
 		if (next === null) return;
 		setQuery(next);
-		search.text = next.q;
+		search.set(next.q);
 	}
 
 	async function storeSaved(next: SavedFilter[]): Promise<boolean> {
