@@ -96,68 +96,88 @@ func (s *studyAPI) handleAISpeak(w http.ResponseWriter, r *http.Request) {
 		writeSpeech(w, mediaType, audio, "hit")
 		return
 	}
-	release, err := s.ai.Limiter.AcquireSpeech(r.Context(), u.ID)
+	clip, err := s.speakFresh(r, u.ID, spec, speechAsk{text: text, lang: lang, model: model, voice: voice, key: key})
 	if err != nil {
 		writeAIError(w, r, err)
 		return
+	}
+	writeSpeech(w, clip.mediaType, clip.audio, clip.cache)
+}
+
+// speechAsk is what a fresh clip is made from.
+type speechAsk struct {
+	text, lang, model, voice, key string
+}
+
+// spokenClip is the audio a speech call made, or a clip found after the
+// server's key forced its default model (cache "hit").
+type spokenClip struct {
+	audio            []byte
+	mediaType, cache string
+}
+
+// speakFresh takes the speech lane, makes one speech call and stores the clip.
+// The lane is released when it returns, before the answer is written, as
+// runAI does, so a request the learner sends on the answer is not refused as
+// still in flight.
+func (s *studyAPI) speakFresh(r *http.Request, userID int64, spec ai.ProviderSpec, in speechAsk) (spokenClip, error) {
+	release, err := s.ai.Limiter.AcquireSpeech(r.Context(), userID)
+	if err != nil {
+		return spokenClip{}, err
 	}
 	defer release()
 	// Only a call that may run decrypts the key. #319 and #342, as runAI:
 	// the person's own key for the voice's provider, else the server's.
-	source, err := s.speechSource(r.Context(), u.ID, spec.ID)
+	source, err := s.speechSource(r.Context(), userID, spec.ID)
 	if err != nil {
-		writeAIError(w, r, err)
-		return
+		return spokenClip{}, err
 	}
+	model, key := in.model, in.key
 	// #342: on the server's key the provider's default speech model speaks,
 	// as the administrator's model choice does for text: a member cannot
 	// pick a pricier model on the administrator's account.
 	if source == ai.SourceServer && model != spec.Speech.DefaultModel {
 		model = spec.Speech.DefaultModel
-		key = aispeech.Key(text, lang, spec.ID, model, voice, aispeech.GenerationSpeed)
-		cached, cachedType, hit, err := s.speech.Get(r.Context(), u.ID, key)
+		key = aispeech.Key(in.text, in.lang, spec.ID, model, in.voice, aispeech.GenerationSpeed)
+		cached, cachedType, hit, err := s.speech.Get(r.Context(), userID, key)
 		if err != nil {
-			writeInternal(w, r, err)
-			return
+			return spokenClip{}, err
 		}
 		if hit {
-			writeSpeech(w, cachedType, cached, "hit")
-			return
+			return spokenClip{audio: cached, mediaType: cachedType, cache: "hit"}, nil
 		}
 	}
 	var speaker ai.Speaker
 	var creds ai.Credentials
 	if source == ai.SourceServer {
-		if err = s.checkBudget(r.Context(), u.ID); err == nil {
+		if err = s.checkBudget(r.Context(), userID); err == nil {
 			speaker, spec, creds, err = s.ai.ServerSpeakerFor(r.Context(), spec.ID)
 		}
 	} else {
-		speaker, spec, creds, err = s.ai.SpeakerFor(r.Context(), u.ID, spec.ID)
+		speaker, spec, creds, err = s.ai.SpeakerFor(r.Context(), userID, spec.ID)
 	}
 	if err != nil {
-		writeAIError(w, r, err)
-		return
+		return spokenClip{}, err
 	}
 	creds.Model = model
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), aiProviderTimeout)
 	defer cancel()
-	reply, err := speaker.Speak(ctx, creds, ai.SpeakRequest{Text: text, Language: lang, Voice: voice, Speed: 1})
+	reply, err := speaker.Speak(ctx, creds, ai.SpeakRequest{Text: in.text, Language: in.lang, Voice: in.voice, Speed: 1})
 	if err == nil && (len(reply.Audio) == 0 || len(reply.Audio) > ai.MaxSpeechBytes || (reply.Ext != "mp3" && reply.Ext != "wav")) {
 		err = ai.ErrBadReply
 	}
-	s.recordAICalls(ctx, u.ID, ai.KindSpeak, spec.ID, model, source, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
+	s.recordAICalls(ctx, userID, ai.KindSpeak, spec.ID, model, source, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
 	if err != nil {
 		// Never err.Error(): provider errors can carry request details.
 		log.Printf("ai speak failed: provider=%s code=%q", spec.ID, ai.Code(err))
-		writeAIError(w, r, err)
-		return
+		return spokenClip{}, err
 	}
-	clip := aispeech.Clip{Key: key, Provider: spec.ID, Model: model, Voice: voice, Lang: lang, MediaType: reply.MediaType, Ext: reply.Ext}
-	if err := s.speech.Put(ctx, u.ID, clip, reply.Audio); err != nil {
+	clip := aispeech.Clip{Key: key, Provider: spec.ID, Model: model, Voice: in.voice, Lang: in.lang, MediaType: reply.MediaType, Ext: reply.Ext}
+	if err := s.speech.Put(ctx, userID, clip, reply.Audio); err != nil {
 		// The learner still hears it; the next play makes it again.
-		log.Printf("ai speak: store the clip of user %d: %v", u.ID, err)
+		log.Printf("ai speak: store the clip of user %d: %v", userID, err)
 	}
-	writeSpeech(w, reply.MediaType, reply.Audio, "miss")
+	return spokenClip{audio: reply.Audio, mediaType: reply.MediaType, cache: "miss"}, nil
 }
 
 func writeSpeech(w http.ResponseWriter, mediaType string, audio []byte, cache string) {
