@@ -23,6 +23,9 @@ type authAPI struct {
 	oidcPolicy     netguard.GuardPolicy
 	oidcClientOnce sync.Once
 	oidcClient     *http.Client
+	// oauthEndpoints replaces the built-in adapters' endpoints (#343; tests
+	// point them at a fake provider).
+	oauthEndpoints map[string]OAuthEndpoints
 	mailDownLog    sync.Once // logs the mail-outage sign-in refusal once per start
 }
 

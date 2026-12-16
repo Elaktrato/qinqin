@@ -112,7 +112,6 @@ Planned, not scheduled; each issue holds the detail.
 - Interface languages: Chinese (#143, #146).
 - Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script forms (#312), Mandarin recordings
   (#237).
-- Accounts: more sign-in providers (#343).
 - Security: post-quantum signatures, a watch list (#423).
 - Store presence: Play Store and F-Droid (#149).
 
