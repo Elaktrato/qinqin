@@ -135,6 +135,7 @@
 	"apiError.oidcAlreadyLinked": "Your account is already linked to this service.",
 	"apiError.oidcHandoffInvalid": "This sign-in has expired or was started elsewhere. Start again.",
 	"apiError.oidcNotLinked": "No qinqin account is linked to this account yet. Sign in another way and link it under Settings, Account.",
+	"apiError.oidcProviderDisabled": "This sign-up's sign-in service is turned off, so the account could not sign in. Turn the service on again, or deny the sign-up.",
 	"apiError.oidcSubjectTaken": "This account is already linked to another qinqin account.",
 	"apiError.oidcUnavailable": "Sign-in services are not available on this server.",
 	"apiError.oidcWrongAccount": "That was a different account. Confirm with the account that is linked to qinqin.",

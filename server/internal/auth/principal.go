@@ -56,7 +56,7 @@ func (p *Principal) Restriction() string {
 // termsPendingSQL is the column of the principal queries that answers the
 // version of the terms the user (users.id) has yet to accept: the published
 // version while acceptance is required and the user has not accepted it, 0
-// otherwise (#339; the tables are internal/branding's, migration 130).
+// otherwise (#339; the tables are internal/branding's, migration 131).
 const termsPendingSQL = `COALESCE((SELECT b.terms_version FROM branding b
 		WHERE b.id = 1 AND b.terms_required = 1 AND b.terms_version > 0
 		  AND NOT EXISTS (SELECT 1 FROM terms_acceptances ta WHERE ta.user_id = users.id AND ta.version = b.terms_version)), 0)`

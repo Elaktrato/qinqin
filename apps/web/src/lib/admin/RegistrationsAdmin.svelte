@@ -67,7 +67,15 @@
 				<li>
 					<Row
 						label={row.username}
-						sub={[row.email, row.when, row.group ? t('admin.signups.groupChip', { group: row.group }) : '']
+						sub={[
+							row.email,
+							row.provider ? t('admin.signups.viaProvider', { provider: row.provider }) : '',
+							row.when,
+							row.group ? t('admin.signups.groupChip', { group: row.group }) : '',
+							row.provider && row.providerAdmin
+								? t('admin.signups.providerAdminChip', { provider: row.provider })
+								: ''
+						]
 							.filter(Boolean)
 							.join(' · ')}
 					/>

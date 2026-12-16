@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## #339 — branding and legal pages (contract 182)
+## #339 — branding and legal pages (contract 183)
 
 - **New folder `branding/`** (`branding.json`): `GET /api/branding`, `GET /api/branding/logo`,
   `GET /api/legal/{kind}` (public); `GET/PATCH /api/admin/branding`, `POST/DELETE /api/admin/branding/logo`,
@@ -22,6 +22,26 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Activity log:** `branding_changed` (`field`, `enabled`) and `legal_page_changed` (`kind`, `count`,
   `termsVersion`); the detail vocabulary gains `termsVersion`.
 - **Backup:** `account.json` gains `termsAccepted` (`[{version, acceptedAt}]`, left out when empty).
+
+## #379 — provider sign-ups in the approval queue, group claims (contract 182)
+
+- **`POST /api/auth/oidc/complete`** (`auth/oidc.json`): in the approval registration mode, a sign-up through a
+  provider that allows sign-ups waits for an administrator like a password one: 403 `account_pending` (then and at
+  every later sign-in while it waits), behind the sign-up throttles and the queue cap. A server admin's invite makes
+  the account at once, a group admin's queues it. `provider_account_exists` is told in the approval mode as in the
+  open mode. A client shows `account_pending` as it does for a password sign-in.
+- **`GET /api/admin/registrations`** (`auth/registrations.json`): each request gains `provider` (`{id, name}` or
+  null), `providerGroups` (`[{id, name}]`, pre-selected on approval) and `providerAdmin`. Approving a provider sign-up
+  makes an account without a password linked to the provider account (409 `oidc_subject_taken` when another account
+  linked it meanwhile, 409 `oidc_provider_disabled` while the provider is turned off); it never gives the admin
+  role. A client reads missing members as null, `[]` and false.
+- **`/api/admin/oidc/providers`** (`auth/oidc.json`): a provider gains `groupsClaim` and `groupRules`
+  (`[{value, group: {id, name} | null, admin}]`); POST and PUT take `groupsClaim` and `groupRules`
+  (`[{value, groupId} | {value, admin: true}]`, a PUT replaces them all). Only an exact value a rule names grants
+  anything, applied when an account is made through the provider. 422 `invalid_provider` with field `groupsClaim` or
+  `groupRules`. A changed claim or rules need re-authentication (`auth/admin-reauth.json` oidcProvider).
+- **Activity log:** a sign-up through a provider that maps to groups or the admin role logs `group_member_added`
+  (`groupId`, `provider`) and `admin_granted` (`provider`), with the new account as actor and target.
 
 ## #583 — audit gaps (contract 181)
 

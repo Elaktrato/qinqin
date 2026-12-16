@@ -125,6 +125,9 @@ type adminOIDCBody struct {
 	Enabled      *bool   `json:"enabled"`
 	AllowSignup  *bool   `json:"allowSignup"`
 	TrustMFA     *bool   `json:"trustMfa"`
+	// #379: the groups claim and its rules (present: replaces them all).
+	GroupsClaim *string                    `json:"groupsClaim"`
+	GroupRules  *[]auth.OIDCGroupRuleInput `json:"groupRules"`
 	// The acting administrator's re-authentication.
 	adminProof // the acting administrator's re-authentication
 }
@@ -132,7 +135,9 @@ type adminOIDCBody struct {
 // oidcUpdateNeedsReauth: a change that opens a way in or lowers a
 // protection (docs/contracts/auth/admin-reauth.json "oidcProvider"):
 // enabling, allowing sign-ups, trusting the provider's two-step sign-in,
-// a new client ID or secret. Turning things off, renaming and scopes do not.
+// a new client ID or secret, and a changed groups claim or group rules
+// (#379: they decide who joins which group, and who becomes an
+// administrator). Turning things off, renaming and scopes do not.
 func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 	on := func(v *bool, was bool) bool { return v != nil && *v && !was }
 	switch {
@@ -142,8 +147,27 @@ func oidcUpdateNeedsReauth(cur auth.OIDCProvider, b adminOIDCBody) bool {
 		return true
 	case b.ClientID != nil && *b.ClientID != cur.ClientID:
 		return true
+	case b.GroupsClaim != nil && *b.GroupsClaim != cur.GroupsClaim:
+		return true
+	case b.GroupRules != nil && !sameGroupRules(cur.GroupRules, *b.GroupRules):
+		return true
 	}
 	return false
+}
+
+// sameGroupRules: the rules sent are the stored ones, in the same order.
+func sameGroupRules(cur []auth.OIDCGroupRule, next []auth.OIDCGroupRuleInput) bool {
+	if len(cur) != len(next) {
+		return false
+	}
+	for i, c := range cur {
+		n := next[i]
+		if c.Value != n.Value || c.Admin != n.Admin || (c.Group == nil) != (n.GroupID == nil) ||
+			(c.Group != nil && c.Group.ID != *n.GroupID) {
+			return false
+		}
+	}
+	return true
 }
 
 // adminOIDCList is the answer of the admin routes: the providers, the
@@ -187,6 +211,12 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Enter the client ID (and a secret of at most 1024 characters).", map[string]any{"field": "clientId"})
 	case errors.Is(err, auth.ErrOIDCScopes):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Scopes are words separated by spaces.", map[string]any{"field": "scopes"})
+	case errors.Is(err, auth.ErrOIDCGroupsClaim):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The groups claim is the name of a claim: at most 64 characters, no spaces.", map[string]any{"field": "groupsClaim"})
+	case errors.Is(err, auth.ErrOIDCGroupRule):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "Each group rule needs a value of at most 256 characters and either a group or the administrator role, once.", map[string]any{"field": "groupRules"})
+	case errors.Is(err, auth.ErrGroupNotFound):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "A group rule names a group that does not exist.", map[string]any{"field": "groupRules"})
 	case errors.Is(err, auth.ErrOIDCSlugTaken):
 		writeError(w, http.StatusConflict, "provider_slug_taken", "Another provider already uses this short name.")
 	case errors.Is(err, auth.ErrNoSealer):
@@ -233,6 +263,12 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 	in.Enabled = b.Enabled != nil && *b.Enabled
 	in.AllowSignup = b.AllowSignup != nil && *b.AllowSignup
 	in.TrustMFA = b.TrustMFA != nil && *b.TrustMFA
+	if b.GroupsClaim != nil {
+		in.GroupsClaim = *b.GroupsClaim
+	}
+	if b.GroupRules != nil {
+		in.GroupRules = *b.GroupRules
+	}
 	if !s.requireAdminReauth(w, r, admin.ID, b.adminProof) {
 		return
 	}
@@ -289,7 +325,8 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	p, err := s.providers().Update(r.Context(), id, auth.OIDCProviderUpdate{Name: b.Name, ClientID: b.ClientID, ClientSecret: b.ClientSecret,
-		Scopes: b.Scopes, Enabled: b.Enabled, AllowSignup: b.AllowSignup, TrustMFA: b.TrustMFA})
+		Scopes: b.Scopes, Enabled: b.Enabled, AllowSignup: b.AllowSignup, TrustMFA: b.TrustMFA,
+		GroupsClaim: b.GroupsClaim, GroupRules: b.GroupRules})
 	if err != nil {
 		writeOIDCInputError(w, r, err)
 		return

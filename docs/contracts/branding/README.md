@@ -3,7 +3,7 @@
 An administrator may give the server its own name, logo and accent colour, write its legal pages (terms of use,
 privacy policy, imprint), and ask every person to accept the terms of use. The qinqin name and the licences stay on
 About and Sources. Server: `server/internal/branding` (the stored row, the pages, the acceptances, the logo),
-`server/internal/api/handlers_branding.go` (routes); migration 130.
+`server/internal/api/handlers_branding.go` (routes); migration 131.
 
 File: `branding.json` (limits, the public answer of an unbranded server, the page kinds, the error codes, the
 restriction, the audit actions, and the Markdown cases). Go: `api/contract_branding_test.go`; web:

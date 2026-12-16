@@ -42,6 +42,9 @@ const (
 	KindRegistrationWaiting  Kind = "registration_waiting"
 	KindRegistrationApproved Kind = "registration_approved"
 	KindRegistrationDenied   Kind = "registration_denied"
+	// KindRegistrationApprovedProvider: the approval of a sign-up through a
+	// sign-in provider (#379), which signs in there and has no password.
+	KindRegistrationApprovedProvider Kind = "registration_approved_provider"
 	// An administrator required a new password at the next sign-in, or
 	// signed the person out everywhere (#316, bulk actions).
 	KindPasswordChangeRequired Kind = "password_change_required"
@@ -155,10 +158,14 @@ type TemplateData struct {
 	// Address is the new address of a pending address change (#378), in
 	// the body of the mail to the old address only.
 	Address string
+
+	// Provider is the sign-in provider's name in the approval of a provider
+	// sign-up (#379), body only.
+	Provider string
 }
 
 func (d TemplateData) args() map[string]any {
-	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "address": d.Address, "note": ""}
+	return map[string]any{"site": d.Site, "link": d.Link, "code": d.Code, "minutes": d.Minutes, "hours": d.Hours, "lines": d.Lines, "unsubscribe": d.Unsubscribe, "title": d.Title, "text": d.Text, "user": d.User, "date": d.Date, "address": d.Address, "provider": d.Provider, "note": ""}
 }
 
 // noteKey is the line that carries an administrator's message (#321).

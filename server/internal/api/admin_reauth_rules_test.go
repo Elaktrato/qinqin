@@ -95,10 +95,12 @@ func TestOIDCProviderReauthRulesMatchTheContract(t *testing.T) {
 		OIDCProvider []struct {
 			Name    string
 			Current struct {
-				Enabled     bool   `json:"enabled"`
-				AllowSignup bool   `json:"allowSignup"`
-				TrustMFA    bool   `json:"trustMfa"`
-				ClientID    string `json:"clientId"`
+				Enabled     bool                 `json:"enabled"`
+				AllowSignup bool                 `json:"allowSignup"`
+				TrustMFA    bool                 `json:"trustMfa"`
+				ClientID    string               `json:"clientId"`
+				GroupsClaim string               `json:"groupsClaim"`
+				GroupRules  []auth.OIDCGroupRule `json:"groupRules"`
 			}
 			Patch  json.RawMessage
 			Reauth bool
@@ -115,7 +117,8 @@ func TestOIDCProviderReauthRulesMatchTheContract(t *testing.T) {
 		if err := json.Unmarshal(c.Patch, &b); err != nil {
 			t.Fatal(err)
 		}
-		cur := auth.OIDCProvider{Enabled: c.Current.Enabled, AllowSignup: c.Current.AllowSignup, TrustMFA: c.Current.TrustMFA, ClientID: c.Current.ClientID}
+		cur := auth.OIDCProvider{Enabled: c.Current.Enabled, AllowSignup: c.Current.AllowSignup, TrustMFA: c.Current.TrustMFA, ClientID: c.Current.ClientID,
+			GroupsClaim: c.Current.GroupsClaim, GroupRules: c.Current.GroupRules}
 		if got := oidcUpdateNeedsReauth(cur, b); got != c.Reauth {
 			t.Errorf("%s: reauth = %v, fixture says %v", c.Name, got, c.Reauth)
 		}

@@ -204,7 +204,7 @@ var userTables = []UserTable{
 	// restore keeps them.
 	{Name: "announcement_dismissals", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM announcement_dismissals WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: "display state of this server's announcements", Restore: RestoreKeep},
-	// Terms acceptances (#339, migration 130): which version of this
+	// Terms acceptances (#339, migration 131): which version of this
 	// server's terms the person accepted, and when. Theirs to take along;
 	// a restore never changes what this server recorded.
 	{Name: "terms_acceptances", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM terms_acceptances WHERE user_id = ?1`},
