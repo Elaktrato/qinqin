@@ -11,8 +11,17 @@
 	let { host, workspaceId }: { host: FrameHost; workspaceId: number } = $props();
 	const session = useSession();
 
+	// Every tab has a frame (#595): the workspace's study history (the state line's known index, and the popup's own
+	// ring and deck buttons) is read once the tab shows its first popup, not when the frame starts. A tab the learner
+	// never looks anything up in downloads none of it.
+	let looked = $state(false);
+	$effect(() => {
+		if (host.info !== null) looked = true;
+	});
+
 	let stateLine = $state<((entryId: number) => string) | null>(null);
 	$effect(() => {
+		if (!looked) return;
 		const ws = workspaceId;
 		let live = true;
 		const load = (): void =>
