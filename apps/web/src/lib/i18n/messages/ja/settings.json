@@ -149,7 +149,7 @@
 	"settings.ai.custom.removeConfirmName": "エンドポイント{name}を削除しますか？",
 	"settings.ai.custom.removeFailed": "エンドポイントを削除できませんでした。",
 	"settings.ai.custom.removeNamed": "エンドポイント{name}を削除",
-	"settings.ai.custom.removeText": "このエンドポイントに登録された全員のキーも削除されます。",
+	"settings.ai.custom.removeText": "全員のこのエンドポイント用キーも削除されます。サーバーの AI キーがこのエンドポイント用の場合は、それも削除されます。",
 	"settings.ai.custom.removed": "エンドポイントと、全員が保存したそのキーを削除しました",
 	"settings.ai.custom.save": "エンドポイントを保存",
 	"settings.ai.custom.saved": "エンドポイントを保存しました",

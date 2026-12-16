@@ -149,7 +149,7 @@
 	"settings.ai.custom.removeConfirmName": "Endpunkt {name} entfernen?",
 	"settings.ai.custom.removeFailed": "Der Endpunkt konnte nicht entfernt werden.",
 	"settings.ai.custom.removeNamed": "Endpunkt {name} entfernen",
-	"settings.ai.custom.removeText": "Alle KI-Schlüssel, die jemand dafür hinterlegt hat, werden mitgelöscht.",
+	"settings.ai.custom.removeText": "Die Schlüssel aller dafür werden ebenfalls entfernt, auch der KI-Schlüssel des Servers, wenn er für diesen Endpunkt ist.",
 	"settings.ai.custom.removed": "Endpunkt und alle Schlüssel dafür entfernt",
 	"settings.ai.custom.save": "Endpunkt speichern",
 	"settings.ai.custom.saved": "Endpunkt gespeichert",

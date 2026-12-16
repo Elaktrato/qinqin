@@ -149,7 +149,7 @@
 	"settings.ai.custom.removeConfirmName": "Remove the {name} endpoint?",
 	"settings.ai.custom.removeFailed": "The endpoint could not be removed.",
 	"settings.ai.custom.removeNamed": "Remove {name} endpoint",
-	"settings.ai.custom.removeText": "Everyone’s keys for it go too.",
+	"settings.ai.custom.removeText": "Everyone’s keys for it go too, and the server’s own AI key when it is for this endpoint.",
 	"settings.ai.custom.removed": "Endpoint removed, with everyone’s keys for it",
 	"settings.ai.custom.save": "Save endpoint",
 	"settings.ai.custom.saved": "Endpoint saved",

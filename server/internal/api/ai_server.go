@@ -283,6 +283,7 @@ func (s *server) aiStatus(ctx context.Context, userID int64) (ai.Status, error) 
 	}
 	st.Active = &ai.ActiveInfo{Provider: desc.Provider, Name: desc.Name, Model: desc.Model, Vision: desc.Vision, Structured: desc.Structured}
 	st.Models = []ai.ModelInfo{}
+	st.Key = nil // the person's own key is not the one in use
 	st.Available, st.Reason = true, ""
 	if budget.Exhausted != "" {
 		st.Available, st.Reason = false, "budget_exhausted"
