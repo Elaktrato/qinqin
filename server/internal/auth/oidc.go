@@ -380,6 +380,9 @@ func (s *OIDCProviders) Create(ctx context.Context, in OIDCProviderInput) (OIDCP
 	if err != nil {
 		return OIDCProvider{}, err
 	}
+	if err := checkKindSecret(kind, in.ClientSecret == nil || *in.ClientSecret == ""); err != nil {
+		return OIDCProvider{}, err
+	}
 	if in.ClientSecret != nil && *in.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer
 	}
@@ -458,6 +461,9 @@ func (s *OIDCProviders) Update(ctx context.Context, id int64, up OIDCProviderUpd
 		if rules, err = cleanOIDCGroupRules(ctx, s.DB, *up.GroupRules); err != nil {
 			return OIDCProvider{}, err
 		}
+	}
+	if up.ClientSecret != nil && *up.ClientSecret == "" && checkKindSecret(cur.Kind, true) != nil {
+		return OIDCProvider{}, ErrOIDCSecretRequired
 	}
 	if up.ClientSecret != nil && *up.ClientSecret != "" && s.Current == nil {
 		return OIDCProvider{}, ErrNoSealer

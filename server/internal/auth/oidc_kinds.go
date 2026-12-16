@@ -123,3 +123,15 @@ func ProbeProvider(in OIDCProviderInput) (OIDCProvider, error) {
 	}
 	return OIDCProvider{Slug: in.Slug, Kind: kind, Issuer: issuer, ClientID: in.ClientID, Enabled: in.Enabled, UpdatedAt: "probe"}, nil
 }
+
+// ErrOIDCSecretRequired: GitHub has no public clients; its token endpoint
+// wants the client secret even with PKCE.
+var ErrOIDCSecretRequired = errors.New("oidc client secret required")
+
+// checkKindSecret refuses a GitHub provider without a client secret.
+func checkKindSecret(kind string, none bool) error {
+	if kind == KindGitHub && none {
+		return ErrOIDCSecretRequired
+	}
+	return nil
+}

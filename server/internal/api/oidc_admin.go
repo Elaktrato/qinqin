@@ -221,6 +221,8 @@ func writeOIDCInputError(w http.ResponseWriter, r *http.Request, err error) {
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "A group rule names a group that does not exist.", map[string]any{"field": "groupRules"})
 	case errors.Is(err, auth.ErrOIDCKind):
 		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The kind must be oidc, github, discord or x; only OpenID Connect providers have group rules.", map[string]any{"field": "kind"})
+	case errors.Is(err, auth.ErrOIDCSecretRequired):
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "GitHub needs the client secret of the app.", map[string]any{"field": "clientSecret"})
 	case errors.Is(err, auth.ErrOIDCSlugTaken):
 		writeError(w, http.StatusConflict, "provider_slug_taken", "Another provider already uses this short name.")
 	case errors.Is(err, auth.ErrNoSealer):
@@ -290,7 +292,7 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 		writeOIDCInputError(w, r, err)
 		return
 	}
-	s.auditOIDC(r, admin.ID, "oidc_provider_created", p.Slug)
+	s.auditOIDC(r, admin.ID, "oidc_provider_created", p)
 	s.adminOIDCList(w, r, true)
 }
 
@@ -310,8 +312,12 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 		writeOIDCInputError(w, r, err)
 		return
 	}
-	if (b.Issuer != "" && b.Issuer != cur.Issuer) || (b.Slug != "" && b.Slug != cur.Slug) || (b.Kind != "" && b.Kind != cur.Kind) {
-		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The kind, the issuer and the short name cannot change. Add a new provider instead.", map[string]any{"field": "issuer"})
+	if b.Kind != "" && b.Kind != cur.Kind {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The service cannot change. Add a new provider instead.", map[string]any{"field": "kind"})
+		return
+	}
+	if (b.Issuer != "" && b.Issuer != cur.Issuer) || (b.Slug != "" && b.Slug != cur.Slug) {
+		writeError(w, http.StatusUnprocessableEntity, "invalid_provider", "The issuer and the short name cannot change. Add a new provider instead.", map[string]any{"field": "issuer"})
 		return
 	}
 	if oidcUpdateNeedsReauth(cur, b) && !s.requireAdminReauth(w, r, admin.ID, b.adminProof) {
@@ -335,7 +341,7 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 		writeOIDCInputError(w, r, err)
 		return
 	}
-	s.auditOIDC(r, admin.ID, "oidc_provider_updated", p.Slug)
+	s.auditOIDC(r, admin.ID, "oidc_provider_updated", p)
 	s.adminOIDCList(w, r, false)
 }
 
@@ -375,12 +381,13 @@ func (s *authAPI) handleAdminDeleteOIDC(w http.ResponseWriter, r *http.Request) 
 	s.oidcRuntimes.mu.Lock()
 	delete(s.oidcRuntimes.m, id)
 	s.oidcRuntimes.mu.Unlock()
-	s.auditOIDC(r, admin.ID, "oidc_provider_deleted", cur.Slug)
+	s.auditOIDC(r, admin.ID, "oidc_provider_deleted", cur)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-func (s *authAPI) auditOIDC(r *http.Request, actorID int64, action, slug string) {
-	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: action, ActorID: actorID, Detail: map[string]any{"provider": slug}}); err != nil {
+func (s *authAPI) auditOIDC(r *http.Request, actorID int64, action string, p auth.OIDCProvider) {
+	if err := auth.Audit(r.Context(), s.db, auth.AuditEvent{Action: action, ActorID: actorID,
+		Detail: map[string]any{"provider": p.Slug, "kind": p.Kind}}); err != nil {
 		log.Printf("auth: audit %s failed: %v", action, err)
 	}
 }

@@ -97,11 +97,6 @@ export function adapterScopes(kind: ProviderKind): string | null {
 	return null;
 }
 
-/** The kind of a stored provider (a server before contract 187 sends none: OpenID Connect). */
-export function kindOf(p: Pick<AdminProvider, 'kind'>): ProviderKind {
-	return p.kind ?? 'oidc';
-}
-
 /**
  * The draft after picking `kind` on a new provider: an adapter fills the button name and the short name while they
  * are empty or still another kind's defaults.
@@ -138,7 +133,7 @@ export function blankDraft(): ProviderDraft {
 
 export function draftOf(p: AdminProvider): ProviderDraft {
 	return {
-		kind: kindOf(p),
+		kind: p.kind,
 		slug: p.slug,
 		name: p.name,
 		issuer: p.issuer,
@@ -183,7 +178,7 @@ export function providerUpdate(cur: AdminProvider, d: ProviderDraft): ProviderIn
 	if (d.trustMfa !== cur.trustMfa) out.trustMfa = d.trustMfa;
 	if (d.clientSecret) out.clientSecret = d.clientSecret;
 	else if (d.removeSecret) out.clientSecret = '';
-	if (kindOf(cur) !== 'oidc') return out;
+	if (cur.kind !== 'oidc') return out;
 	if (d.groupsClaim.trim() !== (cur.groupsClaim ?? '')) out.groupsClaim = d.groupsClaim.trim();
 	const rules = rulesInput(d.rules);
 	if (!sameRules(cur.groupRules ?? [], rules)) out.groupRules = rules;

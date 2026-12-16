@@ -54,7 +54,7 @@
 	let busy = $state(false);
 
 	const unavailable = $derived(list ? availabilityKey(list) : null);
-	const kindOptions = PROVIDER_KINDS.map((k) => ({ value: k.kind, label: t(k.label) }));
+	const kindOptions = $derived(PROVIDER_KINDS.map((k) => ({ value: k.kind, label: t(k.label) })));
 	const fixedScopes = $derived(adapterScopes(draft.kind));
 
 	async function load() {

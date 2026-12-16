@@ -95,11 +95,10 @@ describe('provider kinds (#343)', () => {
 		expect(typed).toMatchObject({ kind: 'github', name: 'Our Discord', slug: 'dc' });
 		expect(withKind(d, 'oidc')).toMatchObject({ kind: 'oidc', name: '', slug: '' });
 	});
-	it('never sends group rules for an adapter, and reads a provider without a kind as OpenID Connect', () => {
+	it('never sends group rules for an adapter', () => {
 		const d = draftOf(github);
 		expect(d.kind).toBe('github');
 		expect(providerUpdate(github, { ...d, groupsClaim: 'groups' })).toEqual({});
-		expect(draftOf({ ...stored, kind: undefined }).kind).toBe('oidc');
 	});
 });
 

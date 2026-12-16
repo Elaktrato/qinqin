@@ -106,7 +106,8 @@ OAuth2 › Redirects*, X *Developer Portal › User authentication settings* (ty
 `read:user user:email` (GitHub), `identify email` (Discord) or `users.read tweet.read` (X), with PKCE. The person's
 account id is what gets linked; the email is GitHub's primary address, Discord's address, or X's confirmed address
 (only with `users.email` added to the extra scopes and "Request email from users" on at X), and each says whether
-it is verified. The access token only reads the account and is revoked at the service right away. These services
+it is verified. GitHub needs the client secret (it has no public clients). The access token only reads the account
+and is revoked at the service right away (a refresh token too, if one came). These services
 have no groups claim, so they have no group rules. One difference to OpenID Connect: they don't tell qinqin when
 someone last signed in, so confirming a sensitive action with them (instead of a password or passkey) proves the
 account in this browser, not a fresh sign-in; GitHub shows its account picker and Discord its consent screen

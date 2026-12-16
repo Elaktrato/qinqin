@@ -124,7 +124,11 @@ func (s *authAPI) finishAdapter(ctx context.Context, prov auth.OIDCProvider, flo
 		return oidcEntry{}, "exchange"
 	}
 	id, err := s.readIdentity(ctx, prov, tok.AccessToken)
-	s.revokeToken(ctx, prov, secret, tok.AccessToken)
+	s.revokeToken(ctx, prov, secret, tok.AccessToken, "access_token")
+	if tok.RefreshToken != "" {
+		// offline.access (X) or an expiring GitHub App token: forget it too.
+		s.revokeToken(ctx, prov, secret, tok.RefreshToken, "refresh_token")
+	}
 	if err != nil {
 		return oidcEntry{}, "identity"
 	}
@@ -256,7 +260,7 @@ const oauthRevokeTimeout = 3 * time.Second
 // revokeToken asks the provider to forget the access token (best effort:
 // the token was only used to read the identity, and the server never
 // stores it).
-func (s *authAPI) revokeToken(ctx context.Context, prov auth.OIDCProvider, secret, token string) {
+func (s *authAPI) revokeToken(ctx context.Context, prov auth.OIDCProvider, secret, token, hint string) {
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(ctx), oauthRevokeTimeout)
 	defer cancel()
 	e := s.endpointsOf(prov.Kind)
@@ -264,8 +268,9 @@ func (s *authAPI) revokeToken(ctx context.Context, prov auth.OIDCProvider, secre
 	var err error
 	switch prov.Kind {
 	case auth.KindGitHub:
-		// DELETE /applications/{client_id}/token, the app's own credentials.
-		if secret == "" {
+		// DELETE /applications/{client_id}/token, the app's own credentials
+		// (it takes access tokens only; a refresh token dies with them).
+		if secret == "" || hint != "access_token" {
 			return
 		}
 		body, _ := json.Marshal(map[string]string{"access_token": token})
@@ -277,7 +282,7 @@ func (s *authAPI) revokeToken(ctx context.Context, prov auth.OIDCProvider, secre
 			req.SetBasicAuth(prov.ClientID, secret)
 		}
 	case auth.KindDiscord, auth.KindX:
-		form := url.Values{"token": {token}, "token_type_hint": {"access_token"}}
+		form := url.Values{"token": {token}, "token_type_hint": {hint}}
 		if secret == "" {
 			form.Set("client_id", prov.ClientID)
 		}

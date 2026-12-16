@@ -32,8 +32,8 @@ type fakeAccount struct {
 }
 
 type oauthCode struct {
-	kind, challenge, redirect string
-	acct                      fakeAccount
+	kind, challenge, redirect, scope string
+	acct                             fakeAccount
 }
 
 type fakeOAuth struct {
@@ -178,8 +178,16 @@ func (f *fakeOAuth) token(w http.ResponseWriter, r *http.Request, kind string) {
 		io.WriteString(w, url.Values{"access_token": {tok}, "scope": {"read:user,user:email"}, "token_type": {"bearer"}}.Encode())
 		return
 	}
+	out := map[string]any{"access_token": tok, "token_type": "bearer", "expires_in": 7200}
+	if strings.Contains(c.scope, "offline.access") {
+		rt := "rt-" + auth.NewOpaqueToken()
+		f.mu.Lock()
+		f.tokens[rt] = c
+		f.mu.Unlock()
+		out["refresh_token"] = rt
+	}
 	w.Header().Set("Content-Type", "application/json")
-	json.NewEncoder(w).Encode(map[string]any{"access_token": tok, "token_type": "bearer", "expires_in": 7200})
+	json.NewEncoder(w).Encode(out)
 }
 
 func (f *fakeOAuth) bearer(r *http.Request, kind string) (oauthCode, bool) {
@@ -223,7 +231,7 @@ func (f *fakeOAuth) authorize(kind, authURL string, acct fakeAccount) (q url.Val
 	}
 	code = auth.NewOpaqueToken()
 	f.mu.Lock()
-	f.codes[code] = oauthCode{kind: kind, challenge: q.Get("code_challenge"), redirect: q.Get("redirect_uri"), acct: acct}
+	f.codes[code] = oauthCode{kind: kind, challenge: q.Get("code_challenge"), redirect: q.Get("redirect_uri"), scope: q.Get("scope"), acct: acct}
 	f.mu.Unlock()
 	return q, q.Get("state"), code
 }
@@ -427,24 +435,44 @@ func TestOAuthAdapterRefusals(t *testing.T) {
 }
 
 func TestOAuthAdapterConfirmationAsksTheProviderAgain(t *testing.T) {
-	e := newOAuthEnv(t, auth.KindGitHub, nil)
+	for _, c := range []struct {
+		kind, prompt string
+		id           any
+	}{{auth.KindGitHub, "select_account", 42}, {auth.KindDiscord, "consent", "42"}, {auth.KindX, "", "42"}} {
+		t.Run(c.kind, func(t *testing.T) {
+			e := newOAuthEnv(t, c.kind, nil)
+			alice := registerUser(t, e.url, "alice", e.owner)
+			acct := fakeAccount{id: c.id, username: "alice-at"}
+			e.link(t, alice, "alice", acct)
+			s := e.start(t, "/api/account/oidc/"+e.slug()+"/confirm", alice, nil)
+			q, _, frag := e.run(t, s, acct)
+			if q.Get("prompt") != c.prompt || q.Has("max_age") || q.Has("nonce") {
+				t.Fatalf("confirmation request = %v", q)
+			}
+			r, out := e.complete(t, alice, frag.Get("oidc"), s.Binding)
+			if r.StatusCode != 200 || out["status"] != "confirmed" {
+				t.Fatalf("confirm = %d %v", r.StatusCode, out)
+			}
+			// Another account at the provider cannot confirm for alice.
+			s = e.start(t, "/api/account/oidc/"+e.slug()+"/confirm", alice, nil)
+			other := fakeAccount{id: "43", username: "mallory"}
+			if c.kind == auth.KindGitHub {
+				other.id = 43
+			}
+			_, _, frag = e.run(t, s, other)
+			if r, out := e.complete(t, alice, frag.Get("oidc"), s.Binding); r.StatusCode != 403 || out["error"] != "oidc_wrong_account" {
+				t.Fatalf("confirm with another account = %d %v", r.StatusCode, out)
+			}
+		})
+	}
+}
+
+func TestOAuthAdapterRevokesARefreshTokenToo(t *testing.T) {
+	e := newOAuthEnv(t, auth.KindX, map[string]any{"scopes": "offline.access"})
 	alice := registerUser(t, e.url, "alice", e.owner)
-	acct := fakeAccount{id: 42, username: "alice-gh"}
-	e.link(t, alice, "alice", acct)
-	s := e.start(t, "/api/account/oidc/"+e.slug()+"/confirm", alice, nil)
-	q, _, frag := e.run(t, s, acct)
-	if q.Get("prompt") != "select_account" {
-		t.Fatalf("confirmation prompt = %q", q.Get("prompt"))
-	}
-	r, out := e.complete(t, alice, frag.Get("oidc"), s.Binding)
-	if r.StatusCode != 200 || out["status"] != "confirmed" {
-		t.Fatalf("confirm = %d %v", r.StatusCode, out)
-	}
-	// Another GitHub account cannot confirm for alice.
-	s = e.start(t, "/api/account/oidc/"+e.slug()+"/confirm", alice, nil)
-	_, _, frag = e.run(t, s, fakeAccount{id: 43, username: "mallory"})
-	if r, out := e.complete(t, alice, frag.Get("oidc"), s.Binding); r.StatusCode != 403 || out["error"] != "oidc_wrong_account" {
-		t.Fatalf("confirm with another account = %d %v", r.StatusCode, out)
+	e.link(t, alice, "alice", fakeAccount{id: "77", username: "a"})
+	if n := e.fake.liveTokens(); n != 0 || len(e.fake.revoked) != 2 {
+		t.Fatalf("live tokens %d, revoked %d", n, len(e.fake.revoked))
 	}
 }
 
@@ -483,10 +511,31 @@ func TestOAuthAdapterAdminRules(t *testing.T) {
 	if scopes != "read:org" {
 		t.Fatalf("extra scopes = %q", scopes)
 	}
+	// GitHub has no public clients.
+	noSecret := base(map[string]any{"slug": "gh3"})
+	delete(noSecret, "clientSecret")
+	if r, out := post(noSecret); r.StatusCode != 422 || out["field"] != "clientSecret" {
+		t.Fatalf("github without a secret = %d %v", r.StatusCode, out)
+	}
+	var ghID int64
+	e.db.QueryRow(`SELECT id FROM oidc_providers WHERE slug = 'gh2'`).Scan(&ghID)
+	r := doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(ghID), e.owner, map[string]any{"clientSecret": "", "currentPassword": "Secret-pass-1-owner"})
+	var out map[string]any
+	json.Unmarshal([]byte(readBody(t, r.Body)), &out)
+	if r.StatusCode != 422 || out["field"] != "clientSecret" {
+		t.Fatalf("removing GitHub's secret = %d %v", r.StatusCode, out)
+	}
+	var kind string
+	e.db.QueryRow(`SELECT json_extract(detail, '$.kind') FROM auth_audit WHERE action = 'oidc_provider_created' ORDER BY id DESC LIMIT 1`).Scan(&kind)
+	if kind != "github" {
+		t.Fatalf("audit kind = %q", kind)
+	}
 	// The kind never changes.
-	r := doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(e.providerID), e.owner, map[string]any{"kind": "github"})
-	if r.StatusCode != 422 {
-		t.Fatalf("kind change = %d", r.StatusCode)
+	r = doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(e.providerID), e.owner, map[string]any{"kind": "github"})
+	out = map[string]any{}
+	json.Unmarshal([]byte(readBody(t, r.Body)), &out)
+	if r.StatusCode != 422 || out["field"] != "kind" {
+		t.Fatalf("kind change = %d %v", r.StatusCode, out)
 	}
 	r = doJSON(t, "PUT", e.url, "/api/admin/oidc/providers/"+itoa(e.providerID), e.owner, map[string]any{"groupsClaim": "groups", "currentPassword": "Secret-pass-1-owner"})
 	if r.StatusCode != 422 {
