@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { manualTimers } from '#lib/testing/context.ts';
 import { LONG_PRESS_MS } from '#lib/ui/longPress.ts';
 import type { WidgetDef } from '../types';
@@ -39,6 +39,7 @@ function setup(over: Partial<HomeDragHooks> = {}) {
 }
 
 const capture = vi.fn();
+beforeEach(() => capture.mockClear());
 function pointer(fields: Partial<Omit<PointerEvent, 'target'>> & { target?: unknown }): PointerEvent {
 	const el = { setPointerCapture: capture, closest: () => null };
 	return {

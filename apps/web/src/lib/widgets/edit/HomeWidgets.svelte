@@ -87,17 +87,20 @@
 	const defaultTitles = $derived(defaultLayoutTitles());
 
 	// ---- The drag (homeDrag.svelte.ts) -------------------------------------------------------------------------
-	const pointerDrag = new HomeDrag({
-		// Changes wait while the layout is read again (HomeLayout.canEdit).
-		locked: () => !layout.canEdit,
-		listed: () => listed,
-		onmove: (id, to) => {
-			// The dragged widget by its id: the layout may have changed under the drag.
-			const widget = onHome.find((w) => w.id === id);
-			if (widget) void move(widget, to);
+	const pointerDrag = new HomeDrag(
+		{
+			// Changes wait while the layout is read again (HomeLayout.canEdit).
+			locked: () => !layout.canEdit,
+			listed: () => listed,
+			onmove: (id, to) => {
+				// The dragged widget by its id: the layout may have changed under the drag.
+				const widget = onHome.find((w) => w.id === id);
+				if (widget) void move(widget, to);
+			},
+			onadd: (widget, to) => void add(widget, to)
 		},
-		onadd: (widget, to) => void add(widget, to)
-	});
+		session.deps.timers
+	);
 	const drag = $derived(pointerDrag.drag);
 
 	const shown = $derived(previewWidgets(onHome, drag));

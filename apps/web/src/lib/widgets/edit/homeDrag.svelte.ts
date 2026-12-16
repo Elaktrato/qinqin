@@ -3,7 +3,7 @@
 // grid. A drag is a pointer drag (pointer events, so a finger works too), Escape cancels it. The grid is measured
 // once as the drag begins (homeWidgetsView.ts); the steps between pointer events are dragSteps.ts, the long press
 // pressHold.ts. The component owns what a drop does (`onmove`, `onadd`).
-import { browserTimers, type Timers } from '#lib/context/deps.ts';
+import type { Timers } from '#lib/context/deps.ts';
 import type { WidgetDef } from '../types';
 import { dropOf, followPointer } from './dragSteps';
 import { measureGrid, pointerAt, type Drag } from './homeWidgetsView';
@@ -29,7 +29,7 @@ export class HomeDrag {
 	// A long press starts the drag; moving first is a scroll.
 	#press: PressHold;
 
-	constructor(hooks: HomeDragHooks, timers: Pick<Timers, 'set' | 'clear'> = browserTimers) {
+	constructor(hooks: HomeDragHooks, timers: Pick<Timers, 'set' | 'clear'>) {
 		this.#hooks = hooks;
 		this.#press = new PressHold(timers);
 	}
