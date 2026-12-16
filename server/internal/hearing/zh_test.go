@@ -32,9 +32,22 @@ func TestSplitZhSpellsOutYAndW(t *testing.T) {
 		"lü4":    {"l", "ü", '4'},
 		"er2":    {"", "er", '2'},
 		"zhang1": {"zh", "ang", '1'},
+		"ng2":    {"", "ng", '2'},
+		"hng5":   {"", "hng", '5'},
 	} {
 		if got, ok := splitZh(in); !ok || got != want {
 			t.Errorf("splitZh(%q) = %+v %v, want %+v", in, got, ok, want)
 		}
+	}
+}
+
+func TestNasalTipSeesThroughShortenedFinals(t *testing.T) {
+	for _, p := range [][2]string{{"un", "ueng"}, {"un", "ong"}, {"an", "ang"}, {"in", "ing"}} {
+		if got := zhFinalTip(p[0], p[1]); got != "nasal" {
+			t.Errorf("zhFinalTip(%q, %q) = %q, want nasal", p[0], p[1], got)
+		}
+	}
+	if got := zhFinalTip("ün", "ong"); got != "" {
+		t.Errorf("ün against ong: %q", got)
 	}
 }

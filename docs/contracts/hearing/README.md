@@ -79,7 +79,7 @@ unit. Each step is a unit, in spoken order: `{text, status, heard, hints}` with 
 wu `u`, with no initial), finals are written as after an initial (iou as `iu`, uei as `ui`, uen as `un`) and ü as ü,
 also after j, q and x; tips name known learner difficulties:
 `retroflex` (zh/z, ch/c, sh/s), `palatal` (j/q/x against zh/ch/sh or z/c/s), `aspiration` (b/p, d/t, g/k, j/q, z/c,
-zh/ch), `n_l`, `r_l`, `f_h`, `nasal` (-n against -ng), `umlaut` (ü against u), `tone`. In Japanese: a missed or extra
+zh/ch), `n_l`, `r_l`, `f_h`, `nasal` (-n against -ng, un and ong taken as uen and ueng), `umlaut` (ü against u), `tone`. In Japanese: a missed or extra
 っ (`geminate`), ん (`moraic_n`) or vowel that lengthens the mora before it (`length`: the same vowel, う after an
 o-row mora, い after an e-row one), with `expected` set when it was missed and `heard` when it was extra; a
 substituted mora is `voicing` when it differs only in voicing (a dakuten more or less, が/か, or ぱ against ば), else

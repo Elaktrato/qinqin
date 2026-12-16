@@ -306,6 +306,33 @@
     }
    },
    {
+    "name": "Chinese, wen against weng is the nasal pair (un against ueng)",
+    "lang": "zh",
+    "target": "问",
+    "targetReading": "wèn",
+    "heard": "瓮",
+    "heardReading": "wèng",
+    "want": {
+     "understood": "none",
+     "byReading": true,
+     "units": [
+      {
+       "text": "问",
+       "status": "different",
+       "heard": "瓮",
+       "hints": [
+        {
+         "kind": "final",
+         "expected": "un",
+         "heard": "ueng",
+         "tip": "nasal"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   {
     "name": "Chinese, ü heard as u",
     "lang": "zh",
     "target": "女",

@@ -34,6 +34,11 @@ func splitZh(s string) (zhSyllable, bool) {
 	body := s[:len(s)-1]
 	var sy zhSyllable
 	sy.tone = tone
+	switch body {
+	case "m", "n", "ng", "hm", "hng": // syllabic nasals (嗯, 哼): no initial
+		sy.final = body
+		return sy, true
+	}
 	for _, in := range zhInitials {
 		if strings.HasPrefix(body, in) && len(body) > len(in) {
 			sy.initial = in
@@ -192,11 +197,24 @@ func zhInitialTip(a, b string) string {
 	return ""
 }
 
+// fullFinal undoes the shortening of a final where it hides a nasal pair:
+// un is uen and ong is ueng.
+func fullFinal(f string) string {
+	switch f {
+	case "un":
+		return "uen"
+	case "ong":
+		return "ueng"
+	}
+	return f
+}
+
 // zhFinalTip names the known difficulty of two finals ("" none).
 func zhFinalTip(a, b string) string {
+	fa, fb := fullFinal(a), fullFinal(b)
 	switch {
-	case strings.HasSuffix(a, "ng") != strings.HasSuffix(b, "ng") && strings.TrimSuffix(a, "g") == strings.TrimSuffix(b, "g"):
-		return "nasal" // an and ang, in and ing, en and eng
+	case strings.HasSuffix(fa, "ng") != strings.HasSuffix(fb, "ng") && strings.TrimSuffix(fa, "g") == strings.TrimSuffix(fb, "g"):
+		return "nasal" // an and ang, in and ing, en and eng, un (uen) and ong (ueng)
 	case strings.ReplaceAll(a, "ü", "u") == strings.ReplaceAll(b, "ü", "u"):
 		return "umlaut"
 	}
