@@ -437,7 +437,7 @@
 	"settings.goal.workspaceChanged": "工作区已更改；请重新检查目标。",
 	"settings.hints.intro": "选择记忆卡片可以显示哪些提示。“始终显示”会把它放在正面，“作为提示”会隐藏它，直到你点击“提示”（或按 H），“从不”则关闭它。使用提示后，建议的评分会降低一级（“良好”变为“困难”）。按工作区保存。",
 	"settings.hints.kind.picture": "图片",
-	"settings.hints.kind.pictureNote": "该词的图片，仅限有图片的词。需要开启“图片”视觉辅助（“设置 > 学习 > 视觉辅助”）并安装图片数据包。",
+	"settings.hints.kind.pictureNote": "该词的图片，仅限有图片的词。需要开启“图片”视觉辅助（“设置 → 学习 → 视觉辅助”）并安装图片数据包。",
 	"settings.hints.kind.reading": "读音",
 	"settings.hints.kind.readingNote": "该词的假名、拼音或注音符号。",
 	"settings.hints.kind.written": "写法",

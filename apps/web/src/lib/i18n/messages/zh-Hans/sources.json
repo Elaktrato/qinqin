@@ -54,7 +54,7 @@
 	"sources.features.title": "功能",
 	"sources.fonts.modified": "{name}：{original} 的修改版（子集化并重命名）",
 	"sources.fonts.notice": "中文和日语文本在安装了汉字字体包时使用这里的字体包，否则使用你设备上的字体。每个字体包都是其所列字体的修改版，按其许可协议的要求切分成多个分片并重新命名；服务器只发送页面所需的分片。",
-	"sources.fonts.readingNotice": "拉丁文字的阅读字体（“设置 → 外观 → 阅读”）是作者的原始文件，未经修改，保留原名。",
+	"sources.fonts.readingNotice": "拉丁文字的阅读字体（“设置 → 外观与布局”）是作者的原始文件，未经修改，保留原名。",
 	"sources.fonts.title": "字体",
 	"sources.frequency.loading": "正在加载词频表的署名…",
 	"sources.frequency.none": "未安装词频表；查词结果不按词频排序。",

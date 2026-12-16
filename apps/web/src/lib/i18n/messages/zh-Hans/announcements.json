@@ -12,7 +12,7 @@
 	"announcements.editor.edit": "编辑公告",
 	"announcements.editor.email": "同时通过邮件发送",
 	"announcements.editor.emailHint": "每人一封，只发往已验证的地址，使用对方的界面语言。",
-	"announcements.editor.emailOff": "发送邮件需要邮件服务器：“设置 → 管理 → 邮件”。",
+	"announcements.editor.emailOff": "发送邮件需要邮件服务器：“设置 → 服务器管理 → 邮件”。",
 	"announcements.editor.end": "结束",
 	"announcements.editor.endHint": "留空则一直显示到被删除。",
 	"announcements.editor.groupAudience": "本小组的成员可以看到。",

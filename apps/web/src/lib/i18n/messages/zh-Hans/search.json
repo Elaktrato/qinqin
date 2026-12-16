@@ -8,7 +8,7 @@
 	"search.byPhoto": "拍照查词",
 	"search.capped": "仅显示前 {count} 条结果。输入更完整的词或添加筛选条件以缩小范围。",
 	"search.coverage.noDictionary": "尚未安装{language}词典。请联系此服务器的管理员安装。",
-	"search.coverage.noDictionaryAdmin": "尚未安装{language}词典。请在“设置 → 数据”中安装。",
+	"search.coverage.noDictionaryAdmin": "尚未安装{language}词典。请在“设置 → 词典与数据包”中安装。",
 	"search.coverage.noLevels": "没有{language}的分级词表：无法使用级别标记和筛选。",
 	"search.detail": "所选词条",
 	"search.draw.intro": "在手写板上写出这个字，笔顺不限。点击候选字即可打开它的词条。",

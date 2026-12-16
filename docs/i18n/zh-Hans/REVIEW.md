@@ -37,3 +37,5 @@ knowing that nobody who reads Chinese is available to review it; a native reader
 - **PR review round 3.** The app's top bar is 顶栏 in every "choose a workspace in the header" line (was 页眉, 页头 or
   顶部); the Flashcards area in the stats is 记忆卡片; credits on the Sources page are 署名 throughout; a mnemonic is 助记
   (`community.shared.mnemonics`).
+- **PR review round 4.** Settings paths in hints name the screens as they are (服务器管理, 词典与数据包, 隐私与屏蔽,
+  外观与布局) and all use →; the sample drill's wrong answer is 还不对。

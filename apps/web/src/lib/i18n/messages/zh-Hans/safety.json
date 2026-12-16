@@ -11,7 +11,7 @@
 	"safety.block.short": "你们将互相看不到对方的内容；对方不会收到通知。",
 	"safety.block.silent": "屏蔽是静默的：对方不会收到通知。",
 	"safety.block.title": "屏蔽 {name}？",
-	"safety.block.undo": "你可以随时在“设置 → 隐私”中解除屏蔽。",
+	"safety.block.undo": "你可以随时在“设置 → 隐私与屏蔽”中解除屏蔽。",
 	"safety.block.what": "你们将无法互相联系：不能发送好友请求、评论或分享，双方也都看不到对方分享的内容。",
 	"safety.blocked.intro": "你屏蔽的人无法联系你，也看不到你分享的内容，你也看不到他们分享的内容。他们不会收到通知。",
 	"safety.blocked.none": "你还没有屏蔽任何人。",

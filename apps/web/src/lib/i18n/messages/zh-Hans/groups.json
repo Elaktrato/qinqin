@@ -238,7 +238,7 @@
 	"groups.members.you": "{name}（你）",
 	"groups.mine.none": "你还没有加入任何小组。",
 	"groups.mine.title": "我的小组",
-	"groups.new.next": "然后选择小组管理员和成员：“管理 → 小组”。",
+	"groups.new.next": "然后选择小组管理员和成员：“服务器管理 → 小组”。",
 	"groups.new.placeholder": "例如：周四读书会",
 	"groups.new.submit": "创建小组",
 	"groups.noAdmins": "无小组管理员",
