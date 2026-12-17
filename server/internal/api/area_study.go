@@ -141,6 +141,8 @@ func (s *studyAPI) routes() []route {
 		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok, ownWorkspace},
+		// Sentence dictation: the caller's saved sentences of the workspace's language.
+		{"GET /api/dictation/sentences", s.handleDictationSentences, accUser, nil, noTok, ownWorkspace},
 		// Comprehension questions with the learner's own AI key (#235,
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},

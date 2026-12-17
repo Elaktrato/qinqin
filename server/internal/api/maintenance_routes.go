@@ -392,6 +392,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/reader/comprehension/judge":                  mWrite,
 	"GET /api/translation/exercises":                        mRead,
 	"POST /api/translation/exercises":                       mWrite,
+	"GET /api/dictation/sentences":                          mRead,
 	"GET /api/translation/exercises/{id}":                   mRead,
 	"DELETE /api/translation/exercises/{id}":                mWrite,
 	"GET /api/translation/exercises/{id}/followups":         mRead,

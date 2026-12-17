@@ -1,0 +1,184 @@
+// Checking a sentence dictation (docs/contracts/dictation/check.json): the sentence is cut into words (the server's
+// segmentation, `POST /api/segment` with readings; without it, characters or space-separated words), the typed answer
+// is aligned against them, and every word is heard (typed exactly, in its characters or, in Japanese, its kana) or
+// missed. Punctuation, symbols, spaces, width and letter case never count. Pure.
+
+import type { SegmentMatch } from '#lib/api/types.ts';
+import type { ReviewGrade } from '#lib/studycore/types.ts';
+
+/** One word of the sentence as the check sees it. */
+export interface DictationToken {
+	/** The word as written in the sentence. */
+	surface: string;
+	/** The entry the segmenter matched it to (its first candidate), or null. */
+	entryId: number | null;
+	/** Its kana reading (Japanese), or null. */
+	reading: string | null;
+	/** A function word (a particle, the copula): never brings a card forward. */
+	function: boolean;
+}
+
+/** One piece of the sentence as shown after the check: a word (scored) or the text between words. */
+export interface DictationPiece {
+	text: string;
+	/** null: punctuation or spaces, not scored. */
+	heard: boolean | null;
+}
+
+export interface DictationCheck {
+	/** The sentence in pieces, in order (they join to the sentence). */
+	pieces: DictationPiece[];
+	/** The typed characters that matched no word, in order (normalised). */
+	extra: string;
+	/** Code points of the words heard, and of all words (normalised). */
+	heard: number;
+	total: number;
+	/** The drill grade: 3 every word heard and nothing extra, 2 at least 80 % heard, else 1. */
+	grade: ReviewGrade;
+	/** The entries of the missed words (not function words), once each, in sentence order. */
+	missedEntries: number[];
+}
+
+/** The share of the words (by characters) that still grades Hard. */
+export const HARD_SHARE = 0.8;
+
+const KATAKANA = /[ァ-ヶ]/g;
+const NOT_SCORED = /[^\p{L}\p{N}\p{M}]/gu;
+const WORD_CHAR = /[\p{L}\p{N}\p{M}]/u;
+// The scripts written without spaces: one character is one word where the segmenter found none.
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
+
+/** hiragana: katakana as hiragana (ヶ becomes ゖ). */
+function hiragana(text: string): string {
+	return text.replace(KATAKANA, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
+}
+
+/** normaliseDictationText: NFKC, lower case, katakana as hiragana, and only letters, digits and marks. */
+export function normaliseDictationText(text: string): string {
+	return hiragana(text.normalize('NFKC').toLowerCase()).replace(NOT_SCORED, '');
+}
+
+interface Span {
+	start: number;
+	end: number;
+	token: DictationToken | null;
+}
+
+/**
+ * dictationTokens cuts a sentence into spans: the segmenter's matches (code-point offsets) are words; between them a
+ * run of letters is one word in a spaced script and one word per character in Han or kana; the rest (punctuation,
+ * spaces, symbols) is not a word. Matches that overlap or leave the text are ignored.
+ */
+export function dictationSpans(text: string, matches: readonly SegmentMatch[]): { points: string[]; spans: Span[] } {
+	const points = Array.from(text);
+	const spans: Span[] = [];
+	let at = 0;
+	const gap = (from: number, to: number) => {
+		let i = from;
+		while (i < to) {
+			const c = points[i];
+			if (!WORD_CHAR.test(c)) {
+				let j = i + 1;
+				while (j < to && !WORD_CHAR.test(points[j])) j++;
+				spans.push({ start: i, end: j, token: null });
+				i = j;
+				continue;
+			}
+			let j = i + 1;
+			if (!UNSPACED.test(c)) while (j < to && WORD_CHAR.test(points[j]) && !UNSPACED.test(points[j])) j++;
+			const surface = points.slice(i, j).join('');
+			spans.push({ start: i, end: j, token: { surface, entryId: null, reading: null, function: false } });
+			i = j;
+		}
+	};
+	const sorted = [...matches].sort((a, b) => a.start - b.start || b.end - a.end);
+	for (const m of sorted) {
+		if (!Number.isInteger(m.start) || !Number.isInteger(m.end) || m.start < at || m.end <= m.start) continue;
+		if (m.end > points.length) continue;
+		gap(at, m.start);
+		const surface = points.slice(m.start, m.end).join('');
+		const reading = m.reading !== undefined && m.reading.type !== 'pinyin' ? m.reading.value : null;
+		spans.push({
+			start: m.start,
+			end: m.end,
+			token: { surface, entryId: m.entries[0]?.id ?? null, reading, function: m.function === true }
+		});
+		at = m.end;
+	}
+	gap(at, points.length);
+	return { points, spans };
+}
+
+/**
+ * checkDictation aligns the typed answer with the sentence's words: the alignment that hears the most characters,
+ * where a word is heard only when the answer holds it whole (its written form, or its kana reading) at that place,
+ * in sentence order. Typed characters outside any heard word are extra.
+ */
+export function checkDictation(text: string, matches: readonly SegmentMatch[], answer: string): DictationCheck {
+	const { points, spans } = dictationSpans(text, matches);
+	const words = spans.flatMap((span, index) => {
+		if (span.token === null) return [];
+		const written = normaliseDictationText(span.token.surface);
+		if (written === '') return [];
+		const forms = [written];
+		const reading = span.token.reading === null ? '' : normaliseDictationText(span.token.reading);
+		if (reading !== '' && reading !== written) forms.push(reading);
+		return [{ index, weight: Array.from(written).length, forms: forms.map((f) => Array.from(f)) }];
+	});
+	const typed = Array.from(normaliseDictationText(answer));
+	const n = words.length;
+	const m = typed.length;
+	// best[i][j]: the most characters heard with the first i words and the first j typed characters.
+	const best: number[][] = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
+	const fits = (form: readonly string[], j: number) =>
+		form.length <= j && form.every((c, k) => typed[j - form.length + k] === c);
+	for (let i = 1; i <= n; i++) {
+		for (let j = 0; j <= m; j++) {
+			let value = Math.max(best[i - 1][j], j > 0 ? best[i][j - 1] : 0);
+			for (const form of words[i - 1].forms) {
+				if (fits(form, j)) value = Math.max(value, best[i - 1][j - form.length] + words[i - 1].weight);
+			}
+			best[i][j] = value;
+		}
+	}
+	// Walk back: a word heard where it fits and keeps the best, else the word missed, else the character extra.
+	const heardWords = new Set<number>();
+	const used = new Array<boolean>(m).fill(false);
+	let i = n;
+	let j = m;
+	while (i > 0) {
+		const word = words[i - 1];
+		const form = word.forms.find((f) => fits(f, j) && best[i - 1][j - f.length] + word.weight === best[i][j]);
+		if (form !== undefined) {
+			heardWords.add(word.index);
+			for (let k = j - form.length; k < j; k++) used[k] = true;
+			j -= form.length;
+			i--;
+		} else if (best[i - 1][j] === best[i][j]) {
+			i--;
+		} else {
+			j--;
+		}
+	}
+	const total = words.reduce((sum, w) => sum + w.weight, 0);
+	const heard = best[n][m];
+	const extra = typed.filter((_, k) => !used[k]).join('');
+	const missedEntries: number[] = [];
+	const pieces: DictationPiece[] = spans.map((span, index) => {
+		const piece = points.slice(span.start, span.end).join('');
+		const scored = span.token !== null && normaliseDictationText(span.token.surface) !== '';
+		if (!scored) return { text: piece, heard: null };
+		const ok = heardWords.has(index);
+		const entry = span.token?.entryId ?? null;
+		if (!ok && entry !== null && span.token?.function !== true && !missedEntries.includes(entry))
+			missedEntries.push(entry);
+		return { text: piece, heard: ok };
+	});
+	return { pieces, extra, heard, total, grade: gradeOf(heard, total, extra), missedEntries };
+}
+
+/** gradeOf: 3 all heard and nothing extra; 2 at least HARD_SHARE heard; else 1. An empty sentence grades 3. */
+function gradeOf(heard: number, total: number, extra: string): ReviewGrade {
+	if (heard === total) return extra === '' ? 3 : 2;
+	return heard >= total * HARD_SHARE ? 2 : 1;
+}

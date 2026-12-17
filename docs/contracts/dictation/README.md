@@ -1,0 +1,52 @@
+# Sentence dictation (the drill `sentence-dictation`)
+
+The learner hears a sentence they saved (in the reader, a video text, a grammar lesson or a conversation: their own
+sentences, `reader/saved-sentences.json`) and types what they hear. Each sentence is a drill item with its own
+schedule (`drills/README.md`); the words missed bring their cards forward (`study/sooner.json`).
+
+## The list (`GET /api/dictation/sentences?workspace=`)
+
+`200 {"sentences": [{id, entryIds, text, translation, source?}]}`: the caller's own sentences of active entries of the
+workspace's language that an AI did not write (no `ai_provider`, no `ai_model`), deleted ones left out. Rows whose
+texts are the same (`reader/saved-sentences.json`, whitespace runs folded) are one sentence: `id` is the lowest row
+id (the drill's item key, as a decimal string), `entryIds` every entry it was saved for in row order, `text` the
+normalised text, `translation` the newest row's non-empty one (`""` without), `source` the newest row's source
+(`reader/sentence-sources.json`; absent without one). Newest first (by each text's newest row), at most 500.
+Another user's workspace, or an unknown one, is `404 workspace_not_found`. Nothing is written; the service worker does
+not cache it (offline the drill has no items). Go: `server/internal/sentences/dictation_test.go`; the route's access
+is in `auth/permissions.json`.
+
+## The item and the event
+
+Item key: the sentence's `id` (`"4711"`). Mode: `type`. Grade (`check.json`): 3 every word heard and nothing extra
+typed, 2 at least 80 % of the characters of the words heard (or all heard with something extra), 1 otherwise. A
+missed item is in the mistake notebook like every drill item.
+
+## The check (`check.json`)
+
+1. **Words.** The sentence is cut by `POST /api/segment` with `readings: true` (`segment/README.md`); its matches
+   are words, with their offsets in code points, the first candidate's entry, the reading and `function`. Between
+   matches, and for the whole sentence when segmentation fails (offline), a run of letters, digits and marks is one
+   word, except that every Han or kana character (and ー 々 〆) is a word of its own. Everything else (punctuation,
+   symbols, spaces) is not a word and is never scored. Matches that overlap an earlier one or leave the text are
+   ignored.
+2. **Normalising** (both sides): NFKC, lower case, katakana as hiragana, and only `\p{L}`, `\p{N}` and `\p{M}`
+   kept. Accents are letters: `dias` does not match `días`.
+3. **Forms.** A word is heard when the answer holds one of its forms whole: its written form, or, when the match
+   carries a reading that is not `pinyin` (Japanese kana), that reading. A word counts with the code points of its
+   normalised written form, whichever form was typed.
+4. **Alignment.** The words, in sentence order, are aligned with the normalised answer so that the most characters
+   are heard; a typed character that belongs to no heard word is **extra**. Walking back from the end, a word is
+   heard where one of its forms (in order: written, reading) ends at the current place and keeps the best total,
+   else the word is missed, else the typed character is extra.
+5. **Result.** `pieces` (the sentence in order: a word with `heard` true or false, the text between words with
+   `heard` null), `extra` (the extra characters, normalised), `heard` and `total` (characters), `grade`, and
+   `missedEntries`: the entries of the missed words that are not function words, once each, in sentence order.
+
+Web: `apps/web/src/lib/features/practice/dictation/check.contract.test.ts`.
+
+## Bringing cards forward
+
+After a check, every card of the workspace whose entry is in `missedEntries` gets `extra.sooner = {at: now}`
+(`study/sooner.json`) where that changes its due: a card with a review, not suspended, due later than now. A card
+that was never reviewed stays new. The drill says how many cards (duplicates counted once) came forward.

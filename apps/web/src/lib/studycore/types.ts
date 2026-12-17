@@ -208,6 +208,16 @@ export interface StudyCard {
 	 * lapses. Never shown; stored as the row's `extra.leech` (leech.ts).
 	 */
 	leech?: LeechMark;
+	/**
+	 * Set when a word of the card was missed in a sentence dictation: the card is due at `at` at the latest, until
+	 * it is reviewed at or after `at`. Stored as the row's `extra.sooner` (sooner.ts).
+	 */
+	sooner?: CardSooner;
+}
+
+/** A card asked to come up sooner (sentence dictation): due at `at` at the latest until its next review. */
+export interface CardSooner {
+	at: string;
 }
 
 /** The leech rule's mark on a card (#66): it acted at `lapses` lapses, at `at`. */

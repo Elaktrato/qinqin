@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Sentence dictation.** Practice has a new drill: it plays the sentences you saved (in the reader, a video, a
+  grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
+  sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
+  reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning

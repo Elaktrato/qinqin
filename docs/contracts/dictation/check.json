@@ -1,0 +1,936 @@
+{
+ "version": 1,
+ "rule": "dictation/check",
+ "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check.",
+ "hardShare": 0.8,
+ "cases": [
+  {
+   "name": "every word typed",
+   "text": "我喜欢猫。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 1,
+     "end": 3,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "猫",
+     "start": 3,
+     "end": 4,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "我喜欢猫",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": true
+     },
+     {
+      "text": "喜欢",
+      "heard": true
+     },
+     {
+      "text": "猫",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "a word half typed is missed and its typed part is extra",
+   "text": "我喜欢猫。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 1,
+     "end": 3,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "猫",
+     "start": 3,
+     "end": 4,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "我喜猫。",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": true
+     },
+     {
+      "text": "喜欢",
+      "heard": false
+     },
+     {
+      "text": "猫",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "喜",
+    "heard": 2,
+    "total": 4,
+    "grade": 1,
+    "missedEntries": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "an extra word typed: all heard, graded Hard",
+   "text": "我喜欢猫。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 1,
+     "end": 3,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "猫",
+     "start": 3,
+     "end": 4,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "我很喜欢猫",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": true
+     },
+     {
+      "text": "喜欢",
+      "heard": true
+     },
+     {
+      "text": "猫",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "很",
+    "heard": 4,
+    "total": 4,
+    "grade": 2,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "an empty answer misses every word",
+   "text": "我喜欢猫。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 1,
+     "end": 3,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "猫",
+     "start": 3,
+     "end": 4,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "  ",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": false
+     },
+     {
+      "text": "喜欢",
+      "heard": false
+     },
+     {
+      "text": "猫",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 0,
+    "total": 4,
+    "grade": 1,
+    "missedEntries": [
+     1,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "one short word missed out of nine characters: 8 of 9 heard is Hard",
+   "text": "我今天很喜欢吃苹果。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "今天",
+     "start": 1,
+     "end": 3,
+     "lemma": "今天",
+     "reason": "",
+     "entries": [
+      {
+       "id": 4,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "很",
+     "start": 3,
+     "end": 4,
+     "lemma": "很",
+     "reason": "",
+     "entries": [
+      {
+       "id": 5,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 4,
+     "end": 6,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "吃",
+     "start": 6,
+     "end": 7,
+     "lemma": "吃",
+     "reason": "",
+     "entries": [
+      {
+       "id": 6,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "苹果",
+     "start": 7,
+     "end": 9,
+     "lemma": "苹果",
+     "reason": "",
+     "entries": [
+      {
+       "id": 7,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "我今天喜欢吃苹果",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": true
+     },
+     {
+      "text": "今天",
+      "heard": true
+     },
+     {
+      "text": "很",
+      "heard": false
+     },
+     {
+      "text": "喜欢",
+      "heard": true
+     },
+     {
+      "text": "吃",
+      "heard": true
+     },
+     {
+      "text": "苹果",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 8,
+    "total": 9,
+    "grade": 2,
+    "missedEntries": [
+     5
+    ]
+   }
+  },
+  {
+   "name": "words in the wrong order: the longest run in order is heard",
+   "text": "我喜欢猫。",
+   "matches": [
+    {
+     "surface": "我",
+     "start": 0,
+     "end": 1,
+     "lemma": "我",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "喜欢",
+     "start": 1,
+     "end": 3,
+     "lemma": "喜欢",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "猫",
+     "start": 3,
+     "end": 4,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "猫我喜欢",
+   "expect": {
+    "pieces": [
+     {
+      "text": "我",
+      "heard": true
+     },
+     {
+      "text": "喜欢",
+      "heard": true
+     },
+     {
+      "text": "猫",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "猫",
+    "heard": 3,
+    "total": 4,
+    "grade": 1,
+    "missedEntries": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "punctuation, spaces, width and case do not count",
+   "text": "¡Hola, Mundo!",
+   "matches": [
+    {
+     "surface": "Hola",
+     "start": 1,
+     "end": 5,
+     "lemma": "Hola",
+     "reason": "",
+     "entries": [
+      {
+       "id": 10,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "Mundo",
+     "start": 7,
+     "end": 12,
+     "lemma": "Mundo",
+     "reason": "",
+     "entries": [
+      {
+       "id": 11,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "ＨＯＬＡ　ｍｕｎｄｏ",
+   "expect": {
+    "pieces": [
+     {
+      "text": "¡",
+      "heard": null
+     },
+     {
+      "text": "Hola",
+      "heard": true
+     },
+     {
+      "text": ", ",
+      "heard": null
+     },
+     {
+      "text": "Mundo",
+      "heard": true
+     },
+     {
+      "text": "!",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 9,
+    "total": 9,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "without matches a spaced script is cut at spaces; a missing accent is a miss",
+   "text": "Buenos días",
+   "matches": [],
+   "answer": "buenos dias",
+   "expect": {
+    "pieces": [
+     {
+      "text": "Buenos",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "días",
+      "heard": false
+     }
+    ],
+    "extra": "dias",
+    "heard": 6,
+    "total": 10,
+    "grade": 1,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "without matches Han text is one word per character",
+   "text": "你好！",
+   "matches": [],
+   "answer": "你号",
+   "expect": {
+    "pieces": [
+     {
+      "text": "你",
+      "heard": true
+     },
+     {
+      "text": "好",
+      "heard": false
+     },
+     {
+      "text": "！",
+      "heard": null
+     }
+    ],
+    "extra": "号",
+    "heard": 1,
+    "total": 2,
+    "grade": 1,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "Japanese words typed in kana are heard (katakana too), weighted by their written length",
+   "text": "猫が好きです。",
+   "matches": [
+    {
+     "surface": "猫",
+     "start": 0,
+     "end": 1,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 20,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "ねこ"
+     }
+    },
+    {
+     "surface": "が",
+     "start": 1,
+     "end": 2,
+     "lemma": "が",
+     "reason": "",
+     "entries": [
+      {
+       "id": 21,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "が"
+     },
+     "function": true
+    },
+    {
+     "surface": "好き",
+     "start": 2,
+     "end": 4,
+     "lemma": "好き",
+     "reason": "",
+     "entries": [
+      {
+       "id": 22,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "すき"
+     }
+    },
+    {
+     "surface": "です",
+     "start": 4,
+     "end": 6,
+     "lemma": "です",
+     "reason": "",
+     "entries": [
+      {
+       "id": 23,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "です"
+     },
+     "function": true
+    }
+   ],
+   "answer": "ネコがすきです",
+   "expect": {
+    "pieces": [
+     {
+      "text": "猫",
+      "heard": true
+     },
+     {
+      "text": "が",
+      "heard": true
+     },
+     {
+      "text": "好き",
+      "heard": true
+     },
+     {
+      "text": "です",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 6,
+    "total": 6,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "a missed function word brings no card forward",
+   "text": "猫が好きです。",
+   "matches": [
+    {
+     "surface": "猫",
+     "start": 0,
+     "end": 1,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 20,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "ねこ"
+     }
+    },
+    {
+     "surface": "が",
+     "start": 1,
+     "end": 2,
+     "lemma": "が",
+     "reason": "",
+     "entries": [
+      {
+       "id": 21,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "が"
+     },
+     "function": true
+    },
+    {
+     "surface": "好き",
+     "start": 2,
+     "end": 4,
+     "lemma": "好き",
+     "reason": "",
+     "entries": [
+      {
+       "id": 22,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "すき"
+     }
+    },
+    {
+     "surface": "です",
+     "start": 4,
+     "end": 6,
+     "lemma": "です",
+     "reason": "",
+     "entries": [
+      {
+       "id": 23,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "です"
+     },
+     "function": true
+    }
+   ],
+   "answer": "猫が好きでした",
+   "expect": {
+    "pieces": [
+     {
+      "text": "猫",
+      "heard": true
+     },
+     {
+      "text": "が",
+      "heard": true
+     },
+     {
+      "text": "好き",
+      "heard": true
+     },
+     {
+      "text": "です",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "でした",
+    "heard": 4,
+    "total": 6,
+    "grade": 1,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "a Chinese pinyin reading is not an accepted form",
+   "text": "猫。",
+   "matches": [
+    {
+     "surface": "猫",
+     "start": 0,
+     "end": 1,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "pinyin",
+      "value": "māo"
+     }
+    }
+   ],
+   "answer": "mao",
+   "expect": {
+    "pieces": [
+     {
+      "text": "猫",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "mao",
+    "heard": 0,
+    "total": 1,
+    "grade": 1,
+    "missedEntries": [
+     3
+    ]
+   }
+  },
+  {
+   "name": "a word missed twice brings its entry forward once",
+   "text": "猫和猫",
+   "matches": [
+    {
+     "surface": "猫",
+     "start": 0,
+     "end": 1,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "和",
+     "start": 1,
+     "end": 2,
+     "lemma": "和",
+     "reason": "",
+     "entries": [
+      {
+       "id": 8,
+       "kind": "word"
+      }
+     ],
+     "function": true
+    },
+    {
+     "surface": "猫",
+     "start": 2,
+     "end": 3,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "和",
+   "expect": {
+    "pieces": [
+     {
+      "text": "猫",
+      "heard": false
+     },
+     {
+      "text": "和",
+      "heard": true
+     },
+     {
+      "text": "猫",
+      "heard": false
+     }
+    ],
+    "extra": "",
+    "heard": 1,
+    "total": 3,
+    "grade": 1,
+    "missedEntries": [
+     3
+    ]
+   }
+  }
+ ]
+}
