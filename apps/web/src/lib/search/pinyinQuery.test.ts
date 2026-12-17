@@ -144,7 +144,7 @@ describe('matchTones', () => {
 	});
 
 	it('reads no tones from a query that gives none or is no pinyin', () => {
-		for (const q of ['women', 'ma', 'hello', '中国', '3ma', 'ma33', 'ma-3', ''])
+		for (const q of ['women', 'ma', 'hello', '中国', '3ma', 'ma33', 'ma-3', '', 'nǐ hǎo ẃ', 'mý3'])
 			expect(readQueryTones(q), q).toBeNull();
 	});
 });

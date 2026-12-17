@@ -9,7 +9,7 @@ func TestReadQueryTones(t *testing.T) {
 		}
 	}
 	// No tone given, or not pinyin: nothing to rank by.
-	for _, q := range []string{"women", "ma", "hello", "中国", "3ma", "ma33", "ma-3", ""} {
+	for _, q := range []string{"women", "ma", "hello", "中国", "3ma", "ma33", "ma-3", "", "nǐ hǎo ẃ", "mý3"} {
 		if _, ok := ReadQueryTones(q); ok {
 			t.Errorf("ReadQueryTones(%q) ok, want not", q)
 		}

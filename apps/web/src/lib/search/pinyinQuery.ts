@@ -203,7 +203,8 @@ export function readQueryTones(query: string): ToneQuery | null {
 		} else return null;
 		prev = ch;
 	}
-	return toned && q.letters > 0 ? q : null;
+	// A letter the server does not know (ẃ, ý) is no pinyin there: its letters must be the plain form's.
+	return toned && q.letters > 0 && q.letters === pinyinPlain(query).length ? q : null;
 }
 
 /** One syllable of a reading: the letters of its plain form it spans, and its tone (5 the neutral one). */
