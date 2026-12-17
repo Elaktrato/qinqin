@@ -1,7 +1,8 @@
 <script lang="ts">
 	// A table of the Sources page: one row per pack, with its name, the note link, the language (or the columns
 	// `head` and `cells` give instead), version, licence and attribution, then the columns `tailHead` and `tailCell`
-	// give. It scrolls inside its own region, named by the section heading `labelledBy`.
+	// give. It scrolls inside its own region, named by the section heading `labelledBy` and the word "table" (the
+	// section is already a region with the heading's name, and two regions may not share one).
 	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
@@ -38,13 +39,15 @@
 		tailCell?: Snippet<[PackRow]>;
 	} = $props();
 
+	const uid = $props.id();
 	const noteColumn = $derived(notes && table.notes.length > 0);
 </script>
 
 {#snippet cell(value: string, lang: string)}<SourceText {value} lang={cjkLang(value, lang)} />{/snippet}
 
+<span id="{uid}-table" hidden>{t('sources.table')}</span>
 <!-- svelte-ignore a11y_no_noninteractive_tabindex (a scrollable region is keyboard reachable, WCAG 2.1.1) -->
-<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby={labelledBy}>
+<div class="ui-table-scroll" tabindex="0" role="region" aria-labelledby="{labelledBy} {uid}-table">
 	<table class="ui-table" aria-labelledby={labelledBy}>
 		<thead>
 			<tr>

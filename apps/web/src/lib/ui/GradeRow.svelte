@@ -4,9 +4,13 @@
 	// suggested grade's name is underlined and heavier (800): a shape, not only a colour. With `chosen` the buttons
 	// are toggles (aria-pressed) and the chosen one shows a note ("your grade"). Names always in words.
 	//
+	// The accessible name is the visible text (name, interval, note), so a voice-control user can say what they see
+	// (WCAG 2.5.3 Label in Name); the long form ("next review in 3 days, key 3") is the button's description.
+	//
 	// API: <GradeRow items suggested? chosen? busy? onpick label bind:buttons? />
 	//   items      { id, tone, label, detail?, name?, note? }[] — tone 'again' | 'hard' | 'good' | 'easy';
-	//              detail the interval ("10 min"); name the full accessible name ("Good, next in 3 days, key 3")
+	//              detail the interval ("10m"); description what a screen reader adds after the visible text
+	//              ("suggested, next review in 3 days, key 3")
 	//   suggested  the id of the suggested grade
 	//   chosen     the id of the grade given (a card's back side), or null; undefined = not toggles
 	//   onpick     (id, source) — source 'activation' when from the keyboard, 'click' from a pointer
@@ -17,9 +21,10 @@
 		tone: 'again' | 'hard' | 'good' | 'easy';
 		label: string;
 		detail?: string;
-		name?: string;
+		description?: string;
 		note?: string;
 	};
+	const uid = $props.id();
 	let {
 		items,
 		suggested = null,
@@ -47,7 +52,7 @@
 			class:sugg={suggested === item.id}
 			class:mine={chosen === item.id}
 			aria-pressed={chosen === undefined ? undefined : chosen === item.id ? 'true' : 'false'}
-			aria-label={item.name}
+			aria-describedby={item.description ? `${uid}-d${i}` : undefined}
 			data-suggested={suggested === item.id ? '' : undefined}
 			disabled={busy}
 			bind:this={buttons[i]}
@@ -57,6 +62,7 @@
 			{#if item.detail}<span class="detail">{item.detail}</span>{/if}
 			{#if item.note && chosen === item.id}<span class="note">{item.note}</span>{/if}
 		</button>
+		{#if item.description}<span id="{uid}-d{i}" hidden>{item.description}</span>{/if}
 	{/each}
 </div>
 

@@ -3240,6 +3240,7 @@ export interface DictionaryBody {
 	notice: string;
 	packId: string;
 	language: string;
+	glossLanguage: string;
 	local: boolean;
 	scope: string;
 	groupId?: number;
@@ -3266,6 +3267,7 @@ export interface DictionaryRow {
 	name: string;
 	version: string;
 	language: string;
+	glossLanguage: string;
 	scope: string;
 	groupId?: number;
 	groupName?: string;
@@ -4289,6 +4291,7 @@ export interface LookupSense {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	glossLanguage: string;
 	rich?: unknown;
 	scope?: string;
 	corrected?: string;
@@ -5289,6 +5292,7 @@ export interface SearchCounts {
 export interface SearchGloss {
 	dictionaryId: number;
 	gloss: string;
+	glossLanguage: string;
 }
 
 export interface SearchHit {
@@ -5370,6 +5374,7 @@ export interface SenseGroup {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	glossLanguage: string;
 	rich?: unknown;
 	scope?: string;
 	corrected?: string;
@@ -5395,6 +5400,7 @@ export interface SenseView {
 	license: string;
 	attribution: string;
 	gloss: string;
+	glossLanguage: string;
 }
 
 export interface Sentence {

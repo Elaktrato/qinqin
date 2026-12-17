@@ -46,7 +46,7 @@ func mustExec(t *testing.T, st lexicon.Store, query string, args ...any) {
 // is wantStale.
 func characters(t *testing.T, st lexicon.Store, language string, wantStale bool) []lexicon.CharacterRow {
 	t.Helper()
-	set, err := st.Characters(context.Background(), language)
+	set, err := st.Characters(context.Background(), language, "en")
 	if err != nil {
 		t.Fatalf("Characters(%s): %v", language, err)
 	}
@@ -514,7 +514,7 @@ func TestCharactersPerformance(t *testing.T) {
 	ctx := context.Background()
 	for _, language := range []string{"zh", "ja"} {
 		// Warm the page cache once, as a running server would be.
-		if _, err := st.Characters(ctx, language); err != nil {
+		if _, err := st.Characters(ctx, language, "en"); err != nil {
 			t.Fatal(err)
 		}
 		// The best of three runs, measured as the CPU time of the thread
@@ -533,7 +533,7 @@ func TestCharactersPerformance(t *testing.T) {
 				if _, verErr = st.CharactersVersion(ctx); verErr != nil {
 					return
 				}
-				set, listErr = st.Characters(ctx, language)
+				set, listErr = st.Characters(ctx, language, "en")
 			})
 			wall := time.Since(start)
 			if verErr != nil || listErr != nil {
@@ -616,7 +616,7 @@ func TestCharactersRadical(t *testing.T) {
 	// The radical subquery seeks the entry_links primary key on from_id,
 	// like the variant partners' forward half: two such seeks.
 	query, _ := lexicon.CharactersQueryForTest("ja", false)
-	rows, err := st.DB.QueryContext(ctx, "EXPLAIN QUERY PLAN "+query, "ja")
+	rows, err := st.DB.QueryContext(ctx, "EXPLAIN QUERY PLAN "+query, "en", "ja")
 	if err != nil {
 		t.Fatal(err)
 	}

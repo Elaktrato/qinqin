@@ -73,9 +73,15 @@ func zipFixtureDir(t *testing.T, dir, path string) {
 // manifest.json written from index.json beside dictionary.zip.
 func yomitanPack(t *testing.T) *pack.Pack {
 	t.Helper()
+	return yomitanPackOf(t, yomitanFixture)
+}
+
+// yomitanPackOf is yomitanPack of the Yomitan files in fixture.
+func yomitanPackOf(t *testing.T, fixture string) *pack.Pack {
+	t.Helper()
 	dir := t.TempDir()
-	zipFixtureDir(t, yomitanFixture, filepath.Join(dir, yomitan.ZipName))
-	raw, err := os.ReadFile(filepath.Join(yomitanFixture, "index.json"))
+	zipFixtureDir(t, fixture, filepath.Join(dir, yomitan.ZipName))
+	raw, err := os.ReadFile(filepath.Join(fixture, "index.json"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -329,5 +335,42 @@ func TestYomitanRowErrorNamesTheBank(t *testing.T) {
 	sqlDB.QueryRow(`SELECT COUNT(*) FROM dictionaries`).Scan(&n)
 	if n != 0 {
 		t.Error("a refused pack leaves nothing behind")
+	}
+}
+
+// TestYomitanGlossLanguage: a Yomitan dictionary's gloss language is its
+// index.json targetLanguage, normalized; en when it names none.
+func TestYomitanGlossLanguage(t *testing.T) {
+	for target, want := range map[string]string{"en": "en", " ES ": "es", "pt_BR": "pt-br", "": "en", "not a language": "en"} {
+		fixture := t.TempDir()
+		if err := os.CopyFS(fixture, os.DirFS(yomitanFixture)); err != nil {
+			t.Fatal(err)
+		}
+		var ix map[string]any
+		raw, err := os.ReadFile(filepath.Join(fixture, "index.json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := json.Unmarshal(raw, &ix); err != nil {
+			t.Fatal(err)
+		}
+		if target == "" {
+			delete(ix, "targetLanguage")
+		} else {
+			ix["targetLanguage"] = target
+		}
+		raw, _ = json.Marshal(ix)
+		if err := os.WriteFile(filepath.Join(fixture, "index.json"), raw, 0o644); err != nil {
+			t.Fatal(err)
+		}
+		sqlDB := dbtest.Open(t)
+		pk := yomitanPackOf(t, fixture)
+		if _, err := dict.ImportLexicon(context.Background(), sqlDB, pk); err != nil {
+			t.Fatalf("targetLanguage %q: %v", target, err)
+		}
+		var got string
+		if err := sqlDB.QueryRow(`SELECT gloss_language FROM dictionaries WHERE pack_id = ?`, pk.ID).Scan(&got); err != nil || got != want {
+			t.Errorf("targetLanguage %q: gloss_language = %q (err %v), want %q", target, got, err, want)
+		}
 	}
 }

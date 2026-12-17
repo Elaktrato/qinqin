@@ -23,7 +23,7 @@ If you have forgotten your password and the server has email set up, the sign-in
 A new account goes on to **Setup**, four short steps (you can change everything later in Settings):
 
 1. **What are you learning?** Pick one or more languages; each is its own workspace. Pick the app's language too.
-2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends).
+2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends). When the language's dictionaries give meanings in more than one language (a Japanese–Spanish dictionary beside the English JMdict), **Meanings in** asks which to show first: the app's language when one is offered, else English. Its dictionaries then come first and the others still show after them (Settings → Dictionaries changes the order).
 3. **How much a day?** A daily goal of 10, 20 or 40 minutes of study. In the Android app you can also turn on a reminder on that phone.
 4. **What do you want to use?** Switch off the features you do not need (Settings → Features). Decks, the dictionary and Community stay on.
 
@@ -42,5 +42,5 @@ The top bar (on a phone, the bottom bar or the side menu) leads to the five plac
 2. Open a deck and press **Study this deck**, or press **Study all** on the home page or the Study place, keep the defaults and press **Start** (it shows how many cards are waiting) in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
 3. Open a book in the [Reader](Reader), or a lesson in [Grammar](Grammar-lessons), and look words up as you go.
 4. Optional: check your time zone under Settings → Study, so that "today" matches your day ([Settings tour](Settings-tour#study)).
-5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language (English, German, Japanese or Simplified Chinese) under Settings → Account → Language (**Interface language**); a workspace can have its own ([Workspaces and languages](Workspaces-and-languages#creating-renaming-deleting)).
+5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language (English, German, Spanish, Japanese or Simplified Chinese) under Settings → Account → Language (**Interface language**); a workspace can have its own ([Workspaces and languages](Workspaces-and-languages#creating-renaming-deleting)).
 6. Optional: add an authenticator app for two-step sign-in ([Accounts and sign-in](Accounts-and-sign-in)).

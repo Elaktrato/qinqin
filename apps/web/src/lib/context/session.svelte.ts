@@ -44,10 +44,11 @@ import { forgetLineClips } from '#lib/features/reader/video/lineClips.ts';
 import { SpeakingStrictness } from '#lib/speaking/strictness.svelte.ts';
 import { WorkspaceRecovery } from '#lib/workspace/workspaceGone.ts';
 import { Workspaces } from '#lib/workspace/workspaces.svelte.ts';
+import { InstalledDictionaries } from '#lib/workspace/installedDictionaries.svelte.ts';
 import { createPlayer, type Player } from '../audio/player';
 import { AiVoice } from '../audio/aiVoice.svelte';
 import { NaturalVoice } from '../audio/naturalVoice.svelte';
-import { t } from '../i18n';
+import { getLanguage, t } from '../i18n';
 import { clipObjectUrl, readyClipUrl } from '../audio/source';
 import { SessionCaches } from './caches';
 import { OfflineDictionaries, browserOfflineDeps } from '#lib/offline/offline.svelte.ts';
@@ -121,6 +122,8 @@ export class Session {
 	readonly speakingStrictness: SpeakingStrictness;
 	/** The offline dictionaries of this device (#455): what is kept, the catalogue, the downloads. */
 	readonly offlineDictionaries: OfflineDictionaries;
+	/** The installed dictionaries and their meaning languages: the default dictionary order and a gloss's `lang`. */
+	readonly dictionaries: InstalledDictionaries;
 
 	constructor(deps: SessionDeps, user: number | null) {
 		this.deps = deps;
@@ -138,7 +141,10 @@ export class Session {
 			// The workspace's own switches (the settings key `features`); workspaces is set further down.
 			workspaceSettings: () => (this.workspaces as Workspaces | undefined)?.current?.settings
 		});
-		this.offlineDictionaries = new OfflineDictionaries(browserOfflineDeps(deps.indexedDB ?? null));
+		this.offlineDictionaries = new OfflineDictionaries({
+			...browserOfflineDeps(deps.indexedDB ?? null),
+			language: getLanguage
+		});
 		this.onDispose(() => this.offlineDictionaries.dispose());
 		this.announcements = new Announcements({ api, now, alive: () => this.alive, document: deps.document });
 		this.onDispose(() => this.announcements.dispose());
@@ -146,6 +152,8 @@ export class Session {
 		this.onDispose(() => this.inbox.dispose());
 		this.warnings = new Warnings({ api, alive: () => this.alive });
 		this.permissions = new Permissions({ api, alive: () => this.alive });
+		// The interface language is the page catalogue's (a change of language reloads the page, record 0009).
+		this.dictionaries = new InstalledDictionaries({ api, alive: () => this.alive, language: getLanguage });
 		this.zone = new StudyDays({ local });
 		this.onDispose(() => this.zone.dispose());
 		this.events = new EventLog({

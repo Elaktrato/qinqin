@@ -24,6 +24,7 @@ type DictionaryRow struct {
 	Name          string  `json:"name"`
 	Version       string  `json:"version"`
 	Language      string  `json:"language"`
+	GlossLanguage string  `json:"glossLanguage"`
 	Scope         string  `json:"scope"`
 	GroupID       *int64  `json:"groupId,omitempty"`
 	GroupName     *string `json:"groupName,omitempty"`
@@ -102,7 +103,7 @@ func (s Store) Catalogue(ctx context.Context) (Catalogue, error) {
 		return Catalogue{}, err
 	}
 	c := Catalogue{Format: CatalogueFormat, InstanceID: instance, Dictionaries: []DictionaryRow{}, Strokes: []StrokesRow{}}
-	rows, err := s.DB.QueryContext(ctx, `SELECT d.id, d.pack_id, d.name, d.version, d.language, d.scope, d.owner_group_id, g.name,
+	rows, err := s.DB.QueryContext(ctx, `SELECT d.id, d.pack_id, d.name, d.version, d.language, d.gloss_language, d.scope, d.owner_group_id, g.name,
 		d.license, d.attribution, d.notice
 		FROM dictionaries d LEFT JOIN user_groups g ON g.id = d.owner_group_id
 		WHERE d.deleted_at IS NULL AND `+pack.VisibleCondition(ctx, "d")+` ORDER BY d.language, d.id`)
@@ -116,7 +117,7 @@ func (s Store) Catalogue(ctx context.Context) (Catalogue, error) {
 			groupID   sql.NullInt64
 			groupName sql.NullString
 		)
-		if err := rows.Scan(&d.ID, &d.PackID, &d.Name, &d.Version, &d.Language, &d.Scope, &groupID, &groupName, &d.License, &d.Attribution, &d.Notice); err != nil {
+		if err := rows.Scan(&d.ID, &d.PackID, &d.Name, &d.Version, &d.Language, &d.GlossLanguage, &d.Scope, &groupID, &groupName, &d.License, &d.Attribution, &d.Notice); err != nil {
 			rows.Close()
 			return Catalogue{}, err
 		}

@@ -30,12 +30,12 @@
 	}
 </script>
 
-<Section title={t('safety.blocked.title')} level={3}>
+<Section title={t('safety.blocked.title')}>
 	<p class="muted">{t('safety.blocked.intro')}</p>
 	<LoadState
 		resource={blocked}
 		layout="inline"
-		level={4}
+		level={3}
 		errorText={loadErrorText}
 		empty={{ title: t('safety.blocked.none') }}
 	>

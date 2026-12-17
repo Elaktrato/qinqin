@@ -116,10 +116,13 @@ mastery map, writing companion planning) show the old snapshot until the card is
   without data in the ranking pack, of another language or unknown are omitted; `pack: null` and `[]`
   without a pack. 401, 400 `bad_request` (ids not 1 to 500 entry ids, or no language), 413 `too_large`.
 - `GET /api/frequency-packs/{id}/top?size=500|1000|2000`, signed in -> `{packId, name, size, entries:
-  [EntryBase & {rank, gloss}]}` (`gloss`: the first gloss of the entry's first sense, `""` without one; a
+  [EntryBase & {rank, gloss}]}` (`gloss`: the entry's gloss by the server-list rule of `senses/README.md`, so in the
+  caller's gloss language first, `""` without one; a
   list shows it next to a display form that occurs more than once, e.g. なる 成る / 生る) in deck order; 404 unknown or uninstalled pack, 400 other sizes.
 
-Both answers are shared data (no per-user overlay); the service worker does not cache them.
+The ranks answer is shared data (no per-user overlay). The Top answer is shared per pack scope and gloss language:
+a server pack's deck is built from the server dictionaries, a personal or group pack's in its own scope, and it
+answers with `Vary` on the gloss-language inputs. The service worker caches neither.
 
 The answers of the three routes, as a live server gives them: `api.json` (#419; Go:
 `server/internal/api/contract_dictionary_test.go`; web: `apps/web/src/lib/api/frequency.contract.test.ts`).

@@ -19,6 +19,8 @@ export const OFFLINE_API_PATHS: readonly string[] = [
 	'/api/workspaces',
 	'/api/features',
 	'/api/languages',
+	// The installed dictionaries' meaning languages (the default dictionary order, a gloss's `lang`).
+	'/api/dictionaries',
 	'/api/me/time-zone',
 	// The learner's reported pictures (#274): the kept images packages pass them over offline.
 	'/api/images/reports'

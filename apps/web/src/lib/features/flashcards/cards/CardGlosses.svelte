@@ -32,7 +32,7 @@
 		<article class="dictionary">
 			<ol class="fa-glosses" tabindex="-1" data-folded-start={start ? '' : undefined}>
 				{#each group.glosses as gloss, glossIndex (glossIndex)}
-					<li>
+					<li lang={group.lang}>
 						{#if gloss.mark}<span class="mark">
 								<Tag>{markLabel(gloss.mark)}</Tag>
 							</span>{/if}{#if gloss.rich}<span class="rich">

@@ -105,6 +105,7 @@
 	"sources.speech.title": "Natürliche Stimme",
 	"sources.strokes.notice": "Die Strichfolge-Animationen und die Schreibkarten nutzen diese Daten. Dieser Server liefert sie unverändert aus einem installierten Strichpaket aus; der Lizenztext wird mit der App ausgeliefert.",
 	"sources.strokes.title": "Strichdaten",
+	"sources.table": "Tabelle",
 	"sources.themes.builtin": "In die App eingebaut",
 	"sources.themes.colOrigin": "Herkunft",
 	"sources.themes.colThemes": "Designs",

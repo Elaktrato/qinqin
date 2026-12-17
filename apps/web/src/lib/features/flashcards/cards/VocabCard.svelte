@@ -60,7 +60,12 @@
 	// workspace hides or keeps out of lookups left out (#503).
 	const cardSession = existingApp()?.session;
 	const prefs = $derived(
-		cardDictionaries(cardSession?.workspaces.list ?? [], workspaceId, cardSession?.workspaces.current ?? null)
+		cardDictionaries(
+			cardSession?.workspaces.list ?? [],
+			workspaceId,
+			cardSession?.workspaces.current ?? null,
+			cardSession?.dictionaries.view
+		)
 	);
 	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 

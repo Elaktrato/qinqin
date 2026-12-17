@@ -12,7 +12,7 @@
 	import { coreFeatures } from '#lib/features/index.ts';
 	import { levelDecks, type LevelDeck } from '#lib/features/flashcards/decks/systemDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
-	import { languageName } from '#lib/i18n/format.ts';
+	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { keyedData } from '#lib/sync/keyed.ts';
 	import { Button, CheckRow, Field, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
@@ -238,7 +238,7 @@
 				onchange={(e) => setLanguage(e.currentTarget.value)}
 				options={[
 					{ value: '', label: t('groups.defaults.none') },
-					...SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: languageName(code, code) }))
+					...SUPPORTED_LANGUAGES.map((code) => ({ value: code, label: autonym(code) }))
 				]}
 			/>
 

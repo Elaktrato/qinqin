@@ -96,9 +96,16 @@
 
 	const app = useApp();
 
-	/** changed: the installed packs changed; the session forgets the schemes it read, then the list reloads. */
+	/**
+	 * changed: the installed packs changed; the session forgets the schemes it read and the course lessons' glosses,
+	 * and reads the installed dictionaries again (their meaning languages order the glosses), then the list reloads.
+	 */
 	async function changed(): Promise<void> {
-		if (app.session !== null) forgetSchemes(app.session.caches);
+		if (app.session !== null) {
+			forgetSchemes(app.session.caches);
+			app.session.caches.courses.forgetGlosses();
+			void app.session.dictionaries.load();
+		}
 		await load();
 		onchange?.();
 	}
@@ -307,7 +314,7 @@
 			{#snippet panel()}
 				{#each shown as group (group.type)}
 					<section aria-labelledby="packs-{group.type}">
-						<SectionHeading text={group.label} level={3} id="packs-{group.type}" />
+						<SectionHeading text={group.label} id="packs-{group.type}" />
 						<ul class="pack-list">
 							{#each group.packs as pack (pack.packId)}
 								{@const lic = licenceLine(pack.license)}

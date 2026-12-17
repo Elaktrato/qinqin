@@ -1,6 +1,7 @@
 package lexicon
 
 import (
+	"cmp"
 	"regexp"
 	"slices"
 	"strings"
@@ -280,6 +281,87 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 	return append(out, sensitive...)
 }
 
+// PreferGlossLanguage returns senses with the senses of dictionaries glossed
+// in preferred first, then those glossed in English, then the rest (a
+// sense's GlossLanguage, "" read as en; primary subtags compared, so
+// "zh-Hans" matches "zh"), each part in its given order. A server list that
+// shows one gloss (DisplayGloss) or one per dictionary reads its senses so:
+// a list has no person's dictionary order, and the lowest dictionary id
+// would give an English reader the Spanish JMdict installed first. The
+// slice given is not changed.
+func PreferGlossLanguage(senses []Sense, preferred string) []Sense {
+	want := primaryLanguage(preferred)
+	out := slices.Clone(senses)
+	slices.SortStableFunc(out, func(a, b Sense) int { return senseGlossTier(a, want) - senseGlossTier(b, want) })
+	return out
+}
+
+// senseGlossTier is s's tier for the preferred primary subtag want: 0 glossed in
+// want, 1 in English ("" read as en), 2 the rest.
+func senseGlossTier(s Sense, want string) int {
+	l := cmp.Or(primaryLanguage(s.GlossLanguage), "en")
+	switch {
+	case l == want:
+		return 0
+	case l == "en":
+		return 1
+	}
+	return 2
+}
+
+// GlossTiers splits senses into those glossed in preferred, those glossed
+// in English and the rest (as PreferGlossLanguage), each in its given
+// order; an empty tier is left out.
+func GlossTiers(senses []Sense, preferred string) [][]Sense {
+	want := primaryLanguage(preferred)
+	var tiers [3][]Sense
+	for _, s := range senses {
+		t := senseGlossTier(s, want)
+		tiers[t] = append(tiers[t], s)
+	}
+	out := make([][]Sense, 0, len(tiers))
+	for _, t := range tiers {
+		if len(t) > 0 {
+			out = append(out, t)
+		}
+	}
+	return out
+}
+
+// PreferredDisplayGloss is the one gloss a server list shows for senses in
+// the gloss language preferred (pinned as in DisplaySenses): UnmarkedGloss
+// within the first tier of GlossTiers that has an unmarked unit; only when
+// no tier has one, DisplayGloss over PreferGlossLanguage (a marked gloss).
+// DisplayGloss over PreferGlossLanguage alone would not do: it picks a
+// short unit across every sense first, so an English short sense
+// (ja-glosses-openjlpt) would beat a Spanish reader's everyday Spanish
+// sense; and DisplayGloss within a tier would not either: a tier of only
+// vulgar or slang glosses would beat a clean English gloss. The reading
+// pin narrows every tier alike, before the split.
+func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
+	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {
+		return len(s.Glosses) > 0 && ofReading(s, key)
+	}) {
+		senses = slices.DeleteFunc(slices.Clone(senses), func(s Sense) bool { return !ofReading(s, key) })
+	}
+	for _, tier := range GlossTiers(senses, preferred) {
+		if g := UnmarkedGloss(tier, ""); g != "" {
+			return g
+		}
+	}
+	return DisplayGloss(PreferGlossLanguage(senses, preferred), "")
+}
+
+// primaryLanguage is the primary subtag of a language code, lower case
+// ("zh-Hans" -> "zh").
+func primaryLanguage(code string) string {
+	code = strings.ToLower(strings.TrimSpace(code))
+	if i := strings.IndexAny(code, "-_"); i >= 0 {
+		code = code[:i]
+	}
+	return code
+}
+
 // DisplayGloss is the one gloss a list shows for senses (pinned as in
 // DisplaySenses): the first gloss of the first short unit (#373: a list
 // wants the one-line meaning, and a server list has no person's order),
@@ -287,15 +369,31 @@ func DisplaySenses(senses []Sense, pinned string) []SenseUnit {
 // first unit; "" without one.
 func DisplayGloss(senses []Sense, pinned string) string {
 	units := DisplaySenses(senses, pinned)
+	if g := unmarkedGlossOf(units); g != "" {
+		return g
+	}
+	if len(units) > 0 {
+		return units[0].Glosses[0]
+	}
+	return ""
+}
+
+// UnmarkedGloss is DisplayGloss without its last resort: the first gloss
+// of the first short, else everyday, else minor unit of senses (pinned as
+// in DisplaySenses); "" when every unit is sensitive (marked) or there is
+// none.
+func UnmarkedGloss(senses []Sense, pinned string) string {
+	return unmarkedGlossOf(DisplaySenses(senses, pinned))
+}
+
+// unmarkedGlossOf is UnmarkedGloss over display units.
+func unmarkedGlossOf(units []SenseUnit) string {
 	for _, class := range []string{ClassShort, ClassEveryday, ClassMinor} {
 		for _, u := range units {
 			if u.Class == class {
 				return u.Glosses[0]
 			}
 		}
-	}
-	if len(units) > 0 {
-		return units[0].Glosses[0]
 	}
 	return ""
 }

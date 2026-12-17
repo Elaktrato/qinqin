@@ -35,7 +35,7 @@
 </script>
 
 {#if workspace}
-	<Section title={t('settings.starter.title')} level={4}>
+	<Section title={t('settings.starter.title')}>
 		{#if !supported}
 			<p class="note">{t('settings.starter.unsupported')}</p>
 		{:else}

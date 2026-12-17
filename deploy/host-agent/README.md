@@ -28,7 +28,9 @@ services:
 ```
 
 The qinqin container runs as uid 10001 and gives this directory (not what is in it) to that user when it starts, so it
-can write requests there (#574). Edit `PathExists=` in `qinqin-update.path` if your directory differs. The agent takes only the tag from a request
+can write requests there (#574). Keep the directory outside the data volume, in a directory root owns: the agent refuses a
+shared directory that is a link or that has a parent it does not own as root, since the container could swap such a
+directory for a link to anywhere on the host. Edit `PathExists=` in `qinqin-update.path` if your directory differs. The agent takes only the tag from a request
 (`latest` or a release tag), never an image repository, and refuses a request it has already applied. The
 shared directory is writable by the container, so the agent treats every name in it as hostile: it moves the request
 into `STATE_DIR` (root-only, outside the share) before reading it, refuses anything but a plain file, and writes

@@ -1,14 +1,14 @@
 <script lang="ts">
-	import { glossLang } from '#lib/i18n/lang.ts';
 	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
+	import { glossLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Tag } from '#lib/ui/index.ts';
-	import { dictionaryPrefs, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
-	import { entrySenses, markLabel, pageGroups, scopeLabelKey } from './entrySenses';
+	import { entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
+	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -38,8 +38,15 @@
 	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
 	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
-	// dictionaries first, the rest after.
-	const prefs = $derived(dictionaryPrefs(session.workspaces.current));
+	// dictionaries first, the rest after; without an order of their own, the dictionaries in the interface language
+	// first. Each gloss carries its dictionary's meaning language as its `lang`.
+	const prefs = $derived(session.dictionaries.prefs(session.workspaces.current));
+	// A gloss's `lang`: the sense's own glossLanguage (the answer names it), else its dictionary's from the installed
+	// list; none when neither knows.
+	const glossLangOf = (sense: { dictionaryId: number; glossLanguage?: string }): string | undefined => {
+		const language = senseGlossLanguage(sense, (id) => prefs.glossLanguages.get(id));
+		return language === undefined ? undefined : glossLang(language);
+	};
 	const page = $derived(
 		pageGroups(
 			entrySenses({ senses: ownView(senses, prefs), senseGroups: ownView(senseGroups, prefs) }),
@@ -81,7 +88,7 @@
 						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
-							<li lang={glossLang(undefined)}>
+							<li lang={glossLangOf(unit.of)}>
 								{#if unit.mark}<span class="mark">
 										<Tag>{markLabel(unit.mark)}</Tag>
 									</span>{/if}{#if unit.of.corrected && unit.firstOfSense && index === 0}<span

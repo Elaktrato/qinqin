@@ -40,7 +40,7 @@
 </script>
 
 {#if workspace && hasHanScript(workspace.language)}
-	<Section title={t('settings.script.title')} level={4}>
+	<Section title={t('settings.script.title')}>
 		<p class="note intro">{t('settings.script.intro')}</p>
 		<fieldset class="scripts">
 			<legend class="visually-hidden">{t('settings.script.title')}</legend>

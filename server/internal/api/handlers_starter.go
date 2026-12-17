@@ -67,6 +67,8 @@ func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	store := lexicon.Store{DB: s.db}
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
+	varyGlossPreference(w)
 	resolved, err := starter.Resolve(r.Context(), starter.Lexicon{Store: store}, *set)
 	if err != nil {
 		writeInternal(w, r, err)
@@ -98,7 +100,7 @@ func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 			// The deck shows, and a copy snapshots, the word as the set lists it: a kana row stays kana.
 			b.Written = es[i].DisplayForm(word.Form)
 			entries = append(entries, starterSetEntryBody{EntryBase: b, Reading: word.Reading,
-				Gloss: lexicon.DisplayGloss(es[i].Senses, word.Reading), PictureConcept: word.Picture.Concept})
+				Gloss: lexicon.PreferredDisplayGloss(es[i].Senses, gloss, word.Reading), PictureConcept: word.Picture.Concept})
 		}
 	}
 	// GetMany does not promise the order of ids: the set's order is the deck's order.

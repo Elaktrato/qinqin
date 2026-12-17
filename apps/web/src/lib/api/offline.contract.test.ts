@@ -34,6 +34,7 @@ describe('docs/contracts/offline/catalogue.json (#455)', () => {
 			name: true,
 			version: true,
 			language: true,
+			glossLanguage: true,
 			scope: true,
 			groupId: false,
 			groupName: false,

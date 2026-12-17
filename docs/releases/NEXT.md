@@ -23,9 +23,30 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
+  re-import one whose meanings are in another language to get its meaning language.
 
 ## Changed
 
+- **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
+  English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
+  dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
+  on cards, lessons and search rows, until you order your dictionaries yourself (the meaning the server picks for
+  starter decks, characters, search hits, compounds, homophones, the measure-word drill, the card browser's search
+  and a card export's meanings follows your interface
+  language too, a workspace's own included; AI examples and translations are given English meanings first, as they
+  ask for English translations); a
+  Yomitan dictionary's meaning language is the one its file names. Setup asks which language the meanings should be in
+  when a language's dictionaries offer more than one, and Settings → Dictionaries names each one's meaning language.
+  The packs themselves come later (contract 191, migration 137).
+- **German and Spanish dictionaries, built.** A new `gloss-packs` workflow builds JMdict with its Spanish or German
+  meanings (`jmdict-es`, `jmdict-de`) and HanDeDict (`handedict`, Chinese–German) as data packs, each with its licence
+  and credits; they ship once their zips are published.
+- **The interface in Spanish.** qinqin now speaks español: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Spanish gets it by default; anyone can choose
+  it in Settings → Account (Interface language) or per workspace, where the languages are now listed with a capital
+  (Español). Translated and reviewed by AI agents acting as native teachers; no person has reviewed it yet
+  (`docs/i18n/es/`).
 - **Ancient script forms of characters (#312).** A character's page (and its card in a course lesson) shows, under
   its origin, how it was written in oracle bone, bronze, seal and clerical script, as far as Wikimedia Commons' Ancient
   Chinese characters project has drawn it, each with its period, author and licence. The drawings take the theme's
@@ -55,7 +76,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   settings) instead of always in English.
 - **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
   settings, the journal, translation practice and **Check my understanding** explain in your interface language
-  (German, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
+  (German, Spanish, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
 - **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
   „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
   (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).
@@ -146,12 +167,25 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with a squashed lotus in some browsers; they spread over the row again.
 - **The Study all switches no longer flicker in a level session.** Each switch read the level again, and while it
   loaded every card type showed for a moment; the level is now read only when it changes.
+- **Accessibility.** The grade buttons are named by what they show ("Good 10m"), so voice control finds them by
+  what you see; screen readers still hear the next review and the key after it. The Settings and admin screens'
+  headings follow the page outline (no level skipped), the Sources tables and the conversation partner's topic ideas
+  no longer share a region name with their section, and the course roadmap fits a 320 px window (400 % zoom)
+  without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
+  the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
+  and the browser add-on's pages.
 
 ## Security
 
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
   other device makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.
+
+- **Third review of the whole app** ([`docs/security/review-v0.14.md`](../security/review-v0.14.md)): no high
+  findings, 2 medium and 3 low, all fixed. Yomitan dictionaries with a row over 2 MiB are refused (no real dictionary
+  comes close), and a row keeps its first 256 glosses. The host update agent now refuses a shared directory that is a
+  link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
+  (`/srv/qinqin/updates`).
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

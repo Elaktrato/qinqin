@@ -21,6 +21,9 @@ frequency pack made from its `term_meta` rows):
 - a level or sentence pack never resolves a word to a headword it made: a word only the local file has is skipped, so
   scheme members (`GET /api/schemes/{id}/entries`, the levels package) and pack sentences never name one;
 - a user's backup holds references only, as for every dictionary (`backup/README.md`): never its glosses.
+- its gloss language (`glossLanguage` on `GET /api/dictionaries`, the language of its meanings) is `index.json`'s
+  `targetLanguage`, normalised like a manifest language (`es`, `pt-br`); `en` when it names none or no valid code. A
+  manifest `glossLanguage` other than `en` is refused for the format.
 
 The project never bundles one: the fixture dictionary is the only Yomitan file in the repository.
 

@@ -70,7 +70,7 @@
 </script>
 
 {#if workspace}
-	<Section title={t('settings.hints.title')} level={4}>
+	<Section title={t('settings.hints.title')}>
 		<p class="note">{t('settings.hints.intro')}</p>
 		{#each STORED_HINT_KINDS as kind (kind)}
 			<fieldset data-hint-kind={kind}>

@@ -8,10 +8,15 @@
 
 import type { Entry, Sentence, Workspace } from '#lib/api/types.ts';
 import { shownWritten } from '#lib/entry/displayForm.ts';
-import { entrySenses, unitsOf, type EntrySense } from '#lib/entry/entrySenses.ts';
+import { entrySenses, senseGlossLanguage, unitsOf, type EntrySense, type UnitOf } from '#lib/entry/entrySenses.ts';
 import { richGlossesFor, type RichNode } from '#lib/entry/richGloss.ts';
 import type { SenseMark } from '#lib/entry/senseDisplay.ts';
-import { dictionaryPrefs, entrySenses as personsSenses, type DictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
+import {
+	dictionaryPrefs,
+	entrySenses as personsSenses,
+	type DictionaryPrefs,
+	type GlossView
+} from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 
 /**
@@ -25,16 +30,40 @@ export interface CardDictionaries extends DictionaryPrefs {
 
 /**
  * cardDictionaries reads the dictionary settings of the card's own workspace (the session's, `workspaceId`), falling
- * back to the current workspace when that is not in the list.
+ * back to the current workspace when that is not in the list. `view` (the session's installed dictionaries and the
+ * interface language) gives the default order and each dictionary's meaning language.
  */
 export function cardDictionaries(
 	list: readonly Workspace[],
 	workspaceId: number | null | undefined,
-	current: Workspace | null
+	current: Workspace | null,
+	view?: GlossView
 ): CardDictionaries {
 	const own = workspaceId === null || workspaceId === undefined ? undefined : list.find((w) => w.id === workspaceId);
 	const ws = own ?? current;
-	return { ...dictionaryPrefs(ws), hidden: hiddenDictionaries(ws) };
+	return { ...dictionaryPrefs(ws, view), hidden: hiddenDictionaries(ws) };
+}
+
+/**
+ * shownGlossesLang: the `lang` of the glosses `shownGlosses(units, max)` shows: their senses' meaning language
+ * (senseGlossLanguage: the answer's, else the dictionary's) when they all share one known language; undefined when they mix languages or one is unknown (the
+ * glosses then carry no `lang` of their own).
+ */
+export function shownGlossesLang(
+	units: readonly UnitOf<Pick<EntrySense, 'dictionaryId' | 'glossLanguage'>>[],
+	max: number,
+	dicts?: Pick<DictionaryPrefs, 'glossLanguages'>
+): string | undefined {
+	const langs = new Set<string | undefined>();
+	let count = 0;
+	for (const unit of units) {
+		if (count >= max) break;
+		if (unit.folded || unit.glosses.length === 0) continue;
+		langs.add(senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id)));
+		count += unit.glosses.length;
+	}
+	const [only] = langs;
+	return langs.size === 1 ? only : undefined;
 }
 
 /**
@@ -85,6 +114,8 @@ export interface VocabGloss {
 /** One dictionary's glosses for the word, in display order. */
 export interface VocabGlossGroup {
 	dictionaryName: string;
+	/** The language of the dictionary's meanings (the glosses' `lang`); absent when unknown (English). */
+	lang?: string;
 	glosses: VocabGloss[];
 }
 
@@ -144,7 +175,11 @@ function groupGlosses(
 		const key = `${unit.folded ? 1 : 0}\u0000${name}`;
 		let group = byName.get(key);
 		if (group === undefined) {
-			group = { dictionaryName: name, glosses: [] };
+			const lang = senseGlossLanguage(unit.of, (id) => dicts?.glossLanguages.get(id));
+			group =
+				lang === undefined
+					? { dictionaryName: name, glosses: [] }
+					: { dictionaryName: name, lang, glosses: [] };
 			byName.set(key, group);
 			(unit.folded ? folded : shown).push(group);
 		}

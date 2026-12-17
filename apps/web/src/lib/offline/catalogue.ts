@@ -147,3 +147,17 @@ export function offered(
 			!kept.some((k) => k.id === d.id)
 	);
 }
+
+/**
+ * glossLanguageUpdates: the kept dictionary records whose meaning language is not the catalogue row's, with the row's
+ * put on. A record kept before the catalogue named it (contract 191) lacks it and keeps its revision, so no install
+ * would ever bring it; a check puts it on. Records without a row, or rows without a language, are left alone.
+ */
+export function glossLanguageUpdates(cat: OfflineCatalogue, kept: readonly DictionaryRecord[]): DictionaryRecord[] {
+	const out: DictionaryRecord[] = [];
+	for (const rec of kept) {
+		const language = cat.dictionaries.find((d) => d.id === rec.id)?.glossLanguage;
+		if (language && rec.glossLanguage !== language) out.push({ ...rec, glossLanguage: language });
+	}
+	return out;
+}

@@ -35,7 +35,7 @@
 	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
 	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
-	import { firstGloss } from '#lib/search/rowText.ts';
+	import { rowGloss } from '#lib/search/rowText.ts';
 	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
@@ -93,6 +93,8 @@
 	const lang = $derived(session.workspaces.language);
 	const workspaceId = $derived(session.workspaces.current?.id ?? null);
 	const hidden = $derived(hiddenDictionaries(session.workspaces.current));
+	// The person's dictionary order, derived once for every row's meaning (rowGloss).
+	const glossOrder = $derived(session.dictionaries.prefs(session.workspaces.current).order);
 	const urlQuery = $derived(page.url.searchParams.get('q') ?? '');
 	// The URL is the source of truth for the query: the input mirrors it (and is typed into until the next search).
 	let query = $derived(urlQuery);
@@ -425,6 +427,7 @@
 
 {#snippet row(hit: SearchHit)}
 	{@const reading = readingOf(hit)}
+	{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}
 	<li>
 		<WordRow
 			word={hit.written}
@@ -432,7 +435,8 @@
 			href={searchHref(activeQuery, filters, hit.id, urlTone)}
 			reading={reading?.value}
 			readingLang={reading?.lang}
-			gloss={firstGloss(hit, hidden)}
+			gloss={gloss.text}
+			glossLang={gloss.lang}
 			tags={tagsOf(hit)}
 			ring={ringOf(hit)}
 			selected={selected === hit.id}

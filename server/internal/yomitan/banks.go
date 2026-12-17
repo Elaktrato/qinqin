@@ -3,7 +3,9 @@ package yomitan
 import (
 	"bytes"
 	"encoding/json"
+	"errors"
 	"fmt"
+	"io"
 	"sort"
 	"strings"
 	"unicode/utf8"
@@ -135,6 +137,9 @@ func ParseTerm(row json.RawMessage, format int, tags Tags, isImage func(string) 
 	}
 	var rich [][]Node
 	anyRich := false
+	if len(items) > MaxGlosses {
+		items = items[:MaxGlosses]
+	}
 	for _, it := range items {
 		text, nodes := gloss(it, isImage)
 		if text == "" {
@@ -357,6 +362,41 @@ func frequencyText(raw json.RawMessage) string {
 	return scalar(raw)
 }
 
+// MaxRowBytes caps one row of a bank: the decoder holds a whole row, and
+// parsing it costs a multiple of its size, so a bank of one huge row must
+// not reach the parser. MaxGlosses caps the glossary items read from a row.
+const (
+	MaxRowBytes int64 = 2 << 20
+	MaxGlosses        = 256
+	// rowSlack is what the decoder may read ahead of a row's end.
+	rowSlack int64 = 64 << 10
+)
+
+var errRowTooLarge = errors.New("yomitan: row too large")
+
+// rowReader fails a read that would go past ceiling, the input offset at
+// which the row being decoded is too large.
+type rowReader struct {
+	r       io.Reader
+	read    int64
+	ceiling int64
+}
+
+func (r *rowReader) Read(p []byte) (int, error) {
+	if r.ceiling > 0 {
+		room := r.ceiling - r.read
+		if room <= 0 {
+			return 0, errRowTooLarge
+		}
+		if int64(len(p)) > room {
+			p = p[:room]
+		}
+	}
+	n, err := r.r.Read(p)
+	r.read += int64(n)
+	return n, err
+}
+
 // eachRow streams the rows of the JSON array bank name.
 func (s *Source) eachRow(name string, limit int64, fn func(i int, row json.RawMessage) error) error {
 	f, err := s.Open(name, limit)
@@ -364,7 +404,8 @@ func (s *Source) eachRow(name string, limit int64, fn func(i int, row json.RawMe
 		return err
 	}
 	defer f.Close()
-	dec := json.NewDecoder(f)
+	rr := &rowReader{r: f}
+	dec := json.NewDecoder(rr)
 	tok, err := dec.Token()
 	if err != nil {
 		return fmt.Errorf("%w: %s: %v", pack.ErrInvalidPack, name, err)
@@ -374,8 +415,15 @@ func (s *Source) eachRow(name string, limit int64, fn func(i int, row json.RawMe
 	}
 	for i := 0; dec.More(); i++ {
 		var row json.RawMessage
+		rr.ceiling = dec.InputOffset() + MaxRowBytes + rowSlack
 		if err := dec.Decode(&row); err != nil {
+			if errors.Is(err, errRowTooLarge) {
+				return fmt.Errorf("%w: %s row %d is larger than %d bytes", pack.ErrInvalidPack, name, i, MaxRowBytes)
+			}
 			return fmt.Errorf("%w: %s row %d: %v", pack.ErrInvalidPack, name, i, err)
+		}
+		if int64(len(row)) > MaxRowBytes {
+			return fmt.Errorf("%w: %s row %d is larger than %d bytes", pack.ErrInvalidPack, name, i, MaxRowBytes)
 		}
 		if err := fn(i, row); err != nil {
 			return fmt.Errorf("%s row %d: %w", name, i, err)

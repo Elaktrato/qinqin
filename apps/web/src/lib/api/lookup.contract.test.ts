@@ -68,6 +68,7 @@ describe('dictionary lookup.json', () => {
 						tags: true,
 						glosses: true,
 						xrefs: true,
+						glossLanguage: true,
 						rich: false,
 						scope: false,
 						corrected: false

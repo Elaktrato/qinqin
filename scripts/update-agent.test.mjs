@@ -344,3 +344,28 @@ test('a Compose without up --pull is refused before the host changes', () => {
 	assert.deepEqual(a.calls(), []);
 	assert.match(a.env(), fixedOld);
 });
+
+// The shared directory's path is the agent's too: when it sits in a directory
+// the container owns, the container can swap it for a link to a host
+// directory. The agent refuses such a directory before it moves anything.
+test('an UPDATES_DIR swapped for a link does not steer the agent into a host directory', () => {
+	const dir = mkdtempSync(join(tmpdir(), '155-agent-dir-'));
+	const compose = join(dir, 'compose');
+	const data = join(dir, 'data');
+	const hostDir = join(dir, 'host-etc');
+	for (const d of [compose, data, hostDir]) mkdirSync(d);
+	writeFileSync(join(compose, '.env'), 'QINQIN_IMAGE=ghcr.io/elaktrato/qinqin:v0.9.0\n');
+	const docker = join(dir, 'docker');
+	writeFileSync(docker, '#!/bin/sh\nif [ "$*" = "compose up --help" ]; then echo "      --pull string"; fi\nexit 0\n');
+	chmodSync(docker, 0o755);
+	const updates = join(data, 'updates');
+	symlinkSync(hostDir, updates);
+	writeFileSync(join(hostDir, 'request.json'), JSON.stringify({ nonce, tag: 'v0.10.0' }));
+	const conf = join(dir, 'agent.conf');
+	writeFileSync(conf, `COMPOSE_DIR=${compose}\nUPDATES_DIR=${updates}\nIMAGE_REPO=${repo}\nSTATE_DIR=${join(dir, 'state')}\nDOCKER=${docker}\nVERIFY_SIGNATURE=off\n`);
+	const r = spawnSync('sh', [script], { env: { PATH: process.env.PATH, QINQIN_AGENT_CONF: conf }, encoding: 'utf8' });
+	assert.notEqual(r.status, 0);
+	assert.match(r.stderr, /refusing UPDATES_DIR/);
+	assert.equal(existsSync(join(hostDir, 'status.json')), false);
+	assert.equal(existsSync(join(hostDir, 'request.json')), true);
+});

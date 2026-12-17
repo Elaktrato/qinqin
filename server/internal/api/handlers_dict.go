@@ -35,6 +35,9 @@ type dictionaryBody struct {
 	Notice      string `json:"notice"`
 	PackID      string `json:"packId"`
 	Language    string `json:"language"`
+	// GlossLanguage: the language the dictionary's meanings are written
+	// in (en unless its manifest says otherwise).
+	GlossLanguage string `json:"glossLanguage"`
 	// Local: the server's own copy of a user's Yomitan file (#299); the
 	// Sources page says so.
 	Local bool `json:"local"`
@@ -47,7 +50,7 @@ type dictionaryBody struct {
 
 func toDictionaryBody(d dict.Installed) dictionaryBody {
 	return dictionaryBody{ID: d.ID, Name: d.Name, Version: d.Version, License: d.License, Attribution: d.Attribution,
-		Notice: d.Notice, PackID: d.PackID, Language: d.Language, Local: d.Local, Scope: d.Scope, GroupID: d.GroupID,
+		Notice: d.Notice, PackID: d.PackID, Language: d.Language, GlossLanguage: d.GlossLanguage, Local: d.Local, Scope: d.Scope, GroupID: d.GroupID,
 		GroupName: d.GroupName}
 }
 

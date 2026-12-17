@@ -17,8 +17,8 @@ func TestInstalledDictionaries(t *testing.T) {
 		t.Fatalf("empty = %#v, %v", list, err)
 	}
 	importFixture(t, ctx, sqlDB)
-	if _, err := sqlDB.Exec(`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, notice, language, updated_at)
-		VALUES (7, 'other', 'Other', '2', 'CC0', 'Ann', 'A notice.', 'ja', 't')`); err != nil {
+	if _, err := sqlDB.Exec(`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, notice, language, gloss_language, updated_at)
+		VALUES (7, 'other', 'Other', '2', 'CC0', 'Ann', 'A notice.', 'ja', 'es', 't')`); err != nil {
 		t.Fatal(err)
 	}
 	if _, err := sqlDB.Exec(`INSERT INTO dictionaries (id, pack_id, name, version, license, attribution, updated_at, deleted_at)
@@ -26,8 +26,8 @@ func TestInstalledDictionaries(t *testing.T) {
 		t.Fatal(err)
 	}
 	mk := dict.Installed{ID: 1, Name: "Mkgloss demo dictionary", Version: "1.0", License: "CC BY-SA 4.0",
-		Attribution: "Qinqin test fixtures", PackID: "mkgloss", Language: "zh", Scope: "server"}
-	other := dict.Installed{ID: 7, Name: "Other", Version: "2", License: "CC0", Attribution: "Ann", Notice: "A notice.", PackID: "other", Language: "ja", Scope: "server"}
+		Attribution: "Qinqin test fixtures", PackID: "mkgloss", Language: "zh", GlossLanguage: "en", Scope: "server"}
+	other := dict.Installed{ID: 7, Name: "Other", Version: "2", License: "CC0", Attribution: "Ann", Notice: "A notice.", PackID: "other", Language: "ja", GlossLanguage: "es", Scope: "server"}
 	list, err := dict.List(ctx, sqlDB)
 	if err != nil || !reflect.DeepEqual(list, []dict.Installed{mk, other}) {
 		t.Errorf("List = %+v, %v", list, err)

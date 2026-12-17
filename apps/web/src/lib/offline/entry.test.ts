@@ -129,6 +129,48 @@ describe('offlineEntry (lib/offline/entry.ts)', () => {
 		]);
 	});
 
+	it("names each sense's gloss language from its kept record; a character's meaning prefers the interface language", async () => {
+		// A Chinese–Spanish dictionary installed before the English one: both have 学 (a word) and 子 (a character).
+		const spanish = {
+			id: 8,
+			language: 'zh',
+			glossLanguage: 'es',
+			lines: [
+				'["e",200,"word",0,false,{},[["学子",[],0]],[["pinyin","xuézǐ","xuezi",[],0]]]',
+				'["s",200,0,[],[],["estudiante"],[],""]',
+				'["e",102,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+				'["s",102,0,[],[],["niño"],[],""]'
+			]
+		};
+		const english = {
+			id: 9,
+			language: 'zh',
+			glossLanguage: 'en',
+			lines: [
+				'["e",200,"word",0,false,{},[["学子",[],0]],[["pinyin","xuézǐ","xuezi",[],0]]]',
+				'["s",200,0,[],[],["student"],[],""]',
+				'["e",102,"character",0,false,{},[["子",[],0]],[["pinyin","zǐ","zi",[],0]]]',
+				'["s",102,0,[],[],["child"],[],""]'
+			]
+		};
+		const db = await offlineDbWith([spanish, english]);
+		const e = (await offlineEntry(db, 200, null, 'en'))!;
+		expect(e.senses.map((s) => [s.gloss, s.glossLanguage])).toEqual([
+			['estudiante', 'es'],
+			['student', 'en']
+		]);
+		expect(e.senseGroups?.map((g) => g.glossLanguage)).toEqual(['es', 'en']);
+		const meaningOfZi = async (language: string) =>
+			(await offlineEntry(db, 200, null, language))?.characters?.find((c) => c.written === '子')?.gloss;
+		expect(await meaningOfZi('en')).toBe('child');
+		expect(await meaningOfZi('es')).toBe('niño');
+		// Another interface language: English before the rest.
+		expect(await meaningOfZi('ja')).toBe('child');
+		// A record kept before it named its language: no glossLanguage on its senses.
+		const old = await offlineDbWith([{ ...english, glossLanguage: undefined }]);
+		expect((await offlineEntry(old, 200, null, 'en'))!.senses[0]).not.toHaveProperty('glossLanguage');
+	});
+
 	it('is null for an entry no kept dictionary has', async () => {
 		const db = await offlineDbWith(fixture.dictionaries);
 		expect(await offlineEntry(db, 9999, 5)).toBeNull();

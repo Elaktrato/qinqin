@@ -9,7 +9,7 @@
 	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
-	import { languageName } from '#lib/i18n/format.ts';
+	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import {
 		getAuthOptions,
@@ -130,7 +130,7 @@
 
 	// Interface language: '' follows the browser; each supported language is named in itself.
 	const browserLanguages = typeof navigator === 'undefined' ? [] : (navigator.languages ?? [navigator.language]);
-	const languageChoices = SUPPORTED_LANGUAGES.map((code) => ({ code, label: languageName(code, code) }));
+	const languageChoices = SUPPORTED_LANGUAGES.map((code) => ({ code, label: autonym(code) }));
 	const browserDefault = languageName(
 		resolveInterfaceLanguage('', browserLanguages),
 		resolveInterfaceLanguage('', browserLanguages)

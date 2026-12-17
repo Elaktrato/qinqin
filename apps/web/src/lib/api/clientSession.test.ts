@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import {
 	CSRF_HEADER,
+	INTERFACE_LANGUAGE_HEADER,
 	SESSION_KEY,
 	TOKEN_KEY,
 	api,
@@ -15,6 +16,7 @@ import {
 	setSessionKey,
 	setToken
 } from './client';
+import { getLanguage } from '#lib/i18n/index.ts';
 
 function fakeStorage(): Storage {
 	const data = new Map<string, string>();
@@ -64,6 +66,15 @@ describe('session key transport', () => {
 		expect(sent().get('x-qinqin-csrf')).toBe(K1);
 		expect(sent().get('authorization')).toBeNull();
 		expect(getToken()).toBe(K1);
+	});
+
+	it('names the resolved interface language on its own API, never to another address', async () => {
+		expect(INTERFACE_LANGUAGE_HEADER).toBe('x-qinqin-interface-language');
+		await api('/api/entries/7');
+		expect(sent().get(INTERFACE_LANGUAGE_HEADER)).toBe(getLanguage());
+		expect(getLanguage()).not.toBe('');
+		await api('https://example.org/api/x').catch(() => undefined);
+		expect(sent().get(INTERFACE_LANGUAGE_HEADER)).toBeNull();
 	});
 
 	it('asks for cookie mode while signed out', async () => {

@@ -10,6 +10,7 @@
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button, SectionHeading, Skeleton } from '#lib/ui/index.ts';
+	import { existingApp } from '#lib/context/context.ts';
 	import { shortGloss } from './flow';
 	import { readingParts, unreachedEntries, type ReadingPart } from './readingText';
 	import { titleText } from './roadmap';
@@ -22,9 +23,19 @@
 	}: { text: CourseText; language: string; reached: ReadonlySet<number>; variant?: ScriptVariant } = $props();
 
 	const roman = useRomanisation();
+	// The glosses come from the first dictionary of the person's order (none without a session: the server's order);
+	// the senses are kept, so the glosses follow the order when it changes (the installed dictionaries arrive).
+	const dictionarySession = existingApp()?.session;
+	const order = $derived(dictionarySession?.dictionaries.prefs(dictionarySession.workspaces.current).order ?? []);
 	const lang = $derived(studyLang(language, { variant }) ?? language);
 	let parts = $state<ReadingPart[] | null>(null);
-	let glosses = $state<Record<number, string | null>>({});
+	let senses = $state.raw<Record<number, readonly { gloss: string; dictionaryId?: number }[]>>({});
+	const glosses = $derived(
+		Object.fromEntries(Object.entries(senses).map(([id, list]) => [id, shortGloss(list, order)])) as Record<
+			number,
+			string | null
+		>
+	);
 	let showTranslation = $state(false);
 
 	$effect(() => {
@@ -35,7 +46,7 @@
 				parts = readingParts(text.body, matches, reached);
 				for (const w of unreachedEntries(parts)) {
 					void getEntry(w.entryId).then(
-						(e) => !cancelled && (glosses = { ...glosses, [w.entryId]: shortGloss(e.senses ?? []) }),
+						(e) => !cancelled && (senses = { ...senses, [w.entryId]: e.senses ?? [] }),
 						() => undefined
 					);
 				}

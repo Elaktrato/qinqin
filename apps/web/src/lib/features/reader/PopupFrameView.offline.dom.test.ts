@@ -38,7 +38,17 @@ const result = (over: Partial<LookupResult> = {}): LookupResult => ({
 	reasons: [],
 	tags: [],
 	frequencies: [],
-	senses: [{ dictionaryId: 1, dictionaryName: 'CC-CEDICT', pos: [], tags: [], glosses: ['bookstore'], xrefs: [] }],
+	senses: [
+		{
+			dictionaryId: 1,
+			dictionaryName: 'CC-CEDICT',
+			pos: [],
+			tags: [],
+			glosses: ['bookstore'],
+			xrefs: [],
+			glossLanguage: 'en'
+		}
+	],
 	pri: 0,
 	levels: [],
 	...over

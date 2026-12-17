@@ -85,7 +85,7 @@ export class SessionSummary {
 					cardId: row.cardId,
 					word: entry.written,
 					lang: entry.language,
-					gloss: shortGloss(entry.senses) ?? '',
+					gloss: shortGloss(entry.senses, this.#s.dictionaryOrder) ?? '',
 					grade: grades.join(', '),
 					href: `/entry/${entry.id}`
 				}

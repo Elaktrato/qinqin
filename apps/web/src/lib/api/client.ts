@@ -8,6 +8,7 @@
 // The web app bundled in the Android app (#456, lib/api/origin.ts) is the exception: it reaches its plain-http server
 // cross-origin, where no cookie can carry the session, so it signs in with a bearer token kept under TOKEN_KEY, sends
 // it as Authorization and never sends X-Qinqin-Csrf (CORS does not allow it; docs/contracts/app-origin/).
+import { getLanguage } from '#lib/i18n/index.ts';
 import { apiUrl, isBundled } from './origin';
 import type { ApiAnswers } from './generated/apiTypes';
 import type { AnswerFits, AnswerFitsOne, Differences } from './generated/shape';
@@ -17,6 +18,12 @@ export const TOKEN_KEY = 'qinqin.token';
 export const CSRF_HEADER = 'x-qinqin-csrf';
 /** The X-Qinqin-Csrf value of a signed-out page: no session, and cookie mode for a sign-in. */
 export const NO_SESSION = '-';
+/**
+ * The resolved interface language (`getLanguage()`, which may be a workspace's own) on every request to the app's own
+ * API: the server prefers its glosses in that language where an answer picks one (docs/contracts/i18n/README.md).
+ * Never on the Android app's or the add-on's cross-origin requests (CORS does not allow it).
+ */
+export const INTERFACE_LANGUAGE_HEADER = 'x-qinqin-interface-language';
 
 // ApiError carries the HTTP status of a 4xx/5xx answer and its body, parsed once here: every API error is
 // `{error, message}` (docs/contracts/auth/errors.json). `code` is the `error` string, `body` the parsed object;
@@ -223,11 +230,24 @@ export function sessionHeaders(path: string, auth = true): Record<string, string
 		: { [CSRF_HEADER]: NO_SESSION };
 }
 
+/** The interface-language header of a request to the app's own, same-origin API (none from the Android app). */
+export function languageHeaders(path: string): Record<string, string> {
+	if (!isOwnApiPath(path) || isBundled()) return {};
+	const language = getLanguage();
+	return language === '' ? {} : { [INTERFACE_LANGUAGE_HEADER]: language };
+}
+
 // The bearer token goes only to this app's own API: a same-origin absolute
 // path. An absolute URL or a protocol-relative `//host/...` would send the
-// token to another origin.
+// token to another origin. The URL parser drops tabs and newlines, so
+// `/<tab>/host/...` is protocol-relative too: no control character passes.
 export function isOwnApiPath(path: string): boolean {
-	return path.startsWith('/') && !path.startsWith('//') && !path.includes('\\');
+	if (!path.startsWith('/') || path.startsWith('//') || path.includes('\\')) return false;
+	for (let i = 0; i < path.length; i++) {
+		const c = path.charCodeAt(i);
+		if (c < 0x20 || c === 0x7f) return false;
+	}
+	return true;
 }
 
 /**
@@ -254,7 +274,8 @@ async function request(path: string, options: ApiOptions): Promise<Response> {
 	const sentAs = getToken();
 	const headers: Record<string, string> = {
 		accept: 'application/json',
-		...sessionHeaders(path, options.auth !== false)
+		...sessionHeaders(path, options.auth !== false),
+		...languageHeaders(path)
 	};
 
 	const hasBody = options.body !== undefined;

@@ -20,11 +20,12 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 	st := lexicon.Store{DB: sqlDB}
 	var c charactersCache
 
-	zh := c.slot("zh")
+	// A slot per language and gloss language (charactersCache.get).
+	zh := c.slot("zh/en")
 	zh.mu.Lock()
 	done := make(chan error, 1)
 	go func() {
-		_, err := c.get(context.Background(), st, "ja")
+		_, err := c.get(context.Background(), st, "ja", "en")
 		done <- err
 	}()
 	select {
@@ -36,8 +37,11 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 		t.Fatal("ja waited for the zh lock")
 	}
 	zh.mu.Unlock()
-	if ja := c.slot("ja"); ja != c.slot("ja") || ja == zh {
-		t.Error("slots are not one per language")
+	if ja := c.slot("ja/en"); ja != c.slot("ja/en") || ja == zh || ja == c.slot("ja/es") {
+		t.Error("slots are not one per language and gloss language")
+	}
+	if len(c.slots) != 3 || c.slots["ja/en"] == nil || c.slots["zh/en"] == nil || c.slots["ja/es"] == nil {
+		t.Errorf("slots = %v, want ja/en, ja/es and zh/en", c.slots)
 	}
 }
 
@@ -47,7 +51,7 @@ func TestCharactersCacheLocksPerLanguage(t *testing.T) {
 func TestCharactersETagOutlivesOldFormat(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	var c charactersCache
-	p, err := c.get(context.Background(), lexicon.Store{DB: sqlDB}, "ja")
+	p, err := c.get(context.Background(), lexicon.Store{DB: sqlDB}, "ja", "en")
 	if err != nil {
 		t.Fatal(err)
 	}

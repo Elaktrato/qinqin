@@ -183,7 +183,9 @@ describe('Settings > Data in the lighter look (#106)', () => {
 		}) as never);
 		show();
 		await screen.findByText('Hanzi Writer stroke data', { selector: '.label' });
-		const labels = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent?.trim());
+		const labels = [...document.querySelectorAll('h2[id^="packs-"]')]
+			.filter((h) => h.id !== 'packs-available' && h.id !== 'packs-upload')
+			.map((h) => h.textContent?.trim());
 		expect(labels).toEqual(['Dictionaries', 'Sentences', 'Stroke data', 'Themes']);
 		const stroke = screen.getByRole('heading', { name: 'Stroke data' }).closest('section')!;
 		expect(within(stroke).getByText('Hanzi Writer stroke data', { selector: '.label' })).toBeTruthy();
@@ -237,6 +239,20 @@ describe('Settings > Data in the lighter look (#106)', () => {
 
 		await getSchemes(ctx.session.caches.schemeList);
 		expect(schemeReads()).toBe(2);
+	});
+
+	it('an uninstall makes the session read the installed dictionaries again (their meaning languages)', async () => {
+		show();
+		const dictionaryReads = () =>
+			vi
+				.mocked(fetch)
+				.mock.calls.filter(([u]) => new URL(String(u), 'http://localhost').pathname === '/api/dictionaries')
+				.length;
+		const before = dictionaryReads();
+		await fireEvent.click(await screen.findByRole('button', { name: /Uninstall CC-CEDICT/ }));
+		await confirmWithPassword('Uninstall CC-CEDICT?', 'Uninstall');
+		await screen.findByText('Uninstalled CC-CEDICT.');
+		await waitFor(() => expect(dictionaryReads()).toBeGreaterThan(before));
 	});
 });
 

@@ -98,7 +98,7 @@
 </script>
 
 {#if workspace}
-	<Section title={t('settings.aids.title')} level={4}>
+	<Section title={t('settings.aids.title')}>
 		<p class="note">{t('settings.aids.intro')}</p>
 		{#each AID_KEYS as key (key)}
 			<div class="aid" data-aid={key}>

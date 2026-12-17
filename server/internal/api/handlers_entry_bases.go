@@ -32,7 +32,8 @@ type entryBaseWith struct {
 // so a deck list and the entry page agree; nothing of it reaches another
 // user. It exists so a client can read a whole deck's written forms and
 // readings in a few requests instead of one per entry. An optional
-// "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses) and
+// "with": ["glosses", "levels"] adds the entry's glosses (entryGlosses, in
+// the caller's gloss preference; the answer then varies on it) and
 // its lowest level per scheme (the entry page's badge rule); unknown names
 // are ignored (docs/contracts/decks/README.md "Entry bases").
 func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
@@ -103,11 +104,16 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
+	pref := ""
+	if withGlosses {
+		varyGlossPreference(w)
+		pref = s.glossPreferenceOf(r, u.ID)
+	}
 	out := make([]entryBaseWith, len(list))
 	for i := range list {
 		out[i].EntryBase = list[i]
 		if withGlosses {
-			g := entryGlosses(es[i].Senses)
+			g := entryGlosses(lexicon.PreferGlossLanguage(es[i].Senses, pref))
 			out[i].Glosses = &g
 		}
 		if withLevels {
@@ -119,7 +125,10 @@ func (s *dictAPI) handleEntryBases(w http.ResponseWriter, r *http.Request) {
 }
 
 // entryGlosses are the glosses of an entry's senses in sense order, blanks
-// and repeats dropped, at most maxBaseGlosses; never nil.
+// and repeats dropped, at most maxBaseGlosses; never nil. The handler hands
+// it the senses in the caller's gloss preference order
+// (lexicon.PreferGlossLanguage), so a Spanish dictionary installed first
+// does not fill an English reader's eight glosses.
 func entryGlosses(senses []lexicon.Sense) []string {
 	out := []string{}
 	seen := map[string]bool{}

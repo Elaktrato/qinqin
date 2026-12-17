@@ -498,6 +498,38 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
   workflow, which uploads the pack as an artifact) takes a new one; [Data and licences](wiki/Data-and-licences.md)
   says how to ship it.
 
+## Dictionaries in other meaning languages (gloss packs)
+
+Dictionary packs whose meanings are in German or Spanish rather than English (the manifest's `glossLanguage`).
+`server/tools/glosspacks` builds them and the `gloss-packs` workflow runs it (upstream is not reachable from every
+sandbox), uploading the packs and their release zips as artifacts. They become remote packs (#421) once a maintainer
+uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned version: pinned after the first CI build**
+(none is pinned yet).
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **JMdict (Spanish meanings)** (`jmdict-es`), adapted from the multilingual JMdict | Japanese words with their Spanish meanings; the entries without one are left out | CC BY-SA 4.0 (EDRDG; the adaptation under the same licence) | http://ftp.edrdg.org/pub/Nihongo/JMdict.gz, https://www.edrdg.org/edrdg/licence.html |
+| **JMdict (German meanings)** (`jmdict-de`), adapted from the multilingual JMdict | Japanese words with their German meanings; the entries without one are left out | CC BY-SA 4.0 (EDRDG; the adaptation under the same licence) | http://ftp.edrdg.org/pub/Nihongo/JMdict.gz, https://www.edrdg.org/edrdg/licence.html |
+| **HanDeDict** (`handedict`) | Chinese–German words and meanings (CC-CEDICT format) | CC BY-SA 3.0 (as the file header of the 2026-12-17 export states; read again at every build, which fails on anything but CC BY-SA) | https://handedict.zydeo.net/ |
+
+- **JMdict.** The EDRDG's `JMdict.gz` carries the English glosses and, in the same entries, those in German, Spanish
+  and other languages, all under the EDRDG licence (CC BY-SA 4.0). The tool keeps each entry that has a gloss in the
+  language, with only that language's glosses and the senses that keep one; forms, readings, priorities, tags,
+  cross-references and the DTD with its entities are copied as they are, so the jmdict importer reads the file
+  unchanged. The importer reads three things of a non-English pack from senses the tool removes (the entry's parts of
+  speech, for a kept sense with none stated before it; the word's `uk`; the first sense's `uk`, which the first kept
+  sense takes), so the tool writes them back: such a kept sense gets the entry's parts of speech written out, and an
+  entry whose `uk` stood only on removed senses keeps it on a gloss-less sense holding that tag alone (first when it
+  stood on the first sense, else last). The import then gives exactly the entries the full file gives. The pack is versioned by the JMdict creation date, ships the CC BY-SA 4.0 legal code as
+  `LICENSE`, and its `ATTRIBUTION.md` and manifest notice say it is an adaptation keeping only the Spanish or German
+  meanings.
+- **HanDeDict.** A Chinese–German dictionary in the CC-CEDICT line format: `handedict.u8.gz`, the site's daily export
+  (`https://handedict.zydeo.net/api/export/download`, the link on its download page, whose text the workflow shows
+  in its summary). The tool reads the licence from the file's header and refuses
+  anything but a Creative Commons BY-SA licence; it normalises white space and line ends to what the cedict importer
+  reads and leaves out, and counts, the lines that importer would reject. The version is the date in the file header,
+  else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict.
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).

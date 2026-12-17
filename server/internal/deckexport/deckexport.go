@@ -157,7 +157,11 @@ type Entry struct {
 // dictionaries are dropped, and a headword a local dictionary made (key
 // y:…) keeps only its written form. ownWritten and ownReadings are the
 // learner's overlay (nil: none) and always count: they are the learner's.
-func Exportable(e lexicon.Entry, dicts map[int64]Dictionary, ownWritten *string, ownReadings []string) Entry {
+// The glosses come from one gloss language only: the first tier of
+// lexicon.GlossTiers for glossLang (the exporter's gloss preference) among
+// the exportable senses that have a gloss, so an English reader's export
+// does not lead with a Spanish dictionary installed first.
+func Exportable(e lexicon.Entry, dicts map[int64]Dictionary, ownWritten *string, ownReadings []string, glossLang string) Entry {
 	out := Entry{Written: e.Headword()}
 	if ownWritten != nil && *ownWritten != "" {
 		out.Written = *ownWritten
@@ -182,12 +186,21 @@ func Exportable(e lexicon.Entry, dicts map[int64]Dictionary, ownWritten *string,
 	if local {
 		return out
 	}
-	seen := map[string]bool{}
+	var exportable []lexicon.Sense
 	for _, sn := range e.Senses {
-		d, ok := dicts[sn.DictionaryID]
-		if !ok || d.Local {
-			continue
+		if d, ok := dicts[sn.DictionaryID]; ok && !d.Local && slices.ContainsFunc(sn.Glosses, func(g string) bool {
+			return strings.TrimSpace(g) != ""
+		}) {
+			exportable = append(exportable, sn)
 		}
+	}
+	tiers := lexicon.GlossTiers(exportable, glossLang)
+	if len(tiers) == 0 {
+		return out
+	}
+	seen := map[string]bool{}
+	for _, sn := range tiers[0] {
+		d := dicts[sn.DictionaryID]
 		for _, g := range sn.Glosses {
 			g = strings.TrimSpace(g)
 			if g == "" || seen[g] || len(out.Glosses) == maxGlosses {

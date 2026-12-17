@@ -28,7 +28,7 @@
 
 **Which version should I run?** Pin a release tag such as `ghcr.io/elaktrato/qinqin:v0.13.0`; every release has notes on the repository's Releases page ([Deploying](Admin-deploying#release-images-and-versions)).
 
-**Can I translate the interface?** Yes: the interface speaks English, German, Japanese and Simplified Chinese, and a new language is one catalogue folder ([Translating qinqin](Translating-qinqin)). The Simplified Chinese texts were translated and reviewed by AI agents acting as native teachers; no person has reviewed them yet, so corrections are welcome.
+**Can I translate the interface?** Yes: the interface speaks English, German, Spanish, Japanese and Simplified Chinese, and a new language is one catalogue folder ([Translating qinqin](Translating-qinqin)). The Simplified Chinese texts were translated and reviewed by AI agents acting as native teachers; no person has reviewed them yet, so corrections are welcome.
 
 **Which interface language do I get?** Your browser's or phone's language when qinqin has it (a browser set to mainland Chinese gets Simplified Chinese), else English. Choose another in Settings → Account (**Interface language**), or per workspace in Settings → Workspaces.
 

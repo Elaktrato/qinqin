@@ -1,8 +1,9 @@
 <script lang="ts">
 	// Settings → Dictionaries and packs (#366 SettingsData, #397): the dictionaries of the current workspace's language
 	// that the person can look up in (the server's, their groups', their own) in their order — drag a grip or Move up /
-	// Move down; the first answers first on the entry and in the popup. Each row opens the dictionary's page (its name
-	// for you, on/off, the lookup switch, position, workspaces). Then "Add a dictionary" (with the permission, #318),
+	// Move down; the first answers first on the entry and in the popup (without an order of their own, the
+	// dictionaries in the interface language first). Each row names who has it and the language of its meanings, and
+	// opens the dictionary's page (its name for you, on/off, the lookup switch, position, workspaces). Then "Add a dictionary" (with the permission, #318),
 	// (an administrator's packs and languages are in Server admin, #367).
 	import { api } from '#lib/api/client.ts';
 	import type { Dictionary } from '#lib/api/types.ts';
@@ -19,7 +20,7 @@
 	} from '#lib/workspace/dictionaryPrefs.ts';
 	import WorkspaceLabel from '#lib/workspace/WorkspaceLabel.svelte';
 	import { Icon, LoadState, Row, Section, SortList, StateNote, resource } from '#lib/ui/index.ts';
-	import { dictionaryScopeLabel } from './dictionaryView';
+	import { dictionaryRowSub } from './dictionaryView';
 	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
 
@@ -35,14 +36,15 @@
 		if (!workspace) return [];
 		return rankDictionaries(
 			list.filter((d) => d.language === workspace.language),
-			prefs.order
+			prefs.order,
+			session.dictionaries.language
 		);
 	}
 
 	async function move(list: Dictionary[], id: number, index: number): Promise<void> {
 		if (!workspace) return;
 		await session.workspaces.setSettings(workspace.id, {
-			[DICTIONARY_ORDER_KEY]: moveDictionaryTo(list, prefs.order, id, index)
+			[DICTIONARY_ORDER_KEY]: moveDictionaryTo(list, prefs.order, id, index, session.dictionaries.language)
 		});
 	}
 </script>
@@ -69,7 +71,7 @@
 						{#snippet row(d, index)}
 							<Row
 								label={dictionaryLabel(prefs, d.id, d.name)}
-								sub={dictionaryScopeLabel(d)}
+								sub={dictionaryRowSub(d)}
 								value={hidden.has(d.id)
 									? t('settings.dictionaryList.off')
 									: t('settings.dictionaryList.position', { position: index + 1 })}

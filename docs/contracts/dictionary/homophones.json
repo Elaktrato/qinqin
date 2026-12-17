@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictionary/homophones",
- "note": "GET /api/entries/{id}/homophones (signed in, #135, #419; cards/README.md, Listening): the other words of the entry's language that sound the same, ranked, at most 8: {homophones: [entry base plus glosses ([{dictionaryId, gloss}], as a search hit)]}; never null. The seed: entry.json's, with 郝郝 sounding like 好好. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/homophones.contract.test.ts (getHomophones).",
+ "note": "GET /api/entries/{id}/homophones (signed in, #135, #419; cards/README.md, Listening): the other words of the entry's language that sound the same, ranked, at most 8: {homophones: [entry base plus glosses ([{dictionaryId, gloss, glossLanguage}], as a search hit)]}; never null. The seed: entry.json's, with 郝郝 sounding like 好好. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/homophones.contract.test.ts (getHomophones).",
  "homophones": {
   "route": "GET /api/entries/{好好}/homophones",
   "answer": {
@@ -32,7 +32,8 @@
      "glosses": [
       {
        "dictionaryId": 4,
-       "gloss": "an example homophone"
+       "gloss": "an example homophone",
+       "glossLanguage": "en"
       }
      ]
     }

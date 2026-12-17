@@ -105,6 +105,7 @@
 	"sources.speech.title": "自然な音声",
 	"sources.strokes.notice": "筆順アニメーションと手書きカードはこのデータを元に描画されます。このサーバーがインストール済みの筆順パックから改変せずに配信しており、ライセンス全文はアプリに同梱しています。",
 	"sources.strokes.title": "筆順データ",
+	"sources.table": "表",
 	"sources.themes.builtin": "アプリに組み込み",
 	"sources.themes.colOrigin": "提供元",
 	"sources.themes.colThemes": "テーマ",

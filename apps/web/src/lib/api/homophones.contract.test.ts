@@ -36,7 +36,7 @@ describe('dictionary homophones.json', () => {
 				)
 			);
 			for (const g of h.glosses)
-				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
+				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true, glossLanguage: true }));
 		}
 	});
 });

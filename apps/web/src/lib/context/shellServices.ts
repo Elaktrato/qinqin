@@ -70,7 +70,8 @@ export async function loadShellWorkspaces(session: Session | null): Promise<void
 }
 
 /**
- * loadSessionApp loads the app once per session: the workspaces, the feature switches, and the review outbox
+ * loadSessionApp loads the app once per session: the workspaces, the feature switches, the installed dictionaries
+ * (their meaning languages order them by default), and the review outbox
  * (reviews queued while offline drain on whichever route the user opens). A new session is a new set of objects
  * (record 0009), so nothing of the previous user is left to drop here.
  */
@@ -78,6 +79,7 @@ export function loadSessionApp(session: Session, deps: ShellServiceDeps): void {
 	session.outbox.start();
 	void session.features.load();
 	void session.permissions.load();
+	void session.dictionaries.load();
 	// Then the decks a default gave this user (#314), into the workspaces just loaded.
 	void loadShellWorkspaces(session).then(() => {
 		if (!session.alive || !session.workspaces.loaded) return;

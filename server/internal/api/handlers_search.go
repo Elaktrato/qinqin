@@ -61,6 +61,8 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
+	gloss := s.glossPreference(r)
+	varyGlossPreference(w)
 	out := make([]searchHit, len(hits))
 	for i, h := range hits {
 		if h.Source == "written" && h.Entry.Language == "ja" {
@@ -69,7 +71,7 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 		out[i] = searchHit{
 			EntryBase: bases[i],
 			Source:    h.Source,
-			Glosses:   firstGlosses(h.Entry),
+			Glosses:   firstGlosses(h.Entry, gloss),
 			Levels:    levelViews(lv[h.Entry.ID]),
 		}
 	}
@@ -77,23 +79,23 @@ func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {
 }
 
 // firstGlosses is the first gloss of each dictionary in the display order
-// of the entry's senses (docs/contracts/senses), at most three; a folded
-// sensitive unit is never one, so a dictionary that only has slang or
-// vulgar glosses is left out.
+// of the entry's senses (docs/contracts/senses), the dictionaries glossed in
+// glossLanguage first, then those in English (lexicon.PreferGlossLanguage);
+// one per dictionary, so the client finds the one its person's dictionary
+// order puts first. A folded sensitive unit is never one, so a dictionary
+// that only has slang or vulgar glosses is left out.
 // The arrays are never nil.
-func firstGlosses(e lexicon.Entry) []searchGloss {
-	out := make([]searchGloss, 0, 3)
+func firstGlosses(e lexicon.Entry, glossLanguage string) []searchGloss {
+	senses := lexicon.PreferGlossLanguage(e.Senses, glossLanguage)
+	out := []searchGloss{}
 	seen := map[int64]bool{}
-	for _, u := range lexicon.DisplaySenses(e.Senses, "") {
-		id := e.Senses[u.Sense].DictionaryID
-		if len(out) == 3 {
-			break
-		}
+	for _, u := range lexicon.DisplaySenses(senses, "") {
+		id := senses[u.Sense].DictionaryID
 		if seen[id] || (u.Folded && u.Class == lexicon.ClassSensitive) {
 			continue
 		}
 		seen[id] = true
-		out = append(out, searchGloss{DictionaryID: id, Gloss: u.Glosses[0]})
+		out = append(out, searchGloss{DictionaryID: id, Gloss: u.Glosses[0], GlossLanguage: senseGlossLanguage(senses[u.Sense])})
 	}
 	return out
 }
