@@ -1856,6 +1856,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/weekly/coach",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/workspaces",
 		"access": "user"
 	},
