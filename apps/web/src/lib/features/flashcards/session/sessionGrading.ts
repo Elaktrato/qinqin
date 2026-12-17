@@ -296,6 +296,8 @@ export async function leechAfterAnswer(
 	const step = c.steps[at];
 	if (step === undefined) return;
 	const cardId = step.item.cardId;
+	// A card rescued in this session (sessionRescue.ts) is not made a leech again by it: a fresh start counts anew.
+	if (c.rescued.has(cardId)) return;
 	const card = c.cards.find((c) => c.id === cardId);
 	const verdict = leechAtAnswer(c.leechPolicy, card, [...c.reviews, ...c.sessionReviews]);
 	if (!verdict.due || card === undefined) return;

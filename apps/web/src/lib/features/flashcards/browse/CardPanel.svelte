@@ -89,6 +89,17 @@
 		tag = '';
 	}
 
+	// When a fresh start ends the leech, its rescue section (and the button pressed) goes: focus moves to the word.
+	let lead = $state<HTMLElement | null>(null);
+	const leech = $derived(isLeech(row.card));
+	let wasLeech: boolean | null = null;
+	$effect(() => {
+		const now = leech;
+		if (wasLeech === true && !now && (document.activeElement === null || document.activeElement === document.body))
+			lead?.focus();
+		wasLeech = now;
+	});
+
 	const reading = $derived(roman.text(row.reading, language));
 	const tags = $derived<TagItem[]>([
 		...row.levels.map((l) => ({ kind: 'level' as const, label: levelLabel(l) })),
@@ -111,7 +122,7 @@
 </script>
 
 <div class="panel">
-	<p class="lead">
+	<p class="lead" tabindex="-1" bind:this={lead}>
 		<span class="word" lang={studyLang(language)}>{row.written}</span>
 		{#if reading !== ''}<span class="muted" lang={wordReadingLang(language)}>{reading}</span>{/if}
 		<span class="muted">{kindLabel(row.card.kind)}</span>
@@ -220,7 +231,7 @@
 		</form>
 	</section>
 
-	{#if isLeech(row.card)}
+	{#if leech}
 		<section aria-labelledby={`${uid}-rescue`} data-leech-rescue>
 			<SectionHeading id={`${uid}-rescue`} text={t('flashcards.rescue.title')} />
 			<LeechRescue card={row.card} {workspaceId} {language} today={dayEnv.today} {busy} onchange={onrescue} />

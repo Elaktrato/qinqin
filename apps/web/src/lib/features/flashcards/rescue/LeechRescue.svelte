@@ -57,6 +57,14 @@
 	let writing = $state(false);
 	let hookError = $state('');
 	let kept = $state(false);
+	// Where focus goes when the button pressed is replaced by what it brought (the hook, a status line).
+	let hookText = $state<HTMLElement | null>(null);
+	let keptLine = $state<HTMLElement | null>(null);
+	let charsLine = $state<HTMLElement | null>(null);
+	async function focusOn(get: () => HTMLElement | null): Promise<void> {
+		await tick();
+		get()?.focus();
+	}
 	let keeping = $state(false);
 	$effect(() => {
 		if (!word || !aiOn(features)) return;
@@ -84,7 +92,12 @@
 		kept = false;
 		try {
 			const written = await writeMemoryHook(entryId, getLanguage());
-			if (entryId === card.entryId) hook = written;
+			if (entryId === card.entryId) {
+				const first = hook === null;
+				hook = written;
+				// The Write button is gone once a hook shows; Another one stays where it was.
+				if (first) void focusOn(() => hookText);
+			}
 		} catch (err) {
 			if (entryId === card.entryId) hookError = errorText(err, t('flashcards.rescue.hook.failed'));
 		} finally {
@@ -105,7 +118,10 @@
 			const joined =
 				previous === null || previous.text.trim() === '' ? shown.text : `${previous.text}\n\n${shown.text}`;
 			await saveNote(ws, entryId, joined, previous);
-			if (hook === shown) kept = true;
+			if (hook === shown) {
+				kept = true;
+				void focusOn(() => keptLine);
+			}
 		} catch (err) {
 			if (hook === shown) hookError = errorText(err, t('flashcards.rescue.hook.keepFailed'));
 		} finally {
@@ -155,6 +171,7 @@
 			addedChars = added;
 			characters = chosen.slice(added);
 			addingChars = false;
+			if (added > 0) void focusOn(() => charsLine);
 		}
 	}
 
@@ -177,10 +194,12 @@
 		<section aria-labelledby={`${uid}-hook`}>
 			<SectionHeading id={`${uid}-hook`} level={3} text={t('flashcards.rescue.hook.title')} />
 			{#if hook !== null}
-				<p class="hook" data-memory-hook>{hook.text}</p>
+				<p class="hook" data-memory-hook tabindex="-1" bind:this={hookText}>{hook.text}</p>
 				<p class="muted small">{t('flashcards.rescue.hook.by', { model: hook.model })}</p>
 				{#if kept}
-					<p class="muted" role="status">{t('flashcards.rescue.hook.kept')}</p>
+					<p class="muted" role="status" tabindex="-1" bind:this={keptLine}>
+						{t('flashcards.rescue.hook.kept')}
+					</p>
 				{:else}
 					<div class="pair">
 						<Button variant="primary" disabled={keeping} onclick={() => void keepHook()}>
@@ -219,7 +238,9 @@
 				</Button>
 			{/if}
 			{#if addedChars > 0}
-				<p class="muted" role="status">{t('flashcards.rescue.chars.added', { count: addedChars })}</p>
+				<p class="muted" role="status" tabindex="-1" bind:this={charsLine}>
+					{t('flashcards.rescue.chars.added', { count: addedChars })}
+				</p>
 			{/if}
 			{#if charsError}<p class="error" role="alert">{charsError}</p>{/if}
 		</section>

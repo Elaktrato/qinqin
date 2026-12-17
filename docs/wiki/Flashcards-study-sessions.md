@@ -236,7 +236,7 @@ More of the same reviews rarely fix a leech, so a leech can get something differ
 - **Give it a rest:** 3, 7 or 14 days out of your sessions; the card comes back on its own the day after, with its schedule kept (a longer **Not today**). A leech suspended by the leech setting is unsuspended, as the rest replaces the suspension. It stays a leech.
 - **Start over:** resets the card's schedule (it is new again; your past reviews still count in your stats) and removes the `leech` tag.
 
-In the card browser, a rest and a fresh start can be undone from the toast. In a session, the card's later showings leave the session; Back no longer takes the leech back once you rescued it.
+In the card browser, a rest and a fresh start can be undone from the toast. In a session, the card leaves the session (also when it is the card on screen); Back no longer takes the leech back once you rescued it.
 
 ## More ways to study
 

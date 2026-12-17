@@ -1,6 +1,7 @@
 // Leech rescue in a study session (rescue/rescue.ts): when an answer made a card a leech, its line offers the rescue
 // sheet. A rest or a fresh start is written through the card browser's bulk command, the session's copy of the card
-// follows, and its later showings leave the queue (never the card on screen), and a changed grade does not bring it back. Back on the answer no
+// follows, its showings leave the queue (the card on screen too, when an Again showed it again at once), a changed
+// grade does not bring it back and the leech rule leaves it alone for the rest of the session. Back on the answer no
 // longer undoes the leech then: the rescue was the learner's own choice. Split out of sessionController.svelte.ts.
 import { tick } from 'svelte';
 import { errorText } from '#lib/api/apiErrors.ts';
@@ -9,7 +10,7 @@ import { formatDay } from '#lib/i18n/format.ts';
 import { addDays } from '#lib/time/studyDay.ts';
 import { bulkCards } from '#lib/features/flashcards/commands/bulk.ts';
 import { rescuedCard, type RescueChange } from '#lib/features/flashcards/rescue/rescue.ts';
-import { dropUpcoming } from './regrade';
+import { dropUpcoming, suspendInQueue } from './regrade';
 import type { StudySessionController } from './sessionController.svelte.ts';
 import type { SessionDeps } from './sessionDeps.ts';
 
@@ -34,7 +35,10 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 			return;
 		}
 		c.cards = c.cards.map((card) => (card.id === cardId ? (rescuedCard(card, change) ?? card) : card));
-		c.queue = dropUpcoming(c.queue, c.index + 1, cardId);
+		// The card on screen is the rescued one (an Again shows it again at once): it leaves too, and the next card
+		// shows, as after "Not today".
+		const onScreen = c.queue[c.index]?.cardId === cardId;
+		c.queue = onScreen ? suspendInQueue(c.queue, c.index) : dropUpcoming(c.queue, c.index + 1, cardId);
 		c.steps = c.steps.map((step) => {
 			if (step.item.cardId !== cardId || step.leech === undefined) return step;
 			const { leech: _kept, ...rest } = step;
@@ -46,8 +50,10 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 		c.leechCardId = null;
 		c.leechNote = rescueText(change);
 		// The sheet and its trigger are gone: focus returns to the card, as after a changed grade.
+		if (onScreen) c.ensureEntry(c.queue[c.index]);
 		await tick();
-		c.faceHeading?.focus();
+		if (onScreen) c.focusNewCard();
+		else c.faceHeading?.focus();
 	} catch (err) {
 		if (c.sessionWorkspaceId === workspaceId) c.rescueError = errorText(err, t('study.store.updateFailed'));
 	} finally {

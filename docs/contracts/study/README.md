@@ -267,8 +267,8 @@ What a leech (see Leeches above) can get instead of more of the same reviews: th
   tag `leech` (any case) and a suspension for the reason `leech`. The reset detaches its lapses, so the leech rule's
   mark no longer counts (see Leeches above, "When the rule acts").
 - The card browser writes a rest and a fresh start like its other card changes, undoable from its toast. In a session
-  the card's later showings leave the queue (never the card on screen), a changed grade does not bring it back, and
-  Back on the answer that made it a leech no longer takes the leech back.
+  the card's showings leave the queue (the card on screen too, when an Again showed it again at once), a changed
+  grade does not bring it back, the leech rule leaves it alone for the rest of the session, and Back on the answer that made it a leech no longer takes the leech back.
 
 ## Practice sessions (`practice.json`, #303)
 
