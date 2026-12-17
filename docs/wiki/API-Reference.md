@@ -177,6 +177,7 @@ Pronunciation feedback stages 3 and 4 (#430, `docs/contracts/hearing/`); a signe
 | --- | --- |
 | `GET /api/hearing?workspace=` | Whether a take can be checked: `{available, reason, provider, providerName, model, source}`; `reason` is the code `POST` would answer (`no_hearing`, `permission_denied`, `ai_disabled`, ...), `""` when available |
 | `POST /api/hearing` | Multipart `file` (a 16 kHz mono 16-bit PCM WAV of 0.3 to 15 s, at most 481,024 bytes), `workspace`, `text` (1 to 100 code points, at least one letter or character), `reading` (optional pinyin or kana, at most 800 code points, used only when it fits the text). `{heard, understood, byReading, units: [{text, status, heard, hints: [{kind, expected, heard, tip}]}], provider, providerName, model, source}` (`no-store`). The provider is the person's active one when it can transcribe, else another of their keys that can, else the server's key; none: 409 `no_hearing`. One call of kind `hear` on its own lane (120 an hour, one in flight). 415 `unsupported_audio`, 413 `recording_too_long`, 422 `recording_too_short`, `invalid_request` |
+| `POST /api/hearing/transcribe` | A reply spoken in a conversation with the AI partner, written down and nothing compared. Multipart `file` (the same WAV, 0.3 to 60 s, at most 1,921,024 bytes) and `workspace`. `{text, provider, providerName, model, source}` (`no-store`); `text` is cleaned like `heard`, at most 1,000 code points. Same provider choice, lane and refusals as `POST /api/hearing` (413 says 60 seconds) |
 
 ## Accounts and sign-in
 
