@@ -84,4 +84,8 @@ func TestReadingTonesRefusesToneZero(t *testing.T) {
 			t.Errorf("ReadingTones(%q) = %v, want not ok", r, got)
 		}
 	}
+	// A number between syllables (HanDeDict) is skipped, 0 included.
+	if got, ok := ReadingTones("3 yue4 1 0 ri4"); !ok || len(got) != 2 || got[0] != (ReadingTone{3, 4}) || got[1] != (ReadingTone{2, 4}) {
+		t.Errorf("ReadingTones(3 yue4 1 0 ri4) = %v, %v", got, ok)
+	}
 }

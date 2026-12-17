@@ -134,6 +134,11 @@ describe('matchTones', () => {
 		expect(readingTones('ma0')).toBeNull();
 		expect(readingTones('wo3 men0')).toBeNull();
 		expect(readingTones('wo3 men5')).not.toBeNull();
+		// A number between syllables (HanDeDict) is skipped, 0 included.
+		expect(readingTones('3 yue4 1 0 ri4')).toEqual([
+			{ letters: 3, tone: 4 },
+			{ letters: 2, tone: 4 }
+		]);
 	});
 
 	it('reads no tones from a query that gives none or is no pinyin', () => {
