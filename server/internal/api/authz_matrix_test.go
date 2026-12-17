@@ -683,6 +683,7 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/hearing":                          {{path: "/api/hearing?workspace={wsB}"}},
 	"POST /api/hearing":                         {{path: "/api/hearing", form: map[string]string{"workspace": "{wsB}", "text": "你好"}, file: "wav"}},
 	"POST /api/hearing/transcribe":              {{path: "/api/hearing/transcribe", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
+	"POST /api/hearing/subtitles":               {{path: "/api/hearing/subtitles", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},
@@ -698,6 +699,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
 	"POST /api/library/feeds/import":            {{path: "/api/library/feeds/import", body: `{"workspaceId":{wsB},"url":"https://feed.example/rss","key":"0000000000000000000000000000000000000000000000000000000000000000"}`}},
+	"POST /api/reader/story":                    {{path: "/api/reader/story", body: `{"workspaceId":{wsB},"level":"beginner","words":[{"written":"学校"},{"written":"老师"}]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
 	"GET /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}"}},
 

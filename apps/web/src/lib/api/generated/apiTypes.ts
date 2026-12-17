@@ -1012,6 +1012,7 @@ export interface ApiAnswers {
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
 	'POST /api/hearing': HearingAnswer;
+	'POST /api/hearing/subtitles': PieceText;
 	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
@@ -1186,6 +1187,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
 		ocr: {
@@ -1328,9 +1330,9 @@ export interface ApiAnswers {
 	};
 	'GET /api/version': {
 		app: string;
-		version: string;
 		contract: number;
 		bridge: BridgeView;
+		version?: string;
 		commit?: string;
 		buildDate?: string;
 	};
@@ -2062,6 +2064,13 @@ export interface ApiBodies {
 		expected: string;
 		quote: string;
 		answer: string;
+		explanationLanguage?: string;
+	};
+	'POST /api/reader/story': {
+		workspaceId: number;
+		level: string;
+		words: StoryWordIn[];
+		topic?: string;
 		explanationLanguage?: string;
 	};
 	'PUT /api/reminders/facts': Facts;
@@ -3403,6 +3412,7 @@ export interface EntryBaseWith {
 	deletedAt: string | null;
 	glosses?: string[];
 	levels?: LookupLevel[];
+	pitch?: PitchReading[];
 }
 
 export interface EntryCharacter {
@@ -4845,6 +4855,14 @@ export interface PictureJSON {
 	svg: string;
 }
 
+export interface PieceText {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
+}
+
 export interface PitchAnswer {
 	pitch: PitchReading[];
 }
@@ -6004,6 +6022,19 @@ export interface StoredKey {
 	state: string;
 	createdAt: string;
 	lastUsedAt?: string;
+}
+
+export interface StoryAnswer {
+	book: Book;
+	used: string[];
+	missed: string[];
+	provider: string;
+	model: string;
+}
+
+export interface StoryWordIn {
+	written: string;
+	reading?: string;
 }
 
 export interface Streak {

@@ -4652,6 +4652,12 @@
 							"$ref": "#/components/schemas/LookupLevel"
 						},
 						"type": "array"
+					},
+					"pitch": {
+						"items": {
+							"$ref": "#/components/schemas/PitchReading"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -10014,6 +10020,33 @@
 				],
 				"type": "object"
 			},
+			"PieceText": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"providerName": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provider",
+					"providerName",
+					"model",
+					"source"
+				],
+				"type": "object"
+			},
 			"PitchAnswer": {
 				"properties": {
 					"pitch": {
@@ -14372,6 +14405,50 @@
 					"state",
 					"createdAt"
 				],
+				"type": "object"
+			},
+			"StoryAnswer": {
+				"properties": {
+					"book": {
+						"$ref": "#/components/schemas/Book"
+					},
+					"used": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"missed": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"book",
+					"used",
+					"missed",
+					"provider",
+					"model"
+				],
+				"type": "object"
+			},
+			"StoryWordIn": {
+				"properties": {
+					"written": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
 				"type": "object"
 			},
 			"Streak": {
@@ -30116,7 +30193,7 @@
 		},
 		"/api/entries/bases": {
 			"post": {
-				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
+				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); \"pitch\" adds the pitch accent of its kana readings in the shape of GET /api/entries/{id}/pitch, of the readings the row shows (the dictionary corrections and the caller's own edit applied) (the hear-the-pitch drill sorts many words by pattern); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
 				"operationId": "post_api_entries_bases",
 				"requestBody": {
 					"content": {
@@ -35464,6 +35541,41 @@
 					}
 				],
 				"summary": "The recording is transcribed by the provider hearingChoice picks…",
+				"tags": [
+					"hearing"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
+		"/api/hearing/subtitles": {
+			"post": {
+				"description": "Serves POST /api/hearing/subtitles (multipart: file, a 16 kHz mono WAV of at most 30 s; workspace): one piece of an audio or video file on the learner's device, which the web app cuts at pauses to make the file's subtitles itself (docs/contracts/hearing/README.md \"Automatic subtitles\"). The piece is written down by the provider hearingChoice picks, in the subtitles lane (450 an hour, one in flight), and answered as text; nothing is stored here, and the web app imports the finished subtitles as a video text (so the route is gated by uploadTexts, as the import is).",
+				"operationId": "post_api_hearing_subtitles",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PieceText"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "One piece of an audio or video file on the learner's device, which the web app cuts at pauses to…",
 				"tags": [
 					"hearing"
 				],
@@ -41359,6 +41471,70 @@
 				"x-qinqin-owner": "self"
 			}
 		},
+		"/api/reader/story": {
+			"post": {
+				"description": "Serves POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}: a story around the words, kept as a book of the workspace (201).",
+				"operationId": "post_api_reader_story",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"workspaceId": {
+										"type": "number"
+									},
+									"level": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"$ref": "#/components/schemas/StoryWordIn"
+										},
+										"type": "array"
+									},
+									"topic": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StoryAnswer"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A story around the words, kept as a book of the workspace (201)",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
 		"/api/recognize": {
 			"get": {
 				"description": "Serves GET /api/recognize?workspace=: what a read of a photo can use in that workspace (the AI, the offline models).",
@@ -45036,7 +45212,7 @@
 		},
 		"/api/version": {
 			"get": {
-				"description": "Serves GET /api/version: public, minimal; a valid full session also gets the commit and build date.",
+				"description": "Serves GET /api/version: public, minimal. Only a valid full session gets the release version, the commit and the build date, so a signed-out visitor cannot tell which release (and its known bugs) runs here; the contract and the bridge stay public for the Android shell's checks.",
 				"operationId": "get_api_version",
 				"responses": {
 					"200": {
@@ -45047,14 +45223,14 @@
 										"app": {
 											"type": "string"
 										},
-										"version": {
-											"type": "string"
-										},
 										"contract": {
 											"type": "number"
 										},
 										"bridge": {
 											"$ref": "#/components/schemas/BridgeView"
+										},
+										"version": {
+											"type": "string"
 										},
 										"commit": {
 											"type": "string"
@@ -45065,7 +45241,6 @@
 									},
 									"required": [
 										"app",
-										"version",
 										"contract",
 										"bridge"
 									],

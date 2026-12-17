@@ -14,7 +14,7 @@
 	"app.firstRun.failure.timeout": "Der Server hat nicht rechtzeitig geantwortet.",
 	"app.firstRun.failure.tls": "Dieses Handy vertraut dem Zertifikat des Servers nicht. Prüf die Adresse oder installiere das Zertifikat der Zertifizierungsstelle, die es signiert hat (in den Sicherheitseinstellungen des Handys).",
 	"app.firstRun.failure.unreachable": "Unter dieser Adresse hat kein qinqin-Server geantwortet. Prüf die Schreibweise oder frag die Person, die ihn betreibt.",
-	"app.firstRun.found": "qinqin {version} gefunden.",
+	"app.firstRun.found": "qinqin-Server gefunden.",
 	"app.firstRun.intro": "qinqin läuft auf einem eigenen Server – bei dir, bei Freunden oder an deiner Schule.",
 	"app.firstRun.localNetwork.allow": "Zugriff erlauben",
 	"app.firstRun.localNetwork.maybe": "Wenn dieser Server in deinem lokalen Netzwerk ist, lässt Android qinqin nur mit deiner Erlaubnis darauf zugreifen.",

@@ -27,6 +27,11 @@ var ErrNoHearing = errors.New("ai: no provider that can transcribe speech")
 // KindHear is the ai_calls kind of a transcription of a recording.
 const KindHear = "hear"
 
+// KindSubtitles is the ai_calls kind of a transcription of a piece of an
+// audio or video file, for its automatic subtitles: the same call as
+// KindHear, counted in its own lane (SubtitlesHourlyLimit).
+const KindSubtitles = "subtitles"
+
 // HearingSpec marks a provider that can transcribe speech: its
 // transcription models (the first is not special; DefaultModel is used).
 type HearingSpec struct {
@@ -36,9 +41,22 @@ type HearingSpec struct {
 
 // HearRequest is one recording: a WAV file (16-bit PCM, mono; the hearing
 // package checks it) and the client's language tag ("zh", "zh-TW", "ja").
+// Media marks a piece of an audio or video file (a podcast, a film) sent
+// for subtitles rather than the learner's own voice: the call is counted
+// as KindSubtitles, and a chat model is asked for the text with its
+// punctuation, which the web app splits into lines.
 type HearRequest struct {
 	Audio    []byte
 	Language string
+	Media    bool
+}
+
+// kind is the ai_calls kind of the request.
+func (r HearRequest) kind() string {
+	if r.Media {
+		return KindSubtitles
+	}
+	return KindHear
 }
 
 // HearReply is what the provider heard, as it wrote it (untrusted text).
@@ -93,7 +111,7 @@ func (o *OpenAICompat) Hear(ctx context.Context, cr Credentials, r HearRequest) 
 	if err := mw.Close(); err != nil {
 		return HearReply{}, ErrBadRequest
 	}
-	raw, _, err := o.doRaw(ctx, KindHear, spec, cr, http.MethodPost, "/audio/transcriptions", mw.FormDataContentType(), body.Bytes())
+	raw, _, err := o.doRaw(ctx, r.kind(), spec, cr, http.MethodPost, "/audio/transcriptions", mw.FormDataContentType(), body.Bytes())
 	if err != nil {
 		return HearReply{}, err
 	}
@@ -138,6 +156,16 @@ func hearInstruction(language string) string {
 		"do not correct mistakes, guess what was meant, translate or comment. If no words can be made out, answer with nothing."
 }
 
+// mediaInstruction asks a chat model that hears audio for the words of a
+// piece of an audio or video file, punctuated, so they can be split into
+// subtitle lines.
+func mediaInstruction(language string) string {
+	return "Transcribe what is spoken in this piece of audio, which is in " + LanguageName(baseLanguage(language)) +
+		". Write it as a native writer would, in that language's usual script, with its usual punctuation at the end of each sentence. " +
+		"Write only the spoken words: no timestamps, speaker names, translations, notes or descriptions of music and sounds. " +
+		"If no words can be made out, answer with nothing."
+}
+
 // Hear of Gemini: generateContent with the recording inline (audio/wav) and
 // the instruction; the answer is the text of the first candidate.
 func (g *Gemini) Hear(ctx context.Context, cr Credentials, r HearRequest) (HearReply, error) {
@@ -145,14 +173,18 @@ func (g *Gemini) Hear(ctx context.Context, cr Credentials, r HearRequest) (HearR
 	if !ok {
 		return HearReply{}, ErrBadRequest
 	}
+	instruction := hearInstruction(r.Language)
+	if r.Media {
+		instruction = mediaInstruction(r.Language)
+	}
 	body := map[string]any{
 		"contents": []gemTurn{{Role: "user", Parts: []any{
 			map[string]any{"inlineData": map[string]any{"mimeType": "audio/wav", "data": base64.StdEncoding.EncodeToString(r.Audio)}},
-			gemText(hearInstruction(r.Language)),
+			gemText(instruction),
 		}}},
 		"generationConfig": map[string]any{"temperature": 0},
 	}
-	raw, err := g.do(ctx, KindHear, cr, http.MethodPost, "/models/"+mp+":generateContent", body)
+	raw, err := g.do(ctx, r.kind(), cr, http.MethodPost, "/models/"+mp+":generateContent", body)
 	if err != nil {
 		return HearReply{}, err
 	}

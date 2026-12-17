@@ -3,6 +3,7 @@
 	import BookView from './BookView.svelte';
 	import ImportView from './ImportView.svelte';
 	import FeedsView from './feeds/FeedsView.svelte';
+	import StoryView from './story/StoryView.svelte';
 	import Library from './Library.svelte';
 	import SourceBrowser from './SourceBrowser.svelte';
 	import VideoView from './video/VideoView.svelte';
@@ -26,9 +27,11 @@
 					? 'Import'
 					: route.view === 'feeds'
 						? 'News'
-						: route.view === 'video'
-							? 'Video'
-							: ''
+						: route.view === 'story'
+							? 'Story'
+							: route.view === 'video'
+								? 'Video'
+								: ''
 	);
 </script>
 
@@ -42,6 +45,8 @@
 	<ImportView />
 {:else if route.view === 'feeds'}
 	<FeedsView />
+{:else if route.view === 'story'}
+	<StoryView />
 {:else if route.view === 'video'}
 	<VideoView id={route.id} at={videoAt} />
 {:else if route.view === 'book'}

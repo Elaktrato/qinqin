@@ -7,6 +7,8 @@
 </script>
 
 <footer class="credits">
+	<!-- A story from due words (docs/contracts/story/): the attribution is the words it was written around. -->
+	{#if book.source === 'story'}<p>{t('reader.story.credits')}</p>{/if}
 	{#if book.attribution}<p class="attribution">{book.attribution}</p>{/if}
 	{#if book.licenseNote}<p>{book.licenseNote}</p>{/if}
 	{#if sourceUrl}
@@ -14,7 +16,7 @@
 			{t('reader.book.source')}
 			<a href={sourceUrl} target="_blank" rel="noopener noreferrer">{book.source || sourceUrl}</a>
 		</p>
-	{:else if book.source}
+	{:else if book.source && book.source !== 'story'}
 		<p>{t('reader.book.sourceNamed', { source: book.source })}</p>
 	{/if}
 </footer>

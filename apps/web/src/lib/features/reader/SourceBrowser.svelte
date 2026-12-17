@@ -68,7 +68,13 @@
 	let importError = $state('');
 	let importStatus = $state('');
 
-	const activeSource = $derived(sources.find((s) => s.id === active) ?? null);
+	// Only the sources that hold texts in the workspace language get a tab
+	// (Aozora Bunko only for Japanese); a source the server lists without
+	// languages stays, and so does every source until a workspace is known.
+	const shown = $derived(
+		language ? sources.filter((s) => s.languages.length === 0 || s.languages.includes(language)) : sources
+	);
+	const activeSource = $derived(shown.find((s) => s.id === active) ?? null);
 	// The graded readers (#231) list their whole catalogue instead of search and suggestions.
 	const graded = $derived(active === GRADED_SOURCE);
 	const gradedBooks = $derived.by(() => {
@@ -95,14 +101,14 @@
 		sourcesError = '';
 		try {
 			sources = await listSources();
-			if (!userPicked && initial !== null && sources.some((s) => s.id === initial)) {
+			if (!userPicked && initial !== null && shown.some((s) => s.id === initial)) {
 				active = initial;
 				userPicked = true;
 			}
 			// A retry keeps the tab the user picked, if that source is still there.
-			if (!userPicked || !sources.some((s) => s.id === active)) {
+			if (!userPicked || !shown.some((s) => s.id === active)) {
 				const lang = language;
-				active = (sources.find((s) => s.languages.includes(lang)) ?? sources[0])?.id ?? '';
+				active = (shown.find((s) => s.languages.includes(lang)) ?? shown[0])?.id ?? '';
 			}
 		} catch (err) {
 			sourcesError = apiErrorMessage(err, 'list');
@@ -115,11 +121,13 @@
 
 	// Until the user picks a tab, the first source with texts in the
 	// workspace language is shown (the workspace list may load after the
-	// sources, and the header may switch the workspace).
+	// sources, and the header may switch the workspace). A picked tab that
+	// the new workspace language hides gives way the same.
 	$effect(() => {
 		const lang = language;
-		if (userPicked || sources.length === 0) return;
-		const match = sources.find((s) => s.languages.includes(lang));
+		if (shown.length === 0) return;
+		if (userPicked && shown.some((s) => s.id === active)) return;
+		const match = shown.find((s) => s.languages.includes(lang)) ?? shown[0];
 		if (match && match.id !== active) {
 			active = match.id;
 			seed = browseSeed(new Date(), session.zone.day());
@@ -339,12 +347,12 @@
 			text={sourcesError}
 			action={{ label: t('reader.sources.retry'), onclick: loadSources }}
 		/>
-	{:else if sources.length === 0}
+	{:else if shown.length === 0}
 		<p>{t('reader.sources.none')}</p>
 	{:else}
 		<Tabs
 			label={t('reader.sources.tabs')}
-			tabs={sources.map((source) => ({ id: source.id, label: source.name }))}
+			tabs={shown.map((source) => ({ id: source.id, label: source.name }))}
 			selected={active}
 			onselect={(id) => pick(id)}
 			scroll
