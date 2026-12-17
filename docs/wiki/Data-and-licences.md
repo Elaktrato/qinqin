@@ -29,7 +29,7 @@ which the image downloads and checks when it is built):
 | [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (`kanjidic2`) | Kanji readings, meanings, stroke counts, radicals | CC BY-SA 4.0 (EDRDG) |
 | [JMdict, Spanish meanings](https://www.edrdg.org/) (`jmdict-es`) | Japanese–Spanish words and meanings, adapted from the multilingual JMdict (only the Spanish glosses kept); not pinned yet, see [Dictionaries in other meaning languages](#dictionaries-in-other-meaning-languages) | CC BY-SA 4.0 (EDRDG) |
 | [JMdict, German meanings](https://www.edrdg.org/) (`jmdict-de`) | Japanese–German words and meanings, adapted from the multilingual JMdict (only the German glosses kept); not pinned yet | CC BY-SA 4.0 (EDRDG) |
-| [HanDeDict](https://handedict.zydeo.net/) (`handedict`) | Chinese–German words and meanings (CC-CEDICT format); not pinned yet | CC BY-SA 2.0 DE (read from the file header) |
+| [HanDeDict](https://handedict.zydeo.net/) (`handedict`) | Chinese–German words and meanings (CC-CEDICT format); not pinned yet | CC BY-SA 3.0 (read from the file header) |
 | [Jiten frequency list](https://jiten.moe/frequency-dictionaries) (`jiten-frequency`) | Japanese word frequency ranks (converted to CSV, ranks unmodified) | CC BY-SA 4.0 (Jitensoft) |
 | [KanjiVG](https://kanjivg.tagaini.net) (`kanjivg-components`) | The parts each kanji is drawn from (6,312 kanji), derived from KanjiVG r20260714, for the radical and part lookup | CC BY-SA 3.0 (© Ulrich Apel); the derived index under the same licence |
 | [UniDic](https://clrd.ninjal.ac.jp/unidic/) (`unidic-pitch`) | Japanese pitch accents (the downstep of 213,356 written forms and readings), the accent types of UniDic 2.1.2 | BSD 3-clause (© The UniDic Consortium) |
@@ -134,7 +134,7 @@ They are not pinned yet. **Building them** (maintainers): run the `gloss-packs` 
 
 ```sh
 go run ./tools/glosspacks jmdict --src JMdict.gz --lang es --out ../plugins/data/jmdict-es
-go run ./tools/glosspacks handedict --src handedict.zip --version YYYY-MM-DD --out ../plugins/data/handedict
+go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD --out ../plugins/data/handedict
 ```
 
 ## Local-only packs

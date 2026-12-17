@@ -510,7 +510,7 @@ uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned vers
 |---|---|---|---|
 | **JMdict (Spanish meanings)** (`jmdict-es`), adapted from the multilingual JMdict | Japanese words with their Spanish meanings; the entries without one are left out | CC BY-SA 4.0 (EDRDG; the adaptation under the same licence) | http://ftp.edrdg.org/pub/Nihongo/JMdict.gz, https://www.edrdg.org/edrdg/licence.html |
 | **JMdict (German meanings)** (`jmdict-de`), adapted from the multilingual JMdict | Japanese words with their German meanings; the entries without one are left out | CC BY-SA 4.0 (EDRDG; the adaptation under the same licence) | http://ftp.edrdg.org/pub/Nihongo/JMdict.gz, https://www.edrdg.org/edrdg/licence.html |
-| **HanDeDict** (`handedict`) | Chinese–German words and meanings (CC-CEDICT format) | CC BY-SA 2.0 DE (expected; read from the file header at every build, which fails on anything but CC BY-SA) | https://handedict.zydeo.net/ |
+| **HanDeDict** (`handedict`) | Chinese–German words and meanings (CC-CEDICT format) | CC BY-SA 3.0 (as the file header of the 2026-12-17 export states; read again at every build, which fails on anything but CC BY-SA) | https://handedict.zydeo.net/ |
 
 - **JMdict.** The EDRDG's `JMdict.gz` carries the English glosses and, in the same entries, those in German, Spanish
   and other languages, all under the EDRDG licence (CC BY-SA 4.0). The tool keeps each entry that has a gloss in the
@@ -523,8 +523,9 @@ uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned vers
   stood on the first sense, else last). The import then gives exactly the entries the full file gives. The pack is versioned by the JMdict creation date, ships the CC BY-SA 4.0 legal code as
   `LICENSE`, and its `ATTRIBUTION.md` and manifest notice say it is an adaptation keeping only the Spanish or German
   meanings.
-- **HanDeDict.** A Chinese–German dictionary in the CC-CEDICT line format, downloaded from its site's download page
-  (whose text the workflow shows in its summary). The tool reads the licence from the file's header and refuses
+- **HanDeDict.** A Chinese–German dictionary in the CC-CEDICT line format: `handedict.u8.gz`, the site's daily export
+  (`https://handedict.zydeo.net/api/export/download`, the link on its download page, whose text the workflow shows
+  in its summary). The tool reads the licence from the file's header and refuses
   anything but a Creative Commons BY-SA licence; it normalises white space and line ends to what the cedict importer
   reads and leaves out, and counts, the lines that importer would reject. The version is the date in the file header,
   else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict.
