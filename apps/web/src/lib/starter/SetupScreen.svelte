@@ -14,7 +14,7 @@
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
 	import type { Language, Workspace } from '#lib/api/types.ts';
@@ -285,8 +285,10 @@
 	// saved, it is the appearance itself.
 	$effect(() => {
 		if (step !== 5 || !themeAllowed) return;
-		app.theme.setPreview(applyChange(app.theme.appearance, lookChoice));
-		return () => app.theme.setPreview(null);
+		const shown = applyChange(app.theme.appearance, lookChoice);
+		// The store reads its own preview while painting: untracked, or this effect would depend on what it writes.
+		untrack(() => app.theme.setPreview(shown));
+		return () => untrack(() => app.theme.setPreview(null));
 	});
 
 	function startOptions(start: Start): { value: string; label: string; sub: string }[] {
