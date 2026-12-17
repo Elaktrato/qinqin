@@ -219,7 +219,7 @@
 			workspaceId={ctl.sessionWorkspaceId}
 			language={ctl.sessionLanguage}
 			today={ctl.studyDay.today()}
-			busy={ctl.rescueBusy}
+			busy={ctl.rescueBusy || ctl.grading}
 			onchange={(change) => void ctl.rescueLeech(change)}
 		/>
 		{#if ctl.rescueError}<p class="error" role="alert">{ctl.rescueError}</p>{/if}

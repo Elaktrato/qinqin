@@ -58,7 +58,7 @@ export async function undoBury(c: StudySessionController, d: SessionDeps): Promi
 		await buryCards(d.session.study, workspaceId, [undo.item.cardId], null);
 		if (c.sessionWorkspaceId !== workspaceId) return;
 		c.cards = c.cards.map((card) => {
-			if (card.id !== undo.item.cardId) return card;
+			if (card.id !== undo.item.cardId || card.buried?.until !== undefined) return card;
 			const { buried: _gone, ...rest } = card;
 			void _gone;
 			return rest;

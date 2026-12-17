@@ -165,6 +165,22 @@ describe('rescueLeech', () => {
 		expect(ctl.rescued.has(later)).toBe(true);
 	});
 
+	it('grading waits while a rescue is saving, and a rescue waits for a grade being saved', async () => {
+		const ctl = start();
+		await settle();
+		const [, later] = ctl.queue.map((item) => item.cardId);
+		ctl.rescueBusy = true;
+		ctl.done = true;
+		await ctl.submitGrade(3, 'key-digit');
+		expect(ctx.session.outbox.recordReview).not.toHaveBeenCalled();
+		ctl.rescueBusy = false;
+		ctl.grading = true;
+		ctl.leechCardId = later;
+		await ctl.rescueLeech(REST);
+		expect(bulkCards).not.toHaveBeenCalled();
+		expect(ctl.queue.map((item) => item.cardId)).toContain(later);
+	});
+
 	it('a failed write keeps the sheet open with the error', async () => {
 		const ctl = start();
 		await settle();

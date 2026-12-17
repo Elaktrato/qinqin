@@ -342,9 +342,11 @@ export async function buryCards(
 		snapshot: snap
 	} = await planningView(study, workspaceId);
 	const changed: StudyCard[] = [];
-	// A row already buried on `day` by a longer bury (a leech rescue's rest) keeps it: "Not today" never shortens a rest.
+	// A row already buried on `day` by a longer bury (a leech rescue's rest) keeps it: "Not today" never shortens a
+	// rest, and taking "Not today" back (day null) clears one-day buries only, never a rest.
 	const keeps = (row: StudyCard): boolean =>
-		(row.buried?.day ?? null) === day || (day !== null && row.buried?.until !== undefined && isBuriedOn(row, day));
+		(row.buried?.day ?? null) === day ||
+		(row.buried?.until !== undefined && (day === null || isBuriedOn(row, day)));
 	for (const row of rowsOfKeys(cards, ids).filter((candidate) => !keeps(candidate))) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(withBury(row, day), extraOf(snap, 'cards', row.id)));

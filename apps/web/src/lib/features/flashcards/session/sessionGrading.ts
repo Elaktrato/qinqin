@@ -71,7 +71,7 @@ export async function submitGrade(
 	const session = d.session;
 	const current = c.resolved;
 	const workspaceId = c.sessionWorkspaceId;
-	if (!c.done || current === null || workspaceId === null || c.grading) return;
+	if (!c.done || current === null || workspaceId === null || c.grading || c.rescueBusy) return;
 	if (
 		shouldIgnoreGrade({
 			now: Date.now(),
@@ -229,7 +229,7 @@ export async function submitGrade(
 export async function regrade(c: StudySessionController, d: SessionDeps, value: ReviewGrade): Promise<void> {
 	const at = c.backAt;
 	const workspaceId = c.sessionWorkspaceId;
-	if (at === null || c.grading || workspaceId === null) return;
+	if (at === null || c.grading || c.rescueBusy || workspaceId === null) return;
 	const step = c.steps[at];
 	if (step === undefined || step.suspended === true) return;
 	const action = regradeAction(step, value);

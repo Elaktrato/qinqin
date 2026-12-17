@@ -25,7 +25,8 @@ export function rescueText(change: RescueChange): string {
 export async function rescueLeech(c: StudySessionController, d: SessionDeps, change: RescueChange): Promise<void> {
 	const cardId = c.leechCardId;
 	const workspaceId = c.sessionWorkspaceId;
-	if (cardId === null || workspaceId === null || c.rescueBusy) return;
+	// A grade still being written would put back a queue that holds the card: the rescue waits for it.
+	if (cardId === null || workspaceId === null || c.rescueBusy || c.grading) return;
 	// A reload (another workspace, "10 more cards") starts a new set: a result for the old session is not applied.
 	const session = c.rescued;
 	c.rescueBusy = true;
