@@ -221,6 +221,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
   clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
   CI fails on a route without a description.
+- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
+  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
 
 ## Security
 
