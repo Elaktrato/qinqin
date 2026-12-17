@@ -229,7 +229,6 @@
 	"journal.talk.speak.failed": "話した内容を書き起こせませんでした。",
 	"journal.talk.speak.heard": "メッセージ欄に書き起こしました。確認してから送信してください。",
 	"journal.talk.speak.nothing": "言葉を聞き取れませんでした。もう少し大きな声で、またはマイクに近づいて話してください。",
-	"journal.talk.speak.partnerMessage": "会話相手のメッセージ",
 	"journal.talk.speak.record": "声で返信",
 	"journal.talk.speak.recording": "聞いています… 話し終わったら停止を押してください（最長1分）。",
 	"journal.talk.speak.stop": "停止して書き起こす",

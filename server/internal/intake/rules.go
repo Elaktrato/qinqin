@@ -114,10 +114,11 @@ var (
 	// Transcribe is POST /api/hearing/transcribe: a reply spoken in a
 	// conversation with the AI partner, transcribed in memory like Hearing
 	// and dropped with the request; hearing.CheckSpokenWAV's WAV, at most
-	// 60 s.
+	// 60 s. Up to 1.9 MB: the texts' five minutes, so a weak phone link
+	// still gets a minute's take through.
 	Transcribe = Rule{
 		Name: "transcribe", Field: "file", MaxBytes: 1921024, Types: []Type{TypeWAV}, Fields: []string{"workspace"},
-		Memory: true, Total: TotalSmall, Idle: IdleWindow,
+		Memory: true, Total: TotalText, Idle: IdleWindow,
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "recording_too_long", "That recording is longer than 60 seconds."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_audio", "Send the recording as a 16 kHz mono WAV."},
 	}

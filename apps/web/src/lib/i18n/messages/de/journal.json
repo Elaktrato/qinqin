@@ -229,7 +229,6 @@
 	"journal.talk.speak.failed": "Was du gesagt hast, konnte nicht aufgeschrieben werden.",
 	"journal.talk.speak.heard": "Steht jetzt im Nachrichtenfeld. Prüfe es und sende es dann.",
 	"journal.talk.speak.nothing": "Es waren keine Wörter zu verstehen. Sprich etwas lauter oder näher am Mikrofon.",
-	"journal.talk.speak.partnerMessage": "die Nachricht deines Gesprächspartners",
 	"journal.talk.speak.record": "Antwort sprechen",
 	"journal.talk.speak.recording": "Ich höre zu… Drücke Stopp, wenn du fertig bist (bis zu einer Minute).",
 	"journal.talk.speak.stop": "Stoppen und aufschreiben",

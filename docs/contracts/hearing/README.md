@@ -33,7 +33,9 @@ compared. The web app puts `text` into the message field, where the learner read
 provider choice, rules of what is sent, lane and budget as a check; the recording may be 0.3 to 60 s
 (`maxSpokenMillis`), at most 1,921,024 bytes (`maxSpokenBytes`, `uploads/intake.json` rule `transcribe`; 413 says
 60 seconds), and `text` is cleaned like `heard` but kept to 1,000 code points (`maxSpokenRunes`, a conversation
-message's length).
+message's length). The upload may take five minutes (`totalSeconds`, a minute's take on a slow phone link). The lane
+counts calls, not seconds, so a transcription can carry four times the audio of a check; a Whisper-style endpoint's
+usage still counts by its seconds.
 
 ## Rules
 

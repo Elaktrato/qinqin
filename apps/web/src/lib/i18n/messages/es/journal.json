@@ -229,7 +229,6 @@
 	"journal.talk.speak.failed": "No se pudo transcribir lo que dijiste.",
 	"journal.talk.speak.heard": "Ya está en el campo del mensaje. Revísalo y luego envíalo.",
 	"journal.talk.speak.nothing": "No se distinguió ninguna palabra. Habla un poco más alto o más cerca del micrófono.",
-	"journal.talk.speak.partnerMessage": "el mensaje de tu compañero",
 	"journal.talk.speak.record": "Responder hablando",
 	"journal.talk.speak.recording": "Escuchando… Pulsa detener cuando termines (hasta un minuto).",
 	"journal.talk.speak.stop": "Detener y transcribir",

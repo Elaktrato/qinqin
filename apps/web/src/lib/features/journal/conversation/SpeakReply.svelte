@@ -39,8 +39,10 @@
 		transcribe = transcribeTake
 	}: Props = $props();
 
-	/** A take ends by itself a little before the server's minute, so the encoded WAV always fits. */
+	/** A take is written down by itself a little before the server's minute, so the encoded WAV always fits. */
 	const MAX_SECONDS = 58;
+	/** The microphone's own stop, a backstop behind the timer here (which also writes the take down). */
+	const MIC_MAX_SECONDS = 60;
 
 	const uid = $props.id();
 	let caps = $state<HearingCapabilities | null>(null);
@@ -48,7 +50,18 @@
 	let writing = $state(false);
 	let note = $state('');
 	let mic: Microphone | null = null;
+	let limit: ReturnType<typeof setTimeout> | null = null;
 	const aborter = new AbortController();
+
+	function clearLimit(): void {
+		if (limit !== null) clearTimeout(limit);
+		limit = null;
+	}
+
+	// A send started: the last note ("Written down…") is about a message that is gone.
+	$effect(() => {
+		if (disabled) note = '';
+	});
 
 	$effect(() => {
 		const ws = workspaceId;
@@ -67,6 +80,7 @@
 	});
 
 	onDestroy(() => {
+		clearLimit();
 		aborter.abort();
 		mic?.cancel();
 	});
@@ -95,13 +109,16 @@
 	async function start(): Promise<void> {
 		note = '';
 		onstart?.();
-		mic ??= (microphone ?? ((on) => browserMicrophone(on, MAX_SECONDS)))((s) => (micState = s));
+		mic ??= (microphone ?? ((on) => browserMicrophone(on, MIC_MAX_SECONDS)))((s) => (micState = s));
 		await mic.start();
 		if (micState.kind === 'problem') note = problemText(micState.problem);
+		// At the limit the take is written down as if Stop was pressed, never left listening to nothing.
+		else if (micState.kind === 'recording') limit = setTimeout(() => void stop(), MAX_SECONDS * 1000);
 	}
 
 	async function stop(): Promise<void> {
-		if (!mic) return;
+		clearLimit();
+		if (!mic || micState.kind !== 'recording') return;
 		writing = true;
 		try {
 			const take = await mic.stop();
@@ -115,10 +132,9 @@
 			}
 		} catch (err) {
 			if (aborter.signal.aborted) return;
-			note =
-				micState.kind === 'problem'
-					? problemText(micState.problem)
-					: errorText(err, t('journal.talk.speak.failed'));
+			// The microphone's own state: a decoding failure turns it to a problem after the guard above.
+			const now = mic.state;
+			note = now.kind === 'problem' ? problemText(now.problem) : errorText(err, t('journal.talk.speak.failed'));
 		} finally {
 			writing = false;
 		}
@@ -137,7 +153,6 @@
 			icon={recording ? 'stop' : 'mic'}
 			tone="record"
 			placement="above"
-			pressed={recording}
 			disabled={writing || (disabled && !recording)}
 			aria-describedby="{uid}-via"
 			onclick={toggle}

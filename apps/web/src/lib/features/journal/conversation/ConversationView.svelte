@@ -103,6 +103,11 @@
 	// The message in the field was spoken (SpeakReply): the partner's answer to it is read aloud.
 	let spokenTurn = false;
 	let aloud = false;
+	// A reply written down while a message was being sent: it goes into the field once the send is over.
+	let queued: string | null = null;
+	$effect(() => {
+		if (!text.trim()) spokenTurn = false;
+	});
 	const deviceVoice = $derived(readAudioSettings(session.workspaces.current?.settings).deviceVoice);
 	let marks: Record<number, { focusAnnotation(id: string): Promise<void> } | undefined> = $state({});
 
@@ -193,6 +198,8 @@
 		);
 		if (aborter.signal.aborted) return;
 		busy = false;
+		const later = queued;
+		queued = null;
 		if (r.gone) {
 			status = 'gone';
 			live = '';
@@ -207,6 +214,10 @@
 		} else {
 			failure = { text: turnErrorText(r.error), settingsLink: aiErrorView(r.error, 'ideas').settingsLink };
 			live = '';
+		}
+		if (later) {
+			void heard(later);
+			return;
 		}
 		await tick();
 		if (document.activeElement === document.body) field?.focus();
@@ -228,8 +239,18 @@
 		).finally(() => (aloud = false));
 	}
 
+	/** playName: a reply's play button is named by its start, so a list of buttons tells the replies apart. */
+	function playName(reply: string): string {
+		const chars = Array.from(reply.trim());
+		return chars.length > 24 ? `${chars.slice(0, 24).join('')}…` : chars.join('');
+	}
+
 	/** heard: a spoken reply goes into the field (after what is typed there), to be read and sent. */
 	async function heard(said: string): Promise<void> {
+		if (busy) {
+			queued = queued ? `${queued} ${said}` : said;
+			return;
+		}
 		const typed = text.trimEnd();
 		text = typed ? `${typed} ${said}` : said;
 		spokenTurn = true;
@@ -336,7 +357,7 @@
 									speakText={m.text}
 									lang={studyLang}
 									{deviceVoice}
-									label={t('journal.talk.speak.partnerMessage')}
+									label={playName(m.text)}
 								/>
 							</span>
 						{:else if m}

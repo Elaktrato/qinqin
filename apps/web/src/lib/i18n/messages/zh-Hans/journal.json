@@ -229,7 +229,6 @@
 	"journal.talk.speak.failed": "无法转写你说的话。",
 	"journal.talk.speak.heard": "已转写到消息框中。检查一下，然后发送。",
 	"journal.talk.speak.nothing": "没有听出任何词语。请大声一点，或离麦克风近一点。",
-	"journal.talk.speak.partnerMessage": "对话伙伴的消息",
 	"journal.talk.speak.record": "用语音回复",
 	"journal.talk.speak.recording": "正在听… 说完后按停止（最长一分钟）。",
 	"journal.talk.speak.stop": "停止并转写",

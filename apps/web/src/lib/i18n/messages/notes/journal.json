@@ -22,6 +22,5 @@
 	"journal.status.corrections": "Journal list status: the review found this many mistakes.",
 	"journal.status.draft": "Journal list status: an entry never reviewed by the AI.",
 	"journal.talk.count": "The conversation's length against the server's limit, e.g. \"6 of 50 messages\".",
-	"journal.talk.speak.partnerMessage": "What a play button reads aloud, inside \"Play {what}\": one of the AI partner's messages in a conversation.",
 	"journal.talk.speak.via": "Under the microphone button of a conversation with the AI partner. {provider} is a speech-recognition provider's name (e.g. OpenAI), {model} its model."
 }

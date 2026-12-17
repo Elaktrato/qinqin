@@ -277,6 +277,30 @@ describe('ConversationView', () => {
 		);
 	});
 
+	it('keeps a reply written down during a send for the field, and a typed-over field is not spoken', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		let resolve!: (c: Conversation) => void;
+		vi.mocked(sendTurn).mockImplementation(() => new Promise((r) => (resolve = r)));
+		show();
+		const box = (await screen.findByRole('textbox', { name: 'Your message' })) as HTMLTextAreaElement;
+		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
+		await fireEvent.input(box, { target: { value: '好的。' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+		// Stop while the typed message is on its way: the words wait for the field.
+		await fireEvent.click(await screen.findByRole('button', { name: 'Stop and write it down' }));
+		await waitFor(() => expect(screen.getByText(/Written down in the message field/)).toBeTruthy());
+		resolve(talked);
+		await waitFor(() => expect(box.value).toBe('我去了公园。'));
+		expect(activate).not.toHaveBeenCalled();
+		// Cleared and typed over: the answer to it is not read aloud.
+		await fireEvent.input(box, { target: { value: '' } });
+		await fireEvent.input(box, { target: { value: '我累了。' } });
+		vi.mocked(sendTurn).mockResolvedValue(talked);
+		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+		await waitFor(() => expect(box.value).toBe(''));
+		expect(activate).not.toHaveBeenCalled();
+	});
+
 	it('does not read the answer to a typed message aloud', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
 		vi.mocked(sendTurn).mockResolvedValue(talked);

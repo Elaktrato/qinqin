@@ -54,6 +54,23 @@ describe('SpeakReply', () => {
 		expect(screen.getByText('Written down in the message field. Check it, then send.')).not.toBeNull();
 	});
 
+	it('writes the take down by itself at the limit, never left listening', async () => {
+		vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+		try {
+			const { onheard, transcribe } = setup();
+			await vi.waitFor(() => screen.getByRole('button', { name: 'Speak your reply' }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Speak your reply' }));
+			await vi.waitFor(() => screen.getByRole('button', { name: 'Stop and write it down' }));
+			expect(transcribe).not.toHaveBeenCalled();
+			await vi.advanceTimersByTimeAsync(58_000);
+			await vi.waitFor(() => expect(onheard).toHaveBeenCalledWith('我想去公园。'));
+			expect(transcribe).toHaveBeenCalledTimes(1);
+			expect(screen.getByRole('button', { name: 'Speak your reply' })).not.toBeNull();
+		} finally {
+			vi.useRealTimers();
+		}
+	});
+
 	it('says when nothing could be made out, and hands over nothing', async () => {
 		const { onheard } = setup({ transcribe: vi.fn(async () => ({ ...said, text: '' })) });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));

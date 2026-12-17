@@ -339,7 +339,7 @@
     "workspace"
    ],
    "storage": "memory",
-   "totalSeconds": 120,
+   "totalSeconds": 300,
    "tooLarge": {
     "status": 413,
     "code": "recording_too_long"

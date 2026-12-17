@@ -229,7 +229,6 @@
 	"journal.talk.speak.failed": "What you said could not be written down.",
 	"journal.talk.speak.heard": "Written down in the message field. Check it, then send.",
 	"journal.talk.speak.nothing": "No words could be made out. Speak a little louder or closer to the microphone.",
-	"journal.talk.speak.partnerMessage": "the partner's message",
 	"journal.talk.speak.record": "Speak your reply",
 	"journal.talk.speak.recording": "Listening… Press stop when you are done (up to a minute).",
 	"journal.talk.speak.stop": "Stop and write it down",
