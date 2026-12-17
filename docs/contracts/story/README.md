@@ -14,7 +14,7 @@ The client picks the words, because the schedules live on the device (`docs/cont
   snapshot, trimmed; a card without one is left out, not fetched), a schedule (reviewed at least once) and no
   suspension (`docs/contracts/study/suspend.json`), and a written form of at most `maxWordRunes` code points;
 - one entry a written form; its due is the soonest due of its cards, its reading the pinned reading of its
-  soonest card that has one;
+  soonest card that has one, left out when it is longer than `maxWordRunes` code points;
 - soonest due first (due now, then the next to come), ties by written form in code-point order, at most `maxWords`.
 
 So "due words" means the words of the cards the learner reviews next, whether due now or later today or this week.
@@ -42,7 +42,7 @@ The answer is `201 {book, used, missed, provider, model}`: `book` is the new lib
 source id, one chapter titled as the book, a paragraph per story paragraph, `author` the title's translation,
 `attribution` the words sent joined by ` · `), `used` and `missed` the words sent that the story uses and leaves out
 (see below), in the order sent. AI errors are those of every AI route (`ai-server/`, `auth/errors.json`); a reply the
-checks refuse is 502 `bad_reply`, and nothing is stored.
+checks refuse is 422 `bad_reply`, and nothing is stored.
 
 ## The checks (server)
 
@@ -53,7 +53,11 @@ checks refuse is 502 `bad_reply`, and nothing is stored.
   translation: on one line, at most `maxTitleTranslationRunes`.
 - Uses (`uses` cases): a word is used when the story (its paragraphs joined by line breaks) contains it, case
   ignored; or when the model's `used` list names the word as sent with a form the story contains, case ignored,
-  that starts with the same character as the word (食べた for 食べる). A story that uses fewer than half of the words
+  when the word does not end in a Han character (a Chinese word or a kanji noun does not inflect), the form has
+  at least two characters and starts with the word's stem: its first half, at least one character and at most all
+  but the last (食べた for 食べる, 行った for 行く, comió for comer; never 学生 for 学校 or 食事 for 食べる). A story that uses fewer than half of the words
   is a bad reply.
 - Ruling: the model's own list counts only with a form that is in the story — a model may claim a word it did not
   use — cost: an inflected form starting differently (an irregular verb in some languages) counts as missed.
+- Ruling: contract 204 rather than the next number — the number was reserved while several branches were open at
+  once, so 195 to 203 belong to other changes — cost: none.

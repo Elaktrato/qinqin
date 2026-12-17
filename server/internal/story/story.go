@@ -79,15 +79,15 @@ func Paragraphs(in []string) []string {
 }
 
 // Uses splits words into those the text uses and the others: a word is used
-// when the text contains it (case ignored), or when the model named it as used with a form
-// that the text contains (an inflected verb). A form only counts for a word
-// the request gave, and only when it starts as the word does (食べた for
-// 食べる), so a form the model made up from other words is not enough.
+// when the text contains it (case ignored), or when the model named it as
+// used with a form that the text contains (an inflected verb). A form only
+// counts for a word the request gave (formCounts), so a form the model made
+// up from other words is not enough.
 func Uses(words []string, text string, used []ai.StoryUse) (in, out []string) {
 	form := map[string][]string{}
 	for _, u := range used {
 		w, f := line(u.Word), line(u.Form)
-		if f != "" && w != "" && firstRune(f) == firstRune(w) {
+		if formCounts(w, f) {
 			form[w] = append(form[w], f)
 		}
 	}
@@ -132,7 +132,25 @@ func Clean(words []string, rep ai.StoryReply) (Story, bool) {
 	}, true
 }
 
-func firstRune(s string) rune {
-	r, _ := utf8.DecodeRuneInString(s)
-	return unicode.ToLower(r)
+// formCounts reports whether f may stand for the word w: w does not end in a
+// Han character (a Chinese word or a kanji noun does not inflect, so only the
+// word itself counts), f has at least two characters, and f starts with w's
+// stem, the first half of w (at least one character, at most all but the last;
+// case ignored): 食べた for 食べる, 行った for 行く, comió for comer, but never
+// 学 for 学校 or 食 for 食べる.
+func formCounts(w, f string) bool {
+	wr, fr := []rune(strings.ToLower(w)), []rune(strings.ToLower(f))
+	if len(wr) == 0 || len(fr) < 2 || unicode.Is(unicode.Han, wr[len(wr)-1]) {
+		return false
+	}
+	need := max(1, min(len(wr)-1, (len(wr)+1)/2))
+	if len(fr) < need {
+		return false
+	}
+	for i := 0; i < need; i++ {
+		if fr[i] != wr[i] {
+			return false
+		}
+	}
+	return true
 }

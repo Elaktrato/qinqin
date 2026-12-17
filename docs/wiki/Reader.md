@@ -90,7 +90,8 @@ review next, so you meet them in context before their cards come up.
   entry a word, with the reading a card is pinned to. New cards, suspended cards and cards of deleted decks are left
   out. Untick the words you do not want; a story needs at least two.
 - Pick a **Level** (Beginner to Advanced: the story's length and grammar follow it) and, if you like, a **Topic**.
-  **Write the story** sends only the words, their readings, the level and the topic.
+  **Write the story** sends only the words, their readings, the level, the topic, the workspace's language and your
+  journal's explanation language (for the title's translation).
 - The story is saved in your library as a text of the workspace and opens in the reader, with lookups, read-aloud,
   highlights and **Check my understanding**. Its credits list the words it was written around; its author line is the
   title in your journal's explanation language. Delete it as any other text.

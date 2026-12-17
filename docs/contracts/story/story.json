@@ -47,7 +47,10 @@
 				{ "written": "行", "due": "2026-12-11T08:00:00Z" },
 				{ "written": "上手", "due": "2026-12-13T08:00:00Z", "reading": "じょうず" }
 			],
-			"want": [{ "written": "行", "reading": "háng" }, { "written": "上手", "reading": "じょうず" }]
+			"want": [
+				{ "written": "行", "reading": "háng" },
+				{ "written": "上手", "reading": "じょうず" }
+			]
 		},
 		{
 			"name": "at most max words",
@@ -59,6 +62,19 @@
 				{ "written": "三", "due": "2026-12-03T08:00:00Z" }
 			],
 			"want": [{ "written": "一" }, { "written": "二" }]
+		},
+		{
+			"name": "a reading longer than the server takes is dropped",
+			"note": "A reading over maxWordRunes code points goes without its reading; the word stays.",
+			"max": 12,
+			"cards": [
+				{
+					"written": "一石二鳥",
+					"due": "2026-12-01T08:00:00Z",
+					"reading": "いっせきにちょう いっせきにちょう いっせきにちょう いっせきにちょう"
+				}
+			],
+			"want": [{ "written": "一石二鳥" }]
 		}
 	],
 	"uses": [
@@ -84,6 +100,20 @@
 			],
 			"in": ["食べる"],
 			"out": ["犬", "猫"]
+		},
+		{
+			"name": "a form too short or for a Han-final word does not count",
+			"note": "A word ending in a Han character counts only as itself; a form needs two characters and the word's stem (its first half, at least one character, at most all but the last).",
+			"words": ["学校", "食べる", "行く", "comer"],
+			"text": "我是学生。食事に行った。Él comió.",
+			"used": [
+				{ "word": "学校", "form": "学生" },
+				{ "word": "食べる", "form": "食事" },
+				{ "word": "行く", "form": "行った" },
+				{ "word": "comer", "form": "Comió" }
+			],
+			"in": ["行く", "comer"],
+			"out": ["学校", "食べる"]
 		}
 	]
 }

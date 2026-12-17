@@ -26,7 +26,9 @@ export function pickStoryWords(cards: readonly PickCard[], max = MAX_STORY_WORDS
 			continue;
 		const due = Date.parse(card.due);
 		if (Number.isNaN(due)) continue;
-		const reading = card.reading?.trim() || undefined;
+		// A reading the server would refuse goes without; the word stays.
+		const pinned = card.reading?.trim() ?? '';
+		const reading = pinned && Array.from(pinned).length <= MAX_STORY_WORD_RUNES ? pinned : undefined;
 		const w = words.get(written);
 		if (!w) {
 			words.set(written, { due, dueReading: reading ? due : Infinity, reading });
