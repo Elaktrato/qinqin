@@ -195,6 +195,34 @@
           "2026-12-01": { "learning": 0, "young": 0, "mature": 0, "new": 1 }
         }
       }
+    },
+    {
+      "name": "a resting card counts on the day after its last day and is not overdue",
+      "note": "Today is 2026-11-30 in UTC, horizon 7 days. A leech rescue's rest (study/bury.json `until`, given as restUntil): a is overdue but rests through 2 December, so it counts on 3 December and not in overdue; b is due 1 December and rests through 1 December, so it counts on 2 December; c rested through 29 November (over) and is due today; d is due 5 December, after its rest (through 2 December), and stays there.",
+      "now": "2026-11-30T09:00:00Z",
+      "zone": "UTC",
+      "days": 7,
+      "decks": [],
+      "limits": { "workspace": null, "decks": {} },
+      "newDone": {},
+      "vacation": [],
+      "buried": [],
+      "cards": [
+        { "id": "a", "deckIds": ["general"], "createdAt": "2026-01-01T00:00:00Z", "restUntil": "2026-12-02", "schedule": { "due": "2026-11-20T08:00:00Z", "state": 2, "stability": 30 } },
+        { "id": "b", "deckIds": ["general"], "createdAt": "2026-01-02T00:00:00Z", "restUntil": "2026-12-01", "schedule": { "due": "2026-12-01T08:00:00Z", "state": 2, "stability": 5 } },
+        { "id": "c", "deckIds": ["general"], "createdAt": "2026-01-03T00:00:00Z", "restUntil": "2026-11-29", "schedule": { "due": "2026-11-30T08:00:00Z", "state": 2, "stability": 5 } },
+        { "id": "d", "deckIds": ["general"], "createdAt": "2026-01-04T00:00:00Z", "restUntil": "2026-12-02", "schedule": { "due": "2026-12-05T08:00:00Z", "state": 2, "stability": 5 } }
+      ],
+      "expect": {
+        "overdue": 0,
+        "vacation": [],
+        "days": {
+          "2026-11-30": { "learning": 0, "young": 1, "mature": 0, "new": 0 },
+          "2026-12-02": { "learning": 0, "young": 1, "mature": 0, "new": 0 },
+          "2026-12-03": { "learning": 0, "young": 0, "mature": 1, "new": 0 },
+          "2026-12-05": { "learning": 0, "young": 1, "mature": 0, "new": 0 }
+        }
+      }
     }
   ]
 }

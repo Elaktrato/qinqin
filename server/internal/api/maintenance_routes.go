@@ -260,6 +260,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/entries/{id}/sentences":                             mWrite,
 	"GET /api/entries/{id}/examples":                               mRead,
 	"POST /api/entries/{id}/examples":                              mWrite,
+	"POST /api/entries/{id}/mnemonic":                              mWrite, // an AI call writes its usage row
 	"POST /api/entries/{id}/examples/{draftId}/keep":               mWrite,
 	"DELETE /api/entries/{id}/examples/{draftId}":                  mWrite,
 	"DELETE /api/entries/{id}/sentences/{sentenceId}":              mWrite,

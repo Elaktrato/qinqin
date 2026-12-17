@@ -71,7 +71,7 @@ export async function submitGrade(
 	const session = d.session;
 	const current = c.resolved;
 	const workspaceId = c.sessionWorkspaceId;
-	if (!c.done || current === null || workspaceId === null || c.grading) return;
+	if (!c.done || current === null || workspaceId === null || c.grading || c.rescueBusy) return;
 	if (
 		shouldIgnoreGrade({
 			now: Date.now(),
@@ -184,6 +184,7 @@ export async function submitGrade(
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		if (result !== null && !recordsAsPractice) {
 			// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
 			const next = buryAfterAnswer(
@@ -229,7 +230,7 @@ export async function submitGrade(
 export async function regrade(c: StudySessionController, d: SessionDeps, value: ReviewGrade): Promise<void> {
 	const at = c.backAt;
 	const workspaceId = c.sessionWorkspaceId;
-	if (at === null || c.grading || workspaceId === null) return;
+	if (at === null || c.grading || c.rescueBusy || workspaceId === null) return;
 	const step = c.steps[at];
 	if (step === undefined || step.suspended === true) return;
 	const action = regradeAction(step, value);
@@ -252,6 +253,8 @@ export async function regrade(c: StudySessionController, d: SessionDeps, value: 
 			review = next;
 		}
 		c.queue = regradeQueue(c.queue, c.index, step, value);
+		// A card rescued in this session (a rest, a fresh start) stays out of it (sessionRescue.ts).
+		if (c.rescued.has(step.item.cardId)) c.queue = dropUpcoming(c.queue, c.index, step.item.cardId);
 		c.steps = c.steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
 		// A changed grade undoes the leech this answer made, or (now Again) asks the rule (#66).
 		if (step.leech !== undefined && value !== 1) await c.undoLeech(at, workspaceId);
@@ -294,6 +297,8 @@ export async function leechAfterAnswer(
 	const step = c.steps[at];
 	if (step === undefined) return;
 	const cardId = step.item.cardId;
+	// A card rescued in this session (sessionRescue.ts) is not made a leech again by it: a fresh start counts anew.
+	if (c.rescued.has(cardId)) return;
 	const card = c.cards.find((c) => c.id === cardId);
 	const verdict = leechAtAnswer(c.leechPolicy, card, [...c.reviews, ...c.sessionReviews]);
 	if (!verdict.due || card === undefined) return;
@@ -315,6 +320,7 @@ export async function leechAfterAnswer(
 		c.steps = c.steps.map((other, i) => (i === at ? { ...other, leech: { before, card } } : other));
 		c.newLeeches += 1;
 		c.leechNote = leechNoteText(verdict.lapses, suspends ? 'suspended' : 'tagged');
+		c.leechCardId = cardId;
 	} catch {
 		// The next session start (or the card browser) writes it.
 	}
@@ -342,6 +348,7 @@ export async function undoLeech(
 		});
 		c.newLeeches = Math.max(0, c.newLeeches - 1);
 		c.leechNote = '';
+		c.leechCardId = null;
 	} catch {
 		// The card stays a leech; the learner can untag it in the card browser.
 	}

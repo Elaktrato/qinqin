@@ -688,7 +688,7 @@ describe('course milestones (#225)', () => {
 	});
 });
 
-describe('loadMilestones: the Community families (contract 220)', () => {
+describe('loadMilestones: the Community families (contract 221)', () => {
 	const days = {
 		'friends-made': ['2026-11-10'],
 		'claps-received': [],

@@ -145,15 +145,19 @@ the client member `extra.buried` of the card row, written by clients and kept ve
 `extra`.
 
 ```jsonc
-"extra": {"buried": {"day": "2026-12-05"}}   // the learner day (docs/contracts/study-day/) it is buried for
+"extra": {"buried": {"day": "2026-12-05",     // the learner day (docs/contracts/study-day/) it is buried from
+                     "until": "2026-12-11"}}  // optional (leech rescue's rest, contract 220): its last day, inclusive
 ```
 
 - **Read** (`parse`): an object whose `day` is a `YYYY-MM-DD` date that exists; other members are ignored; anything
-  else is no bury.
+  else is no bury. `until` counts only as a date that exists and is later than `day`; otherwise the bury is `day`
+  alone. A writer keeps the other members of the stored bury. An older client (before contract 220) reads a rest as
+  a bury of `day` alone and, when it rewrites the card, drops `until`: the rest then ends after its first day.
 - **Write** (`write`): a buried card writes the member; a card without one drops a readable member (Undo) and keeps one
-  this version cannot read. Duplicates merged at read time keep the latest day.
-- **Buried** (`buried`): a card is buried while the learner day of `now` equals its `day`; an earlier or later day
-  buries nothing. Only the card itself: the word's other cards keep their own state (the sibling rule,
+  this version cannot read. Duplicates merged at read time keep the bury that ends latest (`until`, else `day`).
+- **Buried** (`buried`): a card is buried while the learner day of `now` is its `day`, or between its `day` and its
+  `until` (both included); an earlier or later day buries nothing. The forecast puts a rested card's due on the day
+  after its `until` at the earliest. Only the card itself: the word's other cards keep their own state (the sibling rule,
   `cards/burying.json`, adds its own). The web reads both through `buriedNow`.
 
 ## Suspended cards (`suspend.json`, #302)
@@ -262,6 +266,31 @@ A leech is a card the learner keeps forgetting. What happens is the learner's ch
   unsuspending ends it; the mark stays.
 - **The Leeches filter** (`filter`): the card browser's query parameter `leech=1` (any other value is dropped),
   written after `lapses`; it keeps the leeches.
+
+## Leech rescue
+
+What a leech (see Leeches above) can get instead of more of the same reviews: the session's leech line offers it
+(**Rescue it**, online only, until the next grade), and the card browser's card panel shows it on every leech. Web:
+`apps/web/src/lib/features/flashcards/rescue/` (rules in `rescue.ts`).
+
+- **A memory hook** (word cards only: not `sentence`, `cloze` or `read`): `POST /api/entries/{id}/mnemonic` writes one
+  with the caller's AI provider in the interface language; nothing is stored. Offered only while the learner's AI
+  switch (`features/switches.json`, `ai`) is on and `GET /api/ai/status` says a provider can be used. **Keep as my
+  note** saves it into the learner's note on the entry (`notes/README.md`), after a note already there, separated by a
+  blank line; the note shows on the card's back while the workspace
+  shows notes on the answer (`notecfg`).
+- **Its characters first** (a word card whose entry lists characters other than the word itself, e.g. the kanji of 食べる): a `vocab` card with `entryKind:
+  "character"` for each listed character the workspace has no card of yet (each once, never the word's own entry), in
+  the leech's decks. Nothing else changes.
+- **A rest** of 3, 7 or 14 learner days: every stored row of the card's key gets `extra.buried = {day: today, until:
+  today + days − 1}` (see Buried cards above), and a suspension for the reason `leech` is lifted (the rest replaces
+  it; a manual one stays). The card stays a leech.
+- **Starting over**: every stored row of the card's key gets `extra.reset = {at: now}` (`card-browser.json`), loses the
+  tag `leech` (any case) and a suspension for the reason `leech`. The reset detaches its lapses, so the leech rule's
+  mark no longer counts (see Leeches above, "When the rule acts").
+- The card browser writes a rest and a fresh start like its other card changes, undoable from its toast. In a session
+  the card's showings leave the queue (the card on screen too, when an Again showed it again at once), a changed
+  grade does not bring it back, the leech rule leaves it alone for the rest of the session, and Back on the answer that made it a leech no longer takes the leech back.
 
 ## Practice sessions (`practice.json`, #303)
 

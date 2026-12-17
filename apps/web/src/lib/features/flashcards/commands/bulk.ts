@@ -17,9 +17,14 @@ import { GENERAL_DECK_ID, type StudyCard } from '#lib/studycore/types.ts';
 import { PartialPushError } from '#lib/sync/push.ts';
 import { pushStudy, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 import { PartialCardsError, rowsOfKeys } from './cards';
+import { rescuedCard, type RescueChange } from '../rescue/rescue';
 
-/** The changes the bulk bar offers. #303 adds its cram session beside them (not a row write). */
+/**
+ * The changes the bulk bar offers, and the card panel's leech rescues (`rest`, `restart`; rescue/rescue.ts). #303 adds
+ * its cram session beside them (not a row write).
+ */
 export type BulkChange =
+	| RescueChange
 	| { type: 'move'; deckId: string }
 	| { type: 'suspend'; at?: string }
 	| { type: 'unsuspend' }
@@ -40,7 +45,9 @@ const FAILED: Record<BulkChange['type'], MessageKey> = {
 	reset: 'study.store.updateFailed',
 	tag: 'study.store.updateFailed',
 	untag: 'study.store.updateFailed',
-	delete: 'study.store.deleteFailed'
+	delete: 'study.store.deleteFailed',
+	rest: 'study.store.updateFailed',
+	restart: 'study.store.updateFailed'
 };
 
 function withTags(row: StudyCard, tags: string[]): StudyCard {
@@ -72,6 +79,9 @@ function nextOf(change: BulkChange, row: StudyCard, now: string): StudyCard | nu
 		}
 		case 'delete':
 			return row;
+		case 'rest':
+		case 'restart':
+			return rescuedCard(row, change);
 	}
 }
 

@@ -4,7 +4,8 @@
 // exist only in the clients' FSRS replay. Facts are a cache, never study data: no card text, no ids.
 //
 // Documented approximation: `dueBuckets` come from the schedule index (reviewed cards in a deck whose kind is
-// studied); buried cards and "skip" flags are not applied, and new cards are never counted. `dueNow` is the
+// studied); a leech rescue's rest moves a card's due to the start of the day after it, other buried cards and "skip"
+// flags are not applied, and new cards are never counted. `dueNow` is the
 // decks page's overall due count (deckNumbers), daily limits not applied.
 
 import { isSuspended } from '#lib/studycore/suspend.ts';
@@ -19,7 +20,7 @@ import { activeWeights } from '#lib/studycore/readModel.ts';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { vacationRuns, type Run } from '#lib/studycore/vacation.ts';
-import { addDays } from '#lib/time/studyDay.ts';
+import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 
 export const MAX_BUCKETS = 400;
 export const BUCKET_DAYS = 14;
@@ -141,13 +142,13 @@ export async function computeFacts(session: Session, workspaceId: number, now: D
 	});
 	const existing = new Set(deckIds);
 	const dues: string[] = [];
+	const today = ctx.day.today(now.getTime());
 	for (const card of data.cards) {
 		const schedule = index.get(card.id);
-		// A suspended card never comes due (#302).
+		// A suspended card never comes due (#302); a resting one (a leech rescue's rest) not before its rest ends.
 		if (schedule && !isSuspended(card) && kinds.includes(card.kind) && card.deckIds.some((id) => existing.has(id)))
-			dues.push(schedule.due);
+			dues.push(restedDue(schedule.due, card.buried?.until, ctx.day, today));
 	}
-	const today = ctx.day.today(now.getTime());
 	const goal = await loadGoalStatus(session, workspaceId, { now: now.getTime() });
 	return buildFacts({
 		workspace: workspaceId,
@@ -157,6 +158,22 @@ export async function computeFacts(session: Session, workspaceId: number, now: D
 		...factsOf(goal),
 		vacation: vacationDatesOf(vacationRuns(data.vacations ?? [], workspaceId, today), today)
 	});
+}
+
+/**
+ * restedDue: a due instant as a reminder sees it. A card resting through `until` (a leech rescue's rest, a learner day
+ * not before today) is due at the start of the day after the rest at the earliest; any other due is as given.
+ */
+export function restedDue(
+	due: string,
+	until: string | undefined,
+	day: Pick<StudyDay, 'dayStart'>,
+	today: string
+): string {
+	if (until === undefined || until < today) return due;
+	const back = day.dayStart(addDays(until, 1));
+	const at = Date.parse(due);
+	return Number.isNaN(at) || at < back ? new Date(back).toISOString() : due;
 }
 
 /** publishFacts computes the workspace's facts and PUTs them. Errors reject (the publisher catches them). */

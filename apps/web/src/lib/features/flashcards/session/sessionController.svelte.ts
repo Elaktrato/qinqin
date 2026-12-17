@@ -63,6 +63,8 @@ import * as sessionEntries from './sessionEntries.ts';
 import * as sessionGrading from './sessionGrading.ts';
 import * as sessionCardMenu from './sessionCardMenu.ts';
 import * as sessionKeys from './sessionKeys.ts';
+import * as sessionRescue from './sessionRescue.ts';
+import type { RescueChange } from '#lib/features/flashcards/rescue/rescue.ts';
 import { hasWordAudio, hearsFirst, type Resolved } from './sessionResolve.ts';
 import type { LevelRequest } from './sessionLoad.ts';
 import { GRADES, STUDY_SCOPES } from './sessionKeys.ts';
@@ -172,6 +174,14 @@ export class StudySessionController {
 	leechPolicy = $state.raw<LeechPolicy>(DEFAULT_LEECH_POLICY);
 	leechNote = $state('');
 	newLeeches = $state(0);
+	// Leech rescue (sessionRescue.ts): the card the leech line is about (null: none, or offline), whether its sheet is
+	// open, a write running and its failure.
+	leechCardId = $state<string | null>(null);
+	rescueOpen = $state(false);
+	rescueBusy = $state(false);
+	rescueError = $state('');
+	/** The cards rescued in this session: a changed grade never brings them back into its queue. */
+	rescued = $state.raw<ReadonlySet<string>>(new Set());
 	entries = $state.raw<Record<number, Entry>>({});
 	// The known words at the session's start: a Read the sentence card (#184) lists the others.
 	sessionKnown = $state.raw<KnownIndex>(EMPTY_KNOWN_INDEX);
@@ -328,7 +338,7 @@ export class StudySessionController {
 
 	/**
 	 * canSuspend: the card on screen is a stored card (a virtual item has no
-	 * row to mark until its first grade) and nothing else is running (#302).
+	 * row to mark until its first grade) and nothing else is running (#302), a leech rescue's write included.
 	 * Offline too (#455): the change waits in the outbox.
 	 */
 	readonly canSuspend = $derived.by(
@@ -336,6 +346,7 @@ export class StudySessionController {
 			this.viewing === null &&
 			!this.complete &&
 			!this.grading &&
+			!this.rescueBusy &&
 			this.resolved !== null &&
 			this.resolved.item.virtual !== true
 	);
@@ -697,6 +708,8 @@ export class StudySessionController {
 
 	undoLeech = (at: number, workspaceId: number): Promise<void> =>
 		sessionGrading.undoLeech(this, this.#deps, at, workspaceId);
+
+	rescueLeech = (change: RescueChange): Promise<void> => sessionRescue.rescueLeech(this, this.#deps, change);
 
 	suspendCurrent = (): Promise<void> => sessionCardMenu.suspendCurrent(this, this.#deps);
 

@@ -23,6 +23,37 @@
       }
     },
     {
+      "name": "a rest through a later day",
+      "value": {
+        "day": "2026-12-05",
+        "until": "2026-12-11"
+      },
+      "expect": {
+        "day": "2026-12-05",
+        "until": "2026-12-11"
+      }
+    },
+    {
+      "name": "an until that is not later than the day is the day alone",
+      "value": {
+        "day": "2026-12-05",
+        "until": "2026-12-05"
+      },
+      "expect": {
+        "day": "2026-12-05"
+      }
+    },
+    {
+      "name": "an until that is no day is the day alone",
+      "value": {
+        "day": "2026-12-05",
+        "until": "2026-12-40"
+      },
+      "expect": {
+        "day": "2026-12-05"
+      }
+    },
+    {
       "name": "a day that does not exist is no bury",
       "value": {
         "day": "2026-02-30"
@@ -91,6 +122,45 @@
           "later": 1,
           "buried": {
             "day": "2026-12-05"
+          }
+        }
+      }
+    },
+    {
+      "name": "a rest writes its last day",
+      "card": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "buried": {
+          "day": "2026-12-05",
+          "until": "2026-12-11"
+        }
+      },
+      "stored": {
+        "later": 1
+      },
+      "expect": {
+        "id": "c-vocab-1201",
+        "kind": "vocab",
+        "entryId": 1201,
+        "written": null,
+        "entryKind": null,
+        "sentenceId": null,
+        "skipKinds": [],
+        "deckIds": [
+          "general"
+        ],
+        "createdAt": "2026-11-10T08:00:00Z",
+        "extra": {
+          "later": 1,
+          "buried": {
+            "day": "2026-12-05",
+            "until": "2026-12-11"
           }
         }
       }
@@ -307,6 +377,44 @@
       "buriedCardIds": [
         "c-1"
       ],
+      "zone": "UTC"
+    },
+    {
+      "name": "a rest buries every day from its day through its last day",
+      "today": "2026-12-11",
+      "now": "2026-12-11T12:00:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-05",
+            "until": "2026-12-11"
+          }
+        }
+      ],
+      "buriedCardIds": [
+        "c-1"
+      ],
+      "zone": "UTC"
+    },
+    {
+      "name": "a rest is over the day after its last day",
+      "today": "2026-12-12",
+      "now": "2026-12-12T00:30:00Z",
+      "cards": [
+        {
+          "id": "c-1",
+          "kind": "vocab",
+          "entryId": 1,
+          "buried": {
+            "day": "2026-12-05",
+            "until": "2026-12-11"
+          }
+        }
+      ],
+      "buriedCardIds": [],
       "zone": "UTC"
     }
   ]

@@ -2,6 +2,8 @@
 // Split out of sessionController.svelte.ts (#477); the controller keeps the state and calls these with itself.
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
+import { formatDay } from '#lib/i18n/format.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { tick } from 'svelte';
 import { suspendedNote } from '#lib/features/flashcards/session/suspendNote.ts';
 import { pushStep, suspendInQueue, unsuspendInQueue } from '#lib/features/flashcards/session/regrade.ts';
@@ -19,15 +21,23 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 	c.gradeError = '';
 	c.grading = true;
 	try {
-		await buryCards(d.session.study, workspaceId, [item.cardId], day);
+		const before = await buryCards(d.session.study, workspaceId, [item.cardId], day);
 		if (c.sessionWorkspaceId !== workspaceId) return;
-		c.cards = c.cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
+		// Nothing written (the card rests through today already, a leech rescue's rest): its bury stays, and there is
+		// nothing to undo.
+		const wrote = before.length > 0;
+		if (wrote) c.cards = c.cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-		c.buryUndo = { item, pos: c.index };
+		c.buryUndo = wrote ? { item, pos: c.index } : null;
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		c.queue = suspendInQueue(c.queue, c.index);
-		c.gradedMessage = t('study.menu.buried');
+		const until = c.cards.find((card) => card.id === item.cardId)?.buried?.until;
+		c.gradedMessage =
+			wrote || until === undefined
+				? t('study.menu.buried')
+				: t('study.session.leech.rested', { day: formatDay(addDays(until, 1)) });
 		c.ensureEntry(c.queue[c.index]);
 		await tick();
 		c.focusNewCard();
@@ -42,13 +52,14 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 export async function undoBury(c: StudySessionController, d: SessionDeps): Promise<void> {
 	const undo = c.buryUndo;
 	const workspaceId = c.sessionWorkspaceId;
+	if (c.rescueBusy) return;
 	c.buryUndo = null;
 	if (undo === null || workspaceId === null) return;
 	try {
 		await buryCards(d.session.study, workspaceId, [undo.item.cardId], null);
 		if (c.sessionWorkspaceId !== workspaceId) return;
 		c.cards = c.cards.map((card) => {
-			if (card.id !== undo.item.cardId) return card;
+			if (card.id !== undo.item.cardId || card.buried?.until !== undefined) return card;
 			const { buried: _gone, ...rest } = card;
 			void _gone;
 			return rest;
@@ -93,6 +104,7 @@ export async function suspendCurrent(c: StudySessionController, d: SessionDeps):
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		c.queue = suspendInQueue(c.queue, c.index);
 		c.gradedMessage = suspendedNote(d.shortcuts.keysOf('study.back'));
 		c.ensureEntry(c.queue[c.index]);
@@ -109,7 +121,7 @@ export async function suspendCurrent(c: StudySessionController, d: SessionDeps):
 export async function unsuspendStep(c: StudySessionController, d: SessionDeps): Promise<void> {
 	const at = c.backAt;
 	const workspaceId = c.sessionWorkspaceId;
-	if (at === null || c.grading || workspaceId === null) return;
+	if (at === null || c.grading || c.rescueBusy || workspaceId === null) return;
 	const step = c.steps[at];
 	if (step === undefined || step.suspended !== true) return;
 	c.gradeError = '';

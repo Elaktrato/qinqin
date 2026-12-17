@@ -36,7 +36,7 @@ seen rows are ordinary keyed rows (`keyed/`).
   `expect` lists **every** reached id of the enabled families with `reachedAt` (RFC 3339 UTC) and `reachedDay`,
   by `reachedAt`, ties in catalogue order; a missing or an extra id is a failure. Decoded by `reached.test.ts` (log families) and `replayReached.test.ts`
   (replay families).
-- `community.json` — the Community families (contract 220, "Community"): each family's server cap and what it
+- `community.json` — the Community families (contract 221, "Community"): each family's server cap and what it
   counts, the answer of `GET /api/milestones/community`, and cases `{days, reached, totals}`. Decoded by
   `community.test.ts`, `server/internal/socialmilestones/contract_test.go` and
   `server/internal/api/contract_community_milestones_test.go`.
@@ -393,7 +393,7 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
 - Ruling: a locked course unit that was done by a skip stays locked (the unit rule above) — cost: a placement
   leaves the skipped units locked in the list.
 
-## Community (contract 220, `community.json`)
+## Community (contract 221, `community.json`)
 
 Five more families, appended after `comeback`, all `source: social`, `requires: social`, unit `count`, `<family>:<n>`
 ids. `requires: social` is the session's `social` permission (#319, `group-permissions/keys.json`), not a feature

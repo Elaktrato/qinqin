@@ -123,6 +123,9 @@ func CannedText(system, user string) string {
 	case strings.Contains(system, "You translate one sentence a language learner met"):
 		b, _ := json.Marshal(map[string]any{"translation": "A translation (fake)."})
 		return string(b)
+	case strings.Contains(system, "writing a memory hook (a mnemonic)"):
+		b, _ := json.Marshal(map[string]any{"text": "A memory hook (fake)."})
+		return string(b)
 	case strings.Contains(system, "You write a short graded story for a language learner"):
 		b, _ := json.Marshal(map[string]any{"title": "故事", "title_translation": "A story (fake)", "paragraphs": []string{"我今天很好。", "完了。"},
 			"used": []any{map[string]any{"word": "今天", "form": "今天"}}})

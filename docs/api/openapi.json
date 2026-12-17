@@ -8547,6 +8547,25 @@
 				],
 				"type": "object"
 			},
+			"MnemonicAnswer": {
+				"properties": {
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"text": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"provider",
+					"model",
+					"text"
+				],
+				"type": "object"
+			},
 			"ModelInfo": {
 				"properties": {
 					"id": {
@@ -31656,6 +31675,65 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/entries/{id}/mnemonic": {
+			"post": {
+				"description": "Serves POST /api/entries/{id}/mnemonic {explanationLanguage?}: a memory hook for the entry written in the explanation language (English without one), with the provider and model that wrote it. Nothing is stored.",
+				"operationId": "post_api_entries_id_mnemonic",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/MnemonicAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A memory hook for the entry written in the explanation language (English without one), with the…",
+				"tags": [
+					"entries"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
 			}
 		},
 		"/api/entries/{id}/origin": {

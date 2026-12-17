@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Community achievements (contract 220)
+## Community achievements (contract 221)
 
 - **Five new milestone families** `friends-made`, `claps-received`, `deck-importers`, `challenges-joined`,
   `challenges-completed` (`milestones/catalogue.json`, `source: social`, `requires: social`), in a new full-list area
@@ -13,6 +13,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New route** `GET /api/milestones/community` (`{days}`: learner days per family, never instants), gated by `social` (`group-permissions/keys.json`).
 - **New fixture `milestones/community.json`**: the families' caps, the answer and the reached cases.
 
+## Leech rescue (contract 220)
+
+- **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
+  (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
+  day or not later than `day` is ignored; merged duplicates keep the bury that ends latest; the forecast puts a rested
+  card's due on the day after `until` at the earliest and leaves it out of `overdue` (`stats/forecast.json`, new
+  case). A writer keeps the stored bury's other members; an older client drops `until` when it rewrites the card.
+- **`study/README.md`, "Leech rescue"**: what a leech can get instead of more reviews (a memory hook, its characters
+  as cards, a rest, a fresh start) and what each writes. Web `lib/features/flashcards/rescue/`.
+- **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory
+  hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
+  `mnemonic`); nothing stored but the usage row.
 ## Weekly group board (contract 219)
 
 - **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and

@@ -51,6 +51,8 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 	const shortcuts = d.shortcuts;
 	// The registry refuses held, handled, composing and Ctrl/Meta presses (lib/shortcuts).
 	if (event.defaultPrevented || event.repeat) return;
+	// The leech rescue sheet is open (sessionRescue.ts): its own controls take the keys.
+	if (c.rescueOpen && c.leechCardId !== null) return;
 	// Back (#131): Z steps back, Escape returns; never into a field or a card's input.
 	if (!blocksGradeKeys(event.target)) {
 		if (shortcuts.matches('study.back', event) && c.steps.length > 0 && !c.grading) {
