@@ -175,7 +175,8 @@ func (s *socialAPI) handleUpdateSharedNote(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusOK, n)
 }
 
-// handleWithdrawSharedNote serves DELETE /api/shared-notes/{id}: 204.
+// handleWithdrawSharedNote serves DELETE /api/shared-notes/{id}: the caller withdraws a note they
+// shared, so others no longer see it; 204, 404 for an unknown one or another user's.
 func (s *socialAPI) handleWithdrawSharedNote(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := groupPathID(w, r, "id", "note")

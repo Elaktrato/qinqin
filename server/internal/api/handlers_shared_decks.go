@@ -194,7 +194,9 @@ func (s *socialAPI) handleListSharedDecks(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, map[string]any{"decks": out})
 }
 
-// handleGetSharedDeck serves GET /api/shared-decks/{id}: the preview.
+// handleGetSharedDeck serves GET /api/shared-decks/{id}: the preview of a shared deck the caller
+// can see: the deck, its words resolved against the installed dictionaries, how many matched and
+// did not, the caller's rating and whether they already imported it.
 func (s *socialAPI) handleGetSharedDeck(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	d, ok := s.visibleSharedDeck(w, r, u)
@@ -444,8 +446,8 @@ func (s *socialAPI) handleAdminSharedDecks(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusOK, map[string]any{"requireApproval": on, "pending": out})
 }
 
-// handlePutSharedDeckSettings serves PUT /api/admin/shared-decks/settings
-// {requireApproval}.
+// handlePutSharedDeckSettings serves PUT /api/admin/shared-decks/settings {requireApproval}: an
+// administrator decides whether newly shared decks wait for approval before others see them.
 func (s *socialAPI) handlePutSharedDeckSettings(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var in struct {
