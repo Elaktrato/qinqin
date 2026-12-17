@@ -74,7 +74,11 @@ test('with registration open, a newcomer creates an account, sets it up in five 
 	const workspace = (await api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces')).find(
 		(w) => w.id === zh.id
 	)!;
-	expect(workspace.settings.practiceDrills).toEqual({ 'tone-pairs': false, 'look-alikes': false });
+	expect(workspace.settings.practiceDrills).toEqual({
+		'tone-pairs': false,
+		'look-alikes': false,
+		'sentence-dictation': false
+	});
 });
 
 test('with approval required, a sign-up waits, cannot sign in, and signs in once approved (#321)', async ({

@@ -6,7 +6,7 @@ writing-system trainer (#204), Practice (the drills, `drills/`), courses (#222) 
 of ids and `features.IDs` is the only one). The ids and the order are fixed: `flashcards`, `reader`, `journal`,
 `grammar`, `scripts`, `practice`, `courses`, `stats`, then `ai`.
 
-`ai` (contract 202) is a switch, not a page (fixture `switchOnly`): no navigation entry and no route of its own.
+`ai` (contract 213) is a switch, not a page (fixture `switchOnly`): no navigation entry and no route of its own.
 Off, the client hides every AI-powered control without a "set up AI" hint: the journal's corrections, ideas,
 follow-up questions and Talk it through, AI reading of photos and scanned PDFs (offline reading only), the
 reader's comprehension check, AI example sentences and sentence translations, the translation drill, the weekly coach's note, the leech rescue's memory hook,

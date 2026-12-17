@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Leech rescue (contract 210)
+## Leech rescue (contract 214)
 
 - **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
   (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
@@ -18,7 +18,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
   `mnemonic`); nothing stored but the usage row.
 
-## Hidden Practice drills (contract 202)
+## Hidden Practice drills and the AI switch (contract 213)
 
 - **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
   fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
