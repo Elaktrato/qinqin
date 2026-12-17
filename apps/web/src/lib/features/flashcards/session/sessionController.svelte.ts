@@ -338,7 +338,7 @@ export class StudySessionController {
 
 	/**
 	 * canSuspend: the card on screen is a stored card (a virtual item has no
-	 * row to mark until its first grade) and nothing else is running (#302).
+	 * row to mark until its first grade) and nothing else is running (#302), a leech rescue's write included.
 	 * Offline too (#455): the change waits in the outbox.
 	 */
 	readonly canSuspend = $derived.by(
@@ -346,6 +346,7 @@ export class StudySessionController {
 			this.viewing === null &&
 			!this.complete &&
 			!this.grading &&
+			!this.rescueBusy &&
 			this.resolved !== null &&
 			this.resolved.item.virtual !== true
 	);

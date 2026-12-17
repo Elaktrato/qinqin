@@ -52,6 +52,7 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 export async function undoBury(c: StudySessionController, d: SessionDeps): Promise<void> {
 	const undo = c.buryUndo;
 	const workspaceId = c.sessionWorkspaceId;
+	if (c.rescueBusy) return;
 	c.buryUndo = null;
 	if (undo === null || workspaceId === null) return;
 	try {
@@ -120,7 +121,7 @@ export async function suspendCurrent(c: StudySessionController, d: SessionDeps):
 export async function unsuspendStep(c: StudySessionController, d: SessionDeps): Promise<void> {
 	const at = c.backAt;
 	const workspaceId = c.sessionWorkspaceId;
-	if (at === null || c.grading || workspaceId === null) return;
+	if (at === null || c.grading || c.rescueBusy || workspaceId === null) return;
 	const step = c.steps[at];
 	if (step === undefined || step.suspended !== true) return;
 	c.gradeError = '';

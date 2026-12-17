@@ -181,6 +181,14 @@ describe('rescueLeech', () => {
 		expect(ctl.queue.map((item) => item.cardId)).toContain(later);
 	});
 
+	it('the card menu waits while a rescue is saving', async () => {
+		const ctl = start();
+		await settle();
+		expect(ctl.canSuspend).toBe(true);
+		ctl.rescueBusy = true;
+		expect(ctl.canSuspend).toBe(false);
+	});
+
 	it('a failed write keeps the sheet open with the error', async () => {
 		const ctl = start();
 		await settle();
