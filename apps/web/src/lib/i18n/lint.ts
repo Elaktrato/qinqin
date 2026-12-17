@@ -255,7 +255,9 @@ function decodeText(s: string): string {
 				? String.fromCodePoint(Number(dec))
 				: hex
 					? String.fromCodePoint(parseInt(hex, 16))
-					: (NAMED[name!] ?? ' ')
+					: Object.hasOwn(NAMED, name!)
+						? NAMED[name!]
+						: ' '
 		)
 		.replace(/\s+/g, ' ')
 		.trim();
