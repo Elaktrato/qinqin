@@ -8,10 +8,10 @@
 // "bookstore", `ookstore` finds nothing), where the server matches any substring. The screen says offline results
 // can differ. A scheme or level filter needs the server's level lists: offline search answers null for it.
 
-import type { SearchHit } from '#lib/api/types.ts';
+import type { SearchGloss, SearchHit } from '#lib/api/types.ts';
 import { glossWords } from './chunks';
 import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
-import { baseOf, keptDictionaries, recordsOf } from './entry';
+import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 
 export interface OfflineSearchQuery {
@@ -145,13 +145,19 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 	for (const { id, source } of ids) {
 		const records = (await recordsOf(db, id)).filter((r) => dicts.has(r.dict));
 		if (records.length === 0) continue;
-		const glosses: { dictionaryId: number; gloss: string }[] = [];
+		const glosses: SearchGloss[] = [];
 		let firstSense;
 		for (const r of records) {
 			const senses = await db.sensesOf(r.dict, r.rev, id);
 			firstSense ??= senses[0];
 			const gloss = senses.flatMap((s) => s.glosses)[0];
-			if (gloss !== undefined) glosses.push({ dictionaryId: r.dict, gloss });
+			const glossLanguage = glossLanguageOf(dicts.get(r.dict));
+			if (gloss !== undefined)
+				glosses.push(
+					glossLanguage === undefined
+						? { dictionaryId: r.dict, gloss }
+						: { dictionaryId: r.dict, gloss, glossLanguage }
+				);
 		}
 		const radical =
 			(await Promise.all(records.map((r) => db.linksFrom(r.dict, r.rev, id))))

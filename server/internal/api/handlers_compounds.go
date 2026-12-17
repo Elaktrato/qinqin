@@ -77,6 +77,7 @@ func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	gloss := s.glossPreferenceOf(r, userOf(r).ID)
+	varyGlossPreference(w)
 	byID := map[int64]compoundWord{}
 	for i, le := range loaded {
 		byID[le.ID] = compoundWord{EntryBase: bases[i], Glosses: firstGlosses(le, gloss)}

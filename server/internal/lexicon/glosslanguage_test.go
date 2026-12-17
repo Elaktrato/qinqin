@@ -58,6 +58,72 @@ func TestPreferGlossLanguage(t *testing.T) {
 	}
 }
 
+// TestPreferredDisplayGloss: the short-sense rule runs within a gloss
+// language tier, so an English short sense (ja-glosses-openjlpt) does not
+// beat a Spanish reader's everyday Spanish sense; an English reader still
+// gets the short one.
+func TestPreferredDisplayGloss(t *testing.T) {
+	senses := []lexicon.Sense{
+		{DictionaryID: 1, GlossLanguage: "es", Glosses: []string{"escuela"}},
+		{DictionaryID: 2, GlossLanguage: "en", Glosses: []string{"school building", "school"}},
+		{DictionaryID: 3, GlossLanguage: "en", Tags: []string{lexicon.TagShort}, Glosses: []string{"school"}},
+	}
+	for _, c := range []struct{ preferred, want string }{
+		{"es", "escuela"},
+		{"en", "school"},
+		{"de", "school"},
+		{"", "school"},
+	} {
+		if got := lexicon.PreferredDisplayGloss(senses, c.preferred, ""); got != c.want {
+			t.Errorf("PreferredDisplayGloss(%q) = %q, want %q", c.preferred, got, c.want)
+		}
+	}
+	// DisplayGloss over the reordered senses alone gives the short English one.
+	if got := lexicon.DisplayGloss(lexicon.PreferGlossLanguage(senses, "es"), ""); got != "school" {
+		t.Errorf("DisplayGloss(PreferGlossLanguage es) = %q; the test no longer shows the difference", got)
+	}
+	// A tier without glosses gives way to the next.
+	if got := lexicon.PreferredDisplayGloss(senses[1:], "es", ""); got != "school" {
+		t.Errorf("no Spanish sense: %q, want school", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(nil, "es", ""); got != "" {
+		t.Errorf("no senses: %q", got)
+	}
+	// The reading pin narrows every tier before the split.
+	pinned := []lexicon.Sense{
+		{DictionaryID: 1, GlossLanguage: "es", Tags: []string{lexicon.TagReading + "なま"}, Glosses: []string{"crudo"}},
+		{DictionaryID: 1, GlossLanguage: "es", Tags: []string{lexicon.TagReading + "せい"}, Glosses: []string{"vida"}},
+		{DictionaryID: 2, GlossLanguage: "en", Tags: []string{lexicon.TagReading + "せい"}, Glosses: []string{"life"}},
+	}
+	if got := lexicon.PreferredDisplayGloss(pinned, "es", "せい"); got != "vida" {
+		t.Errorf("pinned せい for es = %q, want vida", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(pinned, "en", "なま"); got != "crudo" {
+		t.Errorf("pinned なま for en = %q, want crudo (no English sense of that reading)", got)
+	}
+}
+
+// TestPreferredDisplayGlossSkipsMarkedTiers: a preferred-language tier with
+// only vulgar or slang glosses (a vulg tag, a "(vulgar)" note) gives way to
+// a clean English gloss; a marked gloss answers only when no tier has a
+// clean one.
+func TestPreferredDisplayGlossSkipsMarkedTiers(t *testing.T) {
+	senses := []lexicon.Sense{
+		{DictionaryID: 1, GlossLanguage: "es", Tags: []string{"vulg"}, Glosses: []string{"polla"}},
+		{DictionaryID: 1, GlossLanguage: "es", Glosses: []string{"pava (vulgar)"}},
+		{DictionaryID: 2, GlossLanguage: "en", Glosses: []string{"young hen"}},
+	}
+	if got := lexicon.PreferredDisplayGloss(senses, "es", ""); got != "young hen" {
+		t.Errorf("PreferredDisplayGloss(es) = %q, want young hen", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(senses[:2], "es", ""); got != "polla" {
+		t.Errorf("only marked glosses: %q, want polla", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(senses[:2], "en", ""); got != "polla" {
+		t.Errorf("only marked Spanish glosses for en: %q, want polla", got)
+	}
+}
+
 // TestSensesCarryGlossLanguage: a loaded sense names its dictionary's gloss
 // language.
 func TestSensesCarryGlossLanguage(t *testing.T) {

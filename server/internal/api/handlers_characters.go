@@ -119,8 +119,9 @@ func (c *payloadCache) get(language string, cacheable bool, version func() (stri
 }
 
 // charactersCache keeps the last /api/characters payload per language
-// with a character universe (ja, zh) and gloss language (glossPreference:
-// one of the few interface languages), under lexicon.CharactersVersion.
+// with a character universe (ja, zh) and gloss language
+// (sharedGlossPreference: en or a language a server dictionary that is not
+// local is glossed in), under lexicon.CharactersVersion.
 // Languages without a universe are built (empty) and not cached.
 type charactersCache struct{ payloadCache }
 
@@ -199,8 +200,10 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 // ask for a re-seed (`qinqin seed`).
 //
 // Each character's meaning prefers the dictionaries glossed in the
-// caller's interface language, then English (glossPreference); the ETag
-// names that language, so a revalidation (every visit) never keeps
+// caller's interface language, then English; the ETag names the gloss
+// language normalised as for a shared cache (sharedGlossPreference: en when
+// no live server dictionary is glossed in the interface language), not the
+// interface language itself, so a revalidation (every visit) never keeps
 // another language's list.
 //
 // The body is gzip-compressed when Accept-Encoding allows. It carries a
@@ -213,11 +216,16 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return
 	}
-	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.glossPreference(r))
+	var userID int64
+	if u := s.optionalUser(r); u != nil {
+		userID = u.ID
+	}
+	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userID, false))
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
+	varyGlossPreference(w)
 	servePayload(w, r, p)
 }
 

@@ -48,7 +48,9 @@ export function describeElement(el) {
  * SAMPLE(finder): an expression for Runtime.evaluate. Null while the target is absent; else its box, the viewport
  * (layout and visual: the keyboard resizes both), whether the target is under its own centre (`hit`: the element
  * there is the target, inside it, or a label of it) and, when not, what is there (`at`). It scrolls the target to the
- * middle only when it is not fully in view, so a target in view is not moved by the sampling itself.
+ * middle only when it is not fully in view, so a target in view is not moved by the sampling itself. The root's
+ * scroll padding counts as out of view: on a phone the fixed bottom bar covers the last `scroll-padding-bottom` px
+ * (app.css), and scrollIntoView honours it, so a switch behind the bar is scrolled clear of it.
  */
 export const SAMPLE = (finder) => `(() => {
 	const el = ${finder};
@@ -56,8 +58,16 @@ export const SAMPLE = (finder) => `(() => {
 	const vv = window.visualViewport;
 	const vw = Math.min(innerWidth, vv ? vv.width : innerWidth);
 	const vh = Math.min(innerHeight, vv ? vv.height : innerHeight);
+	const root = document.documentElement;
+	const css = root && window.getComputedStyle ? window.getComputedStyle(root) : null;
+	const pad = (v) => {
+		const n = parseFloat(css ? css[v] : '');
+		return n > 0 ? n : 0;
+	};
+	const top = pad('scrollPaddingTop');
+	const bottom = vh - pad('scrollPaddingBottom');
 	let r = el.getBoundingClientRect();
-	if (r.top < 0 || r.left < 0 || r.bottom > vh || r.right > vw) {
+	if (r.top < top || r.left < 0 || r.bottom > bottom || r.right > vw) {
 		el.scrollIntoView({ block: 'center', inline: 'center' });
 		r = el.getBoundingClientRect();
 	}

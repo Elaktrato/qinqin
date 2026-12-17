@@ -91,6 +91,8 @@ type SenseOut struct {
 	// Rich is a Yomitan sense's structured content and tag notes (JSON,
 	// docs/contracts/yomitan/), "" for none.
 	Rich string
+	// GlossLanguage is the sense's dictionary's gloss language ("": en).
+	GlossLanguage string
 }
 
 // Result is one ranked entry.
@@ -526,7 +528,7 @@ func sensesOut(senses []lexicon.Sense, names map[int64]string) []SenseOut {
 	for i, s := range senses {
 		out[i] = SenseOut{
 			DictionaryID: s.DictionaryID, DictionaryName: names[s.DictionaryID],
-			POS: s.POS, Tags: s.Tags, Glosses: s.Glosses, Xrefs: s.Xrefs, Rich: s.Rich,
+			POS: s.POS, Tags: s.Tags, Glosses: s.Glosses, Xrefs: s.Xrefs, Rich: s.Rich, GlossLanguage: s.GlossLanguage,
 		}
 	}
 	return out

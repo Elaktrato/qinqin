@@ -23,14 +23,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
+  re-import one whose meanings are in another language to get its meaning language.
 
 ## Changed
 
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
-  dictionaries come first for people whose interface language they match, also for the one meaning on cards, lessons
-  and search rows, until you order your dictionaries yourself (the meaning the server picks for starter decks,
-  characters and search hits follows your interface language too); Setup asks which language the meanings should be in
+  dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
+  on cards, lessons and search rows, until you order your dictionaries yourself (the meaning the server picks for
+  starter decks, characters, search hits, compounds, homophones, the measure-word drill, the card browser's search
+  and a card export's meanings follows your interface
+  language too, a workspace's own included; AI examples and translations are given English meanings first, as they
+  ask for English translations); a
+  Yomitan dictionary's meaning language is the one its file names. Setup asks which language the meanings should be in
   when a language's dictionaries offer more than one, and Settings → Dictionaries names each one's meaning language.
   The packs themselves come later (contract 191, migration 137).
 - **German and Spanish dictionaries, built.** A new `gloss-packs` workflow builds JMdict with its Spanish or German

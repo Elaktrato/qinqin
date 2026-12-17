@@ -70,7 +70,9 @@ describe('offlineLookup', () => {
 					pos: ['v5m'],
 					tags: [],
 					glosses: ['to drink'],
-					xrefs: []
+					xrefs: [],
+					// The fixture's record names no meaning language (one kept before contract 191).
+					glossLanguage: ''
 				}
 			],
 			pri: 92,

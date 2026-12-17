@@ -1,15 +1,19 @@
 package api_test
 
 import (
+	"bytes"
 	"context"
+	"encoding/json"
 	"io"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
 
 	"qinqin/internal/lang"
 	"qinqin/internal/levels"
+	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
 )
@@ -213,5 +217,74 @@ func TestEntryBasesWithGlossesAndLevels(t *testing.T) {
 
 	if resp := postBases(t, ts.URL, alice, map[string]any{"ids": []int64{ids.nihao}, "with": "glosses"}); resp.StatusCode != http.StatusBadRequest {
 		t.Errorf("with as a string: status = %d, want 400", resp.StatusCode)
+	}
+}
+
+// "with": ["glosses"] reads the senses in the caller's gloss preference:
+// a Spanish dictionary installed before an English one does not fill an
+// English reader's glosses, and the answer varies on the language.
+func TestEntryBasesGlossesFollowTheGlossPreference(t *testing.T) {
+	lang.Register(lang.Zh{})
+	ts, sqlDB := newServer(t)
+	ids := seedSchemeEntries(t, sqlDB)
+	alice := registerUser(t, ts.URL, "alice", "")
+	ctx := context.Background()
+	st := lexicon.Store{DB: sqlDB}
+	put := func(pack, gl string, glosses []string) {
+		t.Helper()
+		var d int64
+		if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+			VALUES (?, ?, '1', 'x', 'x', '2026-01-01T00:00:00Z', ?) RETURNING id`, pack, pack, gl).Scan(&d); err != nil {
+			t.Fatal(err)
+		}
+		e, err := st.Get(ctx, ids.nihao)
+		if err != nil {
+			t.Fatal(err)
+		}
+		e.Senses = []lexicon.Sense{{Glosses: glosses}}
+		if _, err := st.Put(ctx, e, d); err != nil {
+			t.Fatal(err)
+		}
+	}
+	spanish := []string{"hola", "buenas", "saludos", "qué tal", "buen día", "hola a todos", "holi", "bienvenido"}
+	put("d-es", "es", spanish)
+	put("d-en", "en", []string{"hi", "how do you do"})
+
+	glosses := func(language string) []string {
+		t.Helper()
+		b, _ := json.Marshal(map[string]any{"ids": []int64{ids.nihao}, "with": []string{"glosses"}})
+		req, err := http.NewRequest(http.MethodPost, ts.URL+"/api/entries/bases", bytes.NewReader(b))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Authorization", "Bearer "+alice)
+		req.Header.Set("X-Qinqin-Interface-Language", language)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer resp.Body.Close()
+		vary := strings.Join(resp.Header.Values("Vary"), ", ")
+		if !strings.Contains(vary, "X-Qinqin-Interface-Language") || !strings.Contains(vary, "Accept-Language") {
+			t.Errorf("%s: Vary %q lacks the language headers", language, vary)
+		}
+		var rows []struct {
+			Glosses []string `json:"glosses"`
+		}
+		if err := json.NewDecoder(resp.Body).Decode(&rows); err != nil || len(rows) != 1 {
+			t.Fatalf("%s: rows %+v, %v", language, rows, err)
+		}
+		return rows[0].Glosses
+	}
+	// The English glosses (the seeded dictionary's "hello" and d-en's) come
+	// first; Spanish only fills what is left of the eight.
+	en := glosses("en")
+	firstSpanish := slices.IndexFunc(en, func(g string) bool { return slices.Contains(spanish, g) })
+	if len(en) < 3 || en[0] != "hello" || firstSpanish >= 0 && firstSpanish < slices.Index(en, "how do you do") ||
+		!slices.Contains(en, "hi") || !slices.Contains(en, "how do you do") {
+		t.Errorf("en glosses = %v, want the English glosses first", en)
+	}
+	if es := glosses("es"); strings.Join(es, ",") != strings.Join(spanish, ",") {
+		t.Errorf("es glosses = %v, want %v", es, spanish)
 	}
 }

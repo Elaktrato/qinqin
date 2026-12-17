@@ -62,6 +62,9 @@ type senseGroup struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// GlossLanguage is the language of the glosses: the dictionary's
+	// gloss language (en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
 	// Rich: a Yomitan sense's structured content and tag notes
 	// (docs/contracts/yomitan/); absent for every other sense.
 	Rich json.RawMessage `json:"rich,omitempty"`
@@ -78,6 +81,8 @@ type senseGroup struct {
 type searchGloss struct {
 	DictionaryID int64  `json:"dictionaryId"`
 	Gloss        string `json:"gloss"`
+	// GlossLanguage is the language of the gloss (its dictionary's).
+	GlossLanguage string `json:"glossLanguage"`
 }
 
 // searchHit is one element of GET /api/search: the entry's base fields,
@@ -88,6 +93,15 @@ type searchHit struct {
 	Source  string        `json:"source"`
 	Glosses []searchGloss `json:"glosses"`
 	Levels  []lookupLevel `json:"levels"`
+}
+
+// senseGlossLanguage is the language a sense's glosses are written in: its
+// dictionary's gloss language, en when it states none.
+func senseGlossLanguage(s lexicon.Sense) string {
+	if s.GlossLanguage == "" {
+		return pack.DefaultGlossLanguage
+	}
+	return s.GlossLanguage
 }
 
 // entryBase maps a lexicon entry onto the API's base view: Written is
@@ -168,14 +182,16 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	}
 	for _, sn := range e.Senses {
 		d := dicts[sn.DictionaryID]
+		gl := senseGlossLanguage(sn)
 		resp.SenseGroups = append(resp.SenseGroups, senseGroup{
 			DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, Rich: richOf(sn.Rich), Scope: scopeLabel(d.Scope),
+			POS: sn.POS, Tags: sn.Tags, Glosses: sn.Glosses, Xrefs: sn.Xrefs, GlossLanguage: gl, Rich: richOf(sn.Rich),
+			Scope: scopeLabel(d.Scope),
 		})
 		for _, g := range sn.Glosses {
 			resp.Senses = append(resp.Senses, model.SenseView{
 				DictionaryID: d.ID, DictionaryName: d.Name, PackID: d.PackID, License: d.License, Attribution: d.Attribution,
-				Gloss: g,
+				Gloss: g, GlossLanguage: gl,
 			})
 		}
 	}

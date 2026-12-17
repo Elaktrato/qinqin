@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Shaped like the real multilingual JMdict.gz: the English senses come first with their <pos>, then each other
+     language's glosses in <sense> elements of their own, without <pos> (unless the file states one). -->
+<!DOCTYPE JMdict [
+<!ENTITY v1 "Ichidan verb">
+<!ENTITY vt "transitive verb">
+<!ENTITY n "noun (common)">
+<!ENTITY adj-na "adjectival nouns or quasi-adjectives (keiyodoshi)">
+<!ENTITY col "colloquial">
+<!ENTITY v5aru "Godan verb - -aru special class">
+<!ENTITY hon "honorific or respectful (sonkeigo) language">
+<!ENTITY uk "word usually written using kana alone">
+]>
+<JMdict>
+<entry>
+<ent_seq>1358280</ent_seq>
+<k_ele><keb>食べる</keb><ke_pri>ichi1</ke_pri></k_ele>
+<r_ele><reb>たべる</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&v1;</pos><pos>&vt;</pos><gloss>to eat</gloss></sense>
+<sense><gloss>to live on (e.g. a salary)</gloss></sense>
+<sense><gloss xml:lang="ger">essen</gloss></sense>
+<sense><gloss xml:lang="spa">comer</gloss></sense>
+<sense><misc>&col;</misc><gloss xml:lang="spa">vivir de</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1004290</ent_seq>
+<k_ele><keb>同じ</keb></k_ele>
+<r_ele><reb>おなじ</reb></r_ele>
+<sense><pos>&adj-na;</pos><gloss>same</gloss></sense>
+<sense><pos>&n;</pos><gloss>the same thing</gloss></sense>
+<sense><pos>&n;</pos><gloss xml:lang="spa">lo mismo</gloss></sense>
+<sense><gloss xml:lang="spa">igual</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1184270</ent_seq>
+<k_ele><keb>下さる</keb><ke_pri>ichi1</ke_pri></k_ele>
+<r_ele><reb>くださる</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&v5aru;</pos><pos>&vt;</pos><misc>&hon;</misc><misc>&uk;</misc><gloss>to give</gloss></sense>
+<sense><gloss xml:lang="ger">geben</gloss></sense>
+<sense><gloss xml:lang="spa">dar</gloss></sense>
+</entry>
+</JMdict>

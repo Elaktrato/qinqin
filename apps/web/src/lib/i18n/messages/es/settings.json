@@ -362,6 +362,7 @@
 	"settings.dictionary.positionSub": "Los números más bajos responden primero",
 	"settings.dictionary.removeText": "Se elimina de este servidor. Tus tarjetas se conservan.",
 	"settings.dictionary.removeTitle": "¿Quitar {name}?",
+	"settings.dictionary.rowSub": "{scope} · {meanings}",
 	"settings.dictionary.saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
 	"settings.dictionary.scopeGroup": "Un grupo",
 	"settings.dictionary.scopePersonal": "Solo tú",

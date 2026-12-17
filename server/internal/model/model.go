@@ -85,6 +85,9 @@ type SenseView struct {
 	License        string `json:"license"`
 	Attribution    string `json:"attribution"`
 	Gloss          string `json:"gloss"`
+	// GlossLanguage is the language the gloss is written in: its
+	// dictionary's gloss language (en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
 }
 
 // Scheme is the registry row one imported levels pack creates — HSK,

@@ -40,6 +40,7 @@ func (s *dictAPI) handleMeasureWordsWords(w http.ResponseWriter, r *http.Request
 		writeInternal(w, r, err)
 		return
 	}
+	varyGlossPreference(w)
 	writeJSON(w, http.StatusOK, answer)
 }
 

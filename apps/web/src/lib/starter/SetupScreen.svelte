@@ -5,7 +5,9 @@
 	// language, the interface language, the levels declared known, the daily goal, the reminder, the feature switches.
 	// Step 2 also asks, per language whose dictionaries offer meanings in more than one language and whose workspace
 	// has no dictionary order yet, which one to show first (the workspace's dictionary order, written only when the
-	// choice differs from the default order; setup.ts asksMeaning, meaningWrite).
+	// choice differs from the default order; setup.ts asksMeaning, meaningWrite). A workspace whose order Setup wrote
+	// in this run is asked again after going back (meaningStep), the choice made then still selected: it is kept in
+	// this screen's state, which going back within the same mount keeps (a reload starts from the default again).
 	//
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
@@ -51,7 +53,7 @@
 		endTarget,
 		featureChoices,
 		glossChoices,
-		meaningWrite,
+		meaningStep,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
@@ -134,11 +136,15 @@
 	// dictionary order of its own (none: not asked). The session's installed dictionaries (loaded once a session).
 	const dictionaries = $derived(session.dictionaries.list);
 	let meanings = $state<Record<number, string>>({});
-	const meaningOf = (ws: { id: number; language: string }): string =>
+	// The workspaces whose order Setup itself wrote in this run, each with its stored order before that: after going
+	// back they are asked again (from that order). Setup writes an order only for a choice made here, so `meanings`
+	// still holds it then.
+	let wrote = $state<Record<number, number[]>>({});
+	const meaningOf = (ws: Workspace): string =>
 		meanings[ws.id] ?? defaultGlossChoice(glossChoices(dictionaries, ws.language), getLanguage());
 	const meaningWorkspace = (ws: Workspace): MeaningWorkspace => ({
 		language: ws.language,
-		storedOrder: dictionaryPrefs(ws).order
+		storedOrder: wrote[ws.id] ?? dictionaryPrefs(ws).order
 	});
 
 	// Step 3: the daily goal and the reminder.
@@ -264,12 +270,15 @@
 					upTo: Number(starts[w.id]?.upTo || 0)
 				}));
 				const orders = mine.flatMap((w) => {
-					const at = meaningWorkspace(w);
-					if (!asksMeaning(dictionaries, at)) return [];
-					const order = meaningWrite(dictionaries, at, meaningOf(w), getLanguage());
-					return order === null ? [] : [{ workspace: w.id, order }];
+					if (!asksMeaning(dictionaries, meaningWorkspace(w))) return [];
+					const now = { language: w.language, storedOrder: dictionaryPrefs(w).order };
+					const order = meaningStep(dictionaries, now, wrote[w.id], meaningOf(w), getLanguage());
+					return order === null
+						? []
+						: [{ workspace: w.id, order, reset: order.length === 0, before: now.storedOrder }];
 				});
 				await runWrites(stepWrites({ step: 2, starts: list, meanings: orders }), deps);
+				for (const o of orders) wrote[o.workspace] ??= [...o.before];
 				await goto(
 					setupHref({
 						step: 3,

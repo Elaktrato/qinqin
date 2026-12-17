@@ -73,6 +73,8 @@ export function addonFetch(base: typeof fetch, credentials: Credentials): typeof
 		headers.set('authorization', `Bearer ${token}`);
 		// The web app's cookie-session header (#377): the add-on signs in with its token only, and CORS refuses it.
 		headers.delete('x-qinqin-csrf');
+		// The web app's interface-language header goes to its own origin only: CORS refuses it too.
+		headers.delete('x-qinqin-interface-language');
 		return base(`${server}${path}`, { ...init, headers, credentials: 'omit' });
 	};
 }

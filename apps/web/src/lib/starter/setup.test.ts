@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	PACES,
 	defaultGlossChoice,
+	meaningStep,
 	endTarget,
 	featureChoices,
 	glossChoices,
@@ -184,6 +185,83 @@ describe('the meaning language (step 2)', () => {
 		// A changed choice is written.
 		expect(meaningWrite(dicts, ja, 'de', 'es')).toEqual([3, 1, 2]);
 		expect(meaningWrite(dicts, ja, 'en', 'es')).toEqual([1, 2, 3]);
+	});
+
+	it('keeping the preselected English writes nothing when the server lists another language first', () => {
+		// The Spanish JMdict installed before the English one: a Japanese interface shows English first anyway.
+		const esFirst = [
+			{ id: 2, language: 'ja', glossLanguage: 'es' },
+			{ id: 1, language: 'ja' }
+		];
+		const ja = { language: 'ja', storedOrder: [] };
+		const choice = defaultGlossChoice(glossChoices(esFirst, 'ja'), 'ja');
+		expect(choice).toBe('en');
+		expect(meaningWrite(esFirst, ja, choice, 'ja')).toBeNull();
+		expect(meaningWrite(esFirst, ja, 'es', 'ja')).toEqual([2, 1]);
+	});
+
+	it('ranks English second when the server lists another language before it', () => {
+		// Spanish, German and English JMdicts installed in that order.
+		const three = [
+			{ id: 1, language: 'ja', glossLanguage: 'es' },
+			{ id: 2, language: 'ja', glossLanguage: 'de' },
+			{ id: 3, language: 'ja', glossLanguage: 'en' }
+		];
+		const ja = { language: 'ja', storedOrder: [] };
+		const choice = defaultGlossChoice(glossChoices(three, 'ja'), 'es');
+		expect(choice).toBe('es');
+		// The default order of a Spanish interface is Spanish, English, German: keeping it writes nothing.
+		expect(meaningOrder(three, 'ja', choice)).toEqual([1, 3, 2]);
+		expect(meaningWrite(three, ja, choice, 'es')).toBeNull();
+		// German chosen: German, then English, then Spanish.
+		expect(meaningWrite(three, ja, 'de', 'es')).toEqual([2, 3, 1]);
+	});
+
+	it('keeping the default writes nothing when neither the interface language nor English is offered', () => {
+		// German and Spanish dictionaries installed alternately for Chinese, a Japanese interface.
+		const alternating = [
+			{ id: 1, language: 'zh', glossLanguage: 'de' },
+			{ id: 2, language: 'zh', glossLanguage: 'es' },
+			{ id: 3, language: 'zh', glossLanguage: 'de' }
+		];
+		const zh = { language: 'zh', storedOrder: [] };
+		const choice = defaultGlossChoice(glossChoices(alternating, 'zh'), 'ja');
+		expect(choice).toBe('de');
+		// The German order is not the one shown (the server's), yet keeping the default writes nothing.
+		expect(meaningOrder(alternating, 'zh', choice)).toEqual([1, 3, 2]);
+		expect(meaningWrite(alternating, zh, choice, 'ja')).toBeNull();
+		// Spanish chosen: written.
+		expect(meaningWrite(alternating, zh, 'es', 'ja')).toEqual([2, 1, 3]);
+	});
+
+	it('going back: a choice is made again from the order the workspace had before Setup wrote it', () => {
+		const ja = { language: 'ja', storedOrder: [3, 1, 2] }; // Setup wrote German first earlier in this run.
+		// Spanish now: from the order before (none), not from Setup's own.
+		expect(meaningStep(dicts, ja, [], 'es', 'en')).toEqual([2, 1, 3]);
+		// The default again: back to the order it had (none of its own).
+		expect(meaningStep(dicts, ja, [], 'en', 'en')).toEqual([]);
+		// The same choice again writes nothing.
+		expect(meaningStep(dicts, ja, [], 'de', 'en')).toBeNull();
+		// A workspace Setup has not written: as meaningWrite.
+		expect(meaningStep(dicts, { language: 'ja', storedOrder: [] }, undefined, 'en', 'en')).toBeNull();
+		expect(meaningStep(dicts, { language: 'ja', storedOrder: [] }, undefined, 'de', 'en')).toEqual([3, 1, 2]);
+		// A stored order of other ids before Setup: kept after the chosen ones, and restored.
+		expect(meaningStep(dicts, { language: 'ja', storedOrder: [3, 1, 2, 9] }, [9], 'en', 'en')).toEqual([
+			1, 2, 3, 9
+		]);
+	});
+
+	it('an empty order is written only as a reset', () => {
+		expect(
+			stepWrites({
+				step: 2,
+				starts: [],
+				meanings: [
+					{ workspace: 13, order: [] },
+					{ workspace: 14, order: [], reset: true }
+				]
+			})
+		).toEqual([{ kind: 'dictionaryOrder', workspace: 14, order: [] }]);
 	});
 
 	it('merges into a stored order: the ids of other dictionaries stay after the chosen ones', () => {

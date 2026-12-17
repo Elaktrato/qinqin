@@ -585,6 +585,11 @@ type PackInfo struct {
 	ContentHash                                                   string
 	// Local: the server's own copy of a user's Yomitan file (#299).
 	Local bool
+	// Scope is the pack's scope (#318: pack.ScopeServer, ScopeGroup or
+	// ScopePersonal); OwnerUserID owns a personal pack, OwnerGroupID a
+	// group pack (0 otherwise).
+	Scope                     string
+	OwnerUserID, OwnerGroupID int64
 }
 
 // Packs lists the installed packs ctx's viewer may see (#318: the
@@ -593,7 +598,8 @@ type PackInfo struct {
 // applies.
 func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	rows, err := s.DB.QueryContext(ctx, `
-		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash, local
+		SELECT id, pack_id, name, version, language, license, attribution, notice, ord, content_hash, local,
+			scope, COALESCE(owner_user_id, 0), COALESCE(owner_group_id, 0)
 		FROM frequency_packs WHERE deleted_at IS NULL AND `+pack.VisibleCondition(ctx, "frequency_packs")+` ORDER BY ord, id`)
 	if err != nil {
 		return nil, err
@@ -602,7 +608,8 @@ func (s Store) Packs(ctx context.Context) ([]PackInfo, error) {
 	var out []PackInfo
 	for rows.Next() {
 		var p PackInfo
-		if err := rows.Scan(&p.ID, &p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Ord, &p.ContentHash, &p.Local); err != nil {
+		if err := rows.Scan(&p.ID, &p.PackID, &p.Name, &p.Version, &p.Language, &p.License, &p.Attribution, &p.Notice, &p.Ord, &p.ContentHash, &p.Local,
+			&p.Scope, &p.OwnerUserID, &p.OwnerGroupID); err != nil {
 			return nil, err
 		}
 		out = append(out, p)

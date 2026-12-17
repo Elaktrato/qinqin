@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 
@@ -63,6 +64,11 @@ func importJMdictLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 		result.Senses += len(e.Senses)
 		return nil
 	})
+	if err == nil && !english && result.Entries == 0 {
+		// JMdict_e (the English-only file) under a Spanish manifest: an
+		// empty dictionary would install and show nothing.
+		return result, fmt.Errorf("%w: jmdict: no %s glosses: use the full multilingual JMdict.gz", pack.ErrInvalidPack, m.Gloss())
+	}
 	return result, err
 }
 
@@ -147,8 +153,11 @@ func streamJMdict(r io.Reader, fn func(jmdictEntry) error) error {
 //
 // A sense without its own <pos> inherits the previous sense's (the JMdict
 // DTD: "the part-of-speech of an earlier sense will apply to later
-// senses unless there is a new part-of-speech indicated"). Pri is the
-// best score among forms and readings; a uk word's kanji forms follow
+// senses unless there is a new part-of-speech indicated"); in a
+// non-English pack only a kept sense's <pos> carries on, and a kept sense
+// with none stated before it gets the union of the entry's parts of speech
+// (misc tags stay per sense, but the first kept sense takes the entry's
+// first sense's uk). Pri is the best score among forms and readings; a uk word's kanji forms follow
 // the rK-exempt rule of ParseJMdict (see kanjiFormScore).
 func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Entry, error) {
 	pk := lang.For(language)
@@ -161,15 +170,36 @@ func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Ent
 
 	var senseUK bool
 	var pos []string
+	english := glossCode == "eng"
+	// The entry's every part of speech, first seen first: what a
+	// non-English sense gets when no kept sense before it states one.
+	var allPos []string
 	for _, s := range x.Senses {
-		if len(s.Pos) > 0 {
-			pos = entityNames(s.Pos)
+		for _, p := range entityNames(s.Pos) {
+			if !slices.Contains(allPos, p) {
+				allPos = append(allPos, p)
+			}
 		}
+	}
+	for _, s := range x.Senses {
 		var glosses []string
 		for _, g := range s.Glosses {
 			if g.glossIn(glossCode) {
 				glosses = append(glosses, strings.TrimSpace(g.Text))
 			}
+		}
+		// A sense with no <pos> has the one of the sense before it. Real
+		// JMdict puts the other languages' glosses in senses of their own,
+		// after the English ones and without <pos>: in a non-English pack a
+		// sense inherits only from a sense kept before it, and with none
+		// stated yet it gets every part of speech of the entry, so
+		// deinflection still works for an install without the English pack.
+		if len(s.Pos) > 0 && (english || len(glosses) > 0) {
+			pos = entityNames(s.Pos)
+		}
+		sensePos := pos
+		if !english && pos == nil {
+			sensePos = allPos
 		}
 		// Misc tags, then the sense's reading restrictions (<stagr>) as
 		// reading tags (docs/contracts/senses), then its antonyms (<ant>)
@@ -188,7 +218,7 @@ func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Ent
 			continue
 		}
 		e.Senses = append(e.Senses, lexicon.Sense{
-			POS:     append([]string{}, pos...),
+			POS:     append([]string{}, sensePos...),
 			Tags:    tags,
 			Glosses: glosses,
 			Xrefs:   trimmed(s.Xref),
@@ -196,6 +226,15 @@ func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Ent
 	}
 	if len(e.Senses) == 0 {
 		return nil, fmt.Errorf("jmdict: entry %d carries no %s glosses: %w", x.EntSeq, glossCode, errNoGlosses)
+	}
+	// Usually kana is read from the first sense (lexicon.Entry.DisplayForm,
+	// the lookup's "usually kana" tag). Real JMdict states it on the
+	// English first sense, and the other languages' senses carry no misc:
+	// in a non-English pack the first kept sense takes the entry's first
+	// sense's uk, so the word shows in kana whichever pack is installed.
+	if !english && len(x.Senses) > 0 && slices.Contains(entityNames(x.Senses[0].Misc), "uk") &&
+		!slices.Contains(e.Senses[0].Tags, "uk") {
+		e.Senses[0].Tags = append(e.Senses[0].Tags, "uk")
 	}
 	e.UK = senseUK
 

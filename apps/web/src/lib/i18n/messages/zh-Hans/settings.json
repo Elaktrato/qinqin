@@ -362,6 +362,7 @@
 	"settings.dictionary.positionSub": "数字越小越先显示",
 	"settings.dictionary.removeText": "它会从此服务器上删除。你的卡片会保留。",
 	"settings.dictionary.removeTitle": "移除“{name}”？",
+	"settings.dictionary.rowSub": "{scope} · {meanings}",
 	"settings.dictionary.saveFailed": "无法保存。请重试。",
 	"settings.dictionary.scopeGroup": "一个小组",
 	"settings.dictionary.scopePersonal": "仅自己",

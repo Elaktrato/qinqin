@@ -118,6 +118,7 @@
 	"settings.dictionary.positionSub": "Sub line of 'Position in lookups' (#397).",
 	"settings.dictionary.removeText": "Line of the confirm sheet when removing your own dictionary (#397).",
 	"settings.dictionary.removeTitle": "Title of the confirm sheet when removing your own dictionary (#397). {name} is its name.",
+	"settings.dictionary.rowSub": "Second line of a dictionary row in Settings → Dictionaries: {scope} is who has it (for example Everyone, or a group's name), {meanings} the line settings.dictionary.meaningsInLanguage (Meanings in Spanish). Keep the separator your language uses between two short facts.",
 	"settings.dictionary.saveFailed": "Error on a dictionary's page in Settings (#397) when a change was not saved.",
 	"settings.dictionary.scopeGroup": "Who a dictionary is installed for (#397): a group, when its name is not known.",
 	"settings.dictionary.scopePersonal": "Who a dictionary is installed for (#397, #318): you alone.",

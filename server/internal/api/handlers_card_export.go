@@ -2,6 +2,7 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"log"
 	"net/http"
@@ -67,11 +68,25 @@ func (s *studyAPI) handleCardExportStart(w http.ResponseWriter, r *http.Request)
 			"None of these cards can go to Anki (only vocab, reverse and cloze cards can); export them as CSV.")
 		return
 	}
-	token := s.tickets.issueExtra(u.ID, ticketCardExport, ticketTTL, s.now(), string(body))
+	// The download is a plain navigation that carries no interface
+	// language header: the ticket keeps the gloss preference of this call.
+	extra, err := json.Marshal(cardExportTicket{GlossLanguage: s.glossPreferenceOf(r, u.ID), Body: body})
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	token := s.tickets.issueExtra(u.ID, ticketCardExport, ticketTTL, s.now(), string(extra))
 	writeJSON(w, http.StatusOK, map[string]any{
 		"url": "/api/export/cards/" + token, "expiresInSeconds": int(ticketTTL.Seconds()),
 		"cards": len(chosen), "csvOnly": csvOnly,
 	})
+}
+
+// cardExportTicket is what a card export ticket carries: the checked
+// request body and the gloss preference of the call that issued it.
+type cardExportTicket struct {
+	GlossLanguage string          `json:"glossLanguage"`
+	Body          json.RawMessage `json:"body"`
 }
 
 // badRequestText is a request error's reason as a sentence.
@@ -98,7 +113,13 @@ func (s *studyAPI) handleCardExportDownload(w http.ResponseWriter, r *http.Reque
 		writeError(w, http.StatusNotFound, "not_found", "This download link is not valid any more.")
 		return
 	}
-	req, err := deckexport.ParseRequest([]byte(extra))
+	var ticket cardExportTicket
+	err = json.Unmarshal([]byte(extra), &ticket)
+	var req deckexport.Request
+	if err == nil {
+		req, err = deckexport.ParseRequest(ticket.Body)
+	}
+	req.GlossLanguage = ticket.GlossLanguage
 	if err != nil {
 		writeError(w, http.StatusNotFound, "not_found", "This download link is not valid any more.")
 		return

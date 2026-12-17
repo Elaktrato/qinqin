@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { OfflineCatalogue, OfflineDictionaryRow } from '#lib/api/offline.ts';
 import type { ConnectionLike } from './catalogue';
+import { OfflineDB } from './db';
 import { inThreadSink } from './install';
 import { CHECK_EVERY_MS, OfflineDictionaries } from './offline.svelte';
 
@@ -101,6 +102,7 @@ function world(
 	});
 	return {
 		off,
+		db: new OfflineDB(factory),
 		synced,
 		fetched,
 		overlays,
@@ -197,6 +199,25 @@ describe('OfflineDictionaries', () => {
 		w.publish(row(1, 'good', { id: 8 }));
 		await w.off.check(5, { force: true });
 		expect(w.off.kept).toEqual([]);
+	});
+
+	it("puts the catalogue row's meaning language on a record kept before the catalogue named it (contract 191)", async () => {
+		const w = world({ first: row(1, 'bueno', { glossLanguage: 'es' }) });
+		await w.off.refreshCatalogue();
+		await w.off.keep(w.off.row(7)!, 5);
+		// The record as kept before 191: the same revision, no glossLanguage.
+		const { glossLanguage: _, ...old } = (await w.db.dictionary(7))!;
+		await w.db.putDictionary(old);
+		await w.off.load();
+		expect(w.off.keptRecord(7)?.glossLanguage).toBeUndefined();
+		w.tick(CHECK_EVERY_MS);
+		await w.off.check(5);
+		expect(w.fetched).toHaveLength(1); // nothing downloaded again
+		expect(w.off.keptRecord(7)).toMatchObject({ glossLanguage: 'es', active: { revision: 1 } });
+		// A row whose meaning language changed at the same revision is followed too.
+		w.publish(row(1, 'bueno', { glossLanguage: 'de' }));
+		await w.off.check(5, { force: true });
+		expect(w.off.keptRecord(7)?.glossLanguage).toBe('de');
 	});
 
 	it('another server instance deletes everything kept', async () => {
