@@ -22,6 +22,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
   apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
   (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
 ## The weekly coach (contract 193)
 
 - **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the

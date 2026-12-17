@@ -646,6 +646,8 @@ describe('the Dictionary views (#361)', () => {
 		render(Page, { context: ctx.context });
 		const strip = (await screen.findByRole('heading', { name: /Characters · 1/ })).closest('section')!;
 		expect(within(strip).getAllByRole('link')).toHaveLength(1);
+		// Asked without its tone, so every tone of gu comes back to pick from.
+		expect(searchMock).toHaveBeenCalledWith('zh', 'gu', expect.anything());
 		cleanup();
 		setUrl('/search?q=gu4&tone=0');
 		render(Page, { context: ctx.context });

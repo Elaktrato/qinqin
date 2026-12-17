@@ -28,7 +28,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
-- **Pinyin search ranks your tones first.** A Chinese search with tone numbers or marks (`hao4`, `wo3men5`, `hào`)
+- **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`, `wo3men5`, `shìshí`)
   lists the words with those tones before the ones only spelled the same, also offline; `0` works as the neutral tone
   (`wo3men0`), and a syllable without a tone matches any.
 
