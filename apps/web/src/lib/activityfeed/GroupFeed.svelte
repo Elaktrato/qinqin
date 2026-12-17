@@ -1,12 +1,15 @@
 <script lang="ts">
 	// A group's milestones (#335, docs/contracts/activity-feed/; #364 GroupFeed board): the milestones members chose to
 	// share with this group, newest first, with one clap and the person's ⋯ menu; no comments. Two forms:
-	//   `latest`   the newest three under "Latest" on the group page, with "See all" (nothing while there is none)
+	//   `latest`   the newest three under "Milestones" on the group page (the empty note while there is none), with
+	//              "All milestones" and "Your sharing", so every member, not only admins, reaches the sharing switches
 	//   the page   underline tabs Feed and Your sharing: the kinds you share (all off until switched on, for every
 	//              group you share with), whether this group gets them, and a preview of exactly what it sees
 	// Shown only when the session may use the feed (#319 shareActivity, checked by the caller).
 	//
-	// API: <GroupFeed groupId latest? />
+	//   `start`    the page's first tab: 'feed' (default) or 'mine'
+	//
+	// API: <GroupFeed groupId latest? start? />
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		feedPreview,
@@ -25,7 +28,11 @@
 	import FeedRow from './FeedRow.svelte';
 	import { FEED_KINDS, itemMessage, noKinds, visibleItems } from './feed';
 
-	let { groupId, latest = false }: { groupId: number; latest?: boolean } = $props();
+	let {
+		groupId,
+		latest = false,
+		start = 'feed'
+	}: { groupId: number; latest?: boolean; start?: 'feed' | 'mine' } = $props();
 	const app = useApp();
 	const language = getLanguage();
 	const me = $derived(app.auth.user?.id ?? null);
@@ -40,7 +47,8 @@
 	let saveError = $state('');
 	let notice = $state('');
 	let busy = $state(false);
-	let tab = $state('feed');
+	// svelte-ignore state_referenced_locally (the first tab is read once, on mount)
+	let tab = $state<string>(start);
 
 	async function load(): Promise<void> {
 		try {
@@ -131,10 +139,12 @@
 {/snippet}
 
 {#if latest}
-	{#if list.length > 0}
-		<Section title={t('groups.feed.latest')}>
+	{#if loaded}
+		<Section title={t('groups.feed.title')}>
+			{#if list.length === 0 && !error}<p class="quiet">{t('groups.feed.none')}</p>{/if}
 			{@render feed()}
-			<Row label={t('groups.feed.seeAll')} href={`/groups/${groupId}/feed`} />
+			{#if list.length > 0}<Row label={t('groups.feed.seeAll')} href={`/groups/${groupId}/feed`} />{/if}
+			<Row label={t('groups.feed.mine.title')} href={`/groups/${groupId}/feed?tab=mine`} />
 		</Section>
 	{/if}
 {:else}

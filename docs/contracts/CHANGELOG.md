@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Hear-the-tone drills (contract 192)
+## Hear-the-tone drills (contract 193)
 
 - **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
   `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
@@ -17,6 +17,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
   kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
+
+## Progress: recall by card type and known words over time (contract 192)
+
+- **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the
+  overall 30-day recall split by the card's kind (same scope, window, eligible reviews and floor of 10). Known words
+  over time is the known predicate's count at the end of each of the last 12 weeks (schedules replayed from the
+  reviews before each point, a mark from its row's `createdAt`), its last point now. Web `recallByKind`
+  (`decks/deckStats.ts`) and `lib/stats/knownOverTime.ts`. Nothing stored changes.
 
 ## Dictionaries in the learner's own language (contract 191)
 

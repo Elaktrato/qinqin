@@ -1,4 +1,4 @@
-// The hear-the-pitch drill (contract 192) in the Practice area of a Japanese workspace: words sorted by pitch kind
+// The hear-the-pitch drill (contract 193) in the Practice area of a Japanese workspace: words sorted by pitch kind
 // (deck words first), the word played with no text, a tap on a pattern answers, heiban and odaka count for each other,
 // then the word with its pitch line and the pack's credit.
 import { testContext, type TestContext } from '#lib/testing/context.ts';

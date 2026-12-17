@@ -33,6 +33,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
   each other, since alone they sound the same). Both count as practice in goals, the heatmap and the weekly summary
   ([Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills)).
+- **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
+  30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
+  you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
 
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
@@ -180,6 +183,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
+  the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
+  **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
 
 ## Security
 

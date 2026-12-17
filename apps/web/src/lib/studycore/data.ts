@@ -241,7 +241,8 @@ function copyData(data: StudyData): StudyData {
 		...(data.deckSettings === undefined ? {} : { deckSettings: { ...data.deckSettings } }),
 		...(data.vacations === undefined ? {} : { vacations: [...data.vacations] }),
 		...(data.known === undefined ? {} : { known: [...data.known] }),
-		...(data.knownDeclared === undefined ? {} : { knownDeclared: data.knownDeclared.map((d) => ({ ...d })) })
+		...(data.knownDeclared === undefined ? {} : { knownDeclared: data.knownDeclared.map((d) => ({ ...d })) }),
+		...(data.knownSince === undefined ? {} : { knownSince: data.knownSince.map((d) => ({ ...d })) })
 	};
 }
 

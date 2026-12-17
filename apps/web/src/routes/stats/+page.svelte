@@ -12,6 +12,8 @@
 	import type { MonthCell } from '#lib/stats/overview.ts';
 	import { formatDuration } from '#lib/stats/readingTime.ts';
 	import type { ReviewDay } from '#lib/stats/summary.ts';
+	import type { KnownPoint } from '#lib/stats/knownOverTime.ts';
+	import { kindLabel } from '#lib/features/flashcards/browse/browseView.ts';
 	import { STUDIED_STAGES, stageLabel } from '#lib/stages/stages.ts';
 	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
@@ -21,6 +23,7 @@
 	import MonthDots from '#lib/ui/MonthDots.svelte';
 	import { resource } from '#lib/ui/resource.svelte.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import BarRow from '#lib/ui/BarRow.svelte';
 	import ShareBar from '#lib/ui/ShareBar.svelte';
 	import StateNote from '#lib/ui/StateNote.svelte';
 	import TrendLine from '#lib/ui/TrendLine.svelte';
@@ -70,6 +73,14 @@
 		return t(day.today ? 'stats.reviewsPerDay.dayToday' : 'stats.reviewsPerDay.day', {
 			day: date,
 			count: day.count
+		});
+	}
+
+	function knownTip(point: KnownPoint): string {
+		if (point.current) return t('stats.overview.knownNow', { count: point.count });
+		return t('stats.overview.knownWeek', {
+			day: formatDay(point.monday, { day: 'numeric', month: 'short' }),
+			count: point.count
 		});
 	}
 
@@ -170,6 +181,59 @@
 								average: formatNumber(view.reviews.average)
 							})}
 							points={series.map((d) => ({ value: d.count, tip: reviewTip(d) }))}
+						/>
+					{/if}
+				</section>
+			{/if}
+
+			{#if view.recallByKind !== null}
+				<section aria-labelledby="recall-kinds-heading">
+					<SectionHeading id="recall-kinds-heading" text={t('stats.overview.recallKinds')}>
+						{#snippet actions()}<span class="meta">{t('stats.overview.recallKindsMeta')}</span>{/snippet}
+					</SectionHeading>
+					{#each view.recallByKind as row (row.kind)}
+						<BarRow
+							label={kindLabel(row.kind)}
+							value={row.share === null
+								? t('stats.overview.recallKindLater', { count: row.base })
+								: t('stats.overview.recallKindValue', {
+										percent: formatPercent(row.share),
+										count: row.base
+									})}
+							share={row.share ?? 0}
+						/>
+					{:else}
+						<StateNote kind="empty" layout="inline" title={t('stats.overview.recallKindsNone')} />
+					{/each}
+				</section>
+			{/if}
+
+			{#if view.known !== null && view.known.points.length > 0}
+				{@const series = view.known}
+				{@const known = series.points}
+				{@const first = known[0].count}
+				{@const last = known[known.length - 1].count}
+				<section aria-labelledby="known-heading">
+					<SectionHeading id="known-heading" text={t('stats.overview.known')}>
+						{#snippet actions()}<span class="meta">
+								{t('stats.overview.knownMeta', {
+									count: known.length,
+									change: t('stats.overview.knownChange', {
+										count: Math.max(0, last - series.start)
+									})
+								})}
+							</span>{/snippet}
+					</SectionHeading>
+					{#if series.start === 0 && known.every((p) => p.count === 0)}
+						<StateNote kind="empty" layout="inline" title={t('stats.overview.knownNone')} />
+					{:else}
+						<TrendLine
+							label={t('stats.overview.knownLabel', {
+								weeks: formatNumber(known.length),
+								first: formatNumber(first),
+								last: formatNumber(last)
+							})}
+							points={known.map((p) => ({ value: p.count, tip: knownTip(p) }))}
 						/>
 					{/if}
 				</section>
