@@ -133,8 +133,9 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 		answerExamplesError(w, r, err)
 		return
 	}
-	// The glosses the request is given: the caller's gloss language first.
-	gloss := s.glossPreferenceOf(r, u.ID)
+	// The glosses the request is given: English first, as the prompt asks for
+	// English translations (docs/contracts/senses, "Server lists").
+	const gloss = "en"
 	segmented := segmentable(e.Language)
 	var seg sentences.SegmentFunc
 	if segmented {

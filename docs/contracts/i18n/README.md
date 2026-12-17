@@ -27,8 +27,11 @@ and built-in manifest text (below).
 - The web app sends its resolved interface language (the workspace's own, else the account's, else the browser's:
   `getLanguage()`) as `X-Qinqin-Interface-Language` on every request to its own origin's API
   (`apps/web/src/lib/api/client.ts`); never on a cross-origin request (the Android app's bundled web app, the browser
-  add-on), whose CORS allows none of it. Where the server picks one gloss of a word (a character list's meaning, a
-  frequency or starter deck's gloss, a search hit's glosses, an entry's characters) it prefers the dictionaries
+  add-on), whose CORS allows none of it. Where the server picks one gloss of a word (a character list's meaning,
+  `GET /api/characters`; a frequency or starter deck's gloss, `GET /api/frequency-packs/{id}/top` and
+  `GET /api/starter-sets/{id}`; the glosses of search hits, compounds and homophones, `GET /api/search`,
+  `GET /api/entries/{id}/compounds` and `GET /api/entries/{id}/homophones`; a measure-word drill noun's gloss,
+  `POST /api/drills/measure-words/words`; an entry's characters, `GET` and `PUT /api/entries/{id}`) it prefers the dictionaries
   glossed in that language: the header negotiated against the interface languages (an unknown or malformed value is
   ignored), else the account's stored setting, else `Accept-Language`, else `en`
   (`server/internal/api/gloss_preference.go`). Those answers carry `Vary: X-Qinqin-Interface-Language,

@@ -217,6 +217,23 @@ describe('the meaning language (step 2)', () => {
 		expect(meaningWrite(three, ja, 'de', 'es')).toEqual([2, 3, 1]);
 	});
 
+	it('keeping the default writes nothing when neither the interface language nor English is offered', () => {
+		// German and Spanish dictionaries installed alternately for Chinese, a Japanese interface.
+		const alternating = [
+			{ id: 1, language: 'zh', glossLanguage: 'de' },
+			{ id: 2, language: 'zh', glossLanguage: 'es' },
+			{ id: 3, language: 'zh', glossLanguage: 'de' }
+		];
+		const zh = { language: 'zh', storedOrder: [] };
+		const choice = defaultGlossChoice(glossChoices(alternating, 'zh'), 'ja');
+		expect(choice).toBe('de');
+		// The German order is not the one shown (the server's), yet keeping the default writes nothing.
+		expect(meaningOrder(alternating, 'zh', choice)).toEqual([1, 3, 2]);
+		expect(meaningWrite(alternating, zh, choice, 'ja')).toBeNull();
+		// Spanish chosen: written.
+		expect(meaningWrite(alternating, zh, 'es', 'ja')).toEqual([2, 1, 3]);
+	});
+
 	it('going back: a choice is made again from the order the workspace had before Setup wrote it', () => {
 		const ja = { language: 'ja', storedOrder: [3, 1, 2] }; // Setup wrote German first earlier in this run.
 		// Spanish now: from the order before (none), not from Setup's own.

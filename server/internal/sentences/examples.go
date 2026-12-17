@@ -91,8 +91,9 @@ func WordOf(e lexicon.Entry) Word {
 
 // RequestFor is the AI request for entry e at level: the word, its first
 // reading of the language's reading system, its first glosses (in display
-// order, the dictionaries glossed in the caller's gloss language first, then
-// English, then the rest: lexicon.PreferGlossLanguage; folded ones left out)
+// order, the dictionaries glossed in glossLanguage first, then English, then
+// the rest: lexicon.PreferGlossLanguage; folded ones left out; the handlers
+// pass "en", as the prompt asks for English)
 // and the texts of its sentences (not to repeat). exact: the server cannot
 // recognise an inflected form (no dictionary segmentation, no lemma table).
 func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact bool, glossLanguage string) ai.ExamplesRequest {

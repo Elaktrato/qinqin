@@ -87,8 +87,9 @@ func (s *dictAPI) handleAITranslateSentence(w http.ResponseWriter, r *http.Reque
 	if !ok {
 		return
 	}
-	// The word's glosses the request is given: the caller's gloss language first.
-	gloss := s.glossPreferenceOf(r, u.ID)
+	// The word's glosses the request is given: English first, as the prompt
+	// asks for an English translation (docs/contracts/senses, "Server lists").
+	const gloss = "en"
 	var stored model.Sentence
 	var storeErr error
 	_, err := s.runAI(r, u.ID, "translate", func(ctx context.Context, p ai.Provider, spec ai.ProviderSpec, cr ai.Credentials) (ai.CallResult, error) {

@@ -191,9 +191,11 @@ export function asksMeaning(dictionaries: readonly SetupDictionary[], ws: Meanin
 }
 
 /**
- * meaningWrite: the dictionary order to store for a meaning choice, or null when there is nothing to write: the
- * choice gives the order the workspace shows anyway (`defaultDictionaryOrder` of its dictionaries for the interface
- * language), so keeping the default leaves the order following the interface language. Otherwise the chosen order
+ * meaningWrite: the dictionary order to store for a meaning choice, or null when there is nothing to write: nothing
+ * stored and the choice is the default one (`defaultGlossChoice`, even when neither the interface language nor English
+ * is offered and its order differs from the one shown), or the choice gives the order the workspace shows anyway
+ * (`defaultDictionaryOrder` of its dictionaries for the interface language), so keeping the default leaves the order
+ * following the interface language. Otherwise the chosen order
  * (meaningOrder), then the stored ids it does not name (another language's, an uninstalled one) after it; null too
  * when that is the stored order already.
  */
@@ -206,7 +208,10 @@ export function meaningWrite(
 	const chosen = meaningOrder(dictionaries, ws.language, gloss);
 	const shown = defaultDictionaryOrder(ofLanguage(dictionaries, ws.language), interfaceLanguage);
 	if (chosen.length === 0) return null;
-	if (ws.storedOrder.length === 0) return chosen.join() === shown.join() ? null : chosen;
+	if (ws.storedOrder.length === 0) {
+		const keptDefault = gloss === defaultGlossChoice(glossChoices(dictionaries, ws.language), interfaceLanguage);
+		return keptDefault || chosen.join() === shown.join() ? null : chosen;
+	}
 	const merged = [...chosen, ...ws.storedOrder.filter((id) => !chosen.includes(id))];
 	return merged.join() === ws.storedOrder.join() ? null : merged;
 }

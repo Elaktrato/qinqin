@@ -32,7 +32,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
   on cards, lessons and search rows, until you order your dictionaries yourself (the meaning the server picks for
-  starter decks, characters, search hits and AI examples and translations follows your interface language too, a workspace's own included); a
+  starter decks, characters, search hits, compounds, homophones and the measure-word drill follows your interface
+  language too, a workspace's own included; AI examples and translations are given English meanings first, as they
+  ask for English translations); a
   Yomitan dictionary's meaning language is the one its file names. Setup asks which language the meanings should be in
   when a language's dictionaries offer more than one, and Settings → Dictionaries names each one's meaning language.
   The packs themselves come later (contract 191, migration 137).

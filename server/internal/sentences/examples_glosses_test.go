@@ -33,21 +33,23 @@ func TestExampleRequestKeepsTheShortSenseInItsPlace(t *testing.T) {
 	}
 }
 
-// An AI example or translation request is given the glosses of the caller's
-// gloss language first, then English, whatever dictionary was installed
-// first (docs/contracts/senses, "Server lists").
+// An AI example or translation request is given the English glosses first,
+// as its prompt asks for English: the handlers pass "en" whatever the
+// caller's gloss language (Spanish here), even when the Spanish dictionary
+// was installed first (docs/contracts/senses, "Server lists"). The parameter
+// itself still ranks the language it names first.
 func TestExampleRequestPrefersTheGlossLanguage(t *testing.T) {
 	e := lexicon.Entry{Language: "ja", Kind: "word", Key: "j:1", Forms: []lexicon.Form{{Text: "会う"}}, Senses: []lexicon.Sense{
 		{DictionaryID: 1, GlossLanguage: "es", Glosses: []string{"encontrarse"}},
 		{DictionaryID: 2, Glosses: []string{"to meet"}},
 	}}
 	if r := sentences.RequestFor(e, nil, "N5", true, "en"); !slices.Equal(r.Glosses, []string{"to meet", "encontrarse"}) {
-		t.Errorf("en: glosses %q", r.Glosses)
+		t.Errorf("examples, es caller: glosses %q", r.Glosses)
+	}
+	if r := sentences.TranslateRequestFor(e, "駅で会う", "en"); !slices.Equal(r.Glosses, []string{"to meet", "encontrarse"}) {
+		t.Errorf("translation, es caller: glosses %q", r.Glosses)
 	}
 	if r := sentences.RequestFor(e, nil, "N5", true, "es"); !slices.Equal(r.Glosses, []string{"encontrarse", "to meet"}) {
-		t.Errorf("es: glosses %q", r.Glosses)
-	}
-	if r := sentences.TranslateRequestFor(e, "駅で会う", "en-GB"); !slices.Equal(r.Glosses, []string{"to meet", "encontrarse"}) {
-		t.Errorf("translation en-GB: glosses %q", r.Glosses)
+		t.Errorf("es parameter: glosses %q", r.Glosses)
 	}
 }
