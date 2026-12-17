@@ -5,13 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Writing cards answered by typing (contract 193)
+## Writing cards answered by typing (contract 194)
 
 - **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
   typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
   the suggested grade and `meta`.
 - **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
   `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
 
 ## Progress: recall by card type and known words over time (contract 192)
 

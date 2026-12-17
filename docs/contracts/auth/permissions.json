@@ -3014,6 +3014,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/weekly/coach",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/workspaces",
 			"access": "user",
 			"token": null,

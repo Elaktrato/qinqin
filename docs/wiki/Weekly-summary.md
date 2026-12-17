@@ -54,6 +54,22 @@ With an exam target, the current week shows the [study plan](Study-plan)'s line 
 started since Monday of the planned ones ("This week: 15 of 40 new words") and whether you are on track. A past week
 shows none.
 
+## Next week (the coach)
+
+The current week ends with **Next week**, a short plan from your own data, no AI needed:
+
+- **Your pace:** with a [study plan](Study-plan) target, the new words a day it needs ("Start 12 new words a day to
+  reach HSK 4 by 1 March", or that you are on track or ahead); without one, the study days to aim for (one more than
+  this week, at least three; every day once you studied six).
+- **Leeches:** how many cards you keep forgetting, named by up to three words, with a link to them in the card list.
+- **Mistake notebook:** how many items wait in your [mistake notebook](Mistake-notebook) and its biggest group, with
+  a link to practise them.
+- **Journal:** the correction category with the most mistakes in this week's journal entries (with the journal on).
+
+A point only shows when there is something to say. With an AI provider (your own key or the server's), **Write it up
+with AI** turns the same points into a short note in your interface language; it is not kept, so it is gone when you
+leave the page.
+
 ## The home widget
 
 **This week** shows the current week so far: reviews, new cards, study time (flashcards and reading together), days active with the day strip and the streak, each compared with last week up to the same weekday. Offline its study time is the flashcard time alone, marked "(flashcards only)". New accounts have it on the home page after the daily goal; an existing home layout is not changed (add it under Settings, Home).
