@@ -696,6 +696,7 @@ var authzProbes = map[string][]authzProbe{
 	"POST /api/library/sources/{source}/import": {{path: "/api/library/sources/stub/import", body: `{"sourceId":"x1","workspaceId":{wsB}}`}},
 	"POST /api/library/read-next":               {{path: "/api/library/read-next", body: `{"workspace":{wsB},"known":[]}`}},
 	"POST /api/library/feeds/import":            {{path: "/api/library/feeds/import", body: `{"workspaceId":{wsB},"url":"https://feed.example/rss","key":"0000000000000000000000000000000000000000000000000000000000000000"}`}},
+	"POST /api/reader/story":                    {{path: "/api/reader/story", body: `{"workspaceId":{wsB},"level":"beginner","words":[{"written":"学校"},{"written":"老师"}]}`}},
 	"GET /api/rows":                             {{path: "/api/rows?workspace={wsB}"}},
 	"GET /api/rows/{key}":                       {{path: "/api/rows/known:1?workspace={wsB}"}},
 

@@ -1,0 +1,138 @@
+// Package story checks a story the AI wrote around the learner's due words
+// (docs/contracts/story/) before it becomes a book: the shapes and lengths,
+// and which of the words the story really uses. Nothing here is stored.
+package story
+
+import (
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"qinqin/internal/ai"
+)
+
+// Limits of a checked story.
+const (
+	MaxTitleRunes            = 60
+	MaxTitleTranslationRunes = 120
+	MaxParagraphs            = 12
+	// MaxTextRunes caps the whole story; the paragraphs past it are dropped
+	// (a single one is cut).
+	MaxTextRunes = 4000
+	// fallbackTitleRunes is how much of the story names it when the model
+	// wrote no title.
+	fallbackTitleRunes = 20
+)
+
+// Story is a checked story. Used are the words the story uses and Missed the
+// others, both as the request gave them and in its order.
+type Story struct {
+	Title            string
+	TitleTranslation string
+	Paragraphs       []string
+	Used, Missed     []string
+}
+
+// line is s on one line: control characters (line breaks included) and
+// invalid bytes become spaces, every run of white space one space, trimmed.
+func line(s string) string {
+	s = strings.Map(func(r rune) rune {
+		if unicode.IsControl(r) || r == utf8.RuneError || r == '\uFEFF' {
+			return ' '
+		}
+		return r
+	}, s)
+	return strings.Join(strings.Fields(s), " ")
+}
+
+func capRunes(s string, n int) string {
+	if r := []rune(s); len(r) > n {
+		return strings.TrimSpace(string(r[:n]))
+	}
+	return s
+}
+
+// Paragraphs cleans the paragraphs: each on one line, the empty ones
+// dropped, at most MaxParagraphs, and no more than MaxTextRunes in all.
+func Paragraphs(in []string) []string {
+	var out []string
+	total := 0
+	for _, p := range in {
+		p = line(p)
+		if p == "" {
+			continue
+		}
+		if len(out) == MaxParagraphs {
+			break
+		}
+		n := utf8.RuneCountInString(p)
+		if total+n > MaxTextRunes {
+			if len(out) == 0 {
+				out = append(out, capRunes(p, MaxTextRunes))
+			}
+			break
+		}
+		out = append(out, p)
+		total += n
+	}
+	return out
+}
+
+// Uses splits words into those the text uses and the others: a word is used
+// when the text contains it (case ignored), or when the model named it as used with a form
+// that the text contains (an inflected verb). A form only counts for a word
+// the request gave, and only when it starts as the word does (食べた for
+// 食べる), so a form the model made up from other words is not enough.
+func Uses(words []string, text string, used []ai.StoryUse) (in, out []string) {
+	form := map[string][]string{}
+	for _, u := range used {
+		w, f := line(u.Word), line(u.Form)
+		if f != "" && w != "" && firstRune(f) == firstRune(w) {
+			form[w] = append(form[w], f)
+		}
+	}
+	// Case is ignored: a word may open a sentence.
+	lower := strings.ToLower(text)
+	for _, w := range words {
+		ok := strings.Contains(lower, strings.ToLower(w))
+		for _, f := range form[w] {
+			ok = ok || strings.Contains(lower, strings.ToLower(f))
+		}
+		if ok {
+			in = append(in, w)
+		} else {
+			out = append(out, w)
+		}
+	}
+	return in, out
+}
+
+// Clean checks the reply against the words asked for. It reports false for
+// a reply without paragraphs or one that uses fewer than half of the words.
+func Clean(words []string, rep ai.StoryReply) (Story, bool) {
+	paras := Paragraphs(rep.Paragraphs)
+	if len(paras) == 0 {
+		return Story{}, false
+	}
+	text := strings.Join(paras, "\n")
+	in, out := Uses(words, text, rep.Used)
+	if 2*len(in) < len(words) {
+		return Story{}, false
+	}
+	title := capRunes(line(rep.Title), MaxTitleRunes)
+	if title == "" {
+		title = capRunes(paras[0], fallbackTitleRunes)
+	}
+	return Story{
+		Title:            title,
+		TitleTranslation: capRunes(line(rep.TitleTranslation), MaxTitleTranslationRunes),
+		Paragraphs:       paras,
+		Used:             in,
+		Missed:           out,
+	}, true
+}
+
+func firstRune(s string) rune {
+	r, _ := utf8.DecodeRuneInString(s)
+	return unicode.ToLower(r)
+}

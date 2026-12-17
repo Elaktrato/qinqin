@@ -81,6 +81,22 @@ through their RSS or Atom feeds, in Chinese and Japanese workspaces.
   administrator allows them with `QINQIN_IMPORT_ALLOW_PRIVATE`, at most 4 MB a feed, one fetch at a time per person).
   Reading feeds needs the group permission **Upload books and texts**.
 
+## A story from your words
+
+**Story** (a tile on the library page, `/reader/story`) has your AI provider write a short story around the words you
+review next, so you meet them in context before their cards come up.
+
+- The page lists up to 12 words: those of your reviewed cards, soonest due first (due now, then the next ones), one
+  entry a word, with the reading a card is pinned to. New cards, suspended cards and cards of deleted decks are left
+  out. Untick the words you do not want; a story needs at least two.
+- Pick a **Level** (Beginner to Advanced: the story's length and grammar follow it) and, if you like, a **Topic**.
+  **Write the story** sends only the words, their readings, the level and the topic.
+- The story is saved in your library as a text of the workspace and opens in the reader, with lookups, read-aloud,
+  highlights and **Check my understanding**. Its credits list the words it was written around; its author line is the
+  title in your journal's explanation language. Delete it as any other text.
+- It needs a usable AI key (your own, or the server's when your administrator allows it) and the group permission
+  **Upload books and texts**; it counts against your storage quota like any other text.
+
 ## Looking words up
 
 Hover a word in the text to see a ranked stack of dictionary entries just below the word (above it only when there is no room below): the word, its reading, chips for its levels (such as "HSK 3", from installed level lists) and frequency, the numbered meanings and the dictionary it comes from (your first dictionary's meanings, at most three, then the other dictionaries in your order after **Show more senses**, each starting with its name; slang, vulgar and derogatory meanings last, marked, and only after **Show more senses**; the order is yours, from Settings → Dictionaries and packs, #503). Shift+hover inside a popup opens a popup from inside it. On a touch screen (a phone, a tablet, the Android app) or with a pen, **tap a word** to look it up: the popup stays open until you close it, as for a selection. A drag, a scroll, a long press or a touch that stops the page gliding after a swipe is not a tap; a tap just between two lines finds the nearer one; a long press still selects text, which you need for a highlight or to look up several words at once. Tapping punctuation or a gap closes the open lookup. On a phone the lookup opens as a sheet at the bottom of the screen instead, and the text scrolls so the word stays visible just above the sheet, still marked; close it with its close button, Escape, a drag down or a tap outside. Tapping another word above the sheet closes it and looks that word up in one go; a tap on a gap or a link only closes it. Near the end of a chapter the page gets extra room below, so even the last line can scroll above the sheet. Every entry has an **Add to deck** button that adds the word to the General deck of the book's workspace in one click (a **Choose a deck** menu beside it appears only if the workspace has custom decks). The sentence around the word (up to 200 characters, cut at 。！？ and similar sentence ends) is saved as your own example sentence and linked to the card; an identical sentence is reused. If it cannot be saved the card is added without it and the popup says so. Sentences you save are private to you: other users see only the packs' sentences. Selecting text looks up what starts at the selection ("Showing matches at the start of your selection").
