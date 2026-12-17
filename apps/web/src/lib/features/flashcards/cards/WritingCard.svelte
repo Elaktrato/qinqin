@@ -95,8 +95,18 @@
 
 	function fail(): void {
 		if (!alive) return;
+		// The switch under the pad gives way to the error row: its own switch keeps the focus.
+		const hadSwitch =
+			document.activeElement instanceof HTMLElement && document.activeElement.dataset.testid === 'writing-switch';
 		failed = t('flashcards.writing.loadFailed');
 		busy = false;
+		if (hadSwitch) void focusSwitch();
+	}
+
+	/** Focuses the switch to typing (under the pad, or beside Continue when the pad could not load the character). */
+	async function focusSwitch(): Promise<void> {
+		await tick();
+		feedbackLine?.closest('.face-work')?.querySelector<HTMLElement>('[data-testid="writing-switch"]')?.focus();
 	}
 
 	const written = $derived(item.written ?? entry.written);
@@ -242,12 +252,9 @@
 		}
 		mode = 'draw';
 		// The character the pad stopped at (a later one may be the one that could not load).
-		void loadChar(position).then(async () => {
-			// Draw instead goes with the field: focus moves to Type instead (under the pad, or beside Continue when the
-			// pad could not load the character), the way back.
-			await tick();
-			feedbackLine?.closest('.face-work')?.querySelector<HTMLElement>('[data-testid="writing-switch"]')?.focus();
-		});
+		void loadChar(position);
+		// Draw instead goes with the field: focus moves at once to Type instead, the way back.
+		void focusSwitch();
 	}
 
 	function giveUpOnError(): void {
@@ -302,9 +309,11 @@
 			{#if !done}
 				<div class="actions">
 					<Button variant="secondary" onclick={giveUpOnError}>{t('flashcards.writing.continue')}</Button>
-					<Button variant="plain" onclick={switchMode} data-testid="writing-switch">
-						{t('flashcards.writing.typeInstead')}
-					</Button>
+					{#if canSwitch}
+						<Button variant="plain" onclick={switchMode} data-testid="writing-switch">
+							{t('flashcards.writing.typeInstead')}
+						</Button>
+					{/if}
 				</div>
 			{/if}
 		{/if}

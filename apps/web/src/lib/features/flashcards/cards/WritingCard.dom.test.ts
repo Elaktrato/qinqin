@@ -346,11 +346,11 @@ describe('WritingCard answered by typing', () => {
 		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
 		await fireEvent.click(screen.getByRole('button', { name: 'Type instead' }));
 		await screen.findByLabelText('Type the word');
+		vi.mocked(loadStrokeData).mockReturnValueOnce(new Promise(() => {}));
 		await fireEvent.click(screen.getByRole('button', { name: 'Draw instead' }));
-		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
-		expect(screen.queryByLabelText('Type the word')).toBeNull();
-		// Draw instead goes with the field: focus moves to Type instead, the way back.
+		// Draw instead goes with the field: focus moves at once to Type instead, also while the pad still loads.
 		await waitFor(() => expect(document.activeElement?.textContent?.trim()).toBe('Type instead'));
+		expect(screen.queryByLabelText('Type the word')).toBeNull();
 	});
 
 	it('a character the pad cannot load can still be typed', async () => {
@@ -409,6 +409,28 @@ describe('WritingCard answered by typing', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Draw instead' }));
 		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
 		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('a later character the pad cannot load offers no switch: the drawn work counts', async () => {
+		typeWorkspace('draw');
+		vi.mocked(loadStrokeData)
+			.mockResolvedValueOnce({
+				strokes: ['M 0 0 L 1 1'],
+				medians: [
+					[
+						[0, 0],
+						[100, 100]
+					]
+				]
+			} as never)
+			.mockResolvedValueOnce(null)
+			.mockResolvedValueOnce(null);
+		renderTyped();
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		await fireEvent.click(screen.getByRole('button', { name: 'Show strokes' }));
+		await screen.findByRole('alert');
+		expect(screen.getByRole('button', { name: 'Continue' })).toBeTruthy();
+		expect(screen.queryByTestId('writing-switch')).toBeNull();
 	});
 
 	it('a typed card shown again under Back has no empty field', async () => {
