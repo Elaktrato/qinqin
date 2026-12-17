@@ -11,7 +11,9 @@ Server: `server/internal/hearing` (the WAV check, the cleaning of an answer, the
 
 Fixture: `hearing.json`. Go: `server/internal/hearing/contract_test.go` (limits, comparison, cleaning) and
 `server/internal/api/handlers_hearing_test.go` (the routes); web: `apps/web/src/lib/speaking/hearing.contract.test.ts`
-(limits, the names of the statuses, the form) and `HearingCheck.dom.test.ts`.
+(limits, the names of the statuses, the form) and `HearingCheck.dom.test.ts`; automatic subtitles:
+`apps/web/src/lib/features/reader/video/autoPieces.contract.test.ts` (the piece limits and the form) and
+`server/internal/api/handlers_hearing_subtitles_test.go`.
 
 ## Routes
 
