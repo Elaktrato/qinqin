@@ -4,6 +4,7 @@
 // runner creates the card. The queue is therefore a mix of real card ids
 // and stable virtual ids, never duplicate entries.
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { t } from '#lib/i18n/index.ts';
 import { compareCanonical } from '#lib/studycore/canonical.ts';
 import { buildSessionQueue, skipKindsByEntry, type QueueEntry } from './sessionQueue';
@@ -163,7 +164,7 @@ function wordCandidates(options: BuildLevelQueueOptions): LevelCandidates {
 			continue;
 		}
 
-		const schedule = scheduleFor(card.id, reviews, now, w, options.ctx.clock);
+		const schedule = soonerSchedule(card, scheduleFor(card.id, reviews, now, w, options.ctx.clock), reviews);
 		if (schedule === null) {
 			// A card that was added to study but never graded is new, just
 			// like in a deck session; keep its real id.
@@ -290,7 +291,7 @@ function characterCandidates(options: BuildLevelQueueOptions): LevelCandidates {
 				});
 				continue;
 			}
-			const schedule = scheduleFor(card.id, reviews, now, w, options.ctx.clock);
+			const schedule = soonerSchedule(card, scheduleFor(card.id, reviews, now, w, options.ctx.clock), reviews);
 			if (schedule === null) {
 				target.push({ cardId: card.id, entryId: entry.id, virtual: false, kind });
 				continue;

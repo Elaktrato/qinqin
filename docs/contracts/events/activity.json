@@ -95,6 +95,12 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.sentence-dictation",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

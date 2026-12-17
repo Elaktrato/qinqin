@@ -6,7 +6,9 @@ import (
 	"errors"
 	"os"
 	"reflect"
+	"strings"
 	"testing"
+	"unicode/utf8"
 
 	"qinqin/internal/ai"
 	"qinqin/internal/intake"
@@ -23,6 +25,9 @@ type fixture struct {
 		MaxTextRunes    int `json:"maxTextRunes"`
 		MaxReadingRunes int `json:"maxReadingRunes"`
 		MaxHeardRunes   int `json:"maxHeardRunes"`
+		MaxSpokenMillis int `json:"maxSpokenMillis"`
+		MaxSpokenBytes  int `json:"maxSpokenBytes"`
+		MaxSpokenRunes  int `json:"maxSpokenRunes"`
 		HearPerHour     int `json:"hearPerHour"`
 	} `json:"limits"`
 	Subtitles struct {
@@ -67,8 +72,8 @@ func loadFixture(t *testing.T) fixture {
 
 func TestContractLimits(t *testing.T) {
 	l := loadFixture(t).Limits
-	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxReadingRunes, MaxHeardRunes, ai.HearingHourlyLimit}
-	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxReadingRunes, l.MaxHeardRunes, l.HearPerHour}
+	got := []int{SampleRate, Channels, BitsPerSample, MinMillis, MaxMillis, MaxBytes, MaxTextRunes, MaxReadingRunes, MaxHeardRunes, MaxSpokenMillis, MaxSpokenBytes, MaxSpokenRunes, ai.HearingHourlyLimit}
+	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxReadingRunes, l.MaxHeardRunes, l.MaxSpokenMillis, l.MaxSpokenBytes, l.MaxSpokenRunes, l.HearPerHour}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("limits = %v, fixture %v", got, want)
 	}
@@ -209,5 +214,41 @@ func TestReadingOf(t *testing.T) {
 func TestIntakeRuleMatches(t *testing.T) {
 	if intake.Hearing.MaxBytes != MaxBytes {
 		t.Errorf("intake.Hearing.MaxBytes = %d, hearing.MaxBytes = %d", intake.Hearing.MaxBytes, MaxBytes)
+	}
+	if intake.Transcribe.MaxBytes != MaxSpokenBytes {
+		t.Errorf("intake.Transcribe.MaxBytes = %d, hearing.MaxSpokenBytes = %d", intake.Transcribe.MaxBytes, MaxSpokenBytes)
+	}
+}
+
+// A plain transcription takes the same WAV up to a minute.
+func TestCheckSpokenWAV(t *testing.T) {
+	if ms, err := CheckSpokenWAV(wav(MaxMillis+5000, 16000, 1, 16)); err != nil || ms != MaxMillis+5000 {
+		t.Errorf("20 s = %d %v", ms, err)
+	}
+	if _, err := CheckSpokenWAV(wav(MaxSpokenMillis, 16000, 1, 16)); err != nil {
+		t.Errorf("the longest: %v", err)
+	}
+	if _, err := CheckSpokenWAV(wav(MinMillis-10, 16000, 1, 16)); !errors.Is(err, ErrTooShort) {
+		t.Errorf("too short: %v", err)
+	}
+	if _, err := CheckSpokenWAV(wav(1000, 16000, 2, 16)); !errors.Is(err, ErrBadAudio) {
+		t.Errorf("stereo: %v", err)
+	}
+	if _, err := CheckSpokenWAV(wav(MaxSpokenMillis+100, 16000, 1, 16)); !errors.Is(err, ErrBadAudio) {
+		t.Errorf("over MaxSpokenBytes: %v", err)
+	}
+}
+
+// CleanSpoken keeps a conversation message's length; Clean a check's.
+func TestCleanSpoken(t *testing.T) {
+	long := strings.Repeat("好", MaxSpokenRunes+50)
+	if n := utf8.RuneCountInString(CleanSpoken(long)); n != MaxSpokenRunes {
+		t.Errorf("CleanSpoken kept %d runes", n)
+	}
+	if n := utf8.RuneCountInString(Clean(long)); n != MaxHeardRunes {
+		t.Errorf("Clean kept %d runes", n)
+	}
+	if got := CleanSpoken("  你好\u0000 吗\n\n "); got != "你好 吗" {
+		t.Errorf("CleanSpoken = %q", got)
 	}
 }

@@ -211,6 +211,63 @@ func (s *studyAPI) handleHearing(w http.ResponseWriter, r *http.Request) {
 		Provider: pick.spec.ID, ProviderName: pick.spec.Name, Model: reply.Model, Source: pick.source})
 }
 
+// transcription is POST /api/hearing/transcribe's answer.
+type transcription struct {
+	Text         string    `json:"text"`
+	Provider     string    `json:"provider"`
+	ProviderName string    `json:"providerName"`
+	Model        string    `json:"model"`
+	Source       ai.Source `json:"source"`
+}
+
+// handleTranscribe serves POST /api/hearing/transcribe (multipart: file,
+// a 16 kHz mono WAV of at most 60 s; workspace): a reply the learner
+// spoke in a conversation with the AI partner, written down by the same
+// provider and lane as a check (hearingChoice, hearFresh) and answered as
+// text, nothing compared. The web app puts it in the message field, where
+// the learner reads and sends it; nothing is stored here.
+func (s *studyAPI) handleTranscribe(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
+	up, err := intake.Receive(w, r, intake.Transcribe, "")
+	if err != nil {
+		writeUploadError(w, r, err)
+		return
+	}
+	wsID, ok := parseWorkspaceID(formField(up, r, "workspace"))
+	if !ok {
+		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
+		return
+	}
+	lang, ok := s.recognizeLanguage(w, r, u.ID, wsID)
+	if !ok {
+		return
+	}
+	switch _, err := hearing.CheckSpokenWAV(up.Data); {
+	case errors.Is(err, hearing.ErrTooShort):
+		writeError(w, http.StatusUnprocessableEntity, "recording_too_short", "That recording is too short to write down.")
+		return
+	case errors.Is(err, hearing.ErrTooLong):
+		writeError(w, http.StatusRequestEntityTooLarge, "recording_too_long", "That recording is longer than 60 seconds.")
+		return
+	case err != nil:
+		writeError(w, http.StatusUnsupportedMediaType, "unsupported_audio", "Send the recording as a 16 kHz mono WAV.")
+		return
+	}
+	pick, err := s.hearingChoice(r.Context(), u.ID)
+	if err != nil {
+		writeAIError(w, r, err)
+		return
+	}
+	reply, err := s.hearFresh(r, u.ID, pick, ai.HearRequest{Audio: up.Data, Language: lang})
+	if err != nil {
+		writeAIError(w, r, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, transcription{Text: hearing.CleanSpoken(reply.Text), Provider: pick.spec.ID, ProviderName: pick.spec.Name,
+		Model: reply.Model, Source: pick.source})
+}
+
 // pieceText is POST /api/hearing/subtitles's answer.
 type pieceText struct {
 	Text         string    `json:"text"`

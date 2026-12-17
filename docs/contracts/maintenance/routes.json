@@ -614,6 +614,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/dictation/sentences",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/dictionaries",
 			"class": "read"
 		},
@@ -1687,6 +1691,10 @@
 		},
 		{
 			"pattern": "POST /api/hearing/subtitles",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/hearing/transcribe",
 			"class": "write"
 		},
 		{

@@ -970,6 +970,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/dictation/sentences",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "GET /api/dictionaries",
 			"access": "public",
 			"token": {
@@ -2742,6 +2748,12 @@
 		},
 		{
 			"pattern": "POST /api/hearing/subtitles",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/hearing/transcribe",
 			"access": "user",
 			"token": null,
 			"owner": "workspace"

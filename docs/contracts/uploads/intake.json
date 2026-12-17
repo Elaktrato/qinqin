@@ -327,6 +327,30 @@
    "quota": ""
   },
   {
+   "name": "transcribe",
+   "route": "POST /api/hearing/transcribe",
+   "field": "file",
+   "optional": false,
+   "maxBytes": 1921024,
+   "types": [
+    "wav"
+   ],
+   "fields": [
+    "workspace"
+   ],
+   "storage": "memory",
+   "totalSeconds": 300,
+   "tooLarge": {
+    "status": 413,
+    "code": "recording_too_long"
+   },
+   "badType": {
+    "status": 415,
+    "code": "unsupported_audio"
+   },
+   "quota": ""
+  },
+  {
    "name": "subtitlePiece",
    "route": "POST /api/hearing/subtitles",
    "field": "file",
