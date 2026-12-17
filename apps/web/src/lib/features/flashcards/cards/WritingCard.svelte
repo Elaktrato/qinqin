@@ -69,11 +69,15 @@
 	let typedCard = $state<WritingTyped>();
 	// A stroke was drawn (right or wrong) on this card.
 	let started = $state(false);
+	// Something was typed (an input method's candidates show the characters): no way back to the pad then.
+	let typedOnce = $state(false);
+	$effect(() => {
+		if (typed !== '') typedOnce = true;
+	});
+	// Only before any work counts: a stroke, a stroke hint, Show strokes or a finished character (drawn), or anything
+	// typed. A character the pad could not load is offered too, only while nothing was drawn before it.
 	const canSwitch = $derived(
-		!done &&
-			(mode === 'type'
-				? typed.trim() === ''
-				: failed !== '' || (!started && position === 0 && outcomes.length === 0))
+		!done && (mode === 'type' ? !typedOnce : !started && position === 0 && outcomes.length === 0)
 	);
 
 	// Long enough to see the finished character before the pad clears.
@@ -232,8 +236,8 @@
 			mode = 'type';
 			failed = '';
 			feedback = '';
-			// Typing never needs the stroke data: a character the pad could not load is no longer a dead end. The
-			// button goes with the pad: the field takes focus as it opens.
+			// The typed card loads no stroke data itself: a first character the pad could not load (offline, an evicted
+			// cache) is no dead end. The button goes with the pad: the field takes focus as it opens.
 			return;
 		}
 		mode = 'draw';

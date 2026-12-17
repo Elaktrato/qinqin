@@ -1023,7 +1023,7 @@
 	"settings.writing.draw": "手写汉字",
 	"settings.writing.drawNote": "在手写板上逐笔书写，每一笔都会检查。",
 	"settings.writing.title": "手写卡片",
-	"settings.writing.type": "输入这个词",
+	"settings.writing.type": "用键盘输入词语",
 	"settings.writing.typeNote": "用键盘或输入法（拼音、假名）输入，例如使用读屏软件或手写不便时。每个字都会检查；每张卡片仍可改为手写。",
 	"settings.zone.failed": "无法更改时区。请重试。",
 	"settings.zone.matches": "{count, plural, other {有 # 个时区匹配。}}",

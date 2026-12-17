@@ -444,7 +444,7 @@
 	"study.session.keys.speaking": "キー：Pでお手本を再生・1〜4で評価",
 	"study.session.keys.tone": "キー：1〜5で選択中の音節の声調を設定（5＝軽声）・←/→で移動・Backspaceで消去・Enterで答え合わせ・その後1〜4で評価",
 	"study.session.keys.vocab": "キー：SpaceかEnterで答えを表示・1〜4で評価",
-	"study.session.keys.writing": "1字ずつ筆順どおりに書くか、単語を入力してEnter・書き終えたら1〜4キーで評価",
+	"study.session.keys.writing": "1字ずつ筆順どおりに書くか、単語を入力してEnter・終えたら1〜4キーで評価",
 	"study.session.keysCustom": "キー：自分で設定したキーを使用中・{key}で一覧を表示",
 	"study.session.keysCustomNoHelp": "キー：自分で設定したキーを使用中・一覧は「設定 → キーボード」で確認",
 	"study.session.keysHint": "{keys}・Hでヒントを表示",

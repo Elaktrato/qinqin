@@ -444,7 +444,7 @@
 	"study.session.keys.speaking": "按键：P 播放示范发音 · 1–4 评分",
 	"study.session.keys.tone": "按键：1–5 设置高亮音节的声调（5 = 轻声）· ←/→ 移动 · Backspace 清除 · Enter 检查 · 然后 1–4 评分",
 	"study.session.keys.vocab": "按键：空格或 Enter 显示答案 · 1–4 评分",
-	"study.session.keys.writing": "逐笔书写每个字，或输入这个词后按 Enter · 写完后按 1–4 评分",
+	"study.session.keys.writing": "逐笔书写每个字，或输入这个词后按 Enter · 完成后按 1–4 评分",
 	"study.session.keysCustom": "你使用的是自定义按键：按 {key} 查看",
 	"study.session.keysCustomNoHelp": "你使用的是自定义按键：可在“设置 → 键盘与查词”中查看",
 	"study.session.keysHint": "{keys} · H 显示提示",

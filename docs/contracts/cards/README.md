@@ -454,17 +454,21 @@ reader, low dexterity; the 2026-12-16 accessibility check, item 8). Web: `lib/fe
 
 - **The card:** the same kind, ids and prompt as a drawn writing card (the word with each character to write as a box,
   the meaning); a text field instead of the pad. Enter checks (never while an IME composition is open); the docked
-  primary is *Check*, or *Show answer* while the field is empty. No stroke data is loaded, so a character the pad
-  cannot load is no dead end: the card offers *Type instead* then too.
+  primary is *Check*, or *Show answer* while the field is empty. The typed card loads no stroke data itself, so a first
+  character the pad could not load (offline, an evicted cache) is no dead end: the card offers *Type instead* then
+  too. The session still offers a writing card only for characters with stroke data (eligibility), in either mode.
 - **Checking** (`check`): the typed text and the card's written form, both normalised like a dictation answer
   (`dictation.json` `normalise`); only the written form the card shows is right, not a variant. Marks are dictation's.
   A character to write is a mistake when any of its places in the written form is marked missing.
 - **Result** (`check[].expect.result`): right is Good (3); wrong is Again (1) with `meta.mistakes` the missed
   characters (at least 1); nothing typed is Again with `meta.hints` one per character, as *Show strokes* on each.
 - **Setting** (`settings`): the workspace-settings key `writing` `{answer: "draw" | "type"}` (`settings/README.md`),
-  anything but `"type"` is draw. A card switches with *Type instead* or *Draw instead* while nothing is drawn or typed;
-  the switch is not stored.
-- **Counts:** as a drawn writing card (same kind and mode); a client that cannot type answers it by drawing.
+  anything but `"type"` is draw. A card switches with *Type instead* only before any drawn work counts (a stroke, a
+  stroke hint, *Show strokes*, a finished character), and back with *Draw instead* only while nothing was ever typed
+  (an input method's candidates show the characters); so no switch drops a hint or a mistake. The switch is not
+  stored: a card shown again under Back opens in the setting's mode.
+- **Counts:** as a drawn writing card (same kind and mode), the character mastery map included; a client that cannot
+  type answers it by drawing.
 
 ## Speaking (`speaking.json`, #136)
 

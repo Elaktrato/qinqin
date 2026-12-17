@@ -336,6 +336,16 @@ describe('WritingCard answered by typing', () => {
 		await fireEvent.input(field, { target: { value: '你' } });
 		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
 		await fireEvent.input(field, { target: { value: '' } });
+		// Typed once, the candidates showed the characters: no way back.
+		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
+	});
+
+	it('Draw instead goes back to the pad while nothing was typed', async () => {
+		typeWorkspace('draw');
+		renderTyped();
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		await fireEvent.click(screen.getByRole('button', { name: 'Type instead' }));
+		await screen.findByLabelText('Type the word');
 		await fireEvent.click(screen.getByRole('button', { name: 'Draw instead' }));
 		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
 		expect(screen.queryByLabelText('Type the word')).toBeNull();

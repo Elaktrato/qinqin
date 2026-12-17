@@ -5,8 +5,8 @@ read. This page lists what is there, how to study without a mouse or a pen, and 
 
 ## What qinqin checks
 
-Every page of the web app is checked against WCAG 2.2 level AA in CI with axe, at phone and desktop width, in qinqin
-Day and Night and, on the core screens, in Deep and both high-contrast themes. The check also covers states a page
+Every page of the web app is checked against WCAG 2.2 level AA in CI with axe: in qinqin Day at phone and desktop
+width, in Night at phone width and, on the core screens, in Deep and both high-contrast themes. The check also covers states a page
 load never shows: both sides of the Vocab, Reverse and writing cards (drawn and typed), a Word Salad card with a
 tile placed, the study window, the reader's lookup popup and phone sheet, the account menu, the shortcuts overlay and
 the browser add-on's pages. Any finding fails the build, best-practice rules included. The answer side of the other
@@ -46,17 +46,19 @@ of what sounds wrong are welcome as issues.
   the interface language.
 - A grade button is named by what it shows ("Good 10m"), so voice control finds it, and a screen reader hears the
   rest ("next review in 10 minutes, key 3"); after a grade a short message confirms it.
-- Changes made with buttons instead of a drag are read out ("学校 moved to position 2 of 3").
+- Moves made with buttons or keys instead of a drag are read out ("Japanese is now 2 of 3.", "学校 moved to position 2
+  of 3").
 - The writing pad reads out each accepted stroke and each mistake.
 
 ## Writing without drawing
 
 Chinese and Japanese writing cards are drawn on the writing pad, which needs a mouse, a finger or a pen. When drawing is not possible for you, **type** writing cards
 instead: Settings → Study → More study options → **Writing cards** → **Type the word**, for every writing card of the
-workspace, or **Type instead** on a single card before you draw a stroke. Type the whole word with your keyboard or an
+workspace, or **Type instead** on a single card before you draw a stroke or take a stroke hint. Type the whole word with your keyboard or an
 input method (pinyin, kana) and press Enter: each character is checked and the answer marks the wrong ones
 ([Flashcards: study sessions](Flashcards-study-sessions#card-types)). Choosing a character among an input method's
-candidates is easier than drawing it from memory, so typed cards are Good when right and never Hard.
+candidates is easier than drawing it from memory, so typed cards are Good when right and never Hard. A typed review
+counts like a drawn one, also on the character mastery map.
 
 The scripts trainer's kana have a **Type** mode beside **Write** ([Scripts trainer](Scripts-trainer)).
 
