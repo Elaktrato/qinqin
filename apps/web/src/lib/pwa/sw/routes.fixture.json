@@ -956,6 +956,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/milestones/community",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/notifications",
 		"access": "user"
 	},

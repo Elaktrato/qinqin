@@ -1170,6 +1170,9 @@ export interface ApiAnswers {
 	};
 	'GET /api/me/time-zone': TimeZoneJSON;
 	'PUT /api/me/time-zone': TimeZoneJSON;
+	'GET /api/milestones/community': {
+		instants: Record<string, string[]>;
+	};
 	'GET /api/notifications': {
 		items: NotifyItem[];
 		unread: number;

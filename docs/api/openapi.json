@@ -41040,6 +41040,55 @@
 				"x-qinqin-owner": "self"
 			}
 		},
+		"/api/milestones/community": {
+			"get": {
+				"description": "Serves GET /api/milestones/community: the instants behind the caller's Community achievements, {instants}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the RFC 3339 instants of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.",
+				"operationId": "get_api_milestones_community",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"instants": {
+											"additionalProperties": {
+												"items": {
+													"type": "string"
+												},
+												"type": "array"
+											},
+											"type": "object"
+										}
+									},
+									"required": [
+										"instants"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The instants behind the caller's Community achievements, {instants}: per family…",
+				"tags": [
+					"milestones"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
 		"/api/notifications": {
 			"get": {
 				"description": "Serves GET /api/notifications: {items, unread}, the caller's newest items (people out of reach left out), each friend request with its open request (null once answered or expired).",
@@ -46663,6 +46712,9 @@
 		},
 		{
 			"name": "me"
+		},
+		{
+			"name": "milestones"
 		},
 		{
 			"name": "notifications"

@@ -20,6 +20,7 @@ vi.mock('#lib/api/schemes.ts', () => ({
 	getSchemeEntries: vi.fn(),
 	fetchSchemeCharacters: vi.fn()
 }));
+vi.mock('#lib/api/communityMilestones.ts', () => ({ loadCommunityInstants: vi.fn() }));
 vi.mock('#lib/features/courses/courseData.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/courses/courseData.ts')>()),
 	workspaceCourse: vi.fn()
@@ -36,6 +37,7 @@ import type { ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.
 import { givenTimelines, replayStats } from '#lib/weekly/replay.ts';
 import { workspaceCourse } from '#lib/features/courses/courseData.ts';
 import { testCourse } from '#lib/features/courses/testing/course.ts';
+import { loadCommunityInstants } from '#lib/api/communityMilestones.ts';
 import { levelMilestoneId } from './catalogue';
 import { flushOnOnline, loadMilestones, markSeen } from './loadMilestones';
 import { addPending, readPending } from './seen';
@@ -683,5 +685,65 @@ describe('course milestones (#225)', () => {
 			now: NOW
 		});
 		expect(view.reached.some((r) => r.id.startsWith('course-'))).toBe(false);
+	});
+});
+
+describe('loadMilestones: the Community families (contract 217)', () => {
+	const instants = {
+		'friends-made': ['2026-11-10T10:00:00Z'],
+		'claps-received': [],
+		'deck-importers': [],
+		'challenges-joined': [],
+		'challenges-completed': []
+	};
+
+	it('the full list reads the server and shows the Community area with what is reached', async () => {
+		vi.mocked(loadCommunityInstants).mockResolvedValue(instants);
+		const view = await loadMilestones(ctx.session, WS, {
+			states: ctx.session.features,
+			scope: 'week',
+			board: true,
+			language: 'en',
+			now: NOW
+		});
+		expect(loadCommunityInstants).toHaveBeenCalledTimes(1);
+		const area = view.board?.areas.find((a) => a.area === 'community');
+		expect(area?.rows.map((r) => [r.family, r.reached, r.value])).toEqual([
+			['friends-made', 1, 1],
+			['claps-received', 0, 0],
+			['deck-importers', 0, 0],
+			['challenges-joined', 0, 0],
+			['challenges-completed', 0, 0]
+		]);
+		expect(ids(view.reached)).toContain('friends-made:1');
+	});
+
+	it('offline the rows stay with an unknown value; without social, or off the full list, nothing is asked', async () => {
+		vi.mocked(loadCommunityInstants).mockRejectedValue(new Error('offline'));
+		const off = await loadMilestones(ctx.session, WS, {
+			states: ctx.session.features,
+			scope: 'week',
+			board: true,
+			language: 'en',
+			now: NOW
+		});
+		expect(off.board?.areas.find((a) => a.area === 'community')?.rows.every((r) => r.value === null)).toBe(true);
+		vi.mocked(loadCommunityInstants).mockClear();
+		await loadMilestones(ctx.session, WS, {
+			states: ctx.session.features,
+			scope: 'home',
+			language: 'en',
+			now: NOW
+		});
+		ctx.session.permissions.set({ social: { allowed: false } } as never);
+		const denied = await loadMilestones(ctx.session, WS, {
+			states: ctx.session.features,
+			scope: 'week',
+			board: true,
+			language: 'en',
+			now: NOW
+		});
+		expect(loadCommunityInstants).not.toHaveBeenCalled();
+		expect(denied.board?.areas.some((a) => a.area === 'community')).toBe(false);
 	});
 });

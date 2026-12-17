@@ -33,6 +33,10 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
   `expect` lists **every** reached id of the enabled families with `reachedAt` (RFC 3339 UTC) and `reachedDay`,
   by `reachedAt`, ties in catalogue order; a missing or an extra id is a failure. Decoded by `reached.test.ts` (log families) and `replayReached.test.ts`
   (replay families).
+- `community.json` — the Community families (contract 217, "Community"): each family's server cap and what it
+  counts, the answer of `GET /api/milestones/community`, and cases `{instants, reached, totals}`. Decoded by
+  `community.test.ts`, `server/internal/socialmilestones/contract_test.go` and
+  `server/internal/api/contract_community_milestones_test.go`.
 - `course.json` — the course families (#225): cases `{name, note, history, now, course, events, expect}`: the part of
   a filled course the rule reads, the workspace's `course` events, and **every** reached course id with `reachedAt` and
   `reachedDay`, ties in catalogue order. Decoded by `courseReached.test.ts`.
@@ -385,6 +389,30 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
   null.
 - Ruling: a locked course unit that was done by a skip stays locked (the unit rule above) — cost: a placement
   leaves the skipped units locked in the list.
+
+## Community (contract 217, `community.json`)
+
+Five more families, appended after `comeback`, all `source: social`, `requires: social`, unit `count`, `<family>:<n>`
+ids. `requires: social` is the session's `social` permission (#319, `group-permissions/keys.json`), not a feature
+switch; `enabledFamilies` takes it as `social` (off when not given). They count the person's own rows of the social
+features, so they are account-wide: every workspace shows the same values.
+
+| Family | Thresholds | Counts (the server's instant of each unit) |
+| --- | --- | --- |
+| `friends-made` | 1, 3, 5, 10, 25 | each friend, at the friendship's start |
+| `claps-received` | 1, 10, 50, 100, 250, 500 | each clap by someone else on the person's activity feed items (#335) |
+| `deck-importers` | 1, 5, 10, 25, 50, 100 | each other person, at their first import of any deck the person shared (#336) |
+| `challenges-joined` | 1, 5, 10, 25 | each group challenge the person is in, at joining (#334; leaving drops it) |
+| `challenges-completed` | 1, 3, 5, 10, 25, 50 | each challenge that ended before the person's today with their target met, at the last second of its end date in their learner days |
+
+- `GET /api/milestones/community` (gated by `social`, 403 when denied; never cached by the service worker) answers
+  `{instants}`: per family the RFC 3339 instants of its units, oldest first, at most the family's highest tier.
+- Tier n is reached at the n-th instant, on that instant's learner day; the family's value is the number of
+  instants. A unit that goes away (a friendship ended, a challenge left, a clap taken back) is no longer counted, so
+  a tier reached before can be reached again later at another instant; a seen row keeps its first `reachedDay`.
+- Only the full list (`board: true`) reads them, so Home and the Week tab never wait on the network. Offline or on
+  an error the rows stay in the list with an unknown value. A reached one that is not seen yet is on the page's card
+  like any other.
 
 ## Backup and restore
 
