@@ -289,8 +289,13 @@ export async function loadMilestones(
 			replay = replayTotals(replayed);
 			reached = [...reached, ...replayed].sort((a, b) => a.at - b.at);
 		}
-		if (courseFamilies(families).size > 0 && data.courseEvents.length > 0) {
-			const course = await shownWorkspaceCourse(session, { id: workspaceId, language: opts.language });
+		// The full list (week scope) shows the course before its first event too; then a course that cannot be read is none.
+		const started = data.courseEvents.length > 0;
+		if (courseFamilies(families).size > 0 && (started || opts.scope === 'week')) {
+			const ws = { id: workspaceId, language: opts.language };
+			const course = started
+				? await shownWorkspaceCourse(session, ws)
+				: await shownWorkspaceCourse(session, ws).catch(() => null);
 			if (course !== null) {
 				names = new Map([...names, ...courseNames(course, getLanguage())]);
 				const fromCourse = reachedFromCourse(course, data.courseEvents, day, now);

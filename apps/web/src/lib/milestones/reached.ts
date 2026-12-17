@@ -7,7 +7,7 @@
 // memoised. Rule and fixtures: docs/contracts/milestones/ (reached.json).
 
 import type { StudyEvent } from '#lib/events/index.ts';
-import { readSeconds } from '#lib/stats/readingTime.ts';
+import { bookIdOf, readSeconds } from '#lib/stats/readingTime.ts';
 import { streakRuns } from '#lib/studycore/exp.ts';
 import { courseStepOf } from '#lib/studycore/courseCounting.ts';
 import { drillOfType, parseDrillAnswer } from '#lib/studycore/drills.ts';
@@ -78,12 +78,6 @@ export function journalEntryId(payload: unknown): string | null {
 	return typeof id === 'string' && id !== '' ? id : null;
 }
 
-/** The text a `read` payload names: a positive integer `bookId`, else null. */
-function readBookId(payload: unknown): number | null {
-	const id = (payload as { bookId?: unknown } | null)?.bookId;
-	return typeof id === 'number' && Number.isInteger(id) && id > 0 ? id : null;
-}
-
 /** Thresholds of a family, crossed in order as the running value grows. */
 class Crossings {
 	private next = 0;
@@ -126,7 +120,7 @@ function compute(input: LogInputs): Reached[] {
 		if (event.type === 'read') {
 			const seconds = readSeconds(event.payload);
 			if (seconds > 0)
-				items.push({ at, id: String(event.id), kind: 'read', seconds, bookId: readBookId(event.payload) });
+				items.push({ at, id: String(event.id), kind: 'read', seconds, bookId: bookIdOf(event.payload) });
 		} else if (event.type === 'journal') {
 			const entryId = journalEntryId(event.payload);
 			if (entryId !== null) items.push({ at, id: String(event.id), kind: 'journal', entryId });

@@ -274,8 +274,8 @@ ties in catalogue order: family order, then the higher threshold first, level id
   `card`). Home's card is then built only from the unseen milestones reached **after** that stamp, so it returns
   only for a newer milestone, and another workspace's older unseen ones stay off Home (they are still "New" in
   its history, and following the history link is the way to them).
-- Home computes the log families only (reviews, words studied, streak, days active, reading, journal); Stats →
-  Week computes every family (it already has the replay and the character universe).
+- Home computes the log families (every `source: log` family, the full list's included) and the course families;
+  Stats → Week and Progress → Milestones compute every family (they already have the replay and the character universe).
 - History (Progress → Milestones, `/stats/milestones`, #363; `/stats/week#milestones` leads there): every seen milestone (stored `reachedDay`, else the derived day, else
   `seenAt`'s learner day, else left out) plus every unseen reached one (derived day, marked "New"), newest day
   first, then catalogue order; unknown ids left out. The week's summary lists the history items whose day lies
@@ -334,7 +334,7 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
 | `weekend-warrior` | 4, 12, 26, 52 | none | weekends (Saturday and the Sunday after it) with both dates `days-active` dates |
 | `day-reviews` | 100, 300, 500, 1000 | `flashcards` | the most valid reviews on one learner date (vacation dates included) |
 | `early-bird` | 1, 10, 30 | none | dates with a study item from 05:00 to before 07:00 |
-| `night-owl` | 1, 10, 30 | none | dates with a study item from 23:00 to before 03:00 |
+| `night-owl` | 1, 10, 30 | none | nights with a study item from 23:00 to before 03:00; a night is the date of its evening (00:00–03:00 counts for the date before) |
 | `comeback` | 1 | none | `days-active` dates with at least 7 non-vacation dates since the previous one |
 
 - A **study item** is a valid review, a grammar run, a drill answer, a practice answer or a `course` event (the
@@ -356,8 +356,8 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
 
 ### The list
 
-- One **row** per enabled family (one per installed level for `level-complete`; the course families only when the
-  workspace's course is held), with its **tiers** lowest first: the thresholds, a level its one id, `course-unit`,
+- One **row** per enabled family (one per installed level for `level-complete`; the course families only when this device
+  holds the workspace's course: Progress → Milestones reads it also before the first course event), with its **tiers** lowest first: the thresholds, a level its one id, `course-unit`,
   `course-section`, `course-script` the course's units, sections and scripts in course order, `course-started` and
   `course-graduated` one id. A family with no tier (no scripts, a level of size 0) has no row.
 - A tier is **reached** when its id is in the history (seen or derived, "ever reached", above); its day is the

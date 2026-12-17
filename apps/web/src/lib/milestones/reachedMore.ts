@@ -26,7 +26,7 @@ const HOUR = 3_600_000;
 /** Early bird: a study item from 05:00 to before 07:00 of the learner's day. */
 const EARLY_FROM = 5 * HOUR;
 const EARLY_TO = 7 * HOUR;
-/** Night owl: a study item from 23:00 to before 03:00. */
+/** Night owl: a study item from 23:00 to before 03:00 (one night: the evening's date). */
 const LATE_FROM = 23 * HOUR;
 const LATE_TO = 3 * HOUR;
 /** Comeback: a day active after at least this many non-vacation dates without one. */
@@ -172,8 +172,10 @@ export function morePass(
 				totals['early-bird'] = earlyDates.size;
 				c.early?.reach(earlyDates.size, item.at, date);
 			}
-			if ((into >= LATE_FROM || into < LATE_TO) && !lateDates.has(date)) {
-				lateDates.add(date);
+			// A night belongs to the evening it starts on: 00:00–03:00 counts for the date before.
+			const night = into >= LATE_FROM ? date : into < LATE_TO ? addDays(date, -1) : null;
+			if (night !== null && !lateDates.has(night)) {
+				lateDates.add(night);
 				totals['night-owl'] = lateDates.size;
 				c.late?.reach(lateDates.size, item.at, date);
 			}
