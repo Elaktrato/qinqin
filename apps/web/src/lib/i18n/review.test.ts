@@ -227,6 +227,14 @@ describe('i18n-review command line', () => {
 			'1 de strings recorded as checked by Cleo\n'
 		);
 		expect(readRecord('de', f.reviewDir)['app.b'].by).toBe('Cleo');
+
+		// The English of app.b changes after the merge: marking that merge now leaves app.b alone.
+		f.write(join(f.messagesDir, 'en', 'app.json'), { 'app.a': 'Apple', 'app.b': 'Bread roll' });
+		git('commit', '-qam', 'english reworded');
+		expect(run(['mark', 'de', '--by', 'Dan', '--changed-since', `${merge}^1`, '--to', merge], opts)).toBe(
+			'0 de strings recorded as checked by Dan\n'
+		);
+		expect(readRecord('de', f.reviewDir)['app.b'].by).toBe('Cleo');
 	});
 
 	it('mark refuses a missing value, two selectors, an empty area and --to alone', () => {

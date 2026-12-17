@@ -167,7 +167,7 @@ export function writeRecord(lang, record, reviewDir = REVIEW_DIR) {
  * Keys whose text in `lang` differs from the one where the current branch left git `ref` (`git merge-base ref HEAD`,
  * so commits that only `ref` has do not count), web and mail strings. A ref git does not know is an error.
  */
-function changedSince(lang, ref, to, messagesDir, mailDir, current) {
+function changedSince(lang, ref, to, messagesDir, mailDir, current, en) {
 	const git = (cwd, ...a) =>
 		execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 	const known = (rev, flag) => {
@@ -180,13 +180,16 @@ function changedSince(lang, ref, to, messagesDir, mailDir, current) {
 	known(ref, '--changed-since');
 	if (to) known(to, '--to');
 	const base = git(messagesDir, 'merge-base', ref, to ?? 'HEAD').trim();
-	const dir = join(messagesDir, lang);
-	const files = readdirSync(dir)
-		.filter((f) => f.endsWith('.json'))
-		.map((f) => join(dir, f));
-	if (existsSync(join(mailDir, `${lang}.json`))) files.push(join(mailDir, `${lang}.json`));
+	const filesOf = (l) => {
+		const dir = join(messagesDir, l);
+		const out = readdirSync(dir)
+			.filter((f) => f.endsWith('.json'))
+			.map((f) => join(dir, f));
+		if (existsSync(join(mailDir, `${l}.json`))) out.push(join(mailDir, `${l}.json`));
+		return out;
+	};
 	/** The strings of `files` at `rev`; a file not committed, or not there at `rev`, adds nothing. */
-	const at = (rev) => {
+	const at = (rev, files = filesOf(lang)) => {
 		const out = {};
 		for (const file of files) {
 			const cwd = dirname(file);
@@ -203,9 +206,11 @@ function changedSince(lang, ref, to, messagesDir, mailDir, current) {
 	};
 	const old = at(base);
 	if (to) {
-		// What `to` changed, and only where the text now is still the one `to` brought.
+		// What `to` changed, and only where the text now is still the one `to` brought and the English is still the
+		// one the translator saw at `to` (a string whose English changed since stays english-changed).
 		const then = at(to);
-		return Object.keys(then).filter((k) => old[k] !== then[k] && current[k] === then[k]);
+		const enThen = at(to, filesOf('en'));
+		return Object.keys(then).filter((k) => old[k] !== then[k] && current[k] === then[k] && enThen[k] === en[k]);
 	}
 	return Object.keys(current).filter((k) => old[k] !== current[k]);
 }
@@ -269,7 +274,7 @@ export function run(argv, { messagesDir = MESSAGES_DIR, mailDir = MAIL_DIR, revi
 		else if (area) {
 			keys = Object.keys(catalogue).filter((k) => k.startsWith(`${area}.`));
 			if (!keys.length) throw new Error(`no ${lang} strings in area ${area}`);
-		} else if (ref) keys = changedSince(lang, ref, to, messagesDir, mailDir, catalogue);
+		} else if (ref) keys = changedSince(lang, ref, to, messagesDir, mailDir, catalogue, en);
 		else throw new Error('mark needs --keys, --area or --changed-since');
 		const unknown = keys.filter((k) => catalogue[k] === undefined);
 		if (unknown.length) throw new Error(`not translated in ${lang}: ${unknown.join(', ')}`);
