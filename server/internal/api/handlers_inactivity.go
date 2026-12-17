@@ -74,7 +74,8 @@ func (s *adminAPI) writeInactivity(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, inactivityView{Policy: p, Suggested: inactivity.Suggested(), Mail: mailOK, Exempt: exempt})
 }
 
-// handleAdminInactivity serves GET /api/admin/inactivity.
+// handleAdminInactivity serves GET /api/admin/inactivity: the inactive-account policy, the
+// suggested policy, whether its warning mails can be sent, and the accounts marked exempt.
 func (s *adminAPI) handleAdminInactivity(w http.ResponseWriter, r *http.Request) {
 	s.writeInactivity(w, r)
 }

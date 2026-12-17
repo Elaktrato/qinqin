@@ -318,7 +318,9 @@ func (s *server) adminGroupID(w http.ResponseWriter, r *http.Request) (int64, bo
 	return id, true
 }
 
-// handleAdminGetGroupPermissions serves GET /api/admin/groups/{id}/permissions.
+// handleAdminGetGroupPermissions serves GET /api/admin/groups/{id}/permissions: the group's
+// permission settings, each key with its value, whether a group admin narrowed it, the server
+// default and the effective grant.
 func (s *adminAPI) handleAdminGetGroupPermissions(w http.ResponseWriter, r *http.Request) {
 	id, ok := s.adminGroupID(w, r)
 	if !ok {

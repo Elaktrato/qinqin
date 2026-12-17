@@ -527,6 +527,8 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 	return io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
 }
 
+// handleHealthz serves GET /healthz: the liveness check for load balancers and container health
+// checks; always 200 with the text ok, no session needed.
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte("ok"))
 }

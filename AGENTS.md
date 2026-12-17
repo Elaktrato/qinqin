@@ -63,7 +63,9 @@ Run `make lint` and `make test` before you call a change done. Never run two web
   [Development › When you add a route](docs/wiki/Development.md#when-you-add-a-route) (route table, regenerated
   fixtures, service-worker cache decision, API docs) and
   [› When you add a feature or a language](docs/wiki/Development.md#when-you-add-a-feature-or-a-language).
-- **API types** (#458): after changing a handler's answer or body, run `go run ./tools/apitypes` from `server/`; a
+- **API types and docs** (#458): after changing a route, a handler's doc comment, answer or body, run `go run ./tools/apitypes`
+  from `server/` (it also writes `docs/api/openapi.json` and fails on a handler without a doc comment saying what the
+  route does), then `node scripts/gen-api-docs.mjs` (the wiki's API pages); a
   web `api()` call names its route (`api<T, 'GET /api/x'>`) so the type check holds `T` to the Go answer
   ([Development › When you add a route](docs/wiki/Development.md#when-you-add-a-route)).
 - **Migrations**: after adding one under `server/internal/db/migrations`, run `go run ./tools/schemadoc` from

@@ -28,6 +28,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
+  the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
@@ -194,6 +196,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
   the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
   **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
+- **Every API route is documented, generated from the code.** The new wiki pages
+  [API endpoints](https://github.com/Elaktrato/qinqin/wiki/API-Endpoints) and
+  [API types](https://github.com/Elaktrato/qinqin/wiki/API-Types) say what each route does, who may call
+  it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
+  clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
+  CI fails on a route without a description.
 
 ## Security
 

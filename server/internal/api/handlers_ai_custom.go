@@ -82,7 +82,10 @@ func privateOrNever(raw string, err error) error {
 	return err
 }
 
-// handleCreateCustomProvider serves POST /api/ai/custom-providers.
+// handleCreateCustomProvider serves POST /api/ai/custom-providers {name, baseUrl, defaultModel,
+// ...}: an administrator adds a custom OpenAI-compatible AI endpoint everyone may then use (201
+// with the provider); refused while custom endpoints are off, and an endpoint at a private address
+// only where the server allows it.
 func (s *studyAPI) handleCreateCustomProvider(w http.ResponseWriter, r *http.Request) {
 	if !s.customEndpointsOn(w, r) {
 		return

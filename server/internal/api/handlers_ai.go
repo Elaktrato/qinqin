@@ -181,7 +181,9 @@ func (s *server) aiUsable() error {
 	return nil
 }
 
-// handleAIStatus serves GET /api/ai/status.
+// handleAIStatus serves GET /api/ai/status: the caller's AI state: their stored keys, the active
+// provider and its models, this month's usage, whether AI is available (and the reason when not),
+// and its source, their own key or the server's with the budget left (#342).
 func (s *studyAPI) handleAIStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st, err := s.aiStatus(r.Context(), u.ID)
@@ -200,7 +202,11 @@ type providerOut struct {
 	Host string `json:"host,omitempty"`
 }
 
-// handleAIProviders serves GET /api/ai/providers.
+// handleAIProviders serves GET /api/ai/providers: the AI providers the caller can pick, built-in
+// and the server's custom endpoints ({providers}; a custom endpoint shows its host, its full base
+// URL only to administrators, a built-in never), canManageCustom (an administrator on a server that
+// allows custom endpoints) and privateAllowed (whether custom endpoints may point at private
+// addresses).
 func (s *studyAPI) handleAIProviders(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	out := struct {
@@ -378,7 +384,8 @@ func (s *studyAPI) handleTestAIKey(w http.ResponseWriter, r *http.Request) {
 	s.writeAIStatus(w, r, u.ID)
 }
 
-// handleSetActiveAI serves PUT /api/ai/active.
+// handleSetActiveAI serves PUT /api/ai/active {provider}: the caller picks which of their AI
+// providers with a stored key the AI features use.
 func (s *studyAPI) handleSetActiveAI(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
