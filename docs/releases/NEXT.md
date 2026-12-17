@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
+  `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
+  (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;
+  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-on-weblate)).
 - **Audio files and automatic subtitles on the video page.** Read → Add text → **Watch a video or listen to audio
   with subtitles** now plays audio files too, such as a downloaded podcast episode (.mp3, .m4a, ...), with the same
   clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech
@@ -42,7 +46,6 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
   sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
   reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
-
 - **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
   tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
