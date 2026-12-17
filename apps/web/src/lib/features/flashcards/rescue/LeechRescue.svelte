@@ -277,7 +277,7 @@
 
 	.chars {
 		color: var(--text);
-		font-size: 1.25rem;
+		font-size: var(--font-size-l);
 	}
 
 	.pair {
