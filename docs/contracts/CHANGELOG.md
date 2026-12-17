@@ -55,7 +55,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `kanjidic2` and `unihan` refuse it. A Yomitan dictionary's gloss language is its `index.json` `targetLanguage`
   (normalised; `en` when absent or not a language code). A non-English `jmdict` pack whose file has no gloss in
   that language at all (`JMdict_e`) is refused (`ErrInvalidPack`: use the full multilingual `JMdict.gz`). In such a
-  pack a sense without `<pos>` takes the part of speech of the kept sense before it, else the union of the entry's.
+  pack a sense without `<pos>` takes the part of speech of the kept sense before it, else the union of the entry's,
+  and the first kept sense takes the `uk` tag of the entry's first sense (display form, "usually kana").
 - **Changed: `packages/schemas.json`.** The `lexicon` package is format 2 (its `dictionaries` table has
   `gloss_language`); a format 1 lexicon package is rebuilt at the next reconcile.
 

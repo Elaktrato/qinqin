@@ -120,13 +120,14 @@ func TestJMdictGlossLanguageKeepsItsGlosses(t *testing.T) {
 	}
 	iru := lexiconEntry(t, sqlDB, "1577980")
 	// Only the second sense has a Spanish gloss; it keeps its own
-	// structure (stagr as a reading tag, misc, xref).
+	// structure (stagr as a reading tag, misc, xref) and takes the
+	// German-only first sense's uk, as the first kept sense.
 	if len(iru.Senses) != 1 {
 		t.Fatalf("いる senses = %+v, want 1", iru.Senses)
 	}
 	s := iru.Senses[0]
 	if !reflect.DeepEqual(s.Glosses, []string{"quedarse"}) || !reflect.DeepEqual(s.Xrefs, []string{"ある・1"}) ||
-		!reflect.DeepEqual(s.Tags, []string{lexicon.TagReading + "いる"}) {
+		!reflect.DeepEqual(s.Tags, []string{lexicon.TagReading + "いる", "uk"}) {
 		t.Errorf("いる sense = %+v", s)
 	}
 	// The entry's uk comes from every sense, whatever the gloss language:
@@ -420,5 +421,40 @@ func TestJMdictGlossPackWithoutItsLanguage(t *testing.T) {
 	var n int
 	if err := sqlDB.QueryRow(`SELECT COUNT(*) FROM dictionaries WHERE pack_id = 'jmdict-es'`).Scan(&n); err != nil || n != 0 {
 		t.Errorf("dictionaries jmdict-es = %d (err %v), want none", n, err)
+	}
+}
+
+// TestJMdictGlossPackUsuallyKana: real JMdict states uk on the English
+// first sense only, and senses load by dictionary, so a non-English pack's
+// first kept sense takes the entry's first sense's uk. 下さる then shows
+// as くださる with the Spanish pack alone and in either install order, as
+// with the English pack alone.
+func TestJMdictGlossPackUsuallyKana(t *testing.T) {
+	for name, packs := range map[string][][2]string{
+		"en alone":   {{"jmdict", ""}},
+		"es alone":   {{"jmdict-es", "es"}},
+		"es then en": {{"jmdict-es", "es"}, {"jmdict", ""}},
+		"en then es": {{"jmdict", ""}, {"jmdict-es", "es"}},
+	} {
+		sqlDB := dbtest.Open(t)
+		for _, p := range packs {
+			importLangSenses(t, sqlDB, p[0], p[1])
+		}
+		e := lexiconEntry(t, sqlDB, "1184270")
+		if got := e.DisplayForm(""); got != "くださる" {
+			t.Errorf("%s: 下さる display form = %q, want くださる", name, got)
+		}
+		for _, s := range e.Senses {
+			if strings.Join(s.Glosses, "; ") == "dar" && !reflect.DeepEqual(s.Tags, []string{"uk"}) {
+				t.Errorf("%s: Spanish sense tags = %v, want [uk]", name, s.Tags)
+			}
+		}
+	}
+	// The English pack keeps its own tags.
+	en := dbtest.Open(t)
+	importLangSenses(t, en, "jmdict", "")
+	want := []senseView{{[]string{"to give"}, []string{"v5aru", "vt"}, []string{"hon", "uk"}}}
+	if got := senseViews(lexiconEntry(t, en, "1184270")); !reflect.DeepEqual(got, want) {
+		t.Errorf("下さる (en) senses = %+v, want %+v", got, want)
 	}
 }

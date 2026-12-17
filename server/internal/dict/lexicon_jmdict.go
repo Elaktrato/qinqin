@@ -156,7 +156,8 @@ func streamJMdict(r io.Reader, fn func(jmdictEntry) error) error {
 // senses unless there is a new part-of-speech indicated"); in a
 // non-English pack only a kept sense's <pos> carries on, and a kept sense
 // with none stated before it gets the union of the entry's parts of speech
-// (misc tags stay per sense). Pri is the best score among forms and readings; a uk word's kanji forms follow
+// (misc tags stay per sense, but the first kept sense takes the entry's
+// first sense's uk). Pri is the best score among forms and readings; a uk word's kanji forms follow
 // the rK-exempt rule of ParseJMdict (see kanjiFormScore).
 func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Entry, error) {
 	pk := lang.For(language)
@@ -225,6 +226,15 @@ func jmdictLexiconEntry(x jmdictEntry, language, glossCode string) (*lexicon.Ent
 	}
 	if len(e.Senses) == 0 {
 		return nil, fmt.Errorf("jmdict: entry %d carries no %s glosses: %w", x.EntSeq, glossCode, errNoGlosses)
+	}
+	// Usually kana is read from the first sense (lexicon.Entry.DisplayForm,
+	// the lookup's "usually kana" tag). Real JMdict states it on the
+	// English first sense, and the other languages' senses carry no misc:
+	// in a non-English pack the first kept sense takes the entry's first
+	// sense's uk, so the word shows in kana whichever pack is installed.
+	if !english && len(x.Senses) > 0 && slices.Contains(entityNames(x.Senses[0].Misc), "uk") &&
+		!slices.Contains(e.Senses[0].Tags, "uk") {
+		e.Senses[0].Tags = append(e.Senses[0].Tags, "uk")
 	}
 	e.UK = senseUK
 

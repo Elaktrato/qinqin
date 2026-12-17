@@ -7,6 +7,9 @@
 <!ENTITY n "noun (common)">
 <!ENTITY adj-na "adjectival nouns or quasi-adjectives (keiyodoshi)">
 <!ENTITY col "colloquial">
+<!ENTITY v5aru "Godan verb - -aru special class">
+<!ENTITY hon "honorific or respectful (sonkeigo) language">
+<!ENTITY uk "word usually written using kana alone">
 ]>
 <JMdict>
 <entry>
@@ -27,5 +30,13 @@
 <sense><pos>&n;</pos><gloss>the same thing</gloss></sense>
 <sense><pos>&n;</pos><gloss xml:lang="spa">lo mismo</gloss></sense>
 <sense><gloss xml:lang="spa">igual</gloss></sense>
+</entry>
+<entry>
+<ent_seq>1184270</ent_seq>
+<k_ele><keb>下さる</keb><ke_pri>ichi1</ke_pri></k_ele>
+<r_ele><reb>くださる</reb><re_pri>ichi1</re_pri></r_ele>
+<sense><pos>&v5aru;</pos><pos>&vt;</pos><misc>&hon;</misc><misc>&uk;</misc><gloss>to give</gloss></sense>
+<sense><gloss xml:lang="ger">geben</gloss></sense>
+<sense><gloss xml:lang="spa">dar</gloss></sense>
 </entry>
 </JMdict>
