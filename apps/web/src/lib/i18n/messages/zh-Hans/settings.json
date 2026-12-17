@@ -310,7 +310,7 @@
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "每段音频只生成一次，并为你保存在此服务器上，总计最多 200 MB；存满后，最久未播放的音频会先被删除。AI 音频不包含在服务器备份或导出中，并会随你的账户一起删除。",
 	"settings.audio.ai.title": "AI 语音",
-	"settings.audio.ai.usage": "此服务器上为你的账户保存的 AI 音频：{used} MB / {cap} MB",
+	"settings.audio.ai.usage": "此服务器上为你的账户保存的 AI 音频：{used} / {cap}",
 	"settings.audio.ai.voice": "音色",
 	"settings.audio.autoplay": "显示答案时播放音频",
 	"settings.audio.deviceVoice": "没有录音时使用设备语音",
