@@ -227,9 +227,13 @@ export interface Suspension {
 	reason: string;
 }
 
-/** A bury until tomorrow (#359): the learner day the card is buried for, YYYY-MM-DD. */
+/**
+ * A bury (#359): the learner day the card is buried from, YYYY-MM-DD, and with a leech rescue's rest the last day it
+ * stays buried (inclusive; absent: `day` alone, "Not today").
+ */
 export interface Bury {
 	day: string;
+	until?: string;
 }
 
 /** The parsed `limits:*` rows of one workspace. */

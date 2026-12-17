@@ -5,7 +5,7 @@
 
 import { formatDay, formatNumber, formatRelative } from '#lib/i18n/format.ts';
 import { t } from '#lib/i18n/index.ts';
-import { daysBetweenDates } from '#lib/time/studyDay.ts';
+import { addDays, daysBetweenDates } from '#lib/time/studyDay.ts';
 import { GENERAL_DECK_ID, type StudyCardKind } from '#lib/studycore/types.ts';
 import type { BulkChange } from '../commands/bulk';
 import type { BrowseRow } from './browseRows';
@@ -132,6 +132,10 @@ export function doneText(change: BulkChange, count: number, deckName: string): s
 			return t('flashcards.browse.done.untagged', { count, tag: change.tag.trim() });
 		case 'delete':
 			return t('flashcards.browse.done.deleted', { count });
+		case 'rest':
+			return t('flashcards.rescue.done.rested', { count, day: formatDay(addDays(change.until, 1)) });
+		case 'restart':
+			return t('flashcards.rescue.done.restarted', { count });
 	}
 }
 

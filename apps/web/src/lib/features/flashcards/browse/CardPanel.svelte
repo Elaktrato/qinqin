@@ -2,8 +2,9 @@
 	// One card in the card browser (#305; v0.11.0 CardDetail board, #360): the word and its kind, its tags (levels
 	// first, then its own), SCHEDULE rows (state, due, stability and difficulty, lapses, reviews, decks), HISTORY as
 	// a trail of grade dots with every review one tap further (the reviews before a reset marked), TAGS to add and
-	// remove, and the actions as text at the bottom: Open entry, Reset, Suspend. Suspend, Unsuspend, Reset and the
-	// tags act on this card through the browser's bulk commands, so they are undoable from its toast.
+	// remove, a leech's rescue (LeechRescue), and the actions as text at the bottom: Open entry, Reset, Suspend.
+	// Suspend, Unsuspend, Reset, the tags and the rescue's rest and fresh start act on this card through the browser's
+	// bulk commands, so they are undoable from its toast.
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDateTime, formatDay, formatNumber } from '#lib/i18n/format.ts';
 	import { studyLang, wordReadingLang } from '#lib/i18n/lang.ts';
@@ -18,7 +19,10 @@
 		type TagItem
 	} from '#lib/ui/index.ts';
 	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
+	import { isLeech } from '#lib/studycore/leech.ts';
 	import { normalizeTag } from '#lib/studycore/tags.ts';
+	import LeechRescue from '../rescue/LeechRescue.svelte';
+	import type { RescueChange } from '../rescue/rescue';
 	import type { BrowseRow } from './browseRows';
 	import type { HistoryLine } from './cardHistory';
 	import {
@@ -45,7 +49,9 @@
 		onunsuspend,
 		onreset,
 		ontag,
-		onuntag
+		onuntag,
+		workspaceId,
+		onrescue
 	}: {
 		row: BrowseRow;
 		history: readonly HistoryLine[];
@@ -61,6 +67,10 @@
 		onreset: () => void;
 		ontag: (tag: string) => void;
 		onuntag: (tag: string) => void;
+		/** The card's workspace (the rescue's memory hook note and character cards go there). */
+		workspaceId: number;
+		/** A leech rescue that writes the card (a rest, a fresh start). */
+		onrescue: (change: RescueChange) => void;
 	} = $props();
 
 	const uid = $props.id();
@@ -209,6 +219,13 @@
 			</Field>
 		</form>
 	</section>
+
+	{#if isLeech(row.card)}
+		<section aria-labelledby={`${uid}-rescue`} data-leech-rescue>
+			<SectionHeading id={`${uid}-rescue`} text={t('flashcards.rescue.title')} />
+			<LeechRescue card={row.card} {workspaceId} {language} today={dayEnv.today} {busy} onchange={onrescue} />
+		</section>
+	{/if}
 
 	{#if confirmingReset}
 		<div class="confirm" role="group" aria-label={t('flashcards.browse.reset.title')}>

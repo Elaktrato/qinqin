@@ -7,6 +7,7 @@
 // others count for it. Stored data is never rewritten.
 
 import { cardKey } from './reviewParse';
+import { lastBuriedDay } from './bury';
 import { laterReset } from './reset';
 import { mergeTags } from './tags';
 import { strongerMark } from './leech';
@@ -76,8 +77,11 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		if (merged.suspended === undefined && other.suspended !== undefined) {
 			merged.suspended = { ...other.suspended };
 		}
-		// The latest bury day of the duplicates wins (#359, study/bury.json).
-		if (other.buried !== undefined && (merged.buried === undefined || other.buried.day > merged.buried.day)) {
+		// The bury that ends latest wins (#359, study/bury.json; a rest's `until` is its end).
+		if (
+			other.buried !== undefined &&
+			(merged.buried === undefined || lastBuriedDay(other.buried) > lastBuriedDay(merged.buried))
+		) {
 			merged.buried = { ...other.buried };
 		}
 		// Tags join; the latest reset wins (#305, study/card-browser.json).

@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Leech rescue (contract 210)
+
+- **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
+  (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
+  day or not later than `day` is ignored; merged duplicates keep the bury that ends latest; the forecast puts a rested
+  card's due on the day after `until` at the earliest.
+- **`study/README.md`, "Leech rescue"**: what a leech can get instead of more reviews (a memory hook, its characters
+  as cards, a rest, a fresh start) and what each writes. Web `lib/features/flashcards/rescue/`.
+- **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory
+  hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
+  `mnemonic`); nothing stored but the usage row.
+
 ## Hidden Practice drills (contract 202)
 
 - **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";

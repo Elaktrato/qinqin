@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Leech rescue.** A card you keep failing can now get something other than more reviews: **Rescue it** after the
+  leech line in a session, or the leech's panel in the card browser, offers a memory hook written by your AI provider
+  (kept as your note on the word), cards for the word's characters, a rest of 3, 7 or 14 days, or a fresh start
+  without the `leech` tag.
 - **Setup asks how you want to study.** A new account picks one or more goals (learn words, read real texts, listen
   and speak, write) and only those study modes start on, so the app is calm at first; **Choose each one** lists every
   area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now

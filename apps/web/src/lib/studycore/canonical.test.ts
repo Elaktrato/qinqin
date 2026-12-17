@@ -225,3 +225,13 @@ describe('docs/contracts/study/canonical.json', () => {
 		});
 	}
 });
+
+describe('canonicalCards: buries of duplicates', () => {
+	it('keeps the bury that ends latest, a rest’s last day counting', () => {
+		const rest = card('a', 1, '2026-01-01T00:00:00Z', { buried: { day: '2026-12-17', until: '2026-12-23' } });
+		const later = card('b', 1, '2026-01-02T00:00:00Z', { buried: { day: '2026-12-18' } });
+		expect(canonicalCards([rest, later], []).cards[0].buried).toEqual({ day: '2026-12-17', until: '2026-12-23' });
+		const after = card('b', 1, '2026-01-02T00:00:00Z', { buried: { day: '2026-12-24' } });
+		expect(canonicalCards([rest, after], []).cards[0].buried).toEqual({ day: '2026-12-24' });
+	});
+});

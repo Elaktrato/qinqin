@@ -15,6 +15,8 @@
 	import type { CardHints } from '#lib/features/flashcards/face/cardHints.svelte.ts';
 	import HintScope from '#lib/features/flashcards/face/HintScope.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
+	import LeechRescue from '#lib/features/flashcards/rescue/LeechRescue.svelte';
 	import { hearsFirst, type StudySessionController } from './sessionController.svelte';
 	import type { SessionHints } from './sessionHints.svelte';
 	import SessionCard from './SessionCard.svelte';
@@ -51,6 +53,11 @@
 		const timer = setTimeout(() => (slowCard = true), LOADING_TEXT_DELAY_MS);
 		return () => clearTimeout(timer);
 	});
+
+	// The leech rescue (sessionRescue.ts): the card the leech line is about, while the session still has it.
+	const rescueCard = $derived(
+		ctl.leechCardId === null ? null : (ctl.cards.find((card) => card.id === ctl.leechCardId) ?? null)
+	);
 
 	// The status tags of this showing (#486: plain text, so the header counts them in its three places).
 	const statusTags = $derived.by(() => {
@@ -117,7 +124,14 @@
 			<p class="hint" role="status">{ctl.buryNote}</p>
 		{/if}
 		{#if ctl.leechNote}
-			<p class="hint leech-note" role="status" data-leech-note>{ctl.leechNote}</p>
+			<p class="hint leech-note" role="status" data-leech-note>
+				{ctl.leechNote}
+				{#if rescueCard !== null}
+					<Button variant="plain" onclick={() => (ctl.rescueOpen = true)} data-leech-rescue-open>
+						{t('study.session.leech.rescue')}
+					</Button>
+				{/if}
+			</p>
 		{/if}
 		{#if ctl.orderNote}
 			<p class="hint" role="status">{ctl.orderNote}</p>
@@ -192,6 +206,25 @@
 		{/key}
 	{/if}
 </StudyFace>
+
+{#if rescueCard !== null && ctl.sessionWorkspaceId !== null}
+	<Sheet
+		bind:open={ctl.rescueOpen}
+		title={t('flashcards.rescue.title')}
+		label={t('flashcards.rescue.title')}
+		onclose={() => (ctl.rescueError = '')}
+	>
+		<LeechRescue
+			card={rescueCard}
+			workspaceId={ctl.sessionWorkspaceId}
+			language={ctl.sessionLanguage}
+			today={ctl.studyDay.today()}
+			busy={ctl.rescueBusy}
+			onchange={(change) => void ctl.rescueLeech(change)}
+		/>
+		{#if ctl.rescueError}<p class="error" role="alert">{ctl.rescueError}</p>{/if}
+	</Sheet>
+{/if}
 
 <style>
 	.hint {

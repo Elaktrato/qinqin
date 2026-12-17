@@ -183,6 +183,7 @@ export async function submitGrade(
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		if (result !== null && !recordsAsPractice) {
 			// The answer may bury the word's other cards until tomorrow (a practice answer buries nothing, #303).
 			const next = buryAfterAnswer(
@@ -314,6 +315,7 @@ export async function leechAfterAnswer(
 		c.steps = c.steps.map((other, i) => (i === at ? { ...other, leech: { before, card } } : other));
 		c.newLeeches += 1;
 		c.leechNote = leechNoteText(verdict.lapses, suspends ? 'suspended' : 'tagged');
+		c.leechCardId = cardId;
 	} catch {
 		// The next session start (or the card browser) writes it.
 	}
@@ -341,6 +343,7 @@ export async function undoLeech(
 		});
 		c.newLeeches = Math.max(0, c.newLeeches - 1);
 		c.leechNote = '';
+		c.leechCardId = null;
 	} catch {
 		// The card stays a leech; the learner can untag it in the card browser.
 	}

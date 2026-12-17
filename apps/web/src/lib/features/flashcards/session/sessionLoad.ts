@@ -322,6 +322,7 @@ export async function load(
 	c.menuOpen = false;
 	c.buryNote = '';
 	c.leechNote = '';
+	c.leechCardId = null;
 	c.newLeeches = 0;
 	c.leechPolicy = DEFAULT_LEECH_POLICY;
 	c.orderNote = '';

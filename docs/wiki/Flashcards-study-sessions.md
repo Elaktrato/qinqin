@@ -227,6 +227,17 @@ A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you
 - **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
 - **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
 
+### Leech rescue
+
+More of the same reviews rarely fix a leech, so a leech can get something different. In a session, **Rescue it** follows the leech line (online, until your next grade); in the card browser, a leech's card panel has a **Rescue this leech** section. The choices:
+
+- **Memory hook:** your AI provider writes a short picture or story tying the word's form to its meaning, in your interface language. **Keep as my note** adds it to your note on the word, which shows on the back of its cards; **Another one** asks again. Only for word cards, and only while **Use AI features** is on and an AI provider can be used.
+- **Learn its characters first:** for a word of two or more characters, adds a card for each of its characters you don't study yet, in the leech's decks.
+- **Give it a rest:** 3, 7 or 14 days out of your sessions; the card comes back on its own the day after, with its schedule kept (a longer **Not today**). A leech suspended by the leech setting is unsuspended, as the rest replaces the suspension. It stays a leech.
+- **Start over:** resets the card's schedule (it is new again; your past reviews still count in your stats) and removes the `leech` tag.
+
+In the card browser, a rest and a fresh start can be undone from the toast. In a session, the card's later showings leave the session; Back no longer takes the leech back once you rescued it.
+
 ## More ways to study
 
 **Review ahead or cram…** and **Focus session…** in the study window open one view, **More ways to study**: pick the way (Review ahead, Cram, Weakest characters, Leeches) and its choices appear under it. **Practise weak characters** on the mastery map (Progress → Characters) and **Practise weak spots** on the home flashcards widget open it on the focus ways.

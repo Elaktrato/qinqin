@@ -1,0 +1,294 @@
+<script lang="ts">
+	// Leech rescue (rescue.ts; docs/contracts/study/README.md "Leech rescue"): what a card the learner keeps failing
+	// can get instead of more of the same reviews. A memory hook from the AI (only with the AI switch on and a provider
+	// that can be used; kept as the learner's note on the entry when asked), the word's characters as cards of their
+	// own (a word of two or more characters), a rest of some days, or a fresh start. The rest and the fresh start are
+	// the caller's to write (`onchange`): the card browser runs them as bulk changes with an undo, the session drops
+	// the card's showings. The rest writes nothing here.
+	import { getAiStatus } from '#lib/api/ai.ts';
+	import { errorText } from '#lib/api/apiErrors.ts';
+	import { getEntry } from '#lib/api/entries.ts';
+	import { writeMemoryHook, type MemoryHook } from '#lib/api/mnemonic.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
+	import { addCard } from '#lib/features/flashcards/commands/cards.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { formatDay } from '#lib/i18n/format.ts';
+	import { studyLang } from '#lib/i18n/lang.ts';
+	import { loadNote, saveNote } from '#lib/notes/store.ts';
+	import { getStudyData } from '#lib/studycore/data.ts';
+	import type { StudyCard } from '#lib/studycore/types.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { charactersToAdd, REST_DAYS, restChange, wordCard, type RescueChange, type WordCharacter } from './rescue';
+
+	let {
+		card,
+		workspaceId,
+		language,
+		today,
+		busy = false,
+		onchange
+	}: {
+		card: StudyCard;
+		workspaceId: number;
+		/** The workspace's study language. */
+		language: string;
+		/** The learner day of now (YYYY-MM-DD): a rest starts on it. */
+		today: string;
+		/** A write of the caller is running: the rest and the fresh start wait. */
+		busy?: boolean;
+		onchange: (change: RescueChange) => void;
+	} = $props();
+
+	const session = useSession();
+	const uid = $props.id();
+	const features = $derived(session.features.status === 'ready' ? session.features.list : []);
+	const word = $derived(wordCard(card));
+
+	// The memory hook: offered for a word card while the AI switch is on and a provider can be used.
+	let aiAvailable = $state(false);
+	let hook = $state.raw<MemoryHook | null>(null);
+	let writing = $state(false);
+	let hookError = $state('');
+	let kept = $state(false);
+	let keeping = $state(false);
+	$effect(() => {
+		if (!word || !aiOn(features)) return;
+		let live = true;
+		getAiStatus().then(
+			(s) => live && (aiAvailable = s.available),
+			() => live && (aiAvailable = false) // signed out, offline or an old server: no button
+		);
+		return () => void (live = false);
+	});
+	const showHook = $derived(word && aiOn(features) && aiAvailable);
+
+	async function writeHook(): Promise<void> {
+		const entryId = card.entryId;
+		writing = true;
+		hookError = '';
+		kept = false;
+		try {
+			const written = await writeMemoryHook(entryId, getLanguage());
+			if (entryId === card.entryId) hook = written;
+		} catch (err) {
+			if (entryId === card.entryId) hookError = errorText(err, t('flashcards.rescue.hook.failed'));
+		} finally {
+			writing = false;
+		}
+	}
+
+	async function keepHook(): Promise<void> {
+		const text = hook?.text;
+		if (text === undefined) return;
+		keeping = true;
+		hookError = '';
+		try {
+			const previous = await loadNote(workspaceId, card.entryId);
+			const joined = previous === null || previous.text.trim() === '' ? text : `${previous.text}\n\n${text}`;
+			await saveNote(workspaceId, card.entryId, joined, previous);
+			kept = true;
+		} catch (err) {
+			hookError = errorText(err, t('flashcards.rescue.hook.keepFailed'));
+		} finally {
+			keeping = false;
+		}
+	}
+
+	// The word's characters not studied yet (read when the card is a word of two or more characters).
+	let characters = $state.raw<WordCharacter[]>([]);
+	let addingChars = $state(false);
+	let addedChars = $state(0);
+	let charsError = $state('');
+	$effect(() => {
+		const entryId = card.entryId;
+		const ws = workspaceId;
+		characters = [];
+		addedChars = 0;
+		charsError = '';
+		if (!word || card.entryKind === 'character') return;
+		let live = true;
+		Promise.all([getEntry(entryId), getStudyData(session.study, ws)]).then(
+			([entry, data]) => {
+				if (live) characters = charactersToAdd(entryId, entry.characters ?? [], data.cards);
+			},
+			() => {
+				// Offline or gone: the choice is not offered.
+			}
+		);
+		return () => void (live = false);
+	});
+
+	async function addCharacters(): Promise<void> {
+		const chosen = characters;
+		addingChars = true;
+		charsError = '';
+		let added = 0;
+		try {
+			for (const c of chosen) {
+				await addCard(session.study, workspaceId, c.id, {
+					written: c.written,
+					entryKind: 'character',
+					deckIds: card.deckIds
+				});
+				added += 1;
+			}
+		} catch (err) {
+			charsError = errorText(err, t('flashcards.rescue.chars.failed'));
+		} finally {
+			addedChars = added;
+			characters = chosen.slice(added);
+			addingChars = false;
+		}
+	}
+
+	let confirmingRestart = $state(false);
+</script>
+
+<div class="rescue">
+	<p class="intro">{t('flashcards.rescue.intro')}</p>
+
+	{#if showHook}
+		<section aria-labelledby={`${uid}-hook`}>
+			<SectionHeading id={`${uid}-hook`} level={3} text={t('flashcards.rescue.hook.title')} />
+			{#if hook !== null}
+				<p class="hook" data-memory-hook>{hook.text}</p>
+				<p class="muted small">{t('flashcards.rescue.hook.by', { model: hook.model })}</p>
+				{#if kept}
+					<p class="muted" role="status">{t('flashcards.rescue.hook.kept')}</p>
+				{:else}
+					<div class="pair">
+						<Button variant="primary" disabled={keeping} onclick={() => void keepHook()}>
+							{t('flashcards.rescue.hook.keep')}
+						</Button>
+						<Button variant="plain" tone="muted" disabled={writing} onclick={() => void writeHook()}>
+							{t('flashcards.rescue.hook.again')}
+						</Button>
+					</div>
+				{/if}
+			{:else}
+				<p class="muted">{t('flashcards.rescue.hook.text')}</p>
+				<Button variant="secondary" disabled={writing} onclick={() => void writeHook()}>
+					{writing ? t('flashcards.rescue.hook.writing') : t('flashcards.rescue.hook.write')}
+				</Button>
+			{/if}
+			{#if hookError}<p class="error" role="alert">{hookError}</p>{/if}
+		</section>
+	{/if}
+
+	{#if characters.length > 0 || addedChars > 0}
+		<section aria-labelledby={`${uid}-chars`}>
+			<SectionHeading id={`${uid}-chars`} level={3} text={t('flashcards.rescue.chars.title')} />
+			{#if characters.length > 0}
+				<p class="muted">
+					{t('flashcards.rescue.chars.text', { count: characters.length })}
+					<span class="chars" lang={studyLang(language)}>{characters.map((c) => c.written).join(' ')}</span>
+				</p>
+				<Button variant="secondary" disabled={addingChars} onclick={() => void addCharacters()}>
+					{t('flashcards.rescue.chars.add', { count: characters.length })}
+				</Button>
+			{/if}
+			{#if addedChars > 0}
+				<p class="muted" role="status">{t('flashcards.rescue.chars.added', { count: addedChars })}</p>
+			{/if}
+			{#if charsError}<p class="error" role="alert">{charsError}</p>{/if}
+		</section>
+	{/if}
+
+	<section aria-labelledby={`${uid}-rest`}>
+		<SectionHeading id={`${uid}-rest`} level={3} text={t('flashcards.rescue.rest.title')} />
+		<p class="muted">{t('flashcards.rescue.rest.text')}</p>
+		<div class="pair">
+			{#each REST_DAYS as days (days)}
+				<Button
+					variant="secondary"
+					disabled={busy}
+					title={t('flashcards.rescue.rest.back', { day: formatDay(addDays(today, days)) })}
+					onclick={() => onchange(restChange(today, days))}
+				>
+					{t('flashcards.rescue.rest.days', { count: days })}
+				</Button>
+			{/each}
+		</div>
+	</section>
+
+	<section aria-labelledby={`${uid}-restart`}>
+		<SectionHeading id={`${uid}-restart`} level={3} text={t('flashcards.rescue.restart.title')} />
+		<p class="muted">{t('flashcards.rescue.restart.text')}</p>
+		{#if confirmingRestart}
+			<div class="pair" role="group" aria-label={t('flashcards.rescue.restart.title')}>
+				<Button variant="plain" tone="muted" onclick={() => (confirmingRestart = false)}>
+					{t('common.action.cancel')}
+				</Button>
+				<Button
+					variant="plain"
+					tone="danger"
+					disabled={busy}
+					onclick={() => {
+						confirmingRestart = false;
+						onchange({ type: 'restart', at: new Date().toISOString() });
+					}}
+				>
+					{t('flashcards.rescue.restart.confirm')}
+				</Button>
+			</div>
+		{:else}
+			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirmingRestart = true)}>
+				{t('flashcards.rescue.restart.start')}
+			</Button>
+		{/if}
+	</section>
+</div>
+
+<style>
+	.rescue {
+		display: grid;
+		gap: var(--space-3);
+	}
+
+	section {
+		display: grid;
+		gap: var(--space-2);
+		justify-items: start;
+	}
+
+	.intro,
+	.muted,
+	.hook {
+		margin: 0;
+	}
+
+	.muted {
+		color: var(--readable-muted);
+	}
+
+	.small {
+		font-size: var(--font-size-label);
+	}
+
+	.hook {
+		padding: var(--space-2) var(--space-3);
+		border-radius: var(--radius);
+		background: var(--panel);
+		box-shadow: inset 0 0 0 1px var(--line);
+	}
+
+	.chars {
+		color: var(--text);
+		font-size: 1.25rem;
+	}
+
+	.pair {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-2);
+	}
+
+	.error {
+		margin: 0;
+		font-size: var(--font-size-s);
+		color: var(--readable-bad);
+	}
+</style>

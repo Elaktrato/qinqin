@@ -26,6 +26,7 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 		c.buryUndo = { item, pos: c.index };
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		c.queue = suspendInQueue(c.queue, c.index);
 		c.gradedMessage = t('study.menu.buried');
 		c.ensureEntry(c.queue[c.index]);
@@ -93,6 +94,7 @@ export async function suspendCurrent(c: StudySessionController, d: SessionDeps):
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
 		c.buryNote = '';
 		c.leechNote = '';
+		c.leechCardId = null;
 		c.queue = suspendInQueue(c.queue, c.index);
 		c.gradedMessage = suspendedNote(d.shortcuts.keysOf('study.back'));
 		c.ensureEntry(c.queue[c.index]);

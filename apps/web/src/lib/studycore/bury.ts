@@ -1,7 +1,8 @@
 // A card buried until tomorrow (#359, "Not today" in the card menu): out of every session for the rest of the
 // learner's day it was buried on, its schedule untouched. The state is the client member `extra.buried = {day}` of
 // the card's typed row (the server keeps it verbatim); `cardOf` reads it into `StudyCard.buried`, `cardRow` writes
-// it back. A bury of any other day is over (or not yet): the sibling rule's buriedNow reads it for today only.
+// it back. A leech rescue's rest adds `until`, the last learner day of the bury (inclusive): the card is buried from
+// `day` through `until`. A bury of any other day is over (or not yet): the sibling rule's buriedNow reads it for today.
 // Contract: docs/contracts/study/bury.json ("Buried cards" in docs/contracts/study/README.md). Pure.
 
 import { isDay } from '#lib/time/studyDay.ts';
@@ -12,23 +13,34 @@ export type { Bury };
 /** The `extra` member that holds it. */
 export const BURIED_MEMBER = 'buried';
 
-/** parseBury reads `extra.buried`: an object whose `day` is a YYYY-MM-DD date that exists; anything else is none. */
+/**
+ * parseBury reads `extra.buried`: an object whose `day` is a YYYY-MM-DD date that exists; anything else is none. Its
+ * `until` counts only as a date that exists and is later than `day` (else the bury is `day` alone).
+ */
 export function parseBury(value: unknown): Bury | null {
 	if (typeof value !== 'object' || value === null || Array.isArray(value)) return null;
-	const day = (value as Record<string, unknown>).day;
-	return isDay(day) ? { day } : null;
+	const { day, until } = value as Record<string, unknown>;
+	if (!isDay(day)) return null;
+	return isDay(until) && until > day ? { day, until } : { day };
 }
 
-/** isBuriedOn: the card is buried for the learner day `today`. */
+/** lastBuriedDay: the last learner day of a bury. */
+export function lastBuriedDay(bury: Bury): string {
+	return bury.until ?? bury.day;
+}
+
+/** isBuriedOn: the card is buried for the learner day `today` (from its `day` through its last day). */
 export function isBuriedOn(card: Pick<StudyCard, 'buried'>, today: string): boolean {
-	return card.buried?.day === today;
+	const bury = card.buried;
+	return bury !== undefined && bury.day <= today && today <= lastBuriedDay(bury);
 }
 
-/** withBury: the card buried for `day`, or with no bury for null. */
-export function withBury(card: StudyCard, day: string | null): StudyCard {
+/** withBury: the card buried for `day` (through `until` when later), or with no bury for null. */
+export function withBury(card: StudyCard, day: string | null, until?: string): StudyCard {
 	const { buried: _old, ...rest } = card;
 	void _old;
-	return day === null ? rest : { ...rest, buried: { day } };
+	if (day === null) return rest;
+	return { ...rest, buried: until !== undefined && until > day ? { day, until } : { day } };
 }
 
 /**
@@ -36,7 +48,11 @@ export function withBury(card: StudyCard, day: string | null): StudyCard {
  * member is dropped and one this version cannot read is kept (a newer client's shape is not ours to remove).
  */
 export function buriedExtra(extra: Record<string, unknown>, bury: Bury | undefined): Record<string, unknown> {
-	if (bury !== undefined) return { ...extra, [BURIED_MEMBER]: { day: bury.day } };
+	if (bury !== undefined)
+		return {
+			...extra,
+			[BURIED_MEMBER]: bury.until === undefined ? { day: bury.day } : { day: bury.day, until: bury.until }
+		};
 	if (!(BURIED_MEMBER in extra) || parseBury(extra[BURIED_MEMBER]) === null) return extra;
 	const { [BURIED_MEMBER]: _gone, ...rest } = extra;
 	void _gone;
