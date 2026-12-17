@@ -49,6 +49,7 @@
 - [Maintenance mode](Admin-maintenance)
 - [Storage overview](Admin-storage)
 - [Health checks](Admin-health)
+- [Problem reports](Problem-reports)
 - [Metrics (Prometheus)](Admin-metrics)
 - [Environment variables](Admin-environment-variables)
 - [Secrets at rest](Admin-secrets)

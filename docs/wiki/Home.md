@@ -29,6 +29,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Upgrading](Admin-upgrading): the routine, log lines after an upgrade, notes per release.
 - [Storage overview](Admin-storage): where the disk space goes, per category, person and pack; sizes and counts only.
 - [Health checks](Admin-health): `qinqin doctor` and Server admin → Health check: what is wrong with the server and how to fix it.
+- [Problem reports](Problem-reports): people report problems from the app without a GitHub account; the inbox, the Markdown export and reader keys that let an AI file the issues.
 - [Metrics (Prometheus)](Admin-metrics): opt-in request, sync, database and runtime metrics on a separate listener; no personal data.
 - [Updates and the release check](Admin-updates): installed against latest version, release notes, the offline state, what is sent to GitHub and how to switch it off.
 - [Maintenance mode](Admin-maintenance): read-only with a message before an update or a restore; Server admin → Announcements → Maintenance, `qinqin maintenance` and `QINQIN_MAINTENANCE`.

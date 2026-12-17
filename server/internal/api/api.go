@@ -40,7 +40,9 @@ type server struct {
 	// cspReports logs the browsers' CSP violation reports (#326).
 	cspReports *secheaders.Reports
 	// clientErrors counts each account's client error reports (#490); clientErrorLog writes their lines.
-	clientErrors   hourlyUse
+	clientErrors hourlyUse
+	// problemReports counts each account's problem reports (docs/contracts/problem-reports/).
+	problemReports hourlyUse
 	clientErrorLog func(format string, args ...any)
 	// publicURL is QINQIN_PUBLIC_URL (normalised; "" when unset): the
 	// passkeys' relying party before the mail settings' address (#156).
@@ -491,6 +493,12 @@ func (s *server) coreRoutes() []route {
 		// #490: the web app's report of an uncaught error in the browser (docs/contracts/client-errors/): one
 		// log line, rate-limited per account.
 		{"POST /api/client-errors", s.handleClientError, accUser, nil, noTok, ownSelf},
+		// Problem reports (docs/contracts/problem-reports/): a person's report and their own list; a reader key's
+		// list and marks (access public: the handler checks the key, like the unsubscribe token).
+		{"POST /api/problem-reports", s.handleSubmitProblemReport, accUser, nil, noTok, ownSelf},
+		{"GET /api/problem-reports", s.handleOwnProblemReports, accUser, nil, noTok, ownSelf},
+		{"GET /api/problem-reports/reader", s.handleReaderProblemReports, accPublic, nil, noTok, ownTicket},
+		{"PATCH /api/problem-reports/reader/{id}", s.handleReaderPatchProblemReport, accPublic, nil, noTok, ownTicket},
 		// #377: a bearer session of the web app moves to the HttpOnly cookie
 		// (docs/contracts/auth/session-cookie.json).
 		{"POST /api/auth/session/cookie", s.handleSessionCookie, accSession, []string{restrictionPasswordChange, restrictionMFAEnrollment, restrictionTerms}, noTok, ownSelf},

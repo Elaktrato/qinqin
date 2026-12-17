@@ -1,0 +1,57 @@
+{
+  "_doc": "POST /api/problem-reports (README.md): bodies the server takes (201; `stored` is what the inbox then shows of the body's texts and diagnostics) and refuses (400 bad_request for an unknown member, 422 invalid_request for a value out of its form). Web: lib/problems/report.ts builds only accepted shapes (report.test.ts); Go: internal/api/handlers_problem_reports_test.go posts each.",
+  "kinds": ["bug", "content", "idea", "other"],
+  "statuses": ["new", "seen", "filed", "closed"],
+  "filters": ["open", "done", "all", "new", "seen", "filed", "closed"],
+  "limits": { "summary": 120, "details": 4000, "note": 1000, "issueUrl": 300, "errors": 10, "newPerUser": 20, "perHour": 5 },
+  "accepted": [
+    {
+      "name": "a bug with diagnostics",
+      "body": {
+        "kind": "bug",
+        "summary": "  The grammar page goes blank ",
+        "details": "I opened a lesson\r\nand the page went white.",
+        "diagnostics": {
+          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 on Android", "screen": "390x844",
+          "language": "en", "studyLanguage": "zh", "online": true, "installed": true,
+          "errors": [{ "at": "2026-12-17T10:00:00+01:00", "route": "/grammar/[...rest]", "name": "TypeError", "message": "Cannot read 'best' of entry 42 学" }]
+        }
+      },
+      "stored": {
+        "summary": "The grammar page goes blank",
+        "details": "I opened a lesson\nand the page went white.",
+        "diagnostics": {
+          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 on Android", "screen": "390x844",
+          "language": "en", "studyLanguage": "zh", "online": true, "installed": true,
+          "errors": [{ "at": "2026-12-17T09:00:00Z", "route": "/grammar/[...rest]", "name": "TypeError", "message": "Cannot read 'best' of entry # …" }]
+        }
+      }
+    },
+    {
+      "name": "an idea without diagnostics",
+      "body": { "kind": "idea", "summary": "Dark mode for the reader", "details": "", "diagnostics": null },
+      "stored": { "summary": "Dark mode for the reader", "details": "", "diagnostics": null }
+    },
+    {
+      "name": "unknown platform and screen, no workspace, no errors",
+      "body": {
+        "kind": "content", "summary": "学 has the wrong reading", "details": "",
+        "diagnostics": { "version": "v0.14.0", "client": "web", "platform": "", "screen": "", "language": "zh-Hans", "studyLanguage": "", "online": false, "installed": false, "errors": [] }
+      },
+      "stored": {
+        "summary": "学 has the wrong reading", "details": "",
+        "diagnostics": { "version": "v0.14.0", "client": "web", "platform": "", "screen": "", "language": "zh-Hans", "studyLanguage": "", "online": false, "installed": false, "errors": [] }
+      }
+    }
+  ],
+  "refused": [
+    { "name": "an unknown member", "status": 400, "body": { "kind": "bug", "summary": "x", "details": "", "diagnostics": null, "email": "a@example.org" } },
+    { "name": "an unknown kind", "status": 422, "body": { "kind": "crash", "summary": "x", "details": "", "diagnostics": null } },
+    { "name": "an empty summary", "status": 422, "body": { "kind": "bug", "summary": "   ", "details": "", "diagnostics": null } },
+    { "name": "a line break in the summary", "status": 422, "body": { "kind": "bug", "summary": "a\nb", "details": "", "diagnostics": null } },
+    { "name": "an unknown client", "status": 422, "body": { "kind": "bug", "summary": "x", "details": "", "diagnostics": { "version": "1", "client": "ios", "platform": "", "screen": "", "language": "en", "studyLanguage": "", "online": true, "installed": false, "errors": [] } } },
+    { "name": "a platform with an address", "status": 422, "body": { "kind": "bug", "summary": "x", "details": "", "diagnostics": { "version": "1", "client": "web", "platform": "Mozilla/5.0 (x@y.z)", "screen": "", "language": "en", "studyLanguage": "", "online": true, "installed": false, "errors": [] } } },
+    { "name": "an error on an address, not a route id", "status": 422, "body": { "kind": "bug", "summary": "x", "details": "", "diagnostics": { "version": "1", "client": "web", "platform": "", "screen": "", "language": "en", "studyLanguage": "", "online": true, "installed": false, "errors": [{ "at": "2026-12-17T09:00:00Z", "route": "/entry/42?q=1", "name": "Error", "message": "" }] } } },
+    { "name": "no interface language", "status": 422, "body": { "kind": "bug", "summary": "x", "details": "", "diagnostics": { "version": "1", "client": "web", "platform": "", "screen": "", "language": "", "studyLanguage": "", "online": true, "installed": false, "errors": [] } } }
+  ]
+}

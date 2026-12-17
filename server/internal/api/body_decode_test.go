@@ -1,6 +1,7 @@
 package api_test
 
 import (
+	"context"
 	"encoding/json"
 	"go/ast"
 	"go/parser"
@@ -12,6 +13,8 @@ import (
 	"strconv"
 	"strings"
 	"testing"
+
+	"qinqin/internal/problemreports"
 )
 
 // One request-body decoder (#411): every route that reads a JSON body reads
@@ -232,6 +235,10 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/features/{id}", path: "/api/features/none", body: `{"enabled":true}`},
 	{pattern: "PUT /api/me/interface-language", body: `{"language":"!"}`},
 	{pattern: "PUT /api/me/time-zone", body: `{"zone":"Nowhere/Nothing","ifUnset":true}`},
+	{pattern: "POST /api/problem-reports", body: `{"kind":"bug","summary":"x","details":"","diagnostics":null}`, big: 32<<10 + 1},
+	{pattern: "PATCH /api/admin/problem-reports/{id}", path: "/api/admin/problem-reports/999999", as: "admin", body: `{"status":"seen"}`, big: 16<<10 + 1},
+	{pattern: "PATCH /api/problem-reports/reader/{id}", path: "/api/problem-reports/reader/999999", as: "reader", body: `{"status":"seen"}`, big: 16<<10 + 1},
+	{pattern: "POST /api/admin/problem-reports/keys", as: "admin", body: `{"name":""}`, big: 4<<10 + 1},
 	{pattern: "POST /api/client-errors", body: `{"route":"/","name":"Error","message":"","version":"1","client":"web"}`, big: 2<<10 + 1},
 	{pattern: "PUT /api/reminders/facts", body: `{"workspace":{wsB},"dueNow":0}`},
 	{pattern: "POST /api/push/subscriptions", body: `{"endpoint":"","keys":{"p256dh":"","auth":""},"label":""}`},
@@ -417,6 +424,12 @@ func TestEveryRouteDecodesItsBodyAlike(t *testing.T) {
 	}
 	replacer := strings.NewReplacer(pairs...)
 	tokens := map[string]string{"": w.bob, "bob": w.bob, "alice": w.alice, "admin": w.admin, "anon": ""}
+	// The problem reports' reader routes take a reader key (docs/contracts/problem-reports/).
+	readerKey, _, err := (&problemreports.Store{DB: w.db}).CreateKey(context.Background(), 0, "body cases")
+	if err != nil {
+		t.Fatal(err)
+	}
+	tokens["reader"] = readerKey
 
 	mailEnv := newMailEnv(t, mailOpts{configure: true})
 	if r := doJSON(t, http.MethodPatch, mailEnv.ts.URL, "/api/admin/settings/auth", mailEnv.owner,
