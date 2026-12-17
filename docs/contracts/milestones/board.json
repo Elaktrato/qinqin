@@ -1,7 +1,7 @@
 {
   "version": 1,
   "rule": "milestones/board",
-  "note": "The full list (contract 195, README \"The full list\"). Input: the enabled families, every reached id with its day (the history), the running values (reading in seconds; a missing family is unknown), the installed levels (members learned of the size) and the workspace's course parts. expect: the areas in order with their rows: key, family, tiers (how many), reached (how many), next (the first id not reached, null when all are), value, share (toward next; reached of all when the tier has no threshold or the value is unknown; 1 when all are reached), and the totals.",
+  "note": "The full list (contract 200, README \"The full list\"). Input: the enabled families, every reached id with its day (the history), the running values (reading in seconds; a missing family is unknown), the installed levels (members learned of the size) and the workspace's course parts. expect: the areas in order with their rows: key, family, tiers (how many), reached (how many), next (the first id not reached, null when all are), value, share (toward next; reached of all when the tier has no threshold or the value is unknown; 1 when all are reached), and the totals.",
   "cases": [
     {"name": "threshold families: progress toward the first tier not reached",
      "note": "312 reviews: reviews:100 reached, next reviews:500, 312 / 500 = 0.624. Reading 5400 s: 1 h reached, next 5 h = 18000 s, 0.3. The reader area comes after study.",

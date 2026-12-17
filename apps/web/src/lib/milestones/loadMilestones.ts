@@ -57,7 +57,7 @@ export interface MilestonesView {
 	tombstones?: ReadonlyMap<string, string>;
 	/** The milestones closest to their next threshold (contract "Next up", #363); [] before the switches load. */
 	next?: NextUp[];
-	/** The full list (Progress → Milestones, contract 195): every milestone of the enabled families, reached or not. */
+	/** The full list (Progress → Milestones, contract 200): every milestone of the enabled families, reached or not. */
 	board?: Board;
 }
 

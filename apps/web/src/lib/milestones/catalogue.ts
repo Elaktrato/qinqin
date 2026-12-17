@@ -21,7 +21,7 @@ export type MilestoneFamily =
 	| CourseFamily
 	| AchievementFamily;
 
-/** The families of the full list (contract 195): log families, appended after the course ones. */
+/** The families of the full list (contract 200): log families, appended after the course ones. */
 export type AchievementFamily =
 	| 'grammar-lessons'
 	| 'drill-answers'

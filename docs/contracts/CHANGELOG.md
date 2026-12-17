@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The full achievement list (contract 195)
+## The full achievement list (contract 200)
 
 - **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
   reached or not, with progress toward the next tier, grouped by area; a row opens a sheet with every tier. Derived,
