@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "你隐藏了此工作区的所有专项练习。可在“设置”→“功能”→“专项练习”中重新显示。",
+	"practice.allHiddenTitle": "所有专项练习都已隐藏",
 	"practice.chooseWorkspace": "选择一个工作区来做它的专项练习。",
 	"practice.conjugation.accepted": "正确。标准形式是{answer}。",
 	"practice.conjugation.answerHint": "可输入假名或汉字。按 Enter 检查答案。",

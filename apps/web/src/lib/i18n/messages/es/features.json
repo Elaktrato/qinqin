@@ -1,4 +1,6 @@
 {
+	"features.ai.switchedOff": "Las funciones de IA están desactivadas",
+	"features.ai.title": "Funciones de IA",
 	"features.courses.switchedOff": "Los cursos están desactivados",
 	"features.courses.title": "Cursos",
 	"features.flashcards.switchedOff": "Las tarjetas están desactivadas",

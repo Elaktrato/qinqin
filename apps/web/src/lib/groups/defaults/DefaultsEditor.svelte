@@ -9,7 +9,7 @@
 	import { getSchemes } from '#lib/api/schemes.ts';
 	import type { Language, Scheme } from '#lib/api/types.ts';
 	import { useSession } from '#lib/context/context.ts';
-	import { coreFeatures } from '#lib/features/index.ts';
+	import { coreFeatures, switchOnlyFeatures } from '#lib/features/index.ts';
 	import { levelDecks, type LevelDeck } from '#lib/features/flashcards/decks/systemDecks.ts';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { autonym, languageName } from '#lib/i18n/format.ts';
@@ -49,7 +49,11 @@
 	let preview = $state<number | null>(null);
 
 	const featureRows = $derived(
-		coreFeatures.map((f) => ({ id: f.id, title: f.title, value: profile.features?.[f.id] }))
+		[...coreFeatures, ...switchOnlyFeatures].map((f) => ({
+			id: f.id,
+			title: f.title,
+			value: profile.features?.[f.id]
+		}))
 	);
 	const offered = $derived(languages.filter((l) => l.installed || l.kind === 'code'));
 	const setFields = $derived(fieldsSet(profile));

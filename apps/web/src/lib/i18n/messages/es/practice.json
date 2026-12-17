@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "Ocultaste todos los ejercicios de este espacio de trabajo. Vuelve a mostrarlos en «Ajustes» → «Funciones» → «Ejercicios de práctica».",
+	"practice.allHiddenTitle": "Todos los ejercicios están ocultos",
 	"practice.chooseWorkspace": "Elige un espacio de trabajo para practicar sus ejercicios.",
 	"practice.conjugation.accepted": "Correcto. La forma estándar es {answer}.",
 	"practice.conjugation.answerHint": "Kana o kanji. Pulsa Intro para comprobar tu respuesta.",

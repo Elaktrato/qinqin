@@ -11,7 +11,12 @@ export interface AiGate {
 	enabled: boolean;
 	hint: string | null;
 	settingsLink: boolean;
+	/** The learner's AI switch is off (lib/features AI_ID): the control is not shown at all, nor any hint. */
+	off?: boolean;
 }
+
+/** AI_OFF: the gate of every AI control while the learner's AI switch is off. */
+export const AI_OFF: AiGate = Object.freeze({ enabled: false, hint: null, settingsLink: false, off: true });
 
 /**
  * Whether the Review or Ideas button may be pressed, and why not.
@@ -22,7 +27,10 @@ export function aiButtonGate(input: {
 	banner: string | null;
 	chars: number;
 	forReview: boolean;
+	/** The learner's AI switch is off. */
+	off?: boolean;
 }): AiGate {
+	if (input.off) return AI_OFF;
 	if (input.available === null) return { enabled: false, hint: null, settingsLink: false };
 	if (!input.available) {
 		return {

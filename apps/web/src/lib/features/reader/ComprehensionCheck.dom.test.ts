@@ -102,6 +102,14 @@ describe('ComprehensionCheck (#235)', () => {
 		expect(askQuestions).toHaveBeenCalledWith('zh', 'beginner', passage, 'en');
 	});
 
+	it("stays hidden while the learner's AI switch is off, even with a usable key", async () => {
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		show();
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(screen.queryByRole('button', { name: 'Check my understanding' })).toBeNull();
+	});
+
 	it('stays hidden without a usable AI key', async () => {
 		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
 		show();

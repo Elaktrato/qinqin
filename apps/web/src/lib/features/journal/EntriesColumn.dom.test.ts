@@ -72,6 +72,13 @@ describe('EntriesColumn in the JournalList look (#362)', () => {
 		);
 	});
 
+	it("has no Talk it through while the learner's AI switch is off (the photo stays: it reads offline)", () => {
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		renderColumn();
+		expect(screen.queryByRole('link', { name: /Talk it through/ })).toBeNull();
+		expect(screen.getByRole('link', { name: /From a photo of a page/ })).toBeTruthy();
+	});
+
 	it('the ideas link is phone-only (the margin holds the ideas from 45rem) and absent without onideas', () => {
 		expect(columnSource).toMatch(/@media \(min-width: 45rem\) \{\s*\.ideas \{\s*display: none;/);
 		renderColumn({ onideas: undefined });

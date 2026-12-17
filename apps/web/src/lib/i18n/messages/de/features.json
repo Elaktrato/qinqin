@@ -1,4 +1,6 @@
 {
+	"features.ai.switchedOff": "KI-Funktionen sind ausgeschaltet",
+	"features.ai.title": "KI-Funktionen",
 	"features.courses.switchedOff": "Kurse sind ausgeschaltet",
 	"features.courses.title": "Kurse",
 	"features.flashcards.switchedOff": "Lernkarten sind ausgeschaltet",

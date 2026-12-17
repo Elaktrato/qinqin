@@ -406,6 +406,8 @@
 	"settings.dictionaryList.off": "off",
 	"settings.dictionaryList.position": "No. {position}",
 	"settings.dictionaryList.title": "Dictionaries in {language}",
+	"settings.features.drills.hint": "Show or hide each drill in the Practice of {workspace} (always this workspace only). Hiding deletes nothing.",
+	"settings.features.drills.title": "Practice drills",
 	"settings.features.hint": "Decks, the Reader, the Journal, Grammar, Scripts and Stats are part of the app. Switching one off hides its page, its navigation link and its widgets for you; nothing is deleted, and reviews, reading and journal entries from your other devices still count in your stats and goals. With Stats off, your streak, XP, daily goal and weekly summary stay where you study.",
 	"settings.features.loadFailed": "Could not load your settings.",
 	"settings.features.own": "Only in this workspace",

@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Hidden Practice drills and the AI switch (contract 213)
+
+- **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
+  fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
+  weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
+  Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
+  Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+- **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
+  drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
+
 ## Automatic subtitles for audio and video files (contract 212)
 
 - **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024

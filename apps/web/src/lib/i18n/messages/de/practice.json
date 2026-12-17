@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "Du hast alle Übungen dieses Arbeitsbereichs ausgeblendet. Unter Einstellungen → Funktionen → Übungen kannst du sie wieder anzeigen.",
+	"practice.allHiddenTitle": "Alle Übungen ausgeblendet",
 	"practice.chooseWorkspace": "Wähle einen Arbeitsbereich, um seine Übungen zu machen.",
 	"practice.conjugation.accepted": "Richtig. Die Standardform ist {answer}.",
 	"practice.conjugation.answerHint": "Kana oder Kanji. Enter prüft deine Antwort.",

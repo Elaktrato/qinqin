@@ -28,6 +28,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Setup asks how you want to study.** A new account picks one or more goals (learn words, read real texts, listen
+  and speak, write) and only those study modes start on, so the app is calm at first; **Choose each one** lists every
+  area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now
+  be hidden one by one in a workspace (Settings → Features → Practice drills). **Use AI features** (Setup, and
+  Settings → Features) switches off everything AI-powered for those who would rather not use AI.
 - **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
   `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
   (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;

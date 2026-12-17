@@ -406,6 +406,8 @@
 	"settings.dictionaryList.off": "desactivado",
 	"settings.dictionaryList.position": "N.º {position}",
 	"settings.dictionaryList.title": "Diccionarios de {language}",
+	"settings.features.drills.hint": "Muestra u oculta cada ejercicio de «Práctica» en {workspace} (siempre solo este espacio de trabajo). Ocultar no borra nada.",
+	"settings.features.drills.title": "Ejercicios de práctica",
 	"settings.features.hint": "Los mazos, el Lector, el Diario, la Gramática, las Escrituras y las Estadísticas forman parte de la app. Al desactivar una función, se ocultan para ti su página, su enlace de navegación y sus widgets; no se elimina nada, y los repasos, las lecturas y las entradas del diario de tus otros dispositivos siguen contando en tus estadísticas y metas. Con las Estadísticas desactivadas, tu racha, tu XP, tu meta diaria y tu resumen semanal siguen visibles donde estudias.",
 	"settings.features.loadFailed": "No se pudieron cargar tus ajustes.",
 	"settings.features.own": "Solo en este espacio de trabajo",

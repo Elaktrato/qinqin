@@ -129,12 +129,23 @@ tone-pair grid's "Practise my weakest pairs"). Practice is in the navigation onl
 workspace language. Every screen fits a 360 px phone and shows readings only through the romanisation settings
 (`settings/README.md`, `romanisation`).
 
+A workspace may hide drills: the workspace-settings key `practiceDrills` (`settings/README.md`), an object drill id →
+boolean (`switches.json`). A drill it names with `false` leaves that workspace's Practice list and the "Practise
+weakest" round; any other value, or a drill it does not name, shows, so a drill added later shows until the learner
+hides it. A client writes it by merge patch, `false` to hide and `null` to show again. Setup writes it from the study
+goals the learner picks (the drills of no picked goal hidden) and Settings → Features switches one drill at a time.
+Hiding only hides: the answers given stay, count and keep their schedules, the mistake notebook still names them
+and the review forecast still counts their items; the Study hub's Practice count leaves them out. A hidden drill's
+own address (`/practice/<id>`, the notebook's link) still opens its round. Setup writes the
+key only where a workspace has none yet (or where it wrote it itself in the same run).
+
 | File | Rule | Decoded by |
 | --- | --- | --- |
 | `drills.json` | `constants`, `registry`, `ids`, `items`, `build`, `parse` | web: `apps/web/src/lib/studycore/drills.contract.test.ts`; Go: `server/internal/drills/drills_contract_test.go` |
 | `schedule.json` | the replay and retrievability of each item | web: `apps/web/src/lib/studycore/drills.contract.test.ts` |
 | `pick.json` | `round`, `weakest` | web: `apps/web/src/lib/studycore/drills.contract.test.ts` |
 | `counting.json` | `activity` (cells of registered drills), `xp`, `streak` | Go: `server/internal/stats/contract_drills_test.go` (`activity`); web: `apps/web/src/lib/studycore/drills.counting.test.ts` (`xp`, `streak`) |
+| `switches.json` | `read` (the drills a workspace hides), `patch` (showing and hiding by merge patch) | web: `apps/web/src/lib/features/practice/drillSwitches.test.ts` |
 
 The server has no FSRS (schedules are derived on the client, as for flashcards), so `schedule.json` and `pick.json`
 are web fixtures; a second client (Android) decodes them too.
