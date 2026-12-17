@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Writing cards answered by typing (contract 192)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
 ## Dictionaries in the learner's own language (contract 191)
 
 - **New manifest field `glossLanguage`** (dictionary packs only, optional, a language code like `language`; `en`

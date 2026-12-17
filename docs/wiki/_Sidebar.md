@@ -34,6 +34,7 @@
 - [Dictionary corrections](Dictionary-corrections)
 - [Settings tour](Settings-tour)
 - [Appearance and themes](Appearance-and-themes)
+- [Accessibility](Accessibility)
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data](Your-data)
 - [Import formats](Import-formats)

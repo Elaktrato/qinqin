@@ -444,7 +444,7 @@
 	"study.session.keys.speaking": "Tasten: P spielt die Vorlage ab · 1–4 bewerten",
 	"study.session.keys.tone": "Tasten: 1–5 setzen den Ton der markierten Silbe (5 = neutral) · ←/→ wechseln · Rücktaste löscht · Enter prüft · danach bewerten 1–4",
 	"study.session.keys.vocab": "Tasten: Leertaste oder Enter zeigt die Antwort · 1–4 bewerten",
-	"study.session.keys.writing": "Schreibe jedes Zeichen Strich für Strich · danach bewerten die Tasten 1–4",
+	"study.session.keys.writing": "Schreibe jedes Zeichen Strich für Strich oder tippe das Wort und drücke Enter · danach bewerten die Tasten 1–4",
 	"study.session.keysCustom": "Tasten: eigene Belegung · {key} zeigt sie",
 	"study.session.keysCustomNoHelp": "Tasten: eigene Belegung · siehe Einstellungen → Tastatur",
 	"study.session.keysHint": "{keys} · H zeigt einen Hinweis",

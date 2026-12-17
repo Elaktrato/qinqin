@@ -446,6 +446,26 @@ decoded by `dictation.contract.test.ts`.
 - **Clients from before contract 63** protect a dictation card as a foreign kind (contract 61) and keep `dictation` in
   `skipKinds` and `cardTypes`; clients before 61 count it as an unreadable row.
 
+## Typed writing (`writing-typed.json`)
+
+A writing card answered on the keyboard instead of the pad, for a learner who cannot draw (keyboard only, a screen
+reader, low dexterity; the 2026-12-16 accessibility check, item 8). Web: `lib/features/flashcards/cards/writingTyped.ts`,
+`WritingTyped.svelte` inside `WritingCard.svelte`, decoded by `writingTyped.contract.test.ts`.
+
+- **The card:** the same kind, ids and prompt as a drawn writing card (the word with each character to write as a box,
+  the meaning); a text field instead of the pad. Enter checks (never while an IME composition is open); the docked
+  primary is *Check*, or *Show answer* while the field is empty. No stroke data is loaded, so a character the pad
+  cannot load is no dead end: the card offers *Type instead* then too.
+- **Checking** (`check`): the typed text and the card's written form, both normalised like a dictation answer
+  (`dictation.json` `normalise`); only the written form the card shows is right, not a variant. Marks are dictation's.
+  A character to write is a mistake when any of its places in the written form is marked missing.
+- **Result** (`check[].expect.result`): right is Good (3); wrong is Again (1) with `meta.mistakes` the missed
+  characters (at least 1); nothing typed is Again with `meta.hints` one per character, as *Show strokes* on each.
+- **Setting** (`settings`): the workspace-settings key `writing` `{answer: "draw" | "type"}` (`settings/README.md`),
+  anything but `"type"` is draw. A card switches with *Type instead* or *Draw instead* while nothing is drawn or typed;
+  the switch is not stored.
+- **Counts:** as a drawn writing card (same kind and mode); a client that cannot type answers it by drawing.
+
 ## Speaking (`speaking.json`, #136)
 
 A card kind that shows a word and asks the learner to say it, compare it with the model and grade themselves (owner

@@ -174,6 +174,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Writing cards can be typed.** For a learner who cannot draw (keyboard only, a screen reader, low dexterity),
+  Settings → Study → More study options → **Writing cards** → **Type the word** answers every writing card by typing
+  the word with a keyboard or an input method; **Type instead** switches a single card before a stroke is drawn, also
+  when the pad could not load a character. Each character is checked and the answer marks the wrong ones. A new wiki
+  page, [Accessibility](https://github.com/Elaktrato/qinqin/wiki/Accessibility), lists what qinqin offers, how to
+  study without a mouse and the known limits.
 
 ## Security
 
