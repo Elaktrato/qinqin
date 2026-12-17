@@ -32,14 +32,16 @@
 
 	// The answer belongs to its word: when the next word comes, the old answer stops counting in the same render
 	// (an effect would clear it one render late, with the new word already shown).
-	let answer = $state<{ entryId: number; check: PitchCheck } | null>(null);
-	const result = $derived(answer !== null && answer.entryId === word.entryId ? answer.check : null);
+	// A question is its item and its word (one entry can stand under two kinds when an own edit changed its reading).
+	const questionKey = $derived(`${item.key}#${word.entryId}`);
+	let answer = $state<{ key: string; check: PitchCheck } | null>(null);
+	const result = $derived(answer !== null && answer.key === questionKey ? answer.check : null);
 	const hidden = $derived(result === null && !answered);
 
 	function choose(choice: PitchChoice): void {
 		if (answered || result !== null) return;
 		const check = checkPitch(choice.downstep, word);
-		answer = { entryId: word.entryId, check };
+		answer = { key: questionKey, check };
 		onAnswer({ mode: HEAR_MODE, grade: check.grade });
 	}
 
