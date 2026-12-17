@@ -326,7 +326,7 @@ export function renderCoverage(lessons, pin) {
 		lines.push(`## ${lv.level} (${inLevel.length} points)`, '', '| # | Pattern | Id | Same point in ja-grammar | Topics |', '|---|---------|----|--------------------------|--------|');
 		inLevel.forEach((l, i) => {
 			const same = (l.sameAs ?? []).map((s) => s.slice(TARGET_PACK.length + 1)).join(', ');
-			lines.push(`| ${i + 1} | ${l.title.replace(/\|/g, '\\|')} | ${l.id} | ${same} | ${(l.tags ?? []).join(', ')} |`);
+			lines.push(`| ${i + 1} | ${l.title.replace(/[\\|]/g, '\\$&')} | ${l.id} | ${same} | ${(l.tags ?? []).join(', ')} |`);
 		});
 		lines.push('');
 	}

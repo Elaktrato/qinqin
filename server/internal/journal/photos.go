@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -60,6 +61,10 @@ func (p Photos) path(userID int64, id string) string {
 	return filepath.Join(p.Dir, strconv.FormatInt(userID, 10), id+".jpg")
 }
 
+// photoID is the shape of an id Create hands out (a ULID). Ids reach the file
+// system only in that shape, whatever a row or a request holds.
+var photoID = regexp.MustCompile(`^[0-9A-HJKMNP-TV-Z]{26}$`)
+
 // Create stores a normalised JPEG. The row is inserted first, with the cap
 // enforced inside the same statement, so concurrent uploads cannot exceed it.
 func (p Photos) Create(ctx context.Context, userID, workspaceID int64, jpegData []byte) (Photo, error) {
@@ -99,6 +104,9 @@ func (p Photos) Count(ctx context.Context, userID int64) (int, error) {
 
 // Get returns the owner's photo and its bytes, and bumps last_seen_at.
 func (p Photos) Get(ctx context.Context, userID int64, id string) (Photo, []byte, error) {
+	if !photoID.MatchString(id) {
+		return Photo{}, nil, ErrPhotoNotFound
+	}
 	ph, err := p.row(ctx, userID, id)
 	if err != nil {
 		return Photo{}, nil, err
@@ -154,6 +162,9 @@ func (p Photos) Delete(ctx context.Context, userID int64, id string) error {
 	if n, _ := res.RowsAffected(); n == 0 {
 		return ErrPhotoNotFound
 	}
+	if !photoID.MatchString(id) {
+		return nil // no file was ever written for it
+	}
 	if err := os.Remove(p.path(userID, id)); err != nil && !errors.Is(err, os.ErrNotExist) {
 		return err
 	}
@@ -193,6 +204,9 @@ func DeleteWorkspacePhotosTx(ctx context.Context, tx *sql.Tx, userID, workspaceI
 func (p Photos) RemoveFiles(userID int64, ids []string) error {
 	var errs []error
 	for _, id := range ids {
+		if !photoID.MatchString(id) {
+			continue // no file was ever written for it
+		}
 		if err := os.Remove(p.path(userID, id)); err != nil && !errors.Is(err, os.ErrNotExist) {
 			errs = append(errs, fmt.Errorf("journal: remove photo %s: %w", id, err))
 		}

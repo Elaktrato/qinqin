@@ -11,3 +11,11 @@ paths-ignore:
   - "**/.svelte-kit"
   - "**/build"
   - "**/dist"
+  # Test code (owner's choice, 2026-12-17): unit tests, the browser and emulator suites and their helpers. They never
+  # ship and only rework our own sources and fixtures, so their findings were noise.
+  - "**/*.test.ts"
+  - "**/*.test.mjs"
+  - "**/*.spec.ts"
+  - apps/web/e2e
+  - apps/android/e2e
+  - apps/web/src/lib/testing
