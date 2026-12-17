@@ -41,7 +41,8 @@ func answerConversationError(w http.ResponseWriter, r *http.Request, err error) 
 	}
 }
 
-// handleListConversations serves GET /api/journal/conversations?workspace=.
+// handleListConversations serves GET /api/journal/conversations?workspace=: the caller's AI
+// conversations in the workspace, most recently updated first, without their messages.
 func (s *studyAPI) handleListConversations(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -77,7 +78,8 @@ func (s *studyAPI) handleStartConversation(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusCreated, c)
 }
 
-// handleGetConversation serves GET /api/journal/conversations/{id}?workspace=.
+// handleGetConversation serves GET /api/journal/conversations/{id}?workspace=: one of the caller's
+// AI conversations with all its messages; 404 for an unknown one.
 func (s *studyAPI) handleGetConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -91,7 +93,8 @@ func (s *studyAPI) handleGetConversation(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, c)
 }
 
-// handleDeleteConversation serves DELETE /api/journal/conversations/{id}?workspace=.
+// handleDeleteConversation serves DELETE /api/journal/conversations/{id}?workspace=: deletes one of
+// the caller's AI conversations in the workspace; 204, 404 for an unknown one.
 func (s *studyAPI) handleDeleteConversation(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {

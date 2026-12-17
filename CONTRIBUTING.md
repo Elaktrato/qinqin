@@ -3,6 +3,10 @@
 Thank you for helping. This page is the short version; [Development](docs/wiki/Development.md) on the wiki has the
 detail (running from a checkout, the checks, CI, the end-to-end tests).
 
+Everyone taking part follows the [Code of Conduct](CODE_OF_CONDUCT.md). Bugs, feature ideas and dictionary or data
+problems each have an issue form; security problems go to private reporting, never a public issue
+([SECURITY.md](SECURITY.md)).
+
 ## Setting up
 
 Node 26 (`.nvmrc`; the `engines` field of each `package.json` says the same) and the Go of `server/go.mod`. Then:

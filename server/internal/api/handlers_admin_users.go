@@ -212,7 +212,8 @@ func (s *adminAPI) hideStoredEmail(r *http.Request) bool {
 	return err == nil && set.EmailPolicy == "off"
 }
 
-// handleAdminListUsers serves GET /api/admin/users.
+// handleAdminListUsers serves GET /api/admin/users: every account ({users}) for the administrator's
+// user list; stored email addresses are left out while the server's email policy is off.
 func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 	list, err := s.users.ListUsers(r.Context(), s.hideStoredEmail(r))
 	if err != nil {
@@ -222,7 +223,8 @@ func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusOK, map[string]any{"users": list})
 }
 
-// handleAdminGetUser serves GET /api/admin/users/{id}.
+// handleAdminGetUser serves GET /api/admin/users/{id}: one account as the user list shows it, for
+// the administrator's user page; 404 for an unknown user.
 func (s *adminAPI) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
@@ -456,7 +458,8 @@ func (s *adminAPI) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleAdminDeletionPreview serves GET /api/admin/users/{id}/deletion-preview.
+// handleAdminDeletionPreview serves GET /api/admin/users/{id}/deletion-preview: what deleting the
+// user would remove (counts of their data), shown to the administrator before they confirm.
 func (s *adminAPI) handleAdminDeletionPreview(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
@@ -476,9 +479,12 @@ func (s *server) writePreview(w http.ResponseWriter, r *http.Request, id int64) 
 	writeJSON(w, http.StatusOK, p)
 }
 
-// handleAdminDeleteUser serves DELETE /api/admin/users/{id} {confirm: the
-// username}. An administrator cannot delete themselves here (409
-// self_target: Settings -> Account does that, with re-authentication).
+// handleAdminDeleteUser serves DELETE /api/admin/users/{id} {confirm: the username, and the
+// administrator's re-authentication}: an administrator deletes the account and all its data; 204.
+// 422 confirm_mismatch unless confirm is the exact username, the re-authentication's refusals
+// (adminProof), 404 for an unknown user, 409 last_admin for the last administrator; an
+// administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with
+// re-authentication).
 func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := userTarget(w, r)

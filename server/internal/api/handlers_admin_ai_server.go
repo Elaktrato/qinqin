@@ -102,7 +102,9 @@ func (s *adminAPI) writeServerAI(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handleGetServerAI serves GET /api/admin/ai/server.
+// handleGetServerAI serves GET /api/admin/ai/server: the server's own AI key that members may use
+// (#342): its provider and model (never the key itself), whether it is usable, and this month's
+// spending.
 func (s *adminAPI) handleGetServerAI(w http.ResponseWriter, r *http.Request) { s.writeServerAI(w, r) }
 
 // handlePutServerAI serves PUT /api/admin/ai/server {provider, key, model,

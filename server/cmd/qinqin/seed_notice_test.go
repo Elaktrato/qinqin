@@ -22,6 +22,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"jiten-frequency": {"[Jiten](https://jiten.moe/frequency-dictionaries)", "CC BY-SA 4.0", "ranks unmodified"},
 		"joyo-grades":     {"KANJIDIC2", "Jinmeiyō"},
 		"tgh-chars":       {"国发〔2013〕23号", "kTGH"},
+		"kanken-kanji":    {"[kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)", "MIT", "unverified", "KANJIDIC2", "not endorsed"},
 		"jlpt-kanji":      {"approximate", "[Jonathan Waller's JLPT Resources](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/) (CC BY)", "[OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0)", "KANJIDIC2"},
 		"jlpt-words":      {"[Jiten](https://jiten.moe/frequency-dictionaries)", "JMdict", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "CC BY-SA 4.0"},
 		"hsk-words":       {"HSK 词汇大纲", "[Legal Notice](https://www.chinesetest.cn/legal-notice)"},

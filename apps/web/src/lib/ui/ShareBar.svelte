@@ -3,12 +3,19 @@
 	// series in the chart colours (--chart-1…4, fixed order), 2px between the parts, and its legend under it: each
 	// series' swatch, name and value in words. The legend is the text; the bar repeats it (never colour alone).
 	//
-	// API: <ShareBar parts label />
+	// As a pie (shape 'pie', a toggle on the Progress board): the same parts as slices of a 96px pie, clockwise
+	// from 12 o'clock with a 2px panel-coloured gap between them (a small part keeps about 3 % of the circle, as a
+	// bar part keeps 2px), and the legend beside it in one column.
+	//
+	// API: <ShareBar parts label shape? />
 	//   parts  { label, value, text }[] — value sizes the part, text is what the legend says ("1 h 58 min"); in order,
 	//          the first in --chart-1; parts with no value take no room and stay out of the legend
 	//   label  the legend list's accessible name ("Time this week by area")
+	//   shape  'bar' (default) or 'pie'
+	import { PIE_RADIUS, pieShares, slicePath } from './pieSlice.ts';
+
 	type Part = { label: string; value: number; text: string };
-	let { parts, label }: { parts: Part[]; label: string } = $props();
+	let { parts, label, shape = 'bar' }: { parts: Part[]; label: string; shape?: 'bar' | 'pie' } = $props();
 
 	const shown = $derived(
 		parts
@@ -17,15 +24,40 @@
 			.filter((p) => p.value > 0)
 	);
 	const total = $derived(shown.reduce((n, p) => n + p.value, 0));
+
+	// The pie's slices (pieSlice.ts): a small part keeps a visible slice; a single part is a whole circle.
+	const slices = $derived.by(() => {
+		const shares = pieShares(shown.map((p) => p.value));
+		let at = 0;
+		return shown.map((part, i) => {
+			const from = at;
+			at += shares[i];
+			return { ...part, d: shown.length === 1 ? null : slicePath(from, at) };
+		});
+	});
 </script>
 
-<div class="share">
-	<div class="bar" aria-hidden="true">
-		{#each shown as part (part.tone)}
-			<span class="part c{part.tone}" style:flex-grow={part.value / total} title="{part.label}: {part.text}"
-			></span>
-		{/each}
-	</div>
+<div class="share" class:pie={shape === 'pie'}>
+	{#if shape === 'pie'}
+		<svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+			{#each slices as slice (slice.tone)}
+				{#if slice.d === null}
+					<circle class="slice c{slice.tone}" cx="50" cy="50" r={PIE_RADIUS}>
+						<title>{slice.label}: {slice.text}</title>
+					</circle>
+				{:else}
+					<path class="slice c{slice.tone}" d={slice.d}><title>{slice.label}: {slice.text}</title></path>
+				{/if}
+			{/each}
+		</svg>
+	{:else}
+		<div class="bar" aria-hidden="true">
+			{#each shown as part (part.tone)}
+				<span class="part c{part.tone}" style:flex-grow={part.value / total} title="{part.label}: {part.text}"
+				></span>
+			{/each}
+		</div>
+	{/if}
 	<ul class="legend" aria-label={label}>
 		{#each shown as part (part.tone)}
 			<li>
@@ -38,6 +70,39 @@
 </div>
 
 <style>
+	.pie {
+		display: flex;
+		align-items: center;
+		gap: var(--space-4);
+	}
+	.disc {
+		flex: none;
+		display: block;
+		width: 96px;
+		height: 96px;
+	}
+	.slice {
+		stroke: var(--panel);
+		stroke-width: 2;
+		stroke-linejoin: round;
+	}
+	.slice.c1 {
+		fill: var(--chart-1);
+	}
+	.slice.c2 {
+		fill: var(--chart-2);
+	}
+	.slice.c3 {
+		fill: var(--chart-3);
+	}
+	.slice.c4 {
+		fill: var(--chart-4);
+	}
+	.pie .legend {
+		flex: 1 1 auto;
+		grid-template-columns: minmax(0, 1fr);
+		margin: 0;
+	}
 	.bar {
 		display: flex;
 		gap: calc(var(--space-1) / 2);
@@ -97,6 +162,10 @@
 		.swatch {
 			background: CanvasText;
 			border: 1px solid Canvas;
+		}
+		.slice {
+			fill: CanvasText;
+			stroke: Canvas;
 		}
 	}
 </style>

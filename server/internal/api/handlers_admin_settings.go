@@ -44,7 +44,9 @@ func (s *adminAPI) settingsView(ctx context.Context, set auth.Settings) authSett
 		set.Password.MinLength, set.Password.MaxAgeDays, commonPasswordsView{s.common.Len() > 0, s.common.Len()}}
 }
 
-// handleGetAuthSettings serves GET /api/admin/settings/auth.
+// handleGetAuthSettings serves GET /api/admin/settings/auth: the server's sign-in settings
+// (registration, email policy, two-step enforcement, email-code sign-in and the rest), for the
+// administrator.
 func (s *adminAPI) handleGetAuthSettings(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {

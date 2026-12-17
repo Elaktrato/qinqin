@@ -173,12 +173,13 @@ func sameGroupRules(cur []auth.OIDCGroupRule, next []auth.OIDCGroupRuleInput) bo
 }
 
 // adminOIDCList is the answer of the admin routes: the providers, the
-// callback URL to register at each, and whether sign-ins can work.
-func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created bool) {
+// callback URL to register at each, and whether sign-ins can work; false
+// when an error was written.
+func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request) (map[string]any, bool) {
 	list, err := s.providers().List(r.Context())
 	if err != nil {
 		writeInternal(w, r, err)
-		return
+		return nil, false
 	}
 	body := map[string]any{"providers": list, "available": s.oidcAvailable(), "secretsAvailable": s.sealCur != nil}
 	if uri := s.oidcRedirectURI(); uri != "" {
@@ -188,16 +189,15 @@ func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created 
 		body["reason"] = reason
 	}
 	w.Header().Set("Cache-Control", "no-store")
-	if created {
-		writeJSON(w, http.StatusCreated, body)
-		return
-	}
-	writeJSON(w, http.StatusOK, body)
+	return body, true
 }
 
-// handleAdminListOIDC serves GET /api/admin/oidc/providers.
+// handleAdminListOIDC serves GET /api/admin/oidc/providers: the configured OpenID Connect
+// providers, the callback URL to register at each and whether sign-ins through them can work.
 func (s *authAPI) handleAdminListOIDC(w http.ResponseWriter, r *http.Request) {
-	s.adminOIDCList(w, r, false)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusOK, body)
+	}
 }
 
 // writeOIDCInputError maps a provider validation error.
@@ -293,10 +293,15 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	s.auditOIDC(r, admin.ID, "oidc_provider_created", p)
-	s.adminOIDCList(w, r, true)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusCreated, body)
+	}
 }
 
-// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}.
+// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}: an administrator changes an
+// OpenID Connect provider's settings, re-authenticating when the change needs it; 422
+// invalid_provider names the bad field, 422 provider_discovery_failed when the issuer cannot be
+// read, 404 for an unknown provider.
 func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")
@@ -342,7 +347,9 @@ func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	s.auditOIDC(r, admin.ID, "oidc_provider_updated", p)
-	s.adminOIDCList(w, r, false)
+	if body, ok := s.adminOIDCList(w, r); ok {
+		writeJSON(w, http.StatusOK, body)
+	}
 }
 
 // handleAdminDeleteOIDC serves DELETE /api/admin/oidc/providers/{id}
