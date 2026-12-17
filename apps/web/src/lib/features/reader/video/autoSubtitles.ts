@@ -4,8 +4,9 @@
 // other to POST /api/hearing/subtitles; each answer becomes timed lines (autoLines.ts). The finished lines are a
 // WebVTT file that the page imports like any subtitle file. Only the pieces' sound is sent, and only once the learner
 // chose this; the file itself stays on the device.
+import { ApiError } from '#lib/api/client.ts';
 import { cuesOf, type Cue } from './autoLines';
-import { soundOf, type Decode } from './autoDecode';
+import { soundOf, untilAborted, type Decode } from './autoDecode';
 import { PIECE_RATE, PieceCutter, wavOfPiece, type Piece } from './autoPieces';
 
 /** How far the writing has come: the time of the file written down (ms) and the lines so far. */
@@ -25,6 +26,36 @@ export interface AutoDeps {
 	decode: Decode;
 	/** Writes down one piece (POST /api/hearing/subtitles). */
 	send: (wav: Uint8Array<ArrayBuffer>, signal?: AbortSignal) => Promise<{ text: string }>;
+	/** Waits before a piece is sent again (default: a timer that Stop cuts short). */
+	wait?: (ms: number, signal?: AbortSignal) => Promise<void>;
+}
+
+/** How often, and how long apart, a piece is sent again while the server still runs the last one (409 in_flight). */
+const BUSY_TRIES = 5;
+const BUSY_WAIT_MS = 2000;
+
+function timer(ms: number, signal?: AbortSignal): Promise<void> {
+	return untilAborted(new Promise<void>((resolve) => setTimeout(resolve, ms)), signal);
+}
+
+/**
+ * sendPiece: one piece written down. A stopped run leaves its last piece running on the server for a while, and the
+ * server takes one piece at a time (409 in_flight): the piece is then sent again a few times, two seconds apart.
+ */
+async function sendPiece(
+	deps: AutoDeps,
+	wav: Uint8Array<ArrayBuffer>,
+	signal?: AbortSignal
+): Promise<{ text: string }> {
+	for (let attempt = 1; ; attempt++) {
+		try {
+			return await deps.send(wav, signal);
+		} catch (err) {
+			const busy = err instanceof ApiError && err.status === 409 && err.code === 'in_flight';
+			if (!busy || attempt >= BUSY_TRIES) throw err;
+			await (deps.wait ?? timer)(BUSY_WAIT_MS, signal);
+		}
+	}
 }
 
 export function newAutoState(): AutoState {
@@ -49,7 +80,7 @@ export async function makeSubtitles(
 	const write = async (piece: Piece): Promise<void> => {
 		const end = piece.startMs + Math.round((piece.samples.length * 1000) / PIECE_RATE);
 		if (piece.startMs < state.doneMs) return;
-		const { text } = await deps.send(wavOfPiece(piece.samples), signal);
+		const { text } = await sendPiece(deps, wavOfPiece(piece.samples), signal);
 		signal?.throwIfAborted();
 		state.cues.push(...cuesOf(text, language, piece.spans, { start: piece.startMs, end }));
 		state.doneMs = end;

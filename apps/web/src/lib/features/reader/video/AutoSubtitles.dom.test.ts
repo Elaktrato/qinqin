@@ -221,4 +221,45 @@ describe('AutoSubtitles', () => {
 		expect((await screen.findByRole('alert')).textContent).toBe(t('reader.video.auto.nothing'));
 		expect(write()).toBeTruthy();
 	});
+
+	it('says the file is being read, not that it cannot be played, while its length is read', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		render(AutoSubtitles, {
+			props: {
+				workspaceId: 3,
+				language: 'zh',
+				video: new File(['x'], 'a.mp3'),
+				length: null,
+				probing: true,
+				open: vi.fn()
+			},
+			context: testContext().context
+		});
+		expect(await screen.findByText(t('reader.video.auto.checking'))).toBeTruthy();
+		expect(screen.queryByText(t('reader.video.unplayable'))).toBeNull();
+		expect(write().hasAttribute('disabled')).toBe(true);
+	});
+
+	it('stops when asked and goes on from there', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		vi.mocked(browserDecode).mockResolvedValue([minute()]);
+		let pending: (v: typeof piece) => void = () => {};
+		vi.mocked(writeDownPiece)
+			.mockResolvedValueOnce(piece)
+			.mockImplementationOnce(() => new Promise((r) => (pending = r)))
+			.mockResolvedValue(piece);
+		const { open } = show(new File(['x'], 'ep1.m4a', { type: 'audio/mp4' }), 60_000);
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		await fireEvent.click(write());
+		await vi.waitFor(() => expect(writeDownPiece).toHaveBeenCalledTimes(2));
+		vi.mocked(writeDownPiece).mock.calls[1][2]?.addEventListener('abort', () => pending(piece));
+		await fireEvent.click(screen.getByRole('button', { name: t('reader.video.auto.stop') }));
+		const alert = await screen.findByRole('alert');
+		expect(alert.textContent).toMatch(/0:[0-9]{2}/);
+		expect(open).not.toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('button', { name: t('reader.video.auto.goOn') }));
+		await vi.waitFor(() => expect(open).toHaveBeenCalledOnce());
+	});
 });

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
+import { ApiError } from '#lib/api/client.ts';
 import { PIECE_RATE } from './autoPieces';
 import { makeSubtitles, newAutoState, type AutoDeps } from './autoSubtitles';
 
@@ -57,5 +58,45 @@ describe('makeSubtitles', () => {
 		const deps: AutoDeps = { decode: async () => [new Float32Array(40 * PIECE_RATE)], send: vi.fn() };
 		expect(await makeSubtitles(file, 'zh', newAutoState(), deps, () => {})).toEqual([]);
 		expect(deps.send).not.toHaveBeenCalled();
+	});
+
+	it('sends a piece again while the server still runs the last one, and gives up after a few tries', async () => {
+		const busy = (): ApiError => new ApiError(409, '{"error":"in_flight"}');
+		const wait = vi.fn(async () => {});
+		const send = vi
+			.fn()
+			.mockRejectedValueOnce(busy())
+			.mockRejectedValueOnce(busy())
+			.mockResolvedValue({ text: '好。' });
+		const cues = await makeSubtitles(
+			file,
+			'zh',
+			newAutoState(),
+			{ decode: async () => [minute()], send, wait },
+			() => {}
+		);
+		expect(cues.length).toBeGreaterThan(0);
+		expect(wait).toHaveBeenCalledTimes(2);
+		expect(wait).toHaveBeenCalledWith(2000, undefined);
+		const stuck = vi.fn().mockRejectedValue(busy());
+		await expect(
+			makeSubtitles(file, 'zh', newAutoState(), { decode: async () => [minute()], send: stuck, wait }, () => {})
+		).rejects.toBeInstanceOf(ApiError);
+		expect(stuck).toHaveBeenCalledTimes(5);
+	});
+
+	it('stops at once while the browser is still decoding', async () => {
+		const ctl = new AbortController();
+		const never = new Promise<Float32Array[]>(() => {});
+		const run = makeSubtitles(
+			file,
+			'zh',
+			newAutoState(),
+			{ decode: () => never, send: vi.fn() },
+			() => {},
+			ctl.signal
+		);
+		ctl.abort(new DOMException('stopped', 'AbortError'));
+		await expect(run).rejects.toThrow('stopped');
 	});
 });

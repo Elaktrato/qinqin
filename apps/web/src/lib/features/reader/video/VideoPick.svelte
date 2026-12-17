@@ -156,7 +156,7 @@
 	</div>
 
 	{#if from === 'auto'}
-		<AutoSubtitles {workspaceId} {language} {video} {length} open={openAuto} />
+		<AutoSubtitles {workspaceId} {language} {video} {length} {probing} open={openAuto} />
 	{:else}
 		<div class="files">
 			<label class="file">

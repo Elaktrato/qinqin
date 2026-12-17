@@ -33,6 +33,20 @@ export interface SoundPart {
 /** Decodes a whole encoded file (or part of an MP3) to its channels at 16 kHz. */
 export type Decode = (bytes: ArrayBuffer) => Promise<Float32Array[]>;
 
+/**
+ * untilAborted: the promise, or its rejection with the signal's reason as soon as the signal aborts (the browser's
+ * decoder cannot be stopped, but Stop need not wait for it).
+ */
+export function untilAborted<T>(work: Promise<T>, signal?: AbortSignal): Promise<T> {
+	if (!signal) return work;
+	if (signal.aborted) return Promise.reject(signal.reason);
+	return new Promise<T>((resolve, reject) => {
+		const abort = (): void => reject(signal.reason);
+		signal.addEventListener('abort', abort, { once: true });
+		work.then(resolve, reject).finally(() => signal.removeEventListener('abort', abort));
+	});
+}
+
 /** isMp3Name: an MP3 by its type or name (its frames are checked when it is read). */
 export function isMp3Name(file: { name: string; type: string }): boolean {
 	return /^audio\/(mpeg|mp3)$/i.test(file.type) || /\.mp3$/i.test(file.name);
@@ -147,7 +161,10 @@ export async function* soundOf(
 	}
 	signal?.throwIfAborted();
 	if (file.size > AUTO_MAX_BYTES_OTHER || lengthMs > AUTO_MAX_MS_OTHER) throw new TooLongError();
-	const channels = await decode(await file.arrayBuffer());
+	const channels = await untilAborted(
+		file.arrayBuffer().then((bytes) => decode(bytes)),
+		signal
+	);
 	signal?.throwIfAborted();
 	yield { samples: mono(channels), at: 0 };
 }
@@ -184,7 +201,7 @@ async function* mp3Parts(file: Blob, decode: Decode, signal?: AbortSignal): Asyn
 			if (last) break;
 			continue;
 		}
-		const channels = await decode(b.slice(start, end).buffer);
+		const channels = await untilAborted(decode(b.slice(start, end).buffer), signal);
 		signal?.throwIfAborted();
 		yield { samples: mono(channels), at };
 		at += Math.round((samples * PIECE_RATE) / rate);

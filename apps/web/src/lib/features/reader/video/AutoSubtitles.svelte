@@ -22,6 +22,7 @@
 		language,
 		video,
 		length,
+		probing = false,
 		open
 	}: {
 		workspaceId: number;
@@ -29,6 +30,8 @@
 		video: File | null;
 		/** The file's length (ms); null while it is read or when the browser cannot play it. */
 		length: number | null;
+		/** The file's length is still being read. */
+		probing?: boolean;
 		/** Opens the player: with the text made before, or with the written subtitles to import (throws a refusal). */
 		open: (made: { book: Book } | { subtitles: File }) => Promise<void>;
 	} = $props();
@@ -106,6 +109,7 @@
 	const tooLong = $derived(video !== null && length !== null && autoTooLong(video, length));
 	const why = $derived.by(() => {
 		if (!video) return t('reader.video.needVideo');
+		if (probing) return t('reader.video.auto.checking');
 		if (length === null) return t('reader.video.unplayable');
 		if (!looked) return t('reader.video.auto.checking');
 		if (before) return t('reader.video.auto.madeBefore');
@@ -117,6 +121,7 @@
 	});
 	const ready = $derived(
 		video !== null &&
+			!probing &&
 			length !== null &&
 			looked &&
 			(before !== null || written !== null || (!tooLong && caps?.available === true))
