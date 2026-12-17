@@ -167,6 +167,14 @@ Neither carries kanjiapi.dev's list or its MIT notice any more.
 They are levels packs served on their own, so no CC BY pack embeds them (a course pack refers to them by pack id).
 See `docs/sources.md`, "Jonathan Waller's JLPT lists" and the two packs.
 
+### The Kanji Kentei levels (`kanken-kanji`): CC BY-SA 4.0, crediting the `kanji` crate
+
+`plugins/data/kanken-kanji` (`scripts/prepare-kanken-levels.mjs`) takes its levels from the Rust crate kanji 2.0.0
+(https://crates.io/crates/kanji/2.0.0, © Colin Woodbury, MIT; the MIT text is `LICENSE-kanji-crate`) and orders each
+level by KANJIDIC2 frequency (CC BY-SA 4.0, EDRDG; `LICENSE`), so the pack is shared under **CC BY-SA 4.0**. The
+level lists alone stay available under MIT from the crate. The Japan Kanji Aptitude Testing Foundation does not
+endorse the list; see `docs/sources.md`.
+
 ### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0
 
 `plugins/data/ja-grammar-openjlpt` holds the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT)
