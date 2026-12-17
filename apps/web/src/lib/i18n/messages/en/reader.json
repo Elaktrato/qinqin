@@ -173,7 +173,7 @@
 	"reader.display.readings": "Readings over words",
 	"reader.display.rubySize": "Ruby size",
 	"reader.display.saveSentences": "Save new sentences of words in study",
-	"reader.display.saveSentencesHint": "Looking up a word you study saves the sentence it is in to the word, once per sentence. The word's Build the sentence card shows its sentences in turn, yours first.",
+	"reader.display.saveSentencesHint": "Looking up a word you study saves the sentence it is in to the word, once per sentence. The word's Build the sentence card shows its sentences in turn, your newest first.",
 	"reader.display.showAll": "Show all readings",
 	"reader.display.small": "Small",
 	"reader.display.smart": "Smart (hide readings of words I know)",

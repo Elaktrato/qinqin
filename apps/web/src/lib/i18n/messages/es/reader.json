@@ -173,7 +173,7 @@
 	"reader.display.readings": "Lecturas sobre las palabras",
 	"reader.display.rubySize": "Tamaño del ruby",
 	"reader.display.saveSentences": "Guardar oraciones nuevas de palabras en estudio",
-	"reader.display.saveSentencesHint": "Al consultar una palabra que estudias, la oración en la que aparece se guarda en la palabra, una vez por oración. La tarjeta de «Ordena la oración» de la palabra muestra sus oraciones por turnos, primero las tuyas.",
+	"reader.display.saveSentencesHint": "Al consultar una palabra que estudias, la oración en la que aparece se guarda en la palabra, una vez por oración. La tarjeta de «Ordena la oración» de la palabra muestra sus oraciones por turnos, primero las tuyas más recientes.",
 	"reader.display.showAll": "Mostrar todas las lecturas",
 	"reader.display.small": "Pequeño",
 	"reader.display.smart": "Inteligente (ocultar las lecturas de palabras que conozco)",

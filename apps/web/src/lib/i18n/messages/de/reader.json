@@ -173,7 +173,7 @@
 	"reader.display.readings": "Lesungen über Wörtern",
 	"reader.display.rubySize": "Ruby-Größe",
 	"reader.display.saveSentences": "Neue Sätze mit Wörtern speichern, die ich lerne",
-	"reader.display.saveSentencesHint": "Wenn du ein Wort nachschlägst, das du lernst, wird der Satz, in dem es steht, beim Wort gespeichert, einmal pro Satz. Die Satzbau-Karte des Wortes zeigt seine Sätze abwechselnd, deine zuerst.",
+	"reader.display.saveSentencesHint": "Wenn du ein Wort nachschlägst, das du lernst, wird der Satz, in dem es steht, beim Wort gespeichert, einmal pro Satz. Die Satzbau-Karte des Wortes zeigt seine Sätze abwechselnd, deine neuesten zuerst.",
 	"reader.display.showAll": "Alle Lesungen zeigen",
 	"reader.display.small": "Klein",
 	"reader.display.smart": "Automatisch (Lesungen bekannter Wörter ausblenden)",

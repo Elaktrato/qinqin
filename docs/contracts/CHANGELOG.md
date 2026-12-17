@@ -7,8 +7,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 
 ## A word's sentences rotate on one word salad card; grammar key words (contract 193)
 
-- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, then pack sentences
-  (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
+- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
+  sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
   the study eligibility read the same order.
 - **New fixture `cards/word-salad.json`.** A word salad card shows `candidates[n mod len]` of the word's first 8
   non-blank sentences (n its recorded reviews); a re-show keeps its sentence; only the word's first sentence card

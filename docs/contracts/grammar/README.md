@@ -97,10 +97,13 @@ web (and a second client); Go decodes the activity case.
 
 A lesson of a grammar pack may name its **key words** (`lessons.json` `words`, optional: 1 to 12 distinct words of at
 most 20 characters, written as a dictionary writes them, such as `把` or `は`): the dictionary words its grammar point
-is about. The server keeps them with the lesson (`grammar_lesson_words`) and uses them three ways:
+is about. The server keeps them with the lesson (`grammar_lesson_words`). A key word **names one entry**: the word
+entry lookup picks for it (the best word entry of that written form, as a looked-up word resolves), so a character
+entry or another word spelt the same (in Japanese, JMdict's homographs such as the kana form of 歯 beside the particle
+は) is not named. The server uses them three ways:
 
 - **The entry answer** (`GET /api/entries/{id}`, `dictionary/entry.json`) carries `grammar`: the active lessons of the
-  installed grammar packs of the entry's language whose key words include the entry's headword or one of its forms,
+  installed grammar packs of the entry's language with a key word that is the entry's headword or one of its forms and names the entry,
   `[{point, pack, lesson, title, level}]` (`level` the lesson's level id), each once, in pack id, then the pack's
   lesson order; `[]` when none. The entry page links them while the Grammar feature is on.
 - **The lesson answer** (`GET /api/grammar/{pack}/{lesson}`) carries `wordEntries`: the lesson's key words that a
@@ -108,7 +111,7 @@ is about. The server keeps them with the lesson (`grammar_lesson_words`) and use
   for it (a word no dictionary has is left out); `[]` when none. The lesson page links them.
 - **Study eligibility** (`cards/README.md`, "Eligibility"): once the viewer has **learned** the point (above: a
   `lesson` run with `total > 0` and `100 · score ≥ 80 · total`, in any of their workspaces; a review run never
-  counts), its key words make no word salad (`sentence`) and no cloze card: the point's review drills them. Cards
+  counts), the entries its key words name make no word salad (`sentence`) and no cloze card: the point's review drills them. Cards
   that exist stay.
 
 The bundled packs derive their key words from each lesson's title, keeping a word a dictionary has and that a

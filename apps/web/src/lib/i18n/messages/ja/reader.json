@@ -173,7 +173,7 @@
 	"reader.display.readings": "単語の上に読みを表示",
 	"reader.display.rubySize": "ルビの大きさ",
 	"reader.display.saveSentences": "学習している単語の新しい文を保存",
-	"reader.display.saveSentencesHint": "学習している単語を調べると、その単語を含む文が単語に保存されます（1文につき1回）。単語の「文の組み立て」カードは、あなたの文を先に、例文を順番に出題します。",
+	"reader.display.saveSentencesHint": "学習している単語を調べると、その単語を含む文が単語に保存されます（1文につき1回）。単語の「文の組み立て」カードは、あなたの新しい文を先に、例文を順番に出題します。",
 	"reader.display.showAll": "すべての読みを表示",
 	"reader.display.small": "小",
 	"reader.display.smart": "自動（知っている単語の読みを隠す）",

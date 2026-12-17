@@ -2,13 +2,17 @@ package grammar_test
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"slices"
 	"strings"
 	"testing"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/dict"
 	"qinqin/internal/grammar"
+	"qinqin/internal/lang"
+	"qinqin/internal/pack"
 )
 
 // withWords returns zh-mini's lessons with words set per lesson id.
@@ -39,40 +43,105 @@ func points(list []grammar.WordLesson) []string {
 	return out
 }
 
+// wordDict imports a zh dictionary with the words the tests name, 地 as a
+// word and as a character, and returns the entry ids of each written form
+// in id order (the word first).
+func wordDict(t *testing.T, sqlDB *sql.DB) map[string][]int64 {
+	t.Helper()
+	lang.Register(lang.Zh{})
+	ctx := context.Background()
+	dir := dbtest.WritePack(t, map[string]string{
+		"id": "words-dict", "name": "words", "version": "1", "type": "dictionary",
+		"language": "zh", "license": "CC0-1.0", "attribution": "qinqin tests", "format": "json",
+	}, map[string]string{"dictionary.json": `{"entries": [
+	{"written": "是", "kind": "word", "readings": [{"type": "pinyin", "value": "shì"}], "glosses": ["to be"]},
+	{"written": "不", "kind": "word", "readings": [{"type": "pinyin", "value": "bù"}], "glosses": ["not"]},
+	{"written": "没", "kind": "word", "readings": [{"type": "pinyin", "value": "méi"}], "glosses": ["not have"]},
+	{"written": "个", "kind": "word", "readings": [{"type": "pinyin", "value": "gè"}], "glosses": ["measure word"]},
+	{"written": "地", "kind": "word", "readings": [{"type": "pinyin", "value": "de"}], "glosses": ["adverbial particle"]},
+	{"written": "地", "kind": "character", "readings": [{"type": "pinyin", "value": "dì"}], "glosses": ["ground"]}]}`})
+	p, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := dict.ImportLexicon(ctx, sqlDB, &p); err != nil {
+		t.Fatal(err)
+	}
+	rows, err := sqlDB.QueryContext(ctx, `SELECT f.text, e.id FROM forms f JOIN entries e ON e.id = f.entry_id
+		WHERE f.deleted_at IS NULL ORDER BY e.kind = 'character', e.id`)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	ids := map[string][]int64{}
+	for rows.Next() {
+		var (
+			text string
+			id   int64
+		)
+		if err := rows.Scan(&text, &id); err != nil {
+			t.Fatal(err)
+		}
+		ids[text] = append(ids[text], id)
+	}
+	if err := rows.Err(); err != nil {
+		t.Fatal(err)
+	}
+	return ids
+}
+
 func TestLessonsNamingFollowsTheImportedWords(t *testing.T) {
 	ctx := context.Background()
 	sqlDB := dbtest.Open(t)
+	ids := wordDict(t, sqlDB)
 	if _, err := grammar.Import(ctx, sqlDB, packWith(t, "", withWords(t, map[string][]string{"shi": {"是"}, "bu": {"不", "没"}}))); err != nil {
 		t.Fatal(err)
 	}
-	got, err := grammar.LessonsNaming(ctx, sqlDB, "zh", []string{"不", "没", "不"})
+	got, err := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["不"][0], []string{"不", "没", "不"})
 	if err != nil {
 		t.Fatal(err)
 	}
 	if len(got) != 1 || got[0].Point != "zh-grammar-mini:bu" || got[0].Pack != "zh-grammar-mini" || got[0].Lesson != "bu" || got[0].Title == "" || got[0].Level == "" {
 		t.Fatalf("lessons naming 不 = %+v", got)
 	}
-	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "ja", []string{"是"}); len(got) != 0 {
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "ja", ids["是"][0], []string{"是"}); len(got) != 0 {
 		t.Errorf("another language names %+v", got)
 	}
-	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", nil); got == nil || len(got) != 0 {
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["是"][0], nil); got == nil || len(got) != 0 {
 		t.Errorf("no forms = %#v, want an empty list", got)
+	}
+	// A key word names its best word entry only, not another entry spelt the
+	// same (here the character 地; in Japanese, JMdict's homographs).
+	if _, err := grammar.Import(ctx, sqlDB, packWith(t, "", withWords(t, map[string][]string{"shi": {"是", "地"}}))); err != nil {
+		t.Fatal(err)
+	}
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["地"][0], []string{"地"}); len(got) != 1 {
+		t.Errorf("the best 地 is named by %v, want the lesson", points(got))
+	}
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["地"][1], []string{"地"}); len(got) != 0 {
+		t.Errorf("the character 地 is named by %v, want nothing", points(got))
+	}
+	if id, ok, err := grammar.KeyWordEntry(ctx, sqlDB, "zh", "地"); err != nil || !ok || id != ids["地"][0] {
+		t.Errorf("KeyWordEntry(地) = %d, %v, %v; want %d", id, ok, err, ids["地"][0])
+	}
+	if _, ok, err := grammar.KeyWordEntry(ctx, sqlDB, "zh", "猫"); err != nil || ok {
+		t.Errorf("KeyWordEntry(猫) = %v, %v; want not found", ok, err)
 	}
 	// A re-import with other words replaces them.
 	if _, err := grammar.Import(ctx, sqlDB, packWith(t, "", withWords(t, map[string][]string{"shi": {"是"}, "ge": {"个"}}))); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", []string{"不"}); len(got) != 0 {
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["不"][0], []string{"不"}); len(got) != 0 {
 		t.Errorf("after the re-import 不 is named by %+v", points(got))
 	}
-	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", []string{"个", "是"}); !slices.Equal(points(got), []string{"zh-grammar-mini:shi", "zh-grammar-mini:ge"}) {
-		t.Errorf("个 and 是 are named by %v, want the pack's lesson order", points(got))
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["个"][0], []string{"个"}); !slices.Equal(points(got), []string{"zh-grammar-mini:ge"}) {
+		t.Errorf("个 is named by %v", points(got))
 	}
 	// An uninstalled pack names nothing.
 	if err := grammar.Uninstall(ctx, sqlDB, "zh-grammar-mini"); err != nil {
 		t.Fatal(err)
 	}
-	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", []string{"是"}); len(got) != 0 {
+	if got, _ := grammar.LessonsNaming(ctx, sqlDB, "zh", ids["是"][0], []string{"是"}); len(got) != 0 {
 		t.Errorf("an uninstalled pack names %+v", got)
 	}
 }

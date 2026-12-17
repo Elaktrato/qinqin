@@ -102,8 +102,8 @@ spans: [[s, e]], before, after, answer}`; `before`/`after` are arrays of strings
 
 The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:
 
-1. Candidates = the first 8 sentences of the entry in server order (the viewer's own first, then pack sentences,
-   `dictionary/`) whose text is not blank: the cloze card's candidates.
+1. Candidates = the first 8 sentences of the entry in server order (the viewer's own first, newest first, then pack
+   sentences, `dictionary/`) whose text is not blank: the cloze card's candidates.
 2. Shown = `candidates[n mod len]`, n = the card's number of recorded reviews (0 for a planned card). A sentence the
    learner adds takes part from the next showing; a removed or retired one never breaks the card.
 3. An in-session re-show of an Again card keeps the sentence of its first showing while it is still a candidate.

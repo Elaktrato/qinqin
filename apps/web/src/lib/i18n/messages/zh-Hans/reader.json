@@ -173,7 +173,7 @@
 	"reader.display.readings": "词上方的读音",
 	"reader.display.rubySize": "注音大小",
 	"reader.display.saveSentences": "保存正在学习的词的新句子",
-	"reader.display.saveSentencesHint": "查询正在学习的词时，会把所在句子保存到这个词下，每个句子只保存一次。这个词的连词成句卡片会轮流使用它的句子，你的句子优先。",
+	"reader.display.saveSentencesHint": "查询正在学习的词时，会把所在句子保存到这个词下，每个句子只保存一次。这个词的连词成句卡片会轮流使用它的句子，你最新的句子优先。",
 	"reader.display.showAll": "显示所有读音",
 	"reader.display.small": "小",
 	"reader.display.smart": "智能（隐藏我认识的词的读音）",

@@ -4,8 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"errors"
 	"fmt"
 	"strings"
+
+	"qinqin/internal/lexicon"
 )
 
 // Key words (docs/contracts/grammar/README.md, "Key words"): a lesson's
@@ -25,10 +28,26 @@ type WordLesson struct {
 	Level string `json:"level"`
 }
 
+// KeyWordEntry returns the dictionary entry a key word names: the best
+// word entry for it (lexicon.Store.BestWord), the one the lesson page
+// links. A spelling shared by other words (地 dì "ground" beside the
+// particle 地 de) names only that entry. ok is false when no entry has it.
+func KeyWordEntry(ctx context.Context, sqlDB *sql.DB, language, word string) (id int64, ok bool, err error) {
+	id, err = lexicon.Store{DB: sqlDB}.BestWordReadingID(ctx, language, word, "") // no reading: BestWord's pick
+	if errors.Is(err, lexicon.ErrNotFound) {
+		return 0, false, nil
+	}
+	if err != nil {
+		return 0, false, fmt.Errorf("grammar key word %q: %w", word, err)
+	}
+	return id, true, nil
+}
+
 // LessonsNaming returns the active lessons of the installed grammar packs
-// of language whose key words include one of forms (a word's written
-// forms), each once, in pack id, then the pack's lesson order; never nil.
-func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, forms []string) ([]WordLesson, error) {
+// of language with a key word among forms (entry entryID's written forms)
+// that names entryID (KeyWordEntry), each once, in pack id, then the
+// pack's lesson order; never nil.
+func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, entryID int64, forms []string) ([]WordLesson, error) {
 	out := []WordLesson{}
 	seen := map[string]bool{}
 	var wanted []any
@@ -43,29 +62,49 @@ func LessonsNaming(ctx context.Context, sqlDB *sql.DB, language string, forms []
 	}
 	args := append([]any{strings.ToLower(strings.TrimSpace(language))}, wanted...)
 	rows, err := sqlDB.QueryContext(ctx, `
-		SELECT DISTINCT p.pack_id, l.lesson_id, l.title, l.level_id, l.ord
+		SELECT p.pack_id, l.lesson_id, l.title, l.level_id, w.word
 		FROM grammar_lesson_words w
 		JOIN grammar_lessons l ON l.id = w.lesson_id AND l.deleted_at IS NULL
 		JOIN grammar_packs p ON p.id = l.pack_id AND p.deleted_at IS NULL
 		WHERE p.language = ? AND w.word IN (?`+strings.Repeat(", ?", len(wanted)-1)+`)
-		ORDER BY p.pack_id, l.ord`, args...)
+		ORDER BY p.pack_id, l.ord, w.ord`, args...)
 	if err != nil {
 		return nil, fmt.Errorf("grammar lessons naming a word: %w", err)
 	}
-	defer rows.Close()
+	type candidate struct {
+		lesson WordLesson
+		word   string
+	}
+	var found []candidate
 	for rows.Next() {
-		var (
-			wl  WordLesson
-			ord int
-		)
-		if err := rows.Scan(&wl.Pack, &wl.Lesson, &wl.Title, &wl.Level, &ord); err != nil {
+		var c candidate
+		if err := rows.Scan(&c.lesson.Pack, &c.lesson.Lesson, &c.lesson.Title, &c.lesson.Level, &c.word); err != nil {
+			rows.Close()
 			return nil, fmt.Errorf("grammar lessons naming a word: %w", err)
 		}
-		wl.Point = wl.Pack + ":" + wl.Lesson
-		out = append(out, wl)
+		c.lesson.Point = c.lesson.Pack + ":" + c.lesson.Lesson
+		found = append(found, c)
 	}
 	if err := rows.Err(); err != nil {
+		rows.Close()
 		return nil, fmt.Errorf("grammar lessons naming a word: %w", err)
+	}
+	rows.Close()
+	names := map[string]bool{}
+	resolved := map[string]bool{}
+	added := map[string]bool{}
+	for _, c := range found {
+		if !resolved[c.word] {
+			id, ok, err := KeyWordEntry(ctx, sqlDB, language, c.word)
+			if err != nil {
+				return nil, err
+			}
+			resolved[c.word], names[c.word] = true, ok && id == entryID
+		}
+		if names[c.word] && !added[c.lesson.Point] {
+			added[c.lesson.Point] = true
+			out = append(out, c.lesson)
+		}
 	}
 	return out, nil
 }

@@ -5,7 +5,6 @@ import (
 	"net/http"
 
 	"qinqin/internal/grammar"
-	"qinqin/internal/lexicon"
 )
 
 // handleListGrammar serves GET /api/grammar?language=<code>: the
@@ -51,17 +50,15 @@ func (s *dictAPI) handleGrammarLesson(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	resp := lessonResponse{LessonView: view, WordEntries: []lessonWord{}}
-	store := lexicon.Store{DB: s.db}
 	for _, word := range view.Lesson.Words {
-		e, err := store.BestWord(r.Context(), view.Pack.Language, word)
-		if errors.Is(err, lexicon.ErrNotFound) {
-			continue
-		}
+		id, ok, err := grammar.KeyWordEntry(r.Context(), s.db, view.Pack.Language, word)
 		if err != nil {
 			writeInternal(w, r, err)
 			return
 		}
-		resp.WordEntries = append(resp.WordEntries, lessonWord{Word: word, EntryID: e.ID})
+		if ok {
+			resp.WordEntries = append(resp.WordEntries, lessonWord{Word: word, EntryID: id})
+		}
 	}
 	writeJSON(w, http.StatusOK, resp)
 }

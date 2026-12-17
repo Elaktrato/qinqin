@@ -200,16 +200,27 @@ func cleanPinyin(value string) bool {
 	return true
 }
 
-// grammarKeyWord reports whether the written form or one of the forms is
-// among words (the key words of the viewer's learned grammar points).
-func grammarKeyWord(words map[string]bool, written string, forms []string) bool {
+// grammarKeyWord reports whether entry id is named by a key word among
+// words (the key words of the viewer's learned grammar points): its written
+// form or one of its forms is such a word, and the word names this entry
+// (grammar.KeyWordEntry), not another word spelt the same.
+func grammarKeyWord(ctx context.Context, sqlDB *sql.DB, language string, id int64, words map[string]bool, written string, forms []string) (bool, error) {
 	if len(words) == 0 {
-		return false
+		return false, nil
 	}
-	if words[written] {
-		return true
+	for _, f := range append([]string{written}, forms...) {
+		if !words[f] {
+			continue
+		}
+		named, ok, err := grammar.KeyWordEntry(ctx, sqlDB, language, f)
+		if err != nil {
+			return false, fmt.Errorf("eligibility: %w", err)
+		}
+		if ok && named == id {
+			return true, nil
+		}
 	}
-	return slices.ContainsFunc(forms, func(f string) bool { return words[f] })
+	return false, nil
 }
 
 // Segmenter returns the SegmentFunc of a language, nil when it cannot be
@@ -280,7 +291,11 @@ func ForEntries(ctx context.Context, sqlDB *sql.DB, segmenter Segmenter, viewerI
 		if err != nil {
 			return nil, err
 		}
-		if grammarKeyWord(learned[e.Language], e.Headword(), entry.Forms) {
+		keyWord, err := grammarKeyWord(ctx, sqlDB, e.Language, e.ID, learned[e.Language], e.Headword(), entry.Forms)
+		if err != nil {
+			return nil, err
+		}
+		if keyWord {
 			kinds = slices.DeleteFunc(kinds, func(k string) bool { return k == Sentence || k == Cloze })
 		}
 		out[e.ID] = kinds

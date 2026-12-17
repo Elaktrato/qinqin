@@ -42,7 +42,8 @@ type entryResponse struct {
 	// answer (docs/contracts/corrections/): the page labels them.
 	Corrections []appliedCorrection `json:"corrections,omitempty"`
 	// Grammar lists the installed grammar lessons that name the entry among
-	// their key words (its headword or one of its forms; grammar.LessonsNaming,
+	// their key words (its headword or one of its forms, when the word names
+	// this entry: grammar.LessonsNaming,
 	// docs/contracts/grammar/README.md "Key words"); never nil.
 	Grammar []grammar.WordLesson `json:"grammar"`
 }
@@ -221,7 +222,7 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 	for _, f := range e.Forms {
 		forms = append(forms, f.Text)
 	}
-	if resp.Grammar, err = grammar.LessonsNaming(ctx, sqlDB, e.Language, forms); err != nil {
+	if resp.Grammar, err = grammar.LessonsNaming(ctx, sqlDB, e.Language, e.ID, forms); err != nil {
 		return nil, err
 	}
 	return resp, nil
