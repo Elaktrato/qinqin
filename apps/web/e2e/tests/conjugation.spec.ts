@@ -132,5 +132,5 @@ test('Settings > Study > Conjugation switches a family on, and the drill offers 
 	await expectNoSidewaysScroll(page, '/settings?tab=studymore with Conjugation');
 	await page.goto('/practice');
 	// 書く: the five beginner families and the passive.
-	await expect(page.getByText('6 new')).toBeVisible();
+	await expect(page.getByRole('link', { name: /^Conjugation/ }).getByText('6 new')).toBeVisible();
 });

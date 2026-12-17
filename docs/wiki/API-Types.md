@@ -1893,10 +1893,11 @@ interface EntryBaseWith {
 	deletedAt: string | null;
 	glosses?: string[];
 	levels?: LookupLevel[];
+	pitch?: PitchReading[];
 }
 ```
 
-Uses [LookupLevel](#lookuplevel), [ModelReading](#modelreading).
+Uses [LookupLevel](#lookuplevel), [ModelReading](#modelreading), [PitchReading](#pitchreading).
 
 ### EntryCharacter
 

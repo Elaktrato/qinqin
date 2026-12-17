@@ -41,6 +41,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
   tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
   with `qinqin seed`.
+- **Listening drills: hear the tones and hear the pitch.** Practice has two new drills that play a word with no text.
+  In Chinese, mark the two tones you heard (the tone pairs' words and patterns, scheduled apart); in Japanese, pick
+  the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
+  each other, since alone they sound the same). Both count as practice in goals, the heatmap and the weekly summary
+  ([Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills)).
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own

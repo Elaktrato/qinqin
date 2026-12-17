@@ -4652,6 +4652,12 @@
 							"$ref": "#/components/schemas/LookupLevel"
 						},
 						"type": "array"
+					},
+					"pitch": {
+						"items": {
+							"$ref": "#/components/schemas/PitchReading"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -30160,7 +30166,7 @@
 		},
 		"/api/entries/bases": {
 			"post": {
-				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
+				"description": "Serves POST /api/entries/bases {\"ids\":[...]}: the base rows (the shape of GET /api/schemes/{id}/entries) of 1 to 500 entries in first-occurrence order, unknown ids omitted, duplicates once. The caller's own overlay is applied, exactly as GET /api/entries/{id} does, so a deck list and the entry page agree; nothing of it reaches another user. It exists so a client can read a whole deck's written forms and readings in a few requests instead of one per entry. An optional \"with\": [\"glosses\", \"levels\"] adds the entry's glosses (entryGlosses, in the caller's gloss preference; the answer then varies on it) and its lowest level per scheme (the entry page's badge rule); \"pitch\" adds the pitch accent of its kana readings in the shape of GET /api/entries/{id}/pitch, of the readings the row shows (the dictionary corrections and the caller's own edit applied) (the hear-the-pitch drill sorts many words by pattern); unknown names are ignored (docs/contracts/decks/README.md \"Entry bases\").",
 				"operationId": "post_api_entries_bases",
 				"requestBody": {
 					"content": {

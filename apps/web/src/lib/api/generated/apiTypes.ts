@@ -3411,6 +3411,7 @@ export interface EntryBaseWith {
 	deletedAt: string | null;
 	glosses?: string[];
 	levels?: LookupLevel[];
+	pitch?: PitchReading[];
 }
 
 export interface EntryCharacter {
