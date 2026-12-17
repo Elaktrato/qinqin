@@ -1186,6 +1186,12 @@
 			"owner": "group"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/board",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/corrections",
 			"access": "group-admin",
 			"token": null,
@@ -3258,6 +3264,12 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"access": "user",
+			"token": null,
+			"owner": "group"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"access": "user",
 			"token": null,
 			"owner": "group"

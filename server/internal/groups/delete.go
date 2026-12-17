@@ -9,6 +9,7 @@ import (
 	"qinqin/internal/announcements"
 	"qinqin/internal/classes"
 	"qinqin/internal/dbx"
+	"qinqin/internal/groupboard"
 	"qinqin/internal/notify"
 	"qinqin/internal/pack"
 )
@@ -121,6 +122,8 @@ var deleteRules = []rule{
 	{Rule: Rule{Table: "class_assignments"}, sql: classes.ForgetGroupSQL},
 	// It leaves everyone's activity feed sharing (#335, migration 102).
 	{Rule: Rule{Table: "activity_groups"}, sql: []string{activityfeed.ForgetGroupSQL}},
+	// Its weekly board.
+	{Rule: Rule{Table: "group_board_members"}, sql: []string{groupboard.ForgetGroupSQL}},
 	// Its permissions (#319, migration 081).
 	gone("group_permissions"),
 	// Its dictionaries and frequency lists (#318, migration 091) go with

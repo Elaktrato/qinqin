@@ -764,6 +764,8 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/groups/{id}/assignments/progress": {{path: "/api/groups/{grpB}/assignments/progress"}, {path: "/api/groups/{grpC}/assignments/progress", want: 403}},
 	// The activity feed (#335): bob's group alice is not in.
 	"GET /api/groups/{id}/activity":                 {{path: "/api/groups/{grpB}/activity"}},
+	"GET /api/groups/{id}/board":                    {{path: "/api/groups/{grpB}/board"}},
+	"PUT /api/groups/{id}/board/me":                 {{path: "/api/groups/{grpB}/board/me", body: `{"on":true}`}},
 	"GET /api/groups/{id}/activity/preview":         {{path: "/api/groups/{grpB}/activity/preview"}},
 	"PUT /api/groups/{id}/activity/reaction":        {{path: "/api/groups/{grpB}/activity/reaction", body: `{"userId":{bobID},"item":"m:1:streak:7","reacted":true}`}},
 	"DELETE /api/groups/{id}/shared-books/{bookId}": {{path: "/api/groups/{grpB}/shared-books/{book}"}, {path: "/api/groups/{grpC}/shared-books/{book}", want: 403}},

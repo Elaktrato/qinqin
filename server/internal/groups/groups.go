@@ -22,6 +22,7 @@ import (
 
 	"qinqin/internal/activityfeed"
 	"qinqin/internal/dbx"
+	"qinqin/internal/groupboard"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/classes"
@@ -555,6 +556,10 @@ func (s *Store) Remove(ctx context.Context, actorID, groupID, userID int64, byGr
 	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
 		return fmt.Errorf("remove member's feed sharing: %w", err)
 	}
+	// And leaves the group's weekly board.
+	if _, err := tx.ExecContext(ctx, groupboard.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("remove member's board place: %w", err)
+	}
 	if err := audit(ctx, tx.Tx, "group_member_removed", actorID, &userID, groupID, nil); err != nil {
 		return err
 	}
@@ -600,6 +605,10 @@ func (s *Store) Leave(ctx context.Context, userID, groupID int64) error {
 	// The group leaves their activity feed sharing (#335).
 	if _, err := tx.ExecContext(ctx, activityfeed.ForgetMemberSQL, groupID, userID); err != nil {
 		return fmt.Errorf("leave: feed sharing: %w", err)
+	}
+	// And leaves the group's weekly board.
+	if _, err := tx.ExecContext(ctx, groupboard.ForgetMemberSQL, groupID, userID); err != nil {
+		return fmt.Errorf("leave: board: %w", err)
 	}
 	action := "group_member_left"
 	if st.Status == StatusPending {
