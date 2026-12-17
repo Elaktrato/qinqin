@@ -119,6 +119,7 @@ func (s *studyAPI) routes() []route {
 		// Was a recording understood (#430, docs/contracts/hearing/): transcribed and compared, nothing kept.
 		{"GET /api/hearing", s.handleHearingCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/hearing", s.handleHearing, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/hearing/transcribe", s.handleTranscribe, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},
@@ -143,6 +144,8 @@ func (s *studyAPI) routes() []route {
 		{"POST /api/translation/prompts/ai", s.handleTranslationDraftsAI, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/translation/exercises", s.handleListExercises, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/translation/exercises", s.handleCreateExercise, accUser, nil, noTok, ownWorkspace},
+		// Sentence dictation: the caller's saved sentences of the workspace's language.
+		{"GET /api/dictation/sentences", s.handleDictationSentences, accUser, nil, noTok, ownWorkspace},
 		// Comprehension questions with the learner's own AI key (#235,
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},

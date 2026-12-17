@@ -5,7 +5,7 @@
 // recording is sent only on that press and kept nowhere.
 
 import { api } from '#lib/api/client.ts';
-import { wavOf } from './wav';
+import { SPOKEN_MAX_MS, wavOf } from './wav';
 
 /** The most code points the target may have (hearing.json limits.maxTextRunes). */
 export const MAX_TEXT_RUNES = 100;
@@ -90,4 +90,34 @@ export function hearingReading(language: string, readings: readonly { type: stri
 	const base = language.toLowerCase().split(/[-_]/)[0];
 	const type = base === 'zh' ? 'pinyin' : base === 'ja' ? 'kana' : '';
 	return (type && readings.find((r) => r.type === type)?.value) || '';
+}
+
+/** The answer of a plain transcription (POST /api/hearing/transcribe): a spoken reply written down. */
+export interface Transcription {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
+}
+
+/**
+ * transcribeTake: POST /api/hearing/transcribe with a spoken reply (a conversation with the AI partner) as a 16 kHz
+ * WAV of at most 60 s; null when the take is too short to send. Nothing is compared: the answer is the text.
+ */
+export async function transcribeTake(
+	workspaceId: number,
+	take: { samples: Float32Array; sampleRate: number },
+	signal?: AbortSignal
+): Promise<Transcription | null> {
+	const wav = wavOf(take.samples, take.sampleRate, SPOKEN_MAX_MS);
+	if (!wav) return null;
+	const form = new FormData();
+	form.set('workspace', String(workspaceId));
+	form.set('file', new Blob([wav], { type: 'audio/wav' }), 'reply.wav');
+	return api<Transcription, 'POST /api/hearing/transcribe'>('/api/hearing/transcribe', {
+		method: 'POST',
+		body: form,
+		signal
+	});
 }
