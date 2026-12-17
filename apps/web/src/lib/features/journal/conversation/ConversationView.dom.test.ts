@@ -263,7 +263,7 @@ describe('ConversationView', () => {
 		await fireEvent.input(box, { target: { value: '对。' } });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
 		await fireEvent.click(await screen.findByRole('button', { name: 'Stop and write it down' }));
-		await waitFor(() => expect(box.value).toBe('对。 我去了公园。'));
+		await waitFor(() => expect(box.value).toBe('对。我去了公园。'));
 		// Nothing is sent before the learner sends it.
 		expect(sendTurn).not.toHaveBeenCalled();
 		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));

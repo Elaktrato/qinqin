@@ -241,6 +241,11 @@
 		).finally(() => (aloud = false));
 	}
 
+	/** joinSaid: more words after what is there; Chinese and Japanese are written without a space between. */
+	function joinSaid(before: string, said: string): string {
+		return /^(zh|ja)\b/i.test(studyLang) ? `${before}${said}` : `${before} ${said}`;
+	}
+
 	/** playName: a reply's play button is named by its start, so a list of buttons tells the replies apart. */
 	function playName(reply: string): string {
 		const chars = Array.from(reply.trim());
@@ -250,11 +255,11 @@
 	/** heard: a spoken reply goes into the field (after what is typed there), to be read and sent. */
 	async function heard(said: string): Promise<void> {
 		if (busy) {
-			queued = queued ? `${queued} ${said}` : said;
+			queued = queued ? joinSaid(queued, said) : said;
 			return;
 		}
 		const typed = text.trimEnd();
-		text = typed ? `${typed} ${said}` : said;
+		text = typed ? joinSaid(typed, said) : said;
 		spokenTurn = true;
 		await tick();
 		field?.focus();
