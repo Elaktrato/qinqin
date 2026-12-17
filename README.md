@@ -1,5 +1,10 @@
 # qinqin
 
+[![build](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/build.yml?query=branch%3Adevelop)
+[![CodeQL](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml/badge.svg?branch=develop)](https://github.com/Elaktrato/qinqin/actions/workflows/codeql.yml?query=branch%3Adevelop)
+[![release](https://img.shields.io/github/v/release/Elaktrato/qinqin?sort=semver)](https://github.com/Elaktrato/qinqin/releases/latest)
+[![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
+
 qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying Chinese and Japanese. It brings
 dictionary lookup, character readings and stroke order, FSRS flashcards, a reader for books, a journal with
 optional AI review and your study statistics together in one small Docker stack: a Go server with a SQLite
