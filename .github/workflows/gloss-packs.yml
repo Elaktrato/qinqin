@@ -94,6 +94,9 @@ jobs:
           link="$(grep -iE '\.(zip|u8|txt|gz)([?#].*)?$' "$work/links.txt" | grep -i handedict | head -n 1 || true)"
           if [ -z "$link" ]; then
             printf 'HanDeDict: no download link of the dictionary file on %s/en/download (links above)\n' "$base"
+            # The page's own markup, so the next change can follow how it offers the file (script, form or data attribute).
+            echo '--- download page markup (first 400 lines) ---'
+            head -n 400 "$work/download-en.html"
             printf '**HanDeDict:** no download link of the dictionary file on %s/en/download; its links:\n\n```\n' "$base" >> "$GITHUB_STEP_SUMMARY"
             cat "$work/links.txt" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n\n' >> "$GITHUB_STEP_SUMMARY"
