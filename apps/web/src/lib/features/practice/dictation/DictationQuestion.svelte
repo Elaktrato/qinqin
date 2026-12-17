@@ -225,7 +225,7 @@
 		{/each}
 	</p>
 	{#if result.extra !== ''}
-		<p class="extra">{t('practice.dictation.extra', { text: result.extra })}</p>
+		<p class="extra">{t('practice.dictation.extra', { text: result.extraTyped })}</p>
 	{/if}
 	{#if sentence.translation !== ''}
 		<p class="translation">{sentence.translation}</p>

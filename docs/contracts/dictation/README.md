@@ -49,7 +49,9 @@ missed item is in the mistake notebook like every drill item.
    heard where one of its forms (in order: written, reading) ends at the current place and keeps the best total,
    else the word is missed, else the typed character is extra.
 5. **Result.** `pieces` (the sentence in order: a word with `heard` true or false, the text between words with
-   `heard` null), `extra` (the extra characters, normalised), `heard` and `total` (characters), `grade`, and
+   `heard` null), `extra` (the extra characters, normalised), `extraTyped` (the same characters as typed, for display: the
+   answer's own characters, NFC, whose normalised characters are all extra, in runs of neighbouring characters joined
+   by one space; `extra` when the answer does not normalise character by character as it does whole), `heard` and `total` (characters), `grade`, and
    `missedEntries`: the entries of the missed words that are not function words, once each, in sentence order.
 
 Web: `apps/web/src/lib/features/practice/dictation/check.contract.test.ts`.

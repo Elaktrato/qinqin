@@ -30,6 +30,8 @@ export interface DictationCheck {
 	pieces: DictationPiece[];
 	/** The typed characters that matched no word, in order (normalised). */
 	extra: string;
+	/** The same characters as typed (case, accents, script kept), runs of them joined by a space: for display. */
+	extraTyped: string;
 	/** Code points of the words heard, and of all words (normalised). */
 	heard: number;
 	total: number;
@@ -239,7 +241,35 @@ export function checkDictation(text: string, matches: readonly SegmentMatch[], a
 			missedEntries.push(entry);
 		return { text: piece, heard: ok };
 	});
-	return { pieces, extra, heard, total, grade: gradeOf(heard, total, extra), missedEntries };
+	const extraTyped = typedRuns(answer, typed, used) ?? extra;
+	return { pieces, extra, extraTyped, heard, total, grade: gradeOf(heard, total, extra), missedEntries };
+}
+
+/**
+ * typedRuns: the answer's own characters whose normalised characters are all unused, as runs of neighbouring
+ * characters (anything else between them, a space included, ends a run) joined by a space. Null when the answer does
+ * not normalise character by character the way it does as a whole (a composed sequence): the caller shows `extra`.
+ */
+function typedRuns(answer: string, typed: readonly string[], used: readonly boolean[]): string | null {
+	const points = Array.from(answer.normalize('NFC'));
+	const runs: string[] = [];
+	let run = '';
+	let k = 0;
+	let whole = '';
+	for (const c of points) {
+		const piece = normaliseDictationText(c);
+		whole += piece;
+		const n = Array.from(piece).length;
+		const extra = n > 0 && used.slice(k, k + n).every((u) => !u);
+		k += n;
+		if (extra) run += c;
+		else if (run !== '') {
+			runs.push(run);
+			run = '';
+		}
+	}
+	if (run !== '') runs.push(run);
+	return whole === typed.join('') ? runs.join(' ') : null;
 }
 
 /** gradeOf: 3 all heard and nothing extra; 2 at least HARD_SHARE heard; else 1. An empty sentence grades 3. */
