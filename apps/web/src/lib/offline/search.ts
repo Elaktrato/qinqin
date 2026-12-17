@@ -36,6 +36,8 @@ const MAX_LIMIT = 200;
 /** The index hits one tier reads at most (a very short prefix of a large dictionary can pass it: ranks may then differ). */
 const TIER_CAP = 2000;
 
+type Reading = EntryRecord['readings'][number];
+
 function rankCompare(a: EntryRecord, b: EntryRecord): number {
 	const ak = a.uk && a.pri > 0 ? 1 : 0;
 	const bk = b.uk && b.pri > 0 ? 1 : 0;
@@ -101,21 +103,17 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	);
 	const plain = searchPlain(language, text);
 	if (plain !== '' && out.length < limit) {
+		const exact = await db.entriesByPlain(plain);
+		const prefixed = await db.entriesByPlainPrefix(plain, TIER_CAP);
+		const isExact = (r: Reading) => r.plain === plain;
+		const isPrefix = (r: Reading) => r.plain.startsWith(plain) && r.type !== 'bopomofo';
 		const toned = toneMatch(language, text);
 		if (toned !== null) {
-			readingTier(await db.entriesByPlain(plain), (r) => r.plain === plain && toned(r, false));
-			if (out.length < limit)
-				readingTier(
-					await db.entriesByPlainPrefix(plain, TIER_CAP),
-					(r) => r.plain.startsWith(plain) && r.type !== 'bopomofo' && toned(r, true)
-				);
+			readingTier(exact, (r) => isExact(r) && toned(r, false));
+			if (out.length < limit) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
 		}
-		if (out.length < limit) readingTier(await db.entriesByPlain(plain), (r) => r.plain === plain);
-		if (out.length < limit)
-			readingTier(
-				await db.entriesByPlainPrefix(plain, TIER_CAP),
-				(r) => r.plain.startsWith(plain) && r.type !== 'bopomofo'
-			);
+		if (out.length < limit) readingTier(exact, isExact);
+		if (out.length < limit) readingTier(prefixed, isPrefix);
 	}
 	const lower = text.toLowerCase();
 	if (out.length < limit)
@@ -131,10 +129,7 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
  * toneMatch: for a Chinese query that gives tones (`ma3`, `wo3men`, `hào`), the test of a reading having them
  * (the server's lang.Zh ToneMatch); null for any other query, which ranks as before.
  */
-function toneMatch(
-	language: string,
-	text: string
-): ((r: EntryRecord['readings'][number], prefix: boolean) => boolean) | null {
+function toneMatch(language: string, text: string): ((r: Reading, prefix: boolean) => boolean) | null {
 	if (language !== 'zh') return null;
 	const query = readQueryTones(text);
 	if (query === null) return null;

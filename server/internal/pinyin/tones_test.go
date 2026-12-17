@@ -24,7 +24,16 @@ func TestMatchTones(t *testing.T) {
 		{"ma3", "mǎ", false, true},
 		{"ma3", "mā", false, false},
 		{"wo3men5", "wǒ men", false, true},
-		{"wo3men0", "wǒmen", false, true},
+		{"wo3men0", "wǒ men", false, true},
+		{"wo3men0", "wǒmen", false, false}, // written together: not read, ranks in the plain tiers
+		{"ke3neng2", "kěnéng", false, false},
+		{"ke3neng2", "kě néng", false, true},
+		{"m1", "m̄", false, true},
+		{"m4", "m̄", false, false},
+		{"hao3", "ha\u030co", false, true}, // a decomposed reading
+		{"upan2", "u pán", false, true},
+		{"mjin1", "M jin1", false, false}, // an upper-case M is an abbreviation, no syllable
+		{"Zhong1guo2", "Zhōng guó", false, true},
 		{"wo3men5", "wo3 men5", false, true},
 		{"wo3men", "wǒ men", false, true},
 		{"women5", "wǒ men", false, true},
@@ -48,6 +57,7 @@ func TestMatchTones(t *testing.T) {
 		{"nü3er2", "nǚ ér", false, true},
 		{"ju2", "jú", false, true},
 		{"dian3r", "diǎnr", false, true},
+		{"dian3r", "dian3r5", false, true},
 		{"na3", "na3 r5", true, true}, // CC-CEDICT's erhua
 		{"na3", "nǎr", true, true},
 		{"na3r", "na3 r5", false, true},
@@ -57,11 +67,9 @@ func TestMatchTones(t *testing.T) {
 		if !ok {
 			t.Fatalf("ReadQueryTones(%q) not ok", c.query)
 		}
+		// A reading ReadingTones cannot read never matches.
 		r, ok := ReadingTones(c.reading)
-		if !ok {
-			t.Fatalf("ReadingTones(%q) not ok", c.reading)
-		}
-		if got := MatchTones(q, r, c.prefix); got != c.want {
+		if got := ok && MatchTones(q, r, c.prefix); got != c.want {
 			t.Errorf("MatchTones(%q, %q, prefix %v) = %v, want %v", c.query, c.reading, c.prefix, got, c.want)
 		}
 	}

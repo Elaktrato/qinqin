@@ -81,7 +81,16 @@ describe('matchTones', () => {
 		['ma3', 'mǎ', false, true],
 		['ma3', 'mā', false, false],
 		['wo3men5', 'wǒ men', false, true],
-		['wo3men0', 'wǒmen', false, true],
+		['wo3men0', 'wǒ men', false, true],
+		['wo3men0', 'wǒmen', false, false],
+		['ke3neng2', 'kěnéng', false, false],
+		['ke3neng2', 'kě néng', false, true],
+		['m1', 'm̄', false, true],
+		['m4', 'm̄', false, false],
+		['hao3', 'ha\u030co', false, true],
+		['upan2', 'u pán', false, true],
+		['mjin1', 'M jin1', false, false],
+		['Zhong1guo2', 'Zhōng guó', false, true],
 		['wo3men5', 'wo3 men5', false, true],
 		['wo3men', 'wǒ men', false, true],
 		['women5', 'wǒ men', false, true],
@@ -105,6 +114,7 @@ describe('matchTones', () => {
 		['nü3er2', 'nǚ ér', false, true],
 		['ju2', 'jú', false, true],
 		['dian3r', 'diǎnr', false, true],
+		['dian3r', 'dian3r5', false, true],
 		['na3', 'na3 r5', true, true],
 		['na3', 'nǎr', true, true],
 		['na3r', 'na3 r5', false, true],
@@ -112,10 +122,10 @@ describe('matchTones', () => {
 	];
 	it.each(cases)('%s against %s (prefix %s) is %s', (query, reading, prefix, want) => {
 		const q = readQueryTones(query);
-		const r = readingTones(reading);
 		expect(q).not.toBeNull();
-		expect(r).not.toBeNull();
-		expect(matchTones(q!, r!, prefix)).toBe(want);
+		// A reading readingTones cannot read never matches.
+		const r = readingTones(reading);
+		expect(q !== null && r !== null && matchTones(q, r, prefix)).toBe(want);
 	});
 
 	it('reads no tones from a query that gives none or is no pinyin', () => {

@@ -78,30 +78,63 @@ type ReadingTone struct {
 	Tone    int
 }
 
-// ReadingTones reads a dictionary's pinyin reading as syllables, split as
-// ToNumbered splits them; an erhua r ("nǎr", CC-CEDICT's "na3 r5") is a
-// neutral syllable of one letter. ok is false when the reading is not
-// pinyin.
+// ReadingTones reads a dictionary's pinyin reading as syllables: each piece
+// between spaces and apostrophes must be one syllable (tone marks
+// precomposed or combining, or a tone digit), optionally with an erhua r
+// ("nǎr", "diǎnr"); CC-CEDICT's lone "r5" is a neutral syllable of one
+// letter. A reading whose syllables are written together ("kěnéng") is not
+// read (ok false), because where a splitter cuts it is a guess the device
+// could guess differently; such a reading ranks in the plain tiers.
 func ReadingTones(reading string) (syls []ReadingTone, ok bool) {
 	for _, tok := range strings.Fields(reading) {
-		for _, part := range splitSyllables(tok) {
-			letters := len(Plain(part))
-			if isErhua(part) {
-				syls = append(syls, ReadingTone{letters, 5})
+		for _, piece := range strings.FieldsFunc(tok, isApostrophe) {
+			if isErhua(piece) {
+				syls = append(syls, ReadingTone{1, 5})
 				continue
 			}
-			syl, err := parse(part)
-			if err != nil || letters == 0 {
+			if syl, ok := readingSyllable(piece); ok {
+				syls = append(syls, syl)
+				continue
+			}
+			lower := strings.ToLower(piece)
+			stem := strings.TrimSuffix(strings.TrimSuffix(lower, "5"), "r")
+			if stem == lower || len(lower) != len(piece) || strings.HasSuffix(lower, "5") && !strings.HasSuffix(lower, "r5") {
 				return nil, false
 			}
-			tone := syl.tone
-			if tone == 0 {
-				tone = 5
+			syl, ok := readingSyllable(piece[:len(stem)])
+			if !ok {
+				return nil, false
 			}
-			syls = append(syls, ReadingTone{letters, tone})
+			syls = append(syls, syl, ReadingTone{1, 5})
 		}
 	}
 	return syls, len(syls) > 0
+}
+
+// readingSyllable reads one written syllable; a combining tone mark (m̄,
+// m̀, which have no precomposed letter) gives its tone like a precomposed one.
+func readingSyllable(piece string) (ReadingTone, bool) {
+	combined := 0
+	bare := strings.Map(func(r rune) rune {
+		if t := combiningTones[r]; t != 0 {
+			combined = t
+			return -1
+		}
+		return r
+	}, piece)
+	syl, err := parse(bare)
+	letters := len(Plain(piece))
+	if err != nil || letters == 0 {
+		return ReadingTone{}, false
+	}
+	tone := syl.tone
+	if tone == 0 {
+		tone = combined
+	}
+	if tone == 0 {
+		tone = 5
+	}
+	return ReadingTone{letters, tone}, true
 }
 
 // MatchTones reports whether a reading has the tones a query gives, the

@@ -213,11 +213,6 @@ export interface ReadingTone {
 
 const SPECIALS = new Set(['m', 'n', 'ng', 'hm', 'hng', 'e']);
 
-/** plainLetters: the letters a piece has in the plain search form (ü, u: and v one letter, tones and marks dropped). */
-function plainLetters(piece: string): number {
-	return [...piece.toLowerCase().normalize('NFD').replaceAll('u:', 'u')].filter((ch) => /[a-z]/.test(ch)).length;
-}
-
 /** toneOf: the tone a single written syllable gives (a final digit or a mark), 5 when none. */
 function toneOf(piece: string): number {
 	const d = /([1-5])$/.exec(piece);
@@ -226,33 +221,43 @@ function toneOf(piece: string): number {
 	return 5;
 }
 
+/** readingSyllable: one written syllable (marks precomposed or combining, or a digit) as the server reads it; null when it is none. */
+function readingSyllable(piece: string): ReadingTone | null {
+	const base = piece
+		.toLowerCase()
+		.normalize('NFD')
+		.replaceAll('u:', 'u')
+		.replace(/[^a-z]/g, '');
+	const read = readPinyinQuery(piece.replaceAll('u:', 'ü'));
+	const one =
+		(read !== null && read.length === 1 && read[0].plain !== 'rua') || // ruá: a syllable the server does not take
+		(SPECIALS.has(base) && piece === piece.toLowerCase()) || // an upper-case M or NG is an abbreviation
+		/^[iuv]$/.test(base); // a letter read as a syllable (U盘 u pán)
+	return one && base.length > 0 ? { letters: base.length, tone: toneOf(piece) } : null;
+}
+
 /**
- * readingTones: a dictionary's pinyin reading as syllables, split on spaces and apostrophes; an erhua r (`nǎr`,
- * CC-CEDICT's `na3 r5`) is a neutral syllable of one letter. A piece of several syllables written together is
- * split by readPinyinQuery, which can differ from the server's split in rare spellings (dictionaries space their
- * syllables). null when the reading is not pinyin.
+ * readingTones: a dictionary's pinyin reading as syllables, as the server's pinyin.ReadingTones reads it: each piece
+ * between spaces and apostrophes is one syllable, optionally with an erhua r (`nǎr`, `diǎnr`); CC-CEDICT's lone `r5`
+ * is a neutral syllable of one letter. A reading whose syllables are written together (`kěnéng`) is not read (null),
+ * on both sides, so it ranks in the plain tiers; null too when the reading is not pinyin.
  */
 export function readingTones(reading: string): ReadingTone[] | null {
 	const out: ReadingTone[] = [];
-	const syllables = (piece: string): ReadingTone[] | null => {
-		if (/^r5?$/i.test(piece)) return [{ letters: 1, tone: 5 }];
-		const read = readPinyinQuery(piece.replaceAll('u:', 'ü'));
-		if (read !== null) return read.map((s) => ({ letters: [...s.plain].length, tone: s.tone ?? 5 }));
-		const base = piece
-			.toLowerCase()
-			.normalize('NFD')
-			.replace(/[^a-z]/g, '');
-		if (SPECIALS.has(base)) return [{ letters: plainLetters(piece), tone: toneOf(piece) }];
-		if (/r$/i.test(piece)) {
-			const rest = syllables(piece.slice(0, -1));
-			if (rest !== null) return [...rest, { letters: 1, tone: 5 }];
-		}
-		return null;
-	};
 	for (const piece of reading.split(/[\s'’]+/).filter((p) => p !== '')) {
-		const read = syllables(piece);
-		if (read === null) return null;
-		out.push(...read);
+		if (/^r5?$/i.test(piece)) {
+			out.push({ letters: 1, tone: 5 });
+			continue;
+		}
+		const syl = readingSyllable(piece);
+		if (syl !== null) {
+			out.push(syl);
+			continue;
+		}
+		const erhua = /^(.+?)r5?$/i.exec(piece);
+		const stem = erhua === null ? null : readingSyllable(erhua[1]);
+		if (stem === null) return null;
+		out.push(stem, { letters: 1, tone: 5 });
 	}
 	return out.length > 0 ? out : null;
 }

@@ -18,7 +18,9 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   larger lexicon. The device's search (`offline/search.ts`) ranks the same with the web port in
   `search/pinyinQuery.ts` (`readQueryTones`, `readingTones`, `matchTones` for the server's `pinyin.ReadQueryTones`,
   `ReadingTones`, `MatchTones`). The query is never split into syllables: its letters are laid over the reading's
-  syllables, so `sāngè` matches sān gè on both sides.
+  syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
+  apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
+  (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
 
 ## Progress: recall by card type and known words over time (contract 192)
 
