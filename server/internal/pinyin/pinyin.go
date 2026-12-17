@@ -549,6 +549,12 @@ func splitPiece(r []rune) ([]string, bool) {
 // neutral tone 5, so "nǚ'ér" gives ["nv3", "er2"]. An erhua r, written alone
 // (CC-CEDICT's "r5") or after a syllable ("diǎnr"), is the syllable er5.
 func ToNumbered(s string) ([]string, error) {
+	return numberedTones(s, 5)
+}
+
+// numberedTones is ToNumbered with the tone digit of a syllable that has no
+// mark or digit (unmarked: 5 for a reading, 0 for a query that leaves it open).
+func numberedTones(s string, unmarked int) ([]string, error) {
 	tokens := strings.Fields(s)
 	if len(tokens) == 0 {
 		return nil, fmt.Errorf("pinyin: empty input")
@@ -566,7 +572,7 @@ func ToNumbered(s string) ([]string, error) {
 			}
 			tone := syl.tone
 			if tone == 0 {
-				tone = 5
+				tone = unmarked
 			}
 			spelled := strings.ReplaceAll(syl.spelled, "ü", "v")
 			if syl.special && spelled == "ê" {

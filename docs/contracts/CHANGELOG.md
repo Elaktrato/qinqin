@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Search ranks the tones a pinyin query gives (contract 193)
+
+- **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
+  with 0 as the neutral tone like 5, or marks `hào`) ranks first the readings that have them: the exact plain readings
+  with the query's tones, then the plain-reading prefixes with them, then the plain tiers as before. A syllable the
+  query gives no tone takes any (`wo3men`); a toned syllable is whole in a prefix match (`ma3` finds mǎ shàng, not
+  mǎi). A query without tones ranks as before.
+- **Changed: `offline/search.json`.** Five new zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`); the device's
+  search (`offline/search.ts`) ranks the same, with the web `tonesMatch` (`search/pinyinQuery.ts`) as the port of
+  `pinyin.TonesMatch`.
+
 ## Progress: recall by card type and known words over time (contract 192)
 
 - **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the

@@ -98,6 +98,33 @@ func TestSearchTiersInOrder(t *testing.T) {
 	}
 }
 
+func TestSearchRanksTheQueryTonesFirst(t *testing.T) {
+	f := seedZh(t)
+	for _, c := range []struct {
+		query string
+		want  []hitView
+	}{
+		// hào has the tone: it comes before 好 (higher priority), then the
+		// other readings of hao as usual.
+		{"hao4", []hitView{{f.hao4, "pinyin"}, {f.hao, "pinyin"}, {f.haohua, "pinyin"}}},
+		{"hào", []hitView{{f.hao4, "pinyin"}, {f.hao, "pinyin"}, {f.haohua, "pinyin"}}},
+		// A toned prefix match (háo huá) comes before exact readings with
+		// other tones.
+		{"hao2", []hitView{{f.haohua, "pinyin"}, {f.hao, "pinyin"}, {f.hao4, "pinyin"}}},
+		// A syllable without a tone matches any: hao2hua is háo huá.
+		{"hao2hua", []hitView{{f.haohua, "pinyin"}}},
+		{"hao2hua4", []hitView{{f.haohua, "pinyin"}}},
+		// A tone no reading has ranks as a toneless query. (The gloss
+		// tier matches the query as typed, digit and all.)
+		{"hao1", []hitView{{f.hao, "pinyin"}, {f.hao4, "pinyin"}, {f.haohua, "pinyin"}}},
+	} {
+		got := mustSearch(t, f.st, lexicon.SearchQuery{Text: c.query, Lang: "zh"})
+		if !reflect.DeepEqual(got, c.want) {
+			t.Errorf("%s = %+v, want %+v", c.query, got, c.want)
+		}
+	}
+}
+
 func TestSearchFormBeforeReadingAndOneHitPerEntry(t *testing.T) {
 	f := seedZh(t)
 	// 好 matches by form; its gloss tier match ("good") is not repeated.

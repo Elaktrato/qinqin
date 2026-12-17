@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { isSyllable, readingSyllables, readPinyinQuery, SYLLABLE_COUNT, SYLLABLES } from './pinyinQuery';
+import { isSyllable, readingSyllables, readPinyinQuery, SYLLABLE_COUNT, SYLLABLES, tonesMatch } from './pinyinQuery';
 
 describe('isSyllable', () => {
 	it('knows the toneless Mandarin syllables', () => {
@@ -54,6 +54,34 @@ describe('readPinyinQuery', () => {
 	it('is null for what is not pinyin: English, characters, digits in the wrong place', () => {
 		for (const q of ['hometown', '故乡', '3gu', 'gu33', 'g', '', '  ', 'gu-xiang', 'zhx'])
 			expect(readPinyinQuery(q), q).toBeNull();
+	});
+});
+
+describe('tone 0', () => {
+	it('reads the digit 0 as the neutral tone (wo3men0)', () => {
+		expect(readPinyinQuery('wo3men0')).toEqual([
+			{ plain: 'wo', tone: 3 },
+			{ plain: 'men', tone: 5 }
+		]);
+	});
+});
+
+describe('tonesMatch', () => {
+	const q = (s: string) => readPinyinQuery(s) ?? [];
+	it('matches the tones the query gives, a syllable without one takes any', () => {
+		expect(tonesMatch(q('ma3'), readingSyllables('mǎ'), false)).toBe(true);
+		expect(tonesMatch(q('ma3'), readingSyllables('mā'), false)).toBe(false);
+		expect(tonesMatch(q('wo3men0'), readingSyllables('wǒ men'), false)).toBe(true);
+		expect(tonesMatch(q('wo3men'), readingSyllables('wǒ men'), false)).toBe(true);
+		expect(tonesMatch(q('wo3men1'), readingSyllables('wǒ men'), false)).toBe(false);
+	});
+
+	it('in a prefix match lets the reading go on, and cuts only a last syllable without a tone short', () => {
+		expect(tonesMatch(q('ma3'), readingSyllables('mǎ shàng'), false)).toBe(false);
+		expect(tonesMatch(q('ma3'), readingSyllables('mǎ shàng'), true)).toBe(true);
+		expect(tonesMatch(q('ma3'), readingSyllables('mǎi'), true)).toBe(false);
+		expect(tonesMatch(q('zhong1gu'), readingSyllables('zhōng guó'), true)).toBe(true);
+		expect(tonesMatch(q('zhong1gu'), readingSyllables('zhòng guó'), true)).toBe(false);
 	});
 });
 

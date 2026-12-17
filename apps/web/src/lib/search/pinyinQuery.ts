@@ -84,9 +84,10 @@ function letters(query: string): Letter[] | null {
 		} else if (ch === '̈') {
 			if (!last || last.ch !== 'u') return null;
 			last.ch = 'ü';
-		} else if (/[1-5]/.test(ch)) {
+		} else if (/[0-5]/.test(ch)) {
+			// 0 is the neutral tone, as 5 (`wo3men0`).
 			if (!last || last.digit !== null || last.cut) return null;
-			last.digit = Number(ch) as Tone;
+			last.digit = (ch === '0' ? 5 : Number(ch)) as Tone;
 		} else if (SEPARATOR.test(ch)) {
 			if (last) last.cut = true;
 		} else if (/[a-zü]/.test(ch)) {
@@ -155,4 +156,23 @@ export function readingSyllables(reading: string): QuerySyllable[] {
 	const read = readPinyinQuery(reading);
 	if (read === null) return [];
 	return read.map((s) => ({ plain: s.plain, tone: s.tone ?? 5 }));
+}
+
+/**
+ * tonesMatch: a reading (readingSyllables) has the query's syllables and the tones it gives; with prefix the reading
+ * may go on, and the query's last syllable may be the start of the reading's when the query gives it no tone
+ * (`zhong1g`… is cut short, `ma3` is not). The server's pinyin.TonesMatch, which search ranks by (the device's
+ * search too, offline/search.ts).
+ */
+export function tonesMatch(
+	query: readonly QuerySyllable[],
+	reading: readonly QuerySyllable[],
+	prefix: boolean
+): boolean {
+	if (reading.length < query.length || (!prefix && reading.length !== query.length)) return false;
+	return query.every((q, i) => {
+		const r = reading[i];
+		const partial = prefix && i === query.length - 1 && q.tone === null && r.plain.startsWith(q.plain);
+		return (q.plain === r.plain || partial) && (q.tone === null || q.tone === r.tone);
+	});
 }

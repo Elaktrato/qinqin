@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Pinyin search ranks your tones first.** A Chinese search with tone numbers or marks (`hao4`, `wo3men5`, `hào`)
+  lists the words with those tones before the ones only spelled the same, also offline; `0` works as the neutral tone
+  (`wo3men0`), and a syllable without a tone matches any.
+
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.

@@ -108,6 +108,89 @@
    ]
   },
   {
+   "name": "zh: a tone ranks the readings with it first",
+   "lang": "zh",
+   "query": "hao4",
+   "expect": [
+    [
+     6,
+     "pinyin"
+    ],
+    [
+     5,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone mark ranks the same",
+   "lang": "zh",
+   "query": "hào",
+   "expect": [
+    [
+     6,
+     "pinyin"
+    ],
+    [
+     5,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a toned syllable then an open one, exact and prefix",
+   "lang": "zh",
+   "query": "zhong1guo",
+   "expect": [
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a tone no reading has ranks as a toneless query",
+   "lang": "zh",
+   "query": "zhong4",
+   "expect": [
+    [
+     2,
+     "pinyin"
+    ],
+    [
+     4,
+     "pinyin"
+    ],
+    [
+     12,
+     "pinyin"
+    ],
+    [
+     1,
+     "pinyin"
+    ],
+    [
+     3,
+     "pinyin"
+    ]
+   ]
+  },
+  {
+   "name": "zh: a syllable without a tone takes any",
+   "lang": "zh",
+   "query": "nv3er",
+   "expect": [
+    [
+     10,
+     "pinyin"
+    ]
+   ]
+  },
+  {
    "name": "zh: bopomofo prefix",
    "lang": "zh",
    "query": "ㄓㄨㄥ",

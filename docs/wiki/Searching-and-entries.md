@@ -4,6 +4,8 @@
 
 Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
+Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the words with those tones come first, before the words that are only spelled the same: `hao4` puts 号 (hào) before 好 (hǎo), and `ma3` puts 马 and 马上 before 妈 and 骂. A syllable without a tone matches any tone (`wo3men`), and a toned syllable is a whole one (`ma3` does not rank 买 mǎi first). A query without tones ranks as before.
+
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
 On a wide screen the results stay on the left and the selected entry opens beside them; a row is one link, named by the word, with its reading, the first gloss your workspace does not hide and its kind and level. Choosing a row keeps the list in place. The address carries everything, so a search can be shared or reloaded: `/search?q=…&kind=…&scheme=…&level=…&e=<entry id>`. A new query drops the selected entry; changing a filter keeps it. On a phone the list and the entry are two views: tapping a result opens the entry, and **Back to results** returns to the list. A link with `e` shows that entry even when your filters or the result cap would hide its row, and the entry is still shown (with **Back to results**) when the search finds nothing or fails.
