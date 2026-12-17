@@ -50,7 +50,7 @@ export function client({ url, project, token, fetchFn = fetch }) {
 		if (!res.ok) throw new Error(`Weblate ${init.method ?? 'GET'} ${target}: HTTP ${res.status}`);
 		return res.json();
 	};
-	/** Every result of a list, following `next`; asks for large pages (Weblate allows up to 10000). */
+	/** Every result of a list, following `next`; asks for pages of 1000 (the most a unit list allows). */
 	async function* all(target) {
 		const first = new URL(target, `${base}/`);
 		first.searchParams.set('page_size', '1000');
@@ -64,7 +64,7 @@ export function client({ url, project, token, fetchFn = fetch }) {
 		/** Components with their file mask and translations (glossaries left out). */
 		async translations() {
 			const out = [];
-			for await (const c of all(`/api/projects/${encodeURIComponent(project)}/components/`)) {
+			for await (const c of all(`api/projects/${encodeURIComponent(project)}/components/`)) {
 				if (c.is_glossary) continue;
 				for await (const t of all(c.translations_url)) {
 					const lang = languageOf(c.filemask, t.filename);

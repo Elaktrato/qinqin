@@ -355,6 +355,17 @@ describe('i18n-weblate', () => {
 			fetchFn: async () =>
 				new Response(JSON.stringify({ results: [], next: 'http://weblate.test/api/x/?page=2' }))
 		});
+		const sub: string[] = [];
+		const nested = client({
+			url: 'https://example.test/weblate/',
+			project: 'qinqin',
+			fetchFn: async (url) => {
+				sub.push(url);
+				return new Response(JSON.stringify({ results: [], next: null }));
+			}
+		});
+		expect(await nested.translations()).toEqual([]);
+		expect(sub).toEqual(['https://example.test/weblate/api/projects/qinqin/components/?page_size=1000']);
 		await expect(evil.translations()).rejects.toThrow(/outside https:\/\/weblate\.test/);
 	});
 
