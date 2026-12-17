@@ -38,7 +38,7 @@ it is a local copy; it is never in a data package or a backup and never shown to
 `server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
 
 The repository bundles four upstream dictionaries (and a short-meanings dictionary from OpenJLPT), one frequency list and
-four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` (the large ones as remote packs, fetched by `make data` and by the image build) so that the
+five level lists from outside sources (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words, Kanji Kentei levels) under `plugins/data/` (the large ones as remote packs, fetched by `make data` and by the image build) so that the
 Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 
 **Japanese**
@@ -49,7 +49,7 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 | **JMdict** (`jmdict`) | Japanese–English words and meanings; its priority and usually-kana tags rank homophones in the Reader | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/ |
 | **Jiten frequency list** (`jiten-frequency`) | Japanese word frequency ranks that order lookup results | CC BY-SA 4.0 (Jitensoft) | https://jiten.moe/frequency-dictionaries |
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
-| **Kanji Kentei (漢検) levels** (`kanken-kanji`), from the Rust crate "kanji" 2.0.0, ordered by KANJIDIC2 frequency | 5,831 kanji by Kanji Kentei level, 10級 to 1級 (準1級 and 1級 approximate) | CC BY-SA 4.0 (EDRDG, for the order); the level lists MIT (© Colin Woodbury) | https://crates.io/crates/kanji/2.0.0 |
+| **Kanji Kentei (漢検) levels** (`kanken-kanji`), from the Rust crate "kanji" 2.0.0, ordered by KANJIDIC2 frequency | 5,831 kanji by Kanji Kentei level, 10級 to 1級 (準1級 and 1級 unverified) | CC BY-SA 4.0 (EDRDG, for the order); the level lists MIT (© Colin Woodbury) | https://crates.io/crates/kanji/2.0.0 |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
 | **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,697 JLPT words (99 corrected by qinqin, #383), shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
@@ -744,13 +744,16 @@ byte.
   Checked when it was chosen (2026-12-17): 10級 to 5級 equal the KANJIDIC2
   school grades 1 to 6 exactly, 4級 to 2級 together are exactly the 1,110
   secondary jōyō kanji, and the counts of 10級 to 2級 are the Foundation's.
-  The Foundation publishes no full list for 準1級 (about 3,000 kanji in all)
-  or 1級 (about 6,000), so those two levels are the crate author's
-  approximation; a kanji the crate lists in both stays in 準1級 (396). 2級
+  Provenance of 準1級 and 1級: the crate's doc comment calls its 1級 list "the
+  official listing" but names no source, and the Foundation publishes no free
+  full list for 準1級 (about 3,000 kanji in all) or 1級 (about 6,000; its lists
+  are in the paid 漢検要覧), so those two levels are unverified and may be
+  transcribed from the Foundation's book; bundling them under the crate's MIT
+  grant is the project owner's decision (2026-12-17); a kanji the crate lists in both stays in 準1級 (396). 2級
   also holds the jōyō table forms 𠮟 剝 塡 頰 beside the crate's 叱 剥 填 頬;
   75 old forms the crate writes as CJK compatibility ideographs (U+FA19 for
-  神 …) are the same text as kanji of easier levels under Unicode
-  normalisation (NFC), so they are not repeated, and 4 old forms KANJIDIC2
+  神 …) are the same text as kanji the pack already lists (69 in easier levels, 6
+  in 準1級 itself) under Unicode normalisation (NFC), so they are not repeated, and 4 old forms KANJIDIC2
   lacks (悅 敎 淸 靑) are left out, so the seed resolves every entry. Within a level kanji follow
   KANJIDIC2's newspaper frequency, then code point, so the pack is shared under
   CC BY-SA 4.0 (`LICENSE` is KANJIDIC2's; the crate ships no licence file,

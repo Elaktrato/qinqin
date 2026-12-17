@@ -30,7 +30,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
-  tables; 準1級 and 1級 are approximate, as the test publishes no full list for them. An existing server gets it
+  tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
   with `qinqin seed`.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook

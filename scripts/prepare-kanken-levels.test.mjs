@@ -111,7 +111,7 @@ test('the committed pack agrees with the jōyō school grades and the pinned cou
 	const nfc = all.map((c) => c.normalize('NFC'));
 	assert.equal(new Set(nfc).size, all.length, 'two entries are the same text after NFC');
 	// 2級 holds the four jōyō table forms beside the crate's; 準1級 loses the
-	// 75 compatibility ideographs NFC folds into easier kanji and the 4 old
+	// 75 compatibility ideographs NFC folds into kanji already listed and the 4 old
 	// forms KANJIDIC2 lacks (ATTRIBUTION.md), 1級 the 396 準1級 repeats.
 	const want = LEVELS.map(([, , n]) => n);
 	want[9] += JOYO_FORMS.size;

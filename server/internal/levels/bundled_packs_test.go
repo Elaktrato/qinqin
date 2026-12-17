@@ -50,11 +50,12 @@ func TestBundledLevelPacks(t *testing.T) {
 			[]string{"The JLPT kanji levels are approximate", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "(https://github.com/evanclan/OpenJLPT)", "KANJIDIC2"}},
 		// The kanji crate's 5,906 distinct kanji (2,136 jōyō; 1級 repeats
 		// 396 of 準1級), plus the four jōyō table forms, less 75
-		// compatibility ideographs NFC folds into easier kanji and 4 old
+		// compatibility ideographs NFC folds into kanji already
+		// listed and 4 old
 		// forms KANJIDIC2 lacks.
 		{"kanken-kanji", "Kanji Kentei (漢検) levels", "ja", "character", kanken, 5831,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "LICENSE-kanji-crate"},
-			[]string{"[kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)", "MIT", "approximation", "KANJIDIC2", "not endorsed"}},
+			[]string{"[kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)", "MIT", "unverified", "KANJIDIC2", "not endorsed"}},
 		// Waller's words (via OpenJLPT 0d1d341), the core list and the
 		// estimate, cut at the commonly cited size of 10,000 words, less the
 		// inflected forms dropped and the {form, reading} two entries share.

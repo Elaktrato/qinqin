@@ -65,10 +65,11 @@ export const KANKEN_NOTICE =
 	'The Kanji Kentei (日本漢字能力検定, 漢検) levels 10級 to 1級 are the lists of the Rust crate ' +
 	'[kanji 2.0.0](https://crates.io/crates/kanji/2.0.0) by Colin Woodbury (MIT), which follow the 2020 level tables ' +
 	'of the Japan Kanji Aptitude Testing Foundation. 10級 to 5級 are the school grades 1 to 6, and 4級 to 2級 split the ' +
-	'rest of the 2,136 jōyō kanji; both agree with KANJIDIC2. The Foundation publishes no full list for 準1級 (about ' +
-	'3,000 kanji in all) and 1級 (about 6,000), so those two levels are an approximation. Each kanji is in one level: ' +
-	'a kanji the crate lists in both 準1級 and 1級 is in 準1級, and an old form the crate writes as a compatibility ' +
-	'ideograph is the same text as the kanji of an easier level, so it is not repeated. Within a level, kanji are ordered by newspaper ' +
+	'rest of the 2,136 jōyō kanji; both agree with KANJIDIC2. The crate calls its 準1級 and 1級 lists the official ' +
+	'ones but names no source, and the Foundation publishes no free full list for them (about 3,000 kanji in all for ' +
+	'準1級, about 6,000 for 1級), so treat those two levels as unverified. Each kanji is in one level: a kanji the crate ' +
+	'lists in both 準1級 and 1級 is in 準1級, and an old form the crate writes as a compatibility ideograph is the same ' +
+	'text as a kanji already listed, so it is not repeated. Within a level, kanji are ordered by newspaper ' +
 	'frequency from [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (CC BY-SA 4.0, EDRDG), ' +
 	'then by code point. This list is not endorsed by the Foundation.';
 
@@ -231,14 +232,15 @@ its Cargo.toml; LICENSE-kanji-crate in this directory is the standard MIT
 text with that author). They follow the Foundation's
 2020 level tables: 10級 to 5級 are the kanji of school grades 1 to 6
 (学年別漢字配当表 2020) and 4級 to 2級 the rest of the 2,136 jōyō kanji.
-The Foundation gives no full list for 準1級 and 1級, so those two levels are
-the crate author's approximation. A kanji the crate lists in both 準1級 and
+The crate calls its 準1級 and 1級 lists the Foundation's official listing
+but names no source for them; the Foundation publishes no free full list
+for those two levels, so they are unverified. A kanji the crate lists in both 準1級 and
 1級 is kept in 準1級 only. Four jōyō kanji the crate writes in their common
 form (叱 剥 填 頬) also appear in the jōyō table form (𠮟 剝 塡 頰).
 The crate's 準1級 (and 1級, which repeats them) also lists ${merged.length} old forms (旧字体) as CJK
 compatibility ideographs (U+F900 to U+FAFF, such as U+FA19 for 神); Unicode
-normalisation (NFC) makes each the same text as a kanji of an easier level,
-so they are not repeated in a harder level. Kanji KANJIDIC2 does not have are left out (${missing.length}: ${missing.map((c) => `${c} U+${c.codePointAt(0).toString(16).toUpperCase()}`).join(', ') || 'none'}).
+normalisation (NFC) makes each the same text as a kanji the pack already
+lists (in an easier level, or earlier in 準1級), so they are not repeated. Kanji KANJIDIC2 does not have are left out (${missing.length}: ${missing.map((c) => `${c} U+${c.codePointAt(0).toString(16).toUpperCase()}`).join(', ') || 'none'}).
 
 Order within a level: newspaper frequency rank, then code point, from
 KANJIDIC2 (database version ${dbVersion}), © Electronic Dictionary

@@ -173,7 +173,8 @@ See `docs/sources.md`, "Jonathan Waller's JLPT lists" and the two packs.
 (https://crates.io/crates/kanji/2.0.0, © Colin Woodbury, MIT; the crate ships only the SPDX tag, so `LICENSE-kanji-crate`
 is the standard MIT text with the author from its `Cargo.toml`) and orders each
 level by KANJIDIC2 frequency (CC BY-SA 4.0, EDRDG; `LICENSE`), so the pack is shared under **CC BY-SA 4.0**. The
-level lists alone stay available under MIT from the crate. The Japan Kanji Aptitude Testing Foundation does not
+level lists alone stay available under MIT from the crate. The crate names no source for its 準1級 and 1級 lists,
+which the Foundation publishes only in its paid 漢検要覧; bundling them is the project owner's decision. The Japan Kanji Aptitude Testing Foundation does not
 endorse the list; see `docs/sources.md`.
 
 ### OpenJLPT's grammar points (`ja-grammar-openjlpt`): CC BY-SA 4.0

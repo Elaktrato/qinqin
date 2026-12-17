@@ -14,14 +14,15 @@ its Cargo.toml; LICENSE-kanji-crate in this directory is the standard MIT
 text with that author). They follow the Foundation's
 2020 level tables: 10級 to 5級 are the kanji of school grades 1 to 6
 (学年別漢字配当表 2020) and 4級 to 2級 the rest of the 2,136 jōyō kanji.
-The Foundation gives no full list for 準1級 and 1級, so those two levels are
-the crate author's approximation. A kanji the crate lists in both 準1級 and
+The crate calls its 準1級 and 1級 lists the Foundation's official listing
+but names no source for them; the Foundation publishes no free full list
+for those two levels, so they are unverified. A kanji the crate lists in both 準1級 and
 1級 is kept in 準1級 only. Four jōyō kanji the crate writes in their common
 form (叱 剥 填 頬) also appear in the jōyō table form (𠮟 剝 塡 頰).
 The crate's 準1級 (and 1級, which repeats them) also lists 75 old forms (旧字体) as CJK
 compatibility ideographs (U+F900 to U+FAFF, such as U+FA19 for 神); Unicode
-normalisation (NFC) makes each the same text as a kanji of an easier level,
-so they are not repeated in a harder level. Kanji KANJIDIC2 does not have are left out (4: 悅 U+6085, 敎 U+654E, 淸 U+6DF8, 靑 U+9751).
+normalisation (NFC) makes each the same text as a kanji the pack already
+lists (in an easier level, or earlier in 準1級), so they are not repeated. Kanji KANJIDIC2 does not have are left out (4: 悅 U+6085, 敎 U+654E, 淸 U+6DF8, 靑 U+9751).
 
 Order within a level: newspaper frequency rank, then code point, from
 KANJIDIC2 (database version 2026-315), © Electronic Dictionary
