@@ -2,6 +2,7 @@ package feeds
 
 import (
 	"context"
+	"slices"
 	"sync"
 	"time"
 
@@ -19,6 +20,7 @@ const (
 	maxEntries    = 500
 	maxPerUser    = 16
 	maxCacheBytes = 64 << 20
+	maxAliases    = 4
 	// Accept is the Accept header of a feed fetch.
 	Accept = "application/rss+xml, application/atom+xml, application/rdf+xml;q=0.9, application/xml;q=0.8, text/xml;q=0.8, text/html;q=0.5, */*;q=0.1"
 )
@@ -48,7 +50,7 @@ func Load(ctx context.Context, f Fetcher, raw string) (Feed, string, error) {
 			return Feed{}, "", ErrNotFeed
 		}
 	}
-	feed, err := Parse(page.Body, page.URL)
+	feed, err := Parse(page.Body, page.URL, page.ContentType)
 	if err != nil {
 		return Feed{}, "", err
 	}
@@ -64,6 +66,8 @@ type entry struct {
 	feed Feed
 	at   time.Time
 	size int
+	// aliases are the addresses asked for that led here (at most maxAliases, the newest kept).
+	aliases []string
 }
 
 // Cache keeps fetched feeds in memory per user, under the address they were read from, with the address asked for
@@ -111,17 +115,37 @@ func (c *Cache) Put(user int64, raw, final string, feed Feed) time.Time {
 	defer c.mu.Unlock()
 	now := c.now()
 	key := cacheKey{user, final}
+	e := &entry{feed: feed, at: now, size: feedSize(feed)}
 	if old, ok := c.feeds[key]; ok {
 		c.total -= old.size
+		e.aliases = old.aliases
 	}
-	e := &entry{feed: feed, at: now, size: feedSize(feed)}
 	c.feeds[key] = e
 	c.total += e.size
 	if raw != final {
+		c.unalias(user, raw)
 		c.alias[cacheKey{user, raw}] = final
+		e.aliases = append(e.aliases, raw)
+		if len(e.aliases) > maxAliases {
+			delete(c.alias, cacheKey{user, e.aliases[0]})
+			e.aliases = e.aliases[1:]
+		}
 	}
 	c.trim(user, now)
 	return now
+}
+
+// unalias removes raw from the feed it pointed to.
+func (c *Cache) unalias(user int64, raw string) {
+	k := cacheKey{user, raw}
+	final, ok := c.alias[k]
+	if !ok {
+		return
+	}
+	delete(c.alias, k)
+	if e, ok := c.feeds[cacheKey{user, final}]; ok {
+		e.aliases = slices.DeleteFunc(e.aliases, func(a string) bool { return a == raw })
+	}
 }
 
 // feedSize is about how many bytes a parsed feed holds.
@@ -134,7 +158,7 @@ func feedSize(f Feed) int {
 }
 
 // trim drops the expired feeds, user's oldest beyond maxPerUser, and then the oldest of all while the cache is over
-// maxEntries or maxCacheBytes; aliases whose feed is gone go with it.
+// maxEntries or maxCacheBytes; a feed's aliases go with it.
 func (c *Cache) trim(user int64, now time.Time) {
 	var mine []cacheKey
 	for k, e := range c.feeds {
@@ -159,11 +183,6 @@ func (c *Cache) trim(user int64, now time.Time) {
 		}
 		c.drop(all[c.oldest(all)])
 	}
-	for k, final := range c.alias {
-		if _, ok := c.feeds[cacheKey{k.user, final}]; !ok {
-			delete(c.alias, k)
-		}
-	}
 }
 
 func (c *Cache) oldest(keys []cacheKey) int {
@@ -179,6 +198,9 @@ func (c *Cache) oldest(keys []cacheKey) int {
 func (c *Cache) drop(k cacheKey) {
 	if e, ok := c.feeds[k]; ok {
 		c.total -= e.size
+		for _, a := range e.aliases {
+			delete(c.alias, cacheKey{k.user, a})
+		}
 		delete(c.feeds, k)
 	}
 }

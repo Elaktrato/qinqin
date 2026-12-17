@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -107,7 +108,7 @@ func TestParseKeepsAtMostMaxItems(t *testing.T) {
 		fmt.Fprintf(&b, `<item><title>%d</title><guid>%d</guid></item>`, i, i)
 	}
 	b.WriteString(`</channel></rss>`)
-	feed, err := Parse([]byte(b.String()), "https://x.example/")
+	feed, err := Parse([]byte(b.String()), "https://x.example/", "")
 	if err != nil || len(feed.Items) != MaxItems || feed.Items[0].Title != "0" {
 		t.Fatalf("%d items, %v", len(feed.Items), err)
 	}
@@ -116,7 +117,7 @@ func TestParseKeepsAtMostMaxItems(t *testing.T) {
 func TestParseReadsALegacyCharset(t *testing.T) {
 	// 日本 in Shift_JIS.
 	doc := "<?xml version=\"1.0\" encoding=\"Shift_JIS\"?><rss version=\"2.0\"><channel><title>\x93\xfa\x96\x7b</title></channel></rss>"
-	feed, err := Parse([]byte(doc), "https://x.example/")
+	feed, err := Parse([]byte(doc), "https://x.example/", "")
 	if err != nil || feed.Title != "日本" {
 		t.Fatalf("%q %v", feed.Title, err)
 	}
@@ -124,7 +125,7 @@ func TestParseReadsALegacyCharset(t *testing.T) {
 
 func TestParseDropsScriptsFromSummaries(t *testing.T) {
 	doc := `<rss version="2.0"><channel><title>T</title><item><title>a</title><description>&lt;script&gt;alert(1)&lt;/script&gt;&lt;p&gt;你好&lt;/p&gt;</description></item></channel></rss>`
-	feed, err := Parse([]byte(doc), "https://x.example/")
+	feed, err := Parse([]byte(doc), "https://x.example/", "")
 	if err != nil || feed.Items[0].Summary != "你好" {
 		t.Fatalf("%+v %v", feed.Items, err)
 	}
@@ -260,12 +261,49 @@ func TestParseReadsFieldsOnlyInTheirNamespace(t *testing.T) {
 <atom:link href="https://x.example/rss" rel="self"/><title>T</title><link>https://x.example/</link><media:title>M</media:title>
 <item><title>Real</title><link>https://x.example/a</link><atom:link href="https://x.example/related" rel="related"/><media:title>Media</media:title><media:description>no</media:description><description>yes</description></item>
 </channel></rss>`
-	feed, err := Parse([]byte(doc), "https://x.example/rss")
+	feed, err := Parse([]byte(doc), "https://x.example/rss", "")
 	if err != nil || feed.Title != "T" || feed.SiteURL != "https://x.example/" {
 		t.Fatalf("%+v %v", feed, err)
 	}
 	it := feed.Items[0]
 	if it.Title != "Real" || it.Link != "https://x.example/a" || it.Summary != "yes" {
 		t.Fatalf("%+v", it)
+	}
+}
+
+func TestCacheKeepsAFewAliasesAFeed(t *testing.T) {
+	now := time.Date(2026, 12, 17, 6, 0, 0, 0, time.UTC)
+	c := NewCache(func() time.Time { return now })
+	for i := range 50 {
+		c.Put(1, fmt.Sprintf("https://a.example/?x=%d", i), "https://a.example/rss", Feed{})
+	}
+	if len(c.alias) != maxAliases || len(c.feeds) != 1 {
+		t.Fatalf("%d aliases, %d feeds", len(c.alias), len(c.feeds))
+	}
+	if _, final, _, ok := c.Get(1, "https://a.example/?x=49", false); !ok || final != "https://a.example/rss" {
+		t.Fatal("the newest alias is kept")
+	}
+	if _, _, _, ok := c.Get(1, "https://a.example/?x=0", false); ok {
+		t.Fatal("the oldest alias is kept")
+	}
+	// An address that now leads elsewhere moves.
+	c.Put(1, "https://a.example/?x=49", "https://b.example/rss", Feed{})
+	if e := c.feeds[cacheKey{1, "https://a.example/rss"}]; slices.Contains(e.aliases, "https://a.example/?x=49") {
+		t.Fatal("the moved alias stays with the old feed")
+	}
+}
+
+func TestParseReadsTheCharsetOfTheHeaderWithoutADeclaration(t *testing.T) {
+	// 日本 in Shift_JIS, no XML declaration.
+	doc := "<rss version=\"2.0\"><channel><title>\x93\xfa\x96\x7b</title></channel></rss>"
+	feed, err := Parse([]byte(doc), "https://x.example/", "application/rss+xml; charset=Shift_JIS")
+	if err != nil || feed.Title != "日本" {
+		t.Fatalf("%q %v", feed.Title, err)
+	}
+	// The declaration wins over the header.
+	doc = "<?xml version=\"1.0\" encoding=\"Shift_JIS\"?>" + doc
+	feed, err = Parse([]byte(doc), "https://x.example/", "text/xml; charset=utf-8")
+	if err != nil || feed.Title != "日本" {
+		t.Fatalf("declared: %q %v", feed.Title, err)
 	}
 }

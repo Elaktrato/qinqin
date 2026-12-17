@@ -10,7 +10,9 @@ import (
 	"encoding/xml"
 	"errors"
 	"io"
+	"mime"
 	"net/url"
+	"regexp"
 	"slices"
 	"strings"
 	"time"
@@ -132,13 +134,40 @@ func atomHTML(e rawEl) string {
 	return b.String()
 }
 
+var voidElements = []string{"br", "hr", "img", "wbr", "source", "input", "col", "area", "embed", "track"}
+
+var prologEncoding = regexp.MustCompile(`^\s*<\?xml[^>]*\bencoding\s*=`)
+
+// markup is an RSS element's HTML: its text (escaped or CDATA HTML, decoded), or its inner markup when the feed
+// wrote the HTML unescaped (<p>, <br>), which a lenient decoder reads as child elements.
+func markup(e rawEl) string {
+	inner := strings.TrimSpace(e.Inner)
+	if strings.Contains(inner, "<") && !strings.HasPrefix(inner, "<![CDATA[") {
+		return inner
+	}
+	return e.Text
+}
+
 // Parse reads an RSS or Atom document fetched from base (the address after redirects; relative links resolve
-// against it). Items are decoded one at a time, and those past MaxItems are skipped unread. ErrNotFeed: no feed
-// root, or a document that does not decode.
-func Parse(data []byte, base string) (Feed, error) {
+// against it) with the media type ctype. The XML declaration's encoding wins; without one, the charset of ctype is
+// used (a GBK or Shift_JIS feed that says so only in its header), else UTF-8. Items are decoded one at a time, those
+// past MaxItems are skipped unread and an item whose key came before is dropped. ErrNotFeed: no RSS or Atom root,
+// or a document that does not decode.
+func Parse(data []byte, base, ctype string) (Feed, error) {
 	baseURL, _ := url.Parse(base)
-	d := xml.NewDecoder(bytes.NewReader(data))
+	var src io.Reader = bytes.NewReader(data)
+	if _, params, err := mime.ParseMediaType(ctype); err == nil && params["charset"] != "" &&
+		!prologEncoding.Match(data[:min(len(data), 256)]) {
+		r, err := charset.NewReaderLabel(params["charset"], src)
+		if err != nil {
+			return Feed{}, ErrNotFeed
+		}
+		src = r
+	}
+	d := xml.NewDecoder(src)
 	d.Strict = false
+	// HTML written unescaped in a description: its void elements close themselves (not link, a feed field).
+	d.AutoClose = voidElements
 	d.Entity = xml.HTMLEntity
 	d.CharsetReader = charset.NewReaderLabel
 	var (
@@ -167,6 +196,9 @@ func Parse(data []byte, base string) (Feed, error) {
 				case "rss", "rdf":
 					format = "rss"
 				case "feed":
+					if !slices.Contains(atomSpaces, t.Name.Space) {
+						return Feed{}, ErrNotFeed
+					}
 					format = "atom"
 				default:
 					return Feed{}, ErrNotFeed
@@ -204,10 +236,13 @@ func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent strin
 		if err := d.DecodeElement(&n, t); err != nil {
 			return true, err
 		}
+		it := atomEntry
 		if format == "rss" {
-			f.Items = append(f.Items, rssItem(n, base))
-		} else {
-			f.Items = append(f.Items, atomEntry(n, base))
+			it = rssItem
+		}
+		next := it(n, base)
+		if !slices.ContainsFunc(f.Items, func(x Item) bool { return x.Key == next.Key }) {
+			f.Items = append(f.Items, next)
 		}
 		return true, nil
 	case format == "rss" && parent == "channel" && (local == "title" || local == "link") && slices.Contains(rssSpaces, t.Name.Space),
@@ -232,8 +267,8 @@ func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent strin
 }
 
 func rssItem(n rawNode, base *url.URL) Item {
-	description := n.first("description", rssSpaces).Text
-	content := n.first("encoded", []string{nsContent}).Text
+	description := markup(n.first("description", rssSpaces))
+	content := markup(n.first("encoded", []string{nsContent}))
 	if strings.TrimSpace(content) == "" {
 		content = description
 	}

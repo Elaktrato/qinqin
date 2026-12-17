@@ -82,7 +82,7 @@ func TestContractLimits(t *testing.T) {
 func TestContractCases(t *testing.T) {
 	for _, c := range loadFixture(t).Cases {
 		t.Run(c.Name, func(t *testing.T) {
-			feed, err := Parse([]byte(expand(c.Input)), c.Base)
+			feed, err := Parse([]byte(expand(c.Input)), c.Base, "")
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -110,7 +110,7 @@ func TestContractCases(t *testing.T) {
 
 func TestContractNotFeeds(t *testing.T) {
 	for _, c := range loadFixture(t).NotFeeds {
-		if _, err := Parse([]byte(c.Input), "https://x.example/"); !errors.Is(err, ErrNotFeed) {
+		if _, err := Parse([]byte(c.Input), "https://x.example/", ""); !errors.Is(err, ErrNotFeed) {
 			t.Errorf("%s: err %v", c.Name, err)
 		}
 	}
