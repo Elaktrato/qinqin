@@ -11,6 +11,7 @@
 	import { downCount } from '#lib/stats/mapSet.ts';
 	import type { MonthCell } from '#lib/stats/overview.ts';
 	import { formatDuration } from '#lib/stats/readingTime.ts';
+	import { loadWeekShape, saveWeekShape, shapeStorage, type WeekShape } from '#lib/stats/weekShape.ts';
 	import type { ReviewDay } from '#lib/stats/summary.ts';
 	import type { KnownPoint } from '#lib/stats/knownOverTime.ts';
 	import { kindLabel } from '#lib/features/flashcards/browse/browseView.ts';
@@ -19,6 +20,7 @@
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { addDays } from '#lib/time/studyDay.ts';
 	import Donut from '#lib/ui/Donut.svelte';
+	import InlineChoice from '#lib/ui/InlineChoice.svelte';
 	import LoadState from '#lib/ui/LoadState.svelte';
 	import MonthDots from '#lib/ui/MonthDots.svelte';
 	import { resource } from '#lib/ui/resource.svelte.ts';
@@ -67,6 +69,13 @@
 	});
 
 	const DONUT_ORDER = [...STUDIED_STAGES].reverse();
+
+	// "Time this week" as a bar or a pie, remembered per browser.
+	let weekShape = $state<WeekShape>(loadWeekShape(shapeStorage()));
+	function pickWeekShape(value: string): void {
+		weekShape = value === 'pie' ? 'pie' : 'bar';
+		saveWeekShape(shapeStorage(), weekShape);
+	}
 
 	function reviewTip(day: ReviewDay): string {
 		const date = formatDay(day.day, { day: 'numeric', month: 'short' });
@@ -250,7 +259,20 @@
 				{#if view.week.areas.length === 0}
 					<p class="quiet">{t('stats.overview.weekNone')}</p>
 				{:else}
+					<div class="shape">
+						<InlineChoice
+							label={t('stats.overview.weekShape')}
+							hideLabel
+							value={weekShape}
+							options={[
+								{ value: 'bar', label: t('stats.overview.weekShapeBar') },
+								{ value: 'pie', label: t('stats.overview.weekShapePie') }
+							]}
+							onchange={pickWeekShape}
+						/>
+					</div>
 					<ShareBar
+						shape={weekShape}
 						label={t('stats.overview.weekLabel')}
 						parts={view.week.areas.map((a) => ({
 							label:
@@ -363,6 +385,11 @@
 	}
 	.link:hover {
 		text-decoration: underline;
+	}
+	.shape {
+		display: flex;
+		justify-content: flex-end;
+		margin-top: var(--space-2);
 	}
 	section > :global(.trend),
 	section > :global(.share),
