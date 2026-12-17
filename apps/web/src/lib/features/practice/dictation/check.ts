@@ -75,6 +75,16 @@ function splitTail(word: string): { head: string; tail: string } {
 }
 
 /**
+ * The stems whose kana change with the ending, by the kanji before the trailing kana: 来る (く before る and れ, こ
+ * before な, よ, さ and ら, else き: 来ます きます, 来ない こない, 来れば くれば) and 良い (always よ: 良かった
+ * よかった; いい has no conjugated forms).
+ */
+const IRREGULAR_STEMS: Readonly<Record<string, (tail: string) => string>> = {
+	来: (tail) => (/^[るれ]/u.test(tail) ? 'く' : /^[なよさら]/u.test(tail) ? 'こ' : 'き'),
+	良: () => 'よ'
+};
+
+/**
  * surfaceReading: the kana reading of a match's surface. The segmenter's reading is its lemma's (食べる たべる for
  * 食べました): the lemma's trailing kana is taken off the reading and the surface's put on (たべました), where the
  * surface and the lemma share the part before their trailing kana. Otherwise (a different stem) null.
@@ -85,6 +95,8 @@ export function surfaceReading(surface: string, lemma: string, reading: string):
 	const s = splitTail(surface);
 	const l = splitTail(lemma);
 	if (s.head === '' || s.head !== l.head) return null;
+	const irregular = IRREGULAR_STEMS[l.head];
+	if (irregular !== undefined) return irregular(hiraganaOf(s.tail)) + hiraganaOf(s.tail);
 	const kana = hiraganaOf(reading);
 	const tail = hiraganaOf(l.tail);
 	if (kana.endsWith(tail) && kana.length > tail.length)

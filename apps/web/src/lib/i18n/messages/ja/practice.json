@@ -83,6 +83,7 @@
 	"practice.dictation.someRight": "{total}語中{right}語正解。",
 	"practice.dictation.sooner": "{count, plural, other {#枚のカードが復習で早めに出題されます。}}",
 	"practice.dictation.title": "文のディクテーション",
+	"practice.dictation.typeFirst": "まず聞こえたとおりに入力してください。",
 	"practice.drill.due": "復習 {n}",
 	"practice.drill.fresh": "新規 {n}",
 	"practice.drill.noItems": "このドリルにはまだ練習する項目がありません。",

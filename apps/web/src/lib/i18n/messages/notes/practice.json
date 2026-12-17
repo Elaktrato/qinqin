@@ -13,6 +13,7 @@
 	"practice.dictation.someRight": "{right} and {total} are numbers of words of the sentence.",
 	"practice.dictation.sooner": "After a check: the cards of the missed words are now due, so they come up in the next flashcard reviews.",
 	"practice.dictation.title": "Title of the sentence dictation drill on the Practice list and its rounds: the learner hears a sentence they saved and types it.",
+	"practice.dictation.typeFirst": "Shown under the answer field when Check is pressed with nothing typed.",
 	"practice.result.line": "{drill} is the drill's or round's name, e.g. \"Tone pairs\".",
 	"practice.translation.askAboutReview": "Heading of the follow-up thread about the whole AI check of an exercise (like journal.followup on a review).",
 	"practice.translation.check": "Button: sends the answer to the learner's AI for corrections (one AI call).",

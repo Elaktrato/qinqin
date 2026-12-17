@@ -1228,6 +1228,156 @@
      20
     ]
    }
+  },
+  {
+   "name": "来る's stem changes with the ending: 来ました is きました",
+   "text": "来ました",
+   "matches": [
+    {
+     "surface": "来ました",
+     "start": 0,
+     "end": 4,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "きました",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来ました",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "来ない is こない, not くない",
+   "text": "来ない",
+   "matches": [
+    {
+     "surface": "来ない",
+     "start": 0,
+     "end": 3,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "くない",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来ない",
+      "heard": false
+     }
+    ],
+    "extra": "くない",
+    "heard": 0,
+    "total": 3,
+    "grade": 1,
+    "missedEntries": [
+     40
+    ]
+   }
+  },
+  {
+   "name": "来ない typed こない is heard",
+   "text": "来ない",
+   "matches": [
+    {
+     "surface": "来ない",
+     "start": 0,
+     "end": 3,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "こない",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来ない",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 3,
+    "total": 3,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "良い read いい still conjugates on よ: 良かった is よかった",
+   "text": "良かった",
+   "matches": [
+    {
+     "surface": "良かった",
+     "start": 0,
+     "end": 4,
+     "lemma": "良い",
+     "reason": "",
+     "entries": [
+      {
+       "id": 41,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "いい"
+     }
+    }
+   ],
+   "answer": "よかった",
+   "expect": {
+    "pieces": [
+     {
+      "text": "良かった",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }

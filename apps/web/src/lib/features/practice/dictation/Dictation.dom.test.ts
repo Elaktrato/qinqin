@@ -70,6 +70,9 @@ beforeEach(() => {
 		courseEvents: [],
 		drillAnswers: []
 	} as never);
+	// The server's natural voice speaks Chinese; the player is a stub that makes no sound.
+	vi.spyOn(ctx.session.naturalVoice, 'usable').mockReturnValue(true);
+	vi.spyOn(ctx.session.player, 'speak').mockReturnValue(false);
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
 		return event;
@@ -94,8 +97,7 @@ describe('sentence dictation', () => {
 	it('marks a missed word, records Again and brings its cards forward', async () => {
 		show('sentence-dictation');
 		expect(await screen.findByText('Question 1 of 1')).toBeTruthy();
-		// No voice in the test browser: the question says so instead of offering buttons.
-		expect(screen.getByText(/No voice can read this sentence here/)).toBeTruthy();
+		expect(screen.getByRole('button', { name: 'Slower' })).toBeTruthy();
 		await fireEvent.input(field(), { target: { value: '我喜猫' } });
 		await fireEvent.keyDown(field(), { key: 'Enter' });
 		await waitFor(() => expect(recorded).toHaveLength(1));
@@ -133,5 +135,23 @@ describe('sentence dictation', () => {
 		expect(recorded[0]).toMatchObject({ payload: { item: '41', mode: 'type', grade: 3 } });
 		expect(screen.getByRole('status').textContent).toContain('Every word right.');
 		expect(vi.mocked(soonerCards)).not.toHaveBeenCalled();
+	});
+
+	it('asks for an answer before checking an empty field, and records nothing', async () => {
+		show('sentence-dictation');
+		await screen.findByText('Question 1 of 1');
+		await fireEvent.keyDown(field(), { key: 'Enter' });
+		expect(await screen.findByText('Type what you hear first.')).toBeTruthy();
+		expect(recorded).toHaveLength(0);
+		expect(vi.mocked(soonerCards)).not.toHaveBeenCalled();
+	});
+
+	it('without any voice says so and asks nothing', async () => {
+		vi.spyOn(ctx.session.naturalVoice, 'usable').mockReturnValue(false);
+		show('sentence-dictation');
+		await screen.findByText('Question 1 of 1');
+		expect(screen.getByText(/No voice can read this sentence here/)).toBeTruthy();
+		expect(screen.queryByLabelText('What you heard')).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
 	});
 });

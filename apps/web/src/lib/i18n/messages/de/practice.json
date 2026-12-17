@@ -83,6 +83,7 @@
 	"practice.dictation.someRight": "{right} von {total} Wörtern richtig.",
 	"practice.dictation.sooner": "{count, plural, one {# Karte kommt in deinen Wiederholungen früher dran.} other {# Karten kommen in deinen Wiederholungen früher dran.}}",
 	"practice.dictation.title": "Satzdiktat",
+	"practice.dictation.typeFirst": "Schreib zuerst, was du hörst.",
 	"practice.drill.due": "{n} fällig",
 	"practice.drill.fresh": "{n} neu",
 	"practice.drill.noItems": "In dieser Übung gibt es noch nichts zu üben.",

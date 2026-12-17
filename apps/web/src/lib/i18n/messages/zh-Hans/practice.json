@@ -83,6 +83,7 @@
 	"practice.dictation.someRight": "{total} 个词中对了 {right} 个。",
 	"practice.dictation.sooner": "{count, plural, other {# 张卡片会在复习中提前出现。}}",
 	"practice.dictation.title": "句子听写",
+	"practice.dictation.typeFirst": "请先写下你听到的内容。",
 	"practice.drill.due": "待复习 {n}",
 	"practice.drill.fresh": "新 {n}",
 	"practice.drill.noItems": "这项专项练习暂时没有可练的内容。",

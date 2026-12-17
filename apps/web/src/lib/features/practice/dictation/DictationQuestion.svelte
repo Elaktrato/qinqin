@@ -18,7 +18,7 @@
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { Button, Field } from '#lib/ui/index.ts';
 	import type { DrillQuestionProps } from '../types';
-	import { checkDictation, type DictationCheck } from './check';
+	import { checkDictation, normaliseDictationText, type DictationCheck } from './check';
 	import { DICTATION_MODE, type DictationItemData } from './dictationDrill';
 
 	/** Slow playback, as the dictation cards' (#229). */
@@ -48,6 +48,7 @@
 	let typed = $state('');
 	let result = $state.raw<DictationCheck | null>(null);
 	let checking = $state(false);
+	let problem = $state('');
 	let sooner = $state(0);
 	let playing = $state(false);
 	let field = $state<HTMLInputElement | HTMLTextAreaElement | undefined>();
@@ -79,6 +80,7 @@
 			typed = '';
 			result = null;
 			checking = false;
+			problem = '';
 			sooner = 0;
 			autoPlayed = false;
 			segments = segmentWithReadings(language, sentence.text).catch(() => []);
@@ -122,6 +124,11 @@
 
 	async function check(): Promise<void> {
 		if (answered || result !== null || checking) return;
+		if (normaliseDictationText(typed) === '') {
+			problem = t('practice.dictation.typeFirst');
+			return;
+		}
+		problem = '';
 		checking = true;
 		const id = item.key;
 		const matches = await segments;
@@ -178,26 +185,30 @@
 	<p class="note">{t('practice.dictation.noVoice')}</p>
 {/if}
 
-<div class="entry">
-	<Field
-		label={t('practice.dictation.field')}
-		id="dictation-answer"
-		lang={textLang}
-		bind:element={field}
-		bind:value={typed}
-		onkeydown={onKeydown}
-		readonly={answered || result !== null}
-		enterkeyhint={result === null ? 'done' : 'next'}
-		autocomplete="off"
-		autocapitalize="off"
-		spellcheck="false"
-	/>
-	{#if result === null && !answered}
-		<Button variant="primary" disabled={checking} onpointerdown={keepFieldFocus} onclick={check}>
-			{t('practice.dictation.check')}
-		</Button>
-	{/if}
-</div>
+{#if voice.visible || result !== null}
+	<div class="entry">
+		<Field
+			label={t('practice.dictation.field')}
+			id="dictation-answer"
+			lang={textLang}
+			bind:element={field}
+			bind:value={typed}
+			onkeydown={onKeydown}
+			readonly={answered || result !== null}
+			enterkeyhint={result === null ? 'done' : 'next'}
+			autocomplete="off"
+			autocapitalize="off"
+			spellcheck="false"
+			error={problem}
+			oninput={() => (problem = '')}
+		/>
+		{#if result === null && !answered}
+			<Button variant="primary" disabled={checking} onpointerdown={keepFieldFocus} onclick={check}>
+				{t('practice.dictation.check')}
+			</Button>
+		{/if}
+	</div>
+{/if}
 
 {#if result !== null}
 	<p class="sentence" lang={textLang} aria-label={t('practice.dictation.sentence')}>

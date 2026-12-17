@@ -37,7 +37,9 @@ missed item is in the mistake notebook like every drill item.
    surface 食べました): where the surface and the lemma are the same, it is the reading as sent; else, where they share
    the part before their trailing kana (食), the lemma's trailing kana (べる) is taken off the reading's end and the
    surface's (べました) put on (たべました); a reading that already ends with the surface's trailing kana is taken as
-   it is; otherwise the word has no kana form. Any other reading type (pinyin, romaji, bopomofo) is no form. A word
+   it is; otherwise the word has no kana form. Two stems change with the ending and take their own kana
+   instead: 来 (く before る and れ, こ before な, よ, さ and ら, else き: 来ます きます, 来ない こない, 来れば くれば) and
+   良 (always よ: 良かった よかった). Any other reading type (pinyin, romaji, bopomofo) is no form. A word
    counts with the code points of its normalised written form, whichever form was typed.
 4. **Alignment.** The words, in sentence order, are aligned with the normalised answer so that the most characters
    are heard; a typed character that belongs to no heard word is **extra**. Walking back from the end, a word is

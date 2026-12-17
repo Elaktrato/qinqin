@@ -83,6 +83,7 @@
 	"practice.dictation.someRight": "{right} of {total} words right.",
 	"practice.dictation.sooner": "{count, plural, one {# card comes up sooner in your reviews.} other {# cards come up sooner in your reviews.}}",
 	"practice.dictation.title": "Sentence dictation",
+	"practice.dictation.typeFirst": "Type what you hear first.",
 	"practice.drill.due": "{n} due",
 	"practice.drill.fresh": "{n} new",
 	"practice.drill.noItems": "Nothing to practise in this drill yet.",

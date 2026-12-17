@@ -83,6 +83,7 @@
 	"practice.dictation.someRight": "{right} de {total} palabras bien.",
 	"practice.dictation.sooner": "{count, plural, one {# tarjeta aparece antes en tus repasos.} many {# de tarjetas aparecen antes en tus repasos.} other {# tarjetas aparecen antes en tus repasos.}}",
 	"practice.dictation.title": "Dictado de oraciones",
+	"practice.dictation.typeFirst": "Escribe primero lo que oyes.",
 	"practice.drill.due": "Pendientes: {n}",
 	"practice.drill.fresh": "Nuevos: {n}",
 	"practice.drill.noItems": "Aún no hay nada que practicar en este ejercicio.",
