@@ -114,6 +114,8 @@ describe('matchTones', () => {
 		['nü3er2', 'nǚ ér', false, true],
 		['ju2', 'jú', false, true],
 		['dian3r', 'diǎnr', false, true],
+		['Jie2ke4', 'Jié kè · Lún dūn', true, true],
+		['bu4pa4', 'bù pà guān , zhǐ pà guǎn', true, true],
 		['dian3r', 'dian3r5', false, true],
 		['na3', 'na3 r5', true, true],
 		['na3', 'nǎr', true, true],

@@ -8,10 +8,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 ## Search ranks the tones a pinyin query gives (contract 193)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
-  with 0 as the neutral tone like 5, or marks `hào`) ranks first the readings that have them: the exact plain readings
-  with the query's tones, then the plain-reading prefixes with them, then the plain tiers as before. A syllable the
-  query gives no tone takes any (`wo3men`); a toned syllable is whole in a prefix match (`ma3` finds mǎ shàng, not
-  mǎi). A query without tones ranks as before.
+  with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
+  within the prefix readings: exact with the tones, the other exact readings, prefixes with the tones, the other
+  prefixes, then bopomofo and glosses as before (every exact reading stays before the prefixes, so a toned syllable's
+  other tones stay in the first hits). A syllable the query gives no tone takes any (`wo3men`); a toned syllable is
+  whole in a prefix match (`ma3` finds mǎ shàng, not mǎi). A query without tones ranks as before.
 - **Changed: `offline/search.json`.** New zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`, `wo3men5`,
   `wo3men0`, `na3`, `na`, `nǎr`, `nu:3`) over four new fixture entries (我们, 拿, 哪 and 哪儿 with CC-CEDICT's
   `na3 r5`), appended after the ja entries so their ids stay; `device-size.json` and `longest-match.json` follow the

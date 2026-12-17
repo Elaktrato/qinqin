@@ -1,7 +1,7 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
 // (server/internal/lexicon/search.go) over the device database. In order: the exact written form; the exact plain
-// reading (the query normalised by the language pack, searchPlain.ts), led by the readings that have the tones a
-// Chinese query gives, exact then prefix (`hao4` puts hào before hǎo); a plain-reading prefix (bopomofo excluded);
+// reading (the query normalised by the language pack, searchPlain.ts); a plain-reading prefix (bopomofo excluded),
+// each of the two led by the readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo);
 // a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier: usually-kana entries with a
 // priority first, then priority, then entry id. An entry appears once, at its best tier.
 //
@@ -108,11 +108,10 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 		const isExact = (r: Reading) => r.plain === plain;
 		const isPrefix = (r: Reading) => r.plain.startsWith(plain) && r.type !== 'bopomofo';
 		const toned = toneMatch(language, text);
-		if (toned !== null) {
-			readingTier(exact, (r) => isExact(r) && toned(r, false));
-			if (out.length < limit) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
-		}
+		// Every exact reading before the prefixes, the toned ones first in each (the server's order).
+		if (toned !== null) readingTier(exact, (r) => isExact(r) && toned(r, false));
 		if (out.length < limit) readingTier(exact, isExact);
+		if (toned !== null && out.length < limit) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
 		if (out.length < limit) readingTier(prefixed, isPrefix);
 	}
 	const lower = text.toLowerCase();

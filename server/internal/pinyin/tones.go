@@ -88,6 +88,9 @@ type ReadingTone struct {
 func ReadingTones(reading string) (syls []ReadingTone, ok bool) {
 	for _, tok := range strings.Fields(reading) {
 		for _, piece := range strings.FieldsFunc(tok, isApostrophe) {
+			if Plain(piece) == "" {
+				continue // punctuation ("Jié kè · Lún dūn"): no letters, no syllable
+			}
 			if isErhua(piece) {
 				syls = append(syls, ReadingTone{1, 5})
 				continue

@@ -108,9 +108,9 @@ func TestSearchRanksTheQueryTonesFirst(t *testing.T) {
 		// other readings of hao as usual.
 		{"hao4", []hitView{{f.hao4, "pinyin"}, {f.hao, "pinyin"}, {f.haohua, "pinyin"}}},
 		{"hào", []hitView{{f.hao4, "pinyin"}, {f.hao, "pinyin"}, {f.haohua, "pinyin"}}},
-		// A toned prefix match (háo huá) comes before exact readings with
-		// other tones.
-		{"hao2", []hitView{{f.haohua, "pinyin"}, {f.hao, "pinyin"}, {f.hao4, "pinyin"}}},
+		// Every exact reading comes before a prefix one, toned or not, so
+		// a syllable keeps its other tones in the first hits.
+		{"hao2", []hitView{{f.hao, "pinyin"}, {f.hao4, "pinyin"}, {f.haohua, "pinyin"}}},
 		// A syllable without a tone matches any: hao2hua is háo huá.
 		{"hao2hua", []hitView{{f.haohua, "pinyin"}}},
 		{"hao2hua4", []hitView{{f.haohua, "pinyin"}}},

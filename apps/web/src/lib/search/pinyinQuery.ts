@@ -245,6 +245,7 @@ function readingSyllable(piece: string): ReadingTone | null {
 export function readingTones(reading: string): ReadingTone[] | null {
 	const out: ReadingTone[] = [];
 	for (const piece of reading.split(/[\s'’]+/).filter((p) => p !== '')) {
+		if (!/[a-z]/i.test(piece.normalize('NFD'))) continue; // punctuation (`Jié kè · Lún dūn`): no syllable
 		if (/^r5?$/i.test(piece)) {
 			out.push({ letters: 1, tone: 5 });
 			continue;

@@ -58,8 +58,9 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 // are scoped to q.Lang (and Kind and the scheme level, when set) before
 // any text matching. Matches rank in tiers — exact form; when the query
 // gives tones (lang.ToneRanker: "ma3", "wo3men"), the exact plain readings
-// with those tones, then the prefix ones; exact plain reading;
-// plain-reading prefix (bopomofo excluded); bopomofo prefix;
+// with those tones; exact plain reading; when the query gives tones, the
+// plain-reading prefixes with them; plain-reading prefix (bopomofo
+// excluded); bopomofo prefix;
 // gloss substring over active senses of active dictionaries — and within
 // a tier by rank (see rankOrder). An entry appears once, at its best
 // tier, with Source naming that match. The query text normalizes through
@@ -200,10 +201,17 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 		if tr, ok := pk.(lang.ToneRanker); ok {
 			match = tr.ToneMatch(text)
 		}
-		if match != nil {
-			// A query that gives tones ranks the readings with those
-			// tones first, exact then prefix, before every other reading
-			// of the same plain form.
+		exact := readingTier(`r.plain = ?`, plain)
+		prefixed := readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi)
+		if match == nil {
+			tiers = append(tiers, exact, prefixed)
+		} else {
+			// A query that gives tones ranks the readings with those tones
+			// first: the exact ones before the other exact ones, the
+			// prefix ones before the other prefixes. Every exact reading
+			// still comes before the prefixes, so a toned syllable ("ma3")
+			// keeps its other tones in the first hits (the search page's
+			// tone picker groups them).
 			toneTier := func(prefix bool, cond string, args ...any) searchTier {
 				return searchTier{
 					query: `SELECT e.id, r.type, r.value FROM readings r
@@ -215,13 +223,11 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 			}
 			tiers = append(tiers,
 				toneTier(false, `r.plain = ?`, plain),
+				exact,
 				toneTier(true, `r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
+				prefixed,
 			)
 		}
-		tiers = append(tiers,
-			readingTier(`r.plain = ?`, plain),
-			readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
-		)
 	}
 	lo, hi := prefixRange(strings.ToLower(text))
 	tiers = append(tiers,

@@ -4,7 +4,7 @@
 
 Search looks across written forms, readings and meanings and is scoped to the language of the current workspace. Hits are ranked in tiers: exact written form, exact reading, reading prefix, bopomofo prefix, and then a substring of a meaning. Within a tier, words that are usually written in kana and have a priority mark come first, then by priority. The server returns at most 50 hits by default.
 
-Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the words with those tones come first, before the words that are only spelled the same: `ma3` puts 马 (mǎ) and 马上 (mǎshàng) before 妈 (mā) and 骂 (mà). A syllable without a tone matches any tone (`wo3men`), and a toned syllable is a whole one (`ma3` does not rank 买 mǎi first). A query without tones ranks as before.
+Pinyin finds a word with or without tones: `women`, `wǒmen`, `wo3men5` and `wo3men0` all find 我们 (0 and 5 both mean the neutral tone). When your query gives tones, the words with those tones come first among the words spelled the same: `ma3` puts 马 (mǎ) before 妈 (mā) and 骂 (mà), and among the longer words 马上 (mǎshàng) before 麻烦 (máfan). Every tone of the syllable itself still comes before the longer words, so the tone picker keeps all of them. A syllable without a tone matches any tone (`wo3men`), and a toned syllable is a whole one (`ma3` does not rank 买 mǎi first). A query without tones ranks as before.
 
 Readings you can search by: pinyin and bopomofo for Chinese, kana (and romaji) for Japanese.
 
