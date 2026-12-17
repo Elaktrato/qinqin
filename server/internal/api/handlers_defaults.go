@@ -47,8 +47,8 @@ func writeDefaults(w http.ResponseWriter, p defaults.Profile) {
 	writeJSON(w, http.StatusOK, defaultsOut{Profile: p, Fields: defaults.Fields, Settings: defaults.SettingsKeys})
 }
 
-// readProfile reads a PUT body {profile: {...}}; false when a response was
-// written (400 malformed, 422 invalid_profile with the contract's code).
+// readProfile reads a PUT body {profile: {...}}; false when a response was written (400 malformed,
+// 422 invalid_request with the contract's code in problem).
 func readProfile(w http.ResponseWriter, r *http.Request) (defaults.Profile, bool) {
 	var in struct {
 		Profile json.RawMessage `json:"profile"`
@@ -108,8 +108,8 @@ func (s *studyAPI) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request
 }
 
 // handleAdminPutDefaults serves PUT /api/admin/defaults {profile}: an administrator replaces the
-// server's defaults for new accounts (422 invalid_profile names the bad member); answers the stored
-// profile.
+// server's defaults for new accounts (422 invalid_request with the contract's problem code for an
+// invalid profile); answers the stored profile.
 func (s *studyAPI) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	p, ok := readProfile(w, r)
@@ -192,8 +192,8 @@ func (s *studyAPI) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Re
 }
 
 // handleAdminPutGroupDefaults serves PUT /api/admin/groups/{id}/defaults {profile}: an
-// administrator replaces a group's defaults (422 invalid_profile); answers the stored profile. 404
-// for an unknown group.
+// administrator replaces a group's defaults (422 invalid_request with the contract's problem code
+// for an invalid profile); answers the stored profile. 404 for an unknown group.
 func (s *studyAPI) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
@@ -224,7 +224,8 @@ func (s *studyAPI) handleGroupDefaults(w http.ResponseWriter, r *http.Request) {
 }
 
 // handlePutGroupDefaults serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the
-// group's defaults (422 invalid_profile); answers the stored profile.
+// group's defaults (422 invalid_request with the contract's problem code for an invalid profile);
+// answers the stored profile.
 func (s *studyAPI) handlePutGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	u, id := userOf(r), groupOf(r)
 	s.putGroupDefaults(w, r, u.ID, id)

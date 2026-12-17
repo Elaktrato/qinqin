@@ -6,6 +6,7 @@ import (
 	"go/constant"
 	"go/token"
 	"go/types"
+	"slices"
 	"sort"
 	"strings"
 
@@ -26,12 +27,13 @@ const maxDepth = 6
 // routeInfo is what the walk found for one route.
 type routeInfo struct {
 	pattern string
-	answers []shape // 2xx JSON answers, one per distinct shape
-	noBody  bool    // a 204: an answer without a body
-	bodies  []shape // request bodies the handler decodes
-	other   bool    // a 2xx answer the walk can't type (bytes, a stream, a file)
-	status  []int64 // the 2xx statuses of the JSON answers, when constant (else 200)
-	doc     string  // the handler's doc comment
+	answers []shape  // 2xx JSON answers, one per distinct shape
+	noBody  bool     // a 204: an answer without a body
+	bodies  []shape  // request bodies the handler decodes
+	other   bool     // a 2xx answer the walk can't type (bytes, a stream, a file)
+	status  []int64  // the 2xx status of each answer, when constant (else 200)
+	query   []string // the query parameters the handler reads (url.Values Get or Has)
+	doc     string   // the handler's doc comment
 }
 
 // env maps a helper's parameters to the caller's arguments, so a helper
@@ -233,6 +235,23 @@ func (w *walker) walkRoute(pattern string, h ast.Expr) (routeInfo, error) {
 	return ri, nil
 }
 
+// queryRead is the name a call reads from the query: Get or Has on a
+// url.Values (r.URL.Query()) with a constant name, through helper parameters.
+func (w *walker) queryRead(c *ast.CallExpr, e *env) (string, bool) {
+	sel, ok := ast.Unparen(c.Fun).(*ast.SelectorExpr)
+	if !ok || (sel.Sel.Name != "Get" && sel.Sel.Name != "Has") || len(c.Args) != 1 {
+		return "", false
+	}
+	if t := w.info.TypeOf(sel.X); t == nil || types.TypeString(t, nil) != "net/url.Values" {
+		return "", false
+	}
+	x, _ := w.resolve(c.Args[0], e)
+	if tv, ok := w.info.Types[x]; ok && tv.Value != nil && tv.Value.Kind() == constant.String {
+		return constant.StringVal(tv.Value), true
+	}
+	return "", false
+}
+
 // handlerDoc is the doc comment of the function a handler expression names:
 // the function itself, or for a call (a wrapper, or a function that makes
 // the handler) the first function argument's, else the called function's.
@@ -243,10 +262,12 @@ func (w *walker) handlerDoc(h ast.Expr) string {
 			return fd.Doc.Text()
 		}
 	case *ast.CallExpr:
+		// A wrapped handler declared somewhere is documented there, or not
+		// at all: the wrapper's own comment is not the route's.
 		for _, a := range x.Args {
 			if _, ok := types.Unalias(w.info.TypeOf(a)).Underlying().(*types.Signature); ok {
-				if d := w.handlerDoc(a); d != "" {
-					return d
+				if w.funcDecl(a) != nil {
+					return w.handlerDoc(a)
 				}
 			}
 		}
@@ -342,6 +363,12 @@ func (w *walker) walkBody(ri *routeInfo, body *ast.BlockStmt, params *ast.FieldL
 
 func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 	name := calleeName(c.Fun)
+	if q, ok := w.queryRead(c, e); ok {
+		if !slices.Contains(ri.query, q) {
+			ri.query = append(ri.query, q)
+		}
+		return
+	}
 	switch {
 	case name == "writeError" && w.isAPIFunc(c.Fun):
 		return // an error answer, whatever its status
@@ -353,8 +380,8 @@ func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 		if !ok {
 			st = 200
 		}
-		ri.addStatus(st)
 		ri.addAnswer(w.shapeOf(c.Args[2], e))
+		ri.status = append(ri.status, st)
 		return
 	case (name == "decodeBody" || name == "decodeJSON") && w.isAPIFunc(c.Fun) && len(c.Args) >= 3:
 		ri.addBody(w.pointee(c.Args[2], e))
@@ -377,8 +404,8 @@ func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 		if vals := w.marshalled(c.Args[0], e); vals != nil {
 			for _, v := range vals {
 				ri.addAnswer(v)
+				ri.status = append(ri.status, 200)
 			}
-			ri.addStatus(200)
 			return
 		}
 		ri.other = true

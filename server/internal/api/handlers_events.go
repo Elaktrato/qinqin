@@ -78,7 +78,7 @@ func (s *studyAPI) handleEventBatch(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]int{"accepted": accepted, "duplicates": duplicates})
 }
 
-// handleListEvents serves GET /api/events with the caller's events
+// handleListEvents serves GET /api/events?since=&workspace=&limit=&page= with the caller's events
 // only, from the since instant (RFC 3339, inclusive) onward, in (ts, id)
 // order. Without workspace the list spans all the caller's workspaces —
 // the combined view; with one it lists that workspace's events. Unknown

@@ -213,7 +213,7 @@ func (s *adminAPI) hideStoredEmail(r *http.Request) bool {
 }
 
 // handleAdminListUsers serves GET /api/admin/users: every account ({users}) for the administrator's
-// user list; stored email addresses are hidden unless the server shows them to administrators.
+// user list; stored email addresses are left out while the server's email policy is off.
 func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 	list, err := s.users.ListUsers(r.Context(), s.hideStoredEmail(r))
 	if err != nil {

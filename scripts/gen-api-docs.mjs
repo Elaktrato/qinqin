@@ -162,9 +162,10 @@ export function tsOf(schema, refs, indent = '') {
 	return 'unknown';
 }
 
-// mdText escapes what Markdown would read as HTML in a description.
+// mdText escapes what Markdown would read as HTML or emphasis in a description (an intraword _ stays: GFM
+// does not read it as emphasis).
 function mdText(s) {
-	return s.replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+	return s.replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('*', '\\*');
 }
 
 // shapeLines renders a body or an answer: a named type as a link, anything else as a TypeScript block

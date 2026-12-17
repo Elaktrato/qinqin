@@ -62,7 +62,8 @@ func (s *adminAPI) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, map[string]any{"invite": inv, "token": token, "path": "/register#invite=" + token})
 }
 
-// handleListInvites serves GET /api/admin/invites (never a token).
+// handleListInvites serves GET /api/admin/invites: every invite link on the server ({invites}) with
+// its uses, expiry and state, for the administrator; never with an access token.
 func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {

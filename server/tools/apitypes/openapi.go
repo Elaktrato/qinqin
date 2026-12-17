@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"os"
 	"regexp"
@@ -35,11 +36,11 @@ type apiModel struct {
 
 type routeDoc struct {
 	pattern string
-	answer  string // the TypeScript union of the 2xx JSON answers ("" none; "void" a 204)
-	body    string // the JSON body it reads ("" none)
-	other   bool   // a 2xx answer that is not JSON the walk can type
-	noBody  bool   // a 204
-	status  []int64
+	answers map[int64]string // the TypeScript union of the JSON answers, by 2xx status
+	body    string           // the JSON body it reads ("" none)
+	other   bool             // a 2xx answer that is not JSON the walk can type
+	noBody  bool             // a 204
+	query   []string         // the query parameters the handler reads
 	doc     string
 }
 
@@ -52,7 +53,9 @@ func (m *apiModel) name(names map[string]string, bodies map[string]string) {
 		return s
 	}
 	for i := range m.routes {
-		m.routes[i].answer = fix(m.routes[i].answer)
+		for st, a := range m.routes[i].answers {
+			m.routes[i].answers[st] = fix(a)
+		}
 		m.routes[i].body = fix(m.routes[i].body)
 	}
 	for k, n := range names {
@@ -90,13 +93,69 @@ func readPermissions(path string) (map[string]permission, error) {
 	return out, nil
 }
 
-// routeRef is a route named in a doc comment: a method and a path, with an
-// optional query part ("GET /api/x?status=open|closed").
-const routeRef = `(?:(?:GET|POST|PUT|PATCH|DELETE|HEAD)\s+)?/[^\s,;]*`
+// routeRef is a route named in a doc comment: methods and a path, with an
+// optional query part ("GET /api/x?status=open|closed", "GET and POST /x").
+const routeRef = `(?:(?:GET|POST|PUT|PATCH|DELETE|HEAD)(?:\s*,\s*|\s+and\s+|\s+or\s+|\s+))*/(?:\[[^\]]*\]|[^\s,;\[])*`
 
-// servesLead is the doc comment's opening, after the handler's name:
-// "serves GET /api/x, POST /api/y and /z {body}".
-var servesLead = regexp.MustCompile(`^(?:serves|handles)\s+` + routeRef + `(?:(?:,\s*|\s+and\s+|\s+or\s+|,\s+and\s+)` + routeRef + `)*(?:\s*\{[^}]*\})?[\s:;,.]*`)
+// servesRoutes is the doc comment's opening, after the handler's name:
+// "serves GET /api/x, POST /api/y and /z".
+var servesRoutes = regexp.MustCompile(`^(?:serves|handles)\s+` + routeRef + `(?:(?:,\s*|\s+and\s+|\s+or\s+|,\s+and\s+)` + routeRef + `)*`)
+
+// leadLen is the length of the doc comment's opening: the routes it names,
+// then the bodies it shows ("{a, b: {c}}", "{a} or {b}").
+func leadLen(text string) int {
+	n := len(servesRoutes.FindString(text))
+	for {
+		rest := text[n:]
+		t := strings.TrimLeft(rest, " ")
+		t = strings.TrimPrefix(t, "or ")
+		if !strings.HasPrefix(t, "{") {
+			break
+		}
+		end := closing(t)
+		if end < 0 {
+			break
+		}
+		n += len(rest) - len(t) + end + 1
+	}
+	return n
+}
+
+// closing is the index of the brace that closes the one s starts with, -1 if none.
+func closing(s string) int {
+	depth := 0
+	for i, c := range s {
+		switch c {
+		case '{':
+			depth++
+		case '}':
+			if depth--; depth == 0 {
+				return i
+			}
+		}
+	}
+	return -1
+}
+
+// stripNotes drops the notes before a description's text: "(#135, ...)",
+// "(group admins)", "[?reason=]", "{body}", and the punctuation after them.
+func stripNotes(s string) string {
+	for {
+		t := strings.TrimLeft(s, " :;,.")
+		cut := false
+		for _, pair := range []string{"()", "[]", "{}"} {
+			if strings.HasPrefix(t, pair[:1]) {
+				if i := strings.Index(t, pair[1:]); i >= 0 {
+					t, cut = t[i+1:], true
+				}
+			}
+		}
+		s = t
+		if !cut {
+			return s
+		}
+	}
+}
 
 // minWords is how many words a description must have beyond the routes it
 // names: "serves GET /api/x." alone documents nothing.
@@ -109,7 +168,19 @@ const minWords = 3
 func docText(doc string) (text, rest string) {
 	var paras []string
 	for _, p := range strings.Split(strings.TrimSpace(doc), "\n\n") {
-		paras = append(paras, strings.Join(strings.Fields(p), " "))
+		var b strings.Builder
+		for _, line := range strings.Split(p, "\n") {
+			line = strings.Join(strings.Fields(line), " ")
+			if line == "" {
+				continue
+			}
+			// A path or a value list wrapped at "/" or "|" goes on without a space.
+			if prev := b.String(); prev != "" && !strings.HasSuffix(prev, "/") && !strings.HasSuffix(prev, "|") {
+				b.WriteByte(' ')
+			}
+			b.WriteString(line)
+		}
+		paras = append(paras, b.String())
 	}
 	text = strings.Join(paras, "\n\n")
 	if name, after, ok := strings.Cut(text, " "); ok && isIdent(name) {
@@ -118,7 +189,7 @@ func docText(doc string) (text, rest string) {
 	if text == "" {
 		return "", ""
 	}
-	rest = text[len(servesLead.FindString(text)):]
+	rest = strings.TrimLeft(text[leadLen(text):], " :;,.")
 	r := []rune(text)
 	r[0] = unicode.ToUpper(r[0])
 	return string(r), rest
@@ -153,28 +224,23 @@ func pathParams(path string) []string {
 	return out
 }
 
-// pathRegexp matches the path in a doc comment, whatever its wildcards are called.
-func pathRegexp(path string) string {
-	parts := regexp.MustCompile(`\{[^}]+\}`).Split(path, -1)
-	for i := range parts {
-		parts[i] = regexp.QuoteMeta(parts[i])
-	}
-	return strings.Join(parts, `\{[^}/]+\}`)
-}
-
 var queryName = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]*$`)
 
-// queryParams are the query parameters the doc comment writes after the
-// route's path ("/api/x?status=open|closed&limit=", "[?reason=]").
-func queryParams(doc, path string) []string {
-	re := regexp.MustCompile(pathRegexp(path) + `\[?\?([^\s,;:)]+)`)
+var queryMention = regexp.MustCompile(`[?&]([A-Za-z][A-Za-z0-9_]*)=`)
+
+// queryParams are the query parameters of a route: those its doc comment
+// writes ("?status=open|closed&limit=", "[?reason=]", "(each ?workspace=)"),
+// then those the handler reads that the comment does not name.
+func queryParams(doc string, read []string) []string {
 	var out []string
-	for _, m := range re.FindAllStringSubmatch(doc, -1) {
-		for _, kv := range strings.Split(m[1], "&") {
-			name, _, _ := strings.Cut(strings.Trim(kv, "[]"), "=")
-			if queryName.MatchString(name) && !slices.Contains(out, name) {
-				out = append(out, name)
-			}
+	for _, m := range queryMention.FindAllStringSubmatch(doc, -1) {
+		if !slices.Contains(out, m[1]) {
+			out = append(out, m[1])
+		}
+	}
+	for _, q := range read {
+		if queryName.MatchString(q) && !slices.Contains(out, q) {
+			out = append(out, q)
 		}
 	}
 	return out
@@ -206,6 +272,24 @@ func tagOf(path string) string {
 	return "static"
 }
 
+// firstClause cuts s at its first ". " or "; " outside brackets.
+func firstClause(s string) string {
+	depth := 0
+	for i := 0; i+1 < len(s); i++ {
+		switch s[i] {
+		case '(', '[', '{':
+			depth++
+		case ')', ']', '}':
+			depth--
+		case '.', ';':
+			if depth <= 0 && s[i+1] == ' ' {
+				return s[:i]
+			}
+		}
+	}
+	return s
+}
+
 // summaryLen caps a summary; a longer first clause is cut at a word.
 const summaryLen = 100
 
@@ -213,27 +297,8 @@ const summaryLen = 100
 // routes it names: its first clause, capitalized.
 func summaryOf(rest string) string {
 	first, _, _ := strings.Cut(rest, "\n\n")
-	// Notes before the text: "(#135, ...)", "(group admins)", "[?reason=]", "{body}:".
-	for {
-		t := strings.TrimLeft(first, " :;,.")
-		cut := false
-		for _, pair := range []string{"()", "[]", "{}"} {
-			if strings.HasPrefix(t, pair[:1]) {
-				if i := strings.Index(t, pair[1:]); i >= 0 {
-					t, cut = t[i+1:], true
-				}
-			}
-		}
-		first = t
-		if !cut {
-			break
-		}
-	}
-	for _, sep := range []string{". ", "; "} {
-		if i := strings.Index(first, sep); i >= 0 {
-			first = first[:i]
-		}
-	}
+	first = stripNotes(first)
+	first = firstClause(first)
 	first = strings.TrimSuffix(strings.TrimSpace(first), ".")
 	if r := []rune(first); len(r) > summaryLen {
 		cut := string(r[:summaryLen])
@@ -277,13 +342,19 @@ func buildSpec(m *apiModel, perms map[string]permission) ([]byte, []string, erro
 	paths := map[string]map[string]any{}
 	tags := map[string]bool{}
 	var problems []string
+	ids := map[string]string{}
 	for _, r := range m.routes {
+		id := operationID(r.pattern)
+		if other, ok := ids[id]; ok {
+			return nil, nil, fmt.Errorf("%s and %s both get the operationId %s", other, r.pattern, id)
+		}
+		ids[id] = r.pattern
 		method, path, _ := strings.Cut(r.pattern, " ")
 		text, rest := docText(r.doc)
 		switch {
 		case r.doc == "":
 			problems = append(problems, r.pattern+": the handler has no doc comment")
-		case wordCount(rest) < minWords:
+		case wordCount(stripNotes(rest)) < minWords:
 			problems = append(problems, r.pattern+": the handler's doc comment only names the route; say what it does")
 		}
 		perm, ok := perms[r.pattern]
@@ -377,7 +448,7 @@ func operation(r routeDoc, method, path, text, rest string, perm permission, ref
 	for _, p := range pathParams(path) {
 		params = append(params, map[string]any{"name": p, "in": "path", "required": true, "schema": map[string]any{"type": "string"}})
 	}
-	for _, q := range queryParams(r.doc, path) {
+	for _, q := range queryParams(r.doc, r.query) {
 		params = append(params, map[string]any{"name": q, "in": "query", "schema": map[string]any{"type": "string"}})
 	}
 	if len(params) > 0 {
@@ -392,28 +463,20 @@ func operation(r routeDoc, method, path, text, rest string, perm permission, ref
 	}
 	errRef := map[string]any{"$ref": "#/components/responses/Error"}
 	responses := map[string]any{"4XX": errRef, "5XX": errRef}
-	answer := strings.TrimSpace(strings.TrimSuffix(strings.ReplaceAll(r.answer, "| void", ""), "void"))
-	answer = strings.TrimSpace(strings.TrimSuffix(answer, "|"))
-	if answer != "" {
-		s, err := tsSchema(answer, ref)
+	for _, st := range slices.Sorted(maps.Keys(r.answers)) {
+		s, err := tsSchema(r.answers[st], ref)
 		if err != nil {
 			return nil, fmt.Errorf("%s: answer: %w", r.pattern, err)
 		}
-		status := r.status
-		if len(status) == 0 {
-			status = []int64{200}
-		}
-		for _, st := range status {
-			responses[strconv.FormatInt(st, 10)] = map[string]any{
-				"description": http.StatusText(int(st)),
-				"content":     map[string]any{"application/json": map[string]any{"schema": s}},
-			}
+		responses[strconv.FormatInt(st, 10)] = map[string]any{
+			"description": http.StatusText(int(st)),
+			"content":     map[string]any{"application/json": map[string]any{"schema": s}},
 		}
 	}
 	if r.noBody {
 		responses["204"] = map[string]any{"description": "No Content"}
 	}
-	if _, ok := responses["200"]; !ok && (r.other || (answer == "" && !r.noBody)) {
+	if _, ok := responses["200"]; !ok && (r.other || (len(r.answers) == 0 && !r.noBody)) {
 		responses["200"] = map[string]any{"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."}
 	}
 	op["responses"] = responses

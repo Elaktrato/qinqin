@@ -219,7 +219,6 @@ func (s *server) addSession(r *http.Request, body map[string]any, token string) 
 func split(t string) (string, int) { return t, len(t) }
 
 // only wraps a handler; the wrapper calls it through a variable.
-// only wraps a handler (its own doc comment is not the route's).
 func (s *server) only(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		next(w, r)

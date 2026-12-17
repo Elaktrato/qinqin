@@ -16735,34 +16735,15 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"anyOf": [
-										{
-											"properties": {
-												"confirm": {
-													"type": "boolean"
-												},
-												"resendAfter": {
-													"type": "number"
-												}
-											},
-											"required": [
-												"confirm",
-												"resendAfter"
-											],
-											"type": "object"
-										},
-										{
-											"properties": {
-												"email": {
-													"type": "boolean"
-												}
-											},
-											"required": [
-												"email"
-											],
-											"type": "object"
+									"properties": {
+										"email": {
+											"type": "boolean"
 										}
-									]
+									},
+									"required": [
+										"email"
+									],
+									"type": "object"
 								}
 							}
 						},
@@ -16772,34 +16753,19 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"anyOf": [
-										{
-											"properties": {
-												"confirm": {
-													"type": "boolean"
-												},
-												"resendAfter": {
-													"type": "number"
-												}
-											},
-											"required": [
-												"confirm",
-												"resendAfter"
-											],
-											"type": "object"
+									"properties": {
+										"confirm": {
+											"type": "boolean"
 										},
-										{
-											"properties": {
-												"email": {
-													"type": "boolean"
-												}
-											},
-											"required": [
-												"email"
-											],
-											"type": "object"
+										"resendAfter": {
+											"type": "number"
 										}
-									]
+									},
+									"required": [
+										"confirm",
+										"resendAfter"
+									],
+									"type": "object"
 								}
 							}
 						},
@@ -16938,7 +16904,7 @@
 						"session": []
 					}
 				],
-				"summary": "Or {passkeyConfirmation}: a new set replaces the old one (shown once)",
+				"summary": "A new set replaces the old one (shown once)",
 				"tags": [
 					"account"
 				],
@@ -16975,7 +16941,7 @@
 						"session": []
 					}
 				],
-				"summary": "Or {passkeyConfirmation} (#156): the caller removes their authenticator app",
+				"summary": "The caller removes their authenticator app",
 				"tags": [
 					"account"
 				],
@@ -17101,7 +17067,7 @@
 						"session": []
 					}
 				],
-				"summary": "Or {passkeyConfirmation}: a full session re-asks the password (an enrolment session does not), and…",
+				"summary": "A full session re-asks the password (an enrolment session does not), and a user who already has an…",
 				"tags": [
 					"account"
 				],
@@ -17685,7 +17651,7 @@
 						"session": []
 					}
 				],
-				"summary": "Verifies the attestation (challenge, origin, RP ID, user verification",
+				"summary": "Verifies the attestation (challenge, origin, RP ID, user verification; attestation \"none\" is…",
 				"tags": [
 					"account"
 				],
@@ -17986,7 +17952,7 @@
 		},
 		"/api/account/restore/safety-export/{ticket}": {
 			"get": {
-				"description": "Serves GET /api/account/restore/safety-export/{ticket}: downloads the export of the caller's data taken before their last restore, with the one-use ticket POST /api/account/restore/safety-export gave; 404 once the ticket is used or expired.",
+				"description": "Serves GET /api/account/restore/safety-export/{ticket}: downloads the export of a user's data taken before their last restore. No session: the one-use ticket that POST /api/account/restore/safety-export gave names the user; 404 once it is used or expired, or when there is no such export.",
 				"operationId": "get_api_account_restore_safety_export_ticket",
 				"parameters": [
 					{
@@ -18010,7 +17976,7 @@
 					}
 				},
 				"security": [],
-				"summary": "Downloads the export of the caller's data taken before their last restore, with the one-use ticket…",
+				"summary": "Downloads the export of a user's data taken before their last restore",
 				"tags": [
 					"account"
 				],
@@ -18912,6 +18878,7 @@
 						"session": []
 					}
 				],
+				"summary": "Replaces that budget (both null removes it)",
 				"tags": [
 					"admin"
 				],
@@ -18971,6 +18938,7 @@
 						"session": []
 					}
 				],
+				"summary": "Replaces that budget (both null removes it)",
 				"tags": [
 					"admin"
 				],
@@ -19030,6 +18998,7 @@
 						"session": []
 					}
 				],
+				"summary": "Replaces that budget (both null removes it)",
 				"tags": [
 					"admin"
 				],
@@ -19099,6 +19068,7 @@
 						"session": []
 					}
 				],
+				"summary": "Replaces that budget (both null removes it)",
 				"tags": [
 					"admin"
 				],
@@ -19920,7 +19890,7 @@
 						"session": []
 					}
 				],
-				"summary": "The server's approved corrections as a JSON file download (no person named",
+				"summary": "The server's approved corrections as a JSON file download (no person named; each carries its…",
 				"tags": [
 					"admin"
 				],
@@ -20061,7 +20031,7 @@
 				"x-qinqin-owner": "admin"
 			},
 			"put": {
-				"description": "Serves PUT /api/admin/defaults {profile}: an administrator replaces the server's defaults for new accounts (422 invalid_profile names the bad member); answers the stored profile.",
+				"description": "Serves PUT /api/admin/defaults {profile}: an administrator replaces the server's defaults for new accounts (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile.",
 				"operationId": "put_api_admin_defaults",
 				"requestBody": {
 					"content": {
@@ -20101,7 +20071,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator replaces the server's defaults for new accounts (422 invalid_profile names the bad…",
+				"summary": "An administrator replaces the server's defaults for new accounts (422 invalid_request with the…",
 				"tags": [
 					"admin"
 				],
@@ -20686,7 +20656,7 @@
 				"x-qinqin-owner": "admin"
 			},
 			"put": {
-				"description": "Serves PUT /api/admin/groups/{id}/defaults {profile}: an administrator replaces a group's defaults (422 invalid_profile); answers the stored profile. 404 for an unknown group.",
+				"description": "Serves PUT /api/admin/groups/{id}/defaults {profile}: an administrator replaces a group's defaults (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile. 404 for an unknown group.",
 				"operationId": "put_api_admin_groups_id_defaults",
 				"parameters": [
 					{
@@ -20736,7 +20706,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator replaces a group's defaults (422 invalid_profile)",
+				"summary": "An administrator replaces a group's defaults (422 invalid_request with the contract's problem code…",
 				"tags": [
 					"admin"
 				],
@@ -21067,7 +21037,7 @@
 						"session": []
 					}
 				],
-				"summary": "Narrowed: {key: false}}: the server admin sets the group's values and may lift a group admin's…",
+				"summary": "The server admin sets the group's values and may lift a group admin's narrowing (never set one…",
 				"tags": [
 					"admin"
 				],
@@ -21389,7 +21359,7 @@
 		},
 		"/api/admin/invites": {
 			"get": {
-				"description": "Serves GET /api/admin/invites (never a token).",
+				"description": "Serves GET /api/admin/invites: every invite link on the server ({invites}) with its uses, expiry and state, for the administrator; never with an access token.",
 				"operationId": "get_api_admin_invites",
 				"responses": {
 					"200": {
@@ -21425,6 +21395,7 @@
 						"session": []
 					}
 				],
+				"summary": "Every invite link on the server ({invites}) with its uses, expiry and state, for the administrator",
 				"tags": [
 					"admin"
 				],
@@ -21794,6 +21765,7 @@
 						"session": []
 					}
 				],
+				"summary": "The page's languages replace the stored ones (an empty list removes the page)",
 				"tags": [
 					"admin"
 				],
@@ -22097,7 +22069,7 @@
 						"session": []
 					}
 				],
-				"summary": "Downloads the newest backup and checks it would restore, without touching live data (202",
+				"summary": "Downloads the newest backup and checks it would restore, without touching live data (202; the…",
 				"tags": [
 					"admin"
 				],
@@ -22140,7 +22112,7 @@
 						"session": []
 					}
 				],
-				"summary": "A backup now (202 with the run's id",
+				"summary": "A backup now (202 with the run's id; its result shows in GET)",
 				"tags": [
 					"admin"
 				],
@@ -22188,41 +22160,6 @@
 						},
 						"description": "OK"
 					},
-					"201": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"properties": {
-										"providers": {
-											"items": {
-												"$ref": "#/components/schemas/OIDCProvider"
-											},
-											"type": "array"
-										},
-										"available": {
-											"type": "boolean"
-										},
-										"secretsAvailable": {
-											"type": "boolean"
-										},
-										"callbackUrl": {
-											"type": "string"
-										},
-										"reason": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"providers",
-										"available",
-										"secretsAvailable"
-									],
-									"type": "object"
-								}
-							}
-						},
-						"description": "Created"
-					},
 					"4XX": {
 						"$ref": "#/components/responses/Error"
 					},
@@ -22255,41 +22192,6 @@
 					}
 				},
 				"responses": {
-					"200": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"properties": {
-										"providers": {
-											"items": {
-												"$ref": "#/components/schemas/OIDCProvider"
-											},
-											"type": "array"
-										},
-										"available": {
-											"type": "boolean"
-										},
-										"secretsAvailable": {
-											"type": "boolean"
-										},
-										"callbackUrl": {
-											"type": "string"
-										},
-										"reason": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"providers",
-										"available",
-										"secretsAvailable"
-									],
-									"type": "object"
-								}
-							}
-						},
-						"description": "OK"
-					},
 					"201": {
 						"content": {
 							"application/json": {
@@ -22446,41 +22348,6 @@
 							}
 						},
 						"description": "OK"
-					},
-					"201": {
-						"content": {
-							"application/json": {
-								"schema": {
-									"properties": {
-										"providers": {
-											"items": {
-												"$ref": "#/components/schemas/OIDCProvider"
-											},
-											"type": "array"
-										},
-										"available": {
-											"type": "boolean"
-										},
-										"secretsAvailable": {
-											"type": "boolean"
-										},
-										"callbackUrl": {
-											"type": "string"
-										},
-										"reason": {
-											"type": "string"
-										}
-									},
-									"required": [
-										"providers",
-										"available",
-										"secretsAvailable"
-									],
-									"type": "object"
-								}
-							}
-						},
-						"description": "Created"
 					},
 					"4XX": {
 						"$ref": "#/components/responses/Error"
@@ -23074,6 +22941,7 @@
 						"session": []
 					}
 				],
+				"summary": "The listed defaults change, the rest stay",
 				"tags": [
 					"admin"
 				],
@@ -24541,6 +24409,43 @@
 			"get": {
 				"description": "Serves GET /api/admin/storage/files: the user items of the last scan (metadata only: category, owner, size, file count, modification time; never a name, title or content, and nothing to open), filtered by category and user, sorted by size or date, paged. It never starts a scan.",
 				"operationId": "get_api_admin_storage_files",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "offset",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "category",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "user",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sort",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -24609,7 +24514,7 @@
 						"session": []
 					}
 				],
-				"summary": "The user items of the last scan (metadata only: category, owner, size, file count, modification time",
+				"summary": "The user items of the last scan (metadata only: category, owner, size, file count, modification…",
 				"tags": [
 					"admin"
 				],
@@ -25227,7 +25132,7 @@
 						"session": []
 					}
 				],
-				"summary": "Asks GitHub only when the cache is stale (lazy",
+				"summary": "Asks GitHub only when the cache is stale (lazy; never in the background)",
 				"tags": [
 					"admin"
 				],
@@ -25358,7 +25263,7 @@
 		},
 		"/api/admin/update/check": {
 			"post": {
-				"description": "Serves POST /api/admin/update/check (\"check now\", at most once per 30 s).",
+				"description": "Serves POST /api/admin/update/check: the administrator's \"check now\": asks GitHub's releases for a newer version (at most once per 30 s; never while the check is off) and answers the update state as GET /api/admin/update does.",
 				"operationId": "post_api_admin_update_check",
 				"responses": {
 					"200": {
@@ -25383,6 +25288,7 @@
 						"session": []
 					}
 				],
+				"summary": "The administrator's \"check now\": asks GitHub's releases for a newer version (at most once per 30 s…",
 				"tags": [
 					"admin"
 				],
@@ -25717,7 +25623,7 @@
 		},
 		"/api/admin/users": {
 			"get": {
-				"description": "Serves GET /api/admin/users: every account ({users}) for the administrator's user list; stored email addresses are hidden unless the server shows them to administrators.",
+				"description": "Serves GET /api/admin/users: every account ({users}) for the administrator's user list; stored email addresses are left out while the server's email policy is off.",
 				"operationId": "get_api_admin_users",
 				"responses": {
 					"200": {
@@ -27162,7 +27068,7 @@
 						"session": []
 					}
 				],
-				"summary": "The AI providers the caller can pick, built-in and the server's custom endpoints ({providers}",
+				"summary": "The AI providers the caller can pick, built-in and the server's custom endpoints ({providers}; a…",
 				"tags": [
 					"ai"
 				],
@@ -28793,6 +28699,13 @@
 					},
 					{
 						"in": "query",
+						"name": "error",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
 						"name": "code",
 						"schema": {
 							"type": "string"
@@ -29328,22 +29241,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"anyOf": [
-										{
-											"properties": {
-												"status": {
-													"type": "string"
-												}
-											},
-											"required": [
-												"status"
-											],
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/ModelUser"
-										}
-									]
+									"$ref": "#/components/schemas/ModelUser"
 								}
 							}
 						},
@@ -29353,22 +29251,15 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"anyOf": [
-										{
-											"properties": {
-												"status": {
-													"type": "string"
-												}
-											},
-											"required": [
-												"status"
-											],
-											"type": "object"
-										},
-										{
-											"$ref": "#/components/schemas/ModelUser"
+									"properties": {
+										"status": {
+											"type": "string"
 										}
-									]
+									},
+									"required": [
+										"status"
+									],
+									"type": "object"
 								}
 							}
 						},
@@ -31220,6 +31111,13 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "reason",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -31587,6 +31485,13 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "reason",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -31848,8 +31753,38 @@
 		},
 		"/api/events": {
 			"get": {
-				"description": "Serves GET /api/events with the caller's events only, from the since instant (RFC 3339, inclusive) onward, in (ts, id) order. Without workspace the list spans all the caller's workspaces — the combined view; with one it lists that workspace's events. Unknown and foreign workspaces are invisible: both are 404 (checked on every page). With limit or page it answers one page (events.ListPage, docs/contracts/events/page.json); a continuation repeats the first page's workspace (the access token gate reads it) and nothing else. Without them it streams the whole legacy array (deprecated; old shells).",
+				"description": "Serves GET /api/events?since=&workspace=&limit=&page= with the caller's events only, from the since instant (RFC 3339, inclusive) onward, in (ts, id) order. Without workspace the list spans all the caller's workspaces — the combined view; with one it lists that workspace's events. Unknown and foreign workspaces are invisible: both are 404 (checked on every page). With limit or page it answers one page (events.ListPage, docs/contracts/events/page.json); a continuation repeats the first page's workspace (the access token gate reads it) and nothing else. Without them it streams the whole legacy array (deprecated; old shells).",
 				"operationId": "get_api_events",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "since",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -34146,7 +34081,7 @@
 				"x-qinqin-owner": "group"
 			},
 			"patch": {
-				"description": "Serves PATCH /api/groups/{id}/assignments/{assignmentId}: {note?, dueDate?} (dueDate null clears it).",
+				"description": "Serves PATCH /api/groups/{id}/assignments/{assignmentId} {note?, dueDate?}: a group admin changes an assignment's note or due date (dueDate null clears it, YYYY-MM-DD sets it, else 422 invalid_request); answers {assignment}.",
 				"operationId": "patch_api_groups_id_assignments_assignmentid",
 				"parameters": [
 					{
@@ -34219,6 +34154,7 @@
 						"session": []
 					}
 				],
+				"summary": "A group admin changes an assignment's note or due date (dueDate null clears it, YYYY-MM-DD sets it…",
 				"tags": [
 					"groups"
 				],
@@ -34600,7 +34536,7 @@
 						"session": []
 					}
 				],
-				"summary": "The group's approved corrections as a JSON file download (no person named",
+				"summary": "The group's approved corrections as a JSON file download (no person named; each carries its licence)",
 				"tags": [
 					"groups"
 				],
@@ -34767,7 +34703,7 @@
 				"x-qinqin-owner": "group"
 			},
 			"put": {
-				"description": "Serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the group's defaults (422 invalid_profile); answers the stored profile.",
+				"description": "Serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the group's defaults (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile.",
 				"operationId": "put_api_groups_id_defaults",
 				"parameters": [
 					{
@@ -34817,7 +34753,7 @@
 						"session": []
 					}
 				],
-				"summary": "A group admin replaces the group's defaults (422 invalid_profile)",
+				"summary": "A group admin replaces the group's defaults (422 invalid_request with the contract's problem code…",
 				"tags": [
 					"groups"
 				],
@@ -35140,7 +35076,7 @@
 				"x-qinqin-owner": "group"
 			},
 			"post": {
-				"description": "Serves POST /api/groups/{id}/invites (group admins): {maxUses 1-100 (1), expiresInDays 1-90 (7; never null), note}.",
+				"description": "Serves POST /api/groups/{id}/invites {maxUses?, expiresInDays?, note}: a group admin makes an invite link that adds whoever signs up with it to the group; maxUses 1 to 100 (default 1), expiresInDays 1 to 90 (default 7, never null; else 422 invalid_invite).",
 				"operationId": "post_api_groups_id_invites",
 				"parameters": [
 					{
@@ -35228,6 +35164,7 @@
 						"session": []
 					}
 				],
+				"summary": "A group admin makes an invite link that adds whoever signs up with it to the group",
 				"tags": [
 					"groups"
 				],
@@ -35661,6 +35598,7 @@
 						"session": []
 					}
 				],
+				"summary": "A group admin narrows (or lifts their narrowing)",
 				"tags": [
 					"groups"
 				],
@@ -35677,6 +35615,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "status",
 						"schema": {
 							"type": "string"
 						}
@@ -36665,6 +36610,13 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -36707,6 +36659,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -36781,6 +36740,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -37224,6 +37190,13 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -37266,6 +37239,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -37340,6 +37320,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -37459,7 +37446,7 @@
 						"session": []
 					}
 				],
-				"summary": "The stored AI review of a journal entry (its annotations and overall comment), {review: .",
+				"summary": "The stored AI review of a journal entry (its annotations and overall comment), {review: ... |…",
 				"tags": [
 					"journal"
 				],
@@ -37504,7 +37491,7 @@
 						"session": []
 					}
 				],
-				"summary": "Ends the share with its comments and corrections (204",
+				"summary": "Ends the share with its comments and corrections (204; 404 when the entry is not shared)",
 				"tags": [
 					"journal"
 				],
@@ -38516,7 +38503,7 @@
 						"session": []
 					}
 				],
-				"summary": "The AI's stored writing-topic suggestions for the workspace, {suggestions: .",
+				"summary": "The AI's stored writing-topic suggestions for the workspace, {suggestions: ... | null}, null before…",
 				"tags": [
 					"journal"
 				],
@@ -38671,6 +38658,13 @@
 						"in": "path",
 						"name": "lesson",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -39672,7 +39666,7 @@
 				"x-qinqin-owner": "object"
 			},
 			"get": {
-				"description": "Serves GET /api/library/books/{id}/share: {share: … | null}, the caller's own book's groups.",
+				"description": "Serves GET /api/library/books/{id}/share: {share: … |null}, the caller's own book's groups.",
 				"operationId": "get_api_library_books_id_share",
 				"parameters": [
 					{
@@ -39807,6 +39801,7 @@
 						"session": []
 					}
 				],
+				"summary": "Shares the caller's book with exactly these groups (an empty list stops: {share: null})",
 				"tags": [
 					"library"
 				],
@@ -39992,9 +39987,6 @@
 										},
 										{
 											"$ref": "#/components/schemas/ImportPreview"
-										},
-										{
-											"$ref": "#/components/schemas/Book"
 										}
 									]
 								}
@@ -40006,17 +39998,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"anyOf": [
-										{
-											"$ref": "#/components/schemas/Lines"
-										},
-										{
-											"$ref": "#/components/schemas/ImportPreview"
-										},
-										{
-											"$ref": "#/components/schemas/Book"
-										}
-									]
+									"$ref": "#/components/schemas/Book"
 								}
 							}
 						},
@@ -40248,6 +40230,27 @@
 						"in": "path",
 						"name": "source",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "seed",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
 						"schema": {
 							"type": "string"
 						}
@@ -40804,7 +40807,6 @@
 						"session": []
 					}
 				],
-				"summary": "Or {all: true}: 204",
 				"tags": [
 					"notifications"
 				],
@@ -41115,7 +41117,7 @@
 						"accessToken": []
 					}
 				],
-				"summary": "Ja|all]: the packages of the caller's workspace languages (or of the listed ones), tombstones…",
+				"summary": "The packages of the caller's workspace languages (or of the listed ones), tombstones included",
 				"tags": [
 					"packages"
 				],
@@ -41367,7 +41369,7 @@
 						"session": []
 					}
 				],
-				"summary": "What the caller writes on their profile (name, about and languages required",
+				"summary": "What the caller writes on their profile (name, about and languages required; tint null or absent is…",
 				"tags": [
 					"profile"
 				],
@@ -41377,7 +41379,7 @@
 		},
 		"/api/profile/preview": {
 			"get": {
-				"description": "Serves GET /api/profile/preview?as=friend|group| requester: the caller's own profile as a person with that relation sees it (no groups: there is no real viewer).",
+				"description": "Serves GET /api/profile/preview?as=friend|group|requester: the caller's own profile as a person with that relation sees it (no groups: there is no real viewer).",
 				"operationId": "get_api_profile_preview",
 				"parameters": [
 					{
@@ -41411,7 +41413,7 @@
 						"session": []
 					}
 				],
-				"summary": "Requester: the caller's own profile as a person with that relation sees it (no groups: there is no…",
+				"summary": "The caller's own profile as a person with that relation sees it (no groups: there is no real viewer)",
 				"tags": [
 					"profile"
 				],
@@ -41516,7 +41518,7 @@
 						"session": []
 					}
 				],
-				"summary": "The caller's audience table (every member required",
+				"summary": "The caller's audience table (every member required; an audience is me, friends, groups or everyone)",
 				"tags": [
 					"profile"
 				],
@@ -41640,7 +41642,7 @@
 						"session": []
 					}
 				],
-				"summary": "Label?}: registers a browser's push subscription for the caller's reminders (201 {id}",
+				"summary": "Registers a browser's push subscription for the caller's reminders (201 {id}; 200 {id} when the…",
 				"tags": [
 					"push"
 				],
@@ -42104,7 +42106,7 @@
 		},
 		"/api/reminders/unsubscribe": {
 			"get": {
-				"description": "Serves GET and POST /api/reminders/unsubscribe?t=.",
+				"description": "Serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and shows that it is done. No session needed: the signed token t names the account (400 when it is not valid).",
 				"operationId": "get_api_reminders_unsubscribe",
 				"parameters": [
 					{
@@ -42127,7 +42129,7 @@
 					}
 				},
 				"security": [],
-				"summary": "Serves GET and POST /api/reminders/unsubscribe?t=",
+				"summary": "The link in a reminder email",
 				"tags": [
 					"reminders"
 				],
@@ -42135,7 +42137,7 @@
 				"x-qinqin-owner": "ticket"
 			},
 			"post": {
-				"description": "Serves GET and POST /api/reminders/unsubscribe?t=.",
+				"description": "Serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and shows that it is done. No session needed: the signed token t names the account (400 when it is not valid).",
 				"operationId": "post_api_reminders_unsubscribe",
 				"parameters": [
 					{
@@ -42158,7 +42160,7 @@
 					}
 				},
 				"security": [],
-				"summary": "Serves GET and POST /api/reminders/unsubscribe?t=",
+				"summary": "The link in a reminder email",
 				"tags": [
 					"reminders"
 				],
@@ -42555,7 +42557,6 @@
 						"session": []
 					}
 				],
-				"summary": "Reason, note?, groupId?}: 202 with an empty object whether or not the report was stored (a report…",
 				"tags": [
 					"safety"
 				],
@@ -42723,6 +42724,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "level",
 						"schema": {
 							"type": "string"
 						}
@@ -43088,6 +43096,13 @@
 					{
 						"in": "query",
 						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "sort",
 						"schema": {
 							"type": "string"
 						}
@@ -43532,7 +43547,7 @@
 		},
 		"/api/shared-decks/{id}/comments/{commentId}": {
 			"delete": {
-				"description": "Serves DELETE /api/shared-decks/{id}/ comments/{commentId}: the caller's own comment removed with its replies (204; anyone else's: 404). Removing needs no sight of the deck.",
+				"description": "Serves DELETE /api/shared-decks/{id}/comments/{commentId}: the caller's own comment removed with its replies (204; anyone else's: 404). Removing needs no sight of the deck.",
 				"operationId": "delete_api_shared_decks_id_comments_commentid",
 				"parameters": [
 					{
@@ -43568,7 +43583,7 @@
 						"session": []
 					}
 				],
-				"summary": "Comments/{commentId}: the caller's own comment removed with its replies (204",
+				"summary": "The caller's own comment removed with its replies (204; anyone else's: 404)",
 				"tags": [
 					"shared-decks"
 				],
@@ -43576,7 +43591,7 @@
 				"x-qinqin-owner": "object"
 			},
 			"put": {
-				"description": "Serves PUT /api/shared-decks/{id}/comments/ {commentId} {text}: the caller's own comment changed (anyone else's: 404).",
+				"description": "Serves PUT /api/shared-decks/{id}/comments/{commentId} {text}: the caller's own comment changed (anyone else's: 404).",
 				"operationId": "put_api_shared_decks_id_comments_commentid",
 				"parameters": [
 					{
@@ -44392,6 +44407,29 @@
 			"get": {
 				"description": "Serves GET /api/stats/activity: the caller's activity by learner day (the caller's time zone history, see studyday), workspace and type over from..to (learner dates, inclusive; default today and the 90 days before) for the core activity rules (stats.Rules); timeZone is the caller's current zone (UTC while none is set). An optional workspace restricts the cells; unknown and foreign ones are 404. Every rule is listed in sources, also those without cells.",
 				"operationId": "get_api_stats_activity",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "to",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "from",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -44570,6 +44608,22 @@
 			"get": {
 				"description": "Serves GET /api/sync/pull: the paged form, v=2 (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web shells) was removed in #198: any request without v=2 is 404 not_found. Authenticated.",
 				"operationId": "get_api_sync_pull",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "cursor",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "v",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
 				"responses": {
 					"200": {
 						"content": {
@@ -45122,6 +45176,13 @@
 						"schema": {
 							"type": "string"
 						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
 					}
 				],
 				"responses": {
@@ -45164,6 +45225,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -45238,6 +45306,13 @@
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
 						"schema": {
 							"type": "string"
 						}
@@ -45848,6 +45923,13 @@
 						"in": "path",
 						"name": "file",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "lang",
 						"schema": {
 							"type": "string"
 						}

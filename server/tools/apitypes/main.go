@@ -118,14 +118,19 @@ func render(routes []routeInfo, ld *loaded) (string, []string, *tsGen, *apiModel
 	answerText := map[string]string{}
 	model := &apiModel{types: map[string]string{}}
 	for _, r := range routes {
-		rd := routeDoc{pattern: r.pattern, other: r.other, noBody: r.noBody, status: r.status, doc: r.doc}
+		rd := routeDoc{pattern: r.pattern, other: r.other, noBody: r.noBody, query: r.query, doc: r.doc, answers: map[int64]string{}}
 		var parts []string
-		for _, a := range r.answers {
+		byStatus := map[int64][]string{}
+		for i, a := range r.answers {
 			s, err := g.shape(a, "\t")
 			if err != nil {
 				return "", nil, nil, nil, fmt.Errorf("route %q: answer: %w", r.pattern, err)
 			}
 			parts = append(parts, s)
+			byStatus[r.status[i]] = append(byStatus[r.status[i]], s)
+		}
+		for st, ps := range byStatus {
+			rd.answers[st] = union(ps)
 		}
 		if r.noBody {
 			parts = append(parts, "void")
@@ -135,7 +140,6 @@ func render(routes []routeInfo, ld *loaded) (string, []string, *tsGen, *apiModel
 			u := union(parts)
 			fmt.Fprintf(&answers, "\t'%s': %s;\n", r.pattern, u)
 			answerText[r.pattern] = u
-			rd.answer = u
 		default:
 			fmt.Fprintf(&other, "\n\t| '%s'", r.pattern)
 		}

@@ -66,8 +66,9 @@ func (s *socialAPI) handleCreateAssignment(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusCreated, map[string]any{"assignment": a})
 }
 
-// handlePatchAssignment serves PATCH /api/groups/{id}/assignments/{assignmentId}:
-// {note?, dueDate?} (dueDate null clears it).
+// handlePatchAssignment serves PATCH /api/groups/{id}/assignments/{assignmentId} {note?, dueDate?}:
+// a group admin changes an assignment's note or due date (dueDate null clears it, YYYY-MM-DD sets
+// it, else 422 invalid_request); answers {assignment}.
 func (s *socialAPI) handlePatchAssignment(w http.ResponseWriter, r *http.Request) {
 	gid := groupOf(r)
 	id, ok := groupPathID(w, r, "assignmentId", "assignment")

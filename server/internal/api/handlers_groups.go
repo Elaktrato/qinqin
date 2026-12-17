@@ -380,8 +380,9 @@ func (s *server) writeGroupInvite(w http.ResponseWriter, r *http.Request, inv au
 		"joinPath": "/groups#join=" + token, "registerPath": register, "newAccounts": newAccounts})
 }
 
-// handleCreateGroupInvite serves POST /api/groups/{id}/invites (group
-// admins): {maxUses 1-100 (1), expiresInDays 1-90 (7; never null), note}.
+// handleCreateGroupInvite serves POST /api/groups/{id}/invites {maxUses?, expiresInDays?, note}: a
+// group admin makes an invite link that adds whoever signs up with it to the group; maxUses 1 to
+// 100 (default 1), expiresInDays 1 to 90 (default 7, never null; else 422 invalid_invite).
 func (s *socialAPI) handleCreateGroupInvite(w http.ResponseWriter, r *http.Request) {
 	u, id := userOf(r), groupOf(r)
 	var req struct {

@@ -335,7 +335,10 @@ func (s *server) unsubscribePage(w http.ResponseWriter, r *http.Request, token s
 		html.EscapeString(lang), html.EscapeString(mail.Line(lang, step)), form)
 }
 
-// handleUnsubscribe serves GET and POST /api/reminders/unsubscribe?t=.
+// handleUnsubscribe serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder
+// email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and
+// shows that it is done. No session needed: the signed token t names the account (400 when it is
+// not valid).
 func (s *studyAPI) handleUnsubscribe(w http.ResponseWriter, r *http.Request) {
 	token := r.URL.Query().Get("t")
 	id, ok := reminders.VerifyUnsubscribeToken(token, s.sealCur, s.sealPrev)

@@ -295,8 +295,9 @@ func (s *adminAPI) handleSafetyExportTicket(w http.ResponseWriter, r *http.Reque
 }
 
 // handleSafetyExportDownload serves GET /api/account/restore/safety-export/{ticket}: downloads the
-// export of the caller's data taken before their last restore, with the one-use ticket POST
-// /api/account/restore/safety-export gave; 404 once the ticket is used or expired.
+// export of a user's data taken before their last restore. No session: the one-use ticket that POST
+// /api/account/restore/safety-export gave names the user; 404 once it is used or expired, or when
+// there is no such export.
 func (s *adminAPI) handleSafetyExportDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, ok := s.tickets.consume(r.PathValue("ticket"), ticketSafety, s.now())

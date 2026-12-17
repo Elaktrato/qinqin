@@ -300,9 +300,6 @@ Answer 200:
 
 ```ts
 {
-	confirm: boolean;
-	resendAfter: number;
-} | {
 	email: boolean;
 }
 ```
@@ -313,8 +310,6 @@ Answer 202:
 {
 	confirm: boolean;
 	resendAfter: number;
-} | {
-	email: boolean;
 }
 ```
 
@@ -688,7 +683,7 @@ Answer 200:
 
 ### GET /api/account/restore/safety-export/{ticket}
 
-Serves GET /api/account/restore/safety-export/{ticket}: downloads the export of the caller's data taken before their last restore, with the one-use ticket POST /api/account/restore/safety-export gave; 404 once the ticket is used or expired.
+Serves GET /api/account/restore/safety-export/{ticket}: downloads the export of a user's data taken before their last restore. No session: the one-use ticket that POST /api/account/restore/safety-export gave names the user; 404 once it is used or expired, or when there is no such export.
 
 Who: Public · Token: — · Owner: ticket
 
@@ -1345,7 +1340,7 @@ Answer 200: [DefaultsOut](API-Types#defaultsout)
 
 ### PUT /api/admin/defaults
 
-Serves PUT /api/admin/defaults {profile}: an administrator replaces the server's defaults for new accounts (422 invalid_profile names the bad member); answers the stored profile.
+Serves PUT /api/admin/defaults {profile}: an administrator replaces the server's defaults for new accounts (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -1539,7 +1534,7 @@ Answer 200: [DefaultsOut](API-Types#defaultsout)
 
 ### PUT /api/admin/groups/{id}/defaults
 
-Serves PUT /api/admin/groups/{id}/defaults {profile}: an administrator replaces a group's defaults (422 invalid_profile); answers the stored profile. 404 for an unknown group.
+Serves PUT /api/admin/groups/{id}/defaults {profile}: an administrator replaces a group's defaults (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile. 404 for an unknown group.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -1741,7 +1736,7 @@ Answer 200: [InactivityPreview](API-Types#inactivitypreview)
 
 ### GET /api/admin/invites
 
-Serves GET /api/admin/invites (never a token).
+Serves GET /api/admin/invites: every invite link on the server ({invites}) with its uses, expiry and state, for the administrator; never with an access token.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -1985,20 +1980,6 @@ Answer 200:
 
 Uses [OIDCProvider](API-Types#oidcprovider).
 
-Answer 201:
-
-```ts
-{
-	providers: OIDCProvider[];
-	available: boolean;
-	secretsAvailable: boolean;
-	callbackUrl?: string;
-	reason?: string;
-}
-```
-
-Uses [OIDCProvider](API-Types#oidcprovider).
-
 ### POST /api/admin/oidc/providers
 
 Serves POST /api/admin/oidc/providers: always re-authenticated; an enabled provider must be discoverable.
@@ -2006,20 +1987,6 @@ Serves POST /api/admin/oidc/providers: always re-authenticated; an enabled provi
 Who: Administrator · Token: — · Owner: any (admin)
 
 Body: [AdminOIDCBody](API-Types#adminoidcbody)
-
-Answer 200:
-
-```ts
-{
-	providers: OIDCProvider[];
-	available: boolean;
-	secretsAvailable: boolean;
-	callbackUrl?: string;
-	reason?: string;
-}
-```
-
-Uses [OIDCProvider](API-Types#oidcprovider).
 
 Answer 201:
 
@@ -2046,20 +2013,6 @@ Parameters: path `id`
 Body: [AdminOIDCBody](API-Types#adminoidcbody)
 
 Answer 200:
-
-```ts
-{
-	providers: OIDCProvider[];
-	available: boolean;
-	secretsAvailable: boolean;
-	callbackUrl?: string;
-	reason?: string;
-}
-```
-
-Uses [OIDCProvider](API-Types#oidcprovider).
-
-Answer 201:
 
 ```ts
 {
@@ -2677,6 +2630,8 @@ Serves GET /api/admin/storage/files: the user items of the last scan (metadata o
 
 Who: Administrator (signed-in check) · Token: — · Owner: any (admin)
 
+Parameters: query `offset`, `limit`, `category`, `user`, `sort`
+
 Answer 200:
 
 ```ts
@@ -2938,7 +2893,7 @@ Uses [Attempt](API-Types#attempt).
 
 ### POST /api/admin/update/check
 
-Serves POST /api/admin/update/check ("check now", at most once per 30 s).
+Serves POST /api/admin/update/check: the administrator's "check now": asks GitHub's releases for a newer version (at most once per 30 s; never while the check is off) and answers the update state as GET /api/admin/update does.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -3041,7 +2996,7 @@ Uses [OverviewDay](API-Types#overviewday), [OverviewUser](API-Types#overviewuser
 
 ### GET /api/admin/users
 
-Serves GET /api/admin/users: every account ({users}) for the administrator's user list; stored email addresses are hidden unless the server shows them to administrators.
+Serves GET /api/admin/users: every account ({users}) for the administrator's user list; stored email addresses are left out while the server's email policy is off.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -3993,7 +3948,7 @@ Serves GET /api/auth/oidc/callback?state&code: the provider's redirect. It answe
 
 Who: Public · Token: — · Owner: server
 
-Parameters: query `state`, `code`
+Parameters: query `state`, `error`, `code`
 
 Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description).
 
@@ -4158,25 +4113,15 @@ Who: Public · Token: — · Owner: server
 
 Body: [Credentials](API-Types#credentials)
 
-Answer 201:
-
-```ts
-{
-	status: string;
-} | ModelUser
-```
-
-Uses [ModelUser](API-Types#modeluser).
+Answer 201: [ModelUser](API-Types#modeluser)
 
 Answer 202:
 
 ```ts
 {
 	status: string;
-} | ModelUser
+}
 ```
-
-Uses [ModelUser](API-Types#modeluser).
 
 ### POST /api/auth/reset
 
@@ -4756,7 +4701,7 @@ Serves DELETE /api/entries/{id}/examples/{draftId} [?reason=]: the draft goes; w
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`, `draftId`
+Parameters: path `id`, `draftId`; query `reason`
 
 Answer 204: no body
 
@@ -4838,7 +4783,7 @@ Serves DELETE /api/entries/{id}/sentences/{sentenceId} [?reason=]: the caller's 
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`, `sentenceId`
+Parameters: path `id`, `sentenceId`; query `reason`
 
 Answer 204: no body
 
@@ -4904,9 +4849,11 @@ Answer 201: [Note](API-Types#note)
 
 ### GET /api/events
 
-Serves GET /api/events with the caller's events only, from the since instant (RFC 3339, inclusive) onward, in (ts, id) order. Without workspace the list spans all the caller's workspaces — the combined view; with one it lists that workspace's events. Unknown and foreign workspaces are invisible: both are 404 (checked on every page). With limit or page it answers one page (events.ListPage, docs/contracts/events/page.json); a continuation repeats the first page's workspace (the access token gate reads it) and nothing else. Without them it streams the whole legacy array (deprecated; old shells).
+Serves GET /api/events?since=&workspace=&limit=&page= with the caller's events only, from the since instant (RFC 3339, inclusive) onward, in (ts, id) order. Without workspace the list spans all the caller's workspaces — the combined view; with one it lists that workspace's events. Unknown and foreign workspaces are invisible: both are 404 (checked on every page). With limit or page it answers one page (events.ListPage, docs/contracts/events/page.json); a continuation repeats the first page's workspace (the access token gate reads it) and nothing else. Without them it streams the whole legacy array (deprecated; old shells).
 
 Who: Signed-in user · Token: read (workspace) · Owner: own workspace
+
+Parameters: query `since`, `workspace`, `limit`, `page`
 
 Answer 200: [EventsPage](API-Types#eventspage)
 
@@ -5619,7 +5566,7 @@ Uses [Student](API-Types#student).
 
 ### PATCH /api/groups/{id}/assignments/{assignmentId}
 
-Serves PATCH /api/groups/{id}/assignments/{assignmentId}: {note?, dueDate?} (dueDate null clears it).
+Serves PATCH /api/groups/{id}/assignments/{assignmentId} {note?, dueDate?}: a group admin changes an assignment's note or due date (dueDate null clears it, YYYY-MM-DD sets it, else 422 invalid_request); answers {assignment}.
 
 Who: Group admin · Token: — · Owner: own group
 
@@ -5810,7 +5757,7 @@ Answer 200: [DefaultsOut](API-Types#defaultsout)
 
 ### PUT /api/groups/{id}/defaults
 
-Serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the group's defaults (422 invalid_profile); answers the stored profile.
+Serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the group's defaults (422 invalid_request with the contract's problem code for an invalid profile); answers the stored profile.
 
 Who: Group admin · Token: — · Owner: own group
 
@@ -5913,7 +5860,7 @@ Uses [Invite](API-Types#invite).
 
 ### POST /api/groups/{id}/invites
 
-Serves POST /api/groups/{id}/invites (group admins): {maxUses 1-100 (1), expiresInDays 1-90 (7; never null), note}.
+Serves POST /api/groups/{id}/invites {maxUses?, expiresInDays?, note}: a group admin makes an invite link that adds whoever signs up with it to the group; maxUses 1 to 100 (default 1), expiresInDays 1 to 90 (default 7, never null; else 422 invalid_invite).
 
 Who: Group admin · Token: — · Owner: own group
 
@@ -6073,7 +6020,7 @@ Serves GET /api/groups/{id}/reports: the reports filed in the group, without the
 
 Who: Group admin · Token: — · Owner: own group
 
-Parameters: path `id`
+Parameters: path `id`; query `status`
 
 Answer 200:
 
@@ -6360,7 +6307,7 @@ Serves GET /api/journal/entries/{id}/followups, GET /api/journal/conversations/{
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Answer 200: [Followups](API-Types#followups)
 
@@ -6370,7 +6317,7 @@ Serves POST /api/journal/{entries|conversations}/{id}/followups/ask?workspace= {
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 
@@ -6391,7 +6338,7 @@ Serves PUT /api/journal/entries/{id}/followups/marks, PUT /api/journal/conversat
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 
@@ -6506,7 +6453,7 @@ Serves GET /api/journal/entries/{id}/followups, GET /api/journal/conversations/{
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Answer 200: [Followups](API-Types#followups)
 
@@ -6516,7 +6463,7 @@ Serves POST /api/journal/{entries|conversations}/{id}/followups/ask?workspace= {
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 
@@ -6537,7 +6484,7 @@ Serves PUT /api/journal/entries/{id}/followups/marks, PUT /api/journal/conversat
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 
@@ -6908,7 +6855,7 @@ Serves GET /api/journal/watch-out/{pack}/{lesson} ?workspace=: the caller's own 
 
 Who: Signed-in user · Token: — · Owner: own workspace
 
-Parameters: path `pack`, `lesson`
+Parameters: path `pack`, `lesson`; query `workspace`
 
 Answer 200: [WatchOutAnswer](API-Types#watchoutanswer)
 
@@ -7156,7 +7103,7 @@ Answer 204: no body
 
 ### GET /api/library/books/{id}/share
 
-Serves GET /api/library/books/{id}/share: {share: … | null}, the caller's own book's groups.
+Serves GET /api/library/books/{id}/share: {share: … |null}, the caller's own book's groups.
 
 Who: Signed-in user · Token: — · Owner: own object
 
@@ -7265,18 +7212,12 @@ Who: Signed-in user · Token: — · Owner: own workspace
 Answer 200:
 
 ```ts
-Lines | ImportPreview | Book
+Lines | ImportPreview
 ```
 
-Uses [Book](API-Types#book), [ImportPreview](API-Types#importpreview), [Lines](API-Types#lines).
+Uses [ImportPreview](API-Types#importpreview), [Lines](API-Types#lines).
 
-Answer 201:
-
-```ts
-Lines | ImportPreview | Book
-```
-
-Uses [Book](API-Types#book), [ImportPreview](API-Types#importpreview), [Lines](API-Types#lines).
+Answer 201: [Book](API-Types#book)
 
 ### POST /api/library/read-next
 
@@ -7343,7 +7284,7 @@ Serves GET /api/library/sources/{source}/browse ?language=&seed=&limit=: an asso
 
 Who: Signed-in user · Token: — · Owner: server
 
-Parameters: path `source`
+Parameters: path `source`; query `language`, `seed`, `limit`
 
 Answer 200:
 
@@ -7654,7 +7595,7 @@ Answer 200: [MineAnswer](API-Types#mineanswer)
 
 ### GET /api/profile/preview
 
-Serves GET /api/profile/preview?as=friend|group| requester: the caller's own profile as a person with that relation sees it (no groups: there is no real viewer).
+Serves GET /api/profile/preview?as=friend|group|requester: the caller's own profile as a person with that relation sees it (no groups: there is no real viewer).
 
 Who: Signed-in user · Token: — · Owner: self
 
@@ -7878,7 +7819,7 @@ Answer 204: no body
 
 ### GET /api/reminders/unsubscribe
 
-Serves GET and POST /api/reminders/unsubscribe?t=.
+Serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and shows that it is done. No session needed: the signed token t names the account (400 when it is not valid).
 
 Who: Public · Token: — · Owner: ticket
 
@@ -7888,7 +7829,7 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### POST /api/reminders/unsubscribe
 
-Serves GET and POST /api/reminders/unsubscribe?t=.
+Serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and shows that it is done. No session needed: the signed token t names the account (400 when it is not valid).
 
 Who: Public · Token: — · Owner: ticket
 
@@ -8056,7 +7997,7 @@ Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and 
 
 Who: Public · Token: — · Owner: server
 
-Parameters: path `id`
+Parameters: path `id`; query `level`
 
 Answer 200:
 
@@ -8156,7 +8097,7 @@ Serves GET /api/shared-decks?q=&language=: the decks the caller sees and their o
 
 Who: Signed-in user · Token: — · Owner: shared
 
-Parameters: query `q`, `language`
+Parameters: query `q`, `language`, `sort`
 
 Answer 200:
 
@@ -8298,7 +8239,7 @@ Uses [ShareddecksComment](API-Types#shareddeckscomment).
 
 ### PUT /api/shared-decks/{id}/comments/{commentId}
 
-Serves PUT /api/shared-decks/{id}/comments/ {commentId} {text}: the caller's own comment changed (anyone else's: 404).
+Serves PUT /api/shared-decks/{id}/comments/{commentId} {text}: the caller's own comment changed (anyone else's: 404).
 
 Who: Signed-in user · Token: — · Owner: own object
 
@@ -8324,7 +8265,7 @@ Uses [ShareddecksComment](API-Types#shareddeckscomment).
 
 ### DELETE /api/shared-decks/{id}/comments/{commentId}
 
-Serves DELETE /api/shared-decks/{id}/ comments/{commentId}: the caller's own comment removed with its replies (204; anyone else's: 404). Removing needs no sight of the deck.
+Serves DELETE /api/shared-decks/{id}/comments/{commentId}: the caller's own comment removed with its replies (204; anyone else's: 404). Removing needs no sight of the deck.
 
 Who: Signed-in user · Token: — · Owner: own object
 
@@ -8573,7 +8514,7 @@ Serves GET /hanzi/{file}: the stroke JSON of one character from the installed st
 
 Who: Public · Token: — · Owner: server
 
-Parameters: path `file`
+Parameters: path `file`; query `lang`
 
 Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description).
 
@@ -8592,6 +8533,8 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 Serves GET /api/stats/activity: the caller's activity by learner day (the caller's time zone history, see studyday), workspace and type over from..to (learner dates, inclusive; default today and the 90 days before) for the core activity rules (stats.Rules); timeZone is the caller's current zone (UTC while none is set). An optional workspace restricts the cells; unknown and foreign ones are 404. Every rule is listed in sources, also those without cells.
 
 Who: Signed-in user · Token: read (workspace) · Owner: own workspace
+
+Parameters: query `to`, `from`, `workspace`
 
 Answer 200: [ActivityResponse](API-Types#activityresponse)
 
@@ -8654,6 +8597,8 @@ Answer 200:
 Serves GET /api/sync/pull: the paged form, v=2 (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web shells) was removed in #198: any request without v=2 is 404 not_found. Authenticated.
 
 Who: Signed-in user · Token: read (all) · Owner: self
+
+Parameters: query `cursor`, `v`
 
 Answer 200: [SyncPage](API-Types#syncpage)
 
@@ -8796,7 +8741,7 @@ Serves GET /api/journal/entries/{id}/followups, GET /api/journal/conversations/{
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Answer 200: [Followups](API-Types#followups)
 
@@ -8806,7 +8751,7 @@ Serves POST /api/journal/{entries|conversations}/{id}/followups/ask?workspace= {
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 
@@ -8827,7 +8772,7 @@ Serves PUT /api/journal/entries/{id}/followups/marks, PUT /api/journal/conversat
 
 Who: Signed-in user · Token: — · Owner: own object
 
-Parameters: path `id`
+Parameters: path `id`; query `workspace`
 
 Body:
 

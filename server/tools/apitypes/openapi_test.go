@@ -187,13 +187,14 @@ func TestDocText(t *testing.T) {
 		{"(#135): the homophones of the entry. More.", "The homophones of the entry"},
 		{"204, also when there was none.", ""},
 		{"{muted}: the caller mutes a friend; the rest.", "The caller mutes a friend"},
+		{"registers it (201 {id}; 200 {id} when known); 409 when full.", "Registers it (201 {id}; 200 {id} when known)"},
 		{strings.Repeat("word ", 40), strings.TrimSpace("Word "+strings.Repeat("word ", 18)) + " word…"},
 	} {
 		if got := summaryOf(c.rest); got != c.want {
 			t.Errorf("summaryOf(%q) = %q, want %q", c.rest, got, c.want)
 		}
 	}
-	if got := queryParams("serves GET /api/x/{id}?status=open|closed&limit=: and DELETE /api/x/{xid}[?reason=]", "/api/x/{id}"); !slices.Equal(got, []string{"status", "limit", "reason"}) {
+	if got := queryParams("serves GET /api/x/{id}?status=open|closed&limit=: and (each [?reason=])", []string{"limit", "page"}); !slices.Equal(got, []string{"status", "limit", "reason", "page"}) {
 		t.Errorf("queryParams %v", got)
 	}
 }
