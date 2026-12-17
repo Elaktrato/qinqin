@@ -7,6 +7,7 @@
 import type { DrillDef } from './types';
 import { devDrillIds } from './applies';
 import { conjugationDrill } from './conjugation/conjugationDrill';
+import { sentenceDictationDrill } from './dictation/dictationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
 import { lookAlikeDrill } from './lookAlikes/lookAlikeDrill';
 import { sampleDrill } from './sample/sampleDrill';
@@ -21,7 +22,8 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	countersDrill, // #179
 	counterReadingsDrill, // #179
 	lookAlikeDrill, // #228
-	translationDrill // #307
+	translationDrill, // #307
+	sentenceDictationDrill // dictation of saved sentences
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

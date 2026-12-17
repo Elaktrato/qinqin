@@ -35,6 +35,7 @@
 - [Dictionary corrections](Dictionary-corrections)
 - [Settings tour](Settings-tour)
 - [Appearance and themes](Appearance-and-themes)
+- [Accessibility](Accessibility)
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data](Your-data)
 - [Import formats](Import-formats)
@@ -67,6 +68,8 @@
 
 - [API overview](API-Overview)
 - [API reference](API-Reference)
+- [API endpoints](API-Endpoints)
+- [API types](API-Types)
 - [API routes](API-Routes)
 - [API errors](API-Errors)
 - [API access tokens](API-Access-tokens)

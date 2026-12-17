@@ -16,6 +16,17 @@ import (
 // hear posts one recording to POST /api/hearing (#430).
 func (e journalEnv) hear(t *testing.T, token string, ws int64, wav []byte, fields map[string]string) (*http.Response, map[string]any) {
 	t.Helper()
+	return e.hearAt(t, "/api/hearing", token, ws, wav, fields)
+}
+
+// transcribeTake posts one spoken reply to POST /api/hearing/transcribe.
+func (e journalEnv) transcribeTake(t *testing.T, token string, ws int64, wav []byte) (*http.Response, map[string]any) {
+	t.Helper()
+	return e.hearAt(t, "/api/hearing/transcribe", token, ws, wav, nil)
+}
+
+func (e journalEnv) hearAt(t *testing.T, path, token string, ws int64, wav []byte, fields map[string]string) (*http.Response, map[string]any) {
+	t.Helper()
 	var body bytes.Buffer
 	mw := multipart.NewWriter(&body)
 	mw.WriteField("workspace", strconv.FormatInt(ws, 10))
@@ -25,7 +36,7 @@ func (e journalEnv) hear(t *testing.T, token string, ws int64, wav []byte, field
 	fw, _ := mw.CreateFormFile("file", "take.wav")
 	fw.Write(wav)
 	mw.Close()
-	req, _ := http.NewRequest(http.MethodPost, e.url+"/api/hearing", &body)
+	req, _ := http.NewRequest(http.MethodPost, e.url+path, &body)
 	req.Header.Set("Content-Type", mw.FormDataContentType())
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
@@ -190,5 +201,58 @@ func TestHearingWithTheServerKey(t *testing.T) {
 	}
 	if calls, _ := e.spent(t); calls != 1 {
 		t.Errorf("spent %d calls on the server's budget, want 1", calls)
+	}
+}
+
+// A spoken reply is written down by the provider that hears, up to a
+// minute long, and answered as text with nothing compared or kept.
+func TestTranscribe(t *testing.T) {
+	e := newJournalEnvOpts(t, ai.Fake{}, true) // an Anthropic key, active: it cannot hear
+	if resp, out := e.transcribeTake(t, e.token, e.ws, testWAV(1000)); resp.StatusCode != http.StatusConflict || out["error"] != "no_hearing" {
+		t.Fatalf("anthropic only: %d %v", resp.StatusCode, out)
+	}
+	e.addKey(t, "openai")
+	resp, out := e.transcribeTake(t, e.token, e.ws, testWAV(40_000)) // longer than a check takes
+	if resp.StatusCode != 200 || out["text"] != "你好" || out["provider"] != "openai" || out["providerName"] != "OpenAI" ||
+		out["model"] != "gpt-transcribe" || out["source"] != "own" {
+		t.Fatalf("transcribed: %d %v", resp.StatusCode, out)
+	}
+	if cc := resp.Header.Get("Cache-Control"); cc != "no-store" {
+		t.Errorf("Cache-Control %q", cc)
+	}
+	if _, out := e.transcribeTake(t, e.token, e.ws, silentWAV(1000)); out["text"] != "" {
+		t.Errorf("silence: %v", out)
+	}
+	stereo := testWAV(1000)
+	stereo[22] = 2
+	large := make([]byte, 2_000_000)
+	copy(large, testWAV(1000))
+	cases := []struct {
+		name   string
+		ws     int64
+		wav    []byte
+		status int
+		code   string
+	}{
+		{"not a WAV", e.ws, testJPEG(t, 40, 30), 415, "unsupported_audio"},
+		{"stereo", e.ws, stereo, 415, "unsupported_audio"},
+		{"too short", e.ws, testWAV(200), 422, "recording_too_short"},
+		{"too large", e.ws, large, 413, "recording_too_long"},
+		{"unknown workspace", 999999, testWAV(1000), 404, "workspace_not_found"},
+	}
+	for _, c := range cases {
+		resp, out := e.transcribeTake(t, e.token, c.ws, c.wav)
+		if resp.StatusCode != c.status || out["error"] != c.code {
+			t.Errorf("%s: %d %v, want %d %s", c.name, resp.StatusCode, out, c.status, c.code)
+		}
+	}
+	if n := e.hearCalls(t); n != 2 {
+		t.Errorf("%d hear calls, want 2", n)
+	}
+	if resp, _ := e.transcribeTake(t, "", e.ws, testWAV(1000)); resp.StatusCode != 401 {
+		t.Errorf("signed out: %d", resp.StatusCode)
+	}
+	if files := dataFiles(t, e.dataDir); len(files) != 0 {
+		t.Errorf("files written: %v", files)
 	}
 }

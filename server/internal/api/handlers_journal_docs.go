@@ -56,7 +56,8 @@ func answerJournalStoreError(w http.ResponseWriter, r *http.Request, err error) 
 	}
 }
 
-// handleListJournalEntries serves GET /api/journal/entries?workspace=.
+// handleListJournalEntries serves GET /api/journal/entries?workspace=: the caller's journal entries
+// in the workspace, newest date first.
 func (s *studyAPI) handleListJournalEntries(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -70,7 +71,8 @@ func (s *studyAPI) handleListJournalEntries(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, list)
 }
 
-// handleGetJournalEntry serves GET /api/journal/entries/{id}?workspace=.
+// handleGetJournalEntry serves GET /api/journal/entries/{id}?workspace=: one of the caller's
+// journal entries in the workspace with its text; 404 for an unknown one.
 func (s *studyAPI) handleGetJournalEntry(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -129,8 +131,9 @@ func (s *studyAPI) handleDeleteJournalEntry(w http.ResponseWriter, r *http.Reque
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleGetJournalReview serves GET /api/journal/entries/{id}/review?workspace=:
-// {review: … | null}.
+// handleGetJournalReview serves GET /api/journal/entries/{id}/review?workspace=: the stored AI
+// review of a journal entry (its annotations and overall comment), {review: ... | null}, null
+// before the first review.
 func (s *studyAPI) handleGetJournalReview(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -144,8 +147,9 @@ func (s *studyAPI) handleGetJournalReview(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, map[string]any{"review": rev})
 }
 
-// handleGetJournalSuggestions serves GET /api/journal/suggestions?workspace=:
-// {suggestions: … | null}.
+// handleGetJournalSuggestions serves GET /api/journal/suggestions?workspace=: the AI's stored
+// writing-topic suggestions for the workspace, {suggestions: ... | null}, null before the first
+// ones were made.
 func (s *studyAPI) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -159,7 +163,9 @@ func (s *studyAPI) handleGetJournalSuggestions(w http.ResponseWriter, r *http.Re
 	writeJSON(w, http.StatusOK, map[string]any{"suggestions": doc})
 }
 
-// handleGetJournalSettings serves GET /api/journal/settings?workspace=.
+// handleGetJournalSettings serves GET /api/journal/settings?workspace=: the caller's journal
+// settings for the workspace: the guidance the AI reviewer follows and the language its
+// explanations are written in (from Accept-Language when never set).
 func (s *studyAPI) handleGetJournalSettings(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -173,8 +179,9 @@ func (s *studyAPI) handleGetJournalSettings(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, st)
 }
 
-// handlePutJournalSettings serves PUT /api/journal/settings?workspace=
-// {guidance, explanationLanguage}.
+// handlePutJournalSettings serves PUT /api/journal/settings?workspace= {guidance,
+// explanationLanguage}: the caller sets the guidance the AI reviewer follows and the language of
+// its explanations for the workspace; answers the stored settings.
 func (s *studyAPI) handlePutJournalSettings(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {

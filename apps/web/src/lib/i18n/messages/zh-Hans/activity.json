@@ -11,6 +11,8 @@
 	"activity.source.drill.lookAlikes.label": "形近字",
 	"activity.source.drill.measureWords.count": "{count, plural, other {{n} 道量词题}}",
 	"activity.source.drill.measureWords.label": "量词",
+	"activity.source.drill.sentenceDictation.count": "{count, plural, other {{n} 个听写句子}}",
+	"activity.source.drill.sentenceDictation.label": "句子听写",
 	"activity.source.drill.tonePairs.count": "{count, plural, other {{n} 道声调组合题}}",
 	"activity.source.drill.tonePairs.label": "声调组合",
 	"activity.source.drill.translation.count": "{count, plural, other {{n} 道翻译题}}",

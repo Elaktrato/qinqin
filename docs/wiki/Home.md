@@ -18,6 +18,7 @@ This wiki has five parts. Pick the one that matches why you are here.
 - [Stats and the activity heatmap](Stats-and-heatmap), [Weekly summary](Weekly-summary), [Milestones](Milestones)
 - Together with others on your server (the Community place): [Friends and profiles](Friends), [Notifications](Notifications), [Groups](Groups), [Group challenges](Group-challenges), [Journal sharing](Journal-sharing), [Shared library](Shared-library), [Classes and assignments](Classes), [Group activity feed](Group-activity-feed), [Shared mnemonics](Shared-mnemonics) and [Dictionary corrections](Dictionary-corrections).
 - [Settings tour](Settings-tour) and [Appearance and themes](Appearance-and-themes): colour themes, accent, corners, spacing and the hanzi font.
+- [Accessibility](Accessibility): high contrast, easier reading, the keyboard, screen readers and typed writing cards.
 - [Accounts and sign-in](Accounts-and-sign-in)
 - [Your data: export and restore](Your-data)
 - [Import formats](Import-formats): everything you can bring in (texts, books, dictionaries, decks, backups, themes), with limits and where each lives.
