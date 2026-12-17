@@ -9,16 +9,19 @@ Levels: the `LEVEL_10` … `LEVEL_01` constants of `src/exam_lists.rs` in
 the Rust crate kanji 2.0.0, https://crates.io/crates/kanji/2.0.0
 (source https://github.com/fosskers/rs-kanji, commit
 1cea0759f2be046d0d865687349a92766e6f451b), © Colin Woodbury, MIT licence
-(see LICENSE-kanji-crate in this directory). They follow the Foundation's
+(the crate ships no licence file, only the SPDX tag `MIT` and the author in
+its Cargo.toml; LICENSE-kanji-crate in this directory is the standard MIT
+text with that author). They follow the Foundation's
 2020 level tables: 10級 to 5級 are the kanji of school grades 1 to 6
 (学年別漢字配当表 2020) and 4級 to 2級 the rest of the 2,136 jōyō kanji.
 The Foundation gives no full list for 準1級 and 1級, so those two levels are
 the crate author's approximation. A kanji the crate lists in both 準1級 and
 1級 is kept in 準1級 only. Four jōyō kanji the crate writes in their common
 form (叱 剥 填 頬) also appear in the jōyō table form (𠮟 剝 塡 頰).
-準1級 includes old forms (旧字体) the crate writes as CJK compatibility
-ideographs (U+F900 to U+FAFF); they are kept as written. Kanji KANJIDIC2
-does not have are left out (12: 悅 U+6085, 敎 U+654E, 淸 U+6DF8, 靑 U+9751, 晴 U+FA12, 益 U+FA17, 靖 U+FA1C, 精 U+FA1D, 羽 U+FA1E, 飯 U+FA2A, 飼 U+FA2B, 館 U+FA2C).
+The crate's 準1級 (and 1級, which repeats them) also lists 75 old forms (旧字体) as CJK
+compatibility ideographs (U+F900 to U+FAFF, such as U+FA19 for 神); Unicode
+normalisation (NFC) makes each the same text as a kanji of an easier level,
+so they are not repeated in a harder level. Kanji KANJIDIC2 does not have are left out (4: 悅 U+6085, 敎 U+654E, 淸 U+6DF8, 靑 U+9751).
 
 Order within a level: newspaper frequency rank, then code point, from
 KANJIDIC2 (database version 2026-315), © Electronic Dictionary

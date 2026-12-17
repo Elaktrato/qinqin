@@ -6,6 +6,9 @@
 //   curl -L https://crates.io/api/v1/crates/kanji/2.0.0/download | tar xz -C /tmp
 //   node scripts/prepare-kanken-levels.mjs /tmp/kanji-2.0.0 [<packs-dir>]
 //
+// The crate ships no LICENSE file, only `license = "MIT"` and `authors` in
+// Cargo.toml, so LICENSE-kanji-crate is the standard MIT text with that author.
+//
 // <packs-dir> defaults to plugins/data; it must hold kanjidic2 (`make data`).
 // (Re)writes <packs-dir>/kanken-kanji. Deterministic: the same inputs give the
 // same bytes.
@@ -29,7 +32,7 @@ export const EXAM_LISTS_SHA256 = 'f5718257f08991b88ab8fe28aec81567b7e9206b7095cf
  * the number of kanji the crate lists (the 2020 counts of the Japan Kanji
  * Aptitude Testing Foundation for 10級 to 2級). 1級 is the crate's LEVEL_01
  * less the 396 kanji it also lists in 準1級 (each kanji sits in one level,
- * the easier one, as the crate's own `by_level` does).
+ * the easier one, as the crate's own `level_table` does).
  */
 export const LEVELS = [
 	['LEVEL_10', '10級', 80],
@@ -64,7 +67,8 @@ export const KANKEN_NOTICE =
 	'of the Japan Kanji Aptitude Testing Foundation. 10級 to 5級 are the school grades 1 to 6, and 4級 to 2級 split the ' +
 	'rest of the 2,136 jōyō kanji; both agree with KANJIDIC2. The Foundation publishes no full list for 準1級 (about ' +
 	'3,000 kanji in all) and 1級 (about 6,000), so those two levels are an approximation. Each kanji is in one level: ' +
-	'a kanji the crate lists in both 準1級 and 1級 is in 準1級. Within a level, kanji are ordered by newspaper ' +
+	'a kanji the crate lists in both 準1級 and 1級 is in 準1級, and an old form the crate writes as a compatibility ' +
+	'ideograph is the same text as the kanji of an easier level, so it is not repeated. Within a level, kanji are ordered by newspaper ' +
 	'frequency from [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (CC BY-SA 4.0, EDRDG), ' +
 	'then by code point. This list is not endorsed by the Foundation.';
 
@@ -87,8 +91,10 @@ export function parseExamLists(text) {
 
 /**
  * kankenLevels turns parseExamLists output into the pack's levels, easiest
- * first: pinned counts checked, no kanji twice in a level, a kanji of an
- * easier level dropped from a harder one, the jōyō table form added
+ * first: pinned counts checked, no kanji twice in a level, each kanji NFC
+ * normalised (a CJK compatibility ideograph such as U+FA19 becomes 神, the
+ * same text to Unicode) and counted in `merged`, a kanji of an easier level
+ * dropped from a harder one, the jōyō table form added
  * beside the crate's form, a kanji KANJIDIC2 lacks (an old form such as 靑)
  * left out and returned in `missing`, and each level sorted by KANJIDIC2
  * frequency rank (none last), then code point. `kanjidic` is a
@@ -100,13 +106,16 @@ export function kankenLevelsWithMissing(lists, kanjidic, levels = LEVELS) {
 	const placed = new Set();
 	const out = [];
 	const missing = [];
+	const merged = new Set();
 	for (const [constant, name, count] of levels) {
 		const chars = lists.get(constant);
 		if (chars === undefined) fail(`exam_lists.rs: no ${constant}`);
 		if (chars.length !== count) fail(`exam_lists.rs ${constant}: ${chars.length} kanji, want ${count}`);
 		if (new Set(chars).size !== chars.length) fail(`exam_lists.rs ${constant}: a kanji listed twice`);
 		const entries = [];
-		for (const ch of chars) {
+		for (const raw of chars) {
+			const ch = raw.normalize('NFC');
+			if (ch !== raw) merged.add(raw);
 			for (const form of [ch, JOYO_FORMS.get(ch)]) {
 				if (form === undefined || placed.has(form)) continue;
 				placed.add(form);
@@ -123,7 +132,7 @@ export function kankenLevelsWithMissing(lists, kanjidic, levels = LEVELS) {
 		});
 		if (entries.length > 0) out.push({ name, entries });
 	}
-	return { levels: out, missing };
+	return { levels: out, missing, merged: [...merged] };
 }
 
 /** kankenLevels is kankenLevelsWithMissing's levels. */
@@ -182,7 +191,7 @@ export async function generate(crateDir, packs) {
 	}
 	const dbVersion = /<database_version>([^<]+)<\/database_version>/.exec(xml)?.[1];
 	if (dbVersion === undefined) fail('KANJIDIC2: no <database_version>');
-	const { levels, missing } = kankenLevelsWithMissing(parseExamLists(listsRaw.toString('utf8')), parseKanjidic2(xml));
+	const { levels, missing, merged } = kankenLevelsWithMissing(parseExamLists(listsRaw.toString('utf8')), parseKanjidic2(xml));
 
 	const dir = join(packs, 'kanken-kanji');
 	assertWritable(dir, { allowLicense: true });
@@ -217,16 +226,19 @@ Levels: the \`LEVEL_10\` … \`LEVEL_01\` constants of \`src/exam_lists.rs\` in
 the Rust crate kanji ${CRATE_VERSION}, https://crates.io/crates/kanji/${CRATE_VERSION}
 (source https://github.com/fosskers/rs-kanji, commit
 1cea0759f2be046d0d865687349a92766e6f451b), © Colin Woodbury, MIT licence
-(see LICENSE-kanji-crate in this directory). They follow the Foundation's
+(the crate ships no licence file, only the SPDX tag \`MIT\` and the author in
+its Cargo.toml; LICENSE-kanji-crate in this directory is the standard MIT
+text with that author). They follow the Foundation's
 2020 level tables: 10級 to 5級 are the kanji of school grades 1 to 6
 (学年別漢字配当表 2020) and 4級 to 2級 the rest of the 2,136 jōyō kanji.
 The Foundation gives no full list for 準1級 and 1級, so those two levels are
 the crate author's approximation. A kanji the crate lists in both 準1級 and
 1級 is kept in 準1級 only. Four jōyō kanji the crate writes in their common
 form (叱 剥 填 頬) also appear in the jōyō table form (𠮟 剝 塡 頰).
-準1級 includes old forms (旧字体) the crate writes as CJK compatibility
-ideographs (U+F900 to U+FAFF); they are kept as written. Kanji KANJIDIC2
-does not have are left out (${missing.length}: ${missing.map((c) => `${c} U+${c.codePointAt(0).toString(16).toUpperCase()}`).join(', ') || 'none'}).
+The crate's 準1級 (and 1級, which repeats them) also lists ${merged.length} old forms (旧字体) as CJK
+compatibility ideographs (U+F900 to U+FAFF, such as U+FA19 for 神); Unicode
+normalisation (NFC) makes each the same text as a kanji of an easier level,
+so they are not repeated in a harder level. Kanji KANJIDIC2 does not have are left out (${missing.length}: ${missing.map((c) => `${c} U+${c.codePointAt(0).toString(16).toUpperCase()}`).join(', ') || 'none'}).
 
 Order within a level: newspaper frequency rank, then code point, from
 KANJIDIC2 (database version ${dbVersion}), © Electronic Dictionary
@@ -240,7 +252,7 @@ under the crate's MIT licence.
 Generated by scripts/prepare-kanken-levels.mjs.
 `
 	});
-	return { levels, missing };
+	return { levels, missing, merged };
 }
 
 async function main() {

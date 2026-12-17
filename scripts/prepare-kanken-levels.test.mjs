@@ -52,8 +52,20 @@ test('kankenLevels keeps a kanji in its easier level, adds the jōyō form, drop
 			{ name: '2級', entries: ['三', '二', '一'] },
 			{ name: '1級', entries: ['五', '叱', '𠮟'] }
 		],
-		missing: ['四']
+		missing: ['四'],
+		merged: []
 	});
+});
+
+test('kankenLevels folds a compatibility ideograph into the kanji of an easier level', () => {
+	const lists = parseExamLists('pub const LEVEL_02: &str = "神";\npub const LEVEL_01: &str = "\uFA19海";');
+	assert.deepEqual(
+		kankenLevelsWithMissing(lists, new Map([['神', {}], ['海', {}]]), [
+			['LEVEL_02', '2級', 1],
+			['LEVEL_01', '1級', 2]
+		]),
+		{ levels: [{ name: '2級', entries: ['神'] }, { name: '1級', entries: ['海'] }], missing: [], merged: ['\uFA19'] }
+	);
 });
 
 test('kankenLevels refuses a count other than the pinned one, a missing or unknown constant, and a duplicate', () => {
@@ -96,11 +108,14 @@ test('the committed pack agrees with the jōyō school grades and the pinned cou
 	);
 	const all = levels.flatMap((l) => l.entries);
 	assert.equal(new Set(all).size, all.length, 'a kanji in two levels');
+	const nfc = all.map((c) => c.normalize('NFC'));
+	assert.equal(new Set(nfc).size, all.length, 'two entries are the same text after NFC');
 	// 2級 holds the four jōyō table forms beside the crate's; 準1級 loses the
-	// 12 kanji KANJIDIC2 lacks (ATTRIBUTION.md), 1級 the 396 準1級 repeats.
+	// 75 compatibility ideographs NFC folds into easier kanji and the 4 old
+	// forms KANJIDIC2 lacks (ATTRIBUTION.md), 1級 the 396 準1級 repeats.
 	const want = LEVELS.map(([, , n]) => n);
 	want[9] += JOYO_FORMS.size;
-	want[10] -= 12;
+	want[10] -= 79;
 	want[11] -= 396;
 	assert.deepEqual(
 		levels.map((l) => l.entries.length),

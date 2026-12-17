@@ -49,7 +49,7 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 | **JMdict** (`jmdict`) | Japanese–English words and meanings; its priority and usually-kana tags rank homophones in the Reader | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/ |
 | **Jiten frequency list** (`jiten-frequency`) | Japanese word frequency ranks that order lookup results | CC BY-SA 4.0 (Jitensoft) | https://jiten.moe/frequency-dictionaries |
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
-| **Kanji Kentei (漢検) levels** (`kanken-kanji`), from the Rust crate "kanji" 2.0.0, ordered by KANJIDIC2 frequency | 5,898 kanji by Kanji Kentei level, 10級 to 1級 (準1級 and 1級 approximate) | CC BY-SA 4.0 (EDRDG, for the order); the level lists MIT (© Colin Woodbury) | https://crates.io/crates/kanji/2.0.0 |
+| **Kanji Kentei (漢検) levels** (`kanken-kanji`), from the Rust crate "kanji" 2.0.0, ordered by KANJIDIC2 frequency | 5,831 kanji by Kanji Kentei level, 10級 to 1級 (準1級 and 1級 approximate) | CC BY-SA 4.0 (EDRDG, for the order); the level lists MIT (© Colin Woodbury) | https://crates.io/crates/kanji/2.0.0 |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
 | **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,697 JLPT words (99 corrected by qinqin, #383), shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
@@ -81,7 +81,7 @@ Each bundled upstream pack directory carries its `manifest.json` (including `lic
 `LICENSE-KANJIDIC2` for its derived levels), and credits
 (`ATTRIBUTION.md`); `es-demo` is an exception: it has only its
 `manifest.json` and `dictionary.json` (a tiny demo dictionary written for this
-project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the crate's MIT licence as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
+project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
 reuse licence is granted for them; their `ATTRIBUTION.md` gives the CTI Legal
 Notice terms instead. The dictionary files are redistributed **unmodified**;
 the download-and-bundle procedure lives in `scripts/fetch-seeds.sh`. The level
@@ -735,8 +735,8 @@ byte.
   and redundant with KANJIDIC2.
 - **Kanji Kentei (漢検) levels** (`kanken-kanji`, unit `character`; bundled): the
   levels of the Japan Kanji Aptitude Test, 10級 80, 9級 160, 8級 200, 7級 202,
-  6級 193, 5級 191, 4級 313, 3級 284, 準2級 328, 2級 189, 準1級 1,226, 1級 2,532
-  (5,898 kanji). Levels: the `LEVEL_10` … `LEVEL_01` constants of
+  6級 193, 5級 191, 4級 313, 3級 284, 準2級 328, 2級 189, 準1級 1,159, 1級 2,532
+  (5,831 kanji). Levels: the `LEVEL_10` … `LEVEL_01` constants of
   `src/exam_lists.rs` in the Rust crate [kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)
   by Colin Woodbury (MIT; source https://github.com/fosskers/rs-kanji, commit
   `1cea075`; the file's SHA-256 is pinned in `scripts/prepare-kanken-levels.mjs`),
@@ -748,11 +748,14 @@ byte.
   or 1級 (about 6,000), so those two levels are the crate author's
   approximation; a kanji the crate lists in both stays in 準1級 (396). 2級
   also holds the jōyō table forms 𠮟 剝 塡 頰 beside the crate's 叱 剥 填 頬;
-  12 kanji KANJIDIC2 lacks (old forms such as 靑 and compatibility ideographs)
-  are left out, so the seed resolves every entry. Within a level kanji follow
+  75 old forms the crate writes as CJK compatibility ideographs (U+FA19 for
+  神 …) are the same text as kanji of easier levels under Unicode
+  normalisation (NFC), so they are not repeated, and 4 old forms KANJIDIC2
+  lacks (悅 敎 淸 靑) are left out, so the seed resolves every entry. Within a level kanji follow
   KANJIDIC2's newspaper frequency, then code point, so the pack is shared under
-  CC BY-SA 4.0 (`LICENSE` is KANJIDIC2's, `LICENSE-kanji-crate` the crate's MIT
-  text). Generated by `scripts/prepare-kanken-levels.mjs <kanji-crate-dir>`
+  CC BY-SA 4.0 (`LICENSE` is KANJIDIC2's; the crate ships no licence file,
+  only the SPDX tag `MIT` and its author in `Cargo.toml`, so
+  `LICENSE-kanji-crate` is the standard MIT text with that author). Generated by `scripts/prepare-kanken-levels.mjs <kanji-crate-dir>`
   (download commands in its header) and checked against `joyo-grades` by
   `scripts/prepare-kanken-levels.test.mjs`. Not used: the Haskell package
   `kanji` 3.5.0 by the same author (lists from before the 2020 revision, and
