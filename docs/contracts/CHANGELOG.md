@@ -12,7 +12,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (Chinese) has the tone-pair drill's items, the pair of citation tones (`3-4`, `tones/pairs.json`), and its mode
   `hear`; `hear-pitch` (Japanese) has the pitch kind as its item (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
   `pitch/patterns.json`), and its mode `hear`. Every answer counts as activity of the feature `practice`, as every
-  drill's.
+  drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
+  `words`.
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
   entry's kana readings in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
