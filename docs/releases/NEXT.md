@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
+  `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
+  (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;
+  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-on-weblate)).
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
