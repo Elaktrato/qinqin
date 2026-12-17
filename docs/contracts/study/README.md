@@ -130,7 +130,8 @@ the client member `extra.buried` of the card row, written by clients and kept ve
 
 - **Read** (`parse`): an object whose `day` is a `YYYY-MM-DD` date that exists; other members are ignored; anything
   else is no bury. `until` counts only as a date that exists and is later than `day`; otherwise the bury is `day`
-  alone.
+  alone. A writer keeps the other members of the stored bury. An older client (before contract 210) reads a rest as
+  a bury of `day` alone and, when it rewrites the card, drops `until`: the rest then ends after its first day.
 - **Write** (`write`): a buried card writes the member; a card without one drops a readable member (Undo) and keeps one
   this version cannot read. Duplicates merged at read time keep the bury that ends latest (`until`, else `day`).
 - **Buried** (`buried`): a card is buried while the learner day of `now` is its `day`, or between its `day` and its

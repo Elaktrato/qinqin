@@ -381,7 +381,7 @@
 	"flashcards.rescue.chars.text": "{count, plural, one {Un carácter de esta palabra aún no tiene tarjeta:} many {# de caracteres de esta palabra aún no tienen tarjeta:} other {# caracteres de esta palabra aún no tienen tarjeta:}}",
 	"flashcards.rescue.chars.title": "Aprende primero sus caracteres",
 	"flashcards.rescue.done.restarted": "{count, plural, one {# tarjeta empieza de nuevo.} many {# de tarjetas empiezan de nuevo.} other {# tarjetas empiezan de nuevo.}}",
-	"flashcards.rescue.done.rested": "{count, plural, one {# tarjeta descansa hasta el {day}.} many {# de tarjetas descansan hasta el {day}.} other {# tarjetas descansan hasta el {day}.}}",
+	"flashcards.rescue.done.rested": "{count, plural, one {# tarjeta descansa. Vuelve el {day}.} many {# de tarjetas descansan. Vuelven el {day}.} other {# tarjetas descansan. Vuelven el {day}.}}",
 	"flashcards.rescue.hook.again": "Otro",
 	"flashcards.rescue.hook.by": "Escrito por IA ({model}).",
 	"flashcards.rescue.hook.failed": "No se pudo escribir el truco.",

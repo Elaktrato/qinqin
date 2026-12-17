@@ -381,7 +381,7 @@
 	"flashcards.rescue.chars.text": "{count, plural, other {この単語の漢字のうち#字にはまだカードがありません：}}",
 	"flashcards.rescue.chars.title": "先に漢字を覚える",
 	"flashcards.rescue.done.restarted": "{count, plural, other {カード#枚を最初からやり直します。}}",
-	"flashcards.rescue.done.rested": "{count, plural, other {カード#枚を{day}まで休ませます。}}",
+	"flashcards.rescue.done.rested": "{count, plural, other {カード#枚を休ませます。{day}に戻ります。}}",
 	"flashcards.rescue.hook.again": "別の覚え方",
 	"flashcards.rescue.hook.by": "AI が作成（{model}）。",
 	"flashcards.rescue.hook.failed": "覚え方を作成できませんでした。",

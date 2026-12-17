@@ -28,7 +28,10 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 	c.rescueError = '';
 	try {
 		await bulkCards(d.session.study, workspaceId, [cardId], change);
-		if (c.sessionWorkspaceId !== workspaceId) return;
+		if (c.sessionWorkspaceId !== workspaceId) {
+			c.rescueOpen = false;
+			return;
+		}
 		c.cards = c.cards.map((card) => (card.id === cardId ? (rescuedCard(card, change) ?? card) : card));
 		c.queue = dropUpcoming(c.queue, c.index + 1, cardId);
 		c.steps = c.steps.map((step) => {

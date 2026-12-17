@@ -463,7 +463,7 @@
 	"study.session.leech.offline": "{count, plural, one {Tarjeta problemática: has olvidado esta tarjeta # vez. Se marcará como problemática cuando vuelvas a tener conexión.} many {Tarjeta problemática: has olvidado esta tarjeta # de veces. Se marcará como problemática cuando vuelvas a tener conexión.} other {Tarjeta problemática: has olvidado esta tarjeta # veces. Se marcará como problemática cuando vuelvas a tener conexión.}}",
 	"study.session.leech.rescue": "Rescatarla",
 	"study.session.leech.restarted": "La tarjeta empieza de nuevo como nueva.",
-	"study.session.leech.rested": "La tarjeta descansa hasta el {day}.",
+	"study.session.leech.rested": "La tarjeta descansa. Vuelve el {day}.",
 	"study.session.leech.show": "Ver tarjetas problemáticas",
 	"study.session.leech.suspended": "{count, plural, one {Tarjeta problemática: has olvidado esta tarjeta # vez. Tiene la etiqueta «leech» y está suspendida.} many {Tarjeta problemática: has olvidado esta tarjeta # de veces. Tiene la etiqueta «leech» y está suspendida.} other {Tarjeta problemática: has olvidado esta tarjeta # veces. Tiene la etiqueta «leech» y está suspendida.}}",
 	"study.session.leech.tagged": "{count, plural, one {Tarjeta problemática: has olvidado esta tarjeta # vez. Tiene la etiqueta «leech».} many {Tarjeta problemática: has olvidado esta tarjeta # de veces. Tiene la etiqueta «leech».} other {Tarjeta problemática: has olvidado esta tarjeta # veces. Tiene la etiqueta «leech».}}",

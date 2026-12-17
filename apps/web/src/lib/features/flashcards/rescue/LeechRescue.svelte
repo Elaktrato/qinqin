@@ -21,6 +21,7 @@
 	import { addDays } from '#lib/time/studyDay.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { tick } from 'svelte';
 	import { charactersToAdd, REST_DAYS, restChange, wordCard, type RescueChange, type WordCharacter } from './rescue';
 
 	let {
@@ -65,6 +66,14 @@
 	});
 	const showHook = $derived(word && aiOn(features) && aiAvailable);
 
+	// A new card starts without the last card's hook.
+	$effect(() => {
+		void card.entryId;
+		hook = null;
+		kept = false;
+		hookError = '';
+	});
+
 	async function writeHook(): Promise<void> {
 		const entryId = card.entryId;
 		writing = true;
@@ -81,17 +90,21 @@
 	}
 
 	async function keepHook(): Promise<void> {
-		const text = hook?.text;
-		if (text === undefined) return;
+		const shown = hook;
+		if (shown === null) return;
+		// The workspace and entry as they were when asked: a later prop change never writes elsewhere.
+		const ws = workspaceId;
+		const entryId = card.entryId;
 		keeping = true;
 		hookError = '';
 		try {
-			const previous = await loadNote(workspaceId, card.entryId);
-			const joined = previous === null || previous.text.trim() === '' ? text : `${previous.text}\n\n${text}`;
-			await saveNote(workspaceId, card.entryId, joined, previous);
-			kept = true;
+			const previous = await loadNote(ws, entryId);
+			const joined =
+				previous === null || previous.text.trim() === '' ? shown.text : `${previous.text}\n\n${shown.text}`;
+			await saveNote(ws, entryId, joined, previous);
+			if (hook === shown) kept = true;
 		} catch (err) {
-			hookError = errorText(err, t('flashcards.rescue.hook.keepFailed'));
+			if (hook === shown) hookError = errorText(err, t('flashcards.rescue.hook.keepFailed'));
 		} finally {
 			keeping = false;
 		}
@@ -123,16 +136,14 @@
 
 	async function addCharacters(): Promise<void> {
 		const chosen = characters;
+		const ws = workspaceId;
+		const deckIds = [...card.deckIds];
 		addingChars = true;
 		charsError = '';
 		let added = 0;
 		try {
 			for (const c of chosen) {
-				await addCard(session.study, workspaceId, c.id, {
-					written: c.written,
-					entryKind: 'character',
-					deckIds: card.deckIds
-				});
+				await addCard(session.study, ws, c.id, { written: c.written, entryKind: 'character', deckIds });
 				added += 1;
 			}
 		} catch (err) {
@@ -144,7 +155,16 @@
 		}
 	}
 
+	// Start over asks first; focus moves to the confirm and back to the trigger on Cancel (both replace each other).
 	let confirmingRestart = $state(false);
+	let restartGroup = $state<HTMLElement | null>(null);
+	let restartTrigger = $state<HTMLElement | null>(null);
+	async function askRestart(ask: boolean): Promise<void> {
+		confirmingRestart = ask;
+		await tick();
+		const target = ask ? restartGroup : restartTrigger;
+		target?.querySelector<HTMLElement>('button')?.focus();
+	}
 </script>
 
 <div class="rescue">
@@ -163,7 +183,12 @@
 						<Button variant="primary" disabled={keeping} onclick={() => void keepHook()}>
 							{t('flashcards.rescue.hook.keep')}
 						</Button>
-						<Button variant="plain" tone="muted" disabled={writing} onclick={() => void writeHook()}>
+						<Button
+							variant="plain"
+							tone="muted"
+							disabled={writing || keeping}
+							onclick={() => void writeHook()}
+						>
 							{t('flashcards.rescue.hook.again')}
 						</Button>
 					</div>
@@ -202,13 +227,11 @@
 		<p class="muted">{t('flashcards.rescue.rest.text')}</p>
 		<div class="pair">
 			{#each REST_DAYS as days (days)}
-				<Button
-					variant="secondary"
-					disabled={busy}
-					title={t('flashcards.rescue.rest.back', { day: formatDay(addDays(today, days)) })}
-					onclick={() => onchange(restChange(today, days))}
-				>
+				<Button variant="secondary" disabled={busy} onclick={() => onchange(restChange(today, days))}>
 					{t('flashcards.rescue.rest.days', { count: days })}
+					<small class="back">
+						{t('flashcards.rescue.rest.back', { day: formatDay(addDays(today, days)) })}
+					</small>
 				</Button>
 			{/each}
 		</div>
@@ -218,8 +241,8 @@
 		<SectionHeading id={`${uid}-restart`} level={3} text={t('flashcards.rescue.restart.title')} />
 		<p class="muted">{t('flashcards.rescue.restart.text')}</p>
 		{#if confirmingRestart}
-			<div class="pair" role="group" aria-label={t('flashcards.rescue.restart.title')}>
-				<Button variant="plain" tone="muted" onclick={() => (confirmingRestart = false)}>
+			<div class="pair" role="group" aria-label={t('flashcards.rescue.restart.title')} bind:this={restartGroup}>
+				<Button variant="plain" tone="muted" onclick={() => void askRestart(false)}>
 					{t('common.action.cancel')}
 				</Button>
 				<Button
@@ -235,9 +258,11 @@
 				</Button>
 			</div>
 		{:else}
-			<Button variant="plain" tone="muted" disabled={busy} onclick={() => (confirmingRestart = true)}>
-				{t('flashcards.rescue.restart.start')}
-			</Button>
+			<div class="pair" bind:this={restartTrigger}>
+				<Button variant="plain" tone="muted" disabled={busy} onclick={() => void askRestart(true)}>
+					{t('flashcards.rescue.restart.start')}
+				</Button>
+			</div>
 		{/if}
 	</section>
 </div>
@@ -278,6 +303,12 @@
 	.chars {
 		color: var(--text);
 		font-size: var(--font-size-l);
+	}
+
+	.back {
+		display: block;
+		font-size: var(--font-size-xs);
+		color: var(--readable-muted);
 	}
 
 	.pair {

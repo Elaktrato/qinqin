@@ -75,7 +75,7 @@ describe('LeechRescue', () => {
 	it('offers no memory hook while the AI switch is off', async () => {
 		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
 		show();
-		await screen.findByRole('button', { name: '3 days' });
+		await screen.findByRole('button', { name: /^3 days/ });
 		await Promise.resolve();
 		expect(screen.queryByRole('button', { name: 'Write a memory hook' })).toBeNull();
 		expect(getAiStatus).not.toHaveBeenCalled();
@@ -95,7 +95,7 @@ describe('LeechRescue', () => {
 
 	it('a sentence card gets no memory hook and no characters', async () => {
 		show({ card: { ...card, kind: 'sentence' } });
-		await screen.findByRole('button', { name: '3 days' });
+		await screen.findByRole('button', { name: /^3 days/ });
 		await Promise.resolve();
 		expect(screen.queryByRole('button', { name: 'Write a memory hook' })).toBeNull();
 		expect(getEntry).not.toHaveBeenCalled();
@@ -104,7 +104,7 @@ describe('LeechRescue', () => {
 	it('hands a rest and a confirmed fresh start to the caller', async () => {
 		const onchange = vi.fn();
 		show({ onchange });
-		await fireEvent.click(await screen.findByRole('button', { name: '7 days' }));
+		await fireEvent.click(await screen.findByRole('button', { name: /^7 days Back on/ }));
 		expect(onchange).toHaveBeenCalledWith({ type: 'rest', day: '2026-12-17', until: '2026-12-23' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Start over…' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Yes, start over' }));

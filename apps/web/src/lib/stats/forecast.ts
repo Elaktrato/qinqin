@@ -151,12 +151,15 @@ export function forecastDays(input: ForecastInput): Forecast {
 		}
 		// An unreadable due is due now, as the session's isDueNow reads it.
 		let date = day.dayOf(instantOf(card.schedule.due));
+		// A card resting today (a leech rescue's rest) is not studied before the day after its last day, so it is not
+		// overdue now either.
+		const resting = card.restUntil !== undefined && card.restUntil >= today;
 		if (date < today) {
-			overdue += 1;
+			if (!resting) overdue += 1;
 			date = today;
 		}
 		if (date === today && input.buried?.has(card.id) === true) date = addDays(today, 1);
-		if (card.restUntil !== undefined && date <= card.restUntil) date = addDays(card.restUntil, 1);
+		if (resting && date <= card.restUntil!) date = addDays(card.restUntil!, 1);
 		while (date <= last && isVacationDay(vacation, date)) date = addDays(date, 1);
 		const at = index.get(date);
 		if (at === undefined) continue;

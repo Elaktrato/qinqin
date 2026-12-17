@@ -381,7 +381,7 @@
 	"flashcards.rescue.chars.text": "{count, plural, one {Ein Schriftzeichen dieses Wortes hat noch keine Karte:} other {# Schriftzeichen dieses Wortes haben noch keine Karte:}}",
 	"flashcards.rescue.chars.title": "Erst die Schriftzeichen lernen",
 	"flashcards.rescue.done.restarted": "{count, plural, one {# Karte fängt neu an.} other {# Karten fangen neu an.}}",
-	"flashcards.rescue.done.rested": "{count, plural, one {# Karte pausiert bis {day}.} other {# Karten pausieren bis {day}.}}",
+	"flashcards.rescue.done.rested": "{count, plural, one {# Karte pausiert. Sie ist am {day} zurück.} other {# Karten pausieren. Sie sind am {day} zurück.}}",
 	"flashcards.rescue.hook.again": "Eine andere",
 	"flashcards.rescue.hook.by": "Von KI geschrieben ({model}).",
 	"flashcards.rescue.hook.failed": "Die Eselsbrücke konnte nicht geschrieben werden.",

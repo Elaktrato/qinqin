@@ -48,11 +48,19 @@ export function withBury(card: StudyCard, day: string | null, until?: string): S
  * member is dropped and one this version cannot read is kept (a newer client's shape is not ours to remove).
  */
 export function buriedExtra(extra: Record<string, unknown>, bury: Bury | undefined): Record<string, unknown> {
-	if (bury !== undefined)
+	if (bury !== undefined) {
+		// Members a newer client added to the stored bury are kept; `day` and `until` are this card's.
+		const stored = extra[BURIED_MEMBER];
+		const { until: _until, ...kept } =
+			typeof stored === 'object' && stored !== null && !Array.isArray(stored)
+				? (stored as Record<string, unknown>)
+				: {};
+		void _until;
 		return {
 			...extra,
-			[BURIED_MEMBER]: bury.until === undefined ? { day: bury.day } : { day: bury.day, until: bury.until }
+			[BURIED_MEMBER]: { ...kept, day: bury.day, ...(bury.until === undefined ? {} : { until: bury.until }) }
 		};
+	}
 	if (!(BURIED_MEMBER in extra) || parseBury(extra[BURIED_MEMBER]) === null) return extra;
 	const { [BURIED_MEMBER]: _gone, ...rest } = extra;
 	void _gone;

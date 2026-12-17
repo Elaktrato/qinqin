@@ -4,7 +4,7 @@
 // exist only in the clients' FSRS replay. Facts are a cache, never study data: no card text, no ids.
 //
 // Documented approximation: `dueBuckets` come from the schedule index (reviewed cards in a deck whose kind is
-// studied); buried cards and "skip" flags are not applied, and new cards are never counted. `dueNow` is the
+// studied); buried cards (a leech rescue's rest of up to two weeks included) and "skip" flags are not applied, and new cards are never counted. `dueNow` is the
 // decks page's overall due count (deckNumbers), daily limits not applied.
 
 import { isSuspended } from '#lib/studycore/suspend.ts';

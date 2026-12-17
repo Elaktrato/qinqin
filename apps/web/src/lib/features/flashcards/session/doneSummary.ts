@@ -111,7 +111,8 @@ export function nextDue(input: {
 		if (day === today) {
 			out.later += 1;
 			out.laterIn = out.laterIn === null ? at - nowMs : Math.min(out.laterIn, at - nowMs);
-		} else if (day === tomorrow) {
+		} else if (day === tomorrow && !isBuriedOn(card, tomorrow)) {
+			// A card resting through tomorrow (a leech rescue's rest) is not shown then.
 			out.tomorrow += 1;
 		}
 	}

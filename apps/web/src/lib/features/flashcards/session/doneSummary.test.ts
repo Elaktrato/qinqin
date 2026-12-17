@@ -90,6 +90,11 @@ describe('nextDue', () => {
 		});
 	});
 
+	it('a card resting through tomorrow is not due tomorrow', () => {
+		const resting = card('r', { buried: { day: '2026-12-05', until: '2026-12-06' } });
+		expect(nextDue({ cards: [resting], dueOf: () => '2026-12-06T08:00:00Z', now, studyDay: day }).tomorrow).toBe(0);
+	});
+
 	it('nothing later today: no first time', () => {
 		expect(nextDue({ cards: [card('x')], dueOf: () => '2026-12-07T00:00:00Z', now, studyDay: day })).toEqual({
 			now: 0,

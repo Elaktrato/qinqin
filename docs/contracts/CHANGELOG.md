@@ -10,7 +10,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
   (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
   day or not later than `day` is ignored; merged duplicates keep the bury that ends latest; the forecast puts a rested
-  card's due on the day after `until` at the earliest.
+  card's due on the day after `until` at the earliest and leaves it out of `overdue` (`stats/forecast.json`, new
+  case). A writer keeps the stored bury's other members; an older client drops `until` when it rewrites the card.
 - **`study/README.md`, "Leech rescue"**: what a leech can get instead of more reviews (a memory hook, its characters
   as cards, a rest, a fresh start) and what each writes. Web `lib/features/flashcards/rescue/`.
 - **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory

@@ -381,7 +381,7 @@
 	"flashcards.rescue.chars.text": "{count, plural, one {One character of this word has no card yet:} other {# characters of this word have no card yet:}}",
 	"flashcards.rescue.chars.title": "Learn its characters first",
 	"flashcards.rescue.done.restarted": "{count, plural, one {# card starts over.} other {# cards start over.}}",
-	"flashcards.rescue.done.rested": "{count, plural, one {# card rests until {day}.} other {# cards rest until {day}.}}",
+	"flashcards.rescue.done.rested": "{count, plural, one {# card rests. It is back on {day}.} other {# cards rest. They are back on {day}.}}",
 	"flashcards.rescue.hook.again": "Another one",
 	"flashcards.rescue.hook.by": "Written by AI ({model}).",
 	"flashcards.rescue.hook.failed": "The memory hook could not be written.",

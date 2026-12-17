@@ -124,14 +124,14 @@
 			<p class="hint" role="status">{ctl.buryNote}</p>
 		{/if}
 		{#if ctl.leechNote}
-			<p class="hint leech-note" role="status" data-leech-note>
-				{ctl.leechNote}
-				{#if rescueCard !== null}
+			<p class="hint leech-note" role="status" data-leech-note>{ctl.leechNote}</p>
+			{#if rescueCard !== null}
+				<div class="rescue-open">
 					<Button variant="plain" onclick={() => (ctl.rescueOpen = true)} data-leech-rescue-open>
 						{t('study.session.leech.rescue')}
 					</Button>
-				{/if}
-			</p>
+				</div>
+			{/if}
 		{/if}
 		{#if ctl.orderNote}
 			<p class="hint" role="status">{ctl.orderNote}</p>
@@ -230,6 +230,10 @@
 	.hint {
 		margin: 0;
 		color: var(--readable-muted);
+	}
+
+	.rescue-open {
+		display: flex;
 	}
 
 	.loading-card {

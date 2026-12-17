@@ -381,7 +381,7 @@
 	"flashcards.rescue.chars.text": "{count, plural, other {这个词有 # 个字还没有卡片：}}",
 	"flashcards.rescue.chars.title": "先学它的字",
 	"flashcards.rescue.done.restarted": "{count, plural, other {# 张卡片从头开始。}}",
-	"flashcards.rescue.done.rested": "{count, plural, other {# 张卡片休息到{day}。}}",
+	"flashcards.rescue.done.rested": "{count, plural, other {# 张卡片开始休息，{day}回来。}}",
 	"flashcards.rescue.hook.again": "换一个",
 	"flashcards.rescue.hook.by": "由 AI 撰写（{model}）。",
 	"flashcards.rescue.hook.failed": "无法写出记忆窍门。",
