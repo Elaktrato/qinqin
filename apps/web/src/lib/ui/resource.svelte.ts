@@ -56,6 +56,7 @@ const defaultNoWorkspace = (e: unknown): boolean => statusOf(e) === 404 && codeO
 const defaultNotFound = (e: unknown): boolean => statusOf(e) === 404 && codeOf(e) !== WORKSPACE_GONE;
 const defaultEmpty = (v: unknown): boolean => Array.isArray(v) && v.length === 0;
 
+/** One value a screen loads and its phase (loading, ready, error), with refreshes that keep the value (#403). */
 export class Resource<T> {
 	phase = $state<LoadPhase>('loading');
 	value = $state.raw<T | undefined>(undefined);

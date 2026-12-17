@@ -45,6 +45,7 @@ export const DEFAULT_CONJUGATION_FAMILIES: readonly ConjugationFamily[] = [
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/** Whether a value names a conjugation family. */
 export function isConjugationFamily(id: unknown): id is ConjugationFamily {
 	return typeof id === 'string' && (CONJUGATION_FAMILIES as readonly string[]).includes(id);
 }

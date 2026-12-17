@@ -12,6 +12,7 @@ export interface ShowOptions {
 	focus?: FocusSource;
 }
 
+/** Whether the study modal is open and which view it shows; one per session. */
 export class StudyModalState {
 	#open = $state(false);
 	#view = $state<StudyModalView>({ kind: 'main' });

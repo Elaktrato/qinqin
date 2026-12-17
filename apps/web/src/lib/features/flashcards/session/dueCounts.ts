@@ -93,6 +93,7 @@ function prepare(input: DueCountsInput): BuildQueueOptions {
 	};
 }
 
+/** How many due reviews and new cards a session would show now, after the same filters and caps as its plan. */
 export function dueCounts(input: DueCountsInput): { due: number; fresh: number } {
 	const base = prepare(input);
 	const { candidates, counts } = queueCandidates(base);

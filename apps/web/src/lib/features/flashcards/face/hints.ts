@@ -144,8 +144,11 @@ function def(kind: HintKind): HintKindDef {
 	return HINT_REGISTRY.find((d) => d.id === kind) as HintKindDef;
 }
 
+/** How a hint kind shows on a card kind by default (always, as a hint, or never). */
 export const defaultHintMode = (kind: HintKind, cardKind: StudyCardKind): HintMode => def(kind).defaults[cardKind];
+/** Whether a hint kind can be used on a card kind at all. */
 export const hintApplies = (kind: HintKind, cardKind: StudyCardKind): boolean => def(kind).applies(cardKind);
+/** Whether a hint kind is ready to be offered. */
 export const hintReady = (kind: HintKind): boolean => def(kind).ready;
 
 /** The mode of every hint kind on every card kind. */

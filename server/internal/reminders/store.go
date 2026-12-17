@@ -26,6 +26,9 @@ const (
 	DeliveryLogDays = 90
 )
 
+// Reminder errors. ErrTooMany is a subscription beyond MaxSubscriptions;
+// ErrNoSecret means push keys cannot be made or opened without a usable
+// QINQIN_SECRET.
 var (
 	ErrNoWorkspace = errors.New("reminders: workspace not found")
 	ErrNotFound    = errors.New("reminders: not found")

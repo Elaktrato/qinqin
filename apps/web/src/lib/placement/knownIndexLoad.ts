@@ -10,6 +10,7 @@ import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
 import { activeWeights } from '#lib/studycore/readModel.ts';
 
+/** The workspace's known-ness index for the level check (#82), read fresh. */
 export async function loadKnownIndex(session: Session, workspaceId: number): Promise<KnownIndex> {
 	const data = await loadStudyHistory(session.study, workspaceId, { force: true });
 	const schedules = scheduleIndex(

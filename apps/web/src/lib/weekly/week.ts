@@ -37,6 +37,7 @@ export interface WeekWindow {
 	end: number;
 }
 
+/** The instants a week starts and ends at, by the learner's day boundaries. */
 export function weekWindow(monday: string, day: StudyDay): WeekWindow {
 	return { monday, start: day.dayStart(monday), end: day.dayStart(addDays(monday, 7)) };
 }
@@ -61,6 +62,7 @@ export function normalizeWeekParam(param: string | null, today: string): string 
 	return monday < oldest ? oldest : monday;
 }
 
+/** The Monday of the week before. */
 export function previousWeek(monday: string): string {
 	return addDays(monday, -7);
 }

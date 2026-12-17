@@ -73,11 +73,13 @@ export interface AnnouncementInput {
 	email?: boolean;
 }
 
+/** GET /api/announcements: the announcements shown to the signed-in person; none when the answer has no list. */
 export async function myAnnouncements(): Promise<AnnouncementItem[]> {
 	const out = await api<{ announcements: AnnouncementItem[] }, 'GET /api/announcements'>('/api/announcements');
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 
+/** GET /api/announcements/public: the announcements shown before sign-in. */
 export async function publicAnnouncements(): Promise<PublicAnnouncement[]> {
 	const out = await api<{ announcements: PublicAnnouncement[] }, 'GET /api/announcements/public'>(
 		'/api/announcements/public'
@@ -85,6 +87,7 @@ export async function publicAnnouncements(): Promise<PublicAnnouncement[]> {
 	return Array.isArray(out?.announcements) ? out.announcements : [];
 }
 
+/** POST /api/announcements/{id}/dismiss: hides an announcement for the person. */
 export function dismissAnnouncement(id: number): Promise<void> {
 	return api<void, 'POST /api/announcements/{id}/dismiss'>(`/api/announcements/${id}/dismiss`, { method: 'POST' });
 }
@@ -92,6 +95,10 @@ export function dismissAnnouncement(id: number): Promise<void> {
 /** Where an editor manages announcements: the server administrator's routes, or one group's. */
 export type AnnouncementScope = { kind: 'server' } | { kind: 'group'; groupId: number };
 
+/**
+ * The announcements an administrator (GET /api/admin/announcements) or a group admin (GET
+ * /api/groups/{id}/announcements) manages, and whether mail is set up.
+ */
 export async function managedAnnouncements(
 	scope: AnnouncementScope
 ): Promise<{ announcements: Announcement[]; mail: boolean }> {
@@ -103,6 +110,7 @@ export async function managedAnnouncements(
 	return { announcements: Array.isArray(out?.announcements) ? out.announcements : [], mail: out?.mail === true };
 }
 
+/** POST /api/admin/announcements or /api/groups/{id}/announcements, by scope: creates an announcement. */
 export function createAnnouncement(
 	scope: AnnouncementScope,
 	input: AnnouncementInput
@@ -116,6 +124,7 @@ export function createAnnouncement(
 			});
 }
 
+/** PATCH an announcement on the server or group route, by scope; returns it as stored. */
 export function updateAnnouncement(
 	scope: AnnouncementScope,
 	id: number,
@@ -133,6 +142,7 @@ export function updateAnnouncement(
 			);
 }
 
+/** DELETE an announcement on the server or group route, by scope. */
 export function deleteAnnouncement(scope: AnnouncementScope, id: number): Promise<void> {
 	return scope.kind === 'server'
 		? api<void, 'DELETE /api/admin/announcements/{id}'>(`/api/admin/announcements/${id}`, { method: 'DELETE' })

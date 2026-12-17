@@ -33,15 +33,15 @@ The packages under [`server/internal`](https://github.com/Elaktrato/qinqin/tree/
 
 | Area | Packages |
 |---|---|
-| HTTP and security | `api` (routes, handlers, the gates), `secheaders` (browser security headers and the CSP), `intake` (the one way an upload enters), `netguard` (outbound address guard), `ratelimit`, `metrics` |
-| Accounts and secrets | `auth` (passwords, sessions, tokens, two-step sign-in), `secretbox` and `atrest` (secrets sealed with `QINQIN_SECRET`), `avatar`, `profiles`, `inactivity`, `defaults` |
+| HTTP and security | `api` (routes, handlers, the gates), `secheaders` (browser security headers and the CSP), `intake` (the one way an upload enters), `netguard` (outbound address guard), `ratelimit`, `metrics`, `clienterror` (the web app's reports of uncaught errors), `config` (every `QINQIN_*` variable, read once at start), `randx` (random tokens and ids) |
+| Accounts and secrets | `auth` (passwords, sessions, tokens, two-step sign-in), `secretbox` and `atrest` (secrets sealed with `QINQIN_SECRET`), `avatar`, `profiles`, `inactivity`, `defaults`, `branding` (the server's name, logo and legal pages) |
 | Groups and community | `groups`, `permissions`, `classes`, `friends`, `safety` (blocking and the interaction check every social route passes), `challenges`, `activityfeed`, `journalshare`, `libraryshare`, `shareddecks`, `sharednotes`, `corrections`, `announcements` |
 | Study data | `study` (typed study rows), `events` (the append-only study events), `keyed` (the keyed rows store), `studyday`, `stats`, `stages`, `eligibility`, `drills`, `features` (the per-user feature switches, record 0006), `workspaces` |
-| Dictionaries and lookup | `lexicon` (the entries), `lookup`, `segment`, `lemma`, `overlay` (a user's edits of shared entries), `search`, `radicals`, `components`, `pinyin`, `pitch`, `conjugation`, `counters`, `origins`, `sentences` |
+| Dictionaries and lookup | `lexicon` (the entries), `lookup`, `segment`, `lemma`, `overlay` (a user's edits of shared entries), `search`, `radicals`, `components`, `pinyin`, `pitch`, `conjugation`, `counters`, `origins`, `glyphforms` (ancient script forms), `sentences`, `offlinedict` (the offline dictionary files), `recognize` (text from a photo for a lookup) |
 | Data packs | `pack` (the manifest and the pack-type table), `packs` (install, uninstall, list), the importers `dict`, `freq`, `levels`, `grammar`, `courses`, `strokes`, `audio`, `images`, `fonts`, `themes`, `lemmapack`, `yomitan`, and `datapkg` (the data packages clients download) |
-| Reading and writing | `library` (books, with its text sources in `library/sources`), `readnext`, `journal`, `ai`, `aispeech`, `ankiimport`, `deckexport`, `starter`, `topics` |
-| Server administration | `backup`, `offsite`, `doctor`, `storage`, `dashboard`, `overview`, `maintenance`, `update`, `mail`, `i18n` |
-| Database | `db` (open and migrate), `dbx` (shared helpers), `dbtest` (test databases, record 0005) |
+| Reading and writing | `library` (books, with its text sources in `library/sources`), `readnext`, `journal`, `ai`, `aibudget` (monthly budgets of the server's AI key), `comprehension` (checks the AI's reading questions), `hearing` (was a recording understood), `aispeech`, `ankiimport`, `deckexport`, `starter`, `topics` |
+| Server administration | `backup`, `offsite`, `doctor`, `storage`, `dashboard`, `overview`, `maintenance`, `update`, `mail`, `i18n`, `helperproc` (runs Tesseract and the speech engine as their own user), `imaging` (EXIF and resizing for uploads) |
+| Database | `db` (open and migrate), `dbx` (shared helpers), `dbtest` (test databases, record 0005), `realdict` (the shipped dictionaries cut down for tests), `model` (domain types shared across packages) |
 | Notifications | `reminders`, `notify` (the inbox), `webpush` |
 
 The one-line description of each package is its `// Package` comment.

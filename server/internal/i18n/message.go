@@ -25,23 +25,24 @@ import (
 // ErrorKind names why a message is refused (the fixtures' error kinds).
 type ErrorKind string
 
+// The refusals, by the error kind the fixtures name.
 const (
-	ErrSelect            ErrorKind = "select"
-	ErrArgType           ErrorKind = "argType"
-	ErrExactMatch        ErrorKind = "exactMatch"
-	ErrNestedPlural      ErrorKind = "nestedPlural"
-	ErrPartialPlural     ErrorKind = "partialPlural"
-	ErrMissingOther      ErrorKind = "missingOther"
-	ErrUnknownCategory   ErrorKind = "unknownCategory"
-	ErrDuplicateCategory ErrorKind = "duplicateCategory"
-	ErrUnbalanced        ErrorKind = "unbalanced"
-	ErrBadArgName        ErrorKind = "badArgName"
-	ErrStrayHash         ErrorKind = "strayHash"
-	ErrBadTag            ErrorKind = "badTag"
-	ErrNestedTag         ErrorKind = "nestedTag"
-	ErrTagInPlural       ErrorKind = "tagInPlural"
-	ErrMissingArg        ErrorKind = "missingArg"
-	ErrPluralNotNumber   ErrorKind = "pluralNotNumber"
+	ErrSelect            ErrorKind = "select"            // a select argument: only plural is supported
+	ErrArgType           ErrorKind = "argType"           // an argument type other than plural
+	ErrExactMatch        ErrorKind = "exactMatch"        // an exact plural selector such as =0
+	ErrNestedPlural      ErrorKind = "nestedPlural"      // a plural inside a plural branch
+	ErrPartialPlural     ErrorKind = "partialPlural"     // a plural that is not the whole message
+	ErrMissingOther      ErrorKind = "missingOther"      // a plural without its other branch
+	ErrUnknownCategory   ErrorKind = "unknownCategory"   // a plural selector that is no CLDR category
+	ErrDuplicateCategory ErrorKind = "duplicateCategory" // a plural category given twice
+	ErrUnbalanced        ErrorKind = "unbalanced"        // an unclosed or stray brace
+	ErrBadArgName        ErrorKind = "badArgName"        // an argument name that is not an identifier
+	ErrStrayHash         ErrorKind = "strayHash"         // # outside a plural branch
+	ErrBadTag            ErrorKind = "badTag"            // a < that opens no tag, or a tag closed wrongly or never
+	ErrNestedTag         ErrorKind = "nestedTag"         // a tag inside a tag
+	ErrTagInPlural       ErrorKind = "tagInPlural"       // a tag inside a plural branch
+	ErrMissingArg        ErrorKind = "missingArg"        // Format: an argument the message uses was not given
+	ErrPluralNotNumber   ErrorKind = "pluralNotNumber"   // Format: the plural argument is not a finite number
 )
 
 // MessageError is a parse or format refusal.
@@ -51,6 +52,7 @@ type MessageError struct {
 	Detail  string
 }
 
+// Error names the kind, the detail when there is one, and the message.
 func (e *MessageError) Error() string {
 	if e.Detail != "" {
 		return fmt.Sprintf("%s (%s) in message %q", e.Kind, e.Detail, e.Message)

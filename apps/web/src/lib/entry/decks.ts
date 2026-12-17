@@ -3,6 +3,7 @@
 
 import type { StudyData } from '#lib/studycore/types.ts';
 
+/** How many distinct decks hold a card of the entry (#104). */
 export function decksContaining(study: Pick<StudyData, 'cards'>, entryId: number): number {
 	const decks = new Set<string>();
 	for (const card of study.cards) {

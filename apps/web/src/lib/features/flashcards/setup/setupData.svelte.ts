@@ -33,6 +33,10 @@ function describeScheduling(data: StudyHistory): string {
 		: t('study.setup.schedImported', { day });
 }
 
+/**
+ * One workspace's study data, its language's level schemes and one level's entries, for the study modal and
+ * /study/advanced; `fresh` reads the log fresh instead of the shared cache.
+ */
 export function createSetupData(session: Session, opts: { fresh: boolean }) {
 	let status = $state<SetupDataStatus>('loading');
 	let error = $state('');

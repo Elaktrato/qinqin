@@ -37,6 +37,10 @@ export interface PdfFlowDeps {
 /** A page drawn over the photo limit is drawn again this much smaller (a dense scan as a large JPEG). */
 const SMALLER = 0.6;
 
+/**
+ * Adding a PDF to the Reader (#469): reads it on the device, recognises scanned pages, and builds the text the
+ * import sends.
+ */
 export class PdfImportFlow {
 	step = $state<PdfStep>('reading');
 	/** Pages read so far and of how many, while reading or recognising. */

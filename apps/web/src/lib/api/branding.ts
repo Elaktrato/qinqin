@@ -65,10 +65,12 @@ export interface BrandingPatch {
 	termsRequired?: boolean;
 }
 
+/** GET /api/branding: the server's name, logo and legal pages for everyone. */
 export function getBranding(): Promise<Branding> {
 	return api<Branding, 'GET /api/branding'>('/api/branding');
 }
 
+/** GET /api/legal/{kind}: a legal page in the given language. */
 export function getLegalPage(kind: LegalKind, lang: string): Promise<LegalPage> {
 	return api<LegalPage, 'GET /api/legal/{kind}'>(`/api/legal/${kind}?lang=${encodeURIComponent(lang)}`);
 }
@@ -78,18 +80,22 @@ export function getLogo(path: string): Promise<Blob> {
 	return apiBlob(path);
 }
 
+/** POST /api/account/terms: records that the person accepted this version of the terms. */
 export function acceptTerms(version: number): Promise<void> {
 	return api<void, 'POST /api/account/terms'>('/api/account/terms', { method: 'POST', body: { version } });
 }
 
+/** GET /api/admin/branding: the branding settings for the administrator. */
 export function getAdminBranding(): Promise<AdminBranding> {
 	return api<AdminBranding, 'GET /api/admin/branding'>('/api/admin/branding');
 }
 
+/** PATCH /api/admin/branding: changes the given branding settings. */
 export function patchAdminBranding(patch: BrandingPatch): Promise<AdminBranding> {
 	return api<AdminBranding, 'PATCH /api/admin/branding'>('/api/admin/branding', { method: 'PATCH', body: patch });
 }
 
+/** POST /api/admin/branding/logo: uploads a new logo picture. */
 export function uploadLogo(picture: Blob): Promise<AdminBranding> {
 	const form = new FormData();
 	form.set('file', picture, 'logo');
@@ -99,10 +105,15 @@ export function uploadLogo(picture: Blob): Promise<AdminBranding> {
 	});
 }
 
+/** DELETE /api/admin/branding/logo: goes back to the default logo. */
 export function removeLogo(): Promise<AdminBranding> {
 	return api<AdminBranding, 'DELETE /api/admin/branding/logo'>('/api/admin/branding/logo', { method: 'DELETE' });
 }
 
+/**
+ * PUT /api/admin/legal/{kind}: saves a legal page's translations; `newVersion` (terms only) publishes it as a new
+ * version to accept.
+ */
 export function putLegalPage(kind: LegalKind, translations: LegalText[], newVersion = false): Promise<AdminBranding> {
 	return api<AdminBranding, 'PUT /api/admin/legal/{kind}'>(`/api/admin/legal/${kind}`, {
 		method: 'PUT',

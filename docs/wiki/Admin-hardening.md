@@ -95,8 +95,8 @@ cannot reach its own address (common where the server cannot resolve or route to
 
 ## `QINQIN_SECRET`
 
-- **Set it** (`head -c 32 /dev/urandom | base64`): it seals AI keys, the SMTP password, authenticator secrets, the push
-  key, sign-in service secrets and the off-site credential. Without it those features stay off.
+- **Set it** (`head -c 32 /dev/urandom | base64`): it seals AI keys, the server's own AI key, the SMTP password,
+  authenticator secrets, the push key, sign-in service secrets and the off-site credential. Without it those features stay off.
 - **Keep it out of the data volume and out of backups**: in a password manager or your deployment's secret store.
   Someone with a server backup *and* the secret has everything.
 - **Check and rotate**: `qinqin secret status` counts the sealed values per secret; `qinqin secret rotate` re-seals
@@ -202,7 +202,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
 
 - **The server's user.** The server runs as the unprivileged user `qinqin` (uid and gid 10001) inside the container
   (#574). The container starts as root only so that the binary can give root's files in the data directory to that
-  user (an install from before v1.0; no link is followed, no mount point below it changed or entered, no file with a
+  user (an install from before the move to uid 10001, #574; no link is followed, no mount point below it changed or entered, no file with a
   hard link outside it changed), and of
   `QINQIN_BACKUP_LOCAL_DIR` and the host agent's shared directory only the directory itself and the `qinqin-backup-*`
   archives in the first, then it drops to that user for good before anything else; `docker compose exec qinqin qinqin
@@ -215,7 +215,7 @@ stops at each file's pinned size and is refused on any checksum mismatch. `QINQI
   above it (`/data` in the image), and a backup or agent directory must not hold it. A `user:` override works if the data volume belongs to that user. A data directory that another
   non-root user owns (a bind mount owned by your own account, or one handed to an earlier `QINQIN_RUN_AS`) is not
   taken over: the server runs as that user (and its group) instead, and the log says so; it refuses to start, naming
-  the file, while its database (written by root before v1.0) belongs to another user, until you `chown -R` the
+  the file, while its database (written by root by an older image) belongs to another user, until you `chown -R` the
   directory on the host; other entries another user owns in it (a mount such as `backups/`) are only logged. A backup or agent directory
   that another non-root user owns is not taken over either, and neither is a directory named
   through a link or below a directory root does not own; the log says which `chown` moves it. The hand-over

@@ -24,7 +24,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 
 The first four families are qinqin's own house themes (qinqin Day, Night and Deep, and the Neon, Pigments and Pop extras); the rest follow well-known editor themes. Themes an administrator installed as a **theme pack** appear in their own family, and themes without one under **Other themes** ([installing packs](Admin-data-packs)). A list shows the themes made for its mode; a theme you chose for the other mode stays listed and selected, so you can see your choice.
 
-- **Accent**: each theme has a few accent colours (the colour of links, the current section, primary buttons and the reader's word marks). Only accents that stand out at least 3:1 against the theme's background are offered ("Only accents that stand out enough against this theme's background are offered"). If your saved accent is not offered by a theme (after a theme change, or a choice made on another device), the theme's own default accent is used and your choice is kept.
+- **Accent**: each theme has a few accent colours (the colour of links, the current section, primary buttons and the reader's word marks). Only accents that stand out at least 3:1 against the theme's background are offered. If your saved accent is not offered by a theme (after a theme change, or a choice made on another device), the theme's own default accent is used and your choice is kept.
 
 A fresh account starts on **qinqin Day** (accent azure) and **qinqin Night** (accent cyan) with the mode on System. An account that chose a theme before keeps it.
 
@@ -61,8 +61,9 @@ A theme switch you make fades the colours over briefly; with reduced motion aske
 
 ## What happens when...
 
-- **The theme list cannot be loaded**: the page says so and offers only the built-in qinqin Day and qinqin Night.
+- **The theme list cannot be loaded**: the page says so ("The theme list could not be loaded, so only the built-in qinqin Day and qinqin Night are shown.") and offers only those two.
 - **Your saved appearance has not loaded yet**: you can try changes out, but cannot save them until it has.
+- **Your group sets the theme** (the group permission **Change the theme** is off): the page says "Your group's settings set the theme. You can still change the reading settings." Mode, themes and accents then follow your group's defaults; the reading settings stay yours ([Groups](Groups)).
 - **An administrator removes a theme pack** you used: you see your mode's default theme (qinqin Day or qinqin Night) instead; your choice is kept and comes back if the pack is installed again.
 - **You open the app offline or before it has loaded**: this device remembers the colours you last used, so the app starts in your theme; a device that never saw your theme starts in qinqin Day or qinqin Night. Two accounts on one browser share that memory, so the second may see the first one's colours for a moment.
 

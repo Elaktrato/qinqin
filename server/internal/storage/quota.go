@@ -331,6 +331,7 @@ type QuotaExceeded struct {
 	Limit    int64
 }
 
+// Error names the category with the bytes used and the limit.
 func (e *QuotaExceeded) Error() string {
 	return fmt.Sprintf("storage quota %s: %d of %d bytes used", e.Category, e.Used, e.Limit)
 }

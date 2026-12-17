@@ -19,6 +19,7 @@ export function hanziVars(face: HanziFace, installed: InstalledFaces): HanziVars
 	};
 }
 
+/** Sets the hanzi font stacks on the root element. */
 export function applyHanziVars(vars: HanziVars, root: HTMLElement): void {
 	for (const [name, value] of Object.entries(vars)) root.style.setProperty(name, value);
 }

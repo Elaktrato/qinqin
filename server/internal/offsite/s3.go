@@ -46,8 +46,12 @@ var (
 )
 
 // ValidBucket, ValidRegion and ValidAccessKey check the S3 fields.
-func ValidBucket(b string) bool    { return bucketPattern.MatchString(b) && !strings.Contains(b, "..") }
-func ValidRegion(r string) bool    { return regionPattern.MatchString(r) }
+func ValidBucket(b string) bool { return bucketPattern.MatchString(b) && !strings.Contains(b, "..") }
+
+// ValidRegion checks an S3 region name.
+func ValidRegion(r string) bool { return regionPattern.MatchString(r) }
+
+// ValidAccessKey checks an access key id (or WebDAV username).
 func ValidAccessKey(k string) bool { return accessPattern.MatchString(k) }
 
 // NormalisePrefix returns the prefix as stored: "" or segments of

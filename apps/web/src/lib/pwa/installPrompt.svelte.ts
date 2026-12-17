@@ -7,6 +7,7 @@ interface InstallPromptEvent extends Event {
 	userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
 }
 
+/** The deferred Chromium install prompt, so Settings can offer it; it can be shown once. */
 export class InstallPrompt {
 	#event = $state.raw<InstallPromptEvent | null>(null);
 

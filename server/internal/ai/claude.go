@@ -45,6 +45,10 @@ func (c *Claude) Validate(ctx context.Context, cr Credentials) error {
 	return mapError("validate", err)
 }
 
+// Review asks Claude for corrections of r.Text and an overall verdict in one
+// structured-output call (24000 tokens, medium effort). On Opus and Sonnet
+// FallbackFrom is set when the refusal fallback answered with another model.
+// A reply that does not decode is ErrBadReply.
 func (c *Claude) Review(ctx context.Context, cr Credentials, r ReviewRequest) (ReviewReply, error) {
 	nonce := newNonce()
 	text, model, usage, err := c.call(ctx, "review", cr, reviewSystemPrompt, reviewSchema, 24000, anthropic.BetaOutputConfigEffortMedium,
@@ -76,6 +80,9 @@ func (c *Claude) Review(ctx context.Context, cr Credentials, r ReviewRequest) (R
 	return rep, nil
 }
 
+// Suggest asks Claude for topic ideas from r's studied words and recent
+// entries (8000 tokens, low effort); a reply that does not decode is
+// ErrBadReply.
 func (c *Claude) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) (SuggestReply, error) {
 	text, model, usage, err := c.call(ctx, "suggest", cr, suggestSystemPrompt, suggestSchema, 8000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(suggestUserMessage(r, newNonce()))})
@@ -91,6 +98,8 @@ func (c *Claude) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) 
 	return SuggestReply{Items: out.Items, Model: model, Usage: usage}, nil
 }
 
+// Transcribe asks Claude for the text of one photo (16000 tokens, medium
+// effort). Only image/jpeg is sent: any other MediaType is ErrBadRequest.
 func (c *Claude) Transcribe(ctx context.Context, cr Credentials, r TranscribeRequest) (TranscribeReply, error) {
 	if r.MediaType != "image/jpeg" {
 		return TranscribeReply{}, ErrBadRequest

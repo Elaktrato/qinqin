@@ -41,6 +41,7 @@ function wantOf(display: ReaderDisplay, want?: ReadingsWant): ReadingsWant {
 	return want ?? { readings: display.readings !== 'never', words: display.highlightWords };
 }
 
+/** The open chapter's dictionary matches, loaded only when readings, word highlighting or the Words panel need them. */
 export class ReadingsController {
 	pieces = $state.raw<ReadonlyMap<number, Piece[]>>(new Map());
 	/** New and learning words per paragraph; empty unless highlighting is on. */

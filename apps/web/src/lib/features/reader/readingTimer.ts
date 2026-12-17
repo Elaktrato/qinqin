@@ -16,6 +16,10 @@ export interface ReadingTimer {
 	accrued(): number;
 }
 
+/**
+ * A reading-time counter fed with activity pings; time counts only while visible, and a gap counts at most
+ * IDLE_CUTOFF_MS.
+ */
 export function createReadingTimer(): ReadingTimer {
 	let accruedMs = 0;
 	let last: number | null = null;

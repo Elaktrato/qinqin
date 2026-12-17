@@ -52,6 +52,10 @@ export function isDueNow(schedule: Schedule, now: Date, ctx: StudyContext): bool
 /** contextFor builds the context of one workspace from its vacation runs. */
 // `history` must be the zone history `day` was built from (currentStudyHistory()).
 
+/**
+ * The study context of a workspace at `now`: the learner's day, the study clock and limits, and whether today is a
+ * vacation day.
+ */
 export function contextFor(
 	day: StudyDay,
 	runs: readonly Run[] = [],

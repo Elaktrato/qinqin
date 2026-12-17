@@ -23,6 +23,7 @@ export function canApply(o: BulkOptions): boolean {
 	return o.requireChange || o.signOut;
 }
 
+/** The bulk action request for the options; a notification is asked for only when mail is set up. */
 export function bulkRequest(scope: BulkScope, o: BulkOptions, proof: Reauth, mailConfigured: boolean): BulkRequest {
 	const e = effectiveOptions(o);
 	return {

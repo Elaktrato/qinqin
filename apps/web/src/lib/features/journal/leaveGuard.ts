@@ -17,6 +17,7 @@ export interface LeaveGuardDeps {
 	goto(url: URL): Promise<void>;
 }
 
+/** Saves an unsaved entry before a navigation away, and asks before leaving one whose save failed. */
 export class LeaveGuard {
 	#deps: LeaveGuardDeps;
 	#leaving = false;

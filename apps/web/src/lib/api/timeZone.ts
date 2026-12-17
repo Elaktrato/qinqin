@@ -8,6 +8,7 @@ export interface TimeZoneResponse {
 	history: ZoneChange[];
 }
 
+/** GET /api/me/time-zone: the person's current time zone and its history. */
 export function getTimeZone(): Promise<TimeZoneResponse> {
 	return api<TimeZoneResponse, 'GET /api/me/time-zone'>('/api/me/time-zone');
 }

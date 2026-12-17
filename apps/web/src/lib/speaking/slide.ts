@@ -23,6 +23,7 @@ export function roundOffset(offset: number): number {
 	return Math.round(offset * 1000) / 1000 || 0;
 }
 
+/** The take's offset in seconds, clamped to the range and rounded. */
 export function clampOffset(offset: number, range: OffsetRange): number {
 	return roundOffset(Math.min(range.max, Math.max(range.min, offset)));
 }

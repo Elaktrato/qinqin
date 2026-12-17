@@ -74,6 +74,7 @@ func (c ProviderConfig) AgentDir() string { return c.agentDir }
 // %v/%+v/%#v.
 func (c ProviderConfig) String() string { return c.LogLine() }
 
+// GoString wraps the log line, so %#v shows no secret either.
 func (c ProviderConfig) GoString() string { return "update.ProviderConfig{" + c.LogLine() + "}" }
 
 // LogLine is the start-up log line: the kind and the problem only.
@@ -105,8 +106,10 @@ type ProviderSettings struct {
 // %v/%+v/%#v: the provider kind only.
 func (s ProviderSettings) String() string { return "update.ProviderSettings{" + s.Provider + "}" }
 
+// GoString is String, so %#v shows the provider kind only.
 func (s ProviderSettings) GoString() string { return s.String() }
 
+// Format prints String for every verb.
 func (s ProviderSettings) Format(f fmt.State, _ rune) { fmt.Fprint(f, s.String()) }
 
 // NewProviderConfig resolves the provider settings. readFile reads a *_FILE
@@ -299,6 +302,7 @@ const (
 // ProviderError is a provider call that failed, by kind.
 type ProviderError struct{ Kind string }
 
+// Error names the failure kind only.
 func (e *ProviderError) Error() string { return "update provider: " + e.Kind }
 
 func fail(kind string) error { return &ProviderError{Kind: kind} }

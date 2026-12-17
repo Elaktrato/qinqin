@@ -5,6 +5,7 @@ import { ApiError, api, apiBlob } from '#lib/api/client.ts';
 import { parseReview } from './review';
 import type { Capabilities, Review, Suggestions } from './types';
 
+/** POST /api/journal/review: asks the AI to review an entry; throws when the answer is not a review. */
 export async function requestReview(workspaceId: number, entryId: string, signal?: AbortSignal): Promise<Review> {
 	const v = await api<unknown>('/api/journal/review', { body: { workspaceId, entryId }, signal });
 	const review = parseReview(v);
@@ -12,6 +13,7 @@ export async function requestReview(workspaceId: number, entryId: string, signal
 	return review;
 }
 
+/** POST /api/journal/suggestions: asks the AI for new topic ideas. */
 export function requestSuggestions(workspaceId: number, signal?: AbortSignal): Promise<Suggestions> {
 	return api<Suggestions, 'POST /api/journal/suggestions'>('/api/journal/suggestions', {
 		body: { workspaceId },
@@ -19,10 +21,12 @@ export function requestSuggestions(workspaceId: number, signal?: AbortSignal): P
 	});
 }
 
+/** GET /api/journal/capabilities: which AI and offline engines the workspace can use. */
 export function getCapabilities(workspaceId: number): Promise<Capabilities> {
 	return api<Capabilities, 'GET /api/journal/capabilities'>(`/api/journal/capabilities?workspace=${workspaceId}`);
 }
 
+/** POST /api/journal/photos: uploads a photo of handwriting to transcribe; returns its id. */
 export function uploadPhoto(workspaceId: number, file: Blob): Promise<{ photoId: string }> {
 	const form = new FormData();
 	form.set('workspace', String(workspaceId));
@@ -48,6 +52,7 @@ export async function deletePhoto(photoId: string): Promise<void> {
 	}
 }
 
+/** PUT /api/journal/photos/{id}/keepalive: keeps a pending photo from expiring while the draft is open. */
 export async function keepPhotoAlive(photoId: string): Promise<void> {
 	await api<void, 'PUT /api/journal/photos/{id}/keepalive'>(
 		`/api/journal/photos/${encodeURIComponent(photoId)}/keepalive`,
@@ -55,6 +60,10 @@ export async function keepPhotoAlive(photoId: string): Promise<void> {
 	);
 }
 
+/**
+ * POST /api/journal/transcribe: reads an uploaded photo with the AI or the offline engine; `unreadable` when nothing
+ * could be read.
+ */
 export function transcribe(
 	workspaceId: number,
 	photoId: string,

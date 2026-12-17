@@ -18,17 +18,19 @@ The flag in the top bar opens the workspace menu: every workspace with its flag,
 
 ## Creating, renaming, deleting
 
-Settings → Workspaces (`/settings?tab=workspaces`) lists your workspaces in your order (drag or **Move up** / **Move down**), marks the current one, and says "No dictionary" or "No level lists" for a workspace whose language lacks them. The menu's **Manage workspaces** and the drawer's **+** open it.
+Settings → Workspaces (`/settings?tab=workspaces`) lists your workspaces in your order (drag a workspace by its grip, or use its up and down arrow buttons), marks the current one, and says "No dictionary" or "No level lists" for a workspace whose language lacks them. The menu's **Manage workspaces** and the drawer's **+** open it.
 
 - **New workspace**: pick a language and, optionally, a name ("e.g. Novels"), then **Create workspace**. The language list contains the built-in Chinese and Japanese, languages an administrator registered, and languages with installed data; a language without a dictionary is marked "(no dictionary installed)". You can choose only a known language; an administrator adds others (Server admin → Languages, see [installing packs](Admin-data-packs)).
 - **Rename** changes the name.
+- **Interface language in this workspace** sets the language of menus, buttons and messages while you work in that workspace, and of reminder mails about it; **Use my account setting** follows Settings → Account → Language.
 - **Delete** is offered while you have more than one workspace ("Your only workspace cannot be deleted; create another one first"). The dialog counts what goes, on every device: the books in its library with their bookmarks and highlights, its flashcards and decks, its recorded reviews and the rest of its study history. You confirm by typing the workspace's label. Your other workspaces are not touched, and it cannot be undone. Kept, because they belong to you rather than to a workspace: your own entry edits, your own example sentences, feature switches and other account-wide settings.
 - If you delete a workspace in one browser tab, another tab that still shows it notices on its next request, shows "This workspace was deleted — switched to …" and falls back to your first workspace; reviews queued offline for it are dropped with a notice.
 
 ## Per-workspace settings
 
 - **Dictionaries** (Settings → Dictionaries and packs): their order (it wins in lookups, on entry pages and on every card), a name of your own, on or off, and whether they show in the reader and hover lookup (and on cards), per workspace. This is a filter in the app (the server still sends them).
-- **Audio for this workspace**: **Play audio on reveal** (pronunciation after a flashcard's answer), **Use device voice when no recording exists** and the optional **AI voice** ([AI voices](Journal-and-AI#ai-voices)).
+- **Sound and speaking** (Settings → Sound and speaking, for the current workspace): **Play audio on reveal** (pronunciation after a flashcard's answer), **Use device voice when no recording exists**, the **Natural voice (from the server)** where the server offers one for the language, and the optional **AI voice** ([AI voices](Journal-and-AI#ai-voices)). The microphone settings on the same screen belong to the device, not the workspace.
+- **Features** (Settings → Features): **Applies to** sets whether a switch counts for all your workspaces or only this one ([Settings tour](Settings-tour#features)).
 
 ## Language-specific features
 

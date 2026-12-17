@@ -10,6 +10,7 @@ export interface LatestLoad {
 	dispose(): void;
 }
 
+/** A reload that applies only its newest answer; reloads asked for inside a batch become one at its end. */
 export function createLatestLoad<T>(
 	load: () => Promise<T>,
 	apply: (value: T) => void,

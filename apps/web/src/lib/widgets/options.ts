@@ -28,6 +28,7 @@ function validVersion(value: unknown): value is number {
 	return typeof value === 'number' && Number.isInteger(value) && value >= 1;
 }
 
+/** Whether a value is a heatmap layout. */
 export function isHeatmapLayout(value: unknown): value is HeatmapLayout {
 	return typeof value === 'string' && (HEATMAP_LAYOUTS as readonly string[]).includes(value);
 }

@@ -2,6 +2,7 @@
 // level 1 and one in level 2, shaped like GET /api/courses/{id} after decodeCourse.
 import type { Course, CourseUnit, CourseWord } from '#lib/api/courses.ts';
 
+/** A test course word whose form is its key. */
 export function word(key: string, entryId: number, reading = '', topics: string[] = []): CourseWord {
 	return { key, form: key, reading, taiwan: '', bopomofo: '', entryId, rank: null, topics };
 }
@@ -24,6 +25,7 @@ function unit(id: string, over: Partial<CourseUnit> = {}): CourseUnit {
 	};
 }
 
+/** A small filled course for tests: a start unit, two units in level 1 and one in level 2. */
 export function testCourse(): Course {
 	return {
 		id: 'zh-test',

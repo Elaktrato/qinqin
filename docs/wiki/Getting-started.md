@@ -33,14 +33,14 @@ An account whose workspaces are all gone sees **Make your first workspace** on t
 
 After signing in you land on the home page: a greeting, today's date, a search box and your widgets. A new account shows the activity heatmap, the flashcards summary, the daily goal and this week; choose and order them with **Edit home page** at the end of the home page ([Editing the home page](Finding-your-way#editing-the-home-page)). A widget that does not apply to the current workspace's language is left out.
 
-The top bar (on a phone, the menu) leads to Search, Decks, Reader, Journal, Grammar and Stats; the flag switches workspace and your avatar opens Settings, the theme switch, Sources and Sign out. [Finding your way](Finding-your-way) describes the frame in detail.
+The top bar (on a phone, the bottom bar or the side menu) leads to the five places: Study (Decks, Practice, Grammar, Scripts, Courses and the Journal), Read, Dictionary, Progress and Community. The flag switches workspace, and your avatar opens your profile, Settings, the theme switch, Sources and Sign out. [Finding your way](Finding-your-way) describes the frame in detail.
 
 ## A first ten minutes
 
 0. Optional, and the home page offers it on an empty workspace: under Settings → Study → **What you already know**, mark the levels you can already read (or take the short placement test) so that known words are not treated as new ([Settings tour](Settings-tour#study)).
-1. Search for a word you know ([Searching and entries](Searching-and-entries)) and press **+** (Add to deck) on its entry. Or open **Decks** and press **Add** on a starter or level deck to copy a whole list of words in one click ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
-2. Press **Study** on a deck, or **Study all** on the home page, keep the defaults and press **Start studying** in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
+1. Search for a word you know ([Searching and entries](Searching-and-entries)) and press **+** (Add to deck) on its entry. Or open **Decks**, pick one of the **Ready-made decks** (a starter or level deck) and press **Add to my decks** to copy a whole list of words in one click ([Decks, limits and vacation](Flashcards-decks-limits-vacation)).
+2. Open a deck and press **Study this deck**, or press **Study all** on the home page or the Study place, keep the defaults and press **Start** (it shows how many cards are waiting) in the study modal ([Flashcards: study sessions](Flashcards-study-sessions)).
 3. Open a book in the [Reader](Reader), or a lesson in [Grammar](Grammar-lessons), and look words up as you go.
 4. Optional: check your time zone under Settings → Study, so that "today" matches your day ([Settings tour](Settings-tour#study)).
-5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language under Settings → Account → Language.
+5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language (English, German, Spanish, Japanese or Simplified Chinese) under Settings → Account → Language (**Interface language**); a workspace can have its own ([Workspaces and languages](Workspaces-and-languages#creating-renaming-deleting)).
 6. Optional: add an authenticator app for two-step sign-in ([Accounts and sign-in](Accounts-and-sign-in)).

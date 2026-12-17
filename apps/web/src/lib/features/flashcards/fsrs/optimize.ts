@@ -302,6 +302,7 @@ function splitByTime(data: Dataset): { head: Dataset; sinceDay: number; tail: nu
 	return { head: { cards, labelled }, sinceDay, tail };
 }
 
+/** Fits the FSRS-6 weights to a review history; not ok when there are too few labelled reviews. Deterministic. */
 export function optimize(data: Dataset, opts: OptimizeOptions = {}): OptimizeResult {
 	const labelled = data.labelled;
 	if (labelled < MIN_LABELLED) {

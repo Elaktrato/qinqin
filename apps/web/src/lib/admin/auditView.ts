@@ -23,6 +23,7 @@ const SIGNINS =
 // Reports and moderation: reports, their actions, shared-deck takedowns and approvals, correction decisions.
 const REPORTS = /^(report_|shared_deck_(removed|approved|approval_changed)$|approve$|reject$|revert$)/;
 
+/** The activity log filter an audit action belongs to: sign-ins, reports, or admin. */
 export function auditKind(action: string): AuditKind {
 	if (SIGNINS.test(action)) return 'signins';
 	if (REPORTS.test(action)) return 'reports';

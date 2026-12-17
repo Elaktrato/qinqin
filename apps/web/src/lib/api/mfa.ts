@@ -16,6 +16,7 @@ export interface LoginBody {
 	expiresAt?: string;
 }
 
+/** POST /api/auth/login/mfa (no auth): finishes a sign-in with the second-factor code. */
 export function mfaStep(challenge: string, method: string, code: string): Promise<LoginBody> {
 	return api<LoginBody, 'POST /api/auth/login/mfa'>('/api/auth/login/mfa', {
 		method: 'POST',
@@ -24,6 +25,7 @@ export function mfaStep(challenge: string, method: string, code: string): Promis
 	});
 }
 
+/** POST /api/auth/login/mfa/email (no auth): mails a sign-in code; `resendAfter` is in seconds. */
 export function mfaSendEmail(challenge: string): Promise<{ resendAfter: number }> {
 	return api<{ resendAfter: number }, 'POST /api/auth/login/mfa/email'>('/api/auth/login/mfa/email', {
 		method: 'POST',
@@ -38,6 +40,7 @@ export interface EmailLoginStarted {
 	expiresAt: string;
 }
 
+/** POST /api/auth/email-login/start (no auth): starts a sign-in by emailed code. */
 export function emailLoginStart(login: string): Promise<EmailLoginStarted> {
 	return api<EmailLoginStarted, 'POST /api/auth/email-login/start'>('/api/auth/email-login/start', {
 		method: 'POST',
@@ -46,6 +49,7 @@ export function emailLoginStart(login: string): Promise<EmailLoginStarted> {
 	});
 }
 
+/** POST /api/auth/email-login/verify (no auth): finishes a sign-in by emailed code. */
 export function emailLoginVerify(challenge: string, code: string): Promise<LoginBody> {
 	return api<LoginBody, 'POST /api/auth/email-login/verify'>('/api/auth/email-login/verify', {
 		method: 'POST',
@@ -69,10 +73,12 @@ export interface TotpSetup {
 	expiresAt: string;
 }
 
+/** POST /api/account/mfa/totp/setup: starts authenticator setup (secret and otpauth URI); re-authenticated. */
 export function totpSetup(body: OwnProof): Promise<TotpSetup> {
 	return api<TotpSetup, 'POST /api/account/mfa/totp/setup'>('/api/account/mfa/totp/setup', { method: 'POST', body });
 }
 
+/** POST /api/account/mfa/totp/confirm: confirms the authenticator with a code; returns the new recovery codes. */
 export function totpConfirm(code: string): Promise<{ recoveryCodes: string[] }> {
 	return api<{ recoveryCodes: string[] }, 'POST /api/account/mfa/totp/confirm'>('/api/account/mfa/totp/confirm', {
 		method: 'POST',
@@ -85,6 +91,7 @@ export function totpDisable(proof: OwnProof): Promise<void> {
 	return api<void, 'DELETE /api/account/mfa/totp'>('/api/account/mfa/totp', { method: 'DELETE', body: proof });
 }
 
+/** POST /api/account/mfa/recovery-codes: replaces the recovery codes; re-authenticated. */
 export function newRecoveryCodes(proof: OwnProof): Promise<{ recoveryCodes: string[] }> {
 	return api<{ recoveryCodes: string[] }, 'POST /api/account/mfa/recovery-codes'>('/api/account/mfa/recovery-codes', {
 		method: 'POST',
@@ -129,6 +136,7 @@ export function verifyEmailCode(code: string): Promise<{ emailVerified: boolean;
 	);
 }
 
+/** POST /api/account/email/resend: mails the email-change code again; `resendAfter` is in seconds. */
 export function resendEmailCode(): Promise<{ resendAfter: number }> {
 	return api<{ resendAfter: number }, 'POST /api/account/email/resend'>('/api/account/email/resend', {
 		method: 'POST',

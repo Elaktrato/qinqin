@@ -6,6 +6,7 @@
 import { browserStorage } from './prefs';
 import { loadRailState, railMode, saveRailState, type RailTab } from './railState';
 
+/** The reader's side rail: a column on wide screens, a drawer on narrow ones, with the open tab remembered. */
 export class ReaderRailState {
 	railState = $state(loadRailState(browserStorage()));
 	viewportWidth = $state(typeof window === 'undefined' ? 0 : window.innerWidth);

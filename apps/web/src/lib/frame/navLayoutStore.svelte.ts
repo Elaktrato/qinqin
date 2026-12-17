@@ -53,6 +53,10 @@ function writeCache(storage: Storage | null, user: number | null, layout: NavLay
 	}
 }
 
+/**
+ * The person's phone navigation (#188): loaded once per user and again when the app returns to the front; set at
+ * once by Settings.
+ */
 export function createNavLayoutStore(overrides: Partial<NavLayoutStoreDeps> = {}) {
 	const deps: NavLayoutStoreDeps = { ...defaultDeps, ...overrides };
 	let layout = $state.raw<NavLayout>(defaultNavLayout());

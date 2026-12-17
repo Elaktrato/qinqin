@@ -81,6 +81,10 @@ function retryable(err: unknown): boolean {
 	return status === 408 || status === 429 || status >= 500;
 }
 
+/**
+ * The session user's saved study setups, one per workspace: answered from memory or the device cache, then refreshed
+ * from the server.
+ */
 export class StudySetups {
 	readonly #deps: StudySetupsDeps;
 	#entries = $state.raw<Record<number, SetupEntry>>({});

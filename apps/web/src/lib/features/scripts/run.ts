@@ -14,6 +14,7 @@ export interface RunState {
 	done: boolean;
 }
 
+/** A fresh run through the questions; done at once when there are none. */
 export function startRun(questions: readonly Question[]): RunState {
 	return { questions, index: 0, answered: false, ok: null, right: 0, done: questions.length === 0 };
 }

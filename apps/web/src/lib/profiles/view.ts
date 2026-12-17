@@ -33,6 +33,7 @@ const AUDIENCE_LABEL: Record<Audience, MessageKey> = {
 	everyone: 'profile.audience.everyone'
 };
 
+/** The label of a profile audience. */
 export function audienceLabel(a: Audience): string {
 	return t(AUDIENCE_LABEL[a]);
 }

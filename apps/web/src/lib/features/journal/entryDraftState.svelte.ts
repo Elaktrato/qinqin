@@ -20,6 +20,7 @@ export interface EntryDraftDeps {
 	errorText(err: unknown): string;
 }
 
+/** The editor's draft of one entry and its autosave chain; every save goes through it in order. */
 export class EntryDraft {
 	entry = $state<JournalEntry | null>(null);
 	title = $state('');

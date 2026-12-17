@@ -96,6 +96,7 @@ const LABELS: Record<string, MessageKey> = {
 	journal: 'weekly.row.journal'
 };
 
+/** The label of a weekly count row; an activity's own label, or its type when the source is unknown. */
 export function rowLabel(row: CountRow, sources: readonly ActivitySource[]): string {
 	const fixed = Object.hasOwn(LABELS, row.key) ? LABELS[row.key] : undefined;
 	if (fixed !== undefined) return t(fixed);
@@ -104,6 +105,7 @@ export function rowLabel(row: CountRow, sources: readonly ActivitySource[]): str
 	return source === undefined ? type : activityLabel(source);
 }
 
+/** A weekly count's value: a duration for seconds, the offline mark when unknown. */
 export function rowValue(row: Pick<CountRow, 'value' | 'unit'>): string {
 	if (row.value === null) return offline();
 	return row.unit === 'seconds' ? formatDuration(row.value) : String(row.value);
@@ -128,6 +130,7 @@ export function dayName(day: WeekDay, locale?: string): string {
 	return t('weekly.day.name', { date: label, state: state[day.state]() });
 }
 
+/** The days-active line, "so far" while the week runs. */
 export function daysActiveText(d: WeekSummary['daysActive'], inProgress: boolean): string {
 	if (d.of === 0) return t('weekly.daysActive.none');
 	const args = { count: d.of, active: d.active };
@@ -135,10 +138,12 @@ export function daysActiveText(d: WeekSummary['daysActive'], inProgress: boolean
 	return d.localOnly ? t('weekly.daysActive.localOnly', { text: base }) : base;
 }
 
+/** The streak line, as of the week's end once it is over. */
 export function streakText(days: number, inProgress: boolean): string {
 	return inProgress ? t('weekly.streak.text', { count: days }) : t('weekly.streak.endOfWeek', { count: days });
 }
 
+/** The goal-days line, "so far" while the week runs. */
 export function goalText(goal: { met: number; of: number }, inProgress: boolean): string {
 	if (goal.of === 0) return t('weekly.goal.none');
 	const args = { count: goal.of, met: goal.met };

@@ -10,6 +10,7 @@ import { parsePosition, type Position } from './position';
 export type RestorePlan =
 	{ kind: 'none' } | { kind: 'scroll'; target: Position } | { kind: 'navigate'; target: Position };
 
+/** Whether to scroll to the saved position, navigate to its chapter (only from chapter 0), or do nothing. */
 export function restorePlan(stored: string, chapterCount: number, urlChapter: number): RestorePlan {
 	const saved = parsePosition(stored);
 	if (!saved || saved.chapter >= chapterCount) return { kind: 'none' };

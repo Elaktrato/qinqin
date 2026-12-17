@@ -9,6 +9,7 @@ export interface OwnCodePerson {
 	emailStep?: boolean;
 }
 
+/** Which code an own-account change asks for besides the password: authenticator, recovery, emailed, or none. */
 export function ownCodeKind(person: OwnCodePerson | null | undefined): OwnCodeKind {
 	if (person?.mfa?.totp) return 'totp';
 	if ((person?.mfa?.passkeys ?? 0) > 0) return 'recovery';

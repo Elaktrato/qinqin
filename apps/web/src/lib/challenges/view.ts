@@ -27,6 +27,7 @@ const PROGRESS: Record<ChallengeKind, MessageKey> = {
 	level: 'challenges.progress.level'
 };
 
+/** The label of a challenge kind; the kind itself when it is unknown. */
 export function kindLabel(kind: ChallengeKind): string {
 	return KIND_LABELS[kind] ? t(KIND_LABELS[kind]) : kind;
 }

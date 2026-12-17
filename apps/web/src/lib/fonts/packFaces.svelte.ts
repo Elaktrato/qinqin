@@ -37,6 +37,7 @@ interface Wanted {
 	descriptors: FontFaceDescriptors;
 }
 
+/** The installed font packs' faces, registered with the FontFace API so only the slices a page uses download. */
 export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 	const deps: PackFacesDeps = { ...defaultDeps, ...overrides };
 	let faces = $state.raw<readonly InstalledFontFace[]>([]);

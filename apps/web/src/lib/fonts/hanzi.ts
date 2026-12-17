@@ -13,6 +13,7 @@ export type HanziScript = (typeof HANZI_SCRIPTS)[number];
 /** The installed pack faces, as `<face>-<script>` keys (installedFaces builds it). */
 export type InstalledFaces = ReadonlySet<string>;
 
+/** The installed font faces as `<face>-<script>` keys. */
 export function installedFaces(faces: readonly { face: string; script: string }[]): InstalledFaces {
 	return new Set(faces.map((f) => `${f.face}-${f.script}`));
 }

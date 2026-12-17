@@ -10,6 +10,10 @@ import { addStarterSet } from '#lib/features/flashcards/decks/starterSet.ts';
 import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 import { DeckUnavailable, runDefaultDecks } from './runner';
 
+/**
+ * Copies the default decks still pending for the session's workspaces (#314); answers how many it copied and never
+ * throws.
+ */
 export function copyDefaultDecks(session: Session): Promise<number> {
 	return runDefaultDecks({
 		list: pendingDefaultDecks,

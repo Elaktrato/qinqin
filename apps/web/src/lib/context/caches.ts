@@ -237,6 +237,7 @@ export class HeldValues {
 	}
 }
 
+/** The session's caches of server answers (record 0009); a new session starts with them empty. */
 export class SessionCaches {
 	/** Weekly replay timelines by log content (weekly/replay.ts timelinesFor). */
 	readonly timelines = new Map<string, Timelines>();

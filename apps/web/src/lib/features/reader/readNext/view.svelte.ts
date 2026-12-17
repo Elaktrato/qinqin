@@ -16,6 +16,10 @@ export interface ReadNextViewDeps {
 	onAnswer?: (answer: ReadNextAnswer) => void;
 }
 
+/**
+ * One "read next" list on screen (#183): asks again while the server is still counting, and keeps the last answer
+ * across reloads.
+ */
 export class ReadNextView {
 	readonly #deps: ReadNextViewDeps;
 	#status = $state<'loading' | 'ready' | 'error'>('loading');

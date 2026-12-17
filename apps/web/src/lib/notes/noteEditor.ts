@@ -16,6 +16,7 @@ export function counterText(draft: string): string {
 	return `${charsOf(draft)} / ${NOTE_MAX_CHARS}`;
 }
 
+/** Whether the note is longer than NOTE_MAX_CHARS characters. */
 export function isOverCap(draft: string): boolean {
 	return charsOf(draft) > NOTE_MAX_CHARS;
 }

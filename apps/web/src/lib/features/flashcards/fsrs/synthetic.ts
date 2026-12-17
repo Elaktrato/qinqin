@@ -5,6 +5,7 @@
 import type { Dataset } from './dataset';
 import { numberNum, replay, retrievability, type Step } from './model';
 
+/** A small seeded random generator; returns numbers in [0, 1). */
 export function mulberry32(seed: number): () => number {
 	let a = seed >>> 0;
 	return () => {
@@ -31,6 +32,7 @@ function firstGrade(rand: () => number): 1 | 2 | 3 | 4 {
 	return 4;
 }
 
+/** A synthetic review history drawn from a known weight set, for tests. */
 export function simulate(opts: SimulateOptions): Dataset {
 	const rand = mulberry32(opts.seed);
 	const w = [...opts.w];

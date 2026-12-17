@@ -57,10 +57,12 @@ export function systemsFor(ids: readonly string[]): ScriptSystem[] {
 	return ids.flatMap((id) => ALL.filter((s) => s.id === id));
 }
 
+/** The writing system with the id; undefined when there is none. */
 export function systemById(id: string): ScriptSystem | undefined {
 	return ALL.find((s) => s.id === id);
 }
 
+/** Every writing system the trainer knows. */
 export function allSystems(): readonly ScriptSystem[] {
 	return ALL;
 }

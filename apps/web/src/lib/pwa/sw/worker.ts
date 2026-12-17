@@ -105,6 +105,7 @@ export function apiOriginOf(search: string, own: string): string | null {
 	return named === null || named === own ? null : named;
 }
 
+/** Wires the service worker's install, activate, fetch, message and push handlers on the scope. */
 export function startWorker(scope: SwScope, config: WorkerConfig): void {
 	const origin = scope.location.origin;
 	const apiOrigin = apiOriginOf(scope.location.search ?? '', origin);

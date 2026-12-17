@@ -64,6 +64,7 @@ export interface CodeFailure {
 	restart: boolean;
 }
 
+/** The text shown when a sign-in challenge expired or had too many wrong codes. */
 export function challengeExpiredText(): string {
 	return t('account.otp.challengeExpired');
 }

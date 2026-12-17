@@ -15,6 +15,7 @@ export const recorderIO: RecorderIO = {
 	readCfg: () => keyedData(null).find(LOOKUP_CFG_KEY)
 };
 
+/** The session's lookup recorder and the repair checks after a Clear (#72); disposing it drops what was not written. */
 export class LookupsState {
 	readonly recorder: LookupRecorder;
 	/** The repair check after a Clear, per workspace (store.ts clearHistory). */

@@ -28,6 +28,10 @@ export function isWordToken(surface: string, lang: string): boolean {
 	return (lang === 'ja' ? JA_WORD : ZH_WORD).test(surface);
 }
 
+/**
+ * The new and learning words of a paragraph as code-point ranges; known words, function words and matches without a
+ * word character give none.
+ */
 export function wordRanges(
 	matches: readonly SegmentMatch[],
 	index: KnownIndex,

@@ -29,18 +29,23 @@ Milestones follow your feature switches (Settings → Features): with flashcards
 
 ## The card
 
-When you reach a milestone, a card appears at the top of the home page and of **Stats → Week**:
+When you reach a milestone, a card appears at the top of the home page and of your week (Progress → Overview → **Time this week**, `/stats/week`):
 
 - "Milestone reached" names up to three new milestones from the last seven days, each with its date.
-- "You have reached 14 milestones" appears instead when there are more, or older ones — for example the first time you open qinqin after this feature arrived, or after a long time offline. It names the three newest and links to the full list (**See all milestones**).
+- "You have reached 14 milestones" appears instead when there are more, or older ones: for example the first time you open qinqin after this feature arrived, or after a long time offline. It names the three newest and links to the full list (**See all milestones**, Progress → Milestones).
 
 **Dismiss** (or following the link) marks every milestone on the card as seen, also the ones it did not name; the card then goes away for good. Nothing else marks a milestone: scrolling past or opening the tab does not.
 
-The home page counts reviews, words studied, streak, days active, reading, journal entries and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
+The home page counts reviews, words studied, streak, days active, reading, journal entries and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on your week's page and on the Milestones page.
 
 ## The list
 
-**Stats → Week** has a **Milestones** section (`/stats/week#milestones`; with Stats switched off the home card has no **See all milestones** link): every milestone you have reached, newest first, the title as a plain row and the date you reached it as muted text. Ones you have not seen yet say **New**. The week's summary also has a **Milestone this week** line with the milestones of the week shown; it follows the **Previous week** and **Next week** arrows.
+**Milestones** is a page of Progress (`/stats/milestones`), reached from the overview (the line beside the month, "Goal met on 22 of 27 days · milestones"), from the home card's **See all milestones** and from your week. With Stats switched off the home card has no **See all milestones** link. The page says how many you have reached, then:
+
+- **Next up**: up to three milestones you are closest to, each with a bar and what is left ("120 to go", "3 days to go", "2 h to go"). Only reviews, words studied, days active, reading, journal entries and the current streak are offered here, and only once you have some of them.
+- **Reached**: every milestone you have reached, newest first, with the date you reached it. Ones you have not seen yet say **New**.
+
+Your week's page (`/stats/week`) lists the milestones of the week shown under **Reached this week**; it follows the **Previous week** and **Next week** arrows. The old address `/stats/week#milestones` opens the Milestones page.
 
 ## Offline, other devices and your data
 

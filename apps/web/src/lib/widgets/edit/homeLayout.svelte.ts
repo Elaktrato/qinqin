@@ -20,6 +20,10 @@ import { DEFAULT_HEATMAP_LAYOUT, saveHeatmapLayout, type HeatmapLayout } from '.
 
 export type SaveStatus = 'idle' | 'saving' | 'saved' | 'error';
 
+/**
+ * Home's layout as shown and edited (#493): changes show at once and save one at a time, with Retry and Discard
+ * after a failure.
+ */
 export class HomeLayout {
 	/** The layout Home shows: null = nothing stored, so the default. */
 	stored = $state<string[] | null>(null);

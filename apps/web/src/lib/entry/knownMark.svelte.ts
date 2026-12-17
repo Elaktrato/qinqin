@@ -10,6 +10,7 @@ export interface KnownMarkDeps {
 	shown: () => number | null;
 }
 
+/** The entry page's "I know this" mark (#361) in the current workspace. */
 export class KnownMark {
 	known = $state(false);
 	busy = $state(false);

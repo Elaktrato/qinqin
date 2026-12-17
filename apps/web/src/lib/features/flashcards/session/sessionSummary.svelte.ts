@@ -10,6 +10,7 @@ import { gradeSplit, minutesOf, nextDue, troubleCards, type TroubleRow } from '.
 import { longInterval } from './intervalText';
 import type { StudySessionController } from './sessionController.svelte';
 
+/** The study session's done board (#359), derived from the controller only. */
 export class SessionSummary {
 	readonly #s: StudySessionController;
 

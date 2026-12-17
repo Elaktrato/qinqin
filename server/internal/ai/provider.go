@@ -148,7 +148,10 @@ var (
 // BusyError is ErrBusy with the wait the provider asked for.
 type BusyError struct{ RetryAfter time.Duration }
 
-func (e *BusyError) Error() string        { return ErrBusy.Error() }
+// Error is the text of ErrBusy.
+func (e *BusyError) Error() string { return ErrBusy.Error() }
+
+// Is makes errors.Is(err, ErrBusy) hold.
 func (e *BusyError) Is(target error) bool { return target == ErrBusy }
 
 // Code maps an error to its API code, or "" when it is not one of ours.

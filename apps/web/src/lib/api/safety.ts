@@ -56,15 +56,18 @@ export interface Report {
 	resolvedAt: string | null;
 }
 
+/** GET /api/safety/blocks: the people the person blocked. */
 export async function listBlocks(): Promise<BlockedPerson[]> {
 	const out = await api<{ blocks: BlockedPerson[] }, 'GET /api/safety/blocks'>('/api/safety/blocks');
 	return Array.isArray(out?.blocks) ? out.blocks : [];
 }
 
+/** POST /api/safety/blocks: blocks a person. */
 export function blockPerson(userId: number): Promise<void> {
 	return api<void, 'POST /api/safety/blocks'>('/api/safety/blocks', { method: 'POST', body: { userId } });
 }
 
+/** DELETE /api/safety/blocks/{userId}: unblocks a person. */
 export function unblockPerson(userId: number): Promise<void> {
 	return api<void, 'DELETE /api/safety/blocks/{userId}'>(`/api/safety/blocks/${userId}`, { method: 'DELETE' });
 }
@@ -74,11 +77,13 @@ export async function sendReport(input: ReportInput): Promise<void> {
 	await api<void, 'POST /api/safety/reports'>('/api/safety/reports', { method: 'POST', body: input });
 }
 
+/** GET /api/safety/warnings: the moderation warnings the person received. */
 export async function myWarnings(): Promise<Warning[]> {
 	const out = await api<{ warnings: Warning[] }, 'GET /api/safety/warnings'>('/api/safety/warnings');
 	return Array.isArray(out?.warnings) ? out.warnings : [];
 }
 
+/** POST /api/safety/warnings/{id}/seen: marks a warning as seen. */
 export function seeWarning(id: number): Promise<void> {
 	return api<void, 'POST /api/safety/warnings/{id}/seen'>(`/api/safety/warnings/${id}/seen`, { method: 'POST' });
 }
@@ -86,6 +91,7 @@ export function seeWarning(id: number): Promise<void> {
 /** Whose queue: the server administrator's, or one group's (its group admins). */
 export type ReportScope = { kind: 'server' } | { kind: 'group'; groupId: number };
 
+/** The open or closed reports to review: server-wide (admin) or in a group. */
 export async function listReports(scope: ReportScope, status: 'open' | 'closed'): Promise<Report[]> {
 	const out =
 		scope.kind === 'server'

@@ -272,6 +272,8 @@ func (o *OpenAICompat) run(ctx context.Context, task string, cr Credentials, use
 	return model, total, calls, nil
 }
 
+// Review asks an OpenAI-compatible provider for corrections of r.Text and
+// an overall verdict, with one repair call when the reply does not decode.
 func (o *OpenAICompat) Review(ctx context.Context, cr Credentials, r ReviewRequest) (ReviewReply, error) {
 	var out reviewWire
 	msgR := reviewUserMessage(r, newNonce())
@@ -286,6 +288,8 @@ func (o *OpenAICompat) Review(ctx context.Context, cr Credentials, r ReviewReque
 	return rep, nil
 }
 
+// Suggest asks an OpenAI-compatible provider for topic ideas, with one
+// repair call.
 func (o *OpenAICompat) Suggest(ctx context.Context, cr Credentials, r SuggestRequest) (SuggestReply, error) {
 	var out suggestWire
 	msgS := suggestUserMessage(r, newNonce())
@@ -293,6 +297,8 @@ func (o *OpenAICompat) Suggest(ctx context.Context, cr Credentials, r SuggestReq
 	return SuggestReply{Items: out.Items, Model: model, Usage: usage, Calls: calls}, err
 }
 
+// Transcribe sends one photo as a data URL; any MediaType but image/jpeg is
+// ErrBadRequest. The repair turn, if needed, does not send the photo again.
 func (o *OpenAICompat) Transcribe(ctx context.Context, cr Credentials, r TranscribeRequest) (TranscribeReply, error) {
 	if r.MediaType != "image/jpeg" {
 		return TranscribeReply{}, ErrBadRequest

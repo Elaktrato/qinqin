@@ -68,6 +68,7 @@ func (f Face) Key() string { return f.Face + "/" + f.Script + " " + f.Weight + "
 // JSON path of the value it is about (faces-invalid.json).
 type FileError struct{ Code, Path string }
 
+// Error is the code and the JSON path.
 func (e *FileError) Error() string { return e.Code + " at " + e.Path }
 
 func fail(code, path string) error { return &FileError{Code: code, Path: path} }

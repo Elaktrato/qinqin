@@ -139,6 +139,9 @@ func (w converseWire) reply(model string, usage Usage, calls []CallUsage) Conver
 
 var converseRequired = []string{"reply", "annotations"}
 
+// Converse asks Claude for the partner's next message and the corrections
+// of the learner's (8000 tokens, low effort); a reply that does not decode
+// is ErrBadReply.
 func (c *Claude) Converse(ctx context.Context, cr Credentials, r ConverseRequest) (ConverseReply, error) {
 	text, model, usage, err := c.call(ctx, "converse", cr, converseSystemPrompt, converseSchema, 8000, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(converseUserMessage(r, newNonce()))})
@@ -152,6 +155,9 @@ func (c *Claude) Converse(ctx context.Context, cr Credentials, r ConverseRequest
 	return out.reply(model, usage, nil), nil
 }
 
+// Converse asks an OpenAI-compatible provider for the partner's next
+// message, with one repair call; on an error the reply still carries the
+// usage for the log.
 func (o *OpenAICompat) Converse(ctx context.Context, cr Credentials, r ConverseRequest) (ConverseReply, error) {
 	var out converseWire
 	msg := converseUserMessage(r, newNonce())
@@ -162,6 +168,8 @@ func (o *OpenAICompat) Converse(ctx context.Context, cr Credentials, r ConverseR
 	return out.reply(model, usage, calls), nil
 }
 
+// Converse asks Gemini for the partner's next message, with one repair
+// call; on an error the reply still carries the usage for the log.
 func (g *Gemini) Converse(ctx context.Context, cr Credentials, r ConverseRequest) (ConverseReply, error) {
 	var out converseWire
 	msg := converseUserMessage(r, newNonce())

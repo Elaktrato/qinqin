@@ -1,6 +1,6 @@
 # Progress (Stats) and the activity heatmap
 
-**Progress** is a place in the bottom bar on a phone and in the top bar on a wide screen (`/stats`). Its views are underline tabs filling the width: **Overview**, **Characters** (Chinese and Japanese workspaces) and **Forecast** (while flashcards are on). Progress is the Stats feature: you can switch it off for yourself in [Settings → Features](Settings-tour#features), which hides these pages and their widgets and deletes nothing.
+**Progress** is a place in the bottom bar on a phone and in the top bar on a wide screen (`/stats`). Its views are underline tabs filling the width: **Overview**, **Characters** (Chinese and Japanese workspaces), **Forecast** (while flashcards are on) and **Goals** (your [daily goals](Daily-goals)). Progress is the Stats feature: you can switch it off for yourself in [Settings → Features](Settings-tour#features), which hides these pages and their widgets and deletes nothing (Goals stays reachable, as a page of its own).
 
 - **Overview** (`/stats`) shows six parts:
   - **The characters donut**: the characters of the map's set (the grading and the levels you chose on the Characters view) by stage, with the number at **Mature or better** in the middle ("412 of 900"); it opens the map. Beside it the **day streak**, **words known** and **Recall, last 30 days** (see the numbers below).
@@ -8,10 +8,11 @@
   - **Recall by card type** (while flashcards are on): the recall of the last 30 days for each card type you repeated (words, listening, dictation, ...), as a bar with its share and the number of reviews behind it; a type with fewer than 10 repeat reviews says so instead of a share.
   - **Words known over time** (while flashcards are on): a line of the words you knew at the end of each of the last 12 weeks, the last point now (the same count as **words known**), with how many more you know now than at the start of those 12 weeks. A word counts from the review that made it known (and stops if you forget it again); a word you marked as known counts from when you marked it.
   - **Time this week**: flashcard answer time and reading time from Monday to today as one bar in the chart colours, each named with its time (the **Bar · Pie** switch shows it as a pie instead, with the same legend; your browser remembers the choice); the line links to [your week](Weekly-summary) (`/stats/week`).
-  - **The month**: one dot per day so far, its size and depth the day's share of your [daily goal](Daily-goals) (or its activity without a goal); a ring marks today and an outline a vacation day. "Goal met on 22 of 27 days" counts the days so far that are not vacation.
+  - **The month**: one dot per day so far, its size and depth the day's share of your [daily goal](Daily-goals) (or its activity without a goal); a ring marks today and an outline a vacation day. "Goal met on 22 of 27 days" counts the days so far that are not vacation; that line, beside the month's name, opens your [milestones](Milestones) (`/stats/milestones`).
 - **Characters** (`/stats/characters`) is the mastery map (below). The old address `/study/map` redirects here.
 - **Forecast** (`/stats/forecast`) is the review forecast (below).
-- **Your week** (`/stats/week`) is the [weekly summary](Weekly-summary) with your [milestones](Milestones), reached from the overview; it has a back arrow to Progress.
+- **Goals** (`/stats/goals`) is where you set and follow your [daily goals](Daily-goals).
+- **Your week** (`/stats/week`) is the [weekly summary](Weekly-summary), reached from the overview's **Time this week**; **Milestones** (`/stats/milestones`) lists your [milestones](Milestones). Both are pages with a back arrow to Progress, not tabs.
 
 ## Widgets on the home page
 
@@ -67,14 +68,14 @@ It lists every character of the language, studied or not, shaded by mastery. Jap
 
 - **Change** (beside the map's heading, "HSK 1–3 · 412 of 900 down") opens a sheet with what the map shows; each choice is saved at once for the workspace (on every device), **Done** closes the sheet.
   - **Group by**: the grading. The default is **HSK 3.0 (characters)** in a Chinese workspace and **JLPT kanji (approximate)** in a Japanese one; with neither installed (or when the grading you chose is uninstalled) it falls back to that default, else to Common (Chinese) or Grade (Japanese). Japanese: Grade (with the jinmeiyō names and "No grade"), Frequency, Strokes, "JLPT kanji (approximate)" and "JLPT words (approximate)". Chinese: Common, HK primary grade, Strokes, "HSK 3.0 (characters)" and "HSK 3.0 (words)". A word list is shown as the characters its words are written with, each at the lowest level of a word it appears in. Every other installed level scheme that is not a sample pack is offered under its name.
-  - **Levels you study** (a level list only): switch single levels off or on (HSK 1 to 3, say); the map, its heading and the overview's donut then cover only those. At least one stays on. The set is saved per list.
-  - **Include characters outside <the list>** (off by default) adds every other character as a last group.
+  - **Study levels** (a level list only): switch single levels off or on (HSK 1 to 3, say); the map, its heading and the overview's donut then cover only those. At least one stays on. The set is saved per list.
+  - **Include characters outside <the list>** (off by default: "Off: the map shows only the levels above") adds every other character as a last group.
 - With a grouping (Grade, Frequency, Strokes, Common, HK grade) every character is shown in the grouping's sections; there are no levels to choose.
 - Only the map and the overview's donut follow the grading: level sessions, the level check, courses and the Characters widget on the home page do not.
 - **Stages**: each character is a stage mark, the glyph with a short bar under it in its stage colour (one hue, light to deep: New and Learning share the lightest bar, then Young, Mature, Mastered); a character not studied yet is a muted glyph with no bar. A key names the stages. The heading counts the characters at **Mature or better**. In forced colours the bar's length tells the stage.
 - **Groups** show "n of m" at Mature or better and a stacked stage bar, and their first two rows; **Show all n** opens the rest.
 - **Show**: All, Not studied, In progress or Mastered narrows every group; **Search** by glyph, reading (toneless pinyin works), meaning, or hiragana and katakana.
-- **Cells**: hover, focus or a first tap shows the character's reading, meaning, variants, stage, score and number of cards; a second tap opens the character's stats page (`/entry/<id>/stats`: its stage and score, reviews, how often you got it right, by card kind, the words that carry it), which links on to the entry. The grid is keyboard-navigable: arrows, Home and End (row ends), Ctrl+Home and Ctrl+End (section ends); Enter opens the stats page.
+- **Cells**: hover, focus or a first tap shows the character's reading, meaning, variants, stage, score (out of 100) and number of cards, and says when all its cards are suspended; a second tap opens the character's stats page (`/entry/<id>/stats`: its stage and score, reviews, how often you got it right, by card kind, the words that carry it), which links on to the entry. The grid is keyboard-navigable: arrows, Home and End (row ends), Ctrl+Home and Ctrl+End (section ends); Enter opens the stats page.
 - **The score** is the mean, over every reviewed card whose word contains the character, of how firmly that card's schedule has settled, with a year of FSRS stability counting fully. Nothing is stored for the map: it is worked out from your cards and reviews.
 - **Practise weak characters** at the end opens a study session on the weakest characters' cards.
 - The Study setup links to the map ("View the mastery map →").

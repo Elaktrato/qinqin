@@ -24,6 +24,9 @@ func (f *Gemini) Requests() []Request {
 	return append([]Request(nil), f.seen...)
 }
 
+// ServeHTTP records the request and answers like the Gemini API: a key
+// containing "bad" is API_KEY_INVALID, the [[fake:...]] markers pick canned
+// failures, anything else a canned reply for the task the prompt names.
 func (f *Gemini) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	raw, _ := io.ReadAll(io.LimitReader(r.Body, 16<<20))
 	key := r.Header.Get("x-goog-api-key")

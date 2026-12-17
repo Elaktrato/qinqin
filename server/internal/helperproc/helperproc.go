@@ -125,6 +125,7 @@ type Cmd struct {
 // ExitError is a run that ended with a non-zero status or a signal.
 type ExitError struct{ Code int }
 
+// Error is "exit status" and the code, as os/exec writes it.
 func (e *ExitError) Error() string { return fmt.Sprintf("exit status %d", e.Code) }
 
 // Run runs c until it ends or ctx is done.

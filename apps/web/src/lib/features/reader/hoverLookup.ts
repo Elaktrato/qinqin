@@ -46,6 +46,10 @@ export interface HoverDeps {
 	hide: () => void;
 }
 
+/**
+ * The DOM-free hover lookup: decides what to fetch, when to hide the popup and what to show for the offsets the
+ * controller feeds it.
+ */
 export class HoverLookup {
 	#deps: HoverDeps;
 	/** The lookup in flight: its offset and its canceller. */

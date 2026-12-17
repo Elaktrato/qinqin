@@ -28,7 +28,7 @@ In a Chinese or Japanese workspace, **By parts** next to the search field opens 
 - **Total strokes**: narrows the result to one total stroke count (total, not residual strokes).
 - **Type a radical or part**: a typed 氵 picks radical 85; any other character is added as a part.
 
-Results are grouped by total stroke count, at most 300 at first (**Show all** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
+Results are grouped by total stroke count, at most 300 at first (**Show all N** shows the rest), and each links to its entry. The address keeps the selection (`/search/parts?r=85&p=口`), so a reload or a shared link shows the same list. A character entry links **All characters with this radical**, and a radical's own entry **Browse by stroke count**. The lookup needs no network beyond loading the character list once; it does not work offline.
 
 ## Find a character by drawing it
 
@@ -62,12 +62,12 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Everyday meanings first.** Slang, vulgar and derogatory meanings (CC-CEDICT's "(slang)", "(vulgar)" and
   "(derog.)" lines, JMdict's `vulg`, `sl` and `derog` senses, and a short list of explicit words the dictionaries
   leave unmarked, such as 黄色 "pornographic") are shown last, marked "slang", "vulgar" or "derogatory". On cards they
-  are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
+  are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show n more senses**, and lists
   that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
   them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
-  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
+  The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show n more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
   dictionary at once, in your order, each under its name (the back may scroll on a phone); only slang, vulgar and
   derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
@@ -89,6 +89,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
 - **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
+- **Character origin** (on a character's page, where the server has the origins pack): how the character's shape came about, from Wiktionary's "Glyph origin" sections: its kind (pictogram, phono-semantic compound …), its parts with their roles (meaning, sound), linked to their own entries, and the explanation, with the Wiktionary credit. Under it the character's historical forms in **Oracle bone script**, **Bronze script**, **Seal script** and **Clerical script**, as far as Wikimedia Commons' Ancient Chinese characters project has drawn them, each with its period, author and licence, drawn in the theme's text colour (the `glyph-forms` pack, #312; Sources lists the credits). Nothing shows when there is no data or no connection.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.
 - **Level badges** (HSK, JLPT and other level schemes you have installed) appear in the entry's header; word-based schemes derive badges for their characters.
@@ -135,7 +136,7 @@ Press **+** (Add to deck, its name on hover) next to an entry's title. The card 
 
 ## Lookup history
 
-**Search → Lookup history** (`/lookups`, also linked from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
+**Search → Lookup history** (`/lookups`, also linked as **Words you looked up** on the Decks page and from **Settings → Account → Your data**) lists the words you looked up in the current workspace, newest first, under the tabs **Today**, **This week** (Monday to Sunday) and **All**: each row shows the word, its first meaning, where you looked it up (book titles, lessons, search; a book you deleted reads "a removed book"), how often (`×4`) and the day of the last lookup, and whether it has **No card**, is **In study** or **Known**. The icon at the end of a row opens the entry.
 
 What counts as a lookup:
 

@@ -5,6 +5,10 @@
 
 export const HOVER_DWELL_MS = 1000;
 
+/**
+ * Counts a hover popup into the lookup history after it stayed open HOVER_DWELL_MS, or at once when the pointer
+ * enters it; once per popup (#72).
+ */
 export class DwellCounter {
 	#onCount: (entryId: number) => void;
 	#current: number | null = null;

@@ -79,6 +79,7 @@ export interface OffsiteDraft {
 	keep: number;
 }
 
+/** The off-site backup form for the stored settings; secrets start empty, with a stored secret kept unless replaced. */
 export function draftFrom(s: OffsiteSettings): OffsiteDraft {
 	return {
 		enabled: s.enabled,

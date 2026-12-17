@@ -92,8 +92,8 @@ func (a *Audience) UnmarshalJSON(b []byte) error {
 type Relation string
 
 const (
-	Self      Relation = "self"
-	Friend    Relation = "friend"
+	Self      Relation = "self"      // the viewer owns the profile
+	Friend    Relation = "friend"    // they are friends
 	Group     Relation = "group"     // one of them is a group admin of a group the other is an active member of
 	Requester Relation = "requester" // an open friend request between them, either way
 	None      Relation = "none"      // the viewer cannot open the profile

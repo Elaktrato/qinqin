@@ -18,7 +18,7 @@ The short overview is [`LICENSING.md`](https://github.com/Elaktrato/qinqin/blob/
 ## Bundled packs
 
 The image ships these under `/opt/qinqin/packs` (source: `plugins/data/`; the dictionaries, the frequency list, the
-pitch accents, the KanjiVG parts, the short meanings and the sentence packs are [remote packs](#remote-packs-release-assets),
+pitch accents, the KanjiVG parts, the short meanings, the historical character forms and the sentence packs are [remote packs](#remote-packs-release-assets),
 which the image downloads and checks when it is built):
 
 | Pack | Provides | Licence |
@@ -45,6 +45,10 @@ which the image downloads and checks when it is built):
 | Spanish–English demo dictionary (`es-demo`) | A hand-written sample | CC0 1.0 |
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
+| Japanese grammar points (OpenJLPT) (`ja-grammar-openjlpt`) | OpenJLPT's grammar points: patterns, meanings, formation, notes and example sentences | CC BY-SA 4.0 (OpenJLPT contributors) |
+| Chinese course (≈ HSK 1–4) (`zh-course`), Japanese course (≈ JLPT N5–N3) (`ja-course`) | The [courses](Courses): units, themes and reading texts written for qinqin | CC BY 4.0 |
+| Historical character forms (`glyph-forms`) | Oracle bone, bronze, seal and clerical script drawings from Wikimedia Commons (see "Historical character forms" below) | Each drawing its own: public domain, CC0, CC BY or CC BY-SA 2.0–4.0, credited per drawing |
+| Atkinson Hyperlegible (`atkinson-hyperlegible`), OpenDyslexic (`opendyslexic`) | The reading fonts for Latin text ([Appearance and themes](Appearance-and-themes)) | SIL Open Font License 1.1 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
@@ -74,7 +78,7 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 ## Remote packs (release assets)
 
 The large packs built from upstream data (the dictionaries, the example sentences, the Jiten frequency list, the
-pitch accents and the KanjiVG parts) are not in git (#421): each is a zip on a `data-*` release of qinqin, one zip a
+pitch accents, the short meanings, the KanjiVG parts and the historical character forms) are not in git (#421): each is a zip on a `data-*` release of qinqin, one zip a
 pack, so the repository does not grow with every data refresh or new language. Each zip holds the pack folder with
 its `manifest.json`, its `LICENSE` and its `ATTRIBUTION.md`, so the licence travels with the data.
 `plugins/data/remote-packs.tsv` pins every zip by its URL, size and SHA-256, and `make data` (that is,
@@ -86,8 +90,8 @@ it; a second run finds everything in place and downloads nothing. `qinqin seed` 
 seeds offline, as before.
 
 **Without internet:** download the zips the list names on another machine and run
-`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is from
-**Settings → Data** (the upload takes a zip with one pack folder).
+`go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is with
+**Upload a pack** in Server admin → Packs (the upload takes a zip with one pack folder inside).
 
 ### Refreshing a remote pack
 

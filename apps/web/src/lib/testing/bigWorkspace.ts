@@ -20,6 +20,10 @@ export interface BigWorkspace {
 	bases: Map<number, RowBase>;
 }
 
+/**
+ * A large synthetic workspace (BIG_CARDS cards by default) with reviews and entry bases, for scale tests and timings
+ * (#305).
+ */
 export function bigWorkspace(n = BIG_CARDS): BigWorkspace {
 	const cards: StudyCard[] = [];
 	const reviews: ReviewEvent[] = [];

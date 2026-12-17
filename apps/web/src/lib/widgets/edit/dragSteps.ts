@@ -37,6 +37,7 @@ export function followPointer(drag: Drag, at: { x: number; y: number }, client: 
 /** What a release does: move a widget (by its id: the layout may have changed under the drag), add one, or nothing. */
 export type Drop = { kind: 'move'; id: string; to: number } | { kind: 'add'; widget: WidgetDef; to: number } | null;
 
+/** What releasing a drag does: a move, an add, or nothing when it ends where it started. */
 export function dropOf(drag: Drag): Drop {
 	if (drag.kind === 'move') return drag.to !== drag.from ? { kind: 'move', id: drag.id, to: drag.to } : null;
 	return drag.to !== null ? { kind: 'add', widget: drag.widget, to: drag.to } : null;

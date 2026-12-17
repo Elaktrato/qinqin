@@ -88,6 +88,10 @@ function coolsDown(err: unknown): boolean {
 	);
 }
 
+/**
+ * The session's natural voice made by the server: whether it is offered, the learner's choice and a cool-down after
+ * failures.
+ */
 export class NaturalVoice implements NaturalSpeech {
 	#deps: NaturalVoiceDeps;
 	/** What GET /api/speech said this session; null until it answered. */

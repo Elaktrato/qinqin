@@ -66,6 +66,10 @@ export interface SessionDeps extends AppDeps {
 
 type Disposer = (reason: SessionEndReason) => void;
 
+/**
+ * One signed-in session (record 0009): owns every per-user cache and state object; disposing it stops their timers
+ * and listeners.
+ */
 export class Session {
 	readonly deps: SessionDeps;
 	#user = $state<number | null>(null);

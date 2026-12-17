@@ -20,6 +20,7 @@ export interface SentenceHost {
 	readonly heading: HTMLElement | null;
 }
 
+/** The entry page's example sentence actions, with the last note and error for the page to show. */
 export class EntrySentences {
 	/** The last delete, report or read failure. */
 	exampleError = $state('');

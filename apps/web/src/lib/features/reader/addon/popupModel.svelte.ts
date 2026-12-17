@@ -12,6 +12,7 @@ export interface PopupDeps {
 	fetchFn: typeof fetch;
 }
 
+/** The add-on toolbar panel's state (#372): the stored settings, the on/off switch and the token check. */
 export class PopupModel {
 	#deps: PopupDeps;
 	#settings = $state<AddonSettings>({ ...DEFAULT_SETTINGS });

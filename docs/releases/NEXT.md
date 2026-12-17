@@ -142,7 +142,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   list, pitch accents and KanjiVG parts are now zips on `data-*` releases, each with its licence and attribution
   inside, pinned by SHA-256 in `plugins/data/remote-packs.tsv`. Nothing changes for servers: the image downloads and
   checks them when it is built and still seeds offline. From a checkout, run `make data` once before seeding or
-  testing. A server without internet can install a pack's zip in Settings → Data.
+  testing. A server without internet can install a pack's zip in Server admin → Packs (**Upload a pack**).
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.

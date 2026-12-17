@@ -29,6 +29,7 @@ const (
 	Silent
 )
 
+// String returns "ok", "nan" or "silent", for logs.
 func (v Verdict) String() string {
 	switch v {
 	case OK:

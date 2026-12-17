@@ -50,6 +50,7 @@ export function listedAnnotations(all: Annotation[], anchoring: Anchoring): Anno
 	return all.filter((a) => !gone.has(a.id));
 }
 
+/** What a screen reader hears when a review arrives: how many corrections, and how many could not be placed. */
 export function reviewAnnouncement(corrections: number, missing: number): string {
 	if (corrections === 0 && missing === 0) return t('journal.review.readyNone');
 	return missing > 0
@@ -59,6 +60,7 @@ export function reviewAnnouncement(corrections: number, missing: number): string
 
 export type SaveState = 'idle' | 'dirty' | 'saving' | 'saved' | 'error';
 
+/** The autosave status line for a save state; '' while idle. */
 export function saveStatusText(state: SaveState): string {
 	switch (state) {
 		case 'dirty':
@@ -105,6 +107,7 @@ export function isEntryGone(err: unknown): boolean {
 	return err instanceof ApiError && err.status === 404;
 }
 
+/** The hint shown when the text is over the review limit (MAX_REVIEW_CHARS); '' otherwise. */
 export function tooLongHint(chars: number): string {
 	return chars > MAX_REVIEW_CHARS ? t('journal.tooLongHint', { max: formatNumber(MAX_REVIEW_CHARS) }) : '';
 }

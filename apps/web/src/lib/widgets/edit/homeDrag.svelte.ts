@@ -20,6 +20,7 @@ export interface HomeDragHooks {
 	onadd(widget: WidgetDef, to: number): void;
 }
 
+/** The pointer drag of Home's edit mode (#493): moving a widget, or dragging a hidden one in; Escape cancels. */
 export class HomeDrag {
 	drag = $state<Drag | null>(null);
 	/** The grid's element (bound by the component). */

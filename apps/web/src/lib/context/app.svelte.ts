@@ -21,6 +21,7 @@ import type { AppDeps } from './deps';
 import type { QueuedCounts } from '#lib/studycore/outbox.ts';
 import { createSession, type Session, type SessionEndReason } from './session.svelte';
 
+/** The tab's app context (record 0009): the state that outlives a sign-in, and the current session. */
 export class AppContext {
 	readonly deps: AppDeps;
 	readonly auth: Auth;
