@@ -35,12 +35,12 @@ Milestones mark how far you have come in one workspace: "1,000 reviews", "a 7-da
 | Night owl | 1, 10, 30 | days on which you studied between 11 at night and 3 in the morning |
 | Comeback | once | studying again after a week or more away (vacation days do not count as away) |
 | Friends | 1, 3, 5, 10, 25 | people you are [friends](Friends) with on this server |
-| Claps received | 1, 10, 50, 100, 250, 500 | 👏 others gave the milestones you share in a [group's feed](Group-activity-feed) |
+| Claps received | 1, 10, 50, 100, 250, 500 | 👏 others gave the milestones and decks you share in a [group's feed](Group-activity-feed) |
 | Decks others use | 1, 5, 10, 25, 50, 100 | different people who imported a deck you shared |
 | Challenges joined | 1, 5, 10, 25 | [group challenges](Group-challenges) you are taking part in |
 | Challenges completed | 1, 3, 5, 10, 25, 50 | challenges that ended with your target met (reached on the challenge's last day) |
 
-Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own. The **Community** milestones (Friends to Challenges completed) are the exception: they count what you do with other people on this server, so every workspace shows the same ones. They are there only when your account may use the social features, and only in the full list (below), as they are read from the server; offline their rows wait.
+Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own. The **Community** milestones (Friends to Challenges completed) are the exception: they count what you do with other people on this server, so every workspace shows the same ones. They are there only when your account may use the social features, and only in the full list (below), as they are read from the server; offline their rows wait. They never appear on the milestone card.
 
 Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak, level, card type, listening, speaking, dictation, writing or Big day milestones; with the Reader off no reading, texts read or reading days milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones; with Grammar off no grammar lesson milestones; with Practice off no drill answer milestones. **Days active**, the weeks, weekends, times of day and Comeback are always there. Switching a feature back on can bring a card with what you reached meanwhile.
 

@@ -1,17 +1,17 @@
 // Package socialmilestones is the counts behind the Community achievements
-// (docs/contracts/milestones/README.md "Community"): the instants at which a
-// person made each friend, received each clap on the group activity feed,
+// (docs/contracts/milestones/README.md "Community"): the learner days on which
+// a person made each friend, received each clap on the group activity feed,
 // got each importer of a deck they shared, joined each group challenge and
-// met the target of each challenge that ended. The web app turns the n-th
-// instant into the tier of n. Read on request from the social tables; nothing
-// is stored. Only the person's own rows are read.
+// met the target of each challenge that ended. The web app turns the n-th day
+// into the tier of n. Days, never instants, so nobody learns when exactly
+// someone else clapped or imported. Read on request from the social tables;
+// nothing is stored. Only the person's own rows are read.
 package socialmilestones
 
 import (
 	"context"
 	"database/sql"
 	"fmt"
-	"sort"
 	"time"
 
 	"qinqin/internal/challenges"
@@ -27,7 +27,7 @@ const (
 	ChallengesCompleted = "challenges-completed"
 )
 
-// Caps is the most instants an answer holds per family: the family's
+// Caps is the most days an answer holds per family: the family's
 // highest tier, so no list grows past what a tier can use.
 var Caps = map[string]int{
 	FriendsMade:         25,
@@ -40,11 +40,11 @@ var Caps = map[string]int{
 // Families are the family names in catalogue order.
 var Families = []string{FriendsMade, ClapsReceived, DeckImporters, ChallengesJoined, ChallengesCompleted}
 
-// Instants are, per family, the instants (RFC 3339, UTC) of its units, oldest
-// first, at most its cap.
-type Instants map[string][]string
+// Days are, per family, the person's learner days (YYYY-MM-DD) of its units,
+// oldest first, at most its cap.
+type Days map[string][]string
 
-func stamps(ctx context.Context, db *sql.DB, limit int, query string, args ...any) ([]string, error) {
+func stamps(ctx context.Context, db *sql.DB, hist studyday.History, limit int, query string, args ...any) ([]string, error) {
 	rows, err := db.QueryContext(ctx, query+` ORDER BY 1 LIMIT ?`, append(args, limit)...)
 	if err != nil {
 		return nil, err
@@ -60,14 +60,18 @@ func stamps(ctx context.Context, db *sql.DB, limit int, query string, args ...an
 		if err != nil {
 			continue // a row from before the RFC 3339 stamps: not counted
 		}
-		out = append(out, t.UTC().Format(time.RFC3339))
+		out = append(out, hist.DayOf(t).String())
 	}
 	return out, rows.Err()
 }
 
-// Of reads userID's instants at now.
-func Of(ctx context.Context, db *sql.DB, userID int64, now time.Time) (Instants, error) {
-	out := Instants{}
+// Of reads userID's days at now.
+func Of(ctx context.Context, db *sql.DB, userID int64, now time.Time) (Days, error) {
+	hist, _, err := studyday.Load(ctx, db, userID)
+	if err != nil {
+		return nil, fmt.Errorf("socialmilestones: zone: %w", err)
+	}
+	out := Days{}
 	queries := []struct {
 		family, sql string
 	}{
@@ -82,13 +86,13 @@ func Of(ctx context.Context, db *sql.DB, userID int64, now time.Time) (Instants,
 		{ChallengesJoined, `SELECT joined_at FROM challenge_members WHERE user_id = ?`},
 	}
 	for _, q := range queries {
-		s, err := stamps(ctx, db, Caps[q.family], q.sql, userID)
+		s, err := stamps(ctx, db, hist, Caps[q.family], q.sql, userID)
 		if err != nil {
 			return nil, fmt.Errorf("socialmilestones: %s: %w", q.family, err)
 		}
 		out[q.family] = s
 	}
-	done, err := completed(ctx, db, userID, now)
+	done, err := completed(ctx, db, userID, hist, now)
 	if err != nil {
 		return nil, err
 	}
@@ -97,13 +101,8 @@ func Of(ctx context.Context, db *sql.DB, userID int64, now time.Time) (Instants,
 }
 
 // completed are the challenges whose end date is before the person's today
-// and whose target the person met, each at the last second of its end date
-// in the person's learner days (so the web app's day of it is the end date).
-func completed(ctx context.Context, db *sql.DB, userID int64, now time.Time) ([]string, error) {
-	hist, _, err := studyday.Load(ctx, db, userID)
-	if err != nil {
-		return nil, fmt.Errorf("socialmilestones: zone: %w", err)
-	}
+// and whose target the person met, each on its end date.
+func completed(ctx context.Context, db *sql.DB, userID int64, hist studyday.History, now time.Time) ([]string, error) {
 	today := hist.DayOf(now)
 	rows, err := db.QueryContext(ctx, `SELECT c.start_date, c.end_date, m.workspace_id, m.kind, m.amount, m.course, m.unit
 		FROM challenge_members m JOIN challenges c ON c.id = m.challenge_id
@@ -144,10 +143,8 @@ func completed(ctx context.Context, db *sql.DB, userID int64, now time.Time) ([]
 			return nil, fmt.Errorf("socialmilestones: progress: %w", err)
 		}
 		if n >= j.target.Amount {
-			at := hist.DayStart(j.end.AddDays(1)).Add(-time.Second)
-			out = append(out, at.UTC().Format(time.RFC3339))
+			out = append(out, j.end.String())
 		}
 	}
-	sort.Strings(out)
-	return out, nil
+	return out, nil // in end-date order (the query's)
 }

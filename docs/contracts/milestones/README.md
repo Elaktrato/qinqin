@@ -5,8 +5,8 @@ Every client (web, Android) implements these rules and runs the fixtures in this
 Fixture format: see `docs/contracts/README.md`.
 
 Milestones ("1,000 reviews", "a 7-day streak", "HSK 1 complete") are **derived** from the event log and the
-schedule replay of one workspace, every time they are shown. Nothing about them is computed on the server or
-stored as a statistic. The only stored state is the fact "the learner has seen milestone X": one keyed row per
+schedule replay of one workspace, every time they are shown. Nothing about them is stored as a statistic, and only
+the Community families (below, "Community") are counted on the server. The only stored state is the fact "the learner has seen milestone X": one keyed row per
 seen milestone. **The summary card stores nothing; the seen rows are the only state** (apart from Home's one "Hide" stamp, below).
 
 Builds on: the learner's day (`study-day/`), review validity and order (`events/review-parse.json`), the `read`
@@ -34,7 +34,7 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
   by `reachedAt`, ties in catalogue order; a missing or an extra id is a failure. Decoded by `reached.test.ts` (log families) and `replayReached.test.ts`
   (replay families).
 - `community.json` — the Community families (contract 217, "Community"): each family's server cap and what it
-  counts, the answer of `GET /api/milestones/community`, and cases `{instants, reached, totals}`. Decoded by
+  counts, the answer of `GET /api/milestones/community`, and cases `{days, reached, totals}`. Decoded by
   `community.test.ts`, `server/internal/socialmilestones/contract_test.go` and
   `server/internal/api/contract_community_milestones_test.go`.
 - `course.json` — the course families (#225): cases `{name, note, history, now, course, events, expect}`: the part of
@@ -400,19 +400,23 @@ features, so they are account-wide: every workspace shows the same values.
 | Family | Thresholds | Counts (the server's instant of each unit) |
 | --- | --- | --- |
 | `friends-made` | 1, 3, 5, 10, 25 | each friend, at the friendship's start |
-| `claps-received` | 1, 10, 50, 100, 250, 500 | each clap by someone else on the person's activity feed items (#335) |
+| `claps-received` | 1, 10, 50, 100, 250, 500 | each clap by someone else on the person's activity feed items (#335: shared milestones and decks) |
 | `deck-importers` | 1, 5, 10, 25, 50, 100 | each other person, at their first import of any deck the person shared (#336) |
 | `challenges-joined` | 1, 5, 10, 25 | each group challenge the person is in, at joining (#334; leaving drops it) |
-| `challenges-completed` | 1, 3, 5, 10, 25, 50 | each challenge that ended before the person's today with their target met, at the last second of its end date in their learner days |
+| `challenges-completed` | 1, 3, 5, 10, 25, 50 | each challenge that ended before the person's today with their target met, on its end date |
 
 - `GET /api/milestones/community` (gated by `social`, 403 when denied; never cached by the service worker) answers
-  `{instants}`: per family the RFC 3339 instants of its units, oldest first, at most the family's highest tier.
-- Tier n is reached at the n-th instant, on that instant's learner day; the family's value is the number of
-  instants. A unit that goes away (a friendship ended, a challenge left, a clap taken back) is no longer counted, so
-  a tier reached before can be reached again later at another instant; a seen row keeps its first `reachedDay`.
+  `{days}`: per family the person's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest
+  tier. Days, never instants: the person learns how many claps or importers there were and on which day, not when
+  exactly someone else acted.
+- Tier n is reached on the n-th day (`at` is that day's start); the family's value is the number of days. A unit that
+  goes away is no longer counted: a friendship ended, a challenge left, and also a challenge (with the person's
+  target in it) deleted by its creator or a group admin, or gone with its group or its creator's account; a clap
+  taken back. A tier reached before can then be reached again later, on another day.
 - Only the full list (`board: true`) reads them, so Home and the Week tab never wait on the network. Offline or on
-  an error the rows stay in the list with an unknown value. A reached one that is not seen yet is on the page's card
-  like any other.
+  an error the rows stay in the list with an unknown value.
+- They are account-wide, but seen rows are a workspace's: so they are **never on a card** and get no seen row; the
+  full list shows them, reached or not, in every workspace.
 
 ## Backup and restore
 

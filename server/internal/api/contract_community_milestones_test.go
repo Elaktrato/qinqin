@@ -37,7 +37,7 @@ func TestCommunityMilestonesMatchTheContract(t *testing.T) {
 	if !slices.Equal(a, w) {
 		t.Errorf("live shape\n %v\ncontract shape\n %v", a, w)
 	}
-	in := live["instants"].(map[string]any)
+	in := live["days"].(map[string]any)
 	if friends, _ := in["friends-made"].([]any); len(friends) != 1 {
 		t.Errorf("ben's friends %v", in["friends-made"])
 	}

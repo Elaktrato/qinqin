@@ -8,7 +8,7 @@
 
 import { getLanguage } from '#lib/i18n/index.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
-import { loadCommunityInstants } from '#lib/api/communityMilestones.ts';
+import { loadCommunityDays } from '#lib/api/communityMilestones.ts';
 import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { CharRow } from '#lib/api/types.ts';
 
@@ -32,7 +32,14 @@ import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import { vacationRuns } from '#lib/studycore/vacation.ts';
 import type { Timelines } from '#lib/weekly/replay.ts';
-import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies, socialFamilies } from './catalogue';
+import {
+	MILESTONE_KEY_PREFIX,
+	courseFamilies,
+	enabledFamilies,
+	logFamilies,
+	socialFamilies,
+	isSocialId
+} from './catalogue';
 import { shownAfterHide } from '#lib/home/homePrompts.ts';
 import { board, type Board, type BoardCourse } from './board';
 import { courseNames, courseParts, courseTotals, reachedFromCourse } from './courseReached';
@@ -317,9 +324,9 @@ export async function loadMilestones(
 		// The Community families (the full list only): the server's counts; offline or refused, they keep their rows unknown.
 		let community: CommunityResult['totals'] = {};
 		if (opts.board === true && socialFamilies(all).size > 0) {
-			const instants = await loadCommunityInstants().catch(() => null);
-			if (instants !== null) {
-				const fromServer = communityReached(instants, all, day);
+			const days = await loadCommunityDays().catch(() => null);
+			if (days !== null) {
+				const fromServer = communityReached(days, all, day);
 				community = fromServer.totals;
 				reached = [...reached, ...fromServer.reached].sort((a, b) => a.at - b.at);
 			}
@@ -333,7 +340,9 @@ export async function loadMilestones(
 		}
 	}
 
-	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), {
+	// The Community milestones are account-wide: never on a workspace's card (each workspace would show them again).
+	const cardable = reached.filter((r) => !isSocialId(r.id));
+	const unseen = shownAfterHide(unseenReached(cardable, seenIds(live, pending)), {
 		levelCheck: {},
 		milestonesHiddenAt: opts.hiddenAt ?? null
 	});

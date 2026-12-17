@@ -20,7 +20,7 @@ vi.mock('#lib/api/schemes.ts', () => ({
 	getSchemeEntries: vi.fn(),
 	fetchSchemeCharacters: vi.fn()
 }));
-vi.mock('#lib/api/communityMilestones.ts', () => ({ loadCommunityInstants: vi.fn() }));
+vi.mock('#lib/api/communityMilestones.ts', () => ({ loadCommunityDays: vi.fn() }));
 vi.mock('#lib/features/courses/courseData.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/courses/courseData.ts')>()),
 	workspaceCourse: vi.fn()
@@ -37,7 +37,7 @@ import type { ReviewEvent, StudyCard, StudyHistory } from '#lib/studycore/types.
 import { givenTimelines, replayStats } from '#lib/weekly/replay.ts';
 import { workspaceCourse } from '#lib/features/courses/courseData.ts';
 import { testCourse } from '#lib/features/courses/testing/course.ts';
-import { loadCommunityInstants } from '#lib/api/communityMilestones.ts';
+import { loadCommunityDays } from '#lib/api/communityMilestones.ts';
 import { levelMilestoneId } from './catalogue';
 import { flushOnOnline, loadMilestones, markSeen } from './loadMilestones';
 import { addPending, readPending } from './seen';
@@ -689,8 +689,8 @@ describe('course milestones (#225)', () => {
 });
 
 describe('loadMilestones: the Community families (contract 217)', () => {
-	const instants = {
-		'friends-made': ['2026-11-10T10:00:00Z'],
+	const days = {
+		'friends-made': ['2026-11-10'],
 		'claps-received': [],
 		'deck-importers': [],
 		'challenges-joined': [],
@@ -698,7 +698,7 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 	};
 
 	it('the full list reads the server and shows the Community area with what is reached', async () => {
-		vi.mocked(loadCommunityInstants).mockResolvedValue(instants);
+		vi.mocked(loadCommunityDays).mockResolvedValue(days);
 		const view = await loadMilestones(ctx.session, WS, {
 			states: ctx.session.features,
 			scope: 'week',
@@ -706,7 +706,7 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 			language: 'en',
 			now: NOW
 		});
-		expect(loadCommunityInstants).toHaveBeenCalledTimes(1);
+		expect(loadCommunityDays).toHaveBeenCalledTimes(1);
 		const area = view.board?.areas.find((a) => a.area === 'community');
 		expect(area?.rows.map((r) => [r.family, r.reached, r.value])).toEqual([
 			['friends-made', 1, 1],
@@ -716,10 +716,12 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 			['challenges-completed', 0, 0]
 		]);
 		expect(ids(view.reached)).toContain('friends-made:1');
+		// Account-wide: listed, never on the workspace's card.
+		expect(view.plan.kind === 'none' || !view.plan.ids.includes('friends-made:1')).toBe(true);
 	});
 
 	it('offline the rows stay with an unknown value; without social, or off the full list, nothing is asked', async () => {
-		vi.mocked(loadCommunityInstants).mockRejectedValue(new Error('offline'));
+		vi.mocked(loadCommunityDays).mockRejectedValue(new Error('offline'));
 		const off = await loadMilestones(ctx.session, WS, {
 			states: ctx.session.features,
 			scope: 'week',
@@ -728,7 +730,7 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 			now: NOW
 		});
 		expect(off.board?.areas.find((a) => a.area === 'community')?.rows.every((r) => r.value === null)).toBe(true);
-		vi.mocked(loadCommunityInstants).mockClear();
+		vi.mocked(loadCommunityDays).mockClear();
 		await loadMilestones(ctx.session, WS, {
 			states: ctx.session.features,
 			scope: 'home',
@@ -743,7 +745,7 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 			language: 'en',
 			now: NOW
 		});
-		expect(loadCommunityInstants).not.toHaveBeenCalled();
+		expect(loadCommunityDays).not.toHaveBeenCalled();
 		expect(denied.board?.areas.some((a) => a.area === 'community')).toBe(false);
 	});
 });

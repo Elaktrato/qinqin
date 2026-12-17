@@ -7610,7 +7610,7 @@ Answer 200: [TimeZoneJSON](API-Types#timezonejson)
 
 ### GET /api/milestones/community
 
-Serves GET /api/milestones/community: the instants behind the caller's Community achievements, {instants}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the RFC 3339 instants of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.
+Serves GET /api/milestones/community: the days behind the caller's Community achievements, {days}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the caller's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.
 
 Who: Signed-in user · Token: — · Owner: self
 
@@ -7618,7 +7618,7 @@ Answer 200:
 
 ```ts
 {
-	instants: Record<string, string[]>;
+	days: Record<string, string[]>;
 }
 ```
 

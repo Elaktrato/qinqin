@@ -3,7 +3,8 @@ import fixture from '../../../../../docs/contracts/milestones/community.json';
 import { enabledFamilies, FAMILIES } from './catalogue';
 import { communityReached } from './community';
 
-const day = { dayOf: (ms: number) => new Date(ms).toISOString().slice(0, 10) };
+type Days = Readonly<Record<string, readonly string[]>>;
+const day = { dayStart: (d: string) => Date.parse(`${d}T00:00:00Z`) };
 const all = enabledFamilies({ flashcards: true, reader: true, journal: true, social: true, han: false });
 
 describe('milestones/community.json: the Community families', () => {
@@ -16,7 +17,7 @@ describe('milestones/community.json: the Community families', () => {
 	});
 
 	it.each(fixture.cases)('$name', (c) => {
-		const got = communityReached(c.instants, all, day);
+		const got = communityReached(c.days as Days, all, day);
 		expect(got.reached.map((r) => [r.id, r.day])).toEqual(c.reached);
 		expect(got.totals).toEqual(c.totals);
 	});
@@ -24,6 +25,6 @@ describe('milestones/community.json: the Community families', () => {
 	it('is off without the social permission', () => {
 		const off = enabledFamilies({ flashcards: true, reader: true, journal: true, han: false });
 		expect([...off].some((f) => FAMILIES.find((d) => d.family === f)?.source === 'social')).toBe(false);
-		expect(communityReached(fixture.cases[0]!.instants, off, day)).toEqual({ reached: [], totals: {} });
+		expect(communityReached(fixture.cases[0]!.days as Days, off, day)).toEqual({ reached: [], totals: {} });
 	});
 });

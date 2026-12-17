@@ -41042,7 +41042,7 @@
 		},
 		"/api/milestones/community": {
 			"get": {
-				"description": "Serves GET /api/milestones/community: the instants behind the caller's Community achievements, {instants}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the RFC 3339 instants of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.",
+				"description": "Serves GET /api/milestones/community: the days behind the caller's Community achievements, {days}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the caller's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.",
 				"operationId": "get_api_milestones_community",
 				"responses": {
 					"200": {
@@ -41050,7 +41050,7 @@
 							"application/json": {
 								"schema": {
 									"properties": {
-										"instants": {
+										"days": {
 											"additionalProperties": {
 												"items": {
 													"type": "string"
@@ -41061,7 +41061,7 @@
 										}
 									},
 									"required": [
-										"instants"
+										"days"
 									],
 									"type": "object"
 								}
@@ -41081,7 +41081,7 @@
 						"session": []
 					}
 				],
-				"summary": "The instants behind the caller's Community achievements, {instants}: per family…",
+				"summary": "The days behind the caller's Community achievements, {days}: per family…",
 				"tags": [
 					"milestones"
 				],

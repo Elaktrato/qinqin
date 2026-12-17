@@ -29,8 +29,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## Changed
 
 - **Community achievements.** Progress → Milestones has a new **Community** area: friends made, claps on the
-  milestones you share, people who imported your decks, and group challenges joined and completed. It appears when
-  your account may use the social features.
+  milestones and decks you share, people who imported your decks, and group challenges joined and completed. It
+  appears when your account may use the social features.
 - **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
   reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
   date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,

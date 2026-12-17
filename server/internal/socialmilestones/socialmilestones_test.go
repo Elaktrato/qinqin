@@ -48,11 +48,11 @@ func TestOf(t *testing.T) {
 		t.Fatal(err)
 	}
 	want := map[string][]string{
-		socialmilestones.FriendsMade:         {"2026-12-01T10:00:00Z", "2026-12-03T10:00:00Z"},
-		socialmilestones.ClapsReceived:       {"2026-12-05T10:00:00Z", "2026-12-06T10:00:00Z"},
-		socialmilestones.DeckImporters:       {"2026-12-08T10:00:00Z", "2026-12-10T10:00:00Z"},
-		socialmilestones.ChallengesJoined:    {"2026-12-01T08:00:00Z", "2026-12-01T09:00:00Z", "2026-12-10T08:00:00Z"},
-		socialmilestones.ChallengesCompleted: {"2026-12-07T23:59:59Z"},
+		socialmilestones.FriendsMade:         {"2026-12-01", "2026-12-03"},
+		socialmilestones.ClapsReceived:       {"2026-12-05", "2026-12-06"},
+		socialmilestones.DeckImporters:       {"2026-12-08", "2026-12-10"},
+		socialmilestones.ChallengesJoined:    {"2026-12-01", "2026-12-01", "2026-12-10"},
+		socialmilestones.ChallengesCompleted: {"2026-12-07"},
 	}
 	for _, f := range socialmilestones.Families {
 		if !slices.Equal(got[f], want[f]) {

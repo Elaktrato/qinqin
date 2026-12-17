@@ -331,6 +331,13 @@ export function socialFamilies(families: ReadonlySet<MilestoneFamily>): Set<Mile
 	return new Set(FAMILIES.filter((f) => f.source === 'social' && families.has(f.family)).map((f) => f.family));
 }
 
+const SOCIAL = new Set(FAMILIES.filter((f) => f.source === 'social').map((f) => f.family));
+
+/** isSocialId: an id of a Community family (account-wide, never on a workspace's card). */
+export function isSocialId(id: string): boolean {
+	return SOCIAL.has(id.slice(0, id.indexOf(':')) as MilestoneFamily);
+}
+
 /** The log families of a set (what home computes). */
 export function logFamilies(families: ReadonlySet<MilestoneFamily>): Set<MilestoneFamily> {
 	return new Set(FAMILIES.filter((f) => f.source === 'log' && families.has(f.family)).map((f) => f.family));
