@@ -28,6 +28,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
+  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
