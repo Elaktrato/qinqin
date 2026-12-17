@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Server admin → Problem reports → Reader keys (docs/contracts/problem-reports/): keys an administrator gives a
 	// program of their choice, such as an AI agent that turns reports into GitHub issues. A key lists the reports
-	// (without the senders) and marks them filed or closed; nothing else. The list shows each key's name, its first
+	// (without the senders) and sets their status, issue address and note; nothing else. The list shows each key's name, its first
 	// characters and when it was last used, with Revoke. A new key is shown once, with the address the program reads
 	// and an example request, ready to copy.
 	import { errorText } from '#lib/api/apiErrors.ts';

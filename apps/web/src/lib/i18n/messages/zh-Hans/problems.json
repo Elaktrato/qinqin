@@ -58,7 +58,7 @@
 	"problems.keys.createError": "无法创建密钥。",
 	"problems.keys.example": "请求示例",
 	"problems.keys.full": "已有 {max} 个密钥，这是服务器的上限。撤销一个后才能再创建。",
-	"problems.keys.intro": "把密钥交给你选择的程序，例如把报告整理成 GitHub Issue 的 AI 代理。它只能读取报告（不含发送者）并标记为已登记或已关闭，不能做其他事。",
+	"problems.keys.intro": "把密钥交给你选择的程序，例如把报告整理成 GitHub Issue 的 AI 代理。它只能读取报告（不含发送者）并设置状态、Issue 地址和备注，不能做其他事。",
 	"problems.keys.key": "密钥",
 	"problems.keys.loadError": "无法加载密钥。",
 	"problems.keys.made": "{date} 创建",

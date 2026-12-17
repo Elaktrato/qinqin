@@ -1,6 +1,7 @@
 package problemreports
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"regexp"
@@ -12,6 +13,9 @@ import (
 
 // MaxErrors is the most recent errors a report carries.
 const MaxErrors = 10
+
+// MaxDiagnosticsBytes is the most the stored JSON of the diagnostics may take (the table's CHECK).
+const MaxDiagnosticsBytes = 8192
 
 // Diagnostics are the facts about the app a person may attach to a report (docs/contracts/problem-reports/): what
 // runs where, never who or what they were studying. Each field is in a closed form; the error messages are scrubbed
@@ -95,11 +99,17 @@ func encodeDiagnostics(d *Diagnostics) (any, error) {
 	if d == nil {
 		return nil, nil
 	}
-	b, err := json.Marshal(d)
-	if err != nil {
+	var buf bytes.Buffer
+	enc := json.NewEncoder(&buf)
+	enc.SetEscapeHTML(false) // < and > of a scrubbed message stay one byte each
+	if err := enc.Encode(d); err != nil {
 		return nil, fmt.Errorf("encode diagnostics: %w", err)
 	}
-	return string(b), nil
+	out := bytes.TrimSpace(buf.Bytes())
+	if len(out) > MaxDiagnosticsBytes {
+		return nil, bad("the diagnostics are longer than %d bytes", MaxDiagnosticsBytes)
+	}
+	return string(out), nil
 }
 
 // decodeDiagnostics reads stored JSON back; a row that does not decode shows none.

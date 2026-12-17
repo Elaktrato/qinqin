@@ -58,7 +58,7 @@
 	"problems.keys.createError": "Der Schlüssel konnte nicht erstellt werden.",
 	"problems.keys.example": "Beispielanfrage",
 	"problems.keys.full": "Es gibt {max} Schlüssel, mehr hält ein Server nicht. Widerrufe einen, um einen neuen zu erstellen.",
-	"problems.keys.intro": "Gib einen Schlüssel an ein Programm deiner Wahl, etwa einen KI-Agenten, der aus Meldungen GitHub-Issues macht. Damit kann es die Meldungen lesen (ohne Absender) und als eingetragen oder geschlossen markieren. Sonst nichts.",
+	"problems.keys.intro": "Gib einen Schlüssel an ein Programm deiner Wahl, etwa einen KI-Agenten, der aus Meldungen GitHub-Issues macht. Damit kann es die Meldungen lesen (ohne Absender) und ihren Status, die Issue-Adresse und die Notiz setzen. Sonst nichts.",
 	"problems.keys.key": "Schlüssel",
 	"problems.keys.loadError": "Die Schlüssel konnten nicht geladen werden.",
 	"problems.keys.made": "erstellt am {date}",

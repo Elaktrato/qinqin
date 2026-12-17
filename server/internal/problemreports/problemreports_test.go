@@ -136,17 +136,39 @@ func TestReaderKeys(t *testing.T) {
 func TestMarkdownQuotesThePersonsWords(t *testing.T) {
 	issue := "https://github.com/o/r/issues/9"
 	md := Markdown([]Report{{
-		ID: 7, Kind: KindBug, Summary: "Write to a@b.org\tplease", Details: "line one\n# not a heading", Status: StatusFiled,
+		ID: 7, Kind: KindBug, Summary: "Write to a@b.org\tplease ![x](https://t.example/p.png)", Details: "line one\n# not a heading\n```\n<img src=x>", Status: StatusFiled,
 		IssueURL: &issue, CreatedAt: "2026-12-17T09:00:00Z",
 		Diagnostics: &Diagnostics{Version: "v1", Client: "web", Language: "en", Errors: []RecentError{
 			{At: "2026-12-17T08:59:00Z", Route: "/", Name: "TypeError", Message: "a `b`"}}},
 	}}, "2026-12-17T10:00:00Z")
-	for _, want := range []string{"## #7 Write to <email> please\n", "> line one\n> # not a heading\n", "- Issue: " + issue, "TypeError: `a 'b'`"} {
+	for _, want := range []string{
+		"## #7 Write to \\<email\\> please \\!\\[x\\]\\(https://t\\.example/p\\.png\\)\n",
+		"````text\nline one\n# not a heading\n```\n<img src=x>\n````\n",
+		"- Issue: " + issue, "TypeError: `a 'b'`",
+	} {
 		if !strings.Contains(md, want) {
 			t.Errorf("no %q in\n%s", want, md)
 		}
 	}
 	if strings.Contains(md, "a@b.org") {
 		t.Error("the address is in the export")
+	}
+}
+
+// Diagnostics whose stored JSON would pass the table's 8 KiB are refused as input, never a failed insert.
+func TestOversizedDiagnosticsAreRefused(t *testing.T) {
+	s, ann := newStore(t)
+	errs := make([]RecentError, MaxErrors)
+	for i := range errs {
+		errs[i] = RecentError{At: "2026-12-17T09:00:00Z", Route: "/" + strings.Repeat("a", 199), Name: strings.Repeat("E", 64),
+			Message: strings.Repeat(`"`, 300)}
+	}
+	in := Input{Kind: KindBug, Summary: "x", Diagnostics: &Diagnostics{Version: "v1", Client: "web", Language: "en", Errors: errs}}
+	if _, err := s.Submit(context.Background(), ann, in); !errors.Is(err, ErrInput) {
+		t.Fatalf("oversized diagnostics: %v, want ErrInput", err)
+	}
+	in.Diagnostics.Errors = errs[:2]
+	if _, err := s.Submit(context.Background(), ann, in); err != nil {
+		t.Fatalf("two errors: %v", err)
 	}
 }

@@ -4,7 +4,7 @@ People tell this server's administrators about a problem in the app from **Setti
 GitHub account: a kind, a one-line summary, what happened in their own words and, when they agree, the app's
 diagnostics. Reports wait in **Settings → Server admin → Problem reports** with a status. An administrator who wants
 an AI (or any program) to turn them into GitHub issues makes a **reader key** for it: the key lists the reports and
-marks them filed or closed, and does nothing else.
+sets their status, issue address and note, and does nothing else.
 
 ## The report
 
@@ -48,7 +48,7 @@ tile shows the count of new ones (`queues.newProblemReports` of the dashboard).
 | `GET /api/admin/problem-reports` | admin | `{reports: [{report, reporter}]}`; `reporter` is `{id, name}`, null once the account is gone |
 | `PATCH /api/admin/problem-reports/{id}` | admin | `{status?, issueUrl?, note?}`: a member left out is unchanged; `issueUrl` `""` clears it; 200 `{report: {report, reporter}}` |
 | `DELETE /api/admin/problem-reports/{id}` | admin | 204 |
-| `GET /api/admin/problem-reports/export` | admin | the page (default limit 500) as one Markdown file, a download: no reporter, email addresses as `<email>`, the person's words quoted |
+| `GET /api/admin/problem-reports/export` | admin | the page (default limit 500) as one Markdown file, a download: no reporter, email addresses as `<email>`; everything people wrote is inert (the summary with Markdown and HTML characters backslash-escaped, the details and the note in fenced code blocks longer than any backtick run in them, error messages in code spans) |
 | `GET /api/admin/problem-reports/keys` | admin | `{keys: [{id, name, hint, createdAt, lastUsedAt}]}`, never a key |
 | `POST /api/admin/problem-reports/keys` | admin | `{name}` (1 to 60 characters): 201 `{key, info}`; the key is in this answer only. At most 5 keys (409 `problem_report_limit`) |
 | `DELETE /api/admin/problem-reports/keys/{id}` | admin | 204; the key stops working at once |
@@ -64,13 +64,14 @@ A reader key is `qq_prk_` and 64 lowercase hex digits, sent as `Authorization: B
 SHA-256 and its first 6 hex digits (`hint`) and the time of its last use. The reader routes are `access: public` and
 check the key themselves (like the unsubscribe token): no session and no access token opens them, and a missing,
 wrong or revoked key is 401 `reader_key_invalid` with `WWW-Authenticate: Bearer realm="problem-reports"`. Wrong keys
-spend the sign-in budget of the client address (429 `rate_limited`); a good key gives its token back. Personal access
+spend the sign-in budget of the client address (429 `rate_limited`); a good key gives its token back. Every accepted
+request records the key's last use (`lastUsedAt`), during maintenance too. Personal access
 tokens have no admin scope on purpose; a reader key reaches these two routes only.
 
 ## Audit and accounts
 
-`problem_report_updated` (detail `problemReportId`, `to` the new status; `keyId` and actor `reader-key` when a key
-changed it), `problem_report_deleted`, `problem_report_key_created`, `problem_report_key_revoked` (`keyId`). Never the
+`problem_report_updated` (detail `problemReportId`, `to` the new status; `keyId` and actor `reader-key` when a reader
+key changed it), `problem_report_deleted`, `problem_report_key_created`, `problem_report_key_revoked` (`keyId`). Never the
 person's text, the note, the issue address or a key's name.
 
 A deleted account's reports stay, without the reporter; they are not in the personal export (they were told to this

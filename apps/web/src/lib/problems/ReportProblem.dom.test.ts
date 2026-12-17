@@ -14,6 +14,7 @@ import ReportProblem from './ReportProblem.svelte';
 
 let ctx: TestContext = testContext();
 let sent: Record<string, unknown>[] = [];
+let nextId = 9;
 const own = (id: number, extra: Record<string, unknown> = {}) => ({
 	id,
 	kind: 'bug',
@@ -27,6 +28,7 @@ const own = (id: number, extra: Record<string, unknown> = {}) => ({
 beforeEach(() => {
 	ctx = testContext();
 	sent = [];
+	nextId = 9;
 	sessionStorage.clear();
 	vi.mocked(api).mockImplementation((async (
 		url: string,
@@ -34,7 +36,7 @@ beforeEach(() => {
 	) => {
 		if (url === '/api/problem-reports' && opts?.method === 'POST') {
 			sent.push(opts.body ?? {});
-			return { report: own(9, { summary: opts.body?.summary }) };
+			return { report: own(nextId++, { summary: opts.body?.summary }) };
 		}
 		if (url === '/api/problem-reports') {
 			return { reports: [own(1, { status: 'filed', issueUrl: 'https://github.com/o/r/issues/5' })] };

@@ -29,7 +29,8 @@ summary, words, diagnostics and who sent it (only you see the sender; it never l
 reader key). Mark it **seen**, **filed** (paste the issue's address) or **closed**, add a note, or delete it.
 
 **Export for an AI** downloads the open reports as one Markdown file: no sender, email addresses replaced by
-`<email>`, each person's words quoted. Paste it into any AI chat and ask it to draft issues.
+`<email>`, each person's words in a code block so nothing in them renders as a link or an image. Paste it into any
+AI chat and ask it to draft issues.
 
 ## Letting an AI file the issues
 

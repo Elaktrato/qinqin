@@ -58,7 +58,7 @@
 	"problems.keys.createError": "No se pudo crear la clave.",
 	"problems.keys.example": "Ejemplo de petición",
 	"problems.keys.full": "Hay {max} claves, el máximo que guarda un servidor. Revoca una para crear otra.",
-	"problems.keys.intro": "Da una clave a un programa que elijas, como un agente de IA que convierta los informes en incidencias de GitHub. Con ella puede ver los informes (sin quién los envió) y marcarlos como registrados o cerrados. Nada más.",
+	"problems.keys.intro": "Da una clave a un programa que elijas, como un agente de IA que convierta los informes en incidencias de GitHub. Con ella puede ver los informes (sin quién los envió) y cambiar su estado, la dirección de la incidencia y la nota. Nada más.",
 	"problems.keys.key": "Clave",
 	"problems.keys.loadError": "No se pudieron cargar las claves.",
 	"problems.keys.made": "creada el {date}",

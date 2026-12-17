@@ -217,6 +217,9 @@ func (in *Input) Clean() error {
 		if err := in.Diagnostics.check(); err != nil {
 			return err
 		}
+		if _, err := encodeDiagnostics(in.Diagnostics); err != nil {
+			return err
+		}
 	}
 	in.Summary, in.Details = summary, details
 	return nil
@@ -397,9 +400,11 @@ func (s *Store) Get(ctx context.Context, id int64) (InboxReport, error) {
 
 func audit(ctx context.Context, ex dbx.Execer, action string, by Actor, detail map[string]any) error {
 	e := auth.AuditEvent{Action: action, ActorID: by.UserID, Detail: detail}
-	if by.UserID == 0 {
+	if by.UserID == 0 && by.KeyID != 0 {
 		e.ActorName = "reader-key"
-		detail["keyId"] = by.KeyID
+		if _, named := detail["keyId"]; !named {
+			detail["keyId"] = by.KeyID
+		}
 	}
 	return auth.Audit(ctx, ex, e)
 }

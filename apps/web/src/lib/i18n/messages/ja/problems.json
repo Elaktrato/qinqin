@@ -58,7 +58,7 @@
 	"problems.keys.createError": "キーを作成できませんでした。",
 	"problems.keys.example": "リクエストの例",
 	"problems.keys.full": "キーは上限の {max} 個あります。新しく作るには 1 つ無効にしてください。",
-	"problems.keys.intro": "報告を GitHub の Issue にする AI エージェントなど、あなたが選んだプログラムにキーを渡します。そのプログラムは報告の一覧を読み（送信者は含みません）、登録済みや完了にできます。それ以外はできません。",
+	"problems.keys.intro": "報告を GitHub の Issue にする AI エージェントなど、あなたが選んだプログラムにキーを渡します。そのプログラムは報告の一覧を読み（送信者は含みません）、状態・Issue の URL・メモを設定できます。それ以外はできません。",
 	"problems.keys.key": "キー",
 	"problems.keys.loadError": "キーを読み込めませんでした。",
 	"problems.keys.made": "{date} 作成",

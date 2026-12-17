@@ -46,15 +46,24 @@
 		});
 	}
 
-	// What "Attach app details" sends, worked out when the form opens (the errors as of now).
-	const preview = diagnostics();
+	// What "Attach app details" sends: worked out when the form opens and again at each send, so the list shows
+	// what the last body carried (or will carry).
+	let preview = $state(diagnostics());
 	const summaryLong = $derived(Array.from(summary).length > MAX_SUMMARY);
 	const detailsLong = $derived(Array.from(details).length > MAX_DETAILS);
-	const input = $derived(problemInput({ kind, summary, details, attach }, diagnostics));
+	const input = $derived(problemInput({ kind, summary, details, attach }, () => preview));
+
+	/** merge: `fresh` first, then the rest without a second copy of any of them. */
+	function merge(fresh: OwnProblem[], rest: OwnProblem[]): OwnProblem[] {
+		const ids = new Set(fresh.map((r) => r.id));
+		return [...fresh, ...rest.filter((r) => !ids.has(r.id))];
+	}
 
 	async function load(): Promise<void> {
 		try {
-			mine = await myProblems();
+			const list = await myProblems();
+			// A report sent while the list was on its way stays.
+			mine = merge(list, mine).sort((a, b) => b.id - a.id);
 			phase = 'ready';
 		} catch {
 			phase = 'error';
@@ -68,9 +77,15 @@
 		busy = true;
 		error = '';
 		notice = '';
+		preview = diagnostics();
+		const body = problemInput({ kind, summary, details, attach }, () => preview);
+		if (body === null) {
+			busy = false;
+			return;
+		}
 		try {
-			const sent = await sendProblem(input);
-			mine = [sent, ...mine];
+			const sent = await sendProblem(body);
+			mine = merge([sent], mine);
 			phase = 'ready';
 			summary = '';
 			details = '';
@@ -117,6 +132,10 @@
 						language: preview.language,
 						study: preview.studyLanguage || '–'
 					})}
+				</li>
+				<li>
+					{preview.online ? t('problems.facts.online') : t('problems.facts.offline')} ·
+					{preview.installed ? t('problems.facts.installed') : t('problems.facts.browser')}
 				</li>
 				<li>{t('problems.facts.errors', { count: preview.errors.length })}</li>
 			</ul>

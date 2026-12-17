@@ -58,7 +58,7 @@
 	"problems.keys.createError": "The key could not be made.",
 	"problems.keys.example": "Example request",
 	"problems.keys.full": "There are {max} keys, the most a server keeps. Revoke one to make another.",
-	"problems.keys.intro": "Give a key to a program you choose, such as an AI agent that turns reports into GitHub issues. With it, the program can list the reports (without who sent them) and mark them filed or closed. Nothing else.",
+	"problems.keys.intro": "Give a key to a program you choose, such as an AI agent that turns reports into GitHub issues. With it, the program can list the reports (without who sent them) and set their status, issue address and note. Nothing else.",
 	"problems.keys.key": "Key",
 	"problems.keys.loadError": "The keys could not be loaded.",
 	"problems.keys.made": "made {date}",

@@ -3,7 +3,7 @@
 -- their account is gone: the report stays, without them). kind and status are fixed codes; diagnostics is the JSON of
 -- the scrubbed facts the person agreed to attach (NULL: none). issue_url is the issue the report was filed as (an
 -- https address). The reader keys let a program the administrator chose (an AI that files the issues) read the
--- reports and mark them, without an admin session: only the SHA-256 of a key is kept, its last characters as hint.
+-- reports and mark them, without an admin session: only the SHA-256 of a key is kept, its first 6 hex digits as hint.
 CREATE TABLE problem_reports (
     id INTEGER PRIMARY KEY,
     created_by INTEGER REFERENCES users(id) ON DELETE SET NULL,
