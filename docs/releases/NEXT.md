@@ -31,12 +31,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
   comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
   reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in
-  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before keep their sentence. Your own
-  sentences now also come first on the word's page.
+  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before
+  keep their sentence. Your own sentences now also come first on the word's page.
 - **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
   its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
   the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
   run the bundled re-seed after the update to get them.
+- **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
+  the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
@@ -200,6 +202,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
   the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
   **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
+- **Every API route is documented, generated from the code.** The new wiki pages
+  [API endpoints](https://github.com/Elaktrato/qinqin/wiki/API-Endpoints) and
+  [API types](https://github.com/Elaktrato/qinqin/wiki/API-Types) say what each route does, who may call
+  it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
+  clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
+  CI fails on a route without a description.
 
 ## Security
 

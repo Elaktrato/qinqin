@@ -154,7 +154,8 @@ jobs:
       - name: Schema page
         working-directory: server
         run: go run ./tools/schemadoc --check
-      # The TypeScript API types generated from the route table (#458).
+      # The TypeScript API types and the OpenAPI document generated from the route table (#458); also fails on a
+      # route whose handler has no doc comment saying what it does.
       - name: API types
         working-directory: server
         run: go run ./tools/apitypes --check

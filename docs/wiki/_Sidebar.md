@@ -66,6 +66,8 @@
 
 - [API overview](API-Overview)
 - [API reference](API-Reference)
+- [API endpoints](API-Endpoints)
+- [API types](API-Types)
 - [API routes](API-Routes)
 - [API errors](API-Errors)
 - [API access tokens](API-Access-tokens)

@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 	"time"
+	"unicode"
 	"unicode/utf8"
 
 	"qinqin/internal/strokes"
@@ -30,7 +31,7 @@ func (s *dictAPI) handleStrokeFile(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	cp, err := strconv.ParseUint(m[1], 16, 32)
-	if err != nil || !utf8.ValidRune(rune(cp)) { // surrogates and beyond U+10FFFF
+	if err != nil || cp > unicode.MaxRune || !utf8.ValidRune(rune(cp)) { // surrogates and beyond U+10FFFF
 		writeError(w, http.StatusNotFound, "not_found", "No such stroke file.")
 		return
 	}
