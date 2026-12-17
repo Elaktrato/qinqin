@@ -100,7 +100,8 @@ export const PAGES: PageEntry[] = [
 			'dictionary',
 			'dictionary-add',
 			'admin',
-			'about'
+			'about',
+			'report'
 		]
 	},
 	{

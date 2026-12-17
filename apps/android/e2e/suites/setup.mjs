@@ -154,7 +154,7 @@ export async function run(ctx) {
 				);
 				const notes = await ctx.cdp.eval('document.getElementById("notes").innerText');
 				screenshot('02-address-checked');
-				if (!/plain http|http/i.test(notes) || !/Found qinqin/.test(notes))
+				if (!/plain http|http/i.test(notes) || !/Found a qinqin server/.test(notes))
 					throw new Error(`unexpected notes: ${notes}`);
 				// The click recreates the activity: answer first, click in the next task (a reply raced the destroyed page).
 				await ctx.cdp.eval(

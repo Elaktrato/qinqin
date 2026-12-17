@@ -6,6 +6,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { writeCoachNote, type CoachNote } from '#lib/api/coach.ts';
 	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { onStudyChange, touches } from '#lib/studycore/data.ts';
 	import Button from '#lib/ui/Button.svelte';
@@ -132,7 +133,7 @@
 				</figure>
 			{/if}
 		</div>
-		{#if note === null && available}
+		{#if note === null && available && aiOn(session.features.list)}
 			<div>
 				<Button busy={writing} onclick={() => void write()}>
 					{writing ? t('weekly.coach.writing') : t('weekly.coach.write')}

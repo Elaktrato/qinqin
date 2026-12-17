@@ -86,14 +86,16 @@
 {#if outdated}
 	<div class="outdated">
 		<p>{t('journal.editor.outdated')}</p>
-		<Button
-			variant="plain"
-			onclick={onreview}
-			disabled={reviewing || !reviewGate.enabled}
-			aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
-		>
-			{t('journal.editor.reviewAgain')}
-		</Button>
+		{#if !reviewGate.off}
+			<Button
+				variant="plain"
+				onclick={onreview}
+				disabled={reviewing || !reviewGate.enabled}
+				aria-describedby={reviewGate.hint ? 'review-hint' : undefined}
+			>
+				{t('journal.editor.reviewAgain')}
+			</Button>
+		{/if}
 	</div>
 {/if}
 {#if phone && sheetCount > 0}
@@ -130,7 +132,7 @@
 </p>
 <div class="actions">
 	<Button variant="plain" onclick={onedit}>{t('journal.editor.edit')}</Button>
-	{#if !outdated}
+	{#if !outdated && !reviewGate.off}
 		<Button variant="plain" onclick={onreview} disabled={reviewing || !reviewGate.enabled}>
 			{t('journal.editor.reviewAgain')}
 		</Button>

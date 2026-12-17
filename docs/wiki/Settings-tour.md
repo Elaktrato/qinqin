@@ -55,6 +55,10 @@ Per workspace: romanisation and tones; **Visual aids** has its own screen under 
 
 Switch **Decks** (flashcards), the **Reader**, the **Journal**, **Grammar**, **Scripts**, **Practice** (the drills), **Courses** or **Stats** off for yourself. A switched-off feature's page, navigation link and widgets are hidden for you only; nothing is deleted, and reviews and reading time from another device still count in your stats and goals. Switch it back on at any time.
 
+**AI features**, the last switch, hides everything the AI does for you: the Journal's corrections, ideas, follow-up questions and *Talk it through*, AI reading of photos and scanned PDFs (they are read offline), the Reader's comprehension check, AI example sentences and sentence translations, the translation drill, the weekly coach's note, AI voices and the pronunciation check. Corrections and sentences the AI made before stay. Your AI keys under Settings → AI stay as they are.
+
+**Practice drills**, under the features, shows or hides each drill of the current workspace's language in Practice (Setup hides the drills of the goals you did not pick). Hiding a drill deletes nothing: its answers still count.
+
 **Applies to** chooses where a switch counts. The current workspace (by its name, the default) switches a feature in
 that workspace only: a Japanese workspace can keep Scripts and Courses while a Chinese one hides them. **All
 workspaces** sets the default, which every workspace follows until you switch the feature there yourself. A feature
@@ -99,4 +103,8 @@ The admin home shows the server totals and groups the sections in three rows: **
 
 ## About and licences
 
-The version of this server's qinqin, the source code, where the dictionary data comes from (with the licences), **All sources and licences** (the Sources page), and the app on this device (install, offline use).
+The version of this server's qinqin, the source code, where the dictionary data comes from (with the licences), **All sources and licences** (the Sources page), **Report a problem**, and the app on this device (install, offline use).
+
+## Report a problem
+
+Tell the server's administrators about something that does not work, wrong content or an idea, without a GitHub account; with your consent the app's details go along (no account, no study content). **Your reports** shows what became of each. See [Problem reports](Problem-reports).

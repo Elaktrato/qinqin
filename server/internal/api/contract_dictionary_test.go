@@ -3,6 +3,7 @@ package api_test
 import (
 	"bytes"
 	"context"
+	"database/sql"
 	"encoding/json"
 	"fmt"
 	"maps"
@@ -18,6 +19,7 @@ import (
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/pack"
+	"qinqin/internal/packs"
 )
 
 // The route answers #419 added to docs/contracts/ (dictionary/ and the
@@ -175,6 +177,7 @@ func TestContractDictionaryLookup(t *testing.T) {
 // dictSeed is the server of the dictionary fixtures: seedEntries, the words
 // 好好 (its characters) and its homophone 郝郝, a levels pack with 好 at level 1 and the signed-in ann.
 type dictSeed struct {
+	db                        *sql.DB
 	url, ann                  string
 	hao, haohao, fu, nu, suru int64
 }
@@ -195,7 +198,7 @@ func seedDictionary(t *testing.T) dictSeed {
 		t.Fatal(err)
 	}
 	return dictSeed{
-		url: ts.URL, ann: registerUser(t, ts.URL, "ann", ""),
+		db: sqlDB, url: ts.URL, ann: registerUser(t, ts.URL, "ann", ""),
 		hao: lexID(t, sqlDB, "zh", "character", "好"), haohao: lexID(t, sqlDB, "zh", "word", "好好"),
 		fu: lexID(t, sqlDB, "zh", "character", "复"), nu: lexID(t, sqlDB, "zh", "character", "女"),
 		suru: lexID(t, sqlDB, "ja", "word", "j:1157170"),
@@ -258,6 +261,11 @@ func TestContractDictionaryLists(t *testing.T) {
 	check("characters.json", "characters", "GET", "/api/characters?language=zh", "", nil)
 	check("characters.json", "stale", "GET", "/api/characters?language=ja", "", nil)
 	check("entry-bases.json", "withExtras", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao, d.haohao, d.suru}, "with": []string{"glosses", "levels"}})
+	// "with": ["pitch"]: する has a pitch pack row (heiban), 好 is Chinese (no kana reading, []).
+	if _, err := packs.Import(context.Background(), d.db, writePitch(t, "p", "P", "ja", "CC0-1.0", []string{"為る\tする\t0"})); err != nil {
+		t.Fatal(err)
+	}
+	check("entry-bases.json", "withPitch", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.suru, d.hao}, "with": []string{"pitch"}})
 	check("entry-bases.json", "plain", "POST", "/api/entries/bases", d.ann, map[string]any{"ids": []int64{d.hao}})
 	check("homophones.json", "homophones", "GET", idPath("/api/entries/", d.haohao, "/homophones"), d.ann, nil)
 	check("schemes.json", "schemes", "GET", "/api/schemes", "", nil)

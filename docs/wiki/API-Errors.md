@@ -74,6 +74,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `group_name_taken` | 409 | Another group already has this name (names compare case-folded, #313). |
 | `group_locked` | 409 | A member tried to leave a locked group (#313); a group admin unlocks it or removes them. |
 | `invalid_inactivity_policy` | 422 | The inactive account policy (#341) breaks a rule; the body carries rule: warn_range, disable_range, delete_range, no_action, order or groups (docs/contracts/inactivity/policy.json). |
+| `reader_key_invalid` | 401 | The problem reports' reader routes got no reader key, or one the server does not hold (revoked, mistyped). Never a session's error: the web app does not call these routes (docs/contracts/problem-reports/). |
+| `problem_report_limit` | 409 | A person has 20 problem reports waiting as new, the server keeps 5,000 reports, or it holds 5 reader keys (docs/contracts/problem-reports/). |
 | `announcement_limit` | 409 | Announcements (#320): the server keeps 200 announcements and each group 50; delete old ones first. |
 | `last_group_admin` | 409 | The group's last group admin tried to leave (#313); the server admin names another group admin first. |
 | `permission_denied` | 403 | The caller's groups do not allow this (#319, group-permissions/keys.json): a group denies the permission, or no group allows it and the server default is off. The body carries permission (the key). Answered before the body is read on a wholly gated route; anonymous callers still get unauthorized. |
@@ -155,8 +157,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
 | `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
-| `no_hearing` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
-| `no_hearing_server` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
+| `no_hearing` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe and /api/hearing/subtitles: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
+| `no_hearing_server` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe and /api/hearing/subtitles: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |
@@ -174,9 +176,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. Comprehension questions: the passage, or the answer judged, is blank. |
 | `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar and POST /api/admin/branding/logo: the picture is larger than 5 MB. |
 | `unsupported_image` | 415 | POST /api/journal/photos, POST /api/account/avatar and POST /api/admin/branding/logo: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
-| `unsupported_audio` | 415 | POST /api/hearing and /api/hearing/transcribe: not a 16 kHz mono 16-bit PCM WAV (judged by the content, #430). |
-| `recording_too_long` | 413 | POST /api/hearing: the recording is longer than 15 seconds or larger than 481,024 bytes; POST /api/hearing/transcribe: longer than 60 seconds or larger than 1,921,024 bytes (#430). |
-| `recording_too_short` | 422 | POST /api/hearing and /api/hearing/transcribe: the recording is shorter than 0.3 seconds (#430). |
+| `unsupported_audio` | 415 | POST /api/hearing, /api/hearing/transcribe and /api/hearing/subtitles: not a 16 kHz mono 16-bit PCM WAV (judged by the content, #430). |
+| `recording_too_long` | 413 | POST /api/hearing: the recording is longer than 15 seconds or larger than 481,024 bytes; POST /api/hearing/transcribe: longer than 60 seconds or larger than 1,921,024 bytes; POST /api/hearing/subtitles: longer than 30 seconds or larger than 961,024 bytes (#430). |
+| `recording_too_short` | 422 | POST /api/hearing, /api/hearing/transcribe and /api/hearing/subtitles: the recording is shorter than 0.3 seconds (#430). |
 | `animated_image` | 415 | POST /api/account/avatar and POST /api/admin/branding/logo: an animated picture (APNG or animated WebP); only still pictures can be a profile picture or a logo. |
 | `image_too_large` | 422 | POST /api/journal/photos and POST /api/recognize: the picture has more than 25 megapixels or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). POST /api/account/avatar and POST /api/admin/branding/logo: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
 | `conversation_full` | 409 | Journal conversation partner: the conversation holds the maximum of 50 messages; save it or start a new one. |

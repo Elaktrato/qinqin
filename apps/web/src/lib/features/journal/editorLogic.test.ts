@@ -30,6 +30,16 @@ function ann(id: string): Annotation {
 }
 
 describe('aiButtonGate', () => {
+	it('with the AI switch off hides the control: no hint, no settings link, whatever the server says', () => {
+		for (const available of [true, false, null])
+			expect(aiButtonGate({ available, banner: 'x', chars: 10, forReview: true, off: true })).toEqual({
+				enabled: false,
+				hint: null,
+				settingsLink: false,
+				off: true
+			});
+	});
+
 	it('enables Review when AI works and the text fits', () => {
 		expect(aiButtonGate({ available: true, banner: null, chars: 100, forReview: true })).toEqual({
 			enabled: true,

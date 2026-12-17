@@ -4,7 +4,8 @@ import type { HandleClientError } from '@sveltejs/kit/hooks';
 import { version } from '$app/env';
 import { installDefaultPolicy } from '#lib/security/trustedTypes.ts';
 import { retryFailedStart } from '#lib/pwa/bootRetry.ts';
-import { appReporter } from '#lib/errors/report.ts';
+import { appReporter, buildReport, type ClientErrorReport } from '#lib/errors/report.ts';
+import { rememberError } from '#lib/errors/recent.ts';
 import { isShell } from '#lib/native/shell.ts';
 import { bundledServer } from '#lib/native/bundled.ts';
 import { setApiOrigin } from '#lib/api/origin.ts';
@@ -19,7 +20,22 @@ export const init = async (): Promise<void> => {
 	setApiOrigin(await bundledServer());
 };
 
-const report = appReporter(version, () => (isShell() ? 'android' : 'web'));
+const client = () => (isShell() ? 'android' : 'web');
+const remember = (r: ClientErrorReport) => rememberError(r, new Date());
+const report = appReporter(version, client, remember);
+
+/**
+ * Errors outside SvelteKit's rendering (an event handler that threw, a promise nobody awaited) break no page and are
+ * not sent; they are only remembered for a problem report (lib/errors/recent.ts), without a route.
+ */
+if (typeof window !== 'undefined') {
+	window.addEventListener('error', (e) => {
+		if (e.error) remember(buildReport(e.error, null, version, client()));
+	});
+	window.addEventListener('unhandledrejection', (e) => {
+		if (e.reason instanceof Error) remember(buildReport(e.reason, null, version, client()));
+	});
+}
 
 /**
  * Every error SvelteKit catches. A first import that failed before the app started (the root layout's interface

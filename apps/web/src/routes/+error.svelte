@@ -4,7 +4,8 @@
 	// Reload, with Home in its line; never the error itself or a stack (the client hook reported it to the server log,
 	// hooks.client.ts). It never reloads on its own: only the person's Reload does, so it cannot loop. The boot retry
 	// (static/boot/retry.js, #444) keeps reloading a failed start before the app has started, as before. A 404 is the
-	// app's not-found state with Home.
+	// app's not-found state with Home. Under an error, Report a problem (lib/problems) can carry the error to the
+	// administrators: the client hook remembered it (lib/errors/recent.ts).
 	import { page } from '$app/state';
 	import { t } from '#lib/i18n/index.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
@@ -31,5 +32,6 @@
 		>
 			<Msg key="common.errorPage.text">{#snippet link(text: string)}<a href="/">{text}</a>{/snippet}</Msg>
 		</StateNote>
+		<p><a href="/settings?tab=report">{t('common.errorPage.report')}</a></p>
 	{/if}
 </div>

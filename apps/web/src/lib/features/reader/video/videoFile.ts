@@ -39,3 +39,16 @@ export async function sha256Hex(file: Blob): Promise<string | null> {
 	const sum = new Uint8Array(await subtle.digest('SHA-256', await file.arrayBuffer()));
 	return Array.from(sum, (b) => b.toString(16).padStart(2, '0')).join('');
 }
+
+/** File name endings of audio files (a podcast episode, a recording): the player then has no picture to show. */
+const AUDIO_NAME = /\.(mp3|m4a|m4b|aac|oga|ogg|opus|wav|flac|weba|amr|mka)$/i;
+
+/** isAudioName: a file named as an audio file (the library row of a saved text has only the name). */
+export function isAudioName(name: string): boolean {
+	return AUDIO_NAME.test(name);
+}
+
+/** isAudioFile: an audio file by its type, else by its name. */
+export function isAudioFile(file: { name: string; type: string }): boolean {
+	return file.type ? file.type.startsWith('audio/') : isAudioName(file.name);
+}
