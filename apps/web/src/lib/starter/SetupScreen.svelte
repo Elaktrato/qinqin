@@ -25,7 +25,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
 	import { saveDeckCardTypes } from '#lib/features/flashcards/commands/decks.ts';
-	import { drillsPatch } from '#lib/features/practice/drillSwitches.ts';
+	import { PRACTICE_DRILLS_KEY, drillsPatch } from '#lib/features/practice/drillSwitches.ts';
 	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 	import type { Mode as ThemeMode } from '#lib/theme/appearance.ts';
 	import { DEFAULT_GOALS, modeChoice, setupModes, type Goal } from './modes';
@@ -118,10 +118,16 @@
 		async setDictionaryOrder(ws, order) {
 			await session.workspaces.setSettings(ws, { [DICTIONARY_ORDER_KEY]: [...order] });
 		},
+		// A workspace that already has its own General deck settings or hidden drills (one Setup did not make, or a
+		// second run of Setup) keeps them: Setup only fills in what is not set yet.
 		async saveCardTypes(ws, kinds) {
+			const data = await getStudyData(session.study, ws);
+			if (data.deckSettings?.[GENERAL_DECK_ID] !== undefined) return;
 			await saveDeckCardTypes(session.study, ws, GENERAL_DECK_ID, kinds);
 		},
 		async setDrills(ws, shown) {
+			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
+			if (settings !== undefined && PRACTICE_DRILLS_KEY in settings) return;
 			await session.workspaces.setSettings(ws, drillsPatch(shown));
 		},
 		saveAppearance: (change) => app.theme.save(change),
@@ -185,10 +191,18 @@
 	// Step 5: the look, from what is painted now; each change previewed until the step goes.
 	const themeAllowed = $derived(session.permissions.can('changeTheme'));
 	const looks = $derived(setupLooks(app.theme.themes));
-	let themeMode = $state<ThemeMode>(app.theme.appearance.mode);
-	let look = $state<string | null>(null);
-	let lookTouched = $state(false);
-	const lookChoice = $derived(lookChange(themeMode, looks.find((l) => l.family === look) ?? null));
+	// What the learner picked here (null: untouched, so what is saved shows and nothing is written for it; the
+	// appearance row loads after the screen, so it is read when shown, not once).
+	let modeChosen = $state<ThemeMode | null>(null);
+	let lookChosen = $state<string | null>(null);
+	const themeMode = $derived(modeChosen ?? app.theme.appearance.mode);
+	const look = $derived(lookChosen ?? lookOf(looks, app.theme.appearance));
+	const lookChoice = $derived(
+		lookChange(
+			modeChosen !== null && modeChosen !== app.theme.appearance.mode ? modeChosen : null,
+			lookChosen === null ? null : (looks.find((l) => l.family === lookChosen) ?? null)
+		)
+	);
 
 	const TITLES: Record<number, [MessageKey, MessageKey]> = {
 		1: ['app.setup.languages.title', 'app.setup.languages.sub'],
@@ -242,12 +256,8 @@
 		if (step === 2 && !session.dictionaries.loaded) void session.dictionaries.ready();
 	});
 
-	// Step 5: the look painted now is the one chosen until the learner picks another; every choice is previewed, and
-	// leaving the step (Back, Continue, another page) drops the preview: saved, it is the appearance itself.
-	$effect(() => {
-		if (step !== 5 || lookTouched || look !== null) return;
-		look = lookOf(looks, app.theme.appearance);
-	});
+	// Step 5: every choice is previewed, and leaving the step (Back, Continue, another page) drops the preview:
+	// saved, it is the appearance itself.
 	$effect(() => {
 		if (step !== 5 || !themeAllowed) return;
 		app.theme.setPreview(applyChange(app.theme.appearance, lookChoice));
@@ -327,6 +337,9 @@
 				);
 				await goto(setupHref({ ...setup, step: 4 }));
 			} else if (step === 4) {
+				// Only a change of an area is written, so the account's switches must be known (not every one read as on).
+				if (session.features.status !== 'ready') await session.features.load();
+				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
 				const choice = modeChoice(modes, goals, own);
 				const current: Record<string, boolean> = {};
 				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
@@ -477,8 +490,8 @@
 	{:else}
 		<SetupLook
 			{looks}
-			bind:mode={themeMode}
-			bind:look={() => look, (v) => ((look = v), (lookTouched = true))}
+			bind:mode={() => themeMode, (v) => (modeChosen = v)}
+			bind:look={() => look, (v) => (lookChosen = v)}
 			allowed={themeAllowed}
 			loaded={app.theme.themesLoaded}
 		/>

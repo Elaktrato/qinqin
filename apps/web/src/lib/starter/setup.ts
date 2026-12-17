@@ -141,7 +141,9 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			return out;
 		}
 		case 5:
-			return input.change === null ? [] : [{ kind: 'appearance', change: input.change }];
+			return input.change === null || Object.keys(input.change).length === 0
+				? []
+				: [{ kind: 'appearance', change: input.change }];
 	}
 }
 

@@ -79,32 +79,40 @@
 <p class="hint">{t('app.setup.modes.note')}</p>
 
 <div class="more">
-	<Button variant="plain" aria-expanded={open ? 'true' : 'false'} onclick={() => (open = !open)}>
+	<Button
+		variant="plain"
+		aria-expanded={open ? 'true' : 'false'}
+		aria-controls="setup-modes-list"
+		onclick={() => (open = !open)}
+	>
 		{open ? t('app.setup.modes.hideAll') : t('app.setup.modes.customise')}
 	</Button>
 </div>
 
-{#if open}
-	{#each GROUPS as group (group)}
-		{@const list = modes.filter((m) => m.group === group)}
-		{#if list.length > 0}
-			<section class="group" aria-labelledby="setup-modes-{group}">
-				<SectionHeading id="setup-modes-{group}" text={t(GROUP_TITLE[group])} />
-				{#each list as m (m.key)}
-					<SwitchRow
-						label={label(m)}
-						sub={sub(m)}
-						checked={modeOn(m.key, goals, own)}
-						onchange={(on) => (own = { ...own, [m.key]: on })}
-					/>
-				{/each}
-			</section>
-		{/if}
-	{/each}
-{/if}
+<div id="setup-modes-list" class="list" hidden={!open}>
+	{#if open}
+		{#each GROUPS as group (group)}
+			{@const list = modes.filter((m) => m.group === group)}
+			{#if list.length > 0}
+				<section class="group" aria-labelledby="setup-modes-{group}">
+					<SectionHeading id="setup-modes-{group}" text={t(GROUP_TITLE[group])} />
+					{#each list as m (m.key)}
+						<SwitchRow
+							label={label(m)}
+							sub={sub(m)}
+							checked={modeOn(m.key, goals, own)}
+							onchange={(on) => (own = { ...own, [m.key]: on })}
+						/>
+					{/each}
+				</section>
+			{/if}
+		{/each}
+	{/if}
+</div>
 
 <style>
 	.goals,
+	.list,
 	.group {
 		display: grid;
 		gap: var(--space-2);

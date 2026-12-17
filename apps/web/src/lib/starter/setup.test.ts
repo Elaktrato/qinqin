@@ -118,6 +118,7 @@ describe('what each step writes', () => {
 		const change = { mode: 'dark' as const, dark: { theme: 'nord', accent: null } };
 		expect(stepWrites({ step: 5, change })).toEqual([{ kind: 'appearance', change }]);
 		expect(stepWrites({ step: 5, change: null })).toEqual([]);
+		expect(stepWrites({ step: 5, change: {} })).toEqual([]);
 	});
 
 	it('the three paces are 10, 20 and 40 minutes, Steady first chosen', () => {

@@ -246,7 +246,16 @@ describe('Setup', () => {
 		await fireEvent.click(screen.getByRole('radio', { name: 'Dark' }));
 		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/settings?tab=known#known'));
-		expect(deps.saveAppearance).toHaveBeenCalledWith(expect.objectContaining({ mode: 'dark' }));
+		expect(deps.saveAppearance).toHaveBeenCalledWith({ mode: 'dark' });
+	});
+
+	it('step 5 left as it is writes nothing (the saved mode, themes and accents stay)', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=5&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Start studying' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/'));
+		expect(deps.saveAppearance).not.toHaveBeenCalled();
 	});
 
 	it('step 5 without the changeTheme permission writes no look', async () => {

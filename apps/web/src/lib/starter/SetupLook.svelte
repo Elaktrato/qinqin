@@ -30,7 +30,7 @@
 		light: 'settings.appearance.mode.light',
 		dark: 'settings.appearance.mode.dark'
 	};
-	const shown = $derived(looksFor(looks, mode));
+	const shown = $derived(looksFor(looks, mode, look));
 </script>
 
 {#if !allowed}

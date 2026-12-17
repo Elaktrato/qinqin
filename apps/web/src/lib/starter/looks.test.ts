@@ -32,6 +32,8 @@ describe('looks (Setup step 5)', () => {
 		expect(looksFor(looks, 'light').map((l) => l.family)).toEqual(['qinqin', 'Catppuccin']);
 		expect(looksFor(looks, 'dark').map((l) => l.family)).toEqual(['qinqin', 'Catppuccin', 'Dracula']);
 		expect(looksFor(looks, 'system')).toHaveLength(3);
+		// The chosen look stays listed.
+		expect(looksFor(looks, 'light', 'Dracula').map((l) => l.family)).toEqual(['qinqin', 'Catppuccin', 'Dracula']);
 	});
 
 	it('finds the look painted now (the default is qinqin), else none', () => {
@@ -45,6 +47,8 @@ describe('looks (Setup step 5)', () => {
 		const dracula = looks.find((l) => l.family === 'Dracula')!;
 		expect(lookChange('dark', dracula)).toEqual({ mode: 'dark', dark: { theme: 'dracula', accent: null } });
 		expect(lookChange('system', null)).toEqual({ mode: 'system' });
+		// Untouched: nothing to write.
+		expect(lookChange(null, null)).toEqual({});
 		const previewed = applyChange(DEFAULT_APPEARANCE, lookChange('dark', dracula));
 		expect(previewed.mode).toBe('dark');
 		expect(previewed.dark).toEqual({ theme: 'dracula', accent: null });

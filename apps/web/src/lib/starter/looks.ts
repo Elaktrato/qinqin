@@ -51,9 +51,13 @@ export function lookOf<T extends SetupTheme>(
 	return match?.family ?? null;
 }
 
-/** lookChange: what a mode and a look write (each slot of the look with the theme's own accent). */
-export function lookChange(mode: Mode, look: Look | null): AppearanceChange {
-	const change: AppearanceChange = { mode };
+/**
+ * lookChange: what a mode and a look write (each slot of the look with the theme's own accent); null for either
+ * writes nothing for it, so an untouched step keeps the saved mode, themes and accents.
+ */
+export function lookChange(mode: Mode | null, look: Look | null): AppearanceChange {
+	const change: AppearanceChange = {};
+	if (mode !== null) change.mode = mode;
 	if (look?.light) change.light = { theme: look.light.id, accent: null };
 	if (look?.dark) change.dark = { theme: look.dark.id, accent: null };
 	return change;
@@ -69,7 +73,14 @@ export function applyChange(a: Appearance, change: AppearanceChange): Appearance
 	};
 }
 
-/** looksFor: the looks a mode can paint: those with a theme of its scheme (every look for the device's choice). */
-export function looksFor<T extends SetupTheme>(looks: readonly Look<T>[], mode: Mode): Look<T>[] {
-	return mode === 'system' ? [...looks] : looks.filter((l) => l[mode] !== null);
+/**
+ * looksFor: the looks a mode can paint: those with a theme of its scheme (every look for the device's choice), and
+ * the chosen one whatever it has, so the choice never leaves the list.
+ */
+export function looksFor<T extends SetupTheme>(
+	looks: readonly Look<T>[],
+	mode: Mode,
+	chosen: string | null = null
+): Look<T>[] {
+	return mode === 'system' ? [...looks] : looks.filter((l) => l[mode] !== null || l.family === chosen);
 }
