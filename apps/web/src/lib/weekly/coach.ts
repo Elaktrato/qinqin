@@ -10,6 +10,8 @@ import type { PlanStatus } from '#lib/studyplan/pace.ts';
 
 /** The leeches a point names, at most. */
 export const COACH_LEECH_WORDS = 3;
+/** A leech's word is cut to this many code points (an own phrase can be long; a point stays short). */
+export const COACH_WORD_LENGTH = 24;
 /** The fewest study days the coach asks for. */
 export const COACH_MIN_DAYS = 3;
 
@@ -59,7 +61,8 @@ function leechItem(cards: readonly StudyCard[]): CoachItem | null {
 	if (leeches.length === 0) return null;
 	const words: string[] = [];
 	for (const card of leeches) {
-		const word = card.written?.trim() ?? '';
+		const full = [...(card.written?.trim() ?? '')];
+		const word = full.length > COACH_WORD_LENGTH ? `${full.slice(0, COACH_WORD_LENGTH).join('')}…` : full.join('');
 		if (word !== '' && !words.includes(word)) words.push(word);
 		if (words.length === COACH_LEECH_WORDS) break;
 	}

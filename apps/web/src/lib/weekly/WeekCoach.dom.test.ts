@@ -79,6 +79,19 @@ describe('WeekCoach', () => {
 		expect(screen.getByRole('button', { name: 'Write it up with AI' })).toBeTruthy();
 	});
 
+	it('a note still on its way when the points change is dropped', async () => {
+		let resolve: (note: { provider: string; model: string; text: string }) => void = () => {};
+		vi.mocked(writeCoachNote).mockReturnValue(new Promise((r) => (resolve = r)));
+		const view = render(WeekCoach, { context: ctx.context, props: { monday: '2026-12-14', active: 2 } });
+		await fireEvent.click(await screen.findByRole('button', { name: /Write it up with AI|Writing/ }));
+		vi.mocked(loadCoach).mockResolvedValue([{ kind: 'days', active: 3, target: 4 }]);
+		await view.rerender({ monday: '2026-12-14', active: 3 });
+		await screen.findByText('Aim for 4 study days next week (this week: 3).');
+		resolve({ provider: 'fake', model: 'm-1', text: 'Old note.' });
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByText('Old note.')).toBeNull();
+	});
+
 	it('nothing without a workspace', async () => {
 		ctx.session.workspaces.set({ list: [], current: null });
 		render(WeekCoach, { context: ctx.context, props: { monday: '2026-12-14', active: 2 } });

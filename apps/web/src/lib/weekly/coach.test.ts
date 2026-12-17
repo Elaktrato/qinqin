@@ -63,6 +63,12 @@ describe('weeklyCoach', () => {
 		]);
 	});
 
+	it('a long leech word is cut', () => {
+		const long = 'あ'.repeat(30);
+		const [, leeches] = weeklyCoach({ ...base, cards: [card({ id: 'a', written: long, tags: ['leech'] })] });
+		expect(leeches).toEqual({ kind: 'leeches', count: 1, words: [`${'あ'.repeat(24)}…`] });
+	});
+
 	it('no journal point without mistakes or with the journal off', () => {
 		expect(weeklyCoach({ ...base, corrections: new Map() })).toHaveLength(1);
 		expect(weeklyCoach({ ...base, corrections: new Map([['grammar', 0]]) })).toHaveLength(1);
@@ -100,6 +106,9 @@ describe('coachLine', () => {
 		});
 		expect(coachLine({ kind: 'days', active: 2, target: 3 }).text).toBe(
 			'Aim for 3 study days next week (this week: 2).'
+		);
+		expect(coachLine({ kind: 'days', active: 6, target: 7 }).text).toBe(
+			'Aim for 7 study days next week (this week: 6).'
 		);
 		expect(coachLine({ kind: 'days', active: 7, target: 7 })).toEqual({
 			key: 'days',

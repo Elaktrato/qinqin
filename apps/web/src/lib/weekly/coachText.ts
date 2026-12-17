@@ -38,7 +38,7 @@ export function coachLine(item: CoachItem): CoachLine {
 			return {
 				key: item.kind,
 				text:
-					item.target === 7 && item.active >= 6
+					item.active === 7
 						? t('weekly.coach.daysEvery')
 						: t('weekly.coach.days', { count: item.target, active: item.active })
 			};

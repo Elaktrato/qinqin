@@ -25,26 +25,39 @@
 	let writing = $state(false);
 	let error = $state('');
 	let seq = 0;
+	// The points a note may be written for: a reload with other points (or another workspace) drops an answer still
+	// on its way.
+	let pointsKey = '';
 
 	function load(): void {
 		const ws = workspace;
 		const mine = ++seq;
 		if (ws === null) {
 			lines = null;
+			pointsKey = '';
+			note = null;
+			error = '';
 			return;
 		}
 		loadCoach(session, { id: ws.id, language: ws.language }, features, monday, active).then(
 			(items) => {
 				if (mine !== seq) return;
 				const next = items.map(coachLine);
-				// The note was written from the old points: it goes when they change.
-				if (lines === null || next.map((l) => l.text).join('\n') !== lines.map((l) => l.text).join('\n')) {
+				const key = `${ws.id}\n${next.map((l) => l.text).join('\n')}`;
+				// The note (and a failure) were about the old points: they go when the points change.
+				if (key !== pointsKey) {
+					pointsKey = key;
 					note = null;
+					error = '';
 				}
 				lines = next;
 			},
 			() => {
-				if (mine === seq) lines = null;
+				if (mine !== seq) return;
+				lines = null;
+				pointsKey = '';
+				note = null;
+				error = '';
 			}
 		);
 	}
@@ -79,16 +92,18 @@
 		const ws = workspace;
 		const shown = lines;
 		if (ws === null || shown === null || shown.length === 0) return;
+		const key = pointsKey;
 		writing = true;
 		error = '';
 		try {
-			note = await writeCoachNote(
+			const written = await writeCoachNote(
 				ws.language,
 				shown.map((l) => l.text),
 				getLanguage()
 			);
+			if (key === pointsKey) note = written;
 		} catch (err) {
-			error = errorText(err, t('weekly.coach.writeFailed'));
+			if (key === pointsKey) error = errorText(err, t('weekly.coach.writeFailed'));
 		} finally {
 			writing = false;
 		}
@@ -107,12 +122,16 @@
 				</li>
 			{/each}
 		</ol>
-		{#if note !== null}
-			<figure>
-				<blockquote>{note.text}</blockquote>
-				<figcaption class="quiet">{t('weekly.coach.written', { model: note.model })}</figcaption>
-			</figure>
-		{:else if available}
+		<!-- Announced when it arrives: the button it replaces had the focus. -->
+		<div aria-live="polite">
+			{#if note !== null}
+				<figure>
+					<blockquote>{note.text}</blockquote>
+					<figcaption class="quiet">{t('weekly.coach.written', { model: note.model })}</figcaption>
+				</figure>
+			{/if}
+		</div>
+		{#if note === null && available}
 			<div>
 				<Button busy={writing} onclick={() => void write()}>
 					{writing ? t('weekly.coach.writing') : t('weekly.coach.write')}
