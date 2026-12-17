@@ -1186,6 +1186,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
 		ocr: {
@@ -2062,6 +2063,13 @@ export interface ApiBodies {
 		expected: string;
 		quote: string;
 		answer: string;
+		explanationLanguage?: string;
+	};
+	'POST /api/reader/story': {
+		workspaceId: number;
+		level: string;
+		words: StoryWordIn[];
+		topic?: string;
 		explanationLanguage?: string;
 	};
 	'PUT /api/reminders/facts': Facts;
@@ -6004,6 +6012,19 @@ export interface StoredKey {
 	state: string;
 	createdAt: string;
 	lastUsedAt?: string;
+}
+
+export interface StoryAnswer {
+	book: Book;
+	used: string[];
+	missed: string[];
+	provider: string;
+	model: string;
+}
+
+export interface StoryWordIn {
+	written: string;
+	reading?: string;
 }
 
 export interface Streak {

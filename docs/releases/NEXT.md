@@ -50,6 +50,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+- **Stories from your due words.** **Story** on the library page has your AI write a short graded story around the
+  words you review next (up to 12, soonest due first, untick any; a level and an optional topic). It is saved as a
+  text of your library and opens in the reader, with lookups, read-aloud and comprehension questions.
 - **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
   library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
   Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to

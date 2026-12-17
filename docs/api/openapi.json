@@ -14374,6 +14374,50 @@
 				],
 				"type": "object"
 			},
+			"StoryAnswer": {
+				"properties": {
+					"book": {
+						"$ref": "#/components/schemas/Book"
+					},
+					"used": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"missed": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"book",
+					"used",
+					"missed",
+					"provider",
+					"model"
+				],
+				"type": "object"
+			},
+			"StoryWordIn": {
+				"properties": {
+					"written": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
 			"Streak": {
 				"properties": {
 					"current": {
@@ -41357,6 +41401,70 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/story": {
+			"post": {
+				"description": "Serves POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}: a story around the words, kept as a book of the workspace (201).",
+				"operationId": "post_api_reader_story",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"workspaceId": {
+										"type": "number"
+									},
+									"level": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"$ref": "#/components/schemas/StoryWordIn"
+										},
+										"type": "array"
+									},
+									"topic": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StoryAnswer"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A story around the words, kept as a book of the workspace (201)",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
 			}
 		},
 		"/api/recognize": {
