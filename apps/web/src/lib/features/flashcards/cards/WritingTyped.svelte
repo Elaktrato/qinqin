@@ -48,9 +48,9 @@
 	}
 
 	function onFieldKeydown(event: KeyboardEvent): void {
-		// Only a key that can type: an input method's (keyCode 229) or a character; not Tab, the arrows or Alt+H.
-		if (isImeKey(event) || (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey))
-			onstart?.();
+		// Only a key that types a character: not Tab, the arrows or Alt+H. An input method's keys (keyCode 229, also its
+		// Shift and arrows) wait for compositionstart, which is where its candidates appear.
+		if (event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey) onstart?.();
 		if (event.key !== 'Enter') return;
 		// An IME confirming a candidate also sends Enter (keyCode 229, isComposing, or an open composition).
 		if (isImeKey(event)) return;
