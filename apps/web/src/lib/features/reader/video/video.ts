@@ -151,10 +151,11 @@ function vttTime(ms: number): string {
 }
 
 /**
- * vttOf: the lines as a WebVTT file, for the video's captions track (the browser's own captions, off until chosen).
+ * vttOf: the lines as a WebVTT file, for the video's captions track (the browser's own captions, off until chosen)
+ * and for the automatic subtitles' import (autoLines.ts cues).
  * The text is escaped (& < >), so a cue can carry no markup and no "-->"; a line break becomes a space.
  */
-export function vttOf(lines: readonly VideoLine[]): string {
+export function vttOf(lines: readonly Pick<VideoLine, 'start' | 'end' | 'text'>[]): string {
 	const escape = (s: string): string =>
 		s
 			.replace(/&/g, '&amp;')

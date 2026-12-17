@@ -124,6 +124,7 @@ type Provider interface {
 	JudgeAnswer(ctx context.Context, c Credentials, r JudgeRequest) (JudgeReply, error)
 	Coach(ctx context.Context, c Credentials, r CoachRequest) (CoachReply, error)
 	Mnemonic(ctx context.Context, c Credentials, r MnemonicRequest) (MnemonicReply, error)
+	Story(ctx context.Context, c Credentials, r StoryRequest) (StoryReply, error)
 }
 
 // CallCounter is implemented by adapters whose key check may take more than

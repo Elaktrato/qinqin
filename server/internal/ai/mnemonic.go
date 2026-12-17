@@ -59,9 +59,6 @@ const mnemonicSchema = `{"type":"object","additionalProperties":false,"required"
 
 var mnemonicRequired = []string{"text"}
 
-// oneLine is s on one line: every run of white space one space, trimmed.
-func oneLine(s string) string { return strings.Join(strings.Fields(s), " ") }
-
 func mnemonicUserMessage(r MnemonicRequest, nonce string) string {
 	var b strings.Builder
 	write := r.ExplanationLanguage

@@ -33,7 +33,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:measure-words',
 			'drill:look-alikes',
 			'drill:translation',
-			'drill:sentence-dictation'
+			'drill:sentence-dictation',
+			'drill:hear-tones'
 		]);
 		const ja = keys(['ja']).filter((k) => k.startsWith('drill:'));
 		expect(ja).toEqual([
@@ -42,7 +43,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:counter-readings',
 			'drill:look-alikes',
 			'drill:translation',
-			'drill:sentence-dictation'
+			'drill:sentence-dictation',
+			'drill:hear-pitch'
 		]);
 		// Spanish has sentence dictation only; a language without a profile lists no drill.
 		expect(keys(['es']).filter((k) => k.startsWith('drill:'))).toEqual(['drill:sentence-dictation']);
@@ -93,7 +95,8 @@ describe('study modes (Setup step 4)', () => {
 			'measure-words': true,
 			'look-alikes': false,
 			translation: true,
-			'sentence-dictation': false
+			'sentence-dictation': false,
+			'hear-tones': false
 		});
 		expect(choice.drills('ja')).toEqual({
 			conjugation: false,
@@ -101,7 +104,8 @@ describe('study modes (Setup step 4)', () => {
 			'counter-readings': true,
 			'look-alikes': false,
 			translation: true,
-			'sentence-dictation': false
+			'sentence-dictation': false,
+			'hear-pitch': false
 		});
 	});
 

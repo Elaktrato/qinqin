@@ -81,3 +81,44 @@ describe("SourceBrowser opened on a source (#362: the Read place's Graded tile, 
 		expect(tab.getAttribute('aria-selected')).toBe('true');
 	});
 });
+
+describe('SourceBrowser shows only the sources of the workspace language', () => {
+	const AOZORA = { ...SOURCE, id: 'aozora', name: 'Aozora Bunko', languages: ['ja'] } as SourceInfo;
+
+	it('hides Aozora Bunko in a Chinese workspace, even when a link names it', async () => {
+		vi.mocked(listSources).mockResolvedValue([SOURCE, AOZORA]);
+		render(SourceBrowser, { props: { initial: 'aozora' }, context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Project Gutenberg' });
+		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));
+		expect(screen.queryByRole('tab', { name: 'Aozora Bunko' })).toBeNull();
+	});
+
+	it('shows Aozora Bunko in a Japanese workspace', async () => {
+		ctx.session.workspaces.set({
+			list: [{ id: 2, language: 'ja', name: 'Japanese' } as never],
+			current: { id: 2, language: 'ja', name: 'Japanese' } as never
+		});
+		vi.mocked(listSources).mockResolvedValue([SOURCE, AOZORA]);
+		render(SourceBrowser, { context: ctx.context });
+		const tab = await screen.findByRole('tab', { name: 'Aozora Bunko' });
+		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));
+		expect(screen.queryByRole('tab', { name: 'Project Gutenberg' })).toBeNull();
+	});
+
+	it('moves off a picked tab that a workspace switch hides', async () => {
+		ctx.session.workspaces.set({
+			list: [{ id: 2, language: 'ja', name: 'Japanese' } as never],
+			current: { id: 2, language: 'ja', name: 'Japanese' } as never
+		});
+		vi.mocked(listSources).mockResolvedValue([{ ...SOURCE, languages: ['zh', 'ja'] } as SourceInfo, AOZORA]);
+		render(SourceBrowser, { props: { initial: 'aozora' }, context: ctx.context });
+		await screen.findByRole('tab', { name: 'Aozora Bunko' });
+		ctx.session.workspaces.set({
+			list: [{ id: 1, language: 'zh', name: 'Chinese' } as never],
+			current: { id: 1, language: 'zh', name: 'Chinese' } as never
+		});
+		await waitFor(() => expect(screen.queryByRole('tab', { name: 'Aozora Bunko' })).toBeNull());
+		const tab = screen.getByRole('tab', { name: 'Project Gutenberg' });
+		await waitFor(() => expect(tab.getAttribute('aria-selected')).toBe('true'));
+	});
+});

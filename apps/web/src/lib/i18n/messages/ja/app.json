@@ -14,7 +14,7 @@
 	"app.firstRun.failure.timeout": "サーバーから時間内に応答がありませんでした。",
 	"app.firstRun.failure.tls": "このスマートフォンはサーバーの証明書を信頼していません。アドレスを確認するか、証明書に署名した認証局の証明書をインストールしてください（スマートフォンのセキュリティ設定で）。",
 	"app.firstRun.failure.unreachable": "そのアドレスではqinqinサーバーから応答がありませんでした。アドレスに誤りがないか確認するか、運営者に問い合わせてください。",
-	"app.firstRun.found": "qinqin {version}が見つかりました。",
+	"app.firstRun.found": "qinqinサーバーが見つかりました。",
 	"app.firstRun.intro": "qinqinは、自分や友人、学校などのサーバーで動きます。",
 	"app.firstRun.localNetwork.allow": "アクセスを許可",
 	"app.firstRun.localNetwork.maybe": "このサーバーがローカルネットワーク内にある場合、Androidでは、許可がないとqinqinから接続できません。",

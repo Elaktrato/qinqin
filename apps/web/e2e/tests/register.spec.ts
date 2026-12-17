@@ -77,7 +77,8 @@ test('with registration open, a newcomer creates an account, sets it up in five 
 	expect(workspace.settings.practiceDrills).toEqual({
 		'tone-pairs': false,
 		'look-alikes': false,
-		'sentence-dictation': false
+		'sentence-dictation': false,
+		'hear-tones': false
 	});
 });
 

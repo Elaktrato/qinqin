@@ -1692,6 +1692,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/hearing/subtitles",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/hearing/transcribe",
 		"access": "user"
 	},
@@ -1805,6 +1809,10 @@
 	},
 	{
 		"pattern": "POST /api/reader/comprehension/judge",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/reader/story",
 		"access": "user"
 	},
 	{

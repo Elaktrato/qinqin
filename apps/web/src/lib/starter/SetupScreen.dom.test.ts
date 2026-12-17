@@ -220,7 +220,8 @@ describe('Setup', () => {
 			'measure-words': true,
 			'look-alikes': false,
 			translation: true,
-			'sentence-dictation': false
+			'sentence-dictation': false,
+			'hear-tones': false
 		});
 	});
 

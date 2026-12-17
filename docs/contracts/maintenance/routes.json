@@ -1694,6 +1694,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/hearing/subtitles",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/hearing/transcribe",
 			"class": "write"
 		},
@@ -1807,6 +1811,10 @@
 		},
 		{
 			"pattern": "POST /api/reader/comprehension/judge",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/reader/story",
 			"class": "write"
 		},
 		{
