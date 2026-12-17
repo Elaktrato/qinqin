@@ -18,7 +18,7 @@ func TestGeneratedFileUpToDate(t *testing.T) {
 	if testing.Short() {
 		t.Skip("loads and type-checks the api package")
 	}
-	want, _, err := generate("../..", apiPkg, true)
+	want, _, _, err := generate("../..", apiPkg, true)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +34,7 @@ func TestGeneratedFileUpToDate(t *testing.T) {
 // fixture renders the small route table in testdata/fix.
 func fixture(t *testing.T) string {
 	t.Helper()
-	src, _, err := generate("testdata/fix", "fix/api", false)
+	src, _, _, err := generate("testdata/fix", "fix/api", false)
 	if err != nil {
 		t.Fatal(err)
 	}

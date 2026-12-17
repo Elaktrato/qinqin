@@ -8,7 +8,7 @@ import { join } from 'node:path';
 import type { Locator, Page } from '@playwright/test';
 import { axeFindings, type AxeFinding } from '../support/axe';
 import { webRoot } from '../support/build';
-import { expect, test } from '../support/fixtures';
+import { expect, test, type Learner } from '../support/fixtures';
 import { PHONE } from '../support/layout';
 import { pointAt } from '../support/pointer';
 import { addBook, addCards, putRow } from '../support/study';
@@ -27,6 +27,33 @@ async function auditBothSides(page: Page, name: string, found: AxeFinding[], rev
 	await page.getByRole('button', { name: reveal }).click();
 	await expect(grades(page)).toBeVisible();
 	found.push(...(await axeFindings(page, `${name} (answer)`)));
+}
+
+/** Starts a study session of one writing card for 水. */
+async function startWritingCard(page: Page, learner: Learner): Promise<void> {
+	// The e2e server has no strokes pack: the stroke files come from the Hanzi Writer data, and the eligibility
+	// answer adds the writing card (as writing-pad.spec.ts does).
+	await page.route(/\/hanzi\/U[0-9A-F]+\.json/, async (route) => {
+		const hex = /U([0-9A-F]+)\.json/.exec(route.request().url())![1];
+		const ch = String.fromCodePoint(parseInt(hex, 16));
+		const file = join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`);
+		await route.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(file, 'utf8') });
+	});
+	await page.route(/\/api\/study\/eligibility$/, async (route) => {
+		const response = await route.fetch();
+		const body = (await response.json()) as { entries: Record<string, string[]> };
+		for (const kinds of Object.values(body.entries)) if (!kinds.includes('writing')) kinds.push('writing');
+		await route.fulfill({ response, json: body });
+	});
+	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
+	await page.goto('/study');
+	const modal = page.getByRole('dialog', { name: 'Study' });
+	await expect(modal).toBeVisible();
+	await modal.getByRole('switch', { name: /^Writing/ }).click();
+	await modal.getByRole('switch', { name: /^Vocab/ }).click();
+	await expect(modal).toContainText('Start · 1');
+	await modal.getByRole('button', { name: /^Start · / }).click();
+	await expect(page.getByRole('article', { name: /^Write card$/ })).toBeVisible();
 }
 
 test.describe('desktop', () => {
@@ -130,31 +157,25 @@ test.describe('desktop', () => {
 	});
 
 	test('a writing card, both sides', async ({ page, learner }) => {
-		// The e2e server has no strokes pack: the stroke files come from the Hanzi Writer data, and the eligibility
-		// answer adds the writing card (as writing-pad.spec.ts does).
-		await page.route(/\/hanzi\/U[0-9A-F]+\.json/, async (route) => {
-			const hex = /U([0-9A-F]+)\.json/.exec(route.request().url())![1];
-			const ch = String.fromCodePoint(parseInt(hex, 16));
-			const file = join(webRoot, 'node_modules', 'hanzi-writer-data', `${ch}.json`);
-			await route.fulfill({ status: 200, contentType: 'application/json', body: readFileSync(file, 'utf8') });
-		});
-		await page.route(/\/api\/study\/eligibility$/, async (route) => {
-			const response = await route.fetch();
-			const body = (await response.json()) as { entries: Record<string, string[]> };
-			for (const kinds of Object.values(body.entries)) if (!kinds.includes('writing')) kinds.push('writing');
-			await route.fulfill({ response, json: body });
-		});
-		await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
-		await page.goto('/study');
-		const modal = page.getByRole('dialog', { name: 'Study' });
-		await expect(modal).toBeVisible();
-		await modal.getByRole('switch', { name: /^Writing/ }).click();
-		await modal.getByRole('switch', { name: /^Vocab/ }).click();
-		await expect(modal).toContainText('Start · 1');
-		await modal.getByRole('button', { name: /^Start · / }).click();
-		await expect(page.getByRole('article', { name: /^Write card$/ })).toBeVisible();
+		await startWritingCard(page, learner);
 		const found: AxeFinding[] = [];
 		await auditBothSides(page, 'writing card', found, 'Show strokes');
+		expect(found, 'axe violations').toEqual([]);
+	});
+
+	test('a writing card answered by typing, both sides', async ({ page, learner }) => {
+		await startWritingCard(page, learner);
+		await page.getByRole('button', { name: 'Type instead' }).click();
+		const field = page.getByLabel('Type the word');
+		await expect(field).toBeVisible();
+		const found: AxeFinding[] = [];
+		found.push(...(await axeFindings(page, 'typed writing card (front)')));
+		// A wrong character: the answer shows the marks.
+		await field.fill('氷');
+		await page.getByRole('button', { name: 'Check' }).click();
+		await expect(grades(page)).toBeVisible();
+		await expect(page.getByTestId('writing-marks')).toBeVisible();
+		found.push(...(await axeFindings(page, 'typed writing card (answer)')));
 		expect(found, 'axe violations').toEqual([]);
 	});
 });

@@ -444,7 +444,7 @@
 	"study.session.keys.speaking": "Keys: P plays the model · 1–4 grade",
 	"study.session.keys.tone": "Keys: 1–5 set the highlighted syllable’s tone (5 = neutral) · ←/→ move · Backspace clears · Enter checks · then 1–4 grade",
 	"study.session.keys.vocab": "Keys: Space or Enter shows the answer · 1–4 grade",
-	"study.session.keys.writing": "Draw each character stroke by stroke · keys 1–4 grade when finished",
+	"study.session.keys.writing": "Draw each character stroke by stroke, or type the word and press Enter · keys 1–4 grade when finished",
 	"study.session.keysCustom": "You use your own keys: press {key} to see them",
 	"study.session.keysCustomNoHelp": "You use your own keys: Settings → Keyboard lists them",
 	"study.session.keysHint": "{keys} · H shows a hint",

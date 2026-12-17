@@ -31,7 +31,9 @@ var (
 	errExerciseStored = errors.New("api: the exercise is stored")
 )
 
-// handleTranslationPrompts serves GET /api/translation/prompts?workspace=&source=tatoeba|course.
+// handleTranslationPrompts serves GET /api/translation/prompts?workspace=&source=tatoeba|course:
+// candidate sentences to translate in the workspace's language, from the installed Tatoeba
+// sentences or the course ({prompts}).
 func (s *studyAPI) handleTranslationPrompts(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -54,7 +56,8 @@ func (s *studyAPI) handleTranslationPrompts(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, map[string]any{"prompts": list})
 }
 
-// handleTranslationDrafts serves GET /api/translation/prompts/ai?workspace=.
+// handleTranslationDrafts serves GET /api/translation/prompts/ai?workspace=: the AI-written
+// translation prompts waiting in the workspace (the drafts handleTranslationDraftsAI made).
 func (s *studyAPI) handleTranslationDrafts(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -129,7 +132,8 @@ func (s *studyAPI) handleTranslationDraftsAI(w http.ResponseWriter, r *http.Requ
 	}
 }
 
-// handleListExercises serves GET /api/translation/exercises?workspace=.
+// handleListExercises serves GET /api/translation/exercises?workspace=: the caller's translation
+// exercises in the workspace, newest first.
 func (s *studyAPI) handleListExercises(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -143,7 +147,9 @@ func (s *studyAPI) handleListExercises(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, list)
 }
 
-// handleGetExercise serves GET /api/translation/exercises/{id}?workspace=.
+// handleGetExercise serves GET /api/translation/exercises/{id}?workspace=: one of the caller's
+// translation exercises in the workspace: the prompt, their answer, the AI's annotations, summary
+// and model translations; 404 for an unknown one.
 func (s *studyAPI) handleGetExercise(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -161,7 +167,8 @@ func (s *studyAPI) handleGetExercise(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, e)
 }
 
-// handleDeleteExercise serves DELETE /api/translation/exercises/{id}?workspace=.
+// handleDeleteExercise serves DELETE /api/translation/exercises/{id}?workspace=: deletes one of the
+// caller's translation exercises in the workspace; 204, 404 for an unknown one.
 func (s *studyAPI) handleDeleteExercise(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
