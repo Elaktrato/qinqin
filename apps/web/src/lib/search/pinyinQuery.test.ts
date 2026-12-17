@@ -130,6 +130,12 @@ describe('matchTones', () => {
 		expect(q !== null && r !== null && matchTones(q, r, prefix)).toBe(want);
 	});
 
+	it('refuses a reading written with tone 0, as the server does (0 is a query spelling)', () => {
+		expect(readingTones('ma0')).toBeNull();
+		expect(readingTones('wo3 men0')).toBeNull();
+		expect(readingTones('wo3 men5')).not.toBeNull();
+	});
+
 	it('reads no tones from a query that gives none or is no pinyin', () => {
 		for (const q of ['women', 'ma', 'hello', '中国', '3ma', 'ma33', 'ma-3', ''])
 			expect(readQueryTones(q), q).toBeNull();

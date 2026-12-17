@@ -244,6 +244,8 @@ function readingSyllable(piece: string): ReadingTone | null {
  */
 export function readingTones(reading: string): ReadingTone[] | null {
 	const out: ReadingTone[] = [];
+	// A 0 is a query's neutral tone only: a stored reading written with it is no pinyin to the server either.
+	if (reading.includes('0')) return null;
 	for (const piece of reading.split(/[\s'’]+/).filter((p) => p !== '')) {
 		if (!/[a-z]/i.test(piece.normalize('NFD'))) continue; // punctuation (`Jié kè · Lún dūn`): no syllable
 		if (/^r5?$/i.test(piece)) {

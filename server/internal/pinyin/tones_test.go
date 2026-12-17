@@ -76,3 +76,12 @@ func TestMatchTones(t *testing.T) {
 		}
 	}
 }
+
+func TestReadingTonesRefusesToneZero(t *testing.T) {
+	// 0 is a query's spelling of the neutral tone; the device refuses such a reading too.
+	for _, r := range []string{"ma0", "wo3 men0"} {
+		if got, ok := ReadingTones(r); ok {
+			t.Errorf("ReadingTones(%q) = %v, want not ok", r, got)
+		}
+	}
+}
