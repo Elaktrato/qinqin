@@ -328,7 +328,7 @@
 				</section>
 			{/if}
 			<!-- The coach (#7 of the ideas): next week's plan, on the current week only. -->
-			{#if next === null}<WeekCoach monday={s.monday} active={s.daysActive.active} />{/if}
+			{#if next === null && s.monday === monday}<WeekCoach monday={s.monday} active={s.daysActive.active} />{/if}
 		</div>
 	{/if}
 </section>
