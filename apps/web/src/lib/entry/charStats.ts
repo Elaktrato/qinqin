@@ -6,6 +6,7 @@
 import { cardScore, cardStrength, masteryForChars, MASTERY_KINDS } from '#lib/studycore/mastery.ts';
 import { liveReviews } from '#lib/studycore/replaced.ts';
 import { scheduleAt, scheduleFor, scheduleTimeline } from '#lib/studycore/scheduler.ts';
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { charStage, wordStage, type Stage } from '#lib/stages/stages.ts';
@@ -54,7 +55,9 @@ export function charStats(
 	const score = mastery?.score ?? 0;
 	const stage = mastery === undefined ? 'none' : charStage(score);
 
-	const schedules = new Map(cards.map((c) => [c.id, scheduleFor(c.id, reviews, now, w, clock)]));
+	const schedules = new Map(
+		cards.map((c) => [c.id, soonerSchedule(c, scheduleFor(c.id, reviews, now, w, clock), reviews)])
+	);
 	const dues = cards
 		.filter((c) => c.suspended === undefined)
 		.map((c) => schedules.get(c.id)?.due)
