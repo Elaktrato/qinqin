@@ -129,12 +129,14 @@
 							{ default: HintSettings },
 							{ default: FeedbackSettings },
 							{ default: DictationSettings },
+							{ default: WritingSettings },
 							{ default: ConjugationSettings },
 							{ default: StarterSettings }
 						] = loaded.parts}
 						<HintSettings />
 						<FeedbackSettings />
 						<DictationSettings />
+						<WritingSettings />
 						<ConjugationSettings />
 						<StarterSettings />
 					{:else if loaded?.screen === 'display'}
