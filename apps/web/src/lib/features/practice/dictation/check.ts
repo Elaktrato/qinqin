@@ -75,12 +75,13 @@ function splitTail(word: string): { head: string; tail: string } {
 }
 
 /**
- * The stems whose kana change with the ending, by the kanji before the trailing kana: 来る (く before る and れ, こ
- * before な, よ, さ, ら, い and ず, else き: 来ます きます, 来ない こない, 来い こい, 来れば くれば) and 良い (always よ: 良かった
+ * The stems whose kana change with the ending, by the kanji before the trailing kana: 来る (く before る and
+ * れば, こ before な, よ, さ, ら, い, ず and any other れ, else き: 来ます きます, 来ない こない, 来い こい, 来れば くれば,
+ * 来れない これない) and 良い (always よ: 良かった
  * よかった; いい has no conjugated forms).
  */
 const IRREGULAR_STEMS: Readonly<Record<string, (tail: string) => string>> = {
-	来: (tail) => (/^[るれ]/u.test(tail) ? 'く' : /^[なよさらいず]/u.test(tail) ? 'こ' : 'き'),
+	来: (tail) => (/^(る|れば)/u.test(tail) ? 'く' : /^[なよさらいずれ]/u.test(tail) ? 'こ' : 'き'),
 	良: () => 'よ'
 };
 

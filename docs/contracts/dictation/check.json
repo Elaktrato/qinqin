@@ -1453,6 +1453,80 @@
     "grade": 3,
     "missedEntries": []
    }
+  },
+  {
+   "name": "来れない is これない",
+   "text": "来れない",
+   "matches": [
+    {
+     "surface": "来れない",
+     "start": 0,
+     "end": 4,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "これない",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来れない",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "来れば is くれば",
+   "text": "来れば",
+   "matches": [
+    {
+     "surface": "来れば",
+     "start": 0,
+     "end": 3,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "くれば",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来れば",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 3,
+    "total": 3,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }
