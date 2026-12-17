@@ -329,7 +329,9 @@ func (s *dictAPI) handleStagePack(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, resp)
 }
 
-// handleDiscardStaged serves DELETE /api/admin/packs/staged/{token}.
+// handleDiscardStaged serves DELETE /api/admin/packs/staged/{token}: an administrator throws away
+// an uploaded pack that was checked but not installed; 204, 404 for an unknown token, 409
+// pack_import_running while it is being installed.
 func (s *dictAPI) handleDiscardStaged(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	dir, found, busy := s.stages().discard(r.PathValue("token"), u.ID, s.now())

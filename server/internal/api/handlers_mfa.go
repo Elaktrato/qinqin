@@ -230,8 +230,9 @@ func (s *authAPI) otherMethodLeft(ctx context.Context, u model.User, st auth.MFA
 	return without != "email" && st.Email && u.EmailVerified && s.mailConfigured(ctx)
 }
 
-// handleTOTPDisable serves DELETE /api/account/mfa/totp {password, code} or
-// {passkeyConfirmation} (#156).
+// handleTOTPDisable serves DELETE /api/account/mfa/totp {password, code} or {passkeyConfirmation}
+// (#156): the caller removes their authenticator app; 409 not_enabled when there is none, 409
+// mfa_required when the server requires two-step sign-in and no other method is on.
 func (s *authAPI) handleTOTPDisable(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	u := &p.User
