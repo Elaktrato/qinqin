@@ -401,6 +401,7 @@
 	"flashcards.rescue.restart.start": "Neu anfangen …",
 	"flashcards.rescue.restart.text": "Ihr Zeitplan beginnt neu wie bei einer neuen Karte, und der Tag „leech“ verschwindet. Deine bisherigen Wiederholungen zählen weiter für deine Statistik.",
 	"flashcards.rescue.restart.title": "Neu anfangen",
+	"flashcards.rescue.resting": "Pausiert, zurück am {day}",
 	"flashcards.rescue.title": "Problemkarte retten",
 	"flashcards.salad.correct": "Richtig.",
 	"flashcards.salad.correctClean": "Richtig!",

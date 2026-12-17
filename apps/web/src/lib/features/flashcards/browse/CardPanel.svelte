@@ -21,6 +21,7 @@
 	import type { RomanisationView } from '#lib/languages/useRomanisation.ts';
 	import { isLeech } from '#lib/studycore/leech.ts';
 	import { normalizeTag } from '#lib/studycore/tags.ts';
+	import { addDays } from '#lib/time/studyDay.ts';
 	import LeechRescue from '../rescue/LeechRescue.svelte';
 	import type { RescueChange } from '../rescue/rescue';
 	import type { BrowseRow } from './browseRows';
@@ -101,6 +102,10 @@
 	});
 
 	const reading = $derived(roman.text(row.reading, language));
+	// A leech rescue's rest still running: the state names the day the card is back.
+	const restUntil = $derived(
+		row.card.buried?.until !== undefined && row.card.buried.until >= dayEnv.today ? row.card.buried.until : null
+	);
 	const tags = $derived<TagItem[]>([
 		...row.levels.map((l) => ({ kind: 'level' as const, label: levelLabel(l) })),
 		...(row.card.tags ?? []).map((name) => ({ kind: 'own' as const, label: name }))
@@ -135,7 +140,9 @@
 			label={t('flashcards.browse.panel.state')}
 			value={row.card.suspended
 				? `${stateLabel(cardState)} · ${t('flashcards.browse.panel.suspendedSince', { day: formatDay(dayEnv.dayOf(Date.parse(row.card.suspended.at))) })}`
-				: stateLabel(cardState)}
+				: restUntil !== null
+					? t('flashcards.rescue.resting', { day: formatDay(addDays(restUntil, 1)) })
+					: stateLabel(cardState)}
 		/>
 		<Row
 			label={t('flashcards.browse.col.due')}

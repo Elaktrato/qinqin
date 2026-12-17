@@ -401,6 +401,7 @@
 	"flashcards.rescue.restart.start": "从头开始…",
 	"flashcards.rescue.restart.text": "它的复习计划会像新卡片一样重新开始，“leech”标签也会去掉。以前的复习仍计入统计。",
 	"flashcards.rescue.restart.title": "从头开始",
+	"flashcards.rescue.resting": "休息中，{day}回来",
 	"flashcards.rescue.title": "拯救这张难记卡片",
 	"flashcards.salad.correct": "正确。",
 	"flashcards.salad.correctClean": "正确！",

@@ -6,7 +6,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('#lib/api/ai.ts', () => ({ getAiStatus: vi.fn() }));
 vi.mock('#lib/api/entries.ts', () => ({ getEntry: vi.fn() }));
 vi.mock('#lib/api/mnemonic.ts', () => ({ writeMemoryHook: vi.fn() }));
-vi.mock('#lib/notes/store.ts', () => ({ loadNote: vi.fn(), saveNote: vi.fn() }));
+vi.mock('#lib/notes/store.ts', () => ({
+	loadNote: vi.fn(),
+	saveNote: vi.fn(),
+	NoteTooLongError: class extends Error {}
+}));
 vi.mock('#lib/features/flashcards/commands/cards.ts', () => ({ addCard: vi.fn() }));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),

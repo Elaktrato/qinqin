@@ -401,6 +401,7 @@
 	"flashcards.rescue.restart.start": "やり直す…",
 	"flashcards.rescue.restart.text": "スケジュールが新しいカードとして最初から始まり、タグ「leech」は外れます。これまでの復習は統計に残ります。",
 	"flashcards.rescue.restart.title": "最初からやり直す",
+	"flashcards.rescue.resting": "休止中、{day}に戻ります",
 	"flashcards.rescue.title": "リーチを救う",
 	"flashcards.salad.correct": "正解。",
 	"flashcards.salad.correctClean": "正解！",

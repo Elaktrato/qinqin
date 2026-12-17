@@ -198,7 +198,7 @@ A long press on a card, or **Card options** (⋯) next to the count at the top, 
 
 - **Undo the last grade**: the same as Back (Z), named with the grade and the word ("Good on 苹果").
 - **Edit this card**: the word's page with its editor open. **Open the entry**: the word's dictionary page.
-- **Not today**: the card is buried until your next learner day and leaves this session; **Undo** in the strip that appears puts it back. Buried cards stay due; the card browser's **Buried until tomorrow** state shows them. It syncs with your other devices.
+- **Not today**: the card is buried until your next learner day and leaves this session; **Undo** in the strip that appears puts it back. Buried cards stay due; the card browser's **Buried until tomorrow** state shows them (a card given a rest from the leech rescue shows **Resting, back on** its day, and Not today leaves its rest as it is). It syncs with your other devices.
 - **Stop showing it**: suspends the card (see [Suspending a card](#suspending-a-card)).
 - **Report a problem**: the correction form for the word (wrong audio, meaning or reading), inside the sheet.
 

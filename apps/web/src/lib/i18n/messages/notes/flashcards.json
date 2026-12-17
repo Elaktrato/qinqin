@@ -221,6 +221,7 @@
 	"flashcards.rescue.restart.start": "Button that asks to confirm.",
 	"flashcards.rescue.restart.text": "Under the start over heading.",
 	"flashcards.rescue.restart.title": "Reset the card’s schedule and remove the leech tag.",
+	"flashcards.rescue.resting": "Card browser State row of a card resting after a leech rescue; day is the date the card is back.",
 	"flashcards.rescue.title": "Heading of the leech rescue: the choices a card the learner keeps forgetting (a “leech”, tagged leech) can get instead of more reviews. Sheet title in the session and section heading in the card browser.",
 	"flashcards.sched.daysPair": "\"d\" abbreviates days; {before} and {after} are numbers with one decimal.",
 	"flashcards.shared.admin.requireApproval": "Checkbox, off by default.",

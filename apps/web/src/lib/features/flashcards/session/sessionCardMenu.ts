@@ -2,6 +2,8 @@
 // Split out of sessionController.svelte.ts (#477); the controller keeps the state and calls these with itself.
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
+import { formatDay } from '#lib/i18n/format.ts';
+import { addDays } from '#lib/time/studyDay.ts';
 import { tick } from 'svelte';
 import { suspendedNote } from '#lib/features/flashcards/session/suspendNote.ts';
 import { pushStep, suspendInQueue, unsuspendInQueue } from '#lib/features/flashcards/session/regrade.ts';
@@ -31,7 +33,11 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 		c.leechNote = '';
 		c.leechCardId = null;
 		c.queue = suspendInQueue(c.queue, c.index);
-		c.gradedMessage = t('study.menu.buried');
+		const until = c.cards.find((card) => card.id === item.cardId)?.buried?.until;
+		c.gradedMessage =
+			wrote || until === undefined
+				? t('study.menu.buried')
+				: t('study.session.leech.rested', { day: formatDay(addDays(until, 1)) });
 		c.ensureEntry(c.queue[c.index]);
 		await tick();
 		c.focusNewCard();

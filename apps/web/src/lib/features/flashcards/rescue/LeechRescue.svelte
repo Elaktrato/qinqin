@@ -15,7 +15,7 @@
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { formatDay } from '#lib/i18n/format.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { loadNote, saveNote } from '#lib/notes/store.ts';
+	import { loadNote, NoteTooLongError, saveNote } from '#lib/notes/store.ts';
 	import { getStudyData } from '#lib/studycore/data.ts';
 	import type { StudyCard } from '#lib/studycore/types.ts';
 	import { addDays } from '#lib/time/studyDay.ts';
@@ -123,7 +123,11 @@
 				void focusOn(() => keptLine);
 			}
 		} catch (err) {
-			if (hook === shown) hookError = errorText(err, t('flashcards.rescue.hook.keepFailed'));
+			if (hook === shown)
+				hookError =
+					err instanceof NoteTooLongError
+						? t('notes.shared.copyTooLong')
+						: errorText(err, t('flashcards.rescue.hook.keepFailed'));
 		} finally {
 			keeping = false;
 		}
