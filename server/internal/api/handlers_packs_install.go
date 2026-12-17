@@ -175,7 +175,9 @@ func (s *dictAPI) runStagedImport(ctx context.Context, token string, userID int6
 	}
 }
 
-// handleStagedStatus serves GET /api/admin/packs/staged/{token}.
+// handleStagedStatus serves GET /api/admin/packs/staged/{token}: the state of an uploaded pack:
+// staged (checked, waiting), importing (with progress), done (with the installed pack and a
+// summary) or failed (with the error); 404 for an unknown token.
 func (s *dictAPI) handleStagedStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var out struct {

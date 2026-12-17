@@ -1,7 +1,7 @@
 // Progress → Overview (#363, Progress board): the donut on the map's set with three numbers, reviews as a line, time
 // this week by area and the month as dots; each chart is named in words.
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/stats/loadOverview.ts', () => ({ loadOverview: vi.fn() }));
@@ -83,6 +83,7 @@ beforeEach(() => {
 afterEach(() => {
 	cleanup();
 	vi.clearAllMocks();
+	localStorage.clear();
 });
 
 describe('Progress → Overview', () => {
@@ -117,6 +118,24 @@ describe('Progress → Overview', () => {
 			'Reading 1 h 04 min'
 		]);
 		expect(screen.getByRole('img', { name: 'December: Goal met on 2 of 3 days' })).toBeTruthy();
+	});
+
+	it('time this week switches between a bar and a pie, keeps its legend and remembers the choice', async () => {
+		const { container } = render(Page, { context: ctx.context });
+		const choice = await screen.findByRole('radiogroup', { name: 'Show time as' });
+		expect(choice).toBeTruthy();
+		expect(container.querySelector('.share .bar')).toBeTruthy();
+		expect(container.querySelector('.share .disc')).toBeNull();
+		await fireEvent.click(screen.getByRole('radio', { name: 'Pie' }));
+		expect(container.querySelector('.share .bar')).toBeNull();
+		const disc = container.querySelector('.share .disc')!;
+		expect(disc.getAttribute('aria-hidden')).toBe('true');
+		expect(disc.querySelectorAll('.slice')).toHaveLength(2);
+		expect(screen.getByRole('list', { name: 'Time this week by area' }).querySelectorAll('li')).toHaveLength(2);
+		cleanup();
+		const again = render(Page, { context: ctx.context });
+		expect((await screen.findByRole('radio', { name: 'Pie' })).getAttribute('aria-checked')).toBe('true');
+		expect(again.container.querySelector('.share .disc')).toBeTruthy();
 	});
 
 	it('flashcards off: no reviews line and no numbers; not Han: no donut', async () => {

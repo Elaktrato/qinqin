@@ -87,7 +87,9 @@ type planAnswer struct {
 	Slots []reminders.Slot `json:"slots"`
 }
 
-// handleGetPlan serves GET /api/reminders/plan?days=N.
+// handleGetPlan serves GET /api/reminders/plan?days=N: the caller's study reminders for the next N
+// days (1 to 14, default 3): whether reminders are on, their channels, whether email and push are
+// available here, and the planned slots.
 func (s *studyAPI) handleGetPlan(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	days := 3
@@ -126,7 +128,8 @@ func (s *studyAPI) handleGetPlan(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, out)
 }
 
-// handleGetVAPIDKey serves GET /api/push/vapid-key.
+// handleGetVAPIDKey serves GET /api/push/vapid-key: the server's VAPID public key {publicKey},
+// which a browser needs to subscribe to push reminders; 503 when push is unavailable.
 func (s *studyAPI) handleGetVAPIDKey(w http.ResponseWriter, r *http.Request) {
 	v, err := s.pushProvider().VAPID(r.Context())
 	if err != nil {
@@ -141,6 +144,8 @@ func writePushUnavailable(w http.ResponseWriter) {
 	writeError(w, http.StatusServiceUnavailable, "push_unavailable", "Web push is not set up on this server. Ask your administrator.")
 }
 
+// handleListSubscriptions serves GET /api/push/subscriptions: the caller's push devices
+// ({subscriptions}) with their labels, never cached.
 func (s *studyAPI) handleListSubscriptions(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	list, err := reminders.ListSubscriptions(r.Context(), s.db, u.ID)
@@ -152,7 +157,9 @@ func (s *studyAPI) handleListSubscriptions(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusOK, map[string]any{"subscriptions": list})
 }
 
-// handleAddSubscription serves POST /api/push/subscriptions.
+// handleAddSubscription serves POST /api/push/subscriptions {endpoint, keys: {p256dh, auth},
+// label?}: registers a browser's push subscription for the caller's reminders (201 {id}; 200 {id}
+// when the endpoint was already theirs); 409 too_many_subscriptions past 10 devices.
 func (s *studyAPI) handleAddSubscription(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -187,7 +194,8 @@ func (s *studyAPI) handleAddSubscription(w http.ResponseWriter, r *http.Request)
 	}
 }
 
-// handleDeleteSubscription serves DELETE /api/push/subscriptions/{id}.
+// handleDeleteSubscription serves DELETE /api/push/subscriptions/{id}: removes one of the caller's
+// push devices, which then gets no more reminders; 204, 404 for an unknown one.
 func (s *studyAPI) handleDeleteSubscription(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
@@ -224,7 +232,10 @@ func (g *reminderTestGate) allow(user int64, now time.Time) (bool, time.Duration
 	return true, 0
 }
 
-// handleReminderTest serves POST /api/reminders/test {channel}.
+// handleReminderTest serves POST /api/reminders/test {channel}: sends the caller a test reminder by
+// email or push now; 400 for a channel other than email or push, 409 no_subscription when no device
+// of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not
+// set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.
 func (s *studyAPI) handleReminderTest(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -325,7 +336,10 @@ func (s *server) unsubscribePage(w http.ResponseWriter, r *http.Request, token s
 		html.EscapeString(lang), html.EscapeString(mail.Line(lang, step)), form)
 }
 
-// handleUnsubscribe serves GET and POST /api/reminders/unsubscribe?t=.
+// handleUnsubscribe serves GET and POST /api/reminders/unsubscribe?t=: the link in a reminder
+// email. GET shows a page that asks to confirm; POST turns the account's reminder emails off and
+// shows that it is done. No session needed: the signed token t names the account (400 when it is
+// not valid).
 func (s *studyAPI) handleUnsubscribe(w http.ResponseWriter, r *http.Request) {
 	token := r.URL.Query().Get("t")
 	id, ok := reminders.VerifyUnsubscribeToken(token, s.sealCur, s.sealPrev)
