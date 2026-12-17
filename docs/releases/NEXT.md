@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Listening drills: hear the tones and hear the pitch.** Practice has two new drills that play a word with no text.
+  In Chinese, mark the two tones you heard (the tone pairs' words and patterns, scheduled apart); in Japanese, pick
+  the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
+  each other, since alone they sound the same). Both count as practice in goals, the heatmap and the weekly summary
+  ([Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills)).
+
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning

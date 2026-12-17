@@ -30,7 +30,9 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'counters', // Japanese counters (#179)
 	'counter-readings', // Japanese number + counter readings (#179)
 	'look-alikes', // look-alike characters (#228)
-	'translation' // translation exercises (#307)
+	'translation', // translation exercises (#307)
+	'hear-tones', // hear a word's tones, no text (Chinese)
+	'hear-pitch' // hear a word's pitch pattern, no text (Japanese)
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

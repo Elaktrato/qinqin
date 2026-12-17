@@ -56,4 +56,11 @@ describe('the drill registry', () => {
 			}
 		}
 	});
+
+	it('offers hear-the-tones in Chinese and hear-the-pitch in Japanese only (contract 192)', () => {
+		expect(DRILL_LANGUAGES['hear-tones']('zh')).toBe(true);
+		expect(DRILL_LANGUAGES['hear-tones']('ja')).toBe(false);
+		expect(DRILL_LANGUAGES['hear-pitch']('ja')).toBe(true);
+		expect(DRILL_LANGUAGES['hear-pitch']('zh')).toBe(false);
+	});
 });

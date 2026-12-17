@@ -97,5 +97,8 @@ The answer is `{"pitch": [...]}`, an empty list when nothing matches (any non-Ja
   `name` or `license` is dropped; an answer that is not an object with a `pitch` list shows no pitch. A failed request
   and offline (without the data package) show no pitch either; the service worker does not keep the route.
 
+Many entries at once: `POST /api/entries/bases` with `"with": ["pitch"]` (contract 192, `decks/README.md` "Entry
+bases") puts the same `pitch` list on every row; the hear-the-pitch drill sorts its words by kind with it.
+
 `GET /api/pitch-packs` (public, no tokens) lists the installed packs by pack id: `packId`, `name`, `version`,
 `language`, `license`, `attribution`, `notice` — the Sources page shows them.

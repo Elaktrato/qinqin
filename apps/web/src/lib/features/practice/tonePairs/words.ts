@@ -124,14 +124,18 @@ export function levelWords(session: Session, language: string): Promise<PairWord
 	return loading;
 }
 
-/** pairItems: the candidate items, in grid order, each pair with words: deck words first, then level words. */
+/**
+ * pairItems: the candidate items, in grid order, each pair with words: deck words first, then level words. A pair's
+ * next word goes by the answers of `drill` (the tone pairs, or the hear-the-tones drill, which has the same items).
+ */
 export function pairItems(
 	deck: PairWords,
 	level: PairWords,
-	answers: readonly DrillAnswer[]
+	answers: readonly DrillAnswer[],
+	drill: string = TONE_PAIRS_DRILL
 ): DrillItem<PairItemData>[] {
 	const count = new Map<string, number>();
-	for (const a of answers) if (a.drill === TONE_PAIRS_DRILL) count.set(a.item, (count.get(a.item) ?? 0) + 1);
+	for (const a of answers) if (a.drill === drill) count.set(a.item, (count.get(a.item) ?? 0) + 1);
 	const out: DrillItem<PairItemData>[] = [];
 	for (const key of TONE_PAIRS) {
 		const words = [...(deck.get(key) ?? [])];
@@ -148,7 +152,8 @@ export async function loadPairItems(
 	session: Session,
 	language: string,
 	cards: readonly StudyCard[],
-	answers: readonly DrillAnswer[]
+	answers: readonly DrillAnswer[],
+	drill: string = TONE_PAIRS_DRILL
 ): Promise<DrillItem<PairItemData>[]> {
 	const [bases, level] = await Promise.all([
 		loadEntryBases(session.caches.entryBases, deckEntryIds(cards)),
@@ -157,5 +162,5 @@ export async function loadPairItems(
 	const ordered = deckEntryIds(cards)
 		.map((id) => bases.get(id))
 		.filter((b): b is EntryBase => b !== undefined);
-	return pairItems(addWords(new Map(), ordered, true), level, answers);
+	return pairItems(addWords(new Map(), ordered, true), level, answers, drill);
 }
