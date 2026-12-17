@@ -57,7 +57,8 @@ instead: Settings → Study → More study options → **Writing cards** → **T
 workspace, or **Type instead** on a single card before you draw a stroke or take a stroke hint. Type the whole word with your keyboard or an
 input method (pinyin, kana) and press Enter: each character is checked and the answer marks the wrong ones
 ([Flashcards: study sessions](Flashcards-study-sessions#card-types)). Choosing a character among an input method's
-candidates is easier than drawing it from memory, so typed cards are Good when right and never Hard. A typed review
+candidates is easier than drawing it from memory, so typed cards are Good when right (a step lower after a hint) and
+never Hard on their own. A typed review
 counts like a drawn one, also on the character mastery map.
 
 The scripts trainer's kana have a **Type** mode beside **Write** ([Scripts trainer](Scripts-trainer)).

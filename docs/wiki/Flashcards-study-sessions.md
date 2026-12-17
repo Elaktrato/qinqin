@@ -123,7 +123,7 @@ The actions sit at the bottom of the screen. Before the answer there is one butt
 | Recall | type the word and press Enter to check; Space or Enter outside the field shows the answer; 1 to 4 grade |
 | Fill the gap | 1 to 4 pick a choice, or type the word and press Enter; then 1 to 4 grade |
 | Build the sentence | tap the tiles in order (or Tab and Enter), then **Check**; 1 to 4 grade once checked |
-| Write | draw with mouse, pen or touch; 1 to 4 grade once every character is done |
+| Write | draw with mouse, pen or touch, or type the word and press Enter (Check); 1 to 4 grade once done |
 | Tones | 1 to 5 set the highlighted syllable's tone (5 is neutral), ← and → move, Backspace clears, Enter checks; then 1 to 4 grade |
 | Every card with a hint left | H asks for the next hint (Alt+H inside a text field, where H is a letter) |
 | Every card, once one was graded | Z goes back to the card graded before (see [Changing a grade](#changing-a-grade)); there 1 to 4 change its grade and Esc returns |
