@@ -237,6 +237,27 @@ describe('Setup', () => {
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
 	});
 
+	it('step 4 again after going back: the switches it wrote follow the new goals', async () => {
+		vi.mocked(deps.saveFeature).mockImplementation(async (id: string, enabled: boolean) => {
+			// The store reloads the list after a save: the row now carries a time.
+			const list = [
+				...ctx.session.features.account.filter((s) => s.id !== id),
+				{ id, enabled, updatedAt: 'now' }
+			];
+			ctx.session.features.set({ list, status: 'ready' });
+		});
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
+		setUrl('/setup?step=4&ws=12');
+		await fireEvent.click(await screen.findByRole('checkbox', { name: /^Write/ }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(deps.saveFeature.mock.calls).toContainEqual(['journal', true]));
+	});
+
 	it('step 4: another goal and a mode switched by hand', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setUrl('/setup?step=4&ws=12');
