@@ -30,6 +30,8 @@ export interface AiSpeech {
 export interface AiVoiceDeps {
 	/** The current workspace's settings. */
 	settings: () => Record<string, unknown> | null | undefined;
+	/** The learner's AI switch (lib/features AI_ID): false keeps the AI voice silent whatever the settings say. */
+	allowed?: () => boolean;
 	clips: ClipCache;
 	online?: () => boolean;
 	now?: () => number;
@@ -64,9 +66,9 @@ export class AiVoice implements AiSpeech {
 		return readAiVoice(this.#deps.settings());
 	}
 
-	/** Switched on with a provider chosen. */
+	/** Switched on with a provider chosen, and the AI switch on. */
 	get on(): boolean {
-		return aiVoiceOn(this.settings);
+		return (this.#deps.allowed?.() ?? true) && aiVoiceOn(this.settings);
 	}
 
 	get speed(): number {

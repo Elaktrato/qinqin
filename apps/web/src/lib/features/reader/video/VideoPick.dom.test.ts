@@ -10,9 +10,11 @@ import { testContext } from '#lib/testing/context.ts';
 
 vi.mock('#lib/api/library.ts', () => ({ importText: vi.fn(), listBooks: vi.fn() }));
 vi.mock('./videoFile', () => ({ probeDuration: vi.fn(), sha256Hex: vi.fn() }));
+vi.mock('#lib/speaking/hearing.ts', () => ({ getHearing: vi.fn() }));
 
 import { importText, listBooks } from '#lib/api/library.ts';
 import { probeDuration, sha256Hex } from './videoFile';
+import { getHearing } from '#lib/speaking/hearing.ts';
 import VideoPick from './VideoPick.svelte';
 
 const book = { id: 9, source: 'video', sourceId: 'abc', title: 'ep1' } as Book;
@@ -77,5 +79,27 @@ describe('VideoPick', () => {
 		await fireEvent.click(start());
 		await vi.waitFor(() => expect(onstart).toHaveBeenCalledOnce());
 		expect(onstart.mock.calls[0][0]).toBe(book);
+	});
+
+	it('takes an audio file, and writes the subtitles instead of a file when asked', async () => {
+		vi.mocked(probeDuration).mockResolvedValue(8);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		vi.mocked(getHearing).mockResolvedValue({
+			available: true,
+			reason: '',
+			provider: 'openai',
+			providerName: 'OpenAI',
+			model: 'gpt-transcribe',
+			source: 'own'
+		});
+		const { videoInput } = show();
+		expect(videoInput.accept).toBe('video/*,audio/*');
+		await choose(videoInput, new File(['a'], 'ep1.mp3', { type: 'audio/mpeg' }));
+		await fireEvent.click(screen.getByRole('radio', { name: t('reader.video.auto.write') }));
+		expect(document.querySelectorAll('input[type="file"]')).toHaveLength(1);
+		expect(
+			await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }))
+		).toBeTruthy();
+		expect(screen.getByRole('button', { name: t('reader.video.auto.start') })).toBeTruthy();
 	});
 });

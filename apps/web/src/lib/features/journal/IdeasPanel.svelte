@@ -95,61 +95,62 @@
 </script>
 
 <!-- #362 part 2 (JournalEditor board "Ideas"): the section heading with Get ideas as its quiet action, each idea its
-     title, prompt and the words to try as one line, and Start an entry as quiet text. -->
-<section class="ideas" aria-labelledby="ideas-heading">
-	<SectionHeading id="ideas-heading" text={title}>
-		{#snippet actions()}
-			<Button
-				variant="plain"
-				onclick={ask}
-				disabled={busy || !gate.enabled}
-				aria-describedby={gate.hint ? hintId : undefined}
-			>
-				{busy ? t('journal.ideas.working') : t('journal.ideas.get')}
-			</Button>
-		{/snippet}
-	</SectionHeading>
-	{#if gate.hint}
-		<p id={hintId} class="hint">
-			{gate.hint}{#if gate.settingsLink}
-				{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-		</p>
-	{/if}
-	<div class="live" aria-live="polite">{status}</div>
-	{#if failure}
-		<p class="error" role="alert">
-			{failure.text}
-			{#if failure.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
-		</p>
-	{/if}
+     title, prompt and the words to try as one line, and Start an entry as quiet text. Not shown at all while the
+     learner's AI switch is off (gate.off). -->
+{#if !gate.off}<section class="ideas" aria-labelledby="ideas-heading">
+		<SectionHeading id="ideas-heading" text={title}>
+			{#snippet actions()}
+				<Button
+					variant="plain"
+					onclick={ask}
+					disabled={busy || !gate.enabled}
+					aria-describedby={gate.hint ? hintId : undefined}
+				>
+					{busy ? t('journal.ideas.working') : t('journal.ideas.get')}
+				</Button>
+			{/snippet}
+		</SectionHeading>
+		{#if gate.hint}
+			<p id={hintId} class="hint">
+				{gate.hint}{#if gate.settingsLink}
+					{' '}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+			</p>
+		{/if}
+		<div class="live" aria-live="polite">{status}</div>
+		{#if failure}
+			<p class="error" role="alert">
+				{failure.text}
+				{#if failure.settingsLink}<a href="/settings?tab=ai">{t('journal.openAiSettings')}</a>{/if}
+			</p>
+		{/if}
 
-	{#if suggestions && suggestions.items.length > 0}
-		<p class="hint">
-			{t('journal.ideas.from', { date: when(suggestions.createdAt) })}{#if suggestions.model}
-				· {answeredBy(suggestions.model, providerName)}{/if}
-		</p>
-		<ul>
-			{#each suggestions.items as item, i (i)}
-				<li>
-					<h3 lang={studyLang}>{item.title}</h3>
-					<p class="prompt" lang={explanationLang}>{item.prompt}</p>
-					{#if item.words.length > 0}
-						<p class="words">
-							<span class="words-label">{t('journal.ideas.words')}</span>
-							<span lang={studyLang}>{item.words.join(' · ')}</span>
-						</p>
-					{/if}
-					<Button variant="plain" onclick={() => onstart(item.title)}>
-						{t('journal.ideas.start')}
-						<span class="sr">: {item.title}</span>
-					</Button>
-				</li>
-			{/each}
-		</ul>
-	{:else if suggestions}
-		<p class="hint">{t('journal.ideas.none')}</p>
-	{/if}
-</section>
+		{#if suggestions && suggestions.items.length > 0}
+			<p class="hint">
+				{t('journal.ideas.from', { date: when(suggestions.createdAt) })}{#if suggestions.model}
+					· {answeredBy(suggestions.model, providerName)}{/if}
+			</p>
+			<ul>
+				{#each suggestions.items as item, i (i)}
+					<li>
+						<h3 lang={studyLang}>{item.title}</h3>
+						<p class="prompt" lang={explanationLang}>{item.prompt}</p>
+						{#if item.words.length > 0}
+							<p class="words">
+								<span class="words-label">{t('journal.ideas.words')}</span>
+								<span lang={studyLang}>{item.words.join(' · ')}</span>
+							</p>
+						{/if}
+						<Button variant="plain" onclick={() => onstart(item.title)}>
+							{t('journal.ideas.start')}
+							<span class="sr">: {item.title}</span>
+						</Button>
+					</li>
+				{/each}
+			</ul>
+		{:else if suggestions}
+			<p class="hint">{t('journal.ideas.none')}</p>
+		{/if}
+	</section>{/if}
 
 <style>
 	.hint {

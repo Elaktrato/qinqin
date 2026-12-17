@@ -10,6 +10,7 @@ vi.mock('#lib/features/reader/PopupStackView.svelte', () => ({ default: () => ({
 import { segmentWithReadings } from '#lib/api/segment.ts';
 import { putSentenceTranslation, translateSentenceWithAI } from '#lib/api/entries.ts';
 import ReadCard from './ReadCard.svelte';
+import { testContext } from '#lib/testing/context.ts';
 import CardHarness from '../face/testing/CardHarness.svelte';
 
 function renderCard(props: Record<string, unknown>) {
@@ -132,6 +133,20 @@ describe('ReadCard (#184)', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Translate with AI' }));
 		await waitFor(() => expect(screen.getByText('I love to study.')).toBeTruthy());
 		expect(screen.getByText('Translated by AI')).toBeTruthy();
+	});
+
+	it("offers no AI translation while the learner's AI switch is off", () => {
+		const ctx = testContext();
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		render(CardHarness, {
+			props: {
+				card: ReadCard,
+				cardProps: { item, entry, sentence, revealed: true, language: 'zh', known, onDone: vi.fn() }
+			},
+			context: ctx.context
+		});
+		expect(screen.getByRole('button', { name: 'Add a translation' })).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Translate with AI' })).toBeNull();
 	});
 
 	it('a translation over the limit is refused before it is sent', async () => {

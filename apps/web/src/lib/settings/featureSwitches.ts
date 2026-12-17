@@ -1,10 +1,10 @@
-// Settings -> Features: one switch per core feature (lib/features,
+// Settings -> Features: one switch per core feature, then the AI switch (lib/features,
 // docs/contracts/features/). Switching off hides the feature and deletes
 // nothing. Two scopes: the current workspace (its own switch, the
 // workspace-settings key `features`) and all workspaces (the account's
 // switch, the default a workspace follows unless it sets its own).
 
-import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+import { coreFeatures, featureEnabled, switchOnlyFeatures } from '#lib/features/index.ts';
 import type { FeatureSwitch as StoredSwitch, FeatureSwitches } from '#lib/features/switches.svelte.ts';
 import { workspaceFeaturePatch, workspaceFeatures } from '#lib/features/workspaceSwitches.ts';
 
@@ -28,7 +28,7 @@ export function featureSwitches(
 	settings: unknown = undefined
 ): FeatureSwitch[] {
 	const own = scope === 'workspace' ? workspaceFeatures(settings) : {};
-	return coreFeatures.map((f) => {
+	return [...coreFeatures, ...switchOnlyFeatures].map((f) => {
 		const account = featureEnabled(f.id, states);
 		const set = typeof own[f.id] === 'boolean';
 		return { id: f.id, title: f.title, enabled: set ? own[f.id] : account, own: set };

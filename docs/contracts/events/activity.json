@@ -101,6 +101,18 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.hear-tones",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.hear-pitch",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

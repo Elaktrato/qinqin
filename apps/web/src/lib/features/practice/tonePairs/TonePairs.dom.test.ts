@@ -116,8 +116,8 @@ const field = () => screen.getByLabelText('Tones') as HTMLInputElement;
 describe('the tone-pair grid on the Practice list', () => {
 	it('shows the 20 pairs, the ones with words and none weak before an answer', async () => {
 		show('');
-		expect(await screen.findByRole('link', { name: /^Tone pairs/ })).toBeTruthy();
-		expect(screen.getByText('4 new')).toBeTruthy();
+		const link = await screen.findByRole('link', { name: /^Tone pairs/ });
+		expect(within(link).getByText('4 new')).toBeTruthy();
 		const grid = screen.getByRole('region', { name: 'Your tone pairs' });
 		expect(grid.querySelectorAll('[data-pair]')).toHaveLength(20);
 		expect(within(grid).getByLabelText('3-3: not practised yet')).toBeTruthy();

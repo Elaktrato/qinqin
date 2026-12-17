@@ -26,6 +26,8 @@ import type { Timelines } from '../weekly/replay';
 import type { WeekPasses } from '../weekly/summary';
 import type { WidgetOptions } from '../widgets/options';
 import type { PairWords } from '../features/practice/tonePairs/words';
+import type { PitchWords } from '../features/practice/hearPitch/words';
+import type { EntryWithPitch } from '../api/pitch';
 
 /** AudioCache: a per-session cache (record 0009). */
 export class AudioCache {
@@ -252,6 +254,10 @@ export class SessionCaches {
 	readonly goals = new Map<string, Promise<unknown>>();
 	/** The tone-pair drill's level-list words by language (features/practice/tonePairs/words.ts levelWords). */
 	readonly tonePairWords = new Map<string, Promise<PairWords>>();
+	/** The hear-the-pitch drill's level-list words by language (features/practice/hearPitch/words.ts levelWords). */
+	readonly hearPitchWords = new Map<string, Promise<PitchWords>>();
+	/** The hear-the-pitch drill's deck entries with their pitch, null for an unknown id (hearPitch/words.ts deckWords). */
+	readonly hearPitchEntries = new Map<number, EntryWithPitch | null>();
 	readonly audio = new AudioCache();
 	readonly characters = new CharacterCache();
 	readonly components = new ComponentsCache();
@@ -285,6 +291,8 @@ export class SessionCaches {
 	clear(): void {
 		this.goals.clear();
 		this.tonePairWords.clear();
+		this.hearPitchWords.clear();
+		this.hearPitchEntries.clear();
 		this.journalSent.clear();
 		this.timelines.clear();
 		this.weekPasses.clear();

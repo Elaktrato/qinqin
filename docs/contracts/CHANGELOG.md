@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Problem reports (contract 209)
+## Problem reports (contract 214)
 
 - **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with
   their consent, scrubbed diagnostics), its statuses, the administrators' inbox and the reader keys.
@@ -18,6 +18,59 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Dashboard**: `queues.newProblemReports`, the count of reports with status `new`.
 - **Audit**: new actions `problem_report_updated`, `problem_report_deleted`, `problem_report_key_created`,
   `problem_report_key_revoked`; new detail keys `problemReportId`, `keyId`.
+
+## Hidden Practice drills and the AI switch (contract 213)
+
+- **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
+  fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
+  weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
+  Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
+  Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+- **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
+  drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
+
+## Automatic subtitles for audio and video files (contract 212)
+
+- **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
+  bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
+  `GET /api/hearing` names, `{text, provider, providerName, model, source}` (`no-store`, nothing kept). Gated by
+  `uploadTexts` (`group-permissions/keys.json`), since the lines become a video text through the import. AI calls of
+  kind `subtitles`, on their own lane: 450 an hour, one in flight.
+- **`hearing/hearing.json` `subtitles`**: the piece limits and the hourly number; `hearing/README.md` "Automatic
+  subtitles" has the rules (how the web app cuts the sound and times the lines). New intake rule `subtitlePiece`
+  (`uploads/intake.json`).
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 30 s or 961,024 bytes there).
+
+## Hear-the-tone drills (contract 211)
+
+- **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
+  `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
+  (Chinese) has the tone-pair drill's items, the pair of citation tones (`3-4`, `tones/pairs.json`), and its mode
+  `hear`; `hear-pitch` (Japanese) has the pitch kind as its item (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
+  `pitch/patterns.json`), and its mode `hear`. Every answer counts as activity of the feature `practice`, as every
+  drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
+  `words`.
+- **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
+  kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
+  `dictionary/entry-bases.json` `withPitch`).
+## The version only for signed-in users (contract 210)
+
+- **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
+  full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
+  address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
+  version).
+
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
 
 ## Talk out loud with the AI partner (contract 208)
 

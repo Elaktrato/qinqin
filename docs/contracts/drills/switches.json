@@ -1,0 +1,20 @@
+{
+	"_comment": "The workspace-settings key `practiceDrills` (settings/README.md): drill id -> boolean. `false` hides the drill in that workspace's Practice list and weakest round; anything else, or a drill not named, shows. `read`: the drills a settings object hides. `patch`: the merge patch that shows (null) or hides (false) drills. Web: apps/web/src/lib/features/practice/drillSwitches.test.ts.",
+	"read": [
+		{ "settings": {}, "hidden": [] },
+		{ "settings": null, "hidden": [] },
+		{ "settings": { "practiceDrills": ["tone-pairs"] }, "hidden": [] },
+		{ "settings": { "practiceDrills": "tone-pairs" }, "hidden": [] },
+		{ "settings": { "practiceDrills": { "tone-pairs": false, "translation": true } }, "hidden": ["tone-pairs"] },
+		{ "settings": { "practiceDrills": { "tone-pairs": 0, "counters": null, "look-alikes": false } }, "hidden": ["look-alikes"] },
+		{ "settings": { "practiceDrills": { "no-such-drill": false } }, "hidden": ["no-such-drill"] }
+	],
+	"patch": [
+		{ "shown": { "tone-pairs": false }, "patch": { "practiceDrills": { "tone-pairs": false } } },
+		{
+			"shown": { "tone-pairs": true, "measure-words": false },
+			"patch": { "practiceDrills": { "tone-pairs": null, "measure-words": false } }
+		},
+		{ "shown": {}, "patch": { "practiceDrills": {} } }
+	]
+}
