@@ -387,7 +387,7 @@
 	"flashcards.rescue.hook.failed": "The memory hook could not be written.",
 	"flashcards.rescue.hook.keep": "Keep as my note",
 	"flashcards.rescue.hook.keepFailed": "Your note could not be saved.",
-	"flashcards.rescue.hook.kept": "Saved to your note on this word. It shows on the back of its cards.",
+	"flashcards.rescue.hook.kept": "Saved to your note on this word.",
 	"flashcards.rescue.hook.text": "Let the AI write a short picture or story that ties the word’s form to its meaning.",
 	"flashcards.rescue.hook.title": "Memory hook",
 	"flashcards.rescue.hook.write": "Write a memory hook",

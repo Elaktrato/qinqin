@@ -387,7 +387,7 @@
 	"flashcards.rescue.hook.failed": "No se pudo escribir el truco.",
 	"flashcards.rescue.hook.keep": "Guardar como mi nota",
 	"flashcards.rescue.hook.keepFailed": "No se pudo guardar tu nota.",
-	"flashcards.rescue.hook.kept": "Guardado en tu nota de esta palabra. Aparece en el reverso de sus tarjetas.",
+	"flashcards.rescue.hook.kept": "Guardado en tu nota de esta palabra.",
 	"flashcards.rescue.hook.text": "Deja que la IA escriba una imagen o una historia breve que una la forma de la palabra con su significado.",
 	"flashcards.rescue.hook.title": "Truco para recordar",
 	"flashcards.rescue.hook.write": "Escribir un truco",

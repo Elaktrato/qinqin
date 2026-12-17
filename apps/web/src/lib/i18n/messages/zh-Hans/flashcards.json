@@ -387,7 +387,7 @@
 	"flashcards.rescue.hook.failed": "无法写出记忆窍门。",
 	"flashcards.rescue.hook.keep": "存为我的笔记",
 	"flashcards.rescue.hook.keepFailed": "无法保存你的笔记。",
-	"flashcards.rescue.hook.kept": "已存入这个词的笔记，会显示在它的卡片背面。",
+	"flashcards.rescue.hook.kept": "已存入这个词的笔记。",
 	"flashcards.rescue.hook.text": "让 AI 写一个把词的字形和意思联系起来的小画面或小故事。",
 	"flashcards.rescue.hook.title": "记忆窍门",
 	"flashcards.rescue.hook.write": "写一个记忆窍门",

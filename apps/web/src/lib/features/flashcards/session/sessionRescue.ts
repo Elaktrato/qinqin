@@ -26,14 +26,13 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 	const cardId = c.leechCardId;
 	const workspaceId = c.sessionWorkspaceId;
 	if (cardId === null || workspaceId === null || c.rescueBusy) return;
+	// A reload (another workspace, "10 more cards") starts a new set: a result for the old session is not applied.
+	const session = c.rescued;
 	c.rescueBusy = true;
 	c.rescueError = '';
 	try {
 		await bulkCards(d.session.study, workspaceId, [cardId], change);
-		if (c.sessionWorkspaceId !== workspaceId) {
-			c.rescueOpen = false;
-			return;
-		}
+		if (c.sessionWorkspaceId !== workspaceId || c.rescued !== session) return;
 		c.cards = c.cards.map((card) => (card.id === cardId ? (rescuedCard(card, change) ?? card) : card));
 		// The card on screen is the rescued one (an Again shows it again at once): it leaves too, and the next card
 		// shows, as after "Not today".
@@ -46,6 +45,11 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 			return rest;
 		});
 		c.rescued = new Set([...c.rescued, cardId]);
+		// A newer leech line (the sheet was closed and another card failed meanwhile) stays as it is.
+		if (c.leechCardId !== cardId) {
+			if (onScreen) c.ensureEntry(c.queue[c.index]);
+			return;
+		}
 		c.rescueOpen = false;
 		c.leechCardId = null;
 		c.leechNote = rescueText(change);
@@ -55,7 +59,8 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 		if (onScreen) c.focusNewCard();
 		else c.faceHeading?.focus();
 	} catch (err) {
-		if (c.sessionWorkspaceId === workspaceId) c.rescueError = errorText(err, t('study.store.updateFailed'));
+		if (c.sessionWorkspaceId === workspaceId && c.rescued === session && c.leechCardId === cardId)
+			c.rescueError = errorText(err, t('study.store.updateFailed'));
 	} finally {
 		c.rescueBusy = false;
 	}

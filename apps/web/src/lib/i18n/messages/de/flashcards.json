@@ -387,7 +387,7 @@
 	"flashcards.rescue.hook.failed": "Die Eselsbrücke konnte nicht geschrieben werden.",
 	"flashcards.rescue.hook.keep": "Als meine Notiz behalten",
 	"flashcards.rescue.hook.keepFailed": "Deine Notiz konnte nicht gespeichert werden.",
-	"flashcards.rescue.hook.kept": "In deiner Notiz zu diesem Wort gespeichert. Sie erscheint auf der Rückseite seiner Karten.",
+	"flashcards.rescue.hook.kept": "In deiner Notiz zu diesem Wort gespeichert.",
 	"flashcards.rescue.hook.text": "Lass die KI ein kurzes Bild oder eine kleine Geschichte schreiben, die die Form des Wortes mit seiner Bedeutung verbindet.",
 	"flashcards.rescue.hook.title": "Eselsbrücke",
 	"flashcards.rescue.hook.write": "Eselsbrücke schreiben",

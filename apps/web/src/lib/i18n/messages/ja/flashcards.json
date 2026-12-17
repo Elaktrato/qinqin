@@ -387,7 +387,7 @@
 	"flashcards.rescue.hook.failed": "覚え方を作成できませんでした。",
 	"flashcards.rescue.hook.keep": "自分のメモに保存",
 	"flashcards.rescue.hook.keepFailed": "メモを保存できませんでした。",
-	"flashcards.rescue.hook.kept": "この単語のメモに保存しました。カードの裏面に表示されます。",
+	"flashcards.rescue.hook.kept": "この単語のメモに保存しました。",
 	"flashcards.rescue.hook.text": "単語の形と意味を結びつける短いイメージや話を AI に書いてもらいます。",
 	"flashcards.rescue.hook.title": "覚え方",
 	"flashcards.rescue.hook.write": "覚え方を書く",

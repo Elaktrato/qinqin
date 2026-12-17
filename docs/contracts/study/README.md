@@ -256,7 +256,8 @@ What a leech (see Leeches above) can get instead of more of the same reviews: th
   with the caller's AI provider in the interface language; nothing is stored. Offered only while the learner's AI
   switch (`features/switches.json`, `ai`) is on and `GET /api/ai/status` says a provider can be used. **Keep as my
   note** saves it into the learner's note on the entry (`notes/README.md`), after a note already there, separated by a
-  blank line; the note shows on the card's back.
+  blank line; the note shows on the card's back while the workspace
+  shows notes on the answer (`notecfg`).
 - **Its characters first** (a word card whose entry lists characters other than the word itself, e.g. the kanji of 食べる): a `vocab` card with `entryKind:
   "character"` for each listed character the workspace has no card of yet (each once, never the word's own entry), in
   the leech's decks. Nothing else changes.

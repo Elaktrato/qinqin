@@ -231,7 +231,7 @@ A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you
 
 More of the same reviews rarely fix a leech, so a leech can get something different. In a session, **Rescue it** follows the leech line (online, until your next grade); in the card browser, a leech's card panel has a **Rescue this leech** section. The choices:
 
-- **Memory hook:** your AI provider writes a short picture or story tying the word's form to its meaning, in your interface language. **Keep as my note** adds it to your note on the word, which shows on the back of its cards; **Another one** asks again. Only for word cards, and only while **Use AI features** is on and an AI provider can be used.
+- **Memory hook:** your AI provider writes a short picture or story tying the word's form to its meaning, in your interface language. **Keep as my note** adds it to your note on the word, which shows on the back of its cards while notes show on the answer; **Another one** asks again. Only for word cards, and only while **Use AI features** is on and an AI provider can be used.
 - **Learn its characters first:** for a word made of several characters (or a Japanese word with kanji and kana), adds a card for each of its characters you don't study yet, in the leech's decks.
 - **Give it a rest:** 3, 7 or 14 days out of your sessions; the card comes back on its own the day after, with its schedule kept (a longer **Not today**). A leech suspended by the leech setting is unsuspended, as the rest replaces the suspension. It stays a leech.
 - **Start over:** resets the card's schedule (it is new again; your past reviews still count in your stats) and removes the `leech` tag.

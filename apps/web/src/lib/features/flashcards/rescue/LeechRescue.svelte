@@ -93,10 +93,10 @@
 		try {
 			const written = await writeMemoryHook(entryId, getLanguage());
 			if (entryId === card.entryId) {
-				const first = hook === null;
 				hook = written;
-				// The Write button is gone once a hook shows; Another one stays where it was.
-				if (first) void focusOn(() => hookText);
+				// The button pressed is gone (Write) or was disabled while writing (Another one): the new hook takes focus,
+				// so it is read out.
+				void focusOn(() => hookText);
 			}
 		} catch (err) {
 			if (entryId === card.entryId) hookError = errorText(err, t('flashcards.rescue.hook.failed'));
