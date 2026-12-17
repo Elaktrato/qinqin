@@ -7,6 +7,7 @@ import DrillSettings from './DrillSettings.svelte';
 
 let ctx: TestContext;
 let setSettings: ReturnType<typeof vi.fn>;
+const TRANSLATION = 'Translation';
 const zh = (settings: Record<string, unknown>) => ({ id: 12, language: 'zh', name: '', settings }) as Workspace;
 
 beforeEach(() => {
@@ -43,6 +44,16 @@ describe('Settings → Features, Practice drills', () => {
 		await fireEvent.click(measure);
 		await screen.findByRole('alert');
 		expect(screen.getByRole('switch', { name: 'Measure words' }).getAttribute('aria-checked')).toBe('true');
+	});
+
+	it("leaves out the AI drills while the learner's AI switch is off", () => {
+		render(DrillSettings, { context: ctx.context });
+		expect(screen.getByRole('switch', { name: TRANSLATION })).toBeTruthy();
+		cleanup();
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		render(DrillSettings, { context: ctx.context });
+		expect(screen.queryByRole('switch', { name: TRANSLATION })).toBeNull();
+		expect(screen.getByRole('switch', { name: 'Measure words' })).toBeTruthy();
 	});
 
 	it('shows nothing for a language without drills', () => {

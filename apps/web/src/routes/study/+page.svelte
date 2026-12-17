@@ -44,6 +44,8 @@
 	$effect(() => {
 		const ws = session.workspaces.current;
 		void changes;
+		// Read here, not in the answer below, so the effect runs again when the switches load or the AI switch changes.
+		const ai = aiOn(session.features.list);
 		const mine = ++seq;
 		if (ws === null) {
 			drills = null;
@@ -57,7 +59,7 @@
 				const ctx = contextForData(session.zone, history, ws.id, now);
 				// The drills the workspace hides (Setup's goals, Settings → Features) and the AI drills while the AI switch
 				// is off are not counted: Practice never asks them.
-				const hidden = hiddenDrills(ws.settings, aiOn(session.features.list));
+				const hidden = hiddenDrills(ws.settings, ai);
 				const ids = availableDrillIds(ws.language, deviceStorage()).filter((id) => !hidden.has(id));
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
 				mistakes = notebookItems(history).length;
