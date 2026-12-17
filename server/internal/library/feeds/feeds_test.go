@@ -307,3 +307,12 @@ func TestParseReadsTheCharsetOfTheHeaderWithoutADeclaration(t *testing.T) {
 		t.Fatalf("declared: %q %v", feed.Title, err)
 	}
 }
+
+func TestOneGuidInTwoFeedsNamesTwoItems(t *testing.T) {
+	doc := []byte(`<rss version="2.0"><channel><title>T</title><item><title>a</title><guid>1</guid></item></channel></rss>`)
+	a, errA := Parse(doc, "https://a.example/rss", "")
+	b, errB := Parse(doc, "https://b.example/rss", "")
+	if errA != nil || errB != nil || a.Items[0].Key == b.Items[0].Key {
+		t.Fatalf("%v %v: %s %s", errA, errB, a.Items[0].Key, b.Items[0].Key)
+	}
+}

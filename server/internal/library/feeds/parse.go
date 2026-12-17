@@ -54,8 +54,8 @@ type Feed struct {
 
 // Item is one entry of a feed.
 type Item struct {
-	// Key names the item in its feed and is the book's source id: the hex SHA-256 of the item's id (its guid or
-	// Atom id, else its link, else its title and date).
+	// Key names the item and is the book's source id: the hex SHA-256 of the feed's address, a newline and the
+	// item's id (its guid or Atom id, else its link, else its title and date).
 	Key       string
 	Title     string
 	Link      string    // an absolute http(s) address, or ""
@@ -207,7 +207,7 @@ func Parse(data []byte, base, ctype string) (Feed, error) {
 				continue
 			}
 			parent := stack[len(stack)-1]
-			handled, err := f.element(d, &t, format, parent, baseURL)
+			handled, err := f.element(d, &t, format, parent, base, baseURL)
 			if err != nil {
 				return Feed{}, ErrNotFeed
 			}
@@ -224,7 +224,7 @@ func Parse(data []byte, base, ctype string) (Feed, error) {
 
 // element reads the start element t if it is part of the feed (an item, an entry, the feed's title or link) and
 // reports whether it consumed it.
-func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent string, base *url.URL) (bool, error) {
+func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent, feedURL string, base *url.URL) (bool, error) {
 	local := t.Name.Local
 	switch {
 	case format == "rss" && local == "item" && (parent == "channel" || parent == "rdf"),
@@ -241,6 +241,7 @@ func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent strin
 			it = rssItem
 		}
 		next := it(n, base)
+		next.Key = itemKey(feedURL, next.Key)
 		if !slices.ContainsFunc(f.Items, func(x Item) bool { return x.Key == next.Key }) {
 			f.Items = append(f.Items, next)
 		}
@@ -314,6 +315,13 @@ func alternate(links []rawEl, base *url.URL) string {
 	return ""
 }
 
+// itemKey is an item's key: the hex SHA-256 of the address its feed was read from, a newline and its id, so the
+// same guid in two feeds names two items.
+func itemKey(feedURL, id string) string {
+	sum := sha256.Sum256([]byte(feedURL + "\n" + id))
+	return hex.EncodeToString(sum[:])
+}
+
 func item(id, title, link, date, summary, content string) Item {
 	it := Item{
 		Title:     clip(plain(title), MaxTitle),
@@ -332,8 +340,8 @@ func item(id, title, link, date, summary, content string) Item {
 	if id == "" {
 		id = it.Title + "\n" + strings.TrimSpace(date)
 	}
-	sum := sha256.Sum256([]byte(id))
-	it.Key = hex.EncodeToString(sum[:])
+	// The id as written; element makes the key of it with the feed's address.
+	it.Key = id
 	return it
 }
 

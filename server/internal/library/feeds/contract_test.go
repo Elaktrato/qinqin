@@ -98,7 +98,7 @@ func TestContractCases(t *testing.T) {
 				if !got.Published.IsZero() {
 					published = got.Published.Format(time.RFC3339)
 				}
-				sum := sha256.Sum256([]byte(w.Key))
+				sum := sha256.Sum256([]byte(c.Base + "\n" + w.Key))
 				if got.Title != w.Title || got.Link != w.Link || published != w.Published ||
 					got.Summary != expand(w.Summary) || got.Full() != w.Full || got.Key != hex.EncodeToString(sum[:]) {
 					t.Errorf("item %d: %+v (published %q, full %v), want %+v", i, got, published, got.Full(), w)

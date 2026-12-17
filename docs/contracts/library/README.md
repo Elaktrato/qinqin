@@ -181,7 +181,8 @@ and the device's reflow of a page's lines).
   slot). A web page is read for the first `<link rel="alternate">` of type RSS, Atom or RDF, which is fetched in turn
   (one step, guarded the same). The answer: `{url, title, siteUrl, fetchedAt, items}`, `url` the address the feed
   was read from after redirects (the one a client keeps). Each item `{key, title, link, published, summary, full}`:
-  `key` the hex SHA-256 of its guid or Atom id (else its link, else its title, a newline and its date as written);
+  `key` the hex SHA-256 of the address the feed was read from, a newline and the item's id (its guid or Atom id, else
+  its link, else its title, a newline and its date as written), so one guid in two feeds names two items;
   `link` an absolute http(s) address or `''`; `published` RFC 3339 UTC or `''`; `summary` plain text of at most
   `maxSummary` code points; `full` when the item's own text holds at least `fullTextMin` Han and kana characters.
   At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
