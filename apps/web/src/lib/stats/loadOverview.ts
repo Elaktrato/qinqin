@@ -27,7 +27,7 @@ import {
 	type WeekTime
 } from '#lib/stats/overview.ts';
 import { reviewsPerDay, summaryNumbers, type ReviewDay, type SummaryNumbers } from '#lib/stats/summary.ts';
-import { knownOverTime, type KnownPoint } from '#lib/stats/knownOverTime.ts';
+import { knownOverTime, type KnownOverTime } from '#lib/stats/knownOverTime.ts';
 import { recallByKind, type KindRecall } from '#lib/features/flashcards/decks/deckStats.ts';
 import { addDays } from '#lib/time/studyDay.ts';
 import { timelinesFor } from '#lib/weekly/replay.ts';
@@ -46,8 +46,8 @@ export interface OverviewView {
 	reviews: { series: ReviewDay[]; average: number } | null;
 	/** Recall of the last 30 days by card type; null with flashcards off. */
 	recallByKind: KindRecall[] | null;
-	/** Words known at the end of each of the last weeks, oldest first; null with flashcards off. */
-	known: KnownPoint[] | null;
+	/** Words known at the start of the oldest week and at the end of each week, oldest first; null with flashcards off. */
+	known: KnownOverTime | null;
 	/** Null for a language without a character map, or when the map could not be read. */
 	donut: OverviewDonut | null;
 	week: WeekTime;

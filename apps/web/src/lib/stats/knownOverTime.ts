@@ -21,6 +21,12 @@ export interface KnownPoint {
 	current: boolean;
 }
 
+export interface KnownOverTime {
+	/** Entries known at the start of the oldest week (the base of the gain the heading says). */
+	start: number;
+	points: KnownPoint[];
+}
+
 export interface KnownOverTimeInput {
 	/** The live cards of the workspace. */
 	cards: readonly StudyCard[];
@@ -40,28 +46,32 @@ export interface KnownOverTimeInput {
  * reviews before the point, and a mark counts when it was made before the point (a mark with no readable time counts
  * at every point; every live mark counts now).
  */
-export function knownOverTime(input: KnownOverTimeInput): KnownPoint[] {
+export function knownOverTime(input: KnownOverTimeInput): KnownOverTime {
 	const weeks = input.weeks ?? KNOWN_WEEKS;
-	const today = input.day.today(input.now);
-	const thisMonday = weekOf(today);
+	const thisMonday = weekOf(input.day.today(input.now));
 	const madeAt = new Map<number, number>();
 	for (const s of input.since ?? []) {
 		const at = Date.parse(s.createdAt);
 		if (Number.isFinite(at)) madeAt.set(s.entryId, at);
 	}
-	const out: KnownPoint[] = [];
+	/** The known count from the reviews and marks before `cutoff` (+Infinity: every live mark, the current schedules). */
+	const countAt = (cutoff: number): number => {
+		const marks =
+			cutoff === Number.POSITIVE_INFINITY
+				? input.marks
+				: input.marks.filter((entryId) => {
+						const at = madeAt.get(entryId);
+						return at === undefined || at < cutoff;
+					});
+		return knownEntries(input.cards, (id) => scheduleAt(input.timelines.of(id), cutoff), marks).size;
+	};
+	const first = addDays(thisMonday, -7 * (weeks - 1));
+	const points: KnownPoint[] = [];
 	for (let i = weeks - 1; i >= 0; i--) {
 		const monday = addDays(thisMonday, -7 * i);
 		const current = i === 0;
 		const cutoff = current ? Number.POSITIVE_INFINITY : input.day.dayStart(addDays(monday, 7));
-		const marks = current
-			? input.marks
-			: input.marks.filter((entryId) => {
-					const at = madeAt.get(entryId);
-					return at === undefined || at < cutoff;
-				});
-		const known = knownEntries(input.cards, (id) => scheduleAt(input.timelines.of(id), cutoff), marks);
-		out.push({ monday, count: known.size, current });
+		points.push({ monday, count: countAt(cutoff), current });
 	}
-	return out;
+	return { start: countAt(input.day.dayStart(first)), points };
 }

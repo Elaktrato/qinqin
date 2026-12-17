@@ -122,7 +122,7 @@ Progress → Overview (the v0.11.0 redesign) shows these parts; the widget grid 
   `docs/contracts/weekly/`), so a word counts from the review that made it known and stops counting when a lapse
   drops it below the threshold; a live mark counts from its row's `createdAt` (a mark without a readable one counts
   at every point; every live mark counts now). Deleted cards and removed marks are not counted at any point. The
-  heading says the gain from the first point to the last (never below 0). Web: `lib/stats/knownOverTime.ts`.
+  heading says the gain from the start of the oldest week (its Monday's learner day) to now (never below 0). Web: `lib/stats/knownOverTime.ts`.
 - **Time this week** is the study time of the learner days from this week's Monday through today, by area: flashcards
   (`studySeconds`, `goals/` amounts) and reading (the `read` activity cells' seconds, this workspace). The other
   areas count items, not time, and are not in it. An area with no time is left out.

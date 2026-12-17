@@ -31,10 +31,13 @@ function view(over: Partial<OverviewView> = {}): OverviewView {
 			{ kind: 'vocab', share: 0.92, base: 140 },
 			{ kind: 'listening', share: null, base: 4 }
 		],
-		known: [
-			{ monday: '2026-11-24', count: 1200, current: false },
-			{ monday: '2026-12-01', count: 1284, current: true }
-		],
+		known: {
+			start: 1150,
+			points: [
+				{ monday: '2026-11-24', count: 1200, current: false },
+				{ monday: '2026-12-01', count: 1284, current: true }
+			]
+		},
 		donut: {
 			label: 'HSK 1–3',
 			stats: {
@@ -150,12 +153,12 @@ describe('Progress → Overview', () => {
 				name: 'Words known at the end of each of the last 2 weeks, from 1,200 to 1,284'
 			})
 		).toBeTruthy();
-		expect(screen.getByText('Last 2 weeks · +84 words')).toBeTruthy();
+		expect(screen.getByText('Last 2 weeks · +134 words')).toBeTruthy();
 	});
 
 	it('no word known at any point says so instead of a flat line', async () => {
-		const known = view().known!.map((p) => ({ ...p, count: 0 }));
-		vi.mocked(loadOverview).mockResolvedValue(view({ known }));
+		const points = view().known!.points.map((p) => ({ ...p, count: 0 }));
+		vi.mocked(loadOverview).mockResolvedValue(view({ known: { start: 0, points } }));
 		render(Page, { context: ctx.context });
 		expect(await screen.findByText('No words known yet')).toBeTruthy();
 		expect(screen.queryByRole('img', { name: /Words known at the end/ })).toBeNull();

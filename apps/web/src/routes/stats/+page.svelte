@@ -208,8 +208,9 @@
 				</section>
 			{/if}
 
-			{#if view.known !== null && view.known.length > 0}
-				{@const known = view.known}
+			{#if view.known !== null && view.known.points.length > 0}
+				{@const series = view.known}
+				{@const known = series.points}
 				{@const first = known[0].count}
 				{@const last = known[known.length - 1].count}
 				<section aria-labelledby="known-heading">
@@ -217,7 +218,9 @@
 						{#snippet actions()}<span class="meta">
 								{t('stats.overview.knownMeta', {
 									count: known.length,
-									change: t('stats.overview.knownChange', { count: Math.max(0, last - first) })
+									change: t('stats.overview.knownChange', {
+										count: Math.max(0, last - series.start)
+									})
 								})}
 							</span>{/snippet}
 					</SectionHeading>
