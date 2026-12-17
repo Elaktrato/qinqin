@@ -40,7 +40,7 @@ key chosen as for every AI call, `ai-server/`).
 
 The answer is `201 {book, used, missed, provider, model}`: `book` is the new library book (source `story`, a random
 source id, one chapter titled as the book, a paragraph per story paragraph, `author` the title's translation,
-`attribution` the words sent joined by ` · `), `used` and `missed` the words sent that the story uses and leaves out
+`attribution` the words sent joined by `·`), `used` and `missed` the words sent that the story uses and leaves out
 (see below), in the order sent. AI errors are those of every AI route (`ai-server/`, `auth/errors.json`); a reply the
 checks refuse is 422 `bad_reply`, and nothing is stored.
 
