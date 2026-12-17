@@ -11,9 +11,12 @@ Fixtures:
 
 ## `GET /api/version`
 
-Public, `Cache-Control: no-store`. `{app, version, contract, bridge}`: `app` is always `"qinqin"` (the "this is
-qinqin" signal for a shell's first-run screen), `version` the release without its `v` or `dev`, `contract` and
-`bridge` below. A full session adds `commit` and `buildDate` (the commit's date, RFC 3339 UTC; both may be empty).
+Public, `Cache-Control: no-store`. Signed out (no session, or a restricted one): `{app, contract, bridge}`. `app`
+is always `"qinqin"` (the "this is qinqin" signal for a shell's first-run screen), `contract` and `bridge` below. A
+full session adds `version` (the release without its `v`, or `dev`), `commit` and `buildDate` (the commit's date,
+RFC 3339 UTC; both may be empty). The release is kept from signed-out visitors so that a stranger cannot look up
+which known bugs a server has (contract 203); a client that checks an address reads `app` and `bridge`, never
+`version`.
 CORS only for the Android app origin (`QINQIN_APP_ORIGINS`, contract 185, `docs/contracts/app-origin/`): the shell checks it natively with the bundled web app's origin (`http://s<hash>.localhost`) as `Origin` and reads `Access-Control-Allow-Origin` to decide whether a plain-http server can serve the bundled web app; no other origin gets CORS.
 
 ## Contract version
@@ -37,8 +40,8 @@ it implements (the Android shell: every feature named above except `secure-stora
 Who uses the rule: the Android shell's first-run screen (`apps/android/src/firstrun/verify.ts`) compares the
 server's bridge with `SHELL_BRIDGE` and warns before opening the app. That screen is a separate bundle in the
 APK and cannot import the web app, so the rule is written twice; `bridge-compat.json` pins both copies. The web
-app's `lib/api/version.ts` (`getVersion`, `bridgeCompatibility`) is the reference implementation of the same
-rule and is not called by any screen today.
+app's `lib/api/version.ts` (`bridgeCompatibility`) is the reference implementation of the same rule; its
+`getVersion` feeds Settings → About and the wait after an in-app update, both signed in.
 
 ## Administrator routes
 

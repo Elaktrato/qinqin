@@ -194,6 +194,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **The version is hidden from strangers.** A signed-out visitor no longer sees which qinqin release a server runs
+  (`GET /api/version` names it only after sign-in). Settings → About still shows it, and the Android app's first-run
+  screen now says "Found a qinqin server" without a version.
+
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
   other device makes the same passkey as before. Existing passkeys keep working. Few devices offer ML-DSA yet.

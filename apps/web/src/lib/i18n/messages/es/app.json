@@ -14,7 +14,7 @@
 	"app.firstRun.failure.timeout": "El servidor no respondió a tiempo.",
 	"app.firstRun.failure.tls": "Este teléfono no confía en el certificado del servidor. Comprueba la dirección o instala el certificado de la autoridad que lo firmó (en los ajustes de seguridad del teléfono).",
 	"app.firstRun.failure.unreachable": "Ningún servidor de qinqin respondió en esa dirección. Comprueba cómo está escrita o pregunta a quien lo gestione.",
-	"app.firstRun.found": "Se encontró qinqin {version}.",
+	"app.firstRun.found": "Se encontró un servidor de qinqin.",
 	"app.firstRun.intro": "qinqin funciona en un servidor: el tuyo, el de una amistad o el de tu centro de estudios.",
 	"app.firstRun.localNetwork.allow": "Permitir acceso",
 	"app.firstRun.localNetwork.maybe": "Si este servidor está en tu red local, Android solo deja que qinqin acceda a él con tu permiso.",
