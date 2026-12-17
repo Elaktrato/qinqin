@@ -85,12 +85,12 @@ type appliedCorrection struct {
 
 // correctedEntryResponse builds the entry answer of e with the viewer's
 // correction layer applied (before the caller's personal overlay).
-func (s *server) correctedEntryResponse(ctx context.Context, e *lexicon.Entry, viewerID int64) (*entryResponse, error) {
+func (s *server) correctedEntryResponse(ctx context.Context, e *lexicon.Entry, viewerID int64, glossLanguage string) (*entryResponse, error) {
 	fixed, applied, err := s.correctEntries(ctx, []lexicon.Entry{*e})
 	if err != nil {
 		return nil, err
 	}
-	resp, err := buildEntryResponse(ctx, s.db, &fixed[0], viewerID)
+	resp, err := buildEntryResponse(ctx, s.db, &fixed[0], viewerID, glossLanguage)
 	if err != nil {
 		return nil, err
 	}

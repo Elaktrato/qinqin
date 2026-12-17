@@ -101,6 +101,83 @@ describe('Setup', () => {
 		expect(deps.setKnown).toHaveBeenCalledTimes(1);
 	});
 
+	describe('step 2: the language of the meanings', () => {
+		// JMdict (English) and a Japanese–Spanish dictionary; the interface is English.
+		beforeEach(() => {
+			ctx.session.dictionaries.set([
+				{ id: 1, language: 'ja', glossLanguage: 'en' },
+				{ id: 2, language: 'ja', glossLanguage: 'es' }
+			]);
+			deps.setDictionaryOrder = vi.fn(async () => undefined);
+		});
+		const meanings = () =>
+			screen.queryByRole('radiogroup', { name: 'The language of the meanings of Japanese words' });
+
+		it('default kept: asked, nothing written (the order keeps following the interface language)', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=13'));
+			expect(deps.setDictionaryOrder).not.toHaveBeenCalled();
+		});
+
+		it('another language chosen: its dictionaries first, the others after them', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /Spanish/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
+		});
+
+		it('after going back (the same mount), a workspace whose order Setup wrote is asked again, the choice kept in its state', async () => {
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(13, 'ja')], current: ws(13, 'ja') }));
+			// The write lands in the workspace's settings, as the real one does.
+			deps.setDictionaryOrder = vi.fn(async (id: number, order: number[]) => {
+				const stored = { ...ws(id, 'ja'), settings: { dictionaryOrder: order } } as Workspace;
+				updateWorkspaces(ctx.session.workspaces, () => ({ list: [stored], current: stored }));
+			});
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /Spanish/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenCalledWith(13, [2, 1]));
+			setUrl('/setup?step=3&ws=13');
+			await screen.findByRole('radio', { name: 'Serious · 40 min' });
+			// The stored order changes meanwhile (English first): the screen shows the choice it keeps, not the store's.
+			const english = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [english], current: english }));
+			// Back.
+			setUrl('/setup?step=2&ws=13');
+			await waitFor(() => expect(meanings()).toBeTruthy());
+			expect(
+				within(meanings()!)
+					.getByRole('radio', { name: /Spanish/ })
+					.getAttribute('aria-checked')
+			).toBe('true');
+			// English again: the workspace goes back to the order it had (none of its own).
+			await fireEvent.click(within(meanings()!).getByRole('radio', { name: /English/ }));
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(deps.setDictionaryOrder).toHaveBeenLastCalledWith(13, []));
+		});
+
+		it('a workspace that has a dictionary order is not asked, and its order is not touched', async () => {
+			const ordered = { ...ws(13, 'ja'), settings: { dictionaryOrder: [1, 2] } } as Workspace;
+			updateWorkspaces(ctx.session.workspaces, () => ({ list: [ordered], current: ordered }));
+			setUrl('/setup?step=2&ws=13');
+			show();
+			await screen.findByRole('radiogroup', { name: 'Where you start in Japanese' });
+			expect(meanings()).toBeNull();
+			await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+			await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=3&ws=13'));
+			expect(deps.setDictionaryOrder).not.toHaveBeenCalled();
+		});
+	});
+
 	it('step 3: the daily goal for each new workspace; no reminder outside the Android app', async () => {
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
 		setUrl('/setup?step=3&ws=12');

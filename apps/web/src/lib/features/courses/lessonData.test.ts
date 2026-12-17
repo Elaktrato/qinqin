@@ -76,33 +76,41 @@ describe('lesson data (#222)', () => {
 
 	it('courseGlosses: each workspace has its own; changed dictionary settings or an edited entry drop them', async () => {
 		const cache = new CourseCache();
+		// The effective order of a workspace here: its stored one.
+		const glossesOf = (c: CourseCache, w: { id: number; settings: Record<string, unknown> }) =>
+			courseGlosses(c, w, (w.settings.dictionaryOrder as number[] | undefined) ?? []);
 		const a = { id: 1, settings: { dictionaryOrder: [3, 2] } };
 		const b = { id: 2, settings: { dictionaryOrder: [2, 3] } };
-		await loadWordInfo([word('a', 1)], async (id) => entry(id, 'from A'), undefined, courseGlosses(cache, a));
+		await loadWordInfo([word('a', 1)], async (id) => entry(id, 'from A'), undefined, glossesOf(cache, a));
 		// Workspace B (same language, another dictionary order) does not see A's gloss: it asks the server.
 		const fetchB = vi.fn(async (id: number) => entry(id, 'from B'));
-		expect((await loadWordInfo([word('a', 1)], fetchB, undefined, courseGlosses(cache, b))).get('a')?.gloss).toBe(
+		expect((await loadWordInfo([word('a', 1)], fetchB, undefined, glossesOf(cache, b))).get('a')?.gloss).toBe(
 			'from B'
 		);
 		expect(fetchB).toHaveBeenCalledTimes(1);
-		expect(courseGlosses(cache, a).get(1)).toBe('from A');
+		expect(glossesOf(cache, a).get(1)).toBe('from A');
 		// A's settings as they were keep its glosses; a new order, a hidden dictionary or a lookup-hidden one drops them.
-		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [3, 2], theme: 'night' } }).get(1)).toBe(
+		expect(glossesOf(cache, { id: 1, settings: { dictionaryOrder: [3, 2], theme: 'night' } }).get(1)).toBe(
 			'from A'
 		);
-		expect(courseGlosses(cache, { id: 1, settings: { dictionaryOrder: [2, 3] } }).size).toBe(0);
-		courseGlosses(cache, b).set(5, 'kept');
-		expect(courseGlosses(cache, { id: 2, settings: { ...b.settings, hiddenDictionaries: [3] } }).size).toBe(0);
+		expect(glossesOf(cache, { id: 1, settings: { dictionaryOrder: [2, 3] } }).size).toBe(0);
+		glossesOf(cache, b).set(5, 'kept');
+		expect(glossesOf(cache, { id: 2, settings: { ...b.settings, hiddenDictionaries: [3] } }).size).toBe(0);
 		const c = { id: 3, settings: {} };
-		courseGlosses(cache, c).set(5, 'kept');
-		expect(courseGlosses(cache, { id: 3, settings: { lookupHiddenDictionaries: [2] } }).size).toBe(0);
+		glossesOf(cache, c).set(5, 'kept');
+		expect(glossesOf(cache, { id: 3, settings: { lookupHiddenDictionaries: [2] } }).size).toBe(0);
 		// An edited entry is dropped in every workspace; forgetting all empties the cache.
-		courseGlosses(cache, a).set(1, 'x');
-		courseGlosses(cache, a).set(2, 'y');
-		courseGlosses(cache, b).set(1, 'z');
+		glossesOf(cache, a).set(1, 'x');
+		glossesOf(cache, a).set(2, 'y');
+		glossesOf(cache, b).set(1, 'z');
 		cache.forgetGlosses([1]);
-		expect([...courseGlosses(cache, a).keys()]).toEqual([2]);
-		expect(courseGlosses(cache, b).has(1)).toBe(false);
+		expect([...glossesOf(cache, a).keys()]).toEqual([2]);
+		expect(glossesOf(cache, b).has(1)).toBe(false);
+		// The same settings in another effective order (the installed dictionaries arrived: the interface language's
+		// first) drop them too, so a deep link never keeps the glosses it read before the list was in.
+		courseGlosses(cache, c, []).set(6, 'english');
+		expect(courseGlosses(cache, c, []).get(6)).toBe('english');
+		expect(courseGlosses(cache, c, [2, 1]).size).toBe(0);
 		cache.forgetGlosses();
 		expect(cache.glosses.size).toBe(0);
 	});

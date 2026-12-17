@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictionary/lookup",
- "note": "GET /api/lookup?lang=&text=&offset=&kind= (public, #419): the dictionary entries that start at the code-point offset of text, best first. Each result: entryId, kind (word or character), term (the display form), reading, forms ([{text, flags}]), readings ([{type, value, plain, flags}]), matched (the text matched, deinflected from), start and end (code-point offsets in text), reasons (the deinflection steps), tags, frequencies ([{packId, packName, rank, display?}]: display only when the pack gives one), senses ([{dictionaryId, dictionaryName, pos, tags, glosses, xrefs, rich?, scope?, corrected?}]: rich only for a Yomitan sense; scope (group or personal) only for a group or personal dictionary's sense and corrected (server or group) only when an approved correction changed or added the sense, #381), pri and levels ([{scheme, level}]). Every list is present and never null. The seed: a JMdict excerpt (為る, 下), a frequency pack for both; text 宿題をした at offset 3. Go: server/internal/api/contract_dictionary_test.go; web: apps/web/src/lib/api/lookup.contract.test.ts (lookupAt, which sends only a window at offset 0 and shifts start and end back).",
+ "note": "GET /api/lookup?lang=&text=&offset=&kind= (public, #419): the dictionary entries that start at the code-point offset of text, best first. Each result: entryId, kind (word or character), term (the display form), reading, forms ([{text, flags}]), readings ([{type, value, plain, flags}]), matched (the text matched, deinflected from), start and end (code-point offsets in text), reasons (the deinflection steps), tags, frequencies ([{packId, packName, rank, display?}]: display only when the pack gives one), senses ([{dictionaryId, dictionaryName, pos, tags, glosses, xrefs, glossLanguage, rich?, scope?, corrected?}]: glossLanguage the language of the glosses, the dictionary's gloss language (en when it states none); rich only for a Yomitan sense; scope (group or personal) only for a group or personal dictionary's sense and corrected (server or group) only when an approved correction changed or added the sense, #381), pri and levels ([{scheme, level}]). Every list is present and never null. The seed: a JMdict excerpt (為る, 下), a frequency pack for both; text 宿題をした at offset 3. Go: server/internal/api/contract_dictionary_test.go; web: apps/web/src/lib/api/lookup.contract.test.ts (lookupAt, which sends only a window at offset 0 and shifts start and end back).",
  "lookup": {
   "route": "GET /api/lookup?lang=ja&text=宿題をした&offset=3",
   "answer": {
@@ -63,7 +63,8 @@
        "glosses": [
         "to do"
        ],
-       "xrefs": []
+       "xrefs": [],
+       "glossLanguage": "en"
       }
      ],
      "pri": 60,
@@ -117,7 +118,8 @@
        "glosses": [
         "below"
        ],
-       "xrefs": []
+       "xrefs": [],
+       "glossLanguage": "en"
       }
      ],
      "pri": 60,

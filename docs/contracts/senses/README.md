@@ -105,8 +105,18 @@ popup, the study session's for a card, the current one for the entry page.
   with its name. A sensitive unit carries its mark as a chip.
 - **Entry page:** every unit in display order, grouped by dictionary in the person's order, sensitive ones unfolded
   and marked (the full entry keeps them for completeness).
-- **Server lists:** the `gloss` of `GET /api/starter-sets/{id}` entries (pinned to the word's `reading`) and of
-  `GET /api/frequency-packs/{id}/top` entries, the
-  first gloss per dictionary of `GET /api/search` hits (there only folded sensitive units are skipped), the `gloss`
-  of an entry's `characters`, and the glosses an AI example request is given (folded sensitive units left out). The
-  server has no person's order: it applies the rule to the stored order.
+- **Server lists:** the `gloss` of `GET /api/starter-sets/{id}` entries (pinned to the word's `reading`), of
+  `GET /api/frequency-packs/{id}/top` entries and of the nouns of `POST /api/drills/measure-words/words`, the `m` of
+  `GET /api/characters`, the first gloss per dictionary of `GET /api/search` hits and of the words of
+  `GET /api/entries/{id}/compounds` and `GET /api/entries/{id}/homophones` (there only folded sensitive units are
+  skipped), the `gloss` of an entry's `characters` (`GET` and `PUT /api/entries/{id}`), the `glosses` of
+  `POST /api/entries/bases` with `"with": ["glosses"]` (the card browser's search text; up to eight in that order) and
+  the meaning of a card export (`export/README.md`; only the dictionaries of the first tier that has a gloss, the
+  language read when the download ticket is issued). The server has no
+  person's order: it takes the dictionaries in the caller's gloss language first (the
+  `X-Qinqin-Interface-Language` header, else the account's interface language, else `Accept-Language`;
+  `server/internal/api/gloss_preference.go`), then English, then the rest, each in the stored order. The glosses an
+  AI example or sentence translation request is given (folded sensitive units left out) take English first, then
+  the rest, whatever the caller's language, as their prompts ask for English translations. A one-gloss list applies the rule within the first of those tiers that has a gloss without a sensitive mark,
+  and takes a marked one only when no tier has one; search hits list the first gloss of every dictionary in that
+  order.

@@ -74,10 +74,12 @@ func registerLanguage(ctx context.Context, sqlDB *sql.DB, m pack.Manifest) error
 // inside tx and returns its row id. An installed dictionary whose
 // manifest fields (notice included) are unchanged is not written (no
 // restamp), so an identical re-import leaves the registry row as it was.
-func upsertDictionary(ctx context.Context, tx *sql.Tx, packID, name, version, language, license, attribution, notice, stamp string) (int64, error) {
+// glossLanguage is the language of the dictionary's meanings (the
+// manifest's Gloss).
+func upsertDictionary(ctx context.Context, tx *sql.Tx, packID, name, version, language, glossLanguage, license, attribution, notice, stamp string) (int64, error) {
 	dictID, _, err := pack.UpsertRegistry(ctx, tx, pack.Registry{Table: "dictionaries", PackID: packID, Stamp: stamp,
 		Columns: pack.TermColumns(name, version, license, attribution, notice, pack.Column{Name: "language", Value: language},
-			pack.Column{Name: "local", Value: 0})})
+			pack.Column{Name: "gloss_language", Value: glossLanguage}, pack.Column{Name: "local", Value: 0})})
 	if err != nil {
 		return 0, fmt.Errorf("register dictionary %s: %w", packID, err)
 	}

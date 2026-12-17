@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"testing"
@@ -148,8 +149,10 @@ func TestCharactersCaching(t *testing.T) {
 	if cc := resp.Header.Get("Cache-Control"); cc != "private, max-age=0, must-revalidate" {
 		t.Errorf("Cache-Control = %q", cc)
 	}
-	if v := resp.Header.Get("Vary"); v != "Accept-Encoding" {
-		t.Errorf("Vary = %q, want Accept-Encoding", v)
+	// The meanings follow the caller's interface language (glossPreference).
+	const vary = "X-Qinqin-Interface-Language, Accept-Language, Accept-Encoding"
+	if v := strings.Join(resp.Header.Values("Vary"), ", "); v != vary {
+		t.Errorf("Vary = %q, want %s", v, vary)
 	}
 	if zh, _ := getCharacters(t, ts.URL, "?language=zh", nil); zh.Header.Get("ETag") == etag {
 		t.Errorf("ja and zh share the ETag %q", etag)
@@ -167,7 +170,7 @@ func TestCharactersCaching(t *testing.T) {
 		if len(b) != 0 || resp.Header.Get("Content-Encoding") != "" {
 			t.Errorf("If-None-Match %q: 304 has body %q, encoding %q", inm, b, resp.Header.Get("Content-Encoding"))
 		}
-		if resp.Header.Get("ETag") != etag || resp.Header.Get("Vary") != "Accept-Encoding" ||
+		if resp.Header.Get("ETag") != etag || strings.Join(resp.Header.Values("Vary"), ", ") != vary ||
 			resp.Header.Get("Cache-Control") != "private, max-age=0, must-revalidate" {
 			t.Errorf("If-None-Match %q: 304 headers %v", inm, resp.Header)
 		}
@@ -211,8 +214,8 @@ func TestCharactersGzip(t *testing.T) {
 		if !bytes.Equal(got, plain) {
 			t.Errorf("Accept-Encoding %q: decompressed %s, want %s", ae, got, plain)
 		}
-		if resp.Header.Get("Vary") != "Accept-Encoding" {
-			t.Errorf("Accept-Encoding %q: Vary %q", ae, resp.Header.Get("Vary"))
+		if !slices.Contains(resp.Header.Values("Vary"), "Accept-Encoding") {
+			t.Errorf("Accept-Encoding %q: Vary %q", ae, resp.Header.Values("Vary"))
 		}
 	}
 	for _, ae := range []string{"", "identity", "gzip;q=0", "br", "x-gzip-not"} {

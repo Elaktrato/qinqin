@@ -133,6 +133,9 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 		answerExamplesError(w, r, err)
 		return
 	}
+	// The glosses the request is given: English first, as the prompt asks for
+	// English translations (docs/contracts/senses, "Server lists").
+	const gloss = "en"
 	segmented := segmentable(e.Language)
 	var seg sentences.SegmentFunc
 	if segmented {
@@ -149,7 +152,7 @@ func (s *dictAPI) handleGenerateExamples(w http.ResponseWriter, r *http.Request)
 		if err != nil {
 			return ai.CallResult{}, fmt.Errorf("%w: %w", errNoProviderCall, err)
 		}
-		req := sentences.RequestFor(*e, existing, in.Level, !segmented)
+		req := sentences.RequestFor(*e, existing, in.Level, !segmented, gloss)
 		reply, err := p.Examples(ctx, cr, req)
 		call := ai.CallResult{Model: reply.Model, Usage: reply.Usage, Calls: reply.Calls}
 		if err != nil {

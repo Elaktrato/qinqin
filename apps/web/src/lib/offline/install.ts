@@ -193,7 +193,8 @@ export function installDictionary(db: OfflineDB, row: OfflineDictionaryRow, deps
 			target: (rev) => ({ kind: 'dictionary', id: row.id, rev }),
 			path: (rev, n) => dictionaryChunkPath(row.id, rev, n),
 			get: () => db.dictionary(row.id),
-			put: (r) => db.putDictionary(r),
+			// The catalogue row names the meaning language: a record kept before it learns it here.
+			put: (r) => db.putDictionary({ ...r, glossLanguage: row.glossLanguage }),
 			deleteRev: (rev) => db.deleteRevision(row.id, rev)
 		},
 		row,
@@ -235,6 +236,7 @@ export function keepRecord(row: OfflineDictionaryRow, userId: number, now: Date 
 		license: row.license,
 		attribution: row.attribution,
 		notice: row.notice,
+		glossLanguage: row.glossLanguage,
 		active: null,
 		installing: null,
 		updateAvailable: null,

@@ -5,7 +5,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
-	import { firstGloss } from '#lib/search/rowText.ts';
+	import { rowGloss } from '#lib/search/rowText.ts';
 	import PartsTree from '#lib/ui/PartsTree.svelte';
 	import type { TreePart } from '#lib/ui/partsTree.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
@@ -27,6 +27,9 @@
 	} = $props();
 	const session = useSession();
 	const roman = useRomanisation();
+	// The rows' meanings: the workspace's hidden dictionaries left out, the person's order derived once for all rows.
+	const hidden = $derived(hiddenDictionaries(session.workspaces.current));
+	const glossOrder = $derived(session.dictionaries.prefs(session.workspaces.current).order);
 </script>
 
 {#if kind === 'character' && tree.length > 0}
@@ -46,6 +49,7 @@
 		<ul class="words-with" aria-label={t('entry.wordsWith.label', { char: written })}>
 			{#each words as hit (hit.id)}
 				{@const reading = roman.shown(hit.readings)[0]}
+				{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}
 				<li>
 					<WordRow
 						word={hit.written}
@@ -53,7 +57,8 @@
 						href={`/entry/${hit.id}`}
 						reading={reading?.value}
 						readingLang={reading ? readingLang(reading.type, hit.language) : undefined}
-						gloss={firstGloss(hit, hiddenDictionaries(session.workspaces.current))}
+						gloss={gloss.text}
+						glossLang={gloss.lang}
 					/>
 				</li>
 			{/each}

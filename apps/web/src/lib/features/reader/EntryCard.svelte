@@ -30,7 +30,7 @@
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
-	import { markLabel } from '#lib/entry/entrySenses.ts';
+	import { markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
 	import RichInfo from '#lib/entry/RichInfo.svelte';
 	import EntryPitch from '#lib/aids/EntryPitch.svelte';
@@ -84,8 +84,15 @@
 	const own = $derived.by((): LookupResult => {
 		const list = session?.workspaces.list ?? [];
 		const ws = list.find((w) => w.id === study?.workspaceId) ?? session?.workspaces.current ?? null;
-		return { ...result, senses: lookupSenses(result.senses, dictionaryPrefs(ws)) };
+		return {
+			...result,
+			senses: lookupSenses(result.senses, session?.dictionaries.prefs(ws) ?? dictionaryPrefs(ws))
+		};
 	});
+	// A plain gloss's `lang`: the sense's glossLanguage (the lookup names it), else its dictionary's from the installed
+	// list; none when neither knows (an offline record kept before the meaning language was).
+	const glossLangOf = (sense: { dictionaryId: number; glossLanguage?: string }): string | undefined =>
+		senseGlossLanguage(sense, (id) => session?.dictionaries.glossLanguage(id));
 	const sources = $derived(dictionaryNames(own));
 	let known = $state<PopupStudy>({ mastery: null, decks: 0 });
 	$effect(() => {
@@ -202,7 +209,7 @@
 								<RichGloss nodes={sense.richGlosses[g] ?? []} dictionaryId={sense.dictionaryId} />
 							</span>{:else if hasCjk(gloss)}<span class="scan" data-scan={lang} lang={textLang}>
 								{gloss}
-							</span>{:else}{gloss}{/if}
+							</span>{:else}<span lang={glossLangOf(sense)}>{gloss}</span>{/if}
 					{/each}
 					{#if sense.info.length > 0}<RichInfo info={sense.info} lang={textLang} />{/if}
 					{#if sense.xrefs.length > 0}

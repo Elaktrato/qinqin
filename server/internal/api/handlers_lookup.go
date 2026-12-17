@@ -51,6 +51,9 @@ type lookupSense struct {
 	Tags           []string `json:"tags"`
 	Glosses        []string `json:"glosses"`
 	Xrefs          []string `json:"xrefs"`
+	// GlossLanguage is the language of the glosses: the dictionary's
+	// gloss language (en when it states none).
+	GlossLanguage string `json:"glossLanguage"`
 	// Rich: a Yomitan sense's structured content and tag notes
 	// (docs/contracts/yomitan/); absent for every other sense.
 	Rich json.RawMessage `json:"rich,omitempty"`
@@ -140,7 +143,7 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 		out.Senses = append(out.Senses, lookupSense{
 			DictionaryID: s.DictionaryID, DictionaryName: s.DictionaryName,
 			POS: nonNil(s.POS), Tags: nonNil(s.Tags), Glosses: nonNil(s.Glosses), Xrefs: nonNil(s.Xrefs),
-			Rich: richOf(s.Rich), Scope: labels.scopes[s.DictionaryID], Corrected: labels.corrected[r.EntryID][i],
+			GlossLanguage: senseGlossLanguage(lexicon.Sense{GlossLanguage: s.GlossLanguage}), Rich: richOf(s.Rich), Scope: labels.scopes[s.DictionaryID], Corrected: labels.corrected[r.EntryID][i],
 		})
 	}
 	return out

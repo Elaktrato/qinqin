@@ -31,7 +31,8 @@ func (s *dictAPI) handleGetEntry(w http.ResponseWriter, r *http.Request) {
 	if u != nil {
 		viewerID = u.ID
 	}
-	resp, err := s.correctedEntryResponse(r.Context(), e, viewerID)
+	varyGlossPreference(w)
+	resp, err := s.correctedEntryResponse(r.Context(), e, viewerID, s.glossPreferenceOf(r, viewerID))
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -103,7 +104,8 @@ func (s *dictAPI) handlePutEntry(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	resp, err := s.correctedEntryResponse(r.Context(), e, u.ID)
+	varyGlossPreference(w)
+	resp, err := s.correctedEntryResponse(r.Context(), e, u.ID, s.glossPreferenceOf(r, u.ID))
 	if err != nil {
 		writeInternal(w, r, err)
 		return

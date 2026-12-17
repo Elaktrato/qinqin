@@ -23,7 +23,7 @@ If you have forgotten your password and the server has email set up, the sign-in
 A new account goes on to **Setup**, four short steps (you can change everything later in Settings):
 
 1. **What are you learning?** Pick one or more languages; each is its own workspace. Pick the app's language too.
-2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends).
+2. **Where are you starting?** For each language: *Brand new*, *I know some already* (choose the level you know: its words and the levels below count as known, as under Settings → Study → What you already know) or *Find my level* (the placement test opens when Setup ends). When the language's dictionaries give meanings in more than one language (a Japanese–Spanish dictionary beside the English JMdict), **Meanings in** asks which to show first: the app's language when one is offered, else English. Its dictionaries then come first and the others still show after them (Settings → Dictionaries changes the order).
 3. **How much a day?** A daily goal of 10, 20 or 40 minutes of study. In the Android app you can also turn on a reminder on that phone.
 4. **What do you want to use?** Switch off the features you do not need (Settings → Features). Decks, the dictionary and Community stay on.
 

@@ -5,6 +5,66 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Dictionaries in the learner's own language (contract 191)
+
+- **New manifest field `glossLanguage`** (dictionary packs only, optional, a language code like `language`; `en`
+  when absent): the language a dictionary's meanings are written in. A `jmdict` pack keeps the glosses of that
+  language (`de`, `en`, `es`, `fr`, `hu`, `nl`, `ru`, `sl`, `sv`; another is refused) and skips the entries without
+  one; it adds its senses to the entries the English JMdict makes and leaves their forms, readings and ranking alone
+  (alone, without another dictionary's senses on an entry, it owns the entry like the English pack).
+- **Changed: `GET /api/dictionaries`** and the install answer carry `glossLanguage` on every dictionary.
+- **Changed: `offline/catalogue.json`.** Every dictionary row carries `glossLanguage` (in `dictionaryKeys`).
+- **Changed: `packages/schemas.json`.** The lexicon package's `dictionaries` table has a `gloss_language` column
+  (format 2, below).
+- A client shows the dictionaries whose gloss language is the interface language first when the person has not
+  ordered them, and names each dictionary's meaning language.
+- **Changed: the one gloss a server answer picks** (the `gloss` of `GET /api/frequency-packs/{id}/top`,
+  `GET /api/starter-sets/{id}` and the measure-word drill's nouns, a character's `gloss` on `GET /api/entries/{id}`,
+  a character's `m` on `GET /api/characters`) comes from the dictionaries glossed in the caller's interface language
+  first (the account's setting, else `Accept-Language`, negotiated as a mail's language), then English, then the
+  rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has an unmarked gloss,
+  so an English short sense does not beat a Spanish reader's Spanish sense and a tier of only vulgar or slang
+  glosses does not beat a clean English one; a marked gloss only when no tier has a clean one); before, from the
+  lowest dictionary id. For the answers kept for every caller (characters, frequency top) a language no live server
+  dictionary is glossed in counts as English (a personal or group dictionary does not count; a local server
+  dictionary counts for the frequency top, which only signed-in callers get, not for characters), so such a
+  reader gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language. The
+  frequency top of a server pack is built from the server dictionaries alone (local ones included), never from the
+  caller's personal or group dictionaries; that of a personal or group pack from its own scope's dictionaries (the
+  owner's, the group's) and the server's, with the caller's interface language as is; a starter set, built per
+  request, takes the caller's interface language as is.
+- **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
+  that order, no longer at most three.
+- **Changed: `glosses` of `POST /api/entries/bases`** (`"with": ["glosses"]`, the card browser) follow the same
+  order (the caller's gloss language, then English, then the rest) and the answer varies on it; before, the senses in
+  dictionary id order. **Changed: a card export's meaning** (`export/README.md`) takes its glosses from the
+  dictionaries of the first of those tiers that has one (the language read when `POST /api/export/cards` issues the
+  ticket); before, from every dictionary in dictionary id order.
+- **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
+  language (a workspace's own included) on its own-origin API requests, never cross-origin (the Android app, the
+  add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
+  unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers (search, the
+  compounds, homophones and measure-word words answers included) vary on it (`Vary:
+  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` under
+  its language, one copy per entry: while the language's own is missing, a copy saved before under the plain key or
+  under another language answers, and saving the language's own deletes them (`pwa/README.md`).
+- A client without the installed dictionaries' list (still loading, or the browser add-on, which does not read
+  `GET /api/dictionaries`) ranks the senses of an entry or a lookup by each sense's own `glossLanguage` when the
+  person has not ordered their dictionaries. An offline dictionary kept before this version gets the catalogue row's
+  `glossLanguage` at the next check, without a download.
+- **Changed: every sense names its gloss language.** `glossLanguage` on each row of `senses` and `senseGroups` of
+  `GET`/`PUT /api/entries/{id}`, on each sense of `GET /api/lookup`, and on each of the `glosses` of
+  `GET /api/search` and the homophones and compounds answers (`dictionary/*.json`); a client sets a gloss's `lang`
+  from it.
+- **Changed: which formats take `glossLanguage`.** Only `jmdict`, `cedict` and `json` take one other than `en`;
+  `kanjidic2` and `unihan` refuse it. A Yomitan dictionary's gloss language is its `index.json` `targetLanguage`
+  (normalised; `en` when absent or not a language code). A non-English `jmdict` pack whose file has no gloss in
+  that language at all (`JMdict_e`) is refused (`ErrInvalidPack`: use the full multilingual `JMdict.gz`). In such a
+  pack a sense without `<pos>` takes the part of speech of the kept sense before it, else the union of the entry's,
+  and the first kept sense takes the `uk` tag of the entry's first sense (display form, "usually kana").
+- **Changed: `packages/schemas.json`.** The `lexicon` package is format 2 (its `dictionaries` table has
+  `gloss_language`); a format 1 lexicon package is rebuilt at the next reconcile.
+
 ## #312 — historical character forms (contract 190)
 
 - **New folder `glyph-forms/`** (`README.md`, `forms.json`, `answer.json`): the pack type `glyph-forms` (format

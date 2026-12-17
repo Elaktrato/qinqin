@@ -77,8 +77,10 @@ func OwnOnEntry(ctx context.Context, sqlDB *sql.DB, userID, entryID, sentenceID 
 }
 
 // TranslateRequestFor is the AI request for the sentence text saved on e:
-// the word and its glosses as the examples send them (RequestFor).
-func TranslateRequestFor(e lexicon.Entry, text string) ai.TranslateRequest {
-	ex := RequestFor(e, nil, "beginner", false)
+// the word and its glosses as the examples send them (RequestFor,
+// glossLanguage first; the handler passes "en", as the prompt asks for an
+// English translation).
+func TranslateRequestFor(e lexicon.Entry, text, glossLanguage string) ai.TranslateRequest {
+	ex := RequestFor(e, nil, "beginner", false, glossLanguage)
 	return ai.TranslateRequest{Language: e.Language, Sentence: text, Word: ex.Word, Glosses: ex.Glosses}
 }

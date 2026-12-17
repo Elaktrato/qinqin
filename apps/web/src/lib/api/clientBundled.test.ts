@@ -42,6 +42,7 @@ describe('api client of the bundled web app', () => {
 		await api('/api/workspaces');
 		const [url, init] = vi.mocked(fetch).mock.calls[0];
 		expect(url).toBe(`${SERVER}/api/workspaces`);
+		// No interface-language header either: CORS allows none of ours (the server reads the account's setting).
 		expect(init?.headers).toEqual({ accept: 'application/json', authorization: 'Bearer tok' });
 	});
 

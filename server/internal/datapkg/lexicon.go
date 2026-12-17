@@ -3,7 +3,8 @@ package datapkg
 // lexiconDef is a language's lexicon (arg: the language): every live entry
 // of the language, its live forms and readings, the links between two live
 // entries of the language, and the live senses of the language's live
-// dictionaries, with those dictionaries. Senses carry no ids. A local
+// dictionaries, with those dictionaries (and the language each one's
+// meanings are written in, gloss_language). Senses carry no ids. A local
 // dictionary (docs/contracts/yomitan/) is left out: none of its senses,
 // none of the headwords it made (keys y:...), not its row.
 var lexiconDef = typeDef{
@@ -55,10 +56,10 @@ var lexiconDef = typeDef{
 		},
 		{
 			Name:  "dictionaries",
-			SQL:   "CREATE TABLE dictionaries (id INTEGER PRIMARY KEY, pack_id TEXT NOT NULL, name TEXT NOT NULL, version TEXT NOT NULL, language TEXT NOT NULL, license TEXT NOT NULL, attribution TEXT NOT NULL, notice TEXT NOT NULL)",
+			SQL:   "CREATE TABLE dictionaries (id INTEGER PRIMARY KEY, pack_id TEXT NOT NULL, name TEXT NOT NULL, version TEXT NOT NULL, language TEXT NOT NULL, gloss_language TEXT NOT NULL, license TEXT NOT NULL, attribution TEXT NOT NULL, notice TEXT NOT NULL)",
 			Order: []string{"id"},
-			cols:  []string{"id", "pack_id", "name", "version", "language", "license", "attribution", "notice"},
-			query: `SELECT id, pack_id, name, version, language, license, attribution, notice FROM dictionaries
+			cols:  []string{"id", "pack_id", "name", "version", "language", "gloss_language", "license", "attribution", "notice"},
+			query: `SELECT id, pack_id, name, version, language, gloss_language, license, attribution, notice FROM dictionaries
 				WHERE language = ? AND deleted_at IS NULL AND local = 0 ORDER BY id`,
 		},
 	},

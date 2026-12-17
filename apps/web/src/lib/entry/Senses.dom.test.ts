@@ -172,3 +172,17 @@ describe('Senses in the person dictionary order (#361, set by #397)', () => {
 		]);
 	});
 });
+
+describe("Senses: a gloss's lang", () => {
+	it("is the sense's own glossLanguage, without the installed list; none when nothing names it", () => {
+		const senses = [
+			{ ...sense(1, 'JMdict', 'school'), glossLanguage: 'en' },
+			{ ...sense(2, 'JMdict es', 'escuela'), glossLanguage: 'es' },
+			sense(3, 'Older answer', 'gakkou')
+		];
+		render(Senses, { props: { senses }, context: ctx.context });
+		expect(screen.getByText('school').closest('li')?.getAttribute('lang')).toBe('en');
+		expect(screen.getByText('escuela').closest('li')?.getAttribute('lang')).toBe('es');
+		expect(screen.getByText('gakkou').closest('li')?.hasAttribute('lang')).toBe(false);
+	});
+});

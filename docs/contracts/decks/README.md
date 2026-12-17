@@ -80,7 +80,8 @@ overlay applied. 401 without a session, 400 `ids must be 1 to 500 entry ids` (a 
 it reads, ids of the wrong type included, is the malformed 400 of every route), 413 over the body cap.
 
 Optional `"with": ["glosses", "levels"]` (#305, the card browser) adds members to every row: `glosses` (up to 8
-distinct glosses of the entry's senses, in sense order) and `levels` (`[{"scheme", "level"}]`, the lowest level of
+distinct glosses of the entry's senses, in sense order, the dictionaries glossed in the caller's gloss language first,
+then English, then the rest: `senses/README.md` "Server lists"; the answer then varies on the language) and `levels` (`[{"scheme", "level"}]`, the lowest level of
 each scheme the entry is in, the entry page's badge rule). Unknown names in `with` are ignored, so a newer client can
 ask an older server; without `with` the rows are as before.
 

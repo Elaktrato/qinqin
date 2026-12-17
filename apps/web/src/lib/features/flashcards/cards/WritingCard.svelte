@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
-	import { cardDictionaries, cardSenses } from './cardView';
+	import { cardDictionaries, cardSenses, shownGlossesLang } from './cardView';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { untrack } from 'svelte';
@@ -80,8 +80,13 @@
 	const masked = $derived(maskWritten(written, chars, done ? chars.length : position));
 	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses), in the
 	// dictionary order of the card's own workspace, its hidden dictionaries left out (#503).
-	const dicts = $derived(cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current));
-	const glosses = $derived(shownGlosses(unitsOf(cardSenses(entry, dicts), item.card?.reading), 3));
+	const dicts = $derived(
+		cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current, session.dictionaries.view)
+	);
+	const units = $derived(unitsOf(cardSenses(entry, dicts), item.card?.reading));
+	const glosses = $derived(shownGlosses(units, 3));
+	// Their `lang`: the meaning language their dictionaries share; none when they mix languages or one is unknown.
+	const glossesLang = $derived(shownGlossesLang(units, 3, dicts));
 
 	async function loadChar(index: number): Promise<void> {
 		busy = true;
@@ -195,7 +200,7 @@
 	</p>
 	<HintShown {entry} />
 	{#if glosses.length > 0}
-		<p class="fp-sub">{glosses.join('; ')}</p>
+		<p class="fp-sub" lang={glossesLang}>{glosses.join('; ')}</p>
 	{/if}
 </FacePrompt>
 

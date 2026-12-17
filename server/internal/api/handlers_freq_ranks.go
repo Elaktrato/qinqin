@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -10,6 +11,7 @@ import (
 	"qinqin/internal/freq"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
+	"qinqin/internal/pack"
 )
 
 // rankPackBody names the ranking pack of POST /api/entries/frequency-ranks
@@ -109,10 +111,12 @@ type starterEntryBody struct {
 }
 
 // firstGloss is the one gloss a list shows for e (the sense display rule,
-// docs/contracts/senses: never a folded slang or vulgar line), "" without
-// one.
-func firstGloss(e lexicon.Entry) string {
-	return lexicon.DisplayGloss(e.Senses, "")
+// docs/contracts/senses: never a folded slang or vulgar line while any
+// dictionary has a clean one), from the dictionaries glossed in
+// glossLanguage first, then English, then the rest, the first of them with
+// a clean gloss answering (lexicon.PreferredDisplayGloss); "" without one.
+func firstGloss(e lexicon.Entry, glossLanguage string) string {
+	return lexicon.PreferredDisplayGloss(e.Senses, glossLanguage, "")
 }
 
 // handleFrequencyTop serves GET /api/frequency-packs/{id}/top?size=: the
@@ -120,8 +124,9 @@ func firstGloss(e lexicon.Entry) string {
 // deck order with the base fields of GET /api/schemes/{id}/entries and
 // the rank of the row that took each. Resolution is freq.Store.Top; the
 // top 2000 is resolved once per pack content (s.freqTop). Shared data,
-// no overlay: every user gets the same answer. Signed in because the
-// first call per pack is expensive.
+// no overlay: everyone who sees the pack gets the same answer, built in
+// the pack's scope (packScopeContext). Signed in because the first call
+// per pack is expensive.
 func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	size, ok := starterSizes[r.URL.Query().Get("size")]
 	if !ok {
@@ -157,12 +162,24 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	key := starterBodyKey{pack.ID, pack.ContentHash, version, size}
+	// A server pack's body is shared by every signed-in user, so it keeps
+	// one body per gloss language a server dictionary has; a group or
+	// personal pack's body is its scope's alone (the pack id is too).
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
+	if serverScoped(*pack) {
+		gloss = s.sharedGlossPreference(r, userOf(r).ID, true)
+	}
+	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, gloss}
+	varyGlossPreference(w)
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
 		return
 	}
-	top, err := s.freqTop.Get(r.Context(), fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
+	// The body is kept for everyone who sees the pack: it is built from the
+	// dictionaries of the pack's own scope (packScopeContext), never from
+	// the caller's other personal or group dictionaries.
+	ctx := packScopeContext(r.Context(), *pack)
+	top, err := s.freqTop.Get(ctx, fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -175,12 +192,12 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	}
 	entries := []starterEntryBody{}
 	for start := 0; start < len(ids); start += maxEntryBasesIDs {
-		es, err := store.GetMany(r.Context(), ids[start:min(start+maxEntryBasesIDs, len(ids))])
+		es, err := store.GetMany(ctx, ids[start:min(start+maxEntryBasesIDs, len(ids))])
 		if err != nil {
 			writeInternal(w, r, err)
 			return
 		}
-		bases, err := entryBases(r.Context(), store, es)
+		bases, err := entryBases(ctx, store, es)
 		if err != nil {
 			writeInternal(w, r, err)
 			return
@@ -189,7 +206,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 			// The deck shows, and a copy snapshots, the row's kana when it
 			// is a reading of the entry (freq.Written).
 			b.Written = freq.Written(es[i], byID[b.ID])
-			entries = append(entries, starterEntryBody{EntryBase: b, Rank: byID[b.ID].Rank, Gloss: firstGloss(es[i])})
+			entries = append(entries, starterEntryBody{EntryBase: b, Rank: byID[b.ID].Rank, Gloss: firstGloss(es[i], key.gloss)})
 		}
 	}
 	body, err := json.Marshal(struct {
@@ -206,6 +223,27 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	writeRawJSON(w, body)
 }
 
+// serverScoped reports whether p is a server frequency pack (#318).
+func serverScoped(p freq.PackInfo) bool {
+	return p.Scope == "" || p.Scope == pack.ScopeServer
+}
+
+// packScopeContext is ctx seeing the dictionaries of p's scope, the local
+// ones included (pack.VisibleCondition): a server pack the server
+// dictionaries only (a viewer with no user and no group), a personal pack
+// also its owner's, a group pack also its group's. Everyone who sees p
+// shares that scope, so an answer built under it is theirs to share.
+func packScopeContext(ctx context.Context, p freq.PackInfo) context.Context {
+	v := &pack.Viewer{}
+	switch p.Scope {
+	case pack.ScopePersonal:
+		v.UserID = p.OwnerUserID
+	case pack.ScopeGroup:
+		v.Groups = []int64{p.OwnerGroupID}
+	}
+	return pack.WithViewer(ctx, func() *pack.Viewer { return v })
+}
+
 func writeRawJSON(w http.ResponseWriter, body []byte) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
@@ -213,20 +251,32 @@ func writeRawJSON(w http.ResponseWriter, body []byte) {
 }
 
 // starterBodyKey identifies one answer of GET /api/frequency-packs/{id}/top:
-// the pack's content, the lexicon version and the size.
+// the pack's content, the lexicon version, the size and the gloss language
+// its glosses prefer (a server pack: sharedGlossPreference, local server
+// dictionaries counted; a group or personal pack: glossPreferenceOf).
 type starterBodyKey struct {
 	pack    int64
 	hash    string
 	lexicon string
 	size    int
+	gloss   string
 }
 
-// starterBodies keeps the latest answer per (pack, size) — the shared
-// response has no per-user data — so a cached deck is not rebuilt from
-// 2000 entry loads per request. An answer under an older key is replaced.
+// starterSlot is where starterBodies keeps an answer: per pack, size and
+// gloss language.
+type starterSlot struct {
+	pack  int64
+	size  int
+	gloss string
+}
+
+// starterBodies keeps the latest answer per (pack, size, gloss language) —
+// the shared response has no per-user data — so a cached deck is not
+// rebuilt from 2000 entry loads per request. An answer under an older key
+// is replaced.
 type starterBodies struct {
 	mu     sync.Mutex
-	bodies map[[2]int64]starterBody
+	bodies map[starterSlot]starterBody
 }
 
 type starterBody struct {
@@ -237,7 +287,7 @@ type starterBody struct {
 func (c *starterBodies) get(key starterBodyKey) ([]byte, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	b, ok := c.bodies[[2]int64{key.pack, int64(key.size)}]
+	b, ok := c.bodies[starterSlot{key.pack, key.size, key.gloss}]
 	if !ok || b.key != key {
 		return nil, false
 	}
@@ -248,7 +298,7 @@ func (c *starterBodies) put(key starterBodyKey, body []byte) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	if c.bodies == nil {
-		c.bodies = map[[2]int64]starterBody{}
+		c.bodies = map[starterSlot]starterBody{}
 	}
-	c.bodies[[2]int64{key.pack, int64(key.size)}] = starterBody{key, body}
+	c.bodies[starterSlot{key.pack, key.size, key.gloss}] = starterBody{key, body}
 }

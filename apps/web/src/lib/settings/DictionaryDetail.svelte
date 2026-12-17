@@ -36,7 +36,7 @@
 		SwitchRow,
 		resource
 	} from '#lib/ui/index.ts';
-	import { dictionaryScopeLabel } from './dictionaryView';
+	import { dictionaryGlossLanguage, dictionaryScopeLabel } from './dictionaryView';
 	import KeepOffline from '#lib/pwa/KeepOffline.svelte';
 	import { settingsHref } from './tabs';
 
@@ -86,6 +86,7 @@
 			await removeScopedDictionary(undefined, id);
 			// Its senses are gone from every entry: lessons read their glosses again.
 			session.caches.courses.forgetGlosses();
+			void session.dictionaries.load();
 			removing = false;
 			await goto(settingsHref('data'));
 		} catch (err) {
@@ -113,7 +114,8 @@
 				{@const prefs = dictionaryPrefs(ws)}
 				{@const same = rankDictionaries(
 					list.filter((x) => x.language === d.language),
-					prefs.order
+					prefs.order,
+					session.dictionaries.language
 				)}
 				{@const position = same.findIndex((x) => x.id === id) + 1}
 				{@const used = !hiddenDictionaries(ws).has(id)}
@@ -158,7 +160,13 @@
 							moreLabel={t('settings.dictionary.later')}
 							onchange={(n) =>
 								void save(ws, {
-									[DICTIONARY_ORDER_KEY]: moveDictionaryTo(same, prefs.order, id, n - 1)
+									[DICTIONARY_ORDER_KEY]: moveDictionaryTo(
+										same,
+										prefs.order,
+										id,
+										n - 1,
+										session.dictionaries.language
+									)
 								})}
 						/>
 					{/if}
@@ -196,6 +204,7 @@
 
 				<Section title={t('settings.dictionary.who')}>
 					<Row label={t('settings.dictionary.installedFor')} value={dictionaryScopeLabel(d)} />
+					<Row label={t('settings.dictionary.meaningsIn')} value={dictionaryGlossLanguage(d)} />
 					{#if d.license}<Row label={t('settings.dictionary.licence')} value={d.license} />{/if}
 				</Section>
 

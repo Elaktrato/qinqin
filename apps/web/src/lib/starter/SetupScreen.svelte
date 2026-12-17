@@ -3,6 +3,11 @@
 	// Continue writes its step (setup.ts stepWrites, setupRun.ts) and moves the address on, so a reload — the new app
 	// language reloads the app — lands on the next step. It writes what the starter flow writes: a workspace per
 	// language, the interface language, the levels declared known, the daily goal, the reminder, the feature switches.
+	// Step 2 also asks, per language whose dictionaries offer meanings in more than one language and whose workspace
+	// has no dictionary order yet, which one to show first (the workspace's dictionary order, written only when the
+	// choice differs from the default order; setup.ts asksMeaning, meaningWrite). A workspace whose order Setup wrote
+	// in this run is asked again after going back (meaningStep), the choice made then still selected: it is kept in
+	// this screen's state, which going back within the same mount keeps (a reload starts from the default again).
 	//
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
@@ -10,14 +15,15 @@
 	import { onMount } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
-	import type { Language } from '#lib/api/types.ts';
+	import type { Language, Workspace } from '#lib/api/types.ts';
+	import { DICTIONARY_ORDER_KEY, dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import Flag from '#lib/components/Flag.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
 	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
-	import { autonym } from '#lib/i18n/format.ts';
+	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
 	import { SUPPORTED_LANGUAGES } from '#lib/i18n/negotiate.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
@@ -42,11 +48,16 @@
 	import {
 		LAST_STEP,
 		PACES,
+		asksMeaning,
+		defaultGlossChoice,
 		endTarget,
 		featureChoices,
+		glossChoices,
+		meaningStep,
 		parseSetupUrl,
 		setupHref,
 		stepWrites,
+		type MeaningWorkspace,
 		type StartChoice
 	} from './setup';
 	import { firstSchemeLevels, loadSchemeLevels, runWrites, type SetupDeps } from './setupRun';
@@ -94,6 +105,9 @@
 		saveFeature: (id, enabled) => session.features.save(id, enabled),
 		today: () => session.zone.day().today(),
 		languageOf: (ws) => session.workspaces.list.find((w) => w.id === ws)?.language ?? null,
+		async setDictionaryOrder(ws, order) {
+			await session.workspaces.setSettings(ws, { [DICTIONARY_ORDER_KEY]: [...order] });
+		},
 		...given
 	});
 
@@ -117,6 +131,21 @@
 	const mine = $derived(
 		setup.workspaces.map((id) => session.workspaces.list.find((w) => w.id === id)).filter((w) => w !== undefined)
 	);
+
+	// Step 2: the language of the meanings, per workspace whose dictionaries offer more than one and that has no
+	// dictionary order of its own (none: not asked). The session's installed dictionaries (loaded once a session).
+	const dictionaries = $derived(session.dictionaries.list);
+	let meanings = $state<Record<number, string>>({});
+	// The workspaces whose order Setup itself wrote in this run, each with its stored order before that: after going
+	// back they are asked again (from that order). Setup writes an order only for a choice made here, so `meanings`
+	// still holds it then.
+	let wrote = $state<Record<number, number[]>>({});
+	const meaningOf = (ws: Workspace): string =>
+		meanings[ws.id] ?? defaultGlossChoice(glossChoices(dictionaries, ws.language), getLanguage());
+	const meaningWorkspace = (ws: Workspace): MeaningWorkspace => ({
+		language: ws.language,
+		storedOrder: wrote[ws.id] ?? dictionaryPrefs(ws).order
+	});
 
 	// Step 3: the daily goal and the reminder.
 	let pace = $state(String(PACES.find((p) => p.default)?.minutes ?? 20));
@@ -185,6 +214,12 @@
 		}
 	});
 
+	// The installed dictionaries, for the meaning choice, unless the session has them (a failure asks nothing: the
+	// default order stays).
+	$effect(() => {
+		if (step === 2 && !session.dictionaries.loaded) void session.dictionaries.ready();
+	});
+
 	$effect(() => {
 		if (step !== 4 || session.features.status !== 'ready') return;
 		for (const f of offered) if (on[f.id] === undefined) on[f.id] = featureEnabled(f.id, session.features.account);
@@ -234,7 +269,16 @@
 					choice: starts[w.id]?.choice ?? 'new',
 					upTo: Number(starts[w.id]?.upTo || 0)
 				}));
-				await runWrites(stepWrites({ step: 2, starts: list }), deps);
+				const orders = mine.flatMap((w) => {
+					if (!asksMeaning(dictionaries, meaningWorkspace(w))) return [];
+					const now = { language: w.language, storedOrder: dictionaryPrefs(w).order };
+					const order = meaningStep(dictionaries, now, wrote[w.id], meaningOf(w), getLanguage());
+					return order === null
+						? []
+						: [{ workspace: w.id, order, reset: order.length === 0, before: now.storedOrder }];
+				});
+				await runWrites(stepWrites({ step: 2, starts: list, meanings: orders }), deps);
+				for (const o of orders) wrote[o.workspace] ??= [...o.before];
 				await goto(
 					setupHref({
 						step: 3,
@@ -325,6 +369,9 @@
 	{:else if step === 2}
 		{#each mine as ws (ws.id)}
 			{@const start = starts[ws.id]}
+			{@const glosses = asksMeaning(dictionaries, meaningWorkspace(ws))
+				? glossChoices(dictionaries, ws.language)
+				: []}
 			<section class="start" aria-labelledby="setup-start-{ws.id}">
 				<h2 id="setup-start-{ws.id}" class="language">
 					<Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}
@@ -351,6 +398,16 @@
 							})}
 						</p>
 					{/if}
+				{/if}
+				{#if glosses.length > 1}
+					<SectionHeading id="setup-meanings-{ws.id}" level={3} text={t('app.setup.start.meaningsIn')} />
+					<RadioList
+						label={t('app.setup.start.meaningsOf', { language: languageLabel(ws.language) })}
+						value={meaningOf(ws)}
+						options={glosses.map((code) => ({ value: code, label: languageName(code) }))}
+						onchange={(v) => (meanings[ws.id] = v)}
+					/>
+					<p class="hint">{t('app.setup.start.meaningsNote')}</p>
 				{/if}
 			</section>
 		{/each}

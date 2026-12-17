@@ -99,9 +99,24 @@ export const CHOICES = 4;
 /** The most words a listening or speaking lesson goes through. */
 const MAX_SOUND_WORDS = 10;
 
-/** shortGloss: the first sense's text up to its first `;` (Ruling 14); null without one. */
-export function shortGloss(senses: readonly { gloss: string }[]): string | null {
-	const first = senses[0]?.gloss.split(';')[0]?.trim() ?? '';
+/**
+ * shortGloss: the first sense's text up to its first `;` (Ruling 14); null without one. With `order` (the person's
+ * dictionary order, dictionaryPrefs: their own, else the dictionaries in the interface language first), the first
+ * sense of the first dictionary in it that has one: a Spanish speaker's word shows its Spanish meaning when a Spanish
+ * dictionary has the word, else the next dictionary's.
+ */
+export function shortGloss(
+	senses: readonly { gloss: string; dictionaryId?: number }[],
+	order: readonly number[] = []
+): string | null {
+	const rank = (id: number | undefined): number => {
+		const i = id === undefined ? -1 : order.indexOf(id);
+		return i < 0 ? order.length : i;
+	};
+	const ordered = senses
+		.map((sense, i) => ({ sense, i }))
+		.sort((a, b) => rank(a.sense.dictionaryId) - rank(b.sense.dictionaryId) || a.i - b.i);
+	const first = ordered[0]?.sense.gloss.split(';')[0]?.trim() ?? '';
 	return first === '' ? null : first;
 }
 

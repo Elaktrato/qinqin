@@ -13,6 +13,8 @@ export interface FixtureDictionary {
 	name?: string;
 	scope?: DictionaryRecord['scope'];
 	userId?: number | null;
+	/** The meaning language the record names; absent: a record kept before it was named. */
+	glossLanguage?: string;
 }
 
 export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
@@ -30,6 +32,7 @@ export function dictionaryRecord(d: FixtureDictionary): DictionaryRecord {
 		license: 'CC0-1.0',
 		attribution: 'tests',
 		notice: '',
+		...(d.glossLanguage === undefined ? {} : { glossLanguage: d.glossLanguage }),
 		active: {
 			revision: 1,
 			contentHash: 'sha256:x',

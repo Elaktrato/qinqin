@@ -27,8 +27,19 @@ export class FakeCache {
 		return this.entries.delete(this.key(request));
 	}
 
-	async keys(): Promise<Request[]> {
-		return [...this.entries.keys()].map((url) => new Request(url));
+	/** With a request: its URL's keys only (ignoreSearch: any query), as the real Cache.keys(). */
+	async keys(request?: Request | string, options?: { ignoreSearch?: boolean }): Promise<Request[]> {
+		let urls = [...this.entries.keys()];
+		if (request !== undefined) {
+			const want = new URL(this.key(request));
+			urls = urls.filter((u) => {
+				const got = new URL(u);
+				return options?.ignoreSearch
+					? got.origin + got.pathname === want.origin + want.pathname
+					: u === want.href;
+			});
+		}
+		return urls.map((url) => new Request(url));
 	}
 
 	async add(request: Request | string): Promise<void> {

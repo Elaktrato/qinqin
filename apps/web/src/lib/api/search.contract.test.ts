@@ -43,7 +43,7 @@ describe('dictionary search.json', () => {
 			for (const r of hit.readings)
 				expect(keys(r)).toEqual(members<Reading>({ type: true, value: true, plain: true, ord: true }));
 			for (const g of hit.glosses)
-				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true }));
+				expect(keys(g)).toEqual(members<SearchGloss>({ dictionaryId: true, gloss: true, glossLanguage: true }));
 			for (const l of hit.levels) expect(keys(l)).toEqual(members<SearchLevel>({ scheme: true, level: true }));
 		}
 	});

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "packages/schemas",
- "_doc": "The exact schema of data.sqlite per package type (format 1, except where a case states its own formatVersion: sentences is format 2): the common statements first, then the type's tables and indexes in this order (sqlite_master of a built package holds exactly these, plus SQLite's own autoindexes). order is the row order of each table in the content hash (README.md, Versioning); it is the primary key where the table has one. qq_package holds packageKeys (grammar also levels_json); every value is TEXT (numbers in decimal, languages as a JSON array). JSON lists and objects are TEXT columns holding JSON, as on the server. Decoded by server/internal/datapkg (A5).",
+ "_doc": "The exact schema of data.sqlite per package type (format 1, except where a case states its own formatVersion: lexicon and sentences are format 2): the common statements first, then the type's tables and indexes in this order (sqlite_master of a built package holds exactly these, plus SQLite's own autoindexes). order is the row order of each table in the content hash (README.md, Versioning); it is the primary key where the table has one. qq_package holds packageKeys (grammar also levels_json); every value is TEXT (numbers in decimal, languages as a JSON array). JSON lists and objects are TEXT columns holding JSON, as on the server. Decoded by server/internal/datapkg (A5).",
  "formatVersion": 1,
  "common": [
   "CREATE TABLE qq_package (key TEXT PRIMARY KEY, value TEXT NOT NULL)",
@@ -25,6 +25,8 @@
  "cases": [
   {
    "type": "lexicon",
+   "formatVersion": 2,
+   "_doc": "Format 2: dictionaries has gloss_language, the language of each dictionary's meanings (en when its pack states none). Format 1 (no gloss_language) is not read.",
    "tables": [
     {
      "name": "entries",
@@ -81,7 +83,7 @@
     },
     {
      "name": "dictionaries",
-     "sql": "CREATE TABLE dictionaries (id INTEGER PRIMARY KEY, pack_id TEXT NOT NULL, name TEXT NOT NULL, version TEXT NOT NULL, language TEXT NOT NULL, license TEXT NOT NULL, attribution TEXT NOT NULL, notice TEXT NOT NULL)",
+     "sql": "CREATE TABLE dictionaries (id INTEGER PRIMARY KEY, pack_id TEXT NOT NULL, name TEXT NOT NULL, version TEXT NOT NULL, language TEXT NOT NULL, gloss_language TEXT NOT NULL, license TEXT NOT NULL, attribution TEXT NOT NULL, notice TEXT NOT NULL)",
      "order": [
       "id"
      ]

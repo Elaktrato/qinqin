@@ -2,7 +2,7 @@
 // caches, fetch, the digest and the clock are injected, so every rule is
 // tested with fakes (src/lib/testing/fakeCaches.ts).
 
-import { normalizeUrl, type Kind } from './classify';
+import { LANGUAGE_HEADER, apiCacheKey, withoutLanguageKey, type Kind } from './classify';
 import { scrubForCache } from './scrub';
 import { immutableResponse } from './lifecycle';
 import { REVOKED_CACHE, requestCredential, revokedKey } from './partition';
@@ -21,7 +21,8 @@ export interface CacheLike {
 	match(request: Request | string): Promise<Response | undefined>;
 	put(request: Request | string, response: Response): Promise<void>;
 	delete(request: Request | string): Promise<boolean>;
-	keys(): Promise<readonly Request[]>;
+	/** With a request and ignoreSearch: the keys of that path only (the Cache API's own filter). */
+	keys(request?: Request | string, options?: { ignoreSearch?: boolean }): Promise<readonly Request[]>;
 }
 
 export interface CacheStorageLike {
@@ -116,12 +117,27 @@ function marked(hit: Response): Response {
 	return new Response(hit.body, { status: hit.status, statusText: hit.statusText, headers });
 }
 
+/**
+ * otherLanguageCopies: the keys of the copies of `plain`'s read saved under an interface language other than `key`'s
+ * (apiCacheKey); none for a read not kept per language (`key` is `plain`).
+ */
+async function otherLanguageCopies(cache: CacheLike, key: string, plain: string, origin: string): Promise<string[]> {
+	if (key === plain) return [];
+	const keys = await cache.keys(plain, { ignoreSearch: true });
+	return keys
+		.map((k) => k.url)
+		.filter((u) => u !== key && u !== plain && new URL(withoutLanguageKey(u), origin).href === plain);
+}
+
 async function apiRequest(req: Request, d: Deps): Promise<Response> {
 	const credential = requestCredential(req.headers);
 	// classify() never sends such a request here; stay safe if one arrives.
 	if (credential === null) return d.fetch(req);
 	const name = await d.digest(credential);
-	const key = new URL(normalizeUrl(req.url), d.origin).href;
+	const key = new URL(apiCacheKey(req.url, req.headers.get(LANGUAGE_HEADER)), d.origin).href;
+	// The key without the language: a copy saved before the read was kept per language (an older worker), or under
+	// another language, answers while the language's own copy is missing; one copy per read is kept.
+	const plain = new URL(apiCacheKey(req.url, null), d.origin).href;
 	// A session signed out on this device: open() would re-create its partition.
 	if (await revoked(d, name)) return d.fetch(req);
 	const cache = await d.caches.open(name);
@@ -130,7 +146,12 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 		d,
 		d.timeouts.api,
 		async () => {
-			const hit = await cache.match(key);
+			let hit = await cache.match(key);
+			if (!hit && key !== plain) hit = await cache.match(plain);
+			for (const other of hit ? [] : await otherLanguageCopies(cache, key, plain, d.origin)) {
+				hit = await cache.match(other);
+				if (hit) break;
+			}
 			return hit ? marked(hit) : undefined;
 		},
 		async (res) => {
@@ -156,6 +177,11 @@ async function apiRequest(req: Request, d: Deps): Promise<Response> {
 				}
 				headers.delete('content-length');
 				await cache.put(key, new Response(body, { status: 200, statusText: copy.statusText, headers }));
+				if (key !== plain) {
+					await cache.delete(plain);
+					for (const other of await otherLanguageCopies(cache, key, plain, d.origin))
+						await cache.delete(other);
+				}
 			} catch {
 				// Quota or a closed cache: the live response is still returned.
 			}

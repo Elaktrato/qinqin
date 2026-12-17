@@ -26,7 +26,8 @@ type compoundGroup struct {
 // the entry's written form, the words of its language that contain it,
 // ranked (lexicon.RankCompounds: a level list's words first). A word with
 // no Han character answers no groups. Signed-in only, like the entry's
-// picture; nothing of the caller is read.
+// picture; of the caller only the interface language is read (the glosses
+// prefer it, glossPreference).
 func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 	e, ok := s.entryFromPath(w, r)
 	if !ok {
@@ -75,9 +76,11 @@ func (s *dictAPI) handleEntryCompounds(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
+	varyGlossPreference(w)
 	byID := map[int64]compoundWord{}
 	for i, le := range loaded {
-		byID[le.ID] = compoundWord{EntryBase: bases[i], Glosses: firstGlosses(le)}
+		byID[le.ID] = compoundWord{EntryBase: bases[i], Glosses: firstGlosses(le, gloss)}
 	}
 	out := make([]compoundGroup, 0, len(chars))
 	for i, g := range picked {

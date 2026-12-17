@@ -11,7 +11,7 @@ import type { LookupResult, OfflineMarked } from '#lib/api/types.ts';
 import { displayForm } from '#lib/entry/displayForm.ts';
 import { overlayItemsOf, storedOverlay } from './corrections';
 import type { DictionaryRecord, EntryRecord, OfflineDB, SenseRecord } from './db';
-import { keptDictionaries, layerOverlay } from './entry';
+import { glossLanguageOf, keptDictionaries, layerOverlay } from './entry';
 import { inScript, MAX_WORK, Work, type Hints, type LemmaTable } from './lemma';
 import { normalizeReading } from './searchPlain';
 
@@ -382,7 +382,9 @@ function result(
 				pos: [...s.pos],
 				tags: pack ? [...pack.tags] : [],
 				glosses: [...s.glosses],
-				xrefs: pack ? [...pack.xrefs] : []
+				xrefs: pack ? [...pack.xrefs] : [],
+				// '' when the kept record predates the meaning language: the popup then gives its glosses no `lang`.
+				glossLanguage: glossLanguageOf(d) ?? ''
 			};
 			const rich = richOf(s.rich);
 			if (rich !== undefined) out.rich = rich;

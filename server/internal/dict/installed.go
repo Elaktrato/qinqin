@@ -14,6 +14,9 @@ import (
 type Installed struct {
 	ID                                                            int64
 	Name, Version, License, Attribution, Notice, PackID, Language string
+	// GlossLanguage is the language the dictionary's meanings are written
+	// in (the manifest's glossLanguage; en when it states none).
+	GlossLanguage string
 	// Local: the server's own copy of a user's Yomitan file
 	// (docs/contracts/yomitan/README.md, "A local pack").
 	Local bool
@@ -24,14 +27,14 @@ type Installed struct {
 	GroupName string
 }
 
-const installedColumns = `d.id, d.name, d.version, d.license, d.attribution, d.notice, d.pack_id, d.language, d.local,
-	d.scope, IFNULL(d.owner_group_id, 0), IFNULL(g.name, '')`
+const installedColumns = `d.id, d.name, d.version, d.license, d.attribution, d.notice, d.pack_id, d.language, d.gloss_language,
+	d.local, d.scope, IFNULL(d.owner_group_id, 0), IFNULL(g.name, '')`
 
 const installedFrom = ` FROM dictionaries d LEFT JOIN user_groups g ON g.id = d.owner_group_id`
 
 func scanInstalled(row interface{ Scan(...any) error }) (Installed, error) {
 	var d Installed
-	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language, &d.Local,
+	err := row.Scan(&d.ID, &d.Name, &d.Version, &d.License, &d.Attribution, &d.Notice, &d.PackID, &d.Language, &d.GlossLanguage, &d.Local,
 		&d.Scope, &d.GroupID, &d.GroupName)
 	return d, err
 }

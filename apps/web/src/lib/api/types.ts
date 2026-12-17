@@ -22,6 +22,8 @@ export interface SenseView {
 	license: string;
 	attribution: string;
 	gloss: string;
+	/** The language the gloss is written in: its dictionary's gloss language (`en` when it states none). Absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 }
 
 export interface Sentence {
@@ -116,6 +118,8 @@ export interface EntryBaseRow extends EntryBase {
 export interface SearchGloss {
 	dictionaryId: number;
 	gloss: string;
+	/** The language the gloss is written in: its dictionary's gloss language. */
+	glossLanguage?: string;
 }
 
 export interface SearchLevel {
@@ -152,6 +156,8 @@ export interface SenseGroup {
 	tags: string[];
 	glosses: string[];
 	xrefs: string[];
+	/** The language of the glosses: the dictionary's gloss language. Absent in an answer saved before contract 191. */
+	glossLanguage?: string;
 	/** A Yomitan sense's rich column (docs/contracts/yomitan/, lib/entry/richGloss.ts); absent for other senses. */
 	rich?: unknown;
 	/** A group or personal dictionary's sense (#318); absent for a server dictionary. */
@@ -274,6 +280,8 @@ export interface Dictionary {
 	packId: string;
 	/** The language the dictionary covers ('' for rows from before pack management). */
 	language: string;
+	/** The language its meanings are written in (the pack's glossLanguage); absent reads as English. */
+	glossLanguage?: string;
 	/** The server's own copy of a user's Yomitan file (#299): credited, never shared. */
 	local?: boolean;
 	/** Who it is installed for (#318): everyone, a group (groupId, groupName) or the caller alone. */
@@ -410,6 +418,8 @@ export interface LookupResult {
 		tags: string[];
 		glosses: string[];
 		xrefs: string[];
+		/** The language of the glosses: the dictionary's gloss language (`en` when it states none). */
+		glossLanguage: string;
 		/** A Yomitan sense's rich column (docs/contracts/yomitan/); absent for other senses. */
 		rich?: unknown;
 		/** A group or personal dictionary's sense (#318, #381); absent for a server dictionary. */

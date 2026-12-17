@@ -14,7 +14,7 @@ import {
 	type OfflineDictionaryRow,
 	type Overlay
 } from '#lib/api/offline.ts';
-import { metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
+import { glossLanguageUpdates, metered, planChecks, type ConnectionLike, type PlanStep } from './catalogue';
 import { KNOWN_FORMATS } from './chunks';
 import { refreshOverlay } from './corrections';
 import { OfflineDB, type DictionaryRecord, type InstalledRevision, type StrokeFileRecord } from './db';
@@ -58,6 +58,8 @@ export interface OfflineDeps {
 	rules?: (language: string) => Promise<LemmaTable | null>;
 	/** Keeps the lemma-rules package of a kept dictionary's language up to date (the packages catalogue). */
 	syncRules?: (language: string) => Promise<unknown>;
+	/** The interface language: a word's character meanings prefer it, as the server's do. */
+	language?: () => string;
 }
 
 /** Progress of a download in bytes, keyed `d<id>` or `s<language>`. */
@@ -184,6 +186,8 @@ export class OfflineDictionaries {
 			});
 			for (const step of steps) await this.#apply(db, step);
 			if (local === null) await db.ensureInstance(cat.instanceId);
+			if (steps.every((s) => s.kind !== 'reset'))
+				for (const rec of glossLanguageUpdates(cat, await db.dictionaries())) await db.putDictionary(rec);
 			await this.load();
 			await this.#refreshOverlays(db, userId);
 			await this.#syncRules();
@@ -400,7 +404,7 @@ export class OfflineDictionaries {
 	/** entry: an entry from the kept dictionaries with the person's overlay, marked offline; null when none keeps it. */
 	async entry(id: number, userId: number | null): Promise<OfflineMarked<Entry> | null> {
 		if (this.#db === null || this.#disposed) return null;
-		return offlineEntry(this.#db, id, userId);
+		return offlineEntry(this.#db, id, userId, this.#deps.language?.());
 	}
 
 	/** stroke: a character's stroke data from the kept stroke files; null when none has it. */

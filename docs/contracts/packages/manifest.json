@@ -27,7 +27,7 @@
    "valid": true,
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -92,7 +92,7 @@
    "valid": true,
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.ja",
     "type": "lexicon",
     "languages": [
@@ -624,7 +624,7 @@
    "valid": true,
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -675,7 +675,7 @@
    "reason": "format",
    "manifest": {
     "format": "zip",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -807,7 +807,7 @@
    "reason": "file names are relative, '/'-separated, without '.', '..' or empty segments",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -863,7 +863,7 @@
    "reason": "file names are relative",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -919,7 +919,7 @@
    "reason": "file names use '/' only",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -975,7 +975,7 @@
    "reason": "no empty segments",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1031,7 +1031,7 @@
    "reason": "file names are unique",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1087,7 +1087,7 @@
    "reason": "manifest.json is never listed",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1143,7 +1143,7 @@
    "reason": "data.sqlite and NOTICE.md are listed",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1189,7 +1189,7 @@
    "reason": "files are data.sqlite, NOTICE.md, LICENSES/<packId>/<name>, clips/<sha256>.<ext> (audio)",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1245,7 +1245,7 @@
    "reason": "LICENSES/<packId>/ names a source",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1301,7 +1301,7 @@
    "reason": "clips/ only in audio packages",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1357,7 +1357,7 @@
    "reason": "sha256 is 64 lowercase hex",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1408,7 +1408,7 @@
    "reason": "missing key",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1473,7 +1473,7 @@
    "reason": "unknown key",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
@@ -1540,7 +1540,7 @@
    "reason": "a built package has revision >= 1",
    "manifest": {
     "format": "qinqin-package",
-    "formatVersion": 1,
+    "formatVersion": 2,
     "id": "lexicon.zh",
     "type": "lexicon",
     "languages": [
