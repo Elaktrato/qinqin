@@ -4,7 +4,7 @@ import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 vi.mock('$app/navigation', () => ({ goto: vi.fn() }));
-vi.mock('./knownIndexLoad', () => ({ loadKnownIndex: vi.fn() }));
+vi.mock('#lib/studycore/knownHistory.ts', () => ({ loadKnownIndex: vi.fn() }));
 vi.mock('#lib/features/flashcards/decks/studyStart.ts', () => ({
 	loadedSetup: vi.fn(() => Promise.resolve({})),
 	levelSessionConfig: vi.fn((_setup: unknown, schemeId: number, levelName: string) => ({
@@ -19,8 +19,12 @@ import { goto } from '$app/navigation';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import { knownIndex } from '#lib/studycore/known.ts';
 import { saveConfig } from '#lib/features/flashcards/session/session.ts';
-import { loadKnownIndex } from './knownIndexLoad';
+import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 import LevelCheck from './LevelCheck.svelte';
+import type { StudyHistory } from '#lib/studycore/types.ts';
+
+/** The level check reads only the index; the history is not looked at. */
+const emptyHistory = {} as StudyHistory;
 
 const word = (id: number) => ({
 	id,
@@ -57,7 +61,7 @@ beforeEach(() => {
 	]);
 	vi.mocked(getSchemeEntries).mockImplementation(async (_id, level) => (LEVELS[level ?? ''] ?? []).map(word));
 	// Entry 1 is marked known; the rest of HSK 1 is unseen.
-	vi.mocked(loadKnownIndex).mockResolvedValue(knownIndex([], () => null, [1]));
+	vi.mocked(loadKnownIndex).mockResolvedValue({ index: knownIndex([], () => null, [1]), history: emptyHistory });
 });
 afterEach(() => cleanup());
 
@@ -107,7 +111,10 @@ describe('LevelCheck', () => {
 	});
 
 	it('goes straight to the result when there is nothing to ask', async () => {
-		vi.mocked(loadKnownIndex).mockResolvedValue(knownIndex([], () => null, [1, 2, 3, 4]));
+		vi.mocked(loadKnownIndex).mockResolvedValue({
+			index: knownIndex([], () => null, [1, 2, 3, 4]),
+			history: emptyHistory
+		});
 		await begin();
 		await screen.findByTestId('level-check-result');
 		expect(screen.queryByTestId('placement-know')).toBeNull();

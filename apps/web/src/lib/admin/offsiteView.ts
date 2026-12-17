@@ -2,7 +2,7 @@
 // access key, the WebDAV password and the passphrase are only ever typed in, sent once and forgotten: no answer
 // carries them.
 import { labelRecord, t } from '#lib/i18n/index.ts';
-import { formatDateTime, formatWeekday } from '#lib/i18n/format.ts';
+import { formatDateTime, formatWeekday, formatBytes } from '#lib/i18n/format.ts';
 import type {
 	OffsiteAnswer,
 	OffsiteFrequency,
@@ -14,7 +14,6 @@ import type {
 	OffsiteWebDAV
 } from '#lib/api/adminOffsite.ts';
 import { apiErrorText } from '#lib/api/apiErrors.ts';
-import { formatSize } from './storageView';
 
 /** The contract's passphrase limits (characters; surrounding space does not count towards the minimum). */
 export const PASSPHRASE_MIN = 12;
@@ -193,7 +192,7 @@ export function statusLines(a: OffsiteAnswer): string[] {
 		out.push(
 			t('admin.offsite.status.lastSuccess', {
 				time: formatDateTime(st.lastSuccess.finishedAt ?? st.lastSuccess.startedAt),
-				size: formatSize(st.lastSuccess.bytes)
+				size: formatBytes(st.lastSuccess.bytes)
 			})
 		);
 	} else {
@@ -231,7 +230,7 @@ export function runLine(r: OffsiteRun): string {
 	const trigger = r.trigger === 'schedule' ? t('admin.offsite.runs.schedule') : t('admin.offsite.runs.manual');
 	const time = formatDateTime(r.startedAt);
 	if (r.status === 'running') return t('admin.offsite.runs.running', { time, kind, trigger });
-	if (r.status === 'ok') return t('admin.offsite.runs.ok', { time, kind, trigger, size: formatSize(r.bytes) });
+	if (r.status === 'ok') return t('admin.offsite.runs.ok', { time, kind, trigger, size: formatBytes(r.bytes) });
 	return t('admin.offsite.runs.failed', { time, kind, trigger, reason: runError(r.error) });
 }
 

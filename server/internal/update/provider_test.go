@@ -64,7 +64,12 @@ func TestNewProviderConfigKinds(t *testing.T) {
 			if got.Configured() != (c.problem == "" && c.kind != KindManual) {
 				t.Errorf("Configured() = %v", got.Configured())
 			}
-			for _, s := range []string{fmt.Sprintf("%v", got), fmt.Sprintf("%+v", got), fmt.Sprintf("%#v", got), fmt.Sprintf("%v", got.Status())} {
+			forms := []string{fmt.Sprintf("%v", got.Status())}
+			// Every verb, also those a Stringer does not cover (%d prints a struct's fields).
+			for _, verb := range []string{"%v", "%+v", "%#v", "%s", "%d", "%x"} {
+				forms = append(forms, fmt.Sprintf(verb, got))
+			}
+			for _, s := range forms {
 				if strings.Contains(s, fakeSecret) {
 					t.Errorf("a string form holds the secret: %s", s)
 				}

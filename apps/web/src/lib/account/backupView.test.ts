@@ -7,7 +7,6 @@ import {
 	clearLocalAfterRestore,
 	countsLine,
 	errorText,
-	formatBytes,
 	needsDropAck,
 	nextPollDelay,
 	replaceSentence,
@@ -129,11 +128,6 @@ describe('messages and polling', () => {
 		expect(nextPollDelay(0)).toBe(1000);
 		expect(nextPollDelay(9)).toBe(1000);
 		expect(nextPollDelay(10)).toBe(5000);
-	});
-	it('formats sizes', () => {
-		expect(formatBytes(512)).toBe('512 B');
-		expect(formatBytes(2048)).toBe('2 KiB');
-		expect(formatBytes(5 * 1048576)).toBe('5.0 MiB');
 	});
 });
 

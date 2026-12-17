@@ -4,6 +4,7 @@
 	// (installed, engine, process running or idle), what the voice costs in memory and CPU, and the clip cache with
 	// Empty cache behind a confirm sheet. The voices themselves are installed under Packs → Available to install.
 	import { onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { clearSpeechCache, getSpeechAdmin, putSpeechAdmin, type SpeechAdmin } from '#lib/api/adminSpeech.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
@@ -11,7 +12,7 @@
 	import Msg from '#lib/ui/Msg.svelte';
 	import { Button, ConfirmSheet, Row, Section, SwitchRow } from '#lib/ui/index.ts';
 	import { adminSectionHref } from './sections';
-	import { formatSize } from './storageView';
+
 	import { engineLine, engineMissingText, languageLine, secretText } from './speechView';
 
 	let speech = $state<SpeechAdmin | null>(null);
@@ -115,7 +116,7 @@
 			<p class="note">{t('admin.speech.memory')}</p>
 			<p class="note">{t('admin.speech.cpu')}</p>
 			<p class="note">{t('admin.speech.cacheNote')}</p>
-			<Row label={t('admin.speech.cache')} value={formatSize(speech.cacheBytes)} />
+			<Row label={t('admin.speech.cache')} value={formatBytes(speech.cacheBytes)} />
 			{#if speech.cacheBytes > 0}
 				<div class="end">
 					<Button variant="plain" tone="danger" onclick={() => (confirmEmpty = true)} disabled={emptying}>

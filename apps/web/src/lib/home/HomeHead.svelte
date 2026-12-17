@@ -11,7 +11,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
-	import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay, formatNumber } from '#lib/i18n/format.ts';

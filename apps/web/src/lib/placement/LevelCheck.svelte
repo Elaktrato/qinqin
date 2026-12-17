@@ -17,7 +17,7 @@
 	import { saveConfig } from '#lib/features/flashcards/session/session.ts';
 	import { Button, ProgressLine, Row, Section, SectionHeading, Select, Tag } from '#lib/ui/index.ts';
 	import { nonEmptyLevels } from './declare';
-	import { loadKnownIndex } from './knownIndexLoad';
+	import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 	import { SAMPLE_SIZE, checkEstimate, planCheck, type CheckPlan, type Readiness } from './levelCheck';
 	import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from './levels';
 	import SelfAssessQuestion from './SelfAssessQuestion.svelte';
@@ -110,7 +110,7 @@
 		mode = 'loading';
 		error = '';
 		try {
-			const index = await loadKnownIndex(session, ws);
+			const { index } = await loadKnownIndex(session, ws, { force: true });
 			if (ws !== workspaceId) return;
 			attempt += 1;
 			plan = planCheck({

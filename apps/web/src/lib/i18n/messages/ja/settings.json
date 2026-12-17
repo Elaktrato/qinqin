@@ -310,7 +310,7 @@
 	"settings.audio.ai.speedValue": "{speed}倍",
 	"settings.audio.ai.storage": "音声はテキストごとに一度だけ作成され、ご自身専用としてお使いのサーバーに合計200 MBまで保存されます。上限を超えると、最近再生されていないものから順に削除されます。保存されたAI音声はサーバーのバックアップやエクスポートには含まれず、アカウントを削除すると一緒に削除されます。",
 	"settings.audio.ai.title": "AIの読み上げ音声",
-	"settings.audio.ai.usage": "このサーバーに保存済みのAI音声（アカウント全体）：{used} MB／{cap} MB",
+	"settings.audio.ai.usage": "このサーバーに保存済みのAI音声（アカウント全体）：{used}／{cap}",
 	"settings.audio.ai.voice": "声の種類",
 	"settings.audio.autoplay": "答えの表示時に音声を再生",
 	"settings.audio.deviceVoice": "録音がないときは端末の音声を使う",

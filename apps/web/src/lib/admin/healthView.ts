@@ -1,10 +1,9 @@
 // Pure logic of Settings -> Admin -> Health (#309, docs/contracts/health/): the findings of the quick checks, worded
 // from their stable code and params (the server's English line is the fallback), grouped by area.
 import { labelRecord, t, type MessageArgs, type MessageKey } from '#lib/i18n/index.ts';
-import { formatNumber } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 import type { HealthFinding, HealthLevel, HealthReport, HealthRepair } from '#lib/api/adminHealth.ts';
 import { ADMIN_SECTIONS, ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
-import { formatSize } from './storageView';
 
 export type HealthArea = 'database' | 'packs' | 'packages' | 'search' | 'settings' | 'storage' | 'seed';
 
@@ -123,7 +122,7 @@ function args(f: HealthFinding): MessageArgs {
 	const out: Record<string, string | number> = {};
 	for (const [k, v] of Object.entries(f.params)) {
 		if (typeof v === 'boolean') continue;
-		out[k] = typeof v === 'number' && /bytes$/i.test(k) ? formatSize(v) : v;
+		out[k] = typeof v === 'number' && /bytes$/i.test(k) ? formatBytes(v) : v;
 	}
 	if (f.check === 'packs.files' && f.code === 'damaged')
 		out.count = Number(f.params.missing ?? 0) + Number(f.params.damaged ?? 0);

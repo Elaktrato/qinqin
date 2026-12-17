@@ -310,7 +310,7 @@
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Cada clip se genera una vez y se guarda para ti en este servidor, hasta 200 MB en total; cuando se llena, se quitan primero los clips que llevan más tiempo sin reproducirse. El audio de IA no forma parte de las copias de seguridad ni de las exportaciones del servidor y se elimina con tu cuenta.",
 	"settings.audio.ai.title": "Voz de IA",
-	"settings.audio.ai.usage": "Audio de IA guardado en este servidor para tu cuenta: {used} MB de {cap} MB",
+	"settings.audio.ai.usage": "Audio de IA guardado en este servidor para tu cuenta: {used} de {cap}",
 	"settings.audio.ai.voice": "Voz",
 	"settings.audio.autoplay": "Reproducir el audio al mostrar la respuesta",
 	"settings.audio.deviceVoice": "Usar la voz del dispositivo cuando no haya grabación",

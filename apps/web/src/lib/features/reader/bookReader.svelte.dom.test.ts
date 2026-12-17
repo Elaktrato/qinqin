@@ -32,7 +32,10 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	loadStudyHistory: vi.fn(async () => ({ decks: [], cards: [], reviews: [], merged: 0 }))
 }));
 vi.mock('#lib/studycore/currentContext.ts', () => ({ contextForData: () => ({ clock: {} }) }));
-vi.mock('../flashcards/decks/deckStats', () => ({ scheduleIndex: vi.fn(() => new Map()) }));
+vi.mock('#lib/studycore/scheduler.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/studycore/scheduler.ts')>()),
+	scheduleIndex: vi.fn(() => new Map())
+}));
 vi.mock('#lib/api/lookup.ts', async (orig) => ({
 	...(await orig<typeof import('#lib/api/lookup.ts')>()),
 	lookupAt: vi.fn()
