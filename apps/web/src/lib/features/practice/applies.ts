@@ -26,6 +26,9 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	'look-alikes': chineseOrJapanese,
 	translation: chineseOrJapanese,
 	'sentence-dictation': profiled,
+	// Tones are Mandarin's (as the tone pairs); the pitch accent is Japanese.
+	'hear-tones': hasToneSettings,
+	'hear-pitch': japanese,
 	[SAMPLE_DRILL]: () => true
 });
 

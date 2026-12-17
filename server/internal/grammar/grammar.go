@@ -167,12 +167,20 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 			return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 		}
 		have, ok := existing[l.ID]
+		rowID := have.id
 		switch {
 		case !ok:
-			_, err = tx.ExecContext(ctx, `
+			var res sql.Result
+			res, err = tx.ExecContext(ctx, `
 				INSERT INTO grammar_lessons (pack_id, lesson_id, level_id, ord, title, summary, content_json, updated_at)
 				VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
 				packRow, l.ID, l.Level, ord, l.Title, l.Summary, string(content), stamp)
+			if err == nil {
+				rowID, err = res.LastInsertId()
+			}
+			if err == nil {
+				err = writeWords(ctx, tx.Tx, rowID, l.Words)
+			}
 		case !have.active || have.levelID != l.Level || have.ord != ord || have.title != l.Title ||
 			have.summary != l.Summary || have.content != string(content):
 			_, err = tx.ExecContext(ctx, `
@@ -180,6 +188,9 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 				SET level_id = ?, ord = ?, title = ?, summary = ?, content_json = ?, updated_at = ?, deleted_at = NULL
 				WHERE id = ?`,
 				l.Level, ord, l.Title, l.Summary, string(content), stamp, have.id)
+			if err == nil && have.content != string(content) {
+				err = writeWords(ctx, tx.Tx, rowID, l.Words)
+			}
 		}
 		if err != nil {
 			return Result{}, fmt.Errorf("write grammar lesson %s of %s: %w", l.ID, m.ID, err)
@@ -198,6 +209,19 @@ func Import(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error) {
 		return Result{}, fmt.Errorf("import grammar %s: %w", m.ID, err)
 	}
 	return Result{Lessons: len(data.Lessons)}, nil
+}
+
+// writeWords replaces the key words of the lesson row (grammar_lesson_words) with words, in their order.
+func writeWords(ctx context.Context, tx *sql.Tx, lessonRow int64, words []string) error {
+	if _, err := tx.ExecContext(ctx, `DELETE FROM grammar_lesson_words WHERE lesson_id = ?`, lessonRow); err != nil {
+		return err
+	}
+	for i, w := range words {
+		if _, err := tx.ExecContext(ctx, `INSERT INTO grammar_lesson_words (lesson_id, word, ord) VALUES (?, ?, ?)`, lessonRow, w, i); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 // Uninstall soft-deletes the pack with manifest id packID and its

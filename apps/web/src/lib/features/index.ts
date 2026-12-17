@@ -21,6 +21,8 @@ export const SCRIPTS_ID = 'scripts';
 export const PRACTICE_ID = 'practice';
 export const COURSES_ID = 'courses';
 export const STATS_ID = 'stats';
+/** Every AI-powered part of the app (corrections, the AI partner, AI examples, AI voices...): a switch, no page. */
+export const AI_ID = 'ai';
 
 /** What the web build ships for a feature besides its page: widgets and third-party credits (by feature: ./defs.ts). */
 export interface FeatureDef {
@@ -77,6 +79,25 @@ export const coreFeatures: readonly CoreFeature[] = [
 	feature(STATS_ID, 'features.stats.title')
 ];
 
+/** A switch that is no page and no navigation entry: Settings → Features and Setup list it after the core features. */
+export interface SwitchOnlyFeature {
+	id: string;
+	readonly title: string;
+}
+
+/** The switch-only features (docs/contracts/features/switches.json `switchOnly`). */
+export const switchOnlyFeatures: readonly SwitchOnlyFeature[] = [
+	{
+		id: AI_ID,
+		get title() {
+			return t('features.ai.title');
+		}
+	}
+];
+
+/** SWITCH_ONLY_FEATURES: the ids of the switch-only features. */
+export const SWITCH_ONLY_FEATURES: readonly string[] = switchOnlyFeatures.map((f) => f.id);
+
 /**
  * The heading of a switched-off feature's page: one whole message per feature (a label and a verb glued
  * together cannot be translated; spec Ruling).
@@ -89,12 +110,13 @@ const SWITCHED_OFF: Readonly<Record<string, MessageKey>> = {
 	[SCRIPTS_ID]: 'features.scripts.switchedOff',
 	[PRACTICE_ID]: 'features.practice.switchedOff',
 	[COURSES_ID]: 'features.courses.switchedOff',
-	[STATS_ID]: 'features.stats.switchedOff'
+	[STATS_ID]: 'features.stats.switchedOff',
+	[AI_ID]: 'features.ai.switchedOff'
 };
 
-/** switchedOffTitle: "Flashcards are switched off" for a core feature id. */
+/** switchedOffTitle: "Flashcards are switched off" for a core feature id (or the AI switch's). */
 export function switchedOffTitle(id: string): string {
-	return t(SWITCHED_OFF[featureById(id).id]);
+	return t(SWITCHED_OFF[id === AI_ID ? AI_ID : featureById(id).id]);
 }
 
 function stateOf(id: string, states: readonly FeatureSwitch[]): FeatureSwitch | undefined {
@@ -104,6 +126,14 @@ function stateOf(id: string, states: readonly FeatureSwitch[]): FeatureSwitch | 
 /** featureEnabled: the user's switch; a feature without a row is on. */
 export function featureEnabled(id: string, states: readonly FeatureSwitch[]): boolean {
 	return stateOf(id, states)?.enabled ?? true;
+}
+
+/**
+ * aiOn: the AI switch is on (no row, or a list not loaded yet, is on). Off hides every AI-powered control without
+ * a "set up AI" hint: the learner chose no AI, so nothing nudges them towards it.
+ */
+export function aiOn(states: readonly FeatureSwitch[]): boolean {
+	return featureEnabled(AI_ID, states);
 }
 
 /** widgetFeatures: the features a widget needs on: its owner (unless core), then the ones it `requires`. */

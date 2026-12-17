@@ -229,12 +229,7 @@ async function submit(): Promise<void> {
 		input.focus();
 		return;
 	}
-	note(
-		'good',
-		a.cleartext
-			? t('app.firstRun.found', { version: r.version })
-			: `${t('app.firstRun.found', { version: r.version })} ${t('app.firstRun.secure')}`
-	);
+	note('good', a.cleartext ? t('app.firstRun.found') : `${t('app.firstRun.found')} ${t('app.firstRun.secure')}`);
 	if (r.compat.status === 'shellOutdated') {
 		note('warn', t('app.firstRun.compat.shellOutdated'));
 		if (r.compat.missing.length > 0)

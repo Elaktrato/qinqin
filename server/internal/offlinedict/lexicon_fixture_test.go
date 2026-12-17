@@ -122,7 +122,7 @@ func fixtureLexicon() []fxEntry {
 		jaWord("j:仕事", 92, false, fxForms(fxF("仕事")), "しごと", fxS("n", "work", "job")),
 		jaWord("j:電話", 92, false, fxForms(fxF("電話")), "でんわ", lexSense{pos: []string{"n", "vs"}, glosses: []string{"telephone"}}),
 		kanji,
-		// Appended after the ja entries so their ids stay: the tone ranking cases (contract 212).
+		// Appended after the ja entries so their ids stay: the tone ranking cases (contract 217).
 		zhWord("w:我们", "我们", "wǒ men", 70, "we", "us"),
 		zhWord("w:拿", "拿", "ná", 60, "to take"),
 		zhWord("w:哪", "哪", "nǎ", 0, "which"),

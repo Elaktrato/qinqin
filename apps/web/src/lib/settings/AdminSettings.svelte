@@ -21,6 +21,7 @@
 	import InactivityAdmin from '#lib/admin/InactivityAdmin.svelte';
 	import MaintenanceAdmin from '#lib/admin/MaintenanceAdmin.svelte';
 	import ModerationAdmin from '#lib/admin/ModerationAdmin.svelte';
+	import ProblemInbox from '#lib/problems/ProblemInbox.svelte';
 	import OffsiteBackup from '#lib/admin/OffsiteBackup.svelte';
 	import PermissionDefaults from '#lib/admin/PermissionDefaults.svelte';
 	import SignupAdmin from '#lib/admin/SignupAdmin.svelte';
@@ -86,6 +87,8 @@
 			<StorageAdmin />
 		{:else if section === 'reports'}
 			<ModerationAdmin />
+		{:else if section === 'problems'}
+			<ProblemInbox />
 		{:else if section === 'announcements'}
 			<AnnouncementsAdmin />
 			<MaintenanceAdmin />

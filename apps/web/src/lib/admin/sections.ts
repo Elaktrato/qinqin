@@ -28,6 +28,7 @@ export const ADMIN_SECTIONS = [
 	'defaults',
 	'storage',
 	'reports',
+	'problems',
 	'announcements',
 	'inactivity',
 	'branding',
@@ -65,6 +66,7 @@ const LABEL_KEYS = {
 	defaults: 'admin.section.defaults',
 	storage: 'admin.section.storage',
 	reports: 'admin.section.reports',
+	problems: 'admin.section.problems',
 	announcements: 'admin.section.announcements',
 	inactivity: 'admin.section.inactivity',
 	branding: 'admin.section.branding',
@@ -122,7 +124,7 @@ export const ADMIN_GROUPS: readonly AdminGroup[] = [
 		id: 'server',
 		tiles: ['security', 'signin', 'packs', 'languages', 'ai', 'speech', 'email', 'backup', 'updates', 'health']
 	},
-	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'announcements', 'inactivity', 'branding'] }
+	{ id: 'content', tiles: ['defaults', 'storage', 'reports', 'problems', 'announcements', 'inactivity', 'branding'] }
 ];
 
 const GROUP_KEYS = {
@@ -150,6 +152,7 @@ const ICONS: Readonly<Record<AdminTileId, IconName>> = {
 	defaults: 'sliders',
 	storage: 'database',
 	reports: 'flag',
+	problems: 'alert',
 	announcements: 'announce',
 	inactivity: 'user-off',
 	branding: 'palette'
@@ -160,6 +163,8 @@ export interface AdminTotals {
 	people: number;
 	waitingSignUps: number;
 	openReports: number;
+	/** Problem reports nobody has opened yet. */
+	newProblems: number;
 	/** Health checks with a warning or a problem. */
 	healthToCheck: number;
 	/** Null before the first storage report. */
@@ -188,6 +193,7 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 			| 'admin.home.badge.people'
 			| 'admin.home.badge.waiting'
 			| 'admin.home.badge.reports'
+			| 'admin.home.badge.problems'
 			| 'admin.home.badge.health'
 	) => (n > 0 ? { badge: formatNumber(n), badgeLabel: t(key, { count: n }) } : {});
 	switch (id) {
@@ -197,6 +203,8 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 			return count(totals.waitingSignUps, 'admin.home.badge.waiting');
 		case 'reports':
 			return count(totals.openReports, 'admin.home.badge.reports');
+		case 'problems':
+			return count(totals.newProblems, 'admin.home.badge.problems');
 		case 'health':
 			return count(totals.healthToCheck, 'admin.home.badge.health');
 		case 'storage':

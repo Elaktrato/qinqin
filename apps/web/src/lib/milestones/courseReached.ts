@@ -22,6 +22,32 @@ export interface MilestoneCourse {
 	}[];
 }
 
+/** The running values of a course pass at `now` (the full list's progress): characters and words of done units. */
+export interface CourseTotals {
+	characters: number;
+	words: number;
+}
+
+const courseTotalsOf = new WeakMap<readonly Reached[], CourseTotals>();
+
+/** courseTotals: the running values of the pass that returned `reached` (reachedFromCourse), else null. */
+export function courseTotals(reached: readonly Reached[]): CourseTotals | null {
+	return courseTotalsOf.get(reached) ?? null;
+}
+
+/** The parts of a course the full list names, in course order: its units, sections and scripts. */
+export function courseParts(course: MilestoneCourse): { units: string[]; sections: string[]; scripts: string[] } {
+	const units: string[] = [];
+	const scripts: string[] = [];
+	for (const section of course.sections) {
+		for (const unit of section.units) {
+			units.push(unit.id);
+			for (const script of unit.scripts) if (!scripts.includes(script)) scripts.push(script);
+		}
+	}
+	return { units, sections: course.sections.map((s) => s.id), scripts };
+}
+
 const thresholdsOf = (family: string): readonly number[] => FAMILIES.find((f) => f.family === family)?.thresholds ?? [];
 
 /**
@@ -104,7 +130,9 @@ export function reachedFromCourse(
 			reach(courseMilestoneId('course-graduated', course.id));
 		}
 	}
-	return out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id));
+	const result = out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id));
+	courseTotalsOf.set(result, { characters, words: words.size });
+	return result;
 }
 
 type Title = Record<string, string>;

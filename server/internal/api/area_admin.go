@@ -98,6 +98,14 @@ func (s *adminAPI) routes() []route {
 		{"GET /api/admin/users/{id}/deletion-preview", s.handleAdminDeletionPreview, accAdmin, nil, noTok, ownAdmin},
 		{"DELETE /api/admin/users/{id}", s.handleAdminDeleteUser, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/audit", s.handleAdminAudit, accAdmin, nil, noTok, ownAdmin},
+		// Problem reports (docs/contracts/problem-reports/): the inbox, its Markdown export and the reader keys.
+		{"GET /api/admin/problem-reports", s.handleAdminProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/export", s.handleAdminExportProblemReports, accAdmin, nil, noTok, ownAdmin},
+		{"PATCH /api/admin/problem-reports/{id}", s.handleAdminPatchProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/{id}", s.handleAdminDeleteProblemReport, accAdmin, nil, noTok, ownAdmin},
+		{"GET /api/admin/problem-reports/keys", s.handleAdminProblemReportKeys, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/problem-reports/keys", s.handleAdminCreateProblemReportKey, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/problem-reports/keys/{id}", s.handleAdminRevokeProblemReportKey, accAdmin, nil, noTok, ownAdmin},
 		// Storage overview (#310, docs/contracts/storage/): sizes and counts
 		// only, never a file's content or name; admin (anonymous 401,
 		// signed-in non-admin 403), no access tokens.

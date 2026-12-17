@@ -29,6 +29,7 @@
 	"common.confirm.password": "Your own password, to confirm",
 	"common.confirm.recoveryCode": "A recovery code",
 	"common.errorPage.reload": "Reload",
+	"common.errorPage.report": "Report this problem",
 	"common.errorPage.text": "Reload it to try again, or go back to <link>Home</link>.",
 	"common.errorPage.title": "Something went wrong on this page",
 	"common.grade.count": "{grade} {count}",

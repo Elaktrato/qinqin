@@ -77,6 +77,9 @@ var auditKeys = map[string]bool{
 	// Branding and legal pages (#339): the published version of the terms
 	// (a legal page's kind goes in "kind", its language count in "count").
 	"termsVersion": true,
+	// Problem reports: the report's id (its new status goes in "to"; never the person's text, the note or the
+	// issue address) and a reader key's id (never its name or the key).
+	"problemReportId": true, "keyId": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

@@ -12,16 +12,18 @@ type bridgeView struct {
 	Features []string `json:"features"`
 }
 
-// handleVersion serves GET /api/version: public, minimal; a valid full session
-// also gets the commit and build date.
+// handleVersion serves GET /api/version: public, minimal. Only a valid full
+// session gets the release version, the commit and the build date, so a
+// signed-out visitor cannot tell which release (and its known bugs) runs here;
+// the contract and the bridge stay public for the Android shell's checks.
 func (s *server) handleVersion(w http.ResponseWriter, r *http.Request) {
 	out := map[string]any{
 		"app":      "qinqin",
-		"version":  s.buildVersion(),
 		"contract": ContractVersion,
 		"bridge":   bridgeView{BridgeLevel, bridgeFeatures},
 	}
 	if s.optionalUser(r) != nil {
+		out["version"] = s.buildVersion()
 		out["commit"] = s.build.Commit
 		out["buildDate"] = s.build.BuildDate
 	}

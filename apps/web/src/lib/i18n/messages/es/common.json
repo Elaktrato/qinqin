@@ -29,6 +29,7 @@
 	"common.confirm.password": "Tu contraseña, para confirmar",
 	"common.confirm.recoveryCode": "Un código de recuperación",
 	"common.errorPage.reload": "Recargar",
+	"common.errorPage.report": "Informar de este problema",
 	"common.errorPage.text": "Recarga la página para intentarlo de nuevo o vuelve a <link>Inicio</link>.",
 	"common.errorPage.title": "Algo salió mal en esta página",
 	"common.grade.count": "{grade} {count}",

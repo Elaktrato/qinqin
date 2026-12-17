@@ -8,7 +8,7 @@ import { studyDay } from '#lib/time/studyDay.ts';
 import { readSeconds } from '#lib/stats/readingTime.ts';
 import { FAMILIES, enabledFamilies, milestoneId, type ThresholdFamily } from './catalogue';
 import { journalEntryId, reachedFromLog, reachedStats, type LogInputs, type Reached } from './reached';
-import { asFixture, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
+import { asFixture, classic, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
 import * as build from '#lib/testing/study.ts';
 
 // A fresh memo per test (record 0009: the session owns one).
@@ -52,7 +52,7 @@ function rng(seed: number): () => number {
 
 const UTC = studyDay([]);
 const BERLIN = studyDay([{ zone: 'Europe/Berlin', from: null }]);
-const ALL = enabledFamilies({ flashcards: true, reader: true, journal: true, han: true });
+const ALL = classic(enabledFamilies({ flashcards: true, reader: true, journal: true, han: true }));
 const START = Date.parse('2026-01-01T00:00:00Z');
 
 function review(i: number, at: number, cardId: string, grade = 3): ReviewEvent {

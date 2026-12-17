@@ -244,3 +244,61 @@ func TestCustomHearingModel(t *testing.T) {
 		t.Errorf("bad id on create = %v", err)
 	}
 }
+
+// A piece of an audio file sent for subtitles asks Gemini for the spoken
+// words with their punctuation, not a learner's take, and is counted in
+// its own kind.
+func TestGeminiHearMedia(t *testing.T) {
+	var seen seenReq
+	rig := newOARig(t, func(_ int, w http.ResponseWriter, _ *http.Request, rec seenReq) {
+		seen = rec
+		writeJSON200(w, `{"candidates":[{"content":{"parts":[{"text":"大家好。今天我们聊天。"}]},"finishReason":"STOP"}]}`)
+	})
+	g := &Gemini{HTTP: NewBuiltinClient(nil), BaseURL: rig.srv.URL + "/v1beta"}
+	rep, err := g.Hear(context.Background(), Credentials{APIKey: oaKey, Model: "gemini-3.8-flash", Provider: "gemini"},
+		HearRequest{Audio: []byte("RIFF-wav"), Language: "zh", Media: true})
+	if err != nil || rep.Text != "大家好。今天我们聊天。" {
+		t.Fatalf("reply = %+v %v", rep, err)
+	}
+	raw := string(seen.Raw)
+	for _, want := range []string{"Chinese", "punctuation", "no timestamps"} {
+		if !strings.Contains(raw, want) {
+			t.Errorf("body lacks %q: %s", want, raw)
+		}
+	}
+	if strings.Contains(raw, "practising") {
+		t.Errorf("a media piece was described as a learner's take: %s", raw)
+	}
+	if k := (HearRequest{Media: true}).kind(); k != KindSubtitles {
+		t.Errorf("kind = %q", k)
+	}
+	if k := (HearRequest{}).kind(); k != KindHear {
+		t.Errorf("kind = %q", k)
+	}
+}
+
+// The pieces of a long podcast have their own lane: they neither use up
+// the pronunciation checks nor the journal's calls.
+func TestLimiterSubtitlesLane(t *testing.T) {
+	l, _ := newLimiter(t)
+	ctx := context.Background()
+	for i := 0; i < SubtitlesHourlyLimit; i++ {
+		if err := l.Record(ctx, Call{UserID: 1, Kind: KindSubtitles, OK: true}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var rl *RateLimitedError
+	if _, err := l.AcquireSubtitles(ctx, 1); !errors.As(err, &rl) || rl.Limit != SubtitlesHourlyLimit {
+		t.Fatalf("subtitles lane full = %v", err)
+	}
+	for name, acquire := range map[string]func(context.Context, int64) (func(), error){"hearing": l.AcquireHearing, "journal": l.Acquire} {
+		release, err := acquire(ctx, 1)
+		if err != nil {
+			t.Fatalf("%s lane = %v", name, err)
+		}
+		release()
+	}
+	if n, _, _ := l.CallsLastHour(ctx, 1); n != 0 {
+		t.Errorf("journal calls = %d", n)
+	}
+}

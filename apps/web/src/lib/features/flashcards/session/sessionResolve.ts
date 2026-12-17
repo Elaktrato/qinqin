@@ -24,10 +24,10 @@ import { getHomophones } from '#lib/api/homophones.ts';
 import type { CardAudio } from '#lib/audio/cue.ts';
 import { readSentenceOf } from '#lib/features/flashcards/cards/readSentence.ts';
 import {
-	cardedSentenceIds,
 	clozeDistractorPool,
 	isEligible,
-	resolveSentence,
+	saladRotates,
+	saladSentence,
 	reviewCountFor,
 	tierForCard,
 	type FlowItem
@@ -138,21 +138,25 @@ export async function resolveItem(
 		case 'vocab':
 			return base;
 		case 'sentence': {
-			const usable = entry.sentences.filter((sentence) => sentence.hanzi.trim() !== '');
-			// A companion takes the word's first sentence without a card;
-			// an existing card keeps its own sentence, or shows the word's
-			// first one when its sentence is gone.
-			const sentence = resolveSentence(item, usable, cardedSentenceIds(c.cards, item.entryId));
+			// Word salad rotates through the word's sentences, the learner's own first (saladSentence).
+			const cardId = item.virtual ? null : item.cardId;
+			const recorded = reviewCountFor(cardId, history);
+			// A later sentence card of the word keeps its own sentence (saladRotates).
+			const pinned =
+				item.card !== null && item.card.sentenceId !== undefined && !saladRotates(item.card, c.cards)
+					? item.card.sentenceId
+					: undefined;
+			const sentence = saladSentence(entry.sentences, recorded, item.saladSentenceId ?? pinned);
 			if (!isEligible('sentence', entry, { language, hasSentence: sentence !== null })) {
 				return null;
 			}
-			const cardId = item.virtual ? null : item.cardId;
+			const shown = sentence === null ? item : { ...item, saladSentenceId: sentence.id };
 			return {
 				...base,
-				item: item.virtual ? { ...item, sentenceId: sentence?.id } : item,
+				item: item.virtual ? { ...shown, sentenceId: sentence?.id } : shown,
 				sentence,
 				tier: item.tier ?? tierForCard(cardId, history, now, c.weights, c.sessionClock),
-				seed: `${item.card?.id ?? item.cardId}:${reviewCountFor(cardId, history)}`
+				seed: `${item.card?.id ?? item.cardId}:${recorded}`
 			};
 		}
 		case 'writing': {

@@ -29,6 +29,7 @@
 	"common.confirm.password": "Dein eigenes Passwort zur Bestätigung",
 	"common.confirm.recoveryCode": "Ein Wiederherstellungscode",
 	"common.errorPage.reload": "Neu laden",
+	"common.errorPage.report": "Dieses Problem melden",
 	"common.errorPage.text": "Lade die Seite neu und versuch es noch einmal, oder geh zurück zum <link>Start</link>.",
 	"common.errorPage.title": "Auf dieser Seite ist etwas schiefgelaufen",
 	"common.grade.count": "{grade} {count}",

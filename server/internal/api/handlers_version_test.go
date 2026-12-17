@@ -82,8 +82,11 @@ func TestVersionIsPublicAndMinimal(t *testing.T) {
 	var hits int
 	ts, admin, _ := versionEnv(t, &hits)
 	st, m := getMap(t, ts, "GET", "/api/version", "", nil)
-	if st != 200 || m["app"] != "qinqin" || m["version"] != "0.6.0" || m["contract"] != float64(api.ContractVersion) {
+	if st != 200 || m["app"] != "qinqin" || m["contract"] != float64(api.ContractVersion) {
 		t.Fatalf("anonymous = %d %v", st, m)
+	}
+	if _, ok := m["version"]; ok {
+		t.Errorf("anonymous answer carries the version: %v", m)
 	}
 	if _, ok := m["commit"]; ok {
 		t.Errorf("anonymous answer carries commit: %v", m)
@@ -102,7 +105,7 @@ func TestVersionIsPublicAndMinimal(t *testing.T) {
 		t.Errorf("bridge = %v", m["bridge"])
 	}
 	_, m = getMap(t, ts, "GET", "/api/version", admin, nil)
-	if m["commit"] != "abc1234" || m["buildDate"] != "2026-11-01T00:00:00Z" {
+	if m["version"] != "0.6.0" || m["commit"] != "abc1234" || m["buildDate"] != "2026-11-01T00:00:00Z" {
 		t.Errorf("signed in = %v", m)
 	}
 	if hits != 0 {

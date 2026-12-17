@@ -91,7 +91,8 @@ open a small panel:
   dimmed (grey) while lookups are off.
 - Under it, the key to hold ("Hold Shift and point at a word to look it up."), as set on the options page.
 - **Settings** opens the options page; **Search** opens a field, and the word opens in your server's search in a new
-  tab; **Help** opens this page.
+  tab; **Report a problem** opens [Report a problem](Problem-reports) on your server (no GitHub account needed);
+  **Help** opens this page.
 
 Until the add-on has a server address and an access token, or while the server refuses the token, the panel says
 **Not set up yet** and offers **Open settings**. If the server cannot be reached, the panel says so; the switch still

@@ -373,7 +373,7 @@ describe('Save this sentence (#279)', () => {
 		studied();
 		mount({ place: { bookId: 8, chapter: 1, paragraph: 4 } });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Save this sentence for 学' }));
-		await screen.findByText('Sentence saved as a new card.');
+		await screen.findByText("Sentence saved. The word's Build the sentence card will show it.");
 		expect(addSentence).toHaveBeenCalledWith(11, '我在学中文。', {
 			bookId: 8,
 			chapter: 1,
@@ -383,19 +383,14 @@ describe('Save this sentence (#279)', () => {
 		});
 	});
 
-	it('saves the book sentence of a studied word as a sentence card in its decks', async () => {
+	it('saves the book sentence to a studied word, with no card of its own', async () => {
 		studied();
 		mount();
 		const save = await screen.findByRole('button', { name: 'Save this sentence for 学' });
 		await fireEvent.click(save);
-		await screen.findByText('Sentence saved as a new card.');
+		await screen.findByText("Sentence saved. The word's Build the sentence card will show it.");
 		expect(addSentence).toHaveBeenCalledWith(11, '我在学中文。');
-		expect(addCard).toHaveBeenCalledWith(expect.anything(), 3, 11, {
-			kind: 'sentence',
-			sentenceId: 5,
-			deckIds: ['d1'],
-			written: '学'
-		});
+		expect(addCard).not.toHaveBeenCalled();
 		// The Sentence action keeps its place, off now (#362).
 		expect((screen.getByRole('button', { name: 'Save this sentence for 学' }) as HTMLButtonElement).disabled).toBe(
 			true
@@ -508,9 +503,9 @@ describe('Save this sentence (#279)', () => {
 		studied();
 		withSettings({ reader: { saveSentences: true } });
 		mount();
-		await screen.findByText('New sentence saved as a card.');
+		await screen.findByText('New sentence saved to the word.');
 		expect(addSentence).toHaveBeenCalledWith(11, '我在学中文。');
-		expect(addCard).toHaveBeenCalledOnce();
+		expect(addCard).not.toHaveBeenCalled();
 	});
 
 	it('the automatic mode is off by default and never runs for a later result', async () => {
@@ -587,7 +582,7 @@ describe('a card made on the video page asks for its line’s clip (#554 stage 3
 		const want = vi.fn();
 		mount({ place }, want);
 		await fireEvent.click(await screen.findByRole('button', { name: 'Save this sentence for 学' }));
-		await screen.findByText('Sentence saved as a new card.');
+		await screen.findByText("Sentence saved. The word's Build the sentence card will show it.");
 		expect(want).toHaveBeenCalledTimes(1);
 		await fireEvent.click(
 			await screen.findByRole('button', { name: 'Make a Read the sentence card of the sentence with 学' })

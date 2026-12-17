@@ -34,7 +34,8 @@ export const SETTINGS_SCREENS = [
 	'dictionary',
 	'dictionary-add',
 	'admin',
-	'about'
+	'about',
+	'report'
 ] as const;
 export type SettingsScreen = (typeof SETTINGS_SCREENS)[number];
 
@@ -67,7 +68,8 @@ const PARENT: Readonly<Record<SettingsScreen, SettingsScreen | null>> = {
 	dictionary: 'data',
 	'dictionary-add': 'data',
 	admin: null,
-	about: null
+	about: null,
+	report: 'about'
 };
 
 const ADMIN_ONLY: readonly SettingsScreen[] = ['admin'];
@@ -134,6 +136,8 @@ export function screenLabel(screen: SettingsScreen): string {
 			return t('settings.screens.admin');
 		case 'about':
 			return t('settings.screens.about');
+		case 'report':
+			return t('settings.screens.report');
 	}
 }
 

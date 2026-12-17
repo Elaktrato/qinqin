@@ -106,7 +106,7 @@ func TestKeepMakesAnOwnSentenceMarkedAsAI(t *testing.T) {
 		t.Fatalf("a draft kept twice: %v", err)
 	}
 	list, err := sentences.ForEntry(e.ctx, e.db, e.xuexi, e.alice)
-	if err != nil || len(list) != 2 || list[0].AI != nil || list[1].AI == nil || list[1].ID != s.ID {
+	if err != nil || len(list) != 2 || list[0].AI == nil || list[0].ID != s.ID || list[1].AI != nil {
 		t.Fatalf("alice's sentences = %+v %v", list, err)
 	}
 	if list, _ := sentences.ForEntry(e.ctx, e.db, e.xuexi, e.bob); len(list) != 1 {

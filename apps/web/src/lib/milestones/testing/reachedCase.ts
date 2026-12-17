@@ -20,7 +20,7 @@ export interface ReachedCase {
 	now: string;
 	language: string;
 	vacation: Run[];
-	enabled: { flashcards: boolean; reader: boolean; journal: boolean };
+	enabled: { flashcards: boolean; reader: boolean; journal: boolean; grammar?: boolean; practice?: boolean };
 	reviews: { id: string; ts: string; payload: unknown }[];
 	events: { id: string; ts: string; type: string; payload: unknown }[];
 	cards: StudyCard[];
@@ -45,8 +45,27 @@ export interface DecodedCase {
 	levels: LevelInput[];
 }
 
-export function decodeCase(c: ReachedCase): DecodedCase {
-	const families = enabledFamilies({ ...c.enabled, han: usesHan(c.language) });
+/**
+ * The families before the full list's (contract 216): reached.json and the older unit tests cover these; the
+ * full list's log families have their own fixture (achievements.json).
+ */
+export const CLASSIC_FAMILIES: ReadonlySet<MilestoneFamily> = new Set(
+	FAMILIES.slice(
+		0,
+		FAMILIES.findIndex((f) => f.family === 'grammar-lessons')
+	).map((f) => f.family)
+);
+
+/** classic: the families of a set that reached.json covers. */
+export function classic(families: ReadonlySet<MilestoneFamily>): Set<MilestoneFamily> {
+	return new Set([...families].filter((f) => CLASSIC_FAMILIES.has(f)));
+}
+
+/** decodeCase: the inputs of a case; `scope` the families its fixture file covers (the enabled ones are cut to it). */
+export function decodeCase(c: ReachedCase, scope: ReadonlySet<string> = CLASSIC_FAMILIES): DecodedCase {
+	const families = new Set(
+		[...enabledFamilies({ ...c.enabled, han: usesHan(c.language) })].filter((f) => scope.has(f))
+	);
 	return {
 		day: studyDay(c.history),
 		now: Date.parse(c.now),

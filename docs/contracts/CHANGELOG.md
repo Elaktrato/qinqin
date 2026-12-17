@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search ranks the tones a pinyin query gives (contract 212)
+## Search ranks the tones a pinyin query gives (contract 217)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
   with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
@@ -22,6 +22,102 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
   apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
   (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
+## The full achievement list (contract 216)
+
+- **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
+  reached or not, with progress toward the next tier, grouped by area; a row opens a sheet with every tier. Derived,
+  nothing stored. New `milestones/board.json`.
+- **15 new milestone families** appended to the catalogue (`milestones/catalogue.json`), all from the event log:
+  `grammar-lessons`, `drill-answers`, `card-kinds`, `listening-reviews`, `speaking-reviews`, `dictation-reviews`,
+  `writing-reviews`, `texts-read`, `reading-days`, `perfect-weeks`, `weekend-warrior`, `day-reviews`, `early-bird`,
+  `night-owl`, `comeback`. New `milestones/achievements.json`; `reached.json` keeps the families before them. The
+  `grammar` and `practice` switches now gate milestone families. An existing learner gets one catch-up card on
+  Home for the new families' backfill (the summary card rule).
+
+## A word's sentences rotate on one word salad card; grammar key words (contract 215)
+
+- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
+  sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
+  the study eligibility read the same order.
+- **New fixture `cards/word-salad.json`.** A word salad card shows `candidates[n mod len]` of the word's first 8
+  non-blank sentences (n its recorded reviews); a re-show keeps its sentence; only the word's first sentence card
+  rotates, a later one keeps its own sentence (`cards/README.md`, "Word salad"). Before, a card kept the sentence it
+  was made with.
+- **Changed: `reader/saved-sentences.json` `plan`.** Saving a sentence for Build the sentence makes no card
+  (`card: null`, an existing sentence is `already`); the sentence joins the word's rotation. Reading cards
+  (`read`) are unchanged.
+- **New lesson member `words`** (grammar packs, optional): a lesson's key words. **Changed:** the entry answer carries
+  `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
+  `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
+  learned (`grammar/README.md`, "Key words").
+
+## Problem reports (contract 214)
+
+- **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with
+  their consent, scrubbed diagnostics), its statuses, the administrators' inbox and the reader keys.
+- **New routes** `POST /api/problem-reports`, `GET /api/problem-reports` (a full session);
+  `GET /api/admin/problem-reports`, `GET /api/admin/problem-reports/export` (Markdown),
+  `PATCH|DELETE /api/admin/problem-reports/{id}`, `GET|POST /api/admin/problem-reports/keys`,
+  `DELETE /api/admin/problem-reports/keys/{id}` (admin); `GET /api/problem-reports/reader`,
+  `PATCH /api/problem-reports/reader/{id}` (a reader key, `Authorization: Bearer qq_prk_…`).
+- **New error codes** `problem_report_limit` (409) and `reader_key_invalid` (401).
+- **Dashboard**: `queues.newProblemReports`, the count of reports with status `new`.
+- **Audit**: new actions `problem_report_updated`, `problem_report_deleted`, `problem_report_key_created`,
+  `problem_report_key_revoked`; new detail keys `problemReportId`, `keyId`.
+
+## Hidden Practice drills and the AI switch (contract 213)
+
+- **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
+  fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
+  weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
+  Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
+  Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+- **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
+  drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
+
+## Automatic subtitles for audio and video files (contract 217)
+
+- **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
+  bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
+  `GET /api/hearing` names, `{text, provider, providerName, model, source}` (`no-store`, nothing kept). Gated by
+  `uploadTexts` (`group-permissions/keys.json`), since the lines become a video text through the import. AI calls of
+  kind `subtitles`, on their own lane: 450 an hour, one in flight.
+- **`hearing/hearing.json` `subtitles`**: the piece limits and the hourly number; `hearing/README.md` "Automatic
+  subtitles" has the rules (how the web app cuts the sound and times the lines). New intake rule `subtitlePiece`
+  (`uploads/intake.json`).
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 30 s or 961,024 bytes there).
+
+## Hear-the-tone drills (contract 211)
+
+- **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
+  `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
+  (Chinese) has the tone-pair drill's items, the pair of citation tones (`3-4`, `tones/pairs.json`), and its mode
+  `hear`; `hear-pitch` (Japanese) has the pitch kind as its item (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
+  `pitch/patterns.json`), and its mode `hear`. Every answer counts as activity of the feature `practice`, as every
+  drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
+  `words`.
+- **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
+  kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
+  `dictionary/entry-bases.json` `withPitch`).
+## The version only for signed-in users (contract 210)
+
+- **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
+  full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
+  address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
+  version).
+
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
 
 ## Talk out loud with the AI partner (contract 208)
 
