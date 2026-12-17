@@ -167,4 +167,58 @@ describe('AutoSubtitles', () => {
 		expect((await screen.findByRole('alert')).textContent).toBe(t('reader.video.auto.tooLong'));
 		expect(browserDecode).not.toHaveBeenCalled();
 	});
+
+	it('waits for the look through the library before it may start', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		let answer: (books: Book[]) => void = () => {};
+		vi.mocked(listBooks).mockReturnValue(new Promise((r) => (answer = r)));
+		show(new File(['x'], 'ep1.m4a', { type: 'audio/mp4' }), 60_000);
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		expect(write().hasAttribute('disabled')).toBe(true);
+		answer([]);
+		await vi.waitFor(() => expect(write().hasAttribute('disabled')).toBe(false));
+	});
+
+	it('tries a failed import again with the written lines, without writing them again', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		vi.mocked(browserDecode).mockResolvedValue([minute()]);
+		vi.mocked(writeDownPiece).mockResolvedValue(piece);
+		const open = vi
+			.fn<(made: { book: Book } | { subtitles: File }) => Promise<void>>()
+			.mockRejectedValueOnce(new Error('offline'))
+			.mockResolvedValue(undefined);
+		render(AutoSubtitles, {
+			props: {
+				workspaceId: 3,
+				language: 'zh',
+				video: new File(['x'], 'ep1.m4a', { type: 'audio/mp4' }),
+				length: 60_000,
+				open
+			},
+			context: testContext().context
+		});
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		await fireEvent.click(write());
+		await screen.findByRole('alert');
+		const sent = vi.mocked(writeDownPiece).mock.calls.length;
+		await fireEvent.click(screen.getByRole('button', { name: t('reader.video.auto.goOn') }));
+		await vi.waitFor(() => expect(open).toHaveBeenCalledTimes(2));
+		const files = open.mock.calls.map((c) => (c[0] as { subtitles: File }).subtitles);
+		expect(files[1]).toBe(files[0]);
+		expect(vi.mocked(writeDownPiece).mock.calls.length).toBe(sent);
+		expect(browserDecode).toHaveBeenCalledTimes(1);
+	});
+
+	it('offers to write again from the start after no speech was found', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		vi.mocked(browserDecode).mockResolvedValue([minute()]);
+		vi.mocked(writeDownPiece).mockResolvedValue({ ...piece, text: '' });
+		show(new File(['x'], 'ep1.m4a', { type: 'audio/mp4' }), 60_000);
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		await fireEvent.click(write());
+		expect((await screen.findByRole('alert')).textContent).toBe(t('reader.video.auto.nothing'));
+		expect(write()).toBeTruthy();
+	});
 });

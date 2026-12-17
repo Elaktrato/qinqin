@@ -127,15 +127,15 @@ describe('soundOf', () => {
 });
 
 describe('the limits of automatic subtitles', () => {
-	it('takes an MP3 up to 2 hours and anything else up to an hour and 250 MB', () => {
+	it('takes an MP3 up to 2 hours and anything else up to half an hour and 250 MB', () => {
 		expect(isMp3Name({ name: 'A.MP3', type: '' })).toBe(true);
 		expect(isMp3Name({ name: 'a', type: 'audio/mpeg' })).toBe(true);
 		const mp3 = { name: 'a.mp3', type: 'audio/mpeg', size: 1e9 };
 		expect(autoTooLong(mp3, 2 * 3600_000)).toBe(false);
 		expect(autoTooLong(mp3, 2 * 3600_000 + 1)).toBe(true);
 		const m4a = { name: 'a.m4a', type: 'audio/mp4', size: 1000 };
-		expect(autoTooLong(m4a, 3600_000)).toBe(false);
-		expect(autoTooLong(m4a, 3600_001)).toBe(true);
+		expect(autoTooLong(m4a, 30 * 60_000)).toBe(false);
+		expect(autoTooLong(m4a, 30 * 60_000 + 1)).toBe(true);
 		expect(autoTooLong({ ...m4a, size: AUTO_MAX_BYTES_OTHER + 1 }, 1000)).toBe(true);
 	});
 });

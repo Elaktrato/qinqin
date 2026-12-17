@@ -37,6 +37,12 @@
 	let caps = $state.raw<HearingCapabilities | null>(null);
 	let capsFailed = $state(false);
 	let before = $state.raw<Book | null>(null);
+	/** Whether the library was looked through for a text made before (a failed look counts: nothing found). */
+	let looked = $state(false);
+	/** The subtitles once all of them are written: a failed import is tried again with these, not written again. */
+	let written = $state.raw<File | null>(null);
+	/** Writing is over and the import runs: there is nothing left to stop. */
+	let importing = $state(false);
 	let run = $state.raw<AutoState>(newAutoState());
 	let progress = $state.raw<AutoProgress | null>(null);
 	let busy = $state(false);
@@ -72,20 +78,28 @@
 			progress = null;
 			note = '';
 			busy = false;
+			importing = false;
+			written = null;
 			before = null;
+			looked = false;
 		});
 		if (!file || ms === null) return;
 		const seq = ++lookSeq;
 		listBooks(workspaceId).then(
 			(books) => {
 				if (seq !== lookSeq) return;
+				looked = true;
+				// A run already started writes its own text; a lookup that answers late does not turn it around.
+				if (busy) return;
 				before =
 					books.find(
 						(b) =>
 							b.source === 'video' && b.video?.name === file.name && lengthMatches(b.video.durationMs, ms)
 					) ?? null;
 			},
-			() => {}
+			() => {
+				if (seq === lookSeq) looked = true;
+			}
 		);
 	});
 
@@ -93,6 +107,7 @@
 	const why = $derived.by(() => {
 		if (!video) return t('reader.video.needVideo');
 		if (length === null) return t('reader.video.unplayable');
+		if (!looked) return t('reader.video.auto.checking');
 		if (before) return t('reader.video.auto.madeBefore');
 		if (tooLong) return t('reader.video.auto.tooLong');
 		if (capsFailed) return t('common.state.error.text');
@@ -101,7 +116,10 @@
 		return '';
 	});
 	const ready = $derived(
-		video !== null && length !== null && (before !== null || (!tooLong && caps?.available === true))
+		video !== null &&
+			length !== null &&
+			looked &&
+			(before !== null || written !== null || (!tooLong && caps?.available === true))
 	);
 
 	function subtitleName(name: string): string {
@@ -124,6 +142,11 @@
 				await open({ book: before });
 				return;
 			}
+			if (written) {
+				importing = true;
+				await open({ subtitles: written });
+				return;
+			}
 			progress = { doneMs: state.doneMs, lines: state.cues.length };
 			const cues = await makeSubtitles(
 				file,
@@ -140,9 +163,12 @@
 			if (cues.length === 0) {
 				note = t('reader.video.auto.nothing');
 				run = newAutoState();
+				progress = null;
 				return;
 			}
-			await open({ subtitles: new File([vttOf(cues)], subtitleName(file.name), { type: 'text/vtt' }) });
+			written = new File([vttOf(cues)], subtitleName(file.name), { type: 'text/vtt' });
+			importing = true;
+			await open({ subtitles: written });
 		} catch (err) {
 			if (!current()) return;
 			const done = formatClock(state.doneMs);
@@ -155,6 +181,7 @@
 			if (current()) {
 				controller = null;
 				busy = false;
+				importing = false;
 			}
 		}
 	}
@@ -173,7 +200,7 @@
 		</p>
 	{/if}
 
-	{#if busy && progress && length !== null && !before}
+	{#if busy && !importing && progress && length !== null}
 		<div class="progress" role="status">
 			<ProgressLine
 				label={t('reader.video.auto.progress', {

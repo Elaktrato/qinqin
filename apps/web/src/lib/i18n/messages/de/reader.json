@@ -566,7 +566,7 @@
 	"reader.video.auto.start": "Untertitel schreiben und starten",
 	"reader.video.auto.stop": "Anhalten",
 	"reader.video.auto.stopped": "Angehalten bei {done}. Mit Weitermachen geht es dort weiter.",
-	"reader.video.auto.tooLong": "Automatische Untertitel gibt es für MP3-Dateien bis 2 Stunden und für andere Dateien bis eine Stunde und 250 MB.",
+	"reader.video.auto.tooLong": "Automatische Untertitel gibt es für MP3-Dateien bis 2 Stunden und für andere Dateien bis 30 Minuten und 250 MB (wandle längere in MP3 um).",
 	"reader.video.auto.unreadable": "Dieser Browser konnte den Ton dieser Datei nicht lesen.",
 	"reader.video.auto.write": "Automatisch schreiben lassen",
 	"reader.video.backToImport": "Zurück zu „Eigenen Text hinzufügen“",

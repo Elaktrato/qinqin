@@ -44,8 +44,8 @@ writing it again.
 
 - The recogniser can get words wrong, and the times of the lines are estimated from the pauses: a line may appear a
   little early or late. Music or several people talking at once make it worse.
-- Limits: an MP3 of up to 2 hours (it is read a few minutes at a time), any other file (and a file named .mp3 that is no MP3) of up to an hour and
-  250 MB (read whole, so a phone may run out of memory sooner). The pieces have their own hourly limit, 450 an hour (about
+- Limits: an MP3 of up to 2 hours (it is read a few minutes at a time), any other file (and a file named .mp3 that is no MP3) of up to half an
+  hour and 250 MB (read and decoded whole, which takes much more memory: convert a longer one to MP3). The pieces have their own hourly limit, 450 an hour (about
   two and a half hours of talk); with the server's key they count on your AI budget.
 - It needs the group permission **Upload books and texts**, as the import does.
 

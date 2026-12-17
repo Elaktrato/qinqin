@@ -33,7 +33,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech
   recogniser (OpenAI, Gemini or a Whisper endpoint, the same one that checks your pronunciation) writes the lines.
   The file stays on your device; its sound is sent in pieces of up to 30 seconds and kept nowhere. Up to 2 hours for
-  an MP3, 1 hour for other files. The times of the lines are estimated.
+  an MP3, 30 minutes for other files. The times of the lines are estimated.
 
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook

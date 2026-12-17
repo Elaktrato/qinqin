@@ -566,7 +566,7 @@
 	"reader.video.auto.start": "Escribir los subtítulos y empezar",
 	"reader.video.auto.stop": "Detener",
 	"reader.video.auto.stopped": "Detenido en {done}. Continuar sigue desde ahí.",
-	"reader.video.auto.tooLong": "Los subtítulos automáticos admiten un MP3 de hasta 2 horas, u otro archivo de hasta una hora y 250 MB.",
+	"reader.video.auto.tooLong": "Los subtítulos automáticos admiten un MP3 de hasta 2 horas, u otro archivo de hasta 30 minutos y 250 MB (convierte uno más largo a MP3).",
 	"reader.video.auto.unreadable": "Este navegador no pudo leer el sonido de este archivo.",
 	"reader.video.auto.write": "Escribirlos automáticamente",
 	"reader.video.backToImport": "Volver a «Añadir tu propio texto»",

@@ -105,7 +105,7 @@ names the provider and the model, and says what is sent, before anything is. Web
   6 dB under the median; at least -55 dBFS), gaps under 250 ms are no pause, speech under 100 ms is dropped. A piece
   ends in the middle of the longest silence between 15 and 28 s (else at the quietest 200 ms there) and is trimmed to
   its speech with 200 ms around it; a piece without speech is not sent. Limits: an MP3 of up to 2 hours, another file
-  of up to 1 hour and 250 MB (decoded whole; so is a file named .mp3 whose first read holds no MP3 frames). Each cut
+  of up to 30 minutes and 250 MB (decoded whole, at the file's own rate before resampling; so is a file named .mp3 whose first read holds no MP3 frames). Each cut
   looks at the next minute of sound only.
 - **The route** (`subtitles` in the fixture): the piece is the same WAV as a take, 0.3 to 30 s, at most 961,024
   bytes (intake rule `subtitlePiece`); the same refusals (415 `unsupported_audio`, 422 `recording_too_short`, 413

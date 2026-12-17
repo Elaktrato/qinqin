@@ -566,7 +566,7 @@
 	"reader.video.auto.start": "字幕を書き起こして開始",
 	"reader.video.auto.stop": "停止",
 	"reader.video.auto.stopped": "{done}で停止しました。「続ける」でそこから再開します。",
-	"reader.video.auto.tooLong": "自動字幕は、2時間までのMP3か、1時間・250 MBまでのその他のファイルに対応しています。",
+	"reader.video.auto.tooLong": "自動字幕は、2時間までのMP3か、30分・250 MBまでのその他のファイルに対応しています（長いファイルはMP3に変換してください）。",
 	"reader.video.auto.unreadable": "このブラウザではこのファイルの音声を読み取れませんでした。",
 	"reader.video.auto.write": "自動で書き起こす",
 	"reader.video.backToImport": "「自分のテキストを追加」に戻る",

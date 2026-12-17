@@ -566,7 +566,7 @@
 	"reader.video.auto.start": "Write the subtitles and start",
 	"reader.video.auto.stop": "Stop",
 	"reader.video.auto.stopped": "Stopped at {done}. Go on picks up from there.",
-	"reader.video.auto.tooLong": "Automatic subtitles take an MP3 of up to 2 hours, or another file of up to an hour and 250 MB.",
+	"reader.video.auto.tooLong": "Automatic subtitles take an MP3 of up to 2 hours, or another file of up to 30 minutes and 250 MB (convert a longer one to MP3).",
 	"reader.video.auto.unreadable": "This browser could not read the sound of this file.",
 	"reader.video.auto.write": "Write them automatically",
 	"reader.video.backToImport": "Back to Add your own text",

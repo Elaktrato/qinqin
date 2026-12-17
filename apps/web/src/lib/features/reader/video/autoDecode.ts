@@ -5,9 +5,12 @@
 // The browser's own decoder does the work (an OfflineAudioContext at 16 kHz resamples as it decodes).
 import { PIECE_RATE } from './autoPieces';
 
-/** The longest MP3 that gets automatic subtitles, and the longest other file (decoded whole), in ms. */
+/**
+ * The longest MP3 that gets automatic subtitles, and the longest other file, in ms. Another file is decoded whole, at
+ * its own rate before the resampling (half an hour of 48 kHz stereo is about 700 MB of samples), so its limit is lower.
+ */
 export const AUTO_MAX_MS_MP3 = 2 * 60 * 60 * 1000;
-export const AUTO_MAX_MS_OTHER = 60 * 60 * 1000;
+export const AUTO_MAX_MS_OTHER = 30 * 60 * 1000;
 /** The largest other file (read whole into memory). */
 export const AUTO_MAX_BYTES_OTHER = 250 * 1024 * 1024;
 /** How much of an MP3 is read and decoded at once. */
@@ -35,7 +38,7 @@ export function isMp3Name(file: { name: string; type: string }): boolean {
 	return /^audio\/(mpeg|mp3)$/i.test(file.type) || /\.mp3$/i.test(file.name);
 }
 
-/** autoTooLong: whether automatic subtitles refuse a file of this length (an MP3 up to 2 h, others up to 1 h and 250 MB). */
+/** autoTooLong: whether automatic subtitles refuse a file of this length (an MP3 up to 2 h, others up to 30 min and 250 MB). */
 export function autoTooLong(file: { name: string; type: string; size: number }, durationMs: number): boolean {
 	if (isMp3Name(file)) return durationMs > AUTO_MAX_MS_MP3;
 	return durationMs > AUTO_MAX_MS_OTHER || file.size > AUTO_MAX_BYTES_OTHER;

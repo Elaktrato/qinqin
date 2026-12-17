@@ -566,7 +566,7 @@
 	"reader.video.auto.start": "生成字幕并开始",
 	"reader.video.auto.stop": "停止",
 	"reader.video.auto.stopped": "已在 {done} 停止。点“继续”从那里接着生成。",
-	"reader.video.auto.tooLong": "自动字幕支持最长 2 小时的 MP3，或最长 1 小时、250 MB 以内的其他文件。",
+	"reader.video.auto.tooLong": "自动字幕支持最长 2 小时的 MP3，或最长 30 分钟、250 MB 以内的其他文件（更长的文件请先转换成 MP3）。",
 	"reader.video.auto.unreadable": "此浏览器无法读取这个文件的声音。",
 	"reader.video.auto.write": "自动生成",
 	"reader.video.backToImport": "返回“添加你自己的文本”",
