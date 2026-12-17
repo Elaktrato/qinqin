@@ -60,5 +60,3 @@ checks refuse is 422 `bad_reply`, and nothing is stored.
   is a bad reply.
 - Ruling: the model's own list counts only with a form that is in the story — a model may claim a word it did not
   use — cost: an inflected form starting differently (an irregular verb in some languages) counts as missed.
-- Ruling: contract 204 rather than the next number — the number was reserved while several branches were open at
-  once, so 195 to 203 belong to other changes — cost: none.
