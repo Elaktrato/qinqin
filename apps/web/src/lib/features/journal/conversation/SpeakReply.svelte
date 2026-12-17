@@ -23,6 +23,8 @@
 		onheard: (text: string) => void;
 		/** Called as recording starts, so nothing plays into the take. */
 		onstart?: () => void;
+		/** True while the microphone is open (bindable): nothing may start playing then. */
+		listening?: boolean;
 		/** Test seams: the microphone and the two routes. */
 		microphone?: (onState: (s: MicrophoneState) => void) => Microphone;
 		capabilities?: (workspaceId: number) => Promise<HearingCapabilities>;
@@ -34,6 +36,7 @@
 		disabled = false,
 		onheard,
 		onstart,
+		listening = $bindable(false),
 		microphone,
 		capabilities = getHearing,
 		transcribe = transcribeTake
@@ -85,7 +88,11 @@
 		mic?.cancel();
 	});
 
-	const recording = $derived(micState.kind === 'asking' || micState.kind === 'recording');
+	const recording = $derived(micState.kind === 'recording');
+	const asking = $derived(micState.kind === 'asking');
+	$effect(() => {
+		listening = recording || asking;
+	});
 
 	function problemText(problem: MicrophoneProblem): string {
 		switch (problem) {
@@ -111,6 +118,11 @@
 		onstart?.();
 		mic ??= (microphone ?? ((on) => browserMicrophone(on, MIC_MAX_SECONDS)))((s) => (micState = s));
 		await mic.start();
+		// The page went away while the browser asked: close the microphone it has just opened.
+		if (aborter.signal.aborted) {
+			mic.cancel();
+			return;
+		}
 		if (micState.kind === 'problem') note = problemText(micState.problem);
 		// At the limit the take is written down as if Stop was pressed, never left listening to nothing.
 		else if (micState.kind === 'recording') limit = setTimeout(() => void stop(), MAX_SECONDS * 1000);
@@ -142,7 +154,7 @@
 
 	function toggle(): void {
 		if (recording) void stop();
-		else if (!writing && !disabled) void start();
+		else if (!writing && !asking && !disabled) void start();
 	}
 </script>
 
@@ -153,7 +165,7 @@
 			icon={recording ? 'stop' : 'mic'}
 			tone="record"
 			placement="above"
-			disabled={writing || (disabled && !recording)}
+			disabled={writing || asking || (disabled && !recording)}
 			aria-describedby="{uid}-via"
 			onclick={toggle}
 		/>

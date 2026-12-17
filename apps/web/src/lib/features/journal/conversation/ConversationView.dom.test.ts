@@ -301,6 +301,23 @@ describe('ConversationView', () => {
 		expect(activate).not.toHaveBeenCalled();
 	});
 
+	it('does not read an answer aloud into a take that is still recording', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		vi.mocked(sendTurn).mockResolvedValue(talked);
+		show();
+		const box = (await screen.findByRole('textbox', { name: 'Your message' })) as HTMLTextAreaElement;
+		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Stop and write it down' }));
+		await waitFor(() => expect(box.value).toBe('我去了公园。'));
+		// Speaking again to add more, and sending while the microphone is open.
+		await fireEvent.click(screen.getByRole('button', { name: 'Speak your reply' }));
+		await screen.findByRole('button', { name: 'Stop and write it down' });
+		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+		await waitFor(() => expect(sendTurn).toHaveBeenCalled());
+		await waitFor(() => expect(box.readOnly).toBe(false));
+		expect(activate).not.toHaveBeenCalled();
+	});
+
 	it('does not read the answer to a typed message aloud', async () => {
 		vi.mocked(getConversation).mockResolvedValue(talked);
 		vi.mocked(sendTurn).mockResolvedValue(talked);

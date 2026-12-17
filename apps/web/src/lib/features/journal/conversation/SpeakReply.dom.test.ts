@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { describe, expect, it, vi } from 'vitest';
 import SpeakReply from './SpeakReply.svelte';
 import type { HearingCapabilities, Transcription } from '#lib/speaking/hearing.ts';
@@ -91,6 +91,43 @@ describe('SpeakReply', () => {
 		setup({ take: { problem: 'denied' } });
 		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
 		expect(await screen.findByText(/The microphone isn’t allowed/)).not.toBeNull();
+	});
+
+	it('waits while the browser asks for the microphone, and closes it when the page went away meanwhile', async () => {
+		let grant!: () => void;
+		const cancel = vi.fn();
+		let state: MicrophoneState = { kind: 'idle' };
+		render(SpeakReply, {
+			workspaceId: 7,
+			onheard: vi.fn(),
+			capabilities: async () => caps,
+			transcribe: vi.fn() as never,
+			microphone: (onState: (s: MicrophoneState) => void) => ({
+				get state() {
+					return state;
+				},
+				start: () => {
+					state = { kind: 'asking' };
+					onState(state);
+					return new Promise<void>((r) => {
+						grant = () => {
+							state = { kind: 'recording' };
+							onState(state);
+							r();
+						};
+					});
+				},
+				stop: vi.fn(),
+				cancel
+			})
+		});
+		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
+		expect((screen.getByRole('button', { name: 'Speak your reply' }) as HTMLButtonElement).disabled).toBe(true);
+		cleanup();
+		const atLeave = cancel.mock.calls.length;
+		grant();
+		// Once more after the grant: the recorder the late answer started is closed too.
+		await waitFor(() => expect(cancel.mock.calls.length).toBe(atLeave + 1));
 	});
 
 	it('shows nothing where no provider can hear', async () => {

@@ -105,6 +105,8 @@
 	let aloud = false;
 	// A reply written down while a message was being sent: it goes into the field once the send is over.
 	let queued: string | null = null;
+	// The microphone is open (SpeakReply): an answer read aloud now would be recorded into the take.
+	let listening = $state(false);
 	$effect(() => {
 		if (!text.trim()) spokenTurn = false;
 	});
@@ -209,7 +211,7 @@
 			text = '';
 			const reply = [...r.conversation.messages].reverse().find((m) => m.role === 'partner');
 			live = reply ? t('journal.talk.partnerSaid', { text: reply.text }) : t('journal.talk.answered');
-			if (reply && spokenTurn) void readAloud(reply.text);
+			if (reply && spokenTurn && !listening) void readAloud(reply.text);
 			spokenTurn = false;
 		} else {
 			failure = { text: turnErrorText(r.error), settingsLink: aiErrorView(r.error, 'ideas').settingsLink };
@@ -422,6 +424,7 @@
 					disabled={busy || full}
 					onheard={(said) => void heard(said)}
 					onstart={() => session.player.stop()}
+					bind:listening
 				/>
 			{/if}
 			{#if gate.hint}
