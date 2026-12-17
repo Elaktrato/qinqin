@@ -34,6 +34,7 @@ const screens = {
 			import('#lib/settings/HintSettings.svelte'),
 			import('#lib/settings/FeedbackSettings.svelte'),
 			import('#lib/settings/DictationSettings.svelte'),
+			import('#lib/settings/WritingSettings.svelte'),
 			import('#lib/settings/ConjugationSettings.svelte'),
 			import('#lib/starter/StarterSettings.svelte')
 		]),

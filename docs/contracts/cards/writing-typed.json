@@ -1,0 +1,134 @@
+{
+	"version": 1,
+	"rule": "cards/writing-typed",
+	"note": "Writing cards answered by typing (cards/README.md 'Typed writing'): the learner types the card's written form (item.written, else entry.written) with a keyboard or an input method instead of drawing it. Web: apps/web/src/lib/features/flashcards/cards/writingTyped.ts, decoded by writingTyped.contract.test.ts. check: typed text and written form normalised as a dictation answer (dictation.json normalise); right only when equal (no variant: the card asks for the form it shows); marks are dictation's (a longest common subsequence over code points); a character to write is a mistake when any of its places in the written form is marked missing; nothing typed is empty: every character revealed. result: right is Good 3 (no mistakes, no hints), wrong is Again 1 with meta.mistakes the missed characters (at least 1), empty is Again 1 with meta.hints one per character to write (as Show strokes on each). settings: the workspace-settings key writing {answer: \"draw\" | \"type\"}, anything but \"type\" is draw.",
+	"check": [
+		{
+			"name": "Chinese: the written form is right",
+			"written": "你好",
+			"chars": ["你", "好"],
+			"typed": "你好",
+			"expect": {
+				"verdict": "right",
+				"mistakes": [0, 0],
+				"revealed": [false, false],
+				"answerMarks": ["ok", "ok"],
+				"result": { "suggested": 3, "mistakes": 0, "hints": 0 }
+			}
+		},
+		{
+			"name": "spaces and a final full stop do not count",
+			"written": "你好",
+			"chars": ["你", "好"],
+			"typed": " 你 好。",
+			"expect": {
+				"verdict": "right",
+				"mistakes": [0, 0],
+				"revealed": [false, false],
+				"answerMarks": ["ok", "ok"],
+				"result": { "suggested": 3, "mistakes": 0, "hints": 0 }
+			}
+		},
+		{
+			"name": "a homophone character is wrong and that character missed",
+			"written": "公式",
+			"chars": ["公", "式"],
+			"typed": "公事",
+			"expect": {
+				"verdict": "wrong",
+				"mistakes": [0, 1],
+				"revealed": [false, false],
+				"typedMarks": ["ok", "extra"],
+				"answerMarks": ["ok", "missing"],
+				"result": { "suggested": 1, "mistakes": 1, "hints": 0 }
+			}
+		},
+		{
+			"name": "a traditional variant is wrong on a simplified card",
+			"written": "学习",
+			"chars": ["学", "习"],
+			"typed": "學習",
+			"expect": {
+				"verdict": "wrong",
+				"mistakes": [1, 1],
+				"revealed": [false, false],
+				"result": { "suggested": 1, "mistakes": 2, "hints": 0 }
+			}
+		},
+		{
+			"name": "an extra character is wrong though every character is there",
+			"written": "你好",
+			"chars": ["你", "好"],
+			"typed": "你好吗",
+			"expect": {
+				"verdict": "wrong",
+				"mistakes": [0, 0],
+				"revealed": [false, false],
+				"typedMarks": ["ok", "ok", "extra"],
+				"answerMarks": ["ok", "ok"],
+				"result": { "suggested": 1, "mistakes": 1, "hints": 0 }
+			}
+		},
+		{
+			"name": "Japanese: the kana of the word are typed too",
+			"written": "食べる",
+			"chars": ["食"],
+			"typed": "食べる",
+			"expect": {
+				"verdict": "right",
+				"mistakes": [0],
+				"revealed": [false],
+				"answerMarks": ["ok", "ok", "ok"],
+				"result": { "suggested": 3, "mistakes": 0, "hints": 0 }
+			}
+		},
+		{
+			"name": "Japanese: the kana alone miss the character",
+			"written": "食べる",
+			"chars": ["食"],
+			"typed": "たべる",
+			"expect": {
+				"verdict": "wrong",
+				"mistakes": [1],
+				"revealed": [false],
+				"answerMarks": ["missing", "ok", "ok"],
+				"result": { "suggested": 1, "mistakes": 1, "hints": 0 }
+			}
+		},
+		{
+			"name": "a repeated character is missed when one of its places is",
+			"written": "谢谢",
+			"chars": ["谢"],
+			"typed": "谢",
+			"expect": {
+				"verdict": "wrong",
+				"mistakes": [1],
+				"revealed": [false],
+				"answerMarks": ["ok", "missing"],
+				"result": { "suggested": 1, "mistakes": 1, "hints": 0 }
+			}
+		},
+		{
+			"name": "nothing typed reveals every character",
+			"written": "你好",
+			"chars": ["你", "好"],
+			"typed": "  ",
+			"expect": {
+				"verdict": "empty",
+				"mistakes": [0, 0],
+				"revealed": [true, true],
+				"typedMarks": [],
+				"answerMarks": ["missing", "missing"],
+				"result": { "suggested": 1, "mistakes": 0, "hints": 2 }
+			}
+		}
+	],
+	"settings": [
+		{ "name": "absent: draw", "settings": {}, "expect": "draw" },
+		{ "name": "null settings: draw", "settings": null, "expect": "draw" },
+		{ "name": "type", "settings": { "writing": { "answer": "type" } }, "expect": "type" },
+		{ "name": "draw", "settings": { "writing": { "answer": "draw" } }, "expect": "draw" },
+		{ "name": "an unknown answer is draw", "settings": { "writing": { "answer": "Type" } }, "expect": "draw" },
+		{ "name": "not an object is draw", "settings": { "writing": "type" }, "expect": "draw" }
+	]
+}

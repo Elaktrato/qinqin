@@ -653,13 +653,18 @@
 	"flashcards.writing.dotMistakes": "{count, plural, one {{char}: # Fehler} other {{char}: # Fehler}}",
 	"flashcards.writing.dotRevealed": "{char}: aufgedeckt",
 	"flashcards.writing.draw": "Schreibe Zeichen {n} von {total}, Strich für Strich",
+	"flashcards.writing.drawInstead": "Stattdessen von Hand schreiben",
+	"flashcards.writing.field": "Tipp das Wort ein",
 	"flashcards.writing.loadFailed": "Das Schreibfeld konnte dieses Zeichen nicht laden. Mach weiter und bewerte diese Karte selbst.",
 	"flashcards.writing.mistakes": "Fehler: {count}",
 	"flashcards.writing.revealed": "Das Zeichen ist {char}.",
 	"flashcards.writing.showStrokes": "Striche zeigen",
+	"flashcards.writing.shown": "Hier ist das Wort.",
 	"flashcards.writing.strokeAccepted": "Strich angenommen, noch {count}.",
 	"flashcards.writing.strokeHint": "Hinweis für den nächsten Strich",
+	"flashcards.writing.typeInstead": "Stattdessen eintippen",
 	"flashcards.writing.wordLabel": "Das zu schreibende Wort; Kästchen markieren die Zeichen, die du schreibst",
+	"flashcards.writing.wordLabelTyped": "Das zu schreibende Wort; Kästchen markieren die Zeichen, die du eintippst",
 	"flashcards.writing.written": "Geschrieben: {word}",
 	"flashcards.writing.wrongStroke": "Nicht dieser Strich. Fehler: {count}."
 }
