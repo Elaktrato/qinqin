@@ -11,6 +11,7 @@
 // Pure: what the goals turn on, what a choice writes.
 
 import { AI_ID } from '#lib/features/index.ts';
+import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 import { DRILL_LANGUAGES } from '#lib/features/practice/applies.ts';
 import { DRILL_IDS } from '#lib/studycore/drills.ts';
 import { OPT_IN_KINDS, type OptInKind } from '#lib/studycore/types.ts';
@@ -123,15 +124,19 @@ export function modeChoice(
 	for (const m of modes) if (m.group === 'area') areas[m.id] = on(m);
 	const drillModes = modes.filter((m) => m.group === 'drill');
 	// Practice follows its drills, unless the account stored its own Practice switch (always kept: not listed here).
-	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some(on);
 	// The AI switch belongs to no goal: on unless the learner switched it off (SetupModes shows it under the goals).
 	areas[AI_ID] = own[AI_MODE] ?? true;
+	// With AI off the AI drills are hidden, so they do not keep Practice on.
+	const counted = (m: Mode): boolean => areas[AI_ID] || !AI_DRILLS.includes(m.id);
+	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some((m) => counted(m) && on(m));
 	const cardTypes = OPT_IN_KINDS.filter((kind) => modes.some((m) => m.key === `card:${kind}` && on(m)));
 	return {
 		areas,
 		cardTypes,
 		drills(language) {
 			const out: Record<string, boolean> = {};
+			// An AI drill is written as the goals say even with AI off: Practice hides it while AI is off, and the
+			// learner's choice holds once AI is switched back on.
 			for (const m of drillModes) if (drillApplies(m.id, [language])) out[m.id] = on(m);
 			return out;
 		}

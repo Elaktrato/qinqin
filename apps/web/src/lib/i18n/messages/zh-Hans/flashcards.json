@@ -681,13 +681,18 @@
 	"flashcards.writing.dotMistakes": "{count, plural, other {{char}：# 处错误}}",
 	"flashcards.writing.dotRevealed": "{char}：已显示答案",
 	"flashcards.writing.draw": "逐笔书写第 {n} 个字，共 {total} 个",
+	"flashcards.writing.drawInstead": "改为手写",
+	"flashcards.writing.field": "输入这个词",
 	"flashcards.writing.loadFailed": "手写板无法加载此字。请继续，并自行为此卡片评分。",
 	"flashcards.writing.mistakes": "错误：{count}",
 	"flashcards.writing.revealed": "这个字是{char}。",
 	"flashcards.writing.showStrokes": "显示笔画",
+	"flashcards.writing.shown": "这是答案。",
 	"flashcards.writing.strokeAccepted": "笔画正确，还剩 {count} 笔。",
 	"flashcards.writing.strokeHint": "提示下一笔",
+	"flashcards.writing.typeInstead": "改为输入",
 	"flashcards.writing.wordLabel": "要书写的词；方框标出需要书写的字",
+	"flashcards.writing.wordLabelTyped": "要书写的词；方框标出需要输入的字",
 	"flashcards.writing.written": "已书写：{word}",
 	"flashcards.writing.wrongStroke": "不是这一笔。错误：{count}。"
 }

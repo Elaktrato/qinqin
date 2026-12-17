@@ -219,7 +219,8 @@ describe('Setup', () => {
 			'tone-pairs': false,
 			'measure-words': true,
 			'look-alikes': false,
-			translation: true
+			translation: true,
+			'sentence-dictation': false
 		});
 	});
 

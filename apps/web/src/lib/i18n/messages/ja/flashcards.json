@@ -681,13 +681,18 @@
 	"flashcards.writing.dotMistakes": "{count, plural, other {{char}：間違い#回}}",
 	"flashcards.writing.dotRevealed": "{char}：答えを表示",
 	"flashcards.writing.draw": "{total}字中{n}字目を一画ずつ書いてください",
+	"flashcards.writing.drawInstead": "手書きで答える",
+	"flashcards.writing.field": "単語を入力",
 	"flashcards.writing.loadFailed": "手書きパッドでこの字を読み込めませんでした。先に進み、このカードはご自身で評価してください。",
 	"flashcards.writing.mistakes": "間違い：{count}回",
 	"flashcards.writing.revealed": "正解は{char}です。",
 	"flashcards.writing.showStrokes": "筆順を表示",
+	"flashcards.writing.shown": "答えの単語です。",
 	"flashcards.writing.strokeAccepted": "正しい画です。残り{count}画。",
 	"flashcards.writing.strokeHint": "次の画のヒント",
+	"flashcards.writing.typeInstead": "入力で答える",
 	"flashcards.writing.wordLabel": "書く単語。枠は書く文字を示します",
+	"flashcards.writing.wordLabelTyped": "書く単語。枠は入力する文字を示します",
 	"flashcards.writing.written": "書いた単語：{word}",
 	"flashcards.writing.wrongStroke": "その画ではありません。間違い：{count}回。"
 }

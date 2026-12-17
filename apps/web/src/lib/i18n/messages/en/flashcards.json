@@ -681,13 +681,18 @@
 	"flashcards.writing.dotMistakes": "{count, plural, one {{char}: # mistake} other {{char}: # mistakes}}",
 	"flashcards.writing.dotRevealed": "{char}: revealed",
 	"flashcards.writing.draw": "Draw character {n} of {total}, stroke by stroke",
+	"flashcards.writing.drawInstead": "Draw instead",
+	"flashcards.writing.field": "Type the word",
 	"flashcards.writing.loadFailed": "The writing pad could not load this character. Continue and grade this card yourself.",
 	"flashcards.writing.mistakes": "Mistakes: {count}",
 	"flashcards.writing.revealed": "The character is {char}.",
 	"flashcards.writing.showStrokes": "Show strokes",
+	"flashcards.writing.shown": "Here is the word.",
 	"flashcards.writing.strokeAccepted": "Stroke accepted, {count} to go.",
 	"flashcards.writing.strokeHint": "Next stroke hint",
+	"flashcards.writing.typeInstead": "Type instead",
 	"flashcards.writing.wordLabel": "The word to write; boxes mark the characters to draw",
+	"flashcards.writing.wordLabelTyped": "The word to write; boxes mark the characters to type",
 	"flashcards.writing.written": "Written: {word}",
 	"flashcards.writing.wrongStroke": "Not that stroke. Mistakes: {count}."
 }

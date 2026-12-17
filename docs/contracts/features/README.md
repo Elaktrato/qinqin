@@ -8,8 +8,8 @@ of ids and `features.IDs` is the only one). The ids and the order are fixed: `fl
 
 `ai` (contract 202) is a switch, not a page (fixture `switchOnly`): no navigation entry and no route of its own.
 Off, the client hides every AI-powered control without a "set up AI" hint: the journal's corrections, ideas,
-follow-up questions and Talk it through, AI photo reading (journal and photo lookup read offline only), the
-reader's comprehension check, AI example sentences, the translation drill, the weekly coach's note, the leech rescue's memory hook,
+follow-up questions and Talk it through, AI reading of photos and scanned PDFs (offline reading only), the
+reader's comprehension check, AI example sentences and sentence translations, the translation drill, the weekly coach's note, the leech rescue's memory hook,
 the AI voice and the pronunciation check. What the AI made before (a review, kept sentences) stays readable. Setup step 4 shows it
 under the goals, on to begin with.
 

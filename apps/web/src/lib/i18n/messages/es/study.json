@@ -444,7 +444,7 @@
 	"study.session.keys.speaking": "Teclas: P reproduce el modelo · 1–4 califican",
 	"study.session.keys.tone": "Teclas: 1–5 fijan el tono de la sílaba resaltada (5 = neutro) · ←/→ mueven · Retroceso borra · Intro comprueba · luego 1–4 califican",
 	"study.session.keys.vocab": "Teclas: Espacio o Intro muestra la respuesta · 1–4 califican",
-	"study.session.keys.writing": "Dibuja cada carácter trazo a trazo · las teclas 1–4 califican al terminar",
+	"study.session.keys.writing": "Dibuja cada carácter trazo a trazo, o teclea la palabra y pulsa Intro · las teclas 1–4 califican al terminar",
 	"study.session.keysCustom": "Usas tus propias teclas: pulsa {key} para verlas",
 	"study.session.keysCustomNoHelp": "Usas tus propias teclas: «Ajustes → Teclado y consulta» las muestra",
 	"study.session.keysHint": "{keys} · H muestra una pista",

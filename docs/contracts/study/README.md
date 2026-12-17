@@ -20,6 +20,9 @@ Fixtures:
 - `suspend.json` — suspended cards (#302): reading and writing `extra.suspended`, what a planner leaves out, and
   resuming (see Suspended cards below; web: `apps/web/src/lib/studycore/suspend.contract.test.ts`; Go:
   `server/internal/study/rows/suspend_contract_test.go`, the written rows decode strictly and survive the backup codec).
+- `sooner.json` — a card brought forward by a sentence dictation: reading and writing `extra.sooner` and the due it
+  gives (see Cards brought forward below; web: `apps/web/src/lib/studycore/sooner.contract.test.ts`; Go:
+  `server/internal/study/rows/sooner_contract_test.go`, the written rows decode strictly and survive the backup codec).
 - `bury.json` — a card buried until tomorrow (#359, "Not today" in the card menu): reading and writing `extra.buried`
   and which cards are buried on a learner day (see Buried cards below; web: `apps/web/src/lib/studycore/bury.contract.test.ts`;
   Go: `server/internal/study/rows/bury_contract_test.go`, the written rows decode strictly and survive the backup codec).
@@ -115,6 +118,24 @@ Members of `extra` a client reads (written by clients, never by the server): `re
 the reading the card is pinned to (the Starter add flow writes it from the set's `reading`); its back shows only that
 reading's meanings (`senses/README.md`). Anything else (not a string, empty) is no pin. `suspended` on a card (#302): see
 Suspended cards below. `buried` on a card (#359): see Buried cards below.
+
+## Cards brought forward (`sooner.json`)
+
+A word missed in a sentence dictation (`dictation/README.md`) brings the word's cards forward: they are due at once,
+without a review and without touching their FSRS state. The state is the client member `extra.sooner` of the card row,
+kept verbatim by the server like the rest of `extra`.
+
+```jsonc
+"extra": {"sooner": {"at": "2026-12-17T06:00:00Z"}}   // the instant of the dictation
+```
+
+- **Read** (`parse`): an object whose `at` is an RFC 3339 date-time; other members are ignored; anything else is none.
+- **Write** (`write`): a card with an ask writes the member; a card without one drops a readable member and keeps one
+  this version cannot read. Duplicates merged at read time keep the later `at`.
+- **Due** (`schedule`): while the card has a valid review and none at or after `at`, and its replayed due is later
+  than `at`, its due is `at` (every planner, due count and forecast reads it so; stability, difficulty, state and the
+  next intervals stay the replay's). A review at or after `at` ends it; a card without a review stays new.
+- A client writes it only where it changes the due (a reviewed, unsuspended card due later than `at`).
 
 ## Buried cards (`bury.json`, #359)
 

@@ -1,0 +1,11 @@
+{
+  "id": "kanken-kanji",
+  "name": "Kanji Kentei (漢検) levels",
+  "version": "kanji-crate@2.0.0+kanjidic2@2026-315",
+  "type": "levels",
+  "language": "ja",
+  "license": "CC BY-SA 4.0",
+  "attribution": "Kanji Kentei levels from the Rust crate kanji 2.0.0 by Colin Woodbury (MIT), https://crates.io/crates/kanji; order within a level from KANJIDIC2 (CC BY-SA 4.0, © EDRDG), https://www.edrdg.org/wiki/index.php/KANJIDIC_Project; converted by qinqin; not endorsed by the Japan Kanji Aptitude Testing Foundation",
+  "notice": "The Kanji Kentei (日本漢字能力検定, 漢検) levels 10級 to 1級 are the lists of the Rust crate [kanji 2.0.0](https://crates.io/crates/kanji/2.0.0) by Colin Woodbury (MIT), which follow the 2020 level tables of the Japan Kanji Aptitude Testing Foundation. 10級 to 5級 are the school grades 1 to 6, and 4級 to 2級 split the rest of the 2,136 jōyō kanji; both agree with KANJIDIC2. The crate calls its 準1級 and 1級 lists the official ones but names no source, and the Foundation publishes no free full list for them (about 3,000 kanji in all for 準1級, about 6,000 for 1級), so treat those two levels as unverified. Each kanji is in one level: a kanji the crate lists in both 準1級 and 1級 is in 準1級, and an old form the crate writes as a compatibility ideograph is the same text as a kanji already listed, so it is not repeated. Within a level, kanji are ordered by newspaper frequency from [KANJIDIC2](https://www.edrdg.org/wiki/index.php/KANJIDIC_Project) (CC BY-SA 4.0, EDRDG), then by code point. This list is not endorsed by the Foundation.",
+  "format": "json"
+}

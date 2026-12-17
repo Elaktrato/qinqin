@@ -32,7 +32,8 @@ describe('study modes (Setup step 4)', () => {
 			'drill:tone-pairs',
 			'drill:measure-words',
 			'drill:look-alikes',
-			'drill:translation'
+			'drill:translation',
+			'drill:sentence-dictation'
 		]);
 		const ja = keys(['ja']).filter((k) => k.startsWith('drill:'));
 		expect(ja).toEqual([
@@ -40,10 +41,12 @@ describe('study modes (Setup step 4)', () => {
 			'drill:counters',
 			'drill:counter-readings',
 			'drill:look-alikes',
-			'drill:translation'
+			'drill:translation',
+			'drill:sentence-dictation'
 		]);
-		// A language without a drill lists none.
-		expect(keys(['es']).filter((k) => k.startsWith('drill:'))).toEqual([]);
+		// Spanish has sentence dictation only; a language without a profile lists no drill.
+		expect(keys(['es']).filter((k) => k.startsWith('drill:'))).toEqual(['drill:sentence-dictation']);
+		expect(keys(['fr']).filter((k) => k.startsWith('drill:'))).toEqual([]);
 	});
 
 	it('starts with Words and Reading, and Stats on whatever is picked', () => {
@@ -89,14 +92,16 @@ describe('study modes (Setup step 4)', () => {
 			'tone-pairs': false,
 			'measure-words': true,
 			'look-alikes': false,
-			translation: true
+			translation: true,
+			'sentence-dictation': false
 		});
 		expect(choice.drills('ja')).toEqual({
 			conjugation: false,
 			counters: true,
 			'counter-readings': true,
 			'look-alikes': false,
-			translation: true
+			translation: true,
+			'sentence-dictation': false
 		});
 	});
 
@@ -104,6 +109,12 @@ describe('study modes (Setup step 4)', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, [], {}).areas.ai).toBe(true);
 		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }).areas.ai).toBe(false);
+		// AI off still writes the AI drills as the goals say (Practice hides them while AI is off).
+		expect(modeChoice(zh, ['words'], { [AI_MODE]: false }).drills('zh').translation).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}).drills('zh').translation).toBe(true);
+		// Nor do they keep Practice on: Reading's only Chinese drill is translation.
+		expect(modeChoice(zh, ['reading'], { [AI_MODE]: false }).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}).areas.practice).toBe(true);
 	});
 
 	it('a stored Practice switch wins over the drills', () => {
@@ -114,7 +125,8 @@ describe('study modes (Setup step 4)', () => {
 	it('Practice is off when no drill is on, and not written when no drill applies', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }).areas.practice).toBe(false);
-		const es = setupModes(['es'], every);
-		expect('practice' in modeChoice(es, ['words'], {}).areas).toBe(false);
+		// Sentence dictation applies to every profiled language: only an unprofiled one has no drill.
+		const fr = setupModes(['fr'], every);
+		expect('practice' in modeChoice(fr, ['words'], {}).areas).toBe(false);
 	});
 });

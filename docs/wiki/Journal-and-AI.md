@@ -4,6 +4,8 @@ The **Journal** (`/journal`, the journal icon in the top bar or the phone menu) 
 
 The AI features (a review with corrections in the margin, topic ideas, a [conversation partner](#conversation-partner), turning a photo of a page into an entry, [AI example sentences](Searching-and-entries#ai-examples) on a dictionary entry, and the translation of a sentence you saved, **Translate with AI**, #184) are optional. They use **your own API key** for a provider you choose, or the key your administrator provides ([AI from your server](#ai-from-your-server)); qinqin ships no key and sends nothing to any provider on its own. Reading a photo **offline** needs no AI at all.
 
+If you would rather not use AI at all, switch off **AI features** in [Settings → Features](Settings-tour#features) (Setup asks too, as **Use AI features**). Every AI button and page is then hidden and photos and scanned PDFs are read offline; corrections and sentences the AI made before stay.
+
 > **Status.** The AI provider integrations are covered by tests against fake providers. They have **not yet been tested with real keys** by the project owner. Some provider details are marked unverified in the code (see "Provider notes" below). Expect rough edges until a real key has been tried.
 
 ## The journal page

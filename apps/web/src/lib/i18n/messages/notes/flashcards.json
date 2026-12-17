@@ -275,5 +275,10 @@
 	"flashcards.widget.focus": "Secondary button on the home flashcards widget beside Study: opens the study window on the focus session (#76).",
 	"flashcards.widget.level": "{xp} is the XP into the level, {next} the XP the next level needs (both formatted numbers); the phone and the desktop show the same line.",
 	"flashcards.widget.streakDays": "Follows the bold streak number (\"<b>5</b> days streak\"); the number itself is outside the message.",
-	"flashcards.widget.streakDone": "Follows flashcards.widget.streakDays on the same line."
+	"flashcards.widget.streakDone": "Follows flashcards.widget.streakDays on the same line.",
+	"flashcards.writing.drawInstead": "Button on a writing card answered by typing (before anything was typed): draw this card on the pad instead.",
+	"flashcards.writing.field": "Label of the text field of a writing card answered by typing. The learner types the whole word with a keyboard or an IME (pinyin, kana).",
+	"flashcards.writing.shown": "Answer line of a typed writing card when nothing was typed (Show answer): the word follows below.",
+	"flashcards.writing.typeInstead": "Button on a writing card (before anything is drawn): answer this card by typing the word instead of drawing it on the pad.",
+	"flashcards.writing.wordLabelTyped": "Accessible name of the masked word on a writing card answered by typing (boxes stand for the characters to type)."
 }

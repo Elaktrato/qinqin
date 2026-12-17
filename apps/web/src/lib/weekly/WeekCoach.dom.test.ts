@@ -63,6 +63,14 @@ describe('WeekCoach', () => {
 		expect(screen.queryByRole('button', { name: 'Write it up with AI' })).toBeNull();
 	});
 
+	it('AI switched off by the learner: no button, even with a usable key', async () => {
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		render(WeekCoach, { context: ctx.context, props: { monday: '2026-12-14', active: 2 } });
+		await screen.findByRole('heading', { name: 'Next week' });
+		await Promise.resolve();
+		expect(screen.queryByRole('button', { name: 'Write it up with AI' })).toBeNull();
+	});
+
 	it('no AI: no button', async () => {
 		vi.mocked(getAiStatus).mockResolvedValue({ available: false } as never);
 		render(WeekCoach, { context: ctx.context, props: { monday: '2026-12-14', active: 2 } });
