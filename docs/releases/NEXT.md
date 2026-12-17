@@ -30,16 +30,26 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
   comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
-  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in the reader now adds the sentence to
-  the word instead of making a new card per sentence; cards made that way before keep their sentence. Your own
+  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in
+  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before keep their sentence. Your own
   sentences now also come first on the word's page.
 - **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
   its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
   the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
   run the bundled re-seed after the update to get them.
+- **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
+  data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
+  and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
+  AI** turns it into a short note in your interface language.
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+- **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
+  library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
+  Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
+  one), and **Read** to open an article as a library text with lookups, highlights and Read next. The server fetches a
+  feed only when you open it, through the same network guard as the web page import; reading feeds needs **Upload
+  books and texts**.
 
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such

@@ -896,6 +896,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/library/feeds/suggested",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/library/graded",
 		"access": "user"
 	},
@@ -1748,6 +1752,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/library/feeds/import",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/feeds/read",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/library/import",
 		"access": "user"
 	},
@@ -1853,6 +1865,10 @@
 	},
 	{
 		"pattern": "POST /api/translation/prompts/ai",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/weekly/coach",
 		"access": "user"
 	},
 	{

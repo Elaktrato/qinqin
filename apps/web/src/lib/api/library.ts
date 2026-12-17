@@ -4,6 +4,8 @@ import type {
 	BookVideo,
 	Bookmark,
 	Chapter,
+	FeedAnswer,
+	SuggestedFeed,
 	GradedText,
 	Highlight,
 	HighlightColor,
@@ -317,4 +319,29 @@ export async function gradedCatalogue(language?: string): Promise<GradedText[]> 
 	const query = language ? `?${new URLSearchParams({ language })}` : '';
 	const res = await api<{ texts: GradedText[] }, 'GET /api/library/graded'>(`/api/library/graded${query}`);
 	return res.texts;
+}
+
+/** suggestedFeeds lists the feeds the reader suggests for a language, easiest first. */
+export async function suggestedFeeds(language: string): Promise<SuggestedFeed[]> {
+	const query = new URLSearchParams({ language });
+	const out = await api<{ feeds: SuggestedFeed[] }, 'GET /api/library/feeds/suggested'>(
+		`/api/library/feeds/suggested?${query}`
+	);
+	return out.feeds;
+}
+
+/** readFeed reads a feed (or the one a page announces) through the server; refresh asks for a new fetch. */
+export function readFeed(url: string, refresh = false): Promise<FeedAnswer> {
+	return api<FeedAnswer, 'POST /api/library/feeds/read'>('/api/library/feeds/read', {
+		method: 'POST',
+		body: { url, refresh }
+	});
+}
+
+/** importFeedItem reads one item of a feed into a workspace's library (409 when it is there already). */
+export function importFeedItem(workspaceId: number, url: string, key: string): Promise<Book> {
+	return api<Book, 'POST /api/library/feeds/import'>('/api/library/feeds/import', {
+		method: 'POST',
+		body: { workspaceId, url, key }
+	});
 }

@@ -109,11 +109,11 @@ The sentence a word salad card (kind `sentence`) shows is chosen per showing, no
    stores nothing); a removed or retired one never breaks the card.
 3. An in-session re-show of an Again card keeps the sentence of its first showing while it is still a candidate.
 4. Only the word's **first** sentence card rotates (oldest `createdAt`, then lowest id). A later sentence card of the
-   word, made for one saved sentence before contract 193 (the reader's "Save this sentence" made one per sentence,
+   word, made for one saved sentence before contract 199 (the reader's "Save this sentence" made one per sentence,
    #279), keeps its own `sentenceId` while that sentence is a candidate, else it rotates as above.
 
 A planned (companion) word salad card is created on its first grade with the shown sentence as `sentenceId`. Saving a
-sentence (the reader, the entry page) makes no sentence card since contract 193 (`reader/saved-sentences.json`), and
+sentence (the reader, the entry page) makes no sentence card since contract 199 (`reader/saved-sentences.json`), and
 removing one keeps the rotating card (`reader/README.md`, "Removal"); its `sentenceId` only records its first showing.
 
 Case: `{name, sentences: [{id, hanzi}], reviews: n, fixedId?, shownId}` (`fixedId`: the re-show's or the pinned
