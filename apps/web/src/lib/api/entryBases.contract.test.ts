@@ -43,7 +43,7 @@ describe('dictionary entry-bases.json', () => {
 			expect(keys(b)).toEqual(members<EntryBaseRow>({ ...BASE, glosses: false, levels: false }, UNREAD));
 	});
 
-	it("getEntriesPitch() asks with pitch and decodes each row's pitch (contract 193)", async () => {
+	it("getEntriesPitch() asks with pitch and decodes each row's pitch (contract 194)", async () => {
 		const answer = fx.withPitch.answer;
 		const fetchMock = answerWith(answer);
 		const ids = answer.map((b) => b.id);

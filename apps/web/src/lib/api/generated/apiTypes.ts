@@ -1325,6 +1325,7 @@ export interface ApiAnswers {
 		commit?: string;
 		buildDate?: string;
 	};
+	'POST /api/weekly/coach': CoachAnswer;
 	'GET /api/workspaces': ApiWorkspace[];
 	'POST /api/workspaces': ApiWorkspace;
 	'DELETE /api/workspaces/{id}': void;
@@ -2101,6 +2102,11 @@ export interface ApiBodies {
 	};
 	'POST /api/translation/prompts/ai': {
 		level: string;
+	};
+	'POST /api/weekly/coach': {
+		language: string;
+		facts: string[];
+		explanationLanguage?: string;
 	};
 	'POST /api/workspaces': {
 		language: string;
@@ -2902,6 +2908,12 @@ export interface ClipJSON {
 	license: string;
 	attribution: string;
 	source: string;
+}
+
+export interface CoachAnswer {
+	provider: string;
+	model: string;
+	text: string;
 }
 
 export interface Colors {

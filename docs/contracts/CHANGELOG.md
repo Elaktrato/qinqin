@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Hear-the-tone drills (contract 193)
+## Hear-the-tone drills (contract 194)
 
 - **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
   `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
@@ -17,6 +17,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
   kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
 
 ## Progress: recall by card type and known words over time (contract 192)
 

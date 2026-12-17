@@ -74,6 +74,11 @@ const GROUP_TITLES: Record<NotebookGroup, MessageKey> = {
 	course: 'study.notebook.group.course'
 };
 
+/** groupLabel: a group's name ("Words"), as its section is titled. */
+export function groupLabel(group: NotebookGroup): string {
+	return t(GROUP_TITLES[group]);
+}
+
 const KIND_LABELS: Record<StudyCardKind, MessageKey> = {
 	vocab: 'study.session.kind.vocab',
 	reverse: 'study.session.kind.reverse',
@@ -215,7 +220,7 @@ export function rowOf(item: NotebookItem, ctx: NotebookContext): NotebookRow {
 export function notebookSections(items: readonly NotebookItem[], ctx: NotebookContext): NotebookSection[] {
 	return NOTEBOOK_GROUPS.map((group) => ({
 		group,
-		title: t(GROUP_TITLES[group]),
+		title: groupLabel(group),
 		rows: items.filter((item) => item.group === group).map((item) => rowOf(item, ctx))
 	})).filter((section) => section.rows.length > 0);
 }

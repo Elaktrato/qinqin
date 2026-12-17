@@ -4,7 +4,7 @@
 	// verdict per syllable with the citation tone, and the spoken tone where tone sandhi changes it and "Show tone
 	// sandhi" is on. The component is not remounted between items: the field keeps the focus (the phone keyboard stays
 	// up), is read-only once answered and empty for the next word. Pinyin letters only while pinyin shows (#284).
-	// `listen` is the hear-the-tones drill (contract 193): the same question with no text until it is answered, the
+	// `listen` is the hear-the-tones drill (contract 194): the same question with no text until it is answered, the
 	// word played by itself (HearWord) and the syllables named by their place.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
