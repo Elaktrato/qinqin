@@ -1808,6 +1808,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/reader/story",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/recognize",
 		"access": "user"
 	},

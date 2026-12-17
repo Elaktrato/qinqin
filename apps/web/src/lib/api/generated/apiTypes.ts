@@ -1187,6 +1187,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
 		ocr: {
@@ -1329,9 +1330,9 @@ export interface ApiAnswers {
 	};
 	'GET /api/version': {
 		app: string;
-		version: string;
 		contract: number;
 		bridge: BridgeView;
+		version?: string;
 		commit?: string;
 		buildDate?: string;
 	};
@@ -2063,6 +2064,13 @@ export interface ApiBodies {
 		expected: string;
 		quote: string;
 		answer: string;
+		explanationLanguage?: string;
+	};
+	'POST /api/reader/story': {
+		workspaceId: number;
+		level: string;
+		words: StoryWordIn[];
+		topic?: string;
 		explanationLanguage?: string;
 	};
 	'PUT /api/reminders/facts': Facts;
@@ -3404,6 +3412,7 @@ export interface EntryBaseWith {
 	deletedAt: string | null;
 	glosses?: string[];
 	levels?: LookupLevel[];
+	pitch?: PitchReading[];
 }
 
 export interface EntryCharacter {
@@ -6013,6 +6022,19 @@ export interface StoredKey {
 	state: string;
 	createdAt: string;
 	lastUsedAt?: string;
+}
+
+export interface StoryAnswer {
+	book: Book;
+	used: string[];
+	missed: string[];
+	provider: string;
+	model: string;
+}
+
+export interface StoryWordIn {
+	written: string;
+	reading?: string;
 }
 
 export interface Streak {

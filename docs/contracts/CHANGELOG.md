@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Automatic subtitles for audio and video files (contract 209)
+## Automatic subtitles for audio and video files (contract 212)
 
 - **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
   bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
@@ -17,6 +17,34 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   (`uploads/intake.json`).
 - **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
   `recording_too_short` name the new route too (`recording_too_long` at 30 s or 961,024 bytes there).
+
+## Hear-the-tone drills (contract 211)
+
+- **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
+  `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
+  (Chinese) has the tone-pair drill's items, the pair of citation tones (`3-4`, `tones/pairs.json`), and its mode
+  `hear`; `hear-pitch` (Japanese) has the pitch kind as its item (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
+  `pitch/patterns.json`), and its mode `hear`. Every answer counts as activity of the feature `practice`, as every
+  drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
+  `words`.
+- **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
+  kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
+  `dictionary/entry-bases.json` `withPitch`).
+## The version only for signed-in users (contract 210)
+
+- **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
+  full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
+  address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
+  version).
+
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
 
 ## Talk out loud with the AI partner (contract 208)
 

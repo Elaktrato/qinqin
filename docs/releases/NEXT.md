@@ -47,6 +47,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
   tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
   with `qinqin seed`.
+- **Listening drills: hear the tones and hear the pitch.** Practice has two new drills that play a word with no text.
+  In Chinese, mark the two tones you heard (the tone pairs' words and patterns, scheduled apart); in Japanese, pick
+  the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
+  each other, since alone they sound the same). Both count as practice in goals, the heatmap and the weekly summary
+  ([Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills)).
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
@@ -56,6 +61,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+- **Stories from your due words.** **Story** on the library page has your AI write a short graded story around the
+  words you review next (up to 12, soonest due first, untick any; a level and an optional topic). It is saved as a
+  text of your library and opens in the reader, with lookups, read-aloud and comprehension questions.
 - **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
   library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
   Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
@@ -224,8 +232,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
   clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
   CI fails on a route without a description.
+- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
+  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
 
 ## Security
+
+- **The version is hidden from strangers.** A signed-out visitor no longer sees which qinqin release a server runs
+  (`GET /api/version` names it only after sign-in). Settings → About still shows it, and the Android app's first-run
+  screen now says "Found a qinqin server" without a version.
 
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every

@@ -77,7 +77,7 @@ describe('the Read place (#362)', () => {
 		render(Library, { context: ctx.context });
 		const places = await screen.findByRole('navigation', { name: 'Places to read' });
 		expect(within(places).queryByRole('link', { name: 'Journal' })).toBeNull();
-		expect(within(places).getAllByRole('link')).toHaveLength(4);
+		expect(within(places).getAllByRole('link')).toHaveLength(5);
 	});
 
 	it('lists the books under Continue as rows with the chapter reached; no primary on the place', async () => {

@@ -6,7 +6,7 @@
   {
    "key": "uploadTexts",
    "default": true,
-   "routes": ["POST /api/library/upload", "POST /api/library/import", "POST /api/library/feeds/read", "POST /api/library/feeds/import", "POST /api/hearing/subtitles"],
+   "routes": ["POST /api/library/upload", "POST /api/library/import", "POST /api/library/feeds/read", "POST /api/library/feeds/import", "POST /api/reader/story", "POST /api/hearing/subtitles"],
    "parts": ["POST /api/account/restore/{token} (a personal restore, #330 review authz-1): the archive's books (with their bookmarks and highlights) are left out, and the result's skipped names books"]
   },
   {
