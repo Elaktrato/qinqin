@@ -4850,6 +4850,12 @@
 							"$ref": "#/components/schemas/AppliedCorrection"
 						},
 						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/WordLesson"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -4869,7 +4875,8 @@
 					"badges",
 					"sentences",
 					"characters",
-					"pictureTargets"
+					"pictureTargets",
+					"grammar"
 				],
 				"type": "object"
 			},
@@ -7570,6 +7577,12 @@
 							"type": "string"
 						},
 						"type": "array"
+					},
+					"words": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -7580,6 +7593,50 @@
 					"pattern",
 					"body",
 					"examples"
+				],
+				"type": "object"
+			},
+			"LessonResponse": {
+				"properties": {
+					"pack": {
+						"$ref": "#/components/schemas/PackInfo"
+					},
+					"lesson": {
+						"$ref": "#/components/schemas/Lesson"
+					},
+					"prev": {
+						"type": "string"
+					},
+					"next": {
+						"type": "string"
+					},
+					"related": {
+						"items": {
+							"$ref": "#/components/schemas/Related"
+						},
+						"type": "array"
+					},
+					"tags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"wordEntries": {
+						"items": {
+							"$ref": "#/components/schemas/LessonWord"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"pack",
+					"lesson",
+					"prev",
+					"next",
+					"related",
+					"tags",
+					"wordEntries"
 				],
 				"type": "object"
 			},
@@ -7622,40 +7679,18 @@
 				],
 				"type": "object"
 			},
-			"LessonView": {
+			"LessonWord": {
 				"properties": {
-					"pack": {
-						"$ref": "#/components/schemas/PackInfo"
-					},
-					"lesson": {
-						"$ref": "#/components/schemas/Lesson"
-					},
-					"prev": {
+					"word": {
 						"type": "string"
 					},
-					"next": {
-						"type": "string"
-					},
-					"related": {
-						"items": {
-							"$ref": "#/components/schemas/Related"
-						},
-						"type": "array"
-					},
-					"tags": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
+					"entryId": {
+						"type": "number"
 					}
 				},
 				"required": [
-					"pack",
-					"lesson",
-					"prev",
-					"next",
-					"related",
-					"tags"
+					"word",
+					"entryId"
 				],
 				"type": "object"
 			},
@@ -15464,6 +15499,33 @@
 					"daysActive",
 					"reviews",
 					"studyMinutes"
+				],
+				"type": "object"
+			},
+			"WordLesson": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"pack",
+					"lesson",
+					"title",
+					"level"
 				],
 				"type": "object"
 			},
@@ -32419,7 +32481,7 @@
 		},
 		"/api/grammar/{pack}/{lesson}": {
 			"get": {
-				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits and neighbouring lessons; 404 for an unknown or removed lesson. Public.",
+				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words; 404 for an unknown or removed lesson. Public.",
 				"operationId": "get_api_grammar_pack_lesson",
 				"parameters": [
 					{
@@ -32444,7 +32506,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/LessonView"
+									"$ref": "#/components/schemas/LessonResponse"
 								}
 							}
 						},
@@ -32458,7 +32520,7 @@
 					}
 				},
 				"security": [],
-				"summary": "The full lesson with its pack's credits and neighbouring lessons",
+				"summary": "The full lesson with its pack's credits, neighbouring lessons and the entries of its key words",
 				"tags": [
 					"grammar"
 				],

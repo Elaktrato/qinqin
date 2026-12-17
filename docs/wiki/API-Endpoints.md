@@ -5239,13 +5239,13 @@ Uses [PackInfo](API-Types#packinfo).
 
 ### GET /api/grammar/{pack}/{lesson}
 
-Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits and neighbouring lessons; 404 for an unknown or removed lesson. Public.
+Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words; 404 for an unknown or removed lesson. Public.
 
 Who: Public · Token: — · Owner: server
 
 Parameters: path `pack`, `lesson`
 
-Answer 200: [LessonView](API-Types#lessonview)
+Answer 200: [LessonResponse](API-Types#lessonresponse)
 
 ## groups
 
