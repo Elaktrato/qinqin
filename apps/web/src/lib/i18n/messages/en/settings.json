@@ -1,6 +1,7 @@
 {
 	"settings.about.all": "All sources and licences",
 	"settings.about.data": "Dictionary data comes from",
+	"settings.about.reportSub": "To the people who run this server",
 	"settings.about.source": "Source code",
 	"settings.about.sourceSub": "Open source",
 	"settings.about.updateApp": "This server is newer than the app. Update the app to get its latest features.",
@@ -756,6 +757,7 @@
 	"settings.screens.notifications": "Notifications",
 	"settings.screens.password": "Password",
 	"settings.screens.privacy": "Privacy and blocked people",
+	"settings.screens.report": "Report a problem",
 	"settings.screens.scheduling": "Scheduling and leeches",
 	"settings.screens.signin": "Ways to sign in",
 	"settings.screens.sound": "Sound and speaking",

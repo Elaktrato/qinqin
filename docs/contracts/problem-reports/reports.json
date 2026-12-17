@@ -12,7 +12,7 @@
         "summary": "  The grammar page goes blank ",
         "details": "I opened a lesson\r\nand the page went white.",
         "diagnostics": {
-          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 on Android", "screen": "390x844",
+          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 / Android", "screen": "390x844",
           "language": "en", "studyLanguage": "zh", "online": true, "installed": true,
           "errors": [{ "at": "2026-12-17T10:00:00+01:00", "route": "/grammar/[...rest]", "name": "TypeError", "message": "Cannot read 'best' of entry 42 学" }]
         }
@@ -21,7 +21,7 @@
         "summary": "The grammar page goes blank",
         "details": "I opened a lesson\nand the page went white.",
         "diagnostics": {
-          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 on Android", "screen": "390x844",
+          "version": "8701c119.mio2k3x1", "client": "android", "platform": "Chrome 131 / Android", "screen": "390x844",
           "language": "en", "studyLanguage": "zh", "online": true, "installed": true,
           "errors": [{ "at": "2026-12-17T09:00:00Z", "route": "/grammar/[...rest]", "name": "TypeError", "message": "Cannot read 'best' of entry # …" }]
         }

@@ -1,6 +1,7 @@
 {
 	"settings.about.all": "Alle Quellen und Lizenzen",
 	"settings.about.data": "Herkunft der Wörterbuchdaten",
+	"settings.about.reportSub": "An die Betreiber dieses Servers",
 	"settings.about.source": "Quellcode",
 	"settings.about.sourceSub": "Open Source",
 	"settings.about.updateApp": "Dieser Server ist neuer als die App. Aktualisiere die App, um die neuesten Funktionen zu bekommen.",
@@ -756,6 +757,7 @@
 	"settings.screens.notifications": "Mitteilungen",
 	"settings.screens.password": "Passwort",
 	"settings.screens.privacy": "Privatsphäre und blockierte Personen",
+	"settings.screens.report": "Problem melden",
 	"settings.screens.scheduling": "Planung und Problemkarten",
 	"settings.screens.signin": "Anmeldewege",
 	"settings.screens.sound": "Audio und Sprachausgabe",

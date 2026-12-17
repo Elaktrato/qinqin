@@ -1,6 +1,7 @@
 {
 	"settings.about.all": "所有来源和许可协议",
 	"settings.about.data": "词典数据来源",
+	"settings.about.reportSub": "发送给这个服务器的管理员",
 	"settings.about.source": "源代码",
 	"settings.about.sourceSub": "开源",
 	"settings.about.updateApp": "此服务器的版本比应用新。请更新应用以获得最新功能。",
@@ -756,6 +757,7 @@
 	"settings.screens.notifications": "通知",
 	"settings.screens.password": "密码",
 	"settings.screens.privacy": "隐私与屏蔽",
+	"settings.screens.report": "报告问题",
 	"settings.screens.scheduling": "复习计划与难记卡片",
 	"settings.screens.signin": "登录方式",
 	"settings.screens.sound": "声音与口语",

@@ -22,7 +22,7 @@ a field out of it refuses the whole report (422 `invalid_request`):
 |---|---|
 | `version` | the web app's build id, `^[A-Za-z0-9._+-]{1,64}$` |
 | `client` | `web`, or `android` inside the Android app |
-| `platform` | browser and system in a few words (`Chrome 131 on Android`), `^[A-Za-z0-9 ._()/-]{0,64}$`; `""` unknown. Never the user agent string |
+| `platform` | browser and system in a few words (`Chrome 131 / Android`), `^[A-Za-z0-9 ._()/-]{0,64}$`; `""` unknown. Never the user agent string |
 | `screen` | the window in CSS pixels, `390x844`; `""` unknown |
 | `language` | the interface language (`en`, `zh-Hans`) |
 | `studyLanguage` | the open workspace's language; `""` without one |

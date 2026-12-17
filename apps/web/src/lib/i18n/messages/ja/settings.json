@@ -1,6 +1,7 @@
 {
 	"settings.about.all": "すべての出典とライセンス",
 	"settings.about.data": "辞書データの出典",
+	"settings.about.reportSub": "このサーバーの管理者へ",
 	"settings.about.source": "ソースコード",
 	"settings.about.sourceSub": "オープンソース",
 	"settings.about.updateApp": "このサーバーはアプリより新しいバージョンです。最新の機能を使うにはアプリを更新してください。",
@@ -756,6 +757,7 @@
 	"settings.screens.notifications": "通知",
 	"settings.screens.password": "パスワード",
 	"settings.screens.privacy": "プライバシーとブロック",
+	"settings.screens.report": "問題を報告",
 	"settings.screens.scheduling": "スケジュールとリーチ",
 	"settings.screens.signin": "ログイン方法",
 	"settings.screens.sound": "音声と読み上げ",

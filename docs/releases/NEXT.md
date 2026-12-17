@@ -28,6 +28,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Report a problem from the app.** Settings → Report a problem (also on the error page and in the browser
+  add-on's panel) lets anyone on your server tell you about something that does not work, wrong content or an idea,
+  without a GitHub account. With their consent the app's details go along (version, browser and system, window
+  size, languages and the last errors, scrubbed; never the account or study content), and **Your reports** shows
+  what became of each. Administrators read them under Server admin → **Problem reports** (open, filed with the
+  issue's address, closed), export them as one Markdown file for an AI, or make a **reader key** so an AI agent can
+  list them and mark them filed itself ([Problem reports](https://github.com/Elaktrato/qinqin/wiki/Problem-reports)).
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with

@@ -14,7 +14,7 @@ the Android app and the [browser add-on](Browser-Add-on) it is the same page of 
 - **What happened:** the person's own words, at most 4,000 characters. The form asks them to leave out personal
   details, because a report may become a public GitHub issue.
 - **Attach app details** (on by default, and the form lists exactly what goes with it): the app's version, web or
-  Android, the browser and system in a few words ("Chrome 131 on Android"), the window size, the interface and study
+  Android, the browser and system in a few words ("Chrome 131 / Android"), the window size, the interface and study
   language, whether the device was online and whether the app is installed, and the last errors this tab saw (the
   page they happened on and the error's message with numbers, addresses and the learner's own text taken out). No
   account name, no address of a page, no study content. Unticked, the report carries none of it.
