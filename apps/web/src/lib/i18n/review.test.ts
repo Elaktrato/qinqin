@@ -237,6 +237,34 @@ describe('i18n-review command line', () => {
 		expect(readRecord('de', f.reviewDir)['app.b'].by).toBe('Cleo');
 	});
 
+	it('mark --changed-since leaves out a key whose English the branch took in after the base', () => {
+		const f = fixture();
+		const opts = { messagesDir: f.messagesDir, mailDir: f.mailDir, reviewDir: f.reviewDir, today: '2026-12-17' };
+		const git = (...a: string[]) =>
+			execFileSync('git', ['-C', f.root, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], {
+				encoding: 'utf8'
+			});
+		git('init', '-q', '-b', 'main');
+		git('add', '.');
+		git('commit', '-qm', 'base');
+		git('checkout', '-qb', 'translation');
+		f.write(join(f.messagesDir, 'de', 'app.json'), { 'app.a': 'Ein Apfel', 'app.b': 'Brötchen' });
+		git('commit', '-qam', 'translate');
+		git('checkout', '-q', 'main');
+		f.write(join(f.messagesDir, 'en', 'app.json'), { 'app.a': 'Apple', 'app.b': 'Bread roll' });
+		git('commit', '-qam', 'english reworded');
+		git('checkout', '-q', 'translation');
+		git('merge', '-q', '--no-edit', 'main');
+		git('checkout', '-q', 'main');
+		git('merge', '-q', '--no-ff', '--no-edit', 'translation');
+		const merge = git('rev-parse', 'HEAD').trim();
+		// app.b's translation was written against "Bread"; only app.a counts.
+		expect(run(['mark', 'de', '--by', 'Eve', '--changed-since', `${merge}^1`, '--to', merge], opts)).toBe(
+			'1 de strings recorded as checked by Eve\n'
+		);
+		expect(Object.keys(readRecord('de', f.reviewDir))).toEqual(['app.a']);
+	});
+
 	it('mark refuses a missing value, two selectors, an empty area and --to alone', () => {
 		const f = fixture();
 		const opts = { messagesDir: f.messagesDir, mailDir: f.mailDir, reviewDir: f.reviewDir, today: '2026-12-17' };

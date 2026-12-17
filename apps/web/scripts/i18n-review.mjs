@@ -168,18 +168,24 @@ export function writeRecord(lang, record, reviewDir = REVIEW_DIR) {
  * so commits that only `ref` has do not count), web and mail strings. A ref git does not know is an error.
  */
 function changedSince(lang, ref, to, messagesDir, mailDir, current, en) {
-	const git = (cwd, ...a) =>
-		execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+	const git = (args, input) =>
+		execFileSync('git', ['-C', messagesDir, ...args], {
+			encoding: 'utf8',
+			input,
+			maxBuffer: 1 << 30,
+			stdio: [input === undefined ? 'ignore' : 'pipe', 'pipe', 'pipe']
+		});
 	const known = (rev, flag) => {
 		try {
-			git(messagesDir, 'rev-parse', '--verify', '--quiet', `${rev}^{commit}`);
+			git(['rev-parse', '--verify', '--quiet', `${rev}^{commit}`]);
 		} catch {
 			throw new Error(`${flag}: git does not know ${rev} here (a typo, or not fetched?)`);
 		}
 	};
 	known(ref, '--changed-since');
 	if (to) known(to, '--to');
-	const base = git(messagesDir, 'merge-base', ref, to ?? 'HEAD').trim();
+	const tip = to ?? 'HEAD';
+	const base = git(['merge-base', ref, tip]).trim();
 	const filesOf = (l) => {
 		const dir = join(messagesDir, l);
 		const out = readdirSync(dir)
@@ -188,31 +194,56 @@ function changedSince(lang, ref, to, messagesDir, mailDir, current, en) {
 		if (existsSync(join(mailDir, `${l}.json`))) out.push(join(mailDir, `${l}.json`));
 		return out;
 	};
-	/** The strings of `files` at `rev`; a file not committed, or not there at `rev`, adds nothing. */
-	const at = (rev, files = filesOf(lang)) => {
-		const out = {};
-		for (const file of files) {
-			const cwd = dirname(file);
-			let path;
+	/** Repository paths of the committed files among `files`. */
+	const tracked = (files) =>
+		files.flatMap((file) => {
 			try {
-				path = git(cwd, 'ls-files', '--full-name', '--error-unmatch', file).trim();
-				git(cwd, 'cat-file', '-e', `${rev}:${path}`);
+				return [
+					execFileSync('git', ['-C', dirname(file), 'ls-files', '--full-name', '--error-unmatch', file], {
+						encoding: 'utf8',
+						stdio: ['ignore', 'pipe', 'ignore']
+					}).trim()
+				];
 			} catch {
-				continue;
+				return []; // Not committed yet: every key in it is new.
 			}
-			Object.assign(out, JSON.parse(git(cwd, 'show', `${rev}:${path}`)));
+		});
+	const langPaths = tracked(filesOf(lang));
+	const enPaths = tracked(filesOf('en'));
+	/** The strings of `paths` at each of `revs`, read with one `git cat-file --batch`; a missing file adds nothing. */
+	const atRevs = (revs, paths) => {
+		const specs = revs.flatMap((rev) => paths.map((path) => `${rev}:${path}`));
+		const out = new Map(revs.map((rev) => [rev, {}]));
+		if (!specs.length) return out;
+		const buf = Buffer.from(git(['cat-file', '--batch'], `${specs.join('\n')}\n`), 'utf8');
+		let pos = 0;
+		for (const spec of specs) {
+			const eol = buf.indexOf(10, pos);
+			const header = buf.toString('utf8', pos, eol);
+			pos = eol + 1;
+			if (header.endsWith(' missing')) continue;
+			const size = Number(header.split(' ')[2]);
+			Object.assign(out.get(spec.slice(0, spec.indexOf(':'))), JSON.parse(buf.toString('utf8', pos, pos + size)));
+			pos += size + 1;
 		}
 		return out;
 	};
-	const old = at(base);
-	if (to) {
-		// What `to` changed, and only where the text now is still the one `to` brought and the English is still the
-		// one the translator saw at `to` (a string whose English changed since stays english-changed).
-		const then = at(to);
-		const enThen = at(to, filesOf('en'));
-		return Object.keys(then).filter((k) => old[k] !== then[k] && current[k] === then[k] && enThen[k] === en[k]);
-	}
-	return Object.keys(current).filter((k) => old[k] !== current[k]);
+	const old = atRevs([base], langPaths).get(base);
+	const final = to ? atRevs([to], langPaths).get(to) : current;
+	const candidates = Object.keys(final).filter((k) => old[k] !== final[k] && current[k] === final[k]);
+	// The English the translator saw: the English at the first commit of the branch where the key has its final
+	// text (the working tree if no commit has it yet). A key whose English changed since, say because the branch
+	// merged an English change in after the translation was written, is left out: it stays english-changed until
+	// someone checks it against today's English (then mark it with --keys).
+	const commits = git(['rev-list', '--reverse', '--topo-order', `${base}..${tip}`])
+		.split('\n')
+		.filter(Boolean);
+	const langAt = atRevs(commits, langPaths);
+	const enAt = atRevs(commits, enPaths);
+	return candidates.filter((k) => {
+		const first = commits.find((c) => langAt.get(c)[k] === final[k]);
+		return (first ? enAt.get(first)[k] : en[k]) === en[k];
+	});
 }
 
 function needLanguage(args) {
