@@ -97,7 +97,8 @@ func (s *socialAPI) handleDismissAnnouncement(w http.ResponseWriter, r *http.Req
 
 // ---- a group's own (group admins) ----
 
-// handleGroupAnnouncements serves GET /api/groups/{id}/announcements.
+// handleGroupAnnouncements serves GET /api/groups/{id}/announcements: every announcement of the
+// group ({announcements}), for its group admins.
 func (s *socialAPI) handleGroupAnnouncements(w http.ResponseWriter, r *http.Request) {
 	gid := groupOf(r)
 	list, err := s.announcementStore().List(r.Context(), announcements.GroupScope(gid))
@@ -124,8 +125,8 @@ func (s *socialAPI) handleCreateGroupAnnouncement(w http.ResponseWriter, r *http
 	writeJSON(w, http.StatusCreated, map[string]any{"announcement": a})
 }
 
-// handlePatchGroupAnnouncement serves PATCH
-// /api/groups/{id}/announcements/{announcementId}.
+// handlePatchGroupAnnouncement serves PATCH /api/groups/{id}/announcements/{announcementId}: a
+// group admin changes one of the group's announcements; members left out keep their value.
 func (s *socialAPI) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
 	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "announcementId", "announcement")
@@ -144,8 +145,8 @@ func (s *socialAPI) handlePatchGroupAnnouncement(w http.ResponseWriter, r *http.
 	writeJSON(w, http.StatusOK, map[string]any{"announcement": a})
 }
 
-// handleDeleteGroupAnnouncement serves DELETE
-// /api/groups/{id}/announcements/{announcementId}: 204.
+// handleDeleteGroupAnnouncement serves DELETE /api/groups/{id}/announcements/{announcementId}: a
+// group admin deletes one of the group's announcements; 204, 404 for an unknown one.
 func (s *socialAPI) handleDeleteGroupAnnouncement(w http.ResponseWriter, r *http.Request) {
 	u, gid := userOf(r), groupOf(r)
 	id, ok := groupPathID(w, r, "announcementId", "announcement")
@@ -172,7 +173,9 @@ func (s *socialAPI) handleAdminAnnouncements(w http.ResponseWriter, r *http.Requ
 	writeJSON(w, http.StatusOK, map[string]any{"announcements": list, "mail": s.mail.Configured(r.Context())})
 }
 
-// handleAdminCreateAnnouncement serves POST /api/admin/announcements.
+// handleAdminCreateAnnouncement serves POST /api/admin/announcements: an administrator creates a
+// server-wide announcement (201 {announcement}); asking for it to be emailed while mail is not
+// configured is 409 mail_unavailable.
 func (s *socialAPI) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	var in announcements.Input
@@ -190,7 +193,9 @@ func (s *socialAPI) handleAdminCreateAnnouncement(w http.ResponseWriter, r *http
 	writeJSON(w, http.StatusCreated, map[string]any{"announcement": a})
 }
 
-// handleAdminPatchAnnouncement serves PATCH /api/admin/announcements/{id}.
+// handleAdminPatchAnnouncement serves PATCH /api/admin/announcements/{id}: an administrator changes
+// a server-wide announcement (members left out keep their value); asking for an email while mail is
+// not configured is 409 mail_unavailable.
 func (s *socialAPI) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "announcement")
@@ -212,7 +217,8 @@ func (s *socialAPI) handleAdminPatchAnnouncement(w http.ResponseWriter, r *http.
 	writeJSON(w, http.StatusOK, map[string]any{"announcement": a})
 }
 
-// handleAdminDeleteAnnouncement serves DELETE /api/admin/announcements/{id}: 204.
+// handleAdminDeleteAnnouncement serves DELETE /api/admin/announcements/{id}: an administrator
+// deletes a server-wide announcement; 204, 404 for an unknown one.
 func (s *socialAPI) handleAdminDeleteAnnouncement(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "announcement")

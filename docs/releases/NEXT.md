@@ -30,6 +30,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
   that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
+  (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
+  tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
+  with `qinqin seed`.
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
@@ -192,9 +196,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Writing cards can be typed.** For a learner who cannot draw (keyboard only, a screen reader, low dexterity),
+  Settings → Study → More study options → **Writing cards** → **Type the word** answers every writing card by typing
+  the word with a keyboard or an input method; **Type instead** switches a single card before a stroke is drawn, also
+  when the pad could not load the first character. Each character is checked and the answer marks the wrong ones. A new wiki
+  page, [Accessibility](https://github.com/Elaktrato/qinqin/wiki/Accessibility), lists what qinqin offers, how to
+  study without a mouse and the known limits.
 - **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
   the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
   **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
+- **Every API route is documented, generated from the code.** The new wiki pages
+  [API endpoints](https://github.com/Elaktrato/qinqin/wiki/API-Endpoints) and
+  [API types](https://github.com/Elaktrato/qinqin/wiki/API-Types) say what each route does, who may call
+  it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
+  clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
+  CI fails on a route without a description.
 
 ## Security
 
