@@ -5,7 +5,7 @@
 	//   Board    the weekly board of the members who opt in (GroupBoard; with the social permission)
 	//   Shared   the decks shared with the group
 	//   Members  every member for its group admins; the group admins for anyone else (#313 shows members no more)
-	// Leave is muted text at the bottom with a confirm sheet. Nothing here shows anyone's study data.
+	// Leave is muted text at the bottom with a confirm sheet. Only the Board tab shows study numbers (days, reviews, minutes) of the members who joined it; nothing shows what anyone studied.
 	//
 	// API: <GroupPage id onname? />
 	import { goto } from '$app/navigation';

@@ -14,7 +14,7 @@ For each person on the board, their week so far (or last week):
 
 Pick what the list is ranked by (**Days**, **Reviews** or **Minutes**) and the week (**This week** or **Last week**).
 Ties share a place; someone with nothing yet in a measure has no place in it. Each person's week runs Monday to Sunday
-in their own time zone. These are the same numbers the [Friends](Friends) week shows; the board **never** shows what
+in their own learner days (their time zone and the hour their study day starts). These are the same numbers the [Friends](Friends) week shows; the board **never** shows what
 anyone studied, their languages, decks or anything else.
 
 ## Joining is your choice

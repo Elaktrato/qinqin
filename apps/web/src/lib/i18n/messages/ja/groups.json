@@ -35,7 +35,7 @@
 	"groups.board.loadError": "ランキングを読み込めませんでした。",
 	"groups.board.measure": "並び順",
 	"groups.board.measure.days": "日数",
-	"groups.board.measure.minutes": "分",
+	"groups.board.measure.minutes": "学習時間",
 	"groups.board.measure.reviews": "復習",
 	"groups.board.mutual": "自分の週を公開すると、ほかのメンバーの週が見えます。いつでもランキングから抜けられます。",
 	"groups.board.others": "{count, plural, other {#人が参加しています。}}",

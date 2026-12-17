@@ -53,7 +53,8 @@
 		}
 	}
 
-	const rows = $derived(board ? ordered(board.people, measure) : []);
+	// Rows of another week than the one chosen (its answer still on the way, or failed) are not shown under its label.
+	const rows = $derived(board && board.week === week ? ordered(board.people, measure) : []);
 	const amountText = (m: BoardMeasure, count: number): string =>
 		m === 'days'
 			? t('groups.board.amount.days', { count })
@@ -93,15 +94,19 @@
 			bind:value={measure}
 			options={MEASURES.map((m) => ({ value: m, label: measureText(m) }))}
 		/>
-		{#each rows as p (p.userId)}
-			{@const name = p.me ? t('groups.members.you', { name: p.username }) : p.username}
-			{@const rank = p.ranks[measure]}
-			<BarRow
-				label={rank !== null ? t('groups.board.ranked', { rank, name }) : name}
-				value={amountText(measure, amountOf(p, measure))}
-				share={shareOf(p, board.people, measure)}
-			/>
-		{/each}
+		<ol class="rows" aria-busy={board.week !== week}>
+			{#each rows as p (p.userId)}
+				{@const name = p.me ? t('groups.members.you', { name: p.username }) : p.username}
+				{@const rank = p.ranks[measure]}
+				<li>
+					<BarRow
+						label={rank !== null ? t('groups.board.ranked', { rank, name }) : name}
+						value={amountText(measure, amountOf(p, measure))}
+						share={shareOf(p, board.people, measure)}
+					/>
+				</li>
+			{/each}
+		</ol>
 		{#if board.others === 0}
 			<p class="muted">{t('groups.board.alone')}</p>
 		{/if}
@@ -114,6 +119,12 @@
 		margin: 0;
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+	.rows {
+		display: grid;
+		margin: 0;
+		padding: 0;
+		list-style: none;
 	}
 	.error {
 		color: var(--readable-bad);
