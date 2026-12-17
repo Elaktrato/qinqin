@@ -138,14 +138,16 @@ export function pairItems(
 	for (const a of answers) if (a.drill === drill) count.set(a.item, (count.get(a.item) ?? 0) + 1);
 	const out: DrillItem<PairItemData>[] = [];
 	for (const key of TONE_PAIRS) {
+		// The hear-the-tones drill takes the deck words and then the level words each from its other end, so a round
+		// that mixes both drills (the weakest round, the notebook's) seldom shows a word on the page that it then plays.
+		const other = drill !== TONE_PAIRS_DRILL;
 		const words = [...(deck.get(key) ?? [])];
+		if (other) words.reverse();
 		const ids = new Set(words.map((w) => w.entryId));
-		for (const w of level.get(key) ?? []) if (!ids.has(w.entryId)) words.push(w);
+		const rest = (level.get(key) ?? []).filter((w) => !ids.has(w.entryId));
+		words.push(...(other ? rest.reverse() : rest));
 		if (words.length === 0) continue;
-		// The hear-the-tones drill walks the words from the other end, so a round that mixes both drills (the weakest
-		// round, the notebook's) seldom shows a word on the page that it then plays.
-		const n = (count.get(key) ?? 0) % words.length;
-		out.push({ key, data: { words, next: drill === TONE_PAIRS_DRILL ? n : words.length - 1 - n } });
+		out.push({ key, data: { words, next: (count.get(key) ?? 0) % words.length } });
 	}
 	return out;
 }

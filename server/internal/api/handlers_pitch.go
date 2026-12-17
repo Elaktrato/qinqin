@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	"qinqin/internal/lexicon"
+	"qinqin/internal/model"
 	"qinqin/internal/pitch"
 )
 
@@ -51,7 +52,7 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	list, err := s.entryPitch(r.Context(), e, nil)
+	list, err := s.entryPitch(r.Context(), e, nil, nil)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -66,14 +67,28 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 // "with": ["pitch"] for many entries at once.
 //
 // packs are the installed pitch packs (pitch.List) when the caller listed
-// them once for many entries; nil lists them for this entry.
-func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry, packs []pitch.PackInfo) ([]pitchReading, error) {
+// them once for many entries; nil lists them for this entry. shown, when not
+// nil, are the readings the caller's row shows (the user's own edit applied):
+// their kana readings are looked up instead of the entry's, search-only ones
+// still left out.
+func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry, packs []pitch.PackInfo, shown []model.Reading) ([]pitchReading, error) {
 	word := pitch.Word{Language: e.Language, UK: e.UK}
 	for _, f := range e.Forms {
 		word.Forms = append(word.Forms, f.Text)
 	}
+	searchOnly := map[string]bool{}
 	for _, rd := range e.Readings {
-		if rd.Type == "kana" && !slices.Contains(rd.Flags, "sk") {
+		if rd.Type != "kana" {
+			continue
+		}
+		if slices.Contains(rd.Flags, "sk") {
+			searchOnly[rd.Value] = true
+		} else if shown == nil {
+			word.Readings = append(word.Readings, rd.Value)
+		}
+	}
+	for _, rd := range shown {
+		if rd.Type == "kana" && !searchOnly[rd.Value] {
 			word.Readings = append(word.Readings, rd.Value)
 		}
 	}

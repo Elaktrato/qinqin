@@ -50,13 +50,16 @@
 
 	let text = $state('');
 	let result = $state<PairCheck | null>(null);
+	// The word the result is for: the effect below clears the result one render after a new word comes, so the
+	// listening drill keeps the new word hidden by this until then.
+	let resultFor = $state<number | null>(null);
 	let problem = $state('');
 	let clips = $state.raw<AudioClip[]>([]);
 	let field = $state<HTMLInputElement | undefined>();
 
 	const slots = $derived(slotsOf(text));
 	// The hear-the-tones drill shows no text until the answer is in.
-	const hidden = $derived(listen && result === null && !answered);
+	const hidden = $derived(listen && !answered && (result === null || resultFor !== word.entryId));
 
 	// A new word: the component is not remounted, so it forgets the last answer itself, fetches the word's sound and
 	// gives the field the focus when nothing has it (Next was tapped), so a phone keeps its keyboard for typing.
@@ -88,6 +91,7 @@
 		}
 		problem = '';
 		result = checked;
+		resultFor = word.entryId;
 		onAnswer({ mode: listen ? HEAR_TONES_MODE : PAIR_MODE, grade: checked.grade });
 	}
 

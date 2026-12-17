@@ -30,20 +30,17 @@
 	const textLang = $derived(studyLang(word.language));
 	const choices = $derived(choicesOf(n));
 
-	let result = $state<PitchCheck | null>(null);
+	// The answer belongs to its word: when the next word comes, the old answer stops counting in the same render
+	// (an effect would clear it one render late, with the new word already shown).
+	let answer = $state<{ entryId: number; check: PitchCheck } | null>(null);
+	const result = $derived(answer !== null && answer.entryId === word.entryId ? answer.check : null);
 	const hidden = $derived(result === null && !answered);
-
-	// A new word: the component is not remounted, so it forgets the last answer itself.
-	$effect(() => {
-		const id = word.entryId;
-		void id;
-		result = null;
-	});
 
 	function choose(choice: PitchChoice): void {
 		if (answered || result !== null) return;
-		result = checkPitch(choice.downstep, word);
-		onAnswer({ mode: HEAR_MODE, grade: result.grade });
+		const check = checkPitch(choice.downstep, word);
+		answer = { entryId: word.entryId, check };
+		onAnswer({ mode: HEAR_MODE, grade: check.grade });
 	}
 
 	/** The word's pitch as the pitch-accent lines take it (after the answer). */
