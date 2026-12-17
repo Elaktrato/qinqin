@@ -133,7 +133,7 @@
 		const id = item.key;
 		const matches = await segments;
 		if (item.key !== id) return;
-		const checked = checkDictation(sentence.text, matches, typed);
+		const checked = checkDictation(sentence.text, matches, typed, sentence.entryIds);
 		result = checked;
 		checking = false;
 		onAnswer({ mode: DICTATION_MODE, grade: checked.grade });

@@ -138,7 +138,11 @@ function hiraganaOf(text: string): string {
  * run of letters is one word in a spaced script and one word per character in Han or kana; the rest (punctuation,
  * spaces, symbols) is not a word. Matches that overlap or leave the text are ignored.
  */
-export function dictationSpans(text: string, matches: readonly SegmentMatch[]): { points: string[]; spans: Span[] } {
+export function dictationSpans(
+	text: string,
+	matches: readonly SegmentMatch[],
+	saved: readonly number[] = []
+): { points: string[]; spans: Span[] } {
 	const points = Array.from(text);
 	const spans: Span[] = [];
 	let at = 0;
@@ -173,7 +177,7 @@ export function dictationSpans(text: string, matches: readonly SegmentMatch[]): 
 		spans.push({
 			start: m.start,
 			end: m.end,
-			token: { surface, entryId: m.entries[0]?.id ?? null, reading, function: m.function === true }
+			token: { surface, entryId: entryOf(m, saved), reading, function: m.function === true }
 		});
 		at = m.end;
 	}
@@ -205,13 +209,23 @@ function withMarks(points: readonly string[], spans: Span[]): Span[] {
 	return out;
 }
 
+/** entryOf: the match's first candidate the sentence was saved for, else its first candidate. */
+function entryOf(m: SegmentMatch, saved: readonly number[]): number | null {
+	return (m.entries.find((e) => saved.includes(e.id)) ?? m.entries[0])?.id ?? null;
+}
+
 /**
  * checkDictation aligns the typed answer with the sentence's words: the alignment that hears the most characters,
  * where a word is heard only when the answer holds it whole (its written form, or its kana reading) at that place,
  * in sentence order. Typed characters outside any heard word are extra.
  */
-export function checkDictation(text: string, matches: readonly SegmentMatch[], answer: string): DictationCheck {
-	const { points, spans } = dictationSpans(text, matches);
+export function checkDictation(
+	text: string,
+	matches: readonly SegmentMatch[],
+	answer: string,
+	saved: readonly number[] = []
+): DictationCheck {
+	const { points, spans } = dictationSpans(text, matches, saved);
 	const words = spans.flatMap((span, index) => {
 		if (span.token === null) return [];
 		const written = normaliseDictationText(span.token.surface);

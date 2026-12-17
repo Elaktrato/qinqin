@@ -25,7 +25,8 @@ missed item is in the mistake notebook like every drill item.
 ## The check (`check.json`)
 
 1. **Words.** The sentence is cut by `POST /api/segment` with `readings: true` (`segment/README.md`); its matches
-   are words, with their offsets in code points, the first candidate's entry, the reading and `function`. Between
+   are words, with their offsets in code points, the entry of the first candidate the sentence was saved for (`saved`, the item's
+   `entryIds`), else of the first candidate, the reading and `function`. Between
    matches, and for the whole sentence when segmentation fails (offline), a run of letters, digits and marks is one
    word, except that every Han or kana character (and ー ｰ 々 〆), with the combining marks after it (a decomposed
    dakuten, a variation selector, the halfwidth ﾞ ﾟ), is a word of its own. Combining marks alone (right after a match, say) join the

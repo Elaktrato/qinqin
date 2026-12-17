@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictation/check",
- "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check.",
+ "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check; saved (optional, default none) is the item's entryIds.",
  "hardShare": 0.8,
  "cases": [
   {
@@ -2088,6 +2088,100 @@
     "total": 4,
     "grade": 3,
     "missedEntries": []
+   }
+  },
+  {
+   "name": "a missed word names the candidate the sentence was saved for",
+   "text": "他长高了",
+   "saved": [
+    71
+   ],
+   "matches": [
+    {
+     "surface": "他",
+     "start": 0,
+     "end": 1,
+     "lemma": "他",
+     "reason": "",
+     "entries": [
+      {
+       "id": 70,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "长",
+     "start": 1,
+     "end": 2,
+     "lemma": "长",
+     "reason": "",
+     "entries": [
+      {
+       "id": 72,
+       "kind": "word"
+      },
+      {
+       "id": 71,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "高",
+     "start": 2,
+     "end": 3,
+     "lemma": "高",
+     "reason": "",
+     "entries": [
+      {
+       "id": 73,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "了",
+     "start": 3,
+     "end": 4,
+     "lemma": "了",
+     "reason": "",
+     "entries": [
+      {
+       "id": 74,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "他高了",
+   "expect": {
+    "pieces": [
+     {
+      "text": "他",
+      "heard": true
+     },
+     {
+      "text": "长",
+      "heard": false
+     },
+     {
+      "text": "高",
+      "heard": true
+     },
+     {
+      "text": "了",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 3,
+    "total": 4,
+    "grade": 1,
+    "missedEntries": [
+     71
+    ]
    }
   }
  ]
