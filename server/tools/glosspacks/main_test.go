@@ -12,6 +12,7 @@ import (
 	"reflect"
 	"strings"
 	"testing"
+	"time"
 
 	"qinqin/internal/dbtest"
 	"qinqin/internal/dict"
@@ -227,6 +228,7 @@ func entries(t *testing.T, sqlDB *sql.DB) map[string]lexicon.Entry {
 			t.Fatal(err)
 		}
 		e.ID = 0
+		e.UpdatedAt = time.Time{} // the import's clock, not the entry
 		for i := range e.Senses {
 			e.Senses[i].ID, e.Senses[i].DictionaryID = 0, 0
 		}
