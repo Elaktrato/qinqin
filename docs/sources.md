@@ -502,9 +502,9 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
 
 Dictionary packs whose meanings are in German or Spanish rather than English (the manifest's `glossLanguage`).
 `server/tools/glosspacks` builds them and the `gloss-packs` workflow runs it (upstream is not reachable from every
-sandbox), uploading the packs and their release zips as artifacts. They become remote packs (#421) once a maintainer
-uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned version: pinned after the first CI build**
-(none is pinned yet).
+sandbox), uploading the packs and their release zips as artifacts. They are remote packs (#421): a maintainer uploads
+the zips and pins them in `plugins/data/remote-packs.tsv`. **Pinned version: data-2026-12-17 (JMdict of 2026-12-16,
+HanDeDict export of 2026-12-17).**
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
