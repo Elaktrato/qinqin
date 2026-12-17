@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
+  reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
+  date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,
+  speaking, dictation and writing reviews, texts read, reading days, perfect weeks, and the badges Weekend warrior,
+  Big day, Early bird, Night owl and Comeback. The first visit after the update shows one card with what you had
+  already earned.
 - **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
   comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
   reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in

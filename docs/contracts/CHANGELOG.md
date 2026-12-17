@@ -5,6 +5,18 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The full achievement list (contract 216)
+
+- **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
+  reached or not, with progress toward the next tier, grouped by area; a row opens a sheet with every tier. Derived,
+  nothing stored. New `milestones/board.json`.
+- **15 new milestone families** appended to the catalogue (`milestones/catalogue.json`), all from the event log:
+  `grammar-lessons`, `drill-answers`, `card-kinds`, `listening-reviews`, `speaking-reviews`, `dictation-reviews`,
+  `writing-reviews`, `texts-read`, `reading-days`, `perfect-weeks`, `weekend-warrior`, `day-reviews`, `early-bird`,
+  `night-owl`, `comeback`. New `milestones/achievements.json`; `reached.json` keeps the families before them. The
+  `grammar` and `practice` switches now gate milestone families. An existing learner gets one catch-up card on
+  Home for the new families' backfill (the summary card rule).
+
 ## A word's sentences rotate on one word salad card; grammar key words (contract 215)
 
 - **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack

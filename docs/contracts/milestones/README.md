@@ -14,8 +14,8 @@ and `journal` payloads (`events/payloads.json`), vacation runs and the streak ru
 (`decks/`, stability ≥ 21 in review), character mastery and cells over variant glyphs (`decks/char-mastery.json`),
 the level deck ids (`decks/system-deck-ids.json`), the weekly summary's replay timelines (`weekly/`).
 
-Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, `replayReached.ts`, `seen.ts`,
-`plan.ts`, `milestoneText.ts`, `loadMilestones.ts`), `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
+Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, `reachedMore.ts`, `replayReached.ts`,
+`board.ts`, `seen.ts`, `plan.ts`, `milestoneText.ts`, `loadMilestones.ts`), `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
 `saveSeenMilestones`). No server code: the rows are ordinary keyed rows (`keyed/`).
 
 ## Fixtures
@@ -43,6 +43,12 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
 - `next-up.json` — cases `{name, note, enabled, totals, expect}`: the log totals (reading in seconds) and the
   enabled families; `expect` lists the next-up items `{id, value, threshold, left}` in order. Decoded by
   `nextUp.test.ts`.
+- `achievements.json` — the full list's log families (contract 216): cases as `reached.json` with `enabled` also
+  taking `grammar` and `practice`; a top-level `families` names the families it covers, and `expect` lists every
+  reached id of those. `reached.json` covers the families before them (`grammar-lessons` and later are not in its
+  `expect`). Decoded by `reachedMore.test.ts`.
+- `board.json` — the full list (contract 216): cases `{name, note, families, reached, totals, levels, course,
+  expect}`. Decoded by `board.test.ts`.
 - `show-plan.json` — the card plan (`card`), the history list (`history`) and the week's items (`week`).
   Decoded by `plan.test.ts`.
 - `backup/remap.json` — two `row` cases (`milestone:reviews:1000`, `milestone:level-complete:<id>`):
@@ -93,8 +99,10 @@ decks contract's `ownedLevelDeckId(packId, level)` (`d-lvl-<slug(packId)>-<fnv1a
   only (`stats/activity.go`), so a numeric id would make "days active" disagree with the heatmap — cost: an old
   client that posted numeric ids gets no milestone for those entries.
 - Ruling: families follow the feature switches: with flashcards switched off the review, word, character,
-  streak and level families are neither computed nor shown; with the reader off `reading-hours`; with the
-  journal off `journal-entries`; `days-active` always (and it still counts reviews) — a milestone for a
+  streak and level families (and, contract 216, `card-kinds`, the listening, speaking, dictation and writing
+  reviews and `day-reviews`) are neither computed nor shown; with the reader off `reading-hours` (and `texts-read`,
+  `reading-days`); with the journal off `journal-entries`; with grammar off `grammar-lessons`; with practice off
+  `drill-answers`; `days-active` always (and it still counts reviews) — a milestone for a
   feature the learner switched off is noise; their seen rows stay untouched — cost: switching a feature back on
   can surface a catch-up card (below).
 - Ruling: milestones are computed only when the feature switches are loaded (web: `features.status ===
@@ -104,9 +112,10 @@ decks contract's `ownedLevelDeckId(packId, level)` (`d-lvl-<slug(packId)>-<fnv1a
 - Ruling (#225): the course families follow the `courses` switch, and name the course in the id (a language may have
   several courses); `<course>` is a pack id, `<unit>`, `<section>` and `<script>` are course ids (`courses/README.md`),
   none of which contains `:` — cost: none.
-- Ruling: other activity types never form or feed families, also not `days-active` — a client cannot
-  compute arbitrary rules from the log, and the activity route (366-day cap) cannot give all-time totals —
-  cost: grammar practice does not move "days active" here although it does in the week's "Days active" line.
+- Ruling: before contract 216 other activity types formed no families; the full list (below) adds log families for
+  grammar lessons, drill and practice answers, card types and the listening, speaking, dictation and writing reviews,
+  texts and reading days, weeks, weekends and the time of day. `days-active` keeps its own definition (above) —
+  cost: none.
 
 ## When is a milestone reached?
 
@@ -267,8 +276,8 @@ ties in catalogue order: family order, then the higher threshold first, level id
   `card`). Home's card is then built only from the unseen milestones reached **after** that stamp, so it returns
   only for a newer milestone, and another workspace's older unseen ones stay off Home (they are still "New" in
   its history, and following the history link is the way to them).
-- Home computes the log families only (reviews, words studied, streak, days active, reading, journal); Stats →
-  Week computes every family (it already has the replay and the character universe).
+- Home computes the log families (every `source: log` family, the full list's included) and the course families;
+  Stats → Week and Progress → Milestones compute every family (they already have the replay and the character universe).
 - History (Progress → Milestones, `/stats/milestones`, #363; `/stats/week#milestones` leads there): every seen milestone (stored `reachedDay`, else the derived day, else
   `seenAt`'s learner day, else left out) plus every unseen reached one (derived day, marked "New"), newest day
   first, then catalogue order; unknown ids left out. The week's summary lists the history items whose day lies
@@ -302,6 +311,80 @@ The Milestones page lists, under the history's count, up to three milestones the
   never shown as close.
 - Ruling: a family with nothing yet is not next up — "0 of 100 reviews" is no milestone a learner is close to —
   cost: a new learner sees no list until the first study.
+
+## The full list (contract 216, `achievements.json`, `board.json`)
+
+Progress → Milestones lists every milestone of the workspace's enabled families, reached or not, so the learner
+sees what there is to earn. It is derived like the rest; nothing new is stored.
+
+### The full list's families
+
+Appended after `course-graduated` (catalogue order), all `source: log`, all `<family>:<n>` ids:
+
+| Family | Thresholds | Requires | Quantity (workspace `w`, items with `ts ≤ now`, the log pass's order) |
+| --- | --- | --- | --- |
+| `grammar-lessons` | 1, 10, 25, 50, 100, 250 | `grammar` | distinct `point` of grammar runs with `mode: "lesson"` (`grammar/runs.json`) |
+| `drill-answers` | 50, 250, 1000, 2500, 5000, 10000 | `practice` | readable drill answers (`drills/`) plus practice answers (`study/practice.json`) |
+| `card-kinds` | 2, 4, 6, 8 | `flashcards` | distinct `mode` of valid reviews that is a card kind (`vocab` … `speaking`) |
+| `listening-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "listening"` |
+| `speaking-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "speaking"` |
+| `dictation-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "dictation"` |
+| `writing-reviews` | 25, 100, 500, 1000, 5000 | `flashcards`, Han only | valid reviews with `mode: "writing"` |
+| `texts-read` | 1, 5, 10, 25, 50, 100 | `reader` | distinct positive integer `bookId` of counted `read` events (`readSeconds > 0`) |
+| `reading-days` | 7, 30, 100, 365 | `reader` | learner dates with a counted `read` event (vacation dates included) |
+| `perfect-weeks` | 1, 4, 12, 26, 52 | none | Monday–Sunday weeks in which every non-vacation date is a `days-active` date |
+| `weekend-warrior` | 4, 12, 26, 52 | none | weekends (Saturday and the Sunday after it) with both dates `days-active` dates |
+| `day-reviews` | 100, 300, 500, 1000 | `flashcards` | the most valid reviews on one learner date (vacation dates included) |
+| `early-bird` | 1, 10, 30 | none | dates with a study item from 05:00 to before 07:00 |
+| `night-owl` | 1, 10, 30 | none | nights with a study item from 23:00 to before 03:00; a night is the date of its evening (00:00–03:00 counts for the date before) |
+| `comeback` | 1 | none | `days-active` dates with at least 7 non-vacation dates since the previous one |
+
+- A **study item** is a valid review, a grammar run, a drill answer, a practice answer or a `course` event (the
+  streak's items). The time of day is the instant minus `dayStart` of its learner date (`study-day/`), so a
+  zone change or a clock change on that date shifts it by its offset.
+- A milestone is reached at the item at which the quantity reaches the threshold: the review that makes the
+  25th listening review, the first item of the date that completes the week (its last missing non-vacation date),
+  the item of the Sunday or Saturday that makes the weekend whole, the first study item of a date in the window,
+  the first item of the date after the gap.
+- Ruling: `writing-reviews` is Han only and `card-kinds` stops at 8 — writing cards exist for Chinese and Japanese
+  only, and a language without tone and writing cards offers 8 kinds — cost: Chinese, with 10 kinds, has no tier for
+  all of them.
+- The switches `grammar` and `practice` count like the others (a missing state row reads as "on").
+
+- Ruling: weeks, weekends and comebacks use `days-active` dates, not study dates — reading or writing a journal
+  entry on a day is being there — cost: a week of reading alone is a perfect week.
+- Ruling: early bird and night owl count study items only — a `read` event's instant is when the reading was
+  saved, not when it started — cost: reading at night is no night owl.
+- Ruling: `comeback:1` has one tier — returning is worth one badge, not a count to chase — cost: none.
+- Ruling: a review's `mode` is its kind as it was answered; a later change of the card does not move it — cost:
+  none.
+
+### The list
+
+- One **row** per enabled family (one per installed level for `level-complete`; the course families only when this device
+  holds the workspace's course: Progress → Milestones reads it also before the first course event), with its **tiers** lowest first: the thresholds, a level its one id, `course-unit`,
+  `course-section`, `course-script` the course's units, sections and scripts in course order, `course-started` and
+  `course-graduated` one id. A family with no tier (no scripts, a level of size 0) has no row.
+- A tier is **reached** when its id is in the history (seen or derived, "ever reached", above); its day is the
+  history's day.
+- The row's **value** is the running value at `now` in the family's measure: the log totals ("Next up", plus the
+  table above), the replay's mature words and learned characters (null without the character universe), a level's
+  members learned (the level rule's count, at most its size), the course's characters and words; else null.
+- **next** is the first tier not reached; **share** is value / next's threshold (0–1) when both are known, else
+  reached tiers / all tiers; 1 when every tier is reached.
+- **Areas** in order: study (reviews, streak, days active, perfect weeks, grammar lessons, drill answers), words
+  (studied, mature, characters), skills (card types, listening, speaking, dictation, writing), reading (reading
+  hours, texts, reading days, journal entries), badges (biggest day, weekends, early bird, night owl, comeback),
+  levels, course (started, units, sections, scripts, characters, words, graduated). Empty areas are left out.
+- The list counts reached tiers of all tiers. A row opens a sheet naming how the family is earned and every tier
+  with its day, or its progress ("312 of 500") while locked.
+
+- Ruling: the full list is computed on Progress → Milestones only (`board: true` of the load, with the week's replay
+  inputs), never on Home or Stats → Week — cost: none.
+- A family the load could not compute (the replay offline) keeps its row: reached tiers from the history, value
+  null.
+- Ruling: a locked course unit that was done by a skip stays locked (the unit rule above) — cost: a placement
+  leaves the skipped units locked in the list.
 
 ## Backup and restore
 
