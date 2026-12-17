@@ -1453,6 +1453,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "GET /api/library/feeds/suggested",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"access": "user",
 			"token": null,
@@ -2847,6 +2853,18 @@
 				"workspace": "refused"
 			},
 			"owner": "object"
+		},
+		{
+			"pattern": "POST /api/library/feeds/import",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
+			"pattern": "POST /api/library/feeds/read",
+			"access": "user",
+			"token": null,
+			"owner": "self"
 		},
 		{
 			"pattern": "POST /api/library/import",

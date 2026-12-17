@@ -182,7 +182,7 @@ Each feature refuses loopback and private addresses unless its switch is on:
 | Switch | Turn it on only when |
 |---|---|
 | `QINQIN_OIDC_ALLOW_PRIVATE` | your identity provider is on your LAN |
-| `QINQIN_IMPORT_ALLOW_PRIVATE` | learners must import pages from an intranet. **Leave it off otherwise**: any signed-in user can ask the server to fetch a URL, and this lets them reach your network |
+| `QINQIN_IMPORT_ALLOW_PRIVATE` | learners must import pages or read news feeds from an intranet. **Leave it off otherwise**: any signed-in user can ask the server to fetch a URL, and this lets them reach your network |
 | `QINQIN_AI_ALLOW_PRIVATE` | an AI endpoint (Ollama) runs on your LAN, and you trust every administrator |
 | `QINQIN_SMTP_ALLOW_PRIVATE` | the mail relay is in your LAN or stack |
 | `QINQIN_BACKUP_ALLOW_PRIVATE` | the off-site target (MinIO, Nextcloud) is in your LAN |

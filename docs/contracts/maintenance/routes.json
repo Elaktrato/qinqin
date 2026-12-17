@@ -902,6 +902,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/library/feeds/suggested",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/library/graded",
 			"class": "read"
 		},
@@ -1752,6 +1756,14 @@
 		{
 			"pattern": "POST /api/library/books/{id}/highlights",
 			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/feeds/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/feeds/read",
+			"class": "read"
 		},
 		{
 			"pattern": "POST /api/library/import",

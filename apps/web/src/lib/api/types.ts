@@ -540,6 +540,42 @@ export interface GradedGloss {
 }
 
 /** One graded reader of GET /api/library/graded (docs/contracts/graded/README.md, Catalogue). */
+/** A news or reading feed the reader suggests (docs/contracts/library/feeds.json). */
+export interface SuggestedFeed {
+	id: string;
+	name: string;
+	url: string;
+	siteUrl: string;
+	language: string;
+	/** beginner, intermediate or advanced. */
+	level: string;
+	/** The site's own level range, shown as written ("HSK 2–4", "N3"). */
+	levelHint: string;
+}
+
+/** One item of a feed (POST /api/library/feeds/read). */
+export interface FeedItem {
+	/** Names the item in its feed; a book read from it has it as its sourceId. */
+	key: string;
+	title: string;
+	link: string;
+	/** RFC 3339, '' when the feed does not say. */
+	published: string;
+	summary: string;
+	/** The feed carries the whole article. */
+	full: boolean;
+}
+
+/** A feed as read (POST /api/library/feeds/read). */
+export interface FeedAnswer {
+	/** The address it was read from, after redirects and discovery. */
+	url: string;
+	title: string;
+	siteUrl: string;
+	fetchedAt: string;
+	items: FeedItem[];
+}
+
 export interface GradedText {
 	id: string;
 	language: string;
