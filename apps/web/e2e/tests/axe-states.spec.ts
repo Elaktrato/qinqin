@@ -90,6 +90,33 @@ test.describe('desktop', () => {
 		expect(found, 'axe violations').toEqual([]);
 	});
 
+	test('Progress → Overview with data: recall by card type and words known over time', async ({ page, learner }) => {
+		const days = [20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 1];
+		await addCards(
+			learner,
+			'ja',
+			[
+				{ kind: 'vocab', written: '学校', reviewedDaysAgo: 25, repeatDaysAgo: days },
+				{ kind: 'listening', written: '学校', reviewedDaysAgo: 25, repeatDaysAgo: [3] }
+			],
+			['listening']
+		);
+		const entryId = await learner.entryId('ja', '水');
+		await learner.api.call('PUT', `/api/rows/known:${entryId}?workspace=${learner.workspaces.ja}`, {
+			version: 1,
+			entryId,
+			createdAt: new Date(Date.now() - 30 * 86_400_000).toISOString()
+		});
+		await page.goto('/stats');
+		const recall = page.getByRole('region', { name: 'Recall by card type' });
+		await expect(recall).toContainText('100% · 11 reviews');
+		await expect(recall).toContainText('1 review, too few for a figure');
+		await expect(
+			page.getByRole('img', { name: /^Words known at the end of each of the last 12 weeks/ })
+		).toBeVisible();
+		expect(await axeFindings(page, 'progress overview with data'), 'axe violations').toEqual([]);
+	});
+
 	test('a writing card, both sides', async ({ page, learner }) => {
 		// The e2e server has no strokes pack: the stroke files come from the Hanzi Writer data, and the eligibility
 		// answer adds the writing card (as writing-pad.spec.ts does).

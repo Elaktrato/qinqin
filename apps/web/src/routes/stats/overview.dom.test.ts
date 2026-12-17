@@ -27,6 +27,14 @@ function view(over: Partial<OverviewView> = {}): OverviewView {
 		today: '2026-12-03',
 		numbers: { streak: 12, wordsKnown: 1284, recall: { share: 0.91, base: 400 }, studiedSeconds: 0 },
 		reviews: { series, average: 2 },
+		recallByKind: [
+			{ kind: 'vocab', share: 0.92, base: 140 },
+			{ kind: 'listening', share: null, base: 4 }
+		],
+		known: [
+			{ monday: '2026-11-24', count: 1200, current: false },
+			{ monday: '2026-12-01', count: 1284, current: true }
+		],
 		donut: {
 			label: 'HSK 1–3',
 			stats: {
@@ -109,11 +117,48 @@ describe('Progress → Overview', () => {
 	});
 
 	it('flashcards off: no reviews line and no numbers; not Han: no donut', async () => {
-		vi.mocked(loadOverview).mockResolvedValue(view({ numbers: null, reviews: null, donut: null }));
+		vi.mocked(loadOverview).mockResolvedValue(
+			view({ numbers: null, reviews: null, recallByKind: null, known: null, donut: null })
+		);
 		render(Page, { context: ctx.context });
 		await screen.findByRole('img', { name: /December/ });
 		expect(screen.queryByRole('heading', { name: 'Reviews' })).toBeNull();
+		expect(screen.queryByRole('heading', { name: 'Recall by card type' })).toBeNull();
+		expect(screen.queryByRole('heading', { name: 'Words known over time' })).toBeNull();
 		expect(screen.queryByRole('link', { name: /Open the map/ })).toBeNull();
+	});
+
+	it('recall by card type as bars with their reviews; too few reviews say so instead of a share', async () => {
+		render(Page, { context: ctx.context });
+		const heading = await screen.findByRole('heading', { name: 'Recall by card type' });
+		const rows = [...heading.closest('section')!.querySelectorAll('.bar-row')].map((r) =>
+			r.textContent?.replace(/\s+/g, ' ').trim()
+		);
+		expect(rows).toEqual(['Vocab 92% · 140 reviews', 'Listening 4 reviews, too few for a figure']);
+	});
+
+	it('no repeat reviews: recall by card type says so', async () => {
+		vi.mocked(loadOverview).mockResolvedValue(view({ recallByKind: [] }));
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('No repeat reviews in the last 30 days')).toBeTruthy();
+	});
+
+	it('words known over time as a named line with the gain over the weeks', async () => {
+		render(Page, { context: ctx.context });
+		expect(
+			await screen.findByRole('img', {
+				name: 'Words known at the end of each of the last 2 weeks, from 1,200 to 1,284'
+			})
+		).toBeTruthy();
+		expect(screen.getByText('Last 2 weeks · +84 words')).toBeTruthy();
+	});
+
+	it('no word known at any point says so instead of a flat line', async () => {
+		const known = view().known!.map((p) => ({ ...p, count: 0 }));
+		vi.mocked(loadOverview).mockResolvedValue(view({ known }));
+		render(Page, { context: ctx.context });
+		expect(await screen.findByText('No words known yet')).toBeTruthy();
+		expect(screen.queryByRole('img', { name: /Words known at the end/ })).toBeNull();
 	});
 
 	it('no reviews in 30 days says so instead of a flat line; a failed activity read is said quietly', async () => {
