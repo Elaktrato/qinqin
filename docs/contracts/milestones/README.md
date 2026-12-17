@@ -43,11 +43,11 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
 - `next-up.json` — cases `{name, note, enabled, totals, expect}`: the log totals (reading in seconds) and the
   enabled families; `expect` lists the next-up items `{id, value, threshold, left}` in order. Decoded by
   `nextUp.test.ts`.
-- `achievements.json` — the full list's log families (contract 194): cases as `reached.json` with `enabled` also
+- `achievements.json` — the full list's log families (contract 195): cases as `reached.json` with `enabled` also
   taking `grammar` and `practice`; a top-level `families` names the families it covers, and `expect` lists every
   reached id of those. `reached.json` covers the families before them (`grammar-lessons` and later are not in its
   `expect`). Decoded by `reachedMore.test.ts`.
-- `board.json` — the full list (contract 194): cases `{name, note, families, reached, totals, levels, course,
+- `board.json` — the full list (contract 195): cases `{name, note, families, reached, totals, levels, course,
   expect}`. Decoded by `board.test.ts`.
 - `show-plan.json` — the card plan (`card`), the history list (`history`) and the week's items (`week`).
   Decoded by `plan.test.ts`.
@@ -99,7 +99,7 @@ decks contract's `ownedLevelDeckId(packId, level)` (`d-lvl-<slug(packId)>-<fnv1a
   only (`stats/activity.go`), so a numeric id would make "days active" disagree with the heatmap — cost: an old
   client that posted numeric ids gets no milestone for those entries.
 - Ruling: families follow the feature switches: with flashcards switched off the review, word, character,
-  streak and level families (and, contract 194, `card-kinds`, the listening, speaking, dictation and writing
+  streak and level families (and, contract 195, `card-kinds`, the listening, speaking, dictation and writing
   reviews and `day-reviews`) are neither computed nor shown; with the reader off `reading-hours` (and `texts-read`,
   `reading-days`); with the journal off `journal-entries`; with grammar off `grammar-lessons`; with practice off
   `drill-answers`; `days-active` always (and it still counts reviews) — a milestone for a
@@ -112,7 +112,7 @@ decks contract's `ownedLevelDeckId(packId, level)` (`d-lvl-<slug(packId)>-<fnv1a
 - Ruling (#225): the course families follow the `courses` switch, and name the course in the id (a language may have
   several courses); `<course>` is a pack id, `<unit>`, `<section>` and `<script>` are course ids (`courses/README.md`),
   none of which contains `:` — cost: none.
-- Ruling: before contract 194 other activity types formed no families; the full list (below) adds log families for
+- Ruling: before contract 195 other activity types formed no families; the full list (below) adds log families for
   grammar lessons, drill and practice answers, card types and the listening, speaking, dictation and writing reviews,
   texts and reading days, weeks, weekends and the time of day. `days-active` keeps its own definition (above) —
   cost: none.
@@ -312,7 +312,7 @@ The Milestones page lists, under the history's count, up to three milestones the
 - Ruling: a family with nothing yet is not next up — "0 of 100 reviews" is no milestone a learner is close to —
   cost: a new learner sees no list until the first study.
 
-## The full list (contract 194, `achievements.json`, `board.json`)
+## The full list (contract 195, `achievements.json`, `board.json`)
 
 Progress → Milestones lists every milestone of the workspace's enabled families, reached or not, so the learner
 sees what there is to earn. It is derived like the rest; nothing new is stored.

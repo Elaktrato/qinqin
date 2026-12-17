@@ -117,7 +117,7 @@ test.describe('desktop', () => {
 		expect(await axeFindings(page, 'progress overview with data'), 'axe violations').toEqual([]);
 	});
 
-	test('the full achievement list and a family sheet (contract 194)', async ({ page, learner }) => {
+	test('the full achievement list and a family sheet (contract 195)', async ({ page, learner }) => {
 		await addCards(learner, 'ja', [
 			{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
 			{ kind: 'vocab', written: '水', reviewedDaysAgo: 1 }
