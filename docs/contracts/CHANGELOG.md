@@ -12,9 +12,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   with the query's tones, then the plain-reading prefixes with them, then the plain tiers as before. A syllable the
   query gives no tone takes any (`wo3men`); a toned syllable is whole in a prefix match (`ma3` finds mǎ shàng, not
   mǎi). A query without tones ranks as before.
-- **Changed: `offline/search.json`.** Five new zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`); the device's
-  search (`offline/search.ts`) ranks the same, with the web `tonesMatch` (`search/pinyinQuery.ts`) as the port of
-  `pinyin.TonesMatch`.
+- **Changed: `offline/search.json`.** New zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`, `wo3men5`,
+  `wo3men0`, `na3`, `na`, `nǎr`, `nu:3`) over four new fixture entries (我们, 拿, 哪 and 哪儿 with CC-CEDICT's
+  `na3 r5`), appended after the ja entries so their ids stay; `device-size.json` and `longest-match.json` follow the
+  larger lexicon. The device's search (`offline/search.ts`) ranks the same with the web port in
+  `search/pinyinQuery.ts` (`readQueryTones`, `readingTones`, `matchTones` for the server's `pinyin.ReadQueryTones`,
+  `ReadingTones`, `MatchTones`). The query is never split into syllables: its letters are laid over the reading's
+  syllables, so `sāngè` matches sān gè on both sides.
 
 ## Progress: recall by card type and known words over time (contract 192)
 

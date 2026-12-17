@@ -33,11 +33,11 @@ func (Zh) SearchPlain(query string) string {
 }
 
 // ToneMatch tests pinyin readings against the tones a query gives
-// (pinyin.QuerySyllables, pinyin.TonesMatch): "ma3" ranks mǎ before mā,
+// (pinyin.ReadQueryTones, pinyin.MatchTones): "ma3" ranks mǎ before mā,
 // "wo3men" leaves the second syllable's tone open. Nil when the query gives
 // no tone or is not pinyin.
 func (Zh) ToneMatch(query string) func(readType, value string, prefix bool) bool {
-	q, ok := pinyin.QuerySyllables(query)
+	q, ok := pinyin.ReadQueryTones(query)
 	if !ok {
 		return nil
 	}
@@ -45,8 +45,8 @@ func (Zh) ToneMatch(query string) func(readType, value string, prefix bool) bool
 		if readType != "pinyin" {
 			return false
 		}
-		r, ok := pinyin.ReadingSyllables(value)
-		return ok && pinyin.TonesMatch(q, r, prefix)
+		r, ok := pinyin.ReadingTones(value)
+		return ok && pinyin.MatchTones(q, r, prefix)
 	}
 }
 

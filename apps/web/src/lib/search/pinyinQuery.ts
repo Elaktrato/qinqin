@@ -158,21 +158,133 @@ export function readingSyllables(reading: string): QuerySyllable[] {
 	return read.map((s) => ({ plain: s.plain, tone: s.tone ?? 5 }));
 }
 
+// --- Tones a search query gives (the server's pinyin.ReadQueryTones, ReadingTones and MatchTones) ---
+
+/** A query read for its tones, letter by letter: the letters of its plain form and the tones on or after them. */
+export interface ToneQuery {
+	letters: number;
+	/** Letter index: the tone of the mark on it. */
+	mark: Map<number, number>;
+	/** Letter index: the tone of the digit after it. */
+	digit: Map<number, number>;
+	/** Letter index: a space or apostrophe after it. */
+	cut: Set<number>;
+}
+
+const COMBINING_TONES: Record<string, number> = { '\u0304': 1, '\u0301': 2, '\u030c': 3, '\u0300': 4 };
+
 /**
- * tonesMatch: a reading (readingSyllables) has the query's syllables and the tones it gives; with prefix the reading
- * may go on, and the query's last syllable may be the start of the reading's when the query gives it no tone
- * (`zhong1g`… is cut short, `ma3` is not). The server's pinyin.TonesMatch, which search ranks by (the device's
- * search too, offline/search.ts).
+ * readQueryTones: a search query as pinyin letters with the tones it gives (marks, or digits after a syllable: 1-4,
+ * 5 and 0 the neutral tone); null when it holds anything else or gives no tone. Nothing is split into syllables, so
+ * the server and the device cannot read a query differently.
  */
-export function tonesMatch(
-	query: readonly QuerySyllable[],
-	reading: readonly QuerySyllable[],
-	prefix: boolean
-): boolean {
-	if (reading.length < query.length || (!prefix && reading.length !== query.length)) return false;
-	return query.every((q, i) => {
-		const r = reading[i];
-		const partial = prefix && i === query.length - 1 && q.tone === null && r.plain.startsWith(q.plain);
-		return (q.plain === r.plain || partial) && (q.tone === null || q.tone === r.tone);
-	});
+export function readQueryTones(query: string): ToneQuery | null {
+	const q: ToneQuery = { letters: 0, mark: new Map(), digit: new Map(), cut: new Set() };
+	let toned = false;
+	let prev = '';
+	for (const ch of query.trim().toLowerCase().normalize('NFD')) {
+		const last = q.letters - 1;
+		if (/[a-z]/.test(ch)) q.letters++;
+		else if (ch in COMBINING_TONES) {
+			if (q.letters === 0 || q.mark.has(last)) return null;
+			q.mark.set(last, COMBINING_TONES[ch]);
+			toned = true;
+		} else if (ch === '\u0308' || ch === ':') {
+			if (prev !== 'u') return null;
+		} else if (ch === '\u0302') {
+			if (prev !== 'e') return null;
+		} else if (/[0-5]/.test(ch)) {
+			if (q.letters === 0 || q.digit.has(last)) return null;
+			q.digit.set(last, ch === '0' ? 5 : Number(ch));
+			toned = true;
+		} else if (/[ \t'’]/.test(ch)) {
+			if (q.letters > 0) q.cut.add(last);
+		} else return null;
+		prev = ch;
+	}
+	return toned && q.letters > 0 ? q : null;
+}
+
+/** One syllable of a reading: the letters of its plain form it spans, and its tone (5 the neutral one). */
+export interface ReadingTone {
+	letters: number;
+	tone: number;
+}
+
+const SPECIALS = new Set(['m', 'n', 'ng', 'hm', 'hng', 'e']);
+
+/** plainLetters: the letters a piece has in the plain search form (ü, u: and v one letter, tones and marks dropped). */
+function plainLetters(piece: string): number {
+	return [...piece.toLowerCase().normalize('NFD').replaceAll('u:', 'u')].filter((ch) => /[a-z]/.test(ch)).length;
+}
+
+/** toneOf: the tone a single written syllable gives (a final digit or a mark), 5 when none. */
+function toneOf(piece: string): number {
+	const d = /([1-5])$/.exec(piece);
+	if (d) return Number(d[1]);
+	for (const ch of piece.normalize('NFD')) if (ch in COMBINING_TONES) return COMBINING_TONES[ch];
+	return 5;
+}
+
+/**
+ * readingTones: a dictionary's pinyin reading as syllables, split on spaces and apostrophes; an erhua r (`nǎr`,
+ * CC-CEDICT's `na3 r5`) is a neutral syllable of one letter. A piece of several syllables written together is
+ * split by readPinyinQuery, which can differ from the server's split in rare spellings (dictionaries space their
+ * syllables). null when the reading is not pinyin.
+ */
+export function readingTones(reading: string): ReadingTone[] | null {
+	const out: ReadingTone[] = [];
+	const syllables = (piece: string): ReadingTone[] | null => {
+		if (/^r5?$/i.test(piece)) return [{ letters: 1, tone: 5 }];
+		const read = readPinyinQuery(piece.replaceAll('u:', 'ü'));
+		if (read !== null) return read.map((s) => ({ letters: [...s.plain].length, tone: s.tone ?? 5 }));
+		const base = piece
+			.toLowerCase()
+			.normalize('NFD')
+			.replace(/[^a-z]/g, '');
+		if (SPECIALS.has(base)) return [{ letters: plainLetters(piece), tone: toneOf(piece) }];
+		if (/r$/i.test(piece)) {
+			const rest = syllables(piece.slice(0, -1));
+			if (rest !== null) return [...rest, { letters: 1, tone: 5 }];
+		}
+		return null;
+	};
+	for (const piece of reading.split(/[\s'’]+/).filter((p) => p !== '')) {
+		const read = syllables(piece);
+		if (read === null) return null;
+		out.push(...read);
+	}
+	return out.length > 0 ? out : null;
+}
+
+/**
+ * matchTones: a reading has the tones a query gives, the query's letters being the reading's plain form (prefix: its
+ * start). Each syllable the query covers takes the tone of a mark on its letters or a digit after its last letter,
+ * or any tone when the query gives none; a digit, space or apostrophe inside a syllable, or a tone on a syllable the
+ * query only starts (`ma3` against mǎi), is no match. Search ranks these readings first, on the server and the device
+ * (offline/search.ts).
+ */
+export function matchTones(q: ToneQuery, reading: readonly ReadingTone[], prefix: boolean): boolean {
+	const total = reading.reduce((n, s) => n + s.letters, 0);
+	if (total < q.letters || (!prefix && total !== q.letters)) return false;
+	let start = 0;
+	for (const s of reading) {
+		if (start >= q.letters) break;
+		const end = start + s.letters;
+		let given = 0;
+		for (let i = start; i < Math.min(end, q.letters); i++) {
+			const mark = q.mark.get(i);
+			const digit = q.digit.get(i);
+			if (digit !== undefined && i !== end - 1) return false;
+			for (const t of [mark, digit]) {
+				if (t === undefined) continue;
+				if (given !== 0 && given !== t) return false;
+				given = t;
+			}
+			if (q.cut.has(i) && i !== end - 1 && i !== q.letters - 1) return false;
+		}
+		if (given !== 0 && (end > q.letters || given !== s.tone)) return false;
+		start = end;
+	}
+	return true;
 }

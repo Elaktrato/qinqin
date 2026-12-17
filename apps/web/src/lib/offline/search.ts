@@ -14,7 +14,7 @@ import { glossWords } from './chunks';
 import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
 import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
-import { readingSyllables, readPinyinQuery, tonesMatch } from '#lib/search/pinyinQuery.ts';
+import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
 
 export interface OfflineSearchQuery {
 	lang: string;
@@ -136,9 +136,13 @@ function toneMatch(
 	text: string
 ): ((r: EntryRecord['readings'][number], prefix: boolean) => boolean) | null {
 	if (language !== 'zh') return null;
-	const query = readPinyinQuery(text);
-	if (query === null || !query.some((s) => s.tone !== null)) return null;
-	return (r, prefix) => r.type === 'pinyin' && tonesMatch(query, readingSyllables(r.value), prefix);
+	const query = readQueryTones(text);
+	if (query === null) return null;
+	return (r, prefix) => {
+		if (r.type !== 'pinyin') return false;
+		const read = readingTones(r.value);
+		return read !== null && matchTones(query, read, prefix);
+	};
 }
 
 async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; source: string }[]> {

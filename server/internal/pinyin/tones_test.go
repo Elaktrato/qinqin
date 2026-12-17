@@ -1,46 +1,22 @@
 package pinyin
 
-import (
-	"reflect"
-	"testing"
-)
+import "testing"
 
-func TestQuerySyllables(t *testing.T) {
-	for _, c := range []struct {
-		query string
-		want  []Syllable
-	}{
-		{"wo3men5", []Syllable{{"wo", 3}, {"men", 5}}},
-		{"wo3men0", []Syllable{{"wo", 3}, {"men", 5}}},
-		{"wo3men", []Syllable{{"wo", 3}, {"men", 0}}},
-		{"wǒmen", []Syllable{{"wo", 3}, {"men", 0}}},
-		{"Wǒ men", []Syllable{{"wo", 3}, {"men", 0}}},
-		{"nv3", []Syllable{{"nv", 3}}},
-		{"nü3'er2", []Syllable{{"nv", 3}, {"er", 2}}},
-		{"xue2", []Syllable{{"xue", 2}}},
-		{"ma3", []Syllable{{"ma", 3}}},
-	} {
-		got, ok := QuerySyllables(c.query)
-		if !ok || !reflect.DeepEqual(got, c.want) {
-			t.Errorf("QuerySyllables(%q) = %v, %v; want %v", c.query, got, ok, c.want)
+func TestReadQueryTones(t *testing.T) {
+	for _, q := range []string{"wo3men5", "wo3men0", "wo3men", "wǒmen", "Wǒ men", "nv3", "nu:3", "nü3'er2", "ma3", "zhong1g", "sāngè"} {
+		if _, ok := ReadQueryTones(q); !ok {
+			t.Errorf("ReadQueryTones(%q) not ok", q)
 		}
 	}
 	// No tone given, or not pinyin: nothing to rank by.
-	for _, q := range []string{"women", "ma", "hello", "中国", "zhong1g", ""} {
-		if got, ok := QuerySyllables(q); ok {
-			t.Errorf("QuerySyllables(%q) = %v, want not ok", q, got)
+	for _, q := range []string{"women", "ma", "hello", "中国", "3ma", "ma33", "ma-3", ""} {
+		if _, ok := ReadQueryTones(q); ok {
+			t.Errorf("ReadQueryTones(%q) ok, want not", q)
 		}
 	}
 }
 
-func TestTonesMatch(t *testing.T) {
-	read := func(s string) []Syllable {
-		r, ok := ReadingSyllables(s)
-		if !ok {
-			t.Fatalf("ReadingSyllables(%q) failed", s)
-		}
-		return r
-	}
+func TestMatchTones(t *testing.T) {
 	for _, c := range []struct {
 		query, reading string
 		prefix, want   bool
@@ -49,26 +25,44 @@ func TestTonesMatch(t *testing.T) {
 		{"ma3", "mā", false, false},
 		{"wo3men5", "wǒ men", false, true},
 		{"wo3men0", "wǒmen", false, true},
+		{"wo3men5", "wo3 men5", false, true},
 		{"wo3men", "wǒ men", false, true},
+		{"women5", "wǒ men", false, true},
 		{"wo4men", "wǒ men", false, false},
 		{"wo3men1", "wǒ men", false, false},
+		{"wǒmen", "wǒ men", false, true},
 		{"ma3", "mǎ shàng", false, false},
 		{"ma3", "mǎ shàng", true, true},
 		{"ma3", "mǎi", true, false}, // a toned syllable is whole
-		{"zhong1gu", "zhōng guó", true, true},
-		{"zhong1gu", "zhòng guó", true, false},
-		{"zhong1gu2", "zhōng guó", true, false},
-		{"xi1an", "xiān", false, false},
+		{"mǎ", "mǎi", true, false},
+		{"zhong1g", "zhōng guó", true, true},
+		{"zhong1g", "zhòng guó", true, false},
+		{"zhong1guo2", "zhōng guó rén", true, true},
+		{"xi1an", "xiān", false, false}, // a digit inside a syllable
+		{"xi'an1", "xiān", false, false},
+		{"xian1", "xiān", false, true},
+		{"sāngè", "sān gè", false, true}, // no split of the query needed
+		{"san1ge4", "sān gè", false, true},
 		{"lv4", "lǜ", false, true},
+		{"nu:3", "nǚ", false, true},
+		{"nü3er2", "nǚ ér", false, true},
 		{"ju2", "jú", false, true},
 		{"dian3r", "diǎnr", false, true},
+		{"na3", "na3 r5", true, true}, // CC-CEDICT's erhua
+		{"na3", "nǎr", true, true},
+		{"na3r", "na3 r5", false, true},
+		{"na3r1", "na3 r5", false, false},
 	} {
-		q, ok := QuerySyllables(c.query)
+		q, ok := ReadQueryTones(c.query)
 		if !ok {
-			t.Fatalf("QuerySyllables(%q) not ok", c.query)
+			t.Fatalf("ReadQueryTones(%q) not ok", c.query)
 		}
-		if got := TonesMatch(q, read(c.reading), c.prefix); got != c.want {
-			t.Errorf("TonesMatch(%q, %q, prefix %v) = %v, want %v", c.query, c.reading, c.prefix, got, c.want)
+		r, ok := ReadingTones(c.reading)
+		if !ok {
+			t.Fatalf("ReadingTones(%q) not ok", c.reading)
+		}
+		if got := MatchTones(q, r, c.prefix); got != c.want {
+			t.Errorf("MatchTones(%q, %q, prefix %v) = %v, want %v", c.query, c.reading, c.prefix, got, c.want)
 		}
 	}
 }

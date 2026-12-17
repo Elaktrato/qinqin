@@ -44,6 +44,12 @@ var searchQueries = []searchCase{
 	{Name: "zh: a toned syllable then an open one, exact and prefix", Lang: "zh", Query: "zhong1guo"},
 	{Name: "zh: a tone no reading has ranks as a toneless query", Lang: "zh", Query: "zhong4"},
 	{Name: "zh: a syllable without a tone takes any", Lang: "zh", Query: "nv3er"},
+	{Name: "zh: tone 5 is the neutral tone", Lang: "zh", Query: "wo3men5"},
+	{Name: "zh: tone 0 is the neutral tone too", Lang: "zh", Query: "wo3men0"},
+	{Name: "zh: a tone ranks an erhua reading in the prefix tier", Lang: "zh", Query: "na3"},
+	{Name: "zh: the same syllables without a tone rank by priority", Lang: "zh", Query: "na"},
+	{Name: "zh: marks run together need no split", Lang: "zh", Query: "nǎr"},
+	{Name: "zh: u: is ü", Lang: "zh", Query: "nu:3"},
 	{Name: "zh: bopomofo prefix", Lang: "zh", Query: "ㄓㄨㄥ"},
 	{Name: "zh: a traditional form", Lang: "zh", Query: "書店"},
 	{Name: "zh: kind character", Lang: "zh", Query: "zhong", Kind: "character"},
@@ -78,6 +84,8 @@ var offlineDiffers = map[string][][]any{
 	"ja: a gloss substring inside a word (the device finds none)": {},
 	// telephone holds "hon" inside a word: the server's gloss tier adds 電話.
 	"ja: hon: exact before prefix": {{18, "kana"}, {19, "kana"}},
+	// China holds "na" inside a word: the server's gloss tier adds 中国.
+	"zh: the same syllables without a tone rank by priority": {{36, "pinyin"}, {37, "pinyin"}, {38, "pinyin"}},
 }
 
 func TestSearchFixture(t *testing.T) {

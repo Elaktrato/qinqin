@@ -149,7 +149,9 @@ type searchTier struct {
 
 // toneScan caps the readings a tone tier reads: the exact or prefix
 // readings of a short query ("a1", "ma3") can be thousands, and they come
-// best ranked first. The device's search reads as many (TIER_CAP).
+// best ranked first; a toned reading past the cap ranks in the plain tiers.
+// The device's search reads as many (TIER_CAP) but in key order, so past
+// the cap the two can differ, as in the plain-prefix tier.
 const toneScan = 2000
 
 // rowLimit is the LIMIT of a tier that needs want more ids.

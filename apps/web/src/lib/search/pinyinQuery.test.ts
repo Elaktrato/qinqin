@@ -2,7 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { isSyllable, readingSyllables, readPinyinQuery, SYLLABLE_COUNT, SYLLABLES, tonesMatch } from './pinyinQuery';
+import {
+	isSyllable,
+	readingSyllables,
+	readPinyinQuery,
+	SYLLABLE_COUNT,
+	SYLLABLES,
+	matchTones,
+	readingTones,
+	readQueryTones
+} from './pinyinQuery';
 
 describe('isSyllable', () => {
 	it('knows the toneless Mandarin syllables', () => {
@@ -66,22 +75,52 @@ describe('tone 0', () => {
 	});
 });
 
-describe('tonesMatch', () => {
-	const q = (s: string) => readPinyinQuery(s) ?? [];
-	it('matches the tones the query gives, a syllable without one takes any', () => {
-		expect(tonesMatch(q('ma3'), readingSyllables('mǎ'), false)).toBe(true);
-		expect(tonesMatch(q('ma3'), readingSyllables('mā'), false)).toBe(false);
-		expect(tonesMatch(q('wo3men0'), readingSyllables('wǒ men'), false)).toBe(true);
-		expect(tonesMatch(q('wo3men'), readingSyllables('wǒ men'), false)).toBe(true);
-		expect(tonesMatch(q('wo3men1'), readingSyllables('wǒ men'), false)).toBe(false);
+describe('matchTones', () => {
+	// The table of the server's TestMatchTones (server/internal/pinyin/tones_test.go): both must agree.
+	const cases: [string, string, boolean, boolean][] = [
+		['ma3', 'mǎ', false, true],
+		['ma3', 'mā', false, false],
+		['wo3men5', 'wǒ men', false, true],
+		['wo3men0', 'wǒmen', false, true],
+		['wo3men5', 'wo3 men5', false, true],
+		['wo3men', 'wǒ men', false, true],
+		['women5', 'wǒ men', false, true],
+		['wo4men', 'wǒ men', false, false],
+		['wo3men1', 'wǒ men', false, false],
+		['wǒmen', 'wǒ men', false, true],
+		['ma3', 'mǎ shàng', false, false],
+		['ma3', 'mǎ shàng', true, true],
+		['ma3', 'mǎi', true, false],
+		['mǎ', 'mǎi', true, false],
+		['zhong1g', 'zhōng guó', true, true],
+		['zhong1g', 'zhòng guó', true, false],
+		['zhong1guo2', 'zhōng guó rén', true, true],
+		['xi1an', 'xiān', false, false],
+		["xi'an1", 'xiān', false, false],
+		['xian1', 'xiān', false, true],
+		['sāngè', 'sān gè', false, true],
+		['san1ge4', 'sān gè', false, true],
+		['lv4', 'lǜ', false, true],
+		['nu:3', 'nǚ', false, true],
+		['nü3er2', 'nǚ ér', false, true],
+		['ju2', 'jú', false, true],
+		['dian3r', 'diǎnr', false, true],
+		['na3', 'na3 r5', true, true],
+		['na3', 'nǎr', true, true],
+		['na3r', 'na3 r5', false, true],
+		['na3r1', 'na3 r5', false, false]
+	];
+	it.each(cases)('%s against %s (prefix %s) is %s', (query, reading, prefix, want) => {
+		const q = readQueryTones(query);
+		const r = readingTones(reading);
+		expect(q).not.toBeNull();
+		expect(r).not.toBeNull();
+		expect(matchTones(q!, r!, prefix)).toBe(want);
 	});
 
-	it('in a prefix match lets the reading go on, and cuts only a last syllable without a tone short', () => {
-		expect(tonesMatch(q('ma3'), readingSyllables('mǎ shàng'), false)).toBe(false);
-		expect(tonesMatch(q('ma3'), readingSyllables('mǎ shàng'), true)).toBe(true);
-		expect(tonesMatch(q('ma3'), readingSyllables('mǎi'), true)).toBe(false);
-		expect(tonesMatch(q('zhong1gu'), readingSyllables('zhōng guó'), true)).toBe(true);
-		expect(tonesMatch(q('zhong1gu'), readingSyllables('zhòng guó'), true)).toBe(false);
+	it('reads no tones from a query that gives none or is no pinyin', () => {
+		for (const q of ['women', 'ma', 'hello', '中国', '3ma', 'ma33', 'ma-3', ''])
+			expect(readQueryTones(q), q).toBeNull();
 	});
 });
 
