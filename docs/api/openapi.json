@@ -41256,6 +41256,55 @@
 				"x-qinqin-owner": "self"
 			}
 		},
+		"/api/milestones/community": {
+			"get": {
+				"description": "Serves GET /api/milestones/community: the days behind the caller's Community achievements, {days}: per family (friends-made, claps-received, deck-importers, challenges-joined, challenges-completed) the caller's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest tier. Only the caller's own rows; gated by the social permission.",
+				"operationId": "get_api_milestones_community",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"days": {
+											"additionalProperties": {
+												"items": {
+													"type": "string"
+												},
+												"type": "array"
+											},
+											"type": "object"
+										}
+									},
+									"required": [
+										"days"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The days behind the caller's Community achievements, {days}: per family…",
+				"tags": [
+					"milestones"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
 		"/api/notifications": {
 			"get": {
 				"description": "Serves GET /api/notifications: {items, unread}, the caller's newest items (people out of reach left out), each friend request with its open request (null once answered or expired).",
@@ -46879,6 +46928,9 @@
 		},
 		{
 			"name": "me"
+		},
+		{
+			"name": "milestones"
 		},
 		{
 			"name": "notifications"

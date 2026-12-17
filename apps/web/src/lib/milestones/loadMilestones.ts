@@ -8,6 +8,7 @@
 
 import { getLanguage } from '#lib/i18n/index.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
+import { loadCommunityDays } from '#lib/api/communityMilestones.ts';
 import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { CharRow } from '#lib/api/types.ts';
 
@@ -31,13 +32,21 @@ import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import type { StudyCard } from '#lib/studycore/types.ts';
 import { vacationRuns } from '#lib/studycore/vacation.ts';
 import type { Timelines } from '#lib/weekly/replay.ts';
-import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
+import {
+	MILESTONE_KEY_PREFIX,
+	courseFamilies,
+	enabledFamilies,
+	logFamilies,
+	socialFamilies,
+	isSocialId
+} from './catalogue';
 import { shownAfterHide } from '#lib/home/homePrompts.ts';
 import { board, type Board, type BoardCourse } from './board';
 import { courseNames, courseParts, courseTotals, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';
 import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type HistoryItem } from './plan';
 import { nextUp, type NextUp } from './nextUp';
+import { communityReached, type CommunityResult } from './community';
 import { logTotals, reachedFromLog, type Reached } from './reached';
 import { reachedFromReplay, replayTotals, type LevelInput, type ReplayTotals } from './replayReached';
 import { addPending, dropPending, prunePending, readPending, seenIds, seenWritePlan, type SeenMilestone } from './seen';
@@ -248,6 +257,7 @@ export async function loadMilestones(
 			courses: featureEnabled(COURSES_ID, states.list),
 			grammar: featureEnabled(GRAMMAR_ID, states.list),
 			practice: featureEnabled(PRACTICE_ID, states.list),
+			social: opts.board === true && session.permissions.can('social'),
 			han: usesHan(opts.language)
 		});
 		const families =
@@ -311,8 +321,18 @@ export async function loadMilestones(
 				reached = [...reached, ...fromCourse].sort((a, b) => a.at - b.at);
 			}
 		}
+		// The Community families (the full list only): the server's counts; offline or refused, they keep their rows unknown.
+		let community: CommunityResult['totals'] = {};
+		if (opts.board === true && socialFamilies(all).size > 0) {
+			const days = await loadCommunityDays().catch(() => null);
+			if (days !== null) {
+				const fromServer = communityReached(days, all, day);
+				community = fromServer.totals;
+				reached = [...reached, ...fromServer.reached].sort((a, b) => a.at - b.at);
+			}
+		}
 		if (opts.board === true) {
-			const known = { ...(totals ?? {}), ...(replay ?? {}) };
+			const known = { ...(totals ?? {}), ...(replay ?? {}), ...community };
 			const levels = replay?.levels ?? [];
 			const course = boardCourse;
 			// Every enabled family: one the replay could not compute (offline) keeps its row with an unknown value.
@@ -320,7 +340,9 @@ export async function loadMilestones(
 		}
 	}
 
-	const unseen = shownAfterHide(unseenReached(reached, seenIds(live, pending)), {
+	// The Community milestones are account-wide: never on a workspace's card (each workspace would show them again).
+	const cardable = reached.filter((r) => !isSocialId(r.id));
+	const unseen = shownAfterHide(unseenReached(cardable, seenIds(live, pending)), {
 		levelCheck: {},
 		milestonesHiddenAt: opts.hiddenAt ?? null
 	});
@@ -334,7 +356,10 @@ export async function loadMilestones(
 		return text;
 	};
 	// A level no longer installed has no name: it stays seen, unlisted.
-	const history = milestoneHistory(reached, live, pending, day).filter((item) => title(item.id) !== null);
+	// Community milestones never reach the card, so they never get a seen row: never "New" in the list either.
+	const history = milestoneHistory(reached, live, pending, day)
+		.filter((item) => title(item.id) !== null)
+		.map((item) => (item.isNew && isSocialId(item.id) ? { ...item, isNew: false } : item));
 	if (plan.kind !== 'none') for (const id of plan.ids) title(id);
 	const full = boardOf?.(history);
 	if (full !== undefined) {

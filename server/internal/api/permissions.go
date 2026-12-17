@@ -63,6 +63,8 @@ var gatedRoutes = map[string]permissions.Key{
 	// The weekly group board.
 	"GET /api/groups/{id}/board":    permissions.Social,
 	"PUT /api/groups/{id}/board/me": permissions.Social,
+	// The Community achievements.
+	"GET /api/milestones/community": permissions.Social,
 
 	// Friends (#236): every route; the server default is the administrator's switch.
 	"GET /api/friends":                      permissions.Social,

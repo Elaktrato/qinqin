@@ -33,7 +33,12 @@ const TITLES: Record<ThresholdFamily, MessageKey> = {
 	'day-reviews': 'milestones.title.dayReviews',
 	'early-bird': 'milestones.title.earlyBird',
 	'night-owl': 'milestones.title.nightOwl',
-	comeback: 'milestones.title.comeback'
+	comeback: 'milestones.title.comeback',
+	'friends-made': 'milestones.title.friendsMade',
+	'claps-received': 'milestones.title.clapsReceived',
+	'deck-importers': 'milestones.title.deckImporters',
+	'challenges-joined': 'milestones.title.challengesJoined',
+	'challenges-completed': 'milestones.title.challengesCompleted'
 };
 
 /** Course titles (#225): `{course}`, `{unit}`, `{section}`, `{script}` the names, `{n}` a threshold. */
@@ -167,7 +172,12 @@ const FAMILY_TEXT: Record<MilestoneFamily, readonly [MessageKey, MessageKey]> = 
 	'day-reviews': ['milestones.family.dayReviews', 'milestones.hint.dayReviews'],
 	'early-bird': ['milestones.family.earlyBird', 'milestones.hint.earlyBird'],
 	'night-owl': ['milestones.family.nightOwl', 'milestones.hint.nightOwl'],
-	comeback: ['milestones.family.comeback', 'milestones.hint.comeback']
+	comeback: ['milestones.family.comeback', 'milestones.hint.comeback'],
+	'friends-made': ['milestones.family.friendsMade', 'milestones.hint.friendsMade'],
+	'claps-received': ['milestones.family.clapsReceived', 'milestones.hint.clapsReceived'],
+	'deck-importers': ['milestones.family.deckImporters', 'milestones.hint.deckImporters'],
+	'challenges-joined': ['milestones.family.challengesJoined', 'milestones.hint.challengesJoined'],
+	'challenges-completed': ['milestones.family.challengesCompleted', 'milestones.hint.challengesCompleted']
 };
 
 const AREA_TEXT: Record<BoardArea, MessageKey> = {
@@ -176,6 +186,7 @@ const AREA_TEXT: Record<BoardArea, MessageKey> = {
 	skills: 'milestones.area.skills',
 	reading: 'milestones.area.reading',
 	badges: 'milestones.area.badges',
+	community: 'milestones.area.community',
 	levels: 'milestones.area.levels',
 	course: 'milestones.area.course'
 };

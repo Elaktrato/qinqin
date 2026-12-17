@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Community achievements (contract 220)
+
+- **Five new milestone families** `friends-made`, `claps-received`, `deck-importers`, `challenges-joined`,
+  `challenges-completed` (`milestones/catalogue.json`, `source: social`, `requires: social`), in a new full-list area
+  `community` (`milestones/README.md` "Community"). Ids are appended; nothing is renamed.
+- **New route** `GET /api/milestones/community` (`{days}`: learner days per family, never instants), gated by `social` (`group-permissions/keys.json`).
+- **New fixture `milestones/community.json`**: the families' caps, the answer and the reached cases.
+
 ## Weekly group board (contract 219)
 
 - **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and
