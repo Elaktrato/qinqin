@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,
+  `wo3men5`, `shìshí`) now finds the words with those tones even when many words share the spelling, also offline;
+  `0` works as the neutral tone (`wo3men0`), and a syllable without a tone matches any.
+
 - **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
   reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
   date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,

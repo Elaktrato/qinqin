@@ -34,7 +34,7 @@
 	} from '#lib/search/searchFilters.ts';
 	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
 	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
-	import { dictionaryView, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
+	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
 	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
 	import { onMount, tick } from 'svelte';
@@ -271,7 +271,7 @@
 		try {
 			const answer = await searchOrOffline(
 				language,
-				q,
+				fetchQuery(q, language),
 				{
 					kind: serverKind(f) || undefined,
 					scheme: f.scheme || undefined,

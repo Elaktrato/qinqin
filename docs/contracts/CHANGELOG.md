@@ -5,6 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Search ranks the tones a pinyin query gives (contract 217)
+
+- **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
+  with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
+  within the prefix readings: exact with the tones, the other exact readings, prefixes with the tones, the other
+  prefixes, then bopomofo and glosses as before (every exact reading stays before the prefixes, so a toned syllable's
+  other tones stay in the first hits). A syllable the query gives no tone takes any (`wo3men`); a toned syllable is
+  whole in a prefix match (`ma3` finds mǎ shàng, not mǎi). A query without tones ranks as before.
+- **Changed: `offline/search.json`.** New zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`, `wo3men5`,
+  `wo3men0`, `na3`, `na`, `nǎr`, `nu:3`) over four new fixture entries (我们, 拿, 哪 and 哪儿 with CC-CEDICT's
+  `na3 r5`), appended after the ja entries so their ids stay; `device-size.json` and `longest-match.json` follow the
+  larger lexicon. The device's search (`offline/search.ts`) ranks the same with the web port in
+  `search/pinyinQuery.ts` (`readQueryTones`, `readingTones`, `matchTones` for the server's `pinyin.ReadQueryTones`,
+  `ReadingTones`, `MatchTones`). The query is never split into syllables: its letters are laid over the reading's
+  syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
+  apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
+  (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
 ## The full achievement list (contract 216)
 
 - **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
@@ -60,7 +78,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
   drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
 
-## Automatic subtitles for audio and video files (contract 212)
+## Automatic subtitles for audio and video files (contract 217)
 
 - **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
   bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
