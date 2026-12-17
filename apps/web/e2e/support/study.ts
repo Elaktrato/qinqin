@@ -10,6 +10,8 @@ export interface CardSpec {
 	written: string;
 	/** Days ago of one earlier review graded Easy (not due today; buries nothing today). */
 	reviewedDaysAgo?: number;
+	/** Days ago of later reviews (after `reviewedDaysAgo`), each graded Good: repeat reviews that count for recall. */
+	repeatDaysAgo?: number[];
 }
 
 const DAY = 86_400_000;
@@ -58,6 +60,17 @@ export async function addCards(
 				type: 'review',
 				payload: { cardId: id, mode: c.kind, grade: 4 }
 			});
+			for (const daysAgo of c.repeatDaysAgo ?? []) {
+				const at = now - daysAgo * DAY + i * 1000;
+				events.push({
+					id: ulid(at),
+					workspaceId: ws,
+					device: 'e2e',
+					ts: new Date(at).toISOString(),
+					type: 'review',
+					payload: { cardId: id, mode: c.kind, grade: 3 }
+				});
+			}
 		}
 	}
 	const deckSettings =

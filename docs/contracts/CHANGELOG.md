@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Talk out loud with the AI partner (contract 192)
+## Talk out loud with the AI partner (contract 193)
 
 - **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
   60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
@@ -15,6 +15,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `uploads/intake.json`** gains the rule `transcribe`.
 - **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
   `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Progress: recall by card type and known words over time (contract 192)
+
+- **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the
+  overall 30-day recall split by the card's kind (same scope, window, eligible reviews and floor of 10). Known words
+  over time is the known predicate's count at the end of each of the last 12 weeks (schedules replayed from the
+  reviews before each point, a mark from its row's `createdAt`), its last point now. Web `recallByKind`
+  (`decks/deckStats.ts`) and `lib/stats/knownOverTime.ts`. Nothing stored changes.
 
 ## Dictionaries in the learner's own language (contract 191)
 

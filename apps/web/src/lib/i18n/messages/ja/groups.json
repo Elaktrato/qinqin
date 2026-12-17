@@ -167,7 +167,6 @@
 	"groups.feed.kind.section": "修了したセクションとコース",
 	"groups.feed.kind.streak": "7日以上の連続記録",
 	"groups.feed.kind.unit": "修了したユニット",
-	"groups.feed.latest": "最新",
 	"groups.feed.loadFailed": "マイルストーンを読み込めませんでした。",
 	"groups.feed.mine.group": "自分のマイルストーンをこのグループと共有する",
 	"groups.feed.mine.kinds": "共有するマイルストーン",
