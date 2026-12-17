@@ -245,16 +245,20 @@ export function tsFindings(src: string, svelte: boolean): Finding[] {
 
 const strip = ({ line, text }: Hit): Finding => ({ line, text });
 
+// One pass, so a decoded '&' never starts another reference ("&amp;lt;" is "&lt;", not "<").
+const NAMED: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', quot: '"' };
+
 function decodeText(s: string): string {
 	return s
-		.replace(/&nbsp;/g, ' ')
-		.replace(/&amp;/g, '&')
-		.replace(/&lt;/g, '<')
-		.replace(/&gt;/g, '>')
-		.replace(/&quot;/g, '"')
-		.replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
-		.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
-		.replace(/&\w+;/g, ' ')
+		.replace(/&(?:#(\d+)|#x([0-9a-f]+)|(\w+));/gi, (_, dec?: string, hex?: string, name?: string) =>
+			dec
+				? String.fromCodePoint(Number(dec))
+				: hex
+					? String.fromCodePoint(parseInt(hex, 16))
+					: Object.hasOwn(NAMED, name!)
+						? NAMED[name!]
+						: ' '
+		)
 		.replace(/\s+/g, ' ')
 		.trim();
 }
