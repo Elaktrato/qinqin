@@ -116,7 +116,11 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	group_dictionary_added: 'admin.audit.action.groupDictionaryAdded',
 	group_dictionary_removed: 'admin.audit.action.groupDictionaryRemoved',
 	shared_deck_removed: 'admin.audit.action.sharedDeckRemoved',
-	report_action: 'admin.audit.action.reportAction'
+	report_action: 'admin.audit.action.reportAction',
+	problem_report_updated: 'admin.audit.action.problemReportUpdated',
+	problem_report_deleted: 'admin.audit.action.problemReportDeleted',
+	problem_report_key_created: 'admin.audit.action.problemReportKeyCreated',
+	problem_report_key_revoked: 'admin.audit.action.problemReportKeyRevoked'
 };
 
 /** The minimum lengths offered (12 to 128, #316), with the stored one even when it is not a usual step. */

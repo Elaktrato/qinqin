@@ -204,6 +204,17 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/reminders/plan":                                      mRead,
 	"POST /api/reminders/test":                                     mWrite,
 	"GET /api/reminders/unsubscribe":                               mRead,
+	"POST /api/problem-reports":                                    mWrite,
+	"GET /api/problem-reports":                                     mRead,
+	"GET /api/problem-reports/reader":                              mRead,
+	"PATCH /api/problem-reports/reader/{id}":                       mWrite,
+	"GET /api/admin/problem-reports":                               mRead,
+	"GET /api/admin/problem-reports/export":                        mRead,
+	"PATCH /api/admin/problem-reports/{id}":                        mWrite,
+	"DELETE /api/admin/problem-reports/{id}":                       mWrite,
+	"GET /api/admin/problem-reports/keys":                          mRead,
+	"POST /api/admin/problem-reports/keys":                         mWrite,
+	"DELETE /api/admin/problem-reports/keys/{id}":                  mWrite,
 	"POST /api/reminders/unsubscribe":                              mWrite,
 	"GET /api/push/vapid-key":                                      mRead,
 	"GET /api/push/subscriptions":                                  mRead,
@@ -369,6 +380,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/hearing":                                      mRead,
 	"POST /api/hearing":                                     mWrite, // the transcription records its call
 	"POST /api/hearing/transcribe":                          mWrite, // the transcription records its call
+	"POST /api/hearing/subtitles":                           mWrite, // the transcription records its call
 	"POST /api/journal/photos":                              mWrite,
 	"GET /api/journal/photos/{id}":                          mRead,
 	"PUT /api/journal/photos/{id}/keepalive":                mWrite,
@@ -392,6 +404,7 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/reader/comprehension":                        mWrite, // an AI call writes its usage row (#235)
 	"POST /api/reader/comprehension/judge":                  mWrite,
 	"POST /api/weekly/coach":                                mWrite, // an AI call writes its usage row
+	"POST /api/reader/story":                                mWrite, // an AI call and a new book
 	"GET /api/translation/exercises":                        mRead,
 	"POST /api/translation/exercises":                       mWrite,
 	"GET /api/dictation/sentences":                          mRead,

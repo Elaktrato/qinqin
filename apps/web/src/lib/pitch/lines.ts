@@ -41,6 +41,11 @@ const KIND_KEYS = {
 	odaka: 'study.aids.pitch.kind.odaka'
 } as const satisfies Record<PitchKind, string>;
 
+/** pitchKindName is the name of a kind (heiban, ...), in the interface language. */
+export function pitchKindName(kind: PitchKind): string {
+	return t(KIND_KEYS[kind]);
+}
+
 /** pitchName is the text name of one accent of a reading: the reading in kana, the kind and the drop (and the tag). */
 export function pitchName(reading: string, accent: { downstep: number; kind: PitchKind; tag?: string }): string {
 	const args = {

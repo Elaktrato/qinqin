@@ -1,9 +1,12 @@
 package api
 
 import (
+	"context"
 	"net/http"
 	"slices"
 
+	"qinqin/internal/lexicon"
+	"qinqin/internal/model"
 	"qinqin/internal/pitch"
 )
 
@@ -49,26 +52,59 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	word := pitch.Word{Language: e.Language, UK: e.UK}
-	for _, f := range e.Forms {
-		word.Forms = append(word.Forms, f.Text)
-	}
-	for _, rd := range e.Readings {
-		if rd.Type == "kana" && !slices.Contains(rd.Flags, "sk") {
-			word.Readings = append(word.Readings, rd.Value)
-		}
-	}
-	found, err := pitch.Lookup(r.Context(), s.db, word)
+	list, err := s.entryPitch(r.Context(), e, nil, nil)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
-	out := pitchAnswer{Pitch: make([]pitchReading, 0, len(found))}
+	writeJSON(w, http.StatusOK, pitchAnswer{Pitch: list})
+}
+
+// entryPitch is the pitch of an entry's kana readings (search-only readings
+// left out): the accents of the first installed pitch pack of the entry's
+// language that matches each (pitch.Lookup); never nil. GET
+// /api/entries/{id}/pitch serves it, and POST /api/entries/bases with
+// "with": ["pitch"] for many entries at once.
+//
+// packs are the installed pitch packs (pitch.List) when the caller listed
+// them once for many entries; nil lists them for this entry. shown, when not
+// nil, are the readings the caller's row shows (the user's own edit applied):
+// their kana readings are looked up instead of the entry's, search-only ones
+// still left out.
+func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry, packs []pitch.PackInfo, shown []model.Reading) ([]pitchReading, error) {
+	word := pitch.Word{Language: e.Language, UK: e.UK}
+	for _, f := range e.Forms {
+		word.Forms = append(word.Forms, f.Text)
+	}
+	searchOnly := map[string]bool{}
+	for _, rd := range e.Readings {
+		if rd.Type != "kana" {
+			continue
+		}
+		if slices.Contains(rd.Flags, "sk") {
+			searchOnly[rd.Value] = true
+		} else if shown == nil {
+			word.Readings = append(word.Readings, rd.Value)
+		}
+	}
+	for _, rd := range shown {
+		if rd.Type == "kana" && !searchOnly[rd.Value] {
+			word.Readings = append(word.Readings, rd.Value)
+		}
+	}
+	out := []pitchReading{}
+	if len(word.Readings) == 0 {
+		return out, nil
+	}
+	found, err := pitch.LookupIn(ctx, s.db, word, packs)
+	if err != nil {
+		return nil, err
+	}
 	for _, f := range found {
-		out.Pitch = append(out.Pitch, pitchReading{Reading: f.Reading, Morae: f.Morae, Accents: f.Accents,
+		out = append(out, pitchReading{Reading: f.Reading, Morae: f.Morae, Accents: f.Accents,
 			Source: pitchSource{PackID: f.Pack.PackID, Name: f.Pack.Name, License: f.Pack.License}})
 	}
-	writeJSON(w, http.StatusOK, out)
+	return out, nil
 }
 
 // handleListPitchPacks serves GET /api/pitch-packs with every installed

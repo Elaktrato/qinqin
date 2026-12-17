@@ -3,7 +3,8 @@
 // left out; the coach never fails because of it.
 
 import type { Session } from '#lib/context/session.svelte.ts';
-import { featureEnabled, FLASHCARDS_ID, JOURNAL_ID } from '#lib/features/index.ts';
+import { aiOn, featureEnabled, FLASHCARDS_ID, JOURNAL_ID } from '#lib/features/index.ts';
+import { withoutAiDrills } from '#lib/notebook/view.ts';
 import { getFollowups } from '#lib/features/journal/followups/api.ts';
 import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { getReview, listEntries } from '#lib/features/journal/store.ts';
@@ -70,7 +71,8 @@ export async function loadCoach(
 		plan,
 		active,
 		cards: flashcards ? history.cards : [],
-		notebook: notebookItems(history),
+		// The AI drills' items are out of the notebook while the AI switch is off (notebook/view.ts withoutAiDrills).
+		notebook: withoutAiDrills(notebookItems(history), aiOn(features)),
 		corrections
 	});
 }

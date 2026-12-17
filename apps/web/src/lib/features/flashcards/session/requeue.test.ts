@@ -72,6 +72,14 @@ describe('requeueAfterGrade', () => {
 		expect(again).toMatchObject({ cardId: 'real-1', tier: 2 });
 	});
 
+	it("keeps a word salad card's sentence on its re-show", () => {
+		const queue = [item('s', { kind: 'sentence' }), ...many(5)];
+		const again = requeueAfterGrade(queue, 0, 1, undefined, undefined, undefined, 4).find((i) => i.reshow);
+		expect(again).toMatchObject({ cardId: 's', saladSentenceId: 4 });
+		const plain = requeueAfterGrade(queue, 0, 1).find((i) => i.reshow);
+		expect(plain && 'saladSentenceId' in plain).toBe(false);
+	});
+
 	it('keeps at most one pending re-show per card', () => {
 		const queue = [...many(3), item('c0', { reshow: 1 }), item('x')];
 		expect(requeueAfterGrade(queue, 0, 1)).toBe(queue);

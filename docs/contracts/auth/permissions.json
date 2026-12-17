@@ -146,6 +146,18 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "DELETE /api/admin/schemes/{id}",
 			"access": "admin",
 			"token": null,
@@ -681,6 +693,24 @@
 		},
 		{
 			"pattern": "GET /api/admin/permissions",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/export",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/keys",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -1591,6 +1621,18 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
+			"pattern": "GET /api/problem-reports/reader",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
+		},
+		{
 			"pattern": "GET /api/profile",
 			"access": "user",
 			"token": null,
@@ -1924,6 +1966,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "PATCH /api/admin/problem-reports/{id}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"access": "admin",
 			"token": null,
@@ -1964,6 +2012,12 @@
 			"access": "group-admin",
 			"token": null,
 			"owner": "group"
+		},
+		{
+			"pattern": "PATCH /api/problem-reports/reader/{id}",
+			"access": "public",
+			"token": null,
+			"owner": "ticket"
 		},
 		{
 			"pattern": "POST /api/account/avatar",
@@ -2267,6 +2321,12 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/problem-reports/keys",
 			"access": "admin",
 			"token": null,
 			"owner": "admin"
@@ -2753,6 +2813,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/hearing/subtitles",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/hearing/transcribe",
 			"access": "user",
 			"token": null,
@@ -2918,6 +2984,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/problem-reports",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/push/subscriptions",
 			"access": "user",
 			"token": null,
@@ -2934,6 +3006,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/story",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/recognize",

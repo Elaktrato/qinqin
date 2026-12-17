@@ -7,7 +7,7 @@ Please report security problems **privately**, never in a public issue, discussi
 Use GitHub's private vulnerability reporting: on [Elaktrato/qinqin](https://github.com/Elaktrato/qinqin), open the
 **Security** tab and choose **Report a vulnerability**. Only the maintainers see the report.
 
-A good report names the version (Settings → Admin → Updates, or `GET /api/version`), what an attacker needs (no
+A good report names the version (Settings → Admin → Updates, or `GET /api/version` while signed in), what an attacker needs (no
 account, a user account, a group admin, an administrator, a crafted file), the steps or a proof of concept, and
 what it gives them. Please test only against an instance you run yourself, and do not read or change other people's
 data.

@@ -10,6 +10,7 @@
 	import { importText } from '#lib/api/library.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { bookPhotoStore, deviceIndexedDB } from '#lib/features/reader/bookPhotos.ts';
 	import { bookHref } from '#lib/features/reader/route.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -50,6 +51,11 @@
 	let readSeq = 0;
 
 	let engine = $state<Engine>('offline');
+	// With the learner's AI switch off (Settings → Features) only the offline reader is offered.
+	const ai = $derived(aiOn(session.features.list));
+	$effect(() => {
+		if (!ai) engine = 'offline';
+	});
 	let vertical = $state(false);
 	let caps = $state.raw<ReadingCapabilities | null>(null);
 	/** Why the capabilities could not be read (the server out of reach, say); asked again once the app is back online. */
@@ -65,7 +71,7 @@
 		getReadingCapabilities(ws, abort.signal).then(
 			(found) => {
 				if (abort.signal.aborted) return;
-				if (caps === null) engine = defaultEngine(found);
+				if (caps === null) engine = ai ? defaultEngine(found) : 'offline';
 				caps = found;
 				capsError = null;
 			},
@@ -235,7 +241,9 @@
 				<p class="error" role="alert">{error.text}</p>
 			{/if}
 			<div class="read">
-				<InlineChoice label={t('search.photo.readWith')} bind:value={engine} options={engineOptions} />
+				{#if ai}
+					<InlineChoice label={t('search.photo.readWith')} bind:value={engine} options={engineOptions} />
+				{/if}
 				{#if verticalUi.shown}
 					<SwitchRow
 						label={t('search.photo.vertical')}

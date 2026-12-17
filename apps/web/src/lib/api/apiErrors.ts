@@ -84,6 +84,8 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	assignment_target_unknown: 'apiError.assignmentTargetUnknown',
 	shared_deck_not_imported: 'apiError.sharedDeckNotImported',
 	announcement_limit: 'apiError.announcementLimit',
+	problem_report_limit: 'apiError.problemReportLimit',
+	reader_key_invalid: 'apiError.readerKeyInvalid',
 	invalid_inactivity_policy: 'apiError.invalidInactivityPolicy',
 	permission_denied: 'apiError.permissionDenied',
 	invalid_request: 'apiError.invalidRequest',

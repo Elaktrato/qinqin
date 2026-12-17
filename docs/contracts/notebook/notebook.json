@@ -20,7 +20,9 @@
    "measure-words": "words",
    "counters": "words",
    "counter-readings": "words",
-   "look-alikes": "characters"
+   "look-alikes": "characters",
+   "hear-tones": "tones",
+   "hear-pitch": "words"
   },
   "defaultDrillGroup": "words"
  },

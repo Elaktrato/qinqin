@@ -87,6 +87,9 @@ var seedSQL = map[string][]string{
 	// user's dismissal of it (removed).
 	"announcement_dismissals": {`INSERT INTO announcements (audience, severity, lang, title, body, starts_at, created_by, created_at, updated_at) VALUES ('all', 'info', 'en', 'a' || ?1, 'b', 't', ?1, 't', 't')`,
 		`INSERT INTO announcement_dismissals (announcement_id, user_id, dismissed_at) VALUES ((SELECT id FROM announcements WHERE title = 'a' || ?1), ?1, 't')`},
+	// Problem reports: one the user sent and changed, and a reader key they made.
+	"problem_reports":     {`INSERT INTO problem_reports (created_by, kind, summary, created_at, updated_at, updated_by) VALUES (?1, 'bug', 's' || ?1, 't', 't', ?1)`},
+	"problem_report_keys": {`INSERT INTO problem_report_keys (name, key_hash, hint, created_by, created_at) VALUES ('k', 'h' || ?1, 'abcdef', ?1, 't')`},
 	// #339: the user accepted the first version of the terms.
 	"terms_acceptances": {`INSERT INTO terms_acceptances (user_id, version, accepted_at) VALUES (?1, 1, 't')`},
 	// #329: the user blocks the first account and has a warning; reports and
@@ -231,7 +234,7 @@ func countFor(t *testing.T, sqlDB *sql.DB, table string, id int64) int {
 	t.Helper()
 	col := "user_id"
 	switch table {
-	case "invites":
+	case "invites", "problem_reports", "problem_report_keys":
 		col = "created_by"
 	case "dictionaries":
 		col = "owner_user_id"

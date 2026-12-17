@@ -162,6 +162,8 @@
 	"settings.dictionaryList.off": "Value at the end of a dictionary's row in Settings (#397) when it is switched off in this workspace.",
 	"settings.dictionaryList.position": "Value at the end of a dictionary's row in Settings (#397): its place in your order; 1 answers first.",
 	"settings.dictionaryList.title": "Section heading of Settings → Dictionaries and packs (#397, SettingsData board). {language} is the current workspace's language, e.g. \"Chinese\"; its flag follows.",
+	"settings.features.drills.hint": "Settings → Features, under the Practice drills heading. {workspace} is the current workspace's name; these switches never follow the \"All workspaces\" choice above.",
+	"settings.features.drills.title": "Settings → Features: heading over the switches of the Practice drills (current workspace only).",
 	"settings.features.own": "Mark after a feature on Settings → Features when the current workspace stores its own switch and so does not follow the all-workspaces default.",
 	"settings.features.scope": "Label of the scope choice on Settings → Features: the current workspace (its name) or all workspaces.",
 	"settings.features.scopeAccount": "Option of the scope choice on Settings → Features: the account's switches, the default every workspace follows.",

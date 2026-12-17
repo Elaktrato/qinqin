@@ -3,9 +3,9 @@
 **Practice** (`/practice`) is the home of the drills: short exercises that train one thing at a time, apart from your
 flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
-to your workspace's language (today: Chinese, with tone pairs, measure words and look-alike characters, Japanese,
-with conjugation, counters, counter readings and look-alike characters, and Chinese, Japanese, Spanish, Korean and
-Russian with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
+to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
+Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, and Chinese, Japanese,
+Spanish, Korean and Russian with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -42,6 +42,30 @@ two characters and its dictionary readings agree on one pattern, so words with t
 - **The grid** on the Practice page shows each pair's share of right answers over its last 10 answers, marked weak
   (below 60 %), fair or strong; pairs without any word are dimmed. **Practise my weakest pairs** starts a round of
   your weakest pairs (`/practice/tone-pairs/weakest`).
+
+## Hear the tones (Chinese) and hear the pitch (Japanese)
+
+Two listening drills play a word **with no text**: no characters, no pinyin, no kana. The word plays by itself when
+the question opens; **Play the word** plays it again and **Slower** plays it at three quarters of the speed. The voice
+is the word's recording when it has one, else the voice a play button uses (the AI voice, the server's natural voice,
+your device's voice). Without any voice the question says so, and you can still answer. Once you answer, the word
+shows with its reading and you can play it again.
+
+- **Hear the tones** has the tone pairs' items and words (the 20 two-syllable patterns, your deck words first, then the
+  HSK list), with its own schedule per pair: knowing 3-4 on the page and by ear are trained apart. Mark the two tones
+  as in the tone-pair drill (the boxes say *Syllable 1* and *Syllable 2* until you answer). By ear both the dictionary
+  tones and the tones as spoken (tone sandhi) count, whatever **Grade spoken tones** says: a word without its own
+  recording is played syllable by syllable, in its dictionary tones. The round summary and the mistake notebook name
+  a pair by its tones only, so they never give away the next word.
+- **Hear the pitch** needs a pitch-accent pack (the bundled `wiktionary-pitch`, or another the admin installs).
+  Its items are the four kinds of pattern, heiban, atamadaka, nakadaka and odaka, each practised with words of 2 to 6
+  morae of that kind with a single kana reading: words from your decks first (your newest 500 cards), then the
+  installed JLPT list. The
+  question says how many morae the word has and offers every pattern of that length, drawn as the pitch-accent lines
+  draw them (a line over the high morae, a hook where it drops, a slot for a following particle); a tap answers. A
+  word with more than one accent in the pack takes any of them. Said alone, a heiban word and an odaka word sound the
+  same (they differ only on a particle after the word), so either counts as right for the other, and the answer says
+  so. The answer then shows the word, its reading and its pitch line, credited to its pack.
 
 ## The conjugation drill
 
@@ -178,7 +202,7 @@ offline. It counts for:
 - **XP**: 5 per answer, 5 more for a right answer (Good) and 10 for an Easy one;
 - your **streak**, and the streak and days-active [milestones](Milestones): a day with a drill answer is a study day.
 
-Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing.
+Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Features → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in

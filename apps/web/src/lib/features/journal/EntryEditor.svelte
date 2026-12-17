@@ -42,6 +42,7 @@
 	import { hidesRomanisation } from './followups/followups';
 	import { FollowupsState, type AskContext } from './followups/followupsState.svelte';
 	import EntrySharePanel from '#lib/journalshare/EntrySharePanel.svelte';
+	import { aiOn } from '#lib/features/index.ts';
 
 	const session = useSession();
 	const romanisation = useRomanisation();
@@ -118,8 +119,15 @@
 	let margin = $state<HTMLElement | null>(null);
 
 	const chars = $derived(codePoints(draft.text));
-	const reviewGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true }));
-	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false }));
+	// The learner's AI switch (Settings → Features): off, no review or idea control shows; a review made before, and
+	// the follow-up answers it got, stay readable (FollowupThread hides only its Ask).
+	const ai = $derived(aiOn(session.features.list));
+	const reviewGate = $derived(
+		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true, off: !ai })
+	);
+	const ideasGate = $derived(
+		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: false, off: !ai })
+	);
 	const anchoring = $derived(review ? anchorAnnotations(draft.text, review.annotations, originals) : null);
 	const outdated = $derived(review ? isOutdated(draft.text, review) : false);
 	const correctionsList = $derived(review && anchoring ? corrections(review, anchoring) : []);

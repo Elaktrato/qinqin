@@ -32,7 +32,7 @@ import { FIRST_RUN_LANGUAGES, inlineMessages, pickMessages } from './generate';
 const catalogue = (lang: string) => readLanguage(lang);
 const messages = pickMessages(Object.fromEntries(FIRST_RUN_LANGUAGES.map((l) => [l, catalogue(l)])));
 const page = inlineMessages(readFileSync(join(process.cwd(), 'src/firstrun/index.html'), 'utf8'), messages);
-const answer = { app: 'qinqin', version: '0.7.0', contract: 2, bridge: { level: 1, features: [] } };
+const answer = { app: 'qinqin', contract: 2, bridge: { level: 1, features: [] } };
 
 async function load(search = ''): Promise<void> {
 	vi.resetModules();
@@ -76,13 +76,13 @@ describe('first-run screen', () => {
 		expect(document.getElementById('status')!.getAttribute('aria-live')).toBe('polite');
 	});
 
-	it('a good address: checks /api/version natively, shows the version, saves only on "Open qinqin"', async () => {
+	it('a good address: checks /api/version natively, says it found qinqin, saves only on "Open qinqin"', async () => {
 		http.get.mockResolvedValue({ status: 200, url: 'https://q.example.org/api/version', data: answer });
 		await load();
 		await enter('q.example.org/study?x=1');
 		await vi.waitFor(() => expect(buttons()).toEqual(['Open qinqin']));
 		expect(http.get.mock.calls[0][0]).toMatchObject({ url: 'https://q.example.org/api/version' });
-		expect(text('notes')).toContain('Found qinqin 0.7.0. Secure connection');
+		expect(text('notes')).toContain('Found a qinqin server. Secure connection');
 		expect(text('notes')).toContain('Only the server');
 		// One primary: Open takes Continue's place.
 		expect(document.getElementById('connect')!.hidden).toBe(true);

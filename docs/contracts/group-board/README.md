@@ -1,8 +1,8 @@
-# Weekly group board (contract 209)
+# Weekly group board (contract 219)
 
 The members of a group who opt in see each other's week: days active, reviews and study minutes, each a small
 leaderboard. Server: `server/internal/groupboard` (who is on a board, the week ranges, the ranking),
-`server/internal/api/handlers_group_board.go`; migration 138.
+`server/internal/api/handlers_group_board.go`; migration 140.
 
 Files: `api.json` (the answers, the week ranges and the ranking cases).
 

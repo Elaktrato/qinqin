@@ -109,6 +109,14 @@ export class PopupModel {
 		return true;
 	}
 
+	/** openReport opens Report a problem on the learner's server (docs/contracts/problem-reports/); false without one. */
+	async openReport(): Promise<boolean> {
+		const server = this.#settings.server;
+		if (server === '') return false;
+		await this.#deps.browser.openTab(`${server}/settings?tab=report`);
+		return true;
+	}
+
 	/** search opens the word on the learner's server in a new tab; false (nothing opened) for a blank word. */
 	async search(query: string): Promise<boolean> {
 		const url = searchUrl(this.#settings.server, query);

@@ -268,11 +268,75 @@ func (s *studyAPI) handleTranscribe(w http.ResponseWriter, r *http.Request) {
 		Model: reply.Model, Source: pick.source})
 }
 
-// hearFresh takes the hearing lane, resolves the key and makes the one
-// transcription; it is recorded like every AI call (and on the server's
+// pieceText is POST /api/hearing/subtitles's answer.
+type pieceText struct {
+	Text         string    `json:"text"`
+	Provider     string    `json:"provider"`
+	ProviderName string    `json:"providerName"`
+	Model        string    `json:"model"`
+	Source       ai.Source `json:"source"`
+}
+
+// handleSubtitlePiece serves POST /api/hearing/subtitles (multipart: file,
+// a 16 kHz mono WAV of at most 30 s; workspace): one piece of an audio or
+// video file on the learner's device, which the web app cuts at pauses to
+// make the file's subtitles itself (docs/contracts/hearing/README.md
+// "Automatic subtitles"). The piece is written down by the provider
+// hearingChoice picks, in the subtitles lane (450 an hour, one in
+// flight), and answered as text; nothing is stored here, and the web app
+// imports the finished subtitles as a video text (so the route is gated by
+// uploadTexts, as the import is).
+func (s *studyAPI) handleSubtitlePiece(w http.ResponseWriter, r *http.Request) {
+	u := userOf(r)
+	up, err := intake.Receive(w, r, intake.SubtitlePiece, "")
+	if err != nil {
+		writeUploadError(w, r, err)
+		return
+	}
+	wsID, ok := parseWorkspaceID(formField(up, r, "workspace"))
+	if !ok {
+		writeError(w, http.StatusBadRequest, "bad_request", "Form field \"workspace\" with a workspace id required.")
+		return
+	}
+	lang, ok := s.recognizeLanguage(w, r, u.ID, wsID)
+	if !ok {
+		return
+	}
+	switch _, err := hearing.CheckPieceWAV(up.Data); {
+	case errors.Is(err, hearing.ErrTooShort):
+		writeError(w, http.StatusUnprocessableEntity, "recording_too_short", "That piece is too short to write down.")
+		return
+	case errors.Is(err, hearing.ErrTooLong):
+		writeError(w, http.StatusRequestEntityTooLarge, "recording_too_long", "That piece is longer than 30 seconds.")
+		return
+	case err != nil:
+		writeError(w, http.StatusUnsupportedMediaType, "unsupported_audio", "Send the piece as a 16 kHz mono WAV.")
+		return
+	}
+	pick, err := s.hearingChoice(r.Context(), u.ID)
+	if err != nil {
+		writeAIError(w, r, err)
+		return
+	}
+	reply, err := s.hearFresh(r, u.ID, pick, ai.HearRequest{Audio: up.Data, Language: lang, Media: true})
+	if err != nil {
+		writeAIError(w, r, err)
+		return
+	}
+	w.Header().Set("Cache-Control", "no-store")
+	writeJSON(w, http.StatusOK, pieceText{Text: hearing.CleanPiece(reply.Text), Provider: pick.spec.ID, ProviderName: pick.spec.Name,
+		Model: reply.Model, Source: pick.source})
+}
+
+// hearFresh takes the hearing lane (the subtitles lane for a piece of a
+// file), resolves the key and makes the one transcription; it is recorded like every AI call (and on the server's
 // budget with its key). Neither the recording nor the answer is logged.
 func (s *studyAPI) hearFresh(r *http.Request, userID int64, pick hearingPick, req ai.HearRequest) (ai.HearReply, error) {
-	release, err := s.ai.Limiter.AcquireHearing(r.Context(), userID)
+	acquire, kind := s.ai.Limiter.AcquireHearing, ai.KindHear
+	if req.Media {
+		acquire, kind = s.ai.Limiter.AcquireSubtitles, ai.KindSubtitles
+	}
+	release, err := acquire(r.Context(), userID)
 	if err != nil {
 		return ai.HearReply{}, err
 	}
@@ -294,7 +358,7 @@ func (s *studyAPI) hearFresh(r *http.Request, userID int64, pick hearingPick, re
 	ctx, cancel := context.WithTimeout(context.WithoutCancel(r.Context()), aiProviderTimeout)
 	defer cancel()
 	reply, err := hearer.Hear(ctx, creds, req)
-	s.recordAICalls(ctx, userID, ai.KindHear, spec.ID, pick.model, pick.source, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
+	s.recordAICalls(ctx, userID, kind, spec.ID, pick.model, pick.source, ai.CallResult{Model: reply.Model, Usage: reply.Usage}, err)
 	if err != nil {
 		// Never err.Error(): provider errors can carry request details.
 		log.Printf("ai hear failed: provider=%s code=%q", spec.ID, ai.Code(err))

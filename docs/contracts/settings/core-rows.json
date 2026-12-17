@@ -255,30 +255,21 @@
  "activityView": [
   {
    "name": "a version 1 view",
-   "note": "scope and hidden types as stored",
+   "note": "the scope as stored",
    "value": {
     "version": 1,
-    "scope": "all",
-    "hidden": [
-     "review",
-     "read"
-    ]
+    "scope": "all"
    },
    "expect": {
-    "scope": "all",
-    "hidden": [
-     "review",
-     "read"
-    ]
+    "scope": "all"
    }
   },
   {
    "name": "no row",
-   "note": "the default: this workspace, nothing hidden",
+   "note": "the default: this workspace",
    "value": null,
    "expect": {
-    "scope": "workspace",
-    "hidden": []
+    "scope": "workspace"
    }
   },
   {
@@ -286,14 +277,10 @@
    "note": "only version 1 is read (a newer row is not read leniently)",
    "value": {
     "version": 2,
-    "scope": "all",
-    "hidden": [
-     "read"
-    ]
+    "scope": "all"
    },
    "expect": {
-    "scope": "workspace",
-    "hidden": []
+    "scope": "workspace"
    }
   },
   {
@@ -301,33 +288,24 @@
    "note": "scope is all or workspace",
    "value": {
     "version": 1,
-    "scope": "everything",
-    "hidden": []
+    "scope": "everything"
    },
    "expect": {
-    "scope": "workspace",
-    "hidden": []
+    "scope": "workspace"
    }
   },
   {
-   "name": "non-string and repeated hidden entries drop",
-   "note": "hidden is a list of distinct type strings",
+   "name": "an old hidden list is ignored",
+   "note": "every activity type counts; the type filter is gone",
    "value": {
     "version": 1,
-    "scope": "workspace",
+    "scope": "all",
     "hidden": [
-     "read",
-     3,
-     "read",
-     "journal"
+     "read"
     ]
    },
    "expect": {
-    "scope": "workspace",
-    "hidden": [
-     "read",
-     "journal"
-    ]
+    "scope": "all"
    }
   }
  ]

@@ -58,6 +58,7 @@ describe('admin sections (#367)', () => {
 			'defaults',
 			'storage',
 			'reports',
+			'problems',
 			'announcements',
 			'inactivity',
 			'branding'
@@ -69,6 +70,7 @@ describe('admin sections (#367)', () => {
 			people: 14,
 			waitingSignUps: 2,
 			openReports: 0,
+			newProblems: 3,
 			healthToCheck: 1,
 			storageBytes: 2048
 		});
@@ -77,6 +79,8 @@ describe('admin sections (#367)', () => {
 		expect(tile('signups').badge).toBe('2');
 		expect(tile('signups').badgeLabel).toMatch(/2/);
 		expect(tile('reports').badge).toBeUndefined();
+		expect(tile('problems').badge).toBe('3');
+		expect(tile('problems').badgeLabel).toBe('3 new problem reports');
 		expect(tile('health').badge).toBe('1');
 		expect(tile('storage').badge).toBe(formatSize(2048));
 		expect(tile('packs').href).toBe('/settings?tab=admin&section=packs');

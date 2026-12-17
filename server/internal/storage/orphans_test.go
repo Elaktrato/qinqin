@@ -20,7 +20,8 @@ func TestOrphanPackRows(t *testing.T) {
 	}
 	// A dictionary uninstalled with its senses left live; a sense of a
 	// dictionary row that is gone; a component and licence texts of no pack;
-	// a tombstoned sentence of an uninstalled pack is not an orphan.
+	// a tombstoned sentence of an uninstalled pack is not an orphan, nor are
+	// the key words of an uninstalled grammar pack's tombstoned lesson.
 	exec(t, f.db, `UPDATE dictionaries SET deleted_at = ? WHERE id = ?`, ts, f.dictA)
 	entry := exec(t, f.db, `INSERT INTO entries (language, kind, ext_key, updated_at) VALUES ('zh', 'word', 'k2', ?)`, ts)
 	exec(t, f.db, `INSERT INTO senses (entry_id, dictionary_id, ord, glosses, updated_at) VALUES (?, 4242, 0, '["x"]', ?)`, entry, ts)
@@ -32,6 +33,11 @@ func TestOrphanPackRows(t *testing.T) {
 		VALUES ('old', 'zh', 'Old', '1', 'CC0', 'x', ?, ?)`, ts, ts)
 	exec(t, f.db, `INSERT INTO sentences (entry_id, source_pack, hanzi, pinyin, translation, updated_at, deleted_at)
 		VALUES (?, 'old', '你好', 'ni hao', 'hello', ?, ?)`, entry, ts, ts)
+	gp := exec(t, f.db, `INSERT INTO grammar_packs (pack_id, name, version, language, license, attribution, levels_json, updated_at, deleted_at)
+		VALUES ('old-grammar', 'G', '1', 'zh', 'CC0', 'x', '[]', ?, ?)`, ts, ts)
+	lesson := exec(t, f.db, `INSERT INTO grammar_lessons (pack_id, lesson_id, level_id, ord, title, summary, content_json, updated_at, deleted_at)
+		VALUES (?, 'shi', 'l1', 0, 'T', 'S', '{}', ?, ?)`, gp, ts, ts)
+	exec(t, f.db, `INSERT INTO grammar_lesson_words (lesson_id, word, ord) VALUES (?, '是', 0)`, lesson)
 	got, err = OrphanPackRows(ctx, f.db)
 	if err != nil {
 		t.Fatal(err)

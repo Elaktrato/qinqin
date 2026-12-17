@@ -11,7 +11,9 @@ Server: `server/internal/hearing` (the WAV check, the cleaning of an answer, the
 
 Fixture: `hearing.json`. Go: `server/internal/hearing/contract_test.go` (limits, comparison, cleaning) and
 `server/internal/api/handlers_hearing_test.go` (the routes); web: `apps/web/src/lib/speaking/hearing.contract.test.ts`
-(limits, the names of the statuses, the form) and `HearingCheck.dom.test.ts`.
+(limits, the names of the statuses, the form) and `HearingCheck.dom.test.ts`; automatic subtitles:
+`apps/web/src/lib/features/reader/video/autoPieces.contract.test.ts` (the piece limits and the form) and
+`server/internal/api/handlers_hearing_subtitles_test.go`.
 
 ## Routes
 
@@ -20,6 +22,7 @@ A signed-in user (never an access token); another user's or an unknown workspace
 | Route | |
 | --- | --- |
 | `GET /api/hearing?workspace=` | whether a take can be checked: `{available, reason, provider, providerName, model, source}` (`capabilities` in the fixture); `reason` is the error code `POST` would answer (`no_hearing`, `permission_denied`, `ai_disabled`, ...), `""` when available |
+| `POST /api/hearing/subtitles` | multipart: `file` (one piece of an audio or video file, below), `workspace`; answers `{text, provider, providerName, model, source}` |
 | `POST /api/hearing` | multipart: `file` (the take), `workspace`, `text` (what the learner meant to say, 1 to 100 code points with at least one unit), `reading` (optional: its pinyin or kana, at most 800; used only when it fits the text, one pinyin syllable a Han character or kana, else the server's dictionaries give the reading) |
 
 The answer (`answer` in the fixture; every key always present; `Cache-Control: no-store`):
@@ -100,3 +103,34 @@ Japanese hints.
 These hints come from what a speech recogniser wrote down, so they are a first, cheap version of sound-level
 scoring. A phoneme recogniser on the learner's own server would score sounds directly: the research spike is in
 [Pronunciation scoring research](../../wiki/Pronunciation-scoring-research.md).
+
+## Automatic subtitles
+
+The video page (`/reader/video`, #470) plays an audio file (a podcast) as well as a video, and a file without a
+subtitle file can have its subtitles **written automatically** by the same recogniser that checks a take. The page
+names the provider and the model, and says what is sent, before anything is. Web:
+`apps/web/src/lib/features/reader/video/` (`autoDecode.ts`, `autoPieces.ts`, `autoLines.ts`, `autoSubtitles.ts`,
+`AutoSubtitles.svelte`); server: `handleSubtitlePiece` in `handlers_hearing.go`.
+
+- **On the device.** The browser decodes the file's sound to 16 kHz mono (an MP3 a few MB at a time, cut between its
+  frames, whose sample counts say where each part starts; any other file whole). The sound is cut into **pieces** at
+  pauses: a frame of 20 ms is speech when it is 12 dB above the quiet floor (the 5th percentile of the levels; at most
+  6 dB under the median; at least -55 dBFS), gaps under 250 ms are no pause, speech under 100 ms is dropped. A piece
+  ends in the middle of the longest silence between 15 and 28 s (else at the quietest 200 ms there) and is trimmed to
+  its speech with 200 ms around it; a piece without speech is not sent. Limits: an MP3 of up to 2 hours, another file
+  of up to 30 minutes and 250 MB (decoded whole, at the file's own rate before resampling; so is a file named .mp3 whose first read holds no MP3 frames). Each cut
+  looks at the next minute of sound only.
+- **The route** (`subtitles` in the fixture): the piece is the same WAV as a take, 0.3 to 30 s, at most 961,024
+  bytes (intake rule `subtitlePiece`); the same refusals (415 `unsupported_audio`, 422 `recording_too_short`, 413
+  `recording_too_long`). The provider is the one `hearingChoice` picks; only the piece and the language are sent
+  (Gemini is asked for the spoken words with their punctuation, no timestamps or notes; OpenAI-compatible endpoints
+  get no prompt). The answer is cleaned as a take's, at most 1,000 code points. An AI call of kind `subtitles` on its
+  own lane: 450 an hour (`ai.SubtitlesHourlyLimit`), one in flight, apart from the checks' 120; with the server's
+  key it counts on the person's budget. Gated by `uploadTexts`. Nothing is stored.
+- **The lines.** The web app splits a piece's text after each sentence end (`。！？!?…；;`, a full stop before a space,
+  a line break) and splits a line with more than 28 letters (Chinese, Japanese, Korean, Thai, Lao, Khmer, Burmese) or
+  80 (others) at the comma nearest its middle, else a space, else in half. Each line takes its letters' share of the
+  piece's speech still left (pauses skipped); an edge between two lines within 1 s (or a quarter of the line) of a
+  pause moves to it, when that leaves the lines after it at least half their share. Lines never overlap. The lines of
+  all pieces become a WebVTT file that the page imports like a chosen one (`library/README.md` "Video texts"); a
+  file whose name and length match a video text already in the library opens that text instead of writing again.

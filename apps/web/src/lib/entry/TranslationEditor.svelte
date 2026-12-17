@@ -7,6 +7,8 @@
 	import type { Sentence } from '#lib/api/types.ts';
 	import { MAX_TRANSLATION_RUNES, cleanTranslation } from '#lib/features/flashcards/cards/readSentence.ts';
 	import Button from '#lib/ui/Button.svelte';
+	import { existingApp } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import Field from '#lib/ui/Field.svelte';
 
 	// The translation of one of the learner's own sentences (#184): shown with
@@ -24,6 +26,8 @@
 		onsaved: (s: Sentence) => void;
 	} = $props();
 
+	// Without the app (a card rendered on its own) the AI switch reads as on.
+	const app = existingApp();
 	let editing = $state(false);
 	let draft = $state('');
 	let busy = $state<'' | 'save' | 'ai'>('');
@@ -107,9 +111,12 @@
 			<Button disabled={busy !== ''} onclick={() => void startEdit()}>
 				{sentence.translation ? t('entry.translation.edit') : t('entry.translation.add')}
 			</Button>
-			<Button disabled={busy !== ''} aria-busy={busy === 'ai'} onclick={() => void askAi()}>
-				{busy === 'ai' ? t('entry.translation.aiWorking') : t('entry.translation.ai')}
-			</Button>
+			<!-- Not offered while the learner's AI switch is off (Settings → Features); "Translated by AI" stays. -->
+			{#if aiOn(app?.session?.features.list ?? [])}
+				<Button disabled={busy !== ''} aria-busy={busy === 'ai'} onclick={() => void askAi()}>
+					{busy === 'ai' ? t('entry.translation.aiWorking') : t('entry.translation.ai')}
+				</Button>
+			{/if}
 		</div>
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	{/if}

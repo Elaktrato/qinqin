@@ -120,7 +120,7 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
 - **Normalised text** (`normalize`, `whitespace`): every run of the listed whitespace characters becomes one space and
   the ends are trimmed; nothing else is folded (punctuation, width, case). Clients post the normalised text.
 - **The same sentence** (`same`): the first sentence of the entry the learner sees (`GET /api/entries/{id}`:
-  pack sentences, then their own, AI examples included) whose normalised text is equal. The server applies the same
+  their own, AI examples included, then pack sentences) whose normalised text is equal. The server applies the same
   rule: `POST /api/entries/{id}/sentences` answers **200 with the existing sentence** when there is one, else stores
   the text (201).
 - **The plan** (`plan`), from the entry's sentences and the workspace's cards: `none` (a character, no sentence, or
@@ -140,8 +140,9 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
   action).
 - **Removal** (`remove`): `DELETE /api/entries/{id}/sentences/{sentenceId}` deletes any own sentence (a tombstone);
   `?reason=` is for AI examples only (400 on another own sentence); pack sentences and other users' are 404. A
-  client then tombstones the `sentence` cards of that sentence (every row with that `cardKey`) in each workspace of
-  the entry's language; their reviews stay in the log. A removed sentence is not remembered: meeting it again saves it
+  client then tombstones the `read` cards of that sentence and the `sentence` cards pinned to it (every row with that
+  `cardKey`) in each workspace of the entry's language; their reviews stay in the log. The word's first `sentence`
+  card rotates (`cards/README.md`, "Word salad") and stays: the sentence just leaves its rotation. A removed sentence is not remembered: meeting it again saves it
   again.
 
 ## Real-app check (#68, 2026-11-16, API only)

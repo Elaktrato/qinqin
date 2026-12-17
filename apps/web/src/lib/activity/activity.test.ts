@@ -17,12 +17,8 @@ import { studyDay } from '../time/studyDay';
 const NOW = new Date('2026-11-13T12:00:00Z');
 const UTC = studyDay([]);
 const TOKYO = studyDay([{ zone: 'Asia/Tokyo', from: null }]);
-const fold = (
-	r: ActivityResponse,
-	v: { workspace: number | null; hidden: readonly string[] },
-	now: Date = NOW,
-	days?: number
-) => foldActivity(r, v, UTC, now, days);
+const fold = (r: ActivityResponse, v: { workspace: number | null }, now: Date = NOW, days?: number) =>
+	foldActivity(r, v, UTC, now, days);
 
 const SOURCES: ActivitySource[] = [
 	{
@@ -54,7 +50,7 @@ const cell = (day: string, workspace: number, type: string, points: number, raw 
 	raw
 });
 
-const ALL = { workspace: null, hidden: [] as string[] };
+const ALL = { workspace: null };
 
 describe('foldActivity', () => {
 	const cells = [
@@ -82,12 +78,12 @@ describe('foldActivity', () => {
 	});
 
 	it('keeps only one workspace for a workspace scope', () => {
-		const day = fold(resp(cells), { workspace: 3, hidden: [] }, NOW).get('2026-11-13')!;
+		const day = fold(resp(cells), { workspace: 3 }, NOW).get('2026-11-13')!;
 		expect(day.total).toBe(12);
 		expect(day.bySource).toEqual({ review: 9, read: 3 });
 		expect(day.raw).toEqual({ review: 9, read: 900 });
 		expect(day.byWorkspace).toEqual({});
-		expect(fold(resp(cells), { workspace: 3, hidden: [] }, NOW).get('2026-11-12')!.total).toBe(0);
+		expect(fold(resp(cells), { workspace: 3 }, NOW).get('2026-11-12')!.total).toBe(0);
 	});
 
 	it('sums all workspaces and fills byWorkspace', () => {
@@ -97,14 +93,6 @@ describe('foldActivity', () => {
 		expect(day.bySource).toEqual({ review: 11, read: 3 });
 		expect(day.byWorkspace).toEqual({ 3: 12, 4: 2 });
 		expect(map.get('2026-11-12')!.byWorkspace).toEqual({ 4: 1 });
-	});
-
-	it('removes hidden types from totals and bySource', () => {
-		const day = fold(resp(cells), { workspace: null, hidden: ['read'] }, NOW).get('2026-11-13')!;
-		expect(day.total).toBe(11);
-		expect(day.bySource).toEqual({ review: 11 });
-		expect(day.raw).toEqual({ review: 11 });
-		expect(day.byWorkspace).toEqual({ 3: 9, 4: 2 });
 	});
 
 	it('ignores unknown types and cells outside the window', () => {
@@ -151,7 +139,7 @@ describe('dayTooltip', () => {
 	it('uses the rules own wording', () => {
 		const day = fold(
 			resp([cell('2026-11-13', 3, 'review', 9), cell('2026-11-13', 3, 'read', 3, 900)]),
-			{ workspace: 3, hidden: [] },
+			{ workspace: 3 },
 			NOW
 		).get('2026-11-13')!;
 		expect(dayTooltip(day, SOURCES, names)).toBe(
@@ -180,9 +168,7 @@ describe('dayTooltip', () => {
 	});
 
 	it('with a stage appends the stage phrase, and today', () => {
-		const day = fold(resp([cell('2026-11-13', 3, 'review', 9)]), { workspace: 3, hidden: [] }, NOW).get(
-			'2026-11-13'
-		)!;
+		const day = fold(resp([cell('2026-11-13', 3, 'review', 9)]), { workspace: 3 }, NOW).get('2026-11-13')!;
 		const stage = {
 			stage: 'bud' as const,
 			status: 'open' as const,
@@ -190,14 +176,14 @@ describe('dayTooltip', () => {
 			amount: 21,
 			target: 50
 		};
-		expect(dayTooltip(day, SOURCES, names, false, { stage })).toBe(
+		expect(dayTooltip(day, SOURCES, names, { stage })).toBe(
 			'2026-11-13: 9 points — 9 flashcard reviews · 21 of 50 — Bud'
 		);
-		expect(dayTooltip(day, SOURCES, names, false, { stage, today: true })).toBe(
+		expect(dayTooltip(day, SOURCES, names, { stage, today: true })).toBe(
 			'2026-11-13: 9 points — 9 flashcard reviews · 21 of 50 — Bud · today'
 		);
-		const empty = fold(resp([]), { workspace: 3, hidden: [] }, NOW).get('2026-11-13')!;
-		expect(dayTooltip(empty, SOURCES, names, false, { stage: { ...stage, stage: 'soil', amount: 0 } })).toBe(
+		const empty = fold(resp([]), { workspace: 3 }, NOW).get('2026-11-13')!;
+		expect(dayTooltip(empty, SOURCES, names, { stage: { ...stage, stage: 'soil', amount: 0 } })).toBe(
 			'2026-11-13: no activity · 0 of 50 — Nothing yet'
 		);
 	});
@@ -205,18 +191,13 @@ describe('dayTooltip', () => {
 	it('foldRange folds any window, not only the one ending today', () => {
 		const map = foldRange(
 			resp([cell('2026-10-31', 3, 'review', 2), cell('2026-11-01', 3, 'review', 1)]),
-			{ workspace: 3, hidden: [] },
+			{ workspace: 3 },
 			'2026-10-01',
 			'2026-10-31'
 		);
 		expect(map.size).toBe(31);
 		expect(map.get('2026-10-31')?.total).toBe(2);
 		expect(map.has('2026-11-01')).toBe(false);
-	});
-
-	it('says hidden, not no activity, when every type is hidden', () => {
-		const day = fold(resp([]), ALL, NOW).get('2026-11-13')!;
-		expect(dayTooltip(day, SOURCES, names, true)).toBe('2026-11-13: all activity types hidden');
 	});
 
 	it('reports an empty day', () => {
@@ -353,7 +334,7 @@ describe('vacation marks', () => {
 			period('B', '2026-11-12', '2026-11-12', { workspaces: [2] })
 		];
 		const marks = vacationMarks(periods, [1, 2], null, UTC, NOW);
-		const map = foldActivity(empty, { workspace: null, hidden: [] }, UTC, NOW, HEATMAP_DAYS, marks);
+		const map = foldActivity(empty, { workspace: null }, UTC, NOW, HEATMAP_DAYS, marks);
 		const names = (id: number) => (id === 2 ? '日本語' : '中文');
 		expect(map.get('2026-11-10')?.vacation).toBe('all');
 		expect(map.get('2026-11-12')?.vacation).toBe('some');

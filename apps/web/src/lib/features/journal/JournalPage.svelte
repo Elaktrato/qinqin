@@ -23,6 +23,8 @@
 	import { journalHref, parseJournalRoute } from './route';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
+	import { AI_ID, aiOn } from '#lib/features/index.ts';
+	import FeatureGate from '#lib/features/FeatureGate.svelte';
 	const session = useSession();
 
 	let { rest }: { rest: string } = $props();
@@ -36,7 +38,11 @@
 
 	const aiAvailable = $derived(capabilities ? capabilities.ai.available : capError ? false : null);
 	const aiBanner = $derived(capabilities ? bannerOf(capabilities.ai) : null);
-	const ideasGate = $derived(aiButtonGate({ available: aiAvailable, banner: aiBanner, chars: 1, forReview: false }));
+	// The learner's AI switch (Settings → Features): off, no ideas, no Talk and no AI photo reading.
+	const ai = $derived(aiOn(session.features.list));
+	const ideasGate = $derived(
+		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars: 1, forReview: false, off: !ai })
+	);
 
 	let seq = 0;
 	$effect(() => {
@@ -132,24 +138,28 @@
 	{:else if route.view === 'settings'}
 		<JournalSettingsView {workspace} />
 	{:else if route.view === 'talk'}
-		{#key workspace.id}
-			<TalkPage
-				workspaceId={workspace.id}
-				gate={ideasGate}
-				studyLang={studyLang(workspace.language) ?? workspace.language}
-				{explanationLang}
-			/>
-		{/key}
+		<FeatureGate id={AI_ID}>
+			{#key workspace.id}
+				<TalkPage
+					workspaceId={workspace.id}
+					gate={ideasGate}
+					studyLang={studyLang(workspace.language) ?? workspace.language}
+					{explanationLang}
+				/>
+			{/key}
+		</FeatureGate>
 	{:else if route.view === 'conversation'}
-		{#key `${workspace.id}:${route.id}`}
-			<ConversationView
-				workspaceId={workspace.id}
-				id={route.id}
-				studyLang={studyLang(workspace.language) ?? workspace.language}
-				{aiAvailable}
-				{aiBanner}
-			/>
-		{/key}
+		<FeatureGate id={AI_ID}>
+			{#key `${workspace.id}:${route.id}`}
+				<ConversationView
+					workspaceId={workspace.id}
+					id={route.id}
+					studyLang={studyLang(workspace.language) ?? workspace.language}
+					{aiAvailable}
+					{aiBanner}
+				/>
+			{/key}
+		</FeatureGate>
 	{:else if route.view === 'photo'}
 		{#key workspace.id}
 			<PhotoImport workspaceId={workspace.id} language={workspace.language} {capabilities} />
@@ -191,7 +201,7 @@
 						language={workspace.language}
 						currentId={null}
 						primaryNew={true}
-						onideas={openIdeas}
+						onideas={ai ? openIdeas : undefined}
 					/>
 				{/key}
 			</div>
