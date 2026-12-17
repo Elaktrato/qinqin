@@ -40,7 +40,8 @@ type jmdictStats struct {
 	entries, entriesKept int
 	senses, sensesKept   int
 	glossesKept          int
-	posCopied, ukSenses  int
+	posWritten           int // kept senses given the entry's parts of speech
+	ukFirst, ukLast      int // entries given a uk-only first or last sense
 }
 
 // buildJMdict writes the jmdict-<lang> pack of the JMdict file src into dir.
@@ -74,7 +75,7 @@ func buildJMdict(src, lang, dir string, out io.Writer) error {
 		Type:          "dictionary",
 		Language:      "ja",
 		GlossLanguage: lang,
-		License:       "CC-BY-SA-4.0",
+		License:       "CC BY-SA 4.0",
 		Attribution:   "Electronic Dictionary Research and Development Group (EDRDG), JMdict (" + l.name + " meanings)",
 		Notice: "An adaptation of JMdict by the [EDRDG](" + edrdgURL + ") ([licence](" + edrdgLicenceURL + ")): only the " +
 			l.name + " meanings are kept, and the words without one are left out.",
@@ -100,10 +101,10 @@ Upstream: %[3]s (the multilingual JMdict, %[4]s, created %[5]s)
 Licence: %[6]s
 
 Changed: only the %[1]s meanings kept. The glosses in every other language are removed, with the senses left
-without a gloss, and the entries without a %[1]s gloss are left out. So that the importer reads each kept sense as
-it reads it in the full file, a kept sense that states no part of speech gets the one it inherits from the sense
-before it (written out), and an entry whose "usually written in kana" tag (uk) stood only on a removed sense keeps it
-on a sense with that tag alone. Everything else of each entry (forms, readings, priorities, tags, cross-references)
+without a gloss, and the entries without a %[1]s gloss are left out. So that each entry imports as it does from the
+full file, a kept sense with no part of speech stated before it gets the entry's parts of speech written out, and an
+entry whose "usually written in kana" tag (uk) stood only on removed senses keeps it on a sense with that tag alone
+(first when it stood on the first sense, else last). Everything else of each entry (forms, readings, priorities, tags, cross-references)
 and the declarations at the top of the file are unchanged. Built by server/tools/glosspacks.
 
 See LICENSE in this directory for the full licence text.
@@ -116,9 +117,10 @@ func jmdictReport(l jmdictLang, st jmdictStats) string {
 - JMdict created: %s
 - Entries: %d read, %d kept (with a %s gloss)
 - Senses: %d read, %d kept, %d glosses kept
-- Kept senses given their inherited part of speech: %d
-- Entries given a uk-only sense: %d
-`, l.name, st.created, st.entries, st.entriesKept, l.name, st.senses, st.sensesKept, st.glossesKept, st.posCopied, st.ukSenses)
+- Kept senses given the entry's parts of speech: %d
+- Entries given a uk-only first sense (their first sense's uk): %d
+- Entries given a uk-only last sense (their word's uk): %d
+`, l.name, st.created, st.entries, st.entriesKept, l.name, st.senses, st.sensesKept, st.glossesKept, st.posWritten, st.ukFirst, st.ukLast)
 }
 
 // tape records the bytes an xml.Decoder reads, so the filter can copy the
@@ -157,14 +159,20 @@ func (t *tape) forget(at int64) {
 // jSense is one <sense> of the entry being read.
 type jSense struct {
 	start, end int64
-	pos        [][]byte // its own <pos> elements, raw
-	insertAt   int64    // where a <pos> goes: before its first child that follows <pos> in the DTD
-	kept       int      // glosses in the language
-	drop       []span   // glosses in other languages
+	pos        []posEl // its own <pos> elements
+	insertAt   int64   // where a <pos> goes: before its first child that follows <pos> in the DTD
+	kept       int     // glosses in the language
+	drop       []span  // glosses in other languages
 	uk         bool
 }
 
 type span struct{ from, to int64 }
+
+// posEl is one <pos> element: its entity reference ("&n;") and its raw text.
+type posEl struct {
+	name string
+	raw  []byte
+}
 
 // afterPos are the children of <sense> the DTD orders after <pos>.
 var afterPos = []string{"xref", "ant", "field", "misc", "s_inf", "lsource", "dial", "gloss", "example"}
@@ -175,13 +183,25 @@ var afterPos = []string{"xref", "ant", "field", "misc", "s_inf", "lsource", "dia
 // the DTD with its entities, the creation comment) and after the last is
 // copied as it is, and so is every kept element.
 //
-// The importer reads a sense's part of speech from the last sense that
-// states one, and an entry's uk from all its senses, glossed in the
-// language or not. So that the filtered file imports as the full one
-// does, a kept sense whose inherited part of speech would change gets it
-// written out, and an entry whose uk stood only on a removed sense gets
-// a last sense holding <misc>&uk;</misc> alone (no gloss: the importer
-// skips it but reads its tag).
+// For a non-English pack the importer (jmdictLexiconEntry in
+// internal/dict) reads three things from senses this filter removes: a
+// kept sense with no <pos> and no kept sense stating one before it gets
+// the union of the parts of speech of every sense of the entry; the
+// word's uk comes from every sense; and the first kept sense gets "uk"
+// when the entry's first sense has it. So that the filtered file imports
+// exactly as the full one does:
+//   - the first such pos-less kept sense gets the entry's parts of speech
+//     written out, when the kept senses alone would give another union
+//     (the kept senses after it inherit them, as they get the union in
+//     the full file);
+//   - an entry whose removed first sense has uk, and whose first kept
+//     sense does not, gets a first sense holding <misc>&uk;</misc> alone
+//     (no gloss: the importer skips it but reads its tag);
+//   - else an entry whose uk stood only on removed senses gets such a
+//     sense last.
+//
+// A kept sense never inherits from a removed one, so its own <pos> or the
+// one of the kept sense before it is left as it is.
 func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 	t := &tape{r: bufio.NewReaderSize(r, 1<<16)}
 	d := xml.NewDecoder(t)
@@ -197,6 +217,7 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 		child              string // the sense child being read
 		childStart         int64
 		glossLang, miscTxt string
+		posTxt             string
 	)
 	for {
 		start := d.InputOffset()
@@ -231,7 +252,7 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 				cur = &jSense{start: start, insertAt: -1}
 				senses = append(senses, cur)
 			case depth == 4 && cur != nil:
-				child, childStart, miscTxt, glossLang = x.Name.Local, start, "", ""
+				child, childStart, miscTxt, glossLang, posTxt = x.Name.Local, start, "", "", ""
 				if cur.insertAt < 0 && slices.Contains(afterPos, child) {
 					cur.insertAt = lineStart(t, start)
 				}
@@ -242,22 +263,25 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 				}
 			}
 		case xml.CharData:
-			if depth == 4 && child == "misc" {
+			switch {
+			case depth == 4 && child == "misc":
 				miscTxt += string(x)
+			case depth == 4 && child == "pos":
+				posTxt += string(x)
 			}
 		case xml.EndElement:
 			switch {
 			case depth == 4 && cur != nil:
 				switch child {
 				case "pos":
-					cur.pos = append(cur.pos, bytes.Clone(t.slice(childStart, end)))
+					cur.pos = append(cur.pos, posEl{name: strings.TrimSpace(posTxt), raw: bytes.Clone(t.slice(childStart, end))})
 				case "misc":
 					cur.uk = cur.uk || strings.TrimSpace(miscTxt) == "&uk;"
 				case "gloss":
 					if glossLang == code || (glossLang == "" && code == "eng") {
 						cur.kept++
 					} else {
-						cur.drop = append(cur.drop, wholeLines(t, childStart, end))
+						cur.drop = append(cur.drop, span{childStart, end})
 					}
 				}
 				child = ""
@@ -301,15 +325,16 @@ func writeEntry(w io.Writer, t *tape, st *jmdictStats, prevEnd, entryStart, endT
 	st.entries++
 	st.senses += len(senses)
 	var (
-		edits              []edit
-		inherited, written [][]byte // the pos the full file and the filtered file give a sense without its own
-		keptUK, droppedUK  bool
-		kept               int
+		edits             []edit
+		allPos, keptPos   []posEl // the parts of speech of every sense and of the kept ones, first seen first
+		stated            bool    // a kept sense states a part of speech
+		leading           *jSense // the first kept sense with none stated before or on it
+		firstKept         *jSense
+		keptUK, droppedUK bool
+		kept              int
 	)
 	for _, s := range senses {
-		if len(s.pos) > 0 {
-			inherited = s.pos
-		}
+		allPos = addPos(allPos, s.pos)
 		if s.kept == 0 {
 			droppedUK = droppedUK || s.uk
 			sp := wholeLines(t, s.start, s.end)
@@ -319,13 +344,19 @@ func writeEntry(w io.Writer, t *tape, st *jmdictStats, prevEnd, entryStart, endT
 		kept++
 		st.glossesKept += s.kept
 		keptUK = keptUK || s.uk
-		if len(s.pos) == 0 && !slices.EqualFunc(inherited, written, bytes.Equal) {
-			edits = append(edits, edit{from: s.insertAt, to: s.insertAt, text: append(bytes.Join(inherited, []byte("\n")), '\n')})
-			st.posCopied++
+		if firstKept == nil {
+			firstKept = s
 		}
-		written = inherited
+		keptPos = addPos(keptPos, s.pos)
+		if len(s.pos) > 0 {
+			stated = true
+		} else if !stated && leading == nil {
+			leading = s
+		}
 		for _, g := range s.drop {
-			edits = append(edits, edit{from: g.from, to: g.to})
+			// Widened here, once the newline after the gloss is read.
+			sp := wholeLines(t, g.from, g.to)
+			edits = append(edits, edit{from: sp.from, to: sp.to})
 		}
 	}
 	if kept == 0 {
@@ -333,10 +364,24 @@ func writeEntry(w io.Writer, t *tape, st *jmdictStats, prevEnd, entryStart, endT
 	}
 	st.entriesKept++
 	st.sensesKept += kept
-	if droppedUK && !keptUK {
+	if leading != nil && !slices.EqualFunc(allPos, keptPos, func(a, b posEl) bool { return a.name == b.name }) {
+		var text []byte
+		for _, p := range allPos {
+			text = append(append(text, p.raw...), '\n')
+		}
+		edits = append(edits, edit{from: leading.insertAt, to: leading.insertAt, text: text})
+		st.posWritten++
+	}
+	const ukSense = "<sense>\n<misc>&uk;</misc>\n</sense>\n"
+	switch first := senses[0]; {
+	case first.kept == 0 && first.uk && !firstKept.uk:
+		at := lineStart(t, first.start)
+		edits = append(edits, edit{from: at, to: at, text: []byte(ukSense)})
+		st.ukFirst++
+	case droppedUK && !keptUK:
 		at := lineStart(t, endTag)
-		edits = append(edits, edit{from: at, to: at, text: []byte("<sense>\n<misc>&uk;</misc>\n</sense>\n")})
-		st.ukSenses++
+		edits = append(edits, edit{from: at, to: at, text: []byte(ukSense)})
+		st.ukLast++
 	}
 	// Insertions before removals at the same offset: a <pos> goes in
 	// front of a removed gloss that starts its line.
@@ -361,6 +406,16 @@ func writeEntry(w io.Writer, t *tape, st *jmdictStats, prevEnd, entryStart, endT
 	}
 	_, err := w.Write(t.slice(at, entryEnd))
 	return err
+}
+
+// addPos adds to list the parts of speech of ps it does not hold yet.
+func addPos(list, ps []posEl) []posEl {
+	for _, p := range ps {
+		if !slices.ContainsFunc(list, func(q posEl) bool { return q.name == p.name }) {
+			list = append(list, p)
+		}
+	}
+	return list
 }
 
 // lineStart is the start of the line of offset at when only spaces and

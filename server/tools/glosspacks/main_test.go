@@ -86,16 +86,26 @@ func TestJMdictSpanish(t *testing.T) {
 			t.Errorf("output keeps %q:\n%s", gone, xml)
 		}
 	}
-	// The kept sense of 学校 states the part of speech it inherited from
-	// the removed English sense; いる keeps its uk on a gloss-less sense.
+	// The first kept sense of 学校 states the entry's parts of speech, which
+	// it gets from the removed English sense in the full file; いる keeps
+	// its first sense's uk on a gloss-less first sense, 上げる its word's
+	// uk on a gloss-less last sense, and its kept senses after a stated
+	// part of speech are left as they are.
 	if !strings.Contains(xml, "<sense>\n<pos>&n;</pos>\n<gloss xml:lang=\"spa\">escuela</gloss>") {
-		t.Errorf("学校 sense without its inherited pos:\n%s", xml)
+		t.Errorf("学校 sense without the entry's pos:\n%s", xml)
 	}
-	if !strings.Contains(xml, "<sense>\n<pos>&v1;</pos>\n<pos>&vi;</pos>\n<gloss xml:lang=\"spa\">estar") ||
-		!strings.Contains(xml, "<sense>\n<misc>&uk;</misc>\n</sense>\n</entry>") {
-		t.Errorf("いる sense:\n%s", xml)
+	if !strings.Contains(xml, "</r_ele>\n<sense>\n<misc>&uk;</misc>\n</sense>\n<sense>\n<pos>&v1;</pos>\n<pos>&vi;</pos>\n<gloss xml:lang=\"spa\">estar") {
+		t.Errorf("いる senses:\n%s", xml)
 	}
-	for _, want := range []string{"4 read, 2 kept", "10 read, 2 kept, 3 glosses kept", "part of speech: 2", "uk-only sense: 1"} {
+	if !strings.Contains(xml, "<sense>\n<pos>&v1;</pos>\n<pos>&vt;</pos>\n<pos>&vi;</pos>\n<pos>&n;</pos>\n<gloss xml:lang=\"spa\">subir</gloss>\n</sense>\n"+
+		"<sense>\n<pos>&n;</pos>\n<gloss xml:lang=\"spa\">subida</gloss>\n</sense>\n<sense>\n<gloss xml:lang=\"spa\">alza</gloss>\n</sense>\n"+
+		"<sense>\n<misc>&uk;</misc>\n</sense>\n</entry>") {
+		t.Errorf("上げる senses:\n%s", xml)
+	}
+	if !strings.Contains(xml, "<sense>\n<stagr>くださる</stagr>\n<pos>&v5aru;</pos>\n<pos>&vt;</pos>\n<ant>くれる</ant>") {
+		t.Errorf("下さる sense:\n%s", xml)
+	}
+	for _, want := range []string{"6 read, 4 kept", "17 read, 6 kept, 7 glosses kept", "parts of speech: 4", "first sense's uk): 2", "word's uk): 1"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("report lacks %q:\n%s", want, out)
 		}
@@ -107,7 +117,7 @@ func TestJMdictSpanish(t *testing.T) {
 	m := readManifest(t, dir)
 	want := map[string]string{
 		"id": "jmdict-es", "name": "JMdict (Spanish meanings)", "version": "2026-12-14", "type": "dictionary",
-		"language": "ja", "glossLanguage": "es", "license": "CC-BY-SA-4.0", "format": "jmdict",
+		"language": "ja", "glossLanguage": "es", "license": "CC BY-SA 4.0", "format": "jmdict",
 	}
 	for k, v := range want {
 		if m[k] != v {
@@ -131,7 +141,7 @@ func TestJMdictGerman(t *testing.T) {
 	if !strings.Contains(xml, "<ent_seq>1528300</ent_seq>") || strings.Contains(xml, "escuela") || !strings.Contains(xml, ">existieren<") {
 		t.Errorf("German output:\n%s", xml)
 	}
-	if !strings.Contains(out, "4 read, 3 kept") {
+	if !strings.Contains(out, "6 read, 5 kept") {
 		t.Errorf("report:\n%s", out)
 	}
 	if m := readManifest(t, dir); m["id"] != "jmdict-de" || m["name"] != "JMdict (German meanings)" || m["glossLanguage"] != "de" {
@@ -319,20 +329,20 @@ func TestHanDeDict(t *testing.T) {
 	if err != nil || len(es) != 4 {
 		t.Errorf("ParseCedict: %d entries, %v", len(es), err)
 	}
-	for _, w := range []string{"CC-BY-SA-2.0-DE", "2011-08-09, from the file header", "14 read, 4 entries kept (2 rewritten", "1 not entry lines, 1 without a meaning, 0 not UTF-8", "line 13: \"壞行\""} {
+	for _, w := range []string{"CC BY-SA 2.0 DE", "2011-08-09, from the file header", "14 read, 4 entries kept (2 rewritten", "1 not entry lines, 1 without a meaning, 0 not UTF-8", "line 13: \"壞行\""} {
 		if !strings.Contains(out, w) {
 			t.Errorf("report lacks %q:\n%s", w, out)
 		}
 	}
 	m := readManifest(t, dir)
 	for k, v := range map[string]string{"id": "handedict", "name": "HanDeDict", "version": "2011-08-09", "language": "zh",
-		"glossLanguage": "de", "format": "cedict", "license": "CC-BY-SA-2.0-DE", "attribution": "HanDeDict, https://handedict.zydeo.net/"} {
+		"glossLanguage": "de", "format": "cedict", "license": "CC BY-SA 2.0 DE", "attribution": "HanDeDict, https://handedict.zydeo.net/"} {
 		if m[k] != v {
 			t.Errorf("manifest %s = %q, want %q", k, m[k], v)
 		}
 	}
 	lic := string(mustRead(t, filepath.Join(dir, "LICENSE")))
-	if !strings.Contains(lic, "CC-BY-SA-2.0-DE") || !strings.Contains(lic, "https://creativecommons.org/licenses/by-sa/2.0/de/") {
+	if !strings.Contains(lic, "CC BY-SA 2.0 DE") || !strings.Contains(lic, "https://creativecommons.org/licenses/by-sa/2.0/de/") {
 		t.Errorf("LICENSE = %s", lic)
 	}
 
@@ -369,7 +379,7 @@ func TestHanDeDictLicenceAndVersion(t *testing.T) {
 		"two licences": {header: "# https://creativecommons.org/licenses/by-sa/2.0/de/\n# https://creativecommons.org/licenses/by-sa/3.0/\n",
 			version: "2026-12-16", wantErr: "two licences"},
 		"by name, no date": {header: "# Lizenz: Creative Commons Attribution-Share Alike 2.0 Germany\n", version: "2026-12-16",
-			wantLicence: "CC-BY-SA-2.0-DE", wantVersion: "2026-12-16"},
+			wantLicence: "CC BY-SA 2.0 DE", wantVersion: "2026-12-16"},
 		"no date, no flag": {header: "#! license=http://creativecommons.org/licenses/by-sa/2.0/de/\n", wantErr: "--version"},
 	}
 	for name, c := range cases {

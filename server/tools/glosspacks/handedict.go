@@ -35,11 +35,12 @@ type ccLicence struct {
 	code, version, jurisdiction string // by-sa, 2.0, de
 }
 
-// id is the licence's SPDX-like name, e.g. CC-BY-SA-2.0-DE.
+// id is the licence's name as the other dictionary manifests write it, e.g.
+// CC BY-SA 2.0 DE.
 func (l ccLicence) id() string {
-	s := "CC-" + strings.ToUpper(l.code) + "-" + l.version
+	s := "CC " + strings.ToUpper(l.code) + " " + l.version
 	if l.jurisdiction != "" {
-		s += "-" + strings.ToUpper(l.jurisdiction)
+		s += " " + strings.ToUpper(l.jurisdiction)
 	}
 	return s
 }

@@ -8,6 +8,9 @@
 <!ENTITY pn "pronoun">
 <!ENTITY rK "rarely used kanji form">
 <!ENTITY oK "word containing out-dated kanji or kanji usage">
+<!ENTITY vt "transitive verb">
+<!ENTITY v5aru "Godan verb - -aru special class">
+<!ENTITY hon "honorific or respectful (sonkeigo) language">
 <!-- JMdict created: 2026-12-14 -->
 ]>
 <JMdict>
@@ -91,6 +94,58 @@
 <pos>&n;</pos>
 <gloss>repetition mark</gloss>
 <gloss xml:lang="dut">herhalingsteken</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1000100</ent_seq>
+<k_ele>
+<keb>上げる</keb>
+</k_ele>
+<r_ele>
+<reb>あげる</reb>
+</r_ele>
+<sense>
+<pos>&v1;</pos>
+<pos>&vt;</pos>
+<gloss>to raise</gloss>
+</sense>
+<sense>
+<pos>&vi;</pos>
+<misc>&uk;</misc>
+<gloss>to rise</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">subir</gloss>
+<gloss xml:lang="ger">heben</gloss>
+</sense>
+<sense>
+<pos>&n;</pos>
+<gloss xml:lang="spa">subida</gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">alza</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1184270</ent_seq>
+<k_ele>
+<keb>下さる</keb>
+</k_ele>
+<r_ele>
+<reb>くださる</reb>
+</r_ele>
+<sense>
+<pos>&v5aru;</pos>
+<pos>&vt;</pos>
+<misc>&hon;</misc>
+<misc>&uk;</misc>
+<gloss>to give</gloss>
+</sense>
+<sense>
+<stagr>くださる</stagr>
+<ant>くれる</ant>
+<gloss xml:lang="spa">dar</gloss>
+<gloss xml:lang="ger">geben</gloss>
 </sense>
 </entry>
 </JMdict>

@@ -516,9 +516,11 @@ uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned vers
   and other languages, all under the EDRDG licence (CC BY-SA 4.0). The tool keeps each entry that has a gloss in the
   language, with only that language's glosses and the senses that keep one; forms, readings, priorities, tags,
   cross-references and the DTD with its entities are copied as they are, so the jmdict importer reads the file
-  unchanged. A kept sense that inherited its part of speech from a removed sense gets it written out, and an entry
-  whose `uk` tag stood only on a removed sense keeps it on a sense with that tag alone, so the import gives the entries
-  the full file gives. The pack is versioned by the JMdict creation date, ships the CC BY-SA 4.0 legal code as
+  unchanged. The importer reads three things of a non-English pack from senses the tool removes (the entry's parts of
+  speech, for a kept sense with none stated before it; the word's `uk`; the first sense's `uk`, which the first kept
+  sense takes), so the tool writes them back: such a kept sense gets the entry's parts of speech written out, and an
+  entry whose `uk` stood only on removed senses keeps it on a gloss-less sense holding that tag alone (first when it
+  stood on the first sense, else last). The import then gives exactly the entries the full file gives. The pack is versioned by the JMdict creation date, ships the CC BY-SA 4.0 legal code as
   `LICENSE`, and its `ATTRIBUTION.md` and manifest notice say it is an adaptation keeping only the Spanish or German
   meanings.
 - **HanDeDict.** A Chinese–German dictionary in the CC-CEDICT line format, downloaded from its site's download page
