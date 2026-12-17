@@ -1329,9 +1329,9 @@ export interface ApiAnswers {
 	};
 	'GET /api/version': {
 		app: string;
-		version: string;
 		contract: number;
 		bridge: BridgeView;
+		version?: string;
 		commit?: string;
 		buildDate?: string;
 	};

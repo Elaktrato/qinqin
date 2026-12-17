@@ -8954,7 +8954,7 @@ Uses [JournalDraft](API-Types#journaldraft).
 
 ### GET /api/version
 
-Serves GET /api/version: public, minimal; a valid full session also gets the commit and build date.
+Serves GET /api/version: public, minimal. Only a valid full session gets the release version, the commit and the build date, so a signed-out visitor cannot tell which release (and its known bugs) runs here; the contract and the bridge stay public for the Android shell's checks.
 
 Who: Public · Token: — · Owner: server
 
@@ -8963,9 +8963,9 @@ Answer 200:
 ```ts
 {
 	app: string;
-	version: string;
 	contract: number;
 	bridge: BridgeView;
+	version?: string;
 	commit?: string;
 	buildDate?: string;
 }

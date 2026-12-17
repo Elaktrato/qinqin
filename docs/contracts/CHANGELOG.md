@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The version only for signed-in users (contract 210)
+
+- **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
+  full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
+  address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
+  version).
+
 ## A story from the due words (contract 209)
 
 - **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI

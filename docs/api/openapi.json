@@ -45144,7 +45144,7 @@
 		},
 		"/api/version": {
 			"get": {
-				"description": "Serves GET /api/version: public, minimal; a valid full session also gets the commit and build date.",
+				"description": "Serves GET /api/version: public, minimal. Only a valid full session gets the release version, the commit and the build date, so a signed-out visitor cannot tell which release (and its known bugs) runs here; the contract and the bridge stay public for the Android shell's checks.",
 				"operationId": "get_api_version",
 				"responses": {
 					"200": {
@@ -45155,14 +45155,14 @@
 										"app": {
 											"type": "string"
 										},
-										"version": {
-											"type": "string"
-										},
 										"contract": {
 											"type": "number"
 										},
 										"bridge": {
 											"$ref": "#/components/schemas/BridgeView"
+										},
+										"version": {
+											"type": "string"
 										},
 										"commit": {
 											"type": "string"
@@ -45173,7 +45173,6 @@
 									},
 									"required": [
 										"app",
-										"version",
 										"contract",
 										"bridge"
 									],

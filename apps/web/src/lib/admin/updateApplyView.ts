@@ -166,7 +166,7 @@ export interface WaitOptions {
 
 export type WaitOutcome = { outcome: 'back'; version: string } | { outcome: 'timeout' } | { outcome: 'aborted' };
 
-/** Polls the public version until another version than `from` answers, the wait ends, or it is aborted. */
+/** Polls GET /api/version (signed in: only then does it name the version) until another version than `from` answers, the wait ends, or it is aborted. */
 export async function waitForVersion(o: WaitOptions): Promise<WaitOutcome> {
 	const now = o.now ?? Date.now;
 	const sleep = o.sleep ?? ((ms: number) => new Promise<void>((r) => setTimeout(r, ms)));
