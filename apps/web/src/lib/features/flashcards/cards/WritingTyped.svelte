@@ -54,24 +54,27 @@
 	}
 </script>
 
-<FaceWork>
-	<div class="entry" class:right={check?.verdict === 'right'}>
-		<Field
-			label={t('flashcards.writing.field')}
-			id="writing-answer"
-			data-testid="writing-answer"
-			autocomplete="off"
-			autocapitalize="off"
-			spellcheck="false"
-			enterkeyhint="done"
-			lang={studyLang(entry.language)}
-			bind:element={field}
-			bind:value={typed}
-			disabled={done}
-			onkeydown={onFieldKeydown}
-		/>
-	</div>
-</FaceWork>
+<!-- A card shown again under Back has no check of its own: no empty field then, only the answer. -->
+{#if !done || check !== null}
+	<FaceWork>
+		<div class="entry" class:right={check?.verdict === 'right'}>
+			<Field
+				label={t('flashcards.writing.field')}
+				id="writing-answer"
+				data-testid="writing-answer"
+				autocomplete="off"
+				autocapitalize="off"
+				spellcheck="false"
+				enterkeyhint="done"
+				lang={studyLang(entry.language)}
+				bind:element={field}
+				bind:value={typed}
+				disabled={done}
+				onkeydown={onFieldKeydown}
+			/>
+		</div>
+	</FaceWork>
+{/if}
 
 {#if done}
 	<FaceAnswer>

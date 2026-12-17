@@ -39,7 +39,7 @@ Your colour theme and adjustments (`/settings?tab=appearance`), saved to your ac
 Under Study. Hints, **Buzz on Again**, Dictation, Writing cards, Conjugation and Starter mode, each per workspace:
 
 - **Hints** (per workspace): for each kind of hint (the reading and the picture) and each card type, whether a flashcard shows it **Always**, **As a hint** (behind the Hint button or the H key) or **Never** ([Flashcards: study sessions](Flashcards-study-sessions#hints)). The choice is synced and part of your backup.
-- **Writing cards** (per workspace): **Draw the characters** (the default) on the writing pad, or **Type the word** with a keyboard or an input method (pinyin, kana), for example with a screen reader or when drawing is hard. A single card can still switch with **Type instead** or **Draw instead** ([Flashcards: study sessions](Flashcards-study-sessions#card-types), [Accessibility](Accessibility)).
+- **Writing cards** (per workspace, Chinese and Japanese): **Draw the characters** (the default) on the writing pad, or **Type the word** with a keyboard or an input method (pinyin, kana), for example with a screen reader or when drawing is hard. A single card can still switch with **Type instead** or **Draw instead** ([Flashcards: study sessions](Flashcards-study-sessions#card-types), [Accessibility](Accessibility)).
 - **Conjugation** (per workspace, Japanese only): which form families the [conjugation drill](Practice-and-drills#the-conjugation-drill) asks: polite, polite past, plain negative, plain past and て-form (on at the start), potential, volitional, conditionals (〜ば, 〜たら), passive and causative (off). Each switch is saved on its own.
 
 ## Reading aids

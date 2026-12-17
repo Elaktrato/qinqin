@@ -71,7 +71,9 @@
 	let started = $state(false);
 	const canSwitch = $derived(
 		!done &&
-			(mode === 'type' ? typed === '' : failed !== '' || (!started && position === 0 && outcomes.length === 0))
+			(mode === 'type'
+				? typed.trim() === ''
+				: failed !== '' || (!started && position === 0 && outcomes.length === 0))
 	);
 
 	// Long enough to see the finished character before the pad clears.
@@ -108,10 +110,15 @@
 	// Their `lang`: the meaning language their dictionaries share; none when they mix languages or one is unknown.
 	const glossesLang = $derived(shownGlossesLang(units, 3, dicts));
 
+	// The latest load: one that resolves after a switch to typing, or after a newer load, is dropped.
+	let loadToken = 0;
+
 	async function loadChar(index: number): Promise<void> {
+		const token = ++loadToken;
 		busy = true;
 		mistakes = 0;
 		strokeNote = '';
+		failed = '';
 		current = null;
 		try {
 			const ch = chars[index];
@@ -119,7 +126,7 @@
 				ch,
 				await loadStrokeData(session.caches.strokes, ch, undefined, entry.language)
 			);
-			if (!alive) return;
+			if (!alive || token !== loadToken || mode !== 'draw') return;
 			if (parsed === null) throw new Error(`No stroke data for ${ch}`);
 			current = parsed;
 			busy = false;
@@ -127,7 +134,7 @@
 			if (index + 1 < chars.length)
 				void loadStrokeData(session.caches.strokes, chars[index + 1], undefined, entry.language);
 		} catch {
-			fail();
+			if (token === loadToken && mode === 'draw') fail();
 		}
 	}
 
@@ -191,11 +198,15 @@
 	function reveal(): void {
 		if (busy || done || current === null) return;
 		busy = true;
+		// Shown strokes count from the press, not from the end of the animation: no switch to typing then.
+		started = true;
 		revealSignal += 1;
 	}
 
 	function hint(): void {
 		if (busy || done || current === null) return;
+		// A hint counts from the press: no switch to typing then.
+		started = true;
 		hintSignal += 1;
 	}
 
@@ -226,7 +237,8 @@
 			return;
 		}
 		mode = 'draw';
-		void loadChar(0).then(async () => {
+		// The character the pad stopped at (a later one may be the one that could not load).
+		void loadChar(position).then(async () => {
 			// Draw instead goes with the field: focus moves to Type instead (under the pad, or beside Continue when the
 			// pad could not load the character), the way back.
 			await tick();

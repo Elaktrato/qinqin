@@ -364,10 +364,55 @@ describe('WritingCard answered by typing', () => {
 		expect(document.querySelector('.work-head [data-testid="writing-switch"]')).toBeNull();
 	});
 
+	it('Show strokes or a stroke hint ends the switch at once (they count, typing would drop them)', async () => {
+		typeWorkspace('draw');
+		renderTyped();
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		await fireEvent.click(screen.getByRole('button', { name: 'Next stroke hint' }));
+		expect(screen.queryByRole('button', { name: 'Type instead' })).toBeNull();
+		cleanup();
+		renderTyped();
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		await fireEvent.click(screen.getByRole('button', { name: 'Show strokes' }));
+		expect(screen.queryByRole('button', { name: 'Type instead' })).toBeNull();
+	});
+
+	it('Draw instead after a failed load asks that character again, without the old error', async () => {
+		typeWorkspace('draw');
+		vi.mocked(loadStrokeData).mockResolvedValueOnce(null);
+		renderTyped({ chars: ['你'] });
+		await screen.findByRole('alert');
+		await fireEvent.click(screen.getByRole('button', { name: 'Type instead' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Draw instead' }));
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('a load that ends after the switch to typing leaves no error behind', async () => {
+		typeWorkspace('draw');
+		let endLoad: (v: null) => void = () => {};
+		vi.mocked(loadStrokeData).mockReturnValueOnce(new Promise((resolve) => (endLoad = resolve)));
+		renderTyped({ chars: ['你'] });
+		await fireEvent.click(screen.getByRole('button', { name: 'Type instead' }));
+		await screen.findByLabelText('Type the word');
+		endLoad(null);
+		await fireEvent.click(screen.getByRole('button', { name: 'Draw instead' }));
+		await waitFor(() => expect(screen.getByRole('img')).toBeTruthy());
+		expect(screen.queryByRole('alert')).toBeNull();
+	});
+
+	it('a typed card shown again under Back has no empty field', async () => {
+		typeWorkspace('type');
+		renderTyped({ done: true });
+		await waitFor(() => expect(document.querySelector('.face-answer')).not.toBeNull());
+		expect(screen.queryByLabelText('Type the word')).toBeNull();
+		expect(document.querySelector('.fa-word')?.textContent).toBe('你好');
+	});
+
 	it('offers no switch once the card is answered', async () => {
 		typeWorkspace('type');
 		renderTyped({ done: true });
-		await screen.findByLabelText('Type the word');
+		await waitFor(() => expect(document.querySelector('.face-answer')).not.toBeNull());
 		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
 	});
 });

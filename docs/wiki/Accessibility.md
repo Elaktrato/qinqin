@@ -6,10 +6,11 @@ read. This page lists what is there, how to study without a mouse or a pen, and 
 ## What qinqin checks
 
 Every page of the web app is checked against WCAG 2.2 level AA in CI with axe, at phone and desktop width, in qinqin
-Day and Night and, on the core screens, in Deep and both high-contrast themes. Since v0.14.0 the check also covers the
-states a page load never shows: both sides of each card type (the writing card drawn and typed), the study window, the
-reader's lookup popup and phone sheet, the account menu, the shortcuts overlay and the browser add-on's pages. Any
-finding fails the build, best-practice rules included.
+Day and Night and, on the core screens, in Deep and both high-contrast themes. The check also covers states a page
+load never shows: both sides of the Vocab, Reverse and writing cards (drawn and typed), a Word Salad card with a
+tile placed, the study window, the reader's lookup popup and phone sheet, the account menu, the shortcuts overlay and
+the browser add-on's pages. Any finding fails the build, best-practice rules included. The answer side of the other
+card types is not audited yet.
 
 No one has yet gone through qinqin with a real screen reader (NVDA, VoiceOver or TalkBack) from start to finish. Reports
 of what sounds wrong are welcome as issues.
@@ -24,7 +25,8 @@ of what sounds wrong are welcome as issues.
 - **Text**: text size, line, letter and word spacing, and a Latin font for low vision (Atkinson Hyperlegible) or
   dyslexia (OpenDyslexic), on the same screen.
 - **Reading ruler** in the reader: a band behind the line you read, also the line of the word with keyboard focus.
-- **Not colour alone**: tone colours have a tone contour under each syllable, wrong and missing characters are struck
+- **Not colour alone**: tone colours can have a tone contour under each syllable (Settings → Reading aids → Visual
+  aids → **Tone contour**, on by default), wrong and missing characters are struck
   through or underlined, and the suggested grade has a line as well as a wash.
 - **Reduced motion**: when your device asks for it, nothing slides, fades or ripples, and a writing card moves to the
   next character at once.
@@ -49,7 +51,7 @@ of what sounds wrong are welcome as issues.
 
 ## Writing without drawing
 
-The writing pad needs a mouse, a finger or a pen. When drawing is not possible for you, **type** writing cards
+Chinese and Japanese writing cards are drawn on the writing pad, which needs a mouse, a finger or a pen. When drawing is not possible for you, **type** writing cards
 instead: Settings → Study → More study options → **Writing cards** → **Type the word**, for every writing card of the
 workspace, or **Type instead** on a single card before you draw a stroke. Type the whole word with your keyboard or an
 input method (pinyin, kana) and press Enter: each character is checked and the answer marks the wrong ones

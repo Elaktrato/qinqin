@@ -7,8 +7,8 @@ import WritingSettings from './WritingSettings.svelte';
 
 let ctx: TestContext = testContext();
 
-function open(settings: Record<string, unknown> = {}) {
-	const ws: Workspace = { id: 4, language: 'zh', name: '', settings, updatedAt: 't' };
+function open(settings: Record<string, unknown> = {}, language = 'zh') {
+	const ws: Workspace = { id: 4, language, name: '', settings, updatedAt: 't' };
 	updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
 	return render(WritingSettings, { context: ctx.context });
 }
@@ -44,6 +44,14 @@ describe('Settings > Study > Writing cards (cards/writing-typed.json)', () => {
 		await waitFor(() =>
 			expect(ctx.session.workspaces.setSettings).toHaveBeenCalledWith(4, { writing: { answer: 'type' } })
 		);
+	});
+
+	it('is not offered for a language without writing cards', () => {
+		open({}, 'es');
+		expect(screen.queryByRole('heading', { name: 'Writing cards' })).toBeNull();
+		cleanup();
+		open({}, 'ja');
+		expect(screen.getByRole('heading', { name: 'Writing cards' })).toBeTruthy();
 	});
 
 	it('a failed save says so', async () => {

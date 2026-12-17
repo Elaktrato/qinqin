@@ -4,6 +4,7 @@
 // is checked against it. The workspace setting picks drawing or typing for every writing card; a card can switch
 // before anything is drawn or typed.
 
+import { profileOf } from '#lib/languages/profiles.ts';
 import type { ReviewGrade, ReviewMeta } from '#lib/studycore/types.ts';
 import type { CharOutcome } from '#lib/exercises/writing.ts';
 import { markChars, normaliseDictation, type MarkedChar } from './dictation';
@@ -27,6 +28,11 @@ export function readWritingSettings(settings: Record<string, unknown> | null | u
 	const stored = settings?.[WRITING_SETTINGS_KEY];
 	const root = isObject(stored) ? stored : {};
 	return { answer: root.answer === 'type' ? 'type' : 'draw' };
+}
+
+/** hasWritingCards: the language has writing cards (its profile), so Settings shows the choice. */
+export function hasWritingCards(language: string): boolean {
+	return profileOf(language).cardKinds.includes('writing');
 }
 
 /** writingPatch: the merge patch that changes how writing cards are answered (`PUT /api/workspaces/{id}`). */

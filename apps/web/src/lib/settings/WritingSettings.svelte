@@ -3,6 +3,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import {
+		hasWritingCards,
 		readWritingSettings,
 		writingPatch,
 		type WritingAnswer
@@ -12,7 +13,8 @@
 
 	// Settings > Study > Writing cards: draw the characters on the pad (the default) or type the word with a keyboard
 	// or an input method (accessibility check item 8). Stored in the workspace's settings (synced, part of a backup);
-	// the rules are lib/features/flashcards/cards/writingTyped.ts and cards/writing-typed.json.
+	// the rules are lib/features/flashcards/cards/writingTyped.ts and cards/writing-typed.json. Only for a language
+	// with writing cards (Chinese, Japanese).
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
 	const settings = $derived(readWritingSettings(workspace?.settings));
@@ -34,7 +36,7 @@
 	}
 </script>
 
-{#if workspace}
+{#if workspace && hasWritingCards(workspace.language)}
 	<Section title={t('settings.writing.title')}>
 		<div class="answer" data-writing-setting="answer">
 			<RadioList
