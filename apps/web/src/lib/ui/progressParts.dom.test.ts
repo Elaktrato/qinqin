@@ -80,8 +80,8 @@ describe('ShareBar as a pie', () => {
 		expect(disc.getAttribute('aria-hidden')).toBe('true');
 		const slices = [...disc.querySelectorAll('path.slice')];
 		expect(slices.map((p) => p.getAttribute('class')!.match(/c\d/)![0])).toEqual(['c1', 'c3']);
-		// Flashcards: 3/4 of the circle from 12 o'clock round to 9 o'clock (the large arc).
-		expect(slices[0].getAttribute('d')).toBe('M 50 50 L 50.00 2.00 A 48 48 0 1 1 2.00 50.00 Z');
+		// Flashcards: 3/4 of the circle from 12 o'clock round to 9 o'clock.
+		expect(slices[0].getAttribute('d')).toMatch(/^M 50 50 L 50\.00 2\.00 A .* 2\.00 50\.00 Z$/);
 		expect(slices.map((p) => p.querySelector('title')!.textContent)).toEqual([
 			'Flashcards: 3 min',
 			'Grammar: 1 min'

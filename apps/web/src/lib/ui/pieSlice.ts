@@ -8,7 +8,10 @@ function point(share: number): string[] {
 	return [(50 + PIE_RADIUS * Math.cos(angle)).toFixed(2), (50 + PIE_RADIUS * Math.sin(angle)).toFixed(2)];
 }
 
+// Two arcs through the slice's middle, each at most half the circle: a near-whole slice (a tiny part beside it) keeps
+// two distinct end points per arc, where one arc's ends would round to the same point and SVG would drop it.
 export function slicePath(from: number, to: number): string {
-	const large = to - from > 0.5 ? 1 : 0;
-	return ['M', 50, 50, 'L', ...point(from), 'A', PIE_RADIUS, PIE_RADIUS, 0, large, 1, ...point(to), 'Z'].join(' ');
+	const mid = point((from + to) / 2);
+	const r = [PIE_RADIUS, PIE_RADIUS, 0, 0, 1];
+	return ['M', 50, 50, 'L', ...point(from), 'A', ...r, ...mid, 'A', ...r, ...point(to), 'Z'].join(' ');
 }
