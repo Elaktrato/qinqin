@@ -233,9 +233,9 @@ func (g *reminderTestGate) allow(user int64, now time.Time) (bool, time.Duration
 }
 
 // handleReminderTest serves POST /api/reminders/test {channel}: sends the caller a test reminder by
-// email or push now; 409 no_subscription when no device of theirs has push on, 409 email_unverified
-// or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending
-// fails, 429 rate_limited for more than one a minute.
+// email or push now; 400 for a channel other than email or push, 409 no_subscription when no device
+// of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not
+// set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.
 func (s *studyAPI) handleReminderTest(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {

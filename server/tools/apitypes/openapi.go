@@ -299,6 +299,25 @@ func firstClause(s string) string {
 	return s
 }
 
+// firstUnclosed is the index of the first bracket s opens and does not close, -1 if none.
+func firstUnclosed(s string) int {
+	var open []int
+	for i, c := range s {
+		switch c {
+		case '(', '[', '{':
+			open = append(open, i)
+		case ')', ']', '}':
+			if len(open) > 0 {
+				open = open[:len(open)-1]
+			}
+		}
+	}
+	if len(open) == 0 {
+		return -1
+	}
+	return open[0]
+}
+
 // summaryLen caps a summary; a longer first clause is cut at a word.
 const summaryLen = 100
 
@@ -314,7 +333,11 @@ func summaryOf(rest string) string {
 		if i := strings.LastIndex(cut, " "); i > 0 {
 			cut = cut[:i]
 		}
-		first = strings.TrimRight(cut, ",:;( ") + "…"
+		// Never end inside brackets: cut before the first one left open.
+		if i := firstUnclosed(cut); i > 0 {
+			cut = cut[:i]
+		}
+		first = strings.TrimRight(cut, ",:;([{ ") + "…"
 	}
 	// A status alone ("204", "201 with the note") or a fragment says less than the path.
 	r := []rune(first)

@@ -3140,7 +3140,7 @@ Answer 200: [AdminUser](API-Types#adminuser)
 
 ### DELETE /api/admin/users/{id}
 
-Serves DELETE /api/admin/users/{id} {confirm: the username}. An administrator cannot delete themselves here (409 self_target: Settings -&gt; Account does that, with re-authentication).
+Serves DELETE /api/admin/users/{id} {confirm: the username}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username; an administrator cannot delete themselves here (409 self_target: Settings -&gt; Account does that, with re-authentication).
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -7803,7 +7803,7 @@ Answer 200: [PlanAnswer](API-Types#plananswer)
 
 ### POST /api/reminders/test
 
-Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.
+Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 400 for a channel other than email or push, 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.
 
 Who: Signed-in user · Token: — · Owner: self
 

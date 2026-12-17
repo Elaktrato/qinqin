@@ -15836,7 +15836,7 @@
 						"session": []
 					}
 				],
-				"summary": "The caller deletes themselves after typing their username and re-entering the password (403…",
+				"summary": "The caller deletes themselves after typing their username and re-entering the password…",
 				"tags": [
 					"account"
 				],
@@ -16377,7 +16377,7 @@
 						"session": []
 					}
 				],
-				"summary": "The caller sets or clears their own address under the instance policy (off refuses an address…",
+				"summary": "The caller sets or clears their own address under the instance policy…",
 				"tags": [
 					"account"
 				],
@@ -16459,7 +16459,7 @@
 						"session": []
 					}
 				],
-				"summary": "The caller's pending email change, {emailChange: {newEmail, newConfirmed, oldConfirmed, createdAt…",
+				"summary": "The caller's pending email change…",
 				"tags": [
 					"account"
 				],
@@ -17182,7 +17182,7 @@
 						"session": []
 					}
 				],
-				"summary": "Own links only (404 otherwise), never the last way to sign in (409 last_sign_in_method, checked…",
+				"summary": "Own links only (404 otherwise), never the last way to sign in…",
 				"tags": [
 					"account"
 				],
@@ -17651,7 +17651,7 @@
 						"session": []
 					}
 				],
-				"summary": "Verifies the attestation (challenge, origin, RP ID, user verification; attestation \"none\" is…",
+				"summary": "Verifies the attestation…",
 				"tags": [
 					"account"
 				],
@@ -18398,7 +18398,7 @@
 						"session": []
 					}
 				],
-				"summary": "The signed-in account accepts the current terms of use (also the session restricted by them, which…",
+				"summary": "The signed-in account accepts the current terms of use…",
 				"tags": [
 					"account"
 				],
@@ -19890,7 +19890,7 @@
 						"session": []
 					}
 				],
-				"summary": "The server's approved corrections as a JSON file download (no person named; each carries its…",
+				"summary": "The server's approved corrections as a JSON file download…",
 				"tags": [
 					"admin"
 				],
@@ -20071,7 +20071,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator replaces the server's defaults for new accounts (422 invalid_request with the…",
+				"summary": "An administrator replaces the server's defaults for new accounts…",
 				"tags": [
 					"admin"
 				],
@@ -20211,7 +20211,7 @@
 						"session": []
 					}
 				],
-				"summary": "Every group and personal dictionary on the server (#318), largest first, metadata only (owner…",
+				"summary": "Every group and personal dictionary on the server (#318), largest first, metadata only…",
 				"tags": [
 					"admin"
 				],
@@ -20706,7 +20706,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator replaces a group's defaults (422 invalid_request with the contract's problem code…",
+				"summary": "An administrator replaces a group's defaults…",
 				"tags": [
 					"admin"
 				],
@@ -21037,7 +21037,7 @@
 						"session": []
 					}
 				],
-				"summary": "The server admin sets the group's values and may lift a group admin's narrowing (never set one…",
+				"summary": "The server admin sets the group's values and may lift a group admin's narrowing…",
 				"tags": [
 					"admin"
 				],
@@ -21611,7 +21611,7 @@
 						"session": []
 					}
 				],
-				"summary": "An admin adds a data-only language on purpose (lang.AddDataThen, audited language_added in the same…",
+				"summary": "An admin adds a data-only language on purpose…",
 				"tags": [
 					"admin"
 				],
@@ -21696,7 +21696,7 @@
 						"session": []
 					}
 				],
-				"summary": "It removes an unused data-only language (lang.Remove: the stored code is matched exactly, then…",
+				"summary": "It removes an unused data-only language…",
 				"tags": [
 					"admin"
 				],
@@ -22069,7 +22069,7 @@
 						"session": []
 					}
 				],
-				"summary": "Downloads the newest backup and checks it would restore, without touching live data (202; the…",
+				"summary": "Downloads the newest backup and checks it would restore, without touching live data…",
 				"tags": [
 					"admin"
 				],
@@ -22730,7 +22730,7 @@
 						"session": []
 					}
 				],
-				"summary": "The state of an uploaded pack: staged (checked, waiting), importing (with progress), done (with the…",
+				"summary": "The state of an uploaded pack: staged (checked, waiting), importing (with progress), done…",
 				"tags": [
 					"admin"
 				],
@@ -23565,7 +23565,7 @@
 						"session": []
 					}
 				],
-				"summary": "The server's sign-in settings (registration, email policy, two-step enforcement, email-code sign-in…",
+				"summary": "The server's sign-in settings…",
 				"tags": [
 					"admin"
 				],
@@ -24514,7 +24514,7 @@
 						"session": []
 					}
 				],
-				"summary": "The user items of the last scan (metadata only: category, owner, size, file count, modification…",
+				"summary": "The user items of the last scan…",
 				"tags": [
 					"admin"
 				],
@@ -25288,7 +25288,7 @@
 						"session": []
 					}
 				],
-				"summary": "The administrator's \"check now\": asks GitHub's releases for a newer version (at most once per 30 s…",
+				"summary": "The administrator's \"check now\": asks GitHub's releases for a newer version…",
 				"tags": [
 					"admin"
 				],
@@ -25950,7 +25950,7 @@
 		},
 		"/api/admin/users/{id}": {
 			"delete": {
-				"description": "Serves DELETE /api/admin/users/{id} {confirm: the username}. An administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with re-authentication).",
+				"description": "Serves DELETE /api/admin/users/{id} {confirm: the username}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username; an administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with re-authentication).",
 				"operationId": "delete_api_admin_users_id",
 				"parameters": [
 					{
@@ -26011,7 +26011,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator cannot delete themselves here (409 self_target: Settings -> Account does that…",
+				"summary": "An administrator deletes the account and all its data",
 				"tags": [
 					"admin"
 				],
@@ -26767,7 +26767,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator adds a custom OpenAI-compatible AI endpoint everyone may then use (201 with the…",
+				"summary": "An administrator adds a custom OpenAI-compatible AI endpoint everyone may then use…",
 				"tags": [
 					"ai"
 				],
@@ -27068,7 +27068,7 @@
 						"session": []
 					}
 				],
-				"summary": "The AI providers the caller can pick, built-in and the server's custom endpoints ({providers}; a…",
+				"summary": "The AI providers the caller can pick, built-in and the server's custom endpoints…",
 				"tags": [
 					"ai"
 				],
@@ -29089,7 +29089,7 @@
 					}
 				},
 				"security": [],
-				"summary": "The options of a username-less sign-in (also used for the browser's autofill of passkeys, the…",
+				"summary": "The options of a username-less sign-in…",
 				"tags": [
 					"auth"
 				],
@@ -30054,7 +30054,7 @@
 						"session": []
 					}
 				],
-				"summary": "Takes the web app's report of an uncaught error in the browser (#490…",
+				"summary": "Takes the web app's report of an uncaught error in the browser…",
 				"tags": [
 					"client-errors"
 				],
@@ -30356,7 +30356,7 @@
 					}
 				},
 				"security": [],
-				"summary": "With every installed dictionary the caller may see (#318: the server's, their own and their…",
+				"summary": "With every installed dictionary the caller may see…",
 				"tags": [
 					"dictionaries"
 				],
@@ -30762,7 +30762,7 @@
 					}
 				},
 				"security": [],
-				"summary": "With the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see…",
+				"summary": "With the lexicon entry, its forms, senses, variants, scheme badges, and example sentences…",
 				"tags": [
 					"entries"
 				],
@@ -31289,7 +31289,7 @@
 						"session": []
 					}
 				],
-				"summary": "The other words of the entry's language that sound the same (a reading of the language's sound type…",
+				"summary": "The other words of the entry's language that sound the same…",
 				"tags": [
 					"entries"
 				],
@@ -31334,7 +31334,7 @@
 						"session": []
 					}
 				],
-				"summary": "The origin of an entry whose headword is one Han character, from the installed origins packs (the…",
+				"summary": "The origin of an entry whose headword is one Han character, from the installed origins packs…",
 				"tags": [
 					"entries"
 				],
@@ -31636,7 +31636,7 @@
 						"session": []
 					}
 				],
-				"summary": "One provider call with the caller's own key (the journal's limiter: the hourly limit and one call…",
+				"summary": "One provider call with the caller's own key…",
 				"tags": [
 					"entries"
 				],
@@ -32535,7 +32535,7 @@
 						"session": []
 					}
 				],
-				"summary": "The people the caller's groups already show them (their group admins, the members of groups they…",
+				"summary": "The people the caller's groups already show them…",
 				"tags": [
 					"friends"
 				],
@@ -33971,7 +33971,7 @@
 						"session": []
 					}
 				],
-				"summary": "A group admin gives the group's members an assignment (a deck, a text, a grammar lesson or a course…",
+				"summary": "A group admin gives the group's members an assignment…",
 				"tags": [
 					"groups"
 				],
@@ -34154,7 +34154,7 @@
 						"session": []
 					}
 				],
-				"summary": "A group admin changes an assignment's note or due date (dueDate null clears it, YYYY-MM-DD sets it…",
+				"summary": "A group admin changes an assignment's note or due date…",
 				"tags": [
 					"groups"
 				],
@@ -34753,7 +34753,7 @@
 						"session": []
 					}
 				],
-				"summary": "A group admin replaces the group's defaults (422 invalid_request with the contract's problem code…",
+				"summary": "A group admin replaces the group's defaults…",
 				"tags": [
 					"groups"
 				],
@@ -35983,7 +35983,7 @@
 						"session": []
 					}
 				],
-				"summary": "Whether a recording can be checked there, and by which provider and model (the page names them…",
+				"summary": "Whether a recording can be checked there, and by which provider and model…",
 				"tags": [
 					"hearing"
 				],
@@ -36016,7 +36016,7 @@
 						"session": []
 					}
 				],
-				"summary": "The recording is transcribed by the provider hearingChoice picks (the hearing lane: 120 an hour…",
+				"summary": "The recording is transcribed by the provider hearingChoice picks…",
 				"tags": [
 					"hearing"
 				],
@@ -37446,7 +37446,7 @@
 						"session": []
 					}
 				],
-				"summary": "The stored AI review of a journal entry (its annotations and overall comment), {review: ... |…",
+				"summary": "The stored AI review of a journal entry (its annotations and overall comment)…",
 				"tags": [
 					"journal"
 				],
@@ -39417,7 +39417,7 @@
 						"accessToken": []
 					}
 				],
-				"summary": "With the body {\"chapter\", \"paragraph\", \"start\", \"end\": int, \"text\": string, \"color\"?: string…",
+				"summary": "With the body…",
 				"tags": [
 					"library"
 				],
@@ -40176,7 +40176,7 @@
 						"session": []
 					}
 				],
-				"summary": "The caller's linked copy of the shared book {id} in one of their workspaces of its language (201…",
+				"summary": "The caller's linked copy of the shared book {id} in one of their workspaces of its language…",
 				"tags": [
 					"library"
 				],
@@ -41371,7 +41371,7 @@
 						"session": []
 					}
 				],
-				"summary": "What the caller writes on their profile (name, about and languages required; tint null or absent is…",
+				"summary": "What the caller writes on their profile…",
 				"tags": [
 					"profile"
 				],
@@ -41644,7 +41644,7 @@
 						"session": []
 					}
 				],
-				"summary": "Registers a browser's push subscription for the caller's reminders (201 {id}; 200 {id} when the…",
+				"summary": "Registers a browser's push subscription for the caller's reminders…",
 				"tags": [
 					"push"
 				],
@@ -42063,7 +42063,7 @@
 		},
 		"/api/reminders/test": {
 			"post": {
-				"description": "Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.",
+				"description": "Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 400 for a channel other than email or push, 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.",
 				"operationId": "post_api_reminders_test",
 				"requestBody": {
 					"content": {
@@ -42709,7 +42709,7 @@
 					}
 				},
 				"security": [],
-				"summary": "The scheme's active levels in order, each with its Han characters as one string (see…",
+				"summary": "The scheme's active levels in order, each with its Han characters as one string…",
 				"tags": [
 					"schemes"
 				],
@@ -43975,7 +43975,7 @@
 						"session": []
 					}
 				],
-				"summary": "The notes other people shared on the entries of the caller's cards in one of their workspaces (#364…",
+				"summary": "The notes other people shared on the entries of the caller's cards in one of their workspaces…",
 				"tags": [
 					"shared-notes"
 				],
@@ -44180,7 +44180,7 @@
 						"accessToken": []
 					}
 				],
-				"summary": "Whether the natural voice is offered (the engine found at start, a usable QINQIN_SECRET, the switch…",
+				"summary": "Whether the natural voice is offered…",
 				"tags": [
 					"speech"
 				],
@@ -44496,7 +44496,7 @@
 					}
 				},
 				"security": [],
-				"summary": "Every installed strokes pack's credits, in lookup order (the first serves a character several packs…",
+				"summary": "Every installed strokes pack's credits, in lookup order…",
 				"tags": [
 					"stroke-packs"
 				],
@@ -44529,7 +44529,7 @@
 					}
 				},
 				"security": [],
-				"summary": "The compact stroke shapes of every character with stroke data in the language (the strokes packs…",
+				"summary": "The compact stroke shapes of every character with stroke data in the language…",
 				"tags": [
 					"stroke-shapes"
 				],
@@ -44687,7 +44687,7 @@
 						"accessToken": []
 					}
 				],
-				"summary": "One page of the caller's synced rows changed since a cursor (handleSyncPullV2…",
+				"summary": "One page of the caller's synced rows changed since a cursor…",
 				"tags": [
 					"sync"
 				],
@@ -45519,7 +45519,7 @@
 						"session": []
 					}
 				],
-				"summary": "The AI-written translation prompts waiting in the workspace (the drafts handleTranslationDraftsAI…",
+				"summary": "The AI-written translation prompts waiting in the workspace…",
 				"tags": [
 					"translation"
 				],
@@ -45806,7 +45806,7 @@
 						"session": []
 					}
 				],
-				"summary": "It opens a workspace of the request's language for the caller (workspaces.Create: an administrator…",
+				"summary": "It opens a workspace of the request's language for the caller…",
 				"tags": [
 					"workspaces"
 				],

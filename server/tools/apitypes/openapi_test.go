@@ -2,6 +2,7 @@ package main
 
 import (
 	"encoding/json"
+	"maps"
 	"os"
 	"reflect"
 	"slices"
@@ -187,6 +188,8 @@ func TestDocText(t *testing.T) {
 		{"(#135): the homophones of the entry. More.", "The homophones of the entry"},
 		{"204, also when there was none.", ""},
 		{"{muted}: the caller mutes a friend; the rest.", "The caller mutes a friend"},
+		{"?workspace=: (a [b] c) {d: {e}} the notes go.", "The notes go"},
+		{"one page of rows since a cursor, read in order of their change, from the first one on (handleSyncPullV2, docs).", "One page of rows since a cursor, read in order of their change, from the first one on…"},
 		{"registers it (201 {id}; 200 {id} when known); 409 when full.", "Registers it (201 {id}; 200 {id} when known)"},
 		{strings.Repeat("word ", 40), strings.TrimSpace("Word "+strings.Repeat("word ", 18)) + " word…"},
 	} {
@@ -225,5 +228,40 @@ func TestSpecUpToDate(t *testing.T) {
 	}
 	if string(have) != string(want) {
 		t.Fatalf("%s is stale: regenerate from server/ with `go run ./tools/apitypes`", specPath)
+	}
+}
+
+func TestSpecPaths(t *testing.T) {
+	m := &apiModel{types: map[string]string{}, routes: []routeDoc{
+		{pattern: "GET /files/{path...}", doc: "handleFiles serves GET /files/{path...}: one file under the root.", answers: map[int64]string{}, other: true},
+		{pattern: "GET /{$}", doc: "handleRoot serves GET /{$}: the start page itself.", answers: map[int64]string{}, other: true},
+	}}
+	perms := map[string]permission{}
+	for _, r := range m.routes {
+		perms[r.pattern] = permission{Pattern: r.pattern, Access: "public", Owner: "server"}
+	}
+	raw, problems, err := buildSpec(m, perms)
+	if err != nil || len(problems) > 0 {
+		t.Fatal(err, problems)
+	}
+	var doc map[string]any
+	if err := json.Unmarshal(raw, &doc); err != nil {
+		t.Fatal(err)
+	}
+	paths := doc["paths"].(map[string]any)
+	f, ok := paths["/files/{path}"].(map[string]any)
+	if !ok {
+		t.Fatalf("paths %v", slices.Collect(maps.Keys(paths)))
+	}
+	p := f["get"].(map[string]any)["parameters"].([]any)[0].(map[string]any)
+	if p["name"] != "path" || p["in"] != "path" {
+		t.Errorf("wildcard parameter %v", p)
+	}
+	if _, ok := paths["/"]; !ok {
+		t.Errorf("{$} not dropped: %v", slices.Collect(maps.Keys(paths)))
+	}
+	m.routes = []routeDoc{{pattern: "/nomethod", doc: "handleX serves /nomethod: something with words."}}
+	if _, _, err := buildSpec(m, map[string]permission{"/nomethod": {Access: "public"}}); err == nil || !strings.Contains(err.Error(), "without a method") {
+		t.Errorf("err %v", err)
 	}
 }
