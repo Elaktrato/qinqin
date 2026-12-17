@@ -2057,6 +2057,38 @@
      2
     ]
    }
+  },
+  {
+   "name": "halfwidth katakana: ﾞ and ﾟ stay with the kana before them",
+   "text": "ﾃﾞﾊﾟｰﾄ",
+   "matches": [],
+   "answer": "デパート",
+   "expect": {
+    "pieces": [
+     {
+      "text": "ﾃﾞ",
+      "heard": true
+     },
+     {
+      "text": "ﾊﾟ",
+      "heard": true
+     },
+     {
+      "text": "ｰ",
+      "heard": true
+     },
+     {
+      "text": "ﾄ",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }

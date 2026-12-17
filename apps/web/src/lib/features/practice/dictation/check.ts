@@ -46,11 +46,12 @@ export const HARD_SHARE = 0.8;
 
 const KATAKANA = /[ァ-ヶ]/g;
 const NOT_SCORED = /[^\p{L}\p{N}\p{M}]|\p{Variation_Selector}/gu;
-const MARK = /\p{M}/u;
+// Combining marks, and the halfwidth voiced marks ﾞ ﾟ that NFKC turns into them.
+const MARK = /[\p{M}\uFF9E\uFF9F]/u;
 const INVISIBLE = /[\p{M}\p{Cf}]/u;
 const WORD_CHAR = /[\p{L}\p{N}\p{M}]/u;
 // The scripts written without spaces: one character is one word where the segmenter found none.
-const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
+const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ーｰ々〆]/u;
 
 /** hiragana: katakana as hiragana (ヶ becomes ゖ). */
 function hiragana(text: string): string {
