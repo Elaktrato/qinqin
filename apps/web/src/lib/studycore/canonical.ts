@@ -8,6 +8,7 @@
 
 import { cardKey } from './reviewParse';
 import { laterReset } from './reset';
+import { laterSooner } from './sooner';
 import { mergeTags } from './tags';
 import { strongerMark } from './leech';
 import { CARD_KINDS, type ReviewEvent, type StudyCard, type StudyCardKind } from './types';
@@ -87,6 +88,9 @@ function mergeInto(survivor: StudyCard, others: readonly StudyCard[]): StudyCard
 		// The leech mark with more lapses wins (#66, study/leeches.json).
 		const leech = strongerMark(merged.leech, other.leech);
 		if (leech !== undefined) merged.leech = leech;
+		// The latest ask to come up sooner wins (study/sooner.json).
+		const sooner = laterSooner(merged.sooner, other.sooner);
+		if (sooner !== undefined) merged.sooner = sooner;
 	}
 	return merged;
 }
