@@ -34,7 +34,7 @@ header and passed to the chosen AI provider, never parsed further and run throug
 | Sessions and tokens | `sessions.token_hash`, `sessions.old_token_hash`, `access_tokens.token_hash` (SHA-256), the web's session cookie and `qinqin.sessionKey` (a legacy `qinqin.token` until it moves), the service worker's API cache | A live bearer token, or a cookie with its key, is the account |
 | Single-use credentials | `invites`, `password_resets`, `auth_challenges` (SHA-256), download tickets in a path | Invite links create accounts; reset links and codes take them over |
 | Study data | Workspaces, cards, review events, notes, own sentences, stats, the search index of own texts | Private by default; personal exports and restores move all of it (a restore applies the group permissions the routes apply, #330 review authz-1) |
-| Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
+| Journals and shared content | Journal entries (draft photos under `/data/journal/<user>/`), shared journal entries and comments, shared library books (`/data/books/<user>/`), shared notes and decks, corrections, challenges, the weekly group board, the activity feed, friends, avatars | Personal writing; shared items cross from one user to others and are rendered in their browsers |
 | AI keys and provider credentials | `ai_keys.ciphertext` (sealed, bound to user, provider and a custom endpoint's address); admin-registered custom endpoints | Cost and access at a third party in the user's name; a custom endpoint is an outbound target an admin chooses |
 | Release signing | The Android release keystore, on the owner's machine only (GitHub holds no signing secret); the image is signed keyless by the release workflow | A stolen keystore signs an APK that updates every installed shell |
 | Server secrets | `QINQIN_SECRET` (+ `_PREVIOUS`); the SMTP password, OIDC client secrets, the S3/WebDAV credential, the VAPID private key and the AI key the server provides to members (#342) (sealed, `server/internal/atrest/inventory.go`); `QINQIN_UPDATE_URL`, `QINQIN_UPDATE_PROVIDER_TOKEN`, `QINQIN_UPDATE_TOKEN`, `QINQIN_METRICS_TOKEN` (environment only) | Each opens a door outside qinqin: the mailbox, the identity provider, the backup bucket, the Docker host, the administrator's AI account (spending it is capped by the monthly budgets, #342) |
@@ -392,7 +392,7 @@ Can anyone reach data or actions the permission table says they cannot?
 - Groups and group admins: `server/internal/groups`, `server/internal/permissions`, `handlers_groups.go`,
   `server/internal/classes`.
 - Sharing and the social features: `server/internal/journalshare`, `libraryshare`, `sharednotes`, `shareddecks`,
-  `corrections`, `challenges`, `activityfeed`, `friends`, and `server/internal/safety` (`CanInteract`, blocks).
+  `corrections`, `challenges`, `groupboard`, `activityfeed`, `friends`, and `server/internal/safety` (`CanInteract`, blocks).
 - Cross-user leaks through search (`server/internal/search`) and personal export and restore
   (`server/internal/backup`).
 - Maintenance mode's allow list (`server/internal/maintenance`) as a bypass.
