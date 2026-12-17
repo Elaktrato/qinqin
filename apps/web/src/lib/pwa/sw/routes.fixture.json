@@ -1636,6 +1636,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/entries/{id}/mnemonic",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/entries/{id}/sentences",
 		"access": "user"
 	},

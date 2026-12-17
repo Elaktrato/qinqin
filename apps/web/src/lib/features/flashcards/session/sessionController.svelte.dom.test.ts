@@ -23,7 +23,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/features/flashcards/commands/cards.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/flashcards/commands/cards.ts')>()),
-	buryCards: vi.fn(async () => {})
+	buryCards: vi.fn(async () => [{ id: 'v11' }])
 }));
 vi.mock('#lib/native/awake.ts', () => ({ keepAwake: vi.fn(() => release) }));
 const release = vi.hoisted(() => vi.fn());

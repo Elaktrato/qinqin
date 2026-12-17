@@ -847,6 +847,7 @@ export interface ApiAnswers {
 	'GET /api/entries/{id}/homophones': {
 		homophones: CompoundWord[];
 	};
+	'POST /api/entries/{id}/mnemonic': MnemonicAnswer;
 	'GET /api/entries/{id}/origin': OriginAnswer;
 	'GET /api/entries/{id}/pitch': PitchAnswer;
 	'POST /api/entries/{id}/sentences': Sentence;
@@ -1850,6 +1851,9 @@ export interface ApiBodies {
 	'POST /api/entries/{id}/examples': {
 		level: string;
 		requestId: string;
+	};
+	'POST /api/entries/{id}/mnemonic': {
+		explanationLanguage?: string;
 	};
 	'POST /api/entries/{id}/sentences': SentenceRequest;
 	'PUT /api/entries/{id}/sentences/{sentenceId}/translation': {
@@ -4502,6 +4506,12 @@ export interface MineAnswer {
 	profile: ProfilesView;
 	privacy: Privacy;
 	workspaceLanguages: string[];
+}
+
+export interface MnemonicAnswer {
+	provider: string;
+	model: string;
+	text: string;
 }
 
 export interface ModelInfo {

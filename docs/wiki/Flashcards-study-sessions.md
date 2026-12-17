@@ -199,7 +199,7 @@ A long press on a card, or **Card options** (⋯) next to the count at the top, 
 
 - **Undo the last grade**: the same as Back (Z), named with the grade and the word ("Good on 苹果").
 - **Edit this card**: the word's page with its editor open. **Open the entry**: the word's dictionary page.
-- **Not today**: the card is buried until your next learner day and leaves this session; **Undo** in the strip that appears puts it back. Buried cards stay due; the card browser's **Buried until tomorrow** state shows them. It syncs with your other devices.
+- **Not today**: the card is buried until your next learner day and leaves this session; **Undo** in the strip that appears puts it back. Buried cards stay due; the card browser's **Buried until tomorrow** state shows them (a card given a rest from the leech rescue shows **Resting, back on** its day, and Not today leaves its rest as it is). It syncs with your other devices.
 - **Stop showing it**: suspends the card (see [Suspending a card](#suspending-a-card)).
 - **Report a problem**: the correction form for the word (wrong audio, meaning or reading), inside the sheet.
 
@@ -227,6 +227,17 @@ A **leech** is a card you keep forgetting. A lapse is an **Again** on a card you
 - A card you keep failing after you removed the tag is flagged again every 4 further lapses (half the threshold). A card whose schedule was reset starts over.
 - **Back** on the answer that made a card a leech and a grade other than Again takes the leech back.
 - **Offline**, the session still tells you; the tag (or the suspension) is written at your next online session or when you open the card browser.
+
+### Leech rescue
+
+More of the same reviews rarely fix a leech, so a leech can get something different. In a session, **Rescue it** follows the leech line (online, until your next grade); in the card browser, a leech's card panel has a **Rescue this leech** section. The choices:
+
+- **Memory hook:** your AI provider writes a short picture or story tying the word's form to its meaning, in your interface language. **Keep as my note** adds it to your note on the word, which shows on the back of its cards while notes show on the answer; **Another one** asks again. Only for word cards, and only while **Use AI features** is on and an AI provider can be used.
+- **Learn its characters first:** for a word made of several characters (or a Japanese word with kanji and kana), adds a card for each of its characters you don't study yet, in the leech's decks.
+- **Give it a rest:** 3, 7 or 14 days out of your sessions; the card comes back on its own the day after, with its schedule kept (a longer **Not today**). A leech suspended by the leech setting is unsuspended, as the rest replaces the suspension. It stays a leech.
+- **Start over:** resets the card's schedule (it is new again; your past reviews still count in your stats) and removes the `leech` tag.
+
+In the card browser, a rest and a fresh start can be undone from the toast. In a session, the card leaves the session (also when it is the card on screen); Back no longer takes the leech back once you rescued it.
 
 ## More ways to study
 

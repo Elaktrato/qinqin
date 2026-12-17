@@ -86,7 +86,23 @@ describe('nextDue', () => {
 			now: 1,
 			later: 2,
 			laterIn: 3 * 3_600_000,
-			tomorrow: 2
+			// tomorrow1, tomorrow2 and the card buried for today only (it is back tomorrow, as the forecast has it).
+			tomorrow: 3
+		});
+	});
+
+	it('a card resting through tomorrow is not due tomorrow', () => {
+		const resting = card('r', { buried: { day: '2026-12-05', until: '2026-12-06' } });
+		expect(nextDue({ cards: [resting], dueOf: () => '2026-12-06T08:00:00Z', now, studyDay: day }).tomorrow).toBe(0);
+	});
+
+	it('a card on the last day of its rest is back tomorrow, even when it was due before', () => {
+		const lastDay = card('r', { buried: { day: '2026-12-01', until: '2026-12-05' } });
+		expect(nextDue({ cards: [lastDay], dueOf: () => '2026-12-03T08:00:00Z', now, studyDay: day })).toEqual({
+			now: 0,
+			later: 0,
+			laterIn: null,
+			tomorrow: 1
 		});
 	});
 
