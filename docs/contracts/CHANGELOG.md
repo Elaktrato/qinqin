@@ -22,6 +22,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
   learned (`grammar/README.md`, "Key words").
 
+## Writing cards answered by typing (contract 195)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
 ## News and feeds in the reader (contract 194)
 
 - **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),

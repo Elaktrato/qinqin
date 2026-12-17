@@ -41,10 +41,10 @@ Choose **Grouped by type** to drill one type at a time: reviews first, then the 
 
 ### Level sessions
 
-Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Progress → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
+Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, Kanji Kentei, 通用规范汉字表) and one of its levels; each level shows how far you are ("HSK 2 — 3 of 80 learned", by the same rule as Progress → Characters). A word that already has a card reuses it; the rest get a card in the General deck when you first grade them, so abandoning a level session creates nothing.
 
 - **Word levels** study vocab cards only; the other card types apply to deck sessions.
-- **Character levels** (JLPT kanji, Jōyō grades, 通用规范汉字表) have two cards per character: **Vocab** (recognition: the glyph alone, then its readings and meanings) and **Writing** (the readings and meanings, then write the glyph). A character's writing card joins a session only from the learner day after its recognition card was first reviewed; a writing-only session has no such wait. Characters without stroke data or meanings get no writing card, and neither does a character whose writing card you removed (as in deck sessions). The new-card limit counts cards, not characters.
+- **Character levels** (JLPT kanji, Jōyō grades, Kanji Kentei, 通用规范汉字表) have two cards per character: **Vocab** (recognition: the glyph alone, then its readings and meanings) and **Writing** (the readings and meanings, then write the glyph). A character's writing card joins a session only from the learner day after its recognition card was first reviewed; a writing-only session has no such wait. Characters without stroke data or meanings get no writing card, and neither does a character whose writing card you removed (as in deck sessions). The new-card limit counts cards, not characters.
 
 ## Card types
 
@@ -61,6 +61,7 @@ Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, 通用�
 - **Read the sentence** cards (#184) exist only when you make them, one per sentence: in the reader, a word you study offers **Reading card** next to **Save this sentence**; on a word's page every sentence of your own has **Reading card**. They go to the word's decks (General when the word is not in study) and are studied like any card, unless you untick **Read the sentence** in the study setup (the chip shows once you have such a card). They are separate from Word Salad, which rotates through the word's dictionary and saved sentences. Removing a word leaves its Read the sentence cards; remove them on the deck page (open the word's row) or remove the sentence on the word's page. A review counts 15 EXP; it does not count toward mastery.
 - **Word Salad** tiles can be dragged (#291): while you drag, the other tiles make room and a marker shows where the tile lands; under a finger the tile rides above it, and the page does not scroll. Released away from both rows, a tile goes back where it was; Escape cancels a drag. A quick tap stays a tap. With the keyboard, **Alt+←** and **Alt+→** move a focused placed tile one place, and a screen reader hears "学校 moved to position 2 of 3". Moving tiles before **Check** is not a mistake and not a hint.
 - **Word Salad** gets harder as a card settles: new or short-memory cards (stability under 4 days) show word tiles with the translation; middle cards (under 21 days) hide the translation behind **Show translation**, which counts as a hint; long-memory cards (21 days or more) split every word into single characters. The tier is named on the card. If the sentence cannot be cut into words, each character becomes a tile.
+- **Writing by typing**: instead of drawing, you can type the word with your keyboard or an input method (pinyin, kana) and press Enter or **Check**: the whole word as shown, its kana included; a variant form (traditional for simplified) does not count. Right is Good; a wrong or missing character is Again, and the answer marks it (a wrong character struck through, a missing one underlined with dots); **Show answer** with nothing typed counts every character as revealed. Choose it for every writing card in Settings → Study → More study options → **Writing cards**, or press **Type instead** on a card before you draw a stroke or take a stroke hint (**Draw instead** goes back until you type something). **Type instead** is offered also when the pad could not load the first character. A typed review counts like a drawn one, also on the character mastery map. Picking the right character among an input method's candidates is easier than drawing it from memory, so it is an alternative for those who cannot draw, not a shortcut ([Accessibility](Accessibility)).
 - **Writing** helps after 3 misses on one stroke: that stroke lights up with its start marked and then stays faintly on the pad until you draw it. Only that stroke is shown, never the rest of the character, and the same happens for any later stroke you miss 3 times. Each of these counts as a hint in the review, like a press of **Next stroke hint**.
 - **Joined strokes**: you may draw strokes that flow into each other in one motion, as many people do: き's third and fourth strokes, さ's last two, こ, い, the dots of 心. A join is accepted where a stroke ends near the next one's start or ends pointing at it (its hook or flick leads there); drawing the strokes one by one works as before, and the order still counts.
 - **The writing pad** grows with the screen: on a phone it takes the full width where the height allows, and shrinks just enough to keep the feedback line above the buttons at the bottom; on a computer it is a little larger than before. Turning the phone resizes it, also in the middle of a character. The scripts trainer's Write mode uses the same pad.
@@ -122,7 +123,7 @@ The actions sit at the bottom of the screen. Before the answer there is one butt
 | Recall | type the word and press Enter to check; Space or Enter outside the field shows the answer; 1 to 4 grade |
 | Fill the gap | 1 to 4 pick a choice, or type the word and press Enter; then 1 to 4 grade |
 | Build the sentence | tap the tiles in order (or Tab and Enter), then **Check**; 1 to 4 grade once checked |
-| Write | draw with mouse, pen or touch; 1 to 4 grade once every character is done |
+| Write | draw with mouse, pen or touch, or type the word and press Enter (Check); 1 to 4 grade once done |
 | Tones | 1 to 5 set the highlighted syllable's tone (5 is neutral), ← and → move, Backspace clears, Enter checks; then 1 to 4 grade |
 | Every card with a hint left | H asks for the next hint (Alt+H inside a text field, where H is a letter) |
 | Every card, once one was graded | Z goes back to the card graded before (see [Changing a grade](#changing-a-grade)); there 1 to 4 change its grade and Esc returns |
@@ -171,7 +172,7 @@ After a check the exercise suggests a grade: the suggested button gets a faint w
 | Type | Good | Hard | Again |
 |---|---|---|---|
 | Word Salad | right on the first check | right after 1 to 2 wrong checks | 3 or more wrong checks, or Show answer |
-| Writing | no mistakes | mistakes on at most 25 % of the strokes | more mistakes, or a revealed character |
+| Writing | no mistakes (typed: the word right) | mistakes on at most 25 % of the strokes (typed: never) | more mistakes, or a revealed character (typed: a wrong or missing character) |
 | Tone | all tones right | one tone wrong | two or more wrong |
 
 ## Changing a grade

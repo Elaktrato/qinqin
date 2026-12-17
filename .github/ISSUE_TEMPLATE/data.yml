@@ -1,0 +1,44 @@
+name: Dictionary or data problem
+description: A wrong meaning, reading, stroke order, level, sentence or grammar point.
+labels: ["data"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For your own account, an entry's page also lets you correct it yourself
+        ([Dictionary corrections](https://github.com/Elaktrato/qinqin/wiki/Dictionary-corrections)). Report here when
+        the data itself is wrong for everyone. Errors in the upstream dictionaries (CC-CEDICT, JMdict, KANJIDIC2,
+        Unihan) are best fixed upstream too; say if you already reported it there.
+  - type: input
+    id: item
+    attributes:
+      label: Word, character, sentence or lesson
+      placeholder: "行 (háng), or the lesson's title"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is wrong?
+      options:
+        - Meaning or translation
+        - Reading, pinyin, tone or pitch accent
+        - Stroke order or character form
+        - Level (HSK, JLPT, Kanken, frequency)
+        - Example sentence
+        - Grammar lesson or course
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: correct
+    attributes:
+      label: What it should be, and your source
+      description: A dictionary, textbook or link that shows the correct value.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Settings › Admin › Updates, or `GET /api/version`.

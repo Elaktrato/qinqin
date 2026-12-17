@@ -51,6 +51,7 @@ Where things live in the repository ([github.com/Elaktrato/qinqin](https://githu
 | `scripts/prepare-jlpt-words.mjs` | Rebuilds the JLPT word pack `jlpt-words` from Waller's word levels in a pinned OpenJLPT clone (`--openjlpt <dir>`), the bundled Jiten ranks, JMdict, JLPT kanji levels and jōyō kanji and the project lists in `scripts/jlpt-words/` (core words, grammar pieces, anchors; `--calibrate` prints the fits, their agreement with Waller's levels and the checks) |
 | `scripts/build-openjlpt-words.mjs` | Builds `ja-sentences-openjlpt` (OpenJLPT's Tatoeba sentences per word) and `ja-glosses-openjlpt` (Waller's short meanings) from the pinned OpenJLPT vocabulary files (`--openjlpt <dir>`, `--check` for staleness; #373) |
 | `scripts/prepare-standard-levels.mjs` | Regenerates `joyo-grades` and `tgh-chars` from the bundled KANJIDIC2 and Unihan (no network) |
+| `scripts/prepare-kanken-levels.mjs` | Rebuilds the Kanji Kentei pack `kanken-kanji` from the pinned Rust crate `kanji` 2.0.0 (kept outside the repository) and the bundled KANJIDIC2 |
 | `scripts/prepare-hsk-syllabus.mjs` | Rebuilds `hsk-words` and `hsk-chars` from the official syllabus PDF's `pdftotext -tsv` output (steps in its header; the inputs are never committed) |
 | `scripts/prepare-strokes-pack.mjs` | Builds the stroke-order pack from the pinned `hanzi-writer-data` package |
 | `scripts/fetch-kanjivg-strokes.sh`, `scripts/prepare-kanjivg-strokes.mjs` | Build the Japanese stroke pack `kanjivg-strokes` from the pinned KanjiVG checkout |

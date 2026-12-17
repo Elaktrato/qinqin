@@ -1,0 +1,11 @@
+# Issue forms (bug, feature, dictionary or data). Blank issues are off so every report carries the version and where
+# it happened. Security problems never go into a public issue (SECURITY.md): the first link sends them to private
+# vulnerability reporting.
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/Elaktrato/qinqin/security/advisories/new
+    about: Privately, never in a public issue. Only the maintainer sees it (SECURITY.md).
+  - name: Read the wiki
+    url: https://github.com/Elaktrato/qinqin/wiki
+    about: Install, admin and user guides, troubleshooting and the FAQ.
