@@ -95,8 +95,8 @@ export function windowStart(day: StudyDay, now: Date = new Date(), days: number 
  * days ending on today (`day.today(now)`), oldest first, for one view.
  * Every day appears, empty ones with total 0, counted by civil dates (a
  * 23 or 25 hour day is one day). Cells of unknown types (not in
- * `sources`), other workspaces and days outside the window are ignored. A workspace the user no longer has still counts in the
- * combined view.
+ * `sources`), other workspaces and days outside the window are ignored.
+ * A workspace the user no longer has still counts in the combined view.
  */
 export function foldActivity(
 	resp: ActivityResponse,

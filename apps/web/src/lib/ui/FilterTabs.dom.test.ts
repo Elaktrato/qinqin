@@ -1,4 +1,4 @@
-// Underline toggle tabs (#487): the activity widget's type filter, one row that scrolls sideways, a toolbar with
+// Underline toggle tabs (#487): a filter of several kinds at once, one row that scrolls sideways, a toolbar with
 // a roving tabindex.
 import { fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
