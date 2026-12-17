@@ -129,7 +129,7 @@ const WINDOW = (60_000 / FRAME_MS) * FRAME;
  * piece is trimmed to its speech and 200 ms around it.
  */
 export class PieceCutter {
-	private held = new Float32Array(0);
+	private held: Float32Array<ArrayBufferLike> = new Float32Array(0);
 	/** Where `held` starts in the file, in samples. */
 	private heldAt = 0;
 	/** How much of `held` is cut already. */
