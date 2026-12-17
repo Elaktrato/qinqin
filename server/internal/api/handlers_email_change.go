@@ -112,8 +112,9 @@ func (s *authAPI) notifyOldAddress(r *http.Request, userID int64, oldEmail strin
 	s.mail.Enqueue(mail.Job{Kind: kind, UserID: userID, To: oldEmail, AcceptLanguage: r.Header.Get("Accept-Language")})
 }
 
-// handleGetEmailChange serves GET /api/account/email/change:
-// {emailChange: {newEmail, newConfirmed, oldConfirmed, createdAt, expiresAt} | null}.
+// handleGetEmailChange serves GET /api/account/email/change: the caller's pending email change,
+// {emailChange: {newEmail, newConfirmed, oldConfirmed, createdAt, expiresAt} | null}, null when
+// none is running.
 func (s *authAPI) handleGetEmailChange(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	v, err := s.loadEmailChangeView(r.Context(), p.User.ID)

@@ -116,7 +116,9 @@ func (s *adminAPI) handleGetLegalPage(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, p)
 }
 
-// handleGetAdminBranding serves GET /api/admin/branding.
+// handleGetAdminBranding serves GET /api/admin/branding: the server's name, accent colour and logo,
+// its legal pages, and whether the terms must be accepted (with their version), for the
+// administrator's branding screen (#339).
 func (s *adminAPI) handleGetAdminBranding(w http.ResponseWriter, r *http.Request) {
 	s.writeBrandingView(w, r)
 }
