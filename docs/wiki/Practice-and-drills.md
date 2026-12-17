@@ -151,8 +151,8 @@ two words is asked once. Each sentence is an item with its own schedule; new one
 - **A question** plays the sentence once on its own (where the browser allows it), with **Play** and **Slower**
   (three quarters speed) to hear it again, as often as you like. The voice is the one a sentence gets everywhere: the
   AI voice when you switched it on, your server's natural voice, or your device's voice. Without any of them the
-  question says so.
-- **Type** what you hear and press **Check** (or Enter; an Enter that finishes converting does not check). The
+  question says so and asks nothing (no grade, no card moved).
+- **Type** what you hear and press **Check** (an empty field is not checked) (or Enter; an Enter that finishes converting does not check). The
   sentence is shown with each word marked heard or missed, the characters you typed that fit no word ("Also typed"),
   its translation and where you read it.
 - **What counts:** punctuation, spaces, full-width or half-width forms and capitals never count. A word is heard only
