@@ -224,7 +224,7 @@
 								})}
 							</span>{/snippet}
 					</SectionHeading>
-					{#if known.every((p) => p.count === 0)}
+					{#if series.start === 0 && known.every((p) => p.count === 0)}
 						<StateNote kind="empty" layout="inline" title={t('stats.overview.knownNone')} />
 					{:else}
 						<TrendLine

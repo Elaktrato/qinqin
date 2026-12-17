@@ -11,7 +11,7 @@ import { webRoot } from '../support/build';
 import { expect, test } from '../support/fixtures';
 import { PHONE } from '../support/layout';
 import { pointAt } from '../support/pointer';
-import { addBook, addCards } from '../support/study';
+import { addBook, addCards, putRow } from '../support/study';
 
 // The app's service worker serves /hanzi/, which page.route does not see (the writing card's stroke files).
 test.use({ reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -102,7 +102,7 @@ test.describe('desktop', () => {
 			['listening']
 		);
 		const entryId = await learner.entryId('ja', '水');
-		await learner.api.call('PUT', `/api/rows/known:${entryId}?workspace=${learner.workspaces.ja}`, {
+		await putRow(learner, learner.workspaces.ja, `known:${entryId}`, {
 			version: 1,
 			entryId,
 			createdAt: new Date(Date.now() - 30 * 86_400_000).toISOString()

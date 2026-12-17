@@ -64,7 +64,7 @@
 	"stats.overview.dayNone": "Tooltip of a day in the month without study.",
 	"stats.overview.dayStudied": "Tooltip of a day in the month without a goal that had study.",
 	"stats.overview.donutLabel": "Accessible name of the donut link. {set} is the chosen level range, e.g. \"HSK 1–3\"; Mature and Mastered are the two highest study stages.",
-	"stats.overview.knownChange": "How many more words are known now than at the end of the first week of the line (0 or more).",
+	"stats.overview.knownChange": "How many more words are known now than at the start of the oldest week of the line (0 or more).",
 	"stats.overview.knownLabel": "Accessible name of the line chart; {first} and {last} are formatted numbers.",
 	"stats.overview.knownMeta": "{change} is stats.overview.knownChange.",
 	"stats.overview.knownWeek": "Tooltip of one point; {day} is the week's Monday (\"3 Dec\").",
