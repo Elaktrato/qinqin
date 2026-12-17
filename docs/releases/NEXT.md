@@ -40,7 +40,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,
   `wo3men5`, `shìshí`) now finds the words with those tones even when many words share the spelling, also offline;
   `0` works as the neutral tone (`wo3men0`), and a syllable without a tone matches any.
-
+- **Community achievements.** Progress → Milestones has a new **Community** area: friends made, claps on the
+  milestones and decks you share, people who imported your decks, and group challenges joined and completed. It
+  appears when your account may use the social features.
 - **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
   reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
   date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,

@@ -140,6 +140,8 @@ func (s *socialAPI) routes() []route {
 		// The weekly group board: members who opt in see each other's week; numbers only.
 		{"GET /api/groups/{id}/board", s.handleGroupBoard, accUser, nil, noTok, ownGroup},
 		{"PUT /api/groups/{id}/board/me", s.handlePutGroupBoard, accUser, nil, noTok, ownGroup},
+		// The Community achievements: the caller's own social counts.
+		{"GET /api/milestones/community", s.handleCommunityMilestones, accUser, nil, noTok, ownSelf},
 		{"GET /api/admin/shared-decks", s.handleAdminSharedDecks, accAdmin, nil, noTok, ownAdmin},
 		{"PUT /api/admin/shared-decks/settings", s.handlePutSharedDeckSettings, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/shared-decks/{id}/approve", s.handleApproveSharedDeck, accAdmin, nil, noTok, ownAdmin},

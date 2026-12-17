@@ -962,6 +962,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/milestones/community",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/notifications",
 			"class": "read"
 		},

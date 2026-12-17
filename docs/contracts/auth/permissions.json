@@ -1549,6 +1549,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "GET /api/milestones/community",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "GET /api/notifications",
 			"access": "user",
 			"token": null,

@@ -14,8 +14,10 @@ const scope = new Set(fixture.families);
 const cases = fixture.cases as unknown as ReachedCase[];
 
 describe('milestones/achievements.json: the full list’s log families', () => {
-	it('names every family after course-graduated, in catalogue order', () => {
-		const after = FAMILIES.slice(FAMILIES.findIndex((f) => f.family === 'grammar-lessons')).map((f) => f.family);
+	it('names every log family after course-graduated, in catalogue order', () => {
+		const after = FAMILIES.slice(FAMILIES.findIndex((f) => f.family === 'grammar-lessons'))
+			.filter((f) => f.source === 'log')
+			.map((f) => f.family);
 		expect(fixture.families).toEqual(after);
 	});
 

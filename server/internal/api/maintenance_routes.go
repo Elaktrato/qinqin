@@ -584,8 +584,10 @@ var maintenanceClasses = map[string]maintClass{
 	"DELETE /api/challenges/{id}/me":          mWrite,
 	"POST /api/challenges/{id}/seen":          mWrite,
 	// The weekly group board.
-	"GET /api/groups/{id}/board":                mRead,
-	"PUT /api/groups/{id}/board/me":             mWrite,
+	"GET /api/groups/{id}/board":    mRead,
+	"PUT /api/groups/{id}/board/me": mWrite,
+	// The Community achievements.
+	"GET /api/milestones/community":             mRead,
 	"POST /api/shared-decks/file":               mRead,
 	"GET /api/admin/shared-decks":               mRead,
 	"PUT /api/admin/shared-decks/settings":      mWrite,

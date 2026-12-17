@@ -12,10 +12,19 @@ import {
 	type ThresholdFamily
 } from './catalogue';
 
-export type BoardArea = 'study' | 'words' | 'skills' | 'reading' | 'badges' | 'levels' | 'course';
+export type BoardArea = 'study' | 'words' | 'skills' | 'reading' | 'badges' | 'community' | 'levels' | 'course';
 
 /** Areas in display order. */
-export const BOARD_AREAS: readonly BoardArea[] = ['study', 'words', 'skills', 'reading', 'badges', 'levels', 'course'];
+export const BOARD_AREAS: readonly BoardArea[] = [
+	'study',
+	'words',
+	'skills',
+	'reading',
+	'badges',
+	'community',
+	'levels',
+	'course'
+];
 
 const AREA: Readonly<Record<MilestoneFamily, BoardArea>> = {
 	reviews: 'study',
@@ -48,7 +57,12 @@ const AREA: Readonly<Record<MilestoneFamily, BoardArea>> = {
 	'day-reviews': 'badges',
 	'early-bird': 'badges',
 	'night-owl': 'badges',
-	comeback: 'badges'
+	comeback: 'badges',
+	'friends-made': 'community',
+	'claps-received': 'community',
+	'deck-importers': 'community',
+	'challenges-joined': 'community',
+	'challenges-completed': 'community'
 };
 
 /** Row order within an area (areas come in BOARD_AREAS order). */
@@ -76,6 +90,11 @@ const ORDER: readonly MilestoneFamily[] = [
 	'early-bird',
 	'night-owl',
 	'comeback',
+	'friends-made',
+	'claps-received',
+	'deck-importers',
+	'challenges-joined',
+	'challenges-completed',
 	'level-complete',
 	'course-started',
 	'course-unit',

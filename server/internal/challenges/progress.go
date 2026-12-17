@@ -47,6 +47,12 @@ func Amount(ctx context.Context, db *sql.DB, userID int64, t Target, start, end 
 	if err != nil {
 		return 0, err
 	}
+	return AmountIn(ctx, db, hist, userID, t, start, end, now)
+}
+
+// AmountIn is Amount with the person's study-day history already loaded
+// (for callers that ask about many challenges at once).
+func AmountIn(ctx context.Context, db *sql.DB, hist studyday.History, userID int64, t Target, start, end studyday.Date, now time.Time) (int, error) {
 	today := hist.DayOf(now)
 	to := end
 	if today.Before(to) {

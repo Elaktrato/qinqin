@@ -5,8 +5,8 @@ Every client (web, Android) implements these rules and runs the fixtures in this
 Fixture format: see `docs/contracts/README.md`.
 
 Milestones ("1,000 reviews", "a 7-day streak", "HSK 1 complete") are **derived** from the event log and the
-schedule replay of one workspace, every time they are shown. Nothing about them is computed on the server or
-stored as a statistic. The only stored state is the fact "the learner has seen milestone X": one keyed row per
+schedule replay of one workspace, every time they are shown. Nothing about them is stored as a statistic, and only
+the Community families (below, "Community") are counted on the server. The only stored state is the fact "the learner has seen milestone X": one keyed row per
 seen milestone. **The summary card stores nothing; the seen rows are the only state** (apart from Home's one "Hide" stamp, below).
 
 Builds on: the learner's day (`study-day/`), review validity and order (`events/review-parse.json`), the `read`
@@ -15,8 +15,11 @@ and `journal` payloads (`events/payloads.json`), vacation runs and the streak ru
 the level deck ids (`decks/system-deck-ids.json`), the weekly summary's replay timelines (`weekly/`).
 
 Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, `reachedMore.ts`, `replayReached.ts`,
-`board.ts`, `seen.ts`, `plan.ts`, `milestoneText.ts`, `loadMilestones.ts`), `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
-`saveSeenMilestones`). No server code: the rows are ordinary keyed rows (`keyed/`).
+`board.ts`, `seen.ts`, `plan.ts`, `milestoneText.ts`, `loadMilestones.ts`, `community.ts`),
+`apps/web/src/lib/api/communityMilestones.ts`, `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
+`saveSeenMilestones`). Owner code (server): `server/internal/socialmilestones/` and
+`server/internal/api/handlers_community_milestones.go` (the Community counts, `GET /api/milestones/community`); the
+seen rows are ordinary keyed rows (`keyed/`).
 
 ## Fixtures
 
@@ -33,6 +36,10 @@ Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, 
   `expect` lists **every** reached id of the enabled families with `reachedAt` (RFC 3339 UTC) and `reachedDay`,
   by `reachedAt`, ties in catalogue order; a missing or an extra id is a failure. Decoded by `reached.test.ts` (log families) and `replayReached.test.ts`
   (replay families).
+- `community.json` — the Community families (contract 221, "Community"): each family's server cap and what it
+  counts, the answer of `GET /api/milestones/community`, and cases `{days, reached, totals}`. Decoded by
+  `community.test.ts`, `server/internal/socialmilestones/contract_test.go` and
+  `server/internal/api/contract_community_milestones_test.go`.
 - `course.json` — the course families (#225): cases `{name, note, history, now, course, events, expect}`: the part of
   a filled course the rule reads, the workspace's `course` events, and **every** reached course id with `reachedAt` and
   `reachedDay`, ties in catalogue order. Decoded by `courseReached.test.ts`.
@@ -385,6 +392,35 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
   null.
 - Ruling: a locked course unit that was done by a skip stays locked (the unit rule above) — cost: a placement
   leaves the skipped units locked in the list.
+
+## Community (contract 221, `community.json`)
+
+Five more families, appended after `comeback`, all `source: social`, `requires: social`, unit `count`, `<family>:<n>`
+ids. `requires: social` is the session's `social` permission (#319, `group-permissions/keys.json`), not a feature
+switch; `enabledFamilies` takes it as `social` (off when not given). They count the person's own rows of the social
+features, so they are account-wide: every workspace shows the same values.
+
+| Family | Thresholds | Counts (the learner day of each unit) |
+| --- | --- | --- |
+| `friends-made` | 1, 3, 5, 10, 25 | each friend, at the friendship's start |
+| `claps-received` | 1, 10, 50, 100, 250, 500 | each clap by someone else on the person's activity feed items (#335: shared milestones and decks) |
+| `deck-importers` | 1, 5, 10, 25, 50, 100 | each other person, at their first import of any deck the person shared (#336) |
+| `challenges-joined` | 1, 5, 10, 25 | each group challenge the person is in, at joining (#334; leaving drops it) |
+| `challenges-completed` | 1, 3, 5, 10, 25, 50 | each challenge that ended before the person's today with their target met, on its end date |
+
+- `GET /api/milestones/community` (gated by `social`, 403 when denied; never cached by the service worker) answers
+  `{days}`: per family the person's learner days (YYYY-MM-DD) of its units, oldest first, at most the family's highest
+  tier. Days, never instants: the person learns how many claps or importers there were and on which day, not when
+  exactly someone else acted.
+- Tier n is reached on the n-th day (`at` is that day's start); the family's value is the number of days. A unit that
+  goes away is no longer counted: a friendship ended, a challenge left, and also a challenge (with the person's
+  target in it) deleted by its creator or a group admin, or gone with its group, its creator's account or the
+  workspace whose target it held; a clap taken back. A clap on an item that is later gone (a deck deleted or
+  unshared) still counts; importers of a deleted deck do not. A tier reached before can then be reached again later, on another day.
+- Only the full list (`board: true`) reads them, so Home and the Week tab never wait on the network. Offline or on
+  an error the rows stay in the list with an unknown value.
+- They are account-wide, but seen rows are a workspace's: so they are **never on a card** and get no seen row; the
+  full list shows them, reached or not, in every workspace.
 
 ## Backup and restore
 
