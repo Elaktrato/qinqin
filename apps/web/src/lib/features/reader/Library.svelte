@@ -15,7 +15,7 @@
 	import { workspacesWithBooks } from './libraryElsewhere';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import { savedChapter } from './position';
-	import { IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref, videoHref } from './route';
+	import { FEEDS_HREF, IMPORT_HREF, SOURCES_HREF, bookHref, sourceTabHref, videoHref } from './route';
 	import { Button, ConfirmSheet, Face, IconTile, Menu, MenuItem, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
@@ -170,6 +170,7 @@
 		<nav class="places" aria-label={t('reader.places.label')}>
 			<IconTile icon="library" label={t('reader.places.library')} href={SOURCES_HREF} />
 			<IconTile icon="graded" label={t('reader.places.graded')} href={sourceTabHref(GRADED_SOURCE)} />
+			{#if bookLanguage}<IconTile icon="news" label={t('reader.places.feeds')} href={FEEDS_HREF} />{/if}
 			{#if journalOn}<IconTile icon="journal" label={t('reader.places.journal')} href="/journal" />{/if}
 			{#if bookLanguage}<IconTile icon="add" label={t('reader.places.addText')} href={IMPORT_HREF} />{/if}
 		</nav>

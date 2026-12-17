@@ -28,6 +28,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
+  library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
+  Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
+  one), and **Read** to open an article as a library text with lookups, highlights and Read next. The server fetches a
+  feed only when you open it, through the same network guard as the web page import; reading feeds needs **Upload
+  books and texts**.
+
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning

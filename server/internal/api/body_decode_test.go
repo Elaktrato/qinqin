@@ -274,6 +274,8 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/library/books/{id}/bookmarks", path: "/api/library/books/{book}/bookmarks", body: `{"position":"","label":""}`},
 	{pattern: "POST /api/library/books/{id}/highlights", path: "/api/library/books/{book}/highlights", body: `{"chapter":0,"paragraph":0,"start":0,"end":0,"text":"","color":"none"}`},
 	{pattern: "POST /api/library/read-next", body: `{"workspace":{wsB},"known":[]}`, big: 2<<20 + 1},
+	{pattern: "POST /api/library/feeds/read", body: `{"url":"","refresh":false}`, big: 8<<10 + 1},
+	{pattern: "POST /api/library/feeds/import", body: `{"workspaceId":{wsB},"url":"","key":""}`, big: 8<<10 + 1},
 	{pattern: "POST /api/library/sources/{source}/import", path: "/api/library/sources/stub/import", body: `{"sourceId":"","workspaceId":{wsB}}`},
 	{pattern: "PUT /api/library/books/{id}/bookmarks/{bid}", path: "/api/library/books/{book}/bookmarks/999999", body: `{"label":""}`},
 	{pattern: "PUT /api/library/books/{id}/highlights/{hid}", path: "/api/library/books/{book}/highlights/999999", body: `{"color":"none"}`},

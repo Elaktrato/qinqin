@@ -1,0 +1,108 @@
+{
+ "version": 1,
+ "rule": "library/feeds",
+ "_doc": "News and feeds in the reader: RSS (0.9x, 1.0 RDF, 2.0) and Atom feeds read when the learner opens them (POST /api/library/feeds/read), their items read as library books (POST /api/library/feeds/import, source \"feed\", sourceId the item's key), the suggested feeds (GET /api/library/feeds/suggested) and the learner's own list of feeds, the workspace-settings key readerFeeds. limits: the caps of a parsed feed (code points for titles and summaries, bytes for addresses); fullTextMin: the Han and kana characters an item's own text needs to be read as the article instead of fetching its page; cacheMinutes and refreshAfterSeconds: how long a fetched feed is served from memory and the age from which Refresh fetches it again. settings: the readerFeeds key (at most maxFeeds feeds of {url, title}; an entry without an http(s) url is dropped, a title is trimmed and capped). cases: a feed document fetched from base -> the feed title, the site, and each item's title, link, published (RFC 3339 UTC, '' unknown), summary, full and key (hex SHA-256 of the item's guid or Atom id, else its link, else its title, a newline and its date as written). Decoded by server/internal/library/feeds/contract_test.go and apps/web/src/lib/features/reader/feeds/feedList.test.ts.",
+ "limits": {
+  "maxItems": 100,
+  "maxTitle": 300,
+  "maxSummary": 200,
+  "maxUrl": 2048,
+  "maxBytes": 4194304
+ },
+ "fullTextMin": 400,
+ "cacheMinutes": 30,
+ "refreshAfterSeconds": 60,
+ "levels": ["beginner", "intermediate", "advanced"],
+ "settings": {
+  "key": "readerFeeds",
+  "maxFeeds": 20,
+  "maxTitle": 300,
+  "cases": [
+   {
+    "name": "feeds keep their order; a missing title is empty",
+    "stored": {"feeds": [{"url": "https://a.example/feed", "title": "A"}, {"url": "https://b.example/rss"}]},
+    "want": [{"url": "https://a.example/feed", "title": "A"}, {"url": "https://b.example/rss", "title": ""}]
+   },
+   {
+    "name": "an entry that is no http(s) address is dropped; a repeated address is kept once",
+    "stored": {"feeds": [{"url": "javascript:alert(1)", "title": "x"}, {"url": "https://a.example/feed", "title": "A"}, {"url": "https://a.example/feed", "title": "again"}, 7, null]},
+    "want": [{"url": "https://a.example/feed", "title": "A"}]
+   },
+   {
+    "name": "anything but an object with a feeds list is no feeds",
+    "stored": [1, 2],
+    "want": []
+   }
+  ]
+ },
+ "cases": [
+  {
+   "name": "RSS 2.0 with content:encoded, a guid and a relative link",
+   "base": "https://news.example/feed.xml",
+   "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rss version=\"2.0\" xmlns:content=\"http://purl.org/rss/1.0/modules/content/\"><channel><title>新闻 &amp; 生活</title><link>https://news.example/</link><item><title>北京下雪了</title><link>/a/1</link><guid isPermaLink=\"false\">news-1</guid><pubDate>Wed, 16 Dec 2026 14:00:36 +0000</pubDate><description>&lt;p&gt;今天北京下雪了。&lt;/p&gt;</description><content:encoded><![CDATA[<p>今天北京下雪了。</p>]]></content:encoded></item></channel></rss>",
+   "want": {
+    "title": "新闻 & 生活",
+    "siteUrl": "https://news.example/",
+    "items": [
+     {"title": "北京下雪了", "link": "https://news.example/a/1", "published": "2026-12-16T14:00:36Z", "summary": "今天北京下雪了。", "full": false, "key": "news-1"}
+    ]
+   }
+  },
+  {
+   "name": "RSS 1.0 (RDF): items beside the channel, dc:date, no guid (the link is the id)",
+   "base": "https://www.example.jp/rss/head.rdf",
+   "input": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><rdf:RDF xmlns:rdf=\"http://www.w3.org/1999/02/22-rdf-syntax-ns#\" xmlns=\"http://purl.org/rss/1.0/\" xmlns:dc=\"http://purl.org/dc/elements/1.1/\"><channel rdf:about=\"https://www.example.jp/\"><title>ニュース</title><link>https://www.example.jp/</link></channel><item rdf:about=\"https://www.example.jp/articles/2\"><title>雨の一日</title><link>https://www.example.jp/articles/2</link><dc:date>2026-12-17T09:00:00+09:00</dc:date></item></rdf:RDF>",
+   "want": {
+    "title": "ニュース",
+    "siteUrl": "https://www.example.jp/",
+    "items": [
+     {"title": "雨の一日", "link": "https://www.example.jp/articles/2", "published": "2026-12-17T00:00:00Z", "summary": "", "full": false, "key": "https://www.example.jp/articles/2"}
+    ]
+   }
+  },
+  {
+   "name": "Atom: html content, the alternate link, published before updated, an unknown date",
+   "base": "https://blog.example/atom.xml",
+   "input": "<?xml version=\"1.0\" encoding=\"utf-8\"?><feed xmlns=\"http://www.w3.org/2005/Atom\"><title type=\"text\">日記</title><link rel=\"self\" href=\"https://blog.example/atom.xml\"/><link href=\"https://blog.example/\"/><entry><title>一日目</title><id>tag:blog.example,2026:1</id><link rel=\"alternate\" href=\"posts/1\"/><published>2026-12-01T10:00:00Z</published><updated>2026-12-02T10:00:00Z</updated><content type=\"html\">&lt;p&gt;今日は&lt;b&gt;晴れ&lt;/b&gt;でした。&lt;/p&gt;</content></entry><entry><title type=\"xhtml\"><div xmlns=\"http://www.w3.org/1999/xhtml\">二日目</div></title><id>tag:blog.example,2026:2</id><link href=\"https://blog.example/posts/2\"/><updated>someday</updated><summary>雨。</summary></entry></feed>",
+   "want": {
+    "title": "日記",
+    "siteUrl": "https://blog.example/",
+    "items": [
+     {"title": "一日目", "link": "https://blog.example/posts/1", "published": "2026-12-01T10:00:00Z", "summary": "今日は晴れでした。", "full": false, "key": "tag:blog.example,2026:1"},
+     {"title": "二日目", "link": "https://blog.example/posts/2", "published": "", "summary": "雨。", "full": false, "key": "tag:blog.example,2026:2"}
+    ]
+   }
+  },
+  {
+   "name": "links that are no http(s) address are dropped; an item without guid or link is keyed by its title and date",
+   "base": "https://x.example/rss",
+   "input": "<rss version=\"2.0\"><channel><title>X</title><link>javascript:alert(1)</link><item><title>一</title><link>javascript:alert(1)</link><pubDate>Tue, 15 Dec 2026 08:00:00 GMT</pubDate></item><item><title>二</title><link>ftp://x.example/2</link></item></channel></rss>",
+   "want": {
+    "title": "X",
+    "siteUrl": "",
+    "items": [
+     {"title": "一", "link": "", "published": "2026-12-15T08:00:00Z", "summary": "", "full": false, "key": "一\nTue, 15 Dec 2026 08:00:00 GMT"},
+     {"title": "二", "link": "", "published": "", "summary": "", "full": false, "key": "二\n"}
+    ]
+   }
+  },
+  {
+   "name": "an item's own text of fullTextMin Han and kana is read as the article",
+   "base": "https://long.example/rss",
+   "input": "<rss version=\"2.0\"><channel><title>L</title><item><title>長い</title><guid>l1</guid><description>$han:400</description></item><item><title>短い</title><guid>l2</guid><description>$han:399</description></item></channel></rss>",
+   "want": {
+    "title": "L",
+    "siteUrl": "",
+    "items": [
+     {"title": "長い", "link": "", "published": "", "summary": "$han:199…", "full": true, "key": "l1"},
+     {"title": "短い", "link": "", "published": "", "summary": "$han:199…", "full": false, "key": "l2"}
+    ]
+   }
+  }
+ ],
+ "notFeeds": [
+  {"name": "a web page", "input": "<!doctype html><html><body><p>hello</p></body></html>"},
+  {"name": "another XML document", "input": "<?xml version=\"1.0\"?><svg xmlns=\"http://www.w3.org/2000/svg\"></svg>"},
+  {"name": "not XML at all", "input": "just text"}
+ ]
+}

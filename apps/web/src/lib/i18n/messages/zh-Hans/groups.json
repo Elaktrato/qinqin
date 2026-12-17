@@ -283,7 +283,7 @@
 	"groups.permissions.key.shareTexts.label": "共享资料库",
 	"groups.permissions.key.social.hint": "在本服务器上添加好友、与好友分享学习数据、督促好友并参加小组挑战。关闭后，其他人也无法联系到该成员。",
 	"groups.permissions.key.social.label": "好友与挑战",
-	"groups.permissions.key.uploadTexts.hint": "将自己的书和文本添加到资料库：文件、粘贴的文本、字幕或网页。内置来源中的书仍然可用。",
+	"groups.permissions.key.uploadTexts.hint": "将自己的书和文本添加到资料库：文件、粘贴的文本、字幕、网页或新闻订阅源。内置来源中的书仍然可用。",
 	"groups.permissions.key.uploadTexts.label": "上传书和文本",
 	"groups.permissions.lift": "重新开启",
 	"groups.permissions.liftNamed": "重新开启“{name}”",

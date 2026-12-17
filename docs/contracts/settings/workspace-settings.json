@@ -113,6 +113,12 @@
    "owner": "apps/web/src/lib/features/reader/readNext/target.ts"
   },
   {
+   "key": "readerFeeds",
+   "shape": "object: {feeds: array of {url: http(s) address, title: string up to 300 characters}, at most 20}",
+   "default": "no feeds; entries without an http(s) url are dropped, a repeated url kept once; see library/feeds.json settings",
+   "owner": "apps/web/src/lib/features/reader/feeds/feedList.ts"
+  },
+  {
    "key": "readAloud",
    "shape": "object: {rate: number, shadowing: boolean}",
    "default": "rate 0.9 (snapped to the steps), shadowing false, member by member; see reader/read-aloud.json",
