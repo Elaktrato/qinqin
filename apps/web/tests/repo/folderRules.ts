@@ -77,6 +77,7 @@ export const FEATURE_FOLDERS = [
 	'notes',
 	'notifications',
 	'placement',
+	'problems',
 	'profiles',
 	'pwa',
 	'reminders',

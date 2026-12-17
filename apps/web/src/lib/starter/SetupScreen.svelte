@@ -1,8 +1,10 @@
 <script lang="ts">
-	// Setup (#368; the Setup, Setup2, Setup3 and Setup4 boards): first open to first study in four steps. Each
+	// Setup (#368; the Setup, Setup2, Setup3 and Setup4 boards): first open to first study in five steps. Each
 	// Continue writes its step (setup.ts stepWrites, setupRun.ts) and moves the address on, so a reload — the new app
 	// language reloads the app — lands on the next step. It writes what the starter flow writes: a workspace per
-	// language, the interface language, the levels declared known, the daily goal, the reminder, the feature switches.
+	// language, the interface language, the levels declared known, the daily goal, the reminder, then the study modes
+	// (step 4, SetupModes: study goals turn on only their areas, card types and drills, modes.ts) and the look (step 5,
+	// SetupLook: light/dark and a theme family, previewed live, looks.ts).
 	// Step 2 also asks, per language whose dictionaries offer meanings in more than one language and whose workspace
 	// has no dictionary order yet, which one to show first (the workspace's dictionary order, written only when the
 	// choice differs from the default order; setup.ts asksMeaning, meaningWrite). A workspace whose order Setup wrote
@@ -12,7 +14,7 @@
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
-	import { onMount } from 'svelte';
+	import { onMount, untrack } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { putInterfaceLanguage } from '#lib/api/interfaceLanguage.ts';
 	import type { Language, Workspace } from '#lib/api/types.ts';
@@ -20,8 +22,16 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import Flag from '#lib/components/Flag.svelte';
-	import { useSession } from '#lib/context/context.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
 	import { coreFeatures, featureEnabled } from '#lib/features/index.ts';
+	import { saveDeckCardTypes } from '#lib/features/flashcards/commands/decks.ts';
+	import { PRACTICE_DRILLS_KEY, drillsPatch } from '#lib/features/practice/drillSwitches.ts';
+	import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+	import type { Mode as ThemeMode } from '#lib/theme/appearance.ts';
+	import { DEFAULT_GOALS, modeChoice, setupModes, type Goal } from './modes';
+	import { applyChange, lookChange, lookOf, setupLooks } from './looks';
+	import SetupModes from './SetupModes.svelte';
+	import SetupLook from './SetupLook.svelte';
 	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
 	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
@@ -51,7 +61,6 @@
 		asksMeaning,
 		defaultGlossChoice,
 		endTarget,
-		featureChoices,
 		glossChoices,
 		meaningStep,
 		parseSetupUrl,
@@ -64,6 +73,12 @@
 	import { getSchemes } from '#lib/api/schemes.ts';
 
 	const session = useSession();
+	const app = useApp();
+	// The workspaces whose General deck card types and hidden drills this screen wrote (not state: never shown). Known
+	// limit: a reload forgets them, so after a reload Setup treats what it wrote before as the learner's own and keeps it
+	// (Settings changes it).
+	const wroteCards = new Set<number>();
+	const wroteDrills = new Set<number>();
 	let { deps: given }: { deps?: Partial<SetupDeps> } = $props();
 
 	const shell = isShell();
@@ -108,6 +123,24 @@
 		async setDictionaryOrder(ws, order) {
 			await session.workspaces.setSettings(ws, { [DICTIONARY_ORDER_KEY]: [...order] });
 		},
+		// A workspace that already has its own General deck settings or hidden drills (one Setup did not make, or a
+		// second run of Setup) keeps them: Setup only fills in what is not set yet, and rewrites what it wrote itself in
+		// this run (back to step 4 and other goals).
+		async saveCardTypes(ws, kinds) {
+			if (!wroteCards.has(ws)) {
+				const data = await getStudyData(session.study, ws);
+				if (data.deckSettings?.[GENERAL_DECK_ID] !== undefined) return;
+			}
+			await saveDeckCardTypes(session.study, ws, GENERAL_DECK_ID, kinds);
+			wroteCards.add(ws);
+		},
+		async setDrills(ws, shown) {
+			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
+			if (!wroteDrills.has(ws) && settings !== undefined && PRACTICE_DRILLS_KEY in settings) return;
+			await session.workspaces.setSettings(ws, drillsPatch(shown));
+			wroteDrills.add(ws);
+		},
+		saveAppearance: (change) => app.theme.save(change),
 		...given
 	});
 
@@ -151,34 +184,62 @@
 	let pace = $state(String(PACES.find((p) => p.default)?.minutes ?? 20));
 	let remind = $state(false);
 
-	// Step 4: the features, each as it is now (no row = on).
-	const offered = $derived(
-		featureChoices(
-			coreFeatures,
-			mine.map((w) => w.language)
+	// Step 4: the study modes of the chosen languages: the goals picked, the learner's own switches over them.
+	const modes = $derived(
+		setupModes(
+			mine.map((w) => w.language),
+			(id) => {
+				const f = coreFeatures.find((c) => c.id === id);
+				return f !== undefined && (f.appliesTo === undefined || mine.some((w) => f.appliesTo!(w.language)));
+			}
 		)
 	);
-	let on = $state<Record<string, boolean>>({});
+	let goals = $state<Goal[]>([...DEFAULT_GOALS]);
+	let own = $state<Record<string, boolean>>({});
+	// An area the account already switched itself (a stored row: an account that comes back to Setup, or a server's
+	// default profile) keeps that switch unless the learner changes it here, so the goals never flip a choice made
+	// before. A stored Practice switch is always kept (Setup lists drills, not Practice itself). Taken once, before
+	// Setup writes any: a switch this screen wrote is its own to rewrite (back to step 4 and other goals).
+	let storedAreas = $state<Record<string, boolean> | null>(null);
+	function takeStored(): void {
+		if (storedAreas !== null || session.features.status !== 'ready') return;
+		storedAreas = Object.fromEntries(
+			session.features.account.filter((s) => s.updatedAt).map((s) => [`area:${s.id}`, s.enabled])
+		);
+	}
+	$effect(takeStored);
+	const ownModes = $derived({ ...storedAreas, ...own });
+	let customising = $state(false);
+
+	// Step 5: the look, from what is painted now; each change previewed until the step goes.
+	const themeAllowed = $derived(session.permissions.can('changeTheme'));
+	const looks = $derived(setupLooks(app.theme.themes));
+	// What the learner picked here (null: untouched, so what is saved shows and nothing is written for it; the
+	// appearance row loads after the screen, so it is read when shown, not once).
+	let modeChosen = $state<ThemeMode | null>(null);
+	let lookChosen = $state<string | null>(null);
+	const themeMode = $derived(modeChosen ?? app.theme.appearance.mode);
+	const look = $derived(lookChosen ?? lookOf(looks, app.theme.appearance));
+	const lookChoice = $derived(
+		lookChange(
+			modeChosen !== null && modeChosen !== app.theme.appearance.mode ? modeChosen : null,
+			lookChosen === null || lookChosen === lookOf(looks, app.theme.appearance)
+				? null
+				: (looks.find((l) => l.family === lookChosen) ?? null)
+		)
+	);
 
 	const TITLES: Record<number, [MessageKey, MessageKey]> = {
 		1: ['app.setup.languages.title', 'app.setup.languages.sub'],
 		2: ['app.setup.start.title', 'app.setup.start.sub'],
 		3: ['app.setup.goal.title', 'app.setup.goal.sub'],
-		4: ['app.setup.features.title', 'app.setup.features.sub']
+		4: ['app.setup.modes.title', 'app.setup.modes.sub'],
+		5: ['app.setup.look.title', 'app.setup.look.sub']
 	};
 	const PACE_LABEL: Record<(typeof PACES)[number]['id'], MessageKey> = {
 		light: 'app.setup.goal.light',
 		steady: 'app.setup.goal.steady',
 		serious: 'app.setup.goal.serious'
-	};
-	const FEATURE_SUB: Record<string, MessageKey> = {
-		reader: 'app.setup.features.reader',
-		journal: 'app.setup.features.journal',
-		grammar: 'app.setup.features.grammar',
-		scripts: 'app.setup.features.scripts',
-		practice: 'app.setup.features.practice',
-		courses: 'app.setup.features.courses',
-		stats: 'app.setup.features.stats'
 	};
 
 	onMount(() => {
@@ -220,9 +281,14 @@
 		if (step === 2 && !session.dictionaries.loaded) void session.dictionaries.ready();
 	});
 
+	// Step 5: every choice is previewed, and leaving the step (Back, Continue, another page) drops the preview:
+	// saved, it is the appearance itself.
 	$effect(() => {
-		if (step !== 4 || session.features.status !== 'ready') return;
-		for (const f of offered) if (on[f.id] === undefined) on[f.id] = featureEnabled(f.id, session.features.account);
+		if (step !== 5 || !themeAllowed) return;
+		const shown = applyChange(app.theme.appearance, lookChoice);
+		// The store reads its own preview while painting: untracked, or this effect would depend on what it writes.
+		untrack(() => app.theme.setPreview(shown));
+		return () => untrack(() => app.theme.setPreview(null));
 	});
 
 	function startOptions(start: Start): { value: string; label: string; sub: string }[] {
@@ -297,11 +363,28 @@
 					deps
 				);
 				await goto(setupHref({ ...setup, step: 4 }));
+			} else if (step === 4) {
+				// Only a change of an area is written, so the account's switches must be known (not every one read as on).
+				if (session.features.status !== 'ready') await session.features.load();
+				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
+				takeStored();
+				const choice = modeChoice(modes, goals, ownModes);
+				const current: Record<string, boolean> = {};
+				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
+				await runWrites(
+					stepWrites({
+						step: 4,
+						areas: choice.areas,
+						current,
+						cardTypes: choice.cardTypes,
+						workspaces: mine.map((w) => ({ workspace: w.id, drills: choice.drills(w.language) }))
+					}),
+					deps
+				);
+				await goto(setupHref({ ...setup, step: 5 }));
 			} else {
-				const off = offered
-					.filter((f) => on[f.id] === false && featureEnabled(f.id, session.features.account))
-					.map((f) => f.id);
-				await runWrites(stepWrites({ step: 4, off }), deps);
+				const change = themeAllowed ? lookChoice : null;
+				await runWrites(stepWrites({ step: 5, change }), deps);
 				const end = endTarget(setup);
 				if (end.workspace !== null) session.workspaces.select(end.workspace);
 				await goto(end.href);
@@ -430,18 +513,16 @@
 				/>
 			</section>
 		{/if}
+	{:else if step === 4}
+		<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
 	{:else}
-		<div class="switches">
-			{#each offered as f (f.id)}
-				<SwitchRow
-					label={f.title}
-					sub={FEATURE_SUB[f.id] ? t(FEATURE_SUB[f.id]) : undefined}
-					checked={on[f.id] ?? true}
-					onchange={(c) => (on[f.id] = c)}
-				/>
-			{/each}
-		</div>
-		<p class="hint">{t('app.setup.features.note')}</p>
+		<SetupLook
+			{looks}
+			bind:mode={() => themeMode, (v) => (modeChosen = v)}
+			bind:look={() => look, (v) => (lookChosen = v)}
+			allowed={themeAllowed}
+			loaded={app.theme.themesLoaded}
+		/>
 	{/if}
 
 	{#if error}<p class="error" role="alert">{error}</p>{/if}

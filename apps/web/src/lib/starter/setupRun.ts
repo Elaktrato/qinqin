@@ -7,6 +7,8 @@ import { newMarks, nonEmptyLevels, rangeEntries, scopeLabel } from '#lib/placeme
 import { declarableSchemes, loadSchemeLevels, type SchemeLevels } from '#lib/placement/levels.ts';
 import { DEFAULT_TIME } from '#lib/reminders/settings.ts';
 import type { KnownBatch } from '#lib/studycore/knownMarks.ts';
+import type { OptInKind } from '#lib/studycore/types.ts';
+import type { AppearanceChange } from '#lib/theme/appearance.ts';
 import type { SetupWrite } from './setup';
 
 export interface SetupDeps {
@@ -25,6 +27,12 @@ export interface SetupDeps {
 	languageOf(workspace: number): string | null;
 	/** Writes a workspace's dictionary order (the meaning language Setup asked for, dictionaryPrefs.ts). */
 	setDictionaryOrder(workspace: number, order: readonly number[]): Promise<void>;
+	/** Sets the card types of a workspace's General deck (a deck's settings, Decks → a deck). */
+	saveCardTypes(workspace: number, kinds: readonly OptInKind[]): Promise<void>;
+	/** Shows or hides a workspace's Practice drills (the workspace-settings key `practiceDrills`, by merge patch). */
+	setDrills(workspace: number, shown: Readonly<Record<string, boolean>>): Promise<void>;
+	/** Saves the appearance (Settings → Appearance's row). */
+	saveAppearance(change: AppearanceChange): Promise<void>;
 }
 
 /** goalRow: a new workspace's goal row with the "study time" goal of `minutes`, from `today`. */
@@ -84,6 +92,15 @@ export async function runWrites(writes: readonly SetupWrite[], deps: SetupDeps):
 				break;
 			case 'dictionaryOrder':
 				await deps.setDictionaryOrder(w.workspace, w.order);
+				break;
+			case 'cardTypes':
+				await deps.saveCardTypes(w.workspace, w.kinds);
+				break;
+			case 'drills':
+				await deps.setDrills(w.workspace, w.shown);
+				break;
+			case 'appearance':
+				await deps.saveAppearance(w.change);
 				break;
 		}
 	}

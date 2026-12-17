@@ -224,6 +224,22 @@ export function sweep(input: ReplayInputs, probe: (t: number, state: SweepState)
 	return window;
 }
 
+/** The running values of a replay pass at `now`: mature words, characters learned, and per level members learned of its size. */
+export interface ReplayTotals {
+	'words-mature': number;
+	/** Null when no character universe was given. */
+	'characters-learned': number | null;
+	levels: { id: string; value: number; size: number }[];
+}
+
+// The totals of a pass, kept beside its result (the memo holds the result).
+const replayTotalsOf = new WeakMap<readonly Reached[], ReplayTotals>();
+
+/** replayTotals: the running values of the pass that returned `reached` (reachedFromReplay), else null. */
+export function replayTotals(reached: readonly Reached[]): ReplayTotals | null {
+	return replayTotalsOf.get(reached) ?? null;
+}
+
 function compute(input: ReplayInputs): { result: Reached[]; window: SweepWindow } {
 	const out: Reached[] = [];
 	const thresholds = (family: MilestoneFamily) =>
@@ -237,7 +253,9 @@ function compute(input: ReplayInputs): { result: Reached[]; window: SweepWindow 
 	const done = levels.map(() => false);
 	let nextMature = 0;
 	let nextLearned = 0;
+	let last: SweepState = { mature: 0, learned: 0, levels: levels.map(() => 0) };
 	const probe = (t: number, state: SweepState): void => {
+		last = state;
 		const day = input.day.dayOf(t);
 		while (nextMature < matureAt.length && state.mature >= matureAt[nextMature]) {
 			out.push({ id: `words-mature:${matureAt[nextMature++]}`, at: t, day });
@@ -252,7 +270,17 @@ function compute(input: ReplayInputs): { result: Reached[]; window: SweepWindow 
 		});
 	};
 	const window = sweep(input, probe);
-	return { result: out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id)), window };
+	const result = out.sort((a, b) => a.at - b.at || compareIds(a.id, b.id));
+	replayTotalsOf.set(result, {
+		'words-mature': last.mature,
+		'characters-learned': input.chars === null ? null : last.learned,
+		levels: levels.map((level, i) => ({
+			id: levelMilestoneId(level.packId, level.level),
+			value: Math.min(last.levels[i], levelSizes[i]),
+			size: levelSizes[i]
+		}))
+	});
+	return { result, window };
 }
 
 // One answer per timelines object and scope, valid while `now` stays in the

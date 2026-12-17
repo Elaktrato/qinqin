@@ -18,7 +18,26 @@ export type MilestoneFamily =
 	| 'reading-hours'
 	| 'journal-entries'
 	| 'level-complete'
-	| CourseFamily;
+	| CourseFamily
+	| AchievementFamily;
+
+/** The families of the full list (contract 216): log families, appended after the course ones. */
+export type AchievementFamily =
+	| 'grammar-lessons'
+	| 'drill-answers'
+	| 'card-kinds'
+	| 'listening-reviews'
+	| 'speaking-reviews'
+	| 'dictation-reviews'
+	| 'writing-reviews'
+	| 'texts-read'
+	| 'reading-days'
+	| 'perfect-weeks'
+	| 'weekend-warrior'
+	| 'day-reviews'
+	| 'early-bird'
+	| 'night-owl'
+	| 'comeback';
 
 /** The course families (#225): their ids name a course (`<family>:<course>[:<part>]`). */
 export type CourseFamily =
@@ -33,7 +52,7 @@ export type CourseFamily =
 export type ThresholdFamily = Exclude<MilestoneFamily, 'level-complete' | CourseFamily>;
 
 /** The feature switch a family follows; null = always on. */
-export type Feature = 'flashcards' | 'reader' | 'journal' | 'courses' | null;
+export type Feature = 'flashcards' | 'reader' | 'journal' | 'courses' | 'grammar' | 'practice' | null;
 
 export interface FamilyDef {
 	family: MilestoneFamily;
@@ -140,8 +159,34 @@ export const FAMILIES: readonly FamilyDef[] = [
 		hanOnly: false,
 		source: 'course'
 	},
-	{ family: 'course-graduated', thresholds: [], unit: 'count', requires: 'courses', hanOnly: false, source: 'course' }
+	{
+		family: 'course-graduated',
+		thresholds: [],
+		unit: 'count',
+		requires: 'courses',
+		hanOnly: false,
+		source: 'course'
+	},
+	log('grammar-lessons', [1, 10, 25, 50, 100, 250], 'count', 'grammar'),
+	log('drill-answers', [50, 250, 1000, 2500, 5000, 10000], 'count', 'practice'),
+	log('card-kinds', [2, 4, 6, 8], 'count', 'flashcards'),
+	log('listening-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	log('speaking-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	log('dictation-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'),
+	{ ...log('writing-reviews', [25, 100, 500, 1000, 5000], 'count', 'flashcards'), hanOnly: true },
+	log('texts-read', [1, 5, 10, 25, 50, 100], 'count', 'reader'),
+	log('reading-days', [7, 30, 100, 365], 'days', 'reader'),
+	log('perfect-weeks', [1, 4, 12, 26, 52], 'count', null),
+	log('weekend-warrior', [4, 12, 26, 52], 'count', null),
+	log('day-reviews', [100, 300, 500, 1000], 'count', 'flashcards'),
+	log('early-bird', [1, 10, 30], 'days', null),
+	log('night-owl', [1, 10, 30], 'days', null),
+	log('comeback', [1], 'count', null)
 ];
+
+function log(family: AchievementFamily, thresholds: number[], unit: FamilyDef['unit'], requires: Feature): FamilyDef {
+	return { family, thresholds, unit, requires, hanOnly: false, source: 'log' };
+}
 
 /** What a course family's id carries after the course: nothing, a course id (unit, section, script) or a threshold. */
 const COURSE_PART: Readonly<Record<CourseFamily, 'none' | 'id' | 'threshold'>> = {
@@ -238,12 +283,14 @@ export function parseMilestoneId(id: string): ParsedId | null {
 	return { family: entry.def.family as ThresholdFamily, threshold };
 }
 
-/** enabledFamilies: the families the feature switches and the language allow; days-active always. Courses: off when not given. */
+/** enabledFamilies: the families the feature switches and the language allow; days-active always. Courses, grammar, practice: off when not given. */
 export function enabledFamilies(opts: {
 	flashcards: boolean;
 	reader: boolean;
 	journal: boolean;
 	courses?: boolean;
+	grammar?: boolean;
+	practice?: boolean;
 	han: boolean;
 }): Set<MilestoneFamily> {
 	const out = new Set<MilestoneFamily>();

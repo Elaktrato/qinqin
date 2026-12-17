@@ -1,0 +1,19 @@
+{
+	"problems.facts.app": "{client} is web or android, kept as is.",
+	"problems.facts.errors": "The last errors the app hit in this tab; their messages have the person's own text, numbers and addresses taken out.",
+	"problems.facts.languages": "Language codes such as en or zh.",
+	"problems.facts.screen": "{screen} is width x height in pixels, such as 390x844.",
+	"problems.form.detailsHint": "An issue: a public entry in the project's issue tracker on GitHub.",
+	"problems.inbox.done": "Tab: filed and closed reports.",
+	"problems.inbox.export": "Downloads this tab's reports as one Markdown file, without who sent them, to paste into an AI chat.",
+	"problems.inbox.open": "Tab: new and seen reports.",
+	"problems.keys.title": "A key that lets a program (such as an AI agent) read the problem reports and mark them, and nothing else.",
+	"problems.kind.bug": "Kind of problem report: a bug.",
+	"problems.kind.content": "Kind of problem report: a wrong dictionary entry, lesson, translation and the like.",
+	"problems.kind.idea": "Kind of problem report: a feature wish.",
+	"problems.mine.received": "Status of the person's own report: the administrators have it.",
+	"problems.status.closed": "Status: done without an issue (fixed, spam, not about the app).",
+	"problems.status.filed": "Status: turned into an issue (on GitHub) whose address the report keeps.",
+	"problems.status.new": "Status of a problem report in the admin inbox: nobody has opened it yet.",
+	"problems.status.seen": "Status: an administrator opened it."
+}

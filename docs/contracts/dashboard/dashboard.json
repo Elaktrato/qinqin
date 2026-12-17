@@ -13,7 +13,7 @@
     "offsite": ["finishedAt", "startedAt", "status"],
     "update": ["finishedAt", "requestedAt", "state"],
     "sinceStart": ["aiErrors", "backupsFailed", "backupsOk", "loginFailures", "mailDropped", "mailFailed", "mailSent", "startedAt", "syncErrors", "updateCheckErrors"],
-    "queues": ["openReports", "waitingSignUps"],
+    "queues": ["newProblemReports", "openReports", "waitingSignUps"],
     "adminAction": ["action", "count"]
   },
   "answer": {
@@ -45,7 +45,7 @@
       "backupsOk": 2, "backupsFailed": 0,
       "syncErrors": 0, "aiErrors": 1, "updateCheckErrors": 0, "loginFailures": 3
     },
-    "queues": { "openReports": 1, "waitingSignUps": 2 },
+    "queues": { "openReports": 1, "waitingSignUps": 2, "newProblemReports": 3 },
     "adminActions": [{ "action": "user_disabled", "count": 2 }, { "action": "invite_created", "count": 1 }]
   }
 }

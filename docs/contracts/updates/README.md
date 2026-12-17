@@ -112,7 +112,8 @@ themselves a minute after the wait, so a failed update's held message shows with
 
 ### After the 202
 
-The client polls `GET /api/version` (public) for up to `waitSeconds`; once a different version answers it reloads
+The client polls `GET /api/version` with the admin's session (only a signed-in answer names the version; one without
+counts as not back yet) for up to `waitSeconds`; once a different version answers it reloads
 the page, which shows the settled attempt (`update_completed {to}` or `update_failed {reason}` in the audit log).
 Sessions are in the database and survive the restart; reviews made while the server is away wait in the app's
 offline queue. Migrations are one-way: the way back is the pre-update backup with the previous image tag; there is

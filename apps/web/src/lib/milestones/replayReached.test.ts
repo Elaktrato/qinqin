@@ -13,7 +13,7 @@ import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { givenTimelines, replayStats, timelinesFor, type Timelines } from '#lib/weekly/replay.ts';
 import { enabledFamilies } from './catalogue';
 import { reachedFromReplay, sweep, type LevelInput, type ReplayInputs } from './replayReached';
-import { asFixture, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
+import { asFixture, classic, decodeCase, expectedOf, type ReachedCase } from './testing/reachedCase';
 
 // A fresh memo per test (record 0009: the session owns one).
 let timelineMemo = new Map<string, Timelines>();
@@ -54,7 +54,7 @@ function rng(seed: number): () => number {
 }
 
 const UTC = studyDay([]);
-const ALL = enabledFamilies({ flashcards: true, reader: true, journal: true, han: true });
+const ALL = classic(enabledFamilies({ flashcards: true, reader: true, journal: true, han: true }));
 const GLYPHS = Array.from('一二三四五六七八九十人大小山水火木金土日月中国學学來来門门東东');
 
 /** 200 cards over 30 glyphs (variants included), 3 000 reviews, random schedules. */

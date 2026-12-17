@@ -29,6 +29,7 @@
 	import { newEntry, recordJournalEvent, saveEntry } from './store';
 	import type { Capabilities } from './types';
 	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { Button, Field, InlineChoice, PageHead, SwitchRow } from '#lib/ui/index.ts';
 
 	const session = useSession();
@@ -66,7 +67,9 @@
 	let vertical = $state(false);
 	const verticalUi = $derived(verticalChoice(language, capabilities?.ocr ?? null));
 	// The default engine follows whether AI is set up; choosing one overrides it until that changes.
-	let engine = $derived<Engine>(defaultEngine(aiAvailable));
+	// With the learner's AI switch off (Settings → Features) only the offline reader is offered.
+	const ai = $derived(aiOn(session.features.list));
+	let engine = $derived<Engine>(ai ? defaultEngine(aiAvailable) : 'offline');
 	const engineOptions = [
 		{ value: 'offline', label: t('journal.photo.engineOffline') },
 		{ value: 'ai', label: t('journal.photo.engineAi') }
@@ -321,7 +324,9 @@
 			{#if flow.view.settingsLink}<p><a href="/settings?tab=ai">{t('journal.openAiSettings')}</a></p>{/if}
 		{/if}
 		<div class="read">
-			<InlineChoice label={t('journal.photo.readWith')} bind:value={engine} options={engineOptions} />
+			{#if ai}
+				<InlineChoice label={t('journal.photo.readWith')} bind:value={engine} options={engineOptions} />
+			{/if}
 			{#if verticalUi.shown && engine === 'offline'}
 				<SwitchRow label={t('journal.photo.vertical')} bind:checked={vertical} disabled={verticalUi.disabled} />
 				<p class="hint">{verticalUi.note}</p>

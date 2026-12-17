@@ -5,6 +5,7 @@
 	// pages' text goes to the panel's usual check step (onready). The PDF stays on the device (pdfImportFlow).
 	import { onDestroy, onMount } from 'svelte';
 	import { useApp } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import {
@@ -48,6 +49,11 @@
 	});
 
 	let engine = $state<Engine>('offline');
+	// With the learner's AI switch off (Settings → Features) the pages are read offline only.
+	const ai = $derived(aiOn(app.session?.features.list ?? []));
+	$effect(() => {
+		if (!ai) engine = 'offline';
+	});
 	let vertical = $state(false);
 	let caps = $state.raw<ReadingCapabilities | null>(null);
 	const online = $derived(app.offline.online);
@@ -72,7 +78,7 @@
 		getReadingCapabilities(workspaceId, abort.signal).then(
 			(found) => {
 				if (abort.signal.aborted) return;
-				engine = defaultEngine(found);
+				engine = ai ? defaultEngine(found) : 'offline';
 				caps = found;
 			},
 			() => undefined
@@ -134,7 +140,9 @@
 				<p class="error" role="alert">{failure.text}</p>
 			{/if}
 			<div class="read">
-				<InlineChoice label={t('search.photo.readWith')} bind:value={engine} options={engineOptions} />
+				{#if ai}
+					<InlineChoice label={t('search.photo.readWith')} bind:value={engine} options={engineOptions} />
+				{/if}
 				{#if verticalUi.shown}
 					<SwitchRow
 						label={t('search.photo.vertical')}

@@ -1,6 +1,7 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
 // (server/internal/lexicon/search.go) over the device database. In order: the exact written form; the exact plain
-// reading (the query normalised by the language pack, searchPlain.ts); a plain-reading prefix (bopomofo excluded);
+// reading (the query normalised by the language pack, searchPlain.ts); a plain-reading prefix (bopomofo excluded),
+// each of the two led by the readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo);
 // a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier: usually-kana entries with a
 // priority first, then priority, then entry id. An entry appears once, at its best tier.
 //
@@ -13,6 +14,7 @@ import { glossWords } from './chunks';
 import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
 import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
+import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
 
 export interface OfflineSearchQuery {
 	lang: string;
@@ -33,6 +35,8 @@ const DEFAULT_LIMIT = 50;
 const MAX_LIMIT = 200;
 /** The index hits one tier reads at most (a very short prefix of a large dictionary can pass it: ranks may then differ). */
 const TIER_CAP = 2000;
+
+type Reading = EntryRecord['readings'][number];
 
 function rankCompare(a: EntryRecord, b: EntryRecord): number {
 	const ak = a.uk && a.pri > 0 ? 1 : 0;
@@ -99,12 +103,18 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	);
 	const plain = searchPlain(language, text);
 	if (plain !== '' && out.length < limit) {
-		readingTier(await db.entriesByPlain(plain), (r) => r.plain === plain);
-		if (out.length < limit)
-			readingTier(
-				await db.entriesByPlainPrefix(plain, TIER_CAP),
-				(r) => r.plain.startsWith(plain) && r.type !== 'bopomofo'
-			);
+		const exact = await db.entriesByPlain(plain);
+		const isExact = (r: Reading) => r.plain === plain;
+		const isPrefix = (r: Reading) => r.plain.startsWith(plain) && r.type !== 'bopomofo';
+		const toned = toneMatch(language, text);
+		// Every exact reading before the prefixes, the toned ones first in each (the server's order).
+		if (toned !== null) readingTier(exact, (r) => isExact(r) && toned(r, false));
+		if (out.length < limit) readingTier(exact, isExact);
+		if (out.length < limit) {
+			const prefixed = await db.entriesByPlainPrefix(plain, TIER_CAP);
+			if (toned !== null) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
+			if (out.length < limit) readingTier(prefixed, isPrefix);
+		}
 	}
 	const lower = text.toLowerCase();
 	if (out.length < limit)
@@ -114,6 +124,21 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 		);
 	if (out.length < limit) tier(await glossTier(db, lower));
 	return out;
+}
+
+/**
+ * toneMatch: for a Chinese query that gives tones (`ma3`, `wo3men`, `hào`), the test of a reading having them
+ * (the server's lang.Zh ToneMatch); null for any other query, which ranks as before.
+ */
+function toneMatch(language: string, text: string): ((r: Reading, prefix: boolean) => boolean) | null {
+	if (language !== 'zh') return null;
+	const query = readQueryTones(text);
+	if (query === null) return null;
+	return (r, prefix) => {
+		if (r.type !== 'pinyin') return false;
+		const read = readingTones(r.value);
+		return read !== null && matchTones(query, read, prefix);
+	};
 }
 
 async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; source: string }[]> {

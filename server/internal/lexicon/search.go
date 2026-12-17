@@ -56,8 +56,11 @@ const rankOrder = ` ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, e.id`
 
 // Search returns the entries matching q.Text, best match first. Candidates
 // are scoped to q.Lang (and Kind and the scheme level, when set) before
-// any text matching. Matches rank in tiers — exact form; exact plain
-// reading; plain-reading prefix (bopomofo excluded); bopomofo prefix;
+// any text matching. Matches rank in tiers — exact form; when the query
+// gives tones (lang.ToneRanker: "ma3", "wo3men"), the exact plain readings
+// with those tones; exact plain reading; when the query gives tones, the
+// plain-reading prefixes with them; plain-reading prefix (bopomofo
+// excluded); bopomofo prefix;
 // gloss substring over active senses of active dictionaries — and within
 // a tier by rank (see rankOrder). An entry appears once, at its best
 // tier, with Source naming that match. The query text normalizes through
@@ -92,7 +95,7 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 		}
 		// At most limit new ids can be needed, plus those already
 		// collected by earlier tiers that this tier may repeat.
-		rows, err := s.DB.QueryContext(ctx, t.query+` LIMIT ?`, append(t.args, limit+len(order))...)
+		rows, err := s.DB.QueryContext(ctx, t.query+` LIMIT ?`, append(t.args, t.rowLimit(limit+len(order)))...)
 		if err != nil {
 			return nil, fmt.Errorf("search: %w", err)
 		}
@@ -101,7 +104,15 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 				id  int64
 				src string
 			)
-			if err := rows.Scan(&id, &src); err != nil {
+			if t.keep != nil {
+				var value string
+				if err := rows.Scan(&id, &src, &value); err != nil {
+					return err
+				}
+				if !t.keep(src, value) {
+					return nil
+				}
+			} else if err := rows.Scan(&id, &src); err != nil {
 				return err
 			}
 			if _, seen := source[id]; !seen && len(order) < limit {
@@ -131,6 +142,25 @@ func (s Store) Search(ctx context.Context, q SearchQuery) ([]SearchHit, error) {
 type searchTier struct {
 	query string
 	args  []any
+	// keep, when set, filters the tier's rows in Go: the query then selects
+	// (entry id, reading type, reading value) row by row, not grouped, and
+	// reads at most toneScan of them.
+	keep func(readType, value string) bool
+}
+
+// toneScan caps the readings a tone tier reads: the exact or prefix
+// readings of a short query ("a1", "ma3") can be thousands, and they come
+// best ranked first; a toned reading past the cap ranks in the plain tiers.
+// The device's search reads as many (TIER_CAP) but in key order, so past
+// the cap the two can differ, as in the plain-prefix tier.
+const toneScan = 2000
+
+// rowLimit is the LIMIT of a tier that needs want more ids.
+func (t searchTier) rowLimit(want int) int {
+	if t.keep != nil {
+		return toneScan
+	}
+	return want
 }
 
 // searchTiers builds the tier queries of a validated query whose trimmed
@@ -164,12 +194,40 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 			GROUP BY e.id` + rankOrder,
 		args: with(text),
 	}}
-	if plain := lang.For(q.Lang).SearchPlain(text); plain != "" {
+	pk := lang.For(q.Lang)
+	if plain := pk.SearchPlain(text); plain != "" {
 		lo, hi := prefixRange(plain)
-		tiers = append(tiers,
-			readingTier(`r.plain = ?`, plain),
-			readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
-		)
+		var match func(readType, value string, prefix bool) bool
+		if tr, ok := pk.(lang.ToneRanker); ok {
+			match = tr.ToneMatch(text)
+		}
+		exact := readingTier(`r.plain = ?`, plain)
+		prefixed := readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi)
+		if match == nil {
+			tiers = append(tiers, exact, prefixed)
+		} else {
+			// A query that gives tones ranks the readings with those tones
+			// first: the exact ones before the other exact ones, the
+			// prefix ones before the other prefixes. Every exact reading
+			// still comes before the prefixes, so a toned syllable ("ma3")
+			// keeps its other tones in the first hits (the search page's
+			// tone picker groups them).
+			toneTier := func(prefix bool, cond string, args ...any) searchTier {
+				return searchTier{
+					query: `SELECT e.id, r.type, r.value FROM readings r
+						CROSS JOIN entries e ON e.id = r.entry_id
+						WHERE ` + cond + ` AND r.deleted_at IS NULL` + filter + rankOrder + `, r.id`,
+					args: with(args...),
+					keep: func(readType, value string) bool { return match(readType, value, prefix) },
+				}
+			}
+			tiers = append(tiers,
+				toneTier(false, `r.plain = ?`, plain),
+				exact,
+				toneTier(true, `r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi),
+				prefixed,
+			)
+		}
 	}
 	lo, hi := prefixRange(strings.ToLower(text))
 	tiers = append(tiers,

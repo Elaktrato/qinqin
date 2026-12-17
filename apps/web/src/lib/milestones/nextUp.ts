@@ -4,7 +4,8 @@
 import { FAMILIES, milestoneId, type MilestoneFamily } from './catalogue';
 import type { LogTotals } from './reached';
 
-export type { LogTotals } from './reached';
+/** The totals "next up" reads (a LogTotals has them all). */
+export type NextTotals = Pick<LogTotals, (typeof NEXT_FAMILIES)[number]>;
 
 /** The families "next up" reads, in catalogue order. */
 const NEXT_FAMILIES = [
@@ -31,7 +32,7 @@ export interface NextUp {
 }
 
 /** nextUp: the enabled log families with a total above 0 and a threshold left, closest first (ties in catalogue order). */
-export function nextUp(totals: LogTotals, enabled: ReadonlySet<MilestoneFamily>): NextUp[] {
+export function nextUp(totals: NextTotals, enabled: ReadonlySet<MilestoneFamily>): NextUp[] {
 	const out: NextUp[] = [];
 	for (const family of NEXT_FAMILIES) {
 		if (!enabled.has(family)) continue;

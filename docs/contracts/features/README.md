@@ -4,7 +4,14 @@ Issue #199, record 0006. qinqin has no code plugins: flashcards, the reader, the
 writing-system trainer (#204), Practice (the drills, `drills/`), courses (#222) and Stats (#295) are core features, each with a per-user switch
 (`server/internal/features/`, migration 047, table `feature_switches`; since migration 055 the table has no list
 of ids and `features.IDs` is the only one). The ids and the order are fixed: `flashcards`, `reader`, `journal`,
-`grammar`, `scripts`, `practice`, `courses`, `stats`.
+`grammar`, `scripts`, `practice`, `courses`, `stats`, then `ai`.
+
+`ai` (contract 213) is a switch, not a page (fixture `switchOnly`): no navigation entry and no route of its own.
+Off, the client hides every AI-powered control without a "set up AI" hint: the journal's corrections, ideas,
+follow-up questions and Talk it through, AI reading of photos and scanned PDFs (offline reading only), the
+reader's comprehension check, AI example sentences and sentence translations, the translation drill, the weekly coach's note, the AI voice and
+the pronunciation check. What the AI made before (a review, kept sentences) stays readable. Setup step 4 shows it
+under the goals, on to begin with.
 
 | Route | Answer |
 | --- | --- |

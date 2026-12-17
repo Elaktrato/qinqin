@@ -30,6 +30,47 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 - **The activity heatmap shows all activity.** The row of per-type tabs (Card reviews, Reading, Journal, ...) above
   the heatmap is gone: every activity type always counts. A type you had hidden counts again.
+- **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,
+  `wo3men5`, `shìshí`) now finds the words with those tones even when many words share the spelling, also offline;
+  `0` works as the neutral tone (`wo3men0`), and a syllable without a tone matches any.
+
+- **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
+  reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
+  date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,
+  speaking, dictation and writing reviews, texts read, reading days, perfect weeks, and the badges Weekend warrior,
+  Big day, Early bird, Night owl and Comeback. The first visit after the update shows one card with what you had
+  already earned.
+- **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
+  comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
+  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in
+  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before
+  keep their sentence. Your own sentences now also come first on the word's page.
+- **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
+  its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
+  the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
+  run the bundled re-seed after the update to get them.
+- **Report a problem from the app.** Settings → Report a problem (also on the error page and in the browser
+  add-on's panel) lets anyone on your server tell you about something that does not work, wrong content or an idea,
+  without a GitHub account. With their consent the app's details go along (version, browser and system, window
+  size, languages and the last errors, scrubbed; never the account or study content), and **Your reports** shows
+  what became of each. Administrators read them under Server admin → **Problem reports** (open, filed with the
+  issue's address, closed), export them as one Markdown file for an AI, or make a **reader key** so an AI agent can
+  list them and mark them filed itself ([Problem reports](https://github.com/Elaktrato/qinqin/wiki/Problem-reports)).
+- **Setup asks how you want to study.** A new account picks one or more goals (learn words, read real texts, listen
+  and speak, write) and only those study modes start on, so the app is calm at first; **Choose each one** lists every
+  area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now
+  be hidden one by one in a workspace (Settings → Features → Practice drills). **Use AI features** (Setup, and
+  Settings → Features) switches off everything AI-powered for those who would rather not use AI.
+- **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
+  `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
+  (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;
+  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-on-weblate)).
+- **Audio files and automatic subtitles on the video page.** Read → Add text → **Watch a video or listen to audio
+  with subtitles** now plays audio files too, such as a downloaded podcast episode (.mp3, .m4a, ...), with the same
+  clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech
+  recogniser (OpenAI, Gemini or a Whisper endpoint, the same one that checks your pronunciation) writes the lines.
+  The file stays on your device; its sound is sent in pieces of up to 30 seconds and kept nowhere. Up to 2 hours for
+  an MP3, 30 minutes for other files. The times of the lines are estimated.
 - **Talk out loud with the conversation partner.** In Journal → Talk with the AI, **Speak your reply** records up to a
   minute, has the provider that checks pronunciation write it down into your message to check and send, and the
   partner's answer to a spoken message is read aloud; every reply has a play button (new route
@@ -38,11 +79,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
   sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
   reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
-
 - **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
   tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
   with `qinqin seed`.
+- **Listening drills: hear the tones and hear the pitch.** Practice has two new drills that play a word with no text.
+  In Chinese, mark the two tones you heard (the tone pairs' words and patterns, scheduled apart); in Japanese, pick
+  the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
+  each other, since alone they sound the same). Both count as practice in goals, the heatmap and the weekly summary
+  ([Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills)).
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
@@ -52,6 +97,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+- **Stories from your due words.** **Story** on the library page has your AI write a short graded story around the
+  words you review next (up to 12, soonest due first, untick any; a level and an optional topic). It is saved as a
+  text of your library and opens in the reader, with lookups, read-aloud and comprehension questions.
 - **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
   library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
   Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
@@ -220,8 +268,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
   clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
   CI fails on a route without a description.
+- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
+  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
 
 ## Security
+
+- **The version is hidden from strangers.** A signed-out visitor no longer sees which qinqin release a server runs
+  (`GET /api/version` names it only after sign-in). Settings → About still shows it, and the Android app's first-run
+  screen now says "Found a qinqin server" without a version.
 
 - **Post-quantum passkeys (#423).** Adding a passkey now offers the post-quantum ML-DSA-44, ML-DSA-65 and ML-DSA-87
   signatures first, so a phone, security key or password manager that supports one makes a quantum-safe passkey; every
