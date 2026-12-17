@@ -104,8 +104,8 @@ describe('study modes (Setup step 4)', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, [], {}).areas.ai).toBe(true);
 		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }).areas.ai).toBe(false);
-		// AI off leaves the AI drills unwritten (Practice hides them while AI is off).
-		expect('translation' in modeChoice(zh, ['reading'], { [AI_MODE]: false }).drills('zh')).toBe(false);
+		// AI off still writes the AI drills as the goals say (Practice hides them while AI is off).
+		expect(modeChoice(zh, ['words'], { [AI_MODE]: false }).drills('zh').translation).toBe(false);
 		expect(modeChoice(zh, ['reading'], {}).drills('zh').translation).toBe(true);
 		// Nor do they keep Practice on: Reading's only Chinese drill is translation.
 		expect(modeChoice(zh, ['reading'], { [AI_MODE]: false }).areas.practice).toBe(false);

@@ -135,9 +135,9 @@ export function modeChoice(
 		cardTypes,
 		drills(language) {
 			const out: Record<string, boolean> = {};
-			// With AI off an AI drill is left unwritten: Practice hides it while AI is off, and it follows the goals
-			// again if AI is switched back on.
-			for (const m of drillModes) if (drillApplies(m.id, [language]) && counted(m)) out[m.id] = on(m);
+			// An AI drill is written as the goals say even with AI off: Practice hides it while AI is off, and the
+			// learner's choice holds once AI is switched back on.
+			for (const m of drillModes) if (drillApplies(m.id, [language])) out[m.id] = on(m);
 			return out;
 		}
 	};
