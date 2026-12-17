@@ -163,7 +163,7 @@
 	"stats.overview.recallKindValue": "{count, plural, one {{percent} · # Wiederholung} other {{percent} · # Wiederholungen}}",
 	"stats.overview.recallKinds": "Trefferquote nach Kartentyp",
 	"stats.overview.recallKindsMeta": "Letzte 30 Tage",
-	"stats.overview.recallKindsNone": "Keine Wiederholungen in den letzten 30 Tagen",
+	"stats.overview.recallKindsNone": "Keine erneuten Wiederholungen in den letzten 30 Tagen",
 	"stats.overview.reviews": "Wiederholungen",
 	"stats.overview.reviewsLabel": "Wiederholungen pro Tag in den letzten 30 Tagen, zwischen {min} und {max}, im Schnitt {average}",
 	"stats.overview.reviewsMeta": "Letzte 30 Tage · im Schnitt {average} pro Tag",

@@ -95,7 +95,7 @@ workspaces are never counted in any of the four numbers or the series.
 ## When flashcards are off
 
 The summary numbers and the reviews line read flashcards data, so with the feature switched off Progress →
-Overview leaves the reviews line out (no reviews can be made; historical counts are not shown) and the Forecast view
+Overview leaves the reviews line, recall by card type and known words over time out (no reviews can be made; historical counts are not shown) and the Forecast view
 is not offered; the donut, the time of reading this week and the month stay.
 
 ## The overview (#363)
