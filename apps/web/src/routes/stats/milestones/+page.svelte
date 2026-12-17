@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Progress → Milestones (#363, Milestones board): how many are reached, NEXT UP (the log families closest to their
 	// next threshold, contract "Next up"), ALL ACHIEVEMENTS (every milestone of the enabled families, reached or not,
-	// with progress; contract 200) and REACHED (every milestone, newest first, the unseen ones "New"). The rules
+	// with progress; contract 216) and REACHED (every milestone, newest first, the unseen ones "New"). The rules
 	// are lib/milestones; the load is loadMilestonesPage.ts (the week's replay, so every family is there).
 	import { loadErrorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';

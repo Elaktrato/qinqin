@@ -159,6 +159,7 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | S | A reset or confirmation link in a mail points at an attacker's host (Host header poisoning) | Mail links are built from the public address in the mail settings (`server/internal/mail/settings.go`), never from the request | none |
 | S | A web page drives the browser add-on to act with the learner's token | Only trusted pointer events look up; the token is used only by the add-on's own pages (background and frame), is never sent to the content script, and sits in `storage.local`, which web pages cannot read (content scripts could; ours never does); frame keys on the add-on's own frames | Focus area 4 |
 | I | Enumerating accounts through sign-in, registration, reset or address change | The same answer for known and unknown addresses | Registration says when a username is taken (accepted) |
+| I | Fingerprinting the release to pick a known bug | `GET /api/version` names the release, commit and build date only to a full session; a signed-out answer has `app`, `contract` and `bridge` only (contract 210) | The contract number, which a client needs, narrows the release down; the web app's files differ between releases (accepted) |
 | D | Exhausting CPU or disk through sign-in, uploads, AI or speech | Rate limits, the hash gate, quotas, per-user AI and speech budgets, the speech queue | Volumetric DoS (out of scope) |
 | E | A plain member reaching admin or group-admin routes; a token reaching account routes | Access levels in the route table, `tokengate.go`, re-authentication for changes that lower protection | none |
 
@@ -205,6 +206,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | The container writes a request the host agent misreads | The host agent moves the request into a root-only directory first and follows no name the container controls | none |
 | I | The metrics listener leaks data | Off by default, token off loopback, no free-form labels | none |
 | I | A server archive is downloaded by someone else | Password and second step, then a single-use download ticket | none |
+| S | A leaked problem-report reader key (`qq_prk_…`) | Stored as SHA-256 and shown once; reaches only `/api/problem-reports/reader…` (list reports without the reporter, email addresses replaced; set status, issue address and note); wrong keys spend the client address's sign-in budget; revocable at once; every change it makes is audited | It can read and re-mark the reports until revoked (accepted) |
+| I | A person's report reaches a public issue with personal details | The form asks for none; diagnostics are opt-in, in closed forms with scrubbed error messages and no account, address or study content; the export and the reader key never name the reporter and replace email addresses; the export renders everything people wrote as inert text | What a person writes in their own words besides email addresses (accepted: the form tells them a report may become public) |
 | T | An off-site archive is replaced or rolled back in the bucket | The archive is encrypted with age to the admin's key; the target is trusted to keep what it stores | A party with write access to the bucket (accepted: age gives confidentiality, not authorship) |
 
 ### 6. Group boundaries and social features
@@ -244,7 +247,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | I | A learner's key leaks or is used by another user | Keys sealed and bound to user, provider and endpoint; never in answers or logs; AI routes refuse access tokens | none |
 | D | Running up the key owner's bill | Per-user AI limits (`server/internal/ai/limiter.go`; transcriptions of a take, #430, on their own lane of 120 an hour) | none |
 | I | A learner's voice reaches a third party | A take is sent only when the learner presses **Check if it was understood**, or **Stop and write it down** on a spoken conversation reply, after the page named the provider and model; only the recording and the language go out (never the target text), to the person's own provider or the server's; nothing is stored or logged (`server/internal/api/handlers_hearing.go`) | The provider's own retention of the recording (the learner's choice of provider, accepted) |
-| T | A transcription steers the page | The answer is cleaned (`hearing.Clean`, `hearing.CleanSpoken`) and shown as text; a check's only feeds a comparison; a spoken conversation reply only fills the message field, which the learner reads and sends as their own message (never sent by itself), so it reaches the partner's prompt only as typed text would | none |
+| I | The sound of an audio or video file reaches a third party (automatic subtitles) | Sent only after the learner chose **Write them automatically** on the video page, which names the provider and model first; only pieces of at most 30 s of sound and the language go out, nothing is stored or logged; the route is gated by `uploadTexts` and has its own hourly lane (450) | The provider's own retention of the pieces (the learner's choice of provider, accepted) |
+| T | A transcription steers the page | The answer is cleaned (`hearing.Clean`, `hearing.CleanSpoken`, `hearing.CleanPiece`) and shown as text; a check's only feeds a comparison; a spoken conversation reply only fills the message field, which the learner reads and sends as their own message (never sent by itself), so it reaches the partner's prompt only as typed text would; a subtitle piece's text only becomes lines of a video text the learner imports | none |
 
 ### 11. Build and release
 
@@ -307,6 +311,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   that service's sign-in is enough.
 - **An access token is good for its scope until revoked.** It is hashed, scoped and kept off sensitive routes, not
   bound to a device.
+- **A problem-report reader key is good until revoked.** It is hashed and limited to reading the reports and setting
+  their status, issue address and note; it is not bound to a program or an address.
 - **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
 - **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at

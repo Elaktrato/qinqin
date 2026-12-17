@@ -10,7 +10,7 @@ import type { LevelQueueItem } from './levelQueue';
 import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { queueCandidates } from './queue';
 import { dayCountsCached } from '#lib/studycore/limits.ts';
-import type { ClozeMode } from '#lib/exercises/cloze.ts';
+import { clozeCandidates, type ClozeMode } from '#lib/exercises/cloze.ts';
 import { admitSession, buildSessionQueue, sessionBackfill, skipKindsByEntry, type QueueEntry } from './sessionQueue';
 
 import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
@@ -51,8 +51,10 @@ export interface FlowItem {
 	virtual: boolean;
 	card: StudyCard | null;
 	written?: string;
-	/** A sentence card's sentence; set on a virtual item once it is resolved. */
+	/** A sentence card's sentence; set on a virtual item once it is resolved (the card stores it on its first grade). */
 	sentenceId?: number;
+	/** Word salad: the sentence of the first showing; a re-show keeps it (saladSentence). */
+	saladSentenceId?: number;
 	/** Decks a virtual item's card joins. */
 	deckIds?: string[];
 	/** Set on an in-session re-show of an Again card: how many so far. */
@@ -89,22 +91,6 @@ export interface EligibilityContext {
 export function languageCardKinds(kinds: readonly StudyCardKind[], language: string): StudyCardKind[] {
 	const own = profileOf(language).cardKinds;
 	return kinds.filter((kind) => own.includes(kind));
-}
-
-/** The first sentence that has no sentence card yet, or null. */
-export function pickSentence<T extends { id: number }>(sentences: readonly T[], carded: ReadonlySet<number>): T | null {
-	return sentences.find((sentence) => !carded.has(sentence.id)) ?? null;
-}
-
-/** Sentence ids that already have a sentence card for `entryId`. */
-export function cardedSentenceIds(cards: readonly StudyCard[], entryId: number): Set<number> {
-	const ids = new Set<number>();
-	for (const card of cards) {
-		if (card.kind === 'sentence' && card.entryId === entryId && card.sentenceId !== undefined) {
-			ids.add(card.sentenceId);
-		}
-	}
-	return ids;
 }
 
 /** A character entry with no senses: a pinyin-only prompt matches many homophones. */
@@ -459,20 +445,40 @@ export function rememberDrop(
 }
 
 /**
- * resolveSentence picks the sentence a sentence item shows: a companion
- * takes the word's first sentence without a card; an existing card keeps
- * its own sentence, or falls back to the word's first sentence when the
- * stored one is gone (a pack update retires ids). The fallback is display
- * only: nothing is written and reviews stay on the same card.
+ * saladSentence picks the sentence a word salad item shows (docs/contracts/cards/README.md, "Word salad"): the
+ * candidates are the word's first 8 non-blank sentences in server order (the learner's own first), the cloze card's
+ * candidates; the shown one is `candidates[n mod len]`, n = the card's recorded reviews (0 for a planned card), so a
+ * sentence added or removed takes part from the next showing and a retired one never breaks the card. A re-show in
+ * the session keeps the sentence of its first showing (`fixedId`) while it is still a candidate. Display only: the
+ * card's stored `sentenceId` is the sentence of its first grade and is not used to pick.
  */
-export function resolveSentence<T extends { id: number }>(
-	item: FlowItem,
+export function saladSentence<T extends { id: number; hanzi: string }>(
 	sentences: readonly T[],
-	carded: ReadonlySet<number>
+	recorded: number,
+	fixedId?: number
 ): T | null {
-	if (item.virtual) return pickSentence(sentences, carded);
-	const stored = item.card?.sentenceId ?? item.sentenceId;
-	return sentences.find((sentence) => sentence.id === stored) ?? sentences[0] ?? null;
+	const candidates = clozeCandidates(sentences);
+	if (candidates.length === 0) return null;
+	if (fixedId !== undefined) {
+		const fixed = candidates.find((sentence) => sentence.id === fixedId);
+		if (fixed !== undefined) return fixed;
+	}
+	const n = Number.isFinite(recorded) && recorded > 0 ? Math.floor(recorded) : 0;
+	return candidates[n % candidates.length];
+}
+
+/**
+ * saladRotates says whether a stored word salad card rotates its sentence: the word's first sentence card (oldest
+ * `createdAt`, then lowest id) does; a later one, made for one saved sentence before the cards rotated, keeps its own
+ * sentence (`sentenceId`) while that sentence is still a candidate.
+ */
+export function saladRotates(card: StudyCard, cards: readonly StudyCard[]): boolean {
+	const at = Date.parse(card.createdAt);
+	return !cards.some((other) => {
+		if (other.kind !== 'sentence' || other.entryId !== card.entryId || other.id === card.id) return false;
+		const otherAt = Date.parse(other.createdAt);
+		return otherAt < at || (otherAt === at && other.id < card.id);
+	});
 }
 
 /**

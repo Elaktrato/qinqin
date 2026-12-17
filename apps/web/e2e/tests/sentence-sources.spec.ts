@@ -25,7 +25,7 @@ test('a saved sentence links back to its place in the book', async ({ page, lear
 	await page.touchscreen.tap(word.x, word.y);
 	const sheet = page.getByRole('dialog', { name: /水/ });
 	await sheet.getByRole('button', { name: 'Save this sentence for 水' }).click();
-	await expect(sheet.getByText('Sentence saved as a new card.')).toBeVisible();
+	await expect(sheet.getByText("Sentence saved. The word's Build the sentence card will show it.")).toBeVisible();
 
 	const entry = await learner.api.get<{ sentences: { userId: number | null; source?: Record<string, unknown> }[] }>(
 		`/api/entries/${entryId}`

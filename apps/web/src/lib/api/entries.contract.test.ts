@@ -71,7 +71,8 @@ function checkEntry(e: Entry, pri: boolean) {
 				senseGroups: true,
 				characters: true,
 				pictureTargets: true,
-				corrections: false
+				corrections: false,
+				grammar: true
 			},
 			BASE_UNREAD
 		)

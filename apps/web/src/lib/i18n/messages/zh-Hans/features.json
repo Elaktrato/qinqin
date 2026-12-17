@@ -1,4 +1,6 @@
 {
+	"features.ai.switchedOff": "AI 功能已关闭",
+	"features.ai.title": "AI 功能",
 	"features.courses.switchedOff": "课程已关闭",
 	"features.courses.title": "课程",
 	"features.flashcards.switchedOff": "记忆卡片已关闭",

@@ -1,0 +1,141 @@
+{
+	"version": 1,
+	"rule": "story/story",
+	"limits": {
+		"minWords": 2,
+		"maxWords": 12,
+		"maxWordRunes": 32,
+		"maxTopicRunes": 80,
+		"maxTitleRunes": 60,
+		"maxTitleTranslationRunes": 120,
+		"maxParagraphs": 12,
+		"maxTextRunes": 4000
+	},
+	"pick": [
+		{
+			"name": "due soonest first, one entry a word",
+			"note": "Reviewed cards only, grouped by written form; a word's due is its soonest card's. Ties go by written form (code points).",
+			"max": 12,
+			"cards": [
+				{ "written": "学校", "due": "2026-12-17T08:00:00Z" },
+				{ "written": "老师", "due": "2026-12-16T08:00:00Z" },
+				{ "written": "学校", "due": "2026-12-15T08:00:00Z" },
+				{ "written": "朋友", "due": "2026-12-20T08:00:00Z" },
+				{ "written": "认识", "due": "2026-12-16T08:00:00Z" }
+			],
+			"want": [{ "written": "学校" }, { "written": "老师" }, { "written": "认识" }, { "written": "朋友" }]
+		},
+		{
+			"name": "new, suspended and unnamed cards are left out",
+			"note": "A card never reviewed (due null), a suspended one and one without a written form name no word.",
+			"max": 12,
+			"cards": [
+				{ "written": "新", "due": null },
+				{ "written": "停", "due": "2026-12-10T08:00:00Z", "suspended": true },
+				{ "written": "", "due": "2026-12-10T08:00:00Z" },
+				{ "written": "  ", "due": "2026-12-10T08:00:00Z" },
+				{ "written": "好", "due": "2026-12-18T08:00:00Z" }
+			],
+			"want": [{ "written": "好" }]
+		},
+		{
+			"name": "a pinned reading goes along, the soonest card's with one wins",
+			"note": "The reading of the word's soonest card that has one; trimmed written forms.",
+			"max": 12,
+			"cards": [
+				{ "written": " 行 ", "due": "2026-12-12T08:00:00Z", "reading": "háng" },
+				{ "written": "行", "due": "2026-12-11T08:00:00Z" },
+				{ "written": "上手", "due": "2026-12-13T08:00:00Z", "reading": "じょうず" }
+			],
+			"want": [
+				{ "written": "行", "reading": "háng" },
+				{ "written": "上手", "reading": "じょうず" }
+			]
+		},
+		{
+			"name": "at most max words",
+			"note": "The soonest max words.",
+			"max": 2,
+			"cards": [
+				{ "written": "一", "due": "2026-12-01T08:00:00Z" },
+				{ "written": "二", "due": "2026-12-02T08:00:00Z" },
+				{ "written": "三", "due": "2026-12-03T08:00:00Z" }
+			],
+			"want": [{ "written": "一" }, { "written": "二" }]
+		},
+		{
+			"name": "ties in code-point order",
+			"note": "U+F900 (豈) comes before U+20BB7 (𠮷) by code points, though not by UTF-16 units.",
+			"max": 12,
+			"cards": [
+				{ "written": "豈", "due": "2026-12-01T08:00:00Z" },
+				{ "written": "𠮷", "due": "2026-12-01T08:00:00Z" }
+			],
+			"want": [{ "written": "豈" }, { "written": "𠮷" }]
+		},
+		{
+			"name": "a reading longer than the server takes is dropped",
+			"note": "A reading over maxWordRunes code points goes without its reading; the word stays.",
+			"max": 12,
+			"cards": [
+				{
+					"written": "一石二鳥",
+					"due": "2026-12-01T08:00:00Z",
+					"reading": "いっせきにちょう いっせきにちょう いっせきにちょう いっせきにちょう"
+				}
+			],
+			"want": [{ "written": "一石二鳥" }]
+		}
+	],
+	"uses": [
+		{
+			"name": "a word in the story",
+			"note": "The story contains the word; case is ignored.",
+			"words": ["学校", "Casa"],
+			"text": "我去学校。\ncasa grande",
+			"used": [],
+			"in": ["学校", "Casa"],
+			"out": []
+		},
+		{
+			"name": "an inflected form the model named",
+			"note": "A form counts when the story contains it, it starts with the word's stem (its first half, at least one character, at most all but the last) and the word was asked for.",
+			"words": ["食べる", "犬", "猫"],
+			"text": "パンを食べた。",
+			"used": [
+				{ "word": "食べる", "form": "食べた" },
+				{ "word": "犬", "form": "パン" },
+				{ "word": "鳥", "form": "パン" },
+				{ "word": "猫", "form": "" }
+			],
+			"in": ["食べる"],
+			"out": ["犬", "猫"]
+		},
+		{
+			"name": "a form too short or for a Han-final word does not count",
+			"note": "A word ending in a Han character counts only as itself; a form needs two characters and the word's stem (its first half, at least one character, at most all but the last).",
+			"words": ["学校", "食べる", "行く", "comer"],
+			"text": "我是学生。食事に行った。Él comió.",
+			"used": [
+				{ "word": "学校", "form": "学生" },
+				{ "word": "食べる", "form": "食事" },
+				{ "word": "行く", "form": "行った" },
+				{ "word": "comer", "form": "Comió" }
+			],
+			"in": ["行く", "comer"],
+			"out": ["学校", "食べる"]
+		},
+		{
+			"name": "the model's word is matched without case or an echoed reading",
+			"note": "The model may write a word with the reading the prompt gave in parentheses, or in another case; it still names that word.",
+			"words": ["行く", "comer"],
+			"text": "駅に行った。Comió pan.",
+			"used": [
+				{ "word": "行く (いく)", "form": "行った" },
+				{ "word": "Comer", "form": "comió" }
+			],
+			"in": ["行く", "comer"],
+			"out": []
+		}
+	]
+}

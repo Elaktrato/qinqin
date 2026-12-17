@@ -46,7 +46,7 @@ export interface DecodedCase {
 }
 
 /**
- * The families before the full list's (contract 200): reached.json and the older unit tests cover these; the
+ * The families before the full list's (contract 216): reached.json and the older unit tests cover these; the
  * full list's log families have their own fixture (achievements.json).
  */
 export const CLASSIC_FAMILIES: ReadonlySet<MilestoneFamily> = new Set(

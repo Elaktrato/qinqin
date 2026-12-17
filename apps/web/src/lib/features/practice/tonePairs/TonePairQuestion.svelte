@@ -4,6 +4,8 @@
 	// verdict per syllable with the citation tone, and the spoken tone where tone sandhi changes it and "Show tone
 	// sandhi" is on. The component is not remounted between items: the field keeps the focus (the phone keyboard stays
 	// up), is read-only once answered and empty for the next word. Pinyin letters only while pinyin shows (#284).
+	// `listen` is the hear-the-tones drill (contract 211): the same question with no text until it is answered, the
+	// word played by itself (HearWord) and the syllables named by their place.
 	import { tick } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -18,11 +20,12 @@
 	import { markedSyllable, TONE_GLYPHS, type Tone } from '#lib/exercises/tones.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 	import { Button } from '#lib/ui/index.ts';
+	import HearWord from '../HearWord.svelte';
 	import type { DrillQuestionProps } from '../types';
-	import { checkPair, PAIR_MODE, slotsOf, textOf, type PairCheck } from './answer';
+	import { checkPair, HEAR_TONES_MODE, PAIR_MODE, slotsOf, textOf, type PairCheck } from './answer';
 	import type { PairItemData } from './words';
 
-	let { item, answered, onAnswer, onNext }: DrillQuestionProps = $props();
+	let { item, answered, onAnswer, onNext, listen = false }: DrillQuestionProps & { listen?: boolean } = $props();
 
 	const session = useSession();
 	const roman = useRomanisation();
@@ -47,16 +50,24 @@
 
 	let text = $state('');
 	let result = $state<PairCheck | null>(null);
+	// The word the result is for: the effect below clears the result one render after a new word comes, so the
+	// listening drill keeps the new word hidden by this until then.
+	let resultFor = $state<string | null>(null);
 	let problem = $state('');
 	let clips = $state.raw<AudioClip[]>([]);
 	let field = $state<HTMLInputElement | undefined>();
 
 	const slots = $derived(slotsOf(text));
+	// A question is its item and its word (one entry can stand under two pairs when an own edit changed its reading).
+	const questionKey = $derived(`${item.key}#${word.entryId}`);
+	// The hear-the-tones drill shows no text until the answer is in.
+	const hidden = $derived(listen && !answered && (result === null || resultFor !== questionKey));
 
 	// A new word: the component is not remounted, so it forgets the last answer itself, fetches the word's sound and
 	// gives the field the focus when nothing has it (Next was tapped), so a phone keeps its keyboard for typing.
 	$effect(() => {
 		const id = word.entryId;
+		void questionKey; // a new item with the same word is a new question too
 		text = '';
 		result = null;
 		problem = '';
@@ -75,14 +86,16 @@
 
 	function check(): void {
 		if (answered || result !== null) return;
-		const checked = checkPair(text, word, toneSettings.gradeSpoken);
+		// By ear, the citation tones count too: a word without its own recording plays its syllables' clips.
+		const checked = checkPair(text, word, !listen && toneSettings.gradeSpoken);
 		if (checked === null) {
 			problem = t('practice.tonePairs.notTwo');
 			return;
 		}
 		problem = '';
 		result = checked;
-		onAnswer({ mode: PAIR_MODE, grade: checked.grade });
+		resultFor = questionKey;
+		onAnswer({ mode: listen ? HEAR_TONES_MODE : PAIR_MODE, grade: checked.grade });
 	}
 
 	function choose(index: number, tone: Tone): void {
@@ -123,20 +136,30 @@
 		result === null
 			? ''
 			: pairText(
-					toneSettings.gradeSpoken
+					toneSettings.gradeSpoken && !listen
 						? (result.verdict.spoken ?? [])
 						: (result.verdict.best ?? []).map((s) => s.tone)
 				)
 	);
 </script>
 
-<div class="word">
-	<p class="written" lang={textLang}>{word.written}</p>
-	<PlayButton {clips} speakText={word.written} lang={word.language} {deviceVoice} label={word.written} />
-</div>
-<p class="ask">{t('practice.tonePairs.ask')}</p>
+{#if listen}
+	<!-- Stays for the whole question, so an answer does not cut the word off. -->
+	<HearWord entryId={word.entryId} question={questionKey} speak={word.written} lang={word.language} {deviceVoice} />
+	{#if !hidden}
+		<p class="written" lang={textLang}>{word.written}</p>
+	{/if}
+{:else}
+	<div class="word">
+		<p class="written" lang={textLang}>{word.written}</p>
+		<PlayButton {clips} speakText={word.written} lang={word.language} {deviceVoice} label={word.written} />
+	</div>
+{/if}
+<p class="ask">{listen ? t('practice.hearTones.ask') : t('practice.tonePairs.ask')}</p>
 <p class="grading">
-	{toneSettings.gradeSpoken ? t('practice.tonePairs.gradesSpoken') : t('practice.tonePairs.gradesCitation')}
+	{toneSettings.gradeSpoken && !listen
+		? t('practice.tonePairs.gradesSpoken')
+		: t('practice.tonePairs.gradesCitation')}
 </p>
 
 <div class="entry">
@@ -176,7 +199,11 @@
 		{@const mark = result?.verdict.marks[index]}
 		{@const shown = answerOf(index)}
 		<li class="syllable" class:right={mark === true} class:wrong={mark === false}>
-			<span class="char" lang={textLang}>{char}</span>
+			{#if hidden}
+				<span class="place">{t('practice.hearTones.syllable', { n: index + 1 })}</span>
+			{:else}
+				<span class="char" lang={textLang}>{char}</span>
+			{/if}
 			<span class="chosen" aria-hidden="true">
 				{#if chosen !== null}{chosen}{TONE_GLYPHS[chosen]}<ToneContour tone={chosen} />{:else}–{/if}
 			</span>
@@ -305,6 +332,10 @@
 		font-family: var(--font-hanzi);
 		font-size: calc(var(--font-size-xxl) * 0.9375);
 		line-height: 1;
+	}
+	.place {
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	.chosen {
 		display: inline-flex;

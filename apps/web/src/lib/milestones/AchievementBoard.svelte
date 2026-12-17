@@ -1,5 +1,5 @@
 <script lang="ts">
-	// The full achievement list (Progress → Milestones, contract 200): an area heading per group, one bar row per
+	// The full achievement list (Progress → Milestones, contract 216): an area heading per group, one bar row per
 	// family (per installed level) with its tiers reached of all, the bar filled toward the next tier and that tier
 	// named under it. A row opens a sheet with how the family is earned and every tier: the day it was reached, or
 	// how far away it is. Reached is said in words and by the icon, never by colour alone.

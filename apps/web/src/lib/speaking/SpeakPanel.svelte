@@ -25,6 +25,7 @@
 	} from '#lib/features/flashcards/cards/speaking.ts';
 	import SlideCompare from './SlideCompare.svelte';
 	import HearingCheck from './HearingCheck.svelte';
+	import { aiOn } from '#lib/features/index.ts';
 	import { hearingReading, MAX_TEXT_RUNES, type HearingCapabilities, checkTake } from './hearing';
 	import { createSlidePlayer, type SlidePlayer } from './slidePlayer';
 	import type { Waveform } from './waveform';
@@ -114,7 +115,10 @@
 	const workspaceId = $derived(app?.session?.workspaces.current?.id ?? null);
 	const online = $derived(app?.offline.online ?? false);
 	// A sentence longer than a check takes is not offered: its cut text would not match the whole take.
-	const checkable = $derived(Array.from(written.trim()).length <= MAX_TEXT_RUNES);
+	// The hearing check is the AI's: not offered while the learner's AI switch is off (Settings → Features).
+	const checkable = $derived(
+		Array.from(written.trim()).length <= MAX_TEXT_RUNES && aiOn(app?.session?.features.list ?? [])
+	);
 	let outcome = $state<TakeOutcome | null>(null);
 	let busy = $state(false);
 	let earlierUrl: string | null = null;

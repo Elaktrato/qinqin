@@ -9,6 +9,7 @@ import type { Auth } from '#lib/auth/auth.svelte.ts';
 import { EventLog } from '#lib/events/index.ts';
 import { LookupsState } from '../lookups/state';
 import { FeatureSwitches } from '../features/switches.svelte';
+import { aiOn } from '../features/index.ts';
 import { Permissions } from '../groups/permissions.svelte';
 import { loadWorkspaceOrder, saveWorkspaceOrder } from '../workspace/order';
 import { StudyDays } from '../time/studyDays';
@@ -256,6 +257,7 @@ export class Session {
 		this.speakingStrictness = new SpeakingStrictness({ local, user: () => this.#user });
 		this.aiVoice = new AiVoice({
 			settings: () => this.workspaces.current?.settings,
+			allowed: () => aiOn(this.features.list),
 			clips: this.caches.clips,
 			notify: (device) =>
 				this.notices.show(

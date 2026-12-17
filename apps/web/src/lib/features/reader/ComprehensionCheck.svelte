@@ -8,6 +8,8 @@
 	// API: <ComprehensionCheck language text textLang workspaceId />
 	import { tick } from 'svelte';
 	import { getAiStatus } from '#lib/api/ai.ts';
+	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		askQuestions,
@@ -30,7 +32,10 @@
 	}: { language: string; text: string; textLang: string; workspaceId: number | null } = $props();
 
 	/** Whether the learner can use their AI key here: the section shows only then (nothing happens without a key). */
+	const session = useSession();
 	let available = $state(false);
+	// The learner's AI switch (Settings → Features): off, the check is not offered at all.
+	const ai = $derived(aiOn(session.features.list));
 	let level = $state<ExampleLevel>('beginner');
 	/** The explanation language the questions were asked in: their translations and the verdicts are written in it. */
 	let explanationLang = $state('en');
@@ -123,7 +128,7 @@
 	}
 </script>
 
-{#if available}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
+{#if available && ai}<section class="comprehension" aria-labelledby="comprehension-title" bind:this={section}>
 		<h3 id="comprehension-title">{t('reader.comprehension.title')}</h3>
 		{#if set === null}
 			<p class="hint">{t('reader.comprehension.intro')}</p>

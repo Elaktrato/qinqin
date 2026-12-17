@@ -22,8 +22,10 @@ async function answer(page: Page, tones: string): Promise<void> {
 test('a tone-pair round in the Chinese workspace counts as activity', async ({ page, learner }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
 	await page.goto('/practice');
-	await expect(page.getByRole('link', { name: /^Tone pairs/ })).toBeVisible();
-	await expect(page.getByText('3 new')).toBeVisible();
+	const tonePairs = page.getByRole('link', { name: /^Tone pairs/ });
+	await expect(tonePairs).toBeVisible();
+	// The hear-the-tones drill has the same items: its row says 3 new too.
+	await expect(tonePairs.getByText('3 new')).toBeVisible();
 	const grid = page.getByRole('region', { name: 'Your tone pairs' });
 	await expect(grid.locator('[data-pair]')).toHaveCount(20);
 	await expect(grid.getByLabel('3-3: not practised yet')).toBeVisible();

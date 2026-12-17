@@ -61,7 +61,7 @@ describe('logTotals', () => {
 			'days-active': 3,
 			'reading-hours': 0,
 			'journal-entries': 0,
-			// The full list's families (contract 200): vocab reviews only, two on the 3rd.
+			// The full list's families (contract 216): vocab reviews only, two on the 3rd.
 			'grammar-lessons': 0,
 			'drill-answers': 0,
 			'card-kinds': 1,

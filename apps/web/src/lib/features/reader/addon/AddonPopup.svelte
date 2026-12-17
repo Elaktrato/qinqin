@@ -114,6 +114,9 @@
 		{#if model.server !== ''}<Button variant="plain" onclick={() => void model.openServer()}>
 				{t('reader.addon.popup.open')}
 			</Button>{/if}
+		{#if model.server !== ''}<Button variant="plain" tone="muted" onclick={() => void model.openReport()}>
+				{t('settings.screens.report')}
+			</Button>{/if}
 		<Button variant="plain" tone="muted" onclick={() => void model.openHelp()}>
 			{t('reader.addon.popup.help')}
 		</Button>

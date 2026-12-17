@@ -6,17 +6,17 @@ export interface Bridge {
 	features: string[];
 }
 
-/** GET /api/version: public; commit and buildDate only for a full session. */
+/** GET /api/version: public; version, commit and buildDate only for a full session (contract 210). */
 export interface VersionInfo {
 	app: 'qinqin';
-	version: string;
+	version?: string;
 	contract: number;
 	bridge: Bridge;
 	commit?: string;
 	buildDate?: string;
 }
 
-/** Not called by a screen today; the Android first-run screen (apps/android) does this check itself. */
+/** Settings → About and the update wait read it; the Android first-run screen (apps/android) does its own check. */
 export function getVersion(): Promise<VersionInfo> {
 	return api<VersionInfo, 'GET /api/version'>('/api/version');
 }

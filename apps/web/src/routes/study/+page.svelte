@@ -11,6 +11,8 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
 	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
+	import { aiOn } from '#lib/features/index.ts';
+	import { hiddenDrills } from '#lib/features/practice/drillSwitches.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -19,6 +21,7 @@
 	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { drillStates } from '#lib/studycore/drills.ts';
 	import { notebookItems } from '#lib/studycore/notebook.ts';
+	import { withoutAiDrills } from '#lib/notebook/view.ts';
 	import { IconTile, KoiField, StudyAllButton } from '#lib/ui/index.ts';
 	import logoSource from '#lib/assets/qinqin-logo.svg?raw';
 
@@ -42,6 +45,8 @@
 	$effect(() => {
 		const ws = session.workspaces.current;
 		void changes;
+		// Read here, not in the answer below, so the effect runs again when the switches load or the AI switch changes.
+		const ai = aiOn(session.features.list);
 		const mine = ++seq;
 		if (ws === null) {
 			drills = null;
@@ -53,9 +58,12 @@
 				if (mine !== seq) return;
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws.id, now);
-				const ids = availableDrillIds(ws.language, deviceStorage());
+				// The drills the workspace hides (Setup's goals, Settings → Features) and the AI drills while the AI switch
+				// is off are not counted: Practice never asks them.
+				const hidden = hiddenDrills(ws.settings, ai);
+				const ids = availableDrillIds(ws.language, deviceStorage()).filter((id) => !hidden.has(id));
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
-				mistakes = notebookItems(history).length;
+				mistakes = withoutAiDrills(notebookItems(history), ai).length;
 			},
 			() => {
 				if (mine !== seq) return;

@@ -1,4 +1,6 @@
 {
+	"features.ai.switchedOff": "AI機能はオフになっています",
+	"features.ai.title": "AI機能",
 	"features.courses.switchedOff": "コースはオフになっています",
 	"features.courses.title": "コース",
 	"features.flashcards.switchedOff": "単語カードはオフになっています",

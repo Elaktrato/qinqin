@@ -1,8 +1,8 @@
 // Saved sentences (#279), on a 360 px phone: a word in study offers "Save
 // this sentence" in the reader's sheet; the sentence becomes an own sentence
-// of the entry and a Word Salad card. The entry page lists it with Remove,
-// which takes the card too. With the reader's automatic mode on, looking the
-// word up is enough.
+// of the entry and joins the word's one Word Salad card's rotation: no card of
+// its own. The entry page lists it with Remove. With the reader's automatic
+// mode on, looking the word up is enough.
 
 import type { Page } from '@playwright/test';
 import { expect, test, type Learner } from '../support/fixtures';
@@ -44,7 +44,10 @@ async function ownSentences(learner: Learner, entryId: number): Promise<{ id: nu
 	return entry.sentences.filter((s) => s.userId !== null);
 }
 
-test('a studied word saves its book sentence as a card, and the entry page removes it', async ({ page, learner }) => {
+test('a studied word saves its book sentence without a card of its own, and the entry page removes it', async ({
+	page,
+	learner
+}) => {
 	await addCards(learner, 'ja', [{ kind: 'vocab', written: '水' }]);
 	const entryId = await learner.entryId('ja', '水');
 	const bookId = await addBook(learner, 'ja', '水の本', [SENTENCE]);
@@ -53,15 +56,11 @@ test('a studied word saves its book sentence as a card, and the entry page remov
 	await expect(sheet.getByRole('button', { name: '水 is in study' })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'the reader sheet with Save this sentence');
 	await sheet.getByRole('button', { name: 'Save this sentence for 水' }).click();
-	await expect(sheet.getByText('Sentence saved as a new card.')).toBeVisible();
+	await expect(sheet.getByText("Sentence saved. The word's Build the sentence card will show it.")).toBeVisible();
 
 	const saved = await ownSentences(learner, entryId);
 	expect(saved.map((s) => s.hanzi)).toEqual([SENTENCE]);
-	await expect
-		.poll(async () =>
-			(await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null).map((c) => c.sentenceId)
-		)
-		.toEqual([saved[0].id]);
+	expect(await sentenceCards(learner, entryId)).toEqual([]);
 
 	await page.goto(`/entry/${entryId}`);
 	const remove = page.getByRole('button', { name: 'Remove' });
@@ -70,9 +69,6 @@ test('a studied word saves its book sentence as a card, and the entry page remov
 	await remove.click();
 	await expect(remove).toBeHidden();
 	expect(await ownSentences(learner, entryId)).toEqual([]);
-	await expect
-		.poll(async () => (await sentenceCards(learner, entryId)).filter((c) => c.deletedAt === null))
-		.toEqual([]);
 });
 
 test('the automatic mode saves the sentence when a studied word is looked up', async ({ page, learner }) => {
@@ -84,7 +80,7 @@ test('the automatic mode saves the sentence when a studied word is looked up', a
 	});
 
 	const sheet = await tapWater(page, bookId);
-	await expect(sheet.getByText('New sentence saved as a card.')).toBeVisible();
-	expect((await ownSentences(learner, entryId)).map((s) => s.hanzi)).toEqual([SENTENCE]);
-	await expect.poll(async () => (await sentenceCards(learner, entryId)).length).toBe(1);
+	await expect(sheet.getByText('New sentence saved to the word.')).toBeVisible();
+	await expect.poll(async () => (await ownSentences(learner, entryId)).map((s) => s.hanzi)).toEqual([SENTENCE]);
+	expect(await sentenceCards(learner, entryId)).toEqual([]);
 });
