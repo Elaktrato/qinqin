@@ -22,7 +22,8 @@ for everyone or for that group).
 
 ## Sharing your milestones
 
-On the group's page (`/groups/…`), under **Milestones → Your sharing**:
+On the group's milestones page (`/groups/…/feed`), tab **Your sharing**. Every member gets there from the group's
+page, **Now** tab → **Milestones** → **Your sharing**, also while nothing has been shared yet.
 
 - **Share my milestones with this group**: off by default, one switch per group.
 - **Which milestones**: one switch per kind, all off by default. They apply to every group you share with.

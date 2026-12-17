@@ -174,6 +174,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
+  the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
+  **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
 
 ## Security
 
