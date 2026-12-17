@@ -388,6 +388,10 @@ func TestHanDeDictLicenceAndVersion(t *testing.T) {
 		"by name, no date": {header: "# Lizenz: Creative Commons Attribution-Share Alike 2.0 Germany\n", version: "2026-12-16",
 			wantLicence: "CC BY-SA 2.0 DE", wantVersion: "2026-12-16"},
 		"no date, no flag": {header: "#! license=http://creativecommons.org/licenses/by-sa/2.0/de/\n", wantErr: "--version"},
+		"another host": {header: "#! license=https://creativecommons.org.example.com/licenses/by-sa/3.0/\n", version: "2026-12-16",
+			wantErr: "names no Creative Commons licence"},
+		"www host": {header: "#! license=https://www.creativecommons.org/licenses/by-sa/3.0/\n", version: "2026-12-16",
+			wantLicence: "CC BY-SA 3.0", wantVersion: "2026-12-16"},
 	}
 	for name, c := range cases {
 		t.Run(name, func(t *testing.T) {

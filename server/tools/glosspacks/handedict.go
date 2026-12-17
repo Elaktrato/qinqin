@@ -24,11 +24,19 @@ var looseLine = regexp.MustCompile(`^(\S+)\s+(\S+)\s+\[([^\]]+)\]\s*/(.*)/$`)
 // ccLicenceURL and ccLicenceText find a Creative Commons licence in a
 // header line: by its URL (creativecommons.org/licenses/by-sa/2.0/de/) or
 // by its name (Creative Commons Attribution-ShareAlike 2.0 Germany).
+// ccLicenceURL finds any licence-shaped path; ccHost then checks that its host
+// is Creative Commons' own.
 var (
-	ccLicenceURL  = regexp.MustCompile(`(?i)creativecommons\.org/licenses/([a-z-]+)/([0-9]\.[0-9])(?:/([a-z]{2})\b)?`)
+	ccLicenceURL  = regexp.MustCompile(`(?i)(?:https?://)?([a-z0-9.-]+)/licenses/([a-z-]+)/([0-9]\.[0-9])(?:/([a-z]{2})\b)?`)
 	ccLicenceText = regexp.MustCompile(`(?i)creative\s+commons\s+(?:licen[cs]e\s+)?(attribution(?:[-\s]+(?:non-?commercial|share[-\s]?alike|no[-\s]?deriv(?:ative)?s))*)\s+([0-9]\.[0-9])(?:\s+(germany|deutschland|unported|generic|international))?`)
 	headerDate    = regexp.MustCompile(`(?i)\bdate\s*[=:]\s*([0-9]{4}-[0-9]{2}-[0-9]{2})`)
 )
+
+// ccHost reports whether host is creativecommons.org (with or without www).
+func ccHost(host string) bool {
+	h := strings.ToLower(host)
+	return h == "creativecommons.org" || h == "www.creativecommons.org"
+}
 
 // ccLicence is a Creative Commons licence as the file header names it.
 type ccLicence struct {
@@ -63,7 +71,9 @@ func licenceOf(header []string) (ccLicence, string, error) {
 	for _, line := range header {
 		var ls []ccLicence
 		for _, m := range ccLicenceURL.FindAllStringSubmatch(line, -1) {
-			ls = append(ls, ccLicence{strings.ToLower(m[1]), m[2], strings.ToLower(m[3])})
+			if ccHost(m[1]) {
+				ls = append(ls, ccLicence{strings.ToLower(m[2]), m[3], strings.ToLower(m[4])})
+			}
 		}
 		if len(ls) == 0 {
 			for _, m := range ccLicenceText.FindAllStringSubmatch(line, -1) {
