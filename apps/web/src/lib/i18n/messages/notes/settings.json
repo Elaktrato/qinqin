@@ -309,5 +309,10 @@
 	"settings.workspaces.delete": "Red text at the bottom of a workspace's part in Settings → Workspaces (#366); opens the confirmation where you type its name.",
 	"settings.workspaces.hint": "Line at the top of Settings → Workspaces (#366, WorkspaceManage board; #398). 'The switcher' is the workspace menu behind the flag in the top bar.",
 	"settings.workspaces.interfaceLanguage.account": "{language} is the language the account setting resolves to, named in that language (\"English\").",
-	"settings.workspaces.interfaceLanguage.hint": "{workspace} is the workspace's name as the switcher shows it (\"Japanese\", \"中文 (Novels)\")."
+	"settings.workspaces.interfaceLanguage.hint": "{workspace} is the workspace's name as the switcher shows it (\"Japanese\", \"中文 (Novels)\").",
+	"settings.writing.draw": "Option: writing cards are answered by drawing on the writing pad (the default).",
+	"settings.writing.drawNote": "Sub line of the draw option.",
+	"settings.writing.title": "Heading of the settings section that picks how writing cards are answered (draw or type).",
+	"settings.writing.type": "Option: writing cards are answered by typing the word (an accessibility alternative to drawing).",
+	"settings.writing.typeNote": "Sub line of the type option: who it is for and that each card can still switch."
 }

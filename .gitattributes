@@ -1,0 +1,10 @@
+# Files a tool writes: GitHub collapses their diff in a pull request and leaves them out of the language statistics.
+# Regenerate them, never edit them by hand (each names its generator in its header). Line endings are left as they
+# are: a few files are CRLF on purpose (gradlew.bat, test fixtures).
+apps/web/src/lib/api/generated/apiTypes.ts linguist-generated=true
+docs/wiki/API-Routes.md linguist-generated=true
+docs/wiki/API-Errors.md linguist-generated=true
+docs/wiki/Database-schema.md linguist-generated=true
+
+# Past plans, specs and handoffs (docs/superpowers/README.md): history, kept out of the language statistics.
+docs/superpowers/** linguist-documentation=true

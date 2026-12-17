@@ -653,13 +653,18 @@
 	"flashcards.writing.dotMistakes": "{count, plural, one {{char}: # error} many {{char}: # de errores} other {{char}: # errores}}",
 	"flashcards.writing.dotRevealed": "{char}: revelado",
 	"flashcards.writing.draw": "Dibuja el carácter {n} de {total}, trazo a trazo",
+	"flashcards.writing.drawInstead": "Dibujar en su lugar",
+	"flashcards.writing.field": "Teclea la palabra",
 	"flashcards.writing.loadFailed": "El panel de escritura no pudo cargar este carácter. Continúa y califica tú esta tarjeta.",
 	"flashcards.writing.mistakes": "Errores: {count}",
 	"flashcards.writing.revealed": "El carácter es {char}.",
 	"flashcards.writing.showStrokes": "Mostrar trazos",
+	"flashcards.writing.shown": "Esta es la palabra.",
 	"flashcards.writing.strokeAccepted": "Trazo aceptado. Trazos restantes: {count}.",
 	"flashcards.writing.strokeHint": "Pista del siguiente trazo",
+	"flashcards.writing.typeInstead": "Teclear en su lugar",
 	"flashcards.writing.wordLabel": "La palabra que debes escribir; los recuadros marcan los caracteres que hay que dibujar",
+	"flashcards.writing.wordLabelTyped": "La palabra que debes escribir; los recuadros marcan los caracteres que hay que teclear",
 	"flashcards.writing.written": "Escrito: {word}",
 	"flashcards.writing.wrongStroke": "Ese trazo no es. Errores: {count}."
 }
