@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Talk out loud with the conversation partner.** In Journal → Talk with the AI, **Speak your reply** records up to a
+  minute, has the provider that checks pronunciation write it down into your message to check and send, and the
+  partner's answer to a spoken message is read aloud; every reply has a play button (new route
+  `POST /api/hearing/transcribe`).
 - **Sentence dictation.** Practice has a new drill: it plays the sentences you saved (in the reader, a video, a
   grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
   sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
