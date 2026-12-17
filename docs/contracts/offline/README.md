@@ -181,10 +181,10 @@ is verified and written; the old rows are deleted after the switch. A dictionary
 
 A client searches its kept dictionaries when the server cannot be reached (`apps/web/src/lib/offline/search.ts`), with
 the server's tiers (`server/internal/lexicon/search.go`): the exact written form; the exact plain reading of the query
-normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`), led for a Chinese query that gives tones
-by the readings that have them, exact then prefix (`matchTones` in `search/pinyinQuery.ts`, the port of
-`pinyin.MatchTones`); a plain-reading prefix (bopomofo excluded); a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier usually-kana entries with a
-priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
+normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); a plain-reading prefix (bopomofo
+excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
+`search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
+glosses. Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
 **whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",
 `ookstore` and `ink` find nothing), where the server matches any substring; the screen says offline results can
 differ. Scheme and level filters need the server and are not answered offline. The entry page is built from the same
