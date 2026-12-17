@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Automatic subtitles for audio and video files (contract 205)
+
+- **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
+  bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
+  `GET /api/hearing` names, `{text, provider, providerName, model, source}` (`no-store`, nothing kept). Gated by
+  `uploadTexts` (`group-permissions/keys.json`), since the lines become a video text through the import. AI calls of
+  kind `subtitles`, on their own lane: 300 an hour, one in flight.
+- **`hearing/hearing.json` `subtitles`**: the piece limits and the hourly number; `hearing/README.md` "Automatic
+  subtitles" has the rules (how the web app cuts the sound and times the lines). New intake rule `subtitlePiece`
+  (`uploads/intake.json`).
+
 ## News and feeds in the reader (contract 194)
 
 - **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),

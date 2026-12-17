@@ -1,0 +1,215 @@
+<script lang="ts">
+	// Automatic subtitles on the new-video page (docs/contracts/hearing/README.md "Automatic subtitles"): for a video
+	// or audio file without a subtitle file, the learner's speech recogniser writes the lines. The page names the
+	// provider and says what is sent before anything is (GET /api/hearing); Write the subtitles and start decodes the
+	// file here, sends it in pieces of up to 30 s and imports the lines as the video text (`open`). Stop and a failure
+	// keep what was written: Go on picks up at the piece where it stopped. A file that got its subtitles before (the
+	// same name and length in the library) opens that text without writing again.
+	import { untrack } from 'svelte';
+	import { errorText, apiErrorText } from '#lib/api/apiErrors.ts';
+	import { listBooks } from '#lib/api/library.ts';
+	import { writeDownPiece } from '#lib/api/subtitlePieces.ts';
+	import type { Book } from '#lib/api/types.ts';
+	import { t } from '#lib/i18n/index.ts';
+	import { getHearing, type HearingCapabilities } from '#lib/speaking/hearing.ts';
+	import { Button, ProgressLine } from '#lib/ui/index.ts';
+	import { autoTooLong, browserDecode } from './autoDecode';
+	import { makeSubtitles, newAutoState, type AutoProgress, type AutoState } from './autoSubtitles';
+	import { formatClock, lengthMatches, vttOf } from './video';
+
+	let {
+		workspaceId,
+		language,
+		video,
+		length,
+		open
+	}: {
+		workspaceId: number;
+		language: string;
+		video: File | null;
+		/** The file's length (ms); null while it is read or when the browser cannot play it. */
+		length: number | null;
+		/** Opens the player: with the text made before, or with the written subtitles to import (throws a refusal). */
+		open: (made: { book: Book } | { subtitles: File }) => Promise<void>;
+	} = $props();
+
+	const uid = $props.id();
+	let caps = $state.raw<HearingCapabilities | null>(null);
+	let capsFailed = $state(false);
+	let before = $state.raw<Book | null>(null);
+	let run = $state.raw<AutoState>(newAutoState());
+	let progress = $state.raw<AutoProgress | null>(null);
+	let busy = $state(false);
+	let note = $state('');
+	let controller: AbortController | null = null;
+	let lookSeq = 0;
+
+	$effect(() => {
+		const ws = workspaceId;
+		caps = null;
+		capsFailed = false;
+		getHearing(ws).then(
+			(c) => {
+				if (ws === workspaceId) caps = c;
+			},
+			() => {
+				if (ws === workspaceId) capsFailed = true;
+			}
+		);
+	});
+
+	// Another file: nothing written for the last one carries over; a text made before for this one is looked up.
+	$effect(() => {
+		const file = video;
+		const ms = length;
+		untrack(() => {
+			controller?.abort();
+			run = newAutoState();
+			progress = null;
+			note = '';
+			before = null;
+		});
+		if (!file || ms === null) return;
+		const seq = ++lookSeq;
+		listBooks(workspaceId).then(
+			(books) => {
+				if (seq !== lookSeq) return;
+				before =
+					books.find(
+						(b) =>
+							b.source === 'video' && b.video?.name === file.name && lengthMatches(b.video.durationMs, ms)
+					) ?? null;
+			},
+			() => {}
+		);
+	});
+
+	const tooLong = $derived(video !== null && length !== null && autoTooLong(video, length));
+	const why = $derived.by(() => {
+		if (!video) return t('reader.video.needVideo');
+		if (length === null) return t('reader.video.unplayable');
+		if (before) return t('reader.video.auto.madeBefore');
+		if (tooLong) return t('reader.video.auto.tooLong');
+		if (capsFailed) return t('common.state.error.text');
+		if (!caps) return t('reader.video.auto.checking');
+		if (!caps.available) return apiErrorText(caps.reason);
+		return '';
+	});
+	const ready = $derived(
+		video !== null && length !== null && (before !== null || (!tooLong && caps?.available === true))
+	);
+
+	function subtitleName(name: string): string {
+		return `${name.replace(/\.[^.]+$/, '') || name}.vtt`;
+	}
+
+	async function start(): Promise<void> {
+		if (!ready || busy || !video || length === null) return;
+		busy = true;
+		note = '';
+		try {
+			if (before) {
+				await open({ book: before });
+				return;
+			}
+			const ctl = new AbortController();
+			controller = ctl;
+			progress = { doneMs: run.doneMs, lines: run.cues.length };
+			const cues = await makeSubtitles(
+				video,
+				language,
+				run,
+				{ decode: browserDecode, send: (wav, signal) => writeDownPiece(workspaceId, wav, signal) },
+				(p) => (progress = p),
+				ctl.signal
+			);
+			if (cues.length === 0) {
+				note = t('reader.video.auto.nothing');
+				run = newAutoState();
+				return;
+			}
+			const subtitles = new File([vttOf(cues)], subtitleName(video.name), { type: 'text/vtt' });
+			await open({ subtitles });
+		} catch (err) {
+			const done = formatClock(run.doneMs);
+			if (controller?.signal.aborted) note = t('reader.video.auto.stopped', { done });
+			else if (err instanceof DOMException && err.name !== 'AbortError')
+				note = t('reader.video.auto.unreadable'); // the browser's decoder refused the file
+			else note = t('reader.video.auto.failed', { done, reason: errorText(err, t('common.state.error.text')) });
+		} finally {
+			controller = null;
+			busy = false;
+		}
+	}
+
+	function stop(): void {
+		controller?.abort();
+	}
+
+	$effect(() => () => controller?.abort());
+</script>
+
+<div class="auto">
+	{#if caps?.available && !before && !tooLong}
+		<p class="sends" role="note">
+			{t('reader.video.auto.sends', { provider: caps.providerName, model: caps.model })}
+		</p>
+	{/if}
+
+	{#if busy && progress && length !== null && !before}
+		<div class="progress" role="status">
+			<ProgressLine
+				label={t('reader.video.auto.progress', {
+					done: formatClock(progress.doneMs),
+					length: formatClock(length)
+				})}
+				value={Math.min(progress.doneMs, length)}
+				max={length}
+				text={formatClock(progress.doneMs)}
+			/>
+			<p>
+				{t('reader.video.auto.progress', { done: formatClock(progress.doneMs), length: formatClock(length) })}
+			</p>
+			<p class="hint">{t('reader.video.auto.lines', { count: progress.lines })}</p>
+		</div>
+		<Button variant="secondary" wide onclick={stop}>{t('reader.video.auto.stop')}</Button>
+	{:else}
+		<Button variant="primary" wide disabled={!ready} {busy} aria-describedby={`${uid}-why`} onclick={start}>
+			{before
+				? t('reader.video.start')
+				: progress && progress.doneMs > 0
+					? t('reader.video.auto.goOn')
+					: t('reader.video.auto.start')}
+		</Button>
+		{#if note}
+			<p class="error" role="alert">{note}</p>
+		{/if}
+		<p class="hint" id={`${uid}-why`}>{why}</p>
+	{/if}
+</div>
+
+<style>
+	.auto {
+		display: grid;
+		gap: var(--space-2);
+	}
+
+	p {
+		margin: 0;
+	}
+
+	.sends,
+	.hint {
+		font-size: var(--font-size-label);
+		color: var(--readable-muted);
+	}
+
+	.progress {
+		display: grid;
+		gap: var(--space-1);
+	}
+
+	.error {
+		color: var(--readable-bad);
+	}
+</style>

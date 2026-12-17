@@ -39,7 +39,11 @@ describe('MP3 frames', () => {
 	it('reads a Layer III header', () => {
 		expect(mp3FrameAt(frames(1), 0)).toEqual({ length: 417, samples: 1152, rate: 44100 });
 		// MPEG-2, 64 kbit/s at 22.05 kHz, padded: 576 samples.
-		expect(mp3FrameAt(new Uint8Array([0xff, 0xf3, 0x82, 0, 0]), 0)).toEqual({ length: 209, samples: 576, rate: 22050 });
+		expect(mp3FrameAt(new Uint8Array([0xff, 0xf3, 0x82, 0, 0]), 0)).toEqual({
+			length: 209,
+			samples: 576,
+			rate: 22050
+		});
 		expect(mp3FrameAt(new Uint8Array([0xff, 0xfd, 0x90, 0]), 0)).toBeNull(); // Layer II
 		expect(mp3FrameAt(new Uint8Array([0xff, 0xfb, 0xf0, 0]), 0)).toBeNull(); // bad bit rate
 	});
@@ -62,7 +66,9 @@ describe('MP3 frames', () => {
 describe('soundOf', () => {
 	it('decodes a long MP3 a few MB at a time, each part at its place in the file', async () => {
 		const n = 12_000; // 5 MB: two reads
-		const file = new File([join(id3(50), frames(n)) as Uint8Array<ArrayBuffer>], 'episode.mp3', { type: 'audio/mpeg' });
+		const file = new File([join(id3(50), frames(n)) as Uint8Array<ArrayBuffer>], 'episode.mp3', {
+			type: 'audio/mpeg'
+		});
 		const decode = vi.fn<Decode>(async (bytes) => [new Float32Array((bytes.byteLength / 417) * 418)]);
 		const parts = [];
 		for await (const p of soundOf(file, decode)) parts.push(p);

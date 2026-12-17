@@ -4,13 +4,25 @@ import { vttOf } from './video';
 
 describe('the lines of a piece', () => {
 	it('splits after each sentence, with closing quotes kept and empty parts dropped', () => {
-		expect(sentencesOf('大家好！今天我们说「你好。」好吗？')).toEqual(['大家好！', '今天我们说「你好。」', '好吗？']);
-		expect(sentencesOf('Hello there. It is 3.5 metres… Fine')).toEqual(['Hello there.', 'It is 3.5 metres…', 'Fine']);
+		expect(sentencesOf('大家好！今天我们说「你好。」好吗？')).toEqual([
+			'大家好！',
+			'今天我们说「你好。」',
+			'好吗？'
+		]);
+		expect(sentencesOf('Hello there. It is 3.5 metres… Fine')).toEqual([
+			'Hello there.',
+			'It is 3.5 metres…',
+			'Fine'
+		]);
 		expect(sentencesOf(' 。。 ')).toEqual([]);
 	});
 
 	it('splits a long sentence at the comma nearest its middle, else a space, else in half', () => {
-		expect(splitLong('一二三四五，六七八九十一二，三四五六', 10)).toEqual(['一二三四五，', '六七八九十一二，', '三四五六']);
+		expect(splitLong('一二三四五，六七八九十一二，三四五六', 10)).toEqual([
+			'一二三四五，',
+			'六七八九十一二，',
+			'三四五六'
+		]);
 		expect(splitLong('一二三四五六七八九十', 5)).toEqual(['一二三四五', '六七八九十']);
 		expect(splitLong('one two three four', 9)).toEqual(['one two', 'three four']);
 		expect(splitLong('短い', 5)).toEqual(['短い']);
@@ -62,7 +74,9 @@ describe('the times of the lines', () => {
 	});
 
 	it('uses the whole piece without spans, and makes no line of an empty answer', () => {
-		expect(cuesOf('はい。', 'ja', [], { start: 500, end: 2_500 })).toEqual([{ start: 500, end: 2_500, text: 'はい。' }]);
+		expect(cuesOf('はい。', 'ja', [], { start: 500, end: 2_500 })).toEqual([
+			{ start: 500, end: 2_500, text: 'はい。' }
+		]);
 		expect(cuesOf('', 'ja', [], fallback)).toEqual([]);
 	});
 

@@ -36,7 +36,11 @@ export function autoTooLong(file: { name: string; type: string; size: number }, 
 // MPEG audio frame headers (Layer III): bit rates in kbit/s by version (MPEG-1; MPEG-2 and 2.5) and sample rates.
 const RATES_V1 = [0, 32, 40, 48, 56, 64, 80, 96, 112, 128, 160, 192, 224, 256, 320];
 const RATES_V2 = [0, 8, 16, 24, 32, 40, 48, 56, 64, 80, 96, 112, 128, 144, 160];
-const SAMPLE_RATES: Record<number, number[]> = { 3: [44100, 48000, 32000], 2: [22050, 24000, 16000], 0: [11025, 12000, 8000] };
+const SAMPLE_RATES: Record<number, number[]> = {
+	3: [44100, 48000, 32000],
+	2: [22050, 24000, 16000],
+	0: [11025, 12000, 8000]
+};
 
 /** An MP3 frame: its length in bytes, its samples per channel and its sample rate. */
 export interface Mp3Frame {
@@ -114,7 +118,11 @@ function mono(channels: Float32Array[]): Float32Array {
  * soundOf: the file's sound as 16 kHz mono parts, in order. An MP3 whose first read holds frames goes a few MB at a
  * time; anything else is decoded whole. Stops when `signal` is aborted (the generator then throws its reason).
  */
-export async function* soundOf(file: Blob & { name: string }, decode: Decode, signal?: AbortSignal): AsyncGenerator<SoundPart> {
+export async function* soundOf(
+	file: Blob & { name: string },
+	decode: Decode,
+	signal?: AbortSignal
+): AsyncGenerator<SoundPart> {
 	if (isMp3Name(file)) {
 		let done = false;
 		for await (const part of mp3Parts(file, decode, signal)) {

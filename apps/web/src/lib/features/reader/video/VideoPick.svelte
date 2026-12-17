@@ -1,16 +1,19 @@
 <script lang="ts">
-	// A new video (#470): choose a video on this device and its subtitle file, then Start watching. The video never
-	// leaves the device: only its name and length go with the subtitles, which the import reads into a video text
-	// (library/README.md "Video texts"); the player then follows that text. The length comes from the browser opening
-	// the file (a video it cannot play is said so here, before anything is sent). The same video and subtitles again
-	// open the text made before (the import's 409 book_exists, found by the subtitles' SHA-256).
+	// A new video (#470): choose a video or audio file on this device and its subtitle file, then Start watching. The
+	// file never leaves the device: only its name and length go with the subtitles, which the import reads into a
+	// video text (library/README.md "Video texts"); the player then follows that text. The length comes from the
+	// browser opening the file (one it cannot play is said so here, before anything is sent). The same file and
+	// subtitles again open the text made before (the import's 409 book_exists, found by the subtitles' SHA-256).
+	// Without a subtitle file, Write them automatically (AutoSubtitles) has the learner's speech recogniser write them.
 	import { importText, listBooks } from '#lib/api/library.ts';
 	import { ApiError } from '#lib/api/client.ts';
+	import { ShownError } from '#lib/api/userError.ts';
 	import type { Book } from '#lib/api/types.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button } from '#lib/ui/index.ts';
+	import { Button, RadioList } from '#lib/ui/index.ts';
 	import { apiErrorMessage } from '../errors';
+	import AutoSubtitles from './AutoSubtitles.svelte';
 	import { SUBTITLE_ACCEPT, durationOf, formatClock, videoProblem } from './video';
 	import { probeDuration, sha256Hex } from './videoFile';
 
@@ -30,6 +33,8 @@
 	let length = $state<number | null>(null);
 	let probing = $state(false);
 	let subtitles = $state.raw<File | null>(null);
+	/** Where the subtitles come from: a file the learner has, or written automatically. */
+	let from = $state<'file' | 'auto'>('file');
 	let busy = $state(false);
 	let error = $state('');
 	let probeSeq = 0;
@@ -82,28 +87,38 @@
 		return books.find((b) => b.source === 'video' && b.sourceId === sum) ?? null;
 	}
 
+	/** The video text of these subtitles: imported, or the one made before from the same file. */
+	async function textOf(file: File, of: File, ms: number): Promise<Book> {
+		try {
+			return await importText({ kind: 'file', workspaceId, file, video: { name: of.name, durationMs: ms } });
+		} catch (err) {
+			const before = err instanceof ApiError && err.status === 409 ? await madeBefore(file) : null;
+			if (!before) throw err;
+			return before;
+		}
+	}
+
 	async function start(): Promise<void> {
 		if (problem !== '' || !video || length === null || !subtitles || busy) return;
 		busy = true;
 		error = '';
 		try {
-			let book: Book;
-			try {
-				book = await importText({
-					kind: 'file',
-					workspaceId,
-					file: subtitles,
-					video: { name: video.name, durationMs: length }
-				});
-			} catch (err) {
-				const before = err instanceof ApiError && err.status === 409 ? await madeBefore(subtitles) : null;
-				if (!before) throw err;
-				book = before;
-			}
-			onstart(book, video, length);
+			onstart(await textOf(subtitles, video, length), video, length);
 		} catch (err) {
 			error = apiErrorMessage(err, 'fileImport');
 			busy = false;
+		}
+	}
+
+	/** AutoSubtitles wrote the subtitles (or found the text made before): import them and watch. */
+	async function openAuto(made: { book: Book } | { subtitles: File }): Promise<void> {
+		const file = video;
+		const ms = length;
+		if (!file || ms === null) return;
+		try {
+			onstart('book' in made ? made.book : await textOf(made.subtitles, file, ms), file, ms);
+		} catch (err) {
+			throw new ShownError(apiErrorMessage(err, 'fileImport'));
 		}
 	}
 </script>
@@ -115,7 +130,7 @@
 	<div class="files">
 		<label class="file">
 			<span class="face">{video ? t('reader.video.otherVideo') : t('reader.video.chooseVideo')}</span>
-			<input type="file" accept="video/*" onchange={pickVideo} aria-describedby={`${uid}-video`} />
+			<input type="file" accept="video/*,audio/*" onchange={pickVideo} aria-describedby={`${uid}-video`} />
 		</label>
 		<p class="chosen" id={`${uid}-video`}>
 			{#if video}
@@ -126,26 +141,53 @@
 				{t('reader.video.videoHint')}
 			{/if}
 		</p>
-
-		<label class="file">
-			<span class="face">{subtitles ? t('reader.video.otherSubtitles') : t('reader.video.chooseSubtitles')}</span>
-			<input type="file" accept={SUBTITLE_ACCEPT} onchange={pickSubtitles} aria-describedby={`${uid}-subs`} />
-		</label>
-		<p class="chosen" id={`${uid}-subs`}>
-			{subtitles ? subtitles.name : t('reader.video.subtitlesHint', { language: languageLabel(language) })}
-		</p>
 	</div>
 
-	<div class="go">
-		<Button variant="primary" wide disabled={problem !== ''} {busy} aria-describedby={`${uid}-why`} onclick={start}>
-			{t('reader.video.start')}
-		</Button>
-		{#if error}
-			<p class="error" role="alert">{error}</p>
-		{:else}
-			<p class="hint" id={`${uid}-why`}>{problemText}</p>
-		{/if}
+	<div class="files">
+		<h2 class="label">{t('reader.video.subtitles')}</h2>
+		<RadioList
+			label={t('reader.video.subtitles')}
+			bind:value={from}
+			options={[
+				{ value: 'file', label: t('reader.video.auto.fromFile') },
+				{ value: 'auto', label: t('reader.video.auto.write') }
+			]}
+		/>
 	</div>
+
+	{#if from === 'auto'}
+		<AutoSubtitles {workspaceId} {language} {video} {length} open={openAuto} />
+	{:else}
+		<div class="files">
+			<label class="file">
+				<span class="face">
+					{subtitles ? t('reader.video.otherSubtitles') : t('reader.video.chooseSubtitles')}
+				</span>
+				<input type="file" accept={SUBTITLE_ACCEPT} onchange={pickSubtitles} aria-describedby={`${uid}-subs`} />
+			</label>
+			<p class="chosen" id={`${uid}-subs`}>
+				{subtitles ? subtitles.name : t('reader.video.subtitlesHint', { language: languageLabel(language) })}
+			</p>
+		</div>
+
+		<div class="go">
+			<Button
+				variant="primary"
+				wide
+				disabled={problem !== ''}
+				{busy}
+				aria-describedby={`${uid}-why`}
+				onclick={start}
+			>
+				{t('reader.video.start')}
+			</Button>
+			{#if error}
+				<p class="error" role="alert">{error}</p>
+			{:else}
+				<p class="hint" id={`${uid}-why`}>{problemText}</p>
+			{/if}
+		</div>
+	{/if}
 </div>
 
 <style>
@@ -164,6 +206,12 @@
 	.chosen {
 		font-size: var(--font-size-label);
 		color: var(--readable-muted);
+	}
+
+	.label {
+		margin: 0;
+		font-size: var(--font-size-label);
+		font-weight: var(--weight-strong);
 	}
 
 	.chosen {

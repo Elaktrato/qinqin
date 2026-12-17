@@ -13,9 +13,17 @@ export interface PieceText {
 }
 
 /** writeDownPiece: POST /api/hearing/subtitles with one piece (a WAV of at most 30 s). */
-export function writeDownPiece(workspaceId: number, wav: Uint8Array<ArrayBuffer>, signal?: AbortSignal): Promise<PieceText> {
+export function writeDownPiece(
+	workspaceId: number,
+	wav: Uint8Array<ArrayBuffer>,
+	signal?: AbortSignal
+): Promise<PieceText> {
 	const form = new FormData();
 	form.set('workspace', String(workspaceId));
 	form.set('file', new Blob([wav], { type: 'audio/wav' }), 'piece.wav');
-	return api<PieceText, 'POST /api/hearing/subtitles'>('/api/hearing/subtitles', { method: 'POST', body: form, signal });
+	return api<PieceText, 'POST /api/hearing/subtitles'>('/api/hearing/subtitles', {
+		method: 'POST',
+		body: form,
+		signal
+	});
 }

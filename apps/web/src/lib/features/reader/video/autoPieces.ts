@@ -150,9 +150,7 @@ export class PieceCutter {
 			const speech = speechFrames(levels, speechThreshold(levels));
 			const cut = cutFrame(levels, speech, final);
 			if (cut === null || cut <= 0) break;
-			const inPiece = speech
-				.filter(([a]) => a < cut)
-				.map(([a, b]): [number, number] => [a, Math.min(b, cut)]);
+			const inPiece = speech.filter(([a]) => a < cut).map(([a, b]): [number, number] => [a, Math.min(b, cut)]);
 			if (inPiece.length > 0) {
 				const from = Math.max(0, inPiece[0][0] - MARGIN);
 				const to = Math.min(cut, inPiece.at(-1)![1] + MARGIN);
