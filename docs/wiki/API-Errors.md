@@ -229,8 +229,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
 | `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
 | `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |
-| `url_blocked` | 422 | POST /api/library/import kind url: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
-| `fetch_failed` | 502 | POST /api/library/import kind url: the page could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `url_blocked` | 422 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
+| `fetch_failed` | 502 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the page or feed could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `feed_unreadable` | 422 | POST /api/library/feeds/read and /import: the address is neither an RSS or Atom feed nor a web page that announces one (library/feeds.json). |
 | `book_exists` | 409 | The book is already in this workspace's library. |
 | `bookmark_limit` | 409 | The book already has the maximum number of bookmarks (200). |
 | `highlight_limit` | 409 | The book already has the maximum number of highlights (2000). |

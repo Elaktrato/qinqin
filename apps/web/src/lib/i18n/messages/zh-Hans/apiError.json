@@ -55,6 +55,7 @@
 	"apiError.exportNoCards": "这些卡片都已找不到。请重新加载页面后重试。",
 	"apiError.exportRunning": "你的数据导出已在进行中。",
 	"apiError.exportTooLarge": "导出内容过大。请减少导出的卡片，或关闭“包含复习计划和复习记录”。",
+	"apiError.feedUnreadable": "这个地址不是新闻订阅源，网页上也没有订阅源的链接。",
 	"apiError.fetchBusy": "服务器正在获取一个数据包。请等它完成后重试。",
 	"apiError.fetchFailed": "无法获取该网页。请检查地址或稍后重试。",
 	"apiError.followupsFull": "这篇日记的批改可追问的次数已用完。",

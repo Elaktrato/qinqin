@@ -2,6 +2,7 @@ package api
 
 import (
 	"qinqin/internal/courses"
+	"qinqin/internal/library/feeds"
 	"qinqin/internal/netguard"
 	"qinqin/internal/readnext"
 )
@@ -23,6 +24,7 @@ type studyAPI struct {
 	readNext     readnext.Memory  // POST /api/library/read-next: shared texts' tallies, one count at a time
 	courses      courses.Cache    // GET /api/courses/{id}: the filled courses per input fingerprint
 	testGate     reminderTestGate // one reminder test a minute per account
+	feeds        *feeds.Cache     // POST /api/library/feeds/*: fetched feeds per user, kept a short time
 }
 
 // routes is the area's part of the route table (server.routes).
@@ -173,6 +175,11 @@ func (s *studyAPI) routes() []route {
 		{"GET /api/library/sources/{source}/browse", s.handleBrowseSource, accUser, nil, noTok, ownServer},
 		{"POST /api/library/sources/{source}/import", s.handleImportSource, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/library/graded", s.handleGradedCatalogue, accUser, nil, noTok, ownServer},
+		// News and feeds (docs/contracts/library/feeds.json): suggested feeds, a feed read when
+		// opened, and one of its items read into the library.
+		{"GET /api/library/feeds/suggested", s.handleSuggestedFeeds, accUser, nil, noTok, ownServer},
+		{"POST /api/library/feeds/read", s.handleReadFeed, accUser, nil, noTok, ownSelf},
+		{"POST /api/library/feeds/import", s.handleImportFeedItem, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/library/read-next", s.handleReadNext, accUser, nil, noTok, ownWorkspace},
 		{"PUT /api/features/{id}", s.handleSetFeature, accUser, nil, tokWriteAny, ownSelf},
 		{"GET /api/rows", s.handleListRows, accUser, nil, tokReadWS, ownWorkspace},

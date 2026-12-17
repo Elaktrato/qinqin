@@ -55,6 +55,7 @@
 	"apiError.exportNoCards": "None of these cards could be found any more. Reload the page and try again.",
 	"apiError.exportRunning": "An export of your data is already running.",
 	"apiError.exportTooLarge": "The export is too large. Export fewer cards, or switch off “Include the schedule and review history”.",
+	"apiError.feedUnreadable": "This address is not a news feed, and the page does not link to one.",
 	"apiError.fetchBusy": "The server is already fetching a pack. Try again when it has finished.",
 	"apiError.fetchFailed": "The page could not be fetched. Check the address or try again later.",
 	"apiError.followupsFull": "You have asked as many questions about this review as one entry allows.",
