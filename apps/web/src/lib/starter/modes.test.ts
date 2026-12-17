@@ -104,6 +104,9 @@ describe('study modes (Setup step 4)', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, [], {}).areas.ai).toBe(true);
 		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }).areas.ai).toBe(false);
+		// AI off leaves the AI drills unwritten (Practice hides them while AI is off).
+		expect('translation' in modeChoice(zh, ['reading'], { [AI_MODE]: false }).drills('zh')).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}).drills('zh').translation).toBe(true);
 	});
 
 	it('a stored Practice switch wins over the drills', () => {

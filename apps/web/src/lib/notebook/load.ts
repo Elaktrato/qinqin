@@ -3,6 +3,8 @@
 // courses the session holds. A name that cannot be loaded falls back to the item's id; the notebook itself never
 // waits for the network beyond the history.
 
+import { aiOn } from '#lib/features/index.ts';
+import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 import type { Workspace } from '#lib/api/types.ts';
 import type { Course } from '#lib/api/courses.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
@@ -72,7 +74,11 @@ export async function loadNotebook(
 	const history = await loadStudyHistory(session.study, workspace.id);
 	const items = notebookItems(history);
 	const named = new Set(drillsNamed(items));
-	const defs = availableDrills(workspace.language, deviceStorage()).filter((d) => named.has(d.id));
+	// With the learner's AI switch off the AI drills' mistakes are not asked again (their round needs the AI).
+	const ai = aiOn(session.features.list);
+	const defs = availableDrills(workspace.language, deviceStorage()).filter(
+		(d) => named.has(d.id) && (ai || !AI_DRILLS.includes(d.id))
+	);
 	const [drillItems, grammarTitles, courses] = await Promise.all([
 		drillItemsOf(defs, session, workspace, history),
 		grammarTitlesOf(items, workspace.language),

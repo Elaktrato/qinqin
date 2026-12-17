@@ -5,6 +5,7 @@
 	// going back to this step within the same mount keeps it.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
+	import { AI_DRILLS } from '#lib/features/practice/drillSwitches.ts';
 	import { coreFeatures } from '#lib/features/index.ts';
 	import { Button, CheckRow, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { AI_MODE, GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
@@ -100,7 +101,9 @@
 <div id="setup-modes-list" class="list" hidden={!open}>
 	{#if open}
 		{#each GROUPS as group (group)}
-			{@const list = modes.filter((m) => m.group === group)}
+			{@const list = modes.filter(
+				(m) => m.group === group && !(m.group === 'drill' && own[AI_MODE] === false && AI_DRILLS.includes(m.id))
+			)}
 			{#if list.length > 0}
 				<section class="group" aria-labelledby="setup-modes-{group}">
 					<SectionHeading id="setup-modes-{group}" text={t(GROUP_TITLE[group])} />
