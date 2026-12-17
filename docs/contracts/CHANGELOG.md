@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search ranks the tones a pinyin query gives (contract 195)
+## Search ranks the tones a pinyin query gives (contract 201)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
   with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
