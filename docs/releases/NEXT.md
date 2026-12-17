@@ -28,6 +28,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
+  the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with

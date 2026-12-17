@@ -64,6 +64,42 @@ describe('ShareBar', () => {
 	});
 });
 
+describe('ShareBar as a pie', () => {
+	it('draws the shown parts as slices in the same colours, clockwise from the top', () => {
+		const { container } = render(ShareBar, {
+			label: 'Time this week by area',
+			shape: 'pie',
+			parts: [
+				{ label: 'Flashcards', value: 3, text: '3 min' },
+				{ label: 'Reading', value: 0, text: '0 min' },
+				{ label: 'Grammar', value: 1, text: '1 min' }
+			]
+		});
+		expect(container.querySelector('.bar')).toBeNull();
+		const disc = container.querySelector('svg.disc')!;
+		expect(disc.getAttribute('aria-hidden')).toBe('true');
+		const slices = [...disc.querySelectorAll('path.slice')];
+		expect(slices.map((p) => p.getAttribute('class')!.match(/c\d/)![0])).toEqual(['c1', 'c3']);
+		// Flashcards: 3/4 of the circle from 12 o'clock round to 9 o'clock (the large arc).
+		expect(slices[0].getAttribute('d')).toBe('M 50 50 L 50.00 2.00 A 48 48 0 1 1 2.00 50.00 Z');
+		expect(slices.map((p) => p.querySelector('title')!.textContent)).toEqual([
+			'Flashcards: 3 min',
+			'Grammar: 1 min'
+		]);
+		expect(screen.getByRole('list', { name: 'Time this week by area' }).querySelectorAll('li')).toHaveLength(2);
+	});
+
+	it('a single part is a whole circle', () => {
+		const { container } = render(ShareBar, {
+			label: 'Time this week by area',
+			shape: 'pie',
+			parts: [{ label: 'Flashcards', value: 5, text: '5 min' }]
+		});
+		expect(container.querySelectorAll('path.slice')).toHaveLength(0);
+		expect(container.querySelectorAll('circle.slice.c1')).toHaveLength(1);
+	});
+});
+
 describe('MonthDots', () => {
 	const cell = (
 		day: string | null,
