@@ -80,41 +80,37 @@ jobs:
             head -c 20000 "$work/download-$1.txt" >> "$GITHUB_STEP_SUMMARY"
             printf '\n```\n\n' >> "$GITHUB_STEP_SUMMARY"
           }
-          fetch "$base/en/download" "$work/download-en.html" || exit 1
-          # The site is a single-page app: the page body comes from a script request. Log the routes the script
-          # asks for, and add the dynamic page's content (JSON-escaped HTML) to the page when that request works.
-          if fetch "$base$(grep -oE '/prod-js/app\.min\.js[^"]*' "$work/download-en.html" | head -n 1)" "$work/app.js"; then
-            echo 'Routes the site script names:'
-            grep -oE '"/?api/[A-Za-z0-9_/.-]*"|"[^"]*dynpage[^"]*"|"[^"]*download[^"]*"' "$work/app.js" | sort -u | head -n 60 || true
-            echo 'How the script calls them:'
-            grep -oE '.{0,400}(downloadinfo|dynpage/getpage).{0,400}' "$work/app.js" || true
-          fi
-          if fetch "$base/api/export/downloadinfo" "$work/downloadinfo.json"; then
-            head -c 4000 "$work/downloadinfo.json"; echo
-          fi
-          if fetch "$base/api/dynpage/en/download" "$work/dynpage-en.json"; then
-            sed -e 's#\\/#/#g; s#\\"#"#g' "$work/dynpage-en.json" >> "$work/download-en.html"
-          fi
+          # The site is a single-page app: /<lang>/download is an empty shell, its body comes from
+          # /api/dynpage/getpage (JSON with the page's HTML) and the file's name from /api/export/downloadinfo.
+          # dynpage LANG: the download page's body, JSON escapes undone, as download-LANG.html.
+          dynpage() {
+            fetch "$base/api/dynpage/getpage?lang=$1&rel=download&isMobile=false" "$work/dynpage-$1.json" || return 1
+            sed -e 's#\\/#/#g; s#\\"#"#g; s#\\u0026#\&#g; s#\\u003c#<#g; s#\\u003e#>#g; s#\\n# #g' "$work/dynpage-$1.json" > "$work/download-$1.html"
+          }
+          dynpage en || exit 1
           page en
           # The German page only completes the licence statement: without it the pack is built all the same.
-          if fetch "$base/de/download" "$work/download-de.html"; then
-            if fetch "$base/api/dynpage/de/download" "$work/dynpage-de.json"; then
-              sed -e 's#\\/#/#g; s#\\"#"#g' "$work/dynpage-de.json" >> "$work/download-de.html"
-            fi
+          if dynpage de; then
             page de
           else
             printf '**HanDeDict:** the German download page was not fetched; only the English one is shown.\n\n' >> "$GITHUB_STEP_SUMMARY"
           fi
+          fetch "$base/api/export/downloadinfo" "$work/downloadinfo.json" || exit 1
+          printf 'Download info: %s\n' "$(cat "$work/downloadinfo.json")"
+          file="$(sed -nE 's/.*"fileName"[[:space:]]*:[[:space:]]*"([^"]*)".*/\1/p' "$work/downloadinfo.json")"
           grep -oiE 'href="[^"]*"' "$work/download-en.html" | sed -E 's/^href="//I; s/"$//; s/&amp;/\&/g' > "$work/links.txt" || true
-          printf 'Links on %s/en/download:\n' "$base"
+          printf 'Links on the download page:\n'
           cat "$work/links.txt"
-          link="$(grep -iE '\.(zip|u8|txt|gz)([?#].*)?$' "$work/links.txt" | grep -i handedict | head -n 1 || true)"
+          # The page's dictionary link (id lnkDictDownload), else any link naming the file.
+          link="$(grep -oiE '<a[^>]*id="lnkDictDownload"[^>]*>' "$work/download-en.html" | grep -oiE 'href="[^"]*"' | sed -E 's/^href="//I; s/"$//; s/&amp;/\&/g' | head -n 1 || true)"
+          if [ -z "$link" ] && [ -n "$file" ]; then
+            link="$(grep -F "$file" "$work/links.txt" | head -n 1 || true)"
+          fi
           if [ -z "$link" ]; then
-            printf 'HanDeDict: no download link of the dictionary file on %s/en/download (links above)\n' "$base"
-            # The page's own markup, so the next change can follow how it offers the file (script, form or data attribute).
-            echo '--- download page markup (first 400 lines) ---'
-            head -n 400 "$work/download-en.html"
-            printf '**HanDeDict:** no download link of the dictionary file on %s/en/download; its links:\n\n```\n' "$base" >> "$GITHUB_STEP_SUMMARY"
+            printf 'HanDeDict: no download link of the dictionary file (%s) on the download page (links above)\n' "${file:-no name}"
+            echo '--- download page body ---'
+            cat "$work/download-en.html"
+            printf '**HanDeDict:** no download link of the dictionary file on the download page; its links:\n\n```\n' >> "$GITHUB_STEP_SUMMARY"
             cat "$work/links.txt" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n\n' >> "$GITHUB_STEP_SUMMARY"
             exit 1
