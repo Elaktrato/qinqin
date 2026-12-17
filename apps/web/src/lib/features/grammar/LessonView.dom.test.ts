@@ -114,6 +114,27 @@ describe('the same point in other packs (OpenJLPT plan, Task B)', () => {
 	});
 });
 
+describe('the key words of a lesson', () => {
+	it('links each key word a dictionary has to its entry, and shows the others as text', async () => {
+		const base = await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1');
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base!,
+			lesson: { ...base!.lesson, words: ['は', 'では'] },
+			view: { ...base!.view, wordEntries: [{ word: 'は', entryId: 42 }] }
+		});
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Key words' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'は' }).getAttribute('href')).toBe('/entry/42');
+		expect(screen.queryByRole('link', { name: 'では' })).toBeNull();
+		expect(screen.getByText('では')).toBeTruthy();
+	});
+	it('has no key words section for a lesson without words', async () => {
+		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'The は particle' });
+		expect(screen.queryByRole('heading', { name: 'Key words' })).toBeNull();
+	});
+});
+
 describe('grammar diagrams on a lesson (#276)', () => {
 	it('draws an annotated example as labelled blocks', async () => {
 		render(LessonView, { props: { pack: 'basics', lessonId: 'l1' }, context: ctx.context });

@@ -560,7 +560,7 @@ func TestResultCountsDistinctSentences(t *testing.T) {
 	}
 }
 
-func TestForEntryListsPackSentencesBeforeUserOnes(t *testing.T) {
+func TestForEntryListsUserSentencesBeforePackOnes(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
 	nihao, _ := seedWords(t, sqlDB)
@@ -578,8 +578,8 @@ func TestForEntryListsPackSentencesBeforeUserOnes(t *testing.T) {
 	if err != nil || len(list) != 3 {
 		t.Fatalf("ForEntry = %d, %v; want 3", len(list), err)
 	}
-	if list[0].SourcePack == "" || list[1].SourcePack == "" || list[2].UserID == nil {
-		t.Errorf("order = %+v, want both pack sentences first, then the user's own", list)
+	if list[0].UserID == nil || list[1].SourcePack == "" || list[2].SourcePack == "" {
+		t.Errorf("order = %+v, want the user's own first, then both pack sentences", list)
 	}
 }
 

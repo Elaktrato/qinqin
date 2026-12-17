@@ -112,6 +112,8 @@
 	"entry.examples.settingsLink": "Abrir «Ajustes → IA»",
 	"entry.examples.stillWaiting": "Aún esperando la respuesta…",
 	"entry.examples.writing": "Escribiendo ejemplos…",
+	"entry.grammar.heading": "Gramática",
+	"entry.grammar.note": "Se enseña en estas lecciones de gramática. Cuando apruebes una, esta palabra ya no tendrá tarjetas nuevas propias de «Ordena la oración» ni de «Completa el hueco»: el repaso de gramática la practica.",
 	"entry.known.failed": "No se pudo guardar «Ya lo sé». Inténtalo de nuevo.",
 	"entry.known.mark": "Ya lo sé",
 	"entry.offline.text": "De los diccionarios guardados en este dispositivo. Las oraciones de ejemplo, los niveles, las notas y las grabaciones necesitan conexión.",

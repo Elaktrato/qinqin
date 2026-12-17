@@ -44,6 +44,7 @@ var packTables = []packTable{
 	{pack.TypeLevels, "level_members", `SELECT l.scheme_id, COUNT(*) FROM level_members m JOIN levels l ON l.id = m.level_id GROUP BY 1`, true},
 	{pack.TypeSentences, "sentences", `SELECT source_pack, COUNT(*) FROM sentences WHERE source_pack IS NOT NULL AND source_pack <> '' GROUP BY 1`, false},
 	{pack.TypeGrammar, "grammar_lessons", `SELECT pack_id, COUNT(*) FROM grammar_lessons GROUP BY 1`, true},
+	{pack.TypeGrammar, "grammar_lesson_words", `SELECT l.pack_id, COUNT(*) FROM grammar_lesson_words w JOIN grammar_lessons l ON l.id = w.lesson_id GROUP BY 1`, true},
 	{pack.TypeAudio, "audio_clips", `SELECT pack_id, COUNT(*) FROM audio_clips GROUP BY 1`, true},
 	{pack.TypeComponents, "components", `SELECT pack_id, COUNT(*) FROM components GROUP BY 1`, false},
 	{pack.TypeComponents, "component_parts", `SELECT pack_id, COUNT(*) FROM component_parts GROUP BY 1`, false},

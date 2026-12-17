@@ -18,6 +18,7 @@ import (
 
 	"golang.org/x/text/unicode/norm"
 
+	"qinqin/internal/grammar"
 	"qinqin/internal/lang"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -46,8 +47,8 @@ const ClozeCandidates = 8
 
 // Entry is what the rules read of an entry, as the viewer sees it: the
 // written form and readings after the viewer's own patch, the dictionary
-// forms, the number of glosses, the sentences the viewer may see (pack
-// sentences, then the viewer's own) in server order, and which characters of
+// forms, the number of glosses, the sentences the viewer may see (the
+// viewer's own, then pack sentences) in server order, and which characters of
 // the written form have stroke data.
 type Entry struct {
 	ID                      int64
@@ -199,6 +200,18 @@ func cleanPinyin(value string) bool {
 	return true
 }
 
+// grammarKeyWord reports whether the written form or one of the forms is
+// among words (the key words of the viewer's learned grammar points).
+func grammarKeyWord(words map[string]bool, written string, forms []string) bool {
+	if len(words) == 0 {
+		return false
+	}
+	if words[written] {
+		return true
+	}
+	return slices.ContainsFunc(forms, func(f string) bool { return words[f] })
+}
+
 // Segmenter returns the SegmentFunc of a language, nil when it cannot be
 // segmented.
 type Segmenter func(language string) SegmentFunc
@@ -206,7 +219,9 @@ type Segmenter func(language string) SegmentFunc
 // ForEntries answers the kinds of every entry in ids for viewerID: the
 // viewer's patch of the written form and readings applies, the viewer's own
 // sentences count, nobody else's. An id that names no live entry answers an
-// empty list.
+// empty list. A key word of a grammar point the viewer has learned
+// (grammar.LearnedWords: its headword or one of its forms) makes no word
+// salad and no cloze card: the point's review drills it.
 func ForEntries(ctx context.Context, sqlDB *sql.DB, segmenter Segmenter, viewerID int64, ids []int64) (map[int64][]string, error) {
 	out := make(map[int64][]string, len(ids))
 	for _, id := range ids {
@@ -223,6 +238,12 @@ func ForEntries(ctx context.Context, sqlDB *sql.DB, segmenter Segmenter, viewerI
 	texts, err := sentences.TextsForEntries(ctx, sqlDB, found, viewerID)
 	if err != nil {
 		return nil, fmt.Errorf("eligibility: %w", err)
+	}
+	learned := map[string]map[string]bool{}
+	if viewerID > 0 && len(es) > 0 {
+		if learned, err = grammar.LearnedWords(ctx, sqlDB, viewerID); err != nil {
+			return nil, fmt.Errorf("eligibility: %w", err)
+		}
 	}
 	bases := make([]model.EntryBase, len(es))
 	chars := map[string]bool{}
@@ -258,6 +279,9 @@ func ForEntries(ctx context.Context, sqlDB *sql.DB, segmenter Segmenter, viewerI
 		kinds, err := Kinds(ctx, entry, segmenter(e.Language))
 		if err != nil {
 			return nil, err
+		}
+		if grammarKeyWord(learned[e.Language], e.Headword(), entry.Forms) {
+			kinds = slices.DeleteFunc(kinds, func(k string) bool { return k == Sentence || k == Cloze })
 		}
 		out[e.ID] = kinds
 	}

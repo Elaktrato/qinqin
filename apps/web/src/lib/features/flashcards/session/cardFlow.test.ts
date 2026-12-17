@@ -9,10 +9,10 @@ import {
 import { describe, expect, it } from 'vitest';
 
 import deckSessionFixture from '../../../../../../../docs/contracts/cards/deck-session.json';
+import wordSaladFixture from '../../../../../../../docs/contracts/cards/word-salad.json';
 import { studyDay, type ZoneChange } from '#lib/time/studyDay.ts';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import {
-	cardedSentenceIds,
 	deckSessionItems,
 	deckSessionPlan,
 	dropItem,
@@ -22,9 +22,8 @@ import {
 	languageCardKinds,
 	isEligible,
 	levelSessionItems,
-	pickSentence,
 	rememberDrop,
-	resolveSentence,
+	saladSentence,
 	reviewCountFor,
 	sessionCounts,
 	shouldIgnoreGrade,
@@ -64,31 +63,6 @@ const zhEntry = {
 	written: '学习',
 	readings: [{ type: 'pinyin', value: 'xué xí' }]
 };
-
-describe('pickSentence', () => {
-	it('returns the first sentence without a card', () => {
-		const sentences = [{ id: 1 }, { id: 2 }, { id: 3 }];
-		expect(pickSentence(sentences, new Set([1]))).toEqual({ id: 2 });
-		expect(pickSentence(sentences, new Set())).toEqual({ id: 1 });
-	});
-
-	it('returns null when every sentence has a card or there are none', () => {
-		expect(pickSentence([{ id: 1 }, { id: 2 }], new Set([1, 2]))).toBeNull();
-		expect(pickSentence([], new Set())).toBeNull();
-	});
-});
-
-describe('cardedSentenceIds', () => {
-	it('collects the sentence ids of sentence cards for one entry only', () => {
-		const cards = [
-			card('a', 'sentence', 1, { sentenceId: 10 }),
-			card('b', 'sentence', 2, { sentenceId: 20 }),
-			card('c', 'vocab', 1, { sentenceId: 11 }),
-			card('d', 'sentence', 1)
-		];
-		expect([...cardedSentenceIds(cards, 1)]).toEqual([10]);
-	});
-});
 
 describe('isEligible', () => {
 	it('always accepts vocab', () => {
@@ -638,36 +612,13 @@ describe('rememberDrop', () => {
 	});
 });
 
-describe('resolveSentence', () => {
-	const sentences = [{ id: 1 }, { id: 2 }, { id: 3 }];
-	const real = (sentenceId?: number): FlowItem => ({
-		cardId: 's',
-		kind: 'sentence',
-		entryId: 1,
-		virtual: false,
-		card: card('s', 'sentence', 1, { sentenceId }),
-		...(sentenceId === undefined ? {} : { sentenceId })
-	});
-
-	it('keeps a real card on its own sentence', () => {
-		expect(resolveSentence(real(2), sentences, new Set([1, 2]))).toEqual({ id: 2 });
-	});
-
-	it('falls back to the first sentence when the stored one is gone', () => {
-		expect(resolveSentence(real(99), sentences, new Set([99]))).toEqual({ id: 1 });
-		expect(resolveSentence(real(99), [], new Set())).toBeNull();
-	});
-
-	it('gives a companion the first sentence without a card', () => {
-		const companion: FlowItem = {
-			...real(),
-			cardId: 'companion:sentence:1',
-			virtual: true,
-			card: null
-		};
-		expect(resolveSentence(companion, sentences, new Set([1]))).toEqual({ id: 2 });
-		expect(resolveSentence(companion, sentences, new Set([1, 2, 3]))).toBeNull();
-	});
+describe('saladSentence (cards/word-salad.json)', () => {
+	for (const c of wordSaladFixture.cases) {
+		it(c.name, () => {
+			const fixedId = 'fixedId' in c ? c.fixedId : undefined;
+			expect(saladSentence(c.sentences, c.reviews, fixedId)?.id ?? null).toBe(c.shownId);
+		});
+	}
 });
 
 describe('buryAfterAnswer', () => {

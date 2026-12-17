@@ -24,8 +24,9 @@ Own kinds (cards only the learner makes, never planned as a companion): `read` (
 | dictation | `c-dictation-<entryId>` | `dictation:<entryId>` | `companion:dictation:<entryId>` |
 | speaking | `c-speaking-<entryId>` | `speaking:<entryId>` | `companion:speaking:<entryId>` |
 
-One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A read card is one
-sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
+One cloze card per entry; its id never names a sentence (the sentence is chosen per showing). A word salad card
+stores the sentence of its first grade (`sentenceId`), but the word's first sentence card rotates (Word salad, below).
+A read card is one sentence: its row must carry `sentenceId` (`study/rows.json`), and a second read card of the word takes
 `c-read-<entryId>-<sentenceId>` (as sentence cards do).
 Fixture: `card-ids.json` (`kind`, `entryId`, `sentenceId?`, `id`, `cardKey`, `virtualId?`).
 
@@ -96,6 +97,25 @@ Case: `{name, cardId, entry: {id, written, forms?: [{text}]}, sentences: [{id, h
 matchesBySentence: {"<id>": [{start, end, entries: [{id}]}]}, reviews: n, eligibleIds, shownId (null),
 spans: [[s, e]], before, after, answer}`; `before`/`after` are arrays of strings and extra gaps `{"gap": true, "answer": "<that span's own text>"}`
 (shown after the answer, so 食べて … 食べた keep their own forms).
+
+## Word salad (`word-salad.json`)
+
+The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:
+
+1. Candidates = the first 8 sentences of the entry in server order (the viewer's own first, then pack sentences,
+   `dictionary/`) whose text is not blank: the cloze card's candidates.
+2. Shown = `candidates[n mod len]`, n = the card's number of recorded reviews (0 for a planned card). A sentence the
+   learner adds takes part from the next showing; a removed or retired one never breaks the card.
+3. An in-session re-show of an Again card keeps the sentence of its first showing while it is still a candidate.
+4. Only the word's **first** sentence card rotates (oldest `createdAt`, then lowest id). A later sentence card of the
+   word, made for one saved sentence before contract 192 (the reader's "Save this sentence" made one per sentence,
+   #279), keeps its own `sentenceId` while that sentence is a candidate, else it rotates as above.
+
+A planned (companion) word salad card is created on its first grade with the shown sentence as `sentenceId`. Saving a
+sentence (the reader, the entry page) makes no sentence card since contract 192 (`reader/saved-sentences.json`).
+
+Case: `{name, sentences: [{id, hanzi}], reviews: n, fixedId?, shownId}` (`fixedId`: the re-show's or the pinned
+card's sentence; `shownId` null: not eligible).
 
 ## Deck sessions (`deck-session.json`)
 
@@ -178,8 +198,12 @@ shows. The rules are the show-time rules above (`eligible`), moved to planning. 
 | `dictation` | a `word` entry with at least one gloss (#229: the front shows the meaning to tell homophones apart); the sound is decided when shown | server |
 | `speaking` | a `word` entry with at least one gloss (#136: the answer shows the meaning); the model sound and the microphone are decided when shown | server |
 
-The sentences are those the viewer may see (pack sentences, then the viewer's own); the written form and readings
+The sentences are those the viewer may see (the viewer's own, then pack sentences); the written form and readings
 are the viewer's (their entry patch applied). Another user's sentences never count.
+
+**Grammar key words.** An entry whose headword or one of whose forms is a key word of a grammar point the viewer has
+learned in any workspace (a `lesson` run with `total > 0` and `100 · score ≥ 80 · total`, `grammar/README.md`
+"Key words") answers neither `sentence` nor `cloze`: the point's review drills it. Cards of the word that exist stay.
 
 **Route.** `POST /api/study/eligibility {"ids": [<entry id>, ...]}` (1 to 500 positive ids; duplicates once) →
 `200 {"entries": {"<id>": ["sentence", "writing", "tone", "reverse", "cloze", "listening", "dictation", "speaking"]}}`, each list in kind order, every asked id

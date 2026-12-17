@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "reader/saved-sentences",
- "doc": "Saved sentences (#279): the book sentence a studied word is met in becomes an own sentence of the entry and a sentence (Word Salad) card. normalize and same: Go server/internal/sentences/saved_contract_test.go and web lib/features/reader/savedSentences.test.ts; plan and auto: web; remove: Go server/internal/sentences/saved_contract_test.go.",
+ "doc": "Saved sentences (#279): the book sentence a studied word is met in becomes an own sentence of the entry; it makes no card of its own (plan: card null): the word's one Build the sentence card rotates through its sentences, the learner's own first (cards/word-salad.json). Before contract 192 each saved sentence also got its own sentence card. normalize and same: Go server/internal/sentences/saved_contract_test.go and web lib/features/reader/savedSentences.test.ts; plan and auto: web; remove: Go server/internal/sentences/saved_contract_test.go.",
  "whitespace": ["\t", "\n", "\u000b", "\f", "\r", " ", "\u0085", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "　", "﻿"],
  "normalize": [
   { "name": "plain text is unchanged", "text": "我喜欢学习。", "want": "我喜欢学习。" },
@@ -24,16 +24,16 @@
   { "name": "empty text matches nothing", "sentences": [{ "id": 4, "hanzi": " " }], "text": "　", "want": null }
  ],
  "plan": [
-  { "name": "a new sentence is saved with a card in the word's decks",
+  { "name": "a new sentence is saved to the word, with no card of its own",
     "entryId": 7, "entryKind": "word", "text": "他在学习。",
     "sentences": [{ "id": 1, "hanzi": "我喜欢学习。" }],
     "cards": [{ "id": "v7", "kind": "vocab", "entryId": 7, "written": "学习", "deckIds": ["general", "d1"], "createdAt": "2026-11-01T00:00:00Z" }],
-    "want": { "action": "save", "text": "他在学习。", "card": { "deckIds": ["general", "d1"], "written": "学习" } } },
-  { "name": "an existing sentence without a sentence card gets one",
+    "want": { "action": "save", "text": "他在学习。", "card": null } },
+  { "name": "an existing sentence is already saved: the word's card rotates through it",
     "entryId": 7, "entryKind": "word", "text": "我喜欢 学习。",
     "sentences": [{ "id": 1, "hanzi": "我喜欢　学习。" }],
     "cards": [{ "id": "v7", "kind": "vocab", "entryId": 7, "sentenceId": 1, "written": "学习", "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z" }],
-    "want": { "action": "card", "sentenceId": 1, "card": { "deckIds": ["general"], "written": "学习" } } },
+    "want": { "action": "already", "sentenceId": 1 } },
   { "name": "a sentence that has its card is already saved",
     "entryId": 7, "entryKind": "word", "text": "我喜欢学习。",
     "sentences": [{ "id": 1, "hanzi": "我喜欢学习。" }],
@@ -41,14 +41,14 @@
      { "id": "v7", "kind": "vocab", "entryId": 7, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z" },
      { "id": "s7", "kind": "sentence", "entryId": 7, "sentenceId": 1, "deckIds": ["general"], "createdAt": "2026-11-02T00:00:00Z" }],
     "want": { "action": "already", "sentenceId": 1 } },
-  { "name": "another sentence's card does not count",
+  { "name": "another sentence's card makes no difference",
     "entryId": 7, "entryKind": "word", "text": "他在学习。",
     "sentences": [{ "id": 1, "hanzi": "我喜欢学习。" }, { "id": 2, "hanzi": "他在学习。" }],
     "cards": [
      { "id": "v7", "kind": "vocab", "entryId": 7, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z" },
      { "id": "s7", "kind": "sentence", "entryId": 7, "sentenceId": 1, "deckIds": ["general"], "createdAt": "2026-11-02T00:00:00Z" }],
-    "want": { "action": "card", "sentenceId": 2, "card": { "deckIds": ["general"] } } },
-  { "name": "no limit: a word with many sentence cards still saves a new one",
+    "want": { "action": "already", "sentenceId": 2 } },
+  { "name": "no limit: a word with many sentences still saves a new one",
     "entryId": 7, "entryKind": "word", "text": "第四句学习。",
     "sentences": [{ "id": 1, "hanzi": "一学习。" }, { "id": 2, "hanzi": "二学习。" }, { "id": 3, "hanzi": "三学习。" }],
     "cards": [
@@ -56,14 +56,14 @@
      { "id": "s1", "kind": "sentence", "entryId": 7, "sentenceId": 1, "deckIds": ["general"], "createdAt": "2026-11-02T00:00:00Z" },
      { "id": "s2", "kind": "sentence", "entryId": 7, "sentenceId": 2, "deckIds": ["general"], "createdAt": "2026-11-02T00:00:00Z" },
      { "id": "s3", "kind": "sentence", "entryId": 7, "sentenceId": 3, "deckIds": ["general"], "createdAt": "2026-11-02T00:00:00Z" }],
-    "want": { "action": "save", "text": "第四句学习。", "card": { "deckIds": ["general"] } } },
-  { "name": "the word's canonical vocab card gives the decks (the oldest)",
+    "want": { "action": "save", "text": "第四句学习。", "card": null } },
+  { "name": "a word with several vocab cards saves the sentence once, with no card",
     "entryId": 7, "entryKind": "word", "text": "他在学习。",
     "sentences": [],
     "cards": [
      { "id": "v7b", "kind": "vocab", "entryId": 7, "deckIds": ["d2"], "createdAt": "2026-11-05T00:00:00Z" },
      { "id": "v7a", "kind": "vocab", "entryId": 7, "deckIds": ["d1"], "createdAt": "2026-11-01T00:00:00Z" }],
-    "want": { "action": "save", "text": "他在学习。", "card": { "deckIds": ["d1"] } } },
+    "want": { "action": "save", "text": "他在学习。", "card": null } },
   { "name": "a word that skips sentence cards saves the sentence without a card",
     "entryId": 7, "entryKind": "word", "text": "他在学习。",
     "sentences": [],
@@ -93,7 +93,7 @@
     "entryId": 7, "entryKind": "word", "text": "  他\n在学习。 ",
     "sentences": [],
     "cards": [{ "id": "v7", "kind": "vocab", "entryId": 7, "deckIds": ["general"], "createdAt": "2026-11-01T00:00:00Z" }],
-    "want": { "action": "save", "text": "他 在学习。", "card": { "deckIds": ["general"] } } }
+    "want": { "action": "save", "text": "他 在学习。", "card": null } }
  ],
  "auto": [
   { "name": "everything holds", "settings": { "reader": { "saveSentences": true } }, "first": true, "paragraph": true, "entryKind": "word", "inStudyAtOpen": true, "want": true },

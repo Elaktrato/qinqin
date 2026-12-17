@@ -62,6 +62,8 @@ A grammar point is **learned** once you finish its lesson with at least 80 % (4 
 - **At most 5 new points a day:** a point you have never reviewed starts its reviews only while fewer than 5 points had their first review today, so finishing many lessons in one day does not flood the next days. Points already under review are not limited. A round holds at most 20 points.
 - **In a study session:** the study modal has a **Grammar review** chip with the number due (while Grammar is switched on); with it on, a session runs the grammar review after its cards, also when no card is due, and the summary counts the points and their XP ([Flashcards and study sessions](Flashcards-study-sessions#starting-a-session)).
 
+**Key words.** Most lessons name the dictionary words they are about (把, 了, は, から, ...). The lesson shows them under **Key words**, each a link to the word's page, and the word's page lists the lesson under **Grammar**. Once you have learned a point, its key words get no new **Build the sentence** or **Fill the gap** card of their own: the grammar review practises them. Cards they already have stay. Lessons that list vocabulary (measure words, numbers, pronouns) name no key words, and the OpenJLPT points name none yet.
+
 A review is saved like a lesson run (a `grammar` event of mode `review`) and counts the same way (below); it does not change the lesson's best score.
 
 ## Your progress

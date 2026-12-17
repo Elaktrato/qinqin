@@ -97,14 +97,17 @@ Grammar pack format (`format: json`): `lessons.json` is `{"levels": [{"id",
 "name", "schemeLevels": [{"scheme": "<levels pack id>", "level": "<level name>"}]}],
 "lessons": [{"id", "level", "title", "summary", "pattern": [...], "body": [...],
 "examples": [{"id", "text", "reading", "translation", "focus", "distractors": [...],
-"noOrder"}], "sameAs": [...], "tags": [...]}]}`.
+"noOrder"}], "sameAs": [...], "tags": [...], "words": [...]}]}`.
 Lesson text is plain text. A pack holds 1 to 1,000 lessons. The optional
 `sameAs` (at most 5) names lessons of other packs that teach the same grammar
 point, as `"<packId>:<lessonId>"`; the Grammar page then shows the two
 together and each lesson links the other. A target that is not installed is
 ignored; a pack may not name itself. The optional `tags` (#373; at most 10 lowercase ids such as `permission` or
 `giving-receiving`, none twice) are the lesson's topics: the Grammar page filters by them, and a lesson sharing a
-point (`sameAs`) is found by its partner's tags too. `focus` (a part of `text`) and at least two
+point (`sameAs`) is found by its partner's tags too. The optional `words` (at most 12, each at most 20
+characters, none twice) are the lesson's key words as a dictionary writes them: the lesson links their entries,
+the word's page shows the lesson, and once the learner has learned the point those words get no word salad or
+cloze card ([docs/contracts/grammar/README.md](../../docs/contracts/grammar/README.md#key-words)). `focus` (a part of `text`) and at least two
 `distractors` that are wrong in that sentence give a fill-the-gap exercise.
 The optional `noOrder: true` on an example skips its word-order exercise for a
 sentence whose tokens have a second legal order (time-adverb fronting, `A和B`

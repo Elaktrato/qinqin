@@ -9,7 +9,7 @@ import fixture from '../../../../../../../docs/contracts/cards/eligibility.json'
 import { clozeCandidates, resolveClozeShowing, type SegmentLike } from '#lib/exercises/cloze.ts';
 import { SERVER_KINDS } from './eligibility.svelte';
 import { writableChars } from '#lib/exercises/writing.ts';
-import { isEligible, pickSentence, type EntryLike } from './cardFlow';
+import { isEligible, saladSentence, type EntryLike } from './cardFlow';
 
 interface Case {
 	name: string;
@@ -54,9 +54,8 @@ describe('companion eligibility (docs/contracts/cards/eligibility.json)', () => 
 				kind: c.entry.kind,
 				senses: Array.from({ length: c.entry.glosses }, (_, i) => ({ gloss: `g${i}` }))
 			};
-			const usable = c.sentences.filter((sentence) => sentence.hanzi.trim() !== '');
-			// The session page: a companion takes the first usable sentence.
-			const hasSentence = pickSentence(usable, new Set()) !== null;
+			// The session page: a planned word salad card shows the first candidate.
+			const hasSentence = saladSentence(c.sentences, 0) !== null;
 			// The session page segments the candidates; a language the server cannot segment fails there.
 			const hasCloze =
 				c.segmentable &&

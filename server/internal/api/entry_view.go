@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"qinqin/internal/dict"
+	"qinqin/internal/grammar"
 	"qinqin/internal/levels"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
@@ -40,6 +41,10 @@ type entryResponse struct {
 	// Corrections (#333) are the dictionary corrections applied to this
 	// answer (docs/contracts/corrections/): the page labels them.
 	Corrections []appliedCorrection `json:"corrections,omitempty"`
+	// Grammar lists the installed grammar lessons that name the entry among
+	// their key words (its headword or one of its forms; grammar.LessonsNaming,
+	// docs/contracts/grammar/README.md "Key words"); never nil.
+	Grammar []grammar.WordLesson `json:"grammar"`
 }
 
 // formView is one written form of an entry: its text, its source flags
@@ -210,6 +215,13 @@ func buildEntryResponse(ctx context.Context, sqlDB *sql.DB, e *lexicon.Entry, vi
 		return nil, err
 	}
 	if resp.Characters, err = entryCharacters(ctx, sqlDB, e, glossLanguage); err != nil {
+		return nil, err
+	}
+	forms := []string{e.Headword()}
+	for _, f := range e.Forms {
+		forms = append(forms, f.Text)
+	}
+	if resp.Grammar, err = grammar.LessonsNaming(ctx, sqlDB, e.Language, forms); err != nil {
 		return nil, err
 	}
 	return resp, nil

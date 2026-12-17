@@ -120,7 +120,7 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
 - **Normalised text** (`normalize`, `whitespace`): every run of the listed whitespace characters becomes one space and
   the ends are trimmed; nothing else is folded (punctuation, width, case). Clients post the normalised text.
 - **The same sentence** (`same`): the first sentence of the entry the learner sees (`GET /api/entries/{id}`:
-  pack sentences, then their own, AI examples included) whose normalised text is equal. The server applies the same
+  their own, AI examples included, then pack sentences) whose normalised text is equal. The server applies the same
   rule: `POST /api/entries/{id}/sentences` answers **200 with the existing sentence** when there is one, else stores
   the text (201).
 - **The plan** (`plan`), from the entry's sentences and the workspace's cards: `none` (a character, no sentence, or

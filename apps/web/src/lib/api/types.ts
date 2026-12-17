@@ -186,6 +186,20 @@ export interface Entry extends EntryBase {
 	 * The server always sends it; an entry answer saved before #274 lacks it.
 	 */
 	pictureTargets?: string[];
+	/**
+	 * The installed grammar lessons that name the entry among their key words (docs/contracts/grammar/README.md
+	 * "Key words"). The server always sends it; an entry answer saved before lacks it.
+	 */
+	grammar?: GrammarLink[];
+}
+
+/** A grammar lesson that names a word among its key words: the point, its pack and lesson ids, title and level id. */
+export interface GrammarLink {
+	point: string;
+	pack: string;
+	lesson: string;
+	title: string;
+	level: string;
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */

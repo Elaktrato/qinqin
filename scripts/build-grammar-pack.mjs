@@ -200,6 +200,27 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds) {
 		for (const kind of ex.kinds) if (!KINDS.has(kind)) fail(`${ep}.kinds: ${JSON.stringify(kind)} is not a valid kind`);
 	});
 	if (contrasts < 1 || contrasts > 2) fail(`${path}.lesson: ${contrasts} contrast examples, want 1 to 2`);
+	if (lesson.words !== undefined) validateWords(`${path}.lesson.words`, lesson.words);
+}
+
+// The key words of a lesson (docs/contracts/grammar/README.md, "Key words"; the server's limits).
+const MAX_WORDS = 12;
+const MAX_WORD = 20;
+
+// validateWords checks a lesson's optional key words: 1 to MAX_WORDS distinct words written as the dictionary writes
+// them, without surrounding space.
+function validateWords(path, words) {
+	if (!Array.isArray(words) || words.length < 1 || words.length > MAX_WORDS) {
+		fail(`${path}: want 1 to ${MAX_WORDS} words (leave the member out for none)`);
+	}
+	const seen = new Set();
+	words.forEach((word, j) => {
+		if (typeof word !== 'string' || word === '' || word.trim() !== word || [...word].length > MAX_WORD) {
+			fail(`${path}[${j}]: ${JSON.stringify(word)} must be 1 to ${MAX_WORD} characters without surrounding space`);
+		}
+		if (seen.has(word)) fail(`${path}[${j}]: ${JSON.stringify(word)} is listed twice`);
+		seen.add(word);
+	});
 }
 
 // The grammar-diagram roles (#276), from the contract docs/contracts/aids/diagrams.json.
@@ -280,7 +301,8 @@ export function renderLessons(levels, lessons, pack = PACKS.zh) {
 			summary: lesson.summary,
 			pattern: lesson.pattern,
 			body: lesson.body,
-			examples: lesson.examples.map(({ contrast, kinds, ...example }) => example)
+			examples: lesson.examples.map(({ contrast, kinds, ...example }) => example),
+			...(lesson.words === undefined ? {} : { words: lesson.words })
 		}))
 	};
 }

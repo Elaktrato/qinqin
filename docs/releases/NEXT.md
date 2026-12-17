@@ -28,6 +28,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
+  comes up, your own sentences first (saved from the reader, typed on the word's page, kept AI examples), so a
+  sentence you add is practised from the next review. "Save this sentence" in the reader now adds the sentence to
+  the word instead of making a new card per sentence; cards made that way before keep their sentence. Your own
+  sentences now also come first on the word's page.
+- **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
+  its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
+  the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
+  run the bundled re-seed after the update to get them.
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
