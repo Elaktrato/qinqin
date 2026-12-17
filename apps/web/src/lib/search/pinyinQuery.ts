@@ -4,6 +4,7 @@
 // checks them against the readings of the bundled Chinese test dictionary.
 
 import type { Tone } from '#lib/exercises/tones.ts';
+import { pinyinPlain } from '#lib/offline/searchPlain.ts';
 
 export interface QuerySyllable {
 	/** The syllable without its tone, lower case, ü kept. */
@@ -245,7 +246,7 @@ function readingSyllable(piece: string): ReadingTone | null {
 export function readingTones(reading: string): ReadingTone[] | null {
 	const out: ReadingTone[] = [];
 	for (const piece of reading.split(/[\s'’]+/).filter((p) => p !== '')) {
-		if (!/[a-z]/i.test(piece.normalize('NFD'))) continue; // punctuation or a number (`3 yue4 1 0 ri4`): no syllable
+		if (pinyinPlain(piece) === '') continue; // punctuation or a number (`3 yue4 1 0 ri4`): no syllable, as on the server
 		if (piece.includes('0')) return null; // a 0 is a query's neutral tone only: no syllable to the server either
 		if (/^r5?$/i.test(piece)) {
 			out.push({ letters: 1, tone: 5 });

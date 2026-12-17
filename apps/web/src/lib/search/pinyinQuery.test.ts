@@ -135,6 +135,8 @@ describe('matchTones', () => {
 		expect(readingTones('wo3 men0')).toBeNull();
 		expect(readingTones('wo3 men5')).not.toBeNull();
 		// A number between syllables (HanDeDict) is skipped, 0 included.
+		// No letters of the plain form, as the server's pinyin.Plain sees it: skipped.
+		expect(readingTones('ma3 ñ')).toEqual([{ letters: 2, tone: 3 }]);
 		expect(readingTones('3 yue4 1 0 ri4')).toEqual([
 			{ letters: 3, tone: 4 },
 			{ letters: 2, tone: 4 }

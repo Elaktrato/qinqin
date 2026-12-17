@@ -65,6 +65,9 @@ describe('fetchQuery', () => {
 		expect(fetchQuery('yi4', 'ja')).toBe('yi4');
 		expect(fetchQuery('中', 'zh')).toBe('中');
 		expect(fetchQuery('hello', 'zh')).toBe('hello');
+		// A syllable without a tone stays as typed: the headword A, the gloss Lviv.
+		expect(fetchQuery('A', 'zh')).toBe('A');
+		expect(fetchQuery('lv', 'zh')).toBe('lv');
 	});
 });
 
