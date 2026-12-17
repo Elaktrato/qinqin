@@ -22292,7 +22292,7 @@
 				"x-qinqin-owner": "admin"
 			},
 			"put": {
-				"description": "Serves PUT /api/admin/oidc/providers/{id}: an administrator changes an OpenID Connect provider's settings; 422 invalid_provider names the bad field, 404 for an unknown provider.",
+				"description": "Serves PUT /api/admin/oidc/providers/{id}: an administrator changes an OpenID Connect provider's settings, re-authenticating when the change needs it; 422 invalid_provider names the bad field, 422 provider_discovery_failed when the issuer cannot be read, 404 for an unknown provider.",
 				"operationId": "put_api_admin_oidc_providers_id",
 				"parameters": [
 					{
@@ -22361,7 +22361,7 @@
 						"session": []
 					}
 				],
-				"summary": "An administrator changes an OpenID Connect provider's settings",
+				"summary": "An administrator changes an OpenID Connect provider's settings, re-authenticating when the change…",
 				"tags": [
 					"admin"
 				],
@@ -38693,6 +38693,7 @@
 						"session": []
 					}
 				],
+				"summary": "The caller's own journal corrections in that workspace that match the grammar point, newest entries…",
 				"tags": [
 					"journal"
 				],
@@ -40282,6 +40283,7 @@
 						"session": []
 					}
 				],
+				"summary": "An assortment of the source's works in the language (\"\" for any), the same for the same seed…",
 				"tags": [
 					"library"
 				],
@@ -42061,7 +42063,7 @@
 		},
 		"/api/reminders/test": {
 			"post": {
-				"description": "Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 429 rate_limited for more than one a minute.",
+				"description": "Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.",
 				"operationId": "post_api_reminders_test",
 				"requestBody": {
 					"content": {
@@ -44606,19 +44608,54 @@
 		},
 		"/api/sync/pull": {
 			"get": {
-				"description": "Serves GET /api/sync/pull: the paged form, v=2 (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web shells) was removed in #198: any request without v=2 is 404 not_found. Authenticated.",
+				"description": "Serves GET /api/sync/pull?v=2&since=&limit=&collections=&workspace=&tombstones=&page=: one page of the caller's synced rows changed since a cursor (handleSyncPullV2, docs/contracts/sync/README.md). A request without v=2 is 404 not_found: the legacy streaming form of the v0.3.x web shells was removed in #198. Authenticated.",
 				"operationId": "get_api_sync_pull",
 				"parameters": [
 					{
 						"in": "query",
-						"name": "cursor",
+						"name": "v",
 						"schema": {
 							"type": "string"
 						}
 					},
 					{
 						"in": "query",
-						"name": "v",
+						"name": "since",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "collections",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "workspace",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "tombstones",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "page",
 						"schema": {
 							"type": "string"
 						}
@@ -44650,7 +44687,7 @@
 						"accessToken": []
 					}
 				],
-				"summary": "The paged form, v=2 (handleSyncPullV2)",
+				"summary": "One page of the caller's synced rows changed since a cursor (handleSyncPullV2…",
 				"tags": [
 					"sync"
 				],

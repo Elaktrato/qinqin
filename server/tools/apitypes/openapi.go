@@ -122,13 +122,20 @@ func leadLen(text string) int {
 }
 
 // closing is the index of the brace that closes the one s starts with, -1 if none.
-func closing(s string) int {
+func closing(s string) int { return matching(s) }
+
+// queryNote is a query written after the routes ("?workspace=", "?as=friend|group").
+var queryNote = regexp.MustCompile(`^\?[^\s:;,]*`)
+
+// matching is the index of the bracket that closes the one s starts with
+// (any of (), [] and {} nest), -1 if none.
+func matching(s string) int {
 	depth := 0
 	for i, c := range s {
 		switch c {
-		case '{':
+		case '(', '[', '{':
 			depth++
-		case '}':
+		case ')', ']', '}':
 			if depth--; depth == 0 {
 				return i
 			}
@@ -143,11 +150,11 @@ func stripNotes(s string) string {
 	for {
 		t := strings.TrimLeft(s, " :;,.")
 		cut := false
-		for _, pair := range []string{"()", "[]", "{}"} {
-			if strings.HasPrefix(t, pair[:1]) {
-				if i := strings.Index(t, pair[1:]); i >= 0 {
-					t, cut = t[i+1:], true
-				}
+		if q := queryNote.FindString(t); q != "" {
+			t, cut = t[len(q):], true
+		} else if t != "" && strings.ContainsRune("([{", rune(t[0])) {
+			if i := matching(t); i >= 0 {
+				t, cut = t[i+1:], true
 			}
 		}
 		s = t
@@ -223,6 +230,8 @@ func pathParams(path string) []string {
 	}
 	return out
 }
+
+var wildRest = regexp.MustCompile(`\{([^}]+)\.\.\.\}`)
 
 var queryName = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_]*$`)
 
@@ -349,7 +358,12 @@ func buildSpec(m *apiModel, perms map[string]permission) ([]byte, []string, erro
 			return nil, nil, fmt.Errorf("%s and %s both get the operationId %s", other, r.pattern, id)
 		}
 		ids[id] = r.pattern
-		method, path, _ := strings.Cut(r.pattern, " ")
+		method, path, ok := strings.Cut(r.pattern, " ")
+		if !ok {
+			return nil, nil, fmt.Errorf("%s: a route without a method", r.pattern)
+		}
+		// OpenAPI has no {name...} wildcard nor {$}: the path keeps the name alone.
+		path = strings.ReplaceAll(wildRest.ReplaceAllString(path, "{$1}"), "{$}", "")
 		text, rest := docText(r.doc)
 		switch {
 		case r.doc == "":
@@ -369,11 +383,7 @@ func buildSpec(m *apiModel, perms map[string]permission) ([]byte, []string, erro
 		if paths[path] == nil {
 			paths[path] = map[string]any{}
 		}
-		key := strings.ToLower(method)
-		if method == "" {
-			key = "get"
-		}
-		paths[path][key] = op
+		paths[path][strings.ToLower(method)] = op
 	}
 	var tagList []map[string]string
 	for _, t := range slices.Sorted(func(yield func(string) bool) {

@@ -2004,7 +2004,7 @@ Uses [OIDCProvider](API-Types#oidcprovider).
 
 ### PUT /api/admin/oidc/providers/{id}
 
-Serves PUT /api/admin/oidc/providers/{id}: an administrator changes an OpenID Connect provider's settings; 422 invalid_provider names the bad field, 404 for an unknown provider.
+Serves PUT /api/admin/oidc/providers/{id}: an administrator changes an OpenID Connect provider's settings, re-authenticating when the change needs it; 422 invalid_provider names the bad field, 422 provider_discovery_failed when the issuer cannot be read, 404 for an unknown provider.
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -7803,7 +7803,7 @@ Answer 200: [PlanAnswer](API-Types#plananswer)
 
 ### POST /api/reminders/test
 
-Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 429 rate_limited for more than one a minute.
+Serves POST /api/reminders/test {channel}: sends the caller a test reminder by email or push now; 409 no_subscription when no device of theirs has push on, 409 email_unverified or mail_unavailable for email, 503 when push is not set up, 502 delivery_failed when sending fails, 429 rate_limited for more than one a minute.
 
 Who: Signed-in user · Token: — · Owner: self
 
@@ -8594,11 +8594,11 @@ Answer 200:
 
 ### GET /api/sync/pull
 
-Serves GET /api/sync/pull: the paged form, v=2 (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web shells) was removed in #198: any request without v=2 is 404 not_found. Authenticated.
+Serves GET /api/sync/pull?v=2&since=&limit=&collections=&workspace=&tombstones=&page=: one page of the caller's synced rows changed since a cursor (handleSyncPullV2, docs/contracts/sync/README.md). A request without v=2 is 404 not_found: the legacy streaming form of the v0.3.x web shells was removed in #198. Authenticated.
 
 Who: Signed-in user · Token: read (all) · Owner: self
 
-Parameters: query `cursor`, `v`
+Parameters: query `v`, `since`, `limit`, `collections`, `workspace`, `tombstones`, `page`
 
 Answer 200: [SyncPage](API-Types#syncpage)
 

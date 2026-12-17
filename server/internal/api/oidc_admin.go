@@ -299,8 +299,9 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 }
 
 // handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}: an administrator changes an
-// OpenID Connect provider's settings; 422 invalid_provider names the bad field, 404 for an unknown
-// provider.
+// OpenID Connect provider's settings, re-authenticating when the change needs it; 422
+// invalid_provider names the bad field, 422 provider_discovery_failed when the issuer cannot be
+// read, 404 for an unknown provider.
 func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")
