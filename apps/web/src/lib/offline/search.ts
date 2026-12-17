@@ -104,15 +104,17 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	const plain = searchPlain(language, text);
 	if (plain !== '' && out.length < limit) {
 		const exact = await db.entriesByPlain(plain);
-		const prefixed = await db.entriesByPlainPrefix(plain, TIER_CAP);
 		const isExact = (r: Reading) => r.plain === plain;
 		const isPrefix = (r: Reading) => r.plain.startsWith(plain) && r.type !== 'bopomofo';
 		const toned = toneMatch(language, text);
 		// Every exact reading before the prefixes, the toned ones first in each (the server's order).
 		if (toned !== null) readingTier(exact, (r) => isExact(r) && toned(r, false));
 		if (out.length < limit) readingTier(exact, isExact);
-		if (toned !== null && out.length < limit) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
-		if (out.length < limit) readingTier(prefixed, isPrefix);
+		if (out.length < limit) {
+			const prefixed = await db.entriesByPlainPrefix(plain, TIER_CAP);
+			if (toned !== null) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
+			if (out.length < limit) readingTier(prefixed, isPrefix);
+		}
 	}
 	const lower = text.toLowerCase();
 	if (out.length < limit)

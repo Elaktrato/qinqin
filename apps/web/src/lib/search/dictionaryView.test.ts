@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { SearchHit } from '#lib/api/types.ts';
-import { builtWith, dictionaryView, hitTags, queryShape, stripOrder } from './dictionaryView';
+import { builtWith, dictionaryView, fetchQuery, hitTags, queryShape, stripOrder } from './dictionaryView';
 
 let next = 1;
 function hit(written: string, kind: 'word' | 'character', pinyin: string, extra: Partial<SearchHit> = {}): SearchHit {
@@ -50,6 +50,21 @@ describe('queryShape', () => {
 		expect(queryShape('hometown', 'zh').kind).toBe('other');
 		expect(queryShape('gu', 'ja').kind).toBe('other');
 		expect(queryShape('学', 'ja')).toMatchObject({ kind: 'character', char: '学' });
+	});
+});
+
+describe('fetchQuery', () => {
+	it('asks for a single syllable without its tone, so every tone of it comes back to pick from', () => {
+		expect(fetchQuery('yi4', 'zh')).toBe('yi');
+		expect(fetchQuery('yì', 'zh')).toBe('yi');
+		expect(fetchQuery('lü4', 'zh')).toBe('lü');
+	});
+
+	it('asks for everything else as typed: a toned word ranks its tones first', () => {
+		expect(fetchQuery('wo3men5', 'zh')).toBe('wo3men5');
+		expect(fetchQuery('yi4', 'ja')).toBe('yi4');
+		expect(fetchQuery('中', 'zh')).toBe('中');
+		expect(fetchQuery('hello', 'zh')).toBe('hello');
 	});
 });
 
