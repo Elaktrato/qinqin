@@ -134,6 +134,18 @@ test.describe('desktop', () => {
 		expect(found, 'axe violations').toEqual([]);
 	});
 
+	test('Progress → Overview: time this week as a pie', async ({ page, learner }) => {
+		await addCards(learner, 'ja', [{ kind: 'vocab', written: '学校', reviewedDaysAgo: 0, answerMs: 90_000 }]);
+		await page.goto('/stats');
+		const week = page.getByRole('region', { name: 'Time this week' });
+		await expect(week.getByRole('list', { name: 'Time this week by area' })).toContainText('Flashcards');
+		await week.getByRole('radio', { name: 'Pie' }).click();
+		await expect(week.locator('svg.disc')).toBeVisible();
+		expect(await axeFindings(page, 'progress overview pie'), 'axe violations').toEqual([]);
+		await page.reload();
+		await expect(page.getByRole('region', { name: 'Time this week' }).locator('svg.disc')).toBeVisible();
+	});
+
 	test('a writing card, both sides', async ({ page, learner }) => {
 		// The e2e server has no strokes pack: the stroke files come from the Hanzi Writer data, and the eligibility
 		// answer adds the writing card (as writing-pad.spec.ts does).
