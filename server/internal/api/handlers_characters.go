@@ -199,8 +199,10 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 // ask for a re-seed (`qinqin seed`).
 //
 // Each character's meaning prefers the dictionaries glossed in the
-// caller's interface language, then English (glossPreference); the ETag
-// names that language, so a revalidation (every visit) never keeps
+// caller's interface language, then English; the ETag names the gloss
+// language normalised as for a shared cache (sharedGlossPreference: en when
+// no live server dictionary is glossed in the interface language), not the
+// interface language itself, so a revalidation (every visit) never keeps
 // another language's list.
 //
 // The body is gzip-compressed when Accept-Encoding allows. It carries a
@@ -213,7 +215,11 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return
 	}
-	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.glossPreference(r))
+	var userID int64
+	if u := s.optionalUser(r); u != nil {
+		userID = u.ID
+	}
+	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userID))
 	if err != nil {
 		writeInternal(w, r, err)
 		return

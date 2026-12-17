@@ -22,10 +22,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `GET /api/starter-sets/{id}` and the measure-word drill's nouns, a character's `gloss` on `GET /api/entries/{id}`,
   a character's `m` on `GET /api/characters`) comes from the dictionaries glossed in the caller's interface language
   first (the account's setting, else `Accept-Language`, negotiated as a mail's language), then English, then the
-  rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has a gloss, so an
-  English short sense does not beat a Spanish reader's Spanish sense); before, from the lowest dictionary id. A
-  language no live dictionary is glossed in counts as English, so such a reader gets the English answer and ETag.
-  `GET /api/characters`' ETag names that language.
+  rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has an unmarked gloss,
+  so an English short sense does not beat a Spanish reader's Spanish sense and a tier of only vulgar or slang
+  glosses does not beat a clean English one; a marked gloss only when no tier has a clean one); before, from the
+  lowest dictionary id. For the shared answers (characters, frequency top, starter sets) a language no live server
+  dictionary is glossed in counts as English (a personal or group dictionary does not count), so such a reader
+  gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface

@@ -109,9 +109,10 @@ type starterEntryBody struct {
 }
 
 // firstGloss is the one gloss a list shows for e (the sense display rule,
-// docs/contracts/senses: never a folded slang or vulgar line), from the
-// dictionaries glossed in glossLanguage first, then English
-// (lexicon.PreferredDisplayGloss); "" without one.
+// docs/contracts/senses: never a folded slang or vulgar line while any
+// dictionary has a clean one), from the dictionaries glossed in
+// glossLanguage first, then English, then the rest, the first of them with
+// a clean gloss answering (lexicon.PreferredDisplayGloss); "" without one.
 func firstGloss(e lexicon.Entry, glossLanguage string) string {
 	return lexicon.PreferredDisplayGloss(e.Senses, glossLanguage, "")
 }
@@ -158,7 +159,7 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.glossPreferenceOf(r, userOf(r).ID)}
+	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.sharedGlossPreference(r, userOf(r).ID)}
 	varyGlossPreference(w)
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
@@ -216,7 +217,7 @@ func writeRawJSON(w http.ResponseWriter, body []byte) {
 
 // starterBodyKey identifies one answer of GET /api/frequency-packs/{id}/top:
 // the pack's content, the lexicon version, the size and the gloss language
-// its glosses prefer (glossPreference).
+// its glosses prefer (sharedGlossPreference).
 type starterBodyKey struct {
 	pack    int64
 	hash    string

@@ -1,12 +1,9 @@
 package api
 
 import (
-	"context"
-	"database/sql"
 	"log"
 	"net/http"
 	"strings"
-	"sync"
 
 	"qinqin/internal/auth"
 	"qinqin/internal/i18n"
@@ -15,18 +12,16 @@ import (
 )
 
 // glossPreference is the gloss language a server answer that picks one
-// gloss of a word (a list's gloss, a search hit's glosses, a character's
-// meaning) prefers (lexicon.PreferGlossLanguage): the caller's interface
-// language — the web app's resolved one (InterfaceLanguageHeader: it may be
-// a workspace's own), else the account's stored setting when signed in,
-// else the request's Accept-Language — negotiated against the interface
-// languages as a mail's language is (mail.Language); en when nothing
-// matches, and en when no live dictionary is glossed in it (its primary
-// subtag): the answer is then the English one anyway, and the cached
-// bodies and ETags keyed by it (characters, frequency decks) stay one per
-// language a dictionary has, not one per interface language. Such a
-// server list has no person's dictionary order, and without it the
-// dictionary installed first (a Spanish JMdict) would answer everyone.
+// gloss of a word (a search hit's glosses, an entry's senses) prefers
+// (lexicon.PreferGlossLanguage): the caller's interface language — the web
+// app's resolved one (InterfaceLanguageHeader: it may be a workspace's own),
+// else the account's stored setting when signed in, else the request's
+// Accept-Language — negotiated against the interface languages as a mail's
+// language is (mail.Language); en when nothing matches. A server list has
+// no person's dictionary order, and without it the dictionary installed
+// first (a Spanish JMdict) would answer everyone. An answer kept in a
+// shared cache or under an ETag keyed by the language reads
+// sharedGlossPreference instead.
 func (s *server) glossPreference(r *http.Request) string {
 	var userID int64
 	if u := s.optionalUser(r); u != nil {
@@ -60,12 +55,6 @@ func headerInterfaceLanguage(r *http.Request) string {
 
 // glossPreferenceOf is glossPreference for a caller already known (0: none).
 func (s *server) glossPreferenceOf(r *http.Request, userID int64) string {
-	return s.glossLangs.normalise(r.Context(), s.db, s.interfaceGlossLanguage(r, userID))
-}
-
-// interfaceGlossLanguage is glossPreferenceOf before the dictionaries
-// narrow it.
-func (s *server) interfaceGlossLanguage(r *http.Request, userID int64) string {
 	if lang := headerInterfaceLanguage(r); lang != "" {
 		return lang
 	}
@@ -89,26 +78,21 @@ func varyGlossPreference(w http.ResponseWriter) {
 	w.Header().Add("Vary", InterfaceLanguageHeader+", Accept-Language")
 }
 
-// glossLanguages keeps the live dictionaries' gloss languages
-// (lexicon.Store.GlossLanguages) under the dictionaries table's version,
-// as the characters payloads are kept under the lexicon's: a request reads
-// the version (one cheap query) and rereads the set only after a
-// dictionary was installed, changed or removed.
-type glossLanguages struct {
-	mu      sync.Mutex
-	version string
-	langs   map[string]bool
-}
-
-// normalise is lang, or en when no live dictionary is glossed in lang's
-// primary subtag. A failed read keeps lang: the preference only orders
-// glosses.
-func (c *glossLanguages) normalise(ctx context.Context, db *sql.DB, lang string) string {
+// sharedGlossPreference is glossPreferenceOf for an answer kept in a shared
+// cache or under an ETag keyed by the language (characters, frequency
+// decks, starter sets): en when no live server dictionary is glossed in
+// the language's primary subtag (lexicon.Store.HasGlossLanguage), as the
+// answer is then the English one anyway; so the cached bodies and ETags
+// stay one per language a server dictionary has, not one per interface
+// language. Read per request: an install or uninstall counts at once. A
+// failed read keeps the language: the preference only orders glosses.
+func (s *server) sharedGlossPreference(r *http.Request, userID int64) string {
+	lang := s.glossPreferenceOf(r, userID)
 	primary := primarySubtag(lang)
 	if primary == "" || primary == "en" {
 		return lang
 	}
-	has, err := c.has(ctx, db, primary)
+	has, err := lexicon.Store{DB: s.db}.HasGlossLanguage(r.Context(), primary)
 	if err != nil {
 		log.Printf("gloss languages: %v", err)
 		return lang
@@ -117,23 +101,4 @@ func (c *glossLanguages) normalise(ctx context.Context, db *sql.DB, lang string)
 		return i18n.DefaultLanguage
 	}
 	return lang
-}
-
-// has reports whether a live dictionary is glossed in primary.
-func (c *glossLanguages) has(ctx context.Context, db *sql.DB, primary string) (bool, error) {
-	st := lexicon.Store{DB: db}
-	v, err := st.GlossLanguagesVersion(ctx)
-	if err != nil {
-		return false, err
-	}
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if c.langs == nil || c.version != v {
-		langs, version, err := st.GlossLanguages(ctx)
-		if err != nil {
-			return false, err
-		}
-		c.langs, c.version = langs, version
-	}
-	return c.langs[primary], nil
 }

@@ -85,10 +85,6 @@ type server struct {
 
 	tickets *ticketStore // single-use download tickets (personal export, admin backup)
 
-	// glossLangs is the live dictionaries' gloss languages, kept under
-	// their table's version (glossPreference).
-	glossLangs glossLanguages
-
 	restores *restoreStore    // staged restores of personal backups
 	packages *datapkg.Builder // nil: no data packages (pack changes kick nothing)
 	bg       context.Context  // lives as long as the server; background jobs run under it

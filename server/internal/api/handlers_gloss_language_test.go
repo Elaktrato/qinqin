@@ -343,6 +343,25 @@ func TestGlossPreferenceFallsBackToEnglishWithoutADictionary(t *testing.T) {
 	if _, esTag := etag("es"); esTag != enTag {
 		t.Errorf("English-only server: es ETag %s, en %s; want one payload", esTag, enTag)
 	}
+	// A personal (local) Spanish dictionary never glosses the shared list:
+	// the anonymous ETag must not reveal it.
+	var personal int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language, scope, local)
+		VALUES ('p-es', 'p es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es', 'personal', 1) RETURNING id`).Scan(&personal); err != nil {
+		t.Fatal(err)
+	}
+	pe, err := lexicon.Store{DB: sqlDB}.Get(context.Background(), ids.nichi)
+	if err != nil {
+		t.Fatal(err)
+	}
+	pe.Senses = []lexicon.Sense{{Glosses: []string{"sol privado"}}}
+	if _, err := (lexicon.Store{DB: sqlDB}).Put(context.Background(), pe, personal); err != nil {
+		t.Fatal(err)
+	}
+	_, enTag = etag("en")
+	if esGloss, esTag := etag("es"); esTag != enTag || esGloss != "day" {
+		t.Errorf("a personal Spanish dictionary: es %q %s, en %s; want day and one payload", esGloss, esTag, enTag)
+	}
 	var es int64
 	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
 		VALUES ('d-es', 'd es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es') RETURNING id`).Scan(&es); err != nil {

@@ -103,6 +103,27 @@ func TestPreferredDisplayGloss(t *testing.T) {
 	}
 }
 
+// TestPreferredDisplayGlossSkipsMarkedTiers: a preferred-language tier with
+// only vulgar or slang glosses (a vulg tag, a "(vulgar)" note) gives way to
+// a clean English gloss; a marked gloss answers only when no tier has a
+// clean one.
+func TestPreferredDisplayGlossSkipsMarkedTiers(t *testing.T) {
+	senses := []lexicon.Sense{
+		{DictionaryID: 1, GlossLanguage: "es", Tags: []string{"vulg"}, Glosses: []string{"polla"}},
+		{DictionaryID: 1, GlossLanguage: "es", Glosses: []string{"pava (vulgar)"}},
+		{DictionaryID: 2, GlossLanguage: "en", Glosses: []string{"young hen"}},
+	}
+	if got := lexicon.PreferredDisplayGloss(senses, "es", ""); got != "young hen" {
+		t.Errorf("PreferredDisplayGloss(es) = %q, want young hen", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(senses[:2], "es", ""); got != "polla" {
+		t.Errorf("only marked glosses: %q, want polla", got)
+	}
+	if got := lexicon.PreferredDisplayGloss(senses[:2], "en", ""); got != "polla" {
+		t.Errorf("only marked Spanish glosses for en: %q, want polla", got)
+	}
+}
+
 // TestSensesCarryGlossLanguage: a loaded sense names its dictionary's gloss
 // language.
 func TestSensesCarryGlossLanguage(t *testing.T) {

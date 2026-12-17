@@ -329,12 +329,15 @@ func GlossTiers(senses []Sense, preferred string) [][]Sense {
 }
 
 // PreferredDisplayGloss is the one gloss a server list shows for senses in
-// the gloss language preferred (pinned as in DisplaySenses): DisplayGloss
-// within the first tier of GlossTiers that gives one. DisplayGloss over
-// PreferGlossLanguage alone would not do: it picks a short unit across
-// every sense first, so an English short sense (ja-glosses-openjlpt) would
-// beat a Spanish reader's everyday Spanish sense. The reading pin narrows
-// every tier alike, before the split.
+// the gloss language preferred (pinned as in DisplaySenses): UnmarkedGloss
+// within the first tier of GlossTiers that has an unmarked unit; only when
+// no tier has one, DisplayGloss over PreferGlossLanguage (a marked gloss).
+// DisplayGloss over PreferGlossLanguage alone would not do: it picks a
+// short unit across every sense first, so an English short sense
+// (ja-glosses-openjlpt) would beat a Spanish reader's everyday Spanish
+// sense; and DisplayGloss within a tier would not either: a tier of only
+// vulgar or slang glosses would beat a clean English gloss. The reading
+// pin narrows every tier alike, before the split.
 func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
 	if key := readingKey(pinned); key != "" && slices.ContainsFunc(senses, func(s Sense) bool {
 		return len(s.Glosses) > 0 && ofReading(s, key)
@@ -342,11 +345,11 @@ func PreferredDisplayGloss(senses []Sense, preferred, pinned string) string {
 		senses = slices.DeleteFunc(slices.Clone(senses), func(s Sense) bool { return !ofReading(s, key) })
 	}
 	for _, tier := range GlossTiers(senses, preferred) {
-		if g := DisplayGloss(tier, ""); g != "" {
+		if g := UnmarkedGloss(tier, ""); g != "" {
 			return g
 		}
 	}
-	return ""
+	return DisplayGloss(PreferGlossLanguage(senses, preferred), "")
 }
 
 // primaryLanguage is the primary subtag of a language code, lower case
@@ -366,15 +369,31 @@ func primaryLanguage(code string) string {
 // first unit; "" without one.
 func DisplayGloss(senses []Sense, pinned string) string {
 	units := DisplaySenses(senses, pinned)
+	if g := unmarkedGlossOf(units); g != "" {
+		return g
+	}
+	if len(units) > 0 {
+		return units[0].Glosses[0]
+	}
+	return ""
+}
+
+// UnmarkedGloss is DisplayGloss without its last resort: the first gloss
+// of the first short, else everyday, else minor unit of senses (pinned as
+// in DisplaySenses); "" when every unit is sensitive (marked) or there is
+// none.
+func UnmarkedGloss(senses []Sense, pinned string) string {
+	return unmarkedGlossOf(DisplaySenses(senses, pinned))
+}
+
+// unmarkedGlossOf is UnmarkedGloss over display units.
+func unmarkedGlossOf(units []SenseUnit) string {
 	for _, class := range []string{ClassShort, ClassEveryday, ClassMinor} {
 		for _, u := range units {
 			if u.Class == class {
 				return u.Glosses[0]
 			}
 		}
-	}
-	if len(units) > 0 {
-		return units[0].Glosses[0]
 	}
 	return ""
 }

@@ -147,20 +147,25 @@ func parseItem(item string) (ChineseMeasure, bool) {
 // meanings it counts), nouns before verbs ("to …"), the note itself taken
 // out (it would give the answer away). Without such a gloss, the rule over
 // every gloss without its notes. The rule runs within the first tier of
-// lexicon.GlossTiers (glossLanguage, then English, then the rest) that
-// gives a gloss, so a reader's own language answers before an English
-// counted gloss.
+// lexicon.GlossTiers (glossLanguage, then English, then the rest) whose
+// pick is unmarked (lexicon.UnmarkedGloss), so a reader's own language
+// answers before an English counted gloss, and a tier of only vulgar or
+// slang glosses does not beat a clean one; only when no tier has an
+// unmarked pick, the full rule (a marked gloss) over every sense, the
+// preferred language first.
 func ShownGloss(senses []lexicon.Sense, glossLanguage string) string {
 	for _, tier := range lexicon.GlossTiers(senses, glossLanguage) {
-		if g := shownGlossOf(tier); g != "" {
+		if g := shownGlossOf(tier, lexicon.UnmarkedGloss); g != "" {
 			return g
 		}
 	}
-	return ""
+	return shownGlossOf(lexicon.PreferGlossLanguage(senses, glossLanguage), lexicon.DisplayGloss)
 }
 
-// shownGlossOf is ShownGloss within one tier.
-func shownGlossOf(senses []lexicon.Sense) string {
+// shownGlossOf is ShownGloss over senses, pick choosing the gloss
+// (lexicon.UnmarkedGloss within a tier, lexicon.DisplayGloss as the last
+// resort).
+func shownGlossOf(senses []lexicon.Sense, pick func([]lexicon.Sense, string) string) string {
 	counted := make([]lexicon.Sense, 0, len(senses))
 	all := make([]lexicon.Sense, len(senses))
 	for i, s := range senses {
@@ -195,9 +200,9 @@ func shownGlossOf(senses []lexicon.Sense) string {
 		c.Glosses = append(nouns, verbs...)
 		counted = append(counted, c)
 	}
-	g := lexicon.DisplayGloss(counted, "")
+	g := pick(counted, "")
 	if g == "" {
-		g = lexicon.DisplayGloss(all, "")
+		g = pick(all, "")
 	}
 	if clean := strings.TrimSpace(markup.ReplaceAllString(g, " ")); clean != "" {
 		return clean
