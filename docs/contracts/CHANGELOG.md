@@ -5,13 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Hidden Practice drills (contract 194)
+## Hidden Practice drills (contract 195)
 
 - **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
   fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
   weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
   Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
   Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+
+## News and feeds in the reader (contract 194)
+
+- **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),
+  `POST /api/library/feeds/read` `{url, refresh}` (an RSS or Atom feed, or the one a page announces, read through the
+  network guard and kept in memory per user for 30 minutes) and `POST /api/library/feeds/import`
+  `{workspaceId, url, key}` (one item as a book of source `feed`, source id the item's key). Both POST routes are
+  gated by `uploadTexts` (`group-permissions/keys.json`).
+- **New fixture `library/feeds.json`**: the parse rule (RSS 0.9x, 1.0, 2.0 and Atom; links, dates, summaries, item
+  keys, the full-text threshold), the limits, the levels and the workspace-settings key `readerFeeds`
+  (`settings/workspace-settings.json`).
+- **New error code `feed_unreadable`** (422); `url_blocked` and `fetch_failed` also answer the feed routes.
 
 ## The weekly coach (contract 193)
 

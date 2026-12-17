@@ -8,7 +8,7 @@ const MAX_LINK = 2048;
 const SCHEME = /https?:\/\//iy;
 const WORD = /[A-Za-z0-9]/;
 // Printable ASCII that may sit in an address: not whitespace, not < > " ` { } | \ ^.
-const URL_CHAR = /[!#-;=?-[\]_a-z~]/i;
+const URL_CHAR = /[!#$%&'()*+,\-./0-9:;=?@A-Z[\]_a-z~]/;
 const TRAILING = new Set(['.', ',', ':', ';', '!', '?', "'"]);
 
 function count(s: string, c: string): number {

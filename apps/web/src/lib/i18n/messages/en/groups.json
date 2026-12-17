@@ -282,7 +282,7 @@
 	"groups.permissions.key.shareTexts.label": "Shared library",
 	"groups.permissions.key.social.hint": "Add friends on this server, share study numbers with them, send nudges and take part in group challenges. Switched off, the person is also out of reach for others.",
 	"groups.permissions.key.social.label": "Friends and challenges",
-	"groups.permissions.key.uploadTexts.hint": "Add your own books and texts to the library: files, pasted text, subtitles or a web page. Books from the built-in sources stay available.",
+	"groups.permissions.key.uploadTexts.hint": "Add your own books and texts to the library: files, pasted text, subtitles, a web page or news feeds. Books from the built-in sources stay available.",
 	"groups.permissions.key.uploadTexts.label": "Upload books and texts",
 	"groups.permissions.lift": "Turn back on",
 	"groups.permissions.liftNamed": "Turn “{name}” back on",
