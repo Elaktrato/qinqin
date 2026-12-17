@@ -140,8 +140,9 @@ card of the word. A word is studied when the workspace has a live `vocab` card o
   action).
 - **Removal** (`remove`): `DELETE /api/entries/{id}/sentences/{sentenceId}` deletes any own sentence (a tombstone);
   `?reason=` is for AI examples only (400 on another own sentence); pack sentences and other users' are 404. A
-  client then tombstones the `sentence` cards of that sentence (every row with that `cardKey`) in each workspace of
-  the entry's language; their reviews stay in the log. A removed sentence is not remembered: meeting it again saves it
+  client then tombstones the `read` cards of that sentence and the `sentence` cards pinned to it (every row with that
+  `cardKey`) in each workspace of the entry's language; their reviews stay in the log. The word's first `sentence`
+  card rotates (`cards/README.md`, "Word salad") and stays: the sentence just leaves its rotation. A removed sentence is not remembered: meeting it again saves it
   again.
 
 ## Real-app check (#68, 2026-11-16, API only)

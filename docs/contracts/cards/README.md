@@ -105,14 +105,16 @@ The sentence a word salad card (kind `sentence`) shows is chosen per showing, no
 1. Candidates = the first 8 sentences of the entry in server order (the viewer's own first, newest first, then pack
    sentences, `dictionary/`) whose text is not blank: the cloze card's candidates.
 2. Shown = `candidates[n mod len]`, n = the card's number of recorded reviews (0 for a planned card). A sentence the
-   learner adds takes part from the next showing; a removed or retired one never breaks the card.
+   learner adds joins the candidates at the front (so the turn after it may repeat or skip one sentence: the rule
+   stores nothing); a removed or retired one never breaks the card.
 3. An in-session re-show of an Again card keeps the sentence of its first showing while it is still a candidate.
 4. Only the word's **first** sentence card rotates (oldest `createdAt`, then lowest id). A later sentence card of the
    word, made for one saved sentence before contract 193 (the reader's "Save this sentence" made one per sentence,
    #279), keeps its own `sentenceId` while that sentence is a candidate, else it rotates as above.
 
 A planned (companion) word salad card is created on its first grade with the shown sentence as `sentenceId`. Saving a
-sentence (the reader, the entry page) makes no sentence card since contract 193 (`reader/saved-sentences.json`).
+sentence (the reader, the entry page) makes no sentence card since contract 193 (`reader/saved-sentences.json`), and
+removing one keeps the rotating card (`reader/README.md`, "Removal"); its `sentenceId` only records its first showing.
 
 Case: `{name, sentences: [{id, hanzi}], reviews: n, fixedId?, shownId}` (`fixedId`: the re-show's or the pinned
 card's sentence; `shownId` null: not eligible).

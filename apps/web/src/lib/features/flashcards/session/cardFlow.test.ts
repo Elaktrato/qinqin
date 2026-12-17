@@ -23,6 +23,7 @@ import {
 	isEligible,
 	levelSessionItems,
 	rememberDrop,
+	saladRotates,
 	saladSentence,
 	reviewCountFor,
 	sessionCounts,
@@ -619,6 +620,52 @@ describe('saladSentence (cards/word-salad.json)', () => {
 			expect(saladSentence(c.sentences, c.reviews, fixedId)?.id ?? null).toBe(c.shownId);
 		});
 	}
+});
+
+describe('saladRotates (cards/README.md, "Word salad")', () => {
+	const salad = (id: string, createdAt: string, extra: Partial<StudyCard> = {}): StudyCard => ({
+		id,
+		kind: 'sentence',
+		entryId: 7,
+		sentenceId: 1,
+		deckIds: ['general'],
+		createdAt,
+		...extra
+	});
+
+	it("only the word's first sentence card rotates", () => {
+		const first = salad('b', '2026-11-01T00:00:00Z');
+		const later = salad('a', '2026-11-02T00:00:00Z', { sentenceId: 2 });
+		const cards = [later, first];
+		expect(saladRotates(first, cards)).toBe(true);
+		expect(saladRotates(later, cards)).toBe(false);
+	});
+
+	it('breaks a createdAt tie by the lower id', () => {
+		const a = salad('a', '2026-11-01T00:00:00Z');
+		const b = salad('b', '2026-11-01T00:00:00Z');
+		expect(saladRotates(a, [a, b])).toBe(true);
+		expect(saladRotates(b, [a, b])).toBe(false);
+	});
+
+	it("ignores other kinds and other words' cards", () => {
+		const card = salad('z', '2026-11-03T00:00:00Z');
+		const others = [
+			salad('o1', '2026-11-01T00:00:00Z', { kind: 'cloze' }),
+			salad('o2', '2026-11-01T00:00:00Z', { entryId: 8 })
+		];
+		expect(saladRotates(card, [card, ...others])).toBe(true);
+	});
+
+	it('a pinned card whose sentence is no longer a candidate rotates', () => {
+		const sentences = [
+			{ id: 1, hanzi: '我学习。' },
+			{ id: 2, hanzi: '他学习。' }
+		];
+		expect(saladSentence(sentences, 3, 2)?.id).toBe(2);
+		expect(saladSentence(sentences, 3, 9)?.id).toBe(2);
+		expect(saladSentence(sentences, 4, 9)?.id).toBe(1);
+	});
 });
 
 describe('buryAfterAnswer', () => {

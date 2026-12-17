@@ -501,6 +501,15 @@ describe('removing a saved sentence', () => {
 			decks: [],
 			known: [],
 			cards: [
+				// The word's rotating card stays; a card pinned to sentence 3 (made before the cards rotated) goes.
+				{
+					id: 'rotating',
+					kind: 'sentence',
+					entryId: 5,
+					sentenceId: 3,
+					deckIds: ['general'],
+					createdAt: '2026-10-01T00:00:00Z'
+				},
 				{
 					id: 's3',
 					kind: 'sentence',

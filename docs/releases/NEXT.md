@@ -29,8 +29,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 ## Changed
 
 - **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
-  comes up, your own sentences first (saved from the reader, typed on the word's page, kept AI examples), so a
-  sentence you add is practised from the next review. "Save this sentence" in the reader now adds the sentence to
+  comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
+  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in the reader now adds the sentence to
   the word instead of making a new card per sentence; cards made that way before keep their sentence. Your own
   sentences now also come first on the word's page.
 - **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists

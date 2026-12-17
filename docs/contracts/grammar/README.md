@@ -116,7 +116,8 @@ entry or another word spelt the same (in Japanese, JMdict's homographs such as t
 
 The bundled packs derive their key words from each lesson's title, keeping a word a dictionary has and that a
 non-contrast example's focus contains; lessons that list vocabulary (measure words, numbers, pronouns, compass words,
-result complements and the like) name none. The OpenJLPT pack names none yet.
+result complements and the like) name none, nor do Japanese lessons about an ending or inflection written with one
+kana (ない, ば, て, い-adjectives), whose kana would name an unrelated word. The OpenJLPT pack names none yet.
 
 ## Old progress rows (`legacy`)
 
