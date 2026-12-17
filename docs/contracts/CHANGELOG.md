@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Sentence dictation (contract 193)
+## Sentence dictation (contract 194)
 
 - **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
   one per text, newest first (`dictation/README.md`).
@@ -13,6 +13,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   sentence's id, mode `type`; the check in `dictation/check.json`.
 - **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
   `at` until its next review. Every client that plans sessions or counts due cards reads it.
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
 
 ## Progress: recall by card type and known words over time (contract 192)
 
