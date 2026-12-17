@@ -15,8 +15,11 @@ and `journal` payloads (`events/payloads.json`), vacation runs and the streak ru
 the level deck ids (`decks/system-deck-ids.json`), the weekly summary's replay timelines (`weekly/`).
 
 Owner code (web): `apps/web/src/lib/milestones/` (`catalogue.ts`, `reached.ts`, `reachedMore.ts`, `replayReached.ts`,
-`board.ts`, `seen.ts`, `plan.ts`, `milestoneText.ts`, `loadMilestones.ts`), `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
-`saveSeenMilestones`). No server code: the rows are ordinary keyed rows (`keyed/`).
+`board.ts`, `seen.ts`, `plan.ts`, `milestoneText.ts`, `loadMilestones.ts`, `community.ts`),
+`apps/web/src/lib/api/communityMilestones.ts`, `apps/web/src/lib/studycore/readModel.ts` and `apps/web/src/lib/studycore/commands/keyed.ts` (row parse,
+`saveSeenMilestones`). Owner code (server): `server/internal/socialmilestones/` and
+`server/internal/api/handlers_community_milestones.go` (the Community counts, `GET /api/milestones/community`); the
+seen rows are ordinary keyed rows (`keyed/`).
 
 ## Fixtures
 
