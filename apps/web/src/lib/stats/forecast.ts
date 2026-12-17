@@ -6,6 +6,7 @@
 // forecast.json). `forecastDays` is the rule on given schedules (pure);
 // `reviewForecast` adds the card filters and the replay a due count uses.
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { allowedReal, vocabEntryIds } from '#lib/features/flashcards/session/cardFlow.ts';
 import { buriedNow } from '#lib/features/flashcards/session/siblings.ts';
 import { skipKindsByEntry } from '#lib/features/flashcards/session/sessionQueue.ts';
@@ -230,9 +231,13 @@ export function reviewForecast(input: ReviewForecastInput): Forecast {
 			if (list === undefined) history.set(review.payload.cardId, [review]);
 			else list.push(review);
 		}
+		const byId = new Map(cards.map((card) => [card.id, card]));
 		scheduleOf = (id) => {
 			const list = history.get(id);
-			return list === undefined ? null : scheduleFor(id, list, now, w, ctx.clock);
+			if (list === undefined) return null;
+			const card = byId.get(id);
+			const replayed = scheduleFor(id, list, now, w, ctx.clock);
+			return card === undefined ? replayed : soonerSchedule(card, replayed, list);
 		};
 	}
 

@@ -1,0 +1,33 @@
+name: Feature idea
+description: Something qinqin could do, or do better.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would it help you with?
+      description: The study situation or problem, in your own words, before any solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea
+      description: How it could work. Another app that does it well is a good pointer.
+    validations:
+      required: true
+  - type: dropdown
+    id: language
+    attributes:
+      label: Which study language does it concern?
+      multiple: true
+      options:
+        - Chinese
+        - Japanese
+        - Any language
+        - Another language (say which above)
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What you do today instead
+      description: Optional.
