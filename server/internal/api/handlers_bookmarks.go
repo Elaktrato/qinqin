@@ -95,7 +95,8 @@ func (s *studyAPI) handleRenameBookmark(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusOK, m)
 }
 
-// handleDeleteBookmark serves DELETE /api/library/books/{id}/bookmarks/{bid}.
+// handleDeleteBookmark serves DELETE /api/library/books/{id}/bookmarks/{bid}: removes a bookmark
+// from one of the caller's books; 204, 404 for an unknown book or bookmark.
 func (s *studyAPI) handleDeleteBookmark(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)

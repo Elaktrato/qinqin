@@ -193,7 +193,8 @@ func (s *studyAPI) handleListBooks(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, books)
 }
 
-// handleGetBook serves GET /api/library/books/{id}.
+// handleGetBook serves GET /api/library/books/{id}: one of the caller's books (title, author,
+// source and licence, chapter count, reading position); 404 for another user's or an unknown book.
 func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
@@ -208,7 +209,8 @@ func (s *studyAPI) handleGetBook(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, book)
 }
 
-// handleGetChapter serves GET /api/library/books/{id}/chapters/{n}.
+// handleGetChapter serves GET /api/library/books/{id}/chapters/{n}: chapter n (zero-based) of one
+// of the caller's books; 404 for an unknown book or an n out of range.
 func (s *studyAPI) handleGetChapter(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
@@ -250,7 +252,9 @@ func (s *studyAPI) handleSetBookPosition(w http.ResponseWriter, r *http.Request)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleDeleteBook serves DELETE /api/library/books/{id}.
+// handleDeleteBook serves DELETE /api/library/books/{id}: deletes one of the caller's books with
+// its chapters, bookmarks and highlights; the copies group members got of a shared book go with it
+// (#322). 204, 404 for another user's or an unknown book.
 func (s *studyAPI) handleDeleteBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
