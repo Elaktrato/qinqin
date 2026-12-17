@@ -105,7 +105,14 @@ func TestJMdictSpanish(t *testing.T) {
 	if !strings.Contains(xml, "<sense>\n<stagr>くださる</stagr>\n<pos>&v5aru;</pos>\n<pos>&vt;</pos>\n<ant>くれる</ant>") {
 		t.Errorf("下さる sense:\n%s", xml)
 	}
-	for _, want := range []string{"6 read, 4 kept", "17 read, 6 kept, 7 glosses kept", "parts of speech: 4", "first sense's uk): 2", "word's uk): 1"} {
+	// A blank gloss in the language keeps neither its sense nor itself, as
+	// the importer skips it: 静か's last sense gets the <pos> of the sense
+	// that carries only a blank Spanish gloss.
+	if strings.Contains(xml, "<gloss xml:lang=\"spa\"> </gloss>") ||
+		!strings.Contains(xml, "<sense>\n<pos>&n;</pos>\n<pos>&v1;</pos>\n<pos>&adj-na;</pos>\n<gloss xml:lang=\"spa\">z</gloss>\n</sense>\n</entry>") {
+		t.Errorf("静か senses:\n%s", xml)
+	}
+	for _, want := range []string{"7 read, 5 kept", "20 read, 7 kept, 8 glosses kept", "parts of speech: 5", "first sense's uk): 2", "word's uk): 1"} {
 		if !strings.Contains(out, want) {
 			t.Errorf("report lacks %q:\n%s", want, out)
 		}
@@ -141,7 +148,7 @@ func TestJMdictGerman(t *testing.T) {
 	if !strings.Contains(xml, "<ent_seq>1528300</ent_seq>") || strings.Contains(xml, "escuela") || !strings.Contains(xml, ">existieren<") {
 		t.Errorf("German output:\n%s", xml)
 	}
-	if !strings.Contains(out, "6 read, 5 kept") {
+	if !strings.Contains(out, "7 read, 6 kept") || strings.Contains(xml, "<gloss xml:lang=\"ger\"> </gloss>") {
 		t.Errorf("report:\n%s", out)
 	}
 	if m := readManifest(t, dir); m["id"] != "jmdict-de" || m["name"] != "JMdict (German meanings)" || m["glossLanguage"] != "de" {

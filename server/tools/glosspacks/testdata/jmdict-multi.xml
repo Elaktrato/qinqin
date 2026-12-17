@@ -11,6 +11,7 @@
 <!ENTITY vt "transitive verb">
 <!ENTITY v5aru "Godan verb - -aru special class">
 <!ENTITY hon "honorific or respectful (sonkeigo) language">
+<!ENTITY adj-na "adjectival nouns or quasi-adjectives (keiyodoshi)">
 <!-- JMdict created: 2026-12-14 -->
 ]>
 <JMdict>
@@ -146,6 +147,29 @@
 <ant>くれる</ant>
 <gloss xml:lang="spa">dar</gloss>
 <gloss xml:lang="ger">geben</gloss>
+</sense>
+</entry>
+<entry>
+<ent_seq>1000200</ent_seq>
+<k_ele>
+<keb>静か</keb>
+</k_ele>
+<r_ele>
+<reb>しずか</reb>
+</r_ele>
+<sense>
+<pos>&n;</pos>
+<pos>&v1;</pos>
+<gloss>quiet</gloss>
+</sense>
+<sense>
+<pos>&adj-na;</pos>
+<gloss xml:lang="spa"> </gloss>
+<gloss xml:lang="ger"> </gloss>
+</sense>
+<sense>
+<gloss xml:lang="spa">z</gloss>
+<gloss xml:lang="ger">z</gloss>
 </sense>
 </entry>
 </JMdict>

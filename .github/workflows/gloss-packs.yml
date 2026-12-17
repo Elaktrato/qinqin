@@ -59,17 +59,41 @@ jobs:
           work="$RUNNER_TEMP/handedict"
           mkdir -p "$work"
           base=https://handedict.zydeo.net
-          for page in en de; do
-            curl -fsSL --retry 3 -o "$work/download-$page.html" "$base/$page/download"
-            # The page text (its licence statement) for the reviewer, tags removed.
-            sed -e 's/<[^>]*>/ /g' "$work/download-$page.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$work/download-$page.txt"
-            printf '## HanDeDict download page (%s/%s/download)\n\n```\n' "$base" "$page" >> "$GITHUB_STEP_SUMMARY"
-            head -c 20000 "$work/download-$page.txt" >> "$GITHUB_STEP_SUMMARY"
+          # fetch URL FILE: curl with its errors shown, a generic User-Agent and redirects followed; prints
+          # "HTTP-code final-URL" and, on failure, says so in the log and the summary and returns curl's status.
+          fetch() {
+            local got rc
+            if got="$(curl -fSL --retry 3 -A 'qinqin-data-build' -w '%{http_code} %{url_effective}\n' -o "$2" "$1")"; then
+              printf 'Fetched %s: %s\n' "$1" "$got"
+              return 0
+            else
+              rc=$?
+            fi
+            printf 'HanDeDict: fetching %s failed (curl exit %s, HTTP code and final URL: %s)\n' "$1" "$rc" "${got:-none}"
+            printf '**HanDeDict:** fetching %s failed (curl exit %s, HTTP code and final URL: %s).\n\n' "$1" "$rc" "${got:-none}" >> "$GITHUB_STEP_SUMMARY"
+            return "$rc"
+          }
+          # page NAME: the download page's text (its licence statement) for the reviewer, tags removed.
+          page() {
+            sed -e 's/<[^>]*>/ /g' "$work/download-$1.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$work/download-$1.txt"
+            printf '## HanDeDict download page (%s/%s/download)\n\n```\n' "$base" "$1" >> "$GITHUB_STEP_SUMMARY"
+            head -c 20000 "$work/download-$1.txt" >> "$GITHUB_STEP_SUMMARY"
             printf '\n```\n\n' >> "$GITHUB_STEP_SUMMARY"
-          done
+          }
+          fetch "$base/en/download" "$work/download-en.html" || exit 1
+          page en
+          # The German page only completes the licence statement: without it the pack is built all the same.
+          if fetch "$base/de/download" "$work/download-de.html"; then
+            page de
+          else
+            printf '**HanDeDict:** the German download page was not fetched; only the English one is shown.\n\n' >> "$GITHUB_STEP_SUMMARY"
+          fi
           grep -oiE 'href="[^"]*"' "$work/download-en.html" | sed -E 's/^href="//I; s/"$//; s/&amp;/\&/g' > "$work/links.txt" || true
+          printf 'Links on %s/en/download:\n' "$base"
+          cat "$work/links.txt"
           link="$(grep -iE '\.(zip|u8|txt|gz)([?#].*)?$' "$work/links.txt" | grep -i handedict | head -n 1 || true)"
           if [ -z "$link" ]; then
+            printf 'HanDeDict: no download link of the dictionary file on %s/en/download (links above)\n' "$base"
             printf '**HanDeDict:** no download link of the dictionary file on %s/en/download; its links:\n\n```\n' "$base" >> "$GITHUB_STEP_SUMMARY"
             cat "$work/links.txt" >> "$GITHUB_STEP_SUMMARY"
             printf '```\n\n' >> "$GITHUB_STEP_SUMMARY"
@@ -82,7 +106,7 @@ jobs:
           esac
           printf 'HanDeDict file: %s\n' "$link"
           printf '**HanDeDict file:** %s\n\n' "$link" >> "$GITHUB_STEP_SUMMARY"
-          curl -fsSL --retry 3 -o "$work/handedict.download" "$link"
+          fetch "$link" "$work/handedict.download" || exit 1
           go run ./tools/glosspacks handedict --src "$work/handedict.download" --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/handedict"
           cat "$RUNNER_TEMP/packs/handedict/REPORT.md" "$RUNNER_TEMP/packs/handedict/ATTRIBUTION.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Say that HanDeDict was not built

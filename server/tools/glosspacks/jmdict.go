@@ -178,8 +178,10 @@ type posEl struct {
 var afterPos = []string{"xref", "ant", "field", "misc", "s_inf", "lsource", "dial", "gloss", "example"}
 
 // filterJMdict copies the JMdict document from r to w, keeping only the
-// glosses whose xml:lang is code, the senses that keep one and the entries
-// that keep a sense. The text before the first entry (the declaration,
+// non-blank glosses whose xml:lang is code, the senses that keep one and
+// the entries that keep a sense (a blank gloss is removed like one in
+// another language: the importer skips it, and a sense with no other gloss
+// gives its <pos> to no other sense). The text before the first entry (the declaration,
 // the DTD with its entities, the creation comment) and after the last is
 // copied as it is, and so is every kept element.
 //
@@ -217,7 +219,7 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 		child              string // the sense child being read
 		childStart         int64
 		glossLang, miscTxt string
-		posTxt             string
+		posTxt, glossTxt   string
 	)
 	for {
 		start := d.InputOffset()
@@ -252,7 +254,7 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 				cur = &jSense{start: start, insertAt: -1}
 				senses = append(senses, cur)
 			case depth == 4 && cur != nil:
-				child, childStart, miscTxt, glossLang, posTxt = x.Name.Local, start, "", "", ""
+				child, childStart, miscTxt, glossLang, posTxt, glossTxt = x.Name.Local, start, "", "", "", ""
 				if cur.insertAt < 0 && slices.Contains(afterPos, child) {
 					cur.insertAt = lineStart(t, start)
 				}
@@ -268,6 +270,8 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 				miscTxt += string(x)
 			case depth == 4 && child == "pos":
 				posTxt += string(x)
+			case depth == 4 && child == "gloss":
+				glossTxt += string(x)
 			}
 		case xml.EndElement:
 			switch {
@@ -278,7 +282,9 @@ func filterJMdict(r io.Reader, w io.Writer, code string) (jmdictStats, error) {
 				case "misc":
 					cur.uk = cur.uk || strings.TrimSpace(miscTxt) == "&uk;"
 				case "gloss":
-					if glossLang == code || (glossLang == "" && code == "eng") {
+					// Like the importer's glossIn: a blank gloss is no gloss,
+					// so it neither keeps its sense nor stays in the pack.
+					if strings.TrimSpace(glossTxt) != "" && (glossLang == code || (glossLang == "" && code == "eng")) {
 						cur.kept++
 					} else {
 						cur.drop = append(cur.drop, span{childStart, end})
