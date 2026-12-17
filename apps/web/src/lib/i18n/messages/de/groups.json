@@ -282,7 +282,7 @@
 	"groups.permissions.key.shareTexts.label": "Geteilte Bibliothek",
 	"groups.permissions.key.social.hint": "Freunde auf diesem Server hinzufügen, Lernzahlen mit ihnen teilen, sie anstupsen und bei Gruppen-Challenges mitmachen. Ausgeschaltet ist die Person auch für andere nicht erreichbar.",
 	"groups.permissions.key.social.label": "Freunde und Challenges",
-	"groups.permissions.key.uploadTexts.hint": "Eigene Bücher und Texte zur Bibliothek hinzufügen: Dateien, eingefügter Text, Untertitel oder eine Webseite. Bücher aus den mitgelieferten Quellen bleiben verfügbar.",
+	"groups.permissions.key.uploadTexts.hint": "Eigene Bücher und Texte zur Bibliothek hinzufügen: Dateien, eingefügter Text, Untertitel, eine Webseite oder Nachrichten-Feeds. Bücher aus den mitgelieferten Quellen bleiben verfügbar.",
 	"groups.permissions.key.uploadTexts.label": "Bücher und Texte hochladen",
 	"groups.permissions.lift": "Wieder einschalten",
 	"groups.permissions.liftNamed": "„{name}“ wieder einschalten",

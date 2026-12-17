@@ -55,6 +55,7 @@
 	"apiError.exportNoCards": "Diese Karten gibt es nicht mehr. Lade die Seite neu und versuch es noch einmal.",
 	"apiError.exportRunning": "Ein Export deiner Daten läuft bereits.",
 	"apiError.exportTooLarge": "Der Export ist zu groß. Exportiere weniger Karten oder ohne Wiederholungsplan und bisherige Wiederholungen.",
+	"apiError.feedUnreadable": "Diese Adresse ist kein Nachrichten-Feed, und die Seite verweist auf keinen.",
 	"apiError.fetchBusy": "Der Server lädt bereits ein Paket herunter. Versuch es noch einmal, wenn er fertig ist.",
 	"apiError.fetchFailed": "Die Seite konnte nicht abgerufen werden. Prüf die Adresse oder versuch es später noch einmal.",
 	"apiError.followupsFull": "Du hast zu dieser Durchsicht so viele Fragen gestellt, wie ein Eintrag erlaubt.",

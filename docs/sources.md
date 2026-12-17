@@ -503,9 +503,9 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
 
 Dictionary packs whose meanings are in German or Spanish rather than English (the manifest's `glossLanguage`).
 `server/tools/glosspacks` builds them and the `gloss-packs` workflow runs it (upstream is not reachable from every
-sandbox), uploading the packs and their release zips as artifacts. They become remote packs (#421) once a maintainer
-uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned version: pinned after the first CI build**
-(none is pinned yet).
+sandbox), uploading the packs and their release zips as artifacts. They are remote packs (#421): a maintainer uploads
+the zips and pins them in `plugins/data/remote-packs.tsv`. **Pinned version: data-2026-12-17 (JMdict of 2026-12-16,
+HanDeDict export of 2026-12-17).**
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
@@ -1416,6 +1416,14 @@ dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **r
 not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
+
+## Suggested news feeds (Reader)
+
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese and Japanese news and reading
+feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server fetches a feed when the
+learner opens it, and an article becomes a book of that learner's library when they read it, as a web page import
+does (the book keeps the article's link and the feed's name). The articles belong to their publishers. Check the
+list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from `server/`).
 
 ## Reader text sources
 

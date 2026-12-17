@@ -1366,10 +1366,10 @@ function reportLines({ matched, built, checks, thresholds, core, grammar, floor,
 		const item = listEntry(p.entry, built.index);
 		return typeof item !== 'string' && importerPick(item.form, item.reading, built.index) !== p.entry;
 	});
-	if (built.index) lines.push(`import homographs left: ${homographs.length}${homographs.length ? ` (${homographs.map((p) => entryKey(listEntry(p.entry, built.index)).replace('\t', '/')).join(' ')})` : ''}`);
+	if (built.index) lines.push(`import homographs left: ${homographs.length}${homographs.length ? ` (${homographs.map((p) => entryKey(listEntry(p.entry, built.index)).replaceAll('\t', '/')).join(' ')})` : ''}`);
 	const ce = checks.coreEstimate;
 	lines.push(`core estimate: ${ce.words} words, ${ce.exact} exact, ${ce.exact + ce.withinOne} within one level (${pct(ce.exact + ce.withinOne, ce.words)}), ${ce.unlisted} not listed`);
-	lines.push(`inflected forms of listed words dropped: ${built.dropped.length}${built.dropped.length ? ` (${built.dropped.slice(0, 30).map((d) => `${entryKey(wordEntry(d.entry)).replace('\t', '/')}→${d.lemma}`).join(' ')}${built.dropped.length > 30 ? ' …' : ''})` : ''}`);
+	lines.push(`inflected forms of listed words dropped: ${built.dropped.length}${built.dropped.length ? ` (${built.dropped.slice(0, 30).map((d) => `${entryKey(wordEntry(d.entry)).replaceAll('\t', '/')}→${d.lemma}`).join(' ')}${built.dropped.length > 30 ? ' …' : ''})` : ''}`);
 	lines.push(`compounds of listed words at their hardest part: ${built.compounds.length}${built.compounds.length ? ` (${built.compounds.slice(0, 30).map((c) => `${c.parts.join('+')} ${LEVEL_NAMES[c.from]}→${LEVEL_NAMES[c.level]}`).join(', ')}${built.compounds.length > 30 ? ' …' : ''})` : ''}`);
 	lines.push(`anchors: ${anchors.held} of ${anchors.anchors} at or under their level${anchors.waller ? `; ${anchors.waller} more keep their Waller level or a reviewed override, not checked` : ''}`);
 	for (const m of anchors.misses) lines.push(`anchor miss ${m}`);
