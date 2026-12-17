@@ -373,12 +373,33 @@ var dateLayouts = []string{
 	"Mon, 2 Jan 2006 15:04 -0700", "2006-01-02T15:04:05", "2006-01-02T15:04-07:00", "2006-01-02",
 }
 
+// zoneOffsets are the zone abbreviations feeds write, as offsets; CST is China's (the feeds this reader reads).
+var zoneOffsets = map[string]string{
+	"JST": "+0900", "KST": "+0900", "CST": "+0800", "HKT": "+0800", "SGT": "+0800", "PHT": "+0800",
+	"EST": "-0500", "EDT": "-0400", "CDT": "-0500", "MST": "-0700", "MDT": "-0600", "PST": "-0800", "PDT": "-0700",
+	"BST": "+0100", "CET": "+0100", "CEST": "+0200", "MSK": "+0300", "IST": "+0530",
+}
+
+var trailingZone = regexp.MustCompile(`\s([A-Z]{2,5})$`)
+
+// parseDate reads a feed's date. A known zone abbreviation becomes its offset; a date in another abbreviation is
+// unknown (Go would read it as UTC, or as the server's own zone), and so is one that fits no layout.
 func parseDate(s string) time.Time {
 	s = strings.TrimSpace(s)
-	for _, layout := range dateLayouts {
-		if t, err := time.Parse(layout, s); err == nil {
-			return t.UTC()
+	if m := trailingZone.FindStringSubmatch(s); m != nil {
+		if off, ok := zoneOffsets[m[1]]; ok {
+			s = s[:len(s)-len(m[1])] + off
 		}
+	}
+	for _, layout := range dateLayouts {
+		t, err := time.Parse(layout, s)
+		if err != nil {
+			continue
+		}
+		if name, offset := t.Zone(); offset == 0 && name != "" && name != "UTC" && name != "GMT" && name != "UT" && name != "Z" {
+			return time.Time{}
+		}
+		return t.UTC()
 	}
 	return time.Time{}
 }

@@ -316,3 +316,33 @@ func TestOneGuidInTwoFeedsNamesTwoItems(t *testing.T) {
 		t.Fatalf("%v %v: %s %s", errA, errB, a.Items[0].Key, b.Items[0].Key)
 	}
 }
+
+func TestLoadReadsAFeedServedAsHTML(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		fmt.Fprint(w, rss)
+	}))
+	defer srv.Close()
+	feed, _, err := Load(context.Background(), fetcher(), srv.URL)
+	if err != nil || len(feed.Items) != 1 {
+		t.Fatalf("%+v %v", feed, err)
+	}
+}
+
+func TestParseDateReadsZoneAbbreviationsOrNothing(t *testing.T) {
+	for in, want := range map[string]string{
+		"Thu, 17 Dec 2026 08:00:00 JST":   "2026-12-16T23:00:00Z",
+		"Thu, 17 Dec 2026 08:00:00 CST":   "2026-12-17T00:00:00Z",
+		"Thu, 17 Dec 2026 08:00:00 GMT":   "2026-12-17T08:00:00Z",
+		"Thu, 17 Dec 2026 08:00:00 +0800": "2026-12-17T00:00:00Z",
+		"Thu, 17 Dec 2026 08:00:00 XYZ":   "",
+	} {
+		got := ""
+		if d := parseDate(in); !d.IsZero() {
+			got = d.Format(time.RFC3339)
+		}
+		if got != want {
+			t.Errorf("%s: %q, want %q", in, got, want)
+		}
+	}
+}

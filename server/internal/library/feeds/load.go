@@ -38,20 +38,19 @@ func Load(ctx context.Context, f Fetcher, raw string) (Feed, string, error) {
 	if err != nil {
 		return Feed{}, "", err
 	}
-	if IsHTML(page.Body, page.ContentType) {
-		next := Discover(page.Body, page.URL)
-		if next == "" {
-			return Feed{}, "", ErrNotFeed
-		}
-		if page, err = f.Fetch(ctx, next); err != nil {
-			return Feed{}, "", err
-		}
-		if IsHTML(page.Body, page.ContentType) {
-			return Feed{}, "", ErrNotFeed
-		}
-	}
+	// A feed some servers send as text/html is still read as a feed; a page is read for the feed it announces.
 	feed, err := Parse(page.Body, page.URL, page.ContentType)
-	if err != nil {
+	if err == nil || !IsHTML(page.Body, page.ContentType) {
+		return feed, page.URL, err
+	}
+	next := Discover(page.Body, page.URL)
+	if next == "" {
+		return Feed{}, "", ErrNotFeed
+	}
+	if page, err = f.Fetch(ctx, next); err != nil {
+		return Feed{}, "", err
+	}
+	if feed, err = Parse(page.Body, page.URL, page.ContentType); err != nil {
 		return Feed{}, "", err
 	}
 	return feed, page.URL, nil
