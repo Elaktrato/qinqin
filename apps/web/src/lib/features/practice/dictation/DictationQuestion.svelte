@@ -4,7 +4,7 @@
 	// missed (check.ts) and grades the item; the words missed bring their cards forward (study/sooner.json). The
 	// component is not remounted between items: the field keeps the focus and is empty for the next sentence. No
 	// reading is shown, so hidden romanisation stays hidden.
-	import { tick } from 'svelte';
+	import { tick, untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { segmentWithReadings } from '#lib/api/segment.ts';
@@ -70,20 +70,31 @@
 	});
 
 	// A new sentence: forget the last answer, start cutting it into words (the check waits for it; offline it is
-	// cut by characters and spaces), play it once and give the field the focus when nothing has it.
+	// cut by characters and spaces) and give the field the focus when nothing has it. Only the item is read here:
+	// a voice that turns up later must not wipe an answer.
+	let autoPlayed = false;
 	$effect(() => {
-		const text = sentence.text;
-		const lang = language;
-		typed = '';
-		result = null;
-		checking = false;
-		sooner = 0;
-		segments = segmentWithReadings(lang, text).catch(() => []);
-		void play(1);
-		void tick().then(() => {
-			const active = document.activeElement;
-			if (active === null || active === document.body) field?.focus();
+		void item.key;
+		untrack(() => {
+			typed = '';
+			result = null;
+			checking = false;
+			sooner = 0;
+			autoPlayed = false;
+			segments = segmentWithReadings(language, sentence.text).catch(() => []);
+			void tick().then(() => {
+				const active = document.activeElement;
+				if (active === null || active === document.body) field?.focus();
+			});
 		});
+	});
+
+	// Play each sentence once on its own, as soon as a voice can (the device voice is known a moment later), unless
+	// the learner has started typing or checked.
+	$effect(() => {
+		if (!voice.visible || autoPlayed || result !== null || typed !== '') return;
+		autoPlayed = true;
+		untrack(() => void play(1));
 	});
 
 	async function play(rate: number): Promise<void> {

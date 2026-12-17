@@ -931,6 +931,303 @@
      3
     ]
    }
+  },
+  {
+   "name": "a conjugated word typed in kanji is heard",
+   "text": "パンを食べました。",
+   "matches": [
+    {
+     "surface": "パン",
+     "start": 0,
+     "end": 2,
+     "lemma": "パン",
+     "reason": "",
+     "entries": [
+      {
+       "id": 30,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "パン"
+     }
+    },
+    {
+     "surface": "を",
+     "start": 2,
+     "end": 3,
+     "lemma": "を",
+     "reason": "",
+     "entries": [
+      {
+       "id": 31,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "を"
+     },
+     "function": true
+    },
+    {
+     "surface": "食べました",
+     "start": 3,
+     "end": 8,
+     "lemma": "食べる",
+     "reason": "",
+     "entries": [
+      {
+       "id": 32,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "たべる"
+     }
+    }
+   ],
+   "answer": "パンを食べました",
+   "expect": {
+    "pieces": [
+     {
+      "text": "パン",
+      "heard": true
+     },
+     {
+      "text": "を",
+      "heard": true
+     },
+     {
+      "text": "食べました",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 8,
+    "total": 8,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "a conjugated word typed in kana is heard: the lemma's reading takes the surface's ending (たべる → たべました)",
+   "text": "パンを食べました。",
+   "matches": [
+    {
+     "surface": "パン",
+     "start": 0,
+     "end": 2,
+     "lemma": "パン",
+     "reason": "",
+     "entries": [
+      {
+       "id": 30,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "パン"
+     }
+    },
+    {
+     "surface": "を",
+     "start": 2,
+     "end": 3,
+     "lemma": "を",
+     "reason": "",
+     "entries": [
+      {
+       "id": 31,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "を"
+     },
+     "function": true
+    },
+    {
+     "surface": "食べました",
+     "start": 3,
+     "end": 8,
+     "lemma": "食べる",
+     "reason": "",
+     "entries": [
+      {
+       "id": 32,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "たべる"
+     }
+    }
+   ],
+   "answer": "ぱんをたべました",
+   "expect": {
+    "pieces": [
+     {
+      "text": "パン",
+      "heard": true
+     },
+     {
+      "text": "を",
+      "heard": true
+     },
+     {
+      "text": "食べました",
+      "heard": true
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "heard": 8,
+    "total": 8,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "the dictionary form typed for a conjugated word is a miss",
+   "text": "パンを食べました。",
+   "matches": [
+    {
+     "surface": "パン",
+     "start": 0,
+     "end": 2,
+     "lemma": "パン",
+     "reason": "",
+     "entries": [
+      {
+       "id": 30,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "パン"
+     }
+    },
+    {
+     "surface": "を",
+     "start": 2,
+     "end": 3,
+     "lemma": "を",
+     "reason": "",
+     "entries": [
+      {
+       "id": 31,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "を"
+     },
+     "function": true
+    },
+    {
+     "surface": "食べました",
+     "start": 3,
+     "end": 8,
+     "lemma": "食べる",
+     "reason": "",
+     "entries": [
+      {
+       "id": 32,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "たべる"
+     }
+    }
+   ],
+   "answer": "パンをたべる",
+   "expect": {
+    "pieces": [
+     {
+      "text": "パン",
+      "heard": true
+     },
+     {
+      "text": "を",
+      "heard": true
+     },
+     {
+      "text": "食べました",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "たべる",
+    "heard": 3,
+    "total": 8,
+    "grade": 1,
+    "missedEntries": [
+     32
+    ]
+   }
+  },
+  {
+   "name": "only a kana reading is a form: a romaji reading is not",
+   "text": "猫。",
+   "matches": [
+    {
+     "surface": "猫",
+     "start": 0,
+     "end": 1,
+     "lemma": "猫",
+     "reason": "",
+     "entries": [
+      {
+       "id": 20,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "romaji",
+      "value": "neko"
+     }
+    }
+   ],
+   "answer": "neko",
+   "expect": {
+    "pieces": [
+     {
+      "text": "猫",
+      "heard": false
+     },
+     {
+      "text": "。",
+      "heard": null
+     }
+    ],
+    "extra": "neko",
+    "heard": 0,
+    "total": 1,
+    "grade": 1,
+    "missedEntries": [
+     20
+    ]
+   }
   }
  ]
 }

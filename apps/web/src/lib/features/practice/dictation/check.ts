@@ -64,6 +64,39 @@ interface Span {
 	token: DictationToken | null;
 }
 
+const KANA = /[\p{Script=Hiragana}\p{Script=Katakana}ー]/u;
+
+/** The trailing kana of a word (its okurigana or inflection), and the part before it. */
+function splitTail(word: string): { head: string; tail: string } {
+	const points = Array.from(word);
+	let i = points.length;
+	while (i > 0 && KANA.test(points[i - 1])) i--;
+	return { head: points.slice(0, i).join(''), tail: points.slice(i).join('') };
+}
+
+/**
+ * surfaceReading: the kana reading of a match's surface. The segmenter's reading is its lemma's (食べる たべる for
+ * 食べました): the lemma's trailing kana is taken off the reading and the surface's put on (たべました), where the
+ * surface and the lemma share the part before their trailing kana. Otherwise (a different stem) null.
+ */
+export function surfaceReading(surface: string, lemma: string, reading: string): string | null {
+	if (reading === '') return null;
+	if (lemma === '' || surface === lemma) return reading;
+	const s = splitTail(surface);
+	const l = splitTail(lemma);
+	if (s.head === '' || s.head !== l.head) return null;
+	const kana = hiraganaOf(reading);
+	const tail = hiraganaOf(l.tail);
+	if (kana.endsWith(tail) && kana.length > tail.length)
+		return kana.slice(0, kana.length - tail.length) + hiraganaOf(s.tail);
+	// A reading that is already the surface's.
+	return kana.endsWith(hiraganaOf(s.tail)) ? kana : null;
+}
+
+function hiraganaOf(text: string): string {
+	return hiragana(text.normalize('NFKC'));
+}
+
 /**
  * dictationTokens cuts a sentence into spans: the segmenter's matches (code-point offsets) are words; between them a
  * run of letters is one word in a spaced script and one word per character in Han or kana; the rest (punctuation,
@@ -97,7 +130,7 @@ export function dictationSpans(text: string, matches: readonly SegmentMatch[]): 
 		if (m.end > points.length) continue;
 		gap(at, m.start);
 		const surface = points.slice(m.start, m.end).join('');
-		const reading = m.reading !== undefined && m.reading.type !== 'pinyin' ? m.reading.value : null;
+		const reading = m.reading?.type === 'kana' ? surfaceReading(surface, m.lemma, m.reading.value) : null;
 		spans.push({
 			start: m.start,
 			end: m.end,

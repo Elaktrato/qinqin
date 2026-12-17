@@ -10,8 +10,8 @@ schedule (`drills/README.md`); the words missed bring their cards forward (`stud
 workspace's language that an AI did not write (no `ai_provider`, no `ai_model`), deleted ones left out. Rows whose
 texts are the same (`reader/saved-sentences.json`, whitespace runs folded) are one sentence: `id` is the lowest row
 id (the drill's item key, as a decimal string), `entryIds` every entry it was saved for in row order, `text` the
-normalised text, `translation` the newest row's non-empty one (`""` without), `source` the newest row's source
-(`reader/sentence-sources.json`; absent without one). Newest first (by each text's newest row), at most 500.
+normalised text, `translation` the newest row's non-empty one (`""` without), `source` the source of the newest row
+that has one (`reader/sentence-sources.json`; absent when none has). Newest first (by each text's newest row), at most 500.
 Another user's workspace, or an unknown one, is `404 workspace_not_found`. Nothing is written; the service worker does
 not cache it (offline the drill has no items). Go: `server/internal/sentences/dictation_test.go`; the route's access
 is in `auth/permissions.json`.
@@ -33,8 +33,12 @@ missed item is in the mistake notebook like every drill item.
 2. **Normalising** (both sides): NFKC, lower case, katakana as hiragana, and only `\p{L}`, `\p{N}` and `\p{M}`
    kept. Accents are letters: `dias` does not match `días`.
 3. **Forms.** A word is heard when the answer holds one of its forms whole: its written form, or, when the match
-   carries a reading that is not `pinyin` (Japanese kana), that reading. A word counts with the code points of its
-   normalised written form, whichever form was typed.
+   carries a `kana` reading, the kana of its surface. The segmenter's reading is the lemma's (食べる たべる for the
+   surface 食べました): where the surface and the lemma are the same, it is the reading as sent; else, where they share
+   the part before their trailing kana (食), the lemma's trailing kana (べる) is taken off the reading's end and the
+   surface's (べました) put on (たべました); a reading that already ends with the surface's trailing kana is taken as
+   it is; otherwise the word has no kana form. Any other reading type (pinyin, romaji, bopomofo) is no form. A word
+   counts with the code points of its normalised written form, whichever form was typed.
 4. **Alignment.** The words, in sentence order, are aligned with the normalised answer so that the most characters
    are heard; a typed character that belongs to no heard word is **extra**. Walking back from the end, a word is
    heard where one of its forms (in order: written, reading) ends at the current place and keeps the best total,
