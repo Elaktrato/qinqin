@@ -203,7 +203,7 @@ stored, in place — a per-platform key would be a new row type and the web alre
 widget only one platform has occupies a slot the other skips.
 
 **`activity-view`** — `{"version": 1, "scope": "workspace" | "all"}`: the heatmap's scope. Every activity type
-counts (the per-type filter and its `hidden` list are gone, contract 194).
+counts (the per-type filter and its `hidden` list are gone, contract 198).
 
 - Read (`parseActivityView`): only `version: 1` objects are read (any other version, or no row, is the
   default `{scope: "workspace"}`); an unknown scope is `workspace`; a `hidden` member an older client wrote is

@@ -11,7 +11,7 @@
 	import { IconButton, Row, SectionHeading, StateNote } from '#lib/ui/index.ts';
 	import ImportPanel from './ImportPanel.svelte';
 	import { apiErrorMessage } from './errors';
-	import { LIBRARY_HREF, VIDEO_HREF, sourceTabHref } from './route';
+	import { FEEDS_HREF, LIBRARY_HREF, VIDEO_HREF, sourceTabHref } from './route';
 	import { initialUploadLanguage } from './uploadLanguage';
 	import type { Book } from '#lib/api/types.ts';
 
@@ -64,6 +64,11 @@
 			<section aria-labelledby="video-heading">
 				<SectionHeading id="video-heading" text={t('reader.import.video')} />
 				<Row label={t('reader.import.watchVideo')} sub={t('reader.import.watchVideoSub')} href={VIDEO_HREF} />
+			</section>
+
+			<section aria-labelledby="feeds-heading">
+				<SectionHeading id="feeds-heading" text={t('reader.import.feeds')} />
+				<Row label={t('reader.import.followFeeds')} sub={t('reader.import.followFeedsSub')} href={FEEDS_HREF} />
 			</section>
 		{/if}
 
