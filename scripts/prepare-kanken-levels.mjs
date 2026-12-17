@@ -179,7 +179,9 @@ SOFTWARE.
 export async function generate(crateDir, packs) {
 	const listsRaw = await read(join(crateDir, 'src', 'exam_lists.rs'), 'the kanji crate exam lists', `download the kanji ${CRATE_VERSION} crate first (commands at the top of this script)`);
 	const sum = sha256(listsRaw);
-	if (sum !== EXAM_LISTS_SHA256) console.warn(`warning: src/exam_lists.rs differs from the pinned file of kanji ${CRATE_VERSION} (sha256 ${sum})`);
+	if (sum !== EXAM_LISTS_SHA256) {
+		fail(`src/exam_lists.rs differs from the pinned file of kanji ${CRATE_VERSION} (sha256 ${sum}, want ${EXAM_LISTS_SHA256}); the attribution names that release, so update the pin and the commit together`);
+	}
 	const kdDir = join(packs, 'kanjidic2');
 	const hint = 'this generator needs the kanjidic2 pack (make data)';
 	const kdGz = await read(join(kdDir, 'kanjidic2.xml.gz'), 'KANJIDIC2', hint);

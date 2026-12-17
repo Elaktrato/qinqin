@@ -4,7 +4,7 @@
 // committed joyo-grades pack (KANJIDIC2 school grades).
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
@@ -83,6 +83,20 @@ test('CLI fails naming the missing crate and writes nothing', () => {
 		const r = spawnSync('node', [script, join(dir, 'no-crate'), dir], { encoding: 'utf8' });
 		assert.notEqual(r.status, 0);
 		assert.match(r.stderr, /kanji 2\.0\.0 crate/);
+		assert.equal(existsSync(join(dir, 'kanken-kanji')), false);
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+});
+
+test('CLI refuses an exam_lists.rs other than the pinned one', () => {
+	const dir = mkdtempSync(join(tmpdir(), 'qq-kanken-'));
+	try {
+		mkdirSync(join(dir, 'crate', 'src'), { recursive: true });
+		writeFileSync(join(dir, 'crate', 'src', 'exam_lists.rs'), 'pub const LEVEL_10: &str = "一";\n');
+		const r = spawnSync('node', [script, join(dir, 'crate'), dir], { encoding: 'utf8' });
+		assert.notEqual(r.status, 0);
+		assert.match(r.stderr, /differs from the pinned file/);
 		assert.equal(existsSync(join(dir, 'kanken-kanji')), false);
 	} finally {
 		rmSync(dir, { recursive: true, force: true });

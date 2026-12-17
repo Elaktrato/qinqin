@@ -739,7 +739,7 @@ byte.
   (5,831 kanji). Levels: the `LEVEL_10` … `LEVEL_01` constants of
   `src/exam_lists.rs` in the Rust crate [kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)
   by Colin Woodbury (MIT; source https://github.com/fosskers/rs-kanji, commit
-  `1cea075`; the file's SHA-256 is pinned in `scripts/prepare-kanken-levels.mjs`),
+  `1cea075`; the file's SHA-256 is pinned in `scripts/prepare-kanken-levels.mjs`, which refuses any other file),
   which follows the Japan Kanji Aptitude Testing Foundation's 2020 level tables.
   Checked when it was chosen (2026-12-17): 10級 to 5級 equal the KANJIDIC2
   school grades 1 to 6 exactly, 4級 to 2級 together are exactly the 1,110
