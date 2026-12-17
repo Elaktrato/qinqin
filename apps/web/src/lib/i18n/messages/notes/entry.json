@@ -44,6 +44,8 @@
 	"entry.corrections.title": "Heading of the entry page's corrections part (#333).",
 	"entry.corrections.withdraw": "Button (#333): withdraw one's waiting suggestion.",
 	"entry.corrections.withdrawn": "Status after withdrawing a suggestion (#333).",
+	"entry.grammar.heading": "Heading of the entry page's section listing the grammar lessons that name the word among their key words.",
+	"entry.grammar.note": "Note under the Grammar section of the entry page: passing one of the lessons stops new Word Salad and Cloze cards for the word, because the grammar review practises it. Use the card type names of the catalogue.",
 	"entry.known.failed": "Error after the I know this toggle failed to save.",
 	"entry.known.mark": "Toggle button on an entry: marks the word or character as already known (aria-pressed shows the state).",
 	"entry.offline.text": "Under entry.offline.title: what the offline copy lacks. Notes: the learner's own notes on the entry (de Notiz, ja メモ); recordings: pronunciation audio.",

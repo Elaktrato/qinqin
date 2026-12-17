@@ -62,6 +62,8 @@
 	import EntryNotes from './EntryNotes.svelte';
 	import EntryRadical from './EntryRadical.svelte';
 	import EntryRelated from './EntryRelated.svelte';
+	import EntryGrammar from './EntryGrammar.svelte';
+	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
 	import EntryStrokes from './EntryStrokes.svelte';
 	import WordCharacters from './WordCharacters.svelte';
 
@@ -181,6 +183,10 @@
 	const headClips = $derived(headwordClips(audio));
 	const audioFor = $derived(entry ? readingClips(audio, entry.readings) : null);
 	const related = $derived(entry ? relatedWords(entry) : []);
+	// The Grammar section (the lessons naming the word) follows the Grammar feature switch.
+	const grammarOn = $derived(
+		session.features.status === 'ready' && featureEnabled(GRAMMAR_ID, session.features.list)
+	);
 	// Look-alike characters (#228): the bundled sets, in the workspace's script when it reads the entry's language.
 	let confusions = $state<Confusion[]>([]);
 	$effect(() => {
@@ -468,6 +474,9 @@
 							hant={chineseScript(session.workspaces.current?.language ?? entry.language) === 'Hant'}
 						/>{/key}
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
+					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
+							lessons={entry.grammar}
+						/>{/if}
 				</div>
 				<aside class="side">
 					{#if entry.characters && entry.characters.length > 0}

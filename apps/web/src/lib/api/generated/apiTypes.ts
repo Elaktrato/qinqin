@@ -907,7 +907,7 @@ export interface ApiAnswers {
 	'POST /api/friends/{userId}/nudges': void;
 	'GET /api/glyph-form-packs': GlyphFormPackBody[];
 	'GET /api/grammar': PackInfo[];
-	'GET /api/grammar/{pack}/{lesson}': LessonView;
+	'GET /api/grammar/{pack}/{lesson}': LessonResponse;
 	'GET /api/groups': {
 		groups: GroupsView[];
 	};
@@ -3511,6 +3511,7 @@ export interface EntryResponse {
 	characters: EntryCharacter[];
 	pictureTargets: string[];
 	corrections?: AppliedCorrection[];
+	grammar: WordLesson[];
 }
 
 export interface EventBatch {
@@ -4260,6 +4261,17 @@ export interface Lesson {
 	examples: GrammarExample[];
 	sameAs?: string[];
 	tags?: string[];
+	words?: string[];
+}
+
+export interface LessonResponse {
+	pack: PackInfo;
+	lesson: Lesson;
+	prev: string;
+	next: string;
+	related: Related[];
+	tags: string[];
+	wordEntries: LessonWord[];
 }
 
 export interface LessonSummary {
@@ -4272,13 +4284,9 @@ export interface LessonSummary {
 	tags?: string[];
 }
 
-export interface LessonView {
-	pack: PackInfo;
-	lesson: Lesson;
-	prev: string;
-	next: string;
-	related: Related[];
-	tags: string[];
+export interface LessonWord {
+	word: string;
+	entryId: number;
 }
 
 export interface LibraryshareGroup {
@@ -6458,6 +6466,14 @@ export interface Week {
 	daysActive: number;
 	reviews: number;
 	studyMinutes: number;
+}
+
+export interface WordLesson {
+	point: string;
+	pack: string;
+	lesson: string;
+	title: string;
+	level: string;
 }
 
 export interface WordNote {

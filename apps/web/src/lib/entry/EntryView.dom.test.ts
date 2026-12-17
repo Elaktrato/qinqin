@@ -253,6 +253,30 @@ describe('the entry header and main column (#104)', () => {
 	});
 });
 
+describe('the grammar lessons of a word', () => {
+	const grammar = [
+		{ point: 'zh-grammar:hsk1-ba', pack: 'zh-grammar', lesson: 'hsk1-ba', title: '把: doing to', level: 'hsk-1' }
+	];
+
+	it('links each lesson that names the word while Grammar is on', async () => {
+		ctx.session.features.set({ list: [{ id: 'grammar', enabled: true }], status: 'ready' });
+		getEntryMock.mockResolvedValue(entry({ grammar }));
+		render(EntryView, { props: { entryId: 5, headingLevel: 1, recordView: false }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Grammar' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: '把: doing to' }).getAttribute('href')).toBe(
+			'/grammar/zh-grammar/hsk1-ba'
+		);
+	});
+
+	it('has no Grammar section when the feature is off', async () => {
+		ctx.session.features.set({ list: [{ id: 'grammar', enabled: false }], status: 'ready' });
+		getEntryMock.mockResolvedValue(entry({ grammar }));
+		render(EntryView, { props: { entryId: 5, headingLevel: 1, recordView: false }, context: ctx.context });
+		await screen.findByRole('heading', { level: 1 });
+		expect(screen.queryByRole('heading', { name: 'Grammar' })).toBeNull();
+	});
+});
+
 describe('a word stroke picker (#104)', () => {
 	it('names each picker button after the character it shows', async () => {
 		getEntryMock.mockResolvedValue(
@@ -477,6 +501,15 @@ describe('removing a saved sentence', () => {
 			decks: [],
 			known: [],
 			cards: [
+				// The word's rotating card stays; a card pinned to sentence 3 (made before the cards rotated) goes.
+				{
+					id: 'rotating',
+					kind: 'sentence',
+					entryId: 5,
+					sentenceId: 3,
+					deckIds: ['general'],
+					createdAt: '2026-10-01T00:00:00Z'
+				},
 				{
 					id: 's3',
 					kind: 'sentence',

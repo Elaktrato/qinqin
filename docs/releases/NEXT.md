@@ -28,6 +28,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
+  comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
+  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in
+  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before
+  keep their sentence. Your own sentences now also come first on the word's page.
+- **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
+  its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
+  the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
+  run the bundled re-seed after the update to get them.
 - **Report a problem from the app.** Settings → Report a problem (also on the error page and in the browser
   add-on's panel) lets anyone on your server tell you about something that does not work, wrong content or an idea,
   without a GitHub account. With their consent the app's details go along (version, browser and system, window

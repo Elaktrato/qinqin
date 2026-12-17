@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A word's sentences rotate on one word salad card; grammar key words (contract 215)
+
+- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
+  sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
+  the study eligibility read the same order.
+- **New fixture `cards/word-salad.json`.** A word salad card shows `candidates[n mod len]` of the word's first 8
+  non-blank sentences (n its recorded reviews); a re-show keeps its sentence; only the word's first sentence card
+  rotates, a later one keeps its own sentence (`cards/README.md`, "Word salad"). Before, a card kept the sentence it
+  was made with.
+- **Changed: `reader/saved-sentences.json` `plan`.** Saving a sentence for Build the sentence makes no card
+  (`card: null`, an existing sentence is `already`); the sentence joins the word's rotation. Reading cards
+  (`read`) are unchanged.
+- **New lesson member `words`** (grammar packs, optional): a lesson's key words. **Changed:** the entry answer carries
+  `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
+  `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
+  learned (`grammar/README.md`, "Key words").
+
 ## Problem reports (contract 214)
 
 - **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with

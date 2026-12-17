@@ -14,8 +14,8 @@ sentences pack. Fixture: `examples.json` (Go: `server/internal/sentences/example
   count in `sentences`).
 - Drafts (`example_drafts`): the undecided output of the latest generation for the entry that kept sentences; such a
   generation replaces them, one that kept none leaves them. Never in the pull, never in a backup (a restore drops them), never shown on a card.
-- Kept examples: own sentences, so they reach the entry answer (`GET /api/entries/{id}`, after the pack sentences and
-  the other own sentences), every card that shows a sentence, the offline copy of the entry, the paged pull
+- Kept examples: own sentences, so they reach the entry answer (`GET /api/entries/{id}`, among the caller's own sentences,
+  before the pack sentences), every card that shows a sentence, the offline copy of the entry, the paged pull
   (`sentences` collection) and the backup (`sentences/NNNNNN.jsonl` line with `ai: {provider, model, level}`). A restore holds such a line to the live rules: a
   provider (at most 64 bytes), a model (at most 200 bytes) and a level of `levels`, all required; a text of at most
   200 code points, a translation of 1 to 400 and a reading of at most 400; at most 10 AI examples per entry. An

@@ -112,6 +112,8 @@
 	"entry.examples.settingsLink": "Einstellungen → KI öffnen",
 	"entry.examples.stillWaiting": "Die Antwort steht noch aus…",
 	"entry.examples.writing": "Beispiele werden geschrieben…",
+	"entry.grammar.heading": "Grammatik",
+	"entry.grammar.note": "Wird in diesen Grammatiklektionen behandelt. Sobald du eine bestehst, bekommt dieses Wort keine neue eigene Satzbau- oder Lückentext-Karte mehr: Die Grammatikwiederholung übt es.",
 	"entry.known.failed": "„Kenne ich“ konnte nicht gespeichert werden. Versuch es noch einmal.",
 	"entry.known.mark": "Kenne ich",
 	"entry.offline.text": "Aus den Wörterbüchern auf diesem Gerät. Beispielsätze, Stufen, Notizen und Aufnahmen brauchen eine Verbindung.",
