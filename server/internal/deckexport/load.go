@@ -33,6 +33,10 @@ type Request struct {
 	Scheduling  bool          `json:"scheduling"`
 	GeneralDeck string        `json:"generalDeck"`
 	Cards       []RequestCard `json:"cards"`
+	// GlossLanguage is the exporter's gloss preference (not in the body:
+	// the server sets it); the meanings come from dictionaries glossed in
+	// it, else in English, else the rest (Exportable).
+	GlossLanguage string `json:"-"`
 }
 
 // RequestCard is one card of a request: its id and, with scheduling, the
@@ -144,7 +148,7 @@ func Prepare(ctx context.Context, db *sql.DB, userID int64, r Request, now time.
 		packs[p.PackID] = p
 	}
 	x.Load = func(ctx context.Context, cards []rows.Card) (Book, error) {
-		return loadBook(ctx, db, userID, cards, dicts, packs)
+		return loadBook(ctx, db, userID, cards, dicts, packs, r.GlossLanguage)
 	}
 	return x, nil
 }
@@ -283,8 +287,8 @@ func loadReviews(ctx context.Context, db *sql.DB, userID, workspaceID int64, cho
 }
 
 // loadBook reads the entries (with the caller's overlay) and sentences of
-// a chunk of cards.
-func loadBook(ctx context.Context, db *sql.DB, userID int64, cards []rows.Card, dicts map[int64]Dictionary, packs map[string]sentences.PackInfo) (Book, error) {
+// a chunk of cards, the meanings in glossLang (Exportable).
+func loadBook(ctx context.Context, db *sql.DB, userID int64, cards []rows.Card, dicts map[int64]Dictionary, packs map[string]sentences.PackInfo, glossLang string) (Book, error) {
 	b := Book{Entries: map[int64]Entry{}, Sentences: map[int64]Sentence{}, EntrySentences: map[int64][]Sentence{}}
 	var ids []int64
 	seen := map[int64]bool{}
@@ -304,7 +308,7 @@ func loadBook(ctx context.Context, db *sql.DB, userID int64, cards []rows.Card, 
 	}
 	for _, e := range es {
 		o := own[e.ID]
-		b.Entries[e.ID] = Exportable(e, dicts, o.written, o.readings)
+		b.Entries[e.ID] = Exportable(e, dicts, o.written, o.readings, glossLang)
 	}
 	clozeDone := map[int64]bool{}
 	for _, c := range cards {

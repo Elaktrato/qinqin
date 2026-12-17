@@ -109,7 +109,10 @@ popup, the study session's for a card, the current one for the entry page.
   `GET /api/frequency-packs/{id}/top` entries and of the nouns of `POST /api/drills/measure-words/words`, the `m` of
   `GET /api/characters`, the first gloss per dictionary of `GET /api/search` hits and of the words of
   `GET /api/entries/{id}/compounds` and `GET /api/entries/{id}/homophones` (there only folded sensitive units are
-  skipped), and the `gloss` of an entry's `characters` (`GET` and `PUT /api/entries/{id}`). The server has no
+  skipped), the `gloss` of an entry's `characters` (`GET` and `PUT /api/entries/{id}`), the `glosses` of
+  `POST /api/entries/bases` with `"with": ["glosses"]` (the card browser's search text; up to eight in that order) and
+  the meaning of a card export (`export/README.md`; only the dictionaries of the first tier that has a gloss, the
+  language read when the download ticket is issued). The server has no
   person's order: it takes the dictionaries in the caller's gloss language first (the
   `X-Qinqin-Interface-Language` header, else the account's interface language, else `Accept-Language`;
   `server/internal/api/gloss_preference.go`), then English, then the rest, each in the stored order. The glosses an

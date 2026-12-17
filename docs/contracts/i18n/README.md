@@ -31,12 +31,15 @@ and built-in manifest text (below).
   `GET /api/characters`; a frequency or starter deck's gloss, `GET /api/frequency-packs/{id}/top` and
   `GET /api/starter-sets/{id}`; the glosses of search hits, compounds and homophones, `GET /api/search`,
   `GET /api/entries/{id}/compounds` and `GET /api/entries/{id}/homophones`; a measure-word drill noun's gloss,
-  `POST /api/drills/measure-words/words`; an entry's characters, `GET` and `PUT /api/entries/{id}`) it prefers the dictionaries
+  `POST /api/drills/measure-words/words`; an entry's characters, `GET` and `PUT /api/entries/{id}`; the card browser's
+  glosses, `POST /api/entries/bases` with `"with": ["glosses"]`) it prefers the dictionaries
   glossed in that language: the header negotiated against the interface languages (an unknown or malformed value is
   ignored), else the account's stored setting, else `Accept-Language`, else `en`
   (`server/internal/api/gloss_preference.go`). Those answers carry `Vary: X-Qinqin-Interface-Language,
   Accept-Language`, and the service worker keeps a saved `/api/entries/{id}` per language
-  (`apps/web/src/lib/pwa/sw/classify.ts` `apiCacheKey`).
+  (`apps/web/src/lib/pwa/sw/classify.ts` `apiCacheKey`; it never caches a `POST`, so `/api/entries/bases` needs no
+  key). A card export (`POST /api/export/cards`) keeps the preference with its download ticket, as the download is a
+  plain navigation without the header.
 - A key missing from a non-English catalogue falls back to `en` per key (a half-translated language stays
   usable). Every non-`en` key must exist in `en` with the same argument names, the same tags and the same
   plural-ness; its plural has exactly the categories `Intl.PluralRules(lang)` (CLDR) lists for the language.

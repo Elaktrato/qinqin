@@ -35,6 +35,11 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   request, takes the caller's interface language as is.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
+- **Changed: `glosses` of `POST /api/entries/bases`** (`"with": ["glosses"]`, the card browser) follow the same
+  order (the caller's gloss language, then English, then the rest) and the answer varies on it; before, the senses in
+  dictionary id order. **Changed: a card export's meaning** (`export/README.md`) takes its glosses from the
+  dictionaries of the first of those tiers that has one (the language read when `POST /api/export/cards` issues the
+  ticket); before, from every dictionary in dictionary id order.
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
   language (a workspace's own included) on its own-origin API requests, never cross-origin (the Android app, the
   add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
