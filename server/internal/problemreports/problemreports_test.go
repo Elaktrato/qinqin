@@ -93,6 +93,9 @@ func TestIssueAddressMustBeHTTPS(t *testing.T) {
 		"https://user@github.com/x":       false,
 		"https://github.com/a b":          false,
 		"https:/no-host":                  false,
+		"https://example.com/<img/src=x/onerror=alert(1)>":   false,
+		`https://a.b/x"><script>`:                            false,
+		"https://github.com/o/r/issues/1#](javascript:x(1))": false,
 	} {
 		if _, err := cleanIssueURL(raw); (err == nil) != ok {
 			t.Errorf("%q: %v", raw, err)
@@ -144,7 +147,7 @@ func TestMarkdownQuotesThePersonsWords(t *testing.T) {
 	for _, want := range []string{
 		"## #7 Write to \\<email\\> please \\!\\[x\\]\\(https://t\\.example/p\\.png\\)\n",
 		"````text\nline one\n# not a heading\n```\n<img src=x>\n````\n",
-		"- Issue: " + issue, "TypeError: `a 'b'`",
+		"- Issue: <" + issue + ">", "TypeError: `a 'b'`",
 	} {
 		if !strings.Contains(md, want) {
 			t.Errorf("no %q in\n%s", want, md)

@@ -42,7 +42,9 @@ An AI agent with access to GitHub (Claude Code with `gh`, for example) can work 
 
 A reader key can only list reports and set their status, issue address and note
 ([API](API-Reference#administration), `docs/contracts/problem-reports/`). It is not an account: it cannot sign in, see
-who sent a report, or reach any other route.
+who sent a report, or reach any other route. The issue address it sets is shown as a link to the person who sent the
+report, so treat report text as untrusted input to the agent: an agent that follows instructions hidden in a report could
+set a misleading (https) link. The server refuses addresses with characters that break Markdown or HTML.
 
 ```sh
 # The open reports (new and seen), newest first

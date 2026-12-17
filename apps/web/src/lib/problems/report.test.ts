@@ -146,7 +146,10 @@ describe('isIssueUrl', () => {
 		['http://github.com/o/r/issues/1', false],
 		['javascript:alert(1)', false],
 		['https://user@github.com/x', false],
-		['https://github.com/a b', false]
+		['https://github.com/a b', false],
+		['https://example.com/<img/src=x/onerror=alert(1)>', false],
+		['https://a.b/x"><script>', false],
+		['https://github.com/o/r/issues/1#](javascript:x(1))', false]
 	])('%s', (raw, ok) => {
 		expect(isIssueUrl(raw)).toBe(ok);
 	});

@@ -180,13 +180,19 @@ func cleanText(field, s string, max int, multiline bool) (string, error) {
 	return strings.TrimSpace(s), nil
 }
 
-// cleanIssueURL checks an issue's address: https, a host, no user part, at most MaxIssueURL bytes. "" clears it.
+// issueURLForbidden are characters an issue address never needs that would let it break out of Markdown or HTML
+// wherever it is shown (export, links).
+const issueURLForbidden = "<>\"'`[]()\\{}|^"
+
+// cleanIssueURL checks an issue's address: https, a host, no user part, none of issueURLForbidden, at most
+// MaxIssueURL bytes. "" clears it.
 func cleanIssueURL(raw string) (*string, error) {
 	raw = strings.TrimSpace(raw)
 	if raw == "" {
 		return nil, nil
 	}
-	if len(raw) > MaxIssueURL || strings.ContainsFunc(raw, func(r rune) bool { return r <= ' ' || r == 0x7f }) {
+	if len(raw) > MaxIssueURL || strings.ContainsFunc(raw, func(r rune) bool { return r <= ' ' || r == 0x7f }) ||
+		strings.ContainsAny(raw, issueURLForbidden) {
 		return nil, bad("the issue address is not an address")
 	}
 	u, err := url.Parse(raw)

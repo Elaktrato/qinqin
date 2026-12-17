@@ -19,7 +19,7 @@ func Markdown(reports []Report, generatedAt string) string {
 		fmt.Fprintf(&b, "\n## #%d %s\n\n", r.ID, escapeInline(oneLine(r.Summary)))
 		fmt.Fprintf(&b, "- Kind: %s\n- Status: %s\n- Sent: %s\n", r.Kind, r.Status, r.CreatedAt)
 		if r.IssueURL != nil {
-			fmt.Fprintf(&b, "- Issue: %s\n", *r.IssueURL)
+			fmt.Fprintf(&b, "- Issue: <%s>\n", *r.IssueURL)
 		}
 		if r.Details != "" {
 			b.WriteString("\nWhat happened:\n\n")

@@ -108,11 +108,11 @@ export function problemInput(draft: ProblemDraft, diagnostics: () => ProblemDiag
 	return { kind: draft.kind, summary, details, diagnostics: draft.attach ? diagnostics() : null };
 }
 
-/** isIssueUrl: whether an issue's address is one the server takes (https, a host, no user part); "" clears it. */
+/** isIssueUrl: whether an issue's address is one the server takes (https, a host, no user part, no characters that break Markdown or HTML); "" clears it. */
 export function isIssueUrl(raw: string): boolean {
 	const s = raw.trim();
 	if (s === '') return true;
-	if (s.length > MAX_ISSUE_URL || /[\s\u0000-\u001f\u007f]/.test(s)) return false;
+	if (s.length > MAX_ISSUE_URL || /[\s\u0000-\u001f\u007f<>"'`[\](){}|^\\]/.test(s)) return false;
 	try {
 		const u = new URL(s);
 		return u.protocol === 'https:' && u.hostname !== '' && u.username === '' && u.password === '';
