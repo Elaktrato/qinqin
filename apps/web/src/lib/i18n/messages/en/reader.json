@@ -542,7 +542,7 @@
 	"reader.story.tooFew": "A story needs at least {min} words you have reviewed. Study a few cards first.",
 	"reader.story.topic": "Topic (optional)",
 	"reader.story.topicHint": "For example: a trip to the market, my cat, a rainy day.",
-	"reader.story.topicTooLong": "Keep the topic under {max} characters.",
+	"reader.story.topicTooLong": "Keep the topic to {max} characters or fewer.",
 	"reader.story.words": "Words to use",
 	"reader.story.write": "Write the story",
 	"reader.story.writing": "Writing…",

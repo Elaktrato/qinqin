@@ -39,7 +39,7 @@
 			"want": [{ "written": "好" }]
 		},
 		{
-			"name": "a pinned reading goes along, the first one met wins",
+			"name": "a pinned reading goes along, the soonest card's with one wins",
 			"note": "The reading of the word's soonest card that has one; trimmed written forms.",
 			"max": 12,
 			"cards": [
@@ -89,7 +89,7 @@
 		},
 		{
 			"name": "an inflected form the model named",
-			"note": "A form counts when the story contains it, it starts with the word's first character and the word was asked for.",
+			"note": "A form counts when the story contains it, it starts with the word's stem (its first half, at least one character, at most all but the last) and the word was asked for.",
 			"words": ["食べる", "犬", "猫"],
 			"text": "パンを食べた。",
 			"used": [
