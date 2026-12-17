@@ -349,6 +349,10 @@ describe('WritingCard answered by typing', () => {
 		cleanup();
 		renderTyped();
 		const again = await screen.findByLabelText('Type the word');
+		// Moving around the empty field (arrows, Tab, Alt+H) keeps the way back; an input method's key ends it.
+		await fireEvent.keyDown(again, { key: 'ArrowLeft' });
+		await fireEvent.keyDown(again, { key: 'h', altKey: true });
+		expect(screen.getByRole('button', { name: 'Draw instead' })).toBeTruthy();
 		await fireEvent.keyDown(again, { key: 'Process', keyCode: 229 });
 		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
 	});

@@ -662,9 +662,9 @@
 	"flashcards.writing.shown": "Hier ist das Wort.",
 	"flashcards.writing.strokeAccepted": "Strich angenommen, noch {count}.",
 	"flashcards.writing.strokeHint": "Hinweis für den nächsten Strich",
-	"flashcards.writing.typeInstead": "Stattdessen tippen",
+	"flashcards.writing.typeInstead": "Stattdessen eintippen",
 	"flashcards.writing.wordLabel": "Das zu schreibende Wort; Kästchen markieren die Zeichen, die du schreibst",
-	"flashcards.writing.wordLabelTyped": "Das zu schreibende Wort; Kästchen markieren die Zeichen, die du tippst",
+	"flashcards.writing.wordLabelTyped": "Das zu schreibende Wort; Kästchen markieren die Zeichen, die du eintippst",
 	"flashcards.writing.written": "Geschrieben: {word}",
 	"flashcards.writing.wrongStroke": "Nicht dieser Strich. Fehler: {count}."
 }

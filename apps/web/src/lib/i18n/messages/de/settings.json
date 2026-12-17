@@ -1023,7 +1023,7 @@
 	"settings.writing.draw": "Zeichen von Hand schreiben",
 	"settings.writing.drawNote": "Strich für Strich auf dem Schreibfeld; jeder Strich wird geprüft.",
 	"settings.writing.title": "Schreibkarten",
-	"settings.writing.type": "Wort tippen",
+	"settings.writing.type": "Wort eintippen",
 	"settings.writing.typeNote": "Mit der Tastatur oder einer Eingabemethode (Pinyin, Kana), etwa mit einem Screenreader oder wenn dir das Schreiben von Hand schwerfällt. Jedes Zeichen wird geprüft; eine Karte kann trotzdem zum Schreiben von Hand wechseln.",
 	"settings.zone.failed": "Die Zeitzone ließ sich nicht ändern. Versuch es noch einmal.",
 	"settings.zone.matches": "{count, plural, one {# Zeitzone passt.} other {# Zeitzonen passen.}}",
