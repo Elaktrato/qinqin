@@ -6,6 +6,7 @@
 import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
 
 import { instantOf, isValidReview, sortedReviews } from './reviewOrder';
+import { soonerSchedule } from './sooner';
 import { weightsKey } from './fsrsParams';
 import { feedInstants, type StudyClock } from './studyClock';
 import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
@@ -225,7 +226,8 @@ export function scheduleIndex(
 	for (const card of cards) {
 		const history = byCard.get(card.id);
 		if (history === undefined) continue;
-		const result = schedule(card.id, history, asOf, w, clock);
+		// A word missed in a sentence dictation brings the card forward (study/sooner.json).
+		const result = soonerSchedule(card, schedule(card.id, history, asOf, w, clock), history);
 		if (result !== null) index.set(card.id, result);
 	}
 	return index;

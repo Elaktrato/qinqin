@@ -28,9 +28,34 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Talk out loud with the conversation partner.** In Journal → Talk with the AI, **Speak your reply** records up to a
+  minute, has the provider that checks pronunciation write it down into your message to check and send, and the
+  partner's answer to a spoken message is read aloud; every reply has a play button (new route
+  `POST /api/hearing/transcribe`).
+- **Sentence dictation.** Practice has a new drill: it plays the sentences you saved (in the reader, a video, a
+  grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
+  sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
+  reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
+
+- **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
+  (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
+  tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
+  with `qinqin seed`.
+- **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
+  the same areas with the same legend, and the browser remembers your choice.
+- **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
+  data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
+  and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
+  AI** turns it into a short note in your interface language.
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+- **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
+  library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
+  Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
+  one), and **Read** to open an article as a library text with lookups, highlights and Read next. The server fetches a
+  feed only when you open it, through the same network guard as the web page import; reading feeds needs **Upload
+  books and texts**.
 
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
@@ -181,9 +206,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Writing cards can be typed.** For a learner who cannot draw (keyboard only, a screen reader, low dexterity),
+  Settings → Study → More study options → **Writing cards** → **Type the word** answers every writing card by typing
+  the word with a keyboard or an input method; **Type instead** switches a single card before a stroke is drawn, also
+  when the pad could not load the first character. Each character is checked and the answer marks the wrong ones. A new wiki
+  page, [Accessibility](https://github.com/Elaktrato/qinqin/wiki/Accessibility), lists what qinqin offers, how to
+  study without a mouse and the known limits.
 - **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
   the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
   **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
+- **Every API route is documented, generated from the code.** The new wiki pages
+  [API endpoints](https://github.com/Elaktrato/qinqin/wiki/API-Endpoints) and
+  [API types](https://github.com/Elaktrato/qinqin/wiki/API-Types) say what each route does, who may call
+  it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
+  clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
+  CI fails on a route without a description.
 
 ## Security
 

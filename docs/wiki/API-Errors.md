@@ -155,8 +155,8 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `key_undecryptable` | 409 | AI routes: the stored key was sealed with another QINQIN_SECRET and cannot be read; enter it again. |
 | `in_flight` | 409 | AI routes: another AI request of this user is still running. |
 | `no_speech` | 409 | POST /api/ai/speech: the chosen provider has no speech output (#301). Use the device voice or choose OpenAI or Google Gemini. |
-| `no_hearing` | 409 | GET and POST /api/hearing: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
-| `no_hearing_server` | 409 | GET and POST /api/hearing: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
+| `no_hearing` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe: none of the providers the person may use can transcribe speech (#430): no OpenAI or Google Gemini key, and no custom endpoint with a transcription model. The page offers the on-device feedback only. |
+| `no_hearing_server` | 409 | GET and POST /api/hearing, POST /api/hearing/transcribe: as no_hearing, for a person whose groups do not allow their own AI keys (#430): the server's provider cannot transcribe speech, so the page points to the administrator. |
 | `no_vision` | 409 | POST /api/journal/photos/{id}/transcribe: the active model cannot read photos; the message names model and provider. Offer offline reading. |
 | `unknown_provider` | 404 | AI routes: no provider with that id. |
 | `invalid_model` | 422 | The model id is empty or not letters, digits and . _ : / @ - (at most 200 characters). |
@@ -174,9 +174,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `empty` | 422 | Journal review or ideas: there is no text to work with. Conversation partner and follow-up questions: the message or question is blank. Comprehension questions: the passage, or the answer judged, is blank. |
 | `photo_too_large` | 413 | POST /api/journal/photos: the photo is larger than 10 MB. POST /api/account/avatar and POST /api/admin/branding/logo: the picture is larger than 5 MB. |
 | `unsupported_image` | 415 | POST /api/journal/photos, POST /api/account/avatar and POST /api/admin/branding/logo: not a JPEG, PNG or WebP image (judged by the content; SVG and GIF are not). |
-| `unsupported_audio` | 415 | POST /api/hearing: not a 16 kHz mono 16-bit PCM WAV (judged by the content, #430). |
-| `recording_too_long` | 413 | POST /api/hearing: the recording is longer than 15 seconds or larger than 481,024 bytes (#430). |
-| `recording_too_short` | 422 | POST /api/hearing: the recording is shorter than 0.3 seconds (#430). |
+| `unsupported_audio` | 415 | POST /api/hearing and /api/hearing/transcribe: not a 16 kHz mono 16-bit PCM WAV (judged by the content, #430). |
+| `recording_too_long` | 413 | POST /api/hearing: the recording is longer than 15 seconds or larger than 481,024 bytes; POST /api/hearing/transcribe: longer than 60 seconds or larger than 1,921,024 bytes (#430). |
+| `recording_too_short` | 422 | POST /api/hearing and /api/hearing/transcribe: the recording is shorter than 0.3 seconds (#430). |
 | `animated_image` | 415 | POST /api/account/avatar and POST /api/admin/branding/logo: an animated picture (APNG or animated WebP); only still pictures can be a profile picture or a logo. |
 | `image_too_large` | 422 | POST /api/journal/photos and POST /api/recognize: the picture has more than 25 megapixels or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). POST /api/account/avatar and POST /api/admin/branding/logo: more than 25 megapixels, more than 8192 pixels a side or more than 100 MiB decoded (a 16-bit picture of more than 12.5 megapixels). |
 | `conversation_full` | 409 | Journal conversation partner: the conversation holds the maximum of 50 messages; save it or start a new one. |
@@ -229,8 +229,9 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `import_unsupported` | 415 | POST /api/library/import: not a text, epub or subtitle file (a binary file), or the web page has a content type the import does not read (library/import.json). |
 | `import_encoding` | 422 | POST /api/library/import: the text file is in no encoding the server recognises (UTF-8, UTF-16 with a byte order mark, Shift_JIS, EUC-JP, GB18030, Big5); save it as UTF-8. |
 | `import_empty` | 422 | POST /api/library/import: the text, subtitles or page hold no Chinese or Japanese text (no Han, no kana). |
-| `url_blocked` | 422 | POST /api/library/import kind url: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
-| `fetch_failed` | 502 | POST /api/library/import kind url: the page could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `url_blocked` | 422 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the address is not an absolute http(s) URL without login, or it (or a redirect) points at an address the network guard refuses: link-local, metadata, unspecified or multicast always, private ones unless QINQIN_IMPORT_ALLOW_PRIVATE is set. |
+| `fetch_failed` | 502 | POST /api/library/import kind url, POST /api/library/feeds/read and /import: the page or feed could not be fetched (no answer, more than 20 seconds, more than 5 redirects, or a status other than 2xx). The message never carries the address. |
+| `feed_unreadable` | 422 | POST /api/library/feeds/read and /import: the address is neither an RSS or Atom feed nor a web page that announces one (library/feeds.json). |
 | `book_exists` | 409 | The book is already in this workspace's library. |
 | `bookmark_limit` | 409 | The book already has the maximum number of bookmarks (200). |
 | `highlight_limit` | 409 | The book already has the maximum number of highlights (2000). |

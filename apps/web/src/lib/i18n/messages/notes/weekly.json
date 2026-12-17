@@ -1,4 +1,12 @@
 {
+	"weekly.coach.days": "{active} is the number of days studied this week.",
+	"weekly.coach.intro": "Leeches are cards you keep forgetting; use the same word as the flashcards' leech filter.",
+	"weekly.coach.journal": "{category} is a correction category (\"grammar\", \"word choice\", \"spelling\", \"style\", \"other\") as the journal names it.",
+	"weekly.coach.leeches": "{words} is a list of up to three words in the studied language (\"学习, 认识 and 已经\").",
+	"weekly.coach.notebook": "{group} is the name of the notebook's biggest group (\"Words\", \"Tones\", \"Grammar\"…), {inGroup} how many items it has.",
+	"weekly.coach.planBehind": "The study plan is behind; {level} is the target (\"HSK 4\"), {date} its day (\"1 March\").",
+	"weekly.coach.write": "Button: an AI provider turns the points into a short note.",
+	"weekly.coach.written": "{model} is the AI model's name.",
 	"weekly.compare.fewerBefore": "A completed past week compared with the week before it; {count} is a formatted number.",
 	"weekly.compare.lessTimeBefore": "A completed past week compared with the week before it; {time} is a format.duration text.",
 	"weekly.compare.moreBefore": "A completed past week compared with the week before it; {count} is a formatted number.",

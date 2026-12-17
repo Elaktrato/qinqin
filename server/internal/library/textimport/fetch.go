@@ -31,7 +31,12 @@ type Fetcher struct {
 	Resolver *net.Resolver // nil: the default resolver
 	Timeout  time.Duration // 0: FetchTimeout
 	MaxBytes int64         // 0: MaxBytes
+	// Accept is the Accept header; "" asks for a web page.
+	Accept string
 }
+
+// pageAccept is the Accept header of a page fetch.
+const pageAccept = "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5"
 
 // Page is a fetched page.
 type Page struct {
@@ -106,7 +111,11 @@ func (f *Fetcher) Fetch(ctx context.Context, raw string) (Page, error) {
 		return Page{}, fmt.Errorf("%w: request", ErrBlocked)
 	}
 	req.Header.Set("User-Agent", "qinqin-text-import/1")
-	req.Header.Set("Accept", "text/html,application/xhtml+xml,text/plain;q=0.9,*/*;q=0.5")
+	accept := f.Accept
+	if accept == "" {
+		accept = pageAccept
+	}
+	req.Header.Set("Accept", accept)
 	resp, err := f.client().Do(req)
 	if err != nil {
 		switch {

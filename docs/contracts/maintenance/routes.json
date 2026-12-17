@@ -614,6 +614,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/dictation/sentences",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/dictionaries",
 			"class": "read"
 		},
@@ -895,6 +899,10 @@
 		},
 		{
 			"pattern": "GET /api/library/books/{id}/shared-highlights",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/library/feeds/suggested",
 			"class": "read"
 		},
 		{
@@ -1682,6 +1690,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/hearing/transcribe",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"class": "write"
 		},
@@ -1748,6 +1760,14 @@
 		{
 			"pattern": "POST /api/library/books/{id}/highlights",
 			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/feeds/import",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/library/feeds/read",
+			"class": "read"
 		},
 		{
 			"pattern": "POST /api/library/import",
@@ -1855,6 +1875,10 @@
 		},
 		{
 			"pattern": "POST /api/translation/prompts/ai",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/weekly/coach",
 			"class": "write"
 		},
 		{

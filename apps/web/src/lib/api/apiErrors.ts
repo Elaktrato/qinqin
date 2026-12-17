@@ -243,6 +243,7 @@ export const API_ERROR_KEYS: Readonly<Record<string, MessageKey>> = {
 	import_empty: 'apiError.importEmpty',
 	url_blocked: 'apiError.urlBlocked',
 	fetch_failed: 'apiError.fetchFailed',
+	feed_unreadable: 'apiError.feedUnreadable',
 	book_exists: 'apiError.bookExists',
 	bookmark_limit: 'apiError.bookmarkLimit',
 	highlight_limit: 'apiError.highlightLimit',

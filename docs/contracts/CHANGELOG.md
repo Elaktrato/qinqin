@@ -5,6 +5,54 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
+
+## Writing cards answered by typing (contract 195)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
+## News and feeds in the reader (contract 194)
+
+- **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),
+  `POST /api/library/feeds/read` `{url, refresh}` (an RSS or Atom feed, or the one a page announces, read through the
+  network guard and kept in memory per user for 30 minutes) and `POST /api/library/feeds/import`
+  `{workspaceId, url, key}` (one item as a book of source `feed`, source id the item's key). Both POST routes are
+  gated by `uploadTexts` (`group-permissions/keys.json`).
+- **New fixture `library/feeds.json`**: the parse rule (RSS 0.9x, 1.0, 2.0 and Atom; links, dates, summaries, item
+  keys, the full-text threshold), the limits, the levels and the workspace-settings key `readerFeeds`
+  (`settings/workspace-settings.json`).
+- **New error code `feed_unreadable`** (422); `url_blocked` and `fetch_failed` also answer the feed routes.
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
+
 ## Progress: recall by card type and known words over time (contract 192)
 
 - **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the

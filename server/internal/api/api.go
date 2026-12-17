@@ -22,6 +22,7 @@ import (
 	"qinqin/internal/groups"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
+	"qinqin/internal/library/feeds"
 	"qinqin/internal/library/sources"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
@@ -287,6 +288,7 @@ func newServer(sqlDB *sql.DB, dataDir string, srcs []sources.Source, opts ...Opt
 	s.adminArea = &adminAPI{server: s}
 	s.socialArea = &socialAPI{server: s}
 	s.studyArea = &studyAPI{server: s}
+	s.studyArea.feeds = feeds.NewCache(s.now)
 	s.dictArea = &dictAPI{server: s}
 	s.fetchArea = &adminFetchAPI{server: s}
 	s.speechArea = &speechAPI{server: s}
@@ -525,6 +527,8 @@ func readBodyErr(w http.ResponseWriter, r *http.Request, limit int64) ([]byte, e
 	return io.ReadAll(http.MaxBytesReader(w, r.Body, limit))
 }
 
+// handleHealthz serves GET /healthz: the liveness check for load balancers and container health
+// checks; always 200 with the text ok, no session needed.
 func handleHealthz(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write([]byte("ok"))
 }

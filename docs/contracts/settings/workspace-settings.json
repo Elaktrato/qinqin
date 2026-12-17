@@ -107,10 +107,22 @@
    "owner": "apps/web/src/lib/features/flashcards/cards/dictation.ts"
   },
   {
+   "key": "writing",
+   "shape": "object: {answer: \"draw\" | \"type\"}",
+   "default": "answer draw; anything but \"type\" is draw; see cards/writing-typed.json",
+   "owner": "apps/web/src/lib/features/flashcards/cards/writingTyped.ts"
+  },
+  {
    "key": "readNext",
    "shape": "object: {target: integer 90..98}",
    "default": "target 95; a number is rounded and clamped, anything else is 95; see readnext/target.json",
    "owner": "apps/web/src/lib/features/reader/readNext/target.ts"
+  },
+  {
+   "key": "readerFeeds",
+   "shape": "object: {feeds: array of {url: http(s) address, title: string up to 300 characters}, at most 20}",
+   "default": "no feeds; entries without an http(s) url are dropped, a repeated url kept once; see library/feeds.json settings",
+   "owner": "apps/web/src/lib/features/reader/feeds/feedList.ts"
   },
   {
    "key": "readAloud",

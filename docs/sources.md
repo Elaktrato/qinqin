@@ -38,7 +38,7 @@ it is a local copy; it is never in a data package or a backup and never shown to
 `server/internal/yomitan/testdata/fixture/`, written for the tests and dedicated to the public domain (CC0 1.0).
 
 The repository bundles four upstream dictionaries (and a short-meanings dictionary from OpenJLPT), one frequency list and
-four level lists (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words) under `plugins/data/` (the large ones as remote packs, fetched by `make data` and by the image build) so that the
+five level lists from outside sources (HSK 3.0 characters, HSK 3.0 words, JLPT kanji, JLPT words, Kanji Kentei levels) under `plugins/data/` (the large ones as remote packs, fetched by `make data` and by the image build) so that the
 Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 
 **Japanese**
@@ -49,6 +49,7 @@ Docker image, or a checkout after `make data`, seeds offline (`qinqin seed`):
 | **JMdict** (`jmdict`) | Japanese–English words and meanings; its priority and usually-kana tags rank homophones in the Reader | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/ |
 | **Jiten frequency list** (`jiten-frequency`) | Japanese word frequency ranks that order lookup results | CC BY-SA 4.0 (Jitensoft) | https://jiten.moe/frequency-dictionaries |
 | **Jōyō kanji by school grade** (`joyo-grades`), derived from KANJIDIC2 | The 2,136 jōyō kanji by school grade (Grade 1–6, Secondary) | CC BY-SA 4.0 (EDRDG) | https://www.edrdg.org/wiki/index.php/KANJIDIC_Project |
+| **Kanji Kentei (漢検) levels** (`kanken-kanji`), from the Rust crate "kanji" 2.0.0, ordered by KANJIDIC2 frequency | 5,831 kanji by Kanji Kentei level, 10級 to 1級 (準1級 and 1級 unverified) | CC BY-SA 4.0 (EDRDG, for the order); the level lists MIT (© Colin Woodbury) | https://crates.io/crates/kanji/2.0.0 |
 | **JLPT kanji (approximate)** (`jlpt-kanji`), Jonathan Waller's levels via OpenJLPT, gaps filled from KANJIDIC2 | Kanji by approximate JLPT level N5–N1 | CC BY-SA 4.0 (OpenJLPT, EDRDG); Waller's levels CC BY (credit tanos.co.uk) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
 | **JLPT words (approximate)** (`jlpt-words`), Jonathan Waller's levels via OpenJLPT, a reviewed core list, and qinqin's estimate (Jiten ranks, JMdict, `jlpt-kanji`) for the rest | 9,997 words by approximate JLPT level ≈ N5–≈ N1 (no official list since 2010) | CC BY-SA 4.0 (adapts OpenJLPT, the Jiten ranks and JMdict; Waller's levels CC BY, credit tanos.co.uk; the core list CC BY 4.0, qinqin contributors) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT, `scripts/prepare-jlpt-words.mjs` |
 | **Short meanings (JLPT words, Waller via OpenJLPT)** (`ja-glosses-openjlpt`), a short-meanings dictionary | Waller's short English meanings of 7,697 JLPT words (99 corrected by qinqin, #383), shown first on Japanese cards and in the lookup popup (JMdict in full on the entry page) | CC BY-SA 4.0 (OpenJLPT); Waller's glosses CC BY (credit tanos.co.uk), some repaired from JMdict (EDRDG, CC BY-SA 4.0) | https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/, https://github.com/evanclan/OpenJLPT |
@@ -80,7 +81,7 @@ Each bundled upstream pack directory carries its `manifest.json` (including `lic
 `LICENSE-KANJIDIC2` for its derived levels), and credits
 (`ATTRIBUTION.md`); `es-demo` is an exception: it has only its
 `manifest.json` and `dictionary.json` (a tiny demo dictionary written for this
-project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
+project; its licence and attribution are in the manifest); `joyo-grades` and `tgh-chars` carry copies of the KANJIDIC2 and Unihan licences; `kanken-kanji` carries the KANJIDIC2 licence as `LICENSE` and the standard MIT text with the crate's author as `LICENSE-kanji-crate`; `hsk-words` and `hsk-chars` have no `LICENSE`, as no
 reuse licence is granted for them; their `ATTRIBUTION.md` gives the CTI Legal
 Notice terms instead. The dictionary files are redistributed **unmodified**;
 the download-and-bundle procedure lives in `scripts/fetch-seeds.sh`. The level
@@ -502,9 +503,9 @@ from 說文解字 (the Xu Xuan edition) and clerical forms from 隸辨 and Han m
 
 Dictionary packs whose meanings are in German or Spanish rather than English (the manifest's `glossLanguage`).
 `server/tools/glosspacks` builds them and the `gloss-packs` workflow runs it (upstream is not reachable from every
-sandbox), uploading the packs and their release zips as artifacts. They become remote packs (#421) once a maintainer
-uploads the zips and pins them in `plugins/data/remote-packs.tsv`: **pinned version: pinned after the first CI build**
-(none is pinned yet).
+sandbox), uploading the packs and their release zips as artifacts. They are remote packs (#421): a maintainer uploads
+the zips and pins them in `plugins/data/remote-packs.tsv`. **Pinned version: data-2026-12-17 (JMdict of 2026-12-16,
+HanDeDict export of 2026-12-17).**
 
 | Pack | Provides | License | Upstream |
 |---|---|---|---|
@@ -705,7 +706,7 @@ Decompositions **not bundled**:
 
 The character map groups by, and entries carry badges from, installed level
 schemes (the map reads each scheme's per-level characters from
-`GET /api/schemes/{id}/characters`). Six are bundled: two derived from bundled dictionaries (below), HSK 3.0 characters and
+`GET /api/schemes/{id}/characters`). Seven are bundled: two derived from bundled dictionaries (below), the Kanji Kentei levels from a pinned Rust crate (below), HSK 3.0 characters and
 words, generated by `scripts/prepare-hsk-syllabus.mjs` from the official syllabus (see "Chinese:
 HSK 3.0" below), and the approximate JLPT kanji and words, generated by `scripts/prepare-level-packs.mjs` and
 `scripts/prepare-jlpt-words.mjs` from OpenJLPT pinned by commit (a clone kept outside the repository), the bundled
@@ -732,6 +733,37 @@ byte.
   Copyright Act art. 13 (2), which supports the derived pack but is not needed
   as a source. Wikipedia's tables (CC BY-SA 4.0) were not used: editor-compiled
   and redundant with KANJIDIC2.
+- **Kanji Kentei (漢検) levels** (`kanken-kanji`, unit `character`; bundled): the
+  levels of the Japan Kanji Aptitude Test, 10級 80, 9級 160, 8級 200, 7級 202,
+  6級 193, 5級 191, 4級 313, 3級 284, 準2級 328, 2級 189, 準1級 1,159, 1級 2,532
+  (5,831 kanji). Levels: the `LEVEL_10` … `LEVEL_01` constants of
+  `src/exam_lists.rs` in the Rust crate [kanji 2.0.0](https://crates.io/crates/kanji/2.0.0)
+  by Colin Woodbury (MIT; source https://github.com/fosskers/rs-kanji, commit
+  `1cea075`; the file's SHA-256 is pinned in `scripts/prepare-kanken-levels.mjs`, which refuses any other file),
+  which follows the Japan Kanji Aptitude Testing Foundation's 2020 level tables.
+  Checked when it was chosen (2026-12-17): 10級 to 5級 equal the KANJIDIC2
+  school grades 1 to 6 exactly, 4級 to 2級 together are exactly the 1,110
+  secondary jōyō kanji, and the counts of 10級 to 2級 are the Foundation's.
+  Provenance of 準1級 and 1級: the crate's doc comment calls its 1級 list "the
+  official listing" but names no source, and the Foundation publishes no free
+  full list for 準1級 (about 3,000 kanji in all) or 1級 (about 6,000; its lists
+  are in the paid 漢検要覧), so those two levels are unverified and may be
+  transcribed from the Foundation's book; bundling them under the crate's MIT
+  grant is the project owner's decision (2026-12-17); a kanji the crate lists in both stays in 準1級 (396). 2級
+  also holds the jōyō table forms 𠮟 剝 塡 頰 beside the crate's 叱 剥 填 頬;
+  75 old forms the crate writes as CJK compatibility ideographs (U+FA19 for
+  神 …) are the same text as kanji the pack already lists (69 in easier levels, 6
+  in 準1級 itself) under Unicode normalisation (NFC), so they are not repeated, and 4 old forms KANJIDIC2
+  lacks (悅 敎 淸 靑) are left out, so the seed resolves every entry. Within a level kanji follow
+  KANJIDIC2's newspaper frequency, then code point, so the pack is shared under
+  CC BY-SA 4.0 (`LICENSE` is KANJIDIC2's; the crate ships no licence file,
+  only the SPDX tag `MIT` and its author in `Cargo.toml`, so
+  `LICENSE-kanji-crate` is the standard MIT text with that author). Generated by `scripts/prepare-kanken-levels.mjs <kanji-crate-dir>`
+  (download commands in its header) and checked against `joyo-grades` by
+  `scripts/prepare-kanken-levels.test.mjs`. Not used: the Haskell package
+  `kanji` 3.5.0 by the same author (lists from before the 2020 revision, and
+  a GPL header in a BSD-3 package). The list is not endorsed by the
+  Foundation; "漢検" is its name.
 - **Jonathan Waller's JLPT lists** (the levels of `jlpt-kanji` and `jlpt-words`): Jonathan Waller's JLPT
   Resources, the community N5–N1 lists most learning tools use (the site has been offline since December 2026; the
   link is the Wayback snapshot of 2025-11-14, https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/). The site's
@@ -1384,6 +1416,14 @@ dictionaries (CC-CEDICT, JMdict), which are not part of the files. They were **r
 not yet by a person** (two teachers and an adjudicator per language; notes: `texts/REVIEW.md`); `humanReviewed` stays
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
+
+## Suggested news feeds (Reader)
+
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese and Japanese news and reading
+feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server fetches a feed when the
+learner opens it, and an article becomes a book of that learner's library when they read it, as a web page import
+does (the book keeps the article's link and the feed's name). The articles belong to their publishers. Check the
+list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from `server/`).
 
 ## Reader text sources
 

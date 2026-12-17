@@ -612,6 +612,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/dictation/sentences",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/dictionaries",
 		"access": "public"
 	},
@@ -893,6 +897,10 @@
 	},
 	{
 		"pattern": "GET /api/library/books/{id}/shared-highlights",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/library/feeds/suggested",
 		"access": "user"
 	},
 	{
@@ -1680,6 +1688,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/hearing/transcribe",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},
@@ -1745,6 +1757,14 @@
 	},
 	{
 		"pattern": "POST /api/library/books/{id}/highlights",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/feeds/import",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/library/feeds/read",
 		"access": "user"
 	},
 	{
@@ -1853,6 +1873,10 @@
 	},
 	{
 		"pattern": "POST /api/translation/prompts/ai",
+		"access": "user"
+	},
+	{
+		"pattern": "POST /api/weekly/coach",
 		"access": "user"
 	},
 	{

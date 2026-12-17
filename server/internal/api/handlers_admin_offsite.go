@@ -135,7 +135,9 @@ func (s *adminAPI) writeOffsiteView(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handleGetOffsite serves GET /api/admin/offsite-backup.
+// handleGetOffsite serves GET /api/admin/offsite-backup: the off-site backup settings (S3 or
+// WebDAV, secrets never shown), what the environment allows, the state of the running, last and
+// next runs and the run history.
 func (s *adminAPI) handleGetOffsite(w http.ResponseWriter, r *http.Request) {
 	s.writeOffsiteView(w, r)
 }
