@@ -1012,6 +1012,7 @@ export interface ApiAnswers {
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
 	'POST /api/hearing': HearingAnswer;
+	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
 		picture: null;
@@ -6193,6 +6194,14 @@ export interface TokenInfo {
 export interface Total {
 	kind: string;
 	amount: number;
+}
+
+export interface Transcription {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
 }
 
 export interface Unit {
