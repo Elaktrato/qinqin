@@ -78,6 +78,16 @@
      "type": "drill.translation",
      "feature": "practice",
      "unit": "count"
+    },
+    {
+     "type": "drill.hear-tones",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.hear-pitch",
+     "feature": "practice",
+     "unit": "count"
     }
    ],
    "cells": [

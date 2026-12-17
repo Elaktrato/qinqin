@@ -366,7 +366,7 @@ func newHTTPServer(h http.Handler) *http.Server {
 }
 
 // version is sent in the User-Agent of requests to the text sources and
-// reported by GET /api/version; set it at build time with -ldflags "-X
+// reported by GET /api/version to signed-in users; set it at build time with -ldflags "-X
 // main.version=1.2.3" (see commit and buildDate in buildinfo.go).
 var version = "dev"
 

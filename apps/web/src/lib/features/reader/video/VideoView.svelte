@@ -19,7 +19,7 @@
 	import VideoPick from './VideoPick.svelte';
 	import VideoPlayer from './VideoPlayer.svelte';
 	import { durationOf, formatClock, lengthMatches, linesOf, openingLine, type VideoLine } from './video';
-	import { probeDuration } from './videoFile';
+	import { isAudioFile, probeDuration } from './videoFile';
 
 	let { id, at = null }: { id: number | null; at?: VideoLinePlace | null } = $props();
 
@@ -35,7 +35,7 @@
 	let loadError = $state('');
 	let notVideo = $state(false);
 	/** The video chosen on this device: its object URL and length. */
-	let chosen = $state.raw<{ url: string; durationMs: number } | null>(null);
+	let chosen = $state.raw<{ url: string; durationMs: number; audio: boolean } | null>(null);
 	let choosing = $state(false);
 	let chooseError = $state('');
 	let loadedFor = 0;
@@ -109,15 +109,15 @@
 		void load(want);
 	});
 
-	function setChosen(url: string | null, durationMs = 0): void {
+	function setChosen(file: File | null, durationMs = 0): void {
 		if (chosen) URL.revokeObjectURL(chosen.url);
-		chosen = url === null ? null : { url, durationMs };
+		chosen = file === null ? null : { url: URL.createObjectURL(file), durationMs, audio: isAudioFile(file) };
 	}
 
 	/** VideoPick made (or found) the video text: watch the chosen file with it, at its own address. */
 	function started(b: Book, file: File, durationMs: number): void {
 		book = b;
-		setChosen(URL.createObjectURL(file), durationMs);
+		setChosen(file, durationMs);
 		void goto(videoHref(b.id), { replace: true, reset: false });
 	}
 
@@ -137,7 +137,7 @@
 			chooseError = t('reader.video.unplayable');
 			return;
 		}
-		setChosen(URL.createObjectURL(file), ms);
+		setChosen(file, ms);
 	}
 
 	onDestroy(() => {
@@ -211,7 +211,7 @@
 			<p class="hint" role="note">{t('reader.video.stays')}</p>
 			<label class="file">
 				<span class="face">{t('reader.video.chooseVideo')}</span>
-				<input type="file" accept="video/*" disabled={choosing} onchange={chooseAgain} />
+				<input type="file" accept="video/*,audio/*" disabled={choosing} onchange={chooseAgain} />
 			</label>
 			{#if chooseError}<p class="error" role="alert">{chooseError}</p>{/if}
 			<a class="as-text" href={bookHref(book.id)}>{t('reader.video.readText')}</a>
@@ -219,7 +219,15 @@
 	{:else}
 		{#if mismatch}<p class="hint" role="status">{mismatch}</p>{/if}
 		{#key chosen.url}
-			<VideoPlayer {book} {lines} {at} src={chosen.url} workspaceId={studyWorkspaceId} clips={mismatch === ''} />
+			<VideoPlayer
+				{book}
+				{lines}
+				{at}
+				src={chosen.url}
+				audio={chosen.audio}
+				workspaceId={studyWorkspaceId}
+				clips={mismatch === ''}
+			/>
 		{/key}
 	{/if}
 </div>

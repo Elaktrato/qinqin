@@ -51,6 +51,19 @@ const (
 	MaxSpokenRunes  = 1000
 )
 
+// The limits of one piece of an audio file sent for automatic subtitles
+// (docs/contracts/hearing/hearing.json "subtitles"): the web app cuts the
+// sound at pauses into pieces of at most PieceMaxMillis.
+const (
+	PieceMaxMillis = 30000
+	// PieceMaxBytes is the largest piece: the header room and
+	// PieceMaxMillis of audio.
+	PieceMaxBytes = 1024 + PieceMaxMillis*SampleRate*2/1000
+	// MaxPieceRunes caps what is kept of a recogniser's answer for a piece
+	// (half a minute of fast speech is about 400 characters).
+	MaxPieceRunes = 1000
+)
+
 // ErrBadAudio is a recording that is not the WAV the route takes.
 var ErrBadAudio = errors.New("hearing: not a 16 kHz mono 16-bit PCM WAV")
 
@@ -71,6 +84,12 @@ func CheckWAV(b []byte) (int, error) {
 // MinMillis to MaxSpokenMillis long.
 func CheckSpokenWAV(b []byte) (int, error) {
 	return checkWAV(b, MaxSpokenMillis, MaxSpokenBytes)
+}
+
+// CheckPieceWAV is CheckWAV for a piece of an audio file sent for
+// subtitles: the same WAV, MinMillis to PieceMaxMillis long.
+func CheckPieceWAV(b []byte) (int, error) {
+	return checkWAV(b, PieceMaxMillis, PieceMaxBytes)
 }
 
 func checkWAV(b []byte, maxMillis, maxBytes int) (int, error) {
@@ -124,6 +143,12 @@ func Clean(s string) string {
 // CleanSpoken is Clean for a plain transcription: at most MaxSpokenRunes.
 func CleanSpoken(s string) string {
 	return clean(s, MaxSpokenRunes)
+}
+
+// CleanPiece is Clean for the text of a piece sent for subtitles, at most
+// MaxPieceRunes.
+func CleanPiece(s string) string {
+	return clean(s, MaxPieceRunes)
 }
 
 func clean(s string, limit int) string {

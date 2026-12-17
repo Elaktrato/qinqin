@@ -7,7 +7,7 @@ The Reader (`/reader`, in the main navigation) is part of the app; you can switc
 The Reader takes Chinese and Japanese books; in a workspace of another language the library says so.
 
 - **Add an epub** (up to 20 MiB), or a [PDF](#a-pdf). Books go to the current workspace's library and must be in its language ("Books go to this workspace's library and must be in Chinese. A file that does not declare its language is read as Chinese."). A Chinese book cannot go into a Japanese workspace; the page asks you to switch. The same epub may live in several workspaces as separate copies.
-- **Browse graded readers and public-domain texts** (the link under Add an epub, `/reader/sources`): one tab per source, **Graded readers**, Aozora Bunko (public domain works only) and Project Gutenberg (public domain in the USA). The first source serving the workspace language is selected, so Chinese and Japanese workspaces open on the graded readers.
+- **Browse graded readers and public-domain texts** (the link under Add an epub, `/reader/sources`): one tab per source that holds texts in the workspace language: **Graded readers**, Aozora Bunko (public domain works only; Japanese workspaces only) and Project Gutenberg (public domain in the USA). The first of them is selected, so Chinese and Japanese workspaces open on the graded readers; a link to a source the workspace language does not have opens that first tab instead.
   - **Graded readers** (#231): short stories, everyday dialogues and simple informational texts written for qinqin, five for each level: ≈ HSK 1–4 (Chinese, the HSK 3.0 word list) and ≈ N5–N3 (Japanese, the estimated JLPT list). The tab lists every text of the workspace language with a **Level** filter; each shows its level, kind (story, dialogue, information), length in characters and "Reviewed by agents" (teacher agents reviewed them, the owner has not yet), and **N new words**: the few words above the level, with their reading (hidden when the workspace hides that romanisation) and an English meaning. **Read** adds the text to the library as a one-chapter book and opens it; a text already in the library shows **Open it**. Every text is checked against its level by the server's segmenter: at least 95 % of its words (not counting particles and names) are at or below the level, at most 6 distinct words are above it, all of them glossed, and the text does not already fit the level below. The texts are CC BY 4.0 and credited on the Sources page; format and rule: `docs/contracts/graded/`.
   - **Suggestions for today** (Aozora and Gutenberg): 12 works, the same all day (they are chosen by your date); **Shuffle** draws another set. The first visit downloads the catalogue, which can take a moment.
   - **Search** ("Title, author, or romaji / pinyin") matches title and author as written, and also by reading: romaji for Aozora (`tokyo`, `Tōkyō` and `toukyou` find 東京) and pinyin for Gutenberg's Chinese works (`hong lou meng`, `hóng-lóu-mèng`). The matching reading is shown under the hit ("Matched reading: …"); written-form matches come first. A reading query needs at least 3 letters after long vowels are folded (`tou` is too short).
@@ -17,7 +17,7 @@ The Reader takes Chinese and Japanese books; in a workspace of another language 
 
 Imports run on the server, one work per request, from an allow-list of hosts. Each imported book keeps its source credit (Aozora's 底本 edition; Gutenberg's public-domain note). A server behind a mandatory outbound proxy cannot import from sources (uploads still work).
 
-A video with its subtitle file opens on the [video page](Video) (**Add text → Watch a video with subtitles**): the video stays on your device, the subtitles become a video text in the library, and its words are looked up as here.
+A video or audio file with its subtitle file opens on the [video page](Video) (**Add text → Watch a video or listen to audio with subtitles**), which can also write the subtitles automatically: the file stays on your device, the subtitles become a video text in the library, and its words are looked up as here.
 
 A text sent from Search's [photo lookup](Searching-and-entries#look-up-from-a-photo) (**Send to Reader**) is an imported text like a pasted one, titled by its first line; the photo it was read from is kept **on that device only** and shown on its first page behind **Show the photo** (not on other devices, not in backups; deleted with the text from that device's library and on sign-out).
 
@@ -80,6 +80,23 @@ through their RSS or Atom feeds, in Chinese and Japanese workspaces.
 - Every fetch goes through the server's network guard like the web page import (no private addresses unless the
   administrator allows them with `QINQIN_IMPORT_ALLOW_PRIVATE`, at most 4 MB a feed, one fetch at a time per person).
   Reading feeds needs the group permission **Upload books and texts**.
+
+## A story from your words
+
+**Story** (a tile on the library page, `/reader/story`) has your AI provider write a short story around the words you
+review next, so you meet them in context before their cards come up.
+
+- The page lists up to 12 words: those of your reviewed cards, soonest due first (due now, then the next ones), one
+  entry a word, with the reading a card is pinned to. New cards, suspended cards and cards of deleted decks are left
+  out. Untick the words you do not want; a story needs at least two.
+- Pick a **Level** (Beginner to Advanced: the story's length and grammar follow it) and, if you like, a **Topic**.
+  **Write the story** sends only the words, their readings, the level, the topic, the workspace's language and your
+  journal's explanation language (for the title's translation).
+- The story is saved in your library as a text of the workspace and opens in the reader, with lookups, read-aloud,
+  highlights and **Check my understanding**. Its credits list the words it was written around; its author line is the
+  title in your journal's explanation language. Delete it as any other text.
+- It needs a usable AI key (your own, or the server's when your administrator allows it) and the group permission
+  **Upload books and texts**; it counts against your storage quota like any other text.
 
 ## Looking words up
 
