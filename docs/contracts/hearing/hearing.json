@@ -10,6 +10,9 @@
   "maxTextRunes": 100,
   "maxReadingRunes": 800,
   "maxHeardRunes": 200,
+  "maxSpokenMillis": 60000,
+  "maxSpokenBytes": 1921024,
+  "maxSpokenRunes": 1000,
   "hearPerHour": 120
  },
  "statuses": [

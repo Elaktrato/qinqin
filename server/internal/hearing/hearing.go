@@ -42,6 +42,13 @@ const (
 	MaxReadingRunes = 8 * MaxTextRunes
 	// MaxHeardRunes caps what is kept of a recogniser's answer.
 	MaxHeardRunes = 200
+	// MaxSpokenMillis, MaxSpokenBytes and MaxSpokenRunes are the limits of
+	// a plain transcription (POST /api/hearing/transcribe): a reply spoken
+	// in a conversation with the AI partner, so up to a minute of speech
+	// and as many code points as a conversation message holds.
+	MaxSpokenMillis = 60000
+	MaxSpokenBytes  = 1024 + MaxSpokenMillis*SampleRate*2/1000
+	MaxSpokenRunes  = 1000
 )
 
 // ErrBadAudio is a recording that is not the WAV the route takes.
@@ -57,7 +64,17 @@ var (
 // mono, 16 kHz, 16-bit, with one data chunk of MinMillis to MaxMillis.
 // It answers the length in milliseconds.
 func CheckWAV(b []byte) (int, error) {
-	if len(b) < 12 || len(b) > MaxBytes || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
+	return checkWAV(b, MaxMillis, MaxBytes)
+}
+
+// CheckSpokenWAV is CheckWAV for a plain transcription: the same format,
+// MinMillis to MaxSpokenMillis long.
+func CheckSpokenWAV(b []byte) (int, error) {
+	return checkWAV(b, MaxSpokenMillis, MaxSpokenBytes)
+}
+
+func checkWAV(b []byte, maxMillis, maxBytes int) (int, error) {
+	if len(b) < 12 || len(b) > maxBytes || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
 		return 0, ErrBadAudio
 	}
 	fmtOK := false
@@ -87,7 +104,7 @@ func CheckWAV(b []byte) (int, error) {
 			switch {
 			case ms < MinMillis:
 				return ms, ErrTooShort
-			case ms > MaxMillis:
+			case ms > maxMillis:
 				return ms, ErrTooLong
 			}
 			return ms, nil
@@ -101,6 +118,15 @@ func CheckWAV(b []byte) (int, error) {
 // show: valid UTF-8, NFC, no control, format or private-use characters,
 // white space collapsed to one space and trimmed, at most MaxHeardRunes.
 func Clean(s string) string {
+	return clean(s, MaxHeardRunes)
+}
+
+// CleanSpoken is Clean for a plain transcription: at most MaxSpokenRunes.
+func CleanSpoken(s string) string {
+	return clean(s, MaxSpokenRunes)
+}
+
+func clean(s string, limit int) string {
 	s = norm.NFC.String(strings.ToValidUTF8(s, ""))
 	var b strings.Builder
 	space, n := false, 0
@@ -112,11 +138,11 @@ func Clean(s string) string {
 		case unicode.IsControl(r), unicode.Is(unicode.Cf, r), unicode.Is(unicode.Co, r), r == utf8.RuneError:
 			continue
 		}
-		if n >= MaxHeardRunes {
+		if n >= limit {
 			break
 		}
 		if space {
-			if n+1 >= MaxHeardRunes {
+			if n+1 >= limit {
 				break
 			}
 			b.WriteByte(' ')

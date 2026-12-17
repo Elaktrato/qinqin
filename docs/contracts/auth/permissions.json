@@ -2747,6 +2747,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/hearing/transcribe",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"access": "user",
 			"token": null,
@@ -2922,6 +2928,12 @@
 			"access": "user",
 			"token": null,
 			"owner": "self"
+		},
+		{
+			"pattern": "POST /api/reader/story",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
 		},
 		{
 			"pattern": "POST /api/recognize",

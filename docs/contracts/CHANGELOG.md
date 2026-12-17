@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
+
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
 ## Sentence dictation (contract 197)
 
 - **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,

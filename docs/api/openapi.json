@@ -14374,6 +14374,50 @@
 				],
 				"type": "object"
 			},
+			"StoryAnswer": {
+				"properties": {
+					"book": {
+						"$ref": "#/components/schemas/Book"
+					},
+					"used": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"missed": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"book",
+					"used",
+					"missed",
+					"provider",
+					"model"
+				],
+				"type": "object"
+			},
+			"StoryWordIn": {
+				"properties": {
+					"written": {
+						"type": "string"
+					},
+					"reading": {
+						"type": "string"
+					}
+				},
+				"type": "object"
+			},
 			"Streak": {
 				"properties": {
 					"current": {
@@ -15066,6 +15110,33 @@
 				"required": [
 					"kind",
 					"amount"
+				],
+				"type": "object"
+			},
+			"Transcription": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"providerName": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provider",
+					"providerName",
+					"model",
+					"source"
 				],
 				"type": "object"
 			},
@@ -35444,6 +35515,41 @@
 				"x-qinqin-owner": "workspace"
 			}
 		},
+		"/api/hearing/transcribe": {
+			"post": {
+				"description": "Serves POST /api/hearing/transcribe (multipart: file, a 16 kHz mono WAV of at most 60 s; workspace): a reply the learner spoke in a conversation with the AI partner, written down by the same provider and lane as a check (hearingChoice, hearFresh) and answered as text, nothing compared. The web app puts it in the message field, where the learner reads and sends it; nothing is stored here.",
+				"operationId": "post_api_hearing_transcribe",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Transcription"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A reply the learner spoke in a conversation with the AI partner, written down by the same provider…",
+				"tags": [
+					"hearing"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
 		"/api/image-packs": {
 			"get": {
 				"description": "Serves GET /api/image-packs: the installed images packs with their terms and counts, for the Sources page. Public.",
@@ -41295,6 +41401,70 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/reader/story": {
+			"post": {
+				"description": "Serves POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}: a story around the words, kept as a book of the workspace (201).",
+				"operationId": "post_api_reader_story",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"workspaceId": {
+										"type": "number"
+									},
+									"level": {
+										"type": "string"
+									},
+									"words": {
+										"items": {
+											"$ref": "#/components/schemas/StoryWordIn"
+										},
+										"type": "array"
+									},
+									"topic": {
+										"type": "string"
+									},
+									"explanationLanguage": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/StoryAnswer"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A story around the words, kept as a book of the workspace (201)",
+				"tags": [
+					"reader"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
 			}
 		},
 		"/api/recognize": {
