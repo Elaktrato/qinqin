@@ -7,11 +7,20 @@ import { ANALYSIS_RATE, resample } from './resample';
 export const HEARING_RATE = ANALYSIS_RATE;
 export const HEARING_MIN_MS = 300;
 export const HEARING_MAX_MS = 15_000;
+/** The longest spoken reply POST /api/hearing/transcribe takes (limits.maxSpokenMillis). */
+export const SPOKEN_MAX_MS = 60_000;
 
-/** wavOf: the samples (any rate, mono) as a 16 kHz 16-bit WAV; null when shorter than HEARING_MIN_MS. */
-export function wavOf(samples: Float32Array, sampleRate: number): Uint8Array<ArrayBuffer> | null {
+/**
+ * wavOf: the samples (any rate, mono) as a 16 kHz 16-bit WAV, cut at maxMs (a check's 15 s unless given); null when
+ * shorter than HEARING_MIN_MS.
+ */
+export function wavOf(
+	samples: Float32Array,
+	sampleRate: number,
+	maxMs = HEARING_MAX_MS
+): Uint8Array<ArrayBuffer> | null {
 	let pcm = sampleRate === HEARING_RATE ? samples : resample(samples, sampleRate, HEARING_RATE);
-	const most = (HEARING_MAX_MS * HEARING_RATE) / 1000;
+	const most = (maxMs * HEARING_RATE) / 1000;
 	if (pcm.length > most) pcm = pcm.subarray(0, most);
 	if (pcm.length < (HEARING_MIN_MS * HEARING_RATE) / 1000) return null;
 	const out = new Uint8Array(44 + pcm.length * 2);
