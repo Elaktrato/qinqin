@@ -83,6 +83,7 @@ export interface WordCharacter {
  */
 export function charactersToAdd(
 	entryId: number,
+	written: string | undefined,
 	characters: readonly WordCharacter[],
 	cards: readonly Pick<StudyCard, 'entryId'>[]
 ): WordCharacter[] {
@@ -90,7 +91,8 @@ export function charactersToAdd(
 	const seen = new Set<number>();
 	const out: WordCharacter[] = [];
 	for (const c of characters) {
-		if (c.id === entryId || studied.has(c.id) || seen.has(c.id)) continue;
+		// The dictionary lists a one-character word's own character as an entry of its own: never the word again.
+		if (c.id === entryId || c.written === written || studied.has(c.id) || seen.has(c.id)) continue;
 		seen.add(c.id);
 		out.push(c);
 	}

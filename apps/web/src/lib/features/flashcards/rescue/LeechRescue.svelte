@@ -144,7 +144,7 @@
 		let live = true;
 		Promise.all([getEntry(id), getStudyData(session.study, ws)]).then(
 			([entry, data]) => {
-				if (live) characters = charactersToAdd(id, entry.characters ?? [], data.cards);
+				if (live) characters = charactersToAdd(id, entry.written, entry.characters ?? [], data.cards);
 			},
 			() => {
 				// Offline or gone: the choice is not offered.

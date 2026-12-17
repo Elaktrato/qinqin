@@ -68,16 +68,18 @@ describe('charactersToAdd', () => {
 		{ id: 1, written: '学' }
 	];
 	it('lists each character without a card once', () => {
-		expect(charactersToAdd(10, chars, [{ entryId: 2 }])).toEqual([{ id: 1, written: '学' }]);
-		expect(charactersToAdd(10, chars, [])).toEqual([
+		expect(charactersToAdd(10, '学习', chars, [{ entryId: 2 }])).toEqual([{ id: 1, written: '学' }]);
+		expect(charactersToAdd(10, '学习', chars, [])).toEqual([
 			{ id: 1, written: '学' },
 			{ id: 2, written: '习' }
 		]);
 	});
 	it('a one-character word has none, and never the word itself', () => {
-		expect(charactersToAdd(1, [{ id: 1, written: '学' }], [])).toEqual([]);
-		expect(charactersToAdd(1, chars, [])).toEqual([{ id: 2, written: '习' }]);
+		expect(charactersToAdd(1, '学', [{ id: 1, written: '学' }], [])).toEqual([]);
+		// The server lists a one-character word's character as another entry with the same form.
+		expect(charactersToAdd(40, '学', [{ id: 1, written: '学' }], [])).toEqual([]);
+		expect(charactersToAdd(1, '学习', chars, [])).toEqual([{ id: 2, written: '习' }]);
 		// 食べる lists one kanji that is not the word itself.
-		expect(charactersToAdd(30, [{ id: 3, written: '食' }], [])).toEqual([{ id: 3, written: '食' }]);
+		expect(charactersToAdd(30, '食べる', [{ id: 3, written: '食' }], [])).toEqual([{ id: 3, written: '食' }]);
 	});
 });
