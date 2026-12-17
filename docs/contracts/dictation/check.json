@@ -1853,6 +1853,54 @@
      3
     ]
    }
+  },
+  {
+   "name": "a decomposed dakuten belongs to the kana before it",
+   "text": "かぎ",
+   "matches": [],
+   "answer": "かぎ",
+   "expect": {
+    "pieces": [
+     {
+      "text": "か",
+      "heard": true
+     },
+     {
+      "text": "ぎ",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 2,
+    "total": 2,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "a variation selector belongs to the Han character before it and is not typed",
+   "text": "葛󠄀飾",
+   "matches": [],
+   "answer": "葛飾",
+   "expect": {
+    "pieces": [
+     {
+      "text": "葛󠄀",
+      "heard": true
+     },
+     {
+      "text": "飾",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 2,
+    "total": 2,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }

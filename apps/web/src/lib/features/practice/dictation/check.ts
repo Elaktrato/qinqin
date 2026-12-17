@@ -45,7 +45,8 @@ export interface DictationCheck {
 export const HARD_SHARE = 0.8;
 
 const KATAKANA = /[ァ-ヶ]/g;
-const NOT_SCORED = /[^\p{L}\p{N}\p{M}]/gu;
+const NOT_SCORED = /[^\p{L}\p{N}\p{M}]|\p{Variation_Selector}/gu;
+const MARK = /\p{M}/u;
 const WORD_CHAR = /[\p{L}\p{N}\p{M}]/u;
 // The scripts written without spaces: one character is one word where the segmenter found none.
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
@@ -55,7 +56,7 @@ function hiragana(text: string): string {
 	return text.replace(KATAKANA, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 }
 
-/** normaliseDictationText: NFKC, lower case, katakana as hiragana, and only letters, digits and marks. */
+/** normaliseDictationText: NFKC, lower case, katakana as hiragana, and only letters, digits and marks (no variation selectors). */
 export function normaliseDictationText(text: string): string {
 	return hiragana(text.normalize('NFKC').toLowerCase()).replace(NOT_SCORED, '');
 }
@@ -152,6 +153,8 @@ export function dictationSpans(text: string, matches: readonly SegmentMatch[]): 
 			}
 			let j = i + 1;
 			if (!UNSPACED.test(c)) while (j < to && WORD_CHAR.test(points[j]) && !UNSPACED.test(points[j])) j++;
+			// A combining mark (a decomposed dakuten, a variation selector) belongs to the character before it.
+			else while (j < to && MARK.test(points[j])) j++;
 			const surface = points.slice(i, j).join('');
 			spans.push({ start: i, end: j, token: { surface, entryId: null, reading: null, function: false } });
 			i = j;
