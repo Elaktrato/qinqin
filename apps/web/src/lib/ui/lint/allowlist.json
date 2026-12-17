@@ -222,20 +222,20 @@
 		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
 		"text": "border-top: 2px solid transparent",
 		"count": 1,
-		"reason": "The hear-the-pitch choices (contract 194) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+		"reason": "The hear-the-pitch choices (contract 195) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
 	},
 	{
 		"rule": "border",
 		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
 		"text": "border-inline-end: 2px solid currentColor",
 		"count": 1,
-		"reason": "The hear-the-pitch choices (contract 194) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+		"reason": "The hear-the-pitch choices (contract 195) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
 	},
 	{
 		"rule": "border",
 		"file": "lib/features/practice/hearPitch/HearPitchQuestion.svelte",
 		"text": "border-top: 2px dashed transparent",
 		"count": 1,
-		"reason": "The hear-the-pitch choices (contract 194) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
+		"reason": "The hear-the-pitch choices (contract 195) draw each pattern as the pitch-accent lines do (#281): the 2px line over the high morae, the drop hook and the dashed particle slot are the drawing itself, not a box edge."
 	}
 ]

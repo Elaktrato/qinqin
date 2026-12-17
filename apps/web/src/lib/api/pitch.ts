@@ -30,7 +30,7 @@ export const PITCH_CHUNK = 500;
 
 /**
  * getEntriesPitch is the base and the pitch of many entries at once (POST /api/entries/bases with "with": ["pitch"],
- * contract 194): each known entry's base and its readings' pitch, decoded as GET /api/entries/{id}/pitch's (a row
+ * contract 195): each known entry's base and its readings' pitch, decoded as GET /api/entries/{id}/pitch's (a row
  * without pitch has []), in the given order, in chunks of PITCH_CHUNK ids one after the other. Unknown ids are absent.
  * A failed request rejects the call.
  */

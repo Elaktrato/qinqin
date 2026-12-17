@@ -16,6 +16,7 @@
 	"apiError.exportNoAnkiCards": "Error export_no_anki_cards (#141): an Anki export of cards that are all of CSV-only types.",
 	"apiError.exportNoCards": "Error export_no_cards (#141): none of the cards of a card export exists any more (deleted on another device).",
 	"apiError.exportTooLarge": "Error export_too_large (#141): past a limit of the card export (500,000 reviews, a 256 MiB Anki file). Names the dialog's one switch for schedule and history (flashcards.browse.export.scheduling).",
+	"apiError.feedUnreadable": "Error code feed_unreadable: the address is neither an RSS/Atom feed nor a page that links to one.",
 	"apiError.fetchBusy": "Error fetch_busy (speech/fetch.json): one pack fetch at a time on the server.",
 	"apiError.friendLimit": "Error friend_limit (#236).",
 	"apiError.groupLocked": "Error group_locked.",
