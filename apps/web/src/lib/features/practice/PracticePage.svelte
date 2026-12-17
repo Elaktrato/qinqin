@@ -27,6 +27,10 @@
 	const drills = $derived(
 		workspace === null ? [] : shownDrills(availableDrills(workspace.language, deviceStorage()), workspace.settings)
 	);
+	// Every drill of the language hidden: the list says so, not that there are none.
+	const allHidden = $derived(
+		workspace !== null && drills.length === 0 && availableDrills(workspace.language, deviceStorage()).length > 0
+	);
 	const route = $derived(
 		parsePracticeRoute(
 			rest,
@@ -156,7 +160,7 @@
 		<PageHead title={headTitle} back={headBack} />
 		<Skeleton count={5} />
 	{:else if route.view === 'list'}
-		<PracticeList {summaries} weakestCount={weakest.length} states={data.states} {now} />
+		<PracticeList {summaries} {allHidden} weakestCount={weakest.length} states={data.states} {now} />
 	{:else}
 		{#key `${rest}:${generation}`}
 			<RoundView

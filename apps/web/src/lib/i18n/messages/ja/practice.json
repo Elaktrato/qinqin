@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "このワークスペースのドリルをすべて非表示にしています。「設定」→「機能」→「練習ドリル」で再表示できます。",
+	"practice.allHiddenTitle": "すべてのドリルが非表示です",
 	"practice.chooseWorkspace": "ドリルで練習するには、ワークスペースを選んでください。",
 	"practice.conjugation.accepted": "正解。標準の形は{answer}です。",
 	"practice.conjugation.answerHint": "かなまたは漢字で入力。Enterで答え合わせ。",

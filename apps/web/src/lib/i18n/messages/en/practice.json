@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "You hid every drill of this workspace. Show them again in Settings → Features → Practice drills.",
+	"practice.allHiddenTitle": "All drills are hidden",
 	"practice.chooseWorkspace": "Choose a workspace to practise its drills.",
 	"practice.conjugation.accepted": "Right. The standard form is {answer}.",
 	"practice.conjugation.answerHint": "Kana or kanji. Enter checks your answer.",

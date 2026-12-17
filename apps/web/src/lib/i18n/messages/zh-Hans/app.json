@@ -150,7 +150,7 @@
 	"app.setup.modes.goal.writingSub": "文字系统、形近字、带批改的日记",
 	"app.setup.modes.group.area": "功能区",
 	"app.setup.modes.group.card": "卡片类型",
-	"app.setup.modes.group.drill": "练习项目",
+	"app.setup.modes.group.drill": "专项练习",
 	"app.setup.modes.hideAll": "收起列表",
 	"app.setup.modes.note": "牌组、词典和社区始终开启。其余的以后可以在“设置”中开关。",
 	"app.setup.modes.sub": "选出你的学习目标。只开启相关部分，让应用保持清爽。",

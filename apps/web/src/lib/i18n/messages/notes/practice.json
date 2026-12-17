@@ -1,4 +1,6 @@
 {
+	"practice.allHidden": "Practice page, empty state text: points to the screen where hidden drills are shown again. Name the screens as the app does.",
+	"practice.allHiddenTitle": "Practice page, empty state title: every drill of the language is hidden in this workspace.",
 	"practice.conjugation.typeFirst": "Shown when Check or Enter is pressed on an empty answer field; \"the form\" is the conjugated form the question asks for (polite, past, ...). Nothing is graded.",
 	"practice.result.line": "{drill} is the drill's or round's name, e.g. \"Tone pairs\".",
 	"practice.translation.askAboutReview": "Heading of the follow-up thread about the whole AI check of an exercise (like journal.followup on a review).",
