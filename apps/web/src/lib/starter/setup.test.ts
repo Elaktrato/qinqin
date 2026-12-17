@@ -1,14 +1,14 @@
 // Setup (#368, Setup and Setup2–4 boards): what each step writes. The writes are the starter flow's own: a workspace
 // per language (WorkspaceCreateForm), the account's interface language (Settings → Account), the levels declared
 // known (Settings → Study → What you already know), the daily goal (Settings → Study → Daily goal), the reminder
-// (Settings → Notifications) and the feature switches (Settings → Features).
+// (Settings → Notifications), the study modes (Settings → Features, the General deck's card types, the Practice
+// drills) and the look (Settings → Appearance).
 import { describe, expect, it } from 'vitest';
 import {
 	PACES,
 	defaultGlossChoice,
 	meaningStep,
 	endTarget,
-	featureChoices,
 	glossChoices,
 	asksMeaning,
 	meaningWrite,
@@ -35,6 +35,7 @@ describe('the setup address', () => {
 	it('a bad or missing step is step 1; steps past 1 need the workspaces Setup made', () => {
 		const p = (s: string) => parseSetupUrl(new URLSearchParams(s));
 		expect(p('')).toEqual(base);
+		expect(p('step=5&ws=1')).toEqual({ ...base, step: 5, workspaces: [1] });
 		expect(p('step=9&ws=1')).toEqual({ ...base, step: 1, workspaces: [1] });
 		expect(p('step=2')).toEqual(base);
 		expect(p('step=2&ws=a,0,-3,4')).toEqual({ step: 2, workspaces: [4], check: [] });
@@ -91,12 +92,32 @@ describe('what each step writes', () => {
 		]);
 	});
 
-	it('step 4: a switch for each feature turned off (no row means on, so on writes nothing)', () => {
-		expect(stepWrites({ step: 4, off: ['journal', 'scripts'] })).toEqual([
+	it('step 4: a switch for each area that changes (no row means on), then each workspace’s card types and drills', () => {
+		expect(
+			stepWrites({
+				step: 4,
+				areas: { reader: true, journal: false, scripts: false, practice: true },
+				current: { reader: true, journal: true, practice: false },
+				cardTypes: ['reverse'],
+				workspaces: [
+					{ workspace: 12, drills: { 'tone-pairs': false, translation: true } },
+					{ workspace: 13, drills: {} }
+				]
+			})
+		).toEqual([
 			{ kind: 'feature', id: 'journal', enabled: false },
-			{ kind: 'feature', id: 'scripts', enabled: false }
+			{ kind: 'feature', id: 'scripts', enabled: false },
+			{ kind: 'feature', id: 'practice', enabled: true },
+			{ kind: 'cardTypes', workspace: 12, kinds: ['reverse'] },
+			{ kind: 'drills', workspace: 12, shown: { 'tone-pairs': false, translation: true } },
+			{ kind: 'cardTypes', workspace: 13, kinds: ['reverse'] }
 		]);
-		expect(stepWrites({ step: 4, off: [] })).toEqual([]);
+	});
+
+	it('step 5: the look, unless there is none to write', () => {
+		const change = { mode: 'dark' as const, dark: { theme: 'nord', accent: null } };
+		expect(stepWrites({ step: 5, change })).toEqual([{ kind: 'appearance', change }]);
+		expect(stepWrites({ step: 5, change: null })).toEqual([]);
 	});
 
 	it('the three paces are 10, 20 and 40 minutes, Steady first chosen', () => {
@@ -105,27 +126,16 @@ describe('what each step writes', () => {
 	});
 });
 
-describe('the end and the features offered', () => {
+describe('the end', () => {
 	it('"Find my level" ends on the placement test of the first workspace to check, else Home', () => {
-		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [] })).toEqual({
+		expect(endTarget({ ...base, step: 5, workspaces: [12, 13], check: [] })).toEqual({
 			href: '/',
 			workspace: null
 		});
-		expect(endTarget({ ...base, step: 4, workspaces: [12, 13], check: [13] })).toEqual({
+		expect(endTarget({ ...base, step: 5, workspaces: [12, 13], check: [13] })).toEqual({
 			href: '/settings?tab=known#known',
 			workspace: 13
 		});
-	});
-
-	it('offers every core feature but Flashcards, each only where one of the languages takes it', () => {
-		const features = [
-			{ id: 'flashcards', title: 'Flashcards' },
-			{ id: 'reader', title: 'Reader' },
-			{ id: 'scripts', title: 'Scripts', appliesTo: (l: string) => l === 'ja' },
-			{ id: 'stats', title: 'Stats' }
-		];
-		expect(featureChoices(features, ['zh']).map((f) => f.id)).toEqual(['reader', 'stats']);
-		expect(featureChoices(features, ['zh', 'ja']).map((f) => f.id)).toEqual(['reader', 'scripts', 'stats']);
 	});
 });
 

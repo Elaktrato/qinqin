@@ -9,6 +9,7 @@
 	import { answerEvent } from './answer';
 	import { deviceStorage } from './applies';
 	import { availableDrills } from './drills';
+	import { shownDrills } from './drillSwitches';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
@@ -21,7 +22,11 @@
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
-	const drills = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
+	// The drills the workspace does not hide (`practiceDrills`, drillSwitches.ts): a hidden one is neither listed,
+	// loaded nor asked in a round.
+	const drills = $derived(
+		workspace === null ? [] : shownDrills(availableDrills(workspace.language, deviceStorage()), workspace.settings)
+	);
 	const route = $derived(
 		parsePracticeRoute(
 			rest,

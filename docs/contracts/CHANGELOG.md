@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Hidden Practice drills (contract 194)
+
+- **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
+  fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
+  weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
+  Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
+  Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+
 ## The weekly coach (contract 193)
 
 - **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the

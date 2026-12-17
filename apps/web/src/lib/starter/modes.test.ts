@@ -1,0 +1,98 @@
+import { describe, expect, it } from 'vitest';
+import { DRILL_IDS } from '#lib/studycore/drills.ts';
+import { DEFAULT_GOALS, GOALS, GOAL_MODES, goalModes, modeChoice, modeOn, setupModes, type Goal } from './modes';
+
+const every = () => true;
+const keys = (languages: string[], applies: (id: string) => boolean = every) =>
+	setupModes(languages, applies).map((m) => m.key);
+
+describe('study modes (Setup step 4)', () => {
+	it('lists the areas that apply, every card type, then the drills of the languages', () => {
+		expect(keys(['zh'], (id) => id !== 'scripts')).toEqual([
+			'area:reader',
+			'area:journal',
+			'area:grammar',
+			'area:courses',
+			'area:stats',
+			'card:reverse',
+			'card:cloze',
+			'card:listening',
+			'card:dictation',
+			'card:speaking',
+			'drill:tone-pairs',
+			'drill:measure-words',
+			'drill:look-alikes',
+			'drill:translation'
+		]);
+		const ja = keys(['ja']).filter((k) => k.startsWith('drill:'));
+		expect(ja).toEqual([
+			'drill:conjugation',
+			'drill:counters',
+			'drill:counter-readings',
+			'drill:look-alikes',
+			'drill:translation'
+		]);
+		// A language without a drill lists none.
+		expect(keys(['es']).filter((k) => k.startsWith('drill:'))).toEqual([]);
+	});
+
+	it('starts with Words and Reading, and Stats on whatever is picked', () => {
+		expect(DEFAULT_GOALS).toEqual(['words', 'reading']);
+		expect(goalModes([]).has('area:stats')).toBe(true);
+		expect(modeOn('area:reader', ['words'], {})).toBe(false);
+		expect(modeOn('area:reader', ['reading'], {})).toBe(true);
+	});
+
+	it('every goal names known modes only (a drill may be one a later change registers)', () => {
+		for (const goal of GOALS)
+			for (const key of GOAL_MODES[goal]) {
+				const [group, id] = key.split(':');
+				expect(['area', 'card', 'drill'], key).toContain(group);
+				if (group === 'drill') expect(id, key).toMatch(/^[a-z][a-z0-9]*(-[a-z0-9]+)*$/);
+			}
+		// Every registered drill belongs to a goal, so none is left off for good.
+		const named = new Set(GOALS.flatMap((g) => GOAL_MODES[g]));
+		for (const id of DRILL_IDS) expect(named.has(`drill:${id}`), id).toBe(true);
+	});
+
+	it('the learner’s own switch wins over the goals', () => {
+		expect(modeOn('card:listening', ['words'], { 'card:listening': true })).toBe(true);
+		expect(modeOn('area:reader', ['reading'], { 'area:reader': false })).toBe(false);
+	});
+
+	it('writes the areas, Practice while a drill is on, the card types and each language’s drills', () => {
+		const modes = setupModes(['zh', 'ja'], every);
+		const goals: Goal[] = ['words'];
+		const choice = modeChoice(modes, goals, { 'drill:translation': true, 'area:stats': false });
+		expect(choice.areas).toEqual({
+			reader: false,
+			journal: false,
+			grammar: false,
+			scripts: false,
+			courses: true,
+			stats: false,
+			practice: true
+		});
+		expect(choice.cardTypes).toEqual(['reverse']);
+		expect(choice.drills('zh')).toEqual({
+			'tone-pairs': false,
+			'measure-words': true,
+			'look-alikes': false,
+			translation: true
+		});
+		expect(choice.drills('ja')).toEqual({
+			conjugation: false,
+			counters: true,
+			'counter-readings': true,
+			'look-alikes': false,
+			translation: true
+		});
+	});
+
+	it('Practice is off when no drill is on, and not written when no drill applies', () => {
+		const zh = setupModes(['zh'], every);
+		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }).areas.practice).toBe(false);
+		const es = setupModes(['es'], every);
+		expect('practice' in modeChoice(es, ['words'], {}).areas).toBe(false);
+	});
+});

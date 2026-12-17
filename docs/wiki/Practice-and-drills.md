@@ -151,7 +151,7 @@ offline. It counts for:
 - **XP**: 5 per answer, 5 more for a right answer (Good) and 10 for an Easy one;
 - your **streak**, and the streak and days-active [milestones](Milestones): a day with a drill answer is a study day.
 
-Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing.
+Practice is a feature you can switch off in Settings → Features; switching it off hides it and deletes nothing. Single drills can be hidden in a workspace too (Settings → Features → Practice drills, or the goals picked in Setup); a hidden drill leaves the list and the weakest round, and its answers stay.
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in

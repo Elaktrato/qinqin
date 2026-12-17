@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Setup asks how you want to study.** A new account picks one or more goals (learn words, read real texts, listen
+  and speak, write) and only those study modes start on, so the app is calm at first; **Choose each one** lists every
+  area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now
+  be hidden one by one in a workspace (Settings → Features → Practice drills).
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with

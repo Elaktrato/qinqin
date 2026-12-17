@@ -54,6 +54,8 @@ Per workspace: romanisation and tones; **Visual aids** has its own screen under 
 
 Switch **Decks** (flashcards), the **Reader**, the **Journal**, **Grammar**, **Scripts**, **Practice** (the drills), **Courses** or **Stats** off for yourself. A switched-off feature's page, navigation link and widgets are hidden for you only; nothing is deleted, and reviews and reading time from another device still count in your stats and goals. Switch it back on at any time.
 
+**Practice drills**, under the features, shows or hides each drill of the current workspace's language in Practice (Setup hides the drills of the goals you did not pick). Hiding a drill deletes nothing: its answers still count.
+
 **Applies to** chooses where a switch counts. The current workspace (by its name, the default) switches a feature in
 that workspace only: a Japanese workspace can keep Scripts and Courses while a Chinese one hides them. **All
 workspaces** sets the default, which every workspace follows until you switch the feature there yourself. A feature

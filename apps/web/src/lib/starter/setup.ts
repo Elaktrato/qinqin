@@ -1,6 +1,6 @@
-// Setup (#368; the Setup and Setup2–4 boards): first open to first study in four steps — languages and the app
-// language, where you start, a daily goal and a reminder, the features — writing what the starter flow writes, one
-// step at a time. Pure: the address (the step and the workspaces Setup made survive the reload an app language
+// Setup (#368; the Setup and Setup2–4 boards): first open to first study in five steps — languages and the app
+// language, where you start, a daily goal and a reminder, the study modes (study goals, modes.ts), the look (theme,
+// looks.ts) — writing what the starter flow and Settings write, one step at a time. Pure: the address (the step and the workspaces Setup made survive the reload an app language
 // needs), what a step writes and where the end leads. The writes themselves are setupRun.ts.
 //
 // Step 2 also asks, per language, which language the meanings should be in when that language's dictionaries offer
@@ -9,12 +9,14 @@
 // order (`meaningWrite`), the dictionaries in that language first, then English ones, the others after them as a
 // fallback, merged into what is stored.
 
+import type { AppearanceChange } from '#lib/theme/appearance.ts';
+import type { OptInKind } from '#lib/studycore/types.ts';
 import { defaultDictionaryOrder, glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
 
 export type StartChoice = 'new' | 'some' | 'check';
 
 export interface SetupState {
-	/** 1–4. */
+	/** 1–5. */
 	step: number;
 	/** The workspaces step 1 made (steps 2 and 3 apply to these only). */
 	workspaces: number[];
@@ -29,7 +31,7 @@ export const PACES: readonly { id: 'light' | 'steady' | 'serious'; minutes: numb
 	{ id: 'serious', minutes: 40 }
 ];
 
-export const LAST_STEP = 4;
+export const LAST_STEP = 5;
 
 function ids(raw: string | null): number[] {
 	if (!raw) return [];
@@ -60,7 +62,10 @@ export type SetupWrite =
 	| { kind: 'goal'; workspace: number; minutes: number }
 	| { kind: 'reminder' }
 	| { kind: 'feature'; id: string; enabled: boolean }
-	| { kind: 'dictionaryOrder'; workspace: number; order: number[] };
+	| { kind: 'dictionaryOrder'; workspace: number; order: number[] }
+	| { kind: 'cardTypes'; workspace: number; kinds: OptInKind[] }
+	| { kind: 'drills'; workspace: number; shown: Record<string, boolean> }
+	| { kind: 'appearance'; change: AppearanceChange };
 
 export type StepInput =
 	| {
@@ -80,7 +85,17 @@ export type StepInput =
 			meanings?: readonly { workspace: number; order: number[]; reset?: boolean }[];
 	  }
 	| { step: 3; workspaces: readonly number[]; minutes: number; remind: boolean }
-	| { step: 4; off: readonly string[] };
+	| {
+			step: 4;
+			/** Each area the step lists → on (modes.ts modeChoice). */
+			areas: Readonly<Record<string, boolean>>;
+			/** The account's switch of each area now: only a change is written. */
+			current: Readonly<Record<string, boolean>>;
+			/** Each workspace Setup made: its General deck's card types and its drills shown or hidden. */
+			workspaces: readonly { workspace: number; drills: Readonly<Record<string, boolean>> }[];
+			cardTypes: readonly OptInKind[];
+	  }
+	| { step: 5; change: AppearanceChange | null };
 
 /** stepWrites: what Continue on a step writes, in order. */
 export function stepWrites(input: StepInput): SetupWrite[] {
@@ -114,8 +129,19 @@ export function stepWrites(input: StepInput): SetupWrite[] {
 			if (input.remind) out.push({ kind: 'reminder' });
 			return out;
 		}
-		case 4:
-			return input.off.map((id) => ({ kind: 'feature', id, enabled: false }));
+		case 4: {
+			const out: SetupWrite[] = Object.entries(input.areas)
+				.filter(([id, on]) => (input.current[id] ?? true) !== on)
+				.map(([id, enabled]) => ({ kind: 'feature', id, enabled }));
+			for (const w of input.workspaces) {
+				out.push({ kind: 'cardTypes', workspace: w.workspace, kinds: [...input.cardTypes] });
+				if (Object.keys(w.drills).length > 0)
+					out.push({ kind: 'drills', workspace: w.workspace, shown: { ...w.drills } });
+			}
+			return out;
+		}
+		case 5:
+			return input.change === null ? [] : [{ kind: 'appearance', change: input.change }];
 	}
 }
 
@@ -125,16 +151,6 @@ export function endTarget(s: SetupState): { href: string; workspace: number | nu
 	return first === undefined
 		? { href: '/', workspace: null }
 		: { href: '/settings?tab=known#known', workspace: first };
-}
-
-/** The features Setup offers to switch off: every core feature but Flashcards, where a chosen language takes it. */
-export function featureChoices<F extends { id: string; appliesTo?: (language: string) => boolean }>(
-	features: readonly F[],
-	languages: readonly string[]
-): F[] {
-	return features.filter(
-		(f) => f.id !== 'flashcards' && (f.appliesTo === undefined || languages.some((l) => f.appliesTo!(l)))
-	);
 }
 
 /** A dictionary as the meaning choice reads it: its id, the language it covers and the language of its meanings. */
