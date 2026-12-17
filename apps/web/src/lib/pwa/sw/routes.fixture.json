@@ -1688,6 +1688,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/hearing/transcribe",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/images/reports",
 		"access": "user"
 	},

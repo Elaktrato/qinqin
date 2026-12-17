@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Hidden Practice drills (contract 202)
+## Hidden Practice drills and the AI switch (contract 209)
 
 - **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";
   fixture `drills/switches.json`): drill id → boolean; `false` hides the drill in that workspace's Practice list and
@@ -16,6 +16,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
   `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
   drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
+
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
 
 ## Sentence dictation (contract 197)
 
