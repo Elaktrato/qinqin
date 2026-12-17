@@ -88,14 +88,14 @@ func Uses(words []string, text string, used []ai.StoryUse) (in, out []string) {
 	for _, u := range used {
 		w, f := line(u.Word), line(u.Form)
 		if formCounts(w, f) {
-			form[w] = append(form[w], f)
+			form[wordKey(w)] = append(form[wordKey(w)], f)
 		}
 	}
 	// Case is ignored: a word may open a sentence.
 	lower := strings.ToLower(text)
 	for _, w := range words {
 		ok := strings.Contains(lower, strings.ToLower(w))
-		for _, f := range form[w] {
+		for _, f := range form[wordKey(w)] {
 			ok = ok || strings.Contains(lower, strings.ToLower(f))
 		}
 		if ok {
@@ -132,6 +132,17 @@ func Clean(words []string, rep ai.StoryReply) (Story, bool) {
 	}, true
 }
 
+// wordKey is how the model's "used" list is matched to the words sent: case
+// ignored, and a reading in parentheses the model echoed from the prompt
+// ("行く (いく)") left out.
+func wordKey(w string) string {
+	w = strings.ToLower(w)
+	if i := strings.LastIndex(w, " ("); i > 0 && strings.HasSuffix(w, ")") {
+		w = w[:i]
+	}
+	return w
+}
+
 // formCounts reports whether f may stand for the word w: w does not end in a
 // Han character (a Chinese word or a kanji noun does not inflect, so only the
 // word itself counts), f has at least two characters, and f starts with w's
@@ -139,7 +150,7 @@ func Clean(words []string, rep ai.StoryReply) (Story, bool) {
 // case ignored): 食べた for 食べる, 行った for 行く, comió for comer, but never
 // 学 for 学校 or 食 for 食べる.
 func formCounts(w, f string) bool {
-	wr, fr := []rune(strings.ToLower(w)), []rune(strings.ToLower(f))
+	wr, fr := []rune(wordKey(w)), []rune(strings.ToLower(f))
 	if len(wr) == 0 || len(fr) < 2 || unicode.Is(unicode.Han, wr[len(wr)-1]) {
 		return false
 	}

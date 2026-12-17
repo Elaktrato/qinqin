@@ -124,6 +124,18 @@
 			],
 			"in": ["行く", "comer"],
 			"out": ["学校", "食べる"]
+		},
+		{
+			"name": "the model's word is matched without case or an echoed reading",
+			"note": "The model may write a word with the reading the prompt gave in parentheses, or in another case; it still names that word.",
+			"words": ["行く", "comer"],
+			"text": "駅に行った。Comió pan.",
+			"used": [
+				{ "word": "行く (いく)", "form": "行った" },
+				{ "word": "Comer", "form": "comió" }
+			],
+			"in": ["行く", "comer"],
+			"out": []
 		}
 	]
 }

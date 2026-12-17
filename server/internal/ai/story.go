@@ -65,7 +65,7 @@ Rules:
 - Tell one small, concrete story with a beginning and an end, about everyday life. Follow the topic when one is given and it is suitable; otherwise ignore it.
 - "title" is a short title in the story's language; "title_translation" is the title in the explanation language.
 - "paragraphs" are the story's paragraphs, plain text, no markdown, no numbering and no translation.
-- "used" lists each given word you used, as given ("word"), with the exact form it has in the story ("form", copied from the story).
+- "used" lists each given word you used, as given but without the reading in parentheses ("word"), with the exact form it has in the story ("form", copied from the story).
 - Never write offensive, violent, sexual or political content.
 - Reply with the JSON object required by the schema and nothing else.`
 

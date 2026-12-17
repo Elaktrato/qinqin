@@ -143,6 +143,9 @@ func (s *studyAPI) handleStory(w http.ResponseWriter, r *http.Request) {
 		writeAIError(w, r, err)
 		return
 	}
+	// The provider was paid: the story is kept even when the client has gone
+	// meanwhile (a closed tab, a phone put away), as the journal keeps a review.
+	r = r.WithContext(context.WithoutCancel(r.Context()))
 	chapter := library.Chapter{Title: st.Title}
 	for _, p := range st.Paragraphs {
 		chapter.Paragraphs = append(chapter.Paragraphs, library.Paragraph{{Text: p}})

@@ -52,7 +52,7 @@ checks refuse is 422 `bad_reply`, and nothing is stored.
 - Title: on one line, at most `maxTitleRunes`; none is the first 20 code points of the first paragraph. The title's
   translation: on one line, at most `maxTitleTranslationRunes`.
 - Uses (`uses` cases): a word is used when the story (its paragraphs joined by line breaks) contains it, case
-  ignored; or when the model's `used` list names the word as sent with a form the story contains, case ignored,
+  ignored; or when the model's `used` list names the word as sent (case ignored, a reading in parentheses after it left out) with a form the story contains, case ignored,
   when the word does not end in a Han character (a Chinese word or a kanji noun does not inflect), the form has
   at least two characters and starts with the word's stem: its first half, at least one character and at most all
   but the last (食べた for 食べる, 行った for 行く, comió for comer; never 学生 for 学校 or 食事 for 食べる). A story that uses fewer than half of the words
