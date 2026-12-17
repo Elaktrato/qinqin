@@ -9,7 +9,7 @@
 //   node scripts/i18n-review.mjs status [lang…]                      counts per language
 //   node scripts/i18n-review.mjs list <lang> [--area a] [--state s] [--csv]
 //                                                                    the strings to check, with English and notes
-//   node scripts/i18n-review.mjs mark <lang> --by "Name" (--keys k1,k2 | --area a | --changed-since <git ref>)
+//   node scripts/i18n-review.mjs mark <lang> --by "Name" (--keys k1,k2 | --area a | --changed-since <ref> [--to <ref>])
 //                                                                    record the current texts as checked by Name
 //
 // States: `missing` (no translation, English shows), `agent` (translated, no person has checked it), `english-changed`
@@ -167,36 +167,45 @@ export function writeRecord(lang, record, reviewDir = REVIEW_DIR) {
  * Keys whose text in `lang` differs from the one where the current branch left git `ref` (`git merge-base ref HEAD`,
  * so commits that only `ref` has do not count), web and mail strings. A ref git does not know is an error.
  */
-function changedSince(lang, ref, messagesDir, mailDir, current) {
+function changedSince(lang, ref, to, messagesDir, mailDir, current) {
 	const git = (cwd, ...a) =>
 		execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
-	let base;
-	try {
-		git(messagesDir, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`);
-		base = git(messagesDir, 'merge-base', ref, 'HEAD').trim();
-	} catch {
-		throw new Error(`--changed-since: git does not know ${ref} here (a typo, or not fetched?)`);
-	}
+	const known = (rev, flag) => {
+		try {
+			git(messagesDir, 'rev-parse', '--verify', '--quiet', `${rev}^{commit}`);
+		} catch {
+			throw new Error(`${flag}: git does not know ${rev} here (a typo, or not fetched?)`);
+		}
+	};
+	known(ref, '--changed-since');
+	if (to) known(to, '--to');
+	const base = git(messagesDir, 'merge-base', ref, to ?? 'HEAD').trim();
 	const dir = join(messagesDir, lang);
 	const files = readdirSync(dir)
 		.filter((f) => f.endsWith('.json'))
 		.map((f) => join(dir, f));
 	if (existsSync(join(mailDir, `${lang}.json`))) files.push(join(mailDir, `${lang}.json`));
-	const old = {};
-	for (const file of files) {
-		const cwd = dirname(file);
-		let path;
-		try {
-			path = git(cwd, 'ls-files', '--full-name', '--error-unmatch', file).trim();
-		} catch {
-			continue; // Not committed yet: every key in it is new.
+	/** The strings of `files` at `rev`; a file not committed, or not there at `rev`, adds nothing. */
+	const at = (rev) => {
+		const out = {};
+		for (const file of files) {
+			const cwd = dirname(file);
+			let path;
+			try {
+				path = git(cwd, 'ls-files', '--full-name', '--error-unmatch', file).trim();
+				git(cwd, 'cat-file', '-e', `${rev}:${path}`);
+			} catch {
+				continue;
+			}
+			Object.assign(out, JSON.parse(git(cwd, 'show', `${rev}:${path}`)));
 		}
-		try {
-			git(cwd, 'cat-file', '-e', `${base}:${path}`);
-		} catch {
-			continue; // Not there at the base: every key in it is new.
-		}
-		Object.assign(old, JSON.parse(git(cwd, 'show', `${base}:${path}`)));
+		return out;
+	};
+	const old = at(base);
+	if (to) {
+		// What `to` changed, and only where the text now is still the one `to` brought.
+		const then = at(to);
+		return Object.keys(then).filter((k) => old[k] !== then[k] && current[k] === then[k]);
 	}
 	return Object.keys(current).filter((k) => old[k] !== current[k]);
 }
@@ -208,7 +217,10 @@ function needLanguage(args) {
 
 function option(args, name) {
 	const i = args.indexOf(name);
-	return i >= 0 ? args[i + 1] : undefined;
+	if (i < 0) return undefined;
+	const value = args[i + 1];
+	if (value === undefined || value.startsWith('--')) throw new Error(`${name} needs a value`);
+	return value;
 }
 
 /** The command line; returns what to print. Paths are parameters so the tests can point it at a fixture. */
@@ -248,10 +260,16 @@ export function run(argv, { messagesDir = MESSAGES_DIR, mailDir = MAIL_DIR, revi
 		const area = option(args, '--area');
 		const keysArg = option(args, '--keys');
 		const ref = option(args, '--changed-since');
+		const to = option(args, '--to');
+		if ([keysArg, area, ref].filter(Boolean).length > 1)
+			throw new Error('mark takes one of --keys, --area and --changed-since');
+		if (to && !ref) throw new Error('--to goes with --changed-since');
 		let keys;
 		if (keysArg) keys = keysArg.split(',').map((k) => k.trim());
-		else if (area) keys = Object.keys(catalogue).filter((k) => k.startsWith(`${area}.`));
-		else if (ref) keys = changedSince(lang, ref, messagesDir, mailDir, catalogue);
+		else if (area) {
+			keys = Object.keys(catalogue).filter((k) => k.startsWith(`${area}.`));
+			if (!keys.length) throw new Error(`no ${lang} strings in area ${area}`);
+		} else if (ref) keys = changedSince(lang, ref, to, messagesDir, mailDir, catalogue);
 		else throw new Error('mark needs --keys, --area or --changed-since');
 		const unknown = keys.filter((k) => catalogue[k] === undefined);
 		if (unknown.length) throw new Error(`not translated in ${lang}: ${unknown.join(', ')}`);

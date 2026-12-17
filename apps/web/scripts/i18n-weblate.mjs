@@ -37,16 +37,24 @@ export function languageOf(filemask, filename) {
 export function client({ url, project, token, fetchFn = fetch }) {
 	const base = url.replace(/\/+$/, '');
 	const headers = { Accept: 'application/json', ...(token ? { Authorization: `Token ${token}` } : {}) };
+	const origin = new URL(base).origin;
 	const call = async (target, init = {}) => {
-		const res = await fetchFn(target.startsWith('http') ? target : `${base}${target}`, {
+		const url = new URL(target, `${base}/`);
+		// The token goes only to the configured server: a link in an answer that names another host or http:// (a
+		// self-hosted Weblate with a wrong SITE_DOMAIN) is refused rather than followed with the token.
+		if (url.origin !== origin) throw new Error(`Weblate answered with a link outside ${origin}: ${url.origin}`);
+		const res = await fetchFn(url.href, {
 			...init,
 			headers: { ...headers, ...(init.body ? { 'Content-Type': 'application/json' } : {}) }
 		});
 		if (!res.ok) throw new Error(`Weblate ${init.method ?? 'GET'} ${target}: HTTP ${res.status}`);
 		return res.json();
 	};
+	/** Every result of a list, following `next`; asks for large pages (Weblate allows up to 10000). */
 	async function* all(target) {
-		for (let next = target; next;) {
+		const first = new URL(target, `${base}/`);
+		first.searchParams.set('page_size', '1000');
+		for (let next = first.href; next;) {
 			const page = await call(next);
 			yield* page.results;
 			next = page.next;
@@ -66,7 +74,11 @@ export function client({ url, project, token, fetchFn = fetch }) {
 			}
 			return out;
 		},
-		units: (unitsUrl, query) => all(query ? `${unitsUrl}?q=${encodeURIComponent(query)}` : unitsUrl),
+		units: (unitsUrl, query) => {
+			const url = new URL(unitsUrl, `${base}/`);
+			if (query) url.searchParams.set('q', query);
+			return all(url.href);
+		},
 		setExplanation: (unitUrl, explanation) =>
 			call(unitUrl, { method: 'PATCH', body: JSON.stringify({ explanation }) })
 	};
@@ -82,7 +94,8 @@ export async function syncNotes(api, notes, { dryRun = false } = {}) {
 		for await (const unit of api.units(t.units)) {
 			const key = keyOf(unit);
 			const want = notes[key] ?? '';
-			if ((unit.explanation ?? '') === want) continue;
+			// The API trims what it stores, so compare trimmed.
+			if ((unit.explanation ?? '').trim() === want.trim()) continue;
 			changed.push(key);
 			if (!dryRun) await api.setExplanation(unit.url, want);
 		}

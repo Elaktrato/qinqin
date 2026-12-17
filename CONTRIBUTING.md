@@ -33,7 +33,8 @@ your pull request anyway.
 ## Translations
 
 You do not need git to translate or review the interface: qinqin's project on
-[Weblate](https://hosted.weblate.org/projects/qinqin/) works in the browser and sends its changes as pull requests.
+[Weblate](https://hosted.weblate.org/projects/qinqin/) (being set up; until it is open, a pull request works too)
+works in the browser and sends its changes as pull requests.
 [Translating qinqin](docs/wiki/Translating-qinqin.md) explains the message format, the glossaries in `docs/i18n/` and
 how a checked string is recorded.
 

@@ -216,6 +216,28 @@ describe('i18n-review command line', () => {
 			'1 de strings recorded as checked by Ben\n'
 		);
 		expect(Object.keys(readRecord('de', f.reviewDir))).toEqual(['app.b']);
+
+		// After the merge more lands; --to names the merge, so only what it brought counts.
+		git('checkout', '-q', 'main');
+		git('merge', '-q', '--no-edit', 'translation');
+		const merge = git('rev-parse', 'HEAD').trim();
+		f.write(join(f.messagesDir, 'de', 'app.json'), { 'app.a': 'Ein Apfel', 'app.b': 'Brötchen' });
+		git('commit', '-qam', 'later change');
+		expect(run(['mark', 'de', '--by', 'Cleo', '--changed-since', `${merge}^1`, '--to', merge], opts)).toBe(
+			'1 de strings recorded as checked by Cleo\n'
+		);
+		expect(readRecord('de', f.reviewDir)['app.b'].by).toBe('Cleo');
+	});
+
+	it('mark refuses a missing value, two selectors, an empty area and --to alone', () => {
+		const f = fixture();
+		const opts = { messagesDir: f.messagesDir, mailDir: f.mailDir, reviewDir: f.reviewDir, today: '2026-12-17' };
+		expect(() => run(['mark', 'de', '--by', '--area', 'app'], opts)).toThrow(/--by needs a value/);
+		expect(() => run(['mark', 'de', '--by', 'Ana', '--area', 'app', '--keys', 'app.a'], opts)).toThrow(/one of/);
+		expect(() => run(['mark', 'de', '--by', 'Ana', '--area', 'ap'], opts)).toThrow(/no de strings in area ap/);
+		expect(() => run(['mark', 'de', '--by', 'Ana', '--keys', 'app.a', '--to', 'HEAD'], opts)).toThrow(
+			/--to goes with/
+		);
 	});
 });
 
@@ -271,13 +293,15 @@ function fakeWeblate(
 		Object.assign(
 			routes,
 			pages(
-				`/u/app/${lang}/?q=${encodeURIComponent('state:approved')}`,
+				`/u/app/${lang}/?q=state:approved`,
 				withUrls.filter((u) => u.state === 'approved')
 			)
 		);
 	}
 	const fetchFn = async (url: string, init?: RequestInit) => {
-		const path = url.replace(W, '');
+		const u = new URL(url);
+		u.searchParams.delete('page_size');
+		const path = decodeURIComponent(u.href.replace(W, ''));
 		seen.push(
 			`${init?.method ?? 'GET'} ${path} ${(init?.headers as Record<string, string>)?.Authorization ?? '-'}`
 		);
@@ -308,6 +332,30 @@ describe('i18n-weblate', () => {
 		]);
 		expect(w.seen.every((s) => s.endsWith('Token tok'))).toBe(true);
 		expect(w.seen.some((s) => s.includes('glossary') && !s.startsWith('GET /api/projects'))).toBe(false);
+	});
+
+	it('asks for large pages, refuses links to another origin and compares notes trimmed', async () => {
+		const w = fakeWeblate({ en: [{ context: 'app.a', target: 'Apple', explanation: 'note' }] });
+		const urls: string[] = [];
+		const api = client({
+			url: w.url,
+			project: 'qinqin',
+			token: 'tok',
+			fetchFn: (url, init) => {
+				urls.push(url);
+				return w.fetchFn(url, init);
+			}
+		});
+		expect(await syncNotes(api, { 'app.a': 'note ' })).toEqual([]);
+		expect(urls[0]).toBe(`${w.url}/api/projects/qinqin/components/?page_size=1000`);
+		const evil = client({
+			url: w.url,
+			project: 'qinqin',
+			token: 'tok',
+			fetchFn: async () =>
+				new Response(JSON.stringify({ results: [], next: 'http://weblate.test/api/x/?page=2' }))
+		});
+		await expect(evil.translations()).rejects.toThrow(/outside https:\/\/weblate\.test/);
 	});
 
 	it('a dry run changes nothing; notes refuses to run without a token', async () => {
