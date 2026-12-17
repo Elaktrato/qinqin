@@ -29,7 +29,7 @@ missed item is in the mistake notebook like every drill item.
    matches, and for the whole sentence when segmentation fails (offline), a run of letters, digits and marks is one
    word, except that every Han or kana character (and ー 々 〆), with the combining marks after it (a decomposed
    dakuten, a variation selector), is a word of its own. Combining marks alone (right after a match, say) join the
-   word they follow, or are not a word when none comes before them. Everything else (punctuation,
+   word they follow (which then has no kana form unless the marks normalise to nothing), or are not a word when none comes before them. Everything else (punctuation,
    symbols, spaces) is not a word and is never scored. Matches that overlap an earlier one or leave the text are
    ignored.
 2. **Normalising** (both sides): NFKC, lower case, katakana as hiragana, and only `\p{L}`, `\p{N}` and `\p{M}`

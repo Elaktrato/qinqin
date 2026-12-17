@@ -195,7 +195,10 @@ function withMarks(points: readonly string[], spans: Span[]): Span[] {
 		const last = out.at(-1);
 		if (last?.token && last.end === span.start) {
 			const surface = points.slice(last.start, span.end).join('');
-			out[out.length - 1] = { ...last, end: span.end, token: { ...last.token, surface } };
+			// Marks that are read (a dakuten) change the word, so its reading no longer fits.
+			const read = normaliseDictationText(points.slice(span.start, span.end).join('')) !== '';
+			const reading = read ? null : last.token.reading;
+			out[out.length - 1] = { ...last, end: span.end, token: { ...last.token, surface, reading } };
 		} else out.push({ ...span, token: null });
 	}
 	return out;

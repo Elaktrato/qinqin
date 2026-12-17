@@ -1996,6 +1996,67 @@
     "grade": 1,
     "missedEntries": []
    }
+  },
+  {
+   "name": "a word a dakuten joins loses its reading: き is not ぎ",
+   "text": "かぎ",
+   "matches": [
+    {
+     "surface": "か",
+     "start": 0,
+     "end": 1,
+     "lemma": "か",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "か"
+     }
+    },
+    {
+     "surface": "き",
+     "start": 1,
+     "end": 2,
+     "lemma": "き",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "き"
+     }
+    }
+   ],
+   "answer": "かき",
+   "expect": {
+    "pieces": [
+     {
+      "text": "か",
+      "heard": true
+     },
+     {
+      "text": "ぎ",
+      "heard": false
+     }
+    ],
+    "extra": "き",
+    "extraTyped": "き",
+    "heard": 1,
+    "total": 2,
+    "grade": 1,
+    "missedEntries": [
+     2
+    ]
+   }
   }
  ]
 }
