@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search ranks the tones a pinyin query gives (contract 193)
+## Search ranks the tones a pinyin query gives (contract 194)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
   with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
@@ -22,6 +22,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
   apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
   (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
 
 ## Progress: recall by card type and known words over time (contract 192)
 
