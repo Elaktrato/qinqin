@@ -41,7 +41,7 @@ const ok =
 	async (url) => ({ status: 200, url, data: { ...answer, ...over } });
 
 describe('verifyServer', () => {
-	it('accepts the signed-out answer, which names no version (contract 203)', async () => {
+	it('accepts the signed-out answer, which names no version (contract 210)', async () => {
 		expect(answer).not.toHaveProperty('version');
 		const r = await verifyServer('https://q.example.org', ok());
 		expect(r).toEqual({ ok: true, compat: { status: 'ok', missing: [] }, bridge: answer.bridge });

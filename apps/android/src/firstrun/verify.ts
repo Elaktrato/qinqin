@@ -61,7 +61,7 @@ export function classifyFailure(e: unknown): 'unreachable' | 'timeout' | 'tls' {
 	return 'unreachable';
 }
 
-// A signed-out answer has no version (contract 203), so only `app` and the bridge say this is qinqin.
+// A signed-out answer has no version (contract 210), so only `app` and the bridge say this is qinqin.
 function parseAnswer(data: unknown): { bridge: Bridge } | null {
 	let v = data;
 	if (typeof v === 'string') {

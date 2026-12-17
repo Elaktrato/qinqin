@@ -110,7 +110,7 @@
 			waitMs: (status?.waitSeconds ?? 600) * 1000,
 			intervalMs,
 			fetchVersion: async () => {
-				// Only a signed-in answer names the version (contract 203); without one, count the server as not back yet.
+				// Only a signed-in answer names the version (contract 210); without one, count the server as not back yet.
 				const v = (await getVersion()).version;
 				if (!v) throw new Error('no version');
 				return v;

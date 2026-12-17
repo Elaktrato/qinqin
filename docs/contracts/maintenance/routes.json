@@ -1806,6 +1806,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/reader/story",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/recognize",
 			"class": "write"
 		},

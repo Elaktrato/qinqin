@@ -15,7 +15,7 @@ Public, `Cache-Control: no-store`. Signed out (no session, or a restricted one):
 is always `"qinqin"` (the "this is qinqin" signal for a shell's first-run screen), `contract` and `bridge` below. A
 full session adds `version` (the release without its `v`, or `dev`), `commit` and `buildDate` (the commit's date,
 RFC 3339 UTC; both may be empty). The release is kept from signed-out visitors so that a stranger cannot look up
-which known bugs a server has (contract 203); a client that checks an address reads `app` and `bridge`, never
+which known bugs a server has (contract 210); a client that checks an address reads `app` and `bridge`, never
 `version`.
 CORS only for the Android app origin (`QINQIN_APP_ORIGINS`, contract 185, `docs/contracts/app-origin/`): the shell checks it natively with the bundled web app's origin (`http://s<hash>.localhost`) as `Origin` and reads `Access-Control-Allow-Origin` to decide whether a plain-http server can serve the bundled web app; no other origin gets CORS.
 

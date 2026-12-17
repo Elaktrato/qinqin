@@ -5,12 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The version only for signed-in users (contract 203)
+## The version only for signed-in users (contract 210)
 
 - **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
   full session still gets `version`, `commit` and `buildDate` (`version/version.json`). A client that checks a server
   address reads `app` and `bridge` only (the Android first-run screen now says "Found a qinqin server" without a
   version).
+
+## A story from the due words (contract 209)
+
+- **New route `POST /api/reader/story {workspaceId, level, words, topic?, explanationLanguage?}`**: the caller's AI
+  provider (AI task `story`) writes a short graded story around the words in the workspace's language; it is kept
+  as a book of source `story` and answered as `201 {book, used, missed, provider, model}`. Gated by `uploadTexts`
+  (`group-permissions/keys.json`).
+- **New fixture `story/story.json`**: the limits, the words a client picks (reviewed cards, soonest due first, one
+  entry a written form, at most 12) and which words a story uses.
 
 ## Talk out loud with the AI partner (contract 208)
 

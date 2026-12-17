@@ -6,7 +6,7 @@ export interface Bridge {
 	features: string[];
 }
 
-/** GET /api/version: public; version, commit and buildDate only for a full session (contract 203). */
+/** GET /api/version: public; version, commit and buildDate only for a full session (contract 210). */
 export interface VersionInfo {
 	app: 'qinqin';
 	version?: string;

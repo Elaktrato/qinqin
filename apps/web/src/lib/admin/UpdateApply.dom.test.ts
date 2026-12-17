@@ -65,7 +65,7 @@ describe('UpdateApply', () => {
 		vi.mocked(api.applyUpdate).mockResolvedValue({ attempt: contract.applied.attempt as never, waitSeconds: 600 });
 		vi.mocked(version.getVersion)
 			.mockRejectedValueOnce(new Error('down'))
-			// A signed-out answer names no version (contract 203): still waiting, not "back".
+			// A signed-out answer names no version (contract 210): still waiting, not "back".
 			.mockResolvedValueOnce({ app: 'qinqin' } as never)
 			.mockResolvedValue({ version: '0.10.0' } as never);
 		const reload = show(base);

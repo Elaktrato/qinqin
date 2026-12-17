@@ -2930,6 +2930,12 @@
 			"owner": "self"
 		},
 		{
+			"pattern": "POST /api/reader/story",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/recognize",
 			"access": "user",
 			"token": null,
