@@ -17,6 +17,17 @@ export interface PickCard {
 	suspended?: boolean;
 }
 
+/** byCodePoints orders two strings by code points (not UTF-16 units, which put U+20000 before U+F900). */
+function byCodePoints(a: string, b: string): number {
+	const x = Array.from(a);
+	const y = Array.from(b);
+	for (let i = 0; i < Math.min(x.length, y.length); i++) {
+		const d = (x[i].codePointAt(0) ?? 0) - (y[i].codePointAt(0) ?? 0);
+		if (d !== 0) return d;
+	}
+	return x.length - y.length;
+}
+
 /** pickStoryWords: the soonest-due words of the cards, at most max. */
 export function pickStoryWords(cards: readonly PickCard[], max = MAX_STORY_WORDS): StoryWord[] {
 	const words = new Map<string, { due: number; dueReading: number; reading?: string }>();
@@ -41,7 +52,7 @@ export function pickStoryWords(cards: readonly PickCard[], max = MAX_STORY_WORDS
 		}
 	}
 	return [...words.entries()]
-		.sort(([a, x], [b, y]) => x.due - y.due || (a < b ? -1 : a > b ? 1 : 0))
+		.sort(([a, x], [b, y]) => x.due - y.due || byCodePoints(a, b))
 		.slice(0, max)
 		.map(([written, w]) => (w.reading ? { written, reading: w.reading } : { written }));
 }

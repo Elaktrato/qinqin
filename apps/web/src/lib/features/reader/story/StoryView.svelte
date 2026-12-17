@@ -37,6 +37,11 @@
 	let topic = $state('');
 	let busy = $state(false);
 	let error = $state('');
+	/** Cleared when the page goes away: a story that arrives later stays in the library, the learner stays put. */
+	let alive = true;
+	$effect(() => () => {
+		alive = false;
+	});
 
 	const enough = $derived(chosen.length >= MIN_STORY_WORDS);
 	const topicError = $derived(
@@ -85,7 +90,7 @@
 			);
 			const picked = words.filter((w) => chosen.includes(w.written));
 			const story = await writeStory({ workspaceId, level, words: picked, topic, explanationLanguage });
-			await goto(bookHref(story.book.id));
+			if (alive) await goto(bookHref(story.book.id));
 		} catch (err) {
 			error = errorText(err, t('reader.story.failed'));
 		} finally {

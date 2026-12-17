@@ -83,6 +83,18 @@ describe('StoryView', () => {
 		expect(link.getAttribute('href')).toBe('/settings?tab=ai');
 	});
 
+	it('does not open the story once the page is gone', async () => {
+		let finish: (v: never) => void = () => {};
+		vi.mocked(writeStory).mockReturnValue(new Promise((resolve) => (finish = resolve)));
+		const { unmount } = render(StoryView, { context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Write the story' }));
+		unmount();
+		finish({ book: { id: 7 } } as never);
+		await Promise.resolve();
+		await Promise.resolve();
+		expect(goto).not.toHaveBeenCalled();
+	});
+
 	it('shows a failed write and stays', async () => {
 		vi.mocked(writeStory).mockRejectedValue(
 			new ApiError(422, JSON.stringify({ error: 'bad_reply', message: 'x' }))

@@ -64,6 +64,16 @@
 			"want": [{ "written": "一" }, { "written": "二" }]
 		},
 		{
+			"name": "ties in code-point order",
+			"note": "U+F900 (豈) comes before U+20BB7 (𠮷) by code points, though not by UTF-16 units.",
+			"max": 12,
+			"cards": [
+				{ "written": "豈", "due": "2026-12-01T08:00:00Z" },
+				{ "written": "𠮷", "due": "2026-12-01T08:00:00Z" }
+			],
+			"want": [{ "written": "豈" }, { "written": "𠮷" }]
+		},
+		{
 			"name": "a reading longer than the server takes is dropped",
 			"note": "A reading over maxWordRunes code points goes without its reading; the word stays.",
 			"max": 12,
