@@ -31,6 +31,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **A weekly board for your groups.** A group's new **Board** tab is a small leaderboard of the members who join it:
   days studied, reviews and study minutes, this week or last. Joining is your choice, per group, and mutual (you see
   the others only while you show your own week); it shows numbers only, never what anyone studied.
+- **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
+  (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
+  tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
+  with `qinqin seed`.
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
