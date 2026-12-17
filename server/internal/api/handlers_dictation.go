@@ -12,8 +12,9 @@ import (
 // drill `sentence-dictation` are the caller's saved sentences of the
 // workspace's language. Checking and scheduling are the client's.
 
-// handleDictationSentences serves GET /api/dictation/sentences?workspace=:
-// {sentences: [{id, entryIds, text, translation, source?}]}, newest first.
+// handleDictationSentences serves GET /api/dictation/sentences?workspace=: the
+// caller's own saved sentences of the workspace's language to dictate, one per
+// text, newest first, as {sentences: [{id, entryIds, text, translation, source?}]}.
 func (s *studyAPI) handleDictationSentences(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {

@@ -135,7 +135,8 @@ func (s *studyAPI) handleUpdateHighlight(w http.ResponseWriter, r *http.Request)
 	writeJSON(w, http.StatusOK, h)
 }
 
-// handleDeleteHighlight serves DELETE /api/library/books/{id}/highlights/{hid}.
+// handleDeleteHighlight serves DELETE /api/library/books/{id}/highlights/{hid}: removes a highlight
+// from one of the caller's books; 204, 404 for an unknown book or highlight.
 func (s *studyAPI) handleDeleteHighlight(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := bookID(w, r)
