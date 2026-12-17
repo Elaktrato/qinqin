@@ -10,7 +10,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Five new milestone families** `friends-made`, `claps-received`, `deck-importers`, `challenges-joined`,
   `challenges-completed` (`milestones/catalogue.json`, `source: social`, `requires: social`), in a new full-list area
   `community` (`milestones/README.md` "Community"). Ids are appended; nothing is renamed.
-- **New route** `GET /api/milestones/community` (`{instants}`), gated by `social` (`group-permissions/keys.json`).
+- **New route** `GET /api/milestones/community` (`{days}`: learner days per family, never instants), gated by `social` (`group-permissions/keys.json`).
 - **New fixture `milestones/community.json`**: the families' caps, the answer and the reached cases.
 
 ## The full achievement list (contract 216)

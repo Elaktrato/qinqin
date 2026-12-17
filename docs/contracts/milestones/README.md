@@ -397,7 +397,7 @@ ids. `requires: social` is the session's `social` permission (#319, `group-permi
 switch; `enabledFamilies` takes it as `social` (off when not given). They count the person's own rows of the social
 features, so they are account-wide: every workspace shows the same values.
 
-| Family | Thresholds | Counts (the server's instant of each unit) |
+| Family | Thresholds | Counts (the learner day of each unit) |
 | --- | --- | --- |
 | `friends-made` | 1, 3, 5, 10, 25 | each friend, at the friendship's start |
 | `claps-received` | 1, 10, 50, 100, 250, 500 | each clap by someone else on the person's activity feed items (#335: shared milestones and decks) |

@@ -73,3 +73,41 @@ func TestOf(t *testing.T) {
 		}
 	}
 }
+
+// The days are the learner's own: a clap at 23:30 UTC is the next day in Tokyo, and a challenge ending today
+// (the learner's today) is not completed yet even when met.
+func TestOfInLearnerZone(t *testing.T) {
+	db := dbtest.Open(t)
+	ctx := context.Background()
+	now := time.Date(2026, 12, 17, 10, 0, 0, 0, time.UTC) // 19:00 on 17 December in Tokyo
+	ann, ben := dbtest.User(t, db, "ann"), dbtest.User(t, db, "ben")
+	ws := dbtest.Workspace(t, db, ann, "zh")
+	exec := func(q string, args ...any) {
+		t.Helper()
+		if _, err := db.Exec(q, args...); err != nil {
+			t.Fatal(err)
+		}
+	}
+	exec(`INSERT INTO user_time_zones (user_id, seq, zone, effective_from, created_at) VALUES (?, 0, 'Asia/Tokyo', NULL, 't')`, ann)
+	exec(`INSERT INTO activity_reactions (target_id, item_id, user_id, created_at) VALUES (?, 'm:1', ?, '2026-12-05T23:30:00Z')`, ann, ben)
+	exec(`INSERT INTO challenges (id, group_id, user_id, name, start_date, end_date, created_at) VALUES
+		(1, 1, ?, 'ends today', '2026-12-10', '2026-12-17', 't')`, ann)
+	exec(`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES
+		(1, ?, ?, 'reviews', 1, '2026-12-09T20:00:00Z')`, ann, ws)
+	exec(`INSERT INTO study_events (id, user_id, workspace_id, device, ts, type, payload, updated_at)
+		VALUES ('e1', ?, ?, 'd', '2026-12-12T09:00:00Z', 'review', '{"cardId":"a","grade":3}', 't')`, ann, ws)
+
+	got, err := socialmilestones.Of(ctx, db, ann, now)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if c := got[socialmilestones.ClapsReceived]; !slices.Equal(c, []string{"2026-12-06"}) {
+		t.Errorf("claps: %v, want the Tokyo day 2026-12-06", c)
+	}
+	if j := got[socialmilestones.ChallengesJoined]; !slices.Equal(j, []string{"2026-12-10"}) {
+		t.Errorf("joined: %v, want the Tokyo day 2026-12-10", j)
+	}
+	if c := got[socialmilestones.ChallengesCompleted]; len(c) != 0 {
+		t.Errorf("completed: %v, want none while the challenge still runs today", c)
+	}
+}

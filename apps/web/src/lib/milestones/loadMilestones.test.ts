@@ -718,6 +718,8 @@ describe('loadMilestones: the Community families (contract 217)', () => {
 		expect(ids(view.reached)).toContain('friends-made:1');
 		// Account-wide: listed, never on the workspace's card.
 		expect(view.plan.kind === 'none' || !view.plan.ids.includes('friends-made:1')).toBe(true);
+		// Never on a card, so never seen: never marked New in the list either.
+		expect(view.history.find((h) => h.id === 'friends-made:1')?.isNew).toBe(false);
 	});
 
 	it('offline the rows stay with an unknown value; without social, or off the full list, nothing is asked', async () => {

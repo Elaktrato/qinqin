@@ -138,7 +138,7 @@ func completed(ctx context.Context, db *sql.DB, userID int64, hist studyday.Hist
 		if len(out) >= Caps[ChallengesCompleted] {
 			break
 		}
-		n, err := challenges.Amount(ctx, db, userID, j.target, j.start, j.end, now)
+		n, err := challenges.AmountIn(ctx, db, hist, userID, j.target, j.start, j.end, now)
 		if err != nil {
 			return nil, fmt.Errorf("socialmilestones: progress: %w", err)
 		}

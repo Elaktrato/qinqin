@@ -356,7 +356,10 @@ export async function loadMilestones(
 		return text;
 	};
 	// A level no longer installed has no name: it stays seen, unlisted.
-	const history = milestoneHistory(reached, live, pending, day).filter((item) => title(item.id) !== null);
+	// Community milestones never reach the card, so they never get a seen row: never "New" in the list either.
+	const history = milestoneHistory(reached, live, pending, day)
+		.filter((item) => title(item.id) !== null)
+		.map((item) => (item.isNew && isSocialId(item.id) ? { ...item, isNew: false } : item));
 	if (plan.kind !== 'none') for (const id of plan.ids) title(id);
 	const full = boardOf?.(history);
 	if (full !== undefined) {
