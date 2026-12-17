@@ -57,8 +57,8 @@ describe('Settings → Features, Practice drills', () => {
 	});
 
 	it('shows nothing for a language without drills', () => {
-		const es = { id: 14, language: 'es', name: '', settings: {} } as Workspace;
-		updateWorkspaces(ctx.session.workspaces, () => ({ list: [es], current: es }));
+		const fr = { id: 14, language: 'fr', name: '', settings: {} } as Workspace;
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [fr], current: fr }));
 		render(DrillSettings, { context: ctx.context });
 		expect(screen.queryByRole('heading', { name: 'Practice drills' })).toBeNull();
 	});

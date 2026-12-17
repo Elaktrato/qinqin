@@ -17,6 +17,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
   drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
 
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
+
 ## Writing cards answered by typing (contract 195)
 
 - **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
