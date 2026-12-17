@@ -32,7 +32,8 @@ text); a picture or other binary content is refused. A PDF chosen there is read 
 tags, ASS override blocks and ASS drawings are dropped). A subtitle file sent from the video page is a *video text*
 (source `video`), linked to the video's file name and length; the video itself never reaches the server. A web page is fetched by the server through its
 network guard (no login, at most 20 seconds and 5 redirects; private addresses only when the administrator allows
-them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)). Uploading your
+them with `QINQIN_IMPORT_ALLOW_PRIVATE`, see [Environment variables](Admin-environment-variables)); an article from a
+[news feed](Reader#news-and-feeds) is read the same way. Uploading your
 own books and texts needs the group permission **Upload books and texts**; the built-in sources stay available
 without it ([Accounts and registration](Admin-users-and-registration)).
 

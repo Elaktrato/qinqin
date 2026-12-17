@@ -11,7 +11,7 @@ import { webRoot } from '../support/build';
 import { expect, test } from '../support/fixtures';
 import { PHONE } from '../support/layout';
 import { pointAt } from '../support/pointer';
-import { addBook, addCards } from '../support/study';
+import { addBook, addCards, putRow } from '../support/study';
 
 // The app's service worker serves /hanzi/, which page.route does not see (the writing card's stroke files).
 test.use({ reducedMotion: 'reduce', serviceWorkers: 'block' });
@@ -88,6 +88,33 @@ test.describe('desktop', () => {
 		await expect(page.getByRole('dialog', { name: 'Keyboard shortcuts' })).toBeVisible();
 		found.push(...(await axeFindings(page, 'shortcuts overlay')));
 		expect(found, 'axe violations').toEqual([]);
+	});
+
+	test('Progress → Overview with data: recall by card type and words known over time', async ({ page, learner }) => {
+		const days = [20, 18, 16, 14, 12, 10, 8, 6, 4, 2, 1];
+		await addCards(
+			learner,
+			'ja',
+			[
+				{ kind: 'vocab', written: '学校', reviewedDaysAgo: 25, repeatDaysAgo: days },
+				{ kind: 'listening', written: '学校', reviewedDaysAgo: 25, repeatDaysAgo: [3] }
+			],
+			['listening']
+		);
+		const entryId = await learner.entryId('ja', '水');
+		await putRow(learner, learner.workspaces.ja, `known:${entryId}`, {
+			version: 1,
+			entryId,
+			createdAt: new Date(Date.now() - 30 * 86_400_000).toISOString()
+		});
+		await page.goto('/stats');
+		const recall = page.getByRole('region', { name: 'Recall by card type' });
+		await expect(recall).toContainText('100% · 11 reviews');
+		await expect(recall).toContainText('1 review, too few for a figure');
+		await expect(
+			page.getByRole('img', { name: /^Words known at the end of each of the last 12 weeks/ })
+		).toBeVisible();
+		expect(await axeFindings(page, 'progress overview with data'), 'axe violations').toEqual([]);
 	});
 
 	test('a writing card, both sides', async ({ page, learner }) => {

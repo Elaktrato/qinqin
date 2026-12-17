@@ -163,8 +163,8 @@ export function planOtherAction(
 	return 'error' in planned ? { error: editError(planned.error) } : planned;
 }
 
-/** newGoalId: a random slot id (8 base-36 characters; unique in one row is enough). */
+/** newGoalId: a random slot id (8 base-32 characters, 40 bits; unique in one row is enough). */
 export function newGoalId(): string {
 	const bytes = crypto.getRandomValues(new Uint8Array(8));
-	return [...bytes].map((b) => (b % 36).toString(36)).join('');
+	return [...bytes].map((b) => (b & 31).toString(32)).join('');
 }

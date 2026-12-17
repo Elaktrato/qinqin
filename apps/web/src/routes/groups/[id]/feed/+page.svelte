@@ -12,6 +12,7 @@
 	const session = useOptionalSession();
 	const id = $derived(groupIdOf(page.params.id));
 	const allowed = $derived(session?.permissions.can('shareActivity') ?? false);
+	const start = $derived(page.url.searchParams.get('tab') === 'mine' ? 'mine' : 'feed');
 	let name = $state('');
 </script>
 
@@ -25,9 +26,9 @@
 	{:else if !allowed}
 		<StateNote kind="off" title={t('groups.feed.title')} text={t('groups.feed.off')} />
 	{:else}
-		{#key id}
+		{#key `${id}:${start}`}
 			<GroupSubpage onname={(n) => (name = n)} {id} title={t('groups.sub.feed')}>
-				{#snippet content()}<GroupFeed groupId={id} />{/snippet}
+				{#snippet content()}<GroupFeed groupId={id} {start} />{/snippet}
 			</GroupSubpage>
 		{/key}
 	{/if}

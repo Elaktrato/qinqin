@@ -2,9 +2,11 @@
 
 **Progress** is a place in the bottom bar on a phone and in the top bar on a wide screen (`/stats`). Its views are underline tabs filling the width: **Overview**, **Characters** (Chinese and Japanese workspaces), **Forecast** (while flashcards are on) and **Goals** (your [daily goals](Daily-goals)). Progress is the Stats feature: you can switch it off for yourself in [Settings → Features](Settings-tour#features), which hides these pages and their widgets and deletes nothing (Goals stays reachable, as a page of its own).
 
-- **Overview** (`/stats`) shows four parts:
+- **Overview** (`/stats`) shows six parts:
   - **The characters donut**: the characters of the map's set (the grading and the levels you chose on the Characters view) by stage, with the number at **Mature or better** in the middle ("412 of 900"); it opens the map. Beside it the **day streak**, **words known** and **Recall, last 30 days** (see the numbers below).
   - **Reviews**: a line of your reviews on each of the last 30 learner days, with a dashed line at the average (all 30 days counted).
+  - **Recall by card type** (while flashcards are on): the recall of the last 30 days for each card type you repeated (words, listening, dictation, ...), as a bar with its share and the number of reviews behind it; a type with fewer than 10 repeat reviews says so instead of a share.
+  - **Words known over time** (while flashcards are on): a line of the words you knew at the end of each of the last 12 weeks, the last point now (the same count as **words known**), with how many more you know now than at the start of those 12 weeks. A word counts from the review that made it known (and stops if you forget it again); a word you marked as known counts from when you marked it.
   - **Time this week**: flashcard answer time and reading time from Monday to today as one bar in the chart colours, each named with its time; the line links to [your week](Weekly-summary) (`/stats/week`).
   - **The month**: one dot per day so far, its size and depth the day's share of your [daily goal](Daily-goals) (or its activity without a goal); a ring marks today and an outline a vacation day. "Goal met on 22 of 27 days" counts the days so far that are not vacation; that line, beside the month's name, opens your [milestones](Milestones) (`/stats/milestones`).
 - **Characters** (`/stats/characters`) is the mastery map (below). The old address `/study/map` redirects here.

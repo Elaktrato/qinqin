@@ -4,11 +4,14 @@ export type ReaderRoute =
 	| { view: 'library' }
 	| { view: 'sources' }
 	| { view: 'import' }
+	| { view: 'feeds' }
 	| { view: 'book'; id: number; chapter: number }
 	| { view: 'video'; id: number | null };
 
 export const LIBRARY_HREF = '/reader';
 export const SOURCES_HREF = '/reader/sources';
+/** News and feeds: suggested feeds, the learner's own and a feed's articles. */
+export const FEEDS_HREF = '/reader/feeds';
 /** The Import page (#362): your own text and the free libraries. */
 export const IMPORT_HREF = '/reader/import';
 
@@ -55,6 +58,7 @@ export function parseRoute(rest: string): ReaderRoute {
 	if (parts.length === 0) return library;
 	if (parts[0] === 'sources' && parts.length === 1) return { view: 'sources' };
 	if (parts[0] === 'import' && parts.length === 1) return { view: 'import' };
+	if (parts[0] === 'feeds' && parts.length === 1) return { view: 'feeds' };
 	if (parts[0] === 'video' && parts.length === 1) return { view: 'video', id: null };
 	if (parts[0] === 'video' && parts.length === 2) {
 		const id = parseIndex(parts[1]);

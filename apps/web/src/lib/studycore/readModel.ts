@@ -340,6 +340,7 @@ export function viewOf(rows: StudyRows): StudyView {
 	let studyPlan: ParsedStudyPlan = null;
 	const known: number[] = [];
 	const declared: NonNullable<StudyData['knownDeclared']> = [];
+	const since: NonNullable<StudyData['knownSince']> = [];
 	const milestoneRows: { key: string; data: unknown; deletedAt: string | null; updatedAt?: string }[] = [];
 	const counts: UnreadableCounts = {};
 	const unreadableKeys: string[] = [];
@@ -427,11 +428,11 @@ export function viewOf(rows: StudyRows): StudyView {
 			const entryId = parseKnownMark(row.key, row.data);
 			if (entryId !== null) {
 				known.push(entryId);
+				const createdAt = (row.data as { createdAt?: unknown }).createdAt;
+				const at = typeof createdAt === 'string' ? createdAt : '';
+				if (at !== '') since.push({ entryId, createdAt: at });
 				const batch = parseKnownBatch(row.data);
-				if (batch !== null) {
-					const createdAt = (row.data as { createdAt?: unknown }).createdAt;
-					declared.push({ entryId, createdAt: typeof createdAt === 'string' ? createdAt : '', batch });
-				}
+				if (batch !== null) declared.push({ entryId, createdAt: at, batch });
 			} else unreadableKeyed(slot);
 		}
 	}
@@ -468,6 +469,7 @@ export function viewOf(rows: StudyRows): StudyView {
 		...(studyPlan === null ? {} : { studyPlan }),
 		...(known.length > 0 ? { known } : {}),
 		...(declared.length > 0 ? { knownDeclared: declared } : {}),
+		...(since.length > 0 ? { knownSince: since } : {}),
 		...(seenMilestones.size > 0 ? { seenMilestones } : {}),
 		...(milestoneTombstones.size > 0 ? { milestoneTombstones } : {})
 	};

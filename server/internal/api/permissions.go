@@ -32,6 +32,9 @@ import (
 var gatedRoutes = map[string]permissions.Key{
 	"POST /api/library/upload": permissions.UploadTexts,
 	"POST /api/library/import": permissions.UploadTexts,
+	// News feeds read web pages as the URL import does.
+	"POST /api/library/feeds/read":   permissions.UploadTexts,
+	"POST /api/library/feeds/import": permissions.UploadTexts,
 
 	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
 	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,

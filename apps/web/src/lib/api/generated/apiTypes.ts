@@ -1123,6 +1123,11 @@ export interface ApiAnswers {
 	};
 	'GET /api/library/books/{id}/shared-highlights': Highlights;
 	'PUT /api/library/books/{id}/shared-highlights': Highlights;
+	'POST /api/library/feeds/import': Book;
+	'POST /api/library/feeds/read': FeedAnswer;
+	'GET /api/library/feeds/suggested': {
+		feeds: SuggestedFeed[];
+	};
 	'GET /api/library/graded': {
 		texts: GradedEntry[];
 	};
@@ -1325,6 +1330,7 @@ export interface ApiAnswers {
 		commit?: string;
 		buildDate?: string;
 	};
+	'POST /api/weekly/coach': CoachAnswer;
 	'GET /api/workspaces': ApiWorkspace[];
 	'POST /api/workspaces': ApiWorkspace;
 	'DELETE /api/workspaces/{id}': void;
@@ -1988,6 +1994,15 @@ export interface ApiBodies {
 	'PUT /api/library/books/{id}/shared-highlights': {
 		show: boolean | null;
 	};
+	'POST /api/library/feeds/import': {
+		workspaceId: number;
+		url: string;
+		key: string;
+	};
+	'POST /api/library/feeds/read': {
+		url: string;
+		refresh: boolean;
+	};
 	'POST /api/library/read-next': ReadNextRequest;
 	'POST /api/library/shared/{id}/open': {
 		workspace: number;
@@ -2101,6 +2116,11 @@ export interface ApiBodies {
 	};
 	'POST /api/translation/prompts/ai': {
 		level: string;
+	};
+	'POST /api/weekly/coach': {
+		language: string;
+		facts: string[];
+		explanationLanguage?: string;
 	};
 	'POST /api/workspaces': {
 		language: string;
@@ -2904,6 +2924,12 @@ export interface ClipJSON {
 	source: string;
 }
 
+export interface CoachAnswer {
+	provider: string;
+	model: string;
+	text: string;
+}
+
 export interface Colors {
 	chrome: string;
 	panel: string;
@@ -3507,6 +3533,23 @@ export interface Facts {
 	goal: GoalFacts;
 	streak: StreakFacts;
 	vacation: string[];
+}
+
+export interface FeedAnswer {
+	url: string;
+	title: string;
+	siteUrl: string;
+	fetchedAt: string;
+	items: FeedItemAnswer[];
+}
+
+export interface FeedItemAnswer {
+	key: string;
+	title: string;
+	link: string;
+	published: string;
+	summary: string;
+	full: boolean;
 }
 
 export interface FetchProgress {
@@ -6007,6 +6050,16 @@ export interface Subscription {
 	label: string;
 	createdAt: string;
 	lastSuccessAt: string | null;
+}
+
+export interface SuggestedFeed {
+	id: string;
+	name: string;
+	url: string;
+	siteUrl: string;
+	language: string;
+	level: string;
+	levelHint: string;
 }
 
 export interface SuggestionItem {

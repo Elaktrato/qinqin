@@ -54,6 +54,33 @@ goes to your server, which stores it like any imported text (and counts it towar
 - **Not built**: a page view with the PDF's own text layer selectable for lookups. Lookups, furigana or pinyin,
   bookmarks and highlights work on the reflowed text, with the page shown above it.
 
+## News and feeds
+
+**News** (a tile on the library page, and **Add text → News and feeds**, `/reader/feeds`) follows news sites and blogs
+through their RSS or Atom feeds, in Chinese and Japanese workspaces.
+
+- **Suggested** lists feeds chosen for learners, easiest first, each with a rough level (**Beginner** ≈ HSK 1–3 or
+  N5–N4, **Intermediate** ≈ HSK 4–5 or N3, **Advanced** ≈ HSK 6 and up or N2–N1) and the site's own range ("HSK 2–4",
+  "N3"); the **Level** choice filters them. A beginner is pointed to the [graded readers](#importing-books) too. The
+  sites are not part of qinqin; their articles stay with their publishers, and the list may go out of date (the
+  administrator can check it, [Development](Development#gates)). **Add** puts a feed under **Your feeds**.
+- **Your feeds** (per workspace, up to 20, kept in the workspace's settings so other devices follow): open one, or
+  remove it with the bin. A feed or site address below adds any other feed: the server reads it first (a site's page
+  is read for the feed it links to) and keeps the feed's own address, so "This address is not a news feed, and the
+  page does not link to one." means neither worked.
+- **A feed's page** lists its articles (at most 100) with their date and summary, **Full text** when the feed carries
+  the whole article, **Visit the site**, **Refresh** and **Add to your feeds**. The server fetches a feed only when you
+  open it and keeps it for half an hour for you alone; **Refresh** fetches it again once it is a minute old. Nothing
+  is fetched in the background and there are no unread counts.
+- **Read** adds the article to the library as a one-chapter text (source "feed", the feed's name as its author, a
+  link to the article) and opens it, with lookups, highlights, Read next and the rest. A **Full text** article is
+  read from the feed; another is read from its page as a [web page import](#importing-books) is, and from the feed's
+  short text when the page cannot be read (a paywall, a page that is gone). An article already read shows **Open it**;
+  one that has left the feed since says so.
+- Every fetch goes through the server's network guard like the web page import (no private addresses unless the
+  administrator allows them with `QINQIN_IMPORT_ALLOW_PRIVATE`, at most 4 MB a feed, one fetch at a time per person).
+  Reading feeds needs the group permission **Upload books and texts**.
+
 ## Looking words up
 
 Hover a word in the text to see a ranked stack of dictionary entries just below the word (above it only when there is no room below): the word, its reading, chips for its levels (such as "HSK 3", from installed level lists) and frequency, the numbered meanings and the dictionary it comes from (your first dictionary's meanings, at most three, then the other dictionaries in your order after **Show n more senses**, each starting with its name; slang, vulgar and derogatory meanings last, marked, and only after **Show n more senses**; the order is yours, from Settings → Dictionaries and packs, #503). Shift+hover inside a popup opens a popup from inside it. On a touch screen (a phone, a tablet, the Android app) or with a pen, **tap a word** to look it up: the popup stays open until you close it, as for a selection. A drag, a scroll, a long press or a touch that stops the page gliding after a swipe is not a tap; a tap just between two lines finds the nearer one; a long press still selects text, which you need for a highlight or to look up several words at once. Tapping punctuation or a gap closes the open lookup. On a phone the lookup opens as a sheet at the bottom of the screen instead, and the text scrolls so the word stays visible just above the sheet, still marked; close it with its close button, Escape, a drag down or a tap outside. Tapping another word above the sheet closes it and looks that word up in one go; a tap on a gap or a link only closes it. Near the end of a chapter the page gets extra room below, so even the last line can scroll above the sheet. Every entry has an **Add to deck** button that adds the word to the General deck of the book's workspace in one click (a **Choose a deck** menu beside it appears only if the workspace has custom decks). The sentence around the word (up to 200 characters, cut at 。！？ and similar sentence ends) is saved as your own example sentence and linked to the card; an identical sentence is reused. If it cannot be saved the card is added without it and the popup says so. Sentences you save are private to you: other users see only the packs' sentences. Selecting text looks up what starts at the selection ("Showing matches at the start of your selection").

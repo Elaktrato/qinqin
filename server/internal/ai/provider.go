@@ -122,6 +122,7 @@ type Provider interface {
 	TranslationPrompts(ctx context.Context, c Credentials, r TranslationPromptsRequest) (TranslationPromptsReply, error)
 	Comprehension(ctx context.Context, c Credentials, r ComprehensionRequest) (ComprehensionReply, error)
 	JudgeAnswer(ctx context.Context, c Credentials, r JudgeRequest) (JudgeReply, error)
+	Coach(ctx context.Context, c Credentials, r CoachRequest) (CoachReply, error)
 }
 
 // CallCounter is implemented by adapters whose key check may take more than

@@ -24,7 +24,8 @@ for everyone or for that group).
 
 The feed has its own page per group (`/groups/<id>/feed`, **Milestones**) with two tabs, **Feed** and **Your
 sharing**. The group's page shows the three newest items under **Latest** on its **Now** tab, with **All milestones**
-leading to that page; group admins also find **Milestones** under **Manage**. Under **Your sharing**:
+leading to that page once something was shared, and **Your sharing** for every member, also while nothing has been
+shared yet; group admins also find **Milestones** under **Manage**. Under **Your sharing**:
 
 - **Share my milestones with this group**: off by default, one switch per group. **Save sharing** saves your choices.
 - **Which milestones**: one switch per kind, all off by default. They apply to every group you share with.

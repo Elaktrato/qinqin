@@ -27,6 +27,10 @@ import {
 	type WeekTime
 } from '#lib/stats/overview.ts';
 import { reviewsPerDay, summaryNumbers, type ReviewDay, type SummaryNumbers } from '#lib/stats/summary.ts';
+import { knownOverTime, type KnownOverTime } from '#lib/stats/knownOverTime.ts';
+import { recallByKind, type KindRecall } from '#lib/features/flashcards/decks/deckStats.ts';
+import { addDays } from '#lib/time/studyDay.ts';
+import { timelinesFor } from '#lib/weekly/replay.ts';
 
 export interface OverviewDonut {
 	/** "HSK 1–3": what the set is called. */
@@ -40,6 +44,10 @@ export interface OverviewView {
 	/** Flashcards' numbers and the reviews line; null with flashcards off. */
 	numbers: SummaryNumbers | null;
 	reviews: { series: ReviewDay[]; average: number } | null;
+	/** Recall of the last 30 days by card type; null with flashcards off. */
+	recallByKind: KindRecall[] | null;
+	/** Words known at the start of the oldest week and at the end of each week, oldest first; null with flashcards off. */
+	known: KnownOverTime | null;
 	/** Null for a language without a character map, or when the map could not be read. */
 	donut: OverviewDonut | null;
 	week: WeekTime;
@@ -94,8 +102,21 @@ export async function loadOverview(
 			})
 		: null;
 	const series = opts.flashcards ? reviewsPerDay({ workspaceId: id, now, day, reviews: data.reviews }) : null;
-
 	const own = data.reviews.filter((review) => review.workspaceId === id);
+	const kinds = opts.flashcards
+		? recallByKind({ cards: data.cards, decks: data.decks, reviews: own, now: new Date(now), ctx, addDays })
+		: null;
+	const known = opts.flashcards
+		? knownOverTime({
+				cards: data.cards,
+				timelines: timelinesFor(session.caches.timelines, own, w, ctx.clock),
+				marks: data.known ?? [],
+				since: data.knownSince ?? [],
+				now,
+				day
+			})
+		: null;
+
 	const flash = flashcardAmounts(own, day.dayOf);
 	const days = foldRange(
 		{ sources: activity.sources, cells: activity.cells } as ActivityResponse,
@@ -162,6 +183,8 @@ export async function loadOverview(
 		today,
 		numbers,
 		reviews: series === null ? null : { series, average: reviewAverage(series) },
+		recallByKind: kinds,
+		known,
 		donut,
 		week,
 		month: {
