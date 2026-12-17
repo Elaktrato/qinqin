@@ -406,7 +406,7 @@
 	"settings.dictionaryList.off": "Aus",
 	"settings.dictionaryList.position": "Nr. {position}",
 	"settings.dictionaryList.title": "Wörterbücher für {language}",
-	"settings.features.drills.hint": "Zeige oder verstecke jede Übung unter „Üben“ in diesem Arbeitsbereich. Verstecken löscht nichts.",
+	"settings.features.drills.hint": "Zeige oder verstecke jede Übung unter „Üben“ in {workspace} (immer nur in diesem Arbeitsbereich). Verstecken löscht nichts.",
 	"settings.features.drills.title": "Übungen",
 	"settings.features.hint": "Decks, Reader, Tagebuch, Grammatik, Schriften und Statistik gehören zur App. Schaltest du eine Funktion aus, verschwinden für dich ihre Seite, ihr Navigationslink und ihre Widgets; nichts wird gelöscht, und Wiederholungen, Gelesenes und Tagebucheinträge von deinen anderen Geräten zählen weiter für Statistik und Ziele. Ist die Statistik aus, bleiben Serie, XP, Tagesziel und Wochenübersicht dort, wo du lernst.",
 	"settings.features.loadFailed": "Deine Einstellungen ließen sich nicht laden.",

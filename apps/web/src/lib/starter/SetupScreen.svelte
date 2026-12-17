@@ -74,7 +74,9 @@
 
 	const session = useSession();
 	const app = useApp();
-	// The workspaces whose General deck card types and hidden drills this screen wrote (not state: never shown).
+	// The workspaces whose General deck card types and hidden drills this screen wrote (not state: never shown). Known
+	// limit: a reload forgets them, so after a reload Setup treats what it wrote before as the learner's own and keeps it
+	// (Settings changes it).
 	const wroteCards = new Set<number>();
 	const wroteDrills = new Set<number>();
 	let { deps: given }: { deps?: Partial<SetupDeps> } = $props();
@@ -221,7 +223,9 @@
 	const lookChoice = $derived(
 		lookChange(
 			modeChosen !== null && modeChosen !== app.theme.appearance.mode ? modeChosen : null,
-			lookChosen === null ? null : (looks.find((l) => l.family === lookChosen) ?? null)
+			lookChosen === null || lookChosen === lookOf(looks, app.theme.appearance)
+				? null
+				: (looks.find((l) => l.family === lookChosen) ?? null)
 		)
 	);
 

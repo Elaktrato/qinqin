@@ -406,7 +406,7 @@
 	"settings.dictionaryList.off": "オフ",
 	"settings.dictionaryList.position": "{position}番目",
 	"settings.dictionaryList.title": "{language}の辞書",
-	"settings.features.drills.hint": "このワークスペースの練習に表示するドリルを選びます。非表示にしても何も削除されません。",
+	"settings.features.drills.hint": "{workspace}の練習に表示するドリルを選びます（常にこのワークスペースのみ）。非表示にしても何も削除されません。",
 	"settings.features.drills.title": "練習ドリル",
 	"settings.features.hint": "デッキ・リーダー・日記・文法・文字・統計はアプリの機能です。オフにすると、その機能のページ、メニューのリンク、ウィジェットが非表示になります。データは削除されず、ほかの端末での復習・読書・日記も統計と目標に反映されます。統計をオフにしても、連続記録・XP・1日の目標・週間のまとめは学習画面に表示されます。",
 	"settings.features.loadFailed": "設定を読み込めませんでした。",

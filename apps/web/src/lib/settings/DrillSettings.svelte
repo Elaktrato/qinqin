@@ -7,6 +7,7 @@
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
 	import { drillsPatch, hiddenDrills } from '#lib/features/practice/drillSwitches.ts';
 	import { useSession } from '#lib/context/context.ts';
+	import { confirmLabel } from '#lib/workspace/workspaceDelete.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 
@@ -19,6 +20,7 @@
 			: availableDrillIds(workspace.language, deviceStorage()).filter((id) => DRILL_NAMES[id] !== undefined)
 	);
 	const hidden = $derived(hiddenDrills(workspace?.settings));
+	const workspaceName = $derived(workspace === null ? '' : confirmLabel(session.workspaces.list, workspace));
 	let saving = $state<string | null>(null);
 	let error = $state('');
 	// A switch flips itself on a tap: one that was not saved is drawn again from the stored settings.
@@ -46,7 +48,7 @@
 {#if ids.length > 0}
 	<section class="drills" aria-labelledby="settings-drills">
 		<SectionHeading id="settings-drills" text={t('settings.features.drills.title')} />
-		<p class="hint">{t('settings.features.drills.hint')}</p>
+		<p class="hint">{t('settings.features.drills.hint', { workspace: workspaceName })}</p>
 		{#key redraw}
 			{#each ids as id (id)}
 				<SwitchRow
