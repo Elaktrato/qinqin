@@ -22,10 +22,10 @@ Body:
 
 ```ts
 {
-	password: string;
-	confirm: string;
-	code: string;
-	passkeyConfirmation: string;
+	password?: string;
+	confirm?: string;
+	code?: string;
+	passkeyConfirmation?: string;
 }
 ```
 
@@ -94,8 +94,8 @@ Body:
 
 ```ts
 {
-	workspaceId: number;
-	key: string;
+	workspaceId?: number;
+	key?: string;
 }
 ```
 
@@ -161,11 +161,11 @@ Body:
 
 ```ts
 {
-	email: string | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	email?: string | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -235,7 +235,7 @@ Body:
 
 ```ts
 {
-	code: string;
+	code?: string;
 }
 ```
 
@@ -288,11 +288,11 @@ Body:
 
 ```ts
 {
-	enabled: boolean;
-	password: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	enabled?: boolean;
+	password?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -323,7 +323,7 @@ Body:
 
 ```ts
 {
-	code: string;
+	code?: string;
 }
 ```
 
@@ -371,7 +371,7 @@ Body:
 
 ```ts
 {
-	code: string;
+	code?: string;
 }
 ```
 
@@ -520,8 +520,8 @@ Body:
 
 ```ts
 {
-	ceremony: string;
-	credential: unknown;
+	ceremony?: string;
+	credential?: unknown;
 }
 ```
 
@@ -544,11 +544,11 @@ Body:
 
 ```ts
 {
-	name: string;
-	password: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	name?: string;
+	password?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -574,8 +574,8 @@ Body:
 
 ```ts
 {
-	ceremony: string;
-	credential: unknown;
+	ceremony?: string;
+	credential?: unknown;
 }
 ```
 
@@ -602,7 +602,7 @@ Body:
 
 ```ts
 {
-	name: string;
+	name?: string;
 }
 ```
 
@@ -713,11 +713,11 @@ Body:
 
 ```ts
 {
-	confirm: string;
-	password: string;
-	code: string;
-	unresolved: string;
-	passkeyConfirmation: string;
+	confirm?: string;
+	password?: string;
+	code?: string;
+	unresolved?: string;
+	passkeyConfirmation?: string;
 }
 ```
 
@@ -765,7 +765,7 @@ Body:
 
 ```ts
 {
-	scope: string;
+	scope?: string;
 }
 ```
 
@@ -817,7 +817,7 @@ Body:
 
 ```ts
 {
-	version: number;
+	version?: number;
 }
 ```
 
@@ -912,8 +912,8 @@ Body:
 
 ```ts
 {
-	kinds: KindSet | null;
-	groups: number[] | null;
+	kinds?: KindSet | null;
+	groups?: number[] | null;
 }
 ```
 
@@ -970,7 +970,7 @@ Body:
 
 ```ts
 {
-	limits: AibudgetLimits;
+	limits?: AibudgetLimits;
 }
 ```
 
@@ -996,7 +996,7 @@ Body:
 
 ```ts
 {
-	limits: AibudgetLimits;
+	limits?: AibudgetLimits;
 }
 ```
 
@@ -1022,7 +1022,7 @@ Body:
 
 ```ts
 {
-	limits: AibudgetLimits;
+	limits?: AibudgetLimits;
 }
 ```
 
@@ -1050,7 +1050,7 @@ Body:
 
 ```ts
 {
-	limits: AibudgetLimits;
+	limits?: AibudgetLimits;
 }
 ```
 
@@ -1084,13 +1084,13 @@ Body:
 
 ```ts
 {
-	provider: string;
-	key: string;
-	model: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	provider?: string;
+	key?: string;
+	model?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1200,11 +1200,11 @@ Body:
 
 ```ts
 {
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
-	include: string[];
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
+	include?: string[];
 }
 ```
 
@@ -1246,9 +1246,9 @@ Body:
 
 ```ts
 {
-	name: string | null;
-	accentColor: string | null;
-	termsRequired: boolean | null;
+	name?: string | null;
+	accentColor?: string | null;
+	termsRequired?: boolean | null;
 }
 ```
 
@@ -1348,7 +1348,7 @@ Body:
 
 ```ts
 {
-	profile: unknown;
+	profile?: unknown;
 }
 ```
 
@@ -1364,8 +1364,8 @@ Body:
 
 ```ts
 {
-	fields: string[];
-	preview: boolean;
+	fields?: string[];
+	preview?: boolean;
 }
 ```
 
@@ -1433,8 +1433,8 @@ Body:
 
 ```ts
 {
-	name: string;
-	description: string;
+	name?: string;
+	description?: string;
 }
 ```
 
@@ -1479,14 +1479,14 @@ Body:
 
 ```ts
 {
-	name: string | null;
-	description: string | null;
-	locked: boolean | null;
-	allowNewAccounts: boolean | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	name?: string | null;
+	description?: string | null;
+	locked?: boolean | null;
+	allowNewAccounts?: boolean | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1512,11 +1512,11 @@ Body:
 
 ```ts
 {
-	confirm: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	confirm?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1544,7 +1544,7 @@ Body:
 
 ```ts
 {
-	profile: unknown;
+	profile?: unknown;
 }
 ```
 
@@ -1562,8 +1562,8 @@ Body:
 
 ```ts
 {
-	fields: string[];
-	preview: boolean;
+	fields?: string[];
+	preview?: boolean;
 }
 ```
 
@@ -1581,11 +1581,11 @@ Body:
 
 ```ts
 {
-	role: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	role?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1633,8 +1633,8 @@ Body:
 
 ```ts
 {
-	values: Record<string, string>;
-	narrowed: Record<string, boolean>;
+	values?: Record<string, string>;
+	narrowed?: Record<string, boolean>;
 }
 ```
 
@@ -1667,7 +1667,7 @@ Body:
 
 ```ts
 {
-	repair: string;
+	repair?: string;
 }
 ```
 
@@ -1709,16 +1709,16 @@ Body:
 
 ```ts
 {
-	enabled: boolean;
-	warnMonths: number;
-	disableMonths: number;
-	deleteMonths: number;
-	exemptTokenHolders: boolean;
-	exemptGroups: number[];
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	enabled?: boolean;
+	warnMonths?: number;
+	disableMonths?: number;
+	deleteMonths?: number;
+	exemptTokenHolders?: boolean;
+	exemptGroups?: number[];
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1760,10 +1760,10 @@ Body:
 
 ```ts
 {
-	maxUses: number | null;
-	expiresInDays: unknown;
-	note: string;
-	groupId: number | null;
+	maxUses?: number | null;
+	expiresInDays?: unknown;
+	note?: string;
+	groupId?: number | null;
 }
 ```
 
@@ -1805,7 +1805,7 @@ Body:
 
 ```ts
 {
-	code: string;
+	code?: string;
 }
 ```
 
@@ -1851,8 +1851,8 @@ Body:
 
 ```ts
 {
-	translations: BrandingText[];
-	newVersion: boolean;
+	translations?: BrandingText[];
+	newVersion?: boolean;
 }
 ```
 
@@ -1878,9 +1878,9 @@ Body:
 
 ```ts
 {
-	active: boolean | null;
-	message: string;
-	until: string | null;
+	active?: boolean | null;
+	message?: string;
+	until?: string | null;
 }
 ```
 
@@ -1914,11 +1914,11 @@ Body:
 
 ```ts
 {
-	passphrase: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	passphrase?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -1934,7 +1934,7 @@ Body:
 
 ```ts
 {
-	passphrase: string;
+	passphrase?: string;
 }
 ```
 
@@ -2099,7 +2099,7 @@ Body:
 
 ```ts
 {
-	license: string | null;
+	license?: string | null;
 }
 ```
 
@@ -2150,7 +2150,7 @@ Body:
 
 ```ts
 {
-	license: string;
+	license?: string;
 }
 ```
 
@@ -2202,7 +2202,7 @@ Body:
 
 ```ts
 {
-	defaults: Record<string, boolean>;
+	defaults?: Record<string, boolean>;
 }
 ```
 
@@ -2237,8 +2237,8 @@ Body:
 
 ```ts
 {
-	groupIds: number[];
-	message: string;
+	groupIds?: number[];
+	message?: string;
 }
 ```
 
@@ -2265,7 +2265,7 @@ Body:
 
 ```ts
 {
-	message: string;
+	message?: string;
 }
 ```
 
@@ -2321,12 +2321,12 @@ Body:
 
 ```ts
 {
-	action: string;
-	message: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	action?: string;
+	message?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -2396,17 +2396,17 @@ Body:
 
 ```ts
 {
-	registration: string | null;
-	emailPolicy: string | null;
-	mfaEnforced: boolean | null;
-	emailCodeLogin: boolean | null;
-	passwordMinLength: number | null;
-	passwordMaxAgeDays: number | null;
-	signOutOthers: boolean;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	registration?: string | null;
+	emailPolicy?: string | null;
+	mfaEnforced?: boolean | null;
+	emailCodeLogin?: boolean | null;
+	passwordMinLength?: number | null;
+	passwordMaxAgeDays?: number | null;
+	signOutOthers?: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -2440,10 +2440,10 @@ Body:
 
 ```ts
 {
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -2459,8 +2459,8 @@ Body:
 
 ```ts
 {
-	to: string;
-	draft: SmtpBody | null;
+	to?: string;
+	draft?: SmtpBody | null;
 }
 ```
 
@@ -2501,7 +2501,7 @@ Body:
 
 ```ts
 {
-	requireApproval: boolean | null;
+	requireApproval?: boolean | null;
 }
 ```
 
@@ -2561,7 +2561,7 @@ Body:
 
 ```ts
 {
-	enabled: boolean | null;
+	enabled?: boolean | null;
 }
 ```
 
@@ -2715,7 +2715,7 @@ Body:
 
 ```ts
 {
-	limits: StorageLimits;
+	limits?: StorageLimits;
 }
 ```
 
@@ -2741,7 +2741,7 @@ Body:
 
 ```ts
 {
-	limits: StorageLimits;
+	limits?: StorageLimits;
 }
 ```
 
@@ -2769,7 +2769,7 @@ Body:
 
 ```ts
 {
-	limits: StorageLimits;
+	limits?: StorageLimits;
 }
 ```
 
@@ -2870,13 +2870,13 @@ Body:
 
 ```ts
 {
-	target: string;
-	confirm: boolean;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
-	skipBackup: boolean;
+	target?: string;
+	confirm?: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
+	skipBackup?: boolean;
 }
 ```
 
@@ -2942,8 +2942,8 @@ Body:
 
 ```ts
 {
-	enabled: boolean | null;
-	prereleases: boolean | null;
+	enabled?: boolean | null;
+	prereleases?: boolean | null;
 }
 ```
 
@@ -3020,14 +3020,14 @@ Body:
 
 ```ts
 {
-	username: string;
-	password: string;
-	email: string | null;
-	admin: boolean;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	username?: string;
+	password?: string;
+	email?: string | null;
+	admin?: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3043,15 +3043,15 @@ Body:
 
 ```ts
 {
-	scope: BulkScopeBody;
-	requirePasswordChange: boolean;
-	signOut: boolean;
-	revokeTokens: boolean;
-	notify: boolean;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	scope?: BulkScopeBody;
+	requirePasswordChange?: boolean;
+	signOut?: boolean;
+	revokeTokens?: boolean;
+	notify?: boolean;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3080,7 +3080,7 @@ Body:
 
 ```ts
 {
-	scope: BulkScopeBody;
+	scope?: BulkScopeBody;
 }
 ```
 
@@ -3125,14 +3125,14 @@ Body:
 
 ```ts
 {
-	admin: boolean | null;
-	disabled: boolean | null;
-	email: unknown;
-	mustChangePassword: boolean | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	admin?: boolean | null;
+	disabled?: boolean | null;
+	email?: unknown;
+	mustChangePassword?: boolean | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3140,7 +3140,7 @@ Answer 200: [AdminUser](API-Types#adminuser)
 
 ### DELETE /api/admin/users/{id}
 
-Serves DELETE /api/admin/users/{id} {confirm: the username}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username; an administrator cannot delete themselves here (409 self_target: Settings -&gt; Account does that, with re-authentication).
+Serves DELETE /api/admin/users/{id} {confirm: the username, and the administrator's re-authentication}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username, the re-authentication's refusals (adminProof), 404 for an unknown user, 409 last_admin for the last administrator; an administrator cannot delete themselves here (409 self_target: Settings -&gt; Account does that, with re-authentication).
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -3150,11 +3150,11 @@ Body:
 
 ```ts
 {
-	confirm: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	confirm?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3212,7 +3212,7 @@ Body:
 
 ```ts
 {
-	exempt: boolean | null;
+	exempt?: boolean | null;
 }
 ```
 
@@ -3237,10 +3237,10 @@ Body:
 
 ```ts
 {
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3258,11 +3258,11 @@ Body:
 
 ```ts
 {
-	expiresInHours: number | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	expiresInHours?: number | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3315,7 +3315,7 @@ Body:
 
 ```ts
 {
-	provider: string;
+	provider?: string;
 }
 ```
 
@@ -3331,14 +3331,14 @@ Body:
 
 ```ts
 {
-	name: string;
-	baseUrl: string;
-	defaultModel: string;
-	vision: boolean;
-	hearingModel: string;
-	keyRequired: boolean;
-	structured: string;
-	maxOutputTokens: number | null;
+	name?: string;
+	baseUrl?: string;
+	defaultModel?: string;
+	vision?: boolean;
+	hearingModel?: string;
+	keyRequired?: boolean;
+	structured?: string;
+	maxOutputTokens?: number | null;
 }
 ```
 
@@ -3380,8 +3380,8 @@ Body:
 
 ```ts
 {
-	key: string;
-	model: string;
+	key?: string;
+	model?: string;
 }
 ```
 
@@ -3451,11 +3451,11 @@ Body:
 
 ```ts
 {
-	text: string | null;
-	lang: string | null;
-	provider: string | null;
-	model: string;
-	voice: string;
+	text?: string | null;
+	lang?: string | null;
+	provider?: string | null;
+	model?: string;
+	voice?: string;
 }
 ```
 
@@ -3571,7 +3571,7 @@ Body:
 
 ```ts
 {
-	entryIds: number[];
+	entryIds?: number[];
 }
 ```
 
@@ -3632,7 +3632,7 @@ Body:
 
 ```ts
 {
-	token: string;
+	token?: string;
 }
 ```
 
@@ -3654,7 +3654,7 @@ Body:
 
 ```ts
 {
-	token: string;
+	token?: string;
 }
 ```
 
@@ -3676,8 +3676,8 @@ Body:
 
 ```ts
 {
-	login: string;
-	deviceName: string;
+	login?: string;
+	deviceName?: string;
 }
 ```
 
@@ -3701,8 +3701,8 @@ Body:
 
 ```ts
 {
-	challenge: string;
-	code: string;
+	challenge?: string;
+	code?: string;
 }
 ```
 
@@ -3738,7 +3738,7 @@ Body:
 
 ```ts
 {
-	invite: string;
+	invite?: string;
 }
 ```
 
@@ -3791,9 +3791,9 @@ Body:
 
 ```ts
 {
-	challenge: string;
-	method: string;
-	code: string;
+	challenge?: string;
+	method?: string;
+	code?: string;
 }
 ```
 
@@ -3829,7 +3829,7 @@ Body:
 
 ```ts
 {
-	challenge: string;
+	challenge?: string;
 }
 ```
 
@@ -3851,7 +3851,7 @@ Body:
 
 ```ts
 {
-	challenge: string;
+	challenge?: string;
 }
 ```
 
@@ -3877,9 +3877,9 @@ Body:
 
 ```ts
 {
-	challenge: string;
-	ceremony: string;
-	credential: unknown;
+	challenge?: string;
+	ceremony?: string;
+	credential?: unknown;
 }
 ```
 
@@ -3962,9 +3962,9 @@ Body:
 
 ```ts
 {
-	handoff: string;
-	binding: string;
-	deviceName: string;
+	handoff?: string;
+	binding?: string;
+	deviceName?: string;
 }
 ```
 
@@ -4009,8 +4009,8 @@ Body:
 
 ```ts
 {
-	invite: string;
-	return: string;
+	invite?: string;
+	return?: string;
 }
 ```
 
@@ -4077,9 +4077,9 @@ Body:
 
 ```ts
 {
-	ceremony: string;
-	credential: unknown;
-	deviceName: string;
+	ceremony?: string;
+	credential?: unknown;
+	deviceName?: string;
 }
 ```
 
@@ -4133,9 +4133,9 @@ Body:
 
 ```ts
 {
-	token: string;
-	password: string;
-	deviceName: string;
+	token?: string;
+	password?: string;
+	deviceName?: string;
 }
 ```
 
@@ -4171,7 +4171,7 @@ Body:
 
 ```ts
 {
-	login: string;
+	login?: string;
 }
 ```
 
@@ -4187,7 +4187,7 @@ Body:
 
 ```ts
 {
-	token: string;
+	token?: string;
 }
 ```
 
@@ -4331,7 +4331,7 @@ Body:
 
 ```ts
 {
-	notice: string;
+	notice?: string;
 }
 ```
 
@@ -4501,7 +4501,7 @@ Body:
 
 ```ts
 {
-	ids: number[];
+	ids?: number[];
 }
 ```
 
@@ -4541,7 +4541,7 @@ Body:
 
 ```ts
 {
-	ids: number[];
+	ids?: number[];
 }
 ```
 
@@ -4559,8 +4559,8 @@ Body:
 
 ```ts
 {
-	ids: number[];
-	with: string[];
+	ids?: number[];
+	with?: string[];
 }
 ```
 
@@ -4582,8 +4582,8 @@ Body:
 
 ```ts
 {
-	language: string;
-	ids: number[];
+	language?: string;
+	ids?: number[];
 }
 ```
 
@@ -4688,8 +4688,8 @@ Body:
 
 ```ts
 {
-	level: string;
-	requestId: string;
+	level?: string;
+	requestId?: string;
 }
 ```
 
@@ -4799,7 +4799,7 @@ Body:
 
 ```ts
 {
-	translation: string | null;
+	translation?: string | null;
 }
 ```
 
@@ -4947,7 +4947,7 @@ Body:
 
 ```ts
 {
-	enabled: boolean | null;
+	enabled?: boolean | null;
 }
 ```
 
@@ -5012,8 +5012,8 @@ Body:
 
 ```ts
 {
-	userId: number | null;
-	name: string | null;
+	userId?: number | null;
+	name?: string | null;
 }
 ```
 
@@ -5112,10 +5112,10 @@ Body:
 
 ```ts
 {
-	streak: boolean | null;
-	goal: boolean | null;
-	week: boolean | null;
-	course: boolean | null;
+	streak?: boolean | null;
+	goal?: boolean | null;
+	week?: boolean | null;
+	course?: boolean | null;
 }
 ```
 
@@ -5151,7 +5151,7 @@ Body:
 
 ```ts
 {
-	minutes: number;
+	minutes?: number;
 }
 ```
 
@@ -5179,7 +5179,7 @@ Body:
 
 ```ts
 {
-	muted: boolean | null;
+	muted?: boolean | null;
 }
 ```
 
@@ -5197,7 +5197,7 @@ Body:
 
 ```ts
 {
-	kind: string;
+	kind?: string;
 }
 ```
 
@@ -5275,7 +5275,7 @@ Body:
 
 ```ts
 {
-	invite: string;
+	invite?: string;
 }
 ```
 
@@ -5300,7 +5300,7 @@ Body:
 
 ```ts
 {
-	invite: string;
+	invite?: string;
 }
 ```
 
@@ -5344,8 +5344,8 @@ Body:
 
 ```ts
 {
-	description: string | null;
-	locked: boolean | null;
+	description?: string | null;
+	locked?: boolean | null;
 }
 ```
 
@@ -5425,9 +5425,9 @@ Body:
 
 ```ts
 {
-	userId: number | null;
-	item: string | null;
-	reacted: boolean | null;
+	userId?: number | null;
+	item?: string | null;
+	reacted?: boolean | null;
 }
 ```
 
@@ -5576,8 +5576,8 @@ Body:
 
 ```ts
 {
-	note: string | null;
-	dueDate: unknown;
+	note?: string | null;
+	dueDate?: unknown;
 }
 ```
 
@@ -5613,7 +5613,7 @@ Body:
 
 ```ts
 {
-	done: boolean | null;
+	done?: boolean | null;
 }
 ```
 
@@ -5639,7 +5639,7 @@ Body:
 
 ```ts
 {
-	membersCreate: boolean | null;
+	membersCreate?: boolean | null;
 }
 ```
 
@@ -5663,11 +5663,11 @@ Body:
 
 ```ts
 {
-	name: string;
-	start: string;
-	end: string;
-	total: Total | null;
-	ranking: boolean;
+	name?: string;
+	start?: string;
+	end?: string;
+	total?: Total | null;
+	ranking?: boolean;
 }
 ```
 
@@ -5767,7 +5767,7 @@ Body:
 
 ```ts
 {
-	profile: unknown;
+	profile?: unknown;
 }
 ```
 
@@ -5785,8 +5785,8 @@ Body:
 
 ```ts
 {
-	fields: string[];
-	preview: boolean;
+	fields?: string[];
+	preview?: boolean;
 }
 ```
 
@@ -5870,9 +5870,9 @@ Body:
 
 ```ts
 {
-	maxUses: number | null;
-	expiresInDays: unknown;
-	note: string;
+	maxUses?: number | null;
+	expiresInDays?: unknown;
+	note?: string;
 }
 ```
 
@@ -5940,7 +5940,7 @@ Body:
 
 ```ts
 {
-	username: string;
+	username?: string;
 }
 ```
 
@@ -6008,7 +6008,7 @@ Body:
 
 ```ts
 {
-	narrowed: Record<string, boolean>;
+	narrowed?: Record<string, boolean>;
 }
 ```
 
@@ -6058,8 +6058,8 @@ Body:
 
 ```ts
 {
-	action: string;
-	message: string;
+	action?: string;
+	message?: string;
 }
 ```
 
@@ -6181,10 +6181,10 @@ Body:
 
 ```ts
 {
-	entryId: number;
-	packId: string;
-	concept: string;
-	reason: string;
+	entryId?: number;
+	packId?: string;
+	concept?: string;
+	reason?: string;
 }
 ```
 
@@ -6274,8 +6274,8 @@ Body:
 
 ```ts
 {
-	topic: string;
-	level: string;
+	topic?: string;
+	level?: string;
 }
 ```
 
@@ -6323,10 +6323,10 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	text: string;
-	turnId: string;
-	hideRomanisation: boolean;
+	annotationId?: string;
+	text?: string;
+	turnId?: string;
+	hideRomanisation?: boolean;
 }
 ```
 
@@ -6344,8 +6344,8 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	notMistake: boolean | null;
+	annotationId?: string;
+	notMistake?: boolean | null;
 }
 ```
 
@@ -6363,8 +6363,8 @@ Body:
 
 ```ts
 {
-	entryId: string;
-	date: string;
+	entryId?: string;
+	date?: string;
 }
 ```
 
@@ -6382,8 +6382,8 @@ Body:
 
 ```ts
 {
-	text: string;
-	turnId: string;
+	text?: string;
+	turnId?: string;
 }
 ```
 
@@ -6427,11 +6427,11 @@ Body:
 
 ```ts
 {
-	date: string;
-	title: string;
-	text: string;
-	source: string;
-	createdAt: string;
+	date?: string;
+	title?: string;
+	text?: string;
+	source?: string;
+	createdAt?: string;
 }
 ```
 
@@ -6469,10 +6469,10 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	text: string;
-	turnId: string;
-	hideRomanisation: boolean;
+	annotationId?: string;
+	text?: string;
+	turnId?: string;
+	hideRomanisation?: boolean;
 }
 ```
 
@@ -6490,8 +6490,8 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	notMistake: boolean | null;
+	annotationId?: string;
+	notMistake?: boolean | null;
 }
 ```
 
@@ -6545,8 +6545,8 @@ Body:
 
 ```ts
 {
-	people: number[] | null;
-	groups: number[] | null;
+	people?: number[] | null;
+	groups?: number[] | null;
 }
 ```
 
@@ -6624,8 +6624,8 @@ Body:
 
 ```ts
 {
-	workspaceId: number;
-	entryId: string;
+	workspaceId?: number;
+	entryId?: string;
 }
 ```
 
@@ -6696,7 +6696,7 @@ Body:
 
 ```ts
 {
-	ids: number[];
+	ids?: number[];
 }
 ```
 
@@ -6741,8 +6741,8 @@ Body:
 
 ```ts
 {
-	text: string;
-	replyTo: number;
+	text?: string;
+	replyTo?: number;
 }
 ```
 
@@ -6782,7 +6782,7 @@ Body:
 
 ```ts
 {
-	status: string;
+	status?: string;
 }
 ```
 
@@ -6816,7 +6816,7 @@ Body:
 
 ```ts
 {
-	workspaceId: number;
+	workspaceId?: number;
 }
 ```
 
@@ -6832,10 +6832,10 @@ Body:
 
 ```ts
 {
-	workspaceId: number;
-	photoId: string;
-	engine: string;
-	layout: string;
+	workspaceId?: number;
+	photoId?: string;
+	engine?: string;
+	layout?: string;
 }
 ```
 
@@ -6969,8 +6969,8 @@ Body:
 
 ```ts
 {
-	position: string;
-	label: string;
+	position?: string;
+	label?: string;
 }
 ```
 
@@ -6988,7 +6988,7 @@ Body:
 
 ```ts
 {
-	label: string | null;
+	label?: string | null;
 }
 ```
 
@@ -7042,13 +7042,13 @@ Body:
 
 ```ts
 {
-	chapter: number;
-	paragraph: number;
-	start: number;
-	end: number;
-	text: string;
-	color: string;
-	note: string;
+	chapter?: number;
+	paragraph?: number;
+	start?: number;
+	end?: number;
+	text?: string;
+	color?: string;
+	note?: string;
 }
 ```
 
@@ -7066,8 +7066,8 @@ Body:
 
 ```ts
 {
-	color: string | null;
-	note: string | null;
+	color?: string | null;
+	note?: string | null;
 }
 ```
 
@@ -7095,7 +7095,7 @@ Body:
 
 ```ts
 {
-	position: string;
+	position?: string;
 }
 ```
 
@@ -7131,7 +7131,7 @@ Body:
 
 ```ts
 {
-	groups: Choice[] | null;
+	groups?: Choice[] | null;
 }
 ```
 
@@ -7179,7 +7179,7 @@ Body:
 
 ```ts
 {
-	show: boolean | null;
+	show?: boolean | null;
 }
 ```
 
@@ -7258,7 +7258,7 @@ Body:
 
 ```ts
 {
-	workspace: number;
+	workspace?: number;
 }
 ```
 
@@ -7306,8 +7306,8 @@ Body:
 
 ```ts
 {
-	sourceId: string;
-	workspaceId: number;
+	sourceId?: string;
+	workspaceId?: number;
 }
 ```
 
@@ -7371,7 +7371,7 @@ Body:
 
 ```ts
 {
-	language: string | null;
+	language?: string | null;
 }
 ```
 
@@ -7401,8 +7401,8 @@ Body:
 
 ```ts
 {
-	zone: string;
-	ifUnset: boolean;
+	zone?: string;
+	ifUnset?: boolean;
 }
 ```
 
@@ -7437,8 +7437,8 @@ Body:
 
 ```ts
 {
-	ids: number[];
-	all: boolean | null;
+	ids?: number[];
+	all?: boolean | null;
 }
 ```
 
@@ -7584,10 +7584,10 @@ Body:
 
 ```ts
 {
-	name: string | null;
-	about: string | null;
-	tint: number | null;
-	languages: string[] | null;
+	name?: string | null;
+	about?: string | null;
+	tint?: number | null;
+	languages?: string[] | null;
 }
 ```
 
@@ -7613,13 +7613,13 @@ Body:
 
 ```ts
 {
-	about: string | null;
-	streak: string | null;
-	goal: string | null;
-	week: string | null;
-	course: string | null;
-	shared: string | null;
-	groupRequests: boolean | null;
+	about?: string | null;
+	streak?: string | null;
+	goal?: string | null;
+	week?: string | null;
+	course?: string | null;
+	shared?: string | null;
+	groupRequests?: boolean | null;
 }
 ```
 
@@ -7661,12 +7661,12 @@ Body:
 
 ```ts
 {
-	endpoint: string;
-	keys: {
-		p256dh: string;
-		auth: string;
+	endpoint?: string;
+	keys?: {
+		p256dh?: string;
+		auth?: string;
 	};
-	label: string;
+	label?: string;
 }
 ```
 
@@ -7714,9 +7714,9 @@ Body:
 
 ```ts
 {
-	language: string;
-	level: string;
-	text: string;
+	language?: string;
+	level?: string;
+	text?: string;
 	explanationLanguage?: string;
 }
 ```
@@ -7733,12 +7733,12 @@ Body:
 
 ```ts
 {
-	language: string;
-	text: string;
-	question: string;
-	expected: string;
-	quote: string;
-	answer: string;
+	language?: string;
+	text?: string;
+	question?: string;
+	expected?: string;
+	quote?: string;
+	answer?: string;
 	explanationLanguage?: string;
 }
 ```
@@ -7811,7 +7811,7 @@ Body:
 
 ```ts
 {
-	channel: string;
+	channel?: string;
 }
 ```
 
@@ -7913,7 +7913,7 @@ Body:
 
 ```ts
 {
-	userId: number;
+	userId?: number;
 }
 ```
 
@@ -8119,14 +8119,14 @@ Body:
 
 ```ts
 {
-	workspaceId: number;
-	deckId: string;
-	name: string;
-	description: string;
-	level: string;
-	licence: string;
-	author: string;
-	groupId: number | null;
+	workspaceId?: number;
+	deckId?: string;
+	name?: string;
+	description?: string;
+	level?: string;
+	licence?: string;
+	author?: string;
+	groupId?: number | null;
 }
 ```
 
@@ -8222,8 +8222,8 @@ Body:
 
 ```ts
 {
-	text: string | null;
-	replyTo: number | null;
+	text?: string | null;
+	replyTo?: number | null;
 }
 ```
 
@@ -8249,7 +8249,7 @@ Body:
 
 ```ts
 {
-	text: string | null;
+	text?: string | null;
 }
 ```
 
@@ -8318,7 +8318,7 @@ Body:
 
 ```ts
 {
-	stars: number | null;
+	stars?: number | null;
 }
 ```
 
@@ -8406,7 +8406,7 @@ Body:
 
 ```ts
 {
-	voted: boolean | null;
+	voted?: boolean | null;
 }
 ```
 
@@ -8578,7 +8578,7 @@ Body:
 
 ```ts
 {
-	ids: number[];
+	ids?: number[];
 }
 ```
 
@@ -8706,10 +8706,10 @@ Body:
 
 ```ts
 {
-	id: string;
-	promptKey: string;
-	answer: string;
-	hideRomanisation: boolean;
+	id?: string;
+	promptKey?: string;
+	answer?: string;
+	hideRomanisation?: boolean;
 }
 ```
 
@@ -8757,10 +8757,10 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	text: string;
-	turnId: string;
-	hideRomanisation: boolean;
+	annotationId?: string;
+	text?: string;
+	turnId?: string;
+	hideRomanisation?: boolean;
 }
 ```
 
@@ -8778,8 +8778,8 @@ Body:
 
 ```ts
 {
-	annotationId: string;
-	notMistake: boolean | null;
+	annotationId?: string;
+	notMistake?: boolean | null;
 }
 ```
 
@@ -8833,7 +8833,7 @@ Body:
 
 ```ts
 {
-	level: string;
+	level?: string;
 }
 ```
 
@@ -8882,8 +8882,8 @@ Body:
 
 ```ts
 {
-	language: string;
-	facts: string[];
+	language?: string;
+	facts?: string[];
 	explanationLanguage?: string;
 }
 ```
@@ -8916,8 +8916,8 @@ Body:
 
 ```ts
 {
-	language: string;
-	name: string;
+	language?: string;
+	name?: string;
 }
 ```
 
@@ -8935,8 +8935,8 @@ Body:
 
 ```ts
 {
-	name: string | null;
-	settings: unknown;
+	name?: string | null;
+	settings?: unknown;
 }
 ```
 

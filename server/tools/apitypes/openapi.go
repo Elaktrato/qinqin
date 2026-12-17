@@ -348,6 +348,53 @@ func summaryOf(rest string) string {
 	return string(r)
 }
 
+// dropRequired removes the required lists of a request body's schema: the
+// TypeScript says what the server always sends, but a decoded body may leave
+// any member out (it reads as its zero value; the handler refuses what it
+// needs). Named types are left alone here (see bodyOnly).
+func dropRequired(s any) {
+	switch v := s.(type) {
+	case map[string]any:
+		delete(v, "required")
+		for _, x := range v {
+			dropRequired(x)
+		}
+	case *orderedProps:
+		for _, x := range v.vals {
+			dropRequired(x)
+		}
+	case []any:
+		for _, x := range v {
+			dropRequired(x)
+		}
+	}
+}
+
+// refsIn collects the schema names a schema refers to, following them.
+func refsIn(s any, schemas map[string]any, seen map[string]bool) {
+	switch v := s.(type) {
+	case map[string]any:
+		if r, ok := v["$ref"].(string); ok {
+			name := strings.TrimPrefix(r, "#/components/schemas/")
+			if !seen[name] {
+				seen[name] = true
+				refsIn(schemas[name], schemas, seen)
+			}
+		}
+		for _, x := range v {
+			refsIn(x, schemas, seen)
+		}
+	case *orderedProps:
+		for _, x := range v.vals {
+			refsIn(x, schemas, seen)
+		}
+	case []any:
+		for _, x := range v {
+			refsIn(x, schemas, seen)
+		}
+	}
+}
+
 // buildSpec writes the OpenAPI document; problems lists the routes whose
 // handler has no description of its own.
 func buildSpec(m *apiModel, perms map[string]permission) ([]byte, []string, error) {
@@ -407,6 +454,26 @@ func buildSpec(m *apiModel, perms map[string]permission) ([]byte, []string, erro
 			paths[path] = map[string]any{}
 		}
 		paths[path][strings.ToLower(method)] = op
+	}
+	// A named type only request bodies use loses its required list too; one
+	// an answer also uses keeps it (its description says so).
+	fromAnswers, fromBodies := map[string]bool{}, map[string]bool{}
+	for _, item := range paths {
+		for _, o := range item {
+			op := o.(map[string]any)
+			refsIn(op["responses"], schemas, fromAnswers)
+			refsIn(op["requestBody"], schemas, fromBodies)
+		}
+	}
+	for name := range fromBodies {
+		if fromAnswers[name] {
+			sc := schemas[name].(map[string]any)
+			if _, ok := sc["required"]; ok {
+				sc["description"] = "In a request body any member may be left out: the server reads it as its zero value."
+			}
+			continue
+		}
+		dropRequired(schemas[name])
 	}
 	var tagList []map[string]string
 	for _, t := range slices.Sorted(func(yield func(string) bool) {
@@ -492,6 +559,7 @@ func operation(r routeDoc, method, path, text, rest string, perm permission, ref
 		if err != nil {
 			return nil, fmt.Errorf("%s: body: %w", r.pattern, err)
 		}
+		dropRequired(s)
 		op["requestBody"] = map[string]any{"content": map[string]any{"application/json": map[string]any{"schema": s}}}
 	}
 	errRef := map[string]any{"$ref": "#/components/responses/Error"}

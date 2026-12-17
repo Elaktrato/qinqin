@@ -420,24 +420,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"slug",
-					"name",
-					"issuer",
-					"kind",
-					"clientId",
-					"clientSecret",
-					"scopes",
-					"enabled",
-					"allowSignup",
-					"trustMfa",
-					"groupsClaim",
-					"groupRules",
-					"currentPassword",
-					"code",
-					"passkeyConfirmation",
-					"providerConfirmation"
-				],
 				"type": "object"
 			},
 			"AdminPermissionsOut": {
@@ -476,12 +458,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"currentPassword",
-					"code",
-					"passkeyConfirmation",
-					"providerConfirmation"
-				],
 				"type": "object"
 			},
 			"AdminScoped": {
@@ -610,6 +586,7 @@
 				"type": "object"
 			},
 			"AibudgetLimits": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"calls": {
 						"type": [
@@ -1008,18 +985,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"audience",
-					"groupIds",
-					"severity",
-					"lang",
-					"title",
-					"body",
-					"translations",
-					"startsAt",
-					"endsAt",
-					"email"
-				],
 				"type": "object"
 			},
 			"AnnouncementsItem": {
@@ -1163,21 +1128,10 @@
 						]
 					}
 				},
-				"required": [
-					"audience",
-					"groupIds",
-					"severity",
-					"lang",
-					"title",
-					"body",
-					"translations",
-					"startsAt",
-					"endsAt",
-					"email"
-				],
 				"type": "object"
 			},
 			"AnnouncementsText": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"lang": {
 						"type": "string"
@@ -2066,12 +2020,6 @@
 					},
 					"version": {}
 				},
-				"required": [
-					"collection",
-					"workspaceId",
-					"id",
-					"version"
-				],
 				"type": "object"
 			},
 			"Block": {
@@ -2327,6 +2275,7 @@
 				"type": "object"
 			},
 			"BrandingText": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"lang": {
 						"type": "string"
@@ -2368,10 +2317,6 @@
 						"type": "number"
 					}
 				},
-				"required": [
-					"at",
-					"count"
-				],
 				"type": "object"
 			},
 			"BudgetMeter": {
@@ -2431,11 +2376,6 @@
 						"type": "number"
 					}
 				},
-				"required": [
-					"all",
-					"userIds",
-					"groupId"
-				],
 				"type": "object"
 			},
 			"Cat": {
@@ -2748,13 +2688,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"kind",
-					"workspaceId",
-					"amount",
-					"course",
-					"unit"
-				],
 				"type": "object"
 			},
 			"Channels": {
@@ -2875,10 +2808,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"id",
-					"highlights"
-				],
 				"type": "object"
 			},
 			"Chunk": {
@@ -2914,12 +2843,6 @@
 						]
 					}
 				},
-				"required": [
-					"kind",
-					"target",
-					"note",
-					"dueDate"
-				],
 				"type": "object"
 			},
 			"ClienterrorReport": {
@@ -2940,13 +2863,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"route",
-					"name",
-					"message",
-					"version",
-					"client"
-				],
 				"type": "object"
 			},
 			"ClipJSON": {
@@ -3322,13 +3238,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"kind",
-					"groupId",
-					"patch",
-					"reason",
-					"source"
-				],
 				"type": "object"
 			},
 			"CorrectionInput": {
@@ -3352,14 +3261,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"start",
-					"end",
-					"textHash",
-					"correction",
-					"explanation",
-					"kind"
-				],
 				"type": "object"
 			},
 			"CorrectionsDecision": {
@@ -3381,14 +3282,10 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"action",
-					"patch",
-					"note"
-				],
 				"type": "object"
 			},
 			"CorrectionsExample": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"text": {
 						"type": "string"
@@ -3755,15 +3652,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"username",
-					"password",
-					"deviceName",
-					"email",
-					"invite",
-					"acceptTerms",
-					"website"
-				],
 				"type": "object"
 			},
 			"CreditJSON": {
@@ -4832,10 +4720,6 @@
 						"type": "array"
 					}
 				},
-				"required": [
-					"written",
-					"readings"
-				],
 				"type": "object"
 			},
 			"EntryRankBody": {
@@ -5014,9 +4898,6 @@
 						"type": "array"
 					}
 				},
-				"required": [
-					"events"
-				],
 				"type": "object"
 			},
 			"EventsPage": {
@@ -5333,15 +5214,6 @@
 						"type": "array"
 					}
 				},
-				"required": [
-					"workspace",
-					"asOf",
-					"dueNow",
-					"dueBuckets",
-					"goal",
-					"streak",
-					"vacation"
-				],
 				"type": "object"
 			},
 			"FetchProgress": {
@@ -6086,10 +5958,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"set",
-					"status"
-				],
 				"type": "object"
 			},
 			"GoalToday": {
@@ -6957,14 +6825,6 @@
 						"type": "array"
 					}
 				},
-				"required": [
-					"enabled",
-					"warnMonths",
-					"disableMonths",
-					"deleteMonths",
-					"exemptTokenHolders",
-					"exemptGroups"
-				],
 				"type": "object"
 			},
 			"InactivityPreview": {
@@ -7260,6 +7120,7 @@
 				"type": "object"
 			},
 			"JournalSettings": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"guidance": {
 						"type": "string"
@@ -7438,6 +7299,7 @@
 				"type": "object"
 			},
 			"KeyedRow": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"key": {
 						"type": "string"
@@ -7477,6 +7339,7 @@
 				"type": "object"
 			},
 			"KindSet": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"streak": {
 						"type": "boolean"
@@ -8491,6 +8354,7 @@
 				"type": "object"
 			},
 			"ModelReading": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"type": {
 						"type": "string"
@@ -8911,11 +8775,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"value",
-					"groupId",
-					"admin"
-				],
 				"type": "object"
 			},
 			"OIDCLink": {
@@ -9114,22 +8973,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"enabled",
-					"target",
-					"s3",
-					"webdav",
-					"secret",
-					"frequency",
-					"weekday",
-					"time",
-					"timeZone",
-					"keep",
-					"currentPassword",
-					"code",
-					"passkeyConfirmation",
-					"providerConfirmation"
-				],
 				"type": "object"
 			},
 			"OffsiteRun": {
@@ -9717,12 +9560,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"password",
-					"code",
-					"passkeyConfirmation",
-					"providerConfirmation"
-				],
 				"type": "object"
 			},
 			"OwnThemeBody": {
@@ -9931,14 +9768,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"currentPassword",
-					"newPassword",
-					"signOutOthers",
-					"providerConfirmation",
-					"passkeyConfirmation",
-					"code"
-				],
 				"type": "object"
 			},
 			"PasswordPolicyView": {
@@ -10979,17 +10808,6 @@
 						"type": "array"
 					}
 				},
-				"required": [
-					"events",
-					"rows",
-					"cards",
-					"decks",
-					"deckSettings",
-					"limits",
-					"fsrsSets",
-					"fsrsActive",
-					"baseVersions"
-				],
 				"type": "object"
 			},
 			"PushResult": {
@@ -11143,13 +10961,10 @@
 						]
 					}
 				},
-				"required": [
-					"workspace",
-					"known"
-				],
 				"type": "object"
 			},
 			"ReadingValue": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"type": {
 						"type": "string"
@@ -11418,12 +11233,6 @@
 						]
 					}
 				},
-				"required": [
-					"target",
-					"reason",
-					"note",
-					"groupId"
-				],
 				"type": "object"
 			},
 			"ReportJSON": {
@@ -11725,6 +11534,7 @@
 				"type": "object"
 			},
 			"S3Settings": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"endpoint": {
 						"type": "string"
@@ -11756,6 +11566,7 @@
 				"type": "object"
 			},
 			"SafetyTarget": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"kind": {
 						"type": "string"
@@ -12269,11 +12080,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"lang",
-					"text",
-					"readings"
-				],
 				"type": "object"
 			},
 			"SenseGroup": {
@@ -12346,6 +12152,7 @@
 				"type": "object"
 			},
 			"SensePatch": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"dictionaryId": {
 						"type": "number"
@@ -12606,12 +12413,6 @@
 						]
 					}
 				},
-				"required": [
-					"hanzi",
-					"pinyin",
-					"translation",
-					"source"
-				],
 				"type": "object"
 			},
 			"SentenceSource": {
@@ -13111,13 +12912,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"text",
-					"language",
-					"groupId",
-					"allGroups",
-					"anonymous"
-				],
 				"type": "object"
 			},
 			"ShareddecksComment": {
@@ -13304,20 +13098,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"host",
-					"port",
-					"tls",
-					"username",
-					"password",
-					"fromAddress",
-					"fromName",
-					"publicUrl",
-					"currentPassword",
-					"code",
-					"passkeyConfirmation",
-					"providerConfirmation"
-				],
 				"type": "object"
 			},
 			"SmtpView": {
@@ -13485,13 +13265,6 @@
 						"type": "number"
 					}
 				},
-				"required": [
-					"bookId",
-					"chapter",
-					"paragraph",
-					"start",
-					"end"
-				],
 				"type": "object"
 			},
 			"SourcesResult": {
@@ -13551,13 +13324,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"lang",
-					"text",
-					"entryId",
-					"reading",
-					"voice"
-				],
 				"type": "object"
 			},
 			"SpeechAdminBody": {
@@ -14307,6 +14073,7 @@
 				"type": "object"
 			},
 			"StorageLimits": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"total": {
 						"type": [
@@ -14541,10 +14308,6 @@
 						"type": "boolean"
 					}
 				},
-				"required": [
-					"current",
-					"todayMet"
-				],
 				"type": "object"
 			},
 			"StrokePackBody": {
@@ -14692,15 +14455,6 @@
 					},
 					"payload": {}
 				},
-				"required": [
-					"id",
-					"userId",
-					"workspaceId",
-					"device",
-					"ts",
-					"type",
-					"payload"
-				],
 				"type": "object"
 			},
 			"Subscription": {
@@ -15123,15 +14877,6 @@
 						"type": "string"
 					}
 				},
-				"required": [
-					"name",
-					"scope",
-					"workspaceId",
-					"expiresInDays",
-					"currentPassword",
-					"code",
-					"passkeyConfirmation"
-				],
 				"type": "object"
 			},
 			"TokenInfo": {
@@ -15184,6 +14929,7 @@
 				"type": "object"
 			},
 			"Total": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"kind": {
 						"type": "string"
@@ -15587,6 +15333,7 @@
 				"type": "object"
 			},
 			"WebDAVSettings": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
 				"properties": {
 					"url": {
 						"type": "string"
@@ -15809,12 +15556,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"password",
-									"confirm",
-									"code",
-									"passkeyConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -16027,10 +15768,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"workspaceId",
-									"key"
-								],
 								"type": "object"
 							}
 						}
@@ -16278,13 +16015,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"email",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -16529,9 +16259,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -16718,13 +16445,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"enabled",
-									"password",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -16807,9 +16527,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -16962,9 +16679,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -17452,10 +17166,6 @@
 									},
 									"credential": {}
 								},
-								"required": [
-									"ceremony",
-									"credential"
-								],
 								"type": "object"
 							}
 						}
@@ -17532,13 +17242,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"name",
-									"password",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -17605,10 +17308,6 @@
 									},
 									"credential": {}
 								},
-								"required": [
-									"ceremony",
-									"credential"
-								],
 								"type": "object"
 							}
 						}
@@ -17727,9 +17426,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"name"
-								],
 								"type": "object"
 							}
 						}
@@ -18098,13 +17794,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"confirm",
-									"password",
-									"code",
-									"unresolved",
-									"passkeyConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -18208,9 +17897,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"scope"
-								],
 								"type": "object"
 							}
 						}
@@ -18374,9 +18060,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"version"
-								],
 								"type": "object"
 							}
 						}
@@ -18670,10 +18353,6 @@
 										]
 									}
 								},
-								"required": [
-									"kinds",
-									"groups"
-								],
 								"type": "object"
 							}
 						}
@@ -18839,9 +18518,6 @@
 										"$ref": "#/components/schemas/AibudgetLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -18899,9 +18575,6 @@
 										"$ref": "#/components/schemas/AibudgetLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -18959,9 +18632,6 @@
 										"$ref": "#/components/schemas/AibudgetLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -19029,9 +18699,6 @@
 										"$ref": "#/components/schemas/AibudgetLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -19175,15 +18842,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"provider",
-									"key",
-									"model",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -19515,13 +19173,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation",
-									"include"
-								],
 								"type": "object"
 							}
 						}
@@ -19672,11 +19323,6 @@
 										]
 									}
 								},
-								"required": [
-									"name",
-									"accentColor",
-									"termsRequired"
-								],
 								"type": "object"
 							}
 						}
@@ -20040,9 +19686,6 @@
 								"properties": {
 									"profile": {}
 								},
-								"required": [
-									"profile"
-								],
 								"type": "object"
 							}
 						}
@@ -20098,10 +19741,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"fields",
-									"preview"
-								],
 								"type": "object"
 							}
 						}
@@ -20326,10 +19965,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"name",
-									"description"
-								],
 								"type": "object"
 							}
 						}
@@ -20409,13 +20044,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"confirm",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -20557,16 +20185,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"name",
-									"description",
-									"locked",
-									"allowNewAccounts",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -20675,9 +20293,6 @@
 								"properties": {
 									"profile": {}
 								},
-								"required": [
-									"profile"
-								],
 								"type": "object"
 							}
 						}
@@ -20743,10 +20358,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"fields",
-									"preview"
-								],
 								"type": "object"
 							}
 						}
@@ -20879,13 +20490,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"role",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -21005,10 +20609,6 @@
 										"type": "object"
 									}
 								},
-								"required": [
-									"values",
-									"narrowed"
-								],
 								"type": "object"
 							}
 						}
@@ -21108,9 +20708,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"repair"
-								],
 								"type": "object"
 							}
 						}
@@ -21265,18 +20862,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"enabled",
-									"warnMonths",
-									"disableMonths",
-									"deleteMonths",
-									"exemptTokenHolders",
-									"exemptGroups",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -21427,12 +21012,6 @@
 										]
 									}
 								},
-								"required": [
-									"maxUses",
-									"expiresInDays",
-									"note",
-									"groupId"
-								],
 								"type": "object"
 							}
 						}
@@ -21570,9 +21149,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -21733,10 +21309,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"translations",
-									"newVersion"
-								],
 								"type": "object"
 							}
 						}
@@ -21831,11 +21403,6 @@
 										]
 									}
 								},
-								"required": [
-									"active",
-									"message",
-									"until"
-								],
 								"type": "object"
 							}
 						}
@@ -21974,13 +21541,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"passphrase",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -22030,9 +21590,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"passphrase"
-								],
 								"type": "object"
 							}
 						}
@@ -22595,9 +22152,6 @@
 										]
 									}
 								},
-								"required": [
-									"license"
-								],
 								"type": "object"
 							}
 						}
@@ -22759,9 +22313,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"license"
-								],
 								"type": "object"
 							}
 						}
@@ -22910,9 +22461,6 @@
 										"type": "object"
 									}
 								},
-								"required": [
-									"defaults"
-								],
 								"type": "object"
 							}
 						}
@@ -23028,10 +22576,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"groupIds",
-									"message"
-								],
 								"type": "object"
 							}
 						}
@@ -23103,9 +22647,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"message"
-								],
 								"type": "object"
 							}
 						}
@@ -23317,14 +22858,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"action",
-									"message",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -23632,19 +23165,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"registration",
-									"emailPolicy",
-									"mfaEnforced",
-									"emailCodeLogin",
-									"passwordMinLength",
-									"passwordMaxAgeDays",
-									"signOutOthers",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -23703,12 +23223,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -23836,10 +23350,6 @@
 										]
 									}
 								},
-								"required": [
-									"to",
-									"draft"
-								],
 								"type": "object"
 							}
 						}
@@ -23950,9 +23460,6 @@
 										]
 									}
 								},
-								"required": [
-									"requireApproval"
-								],
 								"type": "object"
 							}
 						}
@@ -24146,9 +23653,6 @@
 										]
 									}
 								},
-								"required": [
-									"enabled"
-								],
 								"type": "object"
 							}
 						}
@@ -24723,9 +24227,6 @@
 										"$ref": "#/components/schemas/StorageLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -24783,9 +24284,6 @@
 										"$ref": "#/components/schemas/StorageLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -24853,9 +24351,6 @@
 										"$ref": "#/components/schemas/StorageLimits"
 									}
 								},
-								"required": [
-									"limits"
-								],
 								"type": "object"
 							}
 						}
@@ -25204,15 +24699,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"target",
-									"confirm",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation",
-									"skipBackup"
-								],
 								"type": "object"
 							}
 						}
@@ -25423,10 +24909,6 @@
 										]
 									}
 								},
-								"required": [
-									"enabled",
-									"prereleases"
-								],
 								"type": "object"
 							}
 						}
@@ -25702,16 +25184,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"username",
-									"password",
-									"email",
-									"admin",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -25785,17 +25257,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"scope",
-									"requirePasswordChange",
-									"signOut",
-									"revokeTokens",
-									"notify",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -25873,9 +25334,6 @@
 										"$ref": "#/components/schemas/BulkScopeBody"
 									}
 								},
-								"required": [
-									"scope"
-								],
 								"type": "object"
 							}
 						}
@@ -25950,7 +25408,7 @@
 		},
 		"/api/admin/users/{id}": {
 			"delete": {
-				"description": "Serves DELETE /api/admin/users/{id} {confirm: the username}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username; an administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with re-authentication).",
+				"description": "Serves DELETE /api/admin/users/{id} {confirm: the username, and the administrator's re-authentication}: an administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is the exact username, the re-authentication's refusals (adminProof), 404 for an unknown user, 409 last_admin for the last administrator; an administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with re-authentication).",
 				"operationId": "delete_api_admin_users_id",
 				"parameters": [
 					{
@@ -25983,13 +25441,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"confirm",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -26111,16 +25562,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"admin",
-									"disabled",
-									"email",
-									"mustChangePassword",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -26331,9 +25772,6 @@
 										]
 									}
 								},
-								"required": [
-									"exempt"
-								],
 								"type": "object"
 							}
 						}
@@ -26414,12 +25852,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -26523,13 +25955,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"expiresInHours",
-									"currentPassword",
-									"code",
-									"passkeyConfirmation",
-									"providerConfirmation"
-								],
 								"type": "object"
 							}
 						}
@@ -26653,9 +26078,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"provider"
-								],
 								"type": "object"
 							}
 						}
@@ -26729,16 +26151,6 @@
 										]
 									}
 								},
-								"required": [
-									"name",
-									"baseUrl",
-									"defaultModel",
-									"vision",
-									"hearingModel",
-									"keyRequired",
-									"structured",
-									"maxOutputTokens"
-								],
 								"type": "object"
 							}
 						}
@@ -26937,10 +26349,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"key",
-									"model"
-								],
 								"type": "object"
 							}
 						}
@@ -27185,13 +26593,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"text",
-									"lang",
-									"provider",
-									"model",
-									"voice"
-								],
 								"type": "object"
 							}
 						}
@@ -27651,9 +27052,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"entryIds"
-								],
 								"type": "object"
 							}
 						}
@@ -27706,9 +27104,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"token"
-								],
 								"type": "object"
 							}
 						}
@@ -27762,9 +27157,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"token"
-								],
 								"type": "object"
 							}
 						}
@@ -27821,10 +27213,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"login",
-									"deviceName"
-								],
 								"type": "object"
 							}
 						}
@@ -27889,10 +27277,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"challenge",
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -28010,9 +27394,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"invite"
-								],
 								"type": "object"
 							}
 						}
@@ -28191,11 +27572,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"challenge",
-									"method",
-									"code"
-								],
 								"type": "object"
 							}
 						}
@@ -28313,9 +27689,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"challenge"
-								],
 								"type": "object"
 							}
 						}
@@ -28369,9 +27742,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"challenge"
-								],
 								"type": "object"
 							}
 						}
@@ -28437,11 +27807,6 @@
 									},
 									"credential": {}
 								},
-								"required": [
-									"challenge",
-									"ceremony",
-									"credential"
-								],
 								"type": "object"
 							}
 						}
@@ -28751,11 +28116,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"handoff",
-									"binding",
-									"deviceName"
-								],
 								"type": "object"
 							}
 						}
@@ -28920,10 +28280,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"invite",
-									"return"
-								],
 								"type": "object"
 							}
 						}
@@ -29114,11 +28470,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"ceremony",
-									"credential",
-									"deviceName"
-								],
 								"type": "object"
 							}
 						}
@@ -29300,11 +28651,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"token",
-									"password",
-									"deviceName"
-								],
 								"type": "object"
 							}
 						}
@@ -29422,9 +28768,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"login"
-								],
 								"type": "object"
 							}
 						}
@@ -29471,9 +28814,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"token"
-								],
 								"type": "object"
 							}
 						}
@@ -29960,9 +29300,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"notice"
-								],
 								"type": "object"
 							}
 						}
@@ -30425,9 +29762,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"ids"
-								],
 								"type": "object"
 							}
 						}
@@ -30537,9 +29871,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"ids"
-								],
 								"type": "object"
 							}
 						}
@@ -30598,10 +29929,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"ids",
-									"with"
-								],
 								"type": "object"
 							}
 						}
@@ -30667,10 +29994,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"language",
-									"ids"
-								],
 								"type": "object"
 							}
 						}
@@ -31051,10 +30374,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"level",
-									"requestId"
-								],
 								"type": "object"
 							}
 						}
@@ -31552,9 +30871,6 @@
 										]
 									}
 								},
-								"required": [
-									"translation"
-								],
 								"type": "object"
 							}
 						}
@@ -32098,9 +31414,6 @@
 										]
 									}
 								},
-								"required": [
-									"enabled"
-								],
 								"type": "object"
 							}
 						}
@@ -32317,10 +31630,6 @@
 										]
 									}
 								},
-								"required": [
-									"userId",
-									"name"
-								],
 								"type": "object"
 							}
 						}
@@ -32660,12 +31969,6 @@
 										]
 									}
 								},
-								"required": [
-									"streak",
-									"goal",
-									"week",
-									"course"
-								],
 								"type": "object"
 							}
 						}
@@ -32806,9 +32109,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"minutes"
-								],
 								"type": "object"
 							}
 						}
@@ -32864,9 +32164,6 @@
 										]
 									}
 								},
-								"required": [
-									"muted"
-								],
 								"type": "object"
 							}
 						}
@@ -32919,9 +32216,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"kind"
-								],
 								"type": "object"
 							}
 						}
@@ -33135,9 +32429,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"invite"
-								],
 								"type": "object"
 							}
 						}
@@ -33199,9 +32490,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"invite"
-								],
 								"type": "object"
 							}
 						}
@@ -33329,10 +32617,6 @@
 										]
 									}
 								},
-								"required": [
-									"description",
-									"locked"
-								],
 								"type": "object"
 							}
 						}
@@ -33580,11 +32864,6 @@
 										]
 									}
 								},
-								"required": [
-									"userId",
-									"item",
-									"reacted"
-								],
 								"type": "object"
 							}
 						}
@@ -34114,10 +33393,6 @@
 									},
 									"dueDate": {}
 								},
-								"required": [
-									"note",
-									"dueDate"
-								],
 								"type": "object"
 							}
 						}
@@ -34196,9 +33471,6 @@
 										]
 									}
 								},
-								"required": [
-									"done"
-								],
 								"type": "object"
 							}
 						}
@@ -34269,9 +33541,6 @@
 										]
 									}
 								},
-								"required": [
-									"membersCreate"
-								],
 								"type": "object"
 							}
 						}
@@ -34358,13 +33627,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"name",
-									"start",
-									"end",
-									"total",
-									"ranking"
-								],
 								"type": "object"
 							}
 						}
@@ -34722,9 +33984,6 @@
 								"properties": {
 									"profile": {}
 								},
-								"required": [
-									"profile"
-								],
 								"type": "object"
 							}
 						}
@@ -34790,10 +34049,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"fields",
-									"preview"
-								],
 								"type": "object"
 							}
 						}
@@ -35104,11 +34359,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"maxUses",
-									"expiresInDays",
-									"note"
-								],
 								"type": "object"
 							}
 						}
@@ -35333,9 +34583,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"username"
-								],
 								"type": "object"
 							}
 						}
@@ -35567,9 +34814,6 @@
 										"type": "object"
 									}
 								},
-								"required": [
-									"narrowed"
-								],
 								"type": "object"
 							}
 						}
@@ -35778,10 +35022,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"action",
-									"message"
-								],
 								"type": "object"
 							}
 						}
@@ -36199,12 +35439,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"entryId",
-									"packId",
-									"concept",
-									"reason"
-								],
 								"type": "object"
 							}
 						}
@@ -36464,10 +35698,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"topic",
-									"level"
-								],
 								"type": "object"
 							}
 						}
@@ -36689,12 +35919,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"annotationId",
-									"text",
-									"turnId",
-									"hideRomanisation"
-								],
 								"type": "object"
 							}
 						}
@@ -36767,10 +35991,6 @@
 										]
 									}
 								},
-								"required": [
-									"annotationId",
-									"notMistake"
-								],
 								"type": "object"
 							}
 						}
@@ -36840,10 +36060,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"entryId",
-									"date"
-								],
 								"type": "object"
 							}
 						}
@@ -36913,10 +36129,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"text",
-									"turnId"
-								],
 								"type": "object"
 							}
 						}
@@ -37135,13 +36347,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"date",
-									"title",
-									"text",
-									"source",
-									"createdAt"
-								],
 								"type": "object"
 							}
 						}
@@ -37269,12 +36474,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"annotationId",
-									"text",
-									"turnId",
-									"hideRomanisation"
-								],
 								"type": "object"
 							}
 						}
@@ -37347,10 +36546,6 @@
 										]
 									}
 								},
-								"required": [
-									"annotationId",
-									"notMistake"
-								],
 								"type": "object"
 							}
 						}
@@ -37615,10 +36810,6 @@
 										]
 									}
 								},
-								"required": [
-									"people",
-									"groups"
-								],
 								"type": "object"
 							}
 						}
@@ -37841,10 +37032,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"workspaceId",
-									"entryId"
-								],
 								"type": "object"
 							}
 						}
@@ -38091,9 +37278,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"ids"
-								],
 								"type": "object"
 							}
 						}
@@ -38244,10 +37428,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"text",
-									"replyTo"
-								],
 								"type": "object"
 							}
 						}
@@ -38413,9 +37593,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"status"
-								],
 								"type": "object"
 							}
 						}
@@ -38522,9 +37699,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"workspaceId"
-								],
 								"type": "object"
 							}
 						}
@@ -38583,12 +37757,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"workspaceId",
-									"photoId",
-									"engine",
-									"layout"
-								],
 								"type": "object"
 							}
 						}
@@ -39045,10 +38213,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"position",
-									"label"
-								],
 								"type": "object"
 							}
 						}
@@ -39177,9 +38341,6 @@
 										]
 									}
 								},
-								"required": [
-									"label"
-								],
 								"type": "object"
 							}
 						}
@@ -39377,15 +38538,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"chapter",
-									"paragraph",
-									"start",
-									"end",
-									"text",
-									"color",
-									"note"
-								],
 								"type": "object"
 							}
 						}
@@ -39520,10 +38672,6 @@
 										]
 									}
 								},
-								"required": [
-									"color",
-									"note"
-								],
 								"type": "object"
 							}
 						}
@@ -39590,9 +38738,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"position"
-								],
 								"type": "object"
 							}
 						}
@@ -39756,9 +38901,6 @@
 										]
 									}
 								},
-								"required": [
-									"groups"
-								],
 								"type": "object"
 							}
 						}
@@ -39879,9 +39021,6 @@
 										]
 									}
 								},
-								"required": [
-									"show"
-								],
 								"type": "object"
 							}
 						}
@@ -40145,9 +39284,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"workspace"
-								],
 								"type": "object"
 							}
 						}
@@ -40317,10 +39453,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"sourceId",
-									"workspaceId"
-								],
 								"type": "object"
 							}
 						}
@@ -40569,9 +39701,6 @@
 										]
 									}
 								},
-								"required": [
-									"language"
-								],
 								"type": "object"
 							}
 						}
@@ -40672,10 +39801,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"zone",
-									"ifUnset"
-								],
 								"type": "object"
 							}
 						}
@@ -40784,10 +39909,6 @@
 										]
 									}
 								},
-								"required": [
-									"ids",
-									"all"
-								],
 								"type": "object"
 							}
 						}
@@ -41337,12 +40458,6 @@
 										]
 									}
 								},
-								"required": [
-									"name",
-									"about",
-									"tint",
-									"languages"
-								],
 								"type": "object"
 							}
 						}
@@ -41475,15 +40590,6 @@
 										]
 									}
 								},
-								"required": [
-									"about",
-									"streak",
-									"goal",
-									"week",
-									"course",
-									"shared",
-									"groupRequests"
-								],
 								"type": "object"
 							}
 						}
@@ -41593,21 +40699,12 @@
 												"type": "string"
 											}
 										},
-										"required": [
-											"p256dh",
-											"auth"
-										],
 										"type": "object"
 									},
 									"label": {
 										"type": "string"
 									}
 								},
-								"required": [
-									"endpoint",
-									"keys",
-									"label"
-								],
 								"type": "object"
 							}
 						}
@@ -41755,11 +40852,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"language",
-									"level",
-									"text"
-								],
 								"type": "object"
 							}
 						}
@@ -41827,14 +40919,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"language",
-									"text",
-									"question",
-									"expected",
-									"quote",
-									"answer"
-								],
 								"type": "object"
 							}
 						}
@@ -42074,9 +41158,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"channel"
-								],
 								"type": "object"
 							}
 						}
@@ -42454,9 +41535,6 @@
 										"type": "number"
 									}
 								},
-								"required": [
-									"userId"
-								],
 								"type": "object"
 							}
 						}
@@ -43187,16 +42265,6 @@
 										]
 									}
 								},
-								"required": [
-									"workspaceId",
-									"deckId",
-									"name",
-									"description",
-									"level",
-									"licence",
-									"author",
-									"groupId"
-								],
 								"type": "object"
 							}
 						}
@@ -43500,10 +42568,6 @@
 										]
 									}
 								},
-								"required": [
-									"text",
-									"replyTo"
-								],
 								"type": "object"
 							}
 						}
@@ -43625,9 +42689,6 @@
 										]
 									}
 								},
-								"required": [
-									"text"
-								],
 								"type": "object"
 							}
 						}
@@ -43877,9 +42938,6 @@
 										]
 									}
 								},
-								"required": [
-									"stars"
-								],
 								"type": "object"
 							}
 						}
@@ -44099,9 +43157,6 @@
 										]
 									}
 								},
-								"required": [
-									"voted"
-								],
 								"type": "object"
 							}
 						}
@@ -44553,9 +43608,6 @@
 										"type": "array"
 									}
 								},
-								"required": [
-									"ids"
-								],
 								"type": "object"
 							}
 						}
@@ -45064,12 +44116,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"id",
-									"promptKey",
-									"answer",
-									"hideRomanisation"
-								],
 								"type": "object"
 							}
 						}
@@ -45292,12 +44338,6 @@
 										"type": "boolean"
 									}
 								},
-								"required": [
-									"annotationId",
-									"text",
-									"turnId",
-									"hideRomanisation"
-								],
 								"type": "object"
 							}
 						}
@@ -45370,10 +44410,6 @@
 										]
 									}
 								},
-								"required": [
-									"annotationId",
-									"notMistake"
-								],
 								"type": "object"
 							}
 						}
@@ -45547,9 +44583,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"level"
-								],
 								"type": "object"
 							}
 						}
@@ -45675,10 +44708,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"language",
-									"facts"
-								],
 								"type": "object"
 							}
 						}
@@ -45774,10 +44803,6 @@
 										"type": "string"
 									}
 								},
-								"required": [
-									"language",
-									"name"
-								],
 								"type": "object"
 							}
 						}
@@ -45877,10 +44902,6 @@
 									},
 									"settings": {}
 								},
-								"required": [
-									"name",
-									"settings"
-								],
 								"type": "object"
 							}
 						}

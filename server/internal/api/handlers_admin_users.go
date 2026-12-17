@@ -479,10 +479,12 @@ func (s *server) writePreview(w http.ResponseWriter, r *http.Request, id int64) 
 	writeJSON(w, http.StatusOK, p)
 }
 
-// handleAdminDeleteUser serves DELETE /api/admin/users/{id} {confirm: the username}: an
-// administrator deletes the account and all its data; 204. 422 confirm_mismatch unless confirm is
-// the exact username; an administrator cannot delete themselves here (409 self_target: Settings ->
-// Account does that, with re-authentication).
+// handleAdminDeleteUser serves DELETE /api/admin/users/{id} {confirm: the username, and the
+// administrator's re-authentication}: an administrator deletes the account and all its data; 204.
+// 422 confirm_mismatch unless confirm is the exact username, the re-authentication's refusals
+// (adminProof), 404 for an unknown user, 409 last_admin for the last administrator; an
+// administrator cannot delete themselves here (409 self_target: Settings -> Account does that, with
+// re-authentication).
 func (s *adminAPI) handleAdminDeleteUser(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := userTarget(w, r)

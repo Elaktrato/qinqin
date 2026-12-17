@@ -120,6 +120,12 @@ func TestSpecShapes(t *testing.T) {
 	if _, ok := op(t, doc, "post", "/body")["requestBody"]; !ok {
 		t.Error("POST /body has no requestBody")
 	}
+	// A body may leave members out: a type only bodies use has no required list.
+	if b, ok := schemas["BodyIn"].(map[string]any); !ok {
+		t.Errorf("no BodyIn schema: %v", slices.Collect(maps.Keys(schemas)))
+	} else if _, ok := b["required"]; ok {
+		t.Errorf("BodyIn has required: %v", b)
+	}
 	if _, ok := op(t, doc, "post", "/body")["responses"].(map[string]any)["204"]; !ok {
 		t.Error("POST /body has no 204")
 	}

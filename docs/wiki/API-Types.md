@@ -137,22 +137,22 @@ interface AdminMFA {
 
 ```ts
 interface AdminOIDCBody {
-	slug: string;
-	name: string | null;
-	issuer: string;
-	kind: string;
-	clientId: string | null;
-	clientSecret: string | null;
-	scopes: string | null;
-	enabled: boolean | null;
-	allowSignup: boolean | null;
-	trustMfa: boolean | null;
-	groupsClaim: string | null;
-	groupRules: OIDCGroupRuleInput[] | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	slug?: string;
+	name?: string | null;
+	issuer?: string;
+	kind?: string;
+	clientId?: string | null;
+	clientSecret?: string | null;
+	scopes?: string | null;
+	enabled?: boolean | null;
+	allowSignup?: boolean | null;
+	trustMfa?: boolean | null;
+	groupsClaim?: string | null;
+	groupRules?: OIDCGroupRuleInput[] | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -171,10 +171,10 @@ interface AdminPermissionsOut {
 
 ```ts
 interface AdminProof {
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -227,6 +227,8 @@ interface AgentStatus {
 ```
 
 ### AibudgetLimits
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface AibudgetLimits {
@@ -360,16 +362,16 @@ Uses [AnnouncementsText](#announcementstext), [NameRef](#nameref).
 
 ```ts
 interface AnnouncementsInput {
-	audience: string;
-	groupIds: number[];
-	severity: string;
-	lang: string;
-	title: string;
-	body: string;
-	translations: AnnouncementsText[];
-	startsAt: string | null;
-	endsAt: string | null;
-	email: boolean;
+	audience?: string;
+	groupIds?: number[];
+	severity?: string;
+	lang?: string;
+	title?: string;
+	body?: string;
+	translations?: AnnouncementsText[];
+	startsAt?: string | null;
+	endsAt?: string | null;
+	email?: boolean;
 }
 ```
 
@@ -399,22 +401,24 @@ Uses [AnnouncementsText](#announcementstext), [NameRef](#nameref).
 
 ```ts
 interface AnnouncementsPatch {
-	audience: string | null;
-	groupIds: number[] | null;
-	severity: string | null;
-	lang: string | null;
-	title: string | null;
-	body: string | null;
-	translations: AnnouncementsText[] | null;
-	startsAt: string | null;
-	endsAt: string | null;
-	email: boolean | null;
+	audience?: string | null;
+	groupIds?: number[] | null;
+	severity?: string | null;
+	lang?: string | null;
+	title?: string | null;
+	body?: string | null;
+	translations?: AnnouncementsText[] | null;
+	startsAt?: string | null;
+	endsAt?: string | null;
+	email?: boolean | null;
 }
 ```
 
 Uses [AnnouncementsText](#announcementstext).
 
 ### AnnouncementsText
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface AnnouncementsText {
@@ -748,10 +752,10 @@ Uses [ReadingValue](#readingvalue), [SenseValue](#sensevalue).
 
 ```ts
 interface BaseVersion {
-	collection: string;
-	workspaceId: number;
-	id: string;
-	version: unknown;
+	collection?: string;
+	workspaceId?: number;
+	id?: string;
+	version?: unknown;
 }
 ```
 
@@ -854,6 +858,8 @@ interface BrandingPage {
 
 ### BrandingText
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface BrandingText {
 	lang: string;
@@ -874,8 +880,8 @@ interface BridgeView {
 
 ```ts
 interface Bucket {
-	at: string;
-	count: number;
+	at?: string;
+	count?: number;
 }
 ```
 
@@ -906,9 +912,9 @@ Uses [BudgetMeter](#budgetmeter).
 
 ```ts
 interface BulkScopeBody {
-	all: boolean;
-	userIds: number[];
-	groupId: number;
+	all?: boolean;
+	userIds?: number[];
+	groupId?: number;
 }
 ```
 
@@ -980,11 +986,11 @@ interface ChallengePerson {
 
 ```ts
 interface ChallengesTarget {
-	kind: string;
-	workspaceId: number;
-	amount: number;
-	course: string;
-	unit: string;
+	kind?: string;
+	workspaceId?: number;
+	amount?: number;
+	course?: string;
+	unit?: string;
 }
 ```
 
@@ -1094,8 +1100,8 @@ interface Check {
 
 ```ts
 interface Choice {
-	id: number;
-	highlights: boolean;
+	id?: number;
+	highlights?: boolean;
 }
 ```
 
@@ -1112,10 +1118,10 @@ interface Chunk {
 
 ```ts
 interface ClassesInput {
-	kind: string;
-	target: string;
-	note: string;
-	dueDate: string | null;
+	kind?: string;
+	target?: string;
+	note?: string;
+	dueDate?: string | null;
 }
 ```
 
@@ -1123,11 +1129,11 @@ interface ClassesInput {
 
 ```ts
 interface ClienterrorReport {
-	route: string;
-	name: string;
-	message: string;
-	version: string;
-	client: string;
+	route?: string;
+	name?: string;
+	message?: string;
+	version?: string;
+	client?: string;
 }
 ```
 
@@ -1288,11 +1294,11 @@ interface Copy {
 
 ```ts
 interface CorrectionBody {
-	kind: string;
-	groupId: number | null;
-	patch: CorrectionsPatch;
-	reason: string;
-	source: string;
+	kind?: string;
+	groupId?: number | null;
+	patch?: CorrectionsPatch;
+	reason?: string;
+	source?: string;
 }
 ```
 
@@ -1302,12 +1308,12 @@ Uses [CorrectionsPatch](#correctionspatch).
 
 ```ts
 interface CorrectionInput {
-	start: number;
-	end: number;
-	textHash: string;
-	correction: string;
-	explanation: string;
-	kind: string;
+	start?: number;
+	end?: number;
+	textHash?: string;
+	correction?: string;
+	explanation?: string;
+	kind?: string;
 }
 ```
 
@@ -1315,15 +1321,17 @@ interface CorrectionInput {
 
 ```ts
 interface CorrectionsDecision {
-	action: string;
-	patch: CorrectionsPatch | null;
-	note: string;
+	action?: string;
+	patch?: CorrectionsPatch | null;
+	note?: string;
 }
 ```
 
 Uses [CorrectionsPatch](#correctionspatch).
 
 ### CorrectionsExample
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface CorrectionsExample {
@@ -1479,13 +1487,13 @@ interface CredentialParameter {
 
 ```ts
 interface Credentials {
-	username: string;
-	password: string;
-	deviceName: string;
-	email: string | null;
-	invite: string;
-	acceptTerms: number;
-	website: string;
+	username?: string;
+	password?: string;
+	deviceName?: string;
+	email?: string | null;
+	invite?: string;
+	acceptTerms?: number;
+	website?: string;
 }
 ```
 
@@ -1905,8 +1913,8 @@ interface EntryLink {
 
 ```ts
 interface EntryPatch {
-	written: string | null;
-	readings: ModelReading[];
+	written?: string | null;
+	readings?: ModelReading[];
 }
 ```
 
@@ -1973,7 +1981,7 @@ interface Error {
 
 ```ts
 interface EventBatch {
-	events: StudyEvent[];
+	events?: StudyEvent[];
 }
 ```
 
@@ -2109,13 +2117,13 @@ Uses [Base](#base), [CorrectionsPatch](#correctionspatch), [ExportDictionary](#e
 
 ```ts
 interface Facts {
-	workspace: number;
-	asOf: string;
-	dueNow: number;
-	dueBuckets: Bucket[];
-	goal: GoalFacts;
-	streak: StreakFacts;
-	vacation: string[];
+	workspace?: number;
+	asOf?: string;
+	dueNow?: number;
+	dueBuckets?: Bucket[];
+	goal?: GoalFacts;
+	streak?: StreakFacts;
+	vacation?: string[];
 }
 ```
 
@@ -2444,8 +2452,8 @@ interface Goal {
 
 ```ts
 interface GoalFacts {
-	set: boolean;
-	status: string;
+	set?: boolean;
+	status?: string;
 }
 ```
 
@@ -2823,12 +2831,12 @@ interface ImportPreviewChapter {
 
 ```ts
 interface InactivityPolicyBody {
-	enabled: boolean;
-	warnMonths: number;
-	disableMonths: number;
-	deleteMonths: number;
-	exemptTokenHolders: boolean;
-	exemptGroups: number[];
+	enabled?: boolean;
+	warnMonths?: number;
+	disableMonths?: number;
+	deleteMonths?: number;
+	exemptTokenHolders?: boolean;
+	exemptGroups?: number[];
 }
 ```
 
@@ -2955,6 +2963,8 @@ interface JournalLink {
 
 ### JournalSettings
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface JournalSettings {
 	guidance: string;
@@ -3031,6 +3041,8 @@ Uses [JournalshareGroup](#journalsharegroup), [JournalsharePerson](#journalshare
 
 ### KeyedRow
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface KeyedRow {
 	key: string;
@@ -3053,6 +3065,8 @@ interface KeyInfo {
 ```
 
 ### KindSet
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface KindSet {
@@ -3486,6 +3500,8 @@ interface ModelLevel {
 
 ### ModelReading
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface ModelReading {
 	type: string;
@@ -3660,20 +3676,20 @@ Uses [DictionaryRow](#dictionaryrow), [StrokesRow](#strokesrow).
 
 ```ts
 interface OffsiteBody {
-	enabled: boolean;
-	target: string;
-	s3: S3Settings;
-	webdav: WebDAVSettings;
-	secret: string | null;
-	frequency: string;
-	weekday: number;
-	time: string;
-	timeZone: string;
-	keep: number;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	enabled?: boolean;
+	target?: string;
+	s3?: S3Settings;
+	webdav?: WebDAVSettings;
+	secret?: string | null;
+	frequency?: string;
+	weekday?: number;
+	time?: string;
+	timeZone?: string;
+	keep?: number;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -3750,9 +3766,9 @@ Uses [NameRef](#nameref).
 
 ```ts
 interface OIDCGroupRuleInput {
-	value: string;
-	groupId: number | null;
-	admin: boolean;
+	value?: string;
+	groupId?: number | null;
+	admin?: boolean;
 }
 ```
 
@@ -3974,10 +3990,10 @@ Uses [Activity](#activity), [OverviewGroupRef](#overviewgroupref), [Security](#s
 
 ```ts
 interface OwnProof {
-	password: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	password?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -4059,12 +4075,12 @@ interface Passkey {
 
 ```ts
 interface PasswordChangeBody {
-	currentPassword: string;
-	newPassword: string;
-	signOutOthers: boolean | null;
-	providerConfirmation: string;
-	passkeyConfirmation: string;
-	code: string;
+	currentPassword?: string;
+	newPassword?: string;
+	signOutOthers?: boolean | null;
+	providerConfirmation?: string;
+	passkeyConfirmation?: string;
+	code?: string;
 }
 ```
 
@@ -4493,15 +4509,15 @@ interface PublicProvider {
 
 ```ts
 interface PushBody {
-	events: StudyEvent[];
-	rows: KeyedRow[];
-	cards: unknown[];
-	decks: unknown[];
-	deckSettings: unknown[];
-	limits: unknown[];
-	fsrsSets: unknown[];
-	fsrsActive: unknown[];
-	baseVersions: BaseVersion[];
+	events?: StudyEvent[];
+	rows?: KeyedRow[];
+	cards?: unknown[];
+	decks?: unknown[];
+	deckSettings?: unknown[];
+	limits?: unknown[];
+	fsrsSets?: unknown[];
+	fsrsActive?: unknown[];
+	baseVersions?: BaseVersion[];
 }
 ```
 
@@ -4568,6 +4584,8 @@ interface Rating {
 
 ### ReadingValue
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface ReadingValue {
 	type: string;
@@ -4612,8 +4630,8 @@ Uses [BookRef](#bookref), [CourseRef](#courseref), [GradedRef](#gradedref).
 
 ```ts
 interface ReadNextRequest {
-	workspace: number;
-	known: number[] | null;
+	workspace?: number;
+	known?: number[] | null;
 }
 ```
 
@@ -4684,10 +4702,10 @@ interface ReportBackup {
 
 ```ts
 interface ReportInput {
-	target: SafetyTarget;
-	reason: string;
-	note: string;
-	groupId: number | null;
+	target?: SafetyTarget;
+	reason?: string;
+	note?: string;
+	groupId?: number | null;
 }
 ```
 
@@ -4815,6 +4833,8 @@ interface RunRecord {
 
 ### S3Settings
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface S3Settings {
 	endpoint: string;
@@ -4827,6 +4847,8 @@ interface S3Settings {
 ```
 
 ### SafetyTarget
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface SafetyTarget {
@@ -5026,9 +5048,9 @@ interface SegmentReading {
 
 ```ts
 interface SegmentRequest {
-	lang: string;
-	text: string;
-	readings: boolean;
+	lang?: string;
+	text?: string;
+	readings?: boolean;
 }
 ```
 
@@ -5054,6 +5076,8 @@ interface SenseGroup {
 ```
 
 ### SensePatch
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface SensePatch {
@@ -5150,10 +5174,10 @@ interface SentencePackBody {
 
 ```ts
 interface SentenceRequest {
-	hanzi: string;
-	pinyin: string;
-	translation: string;
-	source: SourceRequest | null;
+	hanzi?: string;
+	pinyin?: string;
+	translation?: string;
+	source?: SourceRequest | null;
 }
 ```
 
@@ -5370,11 +5394,11 @@ interface SharedNote {
 
 ```ts
 interface SharedNoteBody {
-	text: string | null;
-	language: string | null;
-	groupId: number | null;
-	allGroups: boolean;
-	anonymous: boolean;
+	text?: string | null;
+	language?: string | null;
+	groupId?: number | null;
+	allGroups?: boolean;
+	anonymous?: boolean;
 }
 ```
 
@@ -5422,18 +5446,18 @@ interface Slot {
 
 ```ts
 interface SmtpBody {
-	host: string;
-	port: number;
-	tls: string;
-	username: string;
-	password: string | null;
-	fromAddress: string;
-	fromName: string;
-	publicUrl: string;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
-	providerConfirmation: string;
+	host?: string;
+	port?: number;
+	tls?: string;
+	username?: string;
+	password?: string | null;
+	fromAddress?: string;
+	fromName?: string;
+	publicUrl?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 
@@ -5498,11 +5522,11 @@ interface SourceJSON {
 
 ```ts
 interface SourceRequest {
-	bookId: number;
-	chapter: number;
-	paragraph: number;
-	start: number;
-	end: number;
+	bookId?: number;
+	chapter?: number;
+	paragraph?: number;
+	start?: number;
+	end?: number;
 	time?: number;
 }
 ```
@@ -5524,11 +5548,11 @@ interface SourcesResult {
 
 ```ts
 interface SpeakBody {
-	lang: string;
-	text: string | null;
-	entryId: number | null;
-	reading: string | null;
-	voice: string;
+	lang?: string;
+	text?: string | null;
+	entryId?: number | null;
+	reading?: string | null;
+	voice?: string;
 }
 ```
 
@@ -5838,6 +5862,8 @@ interface StorageItem {
 
 ### StorageLimits
 
+In a request body any member may be left out: the server reads it as its zero value.
+
 ```ts
 interface StorageLimits {
 	total: number | null;
@@ -5934,8 +5960,8 @@ interface Streak {
 
 ```ts
 interface StreakFacts {
-	current: number;
-	todayMet: boolean;
+	current?: number;
+	todayMet?: boolean;
 }
 ```
 
@@ -5988,13 +6014,13 @@ interface Student {
 
 ```ts
 interface StudyEvent {
-	id: string;
-	userId: number;
-	workspaceId: number;
-	device: string;
-	ts: string;
-	type: string;
-	payload: unknown;
+	id?: string;
+	userId?: number;
+	workspaceId?: number;
+	device?: string;
+	ts?: string;
+	type?: string;
+	payload?: unknown;
 }
 ```
 
@@ -6172,13 +6198,13 @@ interface Token {
 
 ```ts
 interface TokenCreateBody {
-	name: string;
-	scope: string;
-	workspaceId: number | null;
-	expiresInDays: number | null;
-	currentPassword: string;
-	code: string;
-	passkeyConfirmation: string;
+	name?: string;
+	scope?: string;
+	workspaceId?: number | null;
+	expiresInDays?: number | null;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
 }
 ```
 
@@ -6199,6 +6225,8 @@ interface TokenInfo {
 ```
 
 ### Total
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface Total {
@@ -6399,6 +6427,8 @@ interface WatchOutAnswer {
 Uses [GrammarMistake](#grammarmistake).
 
 ### WebDAVSettings
+
+In a request body any member may be left out: the server reads it as its zero value.
 
 ```ts
 interface WebDAVSettings {
