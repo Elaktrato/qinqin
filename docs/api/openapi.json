@@ -15069,6 +15069,33 @@
 				],
 				"type": "object"
 			},
+			"Transcription": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"providerName": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provider",
+					"providerName",
+					"model",
+					"source"
+				],
+				"type": "object"
+			},
 			"Unit": {
 				"properties": {
 					"text": {
@@ -35437,6 +35464,41 @@
 					}
 				],
 				"summary": "The recording is transcribed by the provider hearingChoice picks…",
+				"tags": [
+					"hearing"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
+		"/api/hearing/transcribe": {
+			"post": {
+				"description": "Serves POST /api/hearing/transcribe (multipart: file, a 16 kHz mono WAV of at most 60 s; workspace): a reply the learner spoke in a conversation with the AI partner, written down by the same provider and lane as a check (hearingChoice, hearFresh) and answered as text, nothing compared. The web app puts it in the message field, where the learner reads and sends it; nothing is stored here.",
+				"operationId": "post_api_hearing_transcribe",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Transcription"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A reply the learner spoke in a conversation with the AI partner, written down by the same provider…",
 				"tags": [
 					"hearing"
 				],
