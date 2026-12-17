@@ -82,7 +82,7 @@ it reads, ids of the wrong type included, is the malformed 400 of every route), 
 Optional `"with": ["glosses", "levels"]` (#305, the card browser) adds members to every row: `glosses` (up to 8
 distinct glosses of the entry's senses, in sense order, the dictionaries glossed in the caller's gloss language first,
 then English, then the rest: `senses/README.md` "Server lists"; the answer then varies on the language) and `levels` (`[{"scheme", "level"}]`, the lowest level of
-each scheme the entry is in, the entry page's badge rule). `"pitch"` (contract 196, the hear-the-pitch drill) adds `pitch`: the pitch of the entry's kana readings (the kana
+each scheme the entry is in, the entry page's badge rule). `"pitch"` (contract 211, the hear-the-pitch drill) adds `pitch`: the pitch of the entry's kana readings (the kana
 readings the row shows: the dictionary corrections and the caller's own edit applied), in the shape of the `pitch` list `GET /api/entries/{id}/pitch` answers (`pitch/README.md`; `[]` for none, and for every entry of a language
 without a pitch pack). Unknown names in `with` are ignored, so a newer client can
 ask an older server; without `with` the rows are as before.

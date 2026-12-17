@@ -15,6 +15,8 @@
 	"activity.source.drill.lookAlikes.label": "Caracteres parecidos",
 	"activity.source.drill.measureWords.count": "{count, plural, one {{n} respuesta de clasificadores} many {{n} de respuestas de clasificadores} other {{n} respuestas de clasificadores}}",
 	"activity.source.drill.measureWords.label": "Clasificadores",
+	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} oración dictada} many {{n} de oraciones dictadas} other {{n} oraciones dictadas}}",
+	"activity.source.drill.sentenceDictation.label": "Dictado de oraciones",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} respuesta de pares de tonos} many {{n} de respuestas de pares de tonos} other {{n} respuestas de pares de tonos}}",
 	"activity.source.drill.tonePairs.label": "Pares de tonos",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} traducción} many {{n} de traducciones} other {{n} traducciones}}",

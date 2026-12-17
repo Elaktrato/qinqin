@@ -97,6 +97,12 @@
    }
   },
   {
+   "type": "drill.sentence-dictation",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
    "type": "drill.hear-tones",
    "rule": {
     "feature": "practice"

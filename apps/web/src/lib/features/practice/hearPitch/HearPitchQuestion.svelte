@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One hear-the-pitch question (contract 196): a Japanese word is played with no text (HearWord) and the learner
+	// One hear-the-pitch question (contract 211): a Japanese word is played with no text (HearWord) and the learner
 	// picks its pattern among those of its mora count, each drawn as the pitch-accent lines draw a reading (#281: a line
 	// over the high morae, a hook where the pitch drops, a slot for a particle after the word) over blank morae. A tap
 	// answers. Then the word, its reading and its pitch line with the pack's credit, the right pattern marked; heiban and

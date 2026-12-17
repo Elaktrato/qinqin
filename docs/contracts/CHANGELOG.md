@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Hear-the-tone drills (contract 196)
+## Hear-the-tone drills (contract 211)
 
 - **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go
   `drills.IDs`, web `DRILL_IDS`): a word is played with no text and the learner marks what they heard. `hear-tones`
@@ -17,6 +17,22 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
   kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
+
+## Writing cards answered by typing (contract 195)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
 
 ## News and feeds in the reader (contract 194)
 

@@ -4,7 +4,8 @@
 flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
-and Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters); until then `/practice` says "No drills for this language yet".
+Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, and Chinese, Japanese,
+Spanish, Korean and Russian with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -165,6 +166,32 @@ the original, and you say **I had it** or **Not yet** (no AI call); **Translate 
 exercise of the sentence. Only the sentence, its original and your answer are sent to your provider; the hourly AI
 limit applies.
 
+## Sentence dictation
+
+**Sentence dictation** plays the sentences you saved: with **Save this sentence** in the reader or a video, in a
+grammar lesson or a conversation (your own sentences; AI-written examples are left out). The same sentence saved for
+two words is asked once. Each sentence is an item with its own schedule; new ones come newest first.
+
+- **A question** plays the sentence once on its own (where the browser allows it), with **Play** and **Slower**
+  (three quarters speed) to hear it again, as often as you like. The voice is the one a sentence gets everywhere: the
+  AI voice when you switched it on, your server's natural voice, or your device's voice. Without any of them the
+  question says so and asks nothing (no grade, no card moved).
+- **Type** what you hear and press **Check** (an empty field is not checked) (or Enter; an Enter that finishes converting does not check). The
+  sentence is shown with each word marked heard or missed, the characters you typed that fit no word ("Also typed"),
+  its translation and where you read it.
+- **What counts:** punctuation, spaces, full-width or half-width forms and capitals never count. A word is heard only
+  when you typed it whole, in its place: in Japanese its kana reading counts too (ねこ or ネコ for 猫); in Chinese a
+  homophone (他 for 她) is a miss; in Spanish a missing accent is a miss. Without a connection the sentence is cut into
+  characters (Chinese, Japanese) or at spaces instead of into dictionary words.
+- **The grade:** every word heard and nothing extra is right (Good); at least 80 % of the characters heard, or
+  everything heard with something extra, is right after a slip (Hard); less is wrong (Again), and the sentence goes
+  into the [mistake notebook](Mistake-notebook).
+- **Missed words come up sooner.** After a check, the flashcards of each word you missed (not particles and other
+  function words) are due at once, so they come up in your next reviews; the question says how many cards. Their
+  memory strength is untouched: the review that follows is an early review, as when you study ahead. Cards you never
+  reviewed stay new, and suspended cards stay suspended.
+- Offline there are no sentences to dictate (the list comes from the server).
+
 ## What a drill answer counts for
 
 Each answer is saved as a study event (`drill.<drill>`), like a review: it is sent at once, or later when you are
@@ -179,5 +206,5 @@ Practice is a feature you can switch off in Settings → Features; switching it 
 
 For developers: the conjugation rules are in `docs/contracts/conjugation/`, the measure-word and counter rules in
 `docs/contracts/counters/` (the table and its review notes: `server/internal/counters/table/`), the look-alike rules in
-`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`), the translation exercises in `docs/contracts/translation/`; the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
+`docs/contracts/lookalikes/` (the sets and their review notes: `apps/web/src/lib/features/practice/lookAlikes/data/`), the translation exercises in `docs/contracts/translation/`, the sentence dictation in `docs/contracts/dictation/`; the drill rules are in `docs/contracts/drills/` (item keys, the event, schedules, the rounds, counting) and
 [Development](Development#drills) explains how a drill plugs in.

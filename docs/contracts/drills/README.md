@@ -24,8 +24,9 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | tone pairs (#180) | the pair of citation tones: `<t1>-<t2>` (`5` neutral) | `3-4` |
   | look-alike characters (#228, `lookalikes/`; modes `recognise`, `choose`): `look-alikes` | the set: its characters in the set's order | `未末` |
   | translation (#307, `translation/`; modes `exercise`, `recall`): `translation` | the prompt key | `tatoeba:101` |
-  | hear the tones (contract 196; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
-  | hear the pitch (contract 196; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
+  | sentence dictation (`dictation/`; mode `type`): `sentence-dictation` | the saved sentence's id | `4711` |
+  | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
+  | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
 
 - The **schedule key is the item**, whatever the mode: a drill that wants separate schedules per direction puts the
   direction into its item keys.
@@ -57,7 +58,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `hear-tones` and `hear-pitch` (contract 196, below). Go `drills.IDs` and the web's `DRILL_IDS`
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill

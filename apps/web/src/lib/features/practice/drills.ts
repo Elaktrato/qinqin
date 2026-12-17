@@ -9,6 +9,7 @@ import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
 import { conjugationDrill } from './conjugation/conjugationDrill';
+import { sentenceDictationDrill } from './dictation/dictationDrill';
 import { counterReadingsDrill, countersDrill, measureWordsDrill } from './counters/counterDrills';
 import { lookAlikeDrill } from './lookAlikes/lookAlikeDrill';
 import { sampleDrill } from './sample/sampleDrill';
@@ -24,8 +25,9 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	counterReadingsDrill, // #179
 	lookAlikeDrill, // #228
 	translationDrill, // #307
-	hearTonesDrill, // contract 196
-	hearPitchDrill // contract 196
+	sentenceDictationDrill, // dictation of saved sentences
+	hearTonesDrill, // contract 211
+	hearPitchDrill // contract 211
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

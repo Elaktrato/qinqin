@@ -38,15 +38,16 @@ var ReservedIDs = []string{"weakest"}
 // adds its id here, in the contract and in the web's DRILL_IDS
 // (docs/contracts/drills/README.md, "Adding a drill").
 var IDs = []string{
-	"tone-pairs",       // the tone-pair drill (#180)
-	"conjugation",      // the conjugation trainer (#178)
-	"measure-words",    // Chinese measure words (#179)
-	"counters",         // Japanese counters (#179)
-	"counter-readings", // Japanese number + counter readings (#179)
-	"look-alikes",      // look-alike characters (#228)
-	"translation",      // translation exercises (#307)
-	"hear-tones",       // hear a word's tones, no text (Chinese)
-	"hear-pitch",       // hear a word's pitch pattern, no text (Japanese)
+	"tone-pairs",         // the tone-pair drill (#180)
+	"conjugation",        // the conjugation trainer (#178)
+	"measure-words",      // Chinese measure words (#179)
+	"counters",           // Japanese counters (#179)
+	"counter-readings",   // Japanese number + counter readings (#179)
+	"look-alikes",        // look-alike characters (#228)
+	"translation",        // translation exercises (#307)
+	"sentence-dictation", // dictation of saved sentences
+	"hear-tones",         // hear a word's tones, no text (Chinese)
+	"hear-pitch",         // hear a word's pitch pattern, no text (Japanese)
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

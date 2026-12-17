@@ -1,4 +1,4 @@
-// One hear-the-pitch answer (contract 196): the learner heard a word and chose a downstep among the patterns of its
+// One hear-the-pitch answer (contract 211): the learner heard a word and chose a downstep among the patterns of its
 // mora count (0 heiban, 1 atamadaka, ..., n odaka; docs/contracts/pitch/patterns.json). A downstep the pitch pack gives
 // the reading is right. Heiban and odaka differ only on a following particle, which a word said alone does not have,
 // so either is right for the other (and the answer says so); anything else is Again.

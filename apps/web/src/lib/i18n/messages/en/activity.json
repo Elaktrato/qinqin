@@ -15,6 +15,8 @@
 	"activity.source.drill.lookAlikes.label": "Look-alike characters",
 	"activity.source.drill.measureWords.count": "{count, plural, one {{n} measure-word answer} other {{n} measure-word answers}}",
 	"activity.source.drill.measureWords.label": "Measure words",
+	"activity.source.drill.sentenceDictation.count": "{count, plural, one {{n} dictated sentence} other {{n} dictated sentences}}",
+	"activity.source.drill.sentenceDictation.label": "Sentence dictation",
 	"activity.source.drill.tonePairs.count": "{count, plural, one {{n} tone-pair answer} other {{n} tone-pair answers}}",
 	"activity.source.drill.tonePairs.label": "Tone pairs",
 	"activity.source.drill.translation.count": "{count, plural, one {{n} translation} other {{n} translations}}",

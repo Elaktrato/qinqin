@@ -28,6 +28,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Sentence dictation.** Practice has a new drill: it plays the sentences you saved (in the reader, a video, a
+  grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
+  sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
+  reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
+
+- **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
+  (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
+  tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
+  with `qinqin seed`.
 - **Listening drills: hear the tones and hear the pitch.** Practice has two new drills that play a word with no text.
   In Chinese, mark the two tones you heard (the tone pairs' words and patterns, scheduled apart); in Japanese, pick
   the pitch-accent pattern among those of the word's length (needs a pitch-accent pack; heiban and odaka count for
@@ -195,6 +204,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Writing cards can be typed.** For a learner who cannot draw (keyboard only, a screen reader, low dexterity),
+  Settings → Study → More study options → **Writing cards** → **Type the word** answers every writing card by typing
+  the word with a keyboard or an input method; **Type instead** switches a single card before a stroke is drawn, also
+  when the pad could not load the first character. Each character is checked and the answer marks the wrong ones. A new wiki
+  page, [Accessibility](https://github.com/Elaktrato/qinqin/wiki/Accessibility), lists what qinqin offers, how to
+  study without a mouse and the known limits.
 - **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
   the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
   **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
