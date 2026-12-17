@@ -52,9 +52,22 @@ describe('README screenshot gallery', () => {
 		expect([...rest.matchAll(/!\[/g)].length).toBe(WANT.length - VISIBLE);
 	});
 
+	// The status badges under the title are the only remote images: the workflows' own badges and shields.io.
+	const BADGE =
+		/^https:\/\/(github\.com\/Elaktrato\/qinqin\/actions\/workflows\/[\w-]+\.yml\/badge\.svg|img\.shields\.io\/)/;
+
 	it('links only images that exist', () => {
 		for (const m of readme.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)) {
+			if (BADGE.test(m[1])) continue;
 			expect(existsSync(resolve(repo, m[1])), m[1]).toBe(true);
+		}
+	});
+
+	it('keeps the status badges in the title block, before the first section', () => {
+		const head = readme.split(/^## /m)[0];
+		for (const m of readme.matchAll(/!\[[^\]]*\]\((https:[^)]+)\)/g)) {
+			expect(m[1], 'a remote image that is not a status badge').toMatch(BADGE);
+			expect(head.includes(m[0]), m[1]).toBe(true);
 		}
 	});
 
