@@ -119,8 +119,9 @@ func (c *payloadCache) get(language string, cacheable bool, version func() (stri
 }
 
 // charactersCache keeps the last /api/characters payload per language
-// with a character universe (ja, zh) and gloss language (glossPreference:
-// one of the few interface languages), under lexicon.CharactersVersion.
+// with a character universe (ja, zh) and gloss language
+// (sharedGlossPreference: en or a language a server dictionary that is not
+// local is glossed in), under lexicon.CharactersVersion.
 // Languages without a universe are built (empty) and not cached.
 type charactersCache struct{ payloadCache }
 
@@ -219,7 +220,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 	if u := s.optionalUser(r); u != nil {
 		userID = u.ID
 	}
-	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userID))
+	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userID, false))
 	if err != nil {
 		writeInternal(w, r, err)
 		return

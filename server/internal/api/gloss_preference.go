@@ -80,19 +80,22 @@ func varyGlossPreference(w http.ResponseWriter) {
 
 // sharedGlossPreference is glossPreferenceOf for an answer kept in a shared
 // cache or under an ETag keyed by the language (characters, frequency
-// decks, starter sets): en when no live server dictionary is glossed in
-// the language's primary subtag (lexicon.Store.HasGlossLanguage), as the
-// answer is then the English one anyway; so the cached bodies and ETags
-// stay one per language a server dictionary has, not one per interface
-// language. Read per request: an install or uninstall counts at once. A
-// failed read keeps the language: the preference only orders glosses.
-func (s *server) sharedGlossPreference(r *http.Request, userID int64) string {
+// decks): en when no live server dictionary is glossed in the language's
+// primary subtag (lexicon.Store.HasGlossLanguage), as the answer is then
+// the English one anyway; so the cached bodies and ETags stay one per
+// language a server dictionary has, not one per interface language.
+// includeLocal counts the local server dictionaries, which the answer reads
+// when every caller of it is signed in (a frequency deck) and not when an
+// anonymous caller gets it too (characters). Read per request: an install
+// or uninstall counts at once. A failed read keeps the language: the
+// preference only orders glosses.
+func (s *server) sharedGlossPreference(r *http.Request, userID int64, includeLocal bool) string {
 	lang := s.glossPreferenceOf(r, userID)
 	primary := primarySubtag(lang)
 	if primary == "" || primary == "en" {
 		return lang
 	}
-	has, err := lexicon.Store{DB: s.db}.HasGlossLanguage(r.Context(), primary)
+	has, err := lexicon.Store{DB: s.db}.HasGlossLanguage(r.Context(), primary, includeLocal)
 	if err != nil {
 		log.Printf("gloss languages: %v", err)
 		return lang

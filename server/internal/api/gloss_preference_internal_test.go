@@ -61,58 +61,70 @@ func TestGlossPreference(t *testing.T) {
 		if got := s.glossPreferenceOf(r, c.user); got != c.want {
 			t.Errorf("%s: glossPreference = %q, want %q", c.name, got, c.want)
 		}
-		if got := s.sharedGlossPreference(r, c.user); got != c.shared {
-			t.Errorf("%s: sharedGlossPreference = %q, want %q", c.name, got, c.shared)
+		for _, includeLocal := range []bool{false, true} {
+			if got := s.sharedGlossPreference(r, c.user, includeLocal); got != c.shared {
+				t.Errorf("%s: sharedGlossPreference(local %v) = %q, want %q", c.name, includeLocal, got, c.shared)
+			}
 		}
 	}
 }
 
 // sharedGlossPreference reads the dictionaries per request: an install, a
 // soft delete and a reinstall within one second each count at once. A
-// personal, group or local dictionary does not count: it never glosses a
-// shared list, and the shared answers' ETags must not reveal it.
+// personal or group dictionary never counts: it is not part of an answer
+// shared by every user. A local server dictionary counts only for the
+// answers of signed-in callers (includeLocal: frequency decks), not for the
+// character list an anonymous caller gets too.
 func TestSharedGlossPreferenceFollowsTheDictionaries(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	s := &server{db: sqlDB}
-	shared := func() string {
+	shared := func(includeLocal bool) string {
 		r := httptest.NewRequest("GET", "/api/characters", nil)
 		r.Header.Set(InterfaceLanguageHeader, "es")
-		return s.sharedGlossPreference(r, 0)
+		return s.sharedGlossPreference(r, 0, includeLocal)
 	}
-	if got := shared(); got != "en" {
-		t.Fatalf("no dictionary: %q, want en", got)
+	both := func(want string) [2]string { return [2]string{want, want} }
+	check := func(what string, want [2]string) {
+		t.Helper()
+		for i, includeLocal := range []bool{false, true} {
+			if got := shared(includeLocal); got != want[i] {
+				t.Errorf("%s (local %v): %q, want %q", what, includeLocal, got, want[i])
+			}
+		}
 	}
-	for _, d := range []struct{ name, scope, local string }{
-		{"personal", "personal", "1"},
-		{"group", "group", "1"},
-		{"local server", "server", "1"},
+	check("no dictionary", both("en"))
+	for _, d := range []struct{ name, scope string }{
+		{"personal", "personal"},
+		{"group", "group"},
 	} {
 		if _, err := sqlDB.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language, scope, local)
-			VALUES (?, ?, '1', 'x', 'x', 't', 'es', ?, `+d.local+`)`, "p-"+d.name, d.name, d.scope); err != nil {
+			VALUES (?, ?, '1', 'x', 'x', 't', 'es', ?, 1)`, "p-"+d.name, d.name, d.scope); err != nil {
 			t.Fatal(err)
 		}
-		if got := shared(); got != "en" {
-			t.Errorf("a %s Spanish dictionary: %q, want en", d.name, got)
-		}
+		check("a "+d.name+" Spanish dictionary", both("en"))
 	}
+	var localID int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language, scope, local)
+		VALUES ('p-local', 'local server', '1', 'x', 'x', 't', 'es', 'server', 1) RETURNING id`).Scan(&localID); err != nil {
+		t.Fatal(err)
+	}
+	check("a local server Spanish dictionary", [2]string{"en", "es"})
+	if _, err := sqlDB.Exec(`UPDATE dictionaries SET deleted_at = 't' WHERE id = ?`, localID); err != nil {
+		t.Fatal(err)
+	}
+	check("the local server dictionary uninstalled", both("en"))
 	var id int64
 	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
 		VALUES ('d-es', 'd es', '1', 'x', 'x', 't', 'es') RETURNING id`).Scan(&id); err != nil {
 		t.Fatal(err)
 	}
-	if got := shared(); got != "es" {
-		t.Errorf("installed: %q, want es", got)
-	}
+	check("installed", both("es"))
 	if _, err := sqlDB.Exec(`UPDATE dictionaries SET deleted_at = 't' WHERE id = ?`, id); err != nil {
 		t.Fatal(err)
 	}
-	if got := shared(); got != "en" {
-		t.Errorf("uninstalled: %q, want en", got)
-	}
+	check("uninstalled", both("en"))
 	if _, err := sqlDB.Exec(`UPDATE dictionaries SET deleted_at = NULL WHERE id = ?`, id); err != nil {
 		t.Fatal(err)
 	}
-	if got := shared(); got != "es" {
-		t.Errorf("reinstalled: %q, want es", got)
-	}
+	check("reinstalled", both("es"))
 }

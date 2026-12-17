@@ -25,9 +25,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   rest (the one-gloss rule, a short sense first, runs within the first of those tiers that has an unmarked gloss,
   so an English short sense does not beat a Spanish reader's Spanish sense and a tier of only vulgar or slang
   glosses does not beat a clean English one; a marked gloss only when no tier has a clean one); before, from the
-  lowest dictionary id. For the shared answers (characters, frequency top, starter sets) a language no live server
-  dictionary is glossed in counts as English (a personal or group dictionary does not count), so such a reader
-  gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language.
+  lowest dictionary id. For the answers kept for every caller (characters, frequency top) a language no live server
+  dictionary is glossed in counts as English (a personal or group dictionary does not count; a local server
+  dictionary counts for the frequency top, which only signed-in callers get, not for characters), so such a
+  reader gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language. The
+  frequency top is built from the server dictionaries alone (local ones included), never from the caller's
+  personal or group dictionaries; a starter set, built per request, takes the caller's interface language as is.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface

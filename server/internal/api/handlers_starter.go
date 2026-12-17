@@ -67,7 +67,7 @@ func (s *dictAPI) handleStarterSet(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	store := lexicon.Store{DB: s.db}
-	gloss := s.sharedGlossPreference(r, userOf(r).ID)
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
 	varyGlossPreference(w)
 	resolved, err := starter.Resolve(r.Context(), starter.Lexicon{Store: store}, *set)
 	if err != nil {

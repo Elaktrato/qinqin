@@ -1,6 +1,7 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"strconv"
@@ -10,6 +11,7 @@ import (
 	"qinqin/internal/freq"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
+	"qinqin/internal/pack"
 )
 
 // rankPackBody names the ranking pack of POST /api/entries/frequency-ranks
@@ -159,13 +161,17 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.sharedGlossPreference(r, userOf(r).ID)}
+	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.sharedGlossPreference(r, userOf(r).ID, true)}
 	varyGlossPreference(w)
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
 		return
 	}
-	top, err := s.freqTop.Get(r.Context(), fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
+	// The body is kept for every user: it is built from the server
+	// dictionaries alone (local ones included, as every signed-in caller
+	// sees them), never from the caller's personal or group dictionaries.
+	ctx := sharedDictionaryContext(r.Context())
+	top, err := s.freqTop.Get(ctx, fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -178,12 +184,12 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	}
 	entries := []starterEntryBody{}
 	for start := 0; start < len(ids); start += maxEntryBasesIDs {
-		es, err := store.GetMany(r.Context(), ids[start:min(start+maxEntryBasesIDs, len(ids))])
+		es, err := store.GetMany(ctx, ids[start:min(start+maxEntryBasesIDs, len(ids))])
 		if err != nil {
 			writeInternal(w, r, err)
 			return
 		}
-		bases, err := entryBases(r.Context(), store, es)
+		bases, err := entryBases(ctx, store, es)
 		if err != nil {
 			writeInternal(w, r, err)
 			return
@@ -209,6 +215,14 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	writeRawJSON(w, body)
 }
 
+// sharedDictionaryContext is ctx seeing the dictionaries of the server
+// scope only, the local ones included (pack.VisibleCondition of a viewer
+// with no user and no group): what an answer shared by every signed-in
+// user is built from.
+func sharedDictionaryContext(ctx context.Context) context.Context {
+	return pack.WithViewer(ctx, func() *pack.Viewer { return &pack.Viewer{} })
+}
+
 func writeRawJSON(w http.ResponseWriter, body []byte) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(http.StatusOK)
@@ -217,7 +231,8 @@ func writeRawJSON(w http.ResponseWriter, body []byte) {
 
 // starterBodyKey identifies one answer of GET /api/frequency-packs/{id}/top:
 // the pack's content, the lexicon version, the size and the gloss language
-// its glosses prefer (sharedGlossPreference).
+// its glosses prefer (sharedGlossPreference, local server dictionaries
+// counted).
 type starterBodyKey struct {
 	pack    int64
 	hash    string

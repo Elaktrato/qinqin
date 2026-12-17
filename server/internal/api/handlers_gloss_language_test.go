@@ -153,6 +153,65 @@ func TestFrequencyTopFollowsInterfaceLanguageHeader(t *testing.T) {
 	}
 }
 
+// TestFrequencyTopKeepsPersonalGlossesOut: the deck body is kept for every
+// user, so it is built from the server dictionaries only. Alice's personal
+// Spanish dictionary glosses the top word; her request comes first, and
+// neither her answer nor Bob's (the kept body) carries that gloss.
+func TestFrequencyTopKeepsPersonalGlossesOut(t *testing.T) {
+	tsURL, sqlDB, packID := seedRanks(t)
+	alice := registerUser(t, tsURL, "alice", "")
+	bob := registerUser(t, tsURL, "bob", alice)
+	var aliceID int64
+	if err := sqlDB.QueryRow(`SELECT id FROM users WHERE username = 'alice'`).Scan(&aliceID); err != nil {
+		t.Fatal(err)
+	}
+	// A server Spanish dictionary (no sense on the word) keeps es as the
+	// deck's gloss language.
+	if _, err := sqlDB.Exec(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+		VALUES ('d-es', 'd es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es')`); err != nil {
+		t.Fatal(err)
+	}
+	var personal int64
+	if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language,
+		scope, owner_user_id, local) VALUES ('p-es', 'p es', '1', 'x', 'x', '2026-01-01T00:00:00Z', 'es', 'personal', ?, 1)
+		RETURNING id`, aliceID).Scan(&personal); err != nil {
+		t.Fatal(err)
+	}
+	var suru int64
+	if err := sqlDB.QueryRow(`SELECT e.id FROM entries e JOIN forms f ON f.entry_id = e.id
+		WHERE f.text = '為る' AND e.deleted_at IS NULL LIMIT 1`).Scan(&suru); err != nil {
+		t.Fatal(err)
+	}
+	st := lexicon.Store{DB: sqlDB}
+	e, err := st.Get(context.Background(), suru)
+	if err != nil {
+		t.Fatal(err)
+	}
+	e.Senses = []lexicon.Sense{{Glosses: []string{"hacer de alice"}}}
+	if _, err := st.Put(context.Background(), e, personal); err != nil {
+		t.Fatal(err)
+	}
+	path := fmt.Sprintf("/api/frequency-packs/%d/top?size=500", packID)
+	for _, who := range []struct{ name, token string }{{"alice", alice}, {"bob", bob}} {
+		resp, body := getWithLanguage(t, tsURL, path, who.token, "es")
+		if resp.StatusCode != http.StatusOK {
+			t.Fatalf("%s: status %d", who.name, resp.StatusCode)
+		}
+		if strings.Contains(string(body), "hacer de alice") {
+			t.Errorf("%s: the deck carries the personal gloss: %s", who.name, body)
+		}
+		var got struct {
+			Entries []struct {
+				Rank  int    `json:"rank"`
+				Gloss string `json:"gloss"`
+			} `json:"entries"`
+		}
+		if err := json.Unmarshal(body, &got); err != nil || len(got.Entries) == 0 || got.Entries[0].Gloss != "to do" {
+			t.Errorf("%s: top = %s (%v), want する glossed to do", who.name, body, err)
+		}
+	}
+}
+
 // TestSpanishOnlyLookup: a Spanish JMdict installed alone, its senses
 // shaped like the real file (no <pos> of their own), still deinflects
 // (the senses carry the entry's parts of speech) and names the senses'

@@ -5,19 +5,23 @@ import (
 	"fmt"
 )
 
-// hasGlossLanguageQuery reports whether a live server dictionary (not
-// local: docs/contracts/yomitan/) is glossed in the bound primary subtag:
-// the dictionaries the shared lists read (glossLists).
+// hasGlossLanguageQuery reports whether a live server dictionary is glossed
+// in the second bound primary subtag; the first bound value says whether a
+// local server dictionary (docs/contracts/yomitan/) counts.
 const hasGlossLanguageQuery = `SELECT EXISTS(SELECT 1 FROM dictionaries d
-	WHERE d.deleted_at IS NULL AND d.scope = 'server' AND d.local = 0 AND ` + glossPrimary + ` = ?)`
+	WHERE d.deleted_at IS NULL AND d.scope = 'server' AND (? OR d.local = 0) AND ` + glossPrimary + ` = ?)`
 
 // HasGlossLanguage reports whether a live server dictionary is glossed in
-// primary (a primary subtag, lower case). A personal or group dictionary
-// does not count: it never glosses a shared list, and a cache key or ETag
-// keyed by the answer would tell an anonymous caller it exists.
-func (s Store) HasGlossLanguage(ctx context.Context, primary string) (bool, error) {
+// primary (a primary subtag, lower case). includeLocal counts the local
+// server dictionaries too: every signed-in caller sees them (a starter or
+// frequency deck), an anonymous one does not (the character list, which
+// reads only the dictionaries that are not local: glossLists). A personal
+// or group dictionary never counts: it is not part of an answer shared by
+// every user, so a cache key or ETag keyed by the result does not depend
+// on one.
+func (s Store) HasGlossLanguage(ctx context.Context, primary string, includeLocal bool) (bool, error) {
 	var has bool
-	if err := s.DB.QueryRowContext(ctx, hasGlossLanguageQuery, primary).Scan(&has); err != nil {
+	if err := s.DB.QueryRowContext(ctx, hasGlossLanguageQuery, includeLocal, primary).Scan(&has); err != nil {
 		return false, fmt.Errorf("gloss language %q: %w", primary, err)
 	}
 	return has, nil
