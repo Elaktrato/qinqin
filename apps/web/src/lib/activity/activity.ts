@@ -14,12 +14,10 @@ import { activityText } from './sources';
 /** Days covered by the heatmap: 52 weeks of 7 cells. */
 export const HEATMAP_DAYS = 364;
 
-/** The scope and filter a heatmap is drawn for. */
+/** The scope a heatmap is drawn for. */
 export interface ActivityView {
 	/** One workspace, or null for all workspaces combined. */
 	workspace: number | null;
-	/** Activity types left out of totals, cells and tooltips. */
-	hidden: readonly string[];
 }
 
 export interface DayActivity {
@@ -97,8 +95,7 @@ export function windowStart(day: StudyDay, now: Date = new Date(), days: number 
  * days ending on today (`day.today(now)`), oldest first, for one view.
  * Every day appears, empty ones with total 0, counted by civil dates (a
  * 23 or 25 hour day is one day). Cells of unknown types (not in
- * `sources`), hidden types, other workspaces and days outside the window
- * are ignored. A workspace the user no longer has still counts in the
+ * `sources`), other workspaces and days outside the window are ignored. A workspace the user no longer has still counts in the
  * combined view.
  */
 export function foldActivity(
@@ -116,7 +113,7 @@ export function foldActivity(
 
 /**
  * foldRange is foldActivity over any window from..to (inclusive), e.g. one
- * month of the month calendar: every day appears, the same filters apply.
+ * month of the month calendar: every day appears, the same rules apply.
  */
 export function foldRange(
 	resp: ActivityResponse,
@@ -140,9 +137,8 @@ export function foldRange(
 	}
 
 	const known = new Set(resp.sources.map((s) => s.type));
-	const hidden = new Set(view.hidden);
 	for (const cell of resp.cells) {
-		if (!known.has(cell.type) || hidden.has(cell.type)) continue;
+		if (!known.has(cell.type)) continue;
 		if (view.workspace !== null && cell.workspace !== view.workspace) continue;
 		const entry = result.get(cell.day);
 		if (!entry || !(cell.points > 0)) continue;
@@ -226,10 +222,9 @@ export function dayTooltip(
 	day: DayActivity,
 	sources: readonly ActivitySource[],
 	workspaceName: (id: number) => string,
-	allHidden = false,
 	note: DayNote = {}
 ): string {
-	let text = describeDay(day, sources, workspaceName, allHidden);
+	let text = describeDay(day, sources, workspaceName);
 	if (note.stage) text = t('stats.activity.withNote', { text, note: stagePhrase(note.stage) });
 	if (note.today) text = t('stats.activity.withNote', { text, note: t('widgets.activity.today') });
 	return text;
@@ -238,10 +233,8 @@ export function dayTooltip(
 function describeDay(
 	day: DayActivity,
 	sources: readonly ActivitySource[],
-	workspaceName: (id: number) => string,
-	allHidden: boolean
+	workspaceName: (id: number) => string
 ): string {
-	if (allHidden) return t('stats.activity.dayHidden', { day: day.day });
 	const away = vacationNote(day, workspaceName);
 	const withAway = (text: string) => (away === '' ? text : t('stats.activity.withNote', { text, note: away }));
 	if (day.total <= 0) return withAway(t('stats.activity.dayNone', { day: day.day }));

@@ -15,36 +15,20 @@ import { dataRow } from '../testing/keyed';
 
 describe('parseActivityView', () => {
 	it('round-trips a valid value', () => {
-		expect(parseActivityView({ version: 1, scope: 'all', hidden: ['read'] })).toEqual({
-			scope: 'all',
-			hidden: ['read']
-		});
-		expect(parseActivityView({ version: 1, scope: 'workspace', hidden: [] })).toEqual({
-			scope: 'workspace',
-			hidden: []
-		});
+		expect(parseActivityView({ version: 1, scope: 'all' })).toEqual({ scope: 'all' });
+		expect(parseActivityView({ version: 1, scope: 'workspace' })).toEqual({ scope: 'workspace' });
 	});
 
 	it('reads anything unusable as the default', () => {
 		for (const bad of [null, undefined, 'x', 5, [], {}, { version: 2 }, { scope: 'galaxy' }]) {
 			expect(parseActivityView(bad)).toEqual(DEFAULT_ACTIVITY_VIEW);
 		}
-		expect(DEFAULT_ACTIVITY_VIEW).toEqual({ scope: 'workspace', hidden: [] });
+		expect(DEFAULT_ACTIVITY_VIEW).toEqual({ scope: 'workspace' });
 	});
 
-	it('keeps the valid part of a damaged value', () => {
-		expect(parseActivityView({ version: 1, scope: 'galaxy', hidden: ['read'] })).toEqual({
-			scope: 'workspace',
-			hidden: ['read']
-		});
-		expect(parseActivityView({ version: 1, scope: 'all', hidden: ['read', 3, null, 'read'] })).toEqual({
-			scope: 'all',
-			hidden: ['read']
-		});
-		expect(parseActivityView({ version: 1, scope: 'all', hidden: 'read' })).toEqual({
-			scope: 'all',
-			hidden: []
-		});
+	it('keeps the valid part of a damaged value and ignores an old hidden list', () => {
+		expect(parseActivityView({ version: 1, scope: 'galaxy' })).toEqual({ scope: 'workspace' });
+		expect(parseActivityView({ version: 1, scope: 'all', hidden: ['read'] })).toEqual({ scope: 'all' });
 	});
 });
 
@@ -58,16 +42,11 @@ describe('view store', () => {
 	it('reads the user-global qinqin-core activity-view row', async () => {
 		expect(ACTIVITY_VIEW_KEY).toBe('activity-view');
 		vi.mocked(fetch).mockResolvedValue(
-			new Response(
-				JSON.stringify([
-					dataRow({ key: 'activity-view', data: { version: 1, scope: 'all', hidden: ['journal'] } })
-				]),
-				{
-					headers: { 'content-type': 'application/json' }
-				}
-			)
+			new Response(JSON.stringify([dataRow({ key: 'activity-view', data: { version: 1, scope: 'all' } })]), {
+				headers: { 'content-type': 'application/json' }
+			})
 		);
-		expect(await loadActivityView()).toEqual({ scope: 'all', hidden: ['journal'] });
+		expect(await loadActivityView()).toEqual({ scope: 'all' });
 		expect(String(vi.mocked(fetch).mock.calls[0][0])).toBe('/api/rows?prefix=activity-view');
 	});
 
@@ -83,14 +62,13 @@ describe('view store', () => {
 
 	it('saves a version 1 value', async () => {
 		vi.mocked(fetch).mockResolvedValue(new Response('{}', { headers: { 'content-type': 'application/json' } }));
-		await saveActivityView({ scope: 'all', hidden: ['read'] });
+		await saveActivityView({ scope: 'all' });
 		const [url, init] = vi.mocked(fetch).mock.calls[0];
 		expect(String(url)).toBe('/api/rows/activity-view');
 		expect((init as RequestInit).method).toBe('PUT');
 		expect(JSON.parse(String((init as RequestInit).body))).toEqual({
 			version: 1,
-			scope: 'all',
-			hidden: ['read']
+			scope: 'all'
 		});
 	});
 });

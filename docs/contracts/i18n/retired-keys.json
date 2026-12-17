@@ -677,6 +677,10 @@
     "settings.home.title",
     "settings.screens.layout",
     "reader.comprehension.showEnglish",
-    "reader.comprehension.hideEnglish"
+    "reader.comprehension.hideEnglish",
+    "stats.activity.types",
+    "stats.activity.chip",
+    "stats.activity.allHidden",
+    "stats.activity.dayHidden"
   ]
 }

@@ -28,6 +28,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The activity heatmap shows all activity.** The row of per-type tabs (Card reviews, Reading, Journal, ...) above
+  the heatmap is gone: every activity type always counts. A type you had hidden counts again.
+
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.

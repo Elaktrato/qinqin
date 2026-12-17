@@ -15,7 +15,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 }));
 vi.mock('#lib/activity/viewPrefs.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/activity/viewPrefs.ts')>()),
-	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace', hidden: [] })),
+	loadActivityView: vi.fn(() => Promise.resolve({ scope: 'workspace' })),
 	saveActivityView: vi.fn(() => Promise.resolve())
 }));
 vi.mock('./options', async (importOriginal) => ({
