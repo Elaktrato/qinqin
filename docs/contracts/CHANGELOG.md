@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search ranks the tones a pinyin query gives (contract 201)
+## Search ranks the tones a pinyin query gives (contract 212)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
   with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
@@ -22,6 +22,26 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
   apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
   (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
 
 ## Writing cards answered by typing (contract 195)
 

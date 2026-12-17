@@ -1,0 +1,239 @@
+{
+ "version": 1,
+ "rule": "study/sooner",
+ "member": "extra.sooner",
+ "note": "A card brought forward by a sentence dictation (README.md, Cards brought forward).",
+ "parse": [
+  {
+   "name": "an instant",
+   "value": {
+    "at": "2026-12-17T06:00:00Z"
+   },
+   "expect": {
+    "at": "2026-12-17T06:00:00Z"
+   }
+  },
+  {
+   "name": "an instant with an offset",
+   "value": {
+    "at": "2026-12-17T07:00:00+01:00"
+   },
+   "expect": {
+    "at": "2026-12-17T07:00:00+01:00"
+   }
+  },
+  {
+   "name": "other members are ignored",
+   "value": {
+    "at": "2026-12-17T06:00:00Z",
+    "from": "dictation"
+   },
+   "expect": {
+    "at": "2026-12-17T06:00:00Z"
+   }
+  },
+  {
+   "name": "a day is none",
+   "value": {
+    "at": "2026-12-17"
+   },
+   "expect": null
+  },
+  {
+   "name": "a bare instant is none",
+   "value": "2026-12-17T06:00:00Z",
+   "expect": null
+  },
+  {
+   "name": "an empty object is none",
+   "value": {},
+   "expect": null
+  },
+  {
+   "name": "null is none",
+   "value": null,
+   "expect": null
+  }
+ ],
+ "write": [
+  {
+   "name": "an ask adds the member and keeps the rest of extra",
+   "card": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "sooner": {
+     "at": "2026-12-17T06:00:00Z"
+    }
+   },
+   "stored": {
+    "later": 1
+   },
+   "expect": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {
+     "later": 1,
+     "sooner": {
+      "at": "2026-12-17T06:00:00Z"
+     }
+    }
+   }
+  },
+  {
+   "name": "a card without an ask drops a readable member",
+   "card": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z"
+   },
+   "stored": {
+    "later": 1,
+    "sooner": {
+     "at": "2026-12-17T06:00:00Z"
+    }
+   },
+   "expect": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {
+     "later": 1
+    }
+   }
+  },
+  {
+   "name": "a member this version cannot read is kept",
+   "card": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z"
+   },
+   "stored": {
+    "sooner": {
+     "days": 1
+    }
+   },
+   "expect": {
+    "id": "c-vocab-1201",
+    "kind": "vocab",
+    "entryId": 1201,
+    "written": null,
+    "entryKind": null,
+    "sentenceId": null,
+    "skipKinds": [],
+    "deckIds": [
+     "general"
+    ],
+    "createdAt": "2026-11-10T08:00:00Z",
+    "extra": {
+     "sooner": {
+      "days": 1
+     }
+    }
+   }
+  }
+ ],
+ "schedule": [
+  {
+   "name": "a later due comes forward to the ask",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-10T09:00:00Z"
+   ],
+   "due": "2026-12-30T09:00:00Z",
+   "expect": "2026-12-17T06:00:00.000Z"
+  },
+  {
+   "name": "an earlier due stays",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-10T09:00:00Z"
+   ],
+   "due": "2026-12-15T09:00:00Z",
+   "expect": "2026-12-15T09:00:00Z"
+  },
+  {
+   "name": "a due at the ask stays",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-10T09:00:00Z"
+   ],
+   "due": "2026-12-17T06:00:00Z",
+   "expect": "2026-12-17T06:00:00Z"
+  },
+  {
+   "name": "a review at the ask ends it",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-10T09:00:00Z",
+    "2026-12-17T06:00:00Z"
+   ],
+   "due": "2026-12-30T09:00:00Z",
+   "expect": "2026-12-30T09:00:00Z"
+  },
+  {
+   "name": "a review after the ask ends it",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-17T08:00:00Z"
+   ],
+   "due": "2026-12-30T09:00:00Z",
+   "expect": "2026-12-30T09:00:00Z"
+  },
+  {
+   "name": "a review just before the ask keeps it",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [
+    "2026-12-17T05:59:59Z"
+   ],
+   "due": "2026-12-17T06:09:59Z",
+   "expect": "2026-12-17T06:00:00.000Z"
+  },
+  {
+   "name": "no ask: the schedule as it is",
+   "sooner": null,
+   "reviews": [
+    "2026-12-10T09:00:00Z"
+   ],
+   "due": "2026-12-30T09:00:00Z",
+   "expect": "2026-12-30T09:00:00Z"
+  },
+  {
+   "name": "a card never reviewed stays new",
+   "sooner": "2026-12-17T06:00:00Z",
+   "reviews": [],
+   "due": null,
+   "expect": null
+  }
+ ]
+}

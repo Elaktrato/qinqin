@@ -53,7 +53,7 @@ beforeEach(() => {
 	ctx = testContext();
 	recorded = [];
 	localStorage.setItem(DEV_DRILLS_KEY, 'sample');
-	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'es', name: 'es' } as never });
+	ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
 	vi.mocked(loadStudyHistory).mockResolvedValue(history());
 	vi.spyOn(ctx.session.outbox, 'recordEvent').mockImplementation(async (event) => {
 		recorded.push(event);
@@ -82,7 +82,7 @@ describe('the Practice list', () => {
 
 	it('says so when no drill applies (no developer flag, no registered drill of the language)', async () => {
 		localStorage.removeItem(DEV_DRILLS_KEY);
-		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'ko', name: 'ko' } as never });
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'fr', name: 'fr' } as never });
 		show('');
 		expect(await screen.findByText('No drills for this language yet.')).toBeTruthy();
 	});

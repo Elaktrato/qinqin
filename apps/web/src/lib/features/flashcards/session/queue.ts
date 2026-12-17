@@ -1,6 +1,7 @@
 // The queue of one session (#278: split from scheduler.ts, which keeps the derived schedules): the due cards,
 // earliest due first, then the never-reviewed ones, admitted under the session caps and the daily limits.
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { orderNew } from '#lib/studycore/newOrder.ts';
 import { compareById, instantOf, isValidReview } from '#lib/studycore/reviewOrder.ts';
 import { isDueNow, type StudyContext } from '#lib/studycore/studyContext.ts';
@@ -107,7 +108,9 @@ export function queueCandidates({
 			continue;
 		}
 		const schedule =
-			scheduleOf === undefined ? scheduleFor(card.id, history ?? [], now, w, ctx.clock) : scheduleOf(card.id);
+			scheduleOf === undefined
+				? soonerSchedule(card, scheduleFor(card.id, history ?? [], now, w, ctx.clock), history ?? [])
+				: scheduleOf(card.id);
 		if (scheduleOf !== undefined && schedule === null) {
 			fresh.push(card);
 			continue;
