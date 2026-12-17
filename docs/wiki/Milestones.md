@@ -37,7 +37,7 @@ Milestones mark how far you have come in one workspace: "1,000 reviews", "a 7-da
 
 Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own.
 
-Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak or level milestones; with the Reader off no reading milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones; with Grammar off no grammar lesson milestones; with Practice off no drill answer milestones. **Days active**, the weeks, weekends, times of day and Comeback are always there. Switching a feature back on can bring a card with what you reached meanwhile.
+Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak, level, card type, listening, speaking, dictation, writing or Big day milestones; with the Reader off no reading, texts read or reading days milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones; with Grammar off no grammar lesson milestones; with Practice off no drill answer milestones. **Days active**, the weeks, weekends, times of day and Comeback are always there. Switching a feature back on can bring a card with what you reached meanwhile.
 
 ## The card
 

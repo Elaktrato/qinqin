@@ -99,8 +99,10 @@ decks contract's `ownedLevelDeckId(packId, level)` (`d-lvl-<slug(packId)>-<fnv1a
   only (`stats/activity.go`), so a numeric id would make "days active" disagree with the heatmap — cost: an old
   client that posted numeric ids gets no milestone for those entries.
 - Ruling: families follow the feature switches: with flashcards switched off the review, word, character,
-  streak and level families are neither computed nor shown; with the reader off `reading-hours`; with the
-  journal off `journal-entries`; `days-active` always (and it still counts reviews) — a milestone for a
+  streak and level families (and, contract 194, `card-kinds`, the listening, speaking, dictation and writing
+  reviews and `day-reviews`) are neither computed nor shown; with the reader off `reading-hours` (and `texts-read`,
+  `reading-days`); with the journal off `journal-entries`; with grammar off `grammar-lessons`; with practice off
+  `drill-answers`; `days-active` always (and it still counts reviews) — a milestone for a
   feature the learner switched off is noise; their seen rows stay untouched — cost: switching a feature back on
   can surface a catch-up card (below).
 - Ruling: milestones are computed only when the feature switches are loaded (web: `features.status ===
