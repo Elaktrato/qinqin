@@ -15,3 +15,16 @@ export function slicePath(from: number, to: number): string {
 	const r = [PIE_RADIUS, PIE_RADIUS, 0, 0, 1];
 	return ['M', 50, 50, 'L', ...point(from), 'A', ...r, ...mid, 'A', ...r, ...point(to), 'Z'].join(' ');
 }
+
+/** The smallest share a slice is drawn at when there are several: a part of a few minutes beside hours still shows,
+ * as the bar's parts keep 2px, and is not hidden under the 2px gap. */
+export const MIN_SLICE_SHARE = 0.03;
+
+/** pieShares: each value's share of the circle, at least MIN_SLICE_SHARE when there are several, adding up to 1. */
+export function pieShares(values: readonly number[]): number[] {
+	const total = values.reduce((n, v) => n + v, 0);
+	if (values.length < 2 || total <= 0) return values.map(() => (total > 0 ? 1 : 0));
+	const raised = values.map((v) => Math.max(v / total, MIN_SLICE_SHARE));
+	const sum = raised.reduce((n, v) => n + v, 0);
+	return raised.map((v) => v / sum);
+}

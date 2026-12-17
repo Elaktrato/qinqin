@@ -4,14 +4,15 @@
 	// series' swatch, name and value in words. The legend is the text; the bar repeats it (never colour alone).
 	//
 	// As a pie (shape 'pie', a toggle on the Progress board): the same parts as slices of a 96px pie, clockwise
-	// from 12 o'clock with a 2px panel-coloured gap between them, and the legend beside it in one column.
+	// from 12 o'clock with a 2px panel-coloured gap between them (a small part keeps about 3 % of the circle, as a
+	// bar part keeps 2px), and the legend beside it in one column.
 	//
 	// API: <ShareBar parts label shape? />
 	//   parts  { label, value, text }[] — value sizes the part, text is what the legend says ("1 h 58 min"); in order,
 	//          the first in --chart-1; parts with no value take no room and stay out of the legend
 	//   label  the legend list's accessible name ("Time this week by area")
 	//   shape  'bar' (default) or 'pie'
-	import { PIE_RADIUS, slicePath } from './pieSlice.ts';
+	import { PIE_RADIUS, pieShares, slicePath } from './pieSlice.ts';
 
 	type Part = { label: string; value: number; text: string };
 	let { parts, label, shape = 'bar' }: { parts: Part[]; label: string; shape?: 'bar' | 'pie' } = $props();
@@ -24,12 +25,13 @@
 	);
 	const total = $derived(shown.reduce((n, p) => n + p.value, 0));
 
-	// The pie's slices (pieSlice.ts); a single part is a whole circle.
+	// The pie's slices (pieSlice.ts): a small part keeps a visible slice; a single part is a whole circle.
 	const slices = $derived.by(() => {
+		const shares = pieShares(shown.map((p) => p.value));
 		let at = 0;
-		return shown.map((part) => {
+		return shown.map((part, i) => {
 			const from = at;
-			at += part.value / total;
+			at += shares[i];
 			return { ...part, d: shown.length === 1 ? null : slicePath(from, at) };
 		});
 	});
