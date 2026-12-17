@@ -30,7 +30,7 @@ func TestContractFixture(t *testing.T) {
 		Rank struct {
 			Cases []struct {
 				Name   string
-				Rows   [][3]int `json:"rows"`
+				Rows   [][3]int  `json:"rows"`
 				Expect [][3]*int `json:"expect"`
 			} `json:"cases"`
 		} `json:"rank"`

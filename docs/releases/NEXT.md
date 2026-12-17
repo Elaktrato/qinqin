@@ -28,6 +28,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A weekly board for your groups.** A group's new **Board** tab is a small leaderboard of the members who join it:
+  days studied, reviews and study minutes, this week or last. Joining is your choice, per group, and mutual (you see
+  the others only while you show your own week); it shows numbers only, never what anyone studied.
 - **Time this week as a pie.** On Progress → Overview, **Time this week** has a Bar · Pie switch; the pie shows
   the same areas with the same legend, and the browser remembers your choice.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own

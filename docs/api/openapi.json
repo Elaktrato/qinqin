@@ -2041,6 +2041,49 @@
 				],
 				"type": "object"
 			},
+			"BoardPerson": {
+				"properties": {
+					"userId": {
+						"type": "number"
+					},
+					"username": {
+						"type": "string"
+					},
+					"me": {
+						"type": "boolean"
+					},
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"daysActive": {
+						"type": "number"
+					},
+					"reviews": {
+						"type": "number"
+					},
+					"studyMinutes": {
+						"type": "number"
+					},
+					"ranks": {
+						"$ref": "#/components/schemas/Ranks"
+					}
+				},
+				"required": [
+					"userId",
+					"username",
+					"me",
+					"from",
+					"to",
+					"daysActive",
+					"reviews",
+					"studyMinutes",
+					"ranks"
+				],
+				"type": "object"
+			},
 			"Book": {
 				"properties": {
 					"id": {
@@ -10985,6 +11028,34 @@
 					"name",
 					"license",
 					"attribution"
+				],
+				"type": "object"
+			},
+			"Ranks": {
+				"properties": {
+					"days": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"reviews": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"minutes": {
+						"type": [
+							"number",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"days",
+					"reviews",
+					"minutes"
 				],
 				"type": "object"
 			},
@@ -33604,6 +33675,151 @@
 					}
 				],
 				"summary": "Sets or clears the caller's own mark",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board": {
+			"get": {
+				"description": "Serves GET /api/groups/{id}/board?week=: the group's weekly board, {on, week, others, people}. week is current (the default) or last; each person's week is their own learner week. Only someone on the board sees the people on it (others counts them for everyone else); people the caller cannot reach (a block either way, or the contact rule), whose social permission is denied or who left the group are left out: not shown, not ranked, not counted.",
+				"operationId": "get_api_groups_id_board",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "week",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										},
+										"week": {
+											"type": "string"
+										},
+										"others": {
+											"type": "number"
+										},
+										"people": {
+											"items": {
+												"$ref": "#/components/schemas/BoardPerson"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"on",
+										"week",
+										"others",
+										"people"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The group's weekly board, {on, week, others, people}",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board/me": {
+			"put": {
+				"description": "Serves PUT /api/groups/{id}/board/me {on}: the caller puts themself on the group's weekly board, or takes themself off; {on}.",
+				"operationId": "put_api_groups_id_board_me",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"on": {
+										"type": [
+											"boolean",
+											"null"
+										]
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"on"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The caller puts themself on the group's weekly board, or takes themself off",
 				"tags": [
 					"groups"
 				],

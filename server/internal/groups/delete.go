@@ -187,3 +187,15 @@ func (s *Store) Delete(ctx context.Context, actorID, id int64) error {
 	}
 	return nil
 }
+
+// forgetMember drops what a person who leaves (or is removed from) a group
+// had there: their marks of its assignments (#187), the group in their
+// activity feed sharing (#335) and their place on its weekly board.
+func forgetMember(ctx context.Context, tx *sql.Tx, groupID, userID int64) error {
+	for _, q := range []string{classes.ForgetMemberSQL, activityfeed.ForgetMemberSQL, groupboard.ForgetMemberSQL} {
+		if _, err := tx.ExecContext(ctx, q, groupID, userID); err != nil {
+			return fmt.Errorf("forget member: %w", err)
+		}
+	}
+	return nil
+}

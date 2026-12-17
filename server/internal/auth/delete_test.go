@@ -129,7 +129,7 @@ var seedSQL = map[string][]string{
 	// #334: a challenge the user made (with another person's target in it) and the user's own target.
 	"challenges": {`INSERT INTO challenges (group_id, user_id, name, start_date, end_date, created_at) VALUES (1, ?1, 'c', '2026-12-01', '2026-12-07', 't')`,
 		`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) SELECT MAX(id), 0, 0, 'reviews', 1, 't' FROM challenges WHERE user_id = ?1`},
-	"challenge_members": {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
+	"challenge_members":   {`INSERT INTO challenge_members (challenge_id, user_id, workspace_id, kind, amount, joined_at) VALUES (999999, ?1, (SELECT MIN(id) FROM workspaces WHERE user_id = ?1), 'reviews', 1, 't')`},
 	"group_board_members": {`INSERT INTO group_board_members (group_id, user_id, joined_at) VALUES (999999, ?1, 't')`},
 	"group_members": {`INSERT INTO user_groups (name, name_norm, created_at, updated_at) VALUES ('g' || ?1, 'g' || ?1, 't', 't')`,
 		`INSERT INTO group_members (group_id, user_id, role, status, join_seq, joined_at, created_at) VALUES ((SELECT id FROM user_groups WHERE name_norm = 'g' || ?1), ?1, 'group_admin', 'active', ?1, 't', 't')`},
