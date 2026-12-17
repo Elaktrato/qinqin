@@ -100,7 +100,7 @@ describe('GroupFeed (#335; #364 GroupFeed board)', () => {
 		expect(await screen.findByText('Saved.')).toBeTruthy();
 	});
 
-	it('latest: the newest three with a way to all of them, nothing while there is none', async () => {
+	it('latest: the newest three with a way to all of them and to Your sharing', async () => {
 		vi.mocked(api.groupFeed).mockResolvedValue([
 			base,
 			{ ...base, id: 'b' },
@@ -108,9 +108,36 @@ describe('GroupFeed (#335; #364 GroupFeed board)', () => {
 			{ ...base, id: 'd' }
 		]);
 		render(GroupFeed, { props: { groupId: 3, latest: true }, context: ctx.context });
-		expect(await screen.findByRole('heading', { name: 'Latest' })).toBeTruthy();
+		expect(await screen.findByRole('heading', { name: 'Milestones' })).toBeTruthy();
 		expect(screen.getAllByText('tom reached a 30-day streak')).toHaveLength(3);
 		expect(screen.getByRole('link', { name: 'All milestones' }).getAttribute('href')).toBe('/groups/3/feed');
+		expect(screen.getByRole('link', { name: 'Your sharing' }).getAttribute('href')).toBe('/groups/3/feed?tab=mine');
+		expect(screen.queryByText('No shared milestones in the last 30 days.')).toBeNull();
 		expect(api.loadFeedSharing).not.toHaveBeenCalled();
+	});
+
+	it('latest: with none shared yet, a plain member still reaches Your sharing', async () => {
+		vi.mocked(api.groupFeed).mockResolvedValue([]);
+		render(GroupFeed, { props: { groupId: 3, latest: true }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Milestones' })).toBeTruthy();
+		expect(screen.getByText('No shared milestones in the last 30 days.')).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Your sharing' }).getAttribute('href')).toBe('/groups/3/feed?tab=mine');
+		expect(screen.queryByRole('link', { name: 'All milestones' })).toBeNull();
+		expect(api.loadFeedSharing).not.toHaveBeenCalled();
+	});
+
+	it('latest: a load error says so and still leads to Your sharing', async () => {
+		vi.mocked(api.groupFeed).mockRejectedValue(new Error('down'));
+		render(GroupFeed, { props: { groupId: 3, latest: true }, context: ctx.context });
+		expect(await screen.findByRole('alert')).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Your sharing' }).getAttribute('href')).toBe('/groups/3/feed?tab=mine');
+		expect(screen.queryByText('No shared milestones in the last 30 days.')).toBeNull();
+	});
+
+	it('opens on Your sharing when asked', async () => {
+		vi.mocked(api.groupFeed).mockResolvedValue([]);
+		render(GroupFeed, { props: { groupId: 3, start: 'mine' }, context: ctx.context });
+		expect(await screen.findByRole('switch', { name: 'Share my milestones with this group' })).toBeTruthy();
+		expect(screen.getByRole('tab', { name: 'Your sharing' }).getAttribute('aria-selected')).toBe('true');
 	});
 });

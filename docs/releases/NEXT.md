@@ -32,6 +32,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
   sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
   reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
+
+- **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
+  30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
+  you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
@@ -178,6 +183,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
+  the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
+  **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
 
 ## Security
 

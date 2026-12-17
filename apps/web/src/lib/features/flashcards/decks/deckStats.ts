@@ -7,7 +7,7 @@
 // deck on the page, the due counts included.
 
 import { t } from '#lib/i18n/index.ts';
-import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
+import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
 import { soonerSchedule } from '#lib/studycore/sooner.ts';
@@ -205,6 +205,53 @@ export function deckNumbers(input: DeckNumbersInput): DeckNumbers {
 		retention: eligible >= RETENTION_MIN_REVIEWS ? kept / eligible : null,
 		retentionBase: eligible
 	};
+}
+
+/** Recall of one card type over the window (Progress → Overview, "Recall by card type"). */
+export interface KindRecall {
+	kind: StudyCardKind;
+	/** Share (0-1) of the eligible reviews graded Hard or better; null below RETENTION_MIN_REVIEWS. */
+	share: number | null;
+	/** How many eligible reviews the share is computed from. */
+	base: number;
+}
+
+/**
+ * recallByKind: the overall recall of `deckNumbers({deckId: null})` split by the card's kind. The same scope (live
+ * cards in an existing deck), window (the 30 learner days ending today) and eligible reviews (not a card's first
+ * review, not of a suspended card); a kind with no eligible review is left out. In CARD_KINDS order.
+ */
+export function recallByKind(
+	input: Pick<DeckNumbersInput, 'cards' | 'decks' | 'reviews' | 'now' | 'ctx' | 'addDays'>
+): KindRecall[] {
+	const { cards, decks, reviews, now, ctx, addDays } = input;
+	const day = ctx.day;
+	const existing = new Set([GENERAL_DECK_ID, ...decks.map((d) => d.id)]);
+	const kindOf = new Map<string, StudyCardKind>();
+	for (const card of cards) {
+		if (isSuspended(card) || !card.deckIds.some((id) => existing.has(id))) continue;
+		kindOf.set(card.id, card.kind);
+	}
+	const today = day.today(now.getTime());
+	const from = addDays(today, -(STATS_WINDOW_DAYS - 1));
+	const cutoff = now.getTime() - 33 * 24 * HOUR_MS;
+	const counts = new Map<StudyCardKind, { eligible: number; kept: number }>();
+	for (const fact of factsOf(reviews)) {
+		if (fact.ms < cutoff || fact.first) continue;
+		const kind = kindOf.get(fact.cardId);
+		if (kind === undefined) continue;
+		const d = day.dayOf(fact.ms);
+		if (d < from || d > today) continue;
+		const n = counts.get(kind) ?? { eligible: 0, kept: 0 };
+		n.eligible += 1;
+		if (fact.grade >= 2) n.kept += 1;
+		counts.set(kind, n);
+	}
+	return CARD_KINDS.flatMap((kind) => {
+		const n = counts.get(kind);
+		if (n === undefined) return [];
+		return [{ kind, share: n.eligible >= RETENTION_MIN_REVIEWS ? n.kept / n.eligible : null, base: n.eligible }];
+	});
 }
 
 /** The bar's parts in percent of the words: mastered, studied but not mastered, the rest. */

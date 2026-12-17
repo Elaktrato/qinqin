@@ -270,6 +270,8 @@ export interface StudyData {
 	known?: number[];
 	/** The live marks a declaration wrote (#74), by entry; absent without any. */
 	knownDeclared?: { entryId: number; createdAt: string; batch: KnownBatch }[];
+	/** When each live mark was made (its row's `createdAt`), by entry; marks without one are left out; absent without any. */
+	knownSince?: { entryId: number; createdAt: string }[];
 	/** Seen milestones (live `milestone:` rows) by id, absent without any. */
 	seenMilestones?: ReadonlyMap<string, SeenMilestone>;
 	/** Tombstoned `milestone:` rows by id: their newest stamp (a re-dismiss is stamped after it). */
