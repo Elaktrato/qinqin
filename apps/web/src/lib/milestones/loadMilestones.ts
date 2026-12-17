@@ -11,7 +11,15 @@ import type { Session } from '#lib/context/session.svelte.ts';
 import { fetchSchemeCharacters, getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { CharRow } from '#lib/api/types.ts';
 
-import { COURSES_ID, FLASHCARDS_ID, JOURNAL_ID, READER_ID, featureEnabled } from '#lib/features/index.ts';
+import {
+	COURSES_ID,
+	FLASHCARDS_ID,
+	GRAMMAR_ID,
+	JOURNAL_ID,
+	PRACTICE_ID,
+	READER_ID,
+	featureEnabled
+} from '#lib/features/index.ts';
 import { shownWorkspaceCourse } from '#lib/features/courses/shown.ts';
 import { levelDecks, levelItems, ownedLevelDeckId } from '#lib/features/flashcards/decks/systemDecks.ts';
 import { usesHan } from '#lib/languages/index.ts';
@@ -25,12 +33,13 @@ import { vacationRuns } from '#lib/studycore/vacation.ts';
 import type { Timelines } from '#lib/weekly/replay.ts';
 import { MILESTONE_KEY_PREFIX, courseFamilies, enabledFamilies, logFamilies } from './catalogue';
 import { shownAfterHide } from '#lib/home/homePrompts.ts';
-import { courseNames, reachedFromCourse } from './courseReached';
+import { board, type Board, type BoardCourse } from './board';
+import { courseNames, courseParts, courseTotals, reachedFromCourse } from './courseReached';
 import { milestoneTitle } from './milestoneText';
 import { milestoneCard, milestoneHistory, unseenReached, type CardPlan, type HistoryItem } from './plan';
 import { nextUp, type NextUp } from './nextUp';
 import { logTotals, reachedFromLog, type Reached } from './reached';
-import { reachedFromReplay, type LevelInput } from './replayReached';
+import { reachedFromReplay, replayTotals, type LevelInput, type ReplayTotals } from './replayReached';
 import { addPending, dropPending, prunePending, readPending, seenIds, seenWritePlan, type SeenMilestone } from './seen';
 
 export interface MilestonesView {
@@ -48,6 +57,8 @@ export interface MilestonesView {
 	tombstones?: ReadonlyMap<string, string>;
 	/** The milestones closest to their next threshold (contract "Next up", #363); [] before the switches load. */
 	next?: NextUp[];
+	/** The full list (Progress → Milestones, contract 194): every milestone of the enabled families, reached or not. */
+	board?: Board;
 }
 
 export interface WeekInputs {
@@ -226,12 +237,15 @@ export async function loadMilestones(
 	let reached: Reached[] = [];
 	let names = new Map<string, string>();
 	let next: NextUp[] = [];
+	let boardOf: ((history: readonly HistoryItem[]) => Board) | null = null;
 	if (states.status === 'ready') {
 		const all = enabledFamilies({
 			flashcards: featureEnabled(FLASHCARDS_ID, states.list),
 			reader: featureEnabled(READER_ID, states.list),
 			journal: featureEnabled(JOURNAL_ID, states.list),
 			courses: featureEnabled(COURSES_ID, states.list),
+			grammar: featureEnabled(GRAMMAR_ID, states.list),
+			practice: featureEnabled(PRACTICE_ID, states.list),
 			han: usesHan(opts.language)
 		});
 		const families =
@@ -254,6 +268,8 @@ export async function loadMilestones(
 		});
 		const totals = logTotals(reached);
 		if (totals !== null) next = nextUp(totals, families);
+		let replay: ReplayTotals | null = null;
+		let boardCourse: BoardCourse | null = null;
 		if (opts.scope === 'week' && opts.week !== undefined && families.has('words-mature')) {
 			const chars = families.has('characters-learned') ? opts.week.chars : null;
 			const loaded = families.has('level-complete')
@@ -270,16 +286,29 @@ export async function loadMilestones(
 				chars,
 				levels: loaded?.levels ?? []
 			});
+			replay = replayTotals(replayed);
 			reached = [...reached, ...replayed].sort((a, b) => a.at - b.at);
 		}
 		if (courseFamilies(families).size > 0 && data.courseEvents.length > 0) {
 			const course = await shownWorkspaceCourse(session, { id: workspaceId, language: opts.language });
 			if (course !== null) {
 				names = new Map([...names, ...courseNames(course, getLanguage())]);
-				reached = [...reached, ...reachedFromCourse(course, data.courseEvents, day, now)].sort(
-					(a, b) => a.at - b.at
-				);
+				const fromCourse = reachedFromCourse(course, data.courseEvents, day, now);
+				const counted = courseTotals(fromCourse);
+				boardCourse = {
+					id: course.id,
+					...courseParts(course),
+					characters: counted?.characters ?? null,
+					words: counted?.words ?? null
+				};
+				reached = [...reached, ...fromCourse].sort((a, b) => a.at - b.at);
 			}
+		}
+		if (opts.scope === 'week') {
+			const known = { ...(totals ?? {}), ...(replay ?? {}) };
+			const levels = replay?.levels ?? [];
+			const course = boardCourse;
+			boardOf = (history) => board({ families, reached: history, totals: known, levels, course });
 		}
 	}
 
@@ -299,7 +328,16 @@ export async function loadMilestones(
 	// A level no longer installed has no name: it stays seen, unlisted.
 	const history = milestoneHistory(reached, live, pending, day).filter((item) => title(item.id) !== null);
 	if (plan.kind !== 'none') for (const id of plan.ids) title(id);
-	return { workspaceId, plan, history, titles, reached, live, tombstones, next };
+	const full = boardOf?.(history);
+	if (full !== undefined) {
+		for (const { rows } of full.areas) {
+			for (const row of rows) {
+				if (row.family === 'level-complete') row.name = names.get(row.key.slice(row.key.indexOf(':') + 1));
+				for (const tier of row.tiers) title(tier.id);
+			}
+		}
+	}
+	return { workspaceId, plan, history, titles, reached, live, tombstones, next, ...(full ? { board: full } : {}) };
 }
 
 /**

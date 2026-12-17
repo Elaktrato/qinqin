@@ -22,10 +22,22 @@ Milestones mark how far you have come in one workspace: "1,000 reviews", "a 7-da
 | Course characters | 100, 250, 500, 1,000 | the characters of the course units you have done |
 | Course words | 50, 100, 250, 500, 1,000, 1,500, 2,000, 3,000 | words you met in course lessons, plus the words of units you skipped (as the roadmap counts them) |
 | Course complete | one per course | every unit of the course done |
+| Grammar lessons | 1, 10, 25, 50, 100, 250 | different grammar lessons you finished |
+| Drill answers | 50, 250, 1,000, 2,500, 5,000, 10,000 | answers in the drills and in practice sessions |
+| Card types | 2, 4, 6, 8, 10 | different kinds of flashcard you have reviewed (word, listening, dictation, speaking, writing and more) |
+| Listening, Speaking, Dictation, Writing | 25, 100, 500, 1,000, 5,000 each | reviews of that kind of card |
+| Texts read | 1, 5, 10, 25, 50, 100 | different texts and books you read in the Reader |
+| Reading days | 7, 30, 100, 365 | days on which you read in the Reader |
+| Perfect weeks | 1, 4, 12, 26, 52 | Monday to Sunday weeks with an active day (as for Days active) on every day; vacation days are skipped |
+| Weekend warrior | 4, 12, 26, 52 | weekends with both Saturday and Sunday active |
+| Big day | 100, 300, 500, 1,000 | the most reviews you did on one day |
+| Early bird | 1, 10, 30 | days on which you studied between 5 and 7 in the morning |
+| Night owl | 1, 10, 30 | days on which you studied between 11 at night and 3 in the morning |
+| Comeback | once | studying again after a week or more away (vacation days do not count as away) |
 
 Each milestone is reached on the day you first got there, in your own time zone. It is **ever reached**: if a word later lapses and you drop back to 499 mature words, "500 mature words" stays. Milestones belong to one workspace: your Chinese and your Japanese workspace each have their own.
 
-Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak or level milestones; with the Reader off no reading milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones. **Days active** is always there. Switching a feature back on can bring a card with what you reached meanwhile.
+Milestones follow your feature switches (Settings → Features): with flashcards switched off there are no review, word, character, streak or level milestones; with the Reader off no reading milestones; with the Journal plugin off no journal milestones; with Courses off no course milestones; with Grammar off no grammar lesson milestones; with Practice off no drill answer milestones. **Days active**, the weeks, weekends, times of day and Comeback are always there. Switching a feature back on can bring a card with what you reached meanwhile.
 
 ## The card
 
@@ -38,7 +50,11 @@ When you reach a milestone, a card appears at the top of the home page and of **
 
 The home page counts reviews, words studied, streak, days active, reading, journal entries and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
 
-## The list
+## The full list
+
+**Progress → Milestones** (`/stats/milestones`) shows every milestone you can earn in the workspace, reached or not, grouped into Study, Words and characters, Card types, Reading and writing, Badges, Levels and Course. Each row says how many of its steps you have reached ("4 of 9"), with a bar toward the next step and what is left ("Next: 500 reviews, 188 to go"). Open a row to see how it is earned and every step: the date you reached it, or how far along you are ("312 of 500"). Under it, **Reached** lists what you have reached, newest first.
+
+## The week's list
 
 **Stats → Week** has a **Milestones** section (`/stats/week#milestones`; with Stats switched off the home card has no **See all milestones** link): every milestone you have reached, newest first, the title as a plain row and the date you reached it as muted text. Ones you have not seen yet say **New**. The week's summary also has a **Milestone this week** line with the milestones of the week shown; it follows the **Previous week** and **Next week** arrows.
 

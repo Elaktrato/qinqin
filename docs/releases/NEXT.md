@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
+  reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
+  date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,
+  speaking, dictation and writing reviews, texts read, reading days, perfect weeks, and the badges Weekend warrior,
+  Big day, Early bird, Night owl and Comeback. The first visit after the update shows one card with what you had
+  already earned.
 - **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
   data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
   and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with

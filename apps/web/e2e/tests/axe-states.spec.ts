@@ -1,6 +1,6 @@
 // axe checks on the states a page load never shows (#369 follow-up): axe.spec.ts audits every route as it loads, so
 // a card's answer side, the study window, Word Salad and writing cards, the reader's lookup popup and phone sheet,
-// the account menu and the shortcuts overlay are audited here, each once it is on screen. The same rules and the same
+// the account menu, the shortcuts overlay and the achievement sheet are audited here, each once it is on screen. The same rules and the same
 // bar as axe.spec.ts (support/axe.ts): any violation fails.
 
 import { readFileSync } from 'node:fs';
@@ -115,6 +115,23 @@ test.describe('desktop', () => {
 			page.getByRole('img', { name: /^Words known at the end of each of the last 12 weeks/ })
 		).toBeVisible();
 		expect(await axeFindings(page, 'progress overview with data'), 'axe violations').toEqual([]);
+	});
+
+	test('the full achievement list and a family sheet (contract 194)', async ({ page, learner }) => {
+		await addCards(learner, 'ja', [
+			{ kind: 'vocab', written: '学校', reviewedDaysAgo: 3 },
+			{ kind: 'vocab', written: '水', reviewedDaysAgo: 1 }
+		]);
+		await page.goto('/stats/milestones');
+		const list = page.getByRole('region', { name: 'All achievements' });
+		await expect(list.getByRole('heading', { name: 'Badges' })).toBeVisible();
+		const found: AxeFinding[] = [];
+		found.push(...(await axeFindings(page, 'achievement list')));
+		await list.getByRole('button', { name: /^Reviews\b/ }).click();
+		const sheet = page.getByRole('dialog', { name: 'Reviews' });
+		await expect(sheet).toContainText('100 reviews');
+		found.push(...(await axeFindings(page, 'achievement sheet')));
+		expect(found, 'axe violations').toEqual([]);
 	});
 
 	test('a writing card, both sides', async ({ page, learner }) => {

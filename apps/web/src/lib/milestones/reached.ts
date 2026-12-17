@@ -11,7 +11,7 @@ import { readSeconds } from '#lib/stats/readingTime.ts';
 import { streakRuns } from '#lib/studycore/exp.ts';
 import { courseStepOf } from '#lib/studycore/courseCounting.ts';
 import { drillOfType, parseDrillAnswer } from '#lib/studycore/drills.ts';
-import { parseGrammarRun } from '#lib/studycore/grammarRuns.ts';
+import { LESSON_MODE, parseGrammarRun, type GrammarRun } from '#lib/studycore/grammarRuns.ts';
 import { PRACTICE_EVENT, parsePractice } from '#lib/studycore/practice.ts';
 import { isValidReview } from '#lib/studycore/scheduler.ts';
 import type { ReviewEvent, StudyCard } from '#lib/studycore/types.ts';
@@ -19,6 +19,7 @@ import { isVacationDay, type Run } from '#lib/studycore/vacation.ts';
 import { addDays, type StudyDay } from '#lib/time/studyDay.ts';
 import { reviewsKey } from '#lib/weekly/replay.ts';
 import { FAMILIES, compareIds, type MilestoneFamily, type ThresholdFamily } from './catalogue';
+import { morePass, type Item, type MoreTotals } from './reachedMore';
 
 /** One reached milestone: `at` the instant (epoch ms), `day` its learner day. */
 export interface Reached {
@@ -47,7 +48,7 @@ export interface LogInputs {
  * The running values of the log families at `now` (contract "Next up"): reading in seconds, the streak the current
  * run (alive while its last study date is today or the nearest non-vacation date before today).
  */
-export interface LogTotals {
+export interface LogTotals extends MoreTotals {
 	reviews: number;
 	'words-studied': number;
 	streak: number;
@@ -77,6 +78,12 @@ export function journalEntryId(payload: unknown): string | null {
 	return typeof id === 'string' && id !== '' ? id : null;
 }
 
+/** The text a `read` payload names: a positive integer `bookId`, else null. */
+function readBookId(payload: unknown): number | null {
+	const id = (payload as { bookId?: unknown } | null)?.bookId;
+	return typeof id === 'number' && Number.isInteger(id) && id > 0 ? id : null;
+}
+
 /** Thresholds of a family, crossed in order as the running value grows. */
 class Crossings {
 	private next = 0;
@@ -94,14 +101,6 @@ class Crossings {
 	}
 }
 
-type Item =
-	| { at: number; id: string; kind: 'review'; cardId: string }
-	| { at: number; id: string; kind: 'read'; seconds: number }
-	| { at: number; id: string; kind: 'journal'; entryId: string }
-	| { at: number; id: string; kind: 'grammar' }
-	| { at: number; id: string; kind: 'drill' }
-	| { at: number; id: string; kind: 'course' };
-
 function compute(input: LogInputs): Reached[] {
 	reachedStats.passes += 1;
 	const { day, vacation, now, families } = input;
@@ -109,8 +108,16 @@ function compute(input: LogInputs): Reached[] {
 	for (const review of input.reviews) {
 		if (!isValidReview(review)) continue;
 		const at = Date.parse(review.ts);
-		if (at <= now) items.push({ at, id: String(review.id), kind: 'review', cardId: review.payload.cardId });
+		if (at <= now)
+			items.push({
+				at,
+				id: String(review.id),
+				kind: 'review',
+				cardId: review.payload.cardId,
+				mode: (review.payload as { mode?: unknown }).mode
+			});
 	}
+	let run: GrammarRun | null;
 	for (const event of input.events) {
 		if (event === null || typeof event !== 'object' || typeof event.ts !== 'string') continue;
 		if (input.workspaceId !== undefined && event.workspaceId !== input.workspaceId) continue;
@@ -118,12 +125,18 @@ function compute(input: LogInputs): Reached[] {
 		if (Number.isNaN(at) || at > now) continue;
 		if (event.type === 'read') {
 			const seconds = readSeconds(event.payload);
-			if (seconds > 0) items.push({ at, id: String(event.id), kind: 'read', seconds });
+			if (seconds > 0)
+				items.push({ at, id: String(event.id), kind: 'read', seconds, bookId: readBookId(event.payload) });
 		} else if (event.type === 'journal') {
 			const entryId = journalEntryId(event.payload);
 			if (entryId !== null) items.push({ at, id: String(event.id), kind: 'journal', entryId });
-		} else if (parseGrammarRun(event) !== null) {
-			items.push({ at, id: String(event.id), kind: 'grammar' });
+		} else if ((run = parseGrammarRun(event)) !== null) {
+			items.push({
+				at,
+				id: String(event.id),
+				kind: 'grammar',
+				lesson: run.mode === LESSON_MODE ? run.point : null
+			});
 		} else if (parseDrillAnswer(event) !== null) {
 			items.push({ at, id: String(event.id), kind: 'drill' });
 		} else if (courseStepOf(event) !== null) {
@@ -189,6 +202,7 @@ function compute(input: LogInputs): Reached[] {
 		}
 	}
 
+	const more = morePass(items, day, vacation, families, out);
 	const streak = crossing('streak');
 	// Dates arrive in order (dayOf is monotone), so the map is sorted.
 	const dates = [...firstStudy.keys()];
@@ -201,7 +215,8 @@ function compute(input: LogInputs): Reached[] {
 		streak: currentRun(dates, runs, day.today(now), vacation),
 		'days-active': activeDays.size,
 		'reading-hours': seconds,
-		'journal-entries': entries.size
+		'journal-entries': entries.size,
+		...more
 	});
 	return sorted;
 }

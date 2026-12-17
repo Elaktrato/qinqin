@@ -4,14 +4,15 @@ import { studyDay } from '#lib/time/studyDay.ts';
 import * as build from '#lib/testing/study.ts';
 import type { MilestoneFamily } from './catalogue';
 import { enabledFamilies } from './catalogue';
-import { nextUp, type LogTotals } from './nextUp';
+import { classic } from './testing/reachedCase';
+import { nextUp, type NextTotals } from './nextUp';
 import { logTotals, reachedFromLog, type LogInputs, type Reached } from './reached';
 
-type Case = { name: string; enabled: string[]; totals: Partial<LogTotals>; expect: unknown };
+type Case = { name: string; enabled: string[]; totals: Partial<NextTotals>; expect: unknown };
 
 describe('milestones/next-up.json', () => {
 	it.each(fixture.cases as Case[])('$name', (c) => {
-		const totals: LogTotals = {
+		const totals: NextTotals = {
 			reviews: 0,
 			'words-studied': 0,
 			streak: 0,
@@ -32,7 +33,7 @@ describe('milestones/next-up.json', () => {
 
 describe('logTotals', () => {
 	const UTC = studyDay([]);
-	const ALL = enabledFamilies({ flashcards: true, reader: true, journal: true, han: false });
+	const ALL = classic(enabledFamilies({ flashcards: true, reader: true, journal: true, han: false }));
 	const card = build.card({ id: 'c1', kind: 'vocab', entryId: 7, deckIds: ['general'] });
 	const at = (day: string, hour = 9): string => `${day}T${String(hour).padStart(2, '0')}:00:00Z`;
 	const input = (reviews: string[], now: string, extra: Partial<LogInputs> = {}): LogInputs => ({
@@ -59,7 +60,23 @@ describe('logTotals', () => {
 			streak: 3,
 			'days-active': 3,
 			'reading-hours': 0,
-			'journal-entries': 0
+			'journal-entries': 0,
+			// The full list's families (contract 194): vocab reviews only, two on the 3rd.
+			'grammar-lessons': 0,
+			'drill-answers': 0,
+			'card-kinds': 1,
+			'listening-reviews': 0,
+			'speaking-reviews': 0,
+			'dictation-reviews': 0,
+			'writing-reviews': 0,
+			'texts-read': 0,
+			'reading-days': 0,
+			'perfect-weeks': 0,
+			'weekend-warrior': 0,
+			'day-reviews': 2,
+			'early-bird': 0,
+			'night-owl': 0,
+			comeback: 0
 		});
 	});
 

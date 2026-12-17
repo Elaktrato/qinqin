@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Progress → Milestones (#363, Milestones board): how many are reached, NEXT UP (the log families closest to their
-	// next threshold, contract "Next up") and REACHED (every milestone, newest first, the unseen ones "New"). The rules
+	// next threshold, contract "Next up"), ALL ACHIEVEMENTS (every milestone of the enabled families, reached or not,
+	// with progress; contract 194) and REACHED (every milestone, newest first, the unseen ones "New"). The rules
 	// are lib/milestones; the load is loadMilestonesPage.ts (the week's replay, so every family is there).
 	import { loadErrorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
@@ -8,9 +9,9 @@
 	import { formatDay, formatNumber } from '#lib/i18n/format.ts';
 	import type { MilestonesView } from '#lib/milestones/loadMilestones.ts';
 	import { loadMilestonesPage } from '#lib/milestones/loadMilestonesPage.ts';
-	import { MILESTONE_TEXT, milestoneTitle } from '#lib/milestones/milestoneText.ts';
+	import AchievementBoard from '#lib/milestones/AchievementBoard.svelte';
+	import { MILESTONE_TEXT, leftText, milestoneTitle } from '#lib/milestones/milestoneText.ts';
 	import type { NextUp } from '#lib/milestones/nextUp.ts';
-	import { formatDuration } from '#lib/stats/readingTime.ts';
 	import { onContextStale } from '#lib/studycore/currentContext.ts';
 	import { ALL_WORKSPACES, onStudyChange } from '#lib/studycore/data.ts';
 	import BarRow from '#lib/ui/BarRow.svelte';
@@ -50,12 +51,7 @@
 		};
 	});
 
-	function left(n: NextUp): string {
-		if (n.family === 'reading-hours') return t('milestones.next.timeLeft', { time: formatDuration(n.left) });
-		if (n.family === 'streak' || n.family === 'days-active')
-			return t('milestones.next.daysLeft', { count: n.left, n: formatNumber(n.left) });
-		return t('milestones.next.left', { n: formatNumber(n.left) });
-	}
+	const left = (n: NextUp): string => leftText(n.family, n.left);
 </script>
 
 <LoadState
@@ -91,7 +87,13 @@
 						{/each}
 					</section>
 				{/if}
+			{/if}
 
+			{#if view.board !== undefined}
+				<AchievementBoard board={view.board} titles={view.titles} />
+			{/if}
+
+			{#if view.history.length > 0}
 				<section aria-labelledby="reached">
 					<SectionHeading id="reached" text={t('milestones.page.reached')} />
 					{#each view.history as item (item.id)}
@@ -103,8 +105,6 @@
 						>
 							{#snippet lead()}<span class="mark"><Icon name="milestone" size={24} /></span>{/snippet}
 						</Row>
-					{:else}
-						<p class="quiet">{MILESTONE_TEXT.empty}</p>
 					{/each}
 				</section>
 			{/if}
@@ -119,8 +119,7 @@
 		gap: var(--space-5);
 		max-width: 40rem;
 	}
-	.count,
-	.quiet {
+	.count {
 		margin: 0;
 		font-size: var(--font-size-s);
 		color: var(--readable-muted);
