@@ -126,6 +126,9 @@ What each route takes and answers, area by area, with the finer rules. [API endp
 | `GET /api/library/sources/{source}/search?q=&limit=` | Search a source's catalogue (limit up to 100) |
 | `GET /api/library/sources/{source}/browse?language=&seed=&limit=` | A deterministic assortment for the seed (default: today's UTC date; limit 1 to 50, default 12). 404 for an unknown source, 501 for one without suggestions |
 | `POST /api/library/sources/{source}/import` `{sourceId, workspaceId}` | Import one work into a workspace; a source with no books in the workspace language is refused with 422 before any download, a repeat in the same workspace is 409 |
+| `GET /api/library/feeds/suggested?language=` | The news and reading feeds the reader suggests, easiest first: `{feeds: [{id, name, url, siteUrl, language, level, levelHint}]}` (`level` beginner, intermediate or advanced) |
+| `POST /api/library/feeds/read` `{url, refresh?}` | Read an RSS or Atom feed, or the feed a web page announces, through the network guard: `{url, title, siteUrl, fetchedAt, items: [{key, title, link, published, summary, full}]}` (at most 100 items). Kept in memory per user for 30 minutes; `refresh` fetches again once it is a minute old. 422 `url_blocked` or `feed_unreadable`, 502 `fetch_failed`, 429 `import_busy` while another import or fetch runs. Contract: `docs/contracts/library/feeds.json` |
+| `POST /api/library/feeds/import` `{workspaceId, url, key}` | Read one item of the feed into the workspace's library (201 with the book; source `feed`, source id the item's key, author the feed's title): its own text when the feed carries the whole article, else its page (with its own text as the fallback). 409 when it is there already, 404 when the item left the feed |
 | `GET`/`POST /api/library/books/{id}/bookmarks`, `PUT`/`DELETE …/bookmarks/{bid}` | List and add `{position, label?}` (201; 200 when one exists at the position; 409 beyond 200 per book), rename `{label}` or delete |
 | `GET`/`POST /api/library/books/{id}/highlights`, `PUT`/`DELETE …/highlights/{hid}` | List and add `{chapter, paragraph, start, end, text, color?, note?}` (201), update `{color?, note?}`, delete. `text` must be exactly the paragraph's text in `[start, end)` and at most 500 code points, else 422; a note over 2,000 characters is 422. A range overlapping another highlight is 409 `{error, existingId}`, a book with 2,000 highlights 409 |
 
@@ -243,6 +246,7 @@ A body over its limit is a 413 with the JSON body `{"error": "too_large", "messa
 | `PUT /api/entries/{id}` | 64 KiB |
 | `POST /api/entries/{id}/sentences`, `POST /api/library/books/{id}/highlights`, `POST /api/audio/resolve`, `POST /api/entries/bases`, `POST /api/entries/frequency-ranks` | 16 KiB |
 | `POST /api/library/books/{id}/bookmarks`, `POST /api/library/sources/{source}/import`, `PUT /api/me/time-zone` | 1 KiB |
+| `POST /api/library/feeds/read`, `POST /api/library/feeds/import` | 8 KiB |
 | `PUT /api/library/books/{id}/position` | 2 KiB |
 | `POST /api/client-errors` | 2 KiB (a report of an uncaught browser error, `docs/contracts/client-errors/`) |
 | `POST /api/events/batch` | 4 MiB |

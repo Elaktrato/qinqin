@@ -5216,6 +5216,67 @@
 				},
 				"type": "object"
 			},
+			"FeedAnswer": {
+				"properties": {
+					"url": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"siteUrl": {
+						"type": "string"
+					},
+					"fetchedAt": {
+						"type": "string"
+					},
+					"items": {
+						"items": {
+							"$ref": "#/components/schemas/FeedItemAnswer"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"url",
+					"title",
+					"siteUrl",
+					"fetchedAt",
+					"items"
+				],
+				"type": "object"
+			},
+			"FeedItemAnswer": {
+				"properties": {
+					"key": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"link": {
+						"type": "string"
+					},
+					"published": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"full": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"key",
+					"title",
+					"link",
+					"published",
+					"summary",
+					"full"
+				],
+				"type": "object"
+			},
 			"FetchProgress": {
 				"properties": {
 					"state": {
@@ -14480,6 +14541,41 @@
 					"label",
 					"createdAt",
 					"lastSuccessAt"
+				],
+				"type": "object"
+			},
+			"SuggestedFeed": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"url": {
+						"type": "string"
+					},
+					"siteUrl": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					},
+					"levelHint": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"url",
+					"siteUrl",
+					"language",
+					"level",
+					"levelHint"
 				],
 				"type": "object"
 			},
@@ -39055,6 +39151,168 @@
 				],
 				"x-qinqin-access": "user",
 				"x-qinqin-owner": "object"
+			}
+		},
+		"/api/library/feeds/import": {
+			"post": {
+				"description": "Serves POST /api/library/feeds/import {workspaceId, url, key}: the item key of the feed at url becomes a book of the workspace (source \"feed\", source id the key). An item that carries its whole text is read from it; any other is read from its page, through the network guard, with its own text as the fallback when the page cannot be read. 409 book_exists when the item is in the workspace already.",
+				"operationId": "post_api_library_feeds_import",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"workspaceId": {
+										"type": "number"
+									},
+									"url": {
+										"type": "string"
+									},
+									"key": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Book"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The item key of the feed at url becomes a book of the workspace (source \"feed\", source id the key)",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
+		"/api/library/feeds/read": {
+			"post": {
+				"description": "Serves POST /api/library/feeds/read {url, refresh}: the feed at url (or the one the page at url announces), fetched through the network guard and kept in memory for feeds.TTL; refresh fetches it again once it is older than feeds.RefreshAfter.",
+				"operationId": "post_api_library_feeds_read",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"url": {
+										"type": "string"
+									},
+									"refresh": {
+										"type": "boolean"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FeedAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The feed at url (or the one the page at url announces), fetched through the network guard and kept…",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/library/feeds/suggested": {
+			"get": {
+				"description": "Serves GET /api/library/feeds/suggested?language=: the feeds the reader suggests, easiest first; every language without the parameter.",
+				"operationId": "get_api_library_feeds_suggested",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"feeds": {
+											"items": {
+												"$ref": "#/components/schemas/SuggestedFeed"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"feeds"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The feeds the reader suggests, easiest first",
+				"tags": [
+					"library"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
 			}
 		},
 		"/api/library/graded": {
