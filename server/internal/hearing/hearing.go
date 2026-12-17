@@ -44,6 +44,19 @@ const (
 	MaxHeardRunes = 200
 )
 
+// The limits of one piece of an audio file sent for automatic subtitles
+// (docs/contracts/hearing/hearing.json "subtitles"): the web app cuts the
+// sound at pauses into pieces of at most PieceMaxMillis.
+const (
+	PieceMaxMillis = 30000
+	// PieceMaxBytes is the largest piece: the header room and
+	// PieceMaxMillis of audio.
+	PieceMaxBytes = 1024 + PieceMaxMillis*SampleRate*2/1000
+	// MaxPieceRunes caps what is kept of a recogniser's answer for a piece
+	// (half a minute of fast speech is about 400 characters).
+	MaxPieceRunes = 1000
+)
+
 // ErrBadAudio is a recording that is not the WAV the route takes.
 var ErrBadAudio = errors.New("hearing: not a 16 kHz mono 16-bit PCM WAV")
 
@@ -56,8 +69,14 @@ var (
 // CheckWAV checks a recording: a RIFF WAVE file whose fmt chunk is PCM,
 // mono, 16 kHz, 16-bit, with one data chunk of MinMillis to MaxMillis.
 // It answers the length in milliseconds.
-func CheckWAV(b []byte) (int, error) {
-	if len(b) < 12 || len(b) > MaxBytes || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
+func CheckWAV(b []byte) (int, error) { return checkWAV(b, MaxBytes, MaxMillis) }
+
+// CheckPieceWAV is CheckWAV for a piece of an audio file sent for
+// subtitles: the same WAV, MinMillis to PieceMaxMillis long.
+func CheckPieceWAV(b []byte) (int, error) { return checkWAV(b, PieceMaxBytes, PieceMaxMillis) }
+
+func checkWAV(b []byte, maxBytes, maxMillis int) (int, error) {
+	if len(b) < 12 || len(b) > maxBytes || string(b[0:4]) != "RIFF" || string(b[8:12]) != "WAVE" {
 		return 0, ErrBadAudio
 	}
 	fmtOK := false
@@ -87,7 +106,7 @@ func CheckWAV(b []byte) (int, error) {
 			switch {
 			case ms < MinMillis:
 				return ms, ErrTooShort
-			case ms > MaxMillis:
+			case ms > maxMillis:
 				return ms, ErrTooLong
 			}
 			return ms, nil
@@ -100,7 +119,13 @@ func CheckWAV(b []byte) (int, error) {
 // Clean makes a recogniser's answer (untrusted text) safe to compare and
 // show: valid UTF-8, NFC, no control, format or private-use characters,
 // white space collapsed to one space and trimmed, at most MaxHeardRunes.
-func Clean(s string) string {
+func Clean(s string) string { return clean(s, MaxHeardRunes) }
+
+// CleanPiece is Clean for the text of a piece sent for subtitles, at most
+// MaxPieceRunes.
+func CleanPiece(s string) string { return clean(s, MaxPieceRunes) }
+
+func clean(s string, most int) string {
 	s = norm.NFC.String(strings.ToValidUTF8(s, ""))
 	var b strings.Builder
 	space, n := false, 0
@@ -112,11 +137,11 @@ func Clean(s string) string {
 		case unicode.IsControl(r), unicode.Is(unicode.Cf, r), unicode.Is(unicode.Co, r), r == utf8.RuneError:
 			continue
 		}
-		if n >= MaxHeardRunes {
+		if n >= most {
 			break
 		}
 		if space {
-			if n+1 >= MaxHeardRunes {
+			if n+1 >= most {
 				break
 			}
 			b.WriteByte(' ')

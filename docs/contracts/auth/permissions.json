@@ -2741,6 +2741,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/hearing/subtitles",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/images/reports",
 			"access": "user",
 			"token": null,

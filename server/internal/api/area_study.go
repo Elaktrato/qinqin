@@ -119,6 +119,8 @@ func (s *studyAPI) routes() []route {
 		// Was a recording understood (#430, docs/contracts/hearing/): transcribed and compared, nothing kept.
 		{"GET /api/hearing", s.handleHearingCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/hearing", s.handleHearing, accUser, nil, noTok, ownWorkspace},
+		// A piece of an audio or video file written down for its automatic subtitles; nothing kept.
+		{"POST /api/hearing/subtitles", s.handleSubtitlePiece, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},

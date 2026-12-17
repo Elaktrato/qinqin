@@ -1,5 +1,5 @@
 {
- "rule": "Pronunciation feedback stages 3 and 4 (#430): a recording is transcribed by a speech recogniser and compared with the text the learner meant to say. README.md holds the rules.",
+ "rule": "Pronunciation feedback stages 3 and 4 (#430): a recording is transcribed by a speech recogniser and compared with the text the learner meant to say. subtitles: the limits of a piece of an audio or video file sent for its automatic subtitles (POST /api/hearing/subtitles). README.md holds the rules.",
  "limits": {
   "sampleRate": 16000,
   "channels": 1,
@@ -11,6 +11,12 @@
   "maxReadingRunes": 800,
   "maxHeardRunes": 200,
   "hearPerHour": 120
+ },
+ "subtitles": {
+  "pieceMaxMillis": 30000,
+  "pieceMaxBytes": 961024,
+  "maxPieceRunes": 1000,
+  "piecesPerHour": 300
  },
  "statuses": [
   "ok",

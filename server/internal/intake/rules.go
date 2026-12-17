@@ -111,6 +111,17 @@ var (
 		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "recording_too_long", "That recording is longer than 15 seconds."},
 		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_audio", "Send the recording as a 16 kHz mono WAV."},
 	}
+	// SubtitlePiece is POST /api/hearing/subtitles: a piece of an audio or
+	// video file on the learner's device, cut at a pause by the web app
+	// for its automatic subtitles, transcribed in memory like Hearing and
+	// dropped with the request; hearing.CheckPieceWAV's WAV, at most 30 s.
+	// The texts' five minutes, so a weak phone link still gets it through.
+	SubtitlePiece = Rule{
+		Name: "subtitlePiece", Field: "file", MaxBytes: 961024, Types: []Type{TypeWAV}, Fields: []string{"workspace"},
+		Memory: true, Total: TotalText, Idle: IdleWindow,
+		TooLarge: Refusal{http.StatusRequestEntityTooLarge, "recording_too_long", "That piece is longer than 30 seconds."},
+		BadType:  Refusal{http.StatusUnsupportedMediaType, "unsupported_audio", "Send the piece as a 16 kHz mono WAV."},
+	}
 	// Backup is POST /api/account/restore: the body is the zip.
 	Backup = Rule{
 		Name: "backup", MaxBytes: 128 << 20, Types: []Type{TypeZip},
@@ -122,7 +133,7 @@ var (
 
 // Rules lists every upload rule, in the contract's order.
 func Rules() []Rule {
-	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Logo, Photo, Backup, Theme, Anki, Recognize, Hearing}
+	return []Rule{Pack, Dictionary, Epub, TextImport, Avatar, Logo, Photo, Backup, Theme, Anki, Recognize, Hearing, SubtitlePiece}
 }
 
 // The archive limits by kind (docs/contracts/uploads/intake.json
