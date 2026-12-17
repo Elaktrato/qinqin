@@ -109,4 +109,8 @@ popup, the study session's for a card, the current one for the entry page.
   `GET /api/frequency-packs/{id}/top` entries, the
   first gloss per dictionary of `GET /api/search` hits (there only folded sensitive units are skipped), the `gloss`
   of an entry's `characters`, and the glosses an AI example request is given (folded sensitive units left out). The
-  server has no person's order: it applies the rule to the stored order.
+  server has no person's order: it takes the dictionaries in the caller's gloss language first (the
+  `X-Qinqin-Interface-Language` header, else the account's interface language, else `Accept-Language`;
+  `server/internal/api/gloss_preference.go`), then English, then the rest, each in the stored order. A one-gloss list
+  applies the rule within the first of those tiers that has a gloss without a sensitive mark, and takes a marked one
+  only when no tier has one; search hits list the first gloss of every dictionary in that order.
