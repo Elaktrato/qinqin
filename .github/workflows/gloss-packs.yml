@@ -81,9 +81,21 @@ jobs:
             printf '\n```\n\n' >> "$GITHUB_STEP_SUMMARY"
           }
           fetch "$base/en/download" "$work/download-en.html" || exit 1
+          # The site is a single-page app: the page body comes from a script request. Log the routes the script
+          # asks for, and add the dynamic page's content (JSON-escaped HTML) to the page when that request works.
+          if fetch "$base$(grep -oE '/prod-js/app\.min\.js[^"]*' "$work/download-en.html" | head -n 1)" "$work/app.js"; then
+            echo 'Routes the site script names:'
+            grep -oE '"/?api/[A-Za-z0-9_/.-]*"|"[^"]*dynpage[^"]*"|"[^"]*download[^"]*"' "$work/app.js" | sort -u | head -n 60 || true
+          fi
+          if fetch "$base/api/dynpage/en/download" "$work/dynpage-en.json"; then
+            sed -e 's#\\/#/#g; s#\\"#"#g' "$work/dynpage-en.json" >> "$work/download-en.html"
+          fi
           page en
           # The German page only completes the licence statement: without it the pack is built all the same.
           if fetch "$base/de/download" "$work/download-de.html"; then
+            if fetch "$base/api/dynpage/de/download" "$work/dynpage-de.json"; then
+              sed -e 's#\\/#/#g; s#\\"#"#g' "$work/dynpage-de.json" >> "$work/download-de.html"
+            fi
             page de
           else
             printf '**HanDeDict:** the German download page was not fetched; only the English one is shown.\n\n' >> "$GITHUB_STEP_SUMMARY"
