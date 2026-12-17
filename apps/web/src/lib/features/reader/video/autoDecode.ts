@@ -13,6 +13,14 @@ export const AUTO_MAX_BYTES_OTHER = 250 * 1024 * 1024;
 /** How much of an MP3 is read and decoded at once. */
 const MP3_PART_BYTES = 4 * 1024 * 1024;
 
+/** The file is longer or larger than automatic subtitles take (found only once its MP3 frames were not there). */
+export class TooLongError extends Error {
+	constructor() {
+		super('automatic subtitles: file too long');
+		this.name = 'TooLongError';
+	}
+}
+
 /** A decoded part: 16 kHz mono samples and the sample of the file it starts at. */
 export interface SoundPart {
 	samples: Float32Array;
@@ -116,12 +124,15 @@ function mono(channels: Float32Array[]): Float32Array {
 
 /**
  * soundOf: the file's sound as 16 kHz mono parts, in order. An MP3 whose first read holds frames goes a few MB at a
- * time; anything else is decoded whole. Stops when `signal` is aborted (the generator then throws its reason).
+ * time; anything else is decoded whole, and only within the limits of a file decoded whole (its `lengthMs`, when
+ * known, and its size; TooLongError otherwise: a file named .mp3 that has no MP3 frames is no exception). Stops when
+ * `signal` is aborted (the generator then throws its reason).
  */
 export async function* soundOf(
 	file: Blob & { name: string },
 	decode: Decode,
-	signal?: AbortSignal
+	signal?: AbortSignal,
+	lengthMs = 0
 ): AsyncGenerator<SoundPart> {
 	if (isMp3Name(file)) {
 		let done = false;
@@ -132,6 +143,7 @@ export async function* soundOf(
 		if (done) return;
 	}
 	signal?.throwIfAborted();
+	if (file.size > AUTO_MAX_BYTES_OTHER || lengthMs > AUTO_MAX_MS_OTHER) throw new TooLongError();
 	const channels = await decode(await file.arrayBuffer());
 	signal?.throwIfAborted();
 	yield { samples: mono(channels), at: 0 };

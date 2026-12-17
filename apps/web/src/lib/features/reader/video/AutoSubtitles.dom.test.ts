@@ -131,4 +131,40 @@ describe('AutoSubtitles', () => {
 		await vi.waitFor(() => expect(open).toHaveBeenCalledWith({ book }));
 		expect(writeDownPiece).not.toHaveBeenCalled();
 	});
+
+	it('drops a run left behind by another file without a message', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		let release: (v: Float32Array[]) => void = () => {};
+		vi.mocked(browserDecode).mockReturnValue(new Promise((r) => (release = r)));
+		const open = vi.fn(async () => {});
+		const props = {
+			workspaceId: 3,
+			language: 'zh',
+			video: new File(['x'], 'a.m4a', { type: 'audio/mp4' }) as File | null,
+			length: 60_000 as number | null,
+			open
+		};
+		const view = render(AutoSubtitles, { props, context: testContext().context });
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		await fireEvent.click(write());
+		await screen.findByRole('button', { name: t('reader.video.auto.stop') });
+		await view.rerender({ ...props, video: new File(['y'], 'b.m4a', { type: 'audio/mp4' }) });
+		release([minute()]);
+		expect(await screen.findByRole('button', { name: t('reader.video.auto.start') })).toBeTruthy();
+		await new Promise((r) => setTimeout(r, 0));
+		expect(screen.queryByRole('alert')).toBeNull();
+		expect(writeDownPiece).not.toHaveBeenCalled();
+		expect(open).not.toHaveBeenCalled();
+	});
+
+	it('says when a file named .mp3 is too long to read whole', async () => {
+		vi.mocked(getHearing).mockResolvedValue(caps);
+		vi.mocked(listBooks).mockResolvedValue([]);
+		show(new File([new Uint8Array(100)], 'odd.mp3', { type: 'audio/mpeg' }), 90 * 60_000);
+		await screen.findByText(t('reader.video.auto.sends', { provider: 'OpenAI', model: 'gpt-transcribe' }));
+		await fireEvent.click(write());
+		expect((await screen.findByRole('alert')).textContent).toBe(t('reader.video.auto.tooLong'));
+		expect(browserDecode).not.toHaveBeenCalled();
+	});
 });

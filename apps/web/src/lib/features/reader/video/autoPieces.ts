@@ -119,15 +119,21 @@ export function cutFrame(levels: Float32Array, speech: readonly [number, number]
 	return quietest;
 }
 
+/** How much sound one cut looks at: the piece and enough after it for a fair quiet floor (whole frames). */
+const WINDOW = (60_000 / FRAME_MS) * FRAME;
+
 /**
  * PieceCutter: takes the decoded sound in order (`push`, with where each part starts in the file) and hands out the
- * pieces to send (`take`). The sound is held only until its piece is cut. A piece with no speech in it is skipped;
- * a piece is trimmed to its speech and 200 ms around it.
+ * pieces to send (`take`). Each cut looks at the next minute only, so a file decoded whole costs no more per piece
+ * than a short one; the sound already cut is let go at the next push. A piece with no speech in it is skipped; a
+ * piece is trimmed to its speech and 200 ms around it.
  */
 export class PieceCutter {
 	private held = new Float32Array(0);
 	/** Where `held` starts in the file, in samples. */
 	private heldAt = 0;
+	/** How much of `held` is cut already. */
+	private used = 0;
 
 	/** push: the next decoded sound, starting at sample `at` of the file (a gap is filled with silence, an overlap dropped). */
 	push(samples: Float32Array, at = this.heldAt + this.held.length): void {
@@ -135,39 +141,44 @@ export class PieceCutter {
 		let part = samples;
 		if (at < end) part = samples.subarray(Math.min(samples.length, end - at));
 		const gap = Math.max(0, at - end);
-		const next = new Float32Array(this.held.length + gap + part.length);
-		next.set(this.held, 0);
-		next.set(part, this.held.length + gap);
-		this.held = next;
+		const rest = this.held.subarray(this.used);
+		if (rest.length === 0 && gap === 0) {
+			this.held = part;
+		} else {
+			const next = new Float32Array(rest.length + gap + part.length);
+			next.set(rest, 0);
+			next.set(part, rest.length + gap);
+			this.held = next;
+		}
+		this.heldAt = end - rest.length;
+		this.used = 0;
 	}
 
-	/** take: the pieces that can be cut now; with `final`, the rest too (no more sound follows). */
-	take(final = false): Piece[] {
-		const out: Piece[] = [];
+	/** take: the pieces that can be cut now, one at a time; with `final`, the rest too (no more sound follows). */
+	*take(final = false): Generator<Piece> {
 		for (;;) {
-			const levels = frameLevels(this.held);
+			const view = this.held.subarray(this.used, this.used + WINDOW);
+			const levels = frameLevels(view);
 			if (levels.length === 0) break;
+			const atEnd = this.used + view.length === this.held.length;
 			const speech = speechFrames(levels, speechThreshold(levels));
-			const cut = cutFrame(levels, speech, final);
+			const cut = cutFrame(levels, speech, final && atEnd);
 			if (cut === null || cut <= 0) break;
 			const inPiece = speech.filter(([a]) => a < cut).map(([a, b]): [number, number] => [a, Math.min(b, cut)]);
-			if (inPiece.length > 0) {
-				const from = Math.max(0, inPiece[0][0] - MARGIN);
-				const to = Math.min(cut, inPiece.at(-1)![1] + MARGIN);
-				const ms = (f: number): number => Math.round(((this.heldAt + f * FRAME) * 1000) / PIECE_RATE);
-				if ((to - from) * FRAME_MS >= PIECE_MIN_MS) {
-					out.push({
-						startMs: ms(from),
-						samples: this.held.slice(from * FRAME, to * FRAME),
-						spans: inPiece.map(([a, b]) => ({ start: ms(a), end: ms(b) }))
-					});
-				}
-			}
-			const used = cut === levels.length ? this.held.length : cut * FRAME;
-			this.held = this.held.slice(used);
-			this.heldAt += used;
+			const base = this.heldAt + this.used;
+			const used = cut === levels.length && atEnd ? view.length : cut * FRAME;
+			this.used += used;
+			if (inPiece.length === 0) continue;
+			const from = Math.max(0, inPiece[0][0] - MARGIN);
+			const to = Math.min(cut, inPiece.at(-1)![1] + MARGIN);
+			if ((to - from) * FRAME_MS < PIECE_MIN_MS) continue;
+			const ms = (f: number): number => Math.round(((base + f * FRAME) * 1000) / PIECE_RATE);
+			yield {
+				startMs: ms(from),
+				samples: view.slice(from * FRAME, to * FRAME),
+				spans: inPiece.map(([a, b]) => ({ start: ms(a), end: ms(b) }))
+			};
 		}
-		return out;
 	}
 }
 

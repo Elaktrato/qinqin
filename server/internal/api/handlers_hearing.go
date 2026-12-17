@@ -225,7 +225,7 @@ type pieceText struct {
 // video file on the learner's device, which the web app cuts at pauses to
 // make the file's subtitles itself (docs/contracts/hearing/README.md
 // "Automatic subtitles"). The piece is written down by the provider
-// hearingChoice picks, in the subtitles lane (300 an hour, one in
+// hearingChoice picks, in the subtitles lane (450 an hour, one in
 // flight), and answered as text; nothing is stored here, and the web app
 // imports the finished subtitles as a video text (so the route is gated by
 // uploadTexts, as the import is).

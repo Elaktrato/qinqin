@@ -32,9 +32,10 @@ const HearingHourlyLimit = 120
 // SubtitlesHourlyLimit is the number of pieces of an audio or video file
 // a user may send for automatic subtitles per rolling hour (kind
 // "subtitles", docs/contracts/hearing/hearing.json
-// subtitles.piecesPerHour): a piece is at most 30 s, so about two and a
-// half hours of sound an hour, apart from the checks of the hearing lane.
-const SubtitlesHourlyLimit = 300
+// subtitles.piecesPerHour): a piece averages about 21 s of talk, so about
+// two and a half hours of sound an hour (a 2-hour MP3 fits), apart from
+// the checks of the hearing lane.
+const SubtitlesHourlyLimit = 450
 
 // RateLimitedError is returned when the user used up the hourly calls of a
 // lane; Limit is that lane's hourly number (0 reads as HourlyLimit).

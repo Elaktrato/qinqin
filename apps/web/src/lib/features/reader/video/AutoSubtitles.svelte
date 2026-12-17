@@ -13,7 +13,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { getHearing, type HearingCapabilities } from '#lib/speaking/hearing.ts';
 	import { Button, ProgressLine } from '#lib/ui/index.ts';
-	import { autoTooLong, browserDecode } from './autoDecode';
+	import { TooLongError, autoTooLong, browserDecode } from './autoDecode';
 	import { makeSubtitles, newAutoState, type AutoProgress, type AutoState } from './autoSubtitles';
 	import { formatClock, lengthMatches, vttOf } from './video';
 
@@ -43,6 +43,8 @@
 	let note = $state('');
 	let controller: AbortController | null = null;
 	let lookSeq = 0;
+	/** The current run; a run left behind by another file (or a later run) changes nothing on the page. */
+	let runSeq = 0;
 
 	$effect(() => {
 		const ws = workspaceId;
@@ -63,10 +65,13 @@
 		const file = video;
 		const ms = length;
 		untrack(() => {
+			runSeq++;
 			controller?.abort();
+			controller = null;
 			run = newAutoState();
 			progress = null;
 			note = '';
+			busy = false;
 			before = null;
 		});
 		if (!file || ms === null) return;
@@ -105,40 +110,52 @@
 
 	async function start(): Promise<void> {
 		if (!ready || busy || !video || length === null) return;
+		const seq = ++runSeq;
+		const state = run;
+		const file = video;
+		const ms = length;
+		const current = (): boolean => seq === runSeq;
 		busy = true;
 		note = '';
+		const ctl = new AbortController();
+		controller = ctl;
 		try {
 			if (before) {
 				await open({ book: before });
 				return;
 			}
-			const ctl = new AbortController();
-			controller = ctl;
-			progress = { doneMs: run.doneMs, lines: run.cues.length };
+			progress = { doneMs: state.doneMs, lines: state.cues.length };
 			const cues = await makeSubtitles(
-				video,
+				file,
 				language,
-				run,
+				state,
 				{ decode: browserDecode, send: (wav, signal) => writeDownPiece(workspaceId, wav, signal) },
-				(p) => (progress = p),
-				ctl.signal
+				(p) => {
+					if (current()) progress = p;
+				},
+				ctl.signal,
+				ms
 			);
+			if (!current()) return;
 			if (cues.length === 0) {
 				note = t('reader.video.auto.nothing');
 				run = newAutoState();
 				return;
 			}
-			const subtitles = new File([vttOf(cues)], subtitleName(video.name), { type: 'text/vtt' });
-			await open({ subtitles });
+			await open({ subtitles: new File([vttOf(cues)], subtitleName(file.name), { type: 'text/vtt' }) });
 		} catch (err) {
-			const done = formatClock(run.doneMs);
-			if (controller?.signal.aborted) note = t('reader.video.auto.stopped', { done });
+			if (!current()) return;
+			const done = formatClock(state.doneMs);
+			if (ctl.signal.aborted) note = t('reader.video.auto.stopped', { done });
+			else if (err instanceof TooLongError) note = t('reader.video.auto.tooLong');
 			else if (err instanceof DOMException && err.name !== 'AbortError')
 				note = t('reader.video.auto.unreadable'); // the browser's decoder refused the file
 			else note = t('reader.video.auto.failed', { done, reason: errorText(err, t('common.state.error.text')) });
 		} finally {
-			controller = null;
-			busy = false;
+			if (current()) {
+				controller = null;
+				busy = false;
+			}
 		}
 	}
 

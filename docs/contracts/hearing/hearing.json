@@ -16,7 +16,7 @@
   "pieceMaxMillis": 30000,
   "pieceMaxBytes": 961024,
   "maxPieceRunes": 1000,
-  "piecesPerHour": 300
+  "piecesPerHour": 450
  },
  "statuses": [
   "ok",

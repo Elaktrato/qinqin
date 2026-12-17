@@ -34,7 +34,7 @@ export function newAutoState(): AutoState {
 /**
  * makeSubtitles: the file's subtitle lines. `state` is filled as pieces are written down (and read, to skip what an
  * earlier run did); `onProgress` hears after each piece. Throws the first failure (a refused piece, a decode error,
- * the abort), with `state` kept for a run that goes on from there.
+ * the abort, TooLongError), with `state` kept for a run that goes on from there. `lengthMs` is the file's length.
  */
 export async function makeSubtitles(
 	file: Blob & { name: string },
@@ -42,7 +42,8 @@ export async function makeSubtitles(
 	state: AutoState,
 	deps: AutoDeps,
 	onProgress: (p: AutoProgress) => void,
-	signal?: AbortSignal
+	signal?: AbortSignal,
+	lengthMs = 0
 ): Promise<Cue[]> {
 	const cutter = new PieceCutter();
 	const write = async (piece: Piece): Promise<void> => {
@@ -54,7 +55,7 @@ export async function makeSubtitles(
 		state.doneMs = end;
 		onProgress({ doneMs: end, lines: state.cues.length });
 	};
-	for await (const part of soundOf(file, deps.decode, signal)) {
+	for await (const part of soundOf(file, deps.decode, signal, lengthMs)) {
 		cutter.push(part.samples, part.at);
 		for (const piece of cutter.take()) await write(piece);
 	}

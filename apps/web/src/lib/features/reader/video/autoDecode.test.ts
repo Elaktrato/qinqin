@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
 	AUTO_MAX_BYTES_OTHER,
+	AUTO_MAX_MS_OTHER,
+	TooLongError,
 	autoTooLong,
 	id3End,
 	isMp3Name,
@@ -87,13 +89,32 @@ describe('soundOf', () => {
 		expect(parts).toEqual([{ samples: new Float32Array([0.5, 0]), at: 0 }]);
 	});
 
-	it('decodes a file named .mp3 without frames whole', async () => {
+	it('decodes a file named .mp3 without frames whole, within the limits of a file decoded whole', async () => {
 		const file = new File([new Uint8Array(1000)], 'odd.mp3');
 		const decode = vi.fn<Decode>(async () => [new Float32Array(3)]);
 		const parts = [];
-		for await (const p of soundOf(file, decode)) parts.push(p);
+		for await (const p of soundOf(file, decode, undefined, AUTO_MAX_MS_OTHER)) parts.push(p);
 		expect(parts).toHaveLength(1);
 		expect(decode).toHaveBeenCalledTimes(1);
+		const long = soundOf(file, decode, undefined, AUTO_MAX_MS_OTHER + 1);
+		await expect(long.next()).rejects.toBeInstanceOf(TooLongError);
+		expect(decode).toHaveBeenCalledTimes(1);
+	});
+
+	it('skips an ID3 tag larger than one read (cover art) without decoding it', async () => {
+		const big = 5 * 1024 * 1024;
+		const file = new File([join(id3(big), frames(100)) as Uint8Array<ArrayBuffer>], 'art.mp3', {
+			type: 'audio/mpeg'
+		});
+		const decoded: number[] = [];
+		const decode = vi.fn<Decode>(async (bytes) => {
+			decoded.push(bytes.byteLength);
+			return [new Float32Array(10)];
+		});
+		const parts = [];
+		for await (const p of soundOf(file, decode)) parts.push(p);
+		expect(decoded).toEqual([100 * 417]);
+		expect(parts.map((p) => p.at)).toEqual([0]);
 	});
 
 	it('stops when aborted', async () => {

@@ -118,7 +118,7 @@ describe('PieceCutter', () => {
 		const cutter = new PieceCutter();
 		cutter.push(sound([[1_000, true]]), 0);
 		cutter.push(sound([[1_000, true]]), 3 * PIECE_RATE); // two seconds missing
-		const pieces = cutter.take(true);
+		const pieces = [...cutter.take(true)];
 		expect(pieces.flatMap((p) => p.spans.map((s) => [Math.round(s.start / 100), Math.round(s.end / 100)]))).toEqual(
 			[
 				[0, 10],
@@ -127,7 +127,7 @@ describe('PieceCutter', () => {
 		);
 		const silent = new PieceCutter();
 		silent.push(new Float32Array(40 * PIECE_RATE), 0);
-		expect(silent.take(true)).toEqual([]);
+		expect([...silent.take(true)]).toEqual([]);
 	});
 });
 
