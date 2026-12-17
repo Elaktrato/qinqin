@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## A word's sentences rotate on one word salad card; grammar key words (contract 199)
+## A word's sentences rotate on one word salad card; grammar key words (contract 209)
 
 - **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
   sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
@@ -21,6 +21,26 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
   `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
   learned (`grammar/README.md`, "Key words").
+
+## Talk out loud with the AI partner (contract 208)
+
+- **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
+  60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
+  as `POST /api/hearing`, with nothing compared.
+- **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
+  `maxSpokenRunes` (1000).
+- **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Sentence dictation (contract 197)
+
+- **New route `GET /api/dictation/sentences?workspace=`**: the caller's saved sentences of the workspace's language,
+  one per text, newest first (`dictation/README.md`).
+- **New drill `sentence-dictation`** in the registry (`drills/drills.json`, `events/activity.json`): item the
+  sentence's id, mode `type`; the check in `dictation/check.json`.
+- **New card member `extra.sooner = {at}`** (`study/sooner.json`): a card brought forward by a missed word is due at
+  `at` until its next review. Every client that plans sessions or counts due cards reads it.
 
 ## Writing cards answered by typing (contract 195)
 

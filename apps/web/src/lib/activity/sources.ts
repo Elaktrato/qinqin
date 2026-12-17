@@ -41,7 +41,11 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 		count: 'activity.source.drill.counterReadings.count'
 	},
 	'look-alikes': { label: 'activity.source.drill.lookAlikes.label', count: 'activity.source.drill.lookAlikes.count' },
-	translation: { label: 'activity.source.drill.translation.label', count: 'activity.source.drill.translation.count' }
+	translation: { label: 'activity.source.drill.translation.label', count: 'activity.source.drill.translation.count' },
+	'sentence-dictation': {
+		label: 'activity.source.drill.sentenceDictation.label',
+		count: 'activity.source.drill.sentenceDictation.count'
+	}
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

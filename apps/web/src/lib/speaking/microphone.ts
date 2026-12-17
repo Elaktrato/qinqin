@@ -230,8 +230,8 @@ export async function decodeTake(blob: Blob): Promise<{ samples: Float32Array; s
 	}
 }
 
-/** browserMicrophone: the real microphone of this browser. */
-export function browserMicrophone(onState?: (s: MicrophoneState) => void): Microphone {
+/** browserMicrophone: the real microphone of this browser; a take ends by itself after maxSeconds (MAX_TAKE_SECONDS). */
+export function browserMicrophone(onState?: (s: MicrophoneState) => void, maxSeconds?: number): Microphone {
 	const media = globalThis.navigator?.mediaDevices;
 	const Recorder = globalThis.MediaRecorder;
 	return createMicrophone({
@@ -242,6 +242,7 @@ export function browserMicrophone(onState?: (s: MicrophoneState) => void): Micro
 		decode: decodeTake,
 		setTimer: (fn, ms) => setTimeout(fn, ms),
 		clearTimer: (id) => clearTimeout(id as ReturnType<typeof setTimeout>),
-		onState
+		onState,
+		...(maxSeconds ? { maxSeconds } : {})
 	});
 }

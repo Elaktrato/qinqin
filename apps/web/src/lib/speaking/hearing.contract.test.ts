@@ -5,11 +5,12 @@ import {
 	hearingReading,
 	MAX_READING_RUNES,
 	MAX_TEXT_RUNES,
+	transcribeTake,
 	type HintKind,
 	type Understood,
 	type UnitStatus
 } from './hearing';
-import { HEARING_MAX_MS, HEARING_MIN_MS, HEARING_RATE } from './wav';
+import { HEARING_MAX_MS, HEARING_MIN_MS, HEARING_RATE, SPOKEN_MAX_MS } from './wav';
 
 // docs/contracts/hearing/hearing.json (the server's side: internal/hearing/contract_test.go, handlers_hearing_test.go).
 describe('the hearing contract', () => {
@@ -23,6 +24,31 @@ describe('the hearing contract', () => {
 		expect(MAX_READING_RUNES).toBe(fx.limits.maxReadingRunes);
 		// The longest WAV the client writes fits the server's cap.
 		expect(44 + (HEARING_MAX_MS * HEARING_RATE * 2) / 1000).toBeLessThanOrEqual(fx.limits.maxBytes);
+		expect(SPOKEN_MAX_MS).toBe(fx.limits.maxSpokenMillis);
+		expect(44 + (SPOKEN_MAX_MS * HEARING_RATE * 2) / 1000).toBeLessThanOrEqual(fx.limits.maxSpokenBytes);
+	});
+
+	it('posts a spoken reply of up to a minute, with only the workspace', async () => {
+		const answer = {
+			text: '你好',
+			provider: 'openai',
+			providerName: 'OpenAI',
+			model: 'gpt-transcribe',
+			source: 'own'
+		};
+		const fetch = vi.fn(async () => new Response(JSON.stringify(answer), { status: 200 }));
+		vi.stubGlobal('fetch', fetch);
+		// 70 s at 16 kHz: cut at 60 s, not at a check's 15.
+		const got = await transcribeTake(7, { samples: new Float32Array(16000 * 70), sampleRate: 16000 });
+		expect(got).toEqual(answer);
+		const [url, init] = fetch.mock.calls[0] as unknown as [string, RequestInit];
+		expect(url).toBe('/api/hearing/transcribe');
+		const form = init.body as FormData;
+		expect([...form.keys()].sort()).toEqual(['file', 'workspace']);
+		expect(form.get('workspace')).toBe('7');
+		expect((form.get('file') as File).size).toBe(44 + (SPOKEN_MAX_MS * HEARING_RATE * 2) / 1000);
+		expect(await transcribeTake(7, { samples: new Float32Array(100), sampleRate: 16000 })).toBeNull();
+		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
 	it('names every status, summary and hint kind the server sends', () => {

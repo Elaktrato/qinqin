@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "reader/saved-sentences",
- "doc": "Saved sentences (#279): the book sentence a studied word is met in becomes an own sentence of the entry; it makes no card of its own (plan: card null): the word's one Build the sentence card rotates through its sentences, the learner's own first (cards/word-salad.json). Before contract 199 each saved sentence also got its own sentence card. normalize and same: Go server/internal/sentences/saved_contract_test.go and web lib/features/reader/savedSentences.test.ts; plan and auto: web; remove: Go server/internal/sentences/saved_contract_test.go.",
+ "doc": "Saved sentences (#279): the book sentence a studied word is met in becomes an own sentence of the entry; it makes no card of its own (plan: card null): the word's one Build the sentence card rotates through its sentences, the learner's own first (cards/word-salad.json). Before contract 209 each saved sentence also got its own sentence card. normalize and same: Go server/internal/sentences/saved_contract_test.go and web lib/features/reader/savedSentences.test.ts; plan and auto: web; remove: Go server/internal/sentences/saved_contract_test.go.",
  "whitespace": ["\t", "\n", "\u000b", "\f", "\r", " ", "\u0085", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", "　", "﻿"],
  "normalize": [
   { "name": "plain text is unchanged", "text": "我喜欢学习。", "want": "我喜欢学习。" },

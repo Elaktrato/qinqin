@@ -801,6 +801,9 @@ export interface ApiAnswers {
 		courses: CoursesPack[];
 	};
 	'POST /api/csp-report': void;
+	'GET /api/dictation/sentences': {
+		sentences: DictationSentence[];
+	};
 	'GET /api/dictionaries': DictionaryBody[];
 	'POST /api/drills/conjugation/words': {
 		words: DrillWord[];
@@ -1009,6 +1012,7 @@ export interface ApiAnswers {
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
 	'POST /api/hearing': HearingAnswer;
+	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
 		picture: null;
@@ -3255,6 +3259,14 @@ export interface DefaultsWorkspace {
 export interface DiagramPart {
 	text: string;
 	role: string;
+}
+
+export interface DictationSentence {
+	id: number;
+	entryIds: number[];
+	text: string;
+	translation: string;
+	source?: SentenceSource;
 }
 
 export interface DictionaryBody {
@@ -6190,6 +6202,14 @@ export interface TokenInfo {
 export interface Total {
 	kind: string;
 	amount: number;
+}
+
+export interface Transcription {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
 }
 
 export interface Unit {
