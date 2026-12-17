@@ -1,7 +1,8 @@
 // Leech rescue in a study session (rescue/rescue.ts): when an answer made a card a leech, its line offers the rescue
 // sheet. A rest or a fresh start is written through the card browser's bulk command, the session's copy of the card
-// follows, and its later showings leave the queue (never the card on screen). Back on the answer no longer undoes the
-// leech then: the rescue was the learner's own choice. Split out of sessionController.svelte.ts.
+// follows, and its later showings leave the queue (never the card on screen), and a changed grade does not bring it back. Back on the answer no
+// longer undoes the leech then: the rescue was the learner's own choice. Split out of sessionController.svelte.ts.
+import { tick } from 'svelte';
 import { errorText } from '#lib/api/apiErrors.ts';
 import { t } from '#lib/i18n/index.ts';
 import { formatDay } from '#lib/i18n/format.ts';
@@ -40,9 +41,13 @@ export async function rescueLeech(c: StudySessionController, d: SessionDeps, cha
 			void _kept;
 			return rest;
 		});
+		c.rescued = new Set([...c.rescued, cardId]);
 		c.rescueOpen = false;
 		c.leechCardId = null;
 		c.leechNote = rescueText(change);
+		// The sheet and its trigger are gone: focus returns to the card, as after a changed grade.
+		await tick();
+		c.faceHeading?.focus();
 	} catch (err) {
 		if (c.sessionWorkspaceId === workspaceId) c.rescueError = errorText(err, t('study.store.updateFailed'));
 	} finally {

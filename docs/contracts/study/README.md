@@ -257,7 +257,7 @@ What a leech (see Leeches above) can get instead of more of the same reviews: th
   switch (`features/switches.json`, `ai`) is on and `GET /api/ai/status` says a provider can be used. **Keep as my
   note** saves it into the learner's note on the entry (`notes/README.md`), after a note already there, separated by a
   blank line; the note shows on the card's back.
-- **Its characters first** (a word card whose entry lists two or more characters): a `vocab` card with `entryKind:
+- **Its characters first** (a word card whose entry lists characters other than the word itself, e.g. the kanji of 食べる): a `vocab` card with `entryKind:
   "character"` for each listed character the workspace has no card of yet (each once, never the word's own entry), in
   the leech's decks. Nothing else changes.
 - **A rest** of 3, 7 or 14 learner days: every stored row of the card's key gets `extra.buried = {day: today, until:
@@ -267,8 +267,8 @@ What a leech (see Leeches above) can get instead of more of the same reviews: th
   tag `leech` (any case) and a suspension for the reason `leech`. The reset detaches its lapses, so the leech rule's
   mark no longer counts (see Leeches above, "When the rule acts").
 - The card browser writes a rest and a fresh start like its other card changes, undoable from its toast. In a session
-  the card's later showings leave the queue (never the card on screen) and Back on the answer that made it a leech no
-  longer takes the leech back.
+  the card's later showings leave the queue (never the card on screen), a changed grade does not bring it back, and
+  Back on the answer that made it a leech no longer takes the leech back.
 
 ## Practice sessions (`practice.json`, #303)
 

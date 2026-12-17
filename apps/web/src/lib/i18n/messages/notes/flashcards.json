@@ -199,7 +199,7 @@
 	"flashcards.rescue.chars.added": "Status after adding the character cards.",
 	"flashcards.rescue.chars.failed": "Error fallback.",
 	"flashcards.rescue.chars.text": "Followed by the characters themselves.",
-	"flashcards.rescue.chars.title": "A word of two or more characters: add cards for the characters the learner does not study yet.",
+	"flashcards.rescue.chars.title": "A word whose dictionary entry lists other characters (学习, or the kanji of 食べる): add cards for the characters the learner does not study yet.",
 	"flashcards.rescue.done.restarted": "Undo toast in the card browser.",
 	"flashcards.rescue.done.rested": "Undo toast in the card browser; day is the date the card is back.",
 	"flashcards.rescue.hook.again": "Button: asks for a different memory hook.",

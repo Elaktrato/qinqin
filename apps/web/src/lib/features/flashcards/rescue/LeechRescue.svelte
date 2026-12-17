@@ -2,7 +2,7 @@
 	// Leech rescue (rescue.ts; docs/contracts/study/README.md "Leech rescue"): what a card the learner keeps failing
 	// can get instead of more of the same reviews. A memory hook from the AI (only with the AI switch on and a provider
 	// that can be used; kept as the learner's note on the entry when asked), the word's characters as cards of their
-	// own (a word of two or more characters), a rest of some days, or a fresh start. The rest and the fresh start are
+	// own (a word whose entry lists characters it is not itself), a rest of some days, or a fresh start. The rest and the fresh start are
 	// the caller's to write (`onchange`): the card browser runs them as bulk changes with an undo, the session drops
 	// the card's showings. The rest writes nothing here.
 	import { getAiStatus } from '#lib/api/ai.ts';
@@ -47,6 +47,9 @@
 	const uid = $props.id();
 	const features = $derived(session.features.status === 'ready' ? session.features.list : []);
 	const word = $derived(wordCard(card));
+	// The effects below follow the entry, not the card object: the browser's reload after any write passes a new one.
+	const entryId = $derived(card.entryId);
+	const isCharacter = $derived(card.entryKind === 'character');
 
 	// The memory hook: offered for a word card while the AI switch is on and a provider can be used.
 	let aiAvailable = $state(false);
@@ -68,7 +71,7 @@
 
 	// A new card starts without the last card's hook.
 	$effect(() => {
-		void card.entryId;
+		void entryId;
 		hook = null;
 		kept = false;
 		hookError = '';
@@ -110,22 +113,22 @@
 		}
 	}
 
-	// The word's characters not studied yet (read when the card is a word of two or more characters).
+	// The word's characters not studied yet (read for a word card; a one-character word has none).
 	let characters = $state.raw<WordCharacter[]>([]);
 	let addingChars = $state(false);
 	let addedChars = $state(0);
 	let charsError = $state('');
 	$effect(() => {
-		const entryId = card.entryId;
+		const id = entryId;
 		const ws = workspaceId;
 		characters = [];
 		addedChars = 0;
 		charsError = '';
-		if (!word || card.entryKind === 'character') return;
+		if (!word || isCharacter) return;
 		let live = true;
-		Promise.all([getEntry(entryId), getStudyData(session.study, ws)]).then(
+		Promise.all([getEntry(id), getStudyData(session.study, ws)]).then(
 			([entry, data]) => {
-				if (live) characters = charactersToAdd(entryId, entry.characters ?? [], data.cards);
+				if (live) characters = charactersToAdd(id, entry.characters ?? [], data.cards);
 			},
 			() => {
 				// Offline or gone: the choice is not offered.

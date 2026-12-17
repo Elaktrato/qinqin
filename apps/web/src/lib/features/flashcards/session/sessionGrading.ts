@@ -252,6 +252,8 @@ export async function regrade(c: StudySessionController, d: SessionDeps, value: 
 			review = next;
 		}
 		c.queue = regradeQueue(c.queue, c.index, step, value);
+		// A card rescued in this session (a rest, a fresh start) stays out of it (sessionRescue.ts).
+		if (c.rescued.has(step.item.cardId)) c.queue = dropUpcoming(c.queue, c.index, step.item.cardId);
 		c.steps = c.steps.map((other, i) => (i === at ? { ...other, grade: value, review } : other));
 		// A changed grade undoes the leech this answer made, or (now Again) asks the rule (#66).
 		if (step.leech !== undefined && value !== 1) await c.undoLeech(at, workspaceId);

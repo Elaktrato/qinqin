@@ -326,6 +326,7 @@ export async function load(
 	c.rescueOpen = false;
 	c.rescueBusy = false;
 	c.rescueError = '';
+	c.rescued = new Set();
 	c.newLeeches = 0;
 	c.leechPolicy = DEFAULT_LEECH_POLICY;
 	c.orderNote = '';

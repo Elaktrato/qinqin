@@ -78,14 +78,14 @@ export interface WordCharacter {
 
 /**
  * charactersToAdd: the characters of a word worth a card of their own before the word: each once, never the word's
- * own entry, without those the workspace studies already (any card of that entry). A one-character word has none.
+ * own entry, without those the workspace studies already (any card of that entry). A one-character word has none; a
+ * word with one kanji and kana (食べる) has that kanji.
  */
 export function charactersToAdd(
 	entryId: number,
 	characters: readonly WordCharacter[],
 	cards: readonly Pick<StudyCard, 'entryId'>[]
 ): WordCharacter[] {
-	if (characters.length < 2) return [];
 	const studied = new Set(cards.map((card) => card.entryId));
 	const seen = new Set<number>();
 	const out: WordCharacter[] = [];

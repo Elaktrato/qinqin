@@ -77,5 +77,7 @@ describe('charactersToAdd', () => {
 	it('a one-character word has none, and never the word itself', () => {
 		expect(charactersToAdd(1, [{ id: 1, written: '学' }], [])).toEqual([]);
 		expect(charactersToAdd(1, chars, [])).toEqual([{ id: 2, written: '习' }]);
+		// 食べる lists one kanji that is not the word itself.
+		expect(charactersToAdd(30, [{ id: 3, written: '食' }], [])).toEqual([{ id: 3, written: '食' }]);
 	});
 });

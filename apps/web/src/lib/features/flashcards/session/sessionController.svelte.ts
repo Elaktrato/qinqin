@@ -180,6 +180,8 @@ export class StudySessionController {
 	rescueOpen = $state(false);
 	rescueBusy = $state(false);
 	rescueError = $state('');
+	/** The cards rescued in this session: a changed grade never brings them back into its queue. */
+	rescued = $state.raw<ReadonlySet<string>>(new Set());
 	entries = $state.raw<Record<number, Entry>>({});
 	// The known words at the session's start: a Read the sentence card (#184) lists the others.
 	sessionKnown = $state.raw<KnownIndex>(EMPTY_KNOWN_INDEX);
