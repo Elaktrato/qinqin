@@ -801,6 +801,9 @@ export interface ApiAnswers {
 		courses: CoursesPack[];
 	};
 	'POST /api/csp-report': void;
+	'GET /api/dictation/sentences': {
+		sentences: DictationSentence[];
+	};
 	'GET /api/dictionaries': DictionaryBody[];
 	'POST /api/drills/conjugation/words': {
 		words: DrillWord[];
@@ -3279,6 +3282,14 @@ export interface DefaultsWorkspace {
 export interface DiagramPart {
 	text: string;
 	role: string;
+}
+
+export interface DictationSentence {
+	id: number;
+	entryIds: number[];
+	text: string;
+	translation: string;
+	source?: SentenceSource;
 }
 
 export interface DictionaryBody {

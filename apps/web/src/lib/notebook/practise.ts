@@ -1,6 +1,7 @@
 // "Practise my mistakes" (#227): the notebook's cards that are due now become a flashcards session limited to them
 // (a card is never asked before it is due: FSRS would count it as a review and spend its spacing).
 
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { DEFAULT_CONFIG, newSessionSeed, type StudySessionConfig } from '#lib/features/flashcards/session/session.ts';
 import { scheduleFor } from '#lib/studycore/scheduler.ts';
 import { isDueNow, type StudyContext } from '#lib/studycore/studyContext.ts';
@@ -29,7 +30,9 @@ export function dueCardIds(
 	return cardIds.filter((id) => {
 		const card = cards?.get(id);
 		if (card !== undefined && isSuspended(card)) return false;
-		const schedule = scheduleFor(id, byCard.get(id) ?? [], now, w, ctx.clock);
+		const history = byCard.get(id) ?? [];
+		const replayed = scheduleFor(id, history, now, w, ctx.clock);
+		const schedule = card === undefined ? replayed : soonerSchedule(card, replayed, history);
 		return schedule !== null && isDueNow(schedule, now, ctx);
 	});
 }

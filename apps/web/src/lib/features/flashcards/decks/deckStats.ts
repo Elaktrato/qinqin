@@ -10,6 +10,7 @@ import { t } from '#lib/i18n/index.ts';
 import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
+import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { dueCounts } from '../session/dueCounts';
 import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
 import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
@@ -92,7 +93,8 @@ export function scheduleIndex(
 	for (const card of cards) {
 		const history = byCard.get(card.id);
 		if (history === undefined) continue;
-		const result = schedule(card.id, history, asOf, w, clock);
+		// A word missed in a sentence dictation brings the card forward (study/sooner.json).
+		const result = soonerSchedule(card, schedule(card.id, history, asOf, w, clock), history);
 		if (result !== null) index.set(card.id, result);
 	}
 	return index;
