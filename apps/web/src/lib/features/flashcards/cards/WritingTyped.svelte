@@ -25,9 +25,12 @@
 		onDone: (result: CardResult) => void;
 		/** What is typed so far (the writing card labels its primary by it). */
 		typed?: string;
+		/** The first key, composition or input in the field: an input method may show its candidates before the field
+		 * has a value, so the card offers no way back to the pad from then on. */
+		onstart?: () => void;
 	}
 
-	let { entry, written, chars, done, onDone, typed = $bindable('') }: Props = $props();
+	let { entry, written, chars, done, onDone, typed = $bindable(''), onstart }: Props = $props();
 
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
 	let check = $state<TypedWritingCheck | null>(null);
@@ -45,6 +48,7 @@
 	}
 
 	function onFieldKeydown(event: KeyboardEvent): void {
+		if (event.key !== 'Tab' && event.key !== 'Shift') onstart?.();
 		if (event.key !== 'Enter') return;
 		// An IME confirming a candidate also sends Enter (keyCode 229, isComposing, or an open composition).
 		if (isImeKey(event)) return;
@@ -71,6 +75,8 @@
 				bind:value={typed}
 				disabled={done}
 				onkeydown={onFieldKeydown}
+				oncompositionstart={() => onstart?.()}
+				onbeforeinput={() => onstart?.()}
 			/>
 		</div>
 	</FaceWork>

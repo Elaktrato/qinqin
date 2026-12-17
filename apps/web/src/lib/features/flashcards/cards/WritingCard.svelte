@@ -368,7 +368,16 @@
 
 {#if mode === 'type'}
 	<!-- After the face's work area: the field is the typed card's own work area, its marks the answer. -->
-	<WritingTyped bind:this={typedCard} bind:typed {entry} {written} {chars} {done} {onDone} />
+	<WritingTyped
+		bind:this={typedCard}
+		bind:typed
+		{entry}
+		{written}
+		{chars}
+		{done}
+		{onDone}
+		onstart={() => (typedOnce = true)}
+	/>
 {/if}
 
 {#if mode === 'draw' && done && feedback}

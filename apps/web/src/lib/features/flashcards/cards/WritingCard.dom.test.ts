@@ -340,6 +340,19 @@ describe('WritingCard answered by typing', () => {
 		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
 	});
 
+	it('an input method that composes outside the field still ends the way back to the pad', async () => {
+		typeWorkspace('type');
+		renderTyped();
+		const field = await screen.findByLabelText('Type the word');
+		await fireEvent.compositionStart(field);
+		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
+		cleanup();
+		renderTyped();
+		const again = await screen.findByLabelText('Type the word');
+		await fireEvent.keyDown(again, { key: 'Process', keyCode: 229 });
+		expect(screen.queryByRole('button', { name: 'Draw instead' })).toBeNull();
+	});
+
 	it('Draw instead goes back to the pad while nothing was typed', async () => {
 		typeWorkspace('draw');
 		renderTyped();
