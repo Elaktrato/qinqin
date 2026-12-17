@@ -18,7 +18,7 @@
     "PUT /api/ai/active"
    ],
    "parts": [
-    "every call to the AI provider with the person's own key answers 403 permission_denied (permission aiOwnKey) unless aiServerKey sends it with the server's key (#342): POST /api/ai/speech, POST /api/entries/{id}/examples, POST /api/entries/{id}/sentences/{sentenceId}/translation/ai, POST /api/journal/review, POST /api/journal/suggestions, POST /api/journal/conversations/{id}/turn, POST /api/journal/entries/{id}/followups/ask, POST /api/journal/conversations/{id}/followups/ask, POST /api/translation/prompts/ai, POST /api/translation/exercises, POST /api/translation/exercises/{id}/followups/ask, POST /api/journal/transcribe with engine ai, POST /api/recognize with engine ai, POST /api/reader/comprehension and POST /api/reader/comprehension/judge",
+    "every call to the AI provider with the person's own key answers 403 permission_denied (permission aiOwnKey) unless aiServerKey sends it with the server's key (#342): POST /api/ai/speech, POST /api/entries/{id}/examples, POST /api/entries/{id}/sentences/{sentenceId}/translation/ai, POST /api/journal/review, POST /api/journal/suggestions, POST /api/journal/conversations/{id}/turn, POST /api/journal/entries/{id}/followups/ask, POST /api/journal/conversations/{id}/followups/ask, POST /api/translation/prompts/ai, POST /api/translation/exercises, POST /api/translation/exercises/{id}/followups/ask, POST /api/journal/transcribe with engine ai, POST /api/recognize with engine ai, POST /api/reader/comprehension and POST /api/reader/comprehension/judge, POST /api/weekly/coach",
     "GET /api/ai/status and the journal capabilities report available false with reason permission_denied while neither key can be used"
    ]
   },
