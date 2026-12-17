@@ -1,12 +1,13 @@
 <script lang="ts">
 	// Setup step 4, the study modes (modes.ts): the study goals as check rows (pick any; Words and Reading picked to
 	// start), then "Customise" opens every mode by group (areas, card types, Practice drills) as switches over what the
-	// goals say. The state is the caller's (bindable), so going back to this step within the same mount keeps it.
+	// goals say. The AI switch sits under the goals, on until switched off. The state is the caller's (bindable), so
+	// going back to this step within the same mount keeps it.
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import { DRILL_NAMES } from '#lib/features/practice/drillNames.ts';
 	import { coreFeatures } from '#lib/features/index.ts';
 	import { Button, CheckRow, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
-	import { GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
+	import { AI_MODE, GOALS, modeOn, type Goal, type Mode, type ModeGroup } from './modes';
 
 	let {
 		modes,
@@ -76,6 +77,13 @@
 		/>
 	{/each}
 </div>
+<!-- No goal turns AI on or off: a learner who wants none says so here, once (Settings → Features later). -->
+<SwitchRow
+	label={t('app.setup.modes.ai.title')}
+	sub={t('app.setup.modes.ai.sub')}
+	checked={own[AI_MODE] ?? true}
+	onchange={(on) => (own = { ...own, [AI_MODE]: on })}
+/>
 <p class="hint">{t('app.setup.modes.note')}</p>
 
 <div class="more">

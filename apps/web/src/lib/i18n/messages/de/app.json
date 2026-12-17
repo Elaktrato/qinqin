@@ -134,6 +134,8 @@
 	"app.setup.look.sub": "Hell, dunkel oder wie dein Gerät. Du siehst jede Wahl sofort.",
 	"app.setup.look.themes": "Design",
 	"app.setup.look.title": "Wähle einen Look",
+	"app.setup.modes.ai.sub": "Korrekturen, ein Gesprächspartner, Beispielsätze und Stimmen von einer KI. Aus blendet all das aus; in den Einstellungen kannst du es wieder einschalten.",
+	"app.setup.modes.ai.title": "KI-Funktionen nutzen",
 	"app.setup.modes.card.cloze": "Die Lücke im Satz füllen",
 	"app.setup.modes.card.dictation": "Wort hören und tippen",
 	"app.setup.modes.card.listening": "Wort hören, Bedeutung abrufen",

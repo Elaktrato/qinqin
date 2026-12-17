@@ -134,6 +134,8 @@
 	"app.setup.look.sub": "Light, dark or like your device. You see each choice right away.",
 	"app.setup.look.themes": "Theme",
 	"app.setup.look.title": "Pick a look",
+	"app.setup.modes.ai.sub": "Corrections, a conversation partner, example sentences and voices made by AI. Off hides them all; you can switch them on again in Settings.",
+	"app.setup.modes.ai.title": "Use AI features",
 	"app.setup.modes.card.cloze": "Fill the gap in a sentence",
 	"app.setup.modes.card.dictation": "Hear the word, type it",
 	"app.setup.modes.card.listening": "Hear the word, recall the meaning",

@@ -1,6 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { DRILL_IDS } from '#lib/studycore/drills.ts';
-import { DEFAULT_GOALS, GOALS, GOAL_MODES, goalModes, modeChoice, modeOn, setupModes, type Goal } from './modes';
+import {
+	AI_MODE,
+	DEFAULT_GOALS,
+	GOALS,
+	GOAL_MODES,
+	goalModes,
+	modeChoice,
+	modeOn,
+	setupModes,
+	type Goal
+} from './modes';
 
 const every = () => true;
 const keys = (languages: string[], applies: (id: string) => boolean = every) =>
@@ -71,7 +81,8 @@ describe('study modes (Setup step 4)', () => {
 			scripts: false,
 			courses: true,
 			stats: false,
-			practice: true
+			practice: true,
+			ai: true
 		});
 		expect(choice.cardTypes).toEqual(['reverse']);
 		expect(choice.drills('zh')).toEqual({
@@ -87,6 +98,12 @@ describe('study modes (Setup step 4)', () => {
 			'look-alikes': false,
 			translation: true
 		});
+	});
+
+	it('AI starts on whatever the goals, and the learner’s own switch wins', () => {
+		const zh = setupModes(['zh'], every);
+		expect(modeChoice(zh, [], {}).areas.ai).toBe(true);
+		expect(modeChoice(zh, ['listening'], { [AI_MODE]: false }).areas.ai).toBe(false);
 	});
 
 	it('a stored Practice switch wins over the drills', () => {

@@ -134,6 +134,8 @@
 	"app.setup.look.sub": "浅色、深色或跟随设备。每个选择都会立即显示。",
 	"app.setup.look.themes": "主题",
 	"app.setup.look.title": "选个外观",
+	"app.setup.modes.ai.sub": "由 AI 提供的批改、对话伙伴、例句和语音。关闭后全部隐藏，以后可以在“设置”中重新开启。",
+	"app.setup.modes.ai.title": "使用 AI 功能",
 	"app.setup.modes.card.cloze": "填出句子中的空缺",
 	"app.setup.modes.card.dictation": "听单词，打出来",
 	"app.setup.modes.card.listening": "听单词，想出释义",

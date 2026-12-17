@@ -54,6 +54,8 @@ Per workspace: romanisation and tones; **Visual aids** has its own screen under 
 
 Switch **Decks** (flashcards), the **Reader**, the **Journal**, **Grammar**, **Scripts**, **Practice** (the drills), **Courses** or **Stats** off for yourself. A switched-off feature's page, navigation link and widgets are hidden for you only; nothing is deleted, and reviews and reading time from another device still count in your stats and goals. Switch it back on at any time.
 
+**AI features**, the last switch, hides everything the AI does for you: the Journal's corrections, ideas, follow-up questions and *Talk it through*, AI photo reading (photos are read offline), the Reader's comprehension check, AI example sentences, the translation drill, the weekly coach's note, AI voices and the pronunciation check. Corrections and sentences the AI made before stay. Your AI keys under Settings → AI stay as they are.
+
 **Practice drills**, under the features, shows or hides each drill of the current workspace's language in Practice (Setup hides the drills of the goals you did not pick). Hiding a drill deletes nothing: its answers still count.
 
 **Applies to** chooses where a switch counts. The current workspace (by its name, the default) switches a feature in

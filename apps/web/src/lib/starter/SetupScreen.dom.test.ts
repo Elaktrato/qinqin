@@ -211,6 +211,9 @@ describe('Setup', () => {
 		expect(deps.saveFeature.mock.calls).toContainEqual(['journal', false]);
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('reader');
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
+		// AI starts on and is shown without "Choose each one"; left on, nothing is written for it.
+		expect(screen.getByRole('switch', { name: /^Use AI features/ }).getAttribute('aria-checked')).toBe('true');
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('ai');
 		expect(deps.saveCardTypes).toHaveBeenCalledWith(12, ['reverse', 'cloze']);
 		expect(deps.setDrills).toHaveBeenCalledWith(12, {
 			'tone-pairs': false,
@@ -218,6 +221,18 @@ describe('Setup', () => {
 			'look-alikes': false,
 			translation: true
 		});
+	});
+
+	it('step 4: "Use AI features" switched off writes the AI switch off', async () => {
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
+		setUrl('/setup?step=4&ws=12');
+		show();
+		const ai = screen.getByRole('switch', { name: /^Use AI features/ });
+		expect(ai.getAttribute('aria-checked')).toBe('true');
+		await fireEvent.click(ai);
+		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
+		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
+		expect(deps.saveFeature.mock.calls).toContainEqual(['ai', false]);
 	});
 
 	it('step 4: an area the account switched before keeps its switch', async () => {

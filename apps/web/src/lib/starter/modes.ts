@@ -10,12 +10,16 @@
 // Practice itself is on while any drill of a chosen language is on, and Flashcards is always on (Setup never offers it).
 // Pure: what the goals turn on, what a choice writes.
 
+import { AI_ID } from '#lib/features/index.ts';
 import { DRILL_LANGUAGES } from '#lib/features/practice/applies.ts';
 import { DRILL_IDS } from '#lib/studycore/drills.ts';
 import { OPT_IN_KINDS, type OptInKind } from '#lib/studycore/types.ts';
 
 export const GOALS = ['words', 'reading', 'listening', 'writing'] as const;
 export type Goal = (typeof GOALS)[number];
+
+/** The own-switch key of the AI switch (Setup step 4 shows it under the goals; no goal changes it). */
+export const AI_MODE = `area:${AI_ID}`;
 
 /** The goals picked before the learner touches anything. */
 export const DEFAULT_GOALS: readonly Goal[] = ['words', 'reading'];
@@ -120,6 +124,8 @@ export function modeChoice(
 	const drillModes = modes.filter((m) => m.group === 'drill');
 	// Practice follows its drills, unless the account stored its own Practice switch (always kept: not listed here).
 	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some(on);
+	// The AI switch belongs to no goal: on unless the learner switched it off (SetupModes shows it under the goals).
+	areas[AI_ID] = own[AI_MODE] ?? true;
 	const cardTypes = OPT_IN_KINDS.filter((kind) => modes.some((m) => m.key === `card:${kind}` && on(m)));
 	return {
 		areas,

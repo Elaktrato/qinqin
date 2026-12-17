@@ -11,6 +11,7 @@
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { createSetupPlanner } from '#lib/features/flashcards/setup/setupPlanner.svelte.ts';
 	import { availableDrillIds, deviceStorage } from '#lib/features/practice/applies.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	import { hiddenDrills } from '#lib/features/practice/drillSwitches.ts';
 	import { frameSections, membersOf, STUDY_ID } from '#lib/frame/sections.ts';
 	import { drillsDue, studyAllSub, studyTiles } from '#lib/home/studyHub.ts';
@@ -54,8 +55,9 @@
 				if (mine !== seq) return;
 				const now = Date.now();
 				const ctx = contextForData(session.zone, history, ws.id, now);
-				// The drills the workspace hides (Setup's goals, Settings → Features) are not counted: Practice never asks them.
-				const hidden = hiddenDrills(ws.settings);
+				// The drills the workspace hides (Setup's goals, Settings → Features) and the AI drills while the AI switch
+				// is off are not counted: Practice never asks them.
+				const hidden = hiddenDrills(ws.settings, aiOn(session.features.list));
 				const ids = availableDrillIds(ws.language, deviceStorage()).filter((id) => !hidden.has(id));
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
 				mistakes = notebookItems(history).length;

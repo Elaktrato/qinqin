@@ -26,4 +26,13 @@ describe('practiceDrills (docs/contracts/drills/switches.json)', () => {
 		expect(shownDrills(drills, { practiceDrills: { b: false } }).map((d) => d.id)).toEqual(['a', 'c']);
 		expect(shownDrills(drills, {})).toEqual(drills);
 	});
+
+	it('with the AI switch off the AI drills hide too, whatever the workspace says', () => {
+		const drills = [{ id: 'tone-pairs' }, { id: 'translation' }];
+		expect(shownDrills(drills, {}, false).map((d) => d.id)).toEqual(['tone-pairs']);
+		expect([...hiddenDrills({ practiceDrills: { translation: true, 'tone-pairs': false } }, false)].sort()).toEqual(
+			['tone-pairs', 'translation']
+		);
+		expect(shownDrills(drills, {}, true)).toEqual(drills);
+	});
 });

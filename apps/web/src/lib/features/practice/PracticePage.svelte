@@ -9,7 +9,8 @@
 	import { answerEvent } from './answer';
 	import { deviceStorage } from './applies';
 	import { availableDrills } from './drills';
-	import { shownDrills } from './drillSwitches';
+	import { AI_DRILLS, shownDrills } from './drillSwitches';
+	import { aiOn } from '#lib/features/index.ts';
 	import { loadPractice, type PracticeData } from './load';
 	import { drillSummary, roundOf, weakestRound } from './overview';
 	import PracticeList from './PracticeList.svelte';
@@ -24,8 +25,13 @@
 	const workspace = $derived(session.workspaces.current);
 	// The drills of the language, and the ones the workspace does not hide (`practiceDrills`, drillSwitches.ts): a
 	// hidden one is neither listed nor asked in the weakest round, but its own address (the mistake notebook's link)
-	// still opens its round.
-	const every = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
+	// still opens its round. With the AI switch off the AI drills are not there at all, address included.
+	const ai = $derived(aiOn(session.features.list));
+	const every = $derived(
+		workspace === null
+			? []
+			: availableDrills(workspace.language, deviceStorage()).filter((d) => ai || !AI_DRILLS.includes(d.id))
+	);
 	const shown = $derived(workspace === null ? [] : shownDrills(every, workspace.settings));
 	// Every drill of the language hidden: the list says so, not that there are none.
 	const allHidden = $derived(shown.length === 0 && every.length > 0);

@@ -7,17 +7,25 @@
 /** PRACTICE_DRILLS_KEY: the workspace-settings key. */
 export const PRACTICE_DRILLS_KEY = 'practiceDrills';
 
-/** hiddenDrills reads the drills a workspace's settings hide. Anything but an object reads as none. */
-export function hiddenDrills(settings: unknown): Set<string> {
-	if (typeof settings !== 'object' || settings === null) return new Set();
+/** The drills that need the AI (the translation exercise, #307): hidden too while the AI switch is off. */
+export const AI_DRILLS: readonly string[] = ['translation'];
+
+/**
+ * hiddenDrills reads the drills a workspace's settings hide, and the AI drills while `aiOn` is false (the
+ * learner's AI switch, lib/features AI_ID). Anything but an object reads as none.
+ */
+export function hiddenDrills(settings: unknown, aiOn = true): Set<string> {
+	const out = new Set<string>(aiOn ? [] : AI_DRILLS);
+	if (typeof settings !== 'object' || settings === null) return out;
 	const raw = (settings as Record<string, unknown>)[PRACTICE_DRILLS_KEY];
-	if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return new Set();
-	return new Set(Object.entries(raw).flatMap(([id, on]) => (on === false ? [id] : [])));
+	if (typeof raw !== 'object' || raw === null || Array.isArray(raw)) return out;
+	for (const [id, on] of Object.entries(raw)) if (on === false) out.add(id);
+	return out;
 }
 
-/** shownDrills keeps the drills a workspace does not hide, in their order. */
-export function shownDrills<D extends { id: string }>(drills: readonly D[], settings: unknown): D[] {
-	const hidden = hiddenDrills(settings);
+/** shownDrills keeps the drills a workspace does not hide (nor the AI switch, when off), in their order. */
+export function shownDrills<D extends { id: string }>(drills: readonly D[], settings: unknown, aiOn = true): D[] {
+	const hidden = hiddenDrills(settings, aiOn);
 	return hidden.size === 0 ? [...drills] : drills.filter((d) => !hidden.has(d.id));
 }
 

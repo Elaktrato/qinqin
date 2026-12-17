@@ -134,6 +134,8 @@
 	"app.setup.look.sub": "Claro, oscuro o como tu dispositivo. Ves cada opción al momento.",
 	"app.setup.look.themes": "Tema",
 	"app.setup.look.title": "Elige un aspecto",
+	"app.setup.modes.ai.sub": "Correcciones, un compañero de conversación, frases de ejemplo y voces hechas por IA. Desactivado las oculta todas; puedes volver a activarlas en «Ajustes».",
+	"app.setup.modes.ai.title": "Usar funciones de IA",
 	"app.setup.modes.card.cloze": "Completar el hueco de una frase",
 	"app.setup.modes.card.dictation": "Oír la palabra y escribirla",
 	"app.setup.modes.card.listening": "Oír la palabra, recordar el significado",

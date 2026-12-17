@@ -16,6 +16,7 @@
 	import { journalHref } from './route';
 	import type { JournalEntry } from './types';
 	import { useSession } from '#lib/context/context.ts';
+	import { aiOn } from '#lib/features/index.ts';
 	const session = useSession();
 
 	let {
@@ -76,11 +77,14 @@
 	</div>
 
 	<ul class="ways">
-		<li>
-			<Row label={t('journal.list.talk')} href={journalHref({ view: 'talk' })}>
-				{#snippet lead()}<Icon name="community" />{/snippet}
-			</Row>
-		</li>
+		<!-- Talking it through is the AI partner's: not offered while the learner's AI switch is off. -->
+		{#if aiOn(session.features.list)}
+			<li>
+				<Row label={t('journal.list.talk')} href={journalHref({ view: 'talk' })}>
+					{#snippet lead()}<Icon name="community" />{/snippet}
+				</Row>
+			</li>
+		{/if}
 		<li>
 			<Row
 				label={t(resumable ? 'journal.list.resume' : 'journal.list.photo')}

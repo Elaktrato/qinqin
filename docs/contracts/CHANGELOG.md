@@ -12,6 +12,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   weakest round, anything else or a drill not named shows. Written by merge patch (`false` hides, `null` shows).
   Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
   Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
+- **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
+  drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
 
 ## News and feeds in the reader (contract 194)
 

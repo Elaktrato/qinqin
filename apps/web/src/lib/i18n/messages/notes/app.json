@@ -111,6 +111,8 @@
 	"app.setup.look.sub": "Setup step 5, under the title. Each choice is previewed live.",
 	"app.setup.look.themes": "Setup step 5: legend of the theme family tiles.",
 	"app.setup.look.title": "Setup step 5 title: light/dark mode and a theme.",
+	"app.setup.modes.ai.sub": "Setup step 4: subtitle of the AI switch; lists what AI does in the app.",
+	"app.setup.modes.ai.title": "Setup step 4: switch under the study goals that turns every AI-powered part of the app on or off.",
 	"app.setup.modes.card.cloze": "Setup step 4: sub line of the Cloze card type switch.",
 	"app.setup.modes.card.dictation": "Setup step 4: sub line of the Dictation card type switch.",
 	"app.setup.modes.card.listening": "Setup step 4: sub line of the Listening card type switch.",

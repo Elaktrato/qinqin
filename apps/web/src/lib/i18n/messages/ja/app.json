@@ -134,6 +134,8 @@
 	"app.setup.look.sub": "ライト、ダーク、または端末に合わせる。選ぶとすぐに反映されます。",
 	"app.setup.look.themes": "テーマ",
 	"app.setup.look.title": "見た目を選ぶ",
+	"app.setup.modes.ai.sub": "AIによる添削、会話の相手、例文、音声。オフにするとすべて非表示になります。後から設定でまたオンにできます。",
+	"app.setup.modes.ai.title": "AI機能を使う",
 	"app.setup.modes.card.cloze": "文の空所を埋める",
 	"app.setup.modes.card.dictation": "単語を聞いて入力する",
 	"app.setup.modes.card.listening": "単語を聞いて意味を思い出す",
