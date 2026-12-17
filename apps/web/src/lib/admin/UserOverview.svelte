@@ -7,11 +7,11 @@
 	import { adminGroups, type AdminGroup } from '#lib/api/groups.ts';
 	import { getUserOverview, type AdminSort, type OverviewQuery, type OverviewUser } from '#lib/api/overview.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatDateTime } from '#lib/i18n/format.ts';
+	import { formatDateTime, formatBytes } from '#lib/i18n/format.ts';
 	import { saveFile } from '#lib/native/files.ts';
 	import { adminSectionHref } from './sections';
 	import { Button, Row, SearchField, SectionHeading, Select, SwitchRow } from '#lib/ui/index.ts';
-	import { formatSize } from './storageView';
+
 	import UserOverviewDetail from './UserOverviewDetail.svelte';
 	import {
 		ADMIN_SORTS,
@@ -168,7 +168,7 @@
 								twoStepLabel(u.security),
 								u.storageBytes === null
 									? ''
-									: t('admin.overview.storage', { size: formatSize(u.storageBytes) }),
+									: t('admin.overview.storage', { size: formatBytes(u.storageBytes) }),
 								u.groups.map((g) => g.name).join(', ')
 							]
 								.filter(Boolean)

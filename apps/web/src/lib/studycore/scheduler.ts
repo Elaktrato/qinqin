@@ -8,7 +8,7 @@ import { createEmptyCard, fsrs, Rating, type Card, type Grade } from 'ts-fsrs';
 import { instantOf, isValidReview, sortedReviews } from './reviewOrder';
 import { weightsKey } from './fsrsParams';
 import { feedInstants, type StudyClock } from './studyClock';
-import type { ReviewEvent, ReviewGrade } from './types';
+import type { ReviewEvent, ReviewGrade, StudyCard } from './types';
 
 /** The derived schedule of one card. `due` is an RFC 3339 instant. */
 export interface Schedule {
@@ -195,3 +195,38 @@ export { existingDecksOf, limitsOf } from './limits';
 
 // XP lives in exp.ts; re-exported so existing imports keep working.
 export { levelFromXp, xpFromReviews } from './exp';
+
+/** Reviewed card ids only; a missing id means "never reviewed". */
+export type ScheduleIndex = Map<string, Schedule | null>;
+
+type ScheduleFn = typeof scheduleFor;
+
+/**
+ * scheduleIndex replays every reviewed card once. `schedule` is injectable
+ * so a test can count the replays.
+ */
+export function scheduleIndex(
+	cards: readonly StudyCard[],
+	reviews: readonly ReviewEvent[],
+	w: readonly number[],
+	clock: StudyClock,
+	schedule: ScheduleFn = scheduleFor
+): ScheduleIndex {
+	const byCard = new Map<string, ReviewEvent[]>();
+	for (const review of reviews) {
+		if (!isValidReview(review)) continue;
+		const list = byCard.get(review.payload.cardId);
+		if (list === undefined) byCard.set(review.payload.cardId, [review]);
+		else list.push(review);
+	}
+	const index: ScheduleIndex = new Map();
+	// The replay depends only on the history; `now` is a stable placeholder.
+	const asOf = new Date(0);
+	for (const card of cards) {
+		const history = byCard.get(card.id);
+		if (history === undefined) continue;
+		const result = schedule(card.id, history, asOf, w, clock);
+		if (result !== null) index.set(card.id, result);
+	}
+	return index;
+}

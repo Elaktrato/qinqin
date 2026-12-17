@@ -3,9 +3,8 @@
 // The home shows server totals only: the badges are counts, never a person.
 
 import { t } from '#lib/i18n/index.ts';
-import { formatNumber } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 import type { IconName } from '#lib/ui/index.ts';
-import { formatSize } from './storageView';
 
 /** Every page of the admin area; `home` is the grid, `user` one account (`&id=`), `user-new` a new account. */
 export const ADMIN_SECTIONS = [
@@ -203,8 +202,8 @@ function badgeOf(id: AdminTileId, totals: AdminTotals): Pick<AdminTile, 'badge' 
 			return totals.storageBytes === null
 				? {}
 				: {
-						badge: formatSize(totals.storageBytes),
-						badgeLabel: t('admin.home.badge.storage', { size: formatSize(totals.storageBytes) })
+						badge: formatBytes(totals.storageBytes),
+						badgeLabel: t('admin.home.badge.storage', { size: formatBytes(totals.storageBytes) })
 					};
 		default:
 			return {};

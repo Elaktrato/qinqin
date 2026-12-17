@@ -156,7 +156,7 @@ describe('Keep on this device (#455, phone width)', () => {
 	});
 
 	it('names about how much the dictionary takes on this device before it is kept', async () => {
-		rows = [dict({ deviceBytes: 142_113_600 })];
+		rows = [dict({ deviceBytes: 136_000_000 })];
 		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
 		const sw = await screen.findByRole('switch', { name: /Keep on this device/ });
 		await waitFor(() => expect(sw.textContent).toMatch(/to download · about 136 MB on this device/));
@@ -167,8 +167,8 @@ describe('Keep on this device (#455, phone width)', () => {
 	});
 
 	it('a calm note when the browser has less room than that, and keeping still works', async () => {
-		rows = [dict({ deviceBytes: 142_113_600 })];
-		estimate = { quota: 200 * 1024 * 1024, usage: 100 * 1024 * 1024 };
+		rows = [dict({ deviceBytes: 136_000_000 })];
+		estimate = { quota: 200 * 1_000_000, usage: 100 * 1_000_000 };
 		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
 		expect(
 			await screen.findByText('The browser reports about 100 MB free for this app, which may not be enough.')
@@ -181,11 +181,11 @@ describe('Keep on this device (#455, phone width)', () => {
 	});
 
 	it('no note when there is room', async () => {
-		rows = [dict({ deviceBytes: 142_113_600 })];
-		estimate = { quota: 2 * 1024 ** 3, usage: 0 };
+		rows = [dict({ deviceBytes: 136_000_000 })];
+		estimate = { quota: 2 * 1_000_000_000, usage: 0 };
 		render(KeepOffline, { props: { id: 7 }, context: ctx.context });
 		await screen.findByRole('switch');
-		await waitFor(() => expect(current.free).toBe(2 * 1024 ** 3));
+		await waitFor(() => expect(current.free).toBe(2 * 1_000_000_000));
 		expect(screen.queryByText(/may not be enough/)).toBeNull();
 	});
 
@@ -208,7 +208,7 @@ describe('Settings → App: offline dictionaries (#455, phone width)', () => {
 	});
 
 	it('the suggested dictionary shows both sizes, and the total is about its size on the device', async () => {
-		rows = [dict({ deviceBytes: 142_113_600 })];
+		rows = [dict({ deviceBytes: 136_000_000 })];
 		render(OfflineDictionariesSection, { context: ctx.context });
 		const sw = await screen.findByRole('switch', { name: /CC-CEDICT/ });
 		await waitFor(() => expect(sw.textContent).toMatch(/to download · about 136 MB on this device/));

@@ -4,11 +4,11 @@
 
 import type { InstalledPack, PackType, StagedPack, StagedTheme } from '#lib/api/packs.ts';
 import type { FetchProgress } from '#lib/api/adminSpeech.ts';
-import { formatSize } from '#lib/admin/storageView.ts';
+
 import type { CatalogueRow } from '#lib/api/packages.ts';
 import type { UploadProgress } from '#lib/api/upload.ts';
 import { labelRecord, t, type MessageKey } from '#lib/i18n/index.ts';
-import { formatNumber } from '#lib/i18n/format.ts';
+import { formatNumber, formatBytes } from '#lib/i18n/format.ts';
 
 /** The heading over a pack's licence. */
 export function licenceLabel(): string {
@@ -149,7 +149,11 @@ export function fetchProgressText(p: FetchProgress): string {
 	switch (p.state) {
 		case 'fetching': {
 			const percent = p.total > 0 ? Math.min(100, Math.floor((p.done / p.total) * 100)) : 0;
-			return t('packs.available.downloading', { done: formatSize(p.done), total: formatSize(p.total), percent });
+			return t('packs.available.downloading', {
+				done: formatBytes(p.done),
+				total: formatBytes(p.total),
+				percent
+			});
 		}
 		case 'verifying':
 			return t('packs.available.verifying');

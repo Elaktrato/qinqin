@@ -16,9 +16,8 @@ import type { Entry, SearchHit } from '#lib/api/types.ts';
 import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
 import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
 import { splitPoint } from '#lib/studycore/grammarRuns.ts';
-import { knownIndex, type KnownIndex } from '#lib/studycore/known.ts';
-import { activeWeights } from '#lib/studycore/readModel.ts';
-import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import type { KnownIndex } from '#lib/studycore/known.ts';
+import { historyKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { StudyClock } from '#lib/studycore/studyClock.ts';
 import type { StudyHistory } from '#lib/studycore/types.ts';
 import { shortGloss, type WordInfo } from './flow';
@@ -184,20 +183,5 @@ export function courseKnownIndex(
 	history: Pick<StudyHistory, 'cards' | 'reviews' | 'known' | 'fsrs'>,
 	clock: StudyClock
 ): KnownIndex {
-	const byCard = new Map<string, StudyHistory['reviews']>();
-	for (const review of history.reviews) {
-		if (!isValidReview(review)) continue;
-		const list = byCard.get(review.payload.cardId);
-		if (list === undefined) byCard.set(review.payload.cardId, [review]);
-		else list.push(review);
-	}
-	const w = activeWeights(history);
-	const schedules = new Map<string, Schedule>();
-	for (const card of history.cards) {
-		const reviews = byCard.get(card.id);
-		if (reviews === undefined) continue;
-		const s = scheduleFor(card.id, reviews, new Date(0), w, clock);
-		if (s !== null) schedules.set(card.id, s);
-	}
-	return knownIndex(history.cards, (id) => schedules.get(id) ?? null, history.known ?? []);
+	return historyKnownIndex(history, clock);
 }

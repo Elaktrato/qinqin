@@ -16,7 +16,7 @@ import { profileOf, hasReadings } from '#lib/languages/profiles.ts';
 import { segmentWithReadings } from '#lib/api/segment.ts';
 import { onStudyChange } from '#lib/studycore/data.ts';
 import { EMPTY_KNOWN_INDEX, type KnownIndex } from '#lib/studycore/known.ts';
-import { loadKnownIndex } from './knownIndexLoad';
+import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 import type { Deck } from '#lib/studycore/types.ts';
 import { recordLookup } from '#lib/lookups/sink.ts';
 import {
@@ -318,7 +318,7 @@ export class BookReader {
 				() => loadKnownIndex(session, wsId),
 				(v) => {
 					this.index = v.index;
-					this.studyDecks = v.decks;
+					this.studyDecks = v.history.decks;
 					this.indexState = 'ready';
 				},
 				() => {

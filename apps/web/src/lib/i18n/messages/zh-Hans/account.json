@@ -25,8 +25,6 @@
 	"account.backup.nothing": "无",
 	"account.backup.replaces": "这将替换你现有的全部数据：{counts}。",
 	"account.backup.restores": "备份中的内容（{day}创建）：{counts}。",
-	"account.backup.sizeKib": "{n} KiB",
-	"account.backup.sizeMib": "{n} MiB",
 	"account.backup.unknownWord": "（未知词语）",
 	"account.backup.unresolvedWord": "{word}（{details}）",
 	"account.confirmCode.again": "再发送一个验证码",
