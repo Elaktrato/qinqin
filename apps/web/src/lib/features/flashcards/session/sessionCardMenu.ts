@@ -19,11 +19,14 @@ export async function buryCurrent(c: StudySessionController, d: SessionDeps): Pr
 	c.gradeError = '';
 	c.grading = true;
 	try {
-		await buryCards(d.session.study, workspaceId, [item.cardId], day);
+		const before = await buryCards(d.session.study, workspaceId, [item.cardId], day);
 		if (c.sessionWorkspaceId !== workspaceId) return;
-		c.cards = c.cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
+		// Nothing written (the card rests through today already, a leech rescue's rest): its bury stays, and there is
+		// nothing to undo.
+		const wrote = before.length > 0;
+		if (wrote) c.cards = c.cards.map((card) => (card.id === item.cardId ? { ...card, buried: { day } } : card));
 		if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
-		c.buryUndo = { item, pos: c.index };
+		c.buryUndo = wrote ? { item, pos: c.index } : null;
 		c.buryNote = '';
 		c.leechNote = '';
 		c.leechCardId = null;

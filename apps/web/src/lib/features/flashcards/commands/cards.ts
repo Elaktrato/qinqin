@@ -14,7 +14,7 @@ import { GENERAL_DECK_ID, type StudyCard, type StudyCardKind } from '#lib/studyc
 import { extraOf, freshCardId, studyDelete, studyRowKey, studyWrite, type StudySnapshot } from '#lib/studycore/plan.ts';
 import { planningView } from '#lib/studycore/data.ts';
 import { withSuspension, type SuspendReason } from '#lib/studycore/suspend.ts';
-import { withBury } from '#lib/studycore/bury.ts';
+import { isBuriedOn, withBury } from '#lib/studycore/bury.ts';
 import { pushOptional, pushStudy, replanned, requireWorkspaceArg } from '#lib/studycore/commands/write.ts';
 
 /**
@@ -326,7 +326,7 @@ export async function unsuspendCards(
 /**
  * buryCards buries cards until the learner's next day (#359, "Not today"; docs/contracts/study/bury.json): each
  * card's own key (the card and its stored duplicates) gains `extra.buried = {day}`; `day` null takes the bury away
- * (Undo). Rows already in that state are not rewritten. Returns the rows as they were; a failure throws
+ * (Undo). Rows already in that state, or resting through `day` (a leech rescue's rest), are not rewritten. Returns the rows as they were; a failure throws
  * PartialCardsError with the rows already written.
  */
 export async function buryCards(
@@ -342,7 +342,10 @@ export async function buryCards(
 		snapshot: snap
 	} = await planningView(study, workspaceId);
 	const changed: StudyCard[] = [];
-	for (const row of rowsOfKeys(cards, ids).filter((candidate) => (candidate.buried?.day ?? null) !== day)) {
+	// A row already buried on `day` by a longer bury (a leech rescue's rest) keeps it: "Not today" never shortens a rest.
+	const keeps = (row: StudyCard): boolean =>
+		(row.buried?.day ?? null) === day || (day !== null && row.buried?.until !== undefined && isBuriedOn(row, day));
+	for (const row of rowsOfKeys(cards, ids).filter((candidate) => !keeps(candidate))) {
 		try {
 			const write = studyWrite(snap, 'cards', cardRow(withBury(row, day), extraOf(snap, 'cards', row.id)));
 			if (write !== null) await pushStudy(study, workspaceId, [write], { offline: 'edit' });
