@@ -159,7 +159,9 @@ func (s *server) adminMaintenance(st maintenance.State) adminMaintenanceView {
 	return adminMaintenanceView{maintenanceView: publicMaintenance(st), Since: timeView(st.Since), Forced: st.Forced, InFlight: n}
 }
 
-// handleGetAdminMaintenance serves GET /api/admin/maintenance.
+// handleGetAdminMaintenance serves GET /api/admin/maintenance: whether maintenance mode is on, its
+// message, since and until when, whether it was forced and how many writes are still running; never
+// cached.
 func (s *adminAPI) handleGetAdminMaintenance(w http.ResponseWriter, r *http.Request) {
 	st, err := s.maint.sw.State(r.Context())
 	if err != nil {

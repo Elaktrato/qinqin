@@ -111,7 +111,8 @@ func (s *adminAPI) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handlePatchUpdateSettings serves PATCH /api/admin/update/settings.
+// handlePatchUpdateSettings serves PATCH /api/admin/update/settings {enabled?, prereleases?}: an
+// administrator turns the update check on or off and chooses whether prereleases count.
 func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Request) {
 	ap := principalOf(r)
 	var req struct {
@@ -134,8 +135,9 @@ func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Requ
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handleCheckUpdate serves POST /api/admin/update/check ("check now", at most
-// once per 30 s).
+// handleCheckUpdate serves POST /api/admin/update/check: the administrator's "check now": asks
+// GitHub's releases for a newer version (at most once per 30 s; never while the check is off) and
+// answers the update state as GET /api/admin/update does.
 func (s *adminAPI) handleCheckUpdate(w http.ResponseWriter, r *http.Request) {
 	v, err := s.updateAnswer(r, true, true)
 	if err != nil {

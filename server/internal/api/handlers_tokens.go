@@ -202,7 +202,8 @@ func (s *authAPI) handleRevokeToken(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleRevokeAllTokens serves DELETE /api/account/tokens: {revoked: n}.
+// handleRevokeAllTokens serves DELETE /api/account/tokens: revokes every personal access token of
+// the caller at once; answers how many, {revoked: n}.
 func (s *authAPI) handleRevokeAllTokens(w http.ResponseWriter, r *http.Request) {
 	p := s.requireTokenManager(w, r)
 	if p == nil {
