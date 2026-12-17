@@ -163,8 +163,20 @@ export function writeRecord(lang, record, reviewDir = REVIEW_DIR) {
 	writeFileSync(recordPath(lang, reviewDir), `${JSON.stringify(record, null, '\t')}\n`);
 }
 
-/** Keys whose text in `lang` differs from the one at git `ref` (added or changed), web and mail strings. */
+/**
+ * Keys whose text in `lang` differs from the one where the current branch left git `ref` (`git merge-base ref HEAD`,
+ * so commits that only `ref` has do not count), web and mail strings. A ref git does not know is an error.
+ */
 function changedSince(lang, ref, messagesDir, mailDir, current) {
+	const git = (cwd, ...a) =>
+		execFileSync('git', ['-C', cwd, ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+	let base;
+	try {
+		git(messagesDir, 'rev-parse', '--verify', '--quiet', `${ref}^{commit}`);
+		base = git(messagesDir, 'merge-base', ref, 'HEAD').trim();
+	} catch {
+		throw new Error(`--changed-since: git does not know ${ref} here (a typo, or not fetched?)`);
+	}
 	const dir = join(messagesDir, lang);
 	const files = readdirSync(dir)
 		.filter((f) => f.endsWith('.json'))
@@ -172,16 +184,26 @@ function changedSince(lang, ref, messagesDir, mailDir, current) {
 	if (existsSync(join(mailDir, `${lang}.json`))) files.push(join(mailDir, `${lang}.json`));
 	const old = {};
 	for (const file of files) {
-		const git = (...a) =>
-			execFileSync('git', ['-C', dirname(file), ...a], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
+		const cwd = dirname(file);
+		let path;
 		try {
-			const path = git('ls-files', '--full-name', '--error-unmatch', file).trim();
-			Object.assign(old, JSON.parse(git('show', `${ref}:${path}`)));
+			path = git(cwd, 'ls-files', '--full-name', '--error-unmatch', file).trim();
 		} catch {
-			// Not in git, or not at ref: every key in it is new.
+			continue; // Not committed yet: every key in it is new.
 		}
+		try {
+			git(cwd, 'cat-file', '-e', `${base}:${path}`);
+		} catch {
+			continue; // Not there at the base: every key in it is new.
+		}
+		Object.assign(old, JSON.parse(git(cwd, 'show', `${base}:${path}`)));
 	}
 	return Object.keys(current).filter((k) => old[k] !== current[k]);
+}
+
+function needLanguage(args) {
+	if (!args[0] || args[0].startsWith('--')) throw new Error('name a language first, e.g. list es');
+	return args[0];
 }
 
 function option(args, name) {
@@ -207,7 +229,7 @@ export function run(argv, { messagesDir = MESSAGES_DIR, mailDir = MAIL_DIR, revi
 		return `${lines.join('\n')}\n`;
 	}
 	if (command === 'list') {
-		const lang = args[0];
+		const lang = needLanguage(args);
 		const states = option(args, '--state')?.split(',') ?? ['agent', 'english-changed', 'edited', 'missing'];
 		for (const s of states) if (!STATES.includes(s)) throw new Error(`unknown state ${s}`);
 		const notesDir = join(messagesDir, 'notes');
@@ -219,7 +241,7 @@ export function run(argv, { messagesDir = MESSAGES_DIR, mailDir = MAIL_DIR, revi
 		return args.includes('--csv') ? formatCsv(rows) : formatText(rows);
 	}
 	if (command === 'mark') {
-		const lang = args[0];
+		const lang = needLanguage(args);
 		const by = option(args, '--by');
 		if (!by?.trim()) throw new Error('mark needs --by "Reviewer name"');
 		const catalogue = load(lang);
@@ -234,9 +256,9 @@ export function run(argv, { messagesDir = MESSAGES_DIR, mailDir = MAIL_DIR, revi
 		const unknown = keys.filter((k) => catalogue[k] === undefined);
 		if (unknown.length) throw new Error(`not translated in ${lang}: ${unknown.join(', ')}`);
 		const on = today ?? new Date().toISOString().slice(0, 10);
-		const before = readRecord(lang, reviewDir);
-		writeRecord(lang, mark(before, keys, en, catalogue, by.trim(), on), reviewDir);
-		return `${keys.length} ${lang} strings recorded as checked by ${by.trim()}\n`;
+		const known = keys.filter((k) => en[k] !== undefined);
+		writeRecord(lang, mark(readRecord(lang, reviewDir), known, en, catalogue, by.trim(), on), reviewDir);
+		return `${known.length} ${lang} strings recorded as checked by ${by.trim()}\n`;
 	}
 	throw new Error(
 		'usage: i18n-review.mjs status [lang…] | list <lang> [--area a] [--state s,…] [--csv] | mark <lang> --by Name (--keys k,… | --area a | --changed-since ref)'

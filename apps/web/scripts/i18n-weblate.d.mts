@@ -24,7 +24,13 @@ export const WEBLATE_REVIEWER: string;
 export function languageOf(filemask: string, filename: string): string | null;
 export function client(options: { url: string; project: string; token?: string; fetchFn?: FetchFn }): WeblateApi;
 export function syncNotes(api: WeblateApi, notes: Strings, options?: { dryRun?: boolean }): Promise<string[]>;
-export function approvedKeys(api: WeblateApi, lang: string, current: Strings): Promise<string[]>;
+export function approvedKeys(
+	api: WeblateApi,
+	translations: readonly WeblateTranslation[],
+	lang: string,
+	en: Strings,
+	current: Strings
+): Promise<string[]>;
 export function run(
 	argv: readonly string[],
 	options?: {

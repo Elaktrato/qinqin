@@ -9,7 +9,8 @@
 //       replaced. Needs WEBLATE_TOKEN (a project admin's API token). CI runs it when notes change (weblate-notes.yml).
 //   node scripts/i18n-weblate.mjs approved <lang…> [--dry-run]
 //       Strings a Weblate reviewer approved, and whose text is still what the repository has, are recorded as checked
-//       in docs/i18n/<lang>/reviewed.json (by "Weblate review"). Reads only; a public project needs no token.
+//       in docs/i18n/<lang>/reviewed.json (by "Weblate review"). Reads only, but set WEBLATE_TOKEN anyway: Weblate
+//       allows anonymous callers about 100 requests a day, and one language takes about one per component.
 //
 // WEBLATE_URL (default https://hosted.weblate.org) and WEBLATE_PROJECT (default qinqin) name the project.
 import { join } from 'node:path';
@@ -89,14 +90,19 @@ export async function syncNotes(api, notes, { dryRun = false } = {}) {
 	return changed.sort();
 }
 
-/** Keys of `lang` approved in Weblate whose approved text is the repository's current text. */
-export async function approvedKeys(api, lang, current) {
+/**
+ * Keys of `lang` approved in Weblate whose approved text is the repository's current text, approved against the
+ * repository's current English (Weblate may not have pulled an English change yet). `translations` is
+ * `api.translations()`, fetched once for all languages.
+ */
+export async function approvedKeys(api, translations, lang, en, current) {
 	const keys = [];
-	for (const t of (await api.translations()).filter((t) => t.lang === lang && !t.isSource)) {
+	for (const t of translations.filter((t) => t.lang === lang && !t.isSource)) {
 		for await (const unit of api.units(t.units, 'state:approved')) {
 			const key = keyOf(unit);
 			const target = Array.isArray(unit.target) ? unit.target[0] : unit.target;
-			if (current[key] !== undefined && target === current[key]) keys.push(key);
+			const source = Array.isArray(unit.source) ? unit.source[0] : unit.source;
+			if (current[key] !== undefined && target === current[key] && source === en[key]) keys.push(key);
 		}
 	}
 	return keys.sort();
@@ -131,9 +137,10 @@ export async function run(
 		if (!args.length) throw new Error('approved needs one or more languages');
 		const en = readStrings('en', messagesDir, mailDir);
 		const lines = [];
+		const translations = await api.translations();
 		for (const lang of args) {
 			const current = readStrings(lang, messagesDir, mailDir);
-			const keys = await approvedKeys(api, lang, current);
+			const keys = await approvedKeys(api, translations, lang, en, current);
 			const before = readRecord(lang, reviewDir);
 			// A string a person already recorded keeps that person's name.
 			const fresh = keys.filter((k) => reviewState(k, en, current, before) !== 'checked');

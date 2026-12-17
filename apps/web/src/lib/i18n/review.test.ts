@@ -188,6 +188,34 @@ describe('i18n-review command line', () => {
 		);
 		expect(() => run(['mark', 'de', '--keys', 'app.a'], opts)).toThrow(/--by/);
 		expect(() => run(['list', 'fr'], opts)).toThrow(/no interface language fr/);
+		expect(() => run(['list', '--csv'], opts)).toThrow(/name a language/);
+		expect(() => run(['mark', 'de', '--by', 'Ana', '--changed-since', 'no-such-ref'], opts)).toThrow(
+			/git does not know no-such-ref/
+		);
+	});
+
+	it('mark --changed-since counts only what the branch changed since it left the ref', () => {
+		const f = fixture();
+		const opts = { messagesDir: f.messagesDir, mailDir: f.mailDir, reviewDir: f.reviewDir, today: '2026-12-17' };
+		const git = (...a: string[]) =>
+			execFileSync('git', ['-C', f.root, '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], {
+				encoding: 'utf8'
+			});
+		git('init', '-q', '-b', 'main');
+		git('add', '.');
+		git('commit', '-qm', 'base');
+		git('checkout', '-qb', 'translation');
+		f.write(join(f.messagesDir, 'de', 'app.json'), { 'app.a': 'Apfel', 'app.b': 'Brötchen' });
+		git('commit', '-qam', 'translate');
+		git('checkout', '-q', 'main');
+		f.write(join(f.mailDir, 'de.json'), { 'mail.x.subject': 'Guten Tag' });
+		git('commit', '-qam', 'main moves on');
+		git('checkout', '-q', 'translation');
+		// main changed the mail since the branch left it; only app.b is the branch's own change.
+		expect(run(['mark', 'de', '--by', 'Ben', '--changed-since', 'main'], opts)).toBe(
+			'1 de strings recorded as checked by Ben\n'
+		);
+		expect(Object.keys(readRecord('de', f.reviewDir))).toEqual(['app.b']);
 	});
 });
 
@@ -207,7 +235,7 @@ describe('languageOf', () => {
 
 /** A fake Weblate: one web component and the mail component, English source and German, paged by one. */
 function fakeWeblate(
-	units: Record<string, { context: string; target: string; explanation?: string; state?: string }[]>
+	units: Record<string, { context: string; source?: string; target: string; explanation?: string; state?: string }[]>
 ) {
 	const patches: { url: string; body: unknown }[] = [];
 	const seen: string[] = [];
@@ -233,7 +261,12 @@ function fakeWeblate(
 		])
 	};
 	for (const [lang, list] of Object.entries(units)) {
-		const withUrls = list.map((u, i) => ({ ...u, url: `${W}/api/units/${lang}${i}/`, target: [u.target] }));
+		const withUrls = list.map((u, i) => ({
+			...u,
+			url: `${W}/api/units/${lang}${i}/`,
+			source: [u.source ?? en[u.context as keyof typeof en] ?? ''],
+			target: [u.target]
+		}));
 		Object.assign(routes, pages(`/u/app/${lang}/`, withUrls));
 		Object.assign(
 			routes,
@@ -285,16 +318,17 @@ describe('i18n-weblate', () => {
 		await expect(runWeblate(['notes'], { env: {}, fetchFn: w.fetchFn })).rejects.toThrow(/WEBLATE_TOKEN/);
 	});
 
-	it('approvedKeys keeps approved strings whose text is still the repository text', async () => {
+	it('approvedKeys keeps approved strings whose text and English are still the repository ones', async () => {
 		const w = fakeWeblate({
 			de: [
 				{ context: 'app.a', target: 'Apfel', state: 'approved' },
 				{ context: 'app.b', target: 'Brot alt', state: 'approved' },
-				{ context: 'nav.home', target: 'Start' }
+				{ context: 'nav.home', target: 'Start', source: 'Home page', state: 'approved' },
+				{ context: 'app.c', target: 'Käse' }
 			]
 		});
 		const api = client({ url: w.url, project: 'qinqin', fetchFn: w.fetchFn });
-		expect(await approvedKeys(api, 'de', de)).toEqual(['app.a']);
+		expect(await approvedKeys(api, await api.translations(), 'de', en, de)).toEqual(['app.a']);
 	});
 
 	it('approved records Weblate approvals and keeps a person already recorded', async () => {

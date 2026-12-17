@@ -27,7 +27,9 @@ concurrency:
 jobs:
   sync:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    # The first run sends every note (a few thousand PATCHes); later runs send only changes. A run that stops early
+    # is safe to repeat: it carries on where it stopped.
+    timeout-minutes: 60
     permissions:
       contents: read
     steps:
