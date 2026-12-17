@@ -17,7 +17,7 @@ The Reader takes Chinese and Japanese books; in a workspace of another language 
 
 Imports run on the server, one work per request, from an allow-list of hosts. Each imported book keeps its source credit (Aozora's 底本 edition; Gutenberg's public-domain note). A server behind a mandatory outbound proxy cannot import from sources (uploads still work).
 
-A video with its subtitle file opens on the [video page](Video) (**Add text → Watch a video with subtitles**): the video stays on your device, the subtitles become a video text in the library, and its words are looked up as here.
+A video or audio file with its subtitle file opens on the [video page](Video) (**Add text → Watch a video or listen to audio with subtitles**), which can also write the subtitles automatically: the file stays on your device, the subtitles become a video text in the library, and its words are looked up as here.
 
 A text sent from Search's [photo lookup](Searching-and-entries#look-up-from-a-photo) (**Send to Reader**) is an imported text like a pasted one, titled by its first line; the photo it was read from is kept **on that device only** and shown on its first page behind **Show the photo** (not on other devices, not in backups; deleted with the text from that device's library and on sign-out).
 

@@ -26,6 +26,7 @@
 	import { GRADED_SOURCE } from './graded/catalogue';
 	import BookSharePanel from './BookSharePanel.svelte';
 	import SharedBooks from './SharedBooks.svelte';
+	import { isAudioName } from './video/videoFile';
 	const session = useSession();
 
 	// The library of the selected workspace: switching the workspace in
@@ -153,7 +154,10 @@
 
 	/** "Chapter 2 of 3 · Lu Xun": the chapter a book row opens, of all, and the author; a video text names its video. */
 	function bookSub(book: Book): string {
-		if (book.video) return t('reader.library.videoSub', { name: book.video.name });
+		if (book.video)
+			return t(isAudioName(book.video.name) ? 'reader.library.audioSub' : 'reader.library.videoSub', {
+				name: book.video.name
+			});
 		const chapter = savedChapter(book.position, book.chapterCount) + 1;
 		return t('reader.library.bookSub', {
 			chapter,

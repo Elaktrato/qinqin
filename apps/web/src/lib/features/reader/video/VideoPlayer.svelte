@@ -56,6 +56,7 @@
 		src,
 		workspaceId,
 		clips = true,
+		audio = false,
 		at = null
 	}: {
 		book: Book;
@@ -68,6 +69,8 @@
 		workspaceId: number | null;
 		/** Whether a new card's line clip may be cut (not from a video of another length, whose lines may not match). */
 		clips?: boolean;
+		/** An audio file (a podcast): no picture, so the player is only its controls above the subtitles. */
+		audio?: boolean;
 	} = $props();
 
 	const session = useSession();
@@ -430,7 +433,7 @@
 </script>
 
 <div class="player">
-	<div class="stage" class:full bind:this={stage}>
+	<div class="stage" class:full class:audio bind:this={stage}>
 		<video
 			bind:this={video}
 			{src}
@@ -616,6 +619,11 @@
 		max-height: 60vh;
 		border-radius: var(--radius) var(--radius) 0 0;
 		background: var(--panel);
+	}
+
+	/* An audio file has no picture: the element is only its controls bar. */
+	.stage.audio video {
+		height: 3.5rem;
 	}
 
 	.bar {

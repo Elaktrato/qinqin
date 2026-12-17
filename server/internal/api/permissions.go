@@ -37,6 +37,8 @@ var gatedRoutes = map[string]permissions.Key{
 	"POST /api/library/feeds/import": permissions.UploadTexts,
 	// A story from the due words becomes a book as an upload does.
 	"POST /api/reader/story": permissions.UploadTexts,
+	// Automatic subtitles become a video text through the import.
+	"POST /api/hearing/subtitles": permissions.UploadTexts,
 
 	"POST /api/account/dictionaries":       permissions.ImportDictionaries,
 	"POST /api/account/dictionaries/check": permissions.ImportDictionaries,

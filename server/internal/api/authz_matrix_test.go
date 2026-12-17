@@ -683,6 +683,7 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/hearing":                          {{path: "/api/hearing?workspace={wsB}"}},
 	"POST /api/hearing":                         {{path: "/api/hearing", form: map[string]string{"workspace": "{wsB}", "text": "你好"}, file: "wav"}},
 	"POST /api/hearing/transcribe":              {{path: "/api/hearing/transcribe", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
+	"POST /api/hearing/subtitles":               {{path: "/api/hearing/subtitles", form: map[string]string{"workspace": "{wsB}"}, file: "wav"}},
 	"GET /api/journal/conversations":            {{path: "/api/journal/conversations?workspace={wsB}"}},
 	"POST /api/journal/conversations":           {{path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"beginner"}`}},
 	"GET /api/translation/prompts":              {{path: "/api/translation/prompts?source=tatoeba&workspace={wsB}"}},

@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Audio files and automatic subtitles on the video page.** Read → Add text → **Watch a video or listen to audio
+  with subtitles** now plays audio files too, such as a downloaded podcast episode (.mp3, .m4a, ...), with the same
+  clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech
+  recogniser (OpenAI, Gemini or a Whisper endpoint, the same one that checks your pronunciation) writes the lines.
+  The file stays on your device; its sound is sent in pieces of up to 30 seconds and kept nowhere. Up to 2 hours for
+  an MP3, 30 minutes for other files. The times of the lines are estimated.
 - **Talk out loud with the conversation partner.** In Journal → Talk with the AI, **Speak your reply** records up to a
   minute, has the provider that checks pronunciation write it down into your message to check and send, and the
   partner's answer to a spoken message is read aloud; every reply has a play button (new route

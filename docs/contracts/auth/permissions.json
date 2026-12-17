@@ -2747,6 +2747,12 @@
 			"owner": "workspace"
 		},
 		{
+			"pattern": "POST /api/hearing/subtitles",
+			"access": "user",
+			"token": null,
+			"owner": "workspace"
+		},
+		{
 			"pattern": "POST /api/hearing/transcribe",
 			"access": "user",
 			"token": null,

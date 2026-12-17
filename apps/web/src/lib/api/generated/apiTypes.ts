@@ -1012,6 +1012,7 @@ export interface ApiAnswers {
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
 	'POST /api/hearing': HearingAnswer;
+	'POST /api/hearing/subtitles': PieceText;
 	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
@@ -4852,6 +4853,14 @@ export interface PictureJSON {
 	sense: number;
 	score: number;
 	svg: string;
+}
+
+export interface PieceText {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
 }
 
 export interface PitchAnswer {

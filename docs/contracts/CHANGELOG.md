@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Automatic subtitles for audio and video files (contract 212)
+
+- **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
+  bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider
+  `GET /api/hearing` names, `{text, provider, providerName, model, source}` (`no-store`, nothing kept). Gated by
+  `uploadTexts` (`group-permissions/keys.json`), since the lines become a video text through the import. AI calls of
+  kind `subtitles`, on their own lane: 450 an hour, one in flight.
+- **`hearing/hearing.json` `subtitles`**: the piece limits and the hourly number; `hearing/README.md` "Automatic
+  subtitles" has the rules (how the web app cuts the sound and times the lines). New intake rule `subtitlePiece`
+  (`uploads/intake.json`).
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 30 s or 961,024 bytes there).
+
 ## Hear-the-tone drills (contract 211)
 
 - **New drills `hear-tones` and `hear-pitch`** (`drills/drills.json` `registry`, `events/activity.json` `rules`, Go

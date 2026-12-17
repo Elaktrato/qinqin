@@ -30,6 +30,12 @@ type fixture struct {
 		MaxSpokenRunes  int `json:"maxSpokenRunes"`
 		HearPerHour     int `json:"hearPerHour"`
 	} `json:"limits"`
+	Subtitles struct {
+		PieceMaxMillis int `json:"pieceMaxMillis"`
+		PieceMaxBytes  int `json:"pieceMaxBytes"`
+		MaxPieceRunes  int `json:"maxPieceRunes"`
+		PiecesPerHour  int `json:"piecesPerHour"`
+	} `json:"subtitles"`
 	Statuses   []Status     `json:"statuses"`
 	Understood []Understood `json:"understood"`
 	HintKinds  []string     `json:"hintKinds"`
@@ -70,6 +76,12 @@ func TestContractLimits(t *testing.T) {
 	want := []int{l.SampleRate, l.Channels, l.BitsPerSample, l.MinMillis, l.MaxMillis, l.MaxBytes, l.MaxTextRunes, l.MaxReadingRunes, l.MaxHeardRunes, l.MaxSpokenMillis, l.MaxSpokenBytes, l.MaxSpokenRunes, l.HearPerHour}
 	if !reflect.DeepEqual(got, want) {
 		t.Errorf("limits = %v, fixture %v", got, want)
+	}
+	sub := loadFixture(t).Subtitles
+	got = []int{PieceMaxMillis, PieceMaxBytes, MaxPieceRunes, ai.SubtitlesHourlyLimit}
+	want = []int{sub.PieceMaxMillis, sub.PieceMaxBytes, sub.MaxPieceRunes, sub.PiecesPerHour}
+	if !reflect.DeepEqual(got, want) {
+		t.Errorf("subtitles = %v, fixture %v", got, want)
 	}
 }
 

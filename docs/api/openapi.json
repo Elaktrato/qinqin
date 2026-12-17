@@ -10020,6 +10020,33 @@
 				],
 				"type": "object"
 			},
+			"PieceText": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"provider": {
+						"type": "string"
+					},
+					"providerName": {
+						"type": "string"
+					},
+					"model": {
+						"type": "string"
+					},
+					"source": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"provider",
+					"providerName",
+					"model",
+					"source"
+				],
+				"type": "object"
+			},
 			"PitchAnswer": {
 				"properties": {
 					"pitch": {
@@ -35514,6 +35541,41 @@
 					}
 				],
 				"summary": "The recording is transcribed by the provider hearingChoice picks…",
+				"tags": [
+					"hearing"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "workspace"
+			}
+		},
+		"/api/hearing/subtitles": {
+			"post": {
+				"description": "Serves POST /api/hearing/subtitles (multipart: file, a 16 kHz mono WAV of at most 30 s; workspace): one piece of an audio or video file on the learner's device, which the web app cuts at pauses to make the file's subtitles itself (docs/contracts/hearing/README.md \"Automatic subtitles\"). The piece is written down by the provider hearingChoice picks, in the subtitles lane (450 an hour, one in flight), and answered as text; nothing is stored here, and the web app imports the finished subtitles as a video text (so the route is gated by uploadTexts, as the import is).",
+				"operationId": "post_api_hearing_subtitles",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PieceText"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "One piece of an audio or video file on the learner's device, which the web app cuts at pauses to…",
 				"tags": [
 					"hearing"
 				],
