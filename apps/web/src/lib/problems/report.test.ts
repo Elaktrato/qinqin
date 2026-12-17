@@ -129,6 +129,15 @@ describe('problemInput', () => {
 		).toEqual(diagnostics());
 	});
 
+	it('drops the control characters the server refuses, keeping line breaks and tabs', () => {
+		expect(
+			problemInput(
+				{ kind: 'bug', summary: 'a\fb\u2028c', details: 'one\rtwo\r\nthree\v\tfour\u0000', attach: false },
+				diagnostics
+			)
+		).toEqual({ kind: 'bug', summary: 'abc', details: 'one\ntwo\nthree\tfour', diagnostics: null });
+	});
+
 	it('refuses texts over their limits', () => {
 		expect(
 			problemInput({ kind: 'bug', summary: 'x'.repeat(121), details: '', attach: false }, diagnostics)

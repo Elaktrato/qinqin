@@ -20,7 +20,9 @@ the Android app and the [browser add-on](Browser-Add-on) it is the same page of 
   account name, no address of a page, no study content. Unticked, the report carries none of it.
 
 Under the form, **Your reports** lists what the person sent: received, filed (with a link to the issue) or closed.
-One account can send 5 reports an hour and have 20 waiting that nobody has looked at yet.
+One account can send 5 reports an hour and have 20 waiting that nobody has looked at yet. The server keeps at most
+5,000 problem reports in all; once that is reached, new ones are refused until an administrator deletes old ones, so on
+a server with open sign-up, delete closed reports now and then.
 
 ## The inbox
 
