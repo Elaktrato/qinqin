@@ -86,6 +86,11 @@ jobs:
           if fetch "$base$(grep -oE '/prod-js/app\.min\.js[^"]*' "$work/download-en.html" | head -n 1)" "$work/app.js"; then
             echo 'Routes the site script names:'
             grep -oE '"/?api/[A-Za-z0-9_/.-]*"|"[^"]*dynpage[^"]*"|"[^"]*download[^"]*"' "$work/app.js" | sort -u | head -n 60 || true
+            echo 'How the script calls them:'
+            grep -oE '.{0,400}(downloadinfo|dynpage/getpage).{0,400}' "$work/app.js" || true
+          fi
+          if fetch "$base/api/export/downloadinfo" "$work/downloadinfo.json"; then
+            head -c 4000 "$work/downloadinfo.json"; echo
           fi
           if fetch "$base/api/dynpage/en/download" "$work/dynpage-en.json"; then
             sed -e 's#\\/#/#g; s#\\"#"#g' "$work/dynpage-en.json" >> "$work/download-en.html"
