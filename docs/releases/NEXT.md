@@ -32,6 +32,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   minute, has the provider that checks pronunciation write it down into your message to check and send, and the
   partner's answer to a spoken message is read aloud; every reply has a play button (new route
   `POST /api/hearing/transcribe`).
+- **A weekly coach.** Your week (Progress → Your week) now ends with **Next week**: a short plan from your own
+  data, the new words a day your study plan needs (or the study days to aim for), your leeches, the mistake notebook
+  and the kind of mistake your journal had most this week, each with a link. With an AI provider, **Write it up with
+  AI** turns it into a short note in your interface language.
 - **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
   30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
   you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.

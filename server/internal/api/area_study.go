@@ -145,6 +145,7 @@ func (s *studyAPI) routes() []route {
 		// Comprehension questions with the learner's own AI key (#235,
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
+		{"POST /api/weekly/coach", s.handleWeeklyCoach, accUser, nil, noTok, ownSelf},
 		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},
 		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok, ownObject},
 		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok, ownObject},

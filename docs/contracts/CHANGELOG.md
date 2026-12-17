@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Talk out loud with the AI partner (contract 193)
+## Talk out loud with the AI partner (contract 194)
 
 - **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
   60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
@@ -15,6 +15,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `uploads/intake.json`** gains the rule `transcribe`.
 - **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
   `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## The weekly coach (contract 193)
+
+- **`weekly/README.md`, "The coach"**: the current week ends with next week's points, derived and never stored: the
+  study plan's new words a day (or study days to aim for), the leeches, the mistake notebook and the week's journal
+  mistakes by category. Web `lib/weekly/coach.ts`.
+- **New route `POST /api/weekly/coach {language, facts, explanationLanguage?}`**: the caller's AI provider writes the
+  points up as a short note, `{provider, model, text}` (AI task `coach`); nothing stored but the usage row.
 
 ## Progress: recall by card type and known words over time (contract 192)
 
