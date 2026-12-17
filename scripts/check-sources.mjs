@@ -206,16 +206,28 @@ function imagesProblems(root, doc) {
 	return problems;
 }
 /**
+ * The dictionaries in other meaning languages that server/tools/glosspacks builds in the gloss-packs workflow
+ * (upstream is not reachable from every sandbox). No pin file: they are documented before the first CI build and
+ * become remote packs once their zips are pinned in plugins/data/remote-packs.tsv.
+ */
+export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
+/**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
  * pinned Tatoeba export, server/tools/wiktionary the character origins from
  * a pinned kaikki.org extract (#202) and scripts/fetch-wiktionary-pitch.sh the
  * Wiktionary pitch accents from a pinned Wikimedia dump of English Wiktionary
- * (#451, scripts/wiktionary-pitch.pin.json). The docs may name them while they are
+ * (#451, scripts/wiktionary-pitch.pin.json), and the gloss packs (GLOSS_PACKS). The docs may name them while they are
  * absent; once generated they are bundled packs and every rule applies, and
  * they must match their tool's pin (generatedProblems).
  */
-export const GENERATED_PACKS = ['zh-sentences-tatoeba', 'ja-sentences-tatoeba', 'han-origins-wiktionary', 'wiktionary-pitch'];
+export const GENERATED_PACKS = [
+	'zh-sentences-tatoeba',
+	'ja-sentences-tatoeba',
+	'han-origins-wiktionary',
+	'wiktionary-pitch',
+	...GLOSS_PACKS
+];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';
 /** The pin file of server/tools/wiktionary. */
