@@ -59,6 +59,7 @@ func (s *dictAPI) routes() []route {
 		// AI example sentences (#186): the caller's own AI key; no access tokens.
 		{"GET /api/entries/{id}/examples", s.handleGetExamples, accUser, nil, noTok, ownSelf},
 		{"POST /api/entries/{id}/examples", s.handleGenerateExamples, accUser, nil, noTok, ownSelf},
+		{"POST /api/entries/{id}/mnemonic", s.handleEntryMnemonic, accUser, nil, noTok, ownSelf},
 		{"POST /api/entries/{id}/examples/{draftId}/keep", s.handleKeepExample, accUser, nil, noTok, ownObject},
 		{"DELETE /api/entries/{id}/examples/{draftId}", s.handleDiscardExample, accUser, nil, noTok, ownObject},
 		{"DELETE /api/entries/{id}/sentences/{sentenceId}", s.handleDeleteOwnSentence, accUser, nil, noTok, ownObject},

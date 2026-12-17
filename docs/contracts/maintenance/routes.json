@@ -1590,6 +1590,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/mnemonic",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/sentences",
 			"class": "write"
 		},

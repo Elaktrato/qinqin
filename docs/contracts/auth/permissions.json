@@ -2591,6 +2591,12 @@
 			"owner": "object"
 		},
 		{
+			"pattern": "POST /api/entries/{id}/mnemonic",
+			"access": "user",
+			"token": null,
+			"owner": "self"
+		},
+		{
 			"pattern": "POST /api/entries/{id}/sentences",
 			"access": "user",
 			"token": {

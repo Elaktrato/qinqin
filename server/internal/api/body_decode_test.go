@@ -219,6 +219,7 @@ var bodyCases = []bodyCase{
 	{pattern: "POST /api/entries/bases", body: `{"ids":[{entry}],"with":["glosses"]}`},
 	{pattern: "POST /api/entries/frequency-ranks", body: `{"language":"zh","ids":[{entry}]}`},
 	{pattern: "POST /api/entries/{id}/examples", path: "/api/entries/{entry}/examples?workspace={wsB}", body: `{"level":"none","requestId":""}`},
+	{pattern: "POST /api/entries/{id}/mnemonic", path: "/api/entries/{entry}/mnemonic", body: `{"explanationLanguage":"xx"}`},
 	{pattern: "POST /api/entries/{id}/sentences", path: "/api/entries/{entry}/sentences", body: `{"hanzi":"","source":{"bookId":0,"chapter":0,"paragraph":0,"start":0,"end":0}}`},
 	{pattern: "PUT /api/entries/{id}", path: "/api/entries/{entry}", body: `{"written":"","readings":[{"type":"pinyin","value":"xue2 xi2"}]}`,
 		lenient: true},
