@@ -79,7 +79,6 @@
 	"practice.hearPitch.choice": "{kind}, {drop}",
 	"practice.hearPitch.choices": "Pitch patterns",
 	"practice.hearPitch.description": "Listen to a Japanese word with no text and pick its pitch-accent pattern. Needs a pitch-accent pack.",
-	"practice.hearPitch.label": "{word} ({kind})",
 	"practice.hearPitch.or": " or ",
 	"practice.hearPitch.right": "Right: {answer}.",
 	"practice.hearPitch.title": "Hear the pitch",

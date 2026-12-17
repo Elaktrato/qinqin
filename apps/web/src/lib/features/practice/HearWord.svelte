@@ -32,6 +32,9 @@
 	let clips = $state.raw<AudioClip[]>([]);
 	let loaded = $state(false);
 	let voiceAvailable = $state(false);
+	// Whether this device was asked for a voice yet (the "no voice" line waits for it).
+	let probed = $state(false);
+	let destroyed = false;
 	let mine = false;
 
 	const view = $derived(buttonState({ clips, speakText: speak, deviceVoice, voiceAvailable, ai, natural }));
@@ -47,7 +50,8 @@
 		clips = [];
 		loaded = false;
 		const settle = (found: AudioClip[]) => {
-			if (entryId !== id) return;
+			// A late answer for a word that is gone (another word, answered, the page left) plays nothing.
+			if (destroyed || entryId !== id) return;
 			clips = found;
 			loaded = true;
 			void play();
@@ -59,7 +63,13 @@
 	});
 
 	onMount(() => {
-		void probeVoice(lang).then(() => (voiceAvailable = hasDeviceVoice(lang)));
+		void probeVoice(lang).then(
+			() => {
+				voiceAvailable = hasDeviceVoice(lang);
+				probed = true;
+			},
+			() => (probed = true)
+		);
 		if (typeof speechSynthesis === 'undefined') return;
 		const refresh = () => (voiceAvailable = hasDeviceVoice(lang, speechSynthesis.getVoices()));
 		refresh();
@@ -68,6 +78,7 @@
 	});
 
 	onDestroy(() => {
+		destroyed = true;
 		if (mine) session.player.stop();
 	});
 </script>
@@ -78,7 +89,7 @@
 			{t('practice.hear.play')}
 		</Button>
 		<Button variant="secondary" onclick={() => void play(0.75)}>{t('practice.hear.slower')}</Button>
-	{:else if loaded}
+	{:else if loaded && probed}
 		<p class="none">{t('practice.hear.noVoice')}</p>
 	{/if}
 </div>

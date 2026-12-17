@@ -52,11 +52,14 @@ shows with its reading and you can play it again.
 
 - **Hear the tones** has the tone pairs' items and words (the 20 two-syllable patterns, your deck words first, then the
   HSK list), with its own schedule per pair: knowing 3-4 on the page and by ear are trained apart. Mark the two tones
-  as in the tone-pair drill (the boxes say *Syllable 1* and *Syllable 2* until you answer); the grading follows the
-  same Tones settings, so a tone changed by tone sandhi counts by default, which is what you hear.
+  as in the tone-pair drill (the boxes say *Syllable 1* and *Syllable 2* until you answer). By ear both the dictionary
+  tones and the tones as spoken (tone sandhi) count, whatever **Grade spoken tones** says: a word without its own
+  recording is played syllable by syllable, in its dictionary tones. The round summary and the mistake notebook name
+  a pair by its tones only, so they never give away the next word.
 - **Hear the pitch** needs a pitch-accent pack (the bundled `wiktionary-pitch`, or another the admin installs).
   Its items are the four kinds of pattern, heiban, atamadaka, nakadaka and odaka, each practised with words of 2 to 6
-  morae of that kind: words from your decks first (your newest 500 cards), then the installed JLPT list. The
+  morae of that kind with a single kana reading: words from your decks first (your newest 500 cards), then the
+  installed JLPT list. The
   question says how many morae the word has and offers every pattern of that length, drawn as the pitch-accent lines
   draw them (a line over the high morae, a hook where it drops, a slot for a following particle); a tap answers. A
   word with more than one accent in the pack takes any of them. Said alone, a heiban word and an odaka word sound the

@@ -142,7 +142,10 @@ export function pairItems(
 		const ids = new Set(words.map((w) => w.entryId));
 		for (const w of level.get(key) ?? []) if (!ids.has(w.entryId)) words.push(w);
 		if (words.length === 0) continue;
-		out.push({ key, data: { words, next: (count.get(key) ?? 0) % words.length } });
+		// The hear-the-tones drill walks the words from the other end, so a round that mixes both drills (the weakest
+		// round, the notebook's) seldom shows a word on the page that it then plays.
+		const n = (count.get(key) ?? 0) % words.length;
+		out.push({ key, data: { words, next: drill === TONE_PAIRS_DRILL ? n : words.length - 1 - n } });
 	}
 	return out;
 }

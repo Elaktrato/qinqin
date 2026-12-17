@@ -79,7 +79,6 @@
 	"practice.hearPitch.choice": "{kind}, {drop}",
 	"practice.hearPitch.choices": "Patrones de acento",
 	"practice.hearPitch.description": "Escucha una palabra japonesa sin texto y elige su patrón de acento tonal. Necesita un paquete de acento tonal.",
-	"practice.hearPitch.label": "{word} ({kind})",
 	"practice.hearPitch.or": " o ",
 	"practice.hearPitch.right": "Correcto: {answer}.",
 	"practice.hearPitch.title": "Escuchar el acento tonal",

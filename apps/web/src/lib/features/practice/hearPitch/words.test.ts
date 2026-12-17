@@ -61,10 +61,8 @@ describe('wordOf', () => {
 			fromDeck: true
 		});
 	});
-	it('speaks the reading when the entry has more than one kana reading', () => {
-		expect(wordOf(row(5, '上手', 'じょうず', ['じょ', 'う', 'ず'], [3], ['odaka'], 2), false)?.speak).toBe(
-			'じょうず'
-		);
+	it('skips an entry with more than one kana reading (a recording names no reading)', () => {
+		expect(wordOf(row(5, '上手', 'じょうず', ['じょ', 'う', 'ず'], [3], ['odaka'], 2), false)).toBeNull();
 	});
 	it('skips a word without pitch and one of a single mora', () => {
 		expect(wordOf(NONE, true)).toBeNull();

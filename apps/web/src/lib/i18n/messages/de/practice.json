@@ -79,7 +79,6 @@
 	"practice.hearPitch.choice": "{kind}, {drop}",
 	"practice.hearPitch.choices": "Tonhöhenmuster",
 	"practice.hearPitch.description": "Hör ein japanisches Wort ohne Text und wähle sein Tonhöhenmuster. Braucht ein Tonhöhenakzent-Paket.",
-	"practice.hearPitch.label": "{word} ({kind})",
 	"practice.hearPitch.or": " oder ",
 	"practice.hearPitch.right": "Richtig: {answer}.",
 	"practice.hearPitch.title": "Tonhöhe hören",

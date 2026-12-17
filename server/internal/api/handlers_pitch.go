@@ -51,7 +51,7 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	list, err := s.entryPitch(r.Context(), e)
+	list, err := s.entryPitch(r.Context(), e, nil)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
@@ -64,7 +64,10 @@ func (s *dictAPI) handleEntryPitch(w http.ResponseWriter, r *http.Request) {
 // language that matches each (pitch.Lookup); never nil. GET
 // /api/entries/{id}/pitch serves it, and POST /api/entries/bases with
 // "with": ["pitch"] for many entries at once.
-func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry) ([]pitchReading, error) {
+//
+// packs are the installed pitch packs (pitch.List) when the caller listed
+// them once for many entries; nil lists them for this entry.
+func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry, packs []pitch.PackInfo) ([]pitchReading, error) {
 	word := pitch.Word{Language: e.Language, UK: e.UK}
 	for _, f := range e.Forms {
 		word.Forms = append(word.Forms, f.Text)
@@ -78,7 +81,7 @@ func (s *dictAPI) entryPitch(ctx context.Context, e *lexicon.Entry) ([]pitchRead
 	if len(word.Readings) == 0 {
 		return out, nil
 	}
-	found, err := pitch.Lookup(ctx, s.db, word)
+	found, err := pitch.LookupIn(ctx, s.db, word, packs)
 	if err != nil {
 		return nil, err
 	}

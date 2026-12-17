@@ -12,7 +12,8 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 vi.mock('#lib/api/schemes.ts', () => ({ getSchemes: vi.fn(), getSchemeEntries: vi.fn() }));
 vi.mock('#lib/api/pitch.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/pitch.ts')>()),
-	getEntriesPitch: vi.fn()
+	getEntriesPitch: vi.fn(),
+	getPitchPacks: vi.fn()
 }));
 vi.mock('#lib/api/audio.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/api/audio.ts')>()),
@@ -20,7 +21,7 @@ vi.mock('#lib/api/audio.ts', async (importOriginal) => ({
 }));
 
 import type { EntryBase, StudyEventBody } from '#lib/api/types.ts';
-import { getEntriesPitch, type EntryWithPitch } from '#lib/api/pitch.ts';
+import { getEntriesPitch, getPitchPacks, type EntryWithPitch } from '#lib/api/pitch.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { drillAnswersOf } from '#lib/studycore/drills.ts';
@@ -96,6 +97,17 @@ beforeEach(() => {
 		}
 	]);
 	vi.mocked(getSchemeEntries).mockResolvedValue(LEVEL.map((r) => r.base));
+	vi.mocked(getPitchPacks).mockResolvedValue([
+		{
+			packId: 'kanjium',
+			name: 'Kanjium',
+			version: '1',
+			language: 'ja',
+			license: 'CC BY-SA 4.0',
+			attribution: 'x',
+			notice: ''
+		}
+	]);
 	vi.mocked(getEntriesPitch).mockImplementation(async (ids) =>
 		[HASHI, ...LEVEL].filter((r, i, all) => ids.includes(r.base.id) && all.indexOf(r) === i)
 	);
@@ -164,5 +176,13 @@ describe('the hear-the-pitch drill', () => {
 		]);
 		expect(screen.getByText(/^Counts as right: alone, heiban and odaka sound the same/)).toBeTruthy();
 		expect(screen.getByText('橋', { selector: '.written' })).toBeTruthy();
+	});
+
+	it('has no items and asks about no word without a Japanese pitch pack', async () => {
+		vi.mocked(getPitchPacks).mockResolvedValue([]);
+		show('');
+		const link = await screen.findByRole('link', { name: /^Hear the pitch/ });
+		expect(within(link).queryByText('3 new')).toBeNull();
+		expect(getEntriesPitch).not.toHaveBeenCalled();
 	});
 });

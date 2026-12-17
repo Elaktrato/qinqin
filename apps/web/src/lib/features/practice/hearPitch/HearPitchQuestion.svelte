@@ -7,11 +7,8 @@
 	// not remounted between items.
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
-	import { getEntryAudio, type AudioClip } from '#lib/api/audio.ts';
-	import { headwordClips } from '#lib/audio/button.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import PitchAccentLine from '#lib/aids/PitchAccentLine.svelte';
-	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { useSession } from '#lib/context/context.ts';
 	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import { pitchKindName as kindName, pitchLine } from '#lib/pitch/lines.ts';
@@ -34,20 +31,13 @@
 	const choices = $derived(choicesOf(n));
 
 	let result = $state<PitchCheck | null>(null);
-	let clips = $state.raw<AudioClip[]>([]);
 	const hidden = $derived(result === null && !answered);
 
 	// A new word: the component is not remounted, so it forgets the last answer itself.
 	$effect(() => {
 		const id = word.entryId;
+		void id;
 		result = null;
-		clips = [];
-		void getEntryAudio(session.caches.audio, id).then(
-			(res) => {
-				if (word.entryId === id) clips = headwordClips(res);
-			},
-			() => {}
-		);
 	});
 
 	function choose(choice: PitchChoice): void {
@@ -81,13 +71,10 @@
 	const rightNames = $derived(choices.filter(rightOf).map(nameOf).join(t('practice.hearPitch.or')));
 </script>
 
-{#if hidden}
-	<HearWord entryId={word.entryId} speak={word.speak} lang={word.language} {deviceVoice} />
-{:else}
-	<div class="word">
-		<p class="written" lang={textLang}>{word.written}</p>
-		<PlayButton {clips} speakText={word.speak} lang={word.language} {deviceVoice} label={word.written} />
-	</div>
+<!-- Stays for the whole question, so an answer does not cut the word off. -->
+<HearWord entryId={word.entryId} speak={word.speak} lang={word.language} {deviceVoice} />
+{#if !hidden}
+	<p class="written" lang={textLang}>{word.written}</p>
 	<PitchAccentLine {readings} />
 {/if}
 <p class="ask">{t('practice.hearPitch.ask', { count: n })}</p>
@@ -105,7 +92,7 @@
 				class:right
 				class:wrong={chosen && result !== null && !result.correct}
 				aria-pressed={chosen}
-				aria-disabled={!hidden}
+				disabled={!hidden}
 				aria-label={nameOf(choice)}
 				data-downstep={choice.downstep}
 				data-right={right ? 'true' : undefined}
@@ -145,12 +132,6 @@
 </p>
 
 <style>
-	.word {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: var(--space-2);
-	}
 	.written {
 		margin: 0;
 		font-family: var(--font-hanzi);
@@ -182,7 +163,7 @@
 		font: inherit;
 		cursor: pointer;
 	}
-	.choice[aria-disabled='true'] {
+	.choice:disabled {
 		cursor: default;
 	}
 	.choice:focus-visible {
@@ -190,10 +171,10 @@
 		outline-offset: var(--focus-ring-offset);
 	}
 	.choice.right {
-		border: 2px solid var(--good);
+		border-color: var(--good);
 	}
 	.choice.wrong {
-		border: 2px solid var(--bad);
+		border-color: var(--bad);
 	}
 	.line {
 		display: inline-flex;

@@ -80,7 +80,8 @@
 
 	function check(): void {
 		if (answered || result !== null) return;
-		const checked = checkPair(text, word, toneSettings.gradeSpoken);
+		// By ear, the citation tones count too: a word without its own recording plays its syllables' clips.
+		const checked = checkPair(text, word, !listen && toneSettings.gradeSpoken);
 		if (checked === null) {
 			problem = t('practice.tonePairs.notTwo');
 			return;
@@ -128,15 +129,19 @@
 		result === null
 			? ''
 			: pairText(
-					toneSettings.gradeSpoken
+					toneSettings.gradeSpoken && !listen
 						? (result.verdict.spoken ?? [])
 						: (result.verdict.best ?? []).map((s) => s.tone)
 				)
 	);
 </script>
 
-{#if hidden}
+{#if listen}
+	<!-- Stays for the whole question, so an answer does not cut the word off. -->
 	<HearWord entryId={word.entryId} speak={word.written} lang={word.language} {deviceVoice} />
+	{#if !hidden}
+		<p class="written" lang={textLang}>{word.written}</p>
+	{/if}
 {:else}
 	<div class="word">
 		<p class="written" lang={textLang}>{word.written}</p>
@@ -145,7 +150,9 @@
 {/if}
 <p class="ask">{listen ? t('practice.hearTones.ask') : t('practice.tonePairs.ask')}</p>
 <p class="grading">
-	{toneSettings.gradeSpoken ? t('practice.tonePairs.gradesSpoken') : t('practice.tonePairs.gradesCitation')}
+	{toneSettings.gradeSpoken && !listen
+		? t('practice.tonePairs.gradesSpoken')
+		: t('practice.tonePairs.gradesCitation')}
 </p>
 
 <div class="entry">

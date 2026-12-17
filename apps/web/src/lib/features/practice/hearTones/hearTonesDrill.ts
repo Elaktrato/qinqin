@@ -5,7 +5,7 @@
 
 import { t } from '#lib/i18n/index.ts';
 import { drillAppliesTo } from '../applies';
-import { loadPairItems, type PairItemData } from '../tonePairs/words';
+import { loadPairItems } from '../tonePairs/words';
 import type { DrillDef } from '../types';
 import HearTonesQuestion from './HearTonesQuestion.svelte';
 
@@ -23,11 +23,7 @@ export const hearTonesDrill: DrillDef = {
 	appliesTo: drillAppliesTo(HEAR_TONES_DRILL),
 	items: ({ session, workspace, history }) =>
 		loadPairItems(session, workspace.language, history.cards, history.drillAnswers ?? [], HEAR_TONES_DRILL),
-	// The word asked and its pair by tone numbers, shown in the round's summary once it is answered.
-	label: (item) => {
-		const data = item.data as PairItemData | undefined;
-		const word = data?.words[data.next];
-		return word === undefined ? item.key : t('practice.tonePairs.label', { word: word.written, pair: item.key });
-	},
+	// The pair alone: the notebook names an item by the word it asks next, which a listening drill must not show.
+	label: (item) => item.key,
 	question: HearTonesQuestion
 };

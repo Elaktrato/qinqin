@@ -79,7 +79,6 @@
 	"practice.hearPitch.choice": "{kind}、{drop}",
 	"practice.hearPitch.choices": "アクセントの型",
 	"practice.hearPitch.description": "文字なしで日本語の単語を聞き、アクセントの型を選びます。アクセントのパックが必要です。",
-	"practice.hearPitch.label": "{word}（{kind}）",
 	"practice.hearPitch.or": "または",
 	"practice.hearPitch.right": "正解：{answer}",
 	"practice.hearPitch.title": "アクセントの聞き取り",

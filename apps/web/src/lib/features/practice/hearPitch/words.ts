@@ -4,7 +4,7 @@
 // level (JLPT N5 first), until every kind has PITCH_WORDS. The pitch comes with the bases (POST /api/entries/bases with
 // "with": ["pitch"]). Nothing is bundled.
 
-import { getEntriesPitch, type EntryWithPitch } from '#lib/api/pitch.ts';
+import { getEntriesPitch, getPitchPacks, type EntryWithPitch } from '#lib/api/pitch.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import type { PitchKind } from '#lib/pitch/pitch.ts';
@@ -42,7 +42,7 @@ export interface PitchWord {
 	kind: PitchKind;
 	/** The pack the pitch comes from (credited with its licence when the answer shows the line). */
 	source: { packId: string; name: string; license: string };
-	/** What a voice speaks: the written form when the entry has one kana reading, else the reading. */
+	/** What a voice speaks: the written form (the entry has one kana reading). */
 	speak: string;
 	fromDeck: boolean;
 }
@@ -59,11 +59,12 @@ export type PitchWords = Map<PitchKind, PitchWord[]>;
 /** wordOf: the drill's word of an entry, or null without a usable pitch (none, too few or too many morae). */
 export function wordOf(row: EntryWithPitch, fromDeck: boolean): PitchWord | null {
 	const { base, pitch } = row;
+	// One kana reading only: a recording names no reading, so another one could be played than the one graded.
+	if (base.readings.filter((r) => r.type === 'kana').length !== 1) return null;
 	const first = pitch.find((r) => r.accents.length > 0);
 	if (first === undefined) return null;
 	const n = first.morae.length;
 	if (n < MIN_MORAE || n > MAX_MORAE) return null;
-	const kanaReadings = base.readings.filter((r) => r.type === 'kana').length;
 	return {
 		entryId: base.id,
 		written: base.written,
@@ -73,7 +74,7 @@ export function wordOf(row: EntryWithPitch, fromDeck: boolean): PitchWord | null
 		downsteps: [...new Set(first.accents.map((a) => a.downstep))],
 		kind: first.accents[0].kind,
 		source: first.source,
-		speak: kanaReadings <= 1 ? base.written : first.reading,
+		speak: base.written,
 		fromDeck
 	};
 }
@@ -179,13 +180,19 @@ export function pitchItems(
 	return out;
 }
 
-/** loadPitchItems: the drill's items for a workspace (its cards' words, then the level list's). */
+/**
+ * loadPitchItems: the drill's items for a workspace (its cards' words, then the level list's); none, and no word
+ * asked about, while the server has no pitch pack of the language (a failed list is not taken for none).
+ */
 export async function loadPitchItems(
 	session: Session,
 	language: string,
 	cards: readonly StudyCard[],
 	answers: readonly DrillAnswer[]
 ): Promise<DrillItem<PitchItemData>[]> {
+	const primary = language.trim().toLowerCase().split(/[-_]/)[0];
+	const packs = await getPitchPacks().catch(() => null);
+	if (packs !== null && !packs.some((p) => p.language === primary)) return [];
 	const [deck, level] = await Promise.all([
 		deckWords(session, cards).catch((): PitchWords => new Map()),
 		levelWords(session, language).catch((): PitchWords => new Map())
