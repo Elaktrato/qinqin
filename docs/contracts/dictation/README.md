@@ -28,7 +28,8 @@ missed item is in the mistake notebook like every drill item.
    are words, with their offsets in code points, the first candidate's entry, the reading and `function`. Between
    matches, and for the whole sentence when segmentation fails (offline), a run of letters, digits and marks is one
    word, except that every Han or kana character (and ー 々 〆), with the combining marks after it (a decomposed
-   dakuten, a variation selector), is a word of its own. Everything else (punctuation,
+   dakuten, a variation selector), is a word of its own. Combining marks alone (right after a match, say) join the
+   word they follow, or are not a word when none comes before them. Everything else (punctuation,
    symbols, spaces) is not a word and is never scored. Matches that overlap an earlier one or leave the text are
    ignored.
 2. **Normalising** (both sides): NFKC, lower case, katakana as hiragana, and only `\p{L}`, `\p{N}` and `\p{M}`
@@ -51,8 +52,8 @@ missed item is in the mistake notebook like every drill item.
    else the word is missed, else the typed character is extra.
 5. **Result.** `pieces` (the sentence in order: a word with `heard` true or false, the text between words with
    `heard` null), `extra` (the extra characters, normalised), `extraTyped` (the same characters as typed, for display: the
-   answer's own characters, NFC, whose normalised characters are all extra, in runs of neighbouring characters joined
-   by one space; `extra` when the answer does not normalise character by character as it does whole), `heard` and `total` (characters), `grade`, and
+   answer's own characters, NFC, with at least one extra normalised character, in runs of neighbouring characters
+   joined by one space, where a mark or format character (`\p{M}`, `\p{Cf}`) that normalises to nothing stays in the run; `extra` when the answer does not normalise character by character as it does whole), `heard` and `total` (characters), `grade`, and
    `missedEntries`: the entries of the missed words that are not function words, once each, in sentence order.
 
 Web: `apps/web/src/lib/features/practice/dictation/check.contract.test.ts`.

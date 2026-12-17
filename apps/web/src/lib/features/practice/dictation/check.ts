@@ -47,6 +47,7 @@ export const HARD_SHARE = 0.8;
 const KATAKANA = /[ァ-ヶ]/g;
 const NOT_SCORED = /[^\p{L}\p{N}\p{M}]|\p{Variation_Selector}/gu;
 const MARK = /\p{M}/u;
+const INVISIBLE = /[\p{M}\p{Cf}]/u;
 const WORD_CHAR = /[\p{L}\p{N}\p{M}]/u;
 // The scripts written without spaces: one character is one word where the segmenter found none.
 const UNSPACED = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー々〆]/u;
@@ -176,7 +177,28 @@ export function dictationSpans(text: string, matches: readonly SegmentMatch[]): 
 		at = m.end;
 	}
 	gap(at, points.length);
-	return { points, spans };
+	return { points, spans: withMarks(points, spans) };
+}
+
+/**
+ * withMarks: a word span of combining marks only (a decomposed dakuten after a segmenter match) joins the word before
+ * it when they touch; with no word before it, it is not a word.
+ */
+function withMarks(points: readonly string[], spans: Span[]): Span[] {
+	const out: Span[] = [];
+	for (const span of spans) {
+		const marks = span.token !== null && points.slice(span.start, span.end).every((c) => MARK.test(c));
+		if (!marks) {
+			out.push(span);
+			continue;
+		}
+		const last = out.at(-1);
+		if (last?.token && last.end === span.start) {
+			const surface = points.slice(last.start, span.end).join('');
+			out[out.length - 1] = { ...last, end: span.end, token: { ...last.token, surface } };
+		} else out.push({ ...span, token: null });
+	}
+	return out;
 }
 
 /**
@@ -249,8 +271,9 @@ export function checkDictation(text: string, matches: readonly SegmentMatch[], a
 }
 
 /**
- * typedRuns: the answer's own characters whose normalised characters are all unused, as runs of neighbouring
- * characters (anything else between them, a space included, ends a run) joined by a space. Null when the answer does
+ * typedRuns: the answer's own characters with at least one unused normalised character, as runs of neighbouring
+ * characters (a mark or format character that normalises to nothing stays in a run; anything else between them, a space included,
+ * ends a run) joined by a space. Null when the answer does
  * not normalise character by character the way it does as a whole (a composed sequence): the caller shows `extra`.
  */
 function typedRuns(answer: string, typed: readonly string[], used: readonly boolean[]): string | null {
@@ -263,9 +286,10 @@ function typedRuns(answer: string, typed: readonly string[], used: readonly bool
 		const piece = normaliseDictationText(c);
 		whole += piece;
 		const n = Array.from(piece).length;
-		const extra = n > 0 && used.slice(k, k + n).every((u) => !u);
+		const extra = n > 0 && used.slice(k, k + n).some((u) => !u);
 		k += n;
-		if (extra) run += c;
+		// A mark or format character that normalises to nothing (a variation selector, a joiner) stays in a run.
+		if (extra || (n === 0 && run !== '' && INVISIBLE.test(c))) run += c;
 		else if (run !== '') {
 			runs.push(run);
 			run = '';
