@@ -122,3 +122,20 @@ func TestStoryNeedsAKey(t *testing.T) {
 		t.Fatalf("without a key: %d", r.StatusCode)
 	}
 }
+
+// A learner without room for the longest story is refused before the provider is called: a paid story is never lost.
+func TestStoryQuotaIsCheckedBeforeTheCall(t *testing.T) {
+	e := newJournalEnv(t, ai.Fake{}, true)
+	if _, err := e.db.Exec(`INSERT INTO user_storage_quotas (user_id, books_bytes, updated_at)
+		SELECT id, 2000, 't' FROM users WHERE username = 'root'`); err != nil {
+		t.Fatal(err)
+	}
+	r := e.post(t, "/api/reader/story", storyBody(e.ws, "学校", "老师"))
+	if r.StatusCode != 413 {
+		t.Fatalf("over the quota = %d", r.StatusCode)
+	}
+	var calls int
+	if err := e.db.QueryRow(`SELECT COUNT(*) FROM ai_calls WHERE kind = 'story'`).Scan(&calls); err != nil || calls != 0 {
+		t.Fatalf("provider calls = %d, %v", calls, err)
+	}
+}

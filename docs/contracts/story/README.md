@@ -36,7 +36,8 @@ key chosen as for every AI call, `ai-server/`).
 - `topic`: optional, at most `maxTopicRunes` code points (400); the story follows it when it is suitable.
 - `explanationLanguage`: the language of the title's translation, as for comprehension (English when left out).
 - The story is written in the workspace's language; 404 `workspace_not_found` for a workspace that is not the
-  caller's. A learner over their storage quota is refused before the provider call (413 `quota_exceeded`).
+  caller's. A learner without room in their storage quota for the longest story the checks allow is refused before the
+  provider call (413 `quota_exceeded`); a story the provider wrote is always kept.
 
 The answer is `201 {book, used, missed, provider, model}`: `book` is the new library book (source `story`, a random
 source id, one chapter titled as the book, a paragraph per story paragraph, `author` the title's translation,

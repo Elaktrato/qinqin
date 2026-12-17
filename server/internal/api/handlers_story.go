@@ -2,7 +2,6 @@ package api
 
 import (
 	"context"
-	"encoding/json"
 	"net/http"
 	"strings"
 	"unicode/utf8"
@@ -26,6 +25,10 @@ const (
 	maxStoryBody = 16 << 10
 	// storySource is the source of a book written from due words.
 	storySource = "story"
+	// maxStoryStoredBytes bounds the stored chapter of any story the checks
+	// let through: story.MaxTextRunes and a title at 6 bytes a rune (a JSON
+	// escape such as \u003c is the longest form) plus the paragraphs' JSON.
+	maxStoryStoredBytes = (story.MaxTextRunes+story.MaxTitleRunes)*6 + story.MaxParagraphs*32 + 256
 )
 
 var (
@@ -115,8 +118,9 @@ func (s *studyAPI) handleStory(w http.ResponseWriter, r *http.Request) {
 		libraryError(w, r, err)
 		return
 	}
-	// A learner at the limit is refused before the provider is paid.
-	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, 1) {
+	// A learner without room for the longest story is refused before the
+	// provider is paid; a story that was paid for is always kept.
+	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, maxStoryStoredBytes) {
 		return
 	}
 	written := make([]string, len(words))
@@ -151,14 +155,6 @@ func (s *studyAPI) handleStory(w http.ResponseWriter, r *http.Request) {
 		chapter.Paragraphs = append(chapter.Paragraphs, library.Paragraph{{Text: p}})
 	}
 	chapters := []library.Chapter{chapter}
-	stored, err := json.Marshal(chapters)
-	if err != nil {
-		writeInternal(w, r, err)
-		return
-	}
-	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, int64(len(stored))) {
-		return
-	}
 	book, err := store.Create(r.Context(), library.Book{
 		UserID:      u.ID,
 		WorkspaceID: in.WorkspaceID,
