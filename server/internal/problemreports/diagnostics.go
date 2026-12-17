@@ -94,22 +94,28 @@ func (d *Diagnostics) check() error {
 	return nil
 }
 
-// encodeDiagnostics is the stored JSON of d (nil: none).
+// encodeDiagnostics is the stored JSON of d (nil: none). Errors that each pass their own check can still add up to
+// more than MaxDiagnosticsBytes; the oldest are dropped until the rest fit, so a report is never refused for them.
 func encodeDiagnostics(d *Diagnostics) (any, error) {
 	if d == nil {
 		return nil, nil
 	}
-	var buf bytes.Buffer
-	enc := json.NewEncoder(&buf)
-	enc.SetEscapeHTML(false) // < and > of a scrubbed message stay one byte each
-	if err := enc.Encode(d); err != nil {
-		return nil, fmt.Errorf("encode diagnostics: %w", err)
+	for {
+		var buf bytes.Buffer
+		enc := json.NewEncoder(&buf)
+		enc.SetEscapeHTML(false) // < and > of a scrubbed message stay one byte each
+		if err := enc.Encode(d); err != nil {
+			return nil, fmt.Errorf("encode diagnostics: %w", err)
+		}
+		out := bytes.TrimSpace(buf.Bytes())
+		if len(out) <= MaxDiagnosticsBytes {
+			return string(out), nil
+		}
+		if len(d.Errors) == 0 {
+			return nil, bad("the diagnostics are longer than %d bytes", MaxDiagnosticsBytes)
+		}
+		d.Errors = d.Errors[1:]
 	}
-	out := bytes.TrimSpace(buf.Bytes())
-	if len(out) > MaxDiagnosticsBytes {
-		return nil, bad("the diagnostics are longer than %d bytes", MaxDiagnosticsBytes)
-	}
-	return string(out), nil
 }
 
 // decodeDiagnostics reads stored JSON back; a row that does not decode shows none.

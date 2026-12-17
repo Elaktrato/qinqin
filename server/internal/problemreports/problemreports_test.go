@@ -158,20 +158,29 @@ func TestMarkdownQuotesThePersonsWords(t *testing.T) {
 	}
 }
 
-// Diagnostics whose stored JSON would pass the table's 8 KiB are refused as input, never a failed insert.
-func TestOversizedDiagnosticsAreRefused(t *testing.T) {
+// Diagnostics whose stored JSON would pass the table's 8 KiB lose their oldest errors until they fit: the report is
+// kept, never refused or a failed insert.
+func TestOversizedDiagnosticsDropOldestErrors(t *testing.T) {
 	s, ann := newStore(t)
 	errs := make([]RecentError, MaxErrors)
 	for i := range errs {
 		errs[i] = RecentError{At: "2026-12-17T09:00:00Z", Route: "/" + strings.Repeat("a", 199), Name: strings.Repeat("E", 64),
-			Message: strings.Repeat(`"`, 300)}
+			Message: strings.Repeat(`"`, 299) + string(rune('a'+i))}
 	}
 	in := Input{Kind: KindBug, Summary: "x", Diagnostics: &Diagnostics{Version: "v1", Client: "web", Language: "en", Errors: errs}}
-	if _, err := s.Submit(context.Background(), ann, in); !errors.Is(err, ErrInput) {
-		t.Fatalf("oversized diagnostics: %v, want ErrInput", err)
+	own, err := s.Submit(context.Background(), ann, in)
+	if err != nil {
+		t.Fatalf("oversized diagnostics: %v", err)
 	}
-	in.Diagnostics.Errors = errs[:2]
-	if _, err := s.Submit(context.Background(), ann, in); err != nil {
-		t.Fatalf("two errors: %v", err)
+	got, err := s.Get(context.Background(), own.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	kept := got.Report.Diagnostics.Errors
+	if len(kept) == 0 || len(kept) >= MaxErrors {
+		t.Fatalf("kept %d errors, want some but fewer than %d", len(kept), MaxErrors)
+	}
+	if last := kept[len(kept)-1].Message; !strings.HasSuffix(last, "j") {
+		t.Errorf("the newest error was dropped: last kept ends %q", last[len(last)-3:])
 	}
 }
