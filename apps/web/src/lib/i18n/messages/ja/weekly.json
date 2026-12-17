@@ -4,7 +4,7 @@
 	"weekly.coach.days": "{count, plural, other {来週は#日学習しましょう（今週：{active}日）。}}",
 	"weekly.coach.daysEvery": "毎日の学習を続けましょう。",
 	"weekly.coach.intro": "今週の学習から作った計画：ペース、苦手カード、間違いノート、日記。",
-	"weekly.coach.journal": "{count, plural, other {今週の日記の間違いは{category}が最も多くありました（#件）。次の日記でもう一度挑戦しましょう。}}",
+	"weekly.coach.journal": "{count, plural, other {今週の日記で最も多かった間違い：{category}（#件）。次の日記でもう一度挑戦しましょう。}}",
 	"weekly.coach.journalLink": "日記を開く",
 	"weekly.coach.leeches": "{count, plural, other {苦手カード#枚を見直しましょう。まずは{words}から。}}",
 	"weekly.coach.leechesLink": "苦手カードを表示",

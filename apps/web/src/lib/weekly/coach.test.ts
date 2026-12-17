@@ -76,17 +76,33 @@ describe('weeklyCoach', () => {
 });
 
 describe('correctionsByCategory', () => {
-	it('counts mistakes, not suggestions; an empty category is other', () => {
+	it('counts mistakes as the journal does: not suggestions, marked or gone ones; categories folded', () => {
+		const a = (id: string, kind: 'mistake' | 'suggestion', category: string, quote = '我') => ({
+			id,
+			kind,
+			category,
+			quote
+		});
 		expect(
 			correctionsByCategory([
-				[
-					{ kind: 'mistake', category: 'grammar' },
-					{ kind: 'suggestion', category: 'style' }
-				],
-				[
-					{ kind: 'mistake', category: '' },
-					{ kind: 'mistake', category: 'grammar' }
-				]
+				{
+					text: '我去学校。',
+					annotations: [
+						a('1', 'mistake', 'grammar'),
+						a('2', 'suggestion', 'style'),
+						a('3', 'mistake', 'spelling')
+					],
+					notMistakes: ['3']
+				},
+				{
+					text: '我很好。',
+					annotations: [
+						a('4', 'mistake', ''),
+						a('5', 'mistake', ' Grammar '),
+						a('6', 'mistake', 'grammar', '他')
+					],
+					notMistakes: []
+				}
 			])
 		).toEqual(
 			new Map([
@@ -101,7 +117,7 @@ describe('coachLine', () => {
 	it('says each point with where to act on it', () => {
 		expect(coachLine({ kind: 'plan', status: 'behind', perDay: 12, level: 'HSK 4', date: '2027-03-01' })).toEqual({
 			key: 'plan',
-			text: 'Start 12 new words a day to reach HSK 4 by 1 March.',
+			text: 'Start 12 new words a day to reach HSK 4 by 1 Mar 2027.',
 			link: { href: '/plan', label: 'Open the plan' }
 		});
 		expect(coachLine({ kind: 'days', active: 2, target: 3 }).text).toBe(
@@ -125,7 +141,7 @@ describe('coachLine', () => {
 		);
 		expect(coachLine({ kind: 'journal', category: 'word choice', count: 3 })).toEqual({
 			key: 'journal',
-			text: 'Most of your journal mistakes this week were in Word choice (3): try it again in your next entry.',
+			text: 'Your most frequent journal mistake this week: Word choice (3). Try it again in your next entry.',
 			link: { href: '/journal', label: 'Open the journal' }
 		});
 	});

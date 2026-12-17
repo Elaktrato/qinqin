@@ -21,7 +21,7 @@ export interface CoachLine {
 export function coachLine(item: CoachItem): CoachLine {
 	switch (item.kind) {
 		case 'plan': {
-			const date = formatDay(item.date, { day: 'numeric', month: 'long' });
+			const date = formatDay(item.date, { dateStyle: 'medium' });
 			const key =
 				item.status === 'behind'
 					? 'weekly.coach.planBehind'

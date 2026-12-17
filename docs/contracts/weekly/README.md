@@ -172,13 +172,16 @@ stored, most important first, each only when it has something to say:
 1. **The pace.** A study plan (`studyplan/`) with a target, status `behind`, `on-track` or `ahead` and a positive
    `words.perDay`: that many new words a day to the target's level and date. Otherwise the study days to aim for next
    week from this week's `daysActive.active` (clamped to 0–7): one more, at least 3; 7 from 6 on; at 7 the point says to keep studying every day.
-2. **Leeches** (`study/leeches.json`, `isLeech`: tagged `leech` or suspended as one) among the live cards: their
+2. **Leeches** (`study/leeches.json`, `isLeech`: tagged `leech` or suspended as one) among the live cards, with
+   flashcards on: their
    count and up to three distinct `written` forms in card order (each cut to 24 code points and an ellipsis).
 3. **The mistake notebook** (`notebook/`): its item count and the group with the most items (the first of equals in
    `NOTEBOOK_GROUPS` order).
-4. **The journal** (with the journal feature on): the reviews of the entries dated Monday … Sunday of the week, their
-   annotations of kind `mistake` counted by `category` (empty: `other`); the category with the most (the
-   alphabetically first of equals). An entry without a review, or a journal that cannot be read, counts nothing.
+4. **The journal** (with the journal feature on): the entries dated Monday … Sunday of the week that have a review;
+   their mistakes counted by category as the journal counts them (`journal/README.md`): annotations of kind
+   `mistake`, not one the follow-ups mark "not a mistake" (`notMistakes`), not one whose `quote` is no longer in the
+   entry's text; the category trimmed and lower-cased (empty: `other`). The category with the most (the alphabetically
+   first of equals) and its count. An entry without a review, or a journal that cannot be read, counts nothing.
 
 **The written version.** `POST /api/weekly/coach {language, facts, explanationLanguage?}` (signed in; the caller's AI
 provider and key, or the server's, `ai-server/`): `facts` are the points as the client words them (1–8 non-blank

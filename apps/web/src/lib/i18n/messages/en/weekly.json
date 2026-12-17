@@ -4,7 +4,7 @@
 	"weekly.coach.days": "{count, plural, one {Aim for # study day next week (this week: {active}).} other {Aim for # study days next week (this week: {active}).}}",
 	"weekly.coach.daysEvery": "Keep studying every day.",
 	"weekly.coach.intro": "A plan from your week: your pace, leeches, mistake notebook and journal.",
-	"weekly.coach.journal": "{count, plural, one {Your journal had # mistake in {category} this week: try it again in your next entry.} other {Most of your journal mistakes this week were in {category} (#): try it again in your next entry.}}",
+	"weekly.coach.journal": "{count, plural, one {Your journal had # mistake in {category} this week: try it again in your next entry.} other {Your most frequent journal mistake this week: {category} (#). Try it again in your next entry.}}",
 	"weekly.coach.journalLink": "Open the journal",
 	"weekly.coach.leeches": "{count, plural, one {Rework your leech: {words}.} other {Rework your # leeches, starting with {words}.}}",
 	"weekly.coach.leechesLink": "Show the leeches",

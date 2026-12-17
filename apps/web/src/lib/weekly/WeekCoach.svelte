@@ -49,6 +49,7 @@
 					pointsKey = key;
 					note = null;
 					error = '';
+					writing = false;
 				}
 				lines = next;
 			},
@@ -105,7 +106,7 @@
 		} catch (err) {
 			if (key === pointsKey) error = errorText(err, t('weekly.coach.writeFailed'));
 		} finally {
-			writing = false;
+			if (key === pointsKey) writing = false;
 		}
 	}
 </script>

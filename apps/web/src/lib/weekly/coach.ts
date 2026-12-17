@@ -37,7 +37,7 @@ export interface CoachInput {
 	plan: CoachPlan | null;
 	/** The days studied this week (the weekly summary's daysActive.active). */
 	active: number;
-	/** The live cards of the workspace. */
+	/** The live cards of the workspace; none with flashcards off (no leeches point). */
 	cards: readonly StudyCard[];
 	/** The mistake notebook now. */
 	notebook: readonly NotebookItem[];
@@ -112,20 +112,31 @@ export function weeklyCoach(input: CoachInput): CoachItem[] {
 
 /** One annotation as the coach reads it. */
 export interface CoachAnnotation {
+	id: string;
 	kind: 'mistake' | 'suggestion';
 	category: string;
+	quote: string;
+}
+
+/** A reviewed journal entry as the coach reads it: its text now, its review's annotations and the "not a mistake" marks. */
+export interface CoachEntry {
+	text: string;
+	annotations: readonly CoachAnnotation[];
+	notMistakes: readonly string[];
 }
 
 /**
- * correctionsByCategory: the mistakes (not the suggestions) of the week's reviewed entries by category; an empty
- * category counts as "other".
+ * correctionsByCategory: the mistakes of the week's reviewed entries by category, as the journal counts them: not the
+ * suggestions, not one marked "not a mistake", not one whose quote is no longer in the entry's text. The category is
+ * trimmed and lower-cased; an empty one counts as "other".
  */
-export function correctionsByCategory(reviews: readonly (readonly CoachAnnotation[])[]): Map<string, number> {
+export function correctionsByCategory(entries: readonly CoachEntry[]): Map<string, number> {
 	const out = new Map<string, number>();
-	for (const annotations of reviews) {
-		for (const a of annotations) {
-			if (a.kind !== 'mistake') continue;
-			const category = a.category.trim() === '' ? 'other' : a.category;
+	for (const entry of entries) {
+		const marked = new Set(entry.notMistakes);
+		for (const a of entry.annotations) {
+			if (a.kind !== 'mistake' || marked.has(a.id) || !entry.text.includes(a.quote)) continue;
+			const category = a.category.trim().toLowerCase() || 'other';
 			out.set(category, (out.get(category) ?? 0) + 1);
 		}
 	}

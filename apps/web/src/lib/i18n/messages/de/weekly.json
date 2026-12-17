@@ -4,7 +4,7 @@
 	"weekly.coach.days": "{count, plural, one {Nimm dir für nächste Woche # Lerntag vor (diese Woche: {active}).} other {Nimm dir für nächste Woche # Lerntage vor (diese Woche: {active}).}}",
 	"weekly.coach.daysEvery": "Lerne weiter jeden Tag.",
 	"weekly.coach.intro": "Ein Plan aus deiner Woche: dein Tempo, Problemkarten, Fehlerheft und Tagebuch.",
-	"weekly.coach.journal": "{count, plural, one {Dein Tagebuch hatte diese Woche # Fehler bei {category}: Versuch es im nächsten Eintrag noch einmal.} other {Die meisten Fehler in deinem Tagebuch waren diese Woche bei {category} (#): Versuch es im nächsten Eintrag noch einmal.}}",
+	"weekly.coach.journal": "{count, plural, one {Dein Tagebuch hatte diese Woche # Fehler bei {category}: Versuch es im nächsten Eintrag noch einmal.} other {Dein häufigster Tagebuchfehler diese Woche: {category} (#). Versuch es im nächsten Eintrag noch einmal.}}",
 	"weekly.coach.journalLink": "Tagebuch öffnen",
 	"weekly.coach.leeches": "{count, plural, one {Arbeite deine Problemkarte durch: {words}.} other {Arbeite deine # Problemkarten durch, zuerst {words}.}}",
 	"weekly.coach.leechesLink": "Problemkarten zeigen",

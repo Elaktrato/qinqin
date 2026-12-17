@@ -4,7 +4,7 @@
 	"weekly.coach.days": "{count, plural, one {Proponte # día de estudio la próxima semana (esta semana: {active}).} many {Proponte # de días de estudio la próxima semana (esta semana: {active}).} other {Proponte # días de estudio la próxima semana (esta semana: {active}).}}",
 	"weekly.coach.daysEvery": "Sigue estudiando todos los días.",
 	"weekly.coach.intro": "Un plan a partir de tu semana: tu ritmo, tarjetas difíciles, cuaderno de errores y diario.",
-	"weekly.coach.journal": "{count, plural, one {Tu diario tuvo # error de {category} esta semana: vuelve a intentarlo en tu próxima entrada.} many {La mayoría de los errores de tu diario esta semana fueron de {category} (#): vuelve a intentarlo en tu próxima entrada.} other {La mayoría de los errores de tu diario esta semana fueron de {category} (#): vuelve a intentarlo en tu próxima entrada.}}",
+	"weekly.coach.journal": "{count, plural, one {Tu diario tuvo # error de {category} esta semana: vuelve a intentarlo en tu próxima entrada.} many {Tu error más frecuente en el diario esta semana: {category} (#). Vuelve a intentarlo en tu próxima entrada.} other {Tu error más frecuente en el diario esta semana: {category} (#). Vuelve a intentarlo en tu próxima entrada.}}",
 	"weekly.coach.journalLink": "Abrir el diario",
 	"weekly.coach.leeches": "{count, plural, one {Repasa a fondo tu tarjeta difícil: {words}.} many {Repasa a fondo tus # de tarjetas difíciles, empezando por {words}.} other {Repasa a fondo tus # tarjetas difíciles, empezando por {words}.}}",
 	"weekly.coach.leechesLink": "Ver las tarjetas difíciles",
