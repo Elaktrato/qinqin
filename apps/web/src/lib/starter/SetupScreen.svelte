@@ -74,6 +74,9 @@
 
 	const session = useSession();
 	const app = useApp();
+	// The workspaces whose General deck card types and hidden drills this screen wrote (not state: never shown).
+	const wroteCards = new Set<number>();
+	const wroteDrills = new Set<number>();
 	let { deps: given }: { deps?: Partial<SetupDeps> } = $props();
 
 	const shell = isShell();
@@ -119,16 +122,21 @@
 			await session.workspaces.setSettings(ws, { [DICTIONARY_ORDER_KEY]: [...order] });
 		},
 		// A workspace that already has its own General deck settings or hidden drills (one Setup did not make, or a
-		// second run of Setup) keeps them: Setup only fills in what is not set yet.
+		// second run of Setup) keeps them: Setup only fills in what is not set yet, and rewrites what it wrote itself in
+		// this run (back to step 4 and other goals).
 		async saveCardTypes(ws, kinds) {
-			const data = await getStudyData(session.study, ws);
-			if (data.deckSettings?.[GENERAL_DECK_ID] !== undefined) return;
+			if (!wroteCards.has(ws)) {
+				const data = await getStudyData(session.study, ws);
+				if (data.deckSettings?.[GENERAL_DECK_ID] !== undefined) return;
+			}
 			await saveDeckCardTypes(session.study, ws, GENERAL_DECK_ID, kinds);
+			wroteCards.add(ws);
 		},
 		async setDrills(ws, shown) {
 			const settings = session.workspaces.list.find((w) => w.id === ws)?.settings;
-			if (settings !== undefined && PRACTICE_DRILLS_KEY in settings) return;
+			if (!wroteDrills.has(ws) && settings !== undefined && PRACTICE_DRILLS_KEY in settings) return;
 			await session.workspaces.setSettings(ws, drillsPatch(shown));
+			wroteDrills.add(ws);
 		},
 		saveAppearance: (change) => app.theme.save(change),
 		...given

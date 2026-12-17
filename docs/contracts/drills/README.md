@@ -131,7 +131,7 @@ boolean (`switches.json`). A drill it names with `false` leaves that workspace's
 weakest" round; any other value, or a drill it does not name, shows, so a drill added later shows until the learner
 hides it. A client writes it by merge patch, `false` to hide and `null` to show again. Setup writes it from the study
 goals the learner picks (the drills of no picked goal hidden) and Settings → Features switches one drill at a time.
-Hiding only hides: the answers given stay, count and keep their schedules, and the mistake notebook still names them.
+Hiding only hides: the answers given stay, count and keep their schedules, the mistake notebook still names them and the review forecast still counts their items; the Study hub's Practice count leaves them out. Setup writes the key only where a workspace has none yet (or where it wrote it itself in the same run).
 
 | File | Rule | Decoded by |
 | --- | --- | --- |

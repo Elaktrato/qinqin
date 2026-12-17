@@ -36,6 +36,15 @@ describe('Settings → Features, Practice drills', () => {
 		await waitFor(() => expect(setSettings).toHaveBeenCalledWith(12, { practiceDrills: { 'tone-pairs': null } }));
 	});
 
+	it('a switch whose save fails is drawn as stored again', async () => {
+		setSettings.mockRejectedValueOnce(new Error('offline'));
+		render(DrillSettings, { context: ctx.context });
+		const measure = screen.getByRole('switch', { name: 'Measure words' });
+		await fireEvent.click(measure);
+		await screen.findByRole('alert');
+		expect(screen.getByRole('switch', { name: 'Measure words' }).getAttribute('aria-checked')).toBe('true');
+	});
+
 	it('shows nothing for a language without drills', () => {
 		const es = { id: 14, language: 'es', name: '', settings: {} } as Workspace;
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [es], current: es }));

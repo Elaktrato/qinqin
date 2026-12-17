@@ -21,16 +21,22 @@
 	const hidden = $derived(hiddenDrills(workspace?.settings));
 	let saving = $state<string | null>(null);
 	let error = $state('');
+	// A switch flips itself on a tap: one that was not saved is drawn again from the stored settings.
+	let redraw = $state(0);
 
 	async function toggle(id: string, on: boolean): Promise<void> {
 		const ws = workspace;
-		if (ws === null || saving !== null) return;
+		if (ws === null || saving !== null) {
+			redraw++;
+			return;
+		}
 		saving = id;
 		error = '';
 		try {
 			await session.workspaces.setSettings(ws.id, drillsPatch({ [id]: on }));
 		} catch (err) {
 			error = errorText(err, t('settings.features.saveFailed'));
+			redraw++;
 		} finally {
 			saving = null;
 		}
@@ -41,14 +47,16 @@
 	<section class="drills" aria-labelledby="settings-drills">
 		<SectionHeading id="settings-drills" text={t('settings.features.drills.title')} />
 		<p class="hint">{t('settings.features.drills.hint')}</p>
-		{#each ids as id (id)}
-			<SwitchRow
-				label={t(DRILL_NAMES[id])}
-				checked={!hidden.has(id)}
-				disabled={saving === id}
-				onchange={(on) => void toggle(id, on)}
-			/>
-		{/each}
+		{#key redraw}
+			{#each ids as id (id)}
+				<SwitchRow
+					label={t(DRILL_NAMES[id])}
+					checked={!hidden.has(id)}
+					disabled={saving !== null}
+					onchange={(on) => void toggle(id, on)}
+				/>
+			{/each}
+		{/key}
 		{#if error}<p class="error" role="alert">{error}</p>{/if}
 	</section>
 {/if}
