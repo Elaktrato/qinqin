@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The activity heatmap has no type filter (contract 198)
+## The activity heatmap has no type filter (contract 209)
 
 - **Changed: the `activity-view` row** (`settings/README.md`, `settings/core-rows.json`) is `{version: 1, scope}`.
   The `hidden` list of activity types is gone: a client counts every type on the heatmap, ignores a `hidden`
