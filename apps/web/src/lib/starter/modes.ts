@@ -124,9 +124,11 @@ export function modeChoice(
 	for (const m of modes) if (m.group === 'area') areas[m.id] = on(m);
 	const drillModes = modes.filter((m) => m.group === 'drill');
 	// Practice follows its drills, unless the account stored its own Practice switch (always kept: not listed here).
-	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some(on);
 	// The AI switch belongs to no goal: on unless the learner switched it off (SetupModes shows it under the goals).
 	areas[AI_ID] = own[AI_MODE] ?? true;
+	// With AI off the AI drills are hidden, so they do not keep Practice on.
+	const counted = (m: Mode): boolean => areas[AI_ID] || !AI_DRILLS.includes(m.id);
+	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some((m) => counted(m) && on(m));
 	const cardTypes = OPT_IN_KINDS.filter((kind) => modes.some((m) => m.key === `card:${kind}` && on(m)));
 	return {
 		areas,
@@ -135,8 +137,7 @@ export function modeChoice(
 			const out: Record<string, boolean> = {};
 			// With AI off an AI drill is left unwritten: Practice hides it while AI is off, and it follows the goals
 			// again if AI is switched back on.
-			for (const m of drillModes)
-				if (drillApplies(m.id, [language]) && (areas[AI_ID] || !AI_DRILLS.includes(m.id))) out[m.id] = on(m);
+			for (const m of drillModes) if (drillApplies(m.id, [language]) && counted(m)) out[m.id] = on(m);
 			return out;
 		}
 	};

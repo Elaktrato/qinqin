@@ -1,6 +1,7 @@
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import { textHash } from '../textHash';
+import { testContext } from '#lib/testing/context.ts';
 import FollowupThread from './FollowupThread.svelte';
 import source from './FollowupThread.svelte?raw';
 import { FollowupsState, type FollowupsIo } from './followupsState.svelte';
@@ -81,6 +82,28 @@ const props = {
 };
 
 afterEach(cleanup);
+
+describe("FollowupThread with the learner's AI switch off", () => {
+	function aiOff() {
+		const ctx = testContext();
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		return ctx.context;
+	}
+
+	it('keeps the answers already given readable, with no Ask', async () => {
+		const fu = state({ load: async () => answeredDoc('a1', 't0') });
+		await fu.load();
+		render(FollowupThread, { props: { ...props, state: fu }, context: aiOff() });
+		expect(screen.getByText('Yes, <b>both</b> work.')).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Ask' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /^Ask/ })).toBeNull();
+	});
+
+	it('shows nothing for a thread with nothing in it', () => {
+		render(FollowupThread, { props: { ...props, state: state() }, context: aiOff() });
+		expect(screen.queryByTestId('followups-a1')).toBeNull();
+	});
+});
 
 describe('FollowupThread (#298)', () => {
 	it('asks, shows the answer as text marked as AI, keeps focus in the field and offers Not a mistake', async () => {

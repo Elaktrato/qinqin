@@ -119,8 +119,8 @@
 	let margin = $state<HTMLElement | null>(null);
 
 	const chars = $derived(codePoints(draft.text));
-	// The learner's AI switch (Settings → Features): off, no review, idea or follow-up control shows; a review made
-	// before stays readable.
+	// The learner's AI switch (Settings → Features): off, no review or idea control shows; a review made before, and
+	// the follow-up answers it got, stay readable (FollowupThread hides only its Ask).
 	const ai = $derived(aiOn(session.features.list));
 	const reviewGate = $derived(
 		aiButtonGate({ available: aiAvailable, banner: aiBanner, chars, forReview: true, off: !ai })
@@ -163,7 +163,7 @@
 		return () => state.dispose();
 	});
 	const askContext = $derived<AskContext | undefined>(
-		followups && ai
+		followups
 			? { state: followups, textOf: () => draft.text, available: aiAvailable, banner: aiBanner, providerNames }
 			: undefined
 	);
@@ -427,7 +427,7 @@
 					{phone}
 					sheetCount={sheetCorrections.length}
 					openId={openCorrectionId}
-					followups={ai ? followups : null}
+					{followups}
 					available={aiAvailable}
 					banner={aiBanner}
 					{providerNames}

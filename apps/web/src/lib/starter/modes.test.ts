@@ -107,6 +107,9 @@ describe('study modes (Setup step 4)', () => {
 		// AI off leaves the AI drills unwritten (Practice hides them while AI is off).
 		expect('translation' in modeChoice(zh, ['reading'], { [AI_MODE]: false }).drills('zh')).toBe(false);
 		expect(modeChoice(zh, ['reading'], {}).drills('zh').translation).toBe(true);
+		// Nor do they keep Practice on: Reading's only Chinese drill is translation.
+		expect(modeChoice(zh, ['reading'], { [AI_MODE]: false }).areas.practice).toBe(false);
+		expect(modeChoice(zh, ['reading'], {}).areas.practice).toBe(true);
 	});
 
 	it('a stored Practice switch wins over the drills', () => {

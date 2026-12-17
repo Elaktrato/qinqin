@@ -21,6 +21,7 @@
 	import { loadStudyHistory, onStudyChange, touches } from '#lib/studycore/data.ts';
 	import { drillStates } from '#lib/studycore/drills.ts';
 	import { notebookItems } from '#lib/studycore/notebook.ts';
+	import { withoutAiDrills } from '#lib/notebook/view.ts';
 	import { IconTile, KoiField, StudyAllButton } from '#lib/ui/index.ts';
 	import logoSource from '#lib/assets/qinqin-logo.svg?raw';
 
@@ -62,7 +63,7 @@
 				const hidden = hiddenDrills(ws.settings, ai);
 				const ids = availableDrillIds(ws.language, deviceStorage()).filter((id) => !hidden.has(id));
 				drills = drillsDue(drillStates(history.drillAnswers ?? [], ctx.clock), now, ids);
-				mistakes = notebookItems(history).length;
+				mistakes = withoutAiDrills(notebookItems(history), ai).length;
 			},
 			() => {
 				if (mine !== seq) return;
