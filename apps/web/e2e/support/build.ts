@@ -23,7 +23,7 @@ export const fixturePitch = resolve(here, '..', 'fixtures', 'pitch');
 export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation');
 /** Small CC-CEDICT and JMdict packs of nouns only the measure-word and counter spec installs (#179). */
 export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
-/** A one-word Korean pack: a language no drill applies to (the practice spec without a drill). */
+/** A one-word French pack: a language no drill applies to (the practice spec without a drill). */
 export const fixtureNoDrill = resolve(here, '..', 'fixtures', 'no-drill');
 
 /** The admin of every e2e instance; the password exists only in the throw-away data directory. */
