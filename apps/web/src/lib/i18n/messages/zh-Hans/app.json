@@ -145,7 +145,7 @@
 	"app.setup.modes.goal.reading": "读真实文本",
 	"app.setup.modes.goal.readingSub": "阅读器和新闻订阅、语法、填空句、翻译、活用",
 	"app.setup.modes.goal.words": "学单词",
-	"app.setup.modes.goal.wordsSub": "你的牌组、循序渐进的课程、量词和助数词",
+	"app.setup.modes.goal.wordsSub": "你的牌组和反向卡片、循序渐进的课程、量词和助数词",
 	"app.setup.modes.goal.writing": "写",
 	"app.setup.modes.goal.writingSub": "文字系统、形近字、带批改的日记",
 	"app.setup.modes.group.area": "功能区",

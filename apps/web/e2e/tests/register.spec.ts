@@ -7,7 +7,7 @@ import { expect, test } from '../support/fixtures';
 
 test.use({ signedIn: false });
 
-test('with registration open, a newcomer creates an account, sets it up in four steps and lands on Home', async ({
+test('with registration open, a newcomer creates an account, sets it up in five steps and lands on Home', async ({
 	page,
 	admin,
 	server

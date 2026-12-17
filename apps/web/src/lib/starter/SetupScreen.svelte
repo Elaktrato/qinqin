@@ -196,7 +196,7 @@
 	let own = $state<Record<string, boolean>>({});
 	// An area the account already switched itself (a stored row: an account that comes back to Setup, or a server's
 	// default profile) keeps that switch unless the learner changes it here, so the goals never flip a choice made
-	// before; Practice included. Read whenever shown or written, so a list that loads late still counts.
+	// before. A stored Practice switch is always kept (Setup lists drills, not Practice itself). Read whenever shown or written, so a list that loads late still counts.
 	const storedAreas = $derived(
 		Object.fromEntries(
 			session.features.account.filter((s) => s.updatedAt).map((s) => [`area:${s.id}`, s.enabled])
