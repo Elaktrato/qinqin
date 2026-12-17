@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
+  30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
+  you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning
@@ -180,6 +184,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   when the pad could not load the first character. Each character is checked and the answer marks the wrong ones. A new wiki
   page, [Accessibility](https://github.com/Elaktrato/qinqin/wiki/Accessibility), lists what qinqin offers, how to
   study without a mouse and the known limits.
+- **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
+  the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
+  **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
 
 ## Security
 

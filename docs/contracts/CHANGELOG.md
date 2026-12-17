@@ -5,13 +5,21 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Writing cards answered by typing (contract 192)
+## Writing cards answered by typing (contract 193)
 
 - **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
   typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
   the suggested grade and `meta`.
 - **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
   `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
+## Progress: recall by card type and known words over time (contract 192)
+
+- **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the
+  overall 30-day recall split by the card's kind (same scope, window, eligible reviews and floor of 10). Known words
+  over time is the known predicate's count at the end of each of the last 12 weeks (schedules replayed from the
+  reviews before each point, a mark from its row's `createdAt`), its last point now. Web `recallByKind`
+  (`decks/deckStats.ts`) and `lib/stats/knownOverTime.ts`. Nothing stored changes.
 
 ## Dictionaries in the learner's own language (contract 191)
 
