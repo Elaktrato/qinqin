@@ -2,6 +2,7 @@
 	// One feed's articles (/reader/feeds?feed=): the feed as the server read it (kept there half an hour; Refresh
 	// asks again), each article with its date, its summary and "Full text" when the feed carries the whole article,
 	// and Read (into the library, then open it) or Open for one read before. Add keeps the feed in Your feeds.
+	import { untrack } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDate } from '#lib/i18n/format.ts';
@@ -32,22 +33,30 @@
 	const title = $derived(feed ? feedName(feed.title, feed.url) : feedName('', url));
 	const site = $derived(feed ? safeHttpUrl(feed.siteUrl) : '');
 
+	// The latest load wins: an earlier answer never overwrites a later Refresh.
+	let loadSeq = 0;
+
 	async function load(refresh: boolean): Promise<void> {
+		const seq = ++loadSeq;
 		loading = true;
 		loadError = '';
 		try {
-			feed = await readFeed(url, refresh);
+			const answer = await readFeed(url, refresh);
+			if (seq === loadSeq) feed = answer;
 		} catch (err) {
-			loadError = apiErrorMessage(err, 'feed');
+			if (seq === loadSeq) loadError = apiErrorMessage(err, 'feed');
 		} finally {
-			loading = false;
+			if (seq === loadSeq) loading = false;
 		}
 	}
 
+	// Once per feed and workspace (the parent keys this view on both): saving the feed list replaces the workspace
+	// object, which must not load the feed again.
 	$effect(() => {
-		void load(false);
+		const id = untrack(() => workspace.id);
+		void untrack(() => load(false));
 		let stale = false;
-		listBooks(workspace.id).then(
+		listBooks(id).then(
 			(list) => {
 				if (!stale) books = feedBooks(list);
 			},

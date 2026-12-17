@@ -9,7 +9,9 @@ import (
 	"encoding/hex"
 	"encoding/xml"
 	"errors"
+	"io"
 	"net/url"
+	"slices"
 	"strings"
 	"time"
 	"unicode"
@@ -65,51 +67,64 @@ type Item struct {
 // Full reports whether the item's own text is long enough to be read as the article.
 func (it Item) Full() bool { return it.Chars >= FullTextMin }
 
-type rssItem struct {
-	Title       string `xml:"title"`
-	Link        string `xml:"link"`
-	GUID        string `xml:"guid"`
-	PubDate     string `xml:"pubDate"`
-	Date        string `xml:"http://purl.org/dc/elements/1.1/ date"`
-	Description string `xml:"description"`
-	Encoded     string `xml:"http://purl.org/rss/1.0/modules/content/ encoded"`
+// The namespaces a feed's fields are read in: RSS 2.0 and 0.91 have none, RSS 1.0 and 0.90 their own; an element of
+// another namespace with the same local name (media:title, atom:link, itunes:summary) is not the field.
+const (
+	nsRSS1    = "http://purl.org/rss/1.0/"
+	nsRSS090  = "http://my.netscape.com/rdf/simple/0.9/"
+	nsAtom    = "http://www.w3.org/2005/Atom"
+	nsContent = "http://purl.org/rss/1.0/modules/content/"
+	nsDC      = "http://purl.org/dc/elements/1.1/"
+)
+
+var (
+	rssSpaces  = []string{"", nsRSS1, nsRSS090}
+	atomSpaces = []string{nsAtom, ""}
+)
+
+// rawEl is one element as written: its name with its namespace, attributes, direct text and inner markup.
+type rawEl struct {
+	XMLName xml.Name
+	Attrs   []xml.Attr `xml:",any,attr"`
+	Text    string     `xml:",chardata"`
+	Inner   string     `xml:",innerxml"`
 }
 
-type rssChannel struct {
-	Title string    `xml:"title"`
-	Link  []string  `xml:"link"`
-	Items []rssItem `xml:"item"`
+func (e rawEl) attr(name string) string {
+	for _, a := range e.Attrs {
+		if a.Name.Local == name {
+			return a.Value
+		}
+	}
+	return ""
 }
 
-type rssDoc struct {
-	Channel rssChannel `xml:"channel"`
-	// RSS 0.90 and 1.0 (RDF) keep the items beside the channel.
-	Items []rssItem `xml:"item"`
+// rawNode is an item or entry: its child elements in order.
+type rawNode struct {
+	Children []rawEl `xml:",any"`
 }
 
-type atomLink struct {
-	Rel  string `xml:"rel,attr"`
-	Href string `xml:"href,attr"`
-	Type string `xml:"type,attr"`
+// first is the first child named local in one of spaces.
+func (n rawNode) first(local string, spaces []string) rawEl {
+	for _, c := range n.Children {
+		if c.XMLName.Local == local && slices.Contains(spaces, c.XMLName.Space) {
+			return c
+		}
+	}
+	return rawEl{}
 }
 
-type atomText struct {
-	Type  string `xml:"type,attr"`
-	Text  string `xml:",chardata"`
-	Inner string `xml:",innerxml"`
-}
-
-// html returns the text as HTML: escaped HTML is unescaped by the decoder already, XHTML is its markup, plain text
-// is escaped with its lines as paragraphs.
-func (t atomText) html() string {
-	switch strings.ToLower(strings.TrimSpace(t.Type)) {
+// atomHTML returns an Atom text construct as HTML: escaped HTML is unescaped by the decoder already, XHTML is its
+// markup, plain text is escaped with its lines as paragraphs.
+func atomHTML(e rawEl) string {
+	switch strings.ToLower(strings.TrimSpace(e.attr("type"))) {
 	case "html", "text/html":
-		return t.Text
+		return e.Text
 	case "xhtml", "application/xhtml+xml":
-		return t.Inner
+		return e.Inner
 	}
 	var b strings.Builder
-	for _, line := range strings.Split(t.Text, "\n") {
+	for _, line := range strings.Split(e.Text, "\n") {
 		if line = strings.TrimSpace(line); line != "" {
 			b.WriteString("<p>" + html.EscapeString(line) + "</p>")
 		}
@@ -117,113 +132,146 @@ func (t atomText) html() string {
 	return b.String()
 }
 
-type atomEntry struct {
-	Title     atomText   `xml:"title"`
-	ID        string     `xml:"id"`
-	Links     []atomLink `xml:"link"`
-	Published string     `xml:"published"`
-	Updated   string     `xml:"updated"`
-	Summary   atomText   `xml:"summary"`
-	Content   atomText   `xml:"content"`
-}
-
-type atomDoc struct {
-	Title   atomText    `xml:"title"`
-	Links   []atomLink  `xml:"link"`
-	Entries []atomEntry `xml:"entry"`
-}
-
 // Parse reads an RSS or Atom document fetched from base (the address after redirects; relative links resolve
-// against it). ErrNotFeed: no feed root, or a document that does not decode.
+// against it). Items are decoded one at a time, and those past MaxItems are skipped unread. ErrNotFeed: no feed
+// root, or a document that does not decode.
 func Parse(data []byte, base string) (Feed, error) {
 	baseURL, _ := url.Parse(base)
 	d := xml.NewDecoder(bytes.NewReader(data))
 	d.Strict = false
 	d.Entity = xml.HTMLEntity
 	d.CharsetReader = charset.NewReaderLabel
+	var (
+		f      Feed
+		format string
+		stack  []string
+	)
 	for {
 		tok, err := d.Token()
+		if err == io.EOF {
+			break
+		}
 		if err != nil {
 			return Feed{}, ErrNotFeed
 		}
-		start, ok := tok.(xml.StartElement)
-		if !ok {
+		switch t := tok.(type) {
+		case xml.EndElement:
+			if len(stack) > 0 {
+				stack = stack[:len(stack)-1]
+			}
 			continue
-		}
-		switch strings.ToLower(start.Name.Local) {
-		case "rss", "rdf":
-			var doc rssDoc
-			if err := d.DecodeElement(&doc, &start); err != nil {
+		case xml.StartElement:
+			local := strings.ToLower(t.Name.Local)
+			if len(stack) == 0 {
+				switch local {
+				case "rss", "rdf":
+					format = "rss"
+				case "feed":
+					format = "atom"
+				default:
+					return Feed{}, ErrNotFeed
+				}
+				stack = append(stack, local)
+				continue
+			}
+			parent := stack[len(stack)-1]
+			handled, err := f.element(d, &t, format, parent, baseURL)
+			if err != nil {
 				return Feed{}, ErrNotFeed
 			}
-			return fromRSS(doc, baseURL), nil
-		case "feed":
-			var doc atomDoc
-			if err := d.DecodeElement(&doc, &start); err != nil {
-				return Feed{}, ErrNotFeed
+			if !handled {
+				stack = append(stack, local)
 			}
-			return fromAtom(doc, baseURL), nil
 		}
+	}
+	if format == "" {
 		return Feed{}, ErrNotFeed
 	}
+	return f, nil
 }
 
-func fromRSS(doc rssDoc, base *url.URL) Feed {
-	f := Feed{Title: clip(plain(doc.Channel.Title), MaxTitle)}
-	for _, l := range doc.Channel.Link {
-		if f.SiteURL = resolve(base, l); f.SiteURL != "" {
-			break
+// element reads the start element t if it is part of the feed (an item, an entry, the feed's title or link) and
+// reports whether it consumed it.
+func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent string, base *url.URL) (bool, error) {
+	local := t.Name.Local
+	switch {
+	case format == "rss" && local == "item" && (parent == "channel" || parent == "rdf"),
+		format == "atom" && local == "entry" && parent == "feed" && slices.Contains(atomSpaces, t.Name.Space):
+		if len(f.Items) >= MaxItems {
+			return true, d.Skip()
 		}
+		var n rawNode
+		if err := d.DecodeElement(&n, t); err != nil {
+			return true, err
+		}
+		if format == "rss" {
+			f.Items = append(f.Items, rssItem(n, base))
+		} else {
+			f.Items = append(f.Items, atomEntry(n, base))
+		}
+		return true, nil
+	case format == "rss" && parent == "channel" && (local == "title" || local == "link") && slices.Contains(rssSpaces, t.Name.Space),
+		format == "atom" && parent == "feed" && (local == "title" || local == "link") && slices.Contains(atomSpaces, t.Name.Space):
+		var e rawEl
+		if err := d.DecodeElement(&e, t); err != nil {
+			return true, err
+		}
+		switch {
+		case local == "title" && f.Title == "" && format == "rss":
+			f.Title = clip(plain(e.Text), MaxTitle)
+		case local == "title" && f.Title == "":
+			f.Title = clip(plain(atomHTML(e)), MaxTitle)
+		case local == "link" && f.SiteURL == "" && format == "rss":
+			f.SiteURL = resolve(base, e.Text)
+		case local == "link" && f.SiteURL == "":
+			f.SiteURL = alternate([]rawEl{e}, base)
+		}
+		return true, nil
 	}
-	items := doc.Channel.Items
-	if len(items) == 0 {
-		items = doc.Items
-	}
-	for _, it := range items {
-		if len(f.Items) == MaxItems {
-			break
-		}
-		content := it.Encoded
-		if strings.TrimSpace(content) == "" {
-			content = it.Description
-		}
-		date := it.PubDate
-		if date == "" {
-			date = it.Date
-		}
-		f.Items = append(f.Items, item(it.GUID, it.Title, resolve(base, it.Link), date, it.Description, content))
-	}
-	return f
+	return false, nil
 }
 
-func fromAtom(doc atomDoc, base *url.URL) Feed {
-	f := Feed{Title: clip(plain(doc.Title.html()), MaxTitle), SiteURL: alternate(doc.Links, base)}
-	for _, e := range doc.Entries {
-		if len(f.Items) == MaxItems {
-			break
-		}
-		content := e.Content.html()
-		summary := e.Summary.html()
-		if strings.TrimSpace(content) == "" {
-			content = summary
-		}
-		if strings.TrimSpace(summary) == "" {
-			summary = content
-		}
-		date := e.Published
-		if date == "" {
-			date = e.Updated
-		}
-		f.Items = append(f.Items, item(e.ID, e.Title.html(), alternate(e.Links, base), date, summary, content))
+func rssItem(n rawNode, base *url.URL) Item {
+	description := n.first("description", rssSpaces).Text
+	content := n.first("encoded", []string{nsContent}).Text
+	if strings.TrimSpace(content) == "" {
+		content = description
 	}
-	return f
+	date := n.first("pubDate", rssSpaces).Text
+	if strings.TrimSpace(date) == "" {
+		date = n.first("date", []string{nsDC}).Text
+	}
+	return item(n.first("guid", rssSpaces).Text, n.first("title", rssSpaces).Text,
+		resolve(base, n.first("link", rssSpaces).Text), date, description, content)
 }
 
-// alternate is an Atom element's rel="alternate" (or rel-less) link.
-func alternate(links []atomLink, base *url.URL) string {
+func atomEntry(n rawNode, base *url.URL) Item {
+	var links []rawEl
+	for _, c := range n.Children {
+		if c.XMLName.Local == "link" && slices.Contains(atomSpaces, c.XMLName.Space) {
+			links = append(links, c)
+		}
+	}
+	content := atomHTML(n.first("content", atomSpaces))
+	summary := atomHTML(n.first("summary", atomSpaces))
+	if strings.TrimSpace(content) == "" {
+		content = summary
+	}
+	if strings.TrimSpace(summary) == "" {
+		summary = content
+	}
+	date := n.first("published", atomSpaces).Text
+	if strings.TrimSpace(date) == "" {
+		date = n.first("updated", atomSpaces).Text
+	}
+	return item(n.first("id", atomSpaces).Text, atomHTML(n.first("title", atomSpaces)), alternate(links, base), date, summary, content)
+}
+
+// alternate is the first rel="alternate" (or rel-less) link of Atom link elements.
+func alternate(links []rawEl, base *url.URL) string {
 	for _, l := range links {
-		if rel := strings.ToLower(strings.TrimSpace(l.Rel)); rel == "" || rel == "alternate" {
-			if u := resolve(base, l.Href); u != "" {
+		if rel := strings.ToLower(strings.TrimSpace(l.attr("rel"))); rel == "" || rel == "alternate" {
+			if u := resolve(base, l.attr("href")); u != "" {
 				return u
 			}
 		}

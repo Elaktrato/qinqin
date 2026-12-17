@@ -15,8 +15,10 @@ const (
 	RefreshAfter = time.Minute
 	// MaxBytes caps a feed document.
 	MaxBytes = 4 << 20
-	// maxEntries caps the cache.
-	maxEntries = 500
+	// maxEntries caps the cache's feeds, maxPerUser one user's and maxCacheBytes their text.
+	maxEntries    = 500
+	maxPerUser    = 16
+	maxCacheBytes = 64 << 20
 	// Accept is the Accept header of a feed fetch.
 	Accept = "application/rss+xml, application/atom+xml, application/rdf+xml;q=0.9, application/xml;q=0.8, text/xml;q=0.8, text/html;q=0.5, */*;q=0.1"
 )
@@ -60,16 +62,19 @@ type cacheKey struct {
 
 type entry struct {
 	feed Feed
-	url  string
 	at   time.Time
+	size int
 }
 
-// Cache keeps fetched feeds in memory per user and address (the one asked for and the one read after redirects).
-// A feed may carry a private address with a token, so it is never shared between users.
+// Cache keeps fetched feeds in memory per user, under the address they were read from, with the address asked for
+// as an alias. A feed may carry a private address with a token, so it is never shared between users. It holds at
+// most maxPerUser feeds a user, maxEntries in all and about maxCacheBytes of text; the oldest go first.
 type Cache struct {
-	mu  sync.Mutex
-	now func() time.Time
-	m   map[cacheKey]entry
+	mu    sync.Mutex
+	now   func() time.Time
+	feeds map[cacheKey]*entry
+	alias map[cacheKey]string
+	total int
 }
 
 // NewCache returns an empty cache on the clock now (nil: time.Now).
@@ -77,7 +82,7 @@ func NewCache(now func() time.Time) *Cache {
 	if now == nil {
 		now = time.Now
 	}
-	return &Cache{now: now, m: map[cacheKey]entry{}}
+	return &Cache{now: now, feeds: map[cacheKey]*entry{}, alias: map[cacheKey]string{}}
 }
 
 // Get returns the feed fetched for user from raw, the address it was read from and when it was fetched, while it
@@ -85,7 +90,11 @@ func NewCache(now func() time.Time) *Cache {
 func (c *Cache) Get(user int64, raw string, refresh bool) (Feed, string, time.Time, bool) {
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	e, ok := c.m[cacheKey{user, raw}]
+	final := raw
+	if a, ok := c.alias[cacheKey{user, raw}]; ok {
+		final = a
+	}
+	e, ok := c.feeds[cacheKey{user, final}]
 	if !ok {
 		return Feed{}, "", time.Time{}, false
 	}
@@ -93,7 +102,7 @@ func (c *Cache) Get(user int64, raw string, refresh bool) (Feed, string, time.Ti
 	if age >= TTL || (refresh && age >= RefreshAfter) {
 		return Feed{}, "", time.Time{}, false
 	}
-	return e.feed, e.url, e.at, true
+	return e.feed, final, e.at, true
 }
 
 // Put keeps a feed fetched for user from raw (read from final) and returns the time it was kept.
@@ -101,31 +110,75 @@ func (c *Cache) Put(user int64, raw, final string, feed Feed) time.Time {
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	now := c.now()
-	if len(c.m) >= maxEntries-1 {
-		c.evict(now)
+	key := cacheKey{user, final}
+	if old, ok := c.feeds[key]; ok {
+		c.total -= old.size
 	}
-	e := entry{feed: feed, url: final, at: now}
-	c.m[cacheKey{user, raw}] = e
-	c.m[cacheKey{user, final}] = e
+	e := &entry{feed: feed, at: now, size: feedSize(feed)}
+	c.feeds[key] = e
+	c.total += e.size
+	if raw != final {
+		c.alias[cacheKey{user, raw}] = final
+	}
+	c.trim(user, now)
 	return now
 }
 
-// evict drops the expired entries and, if the cache is still full, the oldest ones down to three quarters.
-func (c *Cache) evict(now time.Time) {
-	for k, e := range c.m {
+// feedSize is about how many bytes a parsed feed holds.
+func feedSize(f Feed) int {
+	n := 1024 + len(f.Title) + len(f.SiteURL)
+	for _, it := range f.Items {
+		n += 256 + len(it.Key) + len(it.Title) + len(it.Link) + len(it.Summary) + len(it.Content)
+	}
+	return n
+}
+
+// trim drops the expired feeds, user's oldest beyond maxPerUser, and then the oldest of all while the cache is over
+// maxEntries or maxCacheBytes; aliases whose feed is gone go with it.
+func (c *Cache) trim(user int64, now time.Time) {
+	var mine []cacheKey
+	for k, e := range c.feeds {
 		if now.Sub(e.at) >= TTL {
-			delete(c.m, k)
+			c.drop(k)
+		} else if k.user == user {
+			mine = append(mine, k)
 		}
 	}
-	for len(c.m) > maxEntries*3/4 {
-		var oldest cacheKey
-		var at time.Time
-		first := true
-		for k, e := range c.m {
-			if first || e.at.Before(at) {
-				oldest, at, first = k, e.at, false
-			}
+	for len(mine) > maxPerUser {
+		i := c.oldest(mine)
+		c.drop(mine[i])
+		mine = append(mine[:i], mine[i+1:]...)
+	}
+	for len(c.feeds) > maxEntries || c.total > maxCacheBytes {
+		all := make([]cacheKey, 0, len(c.feeds))
+		for k := range c.feeds {
+			all = append(all, k)
 		}
-		delete(c.m, oldest)
+		if len(all) <= 1 {
+			break
+		}
+		c.drop(all[c.oldest(all)])
+	}
+	for k, final := range c.alias {
+		if _, ok := c.feeds[cacheKey{k.user, final}]; !ok {
+			delete(c.alias, k)
+		}
+	}
+}
+
+func (c *Cache) oldest(keys []cacheKey) int {
+	best := 0
+	for i, k := range keys {
+		if c.feeds[k].at.Before(c.feeds[keys[best]].at) {
+			best = i
+		}
+	}
+	return best
+}
+
+func (c *Cache) drop(k cacheKey) {
+	if e, ok := c.feeds[k]; ok {
+		c.total -= e.size
+		delete(c.feeds, k)
 	}
 }

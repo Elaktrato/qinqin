@@ -194,3 +194,17 @@ describe("A feed's articles", () => {
 		await waitFor(() => expect(settings.readerFeeds).toEqual({ feeds: [{ url: FEED.url, title: FEED.title }] }));
 	});
 });
+
+describe("A feed's articles after saving the feed", () => {
+	beforeEach(() => setUrl(feedHref(FEED.url)));
+
+	it('reads the feed once: Add does not load it again', async () => {
+		render(FeedsView, { context: ctx.context });
+		await screen.findByTestId('feed-items');
+		await fireEvent.click(screen.getByRole('button', { name: 'Add to your feeds' }));
+		await waitFor(() => expect(settings.readerFeeds).toBeDefined());
+		await screen.findByTestId('feed-items');
+		expect(readFeed).toHaveBeenCalledTimes(1);
+		expect(listBooks).toHaveBeenCalledTimes(1);
+	});
+});

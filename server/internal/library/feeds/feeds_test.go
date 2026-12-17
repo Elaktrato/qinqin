@@ -160,15 +160,40 @@ func TestCacheServesAFeedForItsUserUntilItExpires(t *testing.T) {
 func TestCacheStaysBounded(t *testing.T) {
 	now := time.Date(2026, 12, 17, 6, 0, 0, 0, time.UTC)
 	c := NewCache(func() time.Time { return now })
+	tick := func() { now = now.Add(time.Millisecond) }
+	// One user keeps at most maxPerUser feeds, the oldest go first.
+	for i := range maxPerUser + 3 {
+		tick()
+		c.Put(1, fmt.Sprintf("raw%d", i), fmt.Sprintf("u%d", i), Feed{})
+	}
+	if _, _, _, ok := c.Get(1, "raw0", false); ok {
+		t.Fatal("the oldest feed of the user is kept")
+	}
+	if _, _, _, ok := c.Get(1, fmt.Sprintf("raw%d", maxPerUser+2), false); !ok {
+		t.Fatal("the newest feed of the user is gone")
+	}
+	if len(c.alias) > maxPerUser {
+		t.Fatalf("%d aliases", len(c.alias))
+	}
+	// Many users: at most maxEntries feeds.
 	for i := range maxEntries * 2 {
-		now = now.Add(time.Millisecond)
-		c.Put(int64(i), "u", "u", Feed{})
+		tick()
+		c.Put(int64(100+i), "u", "u", Feed{})
 	}
-	if len(c.m) > maxEntries {
-		t.Fatalf("%d entries", len(c.m))
+	if len(c.feeds) > maxEntries {
+		t.Fatalf("%d feeds", len(c.feeds))
 	}
-	if _, _, _, ok := c.Get(int64(maxEntries*2-1), "u", false); !ok {
-		t.Fatal("the newest entry was evicted")
+	// Large feeds: about maxCacheBytes of text.
+	big := Feed{Items: []Item{{Content: strings.Repeat("字", 1<<20)}}}
+	for i := range 40 {
+		tick()
+		c.Put(int64(10000+i), "u", "u", big)
+	}
+	if c.total > maxCacheBytes {
+		t.Fatalf("%d bytes", c.total)
+	}
+	if _, _, _, ok := c.Get(10039, "u", false); !ok {
+		t.Fatal("the newest feed was evicted")
 	}
 }
 
@@ -227,5 +252,20 @@ func TestSuggestedLive(t *testing.T) {
 			}
 			t.Logf("%s: %q, %d items, %d with full text", s.ID, feed.Title, len(feed.Items), full)
 		})
+	}
+}
+
+func TestParseReadsFieldsOnlyInTheirNamespace(t *testing.T) {
+	doc := `<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom"><channel>
+<atom:link href="https://x.example/rss" rel="self"/><title>T</title><link>https://x.example/</link><media:title>M</media:title>
+<item><title>Real</title><link>https://x.example/a</link><atom:link href="https://x.example/related" rel="related"/><media:title>Media</media:title><media:description>no</media:description><description>yes</description></item>
+</channel></rss>`
+	feed, err := Parse([]byte(doc), "https://x.example/rss")
+	if err != nil || feed.Title != "T" || feed.SiteURL != "https://x.example/" {
+		t.Fatalf("%+v %v", feed, err)
+	}
+	it := feed.Items[0]
+	if it.Title != "Real" || it.Link != "https://x.example/a" || it.Summary != "yes" {
+		t.Fatalf("%+v", it)
 	}
 }

@@ -58,18 +58,20 @@ func (s *studyAPI) feedFetcher() *textimport.Fetcher {
 	return &textimport.Fetcher{Policy: s.importPolicy, MaxBytes: feeds.MaxBytes, Accept: feeds.Accept}
 }
 
-// loadFeed returns the caller's feed at raw from memory or, taking the user's import slot, from the network.
-// It writes the error response itself and reports false.
-func (s *studyAPI) loadFeed(w http.ResponseWriter, r *http.Request, userID int64, raw string, refresh bool) (feeds.Feed, string, time.Time, bool) {
+// loadFeed returns the caller's feed at raw from memory or from the network; a fetch takes the user's import slot
+// unless the caller holds it (held). It writes the error response itself and reports false.
+func (s *studyAPI) loadFeed(w http.ResponseWriter, r *http.Request, userID int64, raw string, refresh, held bool) (feeds.Feed, string, time.Time, bool) {
 	if feed, final, at, ok := s.feeds.Get(userID, raw, refresh); ok {
 		return feed, final, at, true
 	}
-	release, ok := s.imports.acquire(userID, 1)
-	if !ok {
-		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
-		return feeds.Feed{}, "", time.Time{}, false
+	if !held {
+		release, ok := s.imports.acquire(userID, 1)
+		if !ok {
+			writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
+			return feeds.Feed{}, "", time.Time{}, false
+		}
+		defer release()
 	}
-	defer release()
 	ctx, cancel := context.WithTimeout(r.Context(), 2*textimport.FetchTimeout+importTimeoutSlack)
 	defer cancel()
 	feed, final, err := feeds.Load(ctx, s.feedFetcher(), raw)
@@ -108,7 +110,7 @@ func (s *studyAPI) handleReadFeed(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "url required.")
 		return
 	}
-	feed, final, at, ok := s.loadFeed(w, r, u.ID, in.URL, in.Refresh)
+	feed, final, at, ok := s.loadFeed(w, r, u.ID, in.URL, in.Refresh, false)
 	if !ok {
 		return
 	}
@@ -157,7 +159,14 @@ func (s *studyAPI) handleImportFeedItem(w http.ResponseWriter, r *http.Request) 
 	if s.refuseOverQuota(w, r, u.ID, sourceBookRule, 1) {
 		return
 	}
-	feed, _, _, ok := s.loadFeed(w, r, u.ID, in.URL, false)
+	// The whole import holds the user's one import slot: the feed, the article's page and reading the text.
+	release, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
+		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
+		return
+	}
+	defer release()
+	feed, _, _, ok := s.loadFeed(w, r, u.ID, in.URL, false, true)
 	if !ok {
 		return
 	}
@@ -172,7 +181,7 @@ func (s *studyAPI) handleImportFeedItem(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusNotFound, "not_found", "This item is no longer in the feed.")
 		return
 	}
-	res, ok := s.readFeedItem(w, r, u.ID, *item, wsLang)
+	res, ok := s.readFeedItem(w, r, *item, wsLang)
 	if !ok {
 		return
 	}
@@ -201,9 +210,9 @@ func (s *studyAPI) handleImportFeedItem(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusCreated, book)
 }
 
-// readFeedItem reads an item's text: its own when it is whole, else its page (taking the import slot), else its
-// own however short. It writes the error response itself and reports false.
-func (s *studyAPI) readFeedItem(w http.ResponseWriter, r *http.Request, userID int64, item feeds.Item, wsLang string) (textimport.Result, bool) {
+// readFeedItem reads an item's text: its own when it is whole, else its page, else its own however short. The
+// caller holds the import slot. It writes the error response itself and reports false.
+func (s *studyAPI) readFeedItem(w http.ResponseWriter, r *http.Request, item feeds.Item, wsLang string) (textimport.Result, bool) {
 	if item.Full() {
 		res, err := textimport.FromHTML(item.Content, item.Title, wsLang)
 		if err != nil {
@@ -214,16 +223,10 @@ func (s *studyAPI) readFeedItem(w http.ResponseWriter, r *http.Request, userID i
 	}
 	pageErr := error(textimport.ErrEmpty)
 	if item.Link != "" {
-		release, ok := s.imports.acquire(userID, 1)
-		if !ok {
-			writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
-			return textimport.Result{}, false
-		}
 		ctx, cancel := context.WithTimeout(r.Context(), textimport.FetchTimeout+importTimeoutSlack)
 		im := textimport.Importer{Fetcher: &textimport.Fetcher{Policy: s.importPolicy}}
 		res, err := im.Import(ctx, textimport.Input{Kind: textimport.KindURL, URL: item.Link, Title: item.Title, WorkspaceLanguage: wsLang})
 		cancel()
-		release()
 		if err == nil {
 			return res, true
 		}
