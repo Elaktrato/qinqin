@@ -89,6 +89,11 @@ describe('study modes (Setup step 4)', () => {
 		});
 	});
 
+	it('a stored Practice switch wins over the drills', () => {
+		const zh = setupModes(['zh'], every);
+		expect(modeChoice(zh, ['words'], { 'area:practice': false }).areas.practice).toBe(false);
+	});
+
 	it('Practice is off when no drill is on, and not written when no drill applies', () => {
 		const zh = setupModes(['zh'], every);
 		expect(modeChoice(zh, ['writing'], { 'drill:look-alikes': false }).areas.practice).toBe(false);

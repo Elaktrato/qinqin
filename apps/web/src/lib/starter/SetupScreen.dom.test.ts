@@ -222,7 +222,10 @@ describe('Setup', () => {
 
 	it('step 4: an area the account switched before keeps its switch', async () => {
 		ctx.session.features.set({
-			list: [{ id: 'journal', enabled: true, updatedAt: '2026-12-01T00:00:00Z' }],
+			list: [
+				{ id: 'journal', enabled: true, updatedAt: '2026-12-01T00:00:00Z' },
+				{ id: 'practice', enabled: false, updatedAt: '2026-12-01T00:00:00Z' }
+			],
 			status: 'ready'
 		});
 		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws(12, 'zh')], current: ws(12, 'zh') }));
@@ -231,6 +234,7 @@ describe('Setup', () => {
 		await fireEvent.click(screen.getByRole('button', { name: 'Continue' }));
 		await waitFor(() => expect(goto).toHaveBeenCalledWith('/setup?step=5&ws=12'));
 		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('journal');
+		expect(deps.saveFeature.mock.calls.map((c) => c[0])).not.toContain('practice');
 	});
 
 	it('step 4: another goal and a mode switched by hand', async () => {

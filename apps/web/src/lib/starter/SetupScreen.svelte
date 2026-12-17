@@ -194,6 +194,15 @@
 	);
 	let goals = $state<Goal[]>([...DEFAULT_GOALS]);
 	let own = $state<Record<string, boolean>>({});
+	// An area the account already switched itself (a stored row: an account that comes back to Setup, or a server's
+	// default profile) keeps that switch unless the learner changes it here, so the goals never flip a choice made
+	// before; Practice included. Read whenever shown or written, so a list that loads late still counts.
+	const storedAreas = $derived(
+		Object.fromEntries(
+			session.features.account.filter((s) => s.updatedAt).map((s) => [`area:${s.id}`, s.enabled])
+		) as Record<string, boolean>
+	);
+	const ownModes = $derived({ ...storedAreas, ...own });
 	let customising = $state(false);
 
 	// Step 5: the look, from what is painted now; each change previewed until the step goes.
@@ -262,21 +271,6 @@
 	// default order stays).
 	$effect(() => {
 		if (step === 2 && !session.dictionaries.loaded) void session.dictionaries.ready();
-	});
-
-	// Step 4: an area the account already switched itself (a stored row: an account that comes back to Setup) keeps
-	// that switch unless the learner changes it here, so the goals never flip a choice made before.
-	let seeded = false;
-	$effect(() => {
-		if (step !== 4 || seeded || session.features.status !== 'ready') return;
-		seeded = true;
-		const kept: Record<string, boolean> = {};
-		for (const m of modes) {
-			if (m.group !== 'area') continue;
-			const row = session.features.account.find((s) => s.id === m.id);
-			if (row?.updatedAt) kept[m.key] = row.enabled;
-		}
-		own = { ...kept, ...own };
 	});
 
 	// Step 5: every choice is previewed, and leaving the step (Back, Continue, another page) drops the preview:
@@ -363,7 +357,7 @@
 				// Only a change of an area is written, so the account's switches must be known (not every one read as on).
 				if (session.features.status !== 'ready') await session.features.load();
 				if (session.features.status !== 'ready') throw new Error('feature switches not loaded');
-				const choice = modeChoice(modes, goals, own);
+				const choice = modeChoice(modes, goals, ownModes);
 				const current: Record<string, boolean> = {};
 				for (const id of Object.keys(choice.areas)) current[id] = featureEnabled(id, session.features.account);
 				await runWrites(
@@ -509,7 +503,7 @@
 			</section>
 		{/if}
 	{:else if step === 4}
-		<SetupModes {modes} bind:goals bind:own bind:open={customising} />
+		<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
 	{:else}
 		<SetupLook
 			{looks}

@@ -118,7 +118,8 @@ export function modeChoice(
 	const areas: Record<string, boolean> = {};
 	for (const m of modes) if (m.group === 'area') areas[m.id] = on(m);
 	const drillModes = modes.filter((m) => m.group === 'drill');
-	if (drillModes.length > 0) areas.practice = drillModes.some(on);
+	// Practice follows its drills, unless the learner's own switch (a stored one) says otherwise.
+	if (drillModes.length > 0) areas.practice = own['area:practice'] ?? drillModes.some(on);
 	const cardTypes = OPT_IN_KINDS.filter((kind) => modes.some((m) => m.key === `card:${kind}` && on(m)));
 	return {
 		areas,
