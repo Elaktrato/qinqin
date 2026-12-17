@@ -119,6 +119,7 @@ func (s *studyAPI) routes() []route {
 		// Was a recording understood (#430, docs/contracts/hearing/): transcribed and compared, nothing kept.
 		{"GET /api/hearing", s.handleHearingCapabilities, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/hearing", s.handleHearing, accUser, nil, noTok, ownWorkspace},
+		{"POST /api/hearing/transcribe", s.handleTranscribe, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/journal/photos", s.handleUploadPhoto, accUser, nil, noTok, ownWorkspace},
 		{"GET /api/journal/photos/{id}", s.handleGetPhoto, accUser, nil, noTok, ownObject},
 		{"PUT /api/journal/photos/{id}/keepalive", s.handlePhotoKeepalive, accUser, nil, noTok, ownObject},
@@ -149,6 +150,8 @@ func (s *studyAPI) routes() []route {
 		// docs/contracts/comprehension/): nothing stored.
 		{"POST /api/reader/comprehension", s.handleComprehension, accUser, nil, noTok, ownSelf},
 		{"POST /api/weekly/coach", s.handleWeeklyCoach, accUser, nil, noTok, ownSelf},
+		// A story from the due words (docs/contracts/story/): kept as a book of the workspace.
+		{"POST /api/reader/story", s.handleStory, accUser, nil, noTok, ownWorkspace},
 		{"POST /api/reader/comprehension/judge", s.handleComprehensionJudge, accUser, nil, noTok, ownSelf},
 		{"GET /api/translation/exercises/{id}", s.handleGetExercise, accUser, nil, noTok, ownObject},
 		{"DELETE /api/translation/exercises/{id}", s.handleDeleteExercise, accUser, nil, noTok, ownObject},

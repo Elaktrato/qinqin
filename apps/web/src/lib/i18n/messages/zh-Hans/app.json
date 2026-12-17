@@ -14,7 +14,7 @@
 	"app.firstRun.failure.timeout": "服务器未及时响应。",
 	"app.firstRun.failure.tls": "这部手机不信任该服务器的证书。请检查地址，或安装签发该证书的机构的证书（在手机的安全设置中）。",
 	"app.firstRun.failure.unreachable": "该地址上没有 qinqin 服务器响应。请检查拼写，或询问服务器的管理者。",
-	"app.firstRun.found": "找到 qinqin {version}。",
+	"app.firstRun.found": "找到 qinqin 服务器。",
 	"app.firstRun.intro": "qinqin 运行在服务器上：可以是你自己的、朋友的或学校的服务器。",
 	"app.firstRun.localNetwork.allow": "允许访问",
 	"app.firstRun.localNetwork.maybe": "如果此服务器在你的本地网络中，Android 只有在你允许后才会让 qinqin 访问它。",

@@ -1012,6 +1012,7 @@ export interface ApiAnswers {
 	'DELETE /api/groups/{id}/shared-books/{bookId}': void;
 	'GET /api/hearing': HearingCapabilities;
 	'POST /api/hearing': HearingAnswer;
+	'POST /api/hearing/transcribe': Transcription;
 	'GET /api/image-packs': ListImagePacksPackJSON[];
 	'GET /api/images/entries/{id}': {
 		picture: null;
@@ -1185,6 +1186,7 @@ export interface ApiAnswers {
 	};
 	'POST /api/reader/comprehension': ComprehensionAnswer;
 	'POST /api/reader/comprehension/judge': Verdict;
+	'POST /api/reader/story': StoryAnswer;
 	'GET /api/recognize': {
 		ai: Status;
 		ocr: {
@@ -1327,9 +1329,9 @@ export interface ApiAnswers {
 	};
 	'GET /api/version': {
 		app: string;
-		version: string;
 		contract: number;
 		bridge: BridgeView;
+		version?: string;
 		commit?: string;
 		buildDate?: string;
 	};
@@ -2061,6 +2063,13 @@ export interface ApiBodies {
 		expected: string;
 		quote: string;
 		answer: string;
+		explanationLanguage?: string;
+	};
+	'POST /api/reader/story': {
+		workspaceId: number;
+		level: string;
+		words: StoryWordIn[];
+		topic?: string;
 		explanationLanguage?: string;
 	};
 	'PUT /api/reminders/facts': Facts;
@@ -6006,6 +6015,19 @@ export interface StoredKey {
 	lastUsedAt?: string;
 }
 
+export interface StoryAnswer {
+	book: Book;
+	used: string[];
+	missed: string[];
+	provider: string;
+	model: string;
+}
+
+export interface StoryWordIn {
+	written: string;
+	reading?: string;
+}
+
 export interface Streak {
 	current: number;
 	todayDone: boolean;
@@ -6194,6 +6216,14 @@ export interface TokenInfo {
 export interface Total {
 	kind: string;
 	amount: number;
+}
+
+export interface Transcription {
+	text: string;
+	provider: string;
+	providerName: string;
+	model: string;
+	source: string;
 }
 
 export interface Unit {

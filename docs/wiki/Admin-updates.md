@@ -99,4 +99,4 @@ Mounting `/var/run/docker.sock` into qinqin would let anyone who takes over an a
 
 ## For other clients
 
-`GET /api/version` is public and tells a client that this is a qinqin server: `{app: "qinqin", version, contract, bridge}`; with a sign-in it also has `commit` and `buildDate`. The Android shell reads it on its first-run screen. The rules are in [docs/contracts/version](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/version).
+`GET /api/version` is public and tells a client that this is a qinqin server: `{app: "qinqin", contract, bridge}`; only with a sign-in does it also name the `version`, `commit` and `buildDate`, so a stranger cannot read which release (and which known bugs) a server runs. The Android shell reads it on its first-run screen. The rules are in [docs/contracts/version](https://github.com/Elaktrato/qinqin/tree/develop/docs/contracts/version).
