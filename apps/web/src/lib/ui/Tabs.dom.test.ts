@@ -50,7 +50,7 @@ describe('Tabs (in-page)', () => {
 	});
 });
 
-// The scrollable mode (#487): a long row (the activity types) is one line that scrolls sideways. jsdom has no
+// The scrollable mode (#487): a long row of kinds is one line that scrolls sideways. jsdom has no
 // layout: every tab is 100 px wide with a 20 px gap and the row shows 300 px, so tabs past the third are out of view.
 const LONG = ['Reviews', 'Practice', 'Reading', 'Journal', 'Writing', 'Grammar', 'Lessons'].map((label) => ({
 	id: label.toLowerCase(),
