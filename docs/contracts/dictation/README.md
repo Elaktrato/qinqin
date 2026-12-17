@@ -38,7 +38,8 @@ missed item is in the mistake notebook like every drill item.
    the part before their trailing kana (食), the lemma's trailing kana (べる) is taken off the reading's end and the
    surface's (べました) put on (たべました); a reading that already ends with the surface's trailing kana is taken as
    it is; otherwise the word has no kana form. Two stems change with the ending and take their own kana
-   instead: 来 (く before る and れば, こ before な, よ, さ, ら, い, ず and any other れ, else き: 来ます きます,
+   instead, alone or ending a compound (帰って来た かえってきた, 格好良かった かっこよかった; the reading must end
+   with くる, or いい or よい; 出来る できる is an ordinary verb): 来 (く before る and れば, こ before な, よ, さ, ら, い, ず and any other れ, else き: 来ます きます,
    来ない こない, 来い こい, 来れば くれば, 来れない これない) and 良 (always よ: 良かった よかった). A match through a compound's stem (`stem`: 勉強 for
    勉強しています) carries the stem's reading; its kana form is that reading and the surface's kana after the stem
    (べんきょうしています), and none when that rest is not all kana. Any other reading type (pinyin, romaji, bopomofo) is no form. A word

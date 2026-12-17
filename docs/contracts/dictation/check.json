@@ -1527,6 +1527,154 @@
     "grade": 3,
     "missedEntries": []
    }
+  },
+  {
+   "name": "帰って来た typed かえってきた is heard",
+   "text": "帰って来た",
+   "matches": [
+    {
+     "surface": "帰って来た",
+     "start": 0,
+     "end": 5,
+     "lemma": "帰って来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 42,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "かえってくる"
+     }
+    }
+   ],
+   "answer": "かえってきた",
+   "expect": {
+    "pieces": [
+     {
+      "text": "帰って来た",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 5,
+    "total": 5,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "やって来ない typed やってこない is heard",
+   "text": "やって来ない",
+   "matches": [
+    {
+     "surface": "やって来ない",
+     "start": 0,
+     "end": 6,
+     "lemma": "やって来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 43,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "やってくる"
+     }
+    }
+   ],
+   "answer": "やってこない",
+   "expect": {
+    "pieces": [
+     {
+      "text": "やって来ない",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 6,
+    "total": 6,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "格好良かった typed かっこよかった is heard",
+   "text": "格好良かった",
+   "matches": [
+    {
+     "surface": "格好良かった",
+     "start": 0,
+     "end": 6,
+     "lemma": "格好良い",
+     "reason": "",
+     "entries": [
+      {
+       "id": 44,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "かっこいい"
+     }
+    }
+   ],
+   "answer": "かっこよかった",
+   "expect": {
+    "pieces": [
+     {
+      "text": "格好良かった",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 6,
+    "total": 6,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "出来ない typed できない is heard",
+   "text": "出来ない",
+   "matches": [
+    {
+     "surface": "出来ない",
+     "start": 0,
+     "end": 4,
+     "lemma": "出来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 45,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "できる"
+     }
+    }
+   ],
+   "answer": "できない",
+   "expect": {
+    "pieces": [
+     {
+      "text": "出来ない",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 4,
+    "total": 4,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }

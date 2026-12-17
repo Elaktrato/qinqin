@@ -75,14 +75,21 @@ function splitTail(word: string): { head: string; tail: string } {
 }
 
 /**
- * The stems whose kana change with the ending, by the kanji before the trailing kana: 来る (く before る and
+ * The stems whose kana change with the ending, by the last kanji before the trailing kana (alone or ending a
+ * compound, where the reading ends with the listed kana; 出来る できる is an ordinary verb): 来る (く before る and
  * れば, こ before な, よ, さ, ら, い, ず and any other れ, else き: 来ます きます, 来ない こない, 来い こい, 来れば くれば,
  * 来れない これない) and 良い (always よ: 良かった
  * よかった; いい has no conjugated forms).
  */
-const IRREGULAR_STEMS: Readonly<Record<string, (tail: string) => string>> = {
-	来: (tail) => (/^(る|れば)/u.test(tail) ? 'く' : /^[なよさらいずれ]/u.test(tail) ? 'こ' : 'き'),
-	良: () => 'よ'
+const IRREGULAR_STEMS: Readonly<
+	Record<string, { tail: string; readings: readonly string[]; stem: (ending: string) => string }>
+> = {
+	来: {
+		tail: 'る',
+		readings: ['くる'],
+		stem: (ending) => (/^(る|れば)/u.test(ending) ? 'く' : /^[なよさらいずれ]/u.test(ending) ? 'こ' : 'き')
+	},
+	良: { tail: 'い', readings: ['いい', 'よい'], stem: () => 'よ' }
 };
 
 /**
@@ -102,9 +109,14 @@ export function surfaceReading(surface: string, lemma: string, reading: string, 
 	const s = splitTail(surface);
 	const l = splitTail(lemma);
 	if (s.head === '' || s.head !== l.head) return null;
-	const irregular = IRREGULAR_STEMS[l.head];
-	if (irregular !== undefined) return irregular(hiraganaOf(s.tail)) + hiraganaOf(s.tail);
 	const kana = hiraganaOf(reading);
+	// 来る and 良い, alone or at the end of a compound (帰って来る, 格好良い), conjugate on their own stem.
+	const last = Array.from(l.head).at(-1) ?? '';
+	const irregular = IRREGULAR_STEMS[last];
+	if (irregular !== undefined && l.tail === irregular.tail && irregular.readings.some((r) => kana.endsWith(r))) {
+		const ending = hiraganaOf(s.tail);
+		return kana.slice(0, kana.length - 2) + irregular.stem(ending) + ending;
+	}
 	const tail = hiraganaOf(l.tail);
 	if (kana.endsWith(tail) && kana.length > tail.length)
 		return kana.slice(0, kana.length - tail.length) + hiraganaOf(s.tail);
