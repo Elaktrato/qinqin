@@ -71,6 +71,17 @@ afterEach(() => {
 const show = (rest: string) => render(PracticePage, { props: { rest }, context: ctx.context });
 
 describe('the Practice list', () => {
+	it('by address with the AI switch off, the translation pages land on the list (the drill is not there)', async () => {
+		ctx.session.workspaces.set({ list: [], current: { id: 1, language: 'zh', name: 'zh' } as never });
+		ctx.session.features.set({ list: [{ id: 'ai', enabled: false }], status: 'ready' });
+		show('translation/new');
+		await waitFor(() =>
+			expect(document.querySelector('[data-testid="practice-list"], .practice-list, ul')).toBeTruthy()
+		);
+		expect(screen.queryByRole('button', { name: /Translate|Send/ })).toBeNull();
+		expect(screen.queryByText('Translation')).toBeNull();
+	});
+
 	it('lists the sample drill with its counts; nothing is weak before an answer', async () => {
 		show('');
 		const row = await screen.findByRole('link', { name: /^Sample drill/ });
