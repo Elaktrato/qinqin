@@ -6,8 +6,8 @@
 // Step 2 also asks, per language, which language the meanings should be in when that language's dictionaries offer
 // more than one (`glossChoices`, a Japanese–Spanish dictionary beside JMdict) and the workspace has no dictionary
 // order of its own yet (`asksMeaning`): a choice other than the default order is written as the workspace's dictionary
-// order (`meaningWrite`), the dictionaries in that language first and the others after them as a fallback, merged
-// into what is stored.
+// order (`meaningWrite`), the dictionaries in that language first, then English ones, the others after them as a
+// fallback, merged into what is stored.
 
 import { defaultDictionaryOrder, glossLanguageOf, sameLanguage } from '#lib/workspace/dictionaryPrefs.ts';
 
@@ -167,13 +167,13 @@ export function defaultGlossChoice(choices: readonly string[], interfaceLanguage
 }
 
 /**
- * meaningOrder: the dictionary order a meaning choice writes: the study language's dictionaries glossed in `gloss`
- * first, then its other dictionaries (still shown, after them), each part in the server's order.
+ * meaningOrder: the dictionary order a meaning choice writes: the study language's dictionaries ranked as the default
+ * order ranks them for an interface in `gloss` (`defaultDictionaryOrder`): those glossed in `gloss` first, then those
+ * in English, then the rest (still shown, after them), each part in the server's order. So keeping the default
+ * choice gives the default order, and writes nothing.
  */
 export function meaningOrder(dictionaries: readonly SetupDictionary[], language: string, gloss: string): number[] {
-	const mine = ofLanguage(dictionaries, language);
-	const first = mine.filter((d) => sameLanguage(glossLanguageOf(d), gloss));
-	return [...first, ...mine.filter((d) => !first.includes(d))].map((d) => d.id);
+	return defaultDictionaryOrder(ofLanguage(dictionaries, language), gloss);
 }
 
 /** A workspace as the meaning choice reads it: its language and its stored dictionary order (ids, may be empty). */

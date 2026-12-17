@@ -91,10 +91,11 @@ func WordOf(e lexicon.Entry) Word {
 
 // RequestFor is the AI request for entry e at level: the word, its first
 // reading of the language's reading system, its first glosses (in display
-// order, folded ones left out) and the texts
-// of its sentences (not to repeat). exact: the server cannot recognise an
-// inflected form (no dictionary segmentation, no lemma table).
-func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact bool) ai.ExamplesRequest {
+// order, the dictionaries glossed in the caller's gloss language first, then
+// English, then the rest: lexicon.PreferGlossLanguage; folded ones left out)
+// and the texts of its sentences (not to repeat). exact: the server cannot
+// recognise an inflected form (no dictionary segmentation, no lemma table).
+func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact bool, glossLanguage string) ai.ExamplesRequest {
 	r := ai.ExamplesRequest{Language: e.Language, Level: level, Word: e.Headword(), ExactForm: exact}
 	if p := lang.ProfileOf(e.Language); len(p.Readings) > 0 {
 		r.ReadingSystem = p.Readings[0]
@@ -106,8 +107,8 @@ func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact 
 		}
 	}
 	// The glosses in display order, folded slang and vulgar lines left out
-	// (docs/contracts/senses).
-	for _, u := range lexicon.DisplaySenses(e.Senses, "") {
+	// (docs/contracts/senses, "Server lists").
+	for _, u := range lexicon.DisplaySenses(lexicon.PreferGlossLanguage(e.Senses, glossLanguage), "") {
 		for _, g := range u.Glosses {
 			if !(u.Folded && u.Class == lexicon.ClassSensitive) && len(r.Glosses) < ai.MaxExampleGlosses {
 				r.Glosses = append(r.Glosses, g)

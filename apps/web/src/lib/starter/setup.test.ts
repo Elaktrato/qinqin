@@ -200,6 +200,23 @@ describe('the meaning language (step 2)', () => {
 		expect(meaningWrite(esFirst, ja, 'es', 'ja')).toEqual([2, 1]);
 	});
 
+	it('ranks English second when the server lists another language before it', () => {
+		// Spanish, German and English JMdicts installed in that order.
+		const three = [
+			{ id: 1, language: 'ja', glossLanguage: 'es' },
+			{ id: 2, language: 'ja', glossLanguage: 'de' },
+			{ id: 3, language: 'ja', glossLanguage: 'en' }
+		];
+		const ja = { language: 'ja', storedOrder: [] };
+		const choice = defaultGlossChoice(glossChoices(three, 'ja'), 'es');
+		expect(choice).toBe('es');
+		// The default order of a Spanish interface is Spanish, English, German: keeping it writes nothing.
+		expect(meaningOrder(three, 'ja', choice)).toEqual([1, 3, 2]);
+		expect(meaningWrite(three, ja, choice, 'es')).toBeNull();
+		// German chosen: German, then English, then Spanish.
+		expect(meaningWrite(three, ja, 'de', 'es')).toEqual([2, 3, 1]);
+	});
+
 	it('going back: a choice is made again from the order the workspace had before Setup wrote it', () => {
 		const ja = { language: 'ja', storedOrder: [3, 1, 2] }; // Setup wrote German first earlier in this run.
 		// Spanish now: from the order before (none), not from Setup's own.
