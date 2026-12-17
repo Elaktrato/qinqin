@@ -361,6 +361,21 @@ export interface ApiAnswers {
 	'DELETE /api/admin/packs/{type}/{packId}': void;
 	'GET /api/admin/permissions': AdminPermissionsOut;
 	'PUT /api/admin/permissions': AdminPermissionsOut;
+	'GET /api/admin/problem-reports': {
+		reports: InboxReport[];
+	};
+	'GET /api/admin/problem-reports/keys': {
+		keys: ReaderKeyInfo[];
+	};
+	'POST /api/admin/problem-reports/keys': {
+		key: string;
+		info: ReaderKeyInfo;
+	};
+	'DELETE /api/admin/problem-reports/keys/{id}': void;
+	'DELETE /api/admin/problem-reports/{id}': void;
+	'PATCH /api/admin/problem-reports/{id}': {
+		report: InboxReport;
+	};
 	'GET /api/admin/registrations': {
 		requests: RegistrationRequest[];
 		max: number;
@@ -1169,6 +1184,18 @@ export interface ApiAnswers {
 	'GET /api/packages': DatapkgCatalogue;
 	'GET /api/people/{id}': PersonAnswer;
 	'GET /api/pitch-packs': PitchPackBody[];
+	'GET /api/problem-reports': {
+		reports: OwnReport[];
+	};
+	'POST /api/problem-reports': {
+		report: OwnReport;
+	};
+	'GET /api/problem-reports/reader': {
+		reports: ProblemreportsReport[];
+	};
+	'PATCH /api/problem-reports/reader/{id}': {
+		report: ProblemreportsReport;
+	};
 	'GET /api/profile': MineAnswer;
 	'PUT /api/profile': MineAnswer;
 	'GET /api/profile/preview': PersonAnswer;
@@ -1565,6 +1592,10 @@ export interface ApiBodies {
 	'PUT /api/admin/permissions': {
 		defaults: Record<string, boolean>;
 	};
+	'POST /api/admin/problem-reports/keys': {
+		name: string;
+	};
+	'PATCH /api/admin/problem-reports/{id}': ProblemreportsPatch;
 	'POST /api/admin/registrations/{id}/approve': {
 		groupIds: number[];
 		message: string;
@@ -2028,6 +2059,8 @@ export interface ApiBodies {
 		ids: number[];
 		all: boolean | null;
 	};
+	'POST /api/problem-reports': ProblemreportsInput;
+	'PATCH /api/problem-reports/reader/{id}': ProblemreportsPatch;
 	'PUT /api/profile': {
 		name: string | null;
 		about: string | null;
@@ -2150,6 +2183,7 @@ export type ApiOtherRoutes =
 	| 'GET /api/account/export/{ticket}'
 	| 'GET /api/account/restore/safety-export/{ticket}'
 	| 'GET /api/admin/backup/{ticket}'
+	| 'GET /api/admin/problem-reports/export'
 	| 'POST /api/ai/speech'
 	| 'GET /api/audio/clips/{file}'
 	| 'GET /api/auth/oidc/callback'
@@ -3265,6 +3299,18 @@ export interface DefaultsWorkspace {
 	decks?: Deck[];
 }
 
+export interface Diagnostics {
+	version: string;
+	client: string;
+	platform: string;
+	screen: string;
+	language: string;
+	studyLanguage: string;
+	online: boolean;
+	installed: boolean;
+	errors: RecentError[];
+}
+
 export interface DiagramPart {
 	text: string;
 	role: string;
@@ -4036,6 +4082,11 @@ export interface InactivityView {
 	exemptAccounts: ExemptAccount[];
 }
 
+export interface InboxReport {
+	report: ProblemreportsReport;
+	reporter: NameRef | null;
+}
+
 export interface Incoming {
 	id: number;
 	userId: number;
@@ -4754,6 +4805,15 @@ export interface OwnProof {
 	providerConfirmation: string;
 }
 
+export interface OwnReport {
+	id: number;
+	kind: string;
+	summary: string;
+	status: string;
+	issueUrl: string | null;
+	createdAt: string;
+}
+
 export interface OwnThemeBody {
 	id: string;
 	name: string;
@@ -4942,6 +5002,32 @@ export interface Privacy {
 	groupRequests: boolean;
 }
 
+export interface ProblemreportsInput {
+	kind: string;
+	summary: string;
+	details: string;
+	diagnostics: Diagnostics | null;
+}
+
+export interface ProblemreportsPatch {
+	status: string | null;
+	issueUrl: string | null;
+	note: string | null;
+}
+
+export interface ProblemreportsReport {
+	id: number;
+	kind: string;
+	summary: string;
+	details: string;
+	diagnostics: Diagnostics | null;
+	status: string;
+	issueUrl: string | null;
+	note: string;
+	createdAt: string;
+	updatedAt: string;
+}
+
 export interface Profile {
 	version: number;
 	interfaceLanguage?: string;
@@ -5124,6 +5210,7 @@ export interface Question {
 export interface Queues {
 	openReports: number;
 	waitingSignUps: number;
+	newProblemReports: number;
 }
 
 export interface RankPackBody {
@@ -5142,6 +5229,14 @@ export interface Rating {
 export interface ReadNextRequest {
 	workspace: number;
 	known: number[] | null;
+}
+
+export interface ReaderKeyInfo {
+	id: number;
+	name: string;
+	hint: string;
+	createdAt: string;
+	lastUsedAt: string | null;
 }
 
 export interface ReadingValue {
@@ -5168,6 +5263,13 @@ export interface ReadnextCandidate {
 	book?: BookRef;
 	graded?: GradedRef;
 	course?: CourseRef;
+}
+
+export interface RecentError {
+	at: string;
+	route: string;
+	name: string;
+	message: string;
 }
 
 export interface RegistrationRequest {

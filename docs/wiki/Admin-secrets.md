@@ -43,6 +43,7 @@ a test fails when a new one is not. The secrets:
 | `sessions.token_hash` | Session tokens (SHA-256 of 256 random bits) |
 | `sessions.old_token_hash` | The session token a move to the cookie replaced, until the new cookie is first used (SHA-256) |
 | `access_tokens.token_hash` | [Personal access tokens](API-Access-tokens) (SHA-256) |
+| `problem_report_keys.key_hash` | [Problem report](Problem-reports) reader keys (SHA-256) |
 | `invites.token_hash` | Invite links (SHA-256) |
 | `password_resets.token_hash` | Reset links (SHA-256) |
 | `email_changes.token_hash` | Links that ask the old address to consent to an address change (SHA-256, 24 hours) |

@@ -81,6 +81,7 @@ var Inventory = []Entry{
 	{"auth_challenges", "token_hash", Hashed, "SHA-256 of a 256-bit sign-in challenge token"},
 	{"auth_challenges", "code_hash", Hashed, "SHA-256 of an emailed one-time code (10 minutes, 5 tries)"},
 	{"email_changes", "token_hash", Hashed, "SHA-256 of the 256-bit token of the link mailed to the old address of a pending address change (#378, 24 hours)"},
+	{"problem_report_keys", "key_hash", Hashed, "SHA-256 of a 256-bit problem report reader key (qq_prk_)"},
 	{"mfa_recovery_codes", "code_hash", Hashed, "SHA-256 (domain-separated) of a single-use recovery code of 80 random bits: too many to try even offline, so no slow hash is needed"},
 
 	// Encrypted with something else.

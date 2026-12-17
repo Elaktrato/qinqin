@@ -88,8 +88,9 @@ var serverTables = []string{
 	"branding", "legal_pages", // #339: the server's name, accent colour and logo, and its legal pages; acceptances are user data
 	"registration_requests",                            // #321: waiting sign-ups, nobody's account until approved
 	"server_default_profile", "group_default_profiles", // #314: the default profiles; no user column
-	"challenge_group_settings", // #334: a group's switch for member-made challenges; no user column
-	"speech_clips",             // the natural voice's shared clip cache (docs/contracts/speech/cache.json): no user and no text column
+	"challenge_group_settings",               // #334: a group's switch for member-made challenges; no user column
+	"problem_reports", "problem_report_keys", // problem reports for the administrators (kept without their sender once the account is gone) and the reader keys
+	"speech_clips", // the natural voice's shared clip cache (docs/contracts/speech/cache.json): no user and no text column
 	"sqlite_schema", "sqlite_master", "sqlite_sequence", "sqlite_stat1", "sqlite_stat4",
 }
 

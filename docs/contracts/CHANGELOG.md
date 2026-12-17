@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Problem reports (contract 214)
+
+- **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with
+  their consent, scrubbed diagnostics), its statuses, the administrators' inbox and the reader keys.
+- **New routes** `POST /api/problem-reports`, `GET /api/problem-reports` (a full session);
+  `GET /api/admin/problem-reports`, `GET /api/admin/problem-reports/export` (Markdown),
+  `PATCH|DELETE /api/admin/problem-reports/{id}`, `GET|POST /api/admin/problem-reports/keys`,
+  `DELETE /api/admin/problem-reports/keys/{id}` (admin); `GET /api/problem-reports/reader`,
+  `PATCH /api/problem-reports/reader/{id}` (a reader key, `Authorization: Bearer qq_prk_…`).
+- **New error codes** `problem_report_limit` (409) and `reader_key_invalid` (401).
+- **Dashboard**: `queues.newProblemReports`, the count of reports with status `new`.
+- **Audit**: new actions `problem_report_updated`, `problem_report_deleted`, `problem_report_key_created`,
+  `problem_report_key_revoked`; new detail keys `problemReportId`, `keyId`.
+
 ## Hidden Practice drills and the AI switch (contract 213)
 
 - **New workspace-settings key `practiceDrills`** (`settings/README.md`; `drills/README.md`, "The Practice area";

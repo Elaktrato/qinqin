@@ -206,6 +206,8 @@ control is a vulnerability and is reported privately ([`SECURITY.md`](../../SECU
 | T | The container writes a request the host agent misreads | The host agent moves the request into a root-only directory first and follows no name the container controls | none |
 | I | The metrics listener leaks data | Off by default, token off loopback, no free-form labels | none |
 | I | A server archive is downloaded by someone else | Password and second step, then a single-use download ticket | none |
+| S | A leaked problem-report reader key (`qq_prk_…`) | Stored as SHA-256 and shown once; reaches only `/api/problem-reports/reader…` (list reports without the reporter, email addresses replaced; set status, issue address and note); wrong keys spend the client address's sign-in budget; revocable at once; every change it makes is audited | It can read and re-mark the reports until revoked (accepted) |
+| I | A person's report reaches a public issue with personal details | The form asks for none; diagnostics are opt-in, in closed forms with scrubbed error messages and no account, address or study content; the export and the reader key never name the reporter and replace email addresses; the export renders everything people wrote as inert text | What a person writes in their own words besides email addresses (accepted: the form tells them a report may become public) |
 | T | An off-site archive is replaced or rolled back in the bucket | The archive is encrypted with age to the admin's key; the target is trusted to keep what it stores | A party with write access to the bucket (accepted: age gives confidentiality, not authorship) |
 
 ### 6. Group boundaries and social features
@@ -309,6 +311,8 @@ Decisions the project made on purpose. A change to one of them is a change to th
   that service's sign-in is enough.
 - **An access token is good for its scope until revoked.** It is hashed, scoped and kept off sensitive routes, not
   bound to a device.
+- **A problem-report reader key is good until revoked.** It is hashed and limited to reading the reports and setting
+  their status, issue address and note; it is not bound to a program or an address.
 - **Supply-chain zero-days.** Dependabot updates below a major version are merged automatically after a cooldown when
   CI passes; a malicious release nobody has flagged yet can get in. Unfixable findings ship under dated exceptions.
 - **Outbound targets without TLS.** An administrator may point a custom AI endpoint or the update provider's webhook at
