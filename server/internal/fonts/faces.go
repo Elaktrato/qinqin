@@ -234,7 +234,7 @@ func ParseUnicodeRange(s string) ([]Span, bool) {
 				return nil, false
 			}
 		}
-		if hi > unicode.MaxRune {
+		if lo > unicode.MaxRune || hi > unicode.MaxRune {
 			return nil, false
 		}
 		out = append(out, Span{rune(lo), rune(hi)})

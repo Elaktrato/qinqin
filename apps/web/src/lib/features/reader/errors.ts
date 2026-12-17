@@ -20,7 +20,9 @@ export type ErrorContext =
 	| 'highlight'
 	| 'highlightAdd'
 	| 'highlights'
-	| 'display';
+	| 'display'
+	| 'feed'
+	| 'feedImport';
 
 const fallbacks: Record<ErrorContext, MessageKey> = {
 	textImport: 'reader.error.textImport',
@@ -39,7 +41,9 @@ const fallbacks: Record<ErrorContext, MessageKey> = {
 	highlight: 'reader.error.highlight',
 	highlightAdd: 'reader.error.highlight',
 	highlights: 'reader.error.highlights',
-	display: 'reader.error.display'
+	display: 'reader.error.display',
+	feed: 'reader.feeds.error.read',
+	feedImport: 'reader.error.import'
 };
 
 // A 404 from a book-scoped request whose only id is the book's (opening
@@ -90,9 +94,15 @@ export function apiErrorMessage(err: unknown, context: ErrorContext): string {
 		// A text import's refusals each have their own code (library/import.json `errors`): its sentence says
 		// what to do (save as UTF-8, use a public address), more than a status can.
 		// Over the cap (413 too_large) a file and a paste or page get their own sentence with the limit.
-		const textImport = context === 'textImport' || context === 'fileImport';
+		// A feed is fetched as a web page is, with the same refusals.
+		const textImport =
+			context === 'textImport' || context === 'fileImport' || context === 'feed' || context === 'feedImport';
 		if (textImport && err.status === 413) {
 			return t(context === 'fileImport' ? 'reader.error.fileTooLarge' : 'reader.error.textTooLarge');
+		}
+		// A feed item that left the feed (404 not_found; a missing workspace has its own code).
+		if (context === 'feedImport' && err.status === 404 && err.code === 'not_found') {
+			return t('reader.feeds.error.itemGone');
 		}
 		if (textImport && err.code !== undefined && Object.hasOwn(API_ERROR_KEYS, err.code)) {
 			return t(API_ERROR_KEYS[err.code]);

@@ -108,6 +108,7 @@ export const WANTED = {
 	minus: 'minus',
 	moon: 'moon',
 	more: 'ellipsis',
+	news: 'rss',
 	move: 'arrow-right',
 	'needs-help': 'life-buoy',
 	'not-found': 'search-x',

@@ -5,13 +5,25 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Writing cards answered by typing (contract 194)
+## Writing cards answered by typing (contract 195)
 
 - **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
   typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
   the suggested grade and `meta`.
 - **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
   `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
+
+## News and feeds in the reader (contract 194)
+
+- **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),
+  `POST /api/library/feeds/read` `{url, refresh}` (an RSS or Atom feed, or the one a page announces, read through the
+  network guard and kept in memory per user for 30 minutes) and `POST /api/library/feeds/import`
+  `{workspaceId, url, key}` (one item as a book of source `feed`, source id the item's key). Both POST routes are
+  gated by `uploadTexts` (`group-permissions/keys.json`).
+- **New fixture `library/feeds.json`**: the parse rule (RSS 0.9x, 1.0, 2.0 and Atom; links, dates, summaries, item
+  keys, the full-text threshold), the limits, the levels and the workspace-settings key `readerFeeds`
+  (`settings/workspace-settings.json`).
+- **New error code `feed_unreadable`** (422); `url_blocked` and `fetch_failed` also answer the feed routes.
 
 ## The weekly coach (contract 193)
 
