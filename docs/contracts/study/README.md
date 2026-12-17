@@ -146,12 +146,12 @@ the client member `extra.buried` of the card row, written by clients and kept ve
 
 ```jsonc
 "extra": {"buried": {"day": "2026-12-05",     // the learner day (docs/contracts/study-day/) it is buried from
-                     "until": "2026-12-11"}}  // optional (leech rescue's rest, contract 214): its last day, inclusive
+                     "until": "2026-12-11"}}  // optional (leech rescue's rest, contract 220): its last day, inclusive
 ```
 
 - **Read** (`parse`): an object whose `day` is a `YYYY-MM-DD` date that exists; other members are ignored; anything
   else is no bury. `until` counts only as a date that exists and is later than `day`; otherwise the bury is `day`
-  alone. A writer keeps the other members of the stored bury. An older client (before contract 214) reads a rest as
+  alone. A writer keeps the other members of the stored bury. An older client (before contract 220) reads a rest as
   a bury of `day` alone and, when it rewrites the card, drops `until`: the rest then ends after its first day.
 - **Write** (`write`): a buried card writes the member; a card without one drops a readable member (Undo) and keeps one
   this version cannot read. Duplicates merged at read time keep the bury that ends latest (`until`, else `day`).

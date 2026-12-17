@@ -1,6 +1,7 @@
 {
 	"settings.about.all": "Todas las fuentes y licencias",
 	"settings.about.data": "Los datos de los diccionarios proceden de",
+	"settings.about.reportSub": "A quienes gestionan este servidor",
 	"settings.about.source": "Código fuente",
 	"settings.about.sourceSub": "Código abierto",
 	"settings.about.updateApp": "Este servidor es más reciente que la app. Actualiza la app para tener sus últimas funciones.",
@@ -758,6 +759,7 @@
 	"settings.screens.notifications": "Notificaciones",
 	"settings.screens.password": "Contraseña",
 	"settings.screens.privacy": "Privacidad y personas bloqueadas",
+	"settings.screens.report": "Informar de un problema",
 	"settings.screens.scheduling": "Calendario y tarjetas problemáticas",
 	"settings.screens.signin": "Formas de iniciar sesión",
 	"settings.screens.sound": "Sonido y habla",

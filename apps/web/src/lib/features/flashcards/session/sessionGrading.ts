@@ -101,6 +101,7 @@ export async function submitGrade(
 				item.kind === 'cloze' && item.clozeSentenceId !== undefined && item.clozeMode !== undefined
 					? { sentenceId: item.clozeSentenceId, mode: item.clozeMode }
 					: undefined,
+			saladSentenceId: item.kind === 'sentence' ? item.saladSentenceId : undefined,
 			record: () =>
 				gradeItem({
 					item,

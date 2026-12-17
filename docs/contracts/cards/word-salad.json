@@ -1,0 +1,228 @@
+{
+ "version": 1,
+ "rule": "cards/word-salad",
+ "note": "The sentence a word salad card (kind `sentence`) shows (README \"Word salad\"; web: apps/web/src/lib/features/flashcards/session/cardFlow.test.ts, saladSentence). Candidates = the first 8 sentences of the entry in server order (the learner's own first, then pack sentences) whose text is not blank, as for cloze. Shown = candidates[n mod len], n = the card's number of recorded reviews (0 for a planned card). fixedId: the sentence of the first showing, kept by an in-session re-show while it is still a candidate. shownId null: the card is not eligible.",
+ "cases": [
+  {
+   "name": "a planned card (no reviews) shows the first sentence",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 0,
+   "shownId": 5
+  },
+  {
+   "name": "each recorded review moves to the next sentence",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 1,
+   "shownId": 3
+  },
+  {
+   "name": "the rotation wraps around",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 4,
+   "shownId": 3
+  },
+  {
+   "name": "blank sentences are no candidates",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 6,
+     "hanzi": "  "
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 1,
+   "shownId": 9
+  },
+  {
+   "name": "only the first 8 non-blank sentences are candidates",
+   "sentences": [
+    {
+     "id": 1,
+     "hanzi": "句子1。"
+    },
+    {
+     "id": 2,
+     "hanzi": "句子2。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 4,
+     "hanzi": "句子4。"
+    },
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 6,
+     "hanzi": "句子6。"
+    },
+    {
+     "id": 7,
+     "hanzi": "句子7。"
+    },
+    {
+     "id": 8,
+     "hanzi": "句子8。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    },
+    {
+     "id": 10,
+     "hanzi": "句子10。"
+    }
+   ],
+   "reviews": 8,
+   "shownId": 1
+  },
+  {
+   "name": "a blank sentence does not count towards the 8",
+   "sentences": [
+    {
+     "id": 0,
+     "hanzi": ""
+    },
+    {
+     "id": 1,
+     "hanzi": "句子1。"
+    },
+    {
+     "id": 2,
+     "hanzi": "句子2。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 4,
+     "hanzi": "句子4。"
+    },
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 6,
+     "hanzi": "句子6。"
+    },
+    {
+     "id": 7,
+     "hanzi": "句子7。"
+    },
+    {
+     "id": 8,
+     "hanzi": "句子8。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 7,
+   "shownId": 8
+  },
+  {
+   "name": "a re-show keeps the sentence of its first showing",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 2,
+   "fixedId": 3,
+   "shownId": 3
+  },
+  {
+   "name": "a kept sentence that is gone falls back to the rotation",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": "句子5。"
+    },
+    {
+     "id": 3,
+     "hanzi": "句子3。"
+    },
+    {
+     "id": 9,
+     "hanzi": "句子9。"
+    }
+   ],
+   "reviews": 2,
+   "fixedId": 77,
+   "shownId": 9
+  },
+  {
+   "name": "no usable sentence: nothing to show",
+   "sentences": [
+    {
+     "id": 5,
+     "hanzi": " "
+    }
+   ],
+   "reviews": 0,
+   "shownId": null
+  }
+ ]
+}

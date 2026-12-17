@@ -220,6 +220,9 @@
 					{:else if loaded?.screen === 'about'}
 						{@const { default: SettingsAbout } = loaded.parts}
 						<SettingsAbout />
+					{:else if loaded?.screen === 'report'}
+						{@const { default: ReportProblem } = loaded.parts}
+						<ReportProblem />
 					{/if}
 				</div>
 			{/key}

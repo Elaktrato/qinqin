@@ -83,25 +83,33 @@ describe('saveBookSentence', () => {
 		};
 	}
 
-	it('posts a new sentence, then adds its card in the word decks', async () => {
+	it('posts a new sentence and adds no card: the word salad card rotates through it', async () => {
 		const d = deps();
 		const out = await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: ' 他在学习。' });
 		expect(out).toEqual({ outcome: 'saved', sentenceId: 9 });
 		expect(d.addSentence).toHaveBeenCalledWith(7, '他在学习。');
-		expect(d.addCard).toHaveBeenCalledWith(3, 7, {
-			kind: 'sentence',
-			sentenceId: 9,
-			deckIds: ['d1'],
-			written: '学习'
-		});
+		expect(d.addCard).not.toHaveBeenCalled();
 	});
 
-	it('adds a card on an existing sentence without posting', async () => {
+	it('writes nothing for a sentence the word already has', async () => {
 		const d = deps();
 		const out = await saveBookSentence(d, { workspaceId: 3, entryId: 7, entryKind: 'word', text: '我喜欢学习。' });
-		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
+		expect(out).toEqual({ outcome: 'already', sentenceId: 1 });
 		expect(d.addSentence).not.toHaveBeenCalled();
-		expect(d.addCard).toHaveBeenCalledOnce();
+		expect(d.addCard).not.toHaveBeenCalled();
+	});
+
+	it('still adds a Reading card for an existing sentence (#184)', async () => {
+		const d = deps();
+		const out = await saveBookSentence(d, {
+			workspaceId: 3,
+			entryId: 7,
+			entryKind: 'word',
+			text: '我喜欢学习。',
+			kind: 'read'
+		});
+		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
+		expect(d.addCard).toHaveBeenCalledWith(3, 7, { kind: 'read', sentenceId: 1, deckIds: ['d1'], written: '学习' });
 	});
 
 	it('writes nothing for an already saved sentence', async () => {
@@ -145,7 +153,7 @@ describe('saveBookSentence', () => {
 			text: '我喜欢学习。',
 			source
 		});
-		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
+		expect(out).toEqual({ outcome: 'already', sentenceId: 1 });
 		expect(d.addSentence).toHaveBeenCalledWith(7, '我喜欢学习。', source);
 	});
 
@@ -177,7 +185,7 @@ describe('saveBookSentence', () => {
 			text: '我喜欢学习。',
 			source
 		});
-		expect(out).toEqual({ outcome: 'saved', sentenceId: 1 });
+		expect(out).toEqual({ outcome: 'already', sentenceId: 1 });
 	});
 
 	it('a failed post throws (the caller reports it)', async () => {

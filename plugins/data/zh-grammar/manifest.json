@@ -1,7 +1,7 @@
 {
   "id": "zh-grammar",
   "name": "Chinese grammar (HSK-aligned)",
-  "version": "1.0",
+  "version": "1.1",
   "type": "grammar",
   "language": "zh",
   "license": "CC-BY-4.0 (the lessons); the HSK 3.0 syllabus is referenced, no reuse licence granted",

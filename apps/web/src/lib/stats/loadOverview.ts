@@ -119,7 +119,7 @@ export async function loadOverview(
 	const flash = flashcardAmounts(own, day.dayOf);
 	const days = foldRange(
 		{ sources: activity.sources, cells: activity.cells } as ActivityResponse,
-		{ workspace: id, hidden: [] },
+		{ workspace: id },
 		from,
 		today
 	);

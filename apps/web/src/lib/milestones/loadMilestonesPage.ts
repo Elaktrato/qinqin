@@ -26,6 +26,7 @@ export async function loadMilestonesPage(
 				};
 	return loadMilestones(session, workspace.id, {
 		scope: 'week',
+		board: true,
 		language: workspace.language,
 		states: session.features,
 		...inputs

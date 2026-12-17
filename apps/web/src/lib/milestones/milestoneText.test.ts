@@ -26,9 +26,10 @@ describe('milestones/catalogue.json: titles', () => {
 			expect(milestoneTitle(`${f.family}:${first}`, new Map(), 'en')).toBe(
 				(first === 1 ? forms.one : forms.other).replace('{n}', String(first))
 			);
-			expect(milestoneTitle(`${f.family}:${second}`, new Map(), 'en')).toBe(
-				forms.other.replace('{n}', String(second))
-			);
+			if (second !== undefined)
+				expect(milestoneTitle(`${f.family}:${second}`, new Map(), 'en')).toBe(
+					forms.other.replace('{n}', String(second))
+				);
 		}
 	});
 });

@@ -97,6 +97,14 @@
 
 	// The same point in other installed packs (sameAs, OpenJLPT plan Task B).
 	const related = $derived(data?.view.related ?? []);
+	// The lesson's key words (docs/contracts/grammar/README.md "Key words"), each linked to its dictionary entry when
+	// the server found one (an offline copy has no entries: plain words).
+	const keyWords = $derived(
+		(lesson?.words ?? []).map((word) => ({
+			word,
+			entryId: data?.view.wordEntries?.find((w) => w.word === word)?.entryId ?? null
+		}))
+	);
 	// The point's topics (#373): its own tags and those of the points it shares, as the server gives them.
 	const topics = $derived(data?.view.tags ?? lesson?.tags ?? []);
 	const practiceHref = $derived(grammarHref({ view: 'practice', pack, lesson: lessonId }));
@@ -200,6 +208,21 @@
 			<!-- #375: your own journal corrections on this point. -->
 			<WatchOutLine {pack} {lessonId} {language} {textLang} />
 		</div>
+
+		{#if keyWords.length > 0}
+			<section class="key-words" aria-labelledby="grammar-key-words">
+				<SectionHeading id="grammar-key-words" text={t('grammar.lesson.keyWords')} />
+				<p class="key-word-row">
+					{#each keyWords as kw (kw.word)}
+						{#if kw.entryId !== null}
+							<a href={`/entry/${kw.entryId}`} lang={textLang}>{kw.word}</a>
+						{:else}
+							<span lang={textLang}>{kw.word}</span>
+						{/if}
+					{/each}
+				</p>
+			</section>
+		{/if}
 
 		{#if related.length > 0}
 			<section class="related" aria-labelledby="grammar-related">
@@ -307,6 +330,25 @@
 	.translation {
 		color: var(--readable-muted);
 		font-size: var(--font-size-s);
+	}
+
+	.key-word-row {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-3);
+		margin: 0;
+		font-size: var(--font-size-m);
+	}
+
+	.key-word-row a {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
+	}
+
+	.key-word-row a:focus-visible {
+		outline: var(--focus-ring);
+		outline-offset: var(--focus-ring-offset);
 	}
 
 	.related ul {

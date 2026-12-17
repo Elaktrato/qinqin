@@ -94,6 +94,14 @@
 			"class": "write"
 		},
 		{
+			"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+			"class": "write"
+		},
+		{
+			"pattern": "DELETE /api/admin/problem-reports/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "DELETE /api/admin/schemes/{id}",
 			"class": "write"
 		},
@@ -442,6 +450,18 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/problem-reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/export",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/admin/problem-reports/keys",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/registrations",
 			"class": "read"
 		},
@@ -742,6 +762,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/board",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/corrections",
 			"class": "read"
 		},
@@ -982,6 +1006,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/problem-reports",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/problem-reports/reader",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/profile",
 			"class": "read"
 		},
@@ -1174,6 +1206,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "PATCH /api/admin/problem-reports/{id}",
+			"class": "write"
+		},
+		{
 			"pattern": "PATCH /api/admin/settings/auth",
 			"class": "write"
 		},
@@ -1199,6 +1235,10 @@
 		},
 		{
 			"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
+			"class": "write"
+		},
+		{
+			"pattern": "PATCH /api/problem-reports/reader/{id}",
 			"class": "write"
 		},
 		{
@@ -1379,6 +1419,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/packs/staged/{token}",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/problem-reports/keys",
 			"class": "write"
 		},
 		{
@@ -1802,6 +1846,10 @@
 			"class": "write"
 		},
 		{
+			"pattern": "POST /api/problem-reports",
+			"class": "write"
+		},
+		{
 			"pattern": "POST /api/push/subscriptions",
 			"class": "write"
 		},
@@ -2035,6 +2083,10 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"class": "write"
 		},
 		{

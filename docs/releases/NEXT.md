@@ -32,6 +32,37 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   leech line in a session, or the leech's panel in the card browser, offers a memory hook written by your AI provider
   (kept as your note on the word), cards for the word's characters, a rest of 3, 7 or 14 days, or a fresh start
   without the `leech` tag.
+- **A weekly board for your groups.** A group's new **Board** tab is a small leaderboard of the members who join it:
+  days studied, reviews and study minutes, this week or last. Joining is your choice, per group, and mutual (you see
+  the others only while you show your own week); it shows numbers only, never what anyone studied.
+- **The activity heatmap shows all activity.** The row of per-type tabs (Card reviews, Reading, Journal, ...) above
+  the heatmap is gone: every activity type always counts. A type you had hidden counts again.
+- **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,
+  `wo3men5`, `shìshí`) now finds the words with those tones even when many words share the spelling, also offline;
+  `0` works as the neutral tone (`wo3men0`), and a syllable without a tone matches any.
+
+- **A full achievement list.** Progress → Milestones now lists every milestone you can earn in the workspace,
+  reached or still locked, grouped by area, each with a bar toward its next step; open one to see every step and its
+  date or progress. Fifteen new kinds join them: grammar lessons, drill answers, card types tried, listening,
+  speaking, dictation and writing reviews, texts read, reading days, perfect weeks, and the badges Weekend warrior,
+  Big day, Early bird, Night owl and Comeback. The first visit after the update shows one card with what you had
+  already earned.
+- **A word's sentences feed one Build the sentence card.** The card shows a different example sentence each time it
+  comes up, taking turns among the word's first eight sentences, your newest own sentences first (saved from the
+  reader, typed on the word's page, kept AI examples), so a sentence you add joins the turns. "Save this sentence" in
+  the reader now adds the sentence to the word instead of making a new card per sentence; cards made that way before
+  keep their sentence. Your own sentences now also come first on the word's page.
+- **Grammar lessons link their key words.** A lesson shows the dictionary words it is about, the word's page lists
+  its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
+  the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
+  run the bundled re-seed after the update to get them.
+- **Report a problem from the app.** Settings → Report a problem (also on the error page and in the browser
+  add-on's panel) lets anyone on your server tell you about something that does not work, wrong content or an idea,
+  without a GitHub account. With their consent the app's details go along (version, browser and system, window
+  size, languages and the last errors, scrubbed; never the account or study content), and **Your reports** shows
+  what became of each. Administrators read them under Server admin → **Problem reports** (open, filed with the
+  issue's address, closed), export them as one Markdown file for an AI, or make a **reader key** so an AI agent can
+  list them and mark them filed itself ([Problem reports](https://github.com/Elaktrato/qinqin/wiki/Problem-reports)).
 - **Setup asks how you want to study.** A new account picks one or more goals (learn words, read real texts, listen
   and speak, write) and only those study modes start on, so the app is calm at first; **Choose each one** lists every
   area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now

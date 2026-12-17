@@ -29,6 +29,7 @@
 	"common.confirm.password": "你的密码（用于确认）",
 	"common.confirm.recoveryCode": "恢复码",
 	"common.errorPage.reload": "重新加载",
+	"common.errorPage.report": "报告这个问题",
 	"common.errorPage.text": "重新加载页面再试一次，或返回<link>主页</link>。",
 	"common.errorPage.title": "此页面出了点问题",
 	"common.grade.count": "{grade} {count}",

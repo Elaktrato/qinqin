@@ -2041,6 +2041,49 @@
 				],
 				"type": "object"
 			},
+			"BoardPerson": {
+				"properties": {
+					"userId": {
+						"type": "number"
+					},
+					"username": {
+						"type": "string"
+					},
+					"me": {
+						"type": "boolean"
+					},
+					"from": {
+						"type": "string"
+					},
+					"to": {
+						"type": "string"
+					},
+					"daysActive": {
+						"type": "number"
+					},
+					"reviews": {
+						"type": "number"
+					},
+					"studyMinutes": {
+						"type": "number"
+					},
+					"ranks": {
+						"$ref": "#/components/schemas/Ranks"
+					}
+				},
+				"required": [
+					"userId",
+					"username",
+					"me",
+					"from",
+					"to",
+					"daysActive",
+					"reviews",
+					"studyMinutes",
+					"ranks"
+				],
+				"type": "object"
+			},
 			"Book": {
 				"properties": {
 					"id": {
@@ -4079,6 +4122,53 @@
 				],
 				"type": "object"
 			},
+			"Diagnostics": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
+				"properties": {
+					"version": {
+						"type": "string"
+					},
+					"client": {
+						"type": "string"
+					},
+					"platform": {
+						"type": "string"
+					},
+					"screen": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"studyLanguage": {
+						"type": "string"
+					},
+					"online": {
+						"type": "boolean"
+					},
+					"installed": {
+						"type": "boolean"
+					},
+					"errors": {
+						"items": {
+							"$ref": "#/components/schemas/RecentError"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"version",
+					"client",
+					"platform",
+					"screen",
+					"language",
+					"studyLanguage",
+					"online",
+					"installed",
+					"errors"
+				],
+				"type": "object"
+			},
 			"DiagramPart": {
 				"properties": {
 					"text": {
@@ -4885,6 +4975,12 @@
 							"$ref": "#/components/schemas/AppliedCorrection"
 						},
 						"type": "array"
+					},
+					"grammar": {
+						"items": {
+							"$ref": "#/components/schemas/WordLesson"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -4904,7 +5000,8 @@
 					"badges",
 					"sentences",
 					"characters",
-					"pictureTargets"
+					"pictureTargets",
+					"grammar"
 				],
 				"type": "object"
 			},
@@ -6982,6 +7079,28 @@
 				],
 				"type": "object"
 			},
+			"InboxReport": {
+				"properties": {
+					"report": {
+						"$ref": "#/components/schemas/ProblemreportsReport"
+					},
+					"reporter": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/NameRef"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"required": [
+					"report",
+					"reporter"
+				],
+				"type": "object"
+			},
 			"Incoming": {
 				"properties": {
 					"id": {
@@ -7605,6 +7724,12 @@
 							"type": "string"
 						},
 						"type": "array"
+					},
+					"words": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -7615,6 +7740,50 @@
 					"pattern",
 					"body",
 					"examples"
+				],
+				"type": "object"
+			},
+			"LessonResponse": {
+				"properties": {
+					"pack": {
+						"$ref": "#/components/schemas/PackInfo"
+					},
+					"lesson": {
+						"$ref": "#/components/schemas/Lesson"
+					},
+					"prev": {
+						"type": "string"
+					},
+					"next": {
+						"type": "string"
+					},
+					"related": {
+						"items": {
+							"$ref": "#/components/schemas/Related"
+						},
+						"type": "array"
+					},
+					"tags": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"wordEntries": {
+						"items": {
+							"$ref": "#/components/schemas/LessonWord"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"pack",
+					"lesson",
+					"prev",
+					"next",
+					"related",
+					"tags",
+					"wordEntries"
 				],
 				"type": "object"
 			},
@@ -7657,40 +7826,18 @@
 				],
 				"type": "object"
 			},
-			"LessonView": {
+			"LessonWord": {
 				"properties": {
-					"pack": {
-						"$ref": "#/components/schemas/PackInfo"
-					},
-					"lesson": {
-						"$ref": "#/components/schemas/Lesson"
-					},
-					"prev": {
+					"word": {
 						"type": "string"
 					},
-					"next": {
-						"type": "string"
-					},
-					"related": {
-						"items": {
-							"$ref": "#/components/schemas/Related"
-						},
-						"type": "array"
-					},
-					"tags": {
-						"items": {
-							"type": "string"
-						},
-						"type": "array"
+					"entryId": {
+						"type": "number"
 					}
 				},
 				"required": [
-					"pack",
-					"lesson",
-					"prev",
-					"next",
-					"related",
-					"tags"
+					"word",
+					"entryId"
 				],
 				"type": "object"
 			},
@@ -9677,6 +9824,40 @@
 				},
 				"type": "object"
 			},
+			"OwnReport": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string"
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"createdAt": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"summary",
+					"status",
+					"issueUrl",
+					"createdAt"
+				],
+				"type": "object"
+			},
 			"OwnThemeBody": {
 				"properties": {
 					"id": {
@@ -10357,6 +10538,110 @@
 				],
 				"type": "object"
 			},
+			"ProblemreportsInput": {
+				"properties": {
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"details": {
+						"type": "string"
+					},
+					"diagnostics": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/Diagnostics"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"type": "object"
+			},
+			"ProblemreportsPatch": {
+				"properties": {
+					"status": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"note": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				},
+				"type": "object"
+			},
+			"ProblemreportsReport": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"summary": {
+						"type": "string"
+					},
+					"details": {
+						"type": "string"
+					},
+					"diagnostics": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/Diagnostics"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"status": {
+						"type": "string"
+					},
+					"issueUrl": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"note": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"updatedAt": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"kind",
+					"summary",
+					"details",
+					"diagnostics",
+					"status",
+					"issueUrl",
+					"note",
+					"createdAt",
+					"updatedAt"
+				],
+				"type": "object"
+			},
 			"Profile": {
 				"properties": {
 					"version": {
@@ -11034,11 +11319,15 @@
 					},
 					"waitingSignUps": {
 						"type": "number"
+					},
+					"newProblemReports": {
+						"type": "number"
 					}
 				},
 				"required": [
 					"openReports",
-					"waitingSignUps"
+					"waitingSignUps",
+					"newProblemReports"
 				],
 				"type": "object"
 			},
@@ -11066,6 +11355,34 @@
 					"name",
 					"license",
 					"attribution"
+				],
+				"type": "object"
+			},
+			"Ranks": {
+				"properties": {
+					"days": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"reviews": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"minutes": {
+						"type": [
+							"number",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"days",
+					"reviews",
+					"minutes"
 				],
 				"type": "object"
 			},
@@ -11103,6 +11420,36 @@
 						]
 					}
 				},
+				"type": "object"
+			},
+			"ReaderKeyInfo": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"name": {
+						"type": "string"
+					},
+					"hint": {
+						"type": "string"
+					},
+					"createdAt": {
+						"type": "string"
+					},
+					"lastUsedAt": {
+						"type": [
+							"string",
+							"null"
+						]
+					}
+				},
+				"required": [
+					"id",
+					"name",
+					"hint",
+					"createdAt",
+					"lastUsedAt"
+				],
 				"type": "object"
 			},
 			"ReadingValue": {
@@ -11195,6 +11542,30 @@
 					"percent",
 					"newWords",
 					"sampled"
+				],
+				"type": "object"
+			},
+			"RecentError": {
+				"description": "In a request body any member may be left out: the server reads it as its zero value.",
+				"properties": {
+					"at": {
+						"type": "string"
+					},
+					"route": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"message": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"at",
+					"route",
+					"name",
+					"message"
 				],
 				"type": "object"
 			},
@@ -15616,6 +15987,33 @@
 					"daysActive",
 					"reviews",
 					"studyMinutes"
+				],
+				"type": "object"
+			},
+			"WordLesson": {
+				"properties": {
+					"point": {
+						"type": "string"
+					},
+					"pack": {
+						"type": "string"
+					},
+					"lesson": {
+						"type": "string"
+					},
+					"title": {
+						"type": "string"
+					},
+					"level": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"point",
+					"pack",
+					"lesson",
+					"title",
+					"level"
 				],
 				"type": "object"
 			},
@@ -22738,6 +23136,366 @@
 					}
 				],
 				"summary": "The listed defaults change, the rest stay",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports: a page of the inbox, newest first, with reporters.",
+				"operationId": "get_api_admin_problem_reports",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/InboxReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "A page of the inbox, newest first, with reporters",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/export": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports/export: the page as one Markdown document (problemreports.Markdown: no reporter, email addresses replaced), as a download.",
+				"operationId": "get_api_admin_problem_reports_export",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"description": "Not JSON the generator can type: a file, bytes, a stream, a redirect or JSON written ahead of time (see the description)."
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The page as one Markdown document (problemreports.Markdown: no reporter, email addresses replaced)…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/keys": {
+			"get": {
+				"description": "Serves GET /api/admin/problem-reports/keys: the reader keys, never a key itself.",
+				"operationId": "get_api_admin_problem_reports_keys",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"keys": {
+											"items": {
+												"$ref": "#/components/schemas/ReaderKeyInfo"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"keys"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The reader keys, never a key itself",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"post": {
+				"description": "Serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is in this answer only.",
+				"operationId": "post_api_admin_problem_reports_keys",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"name": {
+										"type": "string"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"key": {
+											"type": "string"
+										},
+										"info": {
+											"$ref": "#/components/schemas/ReaderKeyInfo"
+										}
+									},
+									"required": [
+										"key",
+										"info"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/keys/{id}": {
+			"delete": {
+				"description": "Serves DELETE /api/admin/problem-reports/keys/{id}: revokes a reader key at once, so a program holding it can no longer read the reports (204).",
+				"operationId": "delete_api_admin_problem_reports_keys_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Revokes a reader key at once, so a program holding it can no longer read the reports (204)",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/problem-reports/{id}": {
+			"delete": {
+				"description": "Serves DELETE /api/admin/problem-reports/{id}: deletes a problem report for good (204).",
+				"operationId": "delete_api_admin_problem_reports_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"204": {
+						"description": "No Content"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Deletes a problem report for good (204)",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"patch": {
+				"description": "Serves PATCH /api/admin/problem-reports/{id}: sets a problem report's status, issue address or note and answers 200 {report}.",
+				"operationId": "patch_api_admin_problem_reports_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsPatch"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/InboxReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Sets a problem report's status, issue address or note and answers 200 {report}",
 				"tags": [
 					"admin"
 				],
@@ -32685,7 +33443,7 @@
 		},
 		"/api/grammar/{pack}/{lesson}": {
 			"get": {
-				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits and neighbouring lessons; 404 for an unknown or removed lesson. Public.",
+				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words; 404 for an unknown or removed lesson. Public.",
 				"operationId": "get_api_grammar_pack_lesson",
 				"parameters": [
 					{
@@ -32710,7 +33468,7 @@
 						"content": {
 							"application/json": {
 								"schema": {
-									"$ref": "#/components/schemas/LessonView"
+									"$ref": "#/components/schemas/LessonResponse"
 								}
 							}
 						},
@@ -32724,7 +33482,7 @@
 					}
 				},
 				"security": [],
-				"summary": "The full lesson with its pack's credits and neighbouring lessons",
+				"summary": "The full lesson with its pack's credits, neighbouring lessons and the entries of its key words",
 				"tags": [
 					"grammar"
 				],
@@ -33870,6 +34628,151 @@
 					}
 				],
 				"summary": "Sets or clears the caller's own mark",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board": {
+			"get": {
+				"description": "Serves GET /api/groups/{id}/board?week=: the group's weekly board, {on, week, others, people}. week is current (the default) or last; each person's week is their own learner week. Only someone on the board sees the people on it (others counts them for everyone else); people the caller cannot reach (a block either way, or the contact rule), whose social permission is denied or who left the group are left out: not shown, not ranked, not counted.",
+				"operationId": "get_api_groups_id_board",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "week",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										},
+										"week": {
+											"type": "string"
+										},
+										"others": {
+											"type": "number"
+										},
+										"people": {
+											"items": {
+												"$ref": "#/components/schemas/BoardPerson"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"on",
+										"week",
+										"others",
+										"people"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The group's weekly board, {on, week, others, people}",
+				"tags": [
+					"groups"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "group"
+			}
+		},
+		"/api/groups/{id}/board/me": {
+			"put": {
+				"description": "Serves PUT /api/groups/{id}/board/me {on}: the caller puts themself on the group's weekly board, or takes themself off; {on}.",
+				"operationId": "put_api_groups_id_board_me",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"on": {
+										"type": [
+											"boolean",
+											"null"
+										]
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"on": {
+											"type": "boolean"
+										}
+									},
+									"required": [
+										"on"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The caller puts themself on the group's weekly board, or takes themself off",
 				"tags": [
 					"groups"
 				],
@@ -40978,6 +41881,224 @@
 				"x-qinqin-owner": "server"
 			}
 		},
+		"/api/problem-reports": {
+			"get": {
+				"description": "Serves GET /api/problem-reports: the caller's own reports, newest first.",
+				"operationId": "get_api_problem_reports",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/OwnReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The caller's own reports, newest first",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			},
+			"post": {
+				"description": "Serves POST /api/problem-reports: 201 {report} (the author's view). At most problemreports.PerHour an account and hour (429 rate_limited); a refused body (400, 413, 422) does not count.",
+				"operationId": "post_api_problem_reports",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsInput"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/OwnReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "Created"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "self"
+			}
+		},
+		"/api/problem-reports/reader": {
+			"get": {
+				"description": "Serves GET /api/problem-reports/reader: a page of the reports for a reader key, newest first, without reporters and with email addresses replaced.",
+				"operationId": "get_api_problem_reports_reader",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "before",
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "limit",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"reports": {
+											"items": {
+												"$ref": "#/components/schemas/ProblemreportsReport"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"reports"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "A page of the reports for a reader key, newest first, without reporters and with email addresses…",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "ticket"
+			}
+		},
+		"/api/problem-reports/reader/{id}": {
+			"patch": {
+				"description": "Serves PATCH /api/problem-reports/reader/{id}: a reader key sets the status, the issue address or the note; 200 {report} as the key sees it.",
+				"operationId": "patch_api_problem_reports_reader_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/ProblemreportsPatch"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"report": {
+											"$ref": "#/components/schemas/ProblemreportsReport"
+										}
+									},
+									"required": [
+										"report"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "A reader key sets the status, the issue address or the note",
+				"tags": [
+					"problem-reports"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "ticket"
+			}
+		},
 		"/api/profile": {
 			"get": {
 				"description": "Serves GET /api/profile: the caller's own profile (every part), their audience table and the languages of their workspaces.",
@@ -45854,6 +46975,9 @@
 		},
 		{
 			"name": "pitch-packs"
+		},
+		{
+			"name": "problem-reports"
 		},
 		{
 			"name": "profile"

@@ -92,6 +92,14 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/problem-reports/keys/{id}",
+		"access": "admin"
+	},
+	{
+		"pattern": "DELETE /api/admin/problem-reports/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/schemes/{id}",
 		"access": "admin"
 	},
@@ -440,6 +448,18 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/problem-reports",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/problem-reports/export",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/problem-reports/keys",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/registrations",
 		"access": "admin"
 	},
@@ -740,6 +760,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/board",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/groups/{id}/corrections",
 		"access": "group-admin"
 	},
@@ -980,6 +1004,14 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/problem-reports",
+		"access": "user"
+	},
+	{
+		"pattern": "GET /api/problem-reports/reader",
+		"access": "public"
+	},
+	{
 		"pattern": "GET /api/profile",
 		"access": "user"
 	},
@@ -1172,6 +1204,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "PATCH /api/admin/problem-reports/{id}",
+		"access": "admin"
+	},
+	{
 		"pattern": "PATCH /api/admin/settings/auth",
 		"access": "admin"
 	},
@@ -1198,6 +1234,10 @@
 	{
 		"pattern": "PATCH /api/groups/{id}/assignments/{assignmentId}",
 		"access": "group-admin"
+	},
+	{
+		"pattern": "PATCH /api/problem-reports/reader/{id}",
+		"access": "public"
 	},
 	{
 		"pattern": "POST /api/account/avatar",
@@ -1377,6 +1417,10 @@
 	},
 	{
 		"pattern": "POST /api/admin/packs/staged/{token}",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/problem-reports/keys",
 		"access": "admin"
 	},
 	{
@@ -1800,6 +1844,10 @@
 		"access": "user"
 	},
 	{
+		"pattern": "POST /api/problem-reports",
+		"access": "user"
+	},
+	{
 		"pattern": "POST /api/push/subscriptions",
 		"access": "user"
 	},
@@ -2033,6 +2081,10 @@
 	},
 	{
 		"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/board/me",
 		"access": "user"
 	},
 	{

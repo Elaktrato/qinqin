@@ -5,8 +5,8 @@
 // the window is narrower than a year of weeks: 52 columns of at least 0.85rem
 // with 0.2rem gaps come to about 877 px, so the 760 px window here always
 // scrolls it. The strip is found by its day tiles, not as "the first thing that
-// scrolls sideways": the activity-type row (FilterTabs) scrolls sideways too and
-// hides its bar on purpose (#487).
+// scrolls sideways": a toggle-tab row (FilterTabs) scrolls sideways too and hides
+// its bar on purpose (#487).
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';

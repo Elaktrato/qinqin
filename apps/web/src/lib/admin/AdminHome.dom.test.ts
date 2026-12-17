@@ -16,7 +16,7 @@ const answer = {
 	health: { ok: 10, warning: 1, problem: 0 },
 	jobs: { maintenance: false, inactivityPolicy: false, mailQueue: null, offsite: null, update: null },
 	sinceStart: {},
-	queues: { openReports: 3, waitingSignUps: 2 },
+	queues: { openReports: 3, waitingSignUps: 2, newProblemReports: 1 },
 	adminActions: []
 };
 

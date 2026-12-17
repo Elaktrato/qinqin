@@ -2,9 +2,10 @@
 	// One group (#313; #364 GroupPage and GroupInvite boards): the name, how many members and your role, the group
 	// admins' faces, Invite and Manage for its group admins, an invitation's Accept / No thanks, and underline tabs:
 	//   Now      the group's running challenge, what the class assigned you, the latest shared milestones
+	//   Board    the weekly board of the members who opt in (GroupBoard; with the social permission)
 	//   Shared   the decks shared with the group
 	//   Members  every member for its group admins; the group admins for anyone else (#313 shows members no more)
-	// Leave is muted text at the bottom with a confirm sheet. Nothing here shows anyone's study data.
+	// Leave is muted text at the bottom with a confirm sheet. Only the Board tab shows study numbers (days, reviews, minutes) of the members who joined it; nothing shows what anyone studied.
 	//
 	// API: <GroupPage id onname? />
 	import { goto } from '$app/navigation';
@@ -25,6 +26,7 @@
 	import { liveChallenge } from '#lib/community/lately.ts';
 	import GroupAssignments from '#lib/classes/GroupAssignments.svelte';
 	import GroupFeed from '#lib/activityfeed/GroupFeed.svelte';
+	import GroupBoard from './GroupBoard.svelte';
 	import { useApp, useOptionalSession } from '#lib/context/context.ts';
 	import Avatar from '#lib/frame/Avatar.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -189,6 +191,7 @@
 					label={g.name}
 					tabs={[
 						{ id: 'now', label: t('groups.page.tab.now') },
+						...(social ? [{ id: 'board', label: t('groups.page.tab.board') }] : []),
 						{ id: 'shared', label: t('groups.page.tab.shared') },
 						{ id: 'members', label: t('groups.page.tab.members') }
 					]}
@@ -210,6 +213,8 @@
 										{t('challenges.create.title')}
 									</Button>
 								{/if}
+							{:else if which === 'board'}
+								<GroupBoard groupId={id} />
 							{:else if which === 'shared'}
 								{#if decks === null}
 									<p class="muted" role="status">{t('groups.loading')}</p>

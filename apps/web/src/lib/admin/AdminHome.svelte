@@ -20,6 +20,7 @@
 					people: dashboard.value.users.total,
 					waitingSignUps: dashboard.value.queues.waitingSignUps,
 					openReports: dashboard.value.queues.openReports,
+					newProblems: dashboard.value.queues.newProblemReports,
 					healthToCheck: dashboard.value.health.warning + dashboard.value.health.problem,
 					storageBytes: dashboard.value.storage?.totalBytes ?? null
 				}

@@ -81,6 +81,9 @@ func fixtureLexicon() []fxEntry {
 	zhChar.kind = "character"
 	trad := zhWord("w:书店", "书店", "shū diàn", 0, "bookstore")
 	trad.forms = append(trad.forms, fxF("書店", "trad"))
+	// CC-CEDICT's erhua: the importer keeps "na3 r5" as written (ToMarked refuses r5), with no bopomofo.
+	erhua := fxEntry{lang: "zh", kind: "word", key: "w:哪儿", forms: []fxForm{fxF("哪儿")},
+		readings: [][2]string{{"pinyin", "na3 r5"}}, senses: []lexSense{fxS("", "where")}}
 	kanji := fxEntry{lang: "ja", kind: "character", key: "k:食", forms: fxForms(fxF("食")),
 		readings: [][2]string{{"on", "ショク"}, {"kun", "た.べる"}}, senses: []lexSense{fxS("", "eat", "food")}}
 	return []fxEntry{
@@ -119,6 +122,11 @@ func fixtureLexicon() []fxEntry {
 		jaWord("j:仕事", 92, false, fxForms(fxF("仕事")), "しごと", fxS("n", "work", "job")),
 		jaWord("j:電話", 92, false, fxForms(fxF("電話")), "でんわ", lexSense{pos: []string{"n", "vs"}, glosses: []string{"telephone"}}),
 		kanji,
+		// Appended after the ja entries so their ids stay: the tone ranking cases (contract 217).
+		zhWord("w:我们", "我们", "wǒ men", 70, "we", "us"),
+		zhWord("w:拿", "拿", "ná", 60, "to take"),
+		zhWord("w:哪", "哪", "nǎ", 0, "which"),
+		erhua,
 	}
 }
 

@@ -30,6 +30,17 @@ type Pack interface {
 	DeriveReadings(readings []model.Reading) []model.Reading
 }
 
+// ToneRanker is implemented by packs whose readings carry tones (zh). Search
+// ranks the readings that also have a query's tones before the ones that
+// only share its plain form.
+type ToneRanker interface {
+	// ToneMatch returns the test of whether a reading (its type and value)
+	// has the tones query gives, the reading matching the query's plain
+	// form exactly or, with prefix, starting with it; nil when the query
+	// gives no tone.
+	ToneMatch(query string) func(readType, value string, prefix bool) bool
+}
+
 // Deinflection is one possible dictionary form of an inflected surface.
 type Deinflection struct {
 	Form string

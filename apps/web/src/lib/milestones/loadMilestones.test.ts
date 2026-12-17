@@ -79,7 +79,10 @@ function fakeStorage(): Storage {
 const card = (e: number, written?: string): StudyCard =>
 	build.card({ id: `c-vocab-${e}`, entryId: e, createdAt: 't', written });
 
-/** 100 reviews on 10 cards over the last 10 days (reviews:100, words-studied:10, streak:3/7, days-active:10). */
+/**
+ * 100 reviews on 10 cards over the last 10 days (reviews:100, words-studied:10, streak:3/7, days-active:10; 9–15
+ * November is a whole week, perfect-weeks:1 on Sunday the 15th).
+ */
 function reviews(ws = WS): ReviewEvent[] {
 	return Array.from({ length: 100 }, (_, i) =>
 		build.review({
@@ -144,6 +147,7 @@ describe('loadMilestones', () => {
 			[
 				'days-active:10',
 				'journal-entries:1',
+				'perfect-weeks:1',
 				'reading-hours:1',
 				'reviews:100',
 				'streak:3',
@@ -271,14 +275,19 @@ describe('loadMilestones', () => {
 			now: NOW,
 			language: 'zh'
 		});
-		expect(ids(view.reached).sort()).toEqual(['days-active:10', 'journal-entries:1', 'reading-hours:1']);
+		expect(ids(view.reached).sort()).toEqual([
+			'days-active:10',
+			'journal-entries:1',
+			'perfect-weeks:1',
+			'reading-hours:1'
+		]);
 	});
 
 	it('seen rows and pending ids show no card', async () => {
 		vi.mocked(loadStudyHistory).mockResolvedValue(
 			history({
 				seenMilestones: new Map(
-					['reviews:100', 'streak:3', 'streak:7', 'days-active:10'].map((id) => [
+					['reviews:100', 'streak:3', 'streak:7', 'days-active:10', 'perfect-weeks:1'].map((id) => [
 						id,
 						{ id, seenAt: null, reachedDay: null }
 					])

@@ -40,6 +40,8 @@ export interface Lesson {
 	sameAs?: string[];
 	/** The lesson's own topic tags (#373); absent when none. */
 	tags?: string[];
+	/** The dictionary words the lesson is about, as written (docs/contracts/grammar/README.md "Key words"); absent when none. */
+	words?: string[];
 }
 
 export interface LessonSummary {
@@ -85,6 +87,8 @@ export interface LessonView {
 	related?: RelatedLesson[];
 	/** The point's topic tags as the summaries give them (#373); older servers omit it. */
 	tags?: string[];
+	/** The key words a dictionary has, each with its entry; always an array from the server, absent offline. */
+	wordEntries?: { word: string; entryId: number }[];
 }
 
 /** A learner's result for one lesson, replayed from its runs (lib/studycore/grammarRuns.ts). */

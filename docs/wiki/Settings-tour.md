@@ -103,4 +103,8 @@ The admin home shows the server totals and groups the sections in three rows: **
 
 ## About and licences
 
-The version of this server's qinqin, the source code, where the dictionary data comes from (with the licences), **All sources and licences** (the Sources page), and the app on this device (install, offline use).
+The version of this server's qinqin, the source code, where the dictionary data comes from (with the licences), **All sources and licences** (the Sources page), **Report a problem**, and the app on this device (install, offline use).
+
+## Report a problem
+
+Tell the server's administrators about something that does not work, wrong content or an idea, without a GitHub account; with your consent the app's details go along (no account, no study content). **Your reports** shows what became of each. See [Problem reports](Problem-reports).

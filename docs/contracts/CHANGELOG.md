@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Leech rescue (contract 214)
+## Leech rescue (contract 220)
 
 - **`study/bury.json`, "Buried cards"**: `extra.buried` may carry `until`, the last learner day of the bury
   (inclusive, later than `day`): a leech rescue's rest buries a card from `day` through `until`. An `until` that is no
@@ -17,6 +17,82 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory
   hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
   `mnemonic`); nothing stored but the usage row.
+## Weekly group board (contract 219)
+
+- **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and
+  `PUT /api/groups/{id}/board/me` `{on}` (`group-board/README.md`): members of a group who opt in see each other's
+  week (days active, reviews, study minutes) ranked per measure; only someone on the board sees the people on it.
+  Both are gated by `social` (`group-permissions/keys.json`).
+- **New fixture `group-board/api.json`**: the answers, the week ranges and the ranking cases.
+
+## The activity heatmap has no type filter (contract 218)
+
+- **Changed: the `activity-view` row** (`settings/README.md`, `settings/core-rows.json`) is `{version: 1, scope}`.
+  The `hidden` list of activity types is gone: a client counts every type on the heatmap, ignores a `hidden`
+  member an older client wrote, and no longer writes one. Web `lib/activity/viewPrefs.ts`.
+- The catalogue keys `stats.activity.types`, `stats.activity.chip`, `stats.activity.allHidden` and
+  `stats.activity.dayHidden` are retired (`i18n/retired-keys.json`).
+
+## Search ranks the tones a pinyin query gives (contract 217)
+
+- **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
+  with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
+  within the prefix readings: exact with the tones, the other exact readings, prefixes with the tones, the other
+  prefixes, then bopomofo and glosses as before (every exact reading stays before the prefixes, so a toned syllable's
+  other tones stay in the first hits). A syllable the query gives no tone takes any (`wo3men`); a toned syllable is
+  whole in a prefix match (`ma3` finds mǎ shàng, not mǎi). A query without tones ranks as before.
+- **Changed: `offline/search.json`.** New zh cases (`hao4`, `hào`, `zhong1guo`, `zhong4`, `nv3er`, `wo3men5`,
+  `wo3men0`, `na3`, `na`, `nǎr`, `nu:3`) over four new fixture entries (我们, 拿, 哪 and 哪儿 with CC-CEDICT's
+  `na3 r5`), appended after the ja entries so their ids stay; `device-size.json` and `longest-match.json` follow the
+  larger lexicon. The device's search (`offline/search.ts`) ranks the same with the web port in
+  `search/pinyinQuery.ts` (`readQueryTones`, `readingTones`, `matchTones` for the server's `pinyin.ReadQueryTones`,
+  `ReadingTones`, `MatchTones`). The query is never split into syllables: its letters are laid over the reading's
+  syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
+  apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
+  (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
+## The full achievement list (contract 216)
+
+- **`milestones/README.md`, "The full list"**: Progress → Milestones lists every milestone of the enabled families,
+  reached or not, with progress toward the next tier, grouped by area; a row opens a sheet with every tier. Derived,
+  nothing stored. New `milestones/board.json`.
+- **15 new milestone families** appended to the catalogue (`milestones/catalogue.json`), all from the event log:
+  `grammar-lessons`, `drill-answers`, `card-kinds`, `listening-reviews`, `speaking-reviews`, `dictation-reviews`,
+  `writing-reviews`, `texts-read`, `reading-days`, `perfect-weeks`, `weekend-warrior`, `day-reviews`, `early-bird`,
+  `night-owl`, `comeback`. New `milestones/achievements.json`; `reached.json` keeps the families before them. The
+  `grammar` and `practice` switches now gate milestone families. An existing learner gets one catch-up card on
+  Home for the new families' backfill (the summary card rule).
+
+## A word's sentences rotate on one word salad card; grammar key words (contract 215)
+
+- **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, newest first, then pack
+  sentences (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
+  the study eligibility read the same order.
+- **New fixture `cards/word-salad.json`.** A word salad card shows `candidates[n mod len]` of the word's first 8
+  non-blank sentences (n its recorded reviews); a re-show keeps its sentence; only the word's first sentence card
+  rotates, a later one keeps its own sentence (`cards/README.md`, "Word salad"). Before, a card kept the sentence it
+  was made with.
+- **Changed: `reader/saved-sentences.json` `plan`.** Saving a sentence for Build the sentence makes no card
+  (`card: null`, an existing sentence is `already`); the sentence joins the word's rotation. Reading cards
+  (`read`) are unchanged.
+- **New lesson member `words`** (grammar packs, optional): a lesson's key words. **Changed:** the entry answer carries
+  `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
+  `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
+  learned (`grammar/README.md`, "Key words").
+
+## Problem reports (contract 214)
+
+- **New fixture `problem-reports/reports.json`** and README: a person's report (kind, summary, details and, with
+  their consent, scrubbed diagnostics), its statuses, the administrators' inbox and the reader keys.
+- **New routes** `POST /api/problem-reports`, `GET /api/problem-reports` (a full session);
+  `GET /api/admin/problem-reports`, `GET /api/admin/problem-reports/export` (Markdown),
+  `PATCH|DELETE /api/admin/problem-reports/{id}`, `GET|POST /api/admin/problem-reports/keys`,
+  `DELETE /api/admin/problem-reports/keys/{id}` (admin); `GET /api/problem-reports/reader`,
+  `PATCH /api/problem-reports/reader/{id}` (a reader key, `Authorization: Bearer qq_prk_…`).
+- **New error codes** `problem_report_limit` (409) and `reader_key_invalid` (401).
+- **Dashboard**: `queues.newProblemReports`, the count of reports with status `new`.
+- **Audit**: new actions `problem_report_updated`, `problem_report_deleted`, `problem_report_key_created`,
+  `problem_report_key_revoked`; new detail keys `problemReportId`, `keyId`.
 
 ## Hidden Practice drills and the AI switch (contract 213)
 
@@ -30,7 +106,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
   drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
 
-## Automatic subtitles for audio and video files (contract 212)
+## Automatic subtitles for audio and video files (contract 217)
 
 - **New route `POST /api/hearing/subtitles`** (multipart `file`, a 16 kHz mono WAV of 0.3 to 30 s, at most 961,024
   bytes; `workspace`): one piece of an audio or video file on the learner's device, written down by the provider

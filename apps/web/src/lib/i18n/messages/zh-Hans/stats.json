@@ -1,10 +1,7 @@
 {
-	"stats.activity.allHidden": "所有活动类型均已隐藏。",
 	"stats.activity.allWorkspaces": "所有工作区",
-	"stats.activity.chip": "{label}，{points}",
 	"stats.activity.daily": "每日活动",
 	"stats.activity.day": "{day}：{points}（{parts}）",
-	"stats.activity.dayHidden": "{day}：所有活动类型均已隐藏",
 	"stats.activity.dayNone": "{day}：无活动",
 	"stats.activity.less": "少",
 	"stats.activity.loadFailed": "无法加载你的活动。",
@@ -19,7 +16,6 @@
 	"stats.activity.summaryNone": "{prefix}：还没有活动",
 	"stats.activity.summaryWorkspace": "{count, plural, other {此工作区过去 # 周的学习活动}}",
 	"stats.activity.thisWorkspace": "此工作区",
-	"stats.activity.types": "活动类型",
 	"stats.activity.vacationAll": "休假中",
 	"stats.activity.vacationIn": "休假中：{workspaces}",
 	"stats.activity.withNote": "{text} · {note}",

@@ -1,6 +1,6 @@
 import { EventLog } from '#lib/events/index.ts';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
-import { cleanup, render, screen, within } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('#lib/milestones/loadMilestonesPage.ts', () => ({ loadMilestonesPage: vi.fn() }));
@@ -13,6 +13,7 @@ vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	onStudyChange: vi.fn(() => () => {})
 }));
 
+import { board } from '#lib/milestones/board.ts';
 import type { MilestonesView } from '#lib/milestones/loadMilestones.ts';
 import { loadMilestonesPage } from '#lib/milestones/loadMilestonesPage.ts';
 import Page from './+page.svelte';
@@ -77,5 +78,59 @@ describe('Progress → Milestones (#363)', () => {
 		vi.mocked(loadMilestonesPage).mockResolvedValue(view({ history: [], next: [] }));
 		render(Page, { context: ctx.context });
 		expect(await screen.findByRole('heading', { name: 'No milestones yet' })).toBeTruthy();
+	});
+
+	it('the full list: areas, a row per family with its tiers, a sheet with every tier', async () => {
+		const full = board({
+			families: new Set(['reviews', 'early-bird']),
+			reached: [{ id: 'reviews:100', day: '2026-11-02' }],
+			totals: { reviews: 312, 'early-bird': 0 },
+			levels: [],
+			course: null
+		});
+		const titles = new Map([
+			['reviews:100', '100 reviews'],
+			['reviews:500', '500 reviews'],
+			['reviews:1000', '1,000 reviews'],
+			['early-bird:1', 'Early bird']
+		]);
+		vi.mocked(loadMilestonesPage).mockResolvedValue(view({ board: full, titles }));
+		render(Page, { context: ctx.context });
+		const list = (await screen.findByRole('heading', { name: 'All achievements' })).closest('section')!;
+		expect(within(list).getByText('1 of 12 achievements')).toBeTruthy();
+		expect(
+			within(list)
+				.getAllByRole('heading', { level: 3 })
+				.map((h) => h.textContent)
+		).toEqual(['Study', 'Badges']);
+		const rows = within(list).getAllByRole('button');
+		expect(rows.map((r) => r.textContent?.replace(/\s+/g, ' ').trim())).toEqual([
+			'Reviews 1 of 9 Next: 500 reviews, 188 to go',
+			'Early bird 0 of 3 Next: Early bird, 1 day to go'
+		]);
+		await fireEvent.click(rows[0]);
+		const sheet = await screen.findByRole('dialog', { name: 'Reviews' });
+		expect(within(sheet).getByText('Review cards of any type.')).toBeTruthy();
+		const tiers = [...sheet.querySelectorAll('.tiers li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
+		expect(tiers.slice(0, 3)).toEqual([
+			'100 reviews 2 November 2026',
+			'500 reviews 312 of 500',
+			'1,000 reviews 312 of 1,000'
+		]);
+	});
+
+	it('nothing reached yet: the empty note and still the full list', async () => {
+		const full = board({
+			families: new Set(['journal-entries']),
+			reached: [],
+			totals: { 'journal-entries': 0 },
+			levels: [],
+			course: null
+		});
+		vi.mocked(loadMilestonesPage).mockResolvedValue(view({ history: [], next: [], board: full }));
+		render(Page, { context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'No milestones yet' })).toBeTruthy();
+		expect(screen.getByRole('heading', { name: 'All achievements' })).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: 'Reached' })).toBeNull();
 	});
 });

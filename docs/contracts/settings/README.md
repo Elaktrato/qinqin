@@ -204,13 +204,13 @@ Ruling: Android shares `home-layout` with the web (one per user) and keeps every
 stored, in place — a per-platform key would be a new row type and the web already keeps unknown ids — cost: a
 widget only one platform has occupies a slot the other skips.
 
-**`activity-view`** — `{"version": 1, "scope": "workspace" | "all", "hidden": [activity type, ...]}`: the
-heatmap's scope and hidden activity types.
+**`activity-view`** — `{"version": 1, "scope": "workspace" | "all"}`: the heatmap's scope. Every activity type
+counts (the per-type filter and its `hidden` list are gone, contract 218).
 
 - Read (`parseActivityView`): only `version: 1` objects are read (any other version, or no row, is the
-  default `{scope: "workspace", hidden: []}`); an unknown scope is `workspace`; non-string and repeated
-  `hidden` entries drop.
-- Write: `{version: 1, scope, hidden}`.
+  default `{scope: "workspace"}`); an unknown scope is `workspace`; a `hidden` member an older client wrote is
+  ignored.
+- Write: `{version: 1, scope}`.
 
 Ruling: Android writes `activity-view` with `version: 1` only — cost: none.
 
