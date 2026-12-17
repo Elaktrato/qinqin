@@ -46,7 +46,8 @@ func activityFail(w http.ResponseWriter, r *http.Request, err error) {
 	}
 }
 
-// handleActivitySharing serves GET /api/activity/sharing: {sharing}.
+// handleActivitySharing serves GET /api/activity/sharing: what the caller shares with their friends
+// and groups in the activity feed, {sharing}: the kinds of activity and the groups that see them.
 func (s *socialAPI) handleActivitySharing(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	sh, err := s.activityStore().Sharing(r.Context(), u.ID)

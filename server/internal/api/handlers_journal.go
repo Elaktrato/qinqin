@@ -132,7 +132,10 @@ func (s *server) recordAICalls(ctx context.Context, userID int64, kind, provider
 	}
 }
 
-// handleJournalReview serves POST /api/journal/review.
+// handleJournalReview serves POST /api/journal/review {workspaceId, entryId}: one AI call with the
+// caller's key (or the server's) reviews a journal entry; the corrections are matched to the text
+// and stored, and the review answered. 404 for an unknown entry, the journal's AI errors and limits
+// otherwise.
 func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -207,7 +210,9 @@ func (s *studyAPI) handleJournalReview(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, rev)
 }
 
-// handleJournalSuggestions serves POST /api/journal/suggestions.
+// handleJournalSuggestions serves POST /api/journal/suggestions {workspaceId}: one AI call with the
+// caller's key (or the server's) suggests writing topics for the workspace's language and level;
+// they replace the stored suggestions and are answered. The journal's AI errors and limits apply.
 func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	var req struct {
@@ -251,7 +256,9 @@ func (s *studyAPI) handleJournalSuggestions(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, doc)
 }
 
-// handleJournalCapabilities serves GET /api/journal/capabilities?workspace=.
+// handleJournalCapabilities serves GET /api/journal/capabilities?workspace=: what the journal can
+// do for the caller in that workspace: their AI status and whether text recognition from photos
+// (OCR) is available.
 func (s *studyAPI) handleJournalCapabilities(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, err := strconv.ParseInt(r.URL.Query().Get("workspace"), 10, 64)

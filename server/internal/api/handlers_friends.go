@@ -393,7 +393,8 @@ func (s *socialAPI) handleUnfriend(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}.
+// handleMuteFriend serves PUT /api/friends/{userId}/mute {muted}: the caller mutes or unmutes a
+// friend, whose activity then leaves or returns to their feed; the friendship stays.
 func (s *socialAPI) handleMuteFriend(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := groupPathID(w, r, "userId", "friend")

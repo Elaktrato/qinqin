@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Talk out loud with the AI partner (contract 195)
+## Talk out loud with the AI partner (contract 208)
 
 - **New route `POST /api/hearing/transcribe`** (`hearing/README.md`): multipart `file` (a 16 kHz mono WAV of 0.3 to
   60 s) and `workspace`; answers `{text, provider, providerName, model, source}`. The same provider, lane and refusals
@@ -15,6 +15,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `uploads/intake.json`** gains the rule `transcribe`.
 - **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
   `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
+
+## Writing cards answered by typing (contract 195)
+
+- **New fixture `cards/writing-typed.json`** (`cards/README.md` "Typed writing"): a writing card may be answered by
+  typing the word with a keyboard or an input method instead of drawing it; how the typed text is checked and marked,
+  the suggested grade and `meta`.
+- **New workspace-settings key `writing`** `{answer: "draw" | "type"}` (`settings/README.md`,
+  `settings/workspace-settings.json`): how writing cards are answered; anything but `"type"` is draw. No server change.
 
 ## News and feeds in the reader (contract 194)
 

@@ -63,7 +63,10 @@ func answerFollowupError(w http.ResponseWriter, r *http.Request, err error) {
 	}
 }
 
-// handleGetFollowups serves GET /api/journal/{entries|conversations}/{id}/followups?workspace=.
+// handleGetFollowups serves GET /api/journal/entries/{id}/followups, GET
+// /api/journal/conversations/{id}/followups and GET /api/translation/exercises/{id}/followups (each
+// ?workspace=): the follow-up questions the caller asked about the corrections of a journal entry,
+// a conversation or a translation exercise, with the corrections they marked as not mistakes.
 func (s *studyAPI) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
@@ -77,8 +80,10 @@ func (s *studyAPI) handleGetFollowups(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, doc)
 }
 
-// handleMarkFollowup serves PUT /api/journal/{entries|conversations}/{id}/followups/marks?workspace=
-// {annotationId, notMistake}.
+// handleMarkFollowup serves PUT /api/journal/entries/{id}/followups/marks, PUT
+// /api/journal/conversations/{id}/followups/marks and PUT
+// /api/translation/exercises/{id}/followups/marks (each ?workspace=) {annotationId, notMistake}:
+// the caller marks one correction as not a mistake, or takes the mark back; answers the follow-ups.
 func (s *studyAPI) handleMarkFollowup(w http.ResponseWriter, r *http.Request) {
 	userID, ws, ok := s.journalScope(w, r)
 	if !ok {
