@@ -3,8 +3,10 @@ package api_test
 import (
 	"archive/zip"
 	"bytes"
+	"context"
 	"database/sql"
 	"encoding/csv"
+	"encoding/json"
 	"fmt"
 	"io"
 	"log"
@@ -19,6 +21,8 @@ import (
 	_ "modernc.org/sqlite"
 
 	"qinqin/internal/deckexport"
+	"qinqin/internal/lang"
+	"qinqin/internal/lexicon"
 )
 
 type cardExportReply struct {
@@ -217,6 +221,88 @@ func TestCardExportCSVAndAPKGOfOwnCardsOnly(t *testing.T) {
 	_, _, body = getRaw(t, ts.URL, tk.URL, "")
 	if bytes.Contains(body, []byte("bank")) || bytes.Contains(body, []byte("CC-CEDICT test")) {
 		t.Errorf("a local dictionary's meaning was exported: %s", body)
+	}
+}
+
+// The download is a plain navigation without the interface language
+// header: the meanings follow the gloss preference of the POST that issued
+// the ticket (its header, else its Accept-Language), not dictionary order.
+func TestCardExportFollowsTheGlossLanguage(t *testing.T) {
+	lang.Register(lang.Zh{})
+	ts, sqlDB := newServer(t)
+	ids := seedSchemeEntries(t, sqlDB)
+	alice := registerUser(t, ts.URL, "alice", "")
+	ws := createWorkspace(t, ts.URL, alice, "zh", "")
+	ctx := context.Background()
+	st := lexicon.Store{DB: sqlDB}
+	put := func(pack, gl string, glosses []string) {
+		t.Helper()
+		var d int64
+		if err := sqlDB.QueryRow(`INSERT INTO dictionaries (pack_id, name, version, license, attribution, updated_at, gloss_language)
+			VALUES (?, ?, '1', 'x', 'x', '2026-01-01T00:00:00Z', ?) RETURNING id`, pack, pack, gl).Scan(&d); err != nil {
+			t.Fatal(err)
+		}
+		e, err := st.Get(ctx, ids.nihao)
+		if err != nil {
+			t.Fatal(err)
+		}
+		e.Senses = []lexicon.Sense{{Glosses: glosses}}
+		if _, err := st.Put(ctx, e, d); err != nil {
+			t.Fatal(err)
+		}
+	}
+	// Spanish goes in first: dictionary order alone would put it first.
+	put("d-es", "es", []string{"hola", "buenas"})
+	put("d-en", "en", []string{"hi", "how do you do"})
+
+	card := "c-vocab-" + strconv.FormatInt(ids.nihao, 10)
+	push := `{"cards":[` + exportCardRow(ws, card, "vocab", ids.nihao, `[]`, `{}`) + `],"decks":[]}`
+	if r := doRaw(t, "POST", ts.URL, "/api/sync/push", alice, push); r.StatusCode != 200 {
+		t.Fatalf("push = %d", r.StatusCode)
+	}
+	meaning := func(header, value string) string {
+		t.Helper()
+		b, err := json.Marshal(exportBody(ws, "csv", false, card))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req, err := http.NewRequest(http.MethodPost, ts.URL+"/api/export/cards", bytes.NewReader(b))
+		if err != nil {
+			t.Fatal(err)
+		}
+		req.Header.Set("Content-Type", "application/json")
+		req.Header.Set("Authorization", "Bearer "+alice)
+		req.Header.Set(header, value)
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if resp.StatusCode != 200 {
+			b, _ := io.ReadAll(resp.Body)
+			resp.Body.Close()
+			t.Fatalf("%s %s: POST /api/export/cards = %d %s", header, value, resp.StatusCode, b)
+		}
+		var tk cardExportReply
+		decodeJSON(t, resp, &tk)
+		status, _, body := getRaw(t, ts.URL, tk.URL, "")
+		if status != 200 {
+			t.Fatalf("%s %s: download = %d %s", header, value, status, body)
+		}
+		recs, err := csv.NewReader(bytes.NewReader(bytes.TrimPrefix(body, []byte("\xef\xbb\xbf")))).ReadAll()
+		if err != nil || len(recs) != 2 {
+			t.Fatalf("%s %s: csv %q, %v", header, value, recs, err)
+		}
+		return recs[1][slices.Index(deckexport.Columns, "meaning")]
+	}
+	if m := meaning("X-Qinqin-Interface-Language", "es"); m != "hola; buenas" {
+		t.Errorf("interface language es: meaning %q, want only the Spanish glosses", m)
+	}
+	// the seeded dictionary's "hello", then d-en's glosses
+	if m := meaning("X-Qinqin-Interface-Language", "en"); m != "hello; hi; how do you do" {
+		t.Errorf("interface language en: meaning %q, want only the English glosses", m)
+	}
+	if m := meaning("Accept-Language", "es"); m != "hola; buenas" {
+		t.Errorf("Accept-Language es: meaning %q, want only the Spanish glosses", m)
 	}
 }
 
