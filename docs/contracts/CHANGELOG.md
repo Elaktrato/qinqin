@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The activity heatmap has no type filter (contract 218)
+
+- **Changed: the `activity-view` row** (`settings/README.md`, `settings/core-rows.json`) is `{version: 1, scope}`.
+  The `hidden` list of activity types is gone: a client counts every type on the heatmap, ignores a `hidden`
+  member an older client wrote, and no longer writes one. Web `lib/activity/viewPrefs.ts`.
+- The catalogue keys `stats.activity.types`, `stats.activity.chip`, `stats.activity.allHidden` and
+  `stats.activity.dayHidden` are retired (`i18n/retired-keys.json`).
+
 ## Search ranks the tones a pinyin query gives (contract 217)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`

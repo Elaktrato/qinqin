@@ -28,6 +28,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The activity heatmap shows all activity.** The row of per-type tabs (Card reviews, Reading, Journal, ...) above
+  the heatmap is gone: every activity type always counts. A type you had hidden counts again.
 - **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,
   `wo3men5`, `shìshí`) now finds the words with those tones even when many words share the spelling, also offline;
   `0` works as the neutral tone (`wo3men0`), and a syllable without a tone matches any.

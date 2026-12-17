@@ -1,10 +1,7 @@
 {
-	"stats.activity.allHidden": "すべてのアクティビティの種類が非表示です。",
 	"stats.activity.allWorkspaces": "すべてのワークスペース",
-	"stats.activity.chip": "{label}、{points}",
 	"stats.activity.daily": "日別のアクティビティ",
 	"stats.activity.day": "{day}：{points}（{parts}）",
-	"stats.activity.dayHidden": "{day}：すべての種類が非表示",
 	"stats.activity.dayNone": "{day}：アクティビティなし",
 	"stats.activity.less": "少",
 	"stats.activity.loadFailed": "アクティビティを読み込めませんでした。",
@@ -19,7 +16,6 @@
 	"stats.activity.summaryNone": "{prefix}：アクティビティはまだありません",
 	"stats.activity.summaryWorkspace": "{count, plural, other {このワークスペースでの直近#週間の学習アクティビティ}}",
 	"stats.activity.thisWorkspace": "このワークスペース",
-	"stats.activity.types": "アクティビティの種類",
 	"stats.activity.vacationAll": "休暇中",
 	"stats.activity.vacationIn": "休暇中：{workspaces}",
 	"stats.activity.withNote": "{text}・{note}",
