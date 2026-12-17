@@ -28,6 +28,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
+  30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
+  you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
 - **News and feeds in the reader.** Follow news sites and blogs through their RSS or Atom feeds (**News** on the
   library page): a built-in list of Chinese and Japanese news and reading sites with a rough level (Beginner,
   Intermediate, Advanced) and a level filter, your own feeds per workspace (any feed address, or a site that links to
@@ -181,6 +184,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   without scrolling sideways. CI now fails on any axe finding (best practices and label-in-name included), audits
   the states a page load never shows (both sides of the cards, the study window, the lookup popup and sheet, menus)
   and the browser add-on's pages.
+- **Group members can switch milestone sharing on in a quiet group.** The way to **Your sharing** showed only once
+  the group had shared milestones, so in a new group nobody but its admins could start sharing. The group page's
+  **Milestones** (formerly **Latest**) now always has a **Your sharing** row that opens straight on the switches.
 
 ## Security
 
