@@ -475,7 +475,11 @@
 		gap: var(--space-3);
 	}
 
+	/* As tall as Type instead, whose place it takes after the first stroke: a wrapped row keeps its height (#285). */
 	.count {
+		display: inline-flex;
+		align-items: center;
+		min-height: var(--hit);
 		color: var(--readable-muted);
 		font-size: var(--font-size-label);
 		font-variant-numeric: tabular-nums;
