@@ -212,7 +212,9 @@ func firstNonEmpty(a, b string) string {
 // non-admin 403 (access admin-signed-in, like the storage routes, whose
 // check they share), never an access token.
 
-// handleGetUpdateApply serves GET /api/admin/update/apply.
+// handleGetUpdateApply serves GET /api/admin/update/apply: the state of applying a server update
+// from the admin screen: the update provider, the installed and target versions, what blocks it,
+// the backup taken first, the running and past attempts (never cached).
 func (s *adminAPI) handleGetUpdateApply(w http.ResponseWriter, r *http.Request) {
 	v, err := s.applyAnswer(r)
 	if err != nil {

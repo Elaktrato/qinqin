@@ -222,7 +222,9 @@ func (s *socialAPI) handleGetGroup(w http.ResponseWriter, r *http.Request) {
 	s.writeView(w, r, id, u.ID, nil)
 }
 
-// handleAcceptGroup serves POST /api/groups/{id}/accept.
+// handleAcceptGroup serves POST /api/groups/{id}/accept: the caller accepts an invitation to the
+// group and becomes an active member; the group's defaults are applied to them (#314) and the
+// answer is the group as they now see it.
 func (s *socialAPI) handleAcceptGroup(w http.ResponseWriter, r *http.Request) {
 	u, id, _, ok := s.requireGroup(w, r, true)
 	if !ok {
@@ -326,7 +328,8 @@ func (s *socialAPI) handleRemoveGroupMember(w http.ResponseWriter, r *http.Reque
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleGroupInvites serves GET /api/groups/{id}/invites (group admins).
+// handleGroupInvites serves GET /api/groups/{id}/invites: the group's invite links ({invites}) with
+// their uses and expiry, for its group admins.
 func (s *socialAPI) handleGroupInvites(w http.ResponseWriter, r *http.Request) {
 	id := groupOf(r)
 	set, err := auth.LoadSettings(r.Context(), s.db)
@@ -430,7 +433,8 @@ func (s *socialAPI) handleRevokeGroupInvite(w http.ResponseWriter, r *http.Reque
 
 // ---- server admin routes ----
 
-// handleAdminListGroups serves GET /api/admin/groups.
+// handleAdminListGroups serves GET /api/admin/groups: every group on the server ({groups}), for the
+// administrator.
 func (s *socialAPI) handleAdminListGroups(w http.ResponseWriter, r *http.Request) {
 	list, err := s.groupStore().List(r.Context())
 	if err != nil {
@@ -440,7 +444,8 @@ func (s *socialAPI) handleAdminListGroups(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, map[string]any{"groups": list})
 }
 
-// handleAdminCreateGroup serves POST /api/admin/groups {name, description}.
+// handleAdminCreateGroup serves POST /api/admin/groups {name, description}: an administrator
+// creates a group (201 {group}).
 func (s *socialAPI) handleAdminCreateGroup(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	var req struct {
@@ -490,7 +495,9 @@ func groupPatchNeedsReauth(cur groups.Group, allowNewAccounts *bool) bool {
 // privilege and asks the server admin to re-authenticate.
 func groupMemberNeedsReauth(role string) bool { return role == groups.RoleGroupAdmin }
 
-// handleAdminPatchGroup serves PATCH /api/admin/groups/{id}.
+// handleAdminPatchGroup serves PATCH /api/admin/groups/{id} {name?, description?, locked?,
+// allowNewAccounts?}: an administrator changes a group's settings, with their re-authentication
+// where the change needs it; members left out keep their value.
 func (s *socialAPI) handleAdminPatchGroup(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := groupPathID(w, r, "id", "group")

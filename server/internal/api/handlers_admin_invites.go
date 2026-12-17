@@ -77,7 +77,8 @@ func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"invites": list})
 }
 
-// handleRevokeInvite serves DELETE /api/admin/invites/{id}.
+// handleRevokeInvite serves DELETE /api/admin/invites/{id}: an administrator revokes an invite link
+// so it can no longer be used; 404 for an unknown one.
 func (s *adminAPI) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)

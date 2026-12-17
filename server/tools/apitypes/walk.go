@@ -30,6 +30,8 @@ type routeInfo struct {
 	noBody  bool    // a 204: an answer without a body
 	bodies  []shape // request bodies the handler decodes
 	other   bool    // a 2xx answer the walk can't type (bytes, a stream, a file)
+	status  []int64 // the 2xx statuses of the JSON answers, when constant (else 200)
+	doc     string  // the handler's doc comment
 }
 
 // env maps a helper's parameters to the caller's arguments, so a helper
@@ -219,7 +221,7 @@ func findImport(p *types.Package, path string) *types.Package {
 
 // walkRoute resolves a row's handler and walks it.
 func (w *walker) walkRoute(pattern string, h ast.Expr) (routeInfo, error) {
-	ri := routeInfo{pattern: pattern}
+	ri := routeInfo{pattern: pattern, doc: w.handlerDoc(h)}
 	w.visited = map[ast.Node]bool{}
 	bodies := w.handlerBodies(h)
 	if len(bodies) == 0 {
@@ -229,6 +231,30 @@ func (w *walker) walkRoute(pattern string, h ast.Expr) (routeInfo, error) {
 		w.walkBody(&ri, b.body, b.params, nil, 0)
 	}
 	return ri, nil
+}
+
+// handlerDoc is the doc comment of the function a handler expression names:
+// the function itself, or for a call (a wrapper, or a function that makes
+// the handler) the first function argument's, else the called function's.
+func (w *walker) handlerDoc(h ast.Expr) string {
+	switch x := ast.Unparen(h).(type) {
+	case *ast.Ident, *ast.SelectorExpr:
+		if fd := w.funcDecl(x); fd != nil && fd.Doc != nil {
+			return fd.Doc.Text()
+		}
+	case *ast.CallExpr:
+		for _, a := range x.Args {
+			if _, ok := types.Unalias(w.info.TypeOf(a)).Underlying().(*types.Signature); ok {
+				if d := w.handlerDoc(a); d != "" {
+					return d
+				}
+			}
+		}
+		if fd := w.funcDecl(x.Fun); fd != nil && fd.Doc != nil {
+			return fd.Doc.Text()
+		}
+	}
+	return ""
 }
 
 // funcBody is a function's body with its parameters (a FuncDecl or a FuncLit).
@@ -320,9 +346,14 @@ func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 	case name == "writeError" && w.isAPIFunc(c.Fun):
 		return // an error answer, whatever its status
 	case name == "writeJSON" && w.isAPIFunc(c.Fun) && len(c.Args) == 3:
-		if st, ok := w.status(c.Args[1], e); ok && !is2xx(st) {
+		st, ok := w.status(c.Args[1], e)
+		if ok && !is2xx(st) {
 			return
 		}
+		if !ok {
+			st = 200
+		}
+		ri.addStatus(st)
 		ri.addAnswer(w.shapeOf(c.Args[2], e))
 		return
 	case (name == "decodeBody" || name == "decodeJSON") && w.isAPIFunc(c.Fun) && len(c.Args) >= 3:
@@ -347,6 +378,7 @@ func (w *walker) walkCall(ri *routeInfo, c *ast.CallExpr, e *env, depth int) {
 			for _, v := range vals {
 				ri.addAnswer(v)
 			}
+			ri.addStatus(200)
 			return
 		}
 		ri.other = true

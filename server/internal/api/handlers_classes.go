@@ -49,7 +49,9 @@ func (s *socialAPI) handleGroupAssignments(w http.ResponseWriter, r *http.Reques
 	writeJSON(w, http.StatusOK, map[string]any{"assignments": list})
 }
 
-// handleCreateAssignment serves POST /api/groups/{id}/assignments: 201.
+// handleCreateAssignment serves POST /api/groups/{id}/assignments {kind, target, note, dueDate?}: a
+// group admin gives the group's members an assignment (a deck, a text, a grammar lesson or a course
+// unit); 201 with the assignment.
 func (s *socialAPI) handleCreateAssignment(w http.ResponseWriter, r *http.Request) {
 	u, gid := userOf(r), groupOf(r)
 	var in classes.Input
@@ -96,7 +98,8 @@ func (s *socialAPI) handlePatchAssignment(w http.ResponseWriter, r *http.Request
 	writeJSON(w, http.StatusOK, map[string]any{"assignment": a})
 }
 
-// handleDeleteAssignment serves DELETE /api/groups/{id}/assignments/{assignmentId}: 204.
+// handleDeleteAssignment serves DELETE /api/groups/{id}/assignments/{assignmentId}: a group admin
+// removes an assignment; 204, 404 for an unknown one.
 func (s *socialAPI) handleDeleteAssignment(w http.ResponseWriter, r *http.Request) {
 	gid := groupOf(r)
 	id, ok := groupPathID(w, r, "assignmentId", "assignment")

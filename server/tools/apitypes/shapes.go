@@ -5,6 +5,7 @@ import (
 	"go/constant"
 	"go/token"
 	"go/types"
+	"slices"
 )
 
 // From expressions to shapes: through helper parameters, local maps,
@@ -318,3 +319,10 @@ func (ri *routeInfo) addAnswer(s shape) {
 }
 
 func (ri *routeInfo) addBody(s shape) { ri.bodies = append(ri.bodies, s) }
+
+func (ri *routeInfo) addStatus(st int64) {
+	if !slices.Contains(ri.status, st) {
+		ri.status = append(ri.status, st)
+		slices.Sort(ri.status)
+	}
+}

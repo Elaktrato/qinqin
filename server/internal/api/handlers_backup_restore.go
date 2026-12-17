@@ -99,7 +99,8 @@ func (s *adminAPI) ownStage(w http.ResponseWriter, r *http.Request, userID int64
 	return st
 }
 
-// handleRestoreStatus serves GET /api/account/restore/{token}.
+// handleRestoreStatus serves GET /api/account/restore/{token}: the state of the caller's staged
+// restore: its status, the check report, the error or the result (never cached).
 func (s *adminAPI) handleRestoreStatus(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st := s.ownStage(w, r, u.ID)
@@ -113,7 +114,8 @@ func (s *adminAPI) handleRestoreStatus(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handleRestoreDiscard serves DELETE /api/account/restore/{token}.
+// handleRestoreDiscard serves DELETE /api/account/restore/{token}: the caller cancels a staged
+// restore of their data and its upload is removed; 409 restore_running once it has started.
 func (s *adminAPI) handleRestoreDiscard(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	st := s.ownStage(w, r, u.ID)
@@ -292,7 +294,9 @@ func (s *adminAPI) handleSafetyExportTicket(w http.ResponseWriter, r *http.Reque
 	writeJSON(w, http.StatusOK, map[string]any{"url": "/api/account/restore/safety-export/" + token, "expiresInSeconds": int(ticketTTL.Seconds())})
 }
 
-// handleSafetyExportDownload serves GET /api/account/restore/safety-export/{ticket}.
+// handleSafetyExportDownload serves GET /api/account/restore/safety-export/{ticket}: downloads the
+// export of the caller's data taken before their last restore, with the one-use ticket POST
+// /api/account/restore/safety-export gave; 404 once the ticket is used or expired.
 func (s *adminAPI) handleSafetyExportDownload(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Cache-Control", "no-store")
 	uid, ok := s.tickets.consume(r.PathValue("ticket"), ticketSafety, s.now())

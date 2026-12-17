@@ -96,7 +96,8 @@ func readApply(w http.ResponseWriter, r *http.Request) ([]string, bool, bool) {
 	return in.Fields, in.Preview, true
 }
 
-// handleAdminGetDefaults serves GET /api/admin/defaults.
+// handleAdminGetDefaults serves GET /api/admin/defaults: the server's defaults profile for new
+// accounts (#314, docs/contracts/defaults/).
 func (s *studyAPI) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request) {
 	p, err := defaults.Server(r.Context(), s.db)
 	if err != nil {
@@ -106,7 +107,9 @@ func (s *studyAPI) handleAdminGetDefaults(w http.ResponseWriter, r *http.Request
 	writeDefaults(w, p)
 }
 
-// handleAdminPutDefaults serves PUT /api/admin/defaults {profile}.
+// handleAdminPutDefaults serves PUT /api/admin/defaults {profile}: an administrator replaces the
+// server's defaults for new accounts (422 invalid_profile names the bad member); answers the stored
+// profile.
 func (s *studyAPI) handleAdminPutDefaults(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	p, ok := readProfile(w, r)
@@ -178,7 +181,8 @@ func (s *server) applyGroupDefaults(w http.ResponseWriter, r *http.Request, acto
 	writeJSON(w, http.StatusOK, res)
 }
 
-// handleAdminGetGroupDefaults serves GET /api/admin/groups/{id}/defaults.
+// handleAdminGetGroupDefaults serves GET /api/admin/groups/{id}/defaults: the group's defaults
+// profile, applied to members when they join (#314).
 func (s *studyAPI) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	id, ok := s.adminGroupID(w, r)
 	if !ok {
@@ -187,7 +191,9 @@ func (s *studyAPI) handleAdminGetGroupDefaults(w http.ResponseWriter, r *http.Re
 	s.writeGroupDefaults(w, r, id)
 }
 
-// handleAdminPutGroupDefaults serves PUT /api/admin/groups/{id}/defaults.
+// handleAdminPutGroupDefaults serves PUT /api/admin/groups/{id}/defaults {profile}: an
+// administrator replaces a group's defaults (422 invalid_profile); answers the stored profile. 404
+// for an unknown group.
 func (s *studyAPI) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
@@ -197,7 +203,10 @@ func (s *studyAPI) handleAdminPutGroupDefaults(w http.ResponseWriter, r *http.Re
 	s.putGroupDefaults(w, r, u.ID, id)
 }
 
-// handleAdminApplyGroupDefaults serves POST /api/admin/groups/{id}/defaults/apply.
+// handleAdminApplyGroupDefaults serves POST /api/admin/groups/{id}/defaults/apply {fields,
+// preview}: an administrator applies the group's defaults to its existing active members, only
+// where a member has no choice of their own; with preview true it only counts what would change.
+// 404 for an unknown group.
 func (s *studyAPI) handleAdminApplyGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	id, ok := s.adminGroupID(w, r)
@@ -207,13 +216,15 @@ func (s *studyAPI) handleAdminApplyGroupDefaults(w http.ResponseWriter, r *http.
 	s.applyGroupDefaults(w, r, u.ID, id)
 }
 
-// handleGroupDefaults serves GET /api/groups/{id}/defaults (group admins).
+// handleGroupDefaults serves GET /api/groups/{id}/defaults: the group's defaults profile, applied
+// to members when they join (#314), for its group admins.
 func (s *studyAPI) handleGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	id := groupOf(r)
 	s.writeGroupDefaults(w, r, id)
 }
 
-// handlePutGroupDefaults serves PUT /api/groups/{id}/defaults (group admins).
+// handlePutGroupDefaults serves PUT /api/groups/{id}/defaults {profile}: a group admin replaces the
+// group's defaults (422 invalid_profile); answers the stored profile.
 func (s *studyAPI) handlePutGroupDefaults(w http.ResponseWriter, r *http.Request) {
 	u, id := userOf(r), groupOf(r)
 	s.putGroupDefaults(w, r, u.ID, id)

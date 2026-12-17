@@ -106,7 +106,8 @@ func (s *studyAPI) handlePutOwnTheme(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, status, ownThemeBody{themeBody: newThemeBody(t, "", false), Own: true})
 }
 
-// handleDeleteOwnTheme serves DELETE /api/themes/own/{id}.
+// handleDeleteOwnTheme serves DELETE /api/themes/own/{id}: deletes one of the caller's own themes;
+// 204, 404 for an unknown one.
 func (s *studyAPI) handleDeleteOwnTheme(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	switch err := themes.DeleteOwn(r.Context(), s.db, u.ID, r.PathValue("id")); {

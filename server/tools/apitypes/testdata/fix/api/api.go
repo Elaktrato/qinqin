@@ -89,6 +89,7 @@ type Extra struct {
 	More int `json:"more"`
 }
 
+// handleStruct serves GET /struct?limit=&kind=: a whole Thing, with every member rule.
 func (s *server) handleStruct(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, Thing{})
 }
@@ -129,6 +130,7 @@ func (s *server) answer(w http.ResponseWriter, status int, v any) {
 	writeJSON(w, status, v)
 }
 
+// handleDelete serves DELETE /thing and DELETE /wrapped: removes the thing, 204.
 func (s *server) handleDelete(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
@@ -171,6 +173,7 @@ func (s *server) build(r *http.Request) (map[string]any, error) {
 	return map[string]any{"built": 1}, nil
 }
 
+// wrap makes the handler of PUT /wrapped: the kind it was made for.
 func (s *server) wrap(kind string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"kind": kind})
@@ -181,6 +184,7 @@ type bodyIn struct {
 	Name string `json:"name"`
 }
 
+// handleBody serves POST /body.
 func (s *server) handleBody(w http.ResponseWriter, r *http.Request) {
 	var in bodyIn
 	if !decodeBody(w, r, &in, 1<<10, true) {
@@ -215,6 +219,7 @@ func (s *server) addSession(r *http.Request, body map[string]any, token string) 
 func split(t string) (string, int) { return t, len(t) }
 
 // only wraps a handler; the wrapper calls it through a variable.
+// only wraps a handler (its own doc comment is not the route's).
 func (s *server) only(next http.HandlerFunc) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		next(w, r)

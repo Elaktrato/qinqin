@@ -195,7 +195,8 @@ func (s *authAPI) adminOIDCList(w http.ResponseWriter, r *http.Request, created 
 	writeJSON(w, http.StatusOK, body)
 }
 
-// handleAdminListOIDC serves GET /api/admin/oidc/providers.
+// handleAdminListOIDC serves GET /api/admin/oidc/providers: the configured OpenID Connect
+// providers, the callback URL to register at each and whether sign-ins through them can work.
 func (s *authAPI) handleAdminListOIDC(w http.ResponseWriter, r *http.Request) {
 	s.adminOIDCList(w, r, false)
 }
@@ -296,7 +297,9 @@ func (s *authAPI) handleAdminCreateOIDC(w http.ResponseWriter, r *http.Request) 
 	s.adminOIDCList(w, r, true)
 }
 
-// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}.
+// handleAdminUpdateOIDC serves PUT /api/admin/oidc/providers/{id}: an administrator changes an
+// OpenID Connect provider's settings; 422 invalid_provider names the bad field, 404 for an unknown
+// provider.
 func (s *authAPI) handleAdminUpdateOIDC(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, ok := oidcPathID(w, r, "sign-in provider")

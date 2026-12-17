@@ -109,7 +109,8 @@ func (s *adminAPI) handleGetUpdate(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, v)
 }
 
-// handlePatchUpdateSettings serves PATCH /api/admin/update/settings.
+// handlePatchUpdateSettings serves PATCH /api/admin/update/settings {enabled?, prereleases?}: an
+// administrator turns the update check on or off and chooses whether prereleases count.
 func (s *adminAPI) handlePatchUpdateSettings(w http.ResponseWriter, r *http.Request) {
 	ap := principalOf(r)
 	var req struct {

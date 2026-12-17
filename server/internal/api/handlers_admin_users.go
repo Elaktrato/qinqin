@@ -212,7 +212,8 @@ func (s *adminAPI) hideStoredEmail(r *http.Request) bool {
 	return err == nil && set.EmailPolicy == "off"
 }
 
-// handleAdminListUsers serves GET /api/admin/users.
+// handleAdminListUsers serves GET /api/admin/users: every account ({users}) for the administrator's
+// user list; stored email addresses are hidden unless the server shows them to administrators.
 func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) {
 	list, err := s.users.ListUsers(r.Context(), s.hideStoredEmail(r))
 	if err != nil {
@@ -222,7 +223,8 @@ func (s *adminAPI) handleAdminListUsers(w http.ResponseWriter, r *http.Request) 
 	writeJSON(w, http.StatusOK, map[string]any{"users": list})
 }
 
-// handleAdminGetUser serves GET /api/admin/users/{id}.
+// handleAdminGetUser serves GET /api/admin/users/{id}: one account as the user list shows it, for
+// the administrator's user page; 404 for an unknown user.
 func (s *adminAPI) handleAdminGetUser(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
@@ -456,7 +458,8 @@ func (s *adminAPI) handleAdminResetMFA(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleAdminDeletionPreview serves GET /api/admin/users/{id}/deletion-preview.
+// handleAdminDeletionPreview serves GET /api/admin/users/{id}/deletion-preview: what deleting the
+// user would remove (counts of their data), shown to the administrator before they confirm.
 func (s *adminAPI) handleAdminDeletionPreview(w http.ResponseWriter, r *http.Request) {
 	id, ok := userTarget(w, r)
 	if !ok {
