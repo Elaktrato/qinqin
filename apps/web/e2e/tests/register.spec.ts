@@ -43,8 +43,14 @@ test('with registration open, a newcomer creates an account, sets it up in four 
 	await expect(page.getByRole('heading', { level: 1, name: 'How much a day?' })).toBeVisible();
 	await page.getByRole('radio', { name: 'Light · 10 min' }).click();
 	await page.getByRole('button', { name: 'Continue' }).click();
-	await expect(page.getByRole('heading', { level: 1, name: 'What do you want to use?' })).toBeVisible();
-	await page.getByRole('switch', { name: /^Journal/ }).click();
+	// Step 4: the default goals (Learn words, Read real texts), the Reader switched off by hand.
+	await expect(page.getByRole('heading', { level: 1, name: 'How do you want to study?' })).toBeVisible();
+	await page.getByRole('button', { name: 'Choose each one' }).click();
+	await page.getByRole('switch', { name: /^Reader/ }).click();
+	await page.getByRole('button', { name: 'Continue' }).click();
+	// Step 5: the look, Dark.
+	await expect(page.getByRole('heading', { level: 1, name: 'Pick a look' })).toBeVisible();
+	await page.getByRole('radio', { name: 'Dark' }).click();
 	await page.getByRole('button', { name: 'Start studying' }).click();
 
 	await expect(page).toHaveURL(/\/$/);
@@ -61,7 +67,14 @@ test('with registration open, a newcomer creates an account, sets it up in four 
 	expect(goals.data.history.at(-1)).toMatchObject({ metric: 'flashcards:studyTime', target: 10 });
 	expect((await api.get<unknown[]>(`/api/rows?workspace=${zh.id}&prefix=known:`)).length).toBeGreaterThan(0);
 	const features = await api.get<{ id: string; enabled: boolean }[]>('/api/features');
+	// The Journal is in no picked goal, the Reader was switched off by hand.
 	expect(features.find((f) => f.id === 'journal')?.enabled).toBe(false);
+	expect(features.find((f) => f.id === 'reader')?.enabled).toBe(false);
+	// Tone pairs belongs to Listen and speak, not picked: hidden in the workspace.
+	const workspace = (await api.get<{ id: number; settings: Record<string, unknown> }[]>('/api/workspaces')).find(
+		(w) => w.id === zh.id
+	)!;
+	expect(workspace.settings.practiceDrills).toEqual({ 'tone-pairs': false, 'look-alikes': false });
 });
 
 test('with approval required, a sign-up waits, cannot sign in, and signs in once approved (#321)', async ({

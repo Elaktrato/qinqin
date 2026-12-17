@@ -22,24 +22,25 @@
 
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
-	// The drills the workspace does not hide (`practiceDrills`, drillSwitches.ts): a hidden one is neither listed,
-	// loaded nor asked in a round.
-	const drills = $derived(
-		workspace === null ? [] : shownDrills(availableDrills(workspace.language, deviceStorage()), workspace.settings)
-	);
+	// The drills of the language, and the ones the workspace does not hide (`practiceDrills`, drillSwitches.ts): a
+	// hidden one is neither listed nor asked in the weakest round, but its own address (the mistake notebook's link)
+	// still opens its round.
+	const every = $derived(workspace === null ? [] : availableDrills(workspace.language, deviceStorage()));
+	const shown = $derived(workspace === null ? [] : shownDrills(every, workspace.settings));
 	// Every drill of the language hidden: the list says so, not that there are none.
-	const allHidden = $derived(
-		workspace !== null && drills.length === 0 && availableDrills(workspace.language, deviceStorage()).length > 0
-	);
+	const allHidden = $derived(shown.length === 0 && every.length > 0);
 	const route = $derived(
 		parsePracticeRoute(
 			rest,
-			drills.map((d) => d.id)
+			every.map((d) => d.id)
 		)
 	);
 	const drill = $derived(
-		route.view === 'drill' || route.view === 'drillWeakest' ? drills.find((d) => d.id === route.drill) : undefined
+		route.view === 'drill' || route.view === 'drillWeakest' ? every.find((d) => d.id === route.drill) : undefined
 	);
+	// What is loaded: the shown drills, and the one the address names when it is hidden.
+	const drills = $derived(drill !== undefined && !shown.includes(drill) ? [...shown, drill] : shown);
+	const listed = $derived(drills.filter((d) => shown.includes(d)));
 
 	let data = $state.raw<PracticeData | null>(null);
 	let error = $state('');
@@ -73,7 +74,7 @@
 	const summaries = $derived(
 		data === null
 			? []
-			: drills.map((d) => {
+			: listed.map((d) => {
 					const items = data!.items.get(d.id) ?? [];
 					return {
 						drill: d,
@@ -92,7 +93,7 @@
 		data === null
 			? []
 			: weakestRound(
-					drills.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })),
+					listed.map((d) => ({ drill: d.id, items: data!.items.get(d.id) ?? [] })),
 					data.states,
 					now,
 					data.clock
