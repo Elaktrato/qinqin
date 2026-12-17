@@ -13,6 +13,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Changed: `hearing/hearing.json` limits** gain `maxSpokenMillis` (60000), `maxSpokenBytes` (1921024) and
   `maxSpokenRunes` (1000).
 - **Changed: `uploads/intake.json`** gains the rule `transcribe`.
+- **Changed: `auth/errors.json`.** `no_hearing`, `no_hearing_server`, `unsupported_audio`, `recording_too_long` and
+  `recording_too_short` name the new route too (`recording_too_long` at 60 s or 1,921,024 bytes there).
 
 ## Dictionaries in the learner's own language (contract 191)
 
