@@ -76,21 +76,27 @@ function splitTail(word: string): { head: string; tail: string } {
 
 /**
  * The stems whose kana change with the ending, by the kanji before the trailing kana: 来る (く before る and れ, こ
- * before な, よ, さ and ら, else き: 来ます きます, 来ない こない, 来れば くれば) and 良い (always よ: 良かった
+ * before な, よ, さ, ら, い and ず, else き: 来ます きます, 来ない こない, 来い こい, 来れば くれば) and 良い (always よ: 良かった
  * よかった; いい has no conjugated forms).
  */
 const IRREGULAR_STEMS: Readonly<Record<string, (tail: string) => string>> = {
-	来: (tail) => (/^[るれ]/u.test(tail) ? 'く' : /^[なよさら]/u.test(tail) ? 'こ' : 'き'),
+	来: (tail) => (/^[るれ]/u.test(tail) ? 'く' : /^[なよさらいず]/u.test(tail) ? 'こ' : 'き'),
 	良: () => 'よ'
 };
 
 /**
  * surfaceReading: the kana reading of a match's surface. The segmenter's reading is its lemma's (食べる たべる for
  * 食べました): the lemma's trailing kana is taken off the reading and the surface's put on (たべました), where the
- * surface and the lemma share the part before their trailing kana. Otherwise (a different stem) null.
+ * surface and the lemma share the part before their trailing kana. A match through a compound's stem (勉強 for
+ * 勉強しています, `stem`) carries the stem's reading: the surface's kana after the stem is put on (べんきょうしています).
+ * Otherwise (a different stem) null.
  */
-export function surfaceReading(surface: string, lemma: string, reading: string): string | null {
+export function surfaceReading(surface: string, lemma: string, reading: string, stem = ''): string | null {
 	if (reading === '') return null;
+	if (stem !== '' && stem !== surface && surface.startsWith(stem)) {
+		const rest = surface.slice(stem.length);
+		return Array.from(rest).every((c) => KANA.test(c)) ? hiraganaOf(reading) + hiraganaOf(rest) : null;
+	}
 	if (lemma === '' || surface === lemma) return reading;
 	const s = splitTail(surface);
 	const l = splitTail(lemma);
@@ -142,7 +148,8 @@ export function dictationSpans(text: string, matches: readonly SegmentMatch[]): 
 		if (m.end > points.length) continue;
 		gap(at, m.start);
 		const surface = points.slice(m.start, m.end).join('');
-		const reading = m.reading?.type === 'kana' ? surfaceReading(surface, m.lemma, m.reading.value) : null;
+		const reading =
+			m.reading?.type === 'kana' ? surfaceReading(surface, m.lemma, m.reading.value, m.stem ?? '') : null;
 		spans.push({
 			start: m.start,
 			end: m.end,

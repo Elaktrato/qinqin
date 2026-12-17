@@ -1378,6 +1378,81 @@
     "grade": 3,
     "missedEntries": []
    }
+  },
+  {
+   "name": "a する compound matched through its stem: its kana is the stem's reading and the rest (べんきょうしています)",
+   "text": "勉強しています",
+   "matches": [
+    {
+     "surface": "勉強しています",
+     "start": 0,
+     "end": 7,
+     "lemma": "勉強する",
+     "stem": "勉強",
+     "reason": "",
+     "entries": [
+      {
+       "id": 50,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "べんきょう"
+     }
+    }
+   ],
+   "answer": "べんきょうしています",
+   "expect": {
+    "pieces": [
+     {
+      "text": "勉強しています",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 7,
+    "total": 7,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "来い is こい",
+   "text": "来い",
+   "matches": [
+    {
+     "surface": "来い",
+     "start": 0,
+     "end": 2,
+     "lemma": "来る",
+     "reason": "",
+     "entries": [
+      {
+       "id": 40,
+       "kind": "word"
+      }
+     ],
+     "reading": {
+      "type": "kana",
+      "value": "くる"
+     }
+    }
+   ],
+   "answer": "こい",
+   "expect": {
+    "pieces": [
+     {
+      "text": "来い",
+      "heard": true
+     }
+    ],
+    "extra": "",
+    "heard": 2,
+    "total": 2,
+    "grade": 3,
+    "missedEntries": []
+   }
   }
  ]
 }
