@@ -10,10 +10,11 @@ import (
 	chinsync "qinqin/internal/sync"
 )
 
-// handleSyncPull serves GET /api/sync/pull: the paged form, v=2
-// (handleSyncPullV2). The legacy streaming form (?cursor=, v0.3.x web
-// shells) was removed in #198: any request without v=2 is 404 not_found.
-// Authenticated.
+// handleSyncPull serves GET
+// /api/sync/pull?v=2&since=&limit=&collections=&workspace=&tombstones=&page=: one page of the
+// caller's synced rows changed since a cursor (handleSyncPullV2, docs/contracts/sync/README.md). A
+// request without v=2 is 404 not_found: the legacy streaming form of the v0.3.x web shells was
+// removed in #198. Authenticated.
 func (s *studyAPI) handleSyncPull(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	if r.URL.Query().Get("v") != "2" {

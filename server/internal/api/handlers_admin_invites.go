@@ -62,7 +62,8 @@ func (s *adminAPI) handleCreateInvite(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusCreated, map[string]any{"invite": inv, "token": token, "path": "/register#invite=" + token})
 }
 
-// handleListInvites serves GET /api/admin/invites (never a token).
+// handleListInvites serves GET /api/admin/invites: every invite link on the server ({invites}) with
+// its uses, expiry and state, for the administrator; never with an access token.
 func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	set, err := auth.LoadSettings(r.Context(), s.db)
 	if err != nil {
@@ -77,7 +78,8 @@ func (s *adminAPI) handleListInvites(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]any{"invites": list})
 }
 
-// handleRevokeInvite serves DELETE /api/admin/invites/{id}.
+// handleRevokeInvite serves DELETE /api/admin/invites/{id}: an administrator revokes an invite link
+// so it can no longer be used; 404 for an unknown one.
 func (s *adminAPI) handleRevokeInvite(w http.ResponseWriter, r *http.Request) {
 	admin := userOf(r)
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)

@@ -461,7 +461,8 @@ type speechAdminBody struct {
 	CacheBytes int64                `json:"cacheBytes"`
 }
 
-// handleGetSpeechAdmin serves GET /api/admin/speech.
+// handleGetSpeechAdmin serves GET /api/admin/speech: the natural voice's settings: whether it is
+// offered, the speech engine's state, its languages and voices, and the size of the clip cache.
 func (s *adminFetchAPI) handleGetSpeechAdmin(w http.ResponseWriter, r *http.Request) {
 	s.writeSpeechAdmin(w, r)
 }

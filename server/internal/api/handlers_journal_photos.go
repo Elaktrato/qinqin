@@ -33,7 +33,9 @@ func (s *server) photos() journal.Photos {
 	return journal.Photos{DB: s.db, Dir: filepath.Join(s.dataDir, "journal")}
 }
 
-// handleUploadPhoto serves POST /api/journal/photos.
+// handleUploadPhoto serves POST /api/journal/photos: the caller uploads a photo of handwriting
+// (multipart, with a workspace form field) for a journal entry; it counts towards their storage
+// quota, at most 10 drafts are open at once (409 too_many_photos) and uploads per hour are limited.
 func (s *studyAPI) handleUploadPhoto(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Photo, "")
@@ -99,7 +101,8 @@ func photoNotFound(w http.ResponseWriter, r *http.Request, err error) {
 	writeInternal(w, r, err)
 }
 
-// handleGetPhoto serves GET /api/journal/photos/{id}.
+// handleGetPhoto serves GET /api/journal/photos/{id}: the JPEG bytes of one of the caller's journal
+// photos (never cached); 404 for an unknown one.
 func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	_, data, err := s.photos().Get(r.Context(), u.ID, r.PathValue("id"))
@@ -112,7 +115,9 @@ func (s *studyAPI) handleGetPhoto(w http.ResponseWriter, r *http.Request) {
 	_, _ = w.Write(data)
 }
 
-// handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive.
+// handlePhotoKeepalive serves PUT /api/journal/photos/{id}/keepalive: marks one of the caller's
+// uploaded journal photos as still in use, so the sweep does not delete it while the entry is being
+// written; 204, 404 for an unknown one.
 func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	if err := s.photos().Touch(r.Context(), u.ID, r.PathValue("id")); err != nil {
@@ -122,7 +127,8 @@ func (s *studyAPI) handlePhotoKeepalive(w http.ResponseWriter, r *http.Request) 
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleDeletePhoto serves DELETE /api/journal/photos/{id}.
+// handleDeletePhoto serves DELETE /api/journal/photos/{id}: deletes one of the caller's journal
+// photos; 204, 404 for an unknown one.
 func (s *studyAPI) handleDeletePhoto(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	if err := s.photos().Delete(r.Context(), u.ID, r.PathValue("id")); err != nil {
