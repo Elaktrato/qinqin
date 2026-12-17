@@ -14,6 +14,7 @@ import { parseSuspension, suspendedExtra, SUSPENDED_MEMBER } from './suspend';
 import { BURIED_MEMBER, buriedExtra, parseBury } from './bury';
 import { parseTags, tagsExtra, TAGS_MEMBER } from './tags';
 import { parseReset, resetExtra, RESET_MEMBER } from './reset';
+import { parseSooner, soonerExtra, SOONER_MEMBER } from './sooner';
 import { leechMarkExtra, parseLeechMark, LEECH_MARK_MEMBER } from './leech';
 import {
 	CARD_KINDS,
@@ -481,6 +482,9 @@ export function cardOf(r: CardBody): StudyCard {
 	// And the leech mark (#66).
 	const leech = parseLeechMark(r.extra[LEECH_MARK_MEMBER]);
 	if (leech !== null) card.leech = leech;
+	// And the ask to come up sooner (sentence dictation).
+	const sooner = parseSooner(r.extra[SOONER_MEMBER]);
+	if (sooner !== null) card.sooner = sooner;
 	// Key order as the legacy rows had it (tests compare objects).
 	return orderCard(card);
 }
@@ -502,7 +506,8 @@ function orderCard(card: StudyCard): StudyCard {
 		buried,
 		tags,
 		reset,
-		leech
+		leech,
+		sooner
 	} = card;
 	return {
 		id,
@@ -520,7 +525,8 @@ function orderCard(card: StudyCard): StudyCard {
 		...(buried === undefined ? {} : { buried }),
 		...(tags === undefined ? {} : { tags }),
 		...(reset === undefined ? {} : { reset }),
-		...(leech === undefined ? {} : { leech })
+		...(leech === undefined ? {} : { leech }),
+		...(sooner === undefined ? {} : { sooner })
 	};
 }
 
@@ -545,18 +551,21 @@ export function cardRow(c: StudyCard, extra: Extra = {}): CardBody {
 		createdAt: c.createdAt,
 		extra: {}
 	};
-	const kept = leechMarkExtra(
-		resetExtra(
-			tagsExtra(
-				buriedExtra(
-					suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended),
-					c.buried
+	const kept = soonerExtra(
+		leechMarkExtra(
+			resetExtra(
+				tagsExtra(
+					buriedExtra(
+						suspendedExtra(c.reading === undefined ? extra : { ...extra, reading: c.reading }, c.suspended),
+						c.buried
+					),
+					c.tags
 				),
-				c.tags
+				c.reset
 			),
-			c.reset
+			c.leech
 		),
-		c.leech
+		c.sooner
 	);
 	body.extra = withoutShadowed('cards', { ...body, extra: kept });
 	return body;

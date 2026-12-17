@@ -688,6 +688,7 @@ var authzProbes = map[string][]authzProbe{
 	"GET /api/translation/prompts/ai":           {{path: "/api/translation/prompts/ai?workspace={wsB}"}},
 	"POST /api/translation/prompts/ai":          {{path: "/api/translation/prompts/ai?workspace={wsB}", body: `{"level":"beginner"}`}},
 	"GET /api/translation/exercises":            {{path: "/api/translation/exercises?workspace={wsB}"}},
+	"GET /api/dictation/sentences":              {{path: "/api/dictation/sentences?workspace={wsB}"}},
 	"POST /api/translation/exercises":           {{path: "/api/translation/exercises?workspace={wsB}", body: `{"id":"{ex}","promptKey":"tatoeba:101","answer":"好"}`}},
 	"POST /api/library/upload":                  {{path: "/api/library/upload", form: map[string]string{"workspace": "{wsB}"}, file: "epub"}},
 	"POST /api/library/import":                  {{path: "/api/library/import", form: map[string]string{"workspace": "{wsB}", "kind": "paste", "text": "你好。", "title": "taken"}}},
@@ -874,6 +875,7 @@ var authzLeakPaths = []string{
 	"/api/journal/entries?workspace={wsA}",
 	"/api/journal/conversations?workspace={wsA}",
 	"/api/translation/exercises?workspace={wsA}",
+	"/api/dictation/sentences?workspace={wsA}",
 }
 
 const (

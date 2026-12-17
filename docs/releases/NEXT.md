@@ -28,8 +28,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
-- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
-  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Sentence dictation.** Practice has a new drill: it plays the sentences you saved (in the reader, a video, a
+  grammar lesson or a conversation), you type what you hear, and **Check** marks each word heard or missed. Every
+  sentence has its own schedule like any drill item, and the cards of the words you missed come up in your next
+  reviews. It needs a voice for the language (the device voice, the AI voice or the server's natural voice).
+
 - **Kanji Kentei levels for Japanese.** A new bundled level list groups kanji by the 12 levels of the Kanji Kentei
   (漢検), 10級 to 1級, for the character map's Group by, badges and search filters. 10級 to 2級 follow the 2020
   tables; 準1級 and 1級 are unverified, as the test publishes no free full list for them. An existing server gets it
@@ -211,6 +214,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   it, and the JSON it reads and answers, and `docs/api/openapi.json` is the same as an OpenAPI 3.1 document for API
   clients, code generators and viewers. Both are generated from the route table and the handlers' doc comments, and
   CI fails on a route without a description.
+- **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
+  that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
 
 ## Security
 
