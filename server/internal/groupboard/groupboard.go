@@ -67,16 +67,6 @@ type Member struct {
 	Username string
 }
 
-// On reports whether userID is on groupID's board.
-func (s *Store) On(ctx context.Context, groupID, userID int64) (bool, error) {
-	var n int
-	err := s.DB.QueryRowContext(ctx, `SELECT COUNT(*) FROM group_board_members WHERE group_id = ? AND user_id = ?`, groupID, userID).Scan(&n)
-	if err != nil {
-		return false, fmt.Errorf("groupboard: on: %w", err)
-	}
-	return n > 0, nil
-}
-
 // Set puts userID on groupID's board, or takes them off. The caller checks
 // that they are an active member of the group.
 func (s *Store) Set(ctx context.Context, groupID, userID int64, on bool) error {

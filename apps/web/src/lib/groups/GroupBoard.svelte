@@ -20,12 +20,18 @@
 	let error = $state('');
 	let busy = $state(false);
 
+	let asked = 0;
+
+	// Only the newest request's answer lands, so a quick week switch or Join cannot be overwritten by an older one.
 	async function load(): Promise<void> {
+		const mine = ++asked;
 		try {
-			board = await loadBoard(groupId, week);
+			const b = await loadBoard(groupId, week);
+			if (mine !== asked) return;
+			board = b;
 			error = '';
 		} catch (err) {
-			error = errorText(err, t('groups.board.loadError'));
+			if (mine === asked) error = errorText(err, t('groups.board.loadError'));
 		}
 	}
 
@@ -94,7 +100,6 @@
 				label={rank !== null ? t('groups.board.ranked', { rank, name }) : name}
 				value={amountText(measure, amountOf(p, measure))}
 				share={shareOf(p, board.people, measure)}
-				tone={rank === 1 ? 'good' : 'muted'}
 			/>
 		{/each}
 		{#if board.others === 0}
@@ -111,7 +116,7 @@
 		font-size: var(--font-size-s);
 	}
 	.error {
-		color: var(--bad);
+		color: var(--readable-bad);
 		margin: 0;
 	}
 </style>

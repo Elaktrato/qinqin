@@ -9,7 +9,7 @@ import (
 	"qinqin/internal/groupboard"
 )
 
-func TestOnSetAndMembers(t *testing.T) {
+func TestSetAndMembers(t *testing.T) {
 	db := dbtest.Open(t)
 	ctx := context.Background()
 	for _, name := range []string{"ann", "ben"} {
@@ -18,8 +18,8 @@ func TestOnSetAndMembers(t *testing.T) {
 		}
 	}
 	s := &groupboard.Store{DB: db}
-	if on, err := s.On(ctx, 1, 1); err != nil || on {
-		t.Fatalf("on before joining: %v %v", on, err)
+	if ms, err := s.Members(ctx, 1); err != nil || len(ms) != 0 {
+		t.Fatalf("members before joining: %v %v", ms, err)
 	}
 	for _, id := range []int64{2, 1, 1} { // joining twice keeps one row
 		if err := s.Set(ctx, 1, id, true); err != nil {
@@ -32,9 +32,6 @@ func TestOnSetAndMembers(t *testing.T) {
 	}
 	if err := s.Set(ctx, 1, 2, false); err != nil {
 		t.Fatal(err)
-	}
-	if on, _ := s.On(ctx, 1, 2); on {
-		t.Error("still on after leaving")
 	}
 	if ms, _ := s.Members(ctx, 1); len(ms) != 1 || ms[0].Username != "ann" {
 		t.Errorf("members after leaving %v", ms)

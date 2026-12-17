@@ -89,6 +89,29 @@ func TestGroupBoardIsOptInAndMutual(t *testing.T) {
 	}
 }
 
+// A person whose social permission is denied (by another group of theirs)
+// is left out of other people's boards and not counted.
+func TestGroupBoardFollowsTheSocialSwitch(t *testing.T) {
+	e := newGroupEnv(t)
+	e.setBoard(e.ann, true)
+	e.setBoard(e.ben, true)
+	var g struct {
+		Group struct {
+			ID int64 `json:"id"`
+		} `json:"group"`
+	}
+	if err := json.Unmarshal([]byte(e.want("POST", "/api/admin/groups", e.root, map[string]any{"name": "Kids"}, 201)), &g); err != nil {
+		t.Fatal(err)
+	}
+	kids := itoa(g.Group.ID)
+	e.want("PUT", "/api/admin/groups/"+kids+"/members/"+itoa(e.benID), e.root, map[string]any{"role": "member"}, 201)
+	e.want("PUT", "/api/admin/groups/"+kids+"/permissions", e.root, map[string]any{"values": map[string]string{"social": "deny"}}, 200)
+	e.want("GET", "/api/groups/"+e.group+"/board", e.ben, nil, 403)
+	if b := e.board(e.ann, ""); b.Others != 0 || len(b.People) != 1 || b.People[0].Username != "ann" {
+		t.Errorf("ann's board with ben switched off: %+v", b)
+	}
+}
+
 // The block probe of the board (handlers_safety_test.go blockProbes): ann
 // has blocked ben; both are on the board with the block lifted; ben's view
 // across the block leaves ann out and does not count her.
