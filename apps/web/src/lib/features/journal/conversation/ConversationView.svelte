@@ -39,6 +39,10 @@
 	} from './talk';
 	import type { Conversation } from './types';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import PlayButton from '#lib/components/PlayButton.svelte';
+	import { activate } from '#lib/audio/button.ts';
+	import { readAudioSettings } from '#lib/audio/settings.ts';
+	import SpeakReply from './SpeakReply.svelte';
 	import { romanisationsOf } from '#lib/languages/romanisation.ts';
 	import { askFollowup, getFollowups, markNotMistake } from '../followups/api';
 	import { hidesRomanisation } from '../followups/followups';
@@ -96,6 +100,10 @@
 	let phone = $state(false);
 	let sheet = $state(false);
 	let container = $state<HTMLElement | null>(null);
+	// The message in the field was spoken (SpeakReply): the partner's answer to it is read aloud.
+	let spokenTurn = false;
+	let aloud = false;
+	const deviceVoice = $derived(readAudioSettings(session.workspaces.current?.settings).deviceVoice);
 	let marks: Record<number, { focusAnnotation(id: string): Promise<void> } | undefined> = $state({});
 
 	const messages = $derived(conversation?.messages ?? []);
@@ -194,6 +202,8 @@
 			text = '';
 			const reply = [...r.conversation.messages].reverse().find((m) => m.role === 'partner');
 			live = reply ? t('journal.talk.partnerSaid', { text: reply.text }) : t('journal.talk.answered');
+			if (reply && spokenTurn) void readAloud(reply.text);
+			spokenTurn = false;
 		} else {
 			failure = { text: turnErrorText(r.error), settingsLink: aiErrorView(r.error, 'ideas').settingsLink };
 			live = '';
@@ -201,6 +211,36 @@
 		await tick();
 		if (document.activeElement === document.body) field?.focus();
 	}
+
+	/** readAloud: the partner's answer to a spoken reply, in the voices a play button uses (clips aside). */
+	async function readAloud(reply: string): Promise<void> {
+		aloud = true;
+		await activate(
+			session.player,
+			{
+				clips: [],
+				speakText: reply,
+				deviceVoice,
+				ai: session.aiVoice.on,
+				natural: session.naturalVoice.usable(studyLang)
+			},
+			studyLang
+		).finally(() => (aloud = false));
+	}
+
+	/** heard: a spoken reply goes into the field (after what is typed there), to be read and sent. */
+	async function heard(said: string): Promise<void> {
+		const typed = text.trimEnd();
+		text = typed ? `${typed} ${said}` : said;
+		spokenTurn = true;
+		await tick();
+		field?.focus();
+	}
+
+	// Leaving the page must not leave the answer playing.
+	onDestroy(() => {
+		if (aloud) session.player.stop();
+	});
 
 	function keydown(event: KeyboardEvent): void {
 		// Ctrl or Cmd + Enter sends; Enter alone is a new line (a phone keyboard has no modifier).
@@ -290,6 +330,15 @@
 							<p class="text" lang={studyLang} data-p={messages.indexOf(m)}>
 								<span data-r="0">{m.text}</span>
 							</p>
+							<span class="play">
+								<PlayButton
+									clips={[]}
+									speakText={m.text}
+									lang={studyLang}
+									{deviceVoice}
+									label={t('journal.talk.speak.partnerMessage')}
+								/>
+							</span>
 						{:else if m}
 							<ReviewText
 								bind:this={marks[m.seq]}
@@ -347,6 +396,12 @@
 						{/snippet}
 					</Field>
 				</form>
+				<SpeakReply
+					workspaceId={ws}
+					disabled={busy || full}
+					onheard={(said) => void heard(said)}
+					onstart={() => session.player.stop()}
+				/>
 			{/if}
 			{#if gate.hint}
 				<p class="hint" id="turn-hint">
@@ -443,6 +498,10 @@
 		overflow-wrap: anywhere;
 		line-height: 1.9;
 		font-size: 1.1rem;
+	}
+	.play {
+		display: inline-flex;
+		margin-top: var(--space-1);
 	}
 	.composer {
 		display: grid;

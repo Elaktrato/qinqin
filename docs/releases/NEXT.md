@@ -28,6 +28,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Talk out loud with the conversation partner.** In Journal → Talk with the AI, **Speak your reply** records up to a
+  minute, has the provider that checks pronunciation write it down into your message to check and send, and the
+  partner's answer to a spoken message is read aloud; every reply has a play button (new route
+  `POST /api/hearing/transcribe`).
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning

@@ -34,8 +34,39 @@ vi.mock('#lib/features/reader/useLookup.svelte.ts', () => ({
 vi.mock('#lib/features/reader/PopupStackView.svelte', async () => ({
 	default: (await import('./EmptyStub.test.svelte')).default
 }));
+vi.mock('#lib/audio/button.ts', async (orig) => ({
+	...(await orig<object>()),
+	activate: vi.fn(async () => undefined)
+}));
+vi.mock('#lib/speaking/hearing.ts', async (orig) => ({
+	...(await orig<object>()),
+	getHearing: vi.fn(async () => ({
+		available: true,
+		reason: '',
+		provider: 'openai',
+		providerName: 'OpenAI',
+		model: 'gpt-transcribe',
+		source: 'own'
+	})),
+	transcribeTake: vi.fn(async () => ({
+		text: '我去了公园。',
+		provider: 'openai',
+		providerName: 'OpenAI',
+		model: 'gpt-transcribe',
+		source: 'own'
+	}))
+}));
+vi.mock('#lib/speaking/microphone.ts', async (orig) => {
+	const { fakeMicrophone } = await import('#lib/testing/fakeMicrophone.ts');
+	return {
+		...(await orig<object>()),
+		browserMicrophone: (onState: never) =>
+			fakeMicrophone({ samples: new Float32Array(16000), sampleRate: 16000 }, onState)
+	};
+});
 
 import { goto } from '$app/navigation';
+import { activate } from '#lib/audio/button.ts';
 import { primaryActions } from '#lib/ui/testing/primary.ts';
 import { recordJournalEvent } from '../store';
 import { discardConversation, getConversation, saveConversation, sendTurn } from './conversations';
@@ -214,6 +245,48 @@ describe('ConversationView', () => {
 		expect(document.activeElement).toBe(box);
 		expect(box.value).toBe('');
 		expect(document.querySelector('.live')?.textContent).toBe('Partner: 去哪儿了？');
+	});
+
+	it('puts a spoken reply in the field and reads the answer to it aloud', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		const answered: Conversation = {
+			...talked,
+			messages: [
+				...talked.messages,
+				{ seq: 4, role: 'learner', text: '我去了公园。', annotations: [], turnId: 'x', createdAt: '' },
+				{ seq: 5, role: 'partner', text: '公园怎么样？', annotations: [], turnId: 'x', createdAt: '' }
+			]
+		};
+		vi.mocked(sendTurn).mockResolvedValue(answered);
+		show();
+		const box = (await screen.findByRole('textbox', { name: 'Your message' })) as HTMLTextAreaElement;
+		await fireEvent.input(box, { target: { value: '对。' } });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Speak your reply' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Stop and write it down' }));
+		await waitFor(() => expect(box.value).toBe('对。 我去了公园。'));
+		// Nothing is sent before the learner sends it.
+		expect(sendTurn).not.toHaveBeenCalled();
+		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+		await screen.findByText('公园怎么样？');
+		await waitFor(() =>
+			expect(activate).toHaveBeenCalledWith(
+				ctx.session.player,
+				expect.objectContaining({ clips: [], speakText: '公园怎么样？' }),
+				'zh-Hans'
+			)
+		);
+	});
+
+	it('does not read the answer to a typed message aloud', async () => {
+		vi.mocked(getConversation).mockResolvedValue(talked);
+		vi.mocked(sendTurn).mockResolvedValue(talked);
+		show();
+		const box = await screen.findByRole('textbox', { name: 'Your message' });
+		await fireEvent.input(box, { target: { value: '我去了。' } });
+		await fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+		await waitFor(() => expect(sendTurn).toHaveBeenCalled());
+		await waitFor(() => expect((box as HTMLTextAreaElement).readOnly).toBe(false));
+		expect(activate).not.toHaveBeenCalled();
 	});
 
 	it('words a refused message for the conversation', async () => {
