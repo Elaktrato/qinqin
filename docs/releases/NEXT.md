@@ -37,6 +37,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   its grammar lessons, and once you pass a lesson its key words get no new Build the sentence or Fill the gap card:
   the grammar review practises them. The Chinese and Japanese grammar packs (version 1.1) name their key words;
   run the bundled re-seed after the update to get them.
+- **Progress shows recall by card type and words known over time.** Progress → Overview adds the recall of the last
+  30 days for each card type (so you can see that listening cards slip more than word cards) and a line of the words
+  you knew at the end of each of the last 12 weeks. The 30-day review forecast stays under Progress → Forecast.
+
 - **Dictionaries in your own language.** A dictionary pack can now give its meanings in a language other than
   English (its `glossLanguage`: a Japanese–German or Japanese–Spanish JMdict, HanDeDict for Chinese–German). Such
   dictionaries come first for people whose interface language they match, then English ones, also for the one meaning

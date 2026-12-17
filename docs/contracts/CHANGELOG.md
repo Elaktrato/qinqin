@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## A word's sentences rotate on one word salad card; grammar key words (contract 192)
+## A word's sentences rotate on one word salad card; grammar key words (contract 193)
 
 - **Changed: sentence order.** `GET /api/entries/{id}` lists the caller's own sentences first, then pack sentences
   (before: pack sentences first). The cards that take a sentence from the front of the list (word salad, cloze) and
@@ -21,6 +21,14 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `grammar` (`dictionary/entry.json`, `edit.json`), the lesson answer `wordEntries`, and
   `POST /api/study/eligibility` answers no `sentence` or `cloze` for a key word of a grammar point the caller has
   learned (`grammar/README.md`, "Key words").
+
+## Progress: recall by card type and known words over time (contract 192)
+
+- **`stats/README.md`, "The overview"**: two new parts, both derived and never stored. Recall by card type is the
+  overall 30-day recall split by the card's kind (same scope, window, eligible reviews and floor of 10). Known words
+  over time is the known predicate's count at the end of each of the last 12 weeks (schedules replayed from the
+  reviews before each point, a mark from its row's `createdAt`), its last point now. Web `recallByKind`
+  (`decks/deckStats.ts`) and `lib/stats/knownOverTime.ts`. Nothing stored changes.
 
 ## Dictionaries in the learner's own language (contract 191)
 
