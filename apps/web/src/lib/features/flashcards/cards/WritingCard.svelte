@@ -12,7 +12,7 @@
 	import { fitPad } from '#lib/writing/padSize.ts';
 	import WritingPad from './WritingPad.svelte';
 	import WritingTyped from './WritingTyped.svelte';
-	import { readWritingSettings, type WritingAnswer } from './writingTyped';
+	import { isTypedEmpty, readWritingSettings, type WritingAnswer } from './writingTyped';
 	import Button from '#lib/ui/Button.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
@@ -231,7 +231,7 @@
 		if (done) return null;
 		if (mode === 'type') {
 			return {
-				label: typed.trim() === '' ? t('flashcards.card.showAnswer') : t('flashcards.card.check'),
+				label: isTypedEmpty(typed) ? t('flashcards.card.showAnswer') : t('flashcards.card.check'),
 				run: () => typedCard?.finish()
 			};
 		}

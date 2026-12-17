@@ -40,6 +40,11 @@ export function writingPatch(answer: WritingAnswer): Record<string, unknown> {
 	return { [WRITING_SETTINGS_KEY]: { answer } };
 }
 
+/** isTypedEmpty: nothing to check once normalised (white space, or only punctuation at the ends): Show answer. */
+export function isTypedEmpty(typed: string): boolean {
+	return normaliseDictation(typed) === '';
+}
+
 export interface TypedWritingCheck {
 	/** right: the typed text is the written form; wrong: it is not; empty: nothing typed (the answer is shown). */
 	verdict: 'right' | 'wrong' | 'empty';
@@ -58,7 +63,7 @@ export interface TypedWritingCheck {
 export function checkTypedWriting(written: string, chars: readonly string[], typed: string): TypedWritingCheck {
 	const answer = normaliseDictation(written);
 	const text = normaliseDictation(typed);
-	if (text === '') {
+	if (isTypedEmpty(typed)) {
 		return {
 			verdict: 'empty',
 			typedMarks: [],

@@ -13,7 +13,7 @@
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FaceWork from '../face/FaceWork.svelte';
-	import { checkTypedWriting, typedWritingResult, type TypedWritingCheck } from './writingTyped';
+	import { checkTypedWriting, isTypedEmpty, typedWritingResult, type TypedWritingCheck } from './writingTyped';
 
 	interface Props {
 		entry: Entry;
@@ -55,7 +55,7 @@
 		// An IME confirming a candidate also sends Enter (keyCode 229, isComposing, or an open composition).
 		if (isImeKey(event)) return;
 		event.preventDefault();
-		if (typed.trim() === '') return;
+		if (isTypedEmpty(typed)) return;
 		finish();
 	}
 </script>
