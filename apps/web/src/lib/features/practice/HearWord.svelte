@@ -14,11 +14,14 @@
 
 	let {
 		entryId,
+		question,
 		speak,
 		lang,
 		deviceVoice
 	}: {
 		entryId: number;
+		/** The question (its item and word): a new question with the same word plays it by itself again. */
+		question: string;
 		/** What a voice says where the word has no recording. */
 		speak: string;
 		lang: string;
@@ -47,11 +50,12 @@
 	// A new word: its recordings, then one play by itself.
 	$effect(() => {
 		const id = entryId;
+		const asked = question;
 		clips = [];
 		loaded = false;
 		const settle = (found: AudioClip[]) => {
 			// A late answer for a word that is gone (another word, answered, the page left) plays nothing.
-			if (destroyed || entryId !== id) return;
+			if (destroyed || entryId !== id || question !== asked) return;
 			clips = found;
 			loaded = true;
 			void play();

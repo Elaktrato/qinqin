@@ -71,7 +71,7 @@
 </script>
 
 <!-- Stays for the whole question, so an answer does not cut the word off. -->
-<HearWord entryId={word.entryId} speak={word.speak} lang={word.language} {deviceVoice} />
+<HearWord entryId={word.entryId} question={questionKey} speak={word.speak} lang={word.language} {deviceVoice} />
 {#if !hidden}
 	<p class="written" lang={textLang}>{word.written}</p>
 	<PitchAccentLine {readings} />

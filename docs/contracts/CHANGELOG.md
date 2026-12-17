@@ -15,7 +15,7 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   drill's. In the mistake notebook (`notebook/notebook.json` `drillGroups`) `hear-tones` is in `tones`, `hear-pitch` in
   `words`.
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
-  entry's kana readings in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
+  kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
 
 ## Dictionaries in the learner's own language (contract 191)

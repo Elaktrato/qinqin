@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictionary/entry-bases",
- "note": "POST /api/entries/bases {ids, with?} (signed in, #419): the entry bases (README.md) of the known ids among 1 to 500, the caller's overlay applied; unknown ids are absent. with may name glosses (every gloss of the entry in the display order of senses/, strings) and levels ([{scheme, level}], scheme order) and pitch (the pitch of its kana readings, pitch/answer.json's readings, [] for none); each is present only when asked. The seed: entry.json's. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/entryBases.contract.test.ts (loadEntryBases, which always asks for both).",
+ "note": "POST /api/entries/bases {ids, with?} (signed in, #419): the entry bases (README.md) of the known ids among 1 to 500, the caller's overlay applied; unknown ids are absent. with may name glosses (every gloss of the entry in the display order of senses/, strings) and levels ([{scheme, level}], scheme order) and pitch (the pitch of the kana readings the row shows, the caller's own edit applied, as pitch/answer.json's readings, [] for none); each is present only when asked. The seed: entry.json's. Go: server/internal/api/contract_dictionary_test.go (TestContractDictionaryLists); web: apps/web/src/lib/api/entryBases.contract.test.ts (loadEntryBases, which always asks for both).",
  "withExtras": {
   "route": "POST /api/entries/bases {\"ids\": [好, 好好, 為る], \"with\": [\"glosses\", \"levels\"]}",
   "answer": [
