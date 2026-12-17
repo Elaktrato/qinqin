@@ -323,11 +323,11 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
 | --- | --- | --- | --- |
 | `grammar-lessons` | 1, 10, 25, 50, 100, 250 | `grammar` | distinct `point` of grammar runs with `mode: "lesson"` (`grammar/runs.json`) |
 | `drill-answers` | 50, 250, 1000, 2500, 5000, 10000 | `practice` | readable drill answers (`drills/`) plus practice answers (`study/practice.json`) |
-| `card-kinds` | 2, 4, 6, 8, 10 | `flashcards` | distinct `mode` of valid reviews that is a card kind (`vocab` … `speaking`) |
+| `card-kinds` | 2, 4, 6, 8 | `flashcards` | distinct `mode` of valid reviews that is a card kind (`vocab` … `speaking`) |
 | `listening-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "listening"` |
 | `speaking-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "speaking"` |
 | `dictation-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "dictation"` |
-| `writing-reviews` | 25, 100, 500, 1000, 5000 | `flashcards` | valid reviews with `mode: "writing"` |
+| `writing-reviews` | 25, 100, 500, 1000, 5000 | `flashcards`, Han only | valid reviews with `mode: "writing"` |
 | `texts-read` | 1, 5, 10, 25, 50, 100 | `reader` | distinct positive integer `bookId` of counted `read` events (`readSeconds > 0`) |
 | `reading-days` | 7, 30, 100, 365 | `reader` | learner dates with a counted `read` event (vacation dates included) |
 | `perfect-weeks` | 1, 4, 12, 26, 52 | none | Monday–Sunday weeks in which every non-vacation date is a `days-active` date |
@@ -344,6 +344,9 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
   25th listening review, the first item of the date that completes the week (its last missing non-vacation date),
   the item of the Sunday or Saturday that makes the weekend whole, the first study item of a date in the window,
   the first item of the date after the gap.
+- Ruling: `writing-reviews` is Han only and `card-kinds` stops at 8 — writing cards exist for Chinese and Japanese
+  only, and a language without tone and writing cards offers 8 kinds — cost: Chinese, with 10 kinds, has no tier for
+  all of them.
 - The switches `grammar` and `practice` count like the others (a missing state row reads as "on").
 
 - Ruling: weeks, weekends and comebacks use `days-active` dates, not study dates — reading or writing a journal
@@ -374,8 +377,10 @@ Appended after `course-graduated` (catalogue order), all `source: log`, all `<fa
 - The list counts reached tiers of all tiers. A row opens a sheet naming how the family is earned and every tier
   with its day, or its progress ("312 of 500") while locked.
 
-- Ruling: the full list is computed where the replay runs (Stats → Week inputs on Progress → Milestones), never on
-  Home — cost: none.
+- Ruling: the full list is computed on Progress → Milestones only (`board: true` of the load, with the week's replay
+  inputs), never on Home or Stats → Week — cost: none.
+- A family the load could not compute (the replay offline) keeps its row: reached tiers from the history, value
+  null.
 - Ruling: a locked course unit that was done by a skip stays locked (the unit rule above) — cost: a placement
   leaves the skipped units locked in the list.
 

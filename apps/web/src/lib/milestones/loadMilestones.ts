@@ -209,6 +209,8 @@ export async function loadMilestones(
 		states: FeatureSwitchesValue;
 		now?: number;
 		week?: WeekInputs;
+		/** Progress → Milestones: build the full list (and read the course before its first event). */
+		board?: boolean;
 		/** Home: when the card was last hidden (the `home-prompts` row); the card names only milestones reached after it. */
 		hiddenAt?: string | null;
 	}
@@ -289,9 +291,9 @@ export async function loadMilestones(
 			replay = replayTotals(replayed);
 			reached = [...reached, ...replayed].sort((a, b) => a.at - b.at);
 		}
-		// The full list (week scope) shows the course before its first event too; then a course that cannot be read is none.
+		// The full list shows the course before its first event too; then a course that cannot be read is none.
 		const started = data.courseEvents.length > 0;
-		if (courseFamilies(families).size > 0 && (started || opts.scope === 'week')) {
+		if (courseFamilies(families).size > 0 && (started || opts.board === true)) {
 			const ws = { id: workspaceId, language: opts.language };
 			const course = started
 				? await shownWorkspaceCourse(session, ws)
@@ -309,11 +311,12 @@ export async function loadMilestones(
 				reached = [...reached, ...fromCourse].sort((a, b) => a.at - b.at);
 			}
 		}
-		if (opts.scope === 'week') {
+		if (opts.board === true) {
 			const known = { ...(totals ?? {}), ...(replay ?? {}) };
 			const levels = replay?.levels ?? [];
 			const course = boardCourse;
-			boardOf = (history) => board({ families, reached: history, totals: known, levels, course });
+			// Every enabled family: one the replay could not compute (offline) keeps its row with an unknown value.
+			boardOf = (history) => board({ families: all, reached: history, totals: known, levels, course });
 		}
 	}
 

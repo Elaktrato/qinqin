@@ -24,8 +24,8 @@ Milestones mark how far you have come in one workspace: "1,000 reviews", "a 7-da
 | Course complete | one per course | every unit of the course done |
 | Grammar lessons | 1, 10, 25, 50, 100, 250 | different grammar lessons you finished |
 | Drill answers | 50, 250, 1,000, 2,500, 5,000, 10,000 | answers in the drills and in practice sessions |
-| Card types | 2, 4, 6, 8, 10 | different kinds of flashcard you have reviewed (word, listening, dictation, speaking, writing and more) |
-| Listening, Speaking, Dictation, Writing | 25, 100, 500, 1,000, 5,000 each | reviews of that kind of card |
+| Card types | 2, 4, 6, 8 | different kinds of flashcard you have reviewed (word, listening, dictation, speaking, writing and more) |
+| Listening, Speaking, Dictation, Writing | 25, 100, 500, 1,000, 5,000 each | reviews of that kind of card (Writing: Chinese and Japanese only) |
 | Texts read | 1, 5, 10, 25, 50, 100 | different texts and books you read in the Reader |
 | Reading days | 7, 30, 100, 365 | days on which you read in the Reader |
 | Perfect weeks | 1, 4, 12, 26, 52 | Monday to Sunday weeks with an active day (as for Days active) on every day; vacation days are skipped |
@@ -48,11 +48,11 @@ When you reach a milestone, a card appears at the top of the home page and of **
 
 **Dismiss** (or following the link) marks every milestone on the card as seen, also the ones it did not name; the card then goes away for good. Nothing else marks a milestone: scrolling past or opening the tab does not.
 
-The home page counts reviews, words studied, streak, days active, reading, journal entries and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
+The home page counts every milestone that comes from your history alone (reviews, words studied, streak, days active, reading, journal entries, the grammar, drill, card-type, text, week, weekend and badge milestones) and the course milestones of your workspace's course. Mature words, characters learned and complete levels need more work to count, so they first appear on **Stats → Week**.
 
 ## The full list
 
-**Progress → Milestones** (`/stats/milestones`) shows every milestone you can earn in the workspace, reached or not, grouped into Study, Words and characters, Card types, Reading and writing, Badges, Levels and Course. Each row says how many of its steps you have reached ("4 of 9"), with a bar toward the next step and what is left ("Next: 500 reviews, 188 to go"). Open a row to see how it is earned and every step: the date you reached it, or how far along you are ("312 of 500"). Under it, **Reached** lists what you have reached, newest first.
+**Progress → Milestones** (`/stats/milestones`) shows every milestone you can earn in the workspace, reached or not, grouped into Study, Words and characters, Skills, Reading and writing, Badges, Levels and Course. Each row says how many of its steps you have reached ("4 of 9"), with a bar toward the next step and what is left ("Next: 500 reviews, 188 to go"). Open a row to see how it is earned and every step: the date you reached it, or how far along you are ("312 of 500"). Under it, **Reached** lists what you have reached, newest first.
 
 ## The week's list
 
