@@ -24,8 +24,8 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	counterReadingsDrill, // #179
 	lookAlikeDrill, // #228
 	translationDrill, // #307
-	hearTonesDrill, // contract 195
-	hearPitchDrill // contract 195
+	hearTonesDrill, // contract 196
+	hearPitchDrill // contract 196
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

@@ -1,4 +1,4 @@
-// The words of the hear-the-pitch drill (contract 195, drill id `hear-pitch`): Japanese words with a known pitch
+// The words of the hear-the-pitch drill (contract 196, drill id `hear-pitch`): Japanese words with a known pitch
 // accent, sorted by the kind of their first accent (heiban, atamadaka, nakadaka, odaka; docs/contracts/pitch/
 // patterns.json). The learner's deck words first, then the installed word list read through the server, level by
 // level (JLPT N5 first), until every kind has PITCH_WORDS. The pitch comes with the bases (POST /api/entries/bases with

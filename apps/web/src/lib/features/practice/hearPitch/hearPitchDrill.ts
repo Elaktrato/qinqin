@@ -1,4 +1,4 @@
-// The hear-the-pitch drill (contract 195, drill id `hear-pitch`): a Japanese word is played with no text and the
+// The hear-the-pitch drill (contract 196, drill id `hear-pitch`): a Japanese word is played with no text and the
 // learner picks its pitch pattern. Its items are the four kinds (`heiban`, `atamadaka`, `nakadaka`, `odaka`,
 // docs/contracts/pitch/patterns.json), each practised with words of that kind from the learner's decks, then the
 // installed word list; it needs an installed pitch pack (no words, no items).

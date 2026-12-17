@@ -208,7 +208,7 @@ func TestEntryPitchTakesAnAccessToken(t *testing.T) {
 	}
 }
 
-// POST /api/entries/bases with "pitch" (contract 195) looks up the readings
+// POST /api/entries/bases with "pitch" (contract 196) looks up the readings
 // the caller's row shows: an own edit of the readings changes it for that
 // user alone.
 func TestEntryBasesPitchFollowsTheOwnEdit(t *testing.T) {

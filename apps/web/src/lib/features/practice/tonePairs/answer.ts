@@ -17,7 +17,7 @@ import type { PairWord } from './words';
 
 /** The drill's one mode: see (or hear) the word, mark both tones. */
 export const PAIR_MODE = 'mark';
-/** The hear-the-tones drill's one mode (contract 195): hear the word with no text, mark both tones. */
+/** The hear-the-tones drill's one mode (contract 196): hear the word with no text, mark both tones. */
 export const HEAR_TONES_MODE = 'hear';
 
 const DIGIT: Readonly<Record<string, Tone>> = { '0': 5, '1': 1, '2': 2, '3': 3, '4': 4, '5': 5 };

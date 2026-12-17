@@ -1,4 +1,4 @@
-// The hear-the-tones drill (contract 195, drill id `hear-tones`): a Mandarin two-syllable word is played with no
+// The hear-the-tones drill (contract 196, drill id `hear-tones`): a Mandarin two-syllable word is played with no
 // characters and no pinyin, and the learner marks both tones. Its items are the tone-pair drill's, the 20 pairs of
 // citation tones (`3-4`, docs/contracts/tones/pairs.json), with the same words (the learner's decks, then the HSK
 // list) and the same verdict; each pair has its own schedule here, apart from the tone pairs read on the page.

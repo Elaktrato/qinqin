@@ -1,4 +1,4 @@
-// The hear-the-tones drill (contract 195) in the Practice area of a Chinese workspace: the word is played with no
+// The hear-the-tones drill (contract 196) in the Practice area of a Chinese workspace: the word is played with no
 // characters until it is answered; its answers are its own events (mode hear), its words the tone pairs'.
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
