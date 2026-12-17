@@ -124,8 +124,9 @@ func firstGloss(e lexicon.Entry, glossLanguage string) string {
 // deck order with the base fields of GET /api/schemes/{id}/entries and
 // the rank of the row that took each. Resolution is freq.Store.Top; the
 // top 2000 is resolved once per pack content (s.freqTop). Shared data,
-// no overlay: every user gets the same answer. Signed in because the
-// first call per pack is expensive.
+// no overlay: everyone who sees the pack gets the same answer, built in
+// the pack's scope (packScopeContext). Signed in because the first call
+// per pack is expensive.
 func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	size, ok := starterSizes[r.URL.Query().Get("size")]
 	if !ok {
@@ -161,16 +162,23 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 		writeInternal(w, r, err)
 		return
 	}
-	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, s.sharedGlossPreference(r, userOf(r).ID, true)}
+	// A server pack's body is shared by every signed-in user, so it keeps
+	// one body per gloss language a server dictionary has; a group or
+	// personal pack's body is its scope's alone (the pack id is too).
+	gloss := s.glossPreferenceOf(r, userOf(r).ID)
+	if serverScoped(*pack) {
+		gloss = s.sharedGlossPreference(r, userOf(r).ID, true)
+	}
+	key := starterBodyKey{pack.ID, pack.ContentHash, version, size, gloss}
 	varyGlossPreference(w)
 	if body, ok := s.freqTopBodies.get(key); ok {
 		writeRawJSON(w, body)
 		return
 	}
-	// The body is kept for every user: it is built from the server
-	// dictionaries alone (local ones included, as every signed-in caller
-	// sees them), never from the caller's personal or group dictionaries.
-	ctx := sharedDictionaryContext(r.Context())
+	// The body is kept for everyone who sees the pack: it is built from the
+	// dictionaries of the pack's own scope (packScopeContext), never from
+	// the caller's other personal or group dictionaries.
+	ctx := packScopeContext(r.Context(), *pack)
 	top, err := s.freqTop.Get(ctx, fs, freq.StarterResolver{Lexicon: store}, *pack, version, size)
 	if err != nil {
 		writeInternal(w, r, err)
@@ -215,12 +223,25 @@ func (s *dictAPI) handleFrequencyTop(w http.ResponseWriter, r *http.Request) {
 	writeRawJSON(w, body)
 }
 
-// sharedDictionaryContext is ctx seeing the dictionaries of the server
-// scope only, the local ones included (pack.VisibleCondition of a viewer
-// with no user and no group): what an answer shared by every signed-in
-// user is built from.
-func sharedDictionaryContext(ctx context.Context) context.Context {
-	return pack.WithViewer(ctx, func() *pack.Viewer { return &pack.Viewer{} })
+// serverScoped reports whether p is a server frequency pack (#318).
+func serverScoped(p freq.PackInfo) bool {
+	return p.Scope == "" || p.Scope == pack.ScopeServer
+}
+
+// packScopeContext is ctx seeing the dictionaries of p's scope, the local
+// ones included (pack.VisibleCondition): a server pack the server
+// dictionaries only (a viewer with no user and no group), a personal pack
+// also its owner's, a group pack also its group's. Everyone who sees p
+// shares that scope, so an answer built under it is theirs to share.
+func packScopeContext(ctx context.Context, p freq.PackInfo) context.Context {
+	v := &pack.Viewer{}
+	switch p.Scope {
+	case pack.ScopePersonal:
+		v.UserID = p.OwnerUserID
+	case pack.ScopeGroup:
+		v.Groups = []int64{p.OwnerGroupID}
+	}
+	return pack.WithViewer(ctx, func() *pack.Viewer { return v })
 }
 
 func writeRawJSON(w http.ResponseWriter, body []byte) {
@@ -231,8 +252,8 @@ func writeRawJSON(w http.ResponseWriter, body []byte) {
 
 // starterBodyKey identifies one answer of GET /api/frequency-packs/{id}/top:
 // the pack's content, the lexicon version, the size and the gloss language
-// its glosses prefer (sharedGlossPreference, local server dictionaries
-// counted).
+// its glosses prefer (a server pack: sharedGlossPreference, local server
+// dictionaries counted; a group or personal pack: glossPreferenceOf).
 type starterBodyKey struct {
 	pack    int64
 	hash    string

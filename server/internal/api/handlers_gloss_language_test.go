@@ -444,3 +444,63 @@ func TestGlossPreferenceFallsBackToEnglishWithoutADictionary(t *testing.T) {
 		t.Errorf("no German dictionary: de ETag %s, en %s", deTag, enTag)
 	}
 }
+
+// scopedTop is the first word and its gloss of the Top 500 deck of the
+// frequency pack the fixture Yomitan upload made under packID, as token
+// gets it (status, and "" "" unless 200).
+func scopedTop(t *testing.T, e *scopeEnv, packID, token string) (status int, written, gloss string) {
+	t.Helper()
+	var id int64
+	if err := e.db.QueryRow(`SELECT id FROM frequency_packs WHERE pack_id = ?`, packID).Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	resp, body := getWithLanguage(t, e.ts.URL, fmt.Sprintf("/api/frequency-packs/%d/top?size=500", id), token, "en")
+	if resp.StatusCode != http.StatusOK {
+		return resp.StatusCode, "", ""
+	}
+	var got struct {
+		Entries []struct {
+			Written string `json:"written"`
+			Gloss   string `json:"gloss"`
+		} `json:"entries"`
+	}
+	if err := json.Unmarshal(body, &got); err != nil || len(got.Entries) == 0 {
+		t.Fatalf("top = %s (%v), want words", body, err)
+	}
+	return resp.StatusCode, got.Entries[0].Written, got.Entries[0].Gloss
+}
+
+// TestPersonalFrequencyTopUsesItsScope: a personal Yomitan upload makes a
+// personal frequency pack whose top word (学校) only the same upload's
+// personal dictionary has; its deck is built in the owner's scope, so it
+// carries the word and that dictionary's gloss. No one else gets it.
+func TestPersonalFrequencyTopUsesItsScope(t *testing.T) {
+	e := newScopeEnv(t)
+	if code, b := e.upload(t, "/api/account/dictionaries", e.cat); code != 201 {
+		t.Fatalf("import = %d %s", code, b)
+	}
+	packID := "~u" + itoa(e.catID) + ".yomitan-qinqin-fixture-yomitan-dictionary"
+	if status, written, gloss := scopedTop(t, e, packID, e.cat); status != 200 || written != "学校" || gloss != "school" {
+		t.Errorf("cat's deck: %d %q %q, want 学校 glossed school", status, written, gloss)
+	}
+	if status, _, _ := scopedTop(t, e, packID, e.ann); status != http.StatusNotFound {
+		t.Errorf("ann gets cat's deck: %d", status)
+	}
+}
+
+// TestGroupFrequencyTopUsesItsScope: a group's Yomitan upload makes a group
+// frequency pack; a member's deck carries the group dictionary's word and
+// gloss, and an outsider gets none.
+func TestGroupFrequencyTopUsesItsScope(t *testing.T) {
+	e := newScopeEnv(t)
+	if code, b := e.upload(t, "/api/groups/"+e.group+"/dictionaries", e.ann); code != 201 {
+		t.Fatalf("import = %d %s", code, b)
+	}
+	packID := "~g" + e.group + ".yomitan-qinqin-fixture-yomitan-dictionary"
+	if status, written, gloss := scopedTop(t, e, packID, e.ben); status != 200 || written != "学校" || gloss != "school" {
+		t.Errorf("ben's deck: %d %q %q, want 学校 glossed school", status, written, gloss)
+	}
+	if status, _, _ := scopedTop(t, e, packID, e.cat); status != http.StatusNotFound {
+		t.Errorf("cat gets the group's deck: %d", status)
+	}
+}

@@ -29,8 +29,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   dictionary is glossed in counts as English (a personal or group dictionary does not count; a local server
   dictionary counts for the frequency top, which only signed-in callers get, not for characters), so such a
   reader gets the English answer and ETag. `GET /api/characters`' ETag names that normalised language. The
-  frequency top is built from the server dictionaries alone (local ones included), never from the caller's
-  personal or group dictionaries; a starter set, built per request, takes the caller's interface language as is.
+  frequency top of a server pack is built from the server dictionaries alone (local ones included), never from the
+  caller's personal or group dictionaries; that of a personal or group pack from its own scope's dictionaries (the
+  owner's, the group's) and the server's, with the caller's interface language as is; a starter set, built per
+  request, takes the caller's interface language as is.
 - **Changed: `glosses` of `GET /api/search`** (and of the compounds and homophones answers): one per dictionary in
   that order, no longer at most three.
 - **New request header `X-Qinqin-Interface-Language`** (`i18n/README.md`): the web app sends its resolved interface
