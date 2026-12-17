@@ -487,7 +487,8 @@ func (s *socialAPI) handleJoinChallenge(w http.ResponseWriter, r *http.Request) 
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleLeaveChallenge serves DELETE /api/challenges/{id}/me.
+// handleLeaveChallenge serves DELETE /api/challenges/{id}/me: the caller leaves a challenge they
+// joined; 204.
 func (s *socialAPI) handleLeaveChallenge(w http.ResponseWriter, r *http.Request) {
 	u, c, _, ok := s.requireChallenge(w, r)
 	if !ok {
@@ -500,7 +501,8 @@ func (s *socialAPI) handleLeaveChallenge(w http.ResponseWriter, r *http.Request)
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// handleChallengeSeen serves POST /api/challenges/{id}/seen {notice}.
+// handleChallengeSeen serves POST /api/challenges/{id}/seen {notice}: the caller has seen one of
+// the challenge's notices (its start or its result), so the app stops showing it.
 func (s *socialAPI) handleChallengeSeen(w http.ResponseWriter, r *http.Request) {
 	u, c, _, ok := s.requireChallenge(w, r)
 	if !ok {

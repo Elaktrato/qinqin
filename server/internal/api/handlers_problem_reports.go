@@ -122,7 +122,8 @@ func (s *adminAPI) handleAdminProblemReports(w http.ResponseWriter, r *http.Requ
 	writeJSON(w, http.StatusOK, map[string]any{"reports": list})
 }
 
-// handleAdminPatchProblemReport serves PATCH /api/admin/problem-reports/{id}: 200 {report}.
+// handleAdminPatchProblemReport serves PATCH /api/admin/problem-reports/{id}: sets a problem report's
+// status, issue address or note and answers 200 {report}.
 func (s *adminAPI) handleAdminPatchProblemReport(w http.ResponseWriter, r *http.Request) {
 	id, ok := groupPathID(w, r, "id", "problem report")
 	if !ok {
@@ -140,7 +141,8 @@ func (s *adminAPI) handleAdminPatchProblemReport(w http.ResponseWriter, r *http.
 	writeJSON(w, http.StatusOK, map[string]any{"report": ir})
 }
 
-// handleAdminDeleteProblemReport serves DELETE /api/admin/problem-reports/{id}: 204.
+// handleAdminDeleteProblemReport serves DELETE /api/admin/problem-reports/{id}: deletes a problem report for
+// good (204).
 func (s *adminAPI) handleAdminDeleteProblemReport(w http.ResponseWriter, r *http.Request) {
 	id, ok := groupPathID(w, r, "id", "problem report")
 	if !ok {
@@ -204,7 +206,8 @@ func (s *adminAPI) handleAdminCreateProblemReportKey(w http.ResponseWriter, r *h
 	writeJSON(w, http.StatusCreated, map[string]any{"key": key, "info": info})
 }
 
-// handleAdminRevokeProblemReportKey serves DELETE /api/admin/problem-reports/keys/{id}: 204.
+// handleAdminRevokeProblemReportKey serves DELETE /api/admin/problem-reports/keys/{id}: revokes a reader key
+// at once, so a program holding it can no longer read the reports (204).
 func (s *adminAPI) handleAdminRevokeProblemReportKey(w http.ResponseWriter, r *http.Request) {
 	id, ok := groupPathID(w, r, "id", "reader key")
 	if !ok {

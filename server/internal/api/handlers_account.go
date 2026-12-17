@@ -197,7 +197,8 @@ func (s *authAPI) handleRevokeSessions(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, http.StatusOK, map[string]int64{"revoked": n})
 }
 
-// handleAccountDeletionPreview serves GET /api/account/deletion-preview.
+// handleAccountDeletionPreview serves GET /api/account/deletion-preview: what deleting the caller's
+// own account would remove (counts of their data), shown before they confirm.
 func (s *authAPI) handleAccountDeletionPreview(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	s.writePreview(w, r, u.ID)
@@ -483,7 +484,9 @@ func writeCodeError(w http.ResponseWriter, err error, authenticated bool) bool {
 	return true
 }
 
-// handleEmailVerify serves POST /api/account/email/verify {code}.
+// handleEmailVerify serves POST /api/account/email/verify {code}: the caller confirms their email
+// address with the six-digit code the server mailed them; wrong codes count against a per-user
+// budget (#424).
 func (s *authAPI) handleEmailVerify(w http.ResponseWriter, r *http.Request) {
 	p := principalOf(r)
 	var req struct {
