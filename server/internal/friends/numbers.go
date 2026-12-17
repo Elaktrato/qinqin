@@ -188,8 +188,14 @@ func StreakFrom(days map[string]bool, today studyday.Date) int {
 }
 
 func weekOf(ctx context.Context, db *sql.DB, userID int64, hist studyday.History, today studyday.Date) (*Week, error) {
-	from := Monday(today)
-	cells, err := stats.Activity(ctx, db, userID, hist.Windows(from, today), nil, stats.Rules)
+	return WeekBetween(ctx, db, userID, hist, Monday(today), today)
+}
+
+// WeekBetween is the Week numbers of the learner days from..to (a week's
+// Monday up to its Sunday or today): days active, reviews and study
+// minutes, by the rules of the friends' week (also the group board's).
+func WeekBetween(ctx context.Context, db *sql.DB, userID int64, hist studyday.History, from, to studyday.Date) (*Week, error) {
+	cells, err := stats.Activity(ctx, db, userID, hist.Windows(from, to), nil, stats.Rules)
 	if err != nil {
 		return nil, fmt.Errorf("friends: week: %w", err)
 	}
@@ -204,7 +210,7 @@ func weekOf(ctx context.Context, db *sql.DB, userID int64, hist studyday.History
 		}
 	}
 	w.DaysActive = len(days)
-	ms, err := studyTime(ctx, db, userID, hist, from, today, nil)
+	ms, err := studyTime(ctx, db, userID, hist, from, to, nil)
 	if err != nil {
 		return nil, err
 	}

@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Weekly group board (contract 219)
+
+- **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and
+  `PUT /api/groups/{id}/board/me` `{on}` (`group-board/README.md`): members of a group who opt in see each other's
+  week (days active, reviews, study minutes) ranked per measure; only someone on the board sees the people on it.
+  Both are gated by `social` (`group-permissions/keys.json`).
+- **New fixture `group-board/api.json`**: the answers, the week ranges and the ranking cases.
+
 ## The activity heatmap has no type filter (contract 218)
 
 - **Changed: the `activity-view` row** (`settings/README.md`, `settings/core-rows.json`) is `{version: 1, scope}`.

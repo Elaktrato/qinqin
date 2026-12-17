@@ -28,6 +28,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A weekly board for your groups.** A group's new **Board** tab is a small leaderboard of the members who join it:
+  days studied, reviews and study minutes, this week or last. Joining is your choice, per group, and mutual (you see
+  the others only while you show your own week); it shows numbers only, never what anyone studied.
 - **The activity heatmap shows all activity.** The row of per-type tabs (Card reviews, Reading, Journal, ...) above
   the heatmap is gone: every activity type always counts. A type you had hidden counts again.
 - **Pinyin search ranks your tones first.** A Chinese search for a word with tone numbers or marks (`shi4shi2`,

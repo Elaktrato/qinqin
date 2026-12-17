@@ -65,6 +65,7 @@ const (
 	skipDeckFeedback  = "ratings and comments on decks shared on this server (#336): their ids mean nothing elsewhere"
 	skipActivity      = "activity feed sharing and reactions between people of this server (#335): their ids mean nothing elsewhere"
 	skipChallenges    = "group challenges of this server (#334): their ids mean nothing elsewhere"
+	skipGroupBoard    = "the weekly group boards of this server the user is on: their ids mean nothing elsewhere"
 	skipSecurity      = "security or account data: never part of a personal export"
 	skipDraft         = "temporary drafts"
 	skipIndex         = "a derived search index, rebuilt from the content"
@@ -437,6 +438,11 @@ var userTables = []UserTable{
 	{Name: "challenge_members", Columns: []string{"user_id", "workspace_id"},
 		Statements: []string{`DELETE FROM challenge_members WHERE user_id = ?1`},
 		Export:     ExportSkip, ExportReason: skipChallenges, Restore: RestoreKeep},
+	// The weekly group boards the user is on (migration 140). Community data
+	// of this server: never in a personal export, kept on restore.
+	{Name: "group_board_members", Columns: []string{"user_id"},
+		Statements: []string{`DELETE FROM group_board_members WHERE user_id = ?1`},
+		Export:     ExportSkip, ExportReason: skipGroupBoard, Restore: RestoreKeep},
 	// Two-factor data and pending one-time-code challenges: secrets, never exported.
 	{Name: "mfa_totp", Columns: []string{"user_id"}, Statements: []string{`DELETE FROM mfa_totp WHERE user_id = ?1`},
 		Export: ExportSkip, ExportReason: skipSecurity, Restore: RestoreKeep},

@@ -762,6 +762,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/groups/{id}/board",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/groups/{id}/corrections",
 			"class": "read"
 		},
@@ -2075,6 +2079,10 @@
 		},
 		{
 			"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+			"class": "write"
+		},
+		{
+			"pattern": "PUT /api/groups/{id}/board/me",
 			"class": "write"
 		},
 		{

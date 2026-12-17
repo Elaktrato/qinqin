@@ -963,6 +963,15 @@ export interface ApiAnswers {
 	'PUT /api/groups/{id}/assignments/{assignmentId}/done': {
 		assignment: Assignment;
 	};
+	'GET /api/groups/{id}/board': {
+		on: boolean;
+		week: string;
+		others: number;
+		people: BoardPerson[];
+	};
+	'PUT /api/groups/{id}/board/me': {
+		on: boolean;
+	};
 	'PUT /api/groups/{id}/challenge-settings': {
 		membersCreate: boolean;
 	};
@@ -1895,6 +1904,9 @@ export interface ApiBodies {
 	'PUT /api/groups/{id}/assignments/{assignmentId}/done': {
 		done: boolean | null;
 	};
+	'PUT /api/groups/{id}/board/me': {
+		on: boolean | null;
+	};
 	'PUT /api/groups/{id}/challenge-settings': {
 		membersCreate: boolean | null;
 	};
@@ -2723,6 +2735,18 @@ export interface Block {
 	userId: number;
 	username: string;
 	blockedAt: string;
+}
+
+export interface BoardPerson {
+	userId: number;
+	username: string;
+	me: boolean;
+	from: string;
+	to: string;
+	daysActive: number;
+	reviews: number;
+	studyMinutes: number;
+	ranks: Ranks;
 }
 
 export interface Book {
@@ -5227,6 +5251,12 @@ export interface RankPackBody {
 	name: string;
 	license: string;
 	attribution: string;
+}
+
+export interface Ranks {
+	days: number | null;
+	reviews: number | null;
+	minutes: number | null;
 }
 
 export interface Rating {

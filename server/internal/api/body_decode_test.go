@@ -182,6 +182,7 @@ var bodyCases = []bodyCase{
 	{pattern: "PUT /api/groups/{id}/activity/reaction", path: "/api/groups/{grpB}/activity/reaction", body: `{"userId":{aliceID},"item":"none","reacted":true}`},
 	{pattern: "PUT /api/groups/{id}/assignments/{assignmentId}/done", path: "/api/groups/{grpB}/assignments/{asgB}/done", body: `{"done":true}`},
 	{pattern: "PUT /api/groups/{id}/challenge-settings", path: "/api/groups/{grpB}/challenge-settings", body: `{"membersCreate":false}`},
+	{pattern: "PUT /api/groups/{id}/board/me", path: "/api/groups/{grpB}/board/me", body: `{"on":false}`},
 	{pattern: "PUT /api/groups/{id}/defaults", path: "/api/groups/{grpB}/defaults", body: `{"profile":{"version":1}}`},
 	{pattern: "PUT /api/groups/{id}/permissions", path: "/api/groups/{grpB}/permissions", body: `{"narrowed":{}}`},
 	{pattern: "POST /api/challenges/{id}/seen", path: "/api/challenges/{chB}/seen", body: `{"notice":"none"}`},

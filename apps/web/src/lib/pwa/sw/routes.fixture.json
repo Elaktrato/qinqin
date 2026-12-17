@@ -760,6 +760,10 @@
 		"access": "group-admin"
 	},
 	{
+		"pattern": "GET /api/groups/{id}/board",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/groups/{id}/corrections",
 		"access": "group-admin"
 	},
@@ -2073,6 +2077,10 @@
 	},
 	{
 		"pattern": "PUT /api/groups/{id}/assignments/{assignmentId}/done",
+		"access": "user"
+	},
+	{
+		"pattern": "PUT /api/groups/{id}/board/me",
 		"access": "user"
 	},
 	{
