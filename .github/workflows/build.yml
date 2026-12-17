@@ -15,7 +15,52 @@ on:
 permissions:
   contents: read
 
+# One run per pull request: a new push cancels the run of the commit before it, which nobody reads any more (on
+# 2026-12-17 about 38 runs queued behind each other). Pushes to main, develop and tags are never cancelled: they
+# publish the image and the release, and each merge's run is the record of that commit.
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
+  # Whether a pull request changes only documentation: every file under docs/ (but docs/contracts/, which the tests
+  # and the end-to-end suite read), a top-level Markdown file or an issue form. Such a pull request skips the browser
+  # jobs (`e2e`, `addon`), about five runners and 15 minutes; `test` and `go` still run, because the repository guard
+  # tests and the Go tests read the wiki (generated API and schema pages, the admin pages). Pushes, a run by hand and
+  # any other pull request run everything. A skipped required check counts as passed.
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      app: ${{ steps.diff.outputs.app }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          # Commits and trees only, as in security.yml's `changes`: the merge base without every old blob.
+          fetch-depth: 0
+          filter: blob:none
+      - id: diff
+        env:
+          EVENT: ${{ github.event_name }}
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if [ "$EVENT" != pull_request ]; then echo "app=true" >> "$GITHUB_OUTPUT"; exit 0; fi
+          files=$(git diff --no-renames --name-only "$BASE...$HEAD")
+          echo "$files"
+          docs='^(docs/|[^/]+\.md$|\.github/ISSUE_TEMPLATE/)'
+          if [ -n "$files" ] && ! printf '%s\n' "$files" | grep -vE "$docs" | grep -q . \
+            && ! printf '%s\n' "$files" | grep -qE '^docs/contracts/'; then
+            echo "Documentation only: the browser jobs are skipped."
+            echo "app=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "app=true" >> "$GITHUB_OUTPUT"
+          fi
+
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 45
@@ -172,6 +217,9 @@ jobs:
   # that develop's ruleset requires.
   e2e-shard:
     name: e2e (${{ matrix.part }})
+    needs: changes
+    # When `changes` itself failed its output is empty, and the suite runs.
+    if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     runs-on: ubuntu-latest
     # The unsharded suite took 23 to 30 minutes by 2026-12-09 (446 tests), so its limit was 45 minutes. A shard runs a
     # third of it plus the two builds. The limit only stops a hung run; it checks nothing.
@@ -222,10 +270,11 @@ jobs:
           retention-days: 7
           if-no-files-found: ignore
 
-  # The required `e2e` check (develop's ruleset names it): green only when every shard passed. It runs even when a
-  # shard failed or was cancelled, so it fails then instead of being skipped (a skipped check counts as passed).
+  # The required `e2e` check (develop's ruleset names it): green only when every shard passed, or when `changes` found
+  # a documentation-only pull request and the shards were skipped on purpose. It runs even when a shard failed or was
+  # cancelled, so it fails then instead of being skipped (a skipped check counts as passed).
   e2e:
-    needs: e2e-shard
+    needs: [changes, e2e-shard]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -234,8 +283,10 @@ jobs:
       - name: Every shard passed
         env:
           RESULT: ${{ needs.e2e-shard.result }}
+          APP: ${{ needs.changes.outputs.app }}
         run: |
-          echo "e2e shards: $RESULT"
+          echo "e2e shards: $RESULT (app changed: $APP)"
+          if [ "$RESULT" = skipped ] && [ "$APP" = false ]; then exit 0; fi
           test "$RESULT" = success
 
   # The browser add-on's gate (#406): a named check of its own on every PR, so a redesign PR that breaks the add-on
@@ -244,6 +295,8 @@ jobs:
   # #416) and the folder rule that keeps it on its entry point, the build test (two builds, byte-identical zips; it
   # must run, not skip), and the end-to-end spec with the unpacked add-on in Chromium.
   addon:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.app != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
