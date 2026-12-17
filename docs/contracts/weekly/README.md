@@ -164,6 +164,31 @@ not depend on FSRS parameters. `expect` holds `inProgress`, `compareThrough`, `r
 `goal`, `allVacation`, `nothingToCompare`, `mature`, `characters`; a key absent from a case's `expect` is not
 checked.
 
+## The coach
+
+The current week's page ends with next week's points (web `lib/weekly/coach.ts`), derived every time and never
+stored, most important first, each only when it has something to say:
+
+1. **The pace.** A study plan (`studyplan/`) with a target, status `behind`, `on-track` or `ahead` and a positive
+   `words.perDay`: that many new words a day to the target's level and date. Otherwise the study days to aim for next
+   week from this week's `daysActive.active` (clamped to 0–7): one more, at least 3; 7 from 6 on.
+2. **Leeches** (`study/leeches.json`, `isLeech`: tagged `leech` or suspended as one) among the live cards: their
+   count and up to three distinct `written` forms in card order.
+3. **The mistake notebook** (`notebook/`): its item count and the group with the most items (the first of equals in
+   `NOTEBOOK_GROUPS` order).
+4. **The journal** (with the journal feature on): the reviews of the entries dated Monday … Sunday of the week, their
+   annotations of kind `mistake` counted by `category` (empty: `other`); the category with the most (the
+   alphabetically first of equals). An entry without a review, or a journal that cannot be read, counts nothing.
+
+**The written version.** `POST /api/weekly/coach {language, facts, explanationLanguage?}` (signed in; the caller's AI
+provider and key, or the server's, `ai-server/`): `facts` are the points as the client words them (1–8 non-blank
+strings of at most 300 code points, trimmed; blank ones dropped), `explanationLanguage` the language to write in (one
+of the journal's explanation languages, English when absent). One provider call writes a short note; the server turns
+control characters into spaces, collapses white space and cuts it to 1,200 code points. The answer is
+`{provider, model, text}`; nothing is stored but the AI usage row. 400 for a malformed `language` or an unlisted
+`explanationLanguage`, 422 `empty` without a point, 413 `too_long` for more than 8 points or one too long, 422
+`bad_reply` when the note is empty, and the usual AI errors.
+
 ## Android notes
 
 - Week of a learner date by civil date (`java.time.LocalDate.getDayOfWeek`), the window from `dayStart`.

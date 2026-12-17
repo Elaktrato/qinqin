@@ -48,6 +48,7 @@
 	import type { StudyCard } from '#lib/studycore/types.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import PlanWeekLine from '#lib/studyplan/PlanWeekLine.svelte';
+	import WeekCoach from '#lib/weekly/WeekCoach.svelte';
 
 	const session = useSession();
 
@@ -326,6 +327,8 @@
 					{/each}
 				</section>
 			{/if}
+			<!-- The coach (#7 of the ideas): next week's plan, on the current week only. -->
+			{#if next === null}<WeekCoach monday={s.monday} active={s.daysActive.active} />{/if}
 		</div>
 	{/if}
 </section>
