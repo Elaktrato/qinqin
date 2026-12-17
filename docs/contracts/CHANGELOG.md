@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Search ranks the tones a pinyin query gives (contract 194)
+## Search ranks the tones a pinyin query gives (contract 195)
 
 - **Changed: `GET /api/search`** for Chinese. A pinyin query that gives tones (digits `hao4`, `wo3men5`, `wo3men0`
   with 0 as the neutral tone like 5, or marks `hào`) ranks the readings that have them first within the exact and
@@ -22,6 +22,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   syllables, so `sāngè` matches sān gè on both sides. A reading is read piece by piece (between spaces and
   apostrophes), each piece one syllable, optionally with an erhua r; a reading with syllables written together
   (`kěnéng`) is not tone-ranked on either side and stays in the plain tiers.
+
+## News and feeds in the reader (contract 194)
+
+- **New routes** `GET /api/library/feeds/suggested?language=` (the suggested feeds, easiest first),
+  `POST /api/library/feeds/read` `{url, refresh}` (an RSS or Atom feed, or the one a page announces, read through the
+  network guard and kept in memory per user for 30 minutes) and `POST /api/library/feeds/import`
+  `{workspaceId, url, key}` (one item as a book of source `feed`, source id the item's key). Both POST routes are
+  gated by `uploadTexts` (`group-permissions/keys.json`).
+- **New fixture `library/feeds.json`**: the parse rule (RSS 0.9x, 1.0, 2.0 and Atom; links, dates, summaries, item
+  keys, the full-text threshold), the limits, the levels and the workspace-settings key `readerFeeds`
+  (`settings/workspace-settings.json`).
+- **New error code `feed_unreadable`** (422); `url_blocked` and `fetch_failed` also answer the feed routes.
 
 ## The weekly coach (contract 193)
 

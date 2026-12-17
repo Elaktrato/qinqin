@@ -2,6 +2,7 @@
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import BookView from './BookView.svelte';
 	import ImportView from './ImportView.svelte';
+	import FeedsView from './feeds/FeedsView.svelte';
 	import Library from './Library.svelte';
 	import SourceBrowser from './SourceBrowser.svelte';
 	import VideoView from './video/VideoView.svelte';
@@ -23,9 +24,11 @@
 				? 'Sources'
 				: route.view === 'import'
 					? 'Import'
-					: route.view === 'video'
-						? 'Video'
-						: ''
+					: route.view === 'feeds'
+						? 'News'
+						: route.view === 'video'
+							? 'Video'
+							: ''
 	);
 </script>
 
@@ -37,6 +40,8 @@
 	<SourceBrowser initial={page.url.searchParams.get('source')} />
 {:else if route.view === 'import'}
 	<ImportView />
+{:else if route.view === 'feeds'}
+	<FeedsView />
 {:else if route.view === 'video'}
 	<VideoView id={route.id} at={videoAt} />
 {:else if route.view === 'book'}

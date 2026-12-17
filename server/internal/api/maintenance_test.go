@@ -26,6 +26,7 @@ const maintenanceRoutesDoc = "GENERATED from server/internal/api/maintenance_rou
 // read for writes.
 var queryPOSTs = map[string]bool{
 	"POST /api/entries/bases":                  true,
+	"POST /api/library/feeds/read":             true, // a POST so the address stays out of access logs; stores nothing
 	"POST /api/drills/conjugation/words":       true,
 	"POST /api/drills/measure-words/words":     true,
 	"POST /api/entries/frequency-ranks":        true,

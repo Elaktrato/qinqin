@@ -1385,6 +1385,14 @@ not yet by a person** (two teachers and an adjudicator per language; notes: `tex
 `false`. A text added to a library keeps the credit as the book's attribution and licence note; the Sources page credits
 them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). Format: `docs/contracts/graded/README.md`. No pack type (record 0008; plan Ruling 2).
 
+## Suggested news feeds (Reader)
+
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese and Japanese news and reading
+feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server fetches a feed when the
+learner opens it, and an article becomes a book of that learner's library when they read it, as a web page import
+does (the book keeps the article's link and the feed's name). The articles belong to their publishers. Check the
+list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from `server/`).
+
 ## Reader text sources
 
 The Reader (see `docs/wiki/Reader.md`) imports public-domain works on user request. Nothing
