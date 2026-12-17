@@ -5,7 +5,7 @@
 	"milestones.board.progress": "In the tier list: the current value of the threshold, e.g. \"312 of 500\".",
 	"milestones.board.tiers": "On a family row: {reached} tiers reached of {total}, e.g. \"4 of 9\".",
 	"milestones.card.status": "Announced by screen readers: {heading} is milestones.card.*, {titles} a comma-separated list of milestone titles.",
-	"milestones.family.clapsReceived": "Achievement family: claps (the 👏 reaction) others gave your shared milestones in a group feed.",
+	"milestones.family.clapsReceived": "Achievement family: claps (the 👏 reaction) others gave your shared milestones and decks in a group feed.",
 	"milestones.family.comeback": "A playful badge name: coming back to study after a week or more away.",
 	"milestones.family.dayReviews": "Badge for doing many reviews on one day.",
 	"milestones.family.deckImporters": "Achievement family: how many other people imported a deck you shared.",

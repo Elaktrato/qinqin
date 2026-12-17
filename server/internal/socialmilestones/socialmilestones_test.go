@@ -25,9 +25,10 @@ func TestOf(t *testing.T) {
 	// Two friends (a row each way), one of ben's: ann made two.
 	exec(`INSERT INTO friends (user_id, target_id, created_at) VALUES (?, ?, '2026-12-03T10:00:00Z'), (?, ?, '2026-12-03T10:00:00Z'),
 		(?, ?, '2026-12-01T10:00:00Z'), (?, ?, '2026-12-01T10:00:00Z')`, ann, ben, ben, ann, ann, cat, cat, ann)
-	// Claps: two on ann's items, one by ann on ben's.
+	// Claps: two on ann's items, one by ann on ben's, one by ann on her own (a restored row; not counted).
 	exec(`INSERT INTO activity_reactions (target_id, item_id, user_id, created_at) VALUES (?, 'm:1', ?, '2026-12-05T10:00:00Z'),
-		(?, 'm:2', ?, '2026-12-06T10:00:00Z'), (?, 'm:3', ?, '2026-12-07T10:00:00Z')`, ann, ben, ann, cat, ben, ann)
+		(?, 'm:2', ?, '2026-12-06T10:00:00Z'), (?, 'm:3', ?, '2026-12-07T10:00:00Z'), (?, 'm:4', ?, '2026-12-04T10:00:00Z')`,
+		ann, ben, ann, cat, ben, ann, ann, ann)
 	// ann's two decks: ben imported both (one importer), cat one, ann her own (not counted).
 	exec(`INSERT INTO shared_decks (id, source_id, user_id, workspace_id, deck_id, name, language, licence, author, created_at, updated_at)
 		VALUES (1, 's1', ?, ?, 'd1', 'A', 'zh', 'CC0', 'ann', 't', 't'), (2, 's2', ?, ?, 'd2', 'B', 'zh', 'CC0', 'ann', 't', 't')`, ann, ws, ann, ws)

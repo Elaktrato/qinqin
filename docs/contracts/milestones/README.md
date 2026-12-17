@@ -411,8 +411,9 @@ features, so they are account-wide: every workspace shows the same values.
   exactly someone else acted.
 - Tier n is reached on the n-th day (`at` is that day's start); the family's value is the number of days. A unit that
   goes away is no longer counted: a friendship ended, a challenge left, and also a challenge (with the person's
-  target in it) deleted by its creator or a group admin, or gone with its group or its creator's account; a clap
-  taken back. A tier reached before can then be reached again later, on another day.
+  target in it) deleted by its creator or a group admin, or gone with its group, its creator's account or the
+  workspace whose target it held; a clap taken back. A clap on an item that is later gone (a deck deleted or
+  unshared) still counts; importers of a deleted deck do not. A tier reached before can then be reached again later, on another day.
 - Only the full list (`board: true`) reads them, so Home and the Week tab never wait on the network. Offline or on
   an error the rows stay in the list with an unknown value.
 - They are account-wide, but seen rows are a workspace's: so they are **never on a card** and get no seen row; the
