@@ -142,6 +142,13 @@ CC BY-SA, which asks for share-alike). They are listed, with links and pinned ve
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
+The large packs built from upstream data (CC-CEDICT, Unihan, JMdict and its German and Spanish adaptations,
+KANJIDIC2, HanDeDict, the Jiten frequency list, the Tatoeba and OpenJLPT sentences, OpenJLPT's short meanings, the
+pitch accents, the KanjiVG components and the historical character forms, #421) are not in git: each is a zip on a
+`data-*` release of qinqin, pinned by size and SHA-256 in `plugins/data/remote-packs.tsv`, and carries its
+`manifest.json`, `LICENSE` and `ATTRIBUTION.md` inside the zip, as the packs in git do. `make data` and the image build download them; their licences are the ones
+below and in `docs/sources.md`, unchanged by where they are stored.
+
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
 Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk; the site has been
@@ -206,6 +213,35 @@ are shared under **CC BY-SA 4.0** (ShareAlike from OpenJLPT, its legal code as `
   words at import time, in the database, never in another pack's files.
 
 See `docs/sources.md`, "OpenJLPT word sentences and short meanings".
+
+### Dictionaries with German or Spanish meanings (`jmdict-de`, `jmdict-es`, `handedict`)
+
+The gloss packs give a dictionary's meanings in a language other than English (`server/tools/glosspacks`, built by the
+`gloss-packs` workflow, remote packs):
+
+- `jmdict-de` and `jmdict-es` are adaptations of the EDRDG's multilingual JMdict that keep only the German or Spanish
+  meanings. They stay under JMdict's **CC BY-SA 4.0** (EDRDG), with its legal code as `LICENSE` and an
+  `ATTRIBUTION.md` that says what was left out.
+- `handedict` is HanDeDict, a Chinese–German dictionary in the CC-CEDICT format (https://handedict.zydeo.net/), under
+  **CC BY-SA 3.0**, as the header of the pinned export states. The tool reads the licence from that header at every
+  build and refuses anything but a Creative Commons BY-SA licence; it only normalises white space and leaves out
+  lines the importer would reject. The pack stays under CC BY-SA 3.0, with `LICENSE` naming and linking the licence
+  and `ATTRIBUTION.md` crediting HanDeDict. 3.0 is below the project's usual floor of CC BY-SA 4.0; the owner accepted
+  it for HanDeDict on 2026-12-18, as for KanjiVG (below).
+
+Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
+APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
+
+### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
+
+The oracle bone, bronze, seal and clerical script drawings (#312) come from the Ancient Chinese characters project on
+Wikimedia Commons. Every drawing keeps **its own licence**, read from its own Commons file page when the snapshot is
+taken (`server/tools/glyphforms`): only public domain, CC0, CC BY 2.0–4.0 and CC BY-SA 2.0–4.0 are kept, NC, ND,
+GFDL-only and unknown licences are left out. A drawing is never relicensed; each is shown with its author, its licence
+and a link to its file page, and `forms.tsv` in the pack records the credit of every drawing. The drawings were
+cleaned (editor metadata removed, a black drawing recoloured to the theme's text colour), which the pack's
+`ATTRIBUTION.md` states. The pack is a remote pack served by the running server, never compiled into the binary or
+the web build. See `docs/sources.md`, "Historical character forms".
 
 ### Pictures (OpenMoji and Mulberry Symbols)
 

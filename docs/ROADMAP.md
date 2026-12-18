@@ -72,21 +72,30 @@ detail.
 
 ## The road ahead
 
-The GitHub milestones are the plan; this section names their themes (checked 2026-12-15). Order inside a milestone
+The GitHub milestones are the plan; this section names their themes (checked 2026-12-18). Order inside a milestone
 is not a commitment.
 
 ### v0.14.0
 
-Hardening and speed, already on develop: the server as a non-root user with text recognition as a helper user (#574),
-the host agent's signature check (#582), Android data kept out of device transfer (#581), the audit log gaps (#583),
-all-or-nothing sync (#587), `QINQIN_PUBLIC_URL` everywhere and restored backups that leave the old off-site schedule
-alone (#578, #579), and the first refactors from the 2026-12-14 audit (#585, #588, #589, #591, #596). In progress or
-planned beside them (2026-12-15): the speech engine as the helper user (#622), the rest of the audit's refactors (#586,
-#590, #592–#595), provider sign-ups through the approval queue and OIDC group mapping (#379), branding and legal pages
-(#339), API types generated from the route table for the remaining routes (#458), the web app inside the APK (#456), the
-bundled data as release assets instead of in the repository (#421) and AI provided by the administrator (#342, first an
-idea), with the v1.0 checks an agent can run (an update from the previous release, the German and Japanese interface,
-the licences page).
+Everything planned for v0.14.0 is on develop (2026-12-18) and waits for the release; its issues close when develop
+reaches `main`. [`releases/NEXT.md`](releases/NEXT.md) has the full list.
+
+- **Hardening and speed:** the server as a non-root user with text recognition and the speech engine as helper users
+  (#574, #622), the host agent's signature check (#582), Android data kept out of device transfer (#581), the audit
+  log gaps (#583), all-or-nothing sync (#587), `QINQIN_PUBLIC_URL` everywhere and restored backups that leave the old
+  off-site schedule alone (#578, #579), the refactors of the 2026-12-14 audit (#585, #586, #588–#596), post-quantum
+  passkeys (#423, #637) and the third security review.
+- **Running a server:** provider sign-ups through the approval queue and OIDC group mapping (#379), sign-in with
+  GitHub, Discord and X (#343), branding and legal pages (#339), AI provided by the administrator with monthly budgets
+  (#342), problem reports from the app, API types and reference pages generated from the route table (#458), the web
+  app inside the APK (#456) and the bundled data as release assets instead of in the repository (#421).
+- **Languages:** the interface in Spanish and Simplified Chinese (#146), German and Japanese checked again,
+  translation review on Weblate, and dictionaries with German or Spanish meanings (JMdict, HanDeDict).
+- **Studying:** ancient script forms of characters (#312), "Was it understood?" (#430), Kanji Kentei levels,
+  tone-ranked pinyin search, typed writing cards, leech rescue, setup by study goal, listening drills (hear the tones,
+  hear the pitch), sentence dictation, talking out loud with the AI partner, news feeds in the reader, audio with
+  automatic subtitles, stories from your due words, recall by card type, words known over time, the weekly coach, a
+  full achievement list, community achievements and a weekly group board.
 
 ### Maintenance
 
@@ -109,10 +118,8 @@ Planned, not scheduled; each issue holds the detail.
 
 - New study languages (#201: Russian, Lithuanian, Spanish, European Portuguese, Korean, Malay), frequency lists and
   CEFR estimates (#203), gender and case colours (#429).
-- Interface languages: Chinese (#143, #146).
-- Study and reading: pronunciation feedback stages 3 and 4 (#430), ancient script forms (#312), Mandarin recordings
-  (#237).
-- Security: post-quantum signatures, a watch list (#423).
+- Interface languages: Chinese beyond Simplified Chinese (#143).
+- Security: post-quantum signatures beyond passkeys, a watch list (#423).
 - Store presence: Play Store and F-Droid (#149).
 
 Design documents: `docs/superpowers/specs/`; plans: `docs/superpowers/plans/`.
