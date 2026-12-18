@@ -285,6 +285,17 @@ describe('theme store', () => {
 		expect(panel()).toBe('#ffffff');
 	});
 
+	it('a save while a preview shows keeps the saved choice as the last tokens (the next start paints it)', async () => {
+		const store = createThemeStore(deps);
+		await store.start();
+		await store.setUser(1);
+		const choice = { ...store.appearance, light: { theme: 'nord', accent: null } };
+		store.setPreview(choice);
+		await store.save({ light: { theme: 'nord', accent: null } });
+		expect(store.preview).not.toBeNull();
+		expect(storage.getItem(LAST_TOKENS_KEY)).toContain('#2e3440');
+	});
+
 	it('signing out forgets the row and the preview but keeps the painted theme', async () => {
 		deps.loadRow = vi.fn(async () => ({ version: 1, mode: 'dark', dark: { theme: 'nord' } }));
 		const store = createThemeStore(deps);

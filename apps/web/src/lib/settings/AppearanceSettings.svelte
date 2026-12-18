@@ -2,12 +2,15 @@
 	// Settings → Appearance (design §7): mode, a theme and an accent per
 	// light/dark slot, corners, spacing and the hanzi font; then Reading (#234):
 	// text sizes, the Latin font, line, letter and word spacing, contrast and
-	// the reader's reading ruler. Every change
-	// paints right away (a preview through the theme store); Save writes the
-	// user-global `appearance` row; leaving unsaved returns to the saved look.
+	// the reader's reading ruler. Every change paints right away and is saved
+	// to the user-global `appearance` row as it is made (owner report
+	// 2026-12-18: on the phone the Save button sat far below the themes, so
+	// Back after picking one quietly returned to the old theme). Saves run one
+	// at a time, each of the newest choice; leaving while one runs keeps the
+	// new look painted until it lands. A failed save says so and offers Try again.
 	// Settings → Appearance and Easier reading (#366, the SettingsAppearance and SettingsAccess boards): the choices
 	// are the library's underline choices and switches; the theme and accent pickers draw each theme's own colours.
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import {
@@ -24,6 +27,8 @@
 		TEXT_SPACINGS,
 		UI_SIZES,
 		highContrast,
+		parseAppearance,
+		writeAppearance,
 		type Appearance,
 		type Contrast,
 		type Corners,
@@ -81,19 +86,37 @@
 		return { ...a, light: { ...a.light }, dark: { ...a.dark } };
 	}
 
+	// A save of an earlier visit (or of the other screen, Easier reading) may still run: start from what it writes.
 	// svelte-ignore state_referenced_locally
-	let draft = $state<Appearance>(copy(store.appearance));
+	let draft = $state<Appearance>(copy(store.pending ?? store.appearance));
+	// What the draft was built from: the person's own changes are the members where the draft differs from it.
+	// svelte-ignore state_referenced_locally
+	let base: Appearance = copy(store.pending ?? store.appearance);
 	let editing = $state<Slot | null>(null);
 	let touched = $state(false);
 	let busy = $state(false);
 	let status = $state('');
 	let error = $state('');
+	// What Reset to defaults replaced (it saves at once): Undo puts it back, until the next change.
+	let undo = $state<Appearance | null>(null);
+	// The page closed: its preview goes once no save of it is under way any more.
+	let leaving = false;
+	// The preview this page put up: only that one is taken down here (another page may have put up its own since).
+	let mine: Appearance | null = null;
+
+	function clearMine(): void {
+		if (mine !== null && store.preview === mine) store.setPreview(null);
+		mine = null;
+	}
 
 	// Until the person edits, the form follows the saved row (it may arrive
 	// after the page opened, or change from another device).
 	$effect(() => {
-		const saved = store.appearance;
-		if (!touched) draft = copy(saved);
+		const saved = store.pending ?? store.appearance;
+		if (!touched) {
+			draft = copy(saved);
+			base = copy(saved);
+		}
 	});
 
 	const dirty = $derived(isDirty(draft, store.appearance));
@@ -152,11 +175,14 @@
 
 	function update(next: Appearance, slot: Slot | null): void {
 		touched = true;
+		undo = null;
 		draft = next;
 		editing = slot;
 		status = '';
 		error = '';
-		store.setPreview(previewOf(next, slot));
+		mine = previewOf(next, slot);
+		store.setPreview(mine);
+		void save();
 	}
 
 	function slotTheme(slot: Slot) {
@@ -174,37 +200,70 @@
 		update({ ...draft, [slot]: { ...draft[slot], accent: key } }, slot);
 	}
 
+	/**
+	 * save queues the draft's change against the saved row in the theme store, which writes one change at a time and
+	 * always the newest (a save of another page still running goes first). Not before the saved row has loaded: then the
+	 * change is only tried out (the notLoaded hint says so) and saved once the row arrives.
+	 */
 	async function save(): Promise<void> {
+		if (!store.rowLoaded) return;
+		const target = copy(draft);
 		busy = true;
 		error = '';
-		status = '';
 		try {
-			await store.save(changeFrom(draft, store.appearance));
-			touched = false;
-			editing = null;
-			store.setPreview(null);
+			await store.enqueue(target, (saved) => changeFrom(target, saved));
 			status = t('settings.appearance.saved');
+			// The form follows the saved row again (another device's change) unless a change waits; the saved row is
+			// painted unless a slot other than the one in use is being shown (the store keeps the saved row as this device's
+			// last look either way).
+			if (!isDirty(draft, store.appearance)) {
+				touched = false;
+				if (editing === null || editing === store.resolveFor(draft).slot) clearMine();
+			}
 		} catch {
+			status = '';
 			error = t('settings.appearance.saveFailed');
 		} finally {
 			busy = false;
+			if (leaving) clearMine();
 		}
 	}
 
-	function discard(): void {
-		touched = false;
-		editing = null;
-		draft = copy(store.appearance);
-		store.setPreview(null);
-		error = '';
-		status = t('settings.appearance.discarded');
-	}
+	// Changes tried out before the saved row loaded are saved once it has: only the members the person changed, put
+	// on the loaded row (the draft was built from the defaults, which must not overwrite their saved choices).
+	$effect(() => {
+		if (!store.rowLoaded) return;
+		untrack(() => {
+			if (!touched || busy) return;
+			const own = changeFrom(draft, base);
+			draft = parseAppearance(writeAppearance(store.row, own));
+			base = copy(store.appearance);
+			mine = previewOf(draft, editing);
+			store.setPreview(mine);
+			if (dirty) void save();
+			else {
+				touched = false;
+				clearMine();
+			}
+		});
+	});
 
 	function reset(): void {
+		const before = copy(draft);
 		update(copy(DEFAULT_APPEARANCE), null);
+		undo = before;
 	}
 
-	onDestroy(() => store.setPreview(null));
+	function undoReset(): void {
+		const back = undo;
+		if (back !== null) update(back, null);
+	}
+
+	onDestroy(() => {
+		leaving = true;
+		// A save under way paints its choice when it lands; until then the preview keeps it on screen.
+		if (!busy) clearMine();
+	});
 </script>
 
 <!-- One heading only: the screen's own (PageHead). Appearance (`part` look, the SettingsAppearance board) and Easier
@@ -428,16 +487,18 @@
 	{#if !store.rowLoaded}
 		<p class="hint">{t('settings.appearance.notLoaded')}</p>
 	{/if}
-	<Button variant="primary" wide {busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
-		{busy ? t('settings.appearance.saving') : t('settings.appearance.save')}
-	</Button>
-	<!-- Always in the DOM, so the save and discard results are announced. -->
-	<p class="status" role="status">{status}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<ActionPair
-		quiet={{ label: t('settings.appearance.reset'), disabled: busy, onclick: reset }}
-		danger={dirty ? { label: t('settings.appearance.discard'), disabled: busy, onclick: discard } : undefined}
-	/>
+	<!-- Always in the DOM, so each save is announced. -->
+	<p class="status" role="status">{busy ? t('settings.appearance.saving') : status}</p>
+	{#if error}
+		<p class="error" role="alert">{error}</p>
+		<Button variant="primary" wide disabled={!store.rowLoaded} onclick={save}>
+			{t('common.action.retry')}
+		</Button>
+	{/if}
+	{#if undo}
+		<Button variant="plain" onclick={undoReset}>{t('common.action.undo')}</Button>
+	{/if}
+	<ActionPair quiet={{ label: t('settings.appearance.reset'), onclick: reset }} />
 </div>
 
 <style>

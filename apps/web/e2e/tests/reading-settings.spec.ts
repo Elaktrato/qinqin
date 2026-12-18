@@ -72,12 +72,14 @@ test('the reading settings apply everywhere, follow the account and the next sta
 		page.getByText('High contrast is on: the high-contrast theme replaces the theme you picked.')
 	).toBeVisible();
 
-	await page.getByRole('button', { name: 'Save' }).click();
+	// Each change saves itself (no Save button): the row holds the last one once its save has landed.
 	await expect(page.getByRole('status').filter({ hasText: /saved/i })).toBeVisible();
-	const row = await learner.api.get<unknown>('/api/rows?prefix=appearance');
-	expect(JSON.stringify(row)).toContain('"uiSize":150');
-	expect(JSON.stringify(row)).toContain('"latinFont":"dyslexic"');
-	expect(JSON.stringify(row)).toContain('"readingRuler":true');
+	await expect
+		.poll(async () => JSON.stringify(await learner.api.get<unknown>('/api/rows?prefix=appearance')))
+		.toContain('"readingRuler":true');
+	const row = JSON.stringify(await learner.api.get<unknown>('/api/rows?prefix=appearance'));
+	expect(row).toContain('"uiSize":150');
+	expect(row).toContain('"latinFont":"dyslexic"');
 
 	// The next start: the first paint applies this device's last reading settings before the app loads.
 	const stored = await page.evaluate(() => localStorage.getItem('qinqin.reading.last.v1'));
