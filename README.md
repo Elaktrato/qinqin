@@ -6,34 +6,51 @@
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
 qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying Chinese and Japanese. It brings
-dictionary lookup, character readings and stroke order, FSRS flashcards, a reader for books, a journal with
-optional AI review and your study statistics together in one small Docker stack: a Go server with a SQLite
-database and the SvelteKit web app embedded in the binary.
+dictionary lookup, character readings and stroke order, FSRS flashcards, courses and drills, a reader for books,
+news and videos, a journal and conversation partner with optional AI and your study statistics together in one small
+Docker stack: a Go server with a SQLite database and the SvelteKit web app embedded in the binary, with an Android
+app and a browser add-on beside it.
 
 ## Features
 
-- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2 and Unihan bundled; every meaning keeps
-  its dictionary's name and licence. Search by written form, reading or meaning, plus radical and part
-  lookup, lookup history, personal notes, your own corrections and, with your own AI key, example sentences
-  written at your level (marked as AI-written).
-- **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK and JLPT level decks, vocab,
-  Word Salad, writing, tone, reverse and cloze cards, daily limits, vacation mode and an optimizer.
-- **Reader**: import epubs or public-domain works from Aozora Bunko and Project Gutenberg, a Yomitan-style
-  lookup popup, pinyin or furigana over words, coverage of what you know, "read next" suggestions at your level,
-  bookmarks, highlights and notes.
-- **Grammar lessons** with spaced review of the points you learned, and a **Journal** with an optional AI review, using your own key for the provider you
-  choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral, xAI, Groq, OpenRouter or a custom endpoint), and
+- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2 and Unihan bundled, plus JMdict with German or
+  Spanish meanings and HanDeDict (Chinese–German); every meaning keeps its dictionary's name and licence. Search by
+  written form, reading or meaning (pinyin ranks the tones you typed first), plus radical and part lookup, lookup
+  history, personal notes, your own corrections, character origins with oracle bone, bronze and seal script forms and,
+  with an AI key, example sentences written at your level (marked as AI-written).
+- **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK, JLPT and Kanji Kentei level decks, vocab,
+  Word Salad, writing (drawn or typed), tone, reverse and cloze cards, daily limits, vacation mode, an optimizer and a
+  rescue for the cards you keep failing.
+- **Courses and grammar**: a guided course per language (a start section, then ≈ HSK 1–4 or JLPT N5–N3 in small
+  lessons), grammar lessons with spaced review of the points you learned, and a writing-system trainer for kana,
+  Hangul and Cyrillic.
+- **Practice**: drills apart from your cards: Japanese conjugation, measure words and counters, tone pairs, hear the
+  tones and hear the pitch, look-alike characters, sentence dictation and a mistake notebook.
+- **Reader**: epubs, PDFs, Aozora Bunko and Project Gutenberg, news by RSS (with graded feeds built in), and videos
+  or audio with subtitles (made automatically if you like); a Yomitan-style lookup popup, pinyin or furigana, coverage
+  of what you know, "read next" at your level, AI stories from your due words, highlights and notes.
+- **Journal and Talk with the AI**: a journal with an optional AI review and a conversation partner at your level that
+  you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek,
+  Mistral, xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and
   photo import read offline (Tesseract) or by AI.
-- **Statistics**: an activity heatmap, daily goals, an exam target with a study plan, a weekly summary, milestones and a character mastery map.
-- **Workspaces**: keep Chinese and Japanese apart, or split one language into several named workspaces.
-- **Themes**: a light and a dark colour theme of your choice, accent, corners, spacing and the hanzi font.
-- **Interface language**: every interface text comes from one catalogue (English today); the language is a
-  per-user setting, and each workspace may choose its own.
-- **Accounts**: registration modes and invites, two-step sign-in, password reset by mail, personal backup
-  and restore, and a server backup for administrators.
-- **Installable app**: the web app installs as a PWA and keeps studying offline; dictionaries kept on the device
-  answer search, word pages and the Reader's lookup offline, and cards added offline sync with the reviews when you
-  are back online. Installing and offline use need https.
+- **Speaking and sound**: a natural voice the server runs itself (Kokoro, for Japanese and Chinese), recorded audio,
+  pitch accent, and a check whether your spoken take was understood.
+- **Progress**: an activity heatmap, daily goals, an exam target with a study plan, recall by card type, words known
+  over time, a weekly summary with a coach for next week, a character mastery map and a full list of achievements.
+- **Together**: friends and profiles, groups with a weekly board, challenges, shared decks, books, journals and
+  mnemonics, corrections, classes with assignments and an activity feed, all on your own server.
+- **Workspaces and themes**: keep Chinese and Japanese apart or split one language into several workspaces; a light
+  and a dark theme of your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
+- **Interface language**: English, German, Japanese, Spanish and Simplified Chinese, from one catalogue that people
+  can translate and review on Weblate; the language is a per-user setting, and each workspace may choose its own.
+- **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in,
+  passkeys (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail,
+  personal backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates
+  from the app and problem reports from your users.
+- **Installable app**: the web app installs as a PWA and keeps studying offline (needs https); dictionaries kept on
+  the device answer lookups offline, and cards added offline sync when you are back online.
+- **Android app**: the web app in a native shell with a home-screen widget and study reminders, offline on a plain
+  http server too; the APK comes with each release, for sideloading.
 - **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
   with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
   only the sentence you point at. Installed by hand from the release zip.
@@ -138,11 +155,15 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
 - **Using qinqin**: [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started),
   [Finding your way](https://github.com/Elaktrato/qinqin/wiki/Finding-your-way),
   [Flashcards](https://github.com/Elaktrato/qinqin/wiki/Flashcards-study-sessions),
+  [Courses](https://github.com/Elaktrato/qinqin/wiki/Courses),
+  [Practice and drills](https://github.com/Elaktrato/qinqin/wiki/Practice-and-drills),
   [Reader](https://github.com/Elaktrato/qinqin/wiki/Reader),
   [Journal and AI](https://github.com/Elaktrato/qinqin/wiki/Journal-and-AI),
   [Settings tour](https://github.com/Elaktrato/qinqin/wiki/Settings-tour),
   [Your data](https://github.com/Elaktrato/qinqin/wiki/Your-data),
+  [Friends and profiles](https://github.com/Elaktrato/qinqin/wiki/Friends),
   [Install and offline](https://github.com/Elaktrato/qinqin/wiki/Install-and-offline),
+  [The Android app](https://github.com/Elaktrato/qinqin/wiki/Android),
   [Browser add-on](https://github.com/Elaktrato/qinqin/wiki/Browser-Add-on).
 - **Running a server**: [Deploying](https://github.com/Elaktrato/qinqin/wiki/Admin-deploying),
   [Upgrading](https://github.com/Elaktrato/qinqin/wiki/Admin-upgrading),
@@ -165,7 +186,7 @@ The full documentation is the [qinqin wiki](https://github.com/Elaktrato/qinqin/
 
 ## Development
 
-Go 1.27.5+ and Node.js 24+. Run `make data` once: the dictionaries and other large packs are not in git but
+Go 1.27.5+ and Node.js 26 (`.nvmrc`). Run `make data` once: the dictionaries and other large packs are not in git but
 pinned release zips it downloads and checks. Run the server from `server/` with `go run ./cmd/qinqin` (seed it with
 `go run ./cmd/qinqin seed --packs ../plugins/data`), and the web app's dev server with
 `npm --prefix apps/web install && npm --prefix apps/web run dev` (it proxies `/api` to `127.0.0.1:8080`).
@@ -187,8 +208,9 @@ including the doc checks and the repository layout: [Development](https://github
 
 The MIT licence covers the code only. The bundled data keeps its own licences: CC-CEDICT, JMdict and KANJIDIC2 (CC BY-SA 4.0), Unihan (Unicode
 License v3), the Jiten frequency list (CC BY-SA 4.0), KanjiVG components and stroke order (CC BY-SA 3.0), the stroke-order
-data (Arphic Public License), the HSK 3.0 lists (no reuse licence granted; included with attribution) and
-more. [`docs/sources.md`](docs/sources.md) is the licence and attribution reference for every pack, theme,
+data (Arphic Public License), HanDeDict (CC BY-SA 3.0), the historical character forms from Wikimedia Commons
+(public domain, CC0, CC BY or CC BY-SA, per drawing), the HSK 3.0 lists (no reuse licence granted; included with
+attribution) and more. The large packs are not in git but zips on `data-*` releases, each with its licence inside. [`docs/sources.md`](docs/sources.md) is the licence and attribution reference for every pack, theme,
 font and library, and the app's public **Sources** page (`/sources`) shows the credits of what is installed.
 
 qinqin's own code is under the [MIT licence](LICENSE). Content the project writes (the grammar packs, the
