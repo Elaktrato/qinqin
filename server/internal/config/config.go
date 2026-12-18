@@ -136,8 +136,8 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
 	c.Bootstrap = Bootstrap{Admin: getenv("QINQIN_BOOTSTRAP_ADMIN"), Password: getenv("QINQIN_BOOTSTRAP_PASSWORD")}
 	c.AutoSeed = !autoSeedOff(getenv("QINQIN_AUTO_SEED"))
-	if c.SeedChoice, c.SeedChosen, err = seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS")); err != nil {
-		return Config{}, fmt.Errorf("QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+	if c.SeedChoice, c.SeedChosen, err = LoadSeedChoice(getenv); err != nil {
+		return Config{}, err
 	}
 	c.Tesseract = Tesseract{Path: TesseractPath(getenv), DataPrefix: getenv("TESSDATA_PREFIX")}
 	c.Speech = loadSpeech(getenv)
@@ -308,4 +308,15 @@ func HostDirs(getenv func(string) string, dataDir string) (backupLocal, agentDir
 		agentDir = update.NewProviderConfig(s, noFile, dataDir).AgentDir()
 	}
 	return backupLocal, agentDir
+}
+
+// LoadSeedChoice reads QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS: the
+// languages whose bundled packs the first start (and `qinqin seed`)
+// installs; ok is false when none is named.
+func LoadSeedChoice(getenv func(string) string) (c seedchoice.Choice, ok bool, err error) {
+	c, ok, err = seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS"))
+	if err != nil {
+		err = fmt.Errorf("QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+	}
+	return c, ok, err
 }

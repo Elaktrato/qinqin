@@ -74,6 +74,8 @@ var Reference = []Var{
 	{"QINQIN_METRICS_TOKEN", TableServer, "", "config"},
 	{"QINQIN_METRICS_TOKEN_FILE", TableServer, "", "config"},
 	{"QINQIN_AUTO_SEED", TableServer, "on", "config"},
+	{"QINQIN_SEED_LANGUAGES", TableServer, "", "config"},
+	{"QINQIN_SEED_MEANINGS", TableServer, "", "config"},
 
 	{"QINQIN_DATA", TableImage, "./data", "cmd"},
 	{"QINQIN_PACKS", TableImage, "plugins/data", "cmd"},

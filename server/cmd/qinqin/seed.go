@@ -12,6 +12,7 @@ import (
 	"sort"
 	"strings"
 
+	"qinqin/internal/config"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
@@ -55,9 +56,9 @@ func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings strin
 		}
 		return c, "--languages", err
 	}
-	if c, ok, err := seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS")); err != nil || ok {
+	if c, ok, err := config.LoadSeedChoice(getenv); err != nil || ok {
 		if err != nil {
-			err = fmt.Errorf("seed: QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+			err = fmt.Errorf("seed: %w", err)
 		}
 		return c, "QINQIN_SEED_LANGUAGES", err
 	}

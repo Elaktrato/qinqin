@@ -12,6 +12,7 @@ import (
 	"sync"
 
 	"qinqin/internal/api"
+	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
 )
@@ -37,13 +38,23 @@ type firstSeeder struct {
 // languages reads what the bundled packs offer, once: each pack's size on
 // disk goes to its study language when its meanings are English (or it has
 // none) and to its meaning language otherwise. Packs of no language (fonts,
-// the historical forms) come with every choice and are not listed.
+// the historical forms) come with every choice and are not listed, nor is
+// a language without a dictionary here.
 func (f *firstSeeder) languages() (api.SeedOffer, error) {
 	f.once.Do(func() {
 		found, err := bundledPacks(f.roots, seedchoice.Every, "", nil)
 		if err != nil {
 			f.err = err
 			return
+		}
+		// A language is offered when a dictionary of it is here (an image
+		// built for other languages still holds their small committed
+		// packs, such as the level lists).
+		dictionary := map[string]bool{}
+		for _, p := range found {
+			if m := p.pack.Manifest; m.Type == pack.TypeDictionary && m.Language != "" {
+				dictionary[m.Language] = true
+			}
 		}
 		langs := map[string]*api.SeedLanguage{}
 		means := map[string]*api.SeedMeaning{}
@@ -85,11 +96,17 @@ func (f *firstSeeder) languages() (api.SeedOffer, error) {
 		}
 		f.offer.Languages = []api.SeedLanguage{}
 		for _, l := range langs {
-			f.offer.Languages = append(f.offer.Languages, *l)
+			if dictionary[l.Code] {
+				f.offer.Languages = append(f.offer.Languages, *l)
+			}
 		}
 		sort.Slice(f.offer.Languages, func(i, j int) bool { return f.offer.Languages[i].Code < f.offer.Languages[j].Code })
 		f.offer.Meanings = []api.SeedMeaning{}
 		for _, m := range means {
+			m.Languages = slices.DeleteFunc(m.Languages, func(l string) bool { return !dictionary[l] })
+			if len(m.Languages) == 0 {
+				continue
+			}
 			sort.Strings(m.Languages)
 			f.offer.Meanings = append(f.offer.Meanings, *m)
 		}
