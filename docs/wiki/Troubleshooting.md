@@ -13,7 +13,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 | The bootstrap admin's generated password is lost | It is printed once (`bootstrap: initial password ...`) on the first start only. If nobody has signed in, run `qinqin recover --username <name>` to set a new temporary one |
 | "port is already allocated" | Change `QINQIN_PORT` |
 | `docker stop` takes long, or the log ends without `shutdown complete` | The server waits up to 10 s for requests and up to 10 s for background work; Docker kills it after `stop_grace_period` (30 s in `docker-compose.yml`, Docker's default is 10 s). Keep 30 s in your own compose file. Lines `... did not stop before the shutdown deadline` name what was cut; it is redone on the next start ([Stopping and restarting](Admin-deploying#stopping-and-restarting)) |
-| Container unhealthy | Run `wget -qO- http://127.0.0.1:8080/healthz` inside it and read the log; the first start installs the bundled packs before it listens (about 2 minutes); on a slow disk it can exceed the 300 s start period |
+| Container unhealthy | Run `wget -qO- http://127.0.0.1:8080/healthz` inside it and read the log; with `QINQIN_SEED_LANGUAGES` set, the first start installs those languages' packs before it listens (a few minutes); on a slow disk it can exceed the 300 s start period |
 | Log: `AI disabled: QINQIN_SECRET is not 32 bytes of base64` | Regenerate with `head -c 32 /dev/urandom \| base64`. Without it AI stays off; the app works |
 | Settings → AI says AI features are off because the server is not set up for them, or because of a problem with its setup | `QINQIN_SECRET` was unset or invalid when the container started (Server admin → Health says which); fix it and redeploy |
 | Everyone shares one sign-in limit, or limits can be dodged | `X-Forwarded-For` handling is wrong: set `QINQIN_TRUSTED_PROXIES` ([Reverse proxy, rate limiting and trusted proxies](Admin-proxy-and-rate-limiting)) |
@@ -22,7 +22,7 @@ Check the container log first (Portainer: Containers, `qinqin`, Logs; or `docker
 
 | Symptom | Cause and fix |
 |---|---|
-| Search finds nothing right after the first start, or the log says `auto-seed failed ...` | A fresh instance installs the bundled packs before it listens (about 2 minutes). A failed pack is retried at the next start; check `QINQIN_AUTO_SEED` is not `0`, or run `qinqin seed` ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)) |
+| Search finds nothing right after the first start, or the log says `auto-seed failed ...` | A fresh instance installs no language until the first administrator picks them in Setup (the log says `auto-seed: fresh instance; the first administrator picks the languages ...`, and `qinqin doctor` reports it), or the start installs the languages of `QINQIN_SEED_LANGUAGES`. A failed pack is retried at the next start; check `QINQIN_AUTO_SEED` is not `0`, or run `qinqin seed` ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)) |
 | "database is locked" during seed | Seed while the app is idle (5 s busy timeout) |
 | `seed: no packs ... under ...` | The pack roots are wrong. Under Docker the image's roots are set already; extra folders must be mounted and named in `--packs` ([Data packs on the server](Admin-data-packs)) |
 | `seed: data packages failed to build` | The lines above it name the package and the error; Server admin → Packs shows the same error under the pack |
