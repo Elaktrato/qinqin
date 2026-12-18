@@ -253,7 +253,8 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		if e.Pos == "verb" || e.Pos == "noun" || e.Pos == "adj" {
 			lx.stats.formTags[e.Pos+"|"+strings.Join(f.Tags, ",")]++
 		}
-		if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") || !slices.ContainsFunc(f.Tags, isInflectionTag) {
+		if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") || slices.Contains(f.Tags, "imperative") ||
+			!slices.ContainsFunc(f.Tags, isInflectionTag) {
 			continue
 		}
 		if !slices.Contains(l.allForms, form) {
@@ -270,7 +271,8 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 }
 
 // inflectionTags mark a form of an inflection table; a form without one
-// (a language code such as "war" listed on Waray) is not indexed.
+// (a language code such as "war" listed on Waray) is not indexed, nor is
+// an imperative ("vater" of vatern would hide Vater in a lower-case list).
 var inflectionTags = []string{"nominative", "genitive", "dative", "accusative", "singular", "plural", "present", "past",
 	"participle", "participle-2", "subjunctive", "subjunctive-i", "subjunctive-ii", "imperative", "comparative",
 	"superlative", "positive", "infinitive", "first-person", "second-person", "third-person"}
