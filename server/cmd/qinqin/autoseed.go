@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
 )
@@ -64,6 +65,17 @@ func bundledPacks(roots []string, choice seedchoice.Choice, warn string, logf fu
 	return found, nil
 }
 
+// anyDictionary reports whether found holds a dictionary of a language:
+// what Setup's language choice needs to offer anything (firstSeeder).
+func anyDictionary(found []seedPack) bool {
+	for _, p := range found {
+		if m := p.pack.Manifest; m.Type == pack.TypeDictionary && m.Language != "" {
+			return true
+		}
+	}
+	return false
+}
+
 // autoSeed installs the bundled packs, except the demo packs, at the first
 // serve of a fresh instance, so no one has to run `qinqin seed` by hand. It
 // installs the packs of the languages QINQIN_SEED_LANGUAGES names; when it
@@ -88,12 +100,17 @@ func bundledPacks(roots []string, choice seedchoice.Choice, warn string, logf fu
 // idempotent), with the languages stored when it began; `qinqin seed` can
 // be run by hand meanwhile. Roots that do not exist are skipped.
 func autoSeed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, cfg autoSeedConfig, logf func(string, ...any)) error {
-	if !cfg.On {
-		return nil
-	}
 	marker, err := packs.SeedMarker(ctx, sqlDB)
 	if err != nil || marker == packs.SeedDone {
 		return err
+	}
+	if !cfg.On {
+		// Switched off while waiting for Setup: the administrator manages
+		// the packs now, and nobody is asked.
+		if marker == packs.SeedWaiting {
+			return markAutoSeedDone(ctx, sqlDB)
+		}
+		return nil
 	}
 	switch marker {
 	case "":
@@ -139,6 +156,14 @@ func autoSeed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string
 		if len(found) == 0 {
 			return nil
 		}
+		// Setup offers the languages that have a dictionary here; without
+		// one (the remote packs not fetched) there is nothing to pick from,
+		// and the packs that are here install as before.
+		if !anyDictionary(found) {
+			choice, chosen = seedchoice.Every, true
+		}
+	}
+	if !chosen {
 		if marker != packs.SeedWaiting {
 			if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedWaiting); err != nil {
 				return fmt.Errorf("auto-seed: %w", err)

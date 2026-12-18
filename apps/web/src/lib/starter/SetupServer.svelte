@@ -20,6 +20,7 @@
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { formatList, languageName } from '#lib/i18n/format.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
+	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { Button, ProgressLine, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
 	import { defaultServerLanguages, meaningsFor, seedSize } from './setupServer';
 
@@ -61,16 +62,27 @@
 		return on ? [...list.filter((c) => c !== code), code] : list.filter((c) => c !== code);
 	}
 
-	// Reads the state until the install ends: done goes on; a failure shows and the choice is offered again.
+	// Reads the state until the install ends: done goes on; a failure shows and the choice is offered again. A read
+	// that fails is tried again, up to LOST reads in a row (the session may be gone, the server down): then the screen
+	// says so and stops asking.
+	const LOST = 10;
+	let lost = $state(false);
 	async function follow(): Promise<void> {
+		let misses = 0;
 		while (!stopped) {
 			await deps.wait(1000);
 			if (stopped) return;
 			let next: ServerLanguages;
 			try {
 				next = await deps.get();
+				misses = 0;
 			} catch {
-				continue; // a lost read: the next one tells
+				if (++misses >= LOST) {
+					lost = true;
+					error = t('app.setup.server.lost');
+					return;
+				}
+				continue;
 			}
 			current = next;
 			if (next.state === 'running') continue;
@@ -180,7 +192,9 @@
 	{#if error}<p class="error" role="alert">{error}</p>{/if}
 
 	{#snippet footer()}
-		{#if !running}
+		{#if lost}
+			<Button variant="primary" wide onclick={reloadPage}>{t('app.setup.server.reload')}</Button>
+		{:else if !running}
 			<Button variant="primary" wide {busy} disabled={languages.length === 0} onclick={install}>
 				{t('app.setup.server.install')}
 			</Button>

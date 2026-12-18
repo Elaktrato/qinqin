@@ -81,9 +81,10 @@ type Config struct {
 	// AutoSeed is false when QINQIN_AUTO_SEED is 0, false or off: the first
 	// start does not install the bundled packs.
 	AutoSeed bool
-	// SeedChoice is QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS: the
-	// languages the first start installs the bundled packs of, without
-	// asking the first administrator (SeedChosen false: unset, Setup asks).
+	// SeedChoice is QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS (else the
+	// image's QINQIN_DATA_LANGUAGES and QINQIN_DATA_MEANINGS): the languages
+	// the first start installs the bundled packs of, without asking the
+	// first administrator (SeedChosen false: unset, Setup asks).
 	SeedChoice seedchoice.Choice
 	SeedChosen bool
 	// Tesseract is the offline OCR binary (#150).
@@ -313,10 +314,19 @@ func HostDirs(getenv func(string) string, dataDir string) (backupLocal, agentDir
 // LoadSeedChoice reads QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS: the
 // languages whose bundled packs the first start (and `qinqin seed`)
 // installs; ok is false when none is named.
+//
+// When QINQIN_SEED_LANGUAGES is empty, QINQIN_DATA_LANGUAGES and
+// QINQIN_DATA_MEANINGS stand in: an image built with DATA_LANGUAGES sets them
+// to the languages it holds (the compose file passes QINQIN_SEED_LANGUAGES
+// empty, which would otherwise hide the image's choice).
 func LoadSeedChoice(getenv func(string) string) (c seedchoice.Choice, ok bool, err error) {
-	c, ok, err = seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS"))
+	languages, meanings, names := getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS"), "QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS"
+	if strings.TrimSpace(languages) == "" && strings.TrimSpace(meanings) == "" {
+		languages, meanings, names = getenv("QINQIN_DATA_LANGUAGES"), getenv("QINQIN_DATA_MEANINGS"), "QINQIN_DATA_LANGUAGES / QINQIN_DATA_MEANINGS"
+	}
+	c, ok, err = seedchoice.Parse(languages, meanings)
 	if err != nil {
-		err = fmt.Errorf("QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+		err = fmt.Errorf("%s: %w", names, err)
 	}
 	return c, ok, err
 }

@@ -196,3 +196,72 @@ func TestSeedCommandChoice(t *testing.T) {
 		t.Error("a bad flag must fail")
 	}
 }
+
+// Without any dictionary here (the remote packs not fetched) Setup has
+// nothing to offer: the packs that are here install as before.
+func TestAutoSeedWithoutADictionaryInstallsWhatIsHere(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := t.TempDir()
+	writeStrokesPack(t, root)
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if ids := installedIDs(t, sqlDB); !ids["hw-strokes"] {
+		t.Errorf("installed %v, want the strokes", ids)
+	}
+	if done, _ := autoSeedDone(ctx, sqlDB); !done {
+		t.Error("marker not done")
+	}
+}
+
+// QINQIN_AUTO_SEED=0 on a waiting server: nobody is asked any more.
+func TestAutoSeedSwitchedOffWhileWaiting(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedWaiting); err != nil {
+		t.Fatal(err)
+	}
+	if err := autoSeed(ctx, sqlDB, dir, []string{autoSeedRoot(t)}, autoSeedConfig{}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if done, _ := autoSeedDone(ctx, sqlDB); !done {
+		t.Error("a waiting server switched off still waits")
+	}
+}
+
+// A Setup run cut short (a shutdown) stays running: Setup offers the choice
+// again, and the next start finishes it with the stored languages.
+func TestFirstSeederCutShortIsFinishedNextStart(t *testing.T) {
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	if err := autoSeed(context.Background(), sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	f := &firstSeeder{db: sqlDB, dataDir: dir, roots: []string{root}, on: true}
+	ctx, cancel := context.WithCancel(context.Background())
+	err := f.Run(ctx, seedchoice.Choice{Languages: []string{"ja"}}, func(done, total int) {
+		if done == 1 {
+			cancel()
+		}
+	})
+	if err == nil {
+		t.Fatal("the cut-short run reported success")
+	}
+	if m, _ := packs.SeedMarker(context.Background(), sqlDB); m != packs.SeedRunning {
+		t.Fatalf("marker %q after the cut, want running", m)
+	}
+	if got := f.mustOffer(t).State; got != api.SeedStateWaiting {
+		t.Errorf("Setup reads %q, want waiting", got)
+	}
+	if err := autoSeed(context.Background(), sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	ids := installedIDs(t, sqlDB)
+	if !ids["ja-mini"] || !ids["jlpt-mini"] || ids["zh-mini"] {
+		t.Errorf("after the next start: %v, want Japanese alone", ids)
+	}
+	if done, _ := autoSeedDone(context.Background(), sqlDB); !done {
+		t.Error("marker not done")
+	}
+}

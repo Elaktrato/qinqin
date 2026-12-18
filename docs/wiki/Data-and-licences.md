@@ -94,7 +94,8 @@ meaning languages named); without `--languages` it downloads every pack.
 ### Choosing the languages of an image
 
 `docker build --build-arg DATA_LANGUAGES=zh,ja --build-arg DATA_MEANINGS=de .` downloads only those languages'
-remote packs in the `data` stage and sets `QINQIN_SEED_LANGUAGES` and `QINQIN_SEED_MEANINGS` in the image to the same,
+remote packs in the `data` stage and sets `QINQIN_DATA_LANGUAGES` and `QINQIN_DATA_MEANINGS` in the image to the same
+(they stand in for `QINQIN_SEED_LANGUAGES` and `QINQIN_SEED_MEANINGS` while those are empty),
 so its first start installs exactly them without asking ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)).
 The committed packs (level lists, grammar, courses) stay in the image for every language and take little room. Without
 the arguments (the published image) the image holds every pack, and the first administrator picks the languages in

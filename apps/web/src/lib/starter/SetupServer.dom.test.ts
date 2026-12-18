@@ -98,3 +98,14 @@ describe('Setup: languages on this server', () => {
 		expect(screen.getByText('Pick at least one language.')).toBeTruthy();
 	});
 });
+
+describe('Setup: languages on this server, contact lost', () => {
+	it('stops asking after ten failed reads in a row and offers a reload', async () => {
+		const get = vi.fn().mockRejectedValue(new Error('offline'));
+		const ondone = open({ ...offer, state: 'running', progress: null }, { get, wait: () => Promise.resolve() });
+		await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/Lost contact/));
+		expect(get).toHaveBeenCalledTimes(10);
+		expect(screen.getByRole('button', { name: 'Reload' })).toBeTruthy();
+		expect(ondone).not.toHaveBeenCalled();
+	});
+});

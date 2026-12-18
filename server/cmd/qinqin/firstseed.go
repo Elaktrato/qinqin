@@ -162,9 +162,9 @@ func (f *firstSeeder) Offer(ctx context.Context) (api.SeedOffer, error) {
 
 // Run installs the bundled packs choice wants in seed's order, after
 // storing the choice and marking the seed running (a restart in between
-// goes on with them, autoSeed); done at the end. A failure sets the marker
-// back to waiting, so the administrator can pick again; the packs installed
-// before it stay.
+// goes on with them, autoSeed); done at the end. A failure (a shutdown
+// too) leaves it running: the next start finishes the seed, and Setup offers
+// the choice again meanwhile; the packs installed before it stay.
 func (f *firstSeeder) Run(ctx context.Context, choice seedchoice.Choice, progress func(done, total int)) error {
 	found, err := bundledPacks(f.roots, choice, "setup: ", log.Printf)
 	if err != nil {
@@ -182,9 +182,9 @@ func (f *firstSeeder) Run(ctx context.Context, choice seedchoice.Choice, progres
 	for i, p := range found {
 		line, err := packs.Import(ctx, f.db, p.pack, seedImportOptions(f.dataDir, f.onChange)...)
 		if err != nil {
-			if mErr := packs.SetSeedMarker(context.WithoutCancel(ctx), f.db, packs.SeedWaiting); mErr != nil {
-				log.Printf("setup: %v", mErr)
-			}
+			// The marker stays "running": the next start goes on with the
+			// stored languages, and Offer reads it as waiting meanwhile, so
+			// the administrator may also pick again.
 			return fmt.Errorf("pack %s (%s): %w", p.pack.ID, p.dir, err)
 		}
 		log.Printf("setup: %-14s %-10s %s", p.pack.ID, p.pack.Type, line)

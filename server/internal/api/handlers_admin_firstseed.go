@@ -151,17 +151,22 @@ func (s *adminAPI) handleStartFirstSeed(w http.ResponseWriter, r *http.Request) 
 		writeError(w, http.StatusConflict, "nothing_to_seed", "This server does not wait for its languages.")
 		return
 	}
+	// The offer is read under the lock: a run of this server marks the seed
+	// done before it clears running under the lock, so a second request
+	// sees the run still going or its end, never a gap between the two.
+	f.mu.Lock()
 	offer, err := f.seeder.Offer(r.Context())
 	if err != nil {
+		f.mu.Unlock()
 		writeInternal(w, r, err)
 		return
 	}
 	choice := seedchoice.Choice{Languages: body.Languages, Meanings: body.Meanings}.Normal()
 	if msg := checkFirstSeedChoice(offer, choice); msg != "" {
+		f.mu.Unlock()
 		writeError(w, http.StatusBadRequest, "bad_request", msg)
 		return
 	}
-	f.mu.Lock()
 	switch {
 	case f.running || offer.State == SeedStateRunning:
 		f.mu.Unlock()

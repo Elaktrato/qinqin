@@ -61,8 +61,8 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
 # seeds offline. The tool imports nothing outside Go's standard library and qinqin's internal/seedchoice (itself
 # standard library only), so no module is downloaded. About 43 MB.
 # --build-arg DATA_LANGUAGES=zh,ja (study languages) and DATA_MEANINGS=de (meaning languages besides English) download
-# only those languages' packs, and the image then installs exactly those at its first start (QINQIN_SEED_LANGUAGES
-# and QINQIN_SEED_MEANINGS below), without asking the first administrator. Empty (the default): every pack, and the
+# only those languages' packs, and the image then installs exactly those at its first start (QINQIN_DATA_LANGUAGES
+# and QINQIN_DATA_MEANINGS below), without asking the first administrator. Empty (the default): every pack, and the
 # first administrator picks the languages in Setup.
 FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS data
 ARG DATA_LANGUAGES=
@@ -263,10 +263,11 @@ ENV QINQIN_RUN_AS=10001:10001 QINQIN_HELPER_AS=10002:10002
 ENV QINQIN_TRUSTED_PROXIES=none
 ENV QINQIN_DATA=/data QINQIN_PACKS=/opt/qinqin/packs,/opt/qinqin/audio,/opt/qinqin/strokes,/opt/qinqin/images,/opt/qinqin/kanjivg
 # The languages the image was built with (DATA_LANGUAGES, DATA_MEANINGS above; empty: every language, and the first
-# administrator picks them in Setup).
+# administrator picks them in Setup). They stand in for QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS while those are
+# empty (the compose file passes them empty when unset).
 ARG DATA_LANGUAGES=
 ARG DATA_MEANINGS=
-ENV QINQIN_SEED_LANGUAGES=$DATA_LANGUAGES QINQIN_SEED_MEANINGS=$DATA_MEANINGS
+ENV QINQIN_DATA_LANGUAGES=$DATA_LANGUAGES QINQIN_DATA_MEANINGS=$DATA_MEANINGS
 VOLUME /data
 EXPOSE 8080
 ENTRYPOINT ["qinqin"]

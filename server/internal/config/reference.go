@@ -79,6 +79,8 @@ var Reference = []Var{
 
 	{"QINQIN_DATA", TableImage, "./data", "cmd"},
 	{"QINQIN_PACKS", TableImage, "plugins/data", "cmd"},
+	{"QINQIN_DATA_LANGUAGES", TableImage, "", "config"},
+	{"QINQIN_DATA_MEANINGS", TableImage, "", "config"},
 	{"QINQIN_RUN_AS", TableImage, "", "cmd"},
 	{"QINQIN_HELPER_AS", TableImage, "", "cmd"},
 
