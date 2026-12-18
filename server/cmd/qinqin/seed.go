@@ -50,7 +50,7 @@ func seedCmd(args []string, out io.Writer) error {
 	if err := seedChosen(ctx, sqlDB, *data, packs.roots, choice, from != fromFlags, out); err != nil {
 		return err
 	}
-	return rememberSeedChoice(ctx, sqlDB, choice)
+	return rememberSeedChoice(ctx, sqlDB, choice, explicit)
 }
 
 // rememberSeedChoice records a seed's languages as the server's first
@@ -59,12 +59,17 @@ func seedCmd(args []string, out io.Writer) error {
 // dictionary: a fresh instance seeded
 // from the command line then stops asking in Setup, and a later plain
 // `qinqin seed` keeps to the same languages.
-func rememberSeedChoice(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Choice) error {
+func rememberSeedChoice(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Choice, explicitPacks bool) error {
 	marker, err := packs.SeedMarker(ctx, sqlDB)
 	if err != nil {
 		return err
 	}
 	if marker == packs.SeedRunning {
+		if explicitPacks {
+			// Roots named on purpose (local packs) are not the bundled
+			// packs the cut-short seed still owes.
+			return nil
+		}
 		return finishCutSeed(ctx, sqlDB, choice)
 	}
 	if marker != "" && marker != packs.SeedWaiting {

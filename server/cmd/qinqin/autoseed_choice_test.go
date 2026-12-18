@@ -321,7 +321,7 @@ func TestSeedCommandRemembersTheFirstChoice(t *testing.T) {
 		t.Fatal(err)
 	}
 	zh := seedchoice.Choice{Languages: []string{"zh"}}
-	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+	if err := rememberSeedChoice(ctx, sqlDB, zh, false); err != nil {
 		t.Fatal(err)
 	}
 	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedWaiting {
@@ -330,7 +330,7 @@ func TestSeedCommandRemembersTheFirstChoice(t *testing.T) {
 	if err := seedChosen(ctx, sqlDB, dir, []string{root}, zh, false, io.Discard); err != nil {
 		t.Fatal(err)
 	}
-	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+	if err := rememberSeedChoice(ctx, sqlDB, zh, false); err != nil {
 		t.Fatal(err)
 	}
 	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedDone {
@@ -339,7 +339,7 @@ func TestSeedCommandRemembersTheFirstChoice(t *testing.T) {
 	if c, ok, _ := packs.StoredSeedChoice(ctx, sqlDB); !ok || c.All || c.Languages[0] != "zh" {
 		t.Errorf("stored %+v %v", c, ok)
 	}
-	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}, false); err != nil {
 		t.Fatal(err)
 	}
 	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); c.Languages[0] != "zh" {
@@ -360,13 +360,19 @@ func TestSeedCommandFinishesACutSeed(t *testing.T) {
 	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedRunning); err != nil {
 		t.Fatal(err)
 	}
-	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}, false); err != nil {
 		t.Fatal(err)
 	}
 	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedRunning {
 		t.Fatalf("another language: marker %q, want running", m)
 	}
-	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Every, true); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedRunning {
+		t.Fatalf("--packs of local packs: marker %q, want running", m)
+	}
+	if err := rememberSeedChoice(ctx, sqlDB, zh, false); err != nil {
 		t.Fatal(err)
 	}
 	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedDone {

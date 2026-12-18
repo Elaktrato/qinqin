@@ -67,12 +67,18 @@ func checkSeed(ctx context.Context, env Env, r *Report) {
 		bundled := 0
 		for _, f := range found {
 			m := f.Pack.Manifest
-			if packs.DemoPacks[m.ID] || !choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+			if packs.DemoPacks[m.ID] {
+				continue
+			}
+			// The server's languages decide which packs should be there;
+			// an installed pack of another language is still checked for
+			// a newer bundled version.
+			id := packs.RegistryID(m)
+			v, ok := version[m.Type+"/"+id]
+			if !ok && !choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
 				continue
 			}
 			bundled++
-			id := packs.RegistryID(m)
-			v, ok := version[m.Type+"/"+id]
 			switch {
 			case !ok:
 				c.add("missing", Warning, map[string]any{"type": m.Type, "pack": m.ID}, seedFix,
