@@ -176,23 +176,26 @@ func TestSeedCommandChoice(t *testing.T) {
 	sqlDB, _ := openTestDB(t)
 	env := map[string]string{}
 	getenv := func(k string) string { return env[k] }
-	if c, _, err := seedCmdChoice(ctx, sqlDB, "", "", getenv); err != nil || !c.All {
+	if c, _, err := seedCmdChoice(ctx, sqlDB, "", "", false, getenv); err != nil || !c.All {
 		t.Fatalf("nothing named or stored: %+v, %v", c, err)
 	}
 	if err := packs.SaveSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
 		t.Fatal(err)
 	}
-	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", getenv); c.All || c.Languages[0] != "ja" {
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", false, getenv); c.All || c.Languages[0] != "ja" {
 		t.Errorf("stored: %+v", c)
 	}
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", true, getenv); !c.All {
+		t.Errorf("--packs named: %+v, want every pack", c)
+	}
 	env["QINQIN_SEED_LANGUAGES"] = "zh"
-	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", getenv); c.Languages[0] != "zh" {
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", false, getenv); c.Languages[0] != "zh" {
 		t.Errorf("environment: %+v", c)
 	}
-	if c, _, _ := seedCmdChoice(ctx, sqlDB, "all", "", getenv); !c.All {
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "all", "", false, getenv); !c.All {
 		t.Errorf("--languages all: %+v", c)
 	}
-	if _, _, err := seedCmdChoice(ctx, sqlDB, "z;h", "", getenv); err == nil {
+	if _, _, err := seedCmdChoice(ctx, sqlDB, "z;h", "", false, getenv); err == nil {
 		t.Error("a bad flag must fail")
 	}
 }
@@ -263,5 +266,40 @@ func TestFirstSeederCutShortIsFinishedNextStart(t *testing.T) {
 	}
 	if done, _ := autoSeedDone(context.Background(), sqlDB); !done {
 		t.Error("marker not done")
+	}
+}
+
+// Plain `qinqin seed` after a Setup for Chinese: Chinese and the demo, not
+// Japanese.
+func TestSeedWithTheStoredChoiceKeepsTheDemo(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	if err := seedChosen(ctx, sqlDB, dir, []string{root}, seedchoice.Choice{Languages: []string{"zh"}}, true, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	ids := installedIDs(t, sqlDB)
+	if !ids["zh-mini"] || !ids["es-demo"] || ids["ja-mini"] {
+		t.Errorf("installed %v", ids)
+	}
+}
+
+// A waiting server seeded by hand while it runs: Setup stops asking.
+func TestFirstSeederStopsAskingOnceADictionaryIsIn(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	f := &firstSeeder{db: sqlDB, dataDir: dir, roots: []string{root}, on: true}
+	if got := f.mustOffer(t).State; got != api.SeedStateWaiting {
+		t.Fatalf("state %q, want waiting", got)
+	}
+	if err := seed(ctx, sqlDB, dir, []string{root}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if got := f.mustOffer(t).State; got != api.SeedStateDone {
+		t.Errorf("after qinqin seed: %q, want done", got)
 	}
 }

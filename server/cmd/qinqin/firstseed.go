@@ -12,7 +12,6 @@ import (
 	"sync"
 
 	"qinqin/internal/api"
-	"qinqin/internal/pack"
 	"qinqin/internal/packs"
 	"qinqin/internal/seedchoice"
 )
@@ -30,89 +29,93 @@ type firstSeeder struct {
 	chosen   bool                               // QINQIN_SEED_LANGUAGES names the languages: Setup never asks
 	onChange func(typ, packID, language string) // the running builder's PackChanged; nil: none
 
-	once  sync.Once
-	offer api.SeedOffer // the languages of the roots' packs; they do not change while serving
-	err   error
+	mu     sync.Mutex
+	loaded bool
+	offer  api.SeedOffer // the languages of the roots' packs; they do not change while serving
 }
 
-// languages reads what the bundled packs offer, once: each pack's size on
+// languages reads what the bundled packs offer, once it succeeds (a failed
+// read is tried again at the next call): each pack's size on
 // disk goes to its study language when its meanings are English (or it has
 // none) and to its meaning language otherwise. Packs of no language (fonts,
 // the historical forms) come with every choice and are not listed, nor is
 // a language without a dictionary here.
 func (f *firstSeeder) languages() (api.SeedOffer, error) {
-	f.once.Do(func() {
-		found, err := bundledPacks(f.roots, seedchoice.Every, "", nil)
-		if err != nil {
-			f.err = err
-			return
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.loaded {
+		return f.offer, nil
+	}
+	found, err := bundledPacks(f.roots, seedchoice.Every, "", nil)
+	if err != nil {
+		return api.SeedOffer{}, err // read again next time
+	}
+	// A language is offered when a dictionary of it is here (an image
+	// built for other languages still holds their small committed
+	// packs, such as the level lists).
+	dictionary := map[string]bool{}
+	for _, p := range found {
+		if m := p.pack.Manifest; offersLanguage(m) {
+			dictionary[m.Language] = true
 		}
-		// A language is offered when a dictionary of it is here (an image
-		// built for other languages still holds their small committed
-		// packs, such as the level lists).
-		dictionary := map[string]bool{}
-		for _, p := range found {
-			if m := p.pack.Manifest; m.Type == pack.TypeDictionary && m.Language != "" {
-				dictionary[m.Language] = true
-			}
+	}
+	langs := map[string]*api.SeedLanguage{}
+	means := map[string]*api.SeedMeaning{}
+	for _, p := range found {
+		m := p.pack.Manifest
+		study := m.Languages
+		if m.Language != "" {
+			study = []string{m.Language}
 		}
-		langs := map[string]*api.SeedLanguage{}
-		means := map[string]*api.SeedMeaning{}
-		for _, p := range found {
-			m := p.pack.Manifest
-			study := m.Languages
-			if m.Language != "" {
-				study = []string{m.Language}
+		if len(study) == 0 {
+			continue
+		}
+		size := dirSize(p.dir)
+		if g := m.GlossLanguage; g != "" && g != "en" {
+			me := means[g]
+			if me == nil {
+				me = &api.SeedMeaning{Code: g, Languages: []string{}}
+				means[g] = me
 			}
-			if len(study) == 0 {
-				continue
-			}
-			size := dirSize(p.dir)
-			if g := m.GlossLanguage; g != "" && g != "en" {
-				me := means[g]
-				if me == nil {
-					me = &api.SeedMeaning{Code: g, Languages: []string{}}
-					means[g] = me
-				}
-				me.Packs++
-				me.Bytes += size
-				for _, l := range study {
-					if !slices.Contains(me.Languages, l) {
-						me.Languages = append(me.Languages, l)
-					}
-				}
-				continue
-			}
-			// A pack of several languages (strokes) counts for each.
+			me.Packs++
+			me.Bytes += size
 			for _, l := range study {
-				la := langs[l]
-				if la == nil {
-					la = &api.SeedLanguage{Code: l}
-					langs[l] = la
+				if !slices.Contains(me.Languages, l) {
+					me.Languages = append(me.Languages, l)
 				}
-				la.Packs++
-				la.Bytes += size / int64(len(study))
 			}
+			continue
 		}
-		f.offer.Languages = []api.SeedLanguage{}
-		for _, l := range langs {
-			if dictionary[l.Code] {
-				f.offer.Languages = append(f.offer.Languages, *l)
+		// A pack of several languages (strokes) counts for each.
+		for _, l := range study {
+			la := langs[l]
+			if la == nil {
+				la = &api.SeedLanguage{Code: l}
+				langs[l] = la
 			}
+			la.Packs++
+			la.Bytes += size / int64(len(study))
 		}
-		sort.Slice(f.offer.Languages, func(i, j int) bool { return f.offer.Languages[i].Code < f.offer.Languages[j].Code })
-		f.offer.Meanings = []api.SeedMeaning{}
-		for _, m := range means {
-			m.Languages = slices.DeleteFunc(m.Languages, func(l string) bool { return !dictionary[l] })
-			if len(m.Languages) == 0 {
-				continue
-			}
-			sort.Strings(m.Languages)
-			f.offer.Meanings = append(f.offer.Meanings, *m)
+	}
+	f.offer.Languages = []api.SeedLanguage{}
+	for _, l := range langs {
+		if dictionary[l.Code] {
+			f.offer.Languages = append(f.offer.Languages, *l)
 		}
-		sort.Slice(f.offer.Meanings, func(i, j int) bool { return f.offer.Meanings[i].Code < f.offer.Meanings[j].Code })
-	})
-	return f.offer, f.err
+	}
+	sort.Slice(f.offer.Languages, func(i, j int) bool { return f.offer.Languages[i].Code < f.offer.Languages[j].Code })
+	f.offer.Meanings = []api.SeedMeaning{}
+	for _, m := range means {
+		m.Languages = slices.DeleteFunc(m.Languages, func(l string) bool { return !dictionary[l] })
+		if len(m.Languages) == 0 {
+			continue
+		}
+		sort.Strings(m.Languages)
+		f.offer.Meanings = append(f.offer.Meanings, *m)
+	}
+	sort.Slice(f.offer.Meanings, func(i, j int) bool { return f.offer.Meanings[i].Code < f.offer.Meanings[j].Code })
+	f.loaded = true
+	return f.offer, nil
 }
 
 // dirSize is the size of the files under dir (0 when it cannot be read).
@@ -152,7 +155,18 @@ func (f *firstSeeder) Offer(ctx context.Context) (api.SeedOffer, error) {
 		return api.SeedOffer{}, err
 	}
 	switch marker {
-	case packs.SeedWaiting, packs.SeedRunning:
+	case packs.SeedWaiting:
+		// Seeded another way meanwhile (`qinqin seed`, an upload), as the
+		// next start would find.
+		has, err := packs.HasDictionary(ctx, f.db)
+		if err != nil {
+			return api.SeedOffer{}, err
+		}
+		offer.State = api.SeedStateWaiting
+		if has {
+			offer.State = api.SeedStateDone
+		}
+	case packs.SeedRunning:
 		offer.State = api.SeedStateWaiting
 	case packs.SeedDone:
 		offer.State = api.SeedStateDone

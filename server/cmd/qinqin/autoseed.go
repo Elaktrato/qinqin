@@ -65,11 +65,18 @@ func bundledPacks(roots []string, choice seedchoice.Choice, warn string, logf fu
 	return found, nil
 }
 
-// anyDictionary reports whether found holds a dictionary of a language:
-// what Setup's language choice needs to offer anything (firstSeeder).
+// offersLanguage reports whether a pack makes its language one Setup
+// offers: a dictionary of a study language with English meanings (the
+// dictionaries in other meaning languages add to it).
+func offersLanguage(m pack.Manifest) bool {
+	return m.Type == pack.TypeDictionary && m.Language != "" && (m.GlossLanguage == "" || m.GlossLanguage == "en")
+}
+
+// anyDictionary reports whether found makes Setup offer a language
+// (offersLanguage): what the language choice needs to ask anything.
 func anyDictionary(found []seedPack) bool {
 	for _, p := range found {
-		if m := p.pack.Manifest; m.Type == pack.TypeDictionary && m.Language != "" {
+		if offersLanguage(p.pack.Manifest) {
 			return true
 		}
 	}

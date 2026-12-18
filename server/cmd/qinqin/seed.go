@@ -36,20 +36,28 @@ func seedCmd(args []string, out io.Writer) error {
 	}
 	defer sqlDB.Close()
 	ctx := context.Background()
-	choice, from, err := seedCmdChoice(ctx, sqlDB, *languages, *meanings, os.Getenv)
+	explicit := false
+	fset.Visit(func(f *flag.Flag) { explicit = explicit || f.Name == "packs" })
+	choice, from, err := seedCmdChoice(ctx, sqlDB, *languages, *meanings, explicit, os.Getenv)
 	if err != nil {
 		return err
 	}
 	if !choice.All {
 		fmt.Fprintf(out, "seed: only the languages %s (%s)\n", choice, from)
 	}
-	return seedChosen(ctx, sqlDB, *data, packs.roots, choice, out)
+	// The demo packs come along unless languages were named on purpose.
+	return seedChosen(ctx, sqlDB, *data, packs.roots, choice, from == fromStored, out)
 }
 
+// fromStored is seedCmdChoice's source for the first start's languages.
+const fromStored = "the languages this server installed at its first start, and the demo packs; --languages all installs every pack"
+
 // seedCmdChoice is the languages `qinqin seed` installs: the flags, else
-// QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS, else the languages the
-// first start installed, else every pack; from names where it came from.
-func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings string, getenv func(string) string) (seedchoice.Choice, string, error) {
+// QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS, else every pack when
+// --packs names the roots (packs the operator points at on purpose), else
+// the languages the first start installed, else every pack; from names
+// where it came from.
+func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings string, explicitPacks bool, getenv func(string) string) (seedchoice.Choice, string, error) {
 	if c, ok, err := seedchoice.Parse(languages, meanings); err != nil || ok {
 		if err != nil {
 			err = fmt.Errorf("seed: --languages / --meanings: %w", err)
@@ -62,11 +70,14 @@ func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings strin
 		}
 		return c, "QINQIN_SEED_LANGUAGES", err
 	}
+	if explicitPacks {
+		return seedchoice.Every, "", nil
+	}
 	c, ok, err := packs.StoredSeedChoice(ctx, sqlDB)
 	if err != nil || !ok {
 		return seedchoice.Every, "", err
 	}
-	return c, "the languages this server installed at its first start; --languages all installs every pack", nil
+	return c, fromStored, nil
 }
 
 // localPacks is the second default pack root, for packs that stay out of
@@ -164,12 +175,12 @@ func attaches(m pack.Manifest) bool {
 // error. Then the data packages of the seeded packs are built (and any
 // other package a reconcile finds missing or stale) before seed returns.
 func seed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, out io.Writer) error {
-	return seedChosen(ctx, sqlDB, dataDir, roots, seedchoice.Every, out)
+	return seedChosen(ctx, sqlDB, dataDir, roots, seedchoice.Every, true, out)
 }
 
 // seedChosen is seed for the packs choice wants (seedchoice.Choice.Wants;
-// Every: all of them, the demo packs too).
-func seedChosen(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, choice seedchoice.Choice, out io.Writer) error {
+// Every: all of them, the demo packs too), and the demo packs when demos.
+func seedChosen(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, choice seedchoice.Choice, demos bool, out io.Writer) error {
 	for _, root := range roots {
 		if w := remotePacksWarning(root, choice); w != "" {
 			fmt.Fprintln(out, w)
@@ -181,7 +192,7 @@ func seedChosen(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []stri
 	}
 	var found []seedPack
 	for _, p := range all {
-		if m := p.pack.Manifest; choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+		if m := p.pack.Manifest; (demos && demoPacks[m.ID]) || choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
 			found = append(found, p)
 		}
 	}
