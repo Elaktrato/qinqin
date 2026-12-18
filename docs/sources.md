@@ -210,6 +210,11 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
   `docs/contracts/lemma/ja.rules.json`; the pack serves it to clients as the
   data package `lemma-rules.ja-lemma`. Installed lemma-rules packs are credited
   on the Sources page (`GET /api/lemma-packs`).
+- **German lemmatizer rules** (`de-lemma`, type `lemma-rules`; bundled): suffix rules that lead regular German forms
+  (Kindern, machte, sammelst, kleinsten) back to the dictionary form for lookups and the API's segmentation, **written
+  for qinqin by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0";
+  `plugins/data/de-lemma`, with `LICENSE` and `ATTRIBUTION.md`). Not built into the server. Irregular forms are entries
+  of the German dictionaries instead (see "German for Croatian speakers").
 
 ## Starter sets (Starter mode, #214)
 
@@ -530,6 +535,37 @@ HanDeDict export of 2026-12-17).**
   anything but a Creative Commons BY-SA licence; it normalises white space and line ends to what the cedict importer
   reads and leaves out, and counts, the lines that importer would reject. The version is the date in the file header,
   else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict.
+
+## German for Croatian speakers
+
+German as a study language with Croatian meanings. `server/tools/germanpacks` builds the upstream packs in the
+`german-packs` workflow (kaikki.org, Tatoeba and the FrequencyWords list are not reachable from every sandbox); they
+become remote packs once a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv`.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, and short Croatian entries for irregular forms (ging, gegangen, Häuser, besser) | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
+| **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
+| **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
+| **AI German–Croatian meanings** (`de-hr-ai`; bundled) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | `gaps.tsv` of the `german-packs` build |
+
+- **Wiktionary.** The German edition's extract of German entries (JSONL), as kaikki.org publishes it; the workflow
+  finds the file on the page `https://kaikki.org/dewiktionary/Deutsch/` and records its URL, size and SHA-256 in its
+  summary. A word is kept when one of its senses lists a Croatian (`hr`) translation; translations are grouped by the
+  sense index they name. Serbo-Croatian, Bosnian and Serbian translations are counted in the report but not used.
+  Forms come from the inflection tables (`forms`) and the pages of inflected forms (`form_of`). A form gets its own
+  entry when the German rule table (`de-lemma`) does not lead from it back to the word; its gloss is a fixed Croatian
+  phrase ("preterit glagola „gehen“ – ići") written by the tool.
+- **FrequencyWords.** Lower-case word forms with their count in the OpenSubtitles 2018 corpus. A form that is a
+  headword or listed form of several words counts for each; forms that match no word are left out.
+- **Tatoeba.** The per-language exports of German and Croatian sentences and the links between them (else the full
+  links file). Each German sentence with a Croatian translation is filed under the words its tokens are forms of;
+  sentences over 200 characters are left out. Tatoeba's licence statement is the one recorded for the other Tatoeba
+  packs ("Example sentences (Tatoeba)").
+- **AI meanings.** The build lists in `gaps.tsv` the 20,000 most frequent words (by `de-frequency`) that have no
+  Croatian translation, with their German definitions; an AI model wrote Croatian meanings for them, sense by sense,
+  and `germanpacks aipack` turns its answers into the pack. Being made from Wiktionary's definitions, the pack carries
+  Wiktionary's licence and credits it; its notice says the meanings are AI-written and unchecked.
 
 ## Pitch accent (#182)
 

@@ -212,6 +212,11 @@ function imagesProblems(root, doc) {
  */
 export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
 /**
+ * The German packs for Croatian speakers that server/tools/germanpacks builds in the german-packs workflow; like the
+ * gloss packs, documented before their zips are pinned. de-hr-ai is committed once the AI has filled the gaps.
+ */
+export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
+/**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
  * pinned Tatoeba export, server/tools/wiktionary the character origins from
@@ -226,7 +231,8 @@ export const GENERATED_PACKS = [
 	'ja-sentences-tatoeba',
 	'han-origins-wiktionary',
 	'wiktionary-pitch',
-	...GLOSS_PACKS
+	...GLOSS_PACKS,
+	...GERMAN_PACKS
 ];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';

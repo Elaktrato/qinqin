@@ -58,7 +58,7 @@ jobs:
           curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/wiktionary.download" "$url"
           {
             printf '## Inputs\n\n- German Wiktionary extract: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/wiktionary.download")" "$(sha256sum "$up/wiktionary.download" | cut -d' ' -f1)"
-            printf '- kaikki.org page text about the data:\n\n```\n'
+            printf -- '- kaikki.org page text about the data:\n\n```\n'
             sed -e 's/<[^>]*>/ /g' "$up/index.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' | head -c 4000
             printf '\n```\n'
           } >> "$GITHUB_STEP_SUMMARY"
