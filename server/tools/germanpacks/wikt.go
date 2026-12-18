@@ -99,6 +99,7 @@ type headword struct {
 	trans    []hrSense
 	forms    []formOf // the forms that may need their own line (irregularForms)
 	allForms []string // every single-word form, for the form index
+	weight   int      // senses and translations into any language: how established the word is
 }
 
 // gSense is one German meaning: its index ("1", "2a") and its gloss.
@@ -247,6 +248,7 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		}
 		l.senses = append(l.senses, gSense{index: prefix + s.SenseIndex, gloss: g})
 	}
+	l.weight += len(e.Senses) + len(e.Translations)
 	l.trans = append(l.trans, translations(e.Translations, lang, prefix, lx.stats.otherCodes)...)
 	for _, f := range e.Forms {
 		form := cleanText(f.Form)

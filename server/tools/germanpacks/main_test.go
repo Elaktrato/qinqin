@@ -158,3 +158,21 @@ func TestLicenceTemplateMatchesGlosspacks(t *testing.T) {
 		t.Error("templates/CC-BY-SA-4.0.txt differs from glosspacks' copy")
 	}
 }
+
+func TestLemmasOfPrefersEstablishedWords(t *testing.T) {
+	src := `{"word":"sein","lang_code":"de","pos":"verb","senses":[{"glosses":["a"]},{"glosses":["b"]},{"glosses":["c"]}],"translations":[{"word":"x","lang_code":"en"},{"word":"y","lang_code":"fr"}],"forms":[{"form":"ist","tags":["present","third-person","singular"]}]}
+{"word":"Ist","lang_code":"de","pos":"noun","senses":[{"glosses":["Bestand"]}]}
+{"word":"Vater","lang_code":"de","pos":"noun","senses":[{"glosses":["a"]},{"glosses":["b"]}],"translations":[{"word":"otac","lang_code":"hr"},{"word":"father","lang_code":"en"}]}
+{"word":"vatern","lang_code":"de","pos":"verb","senses":[{"glosses":["dem Vater ähneln"]}],"forms":[{"form":"vater","tags":["present","first-person","singular"]}]}
+`
+	lx, err := readExtract(strings.NewReader(src), "hr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx := lx.formIndex()
+	for word, want := range map[string]string{"ist": "sein", "vater": "Vater", "Ist": "Ist"} {
+		if got := lx.lemmasOf(word, false, idx, nil); !slices.Equal(got, []string{want}) {
+			t.Errorf("lemmasOf(%q) = %v, want [%s]", word, got, want)
+		}
+	}
+}

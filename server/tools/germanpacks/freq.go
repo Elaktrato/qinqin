@@ -86,13 +86,22 @@ func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, ru
 			}
 		}
 	}
-	for _, k := range keys {
-		if add(k); len(out) > 0 {
-			return out
+	// A headword spelled as written wins. Otherwise the forms of that
+	// spelling and the headword of the other spelling compete, and the
+	// established ones win: "ist" is sein, not the noun Ist; "vater" is
+	// Vater, not a form of the rare verb vatern.
+	if add(keys[0]); len(out) > 0 {
+		return out
+	}
+	add(idx[keys[0]]...)
+	if len(keys) > 1 {
+		add(keys[1])
+		if len(out) == 0 {
+			add(idx[keys[1]]...)
 		}
-		if add(idx[k]...); len(out) > 0 {
-			return out
-		}
+	}
+	if len(out) > 0 {
+		return lx.established(out)
 	}
 	if rules == nil {
 		return nil
@@ -106,6 +115,16 @@ func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, ru
 		}
 	}
 	return nil
+}
+
+// established keeps the candidates whose weight is at least half the
+// largest one's.
+func (lx *lexicon) established(ws []string) []string {
+	top := 0
+	for _, w := range ws {
+		top = max(top, lx.lemmas[w].weight)
+	}
+	return slices.DeleteFunc(ws, func(w string) bool { return 2*lx.lemmas[w].weight < top })
 }
 
 // ranked is a lemma with its summed corpus count.
