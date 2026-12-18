@@ -705,7 +705,7 @@
 	}
 	.section {
 		display: grid;
-		gap: 0;
+		grid-template-columns: minmax(0, 1fr);
 		min-width: 0;
 	}
 	.aside {
