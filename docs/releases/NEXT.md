@@ -28,6 +28,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
+  server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
+  and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
+  `QINQIN_SEED_MEANINGS`) decide it without asking, and an image built with `--build-arg DATA_LANGUAGES=...` only
+  downloads those languages' packs. Existing servers are not affected.
 - **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
   choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for

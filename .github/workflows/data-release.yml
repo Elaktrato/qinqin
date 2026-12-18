@@ -64,7 +64,7 @@ jobs:
           built="$RUNNER_TEMP/built"
           mkdir -p "$built"
           # The list is read on descriptor 3, so no command in the loop can swallow it from stdin.
-          while IFS=$'\t' read -r -u 3 id version bytes sum url; do
+          while IFS=$'\t' read -r -u 3 id version bytes sum url _language _gloss; do
             case "$id" in ''|'#'*) continue ;; esac
             tag="$(basename "$(dirname "$url")")"
             case "$url" in "https://github.com/$REPO/releases/download/$tag/$id.zip") ;; *)

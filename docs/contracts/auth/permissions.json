@@ -740,6 +740,12 @@
 			"owner": "admin"
 		},
 		{
+			"pattern": "GET /api/admin/setup/languages",
+			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
 			"pattern": "GET /api/admin/shared-decks",
 			"access": "admin",
 			"token": null,
@@ -2358,6 +2364,12 @@
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
 			"access": "admin",
+			"token": null,
+			"owner": "admin"
+		},
+		{
+			"pattern": "POST /api/admin/setup/languages",
+			"access": "admin-signed-in",
 			"token": null,
 			"owner": "admin"
 		},

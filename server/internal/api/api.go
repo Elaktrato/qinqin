@@ -126,9 +126,11 @@ type testHooks struct {
 	// avatarHook runs in POST /api/account/avatar between the decode and
 	// the store.
 	avatarHook func()
-	clock      func() time.Time                                          // nil: time.Now
-	importDone chan string                                               // receives a stage token when its import job ends
-	importPack func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
+	clock      func() time.Time // nil: time.Now
+	importDone chan string      // receives a stage token when its import job ends
+	// firstSeedDone runs when a first-start seed started from Setup ends.
+	firstSeedDone func()
+	importPack    func(context.Context, *sql.DB, pack.Pack) (string, error) // nil: packs.Import
 	// streamEvents writes the legacy GET /api/events array; nil: events.StreamSince.
 	streamEvents func(ctx context.Context, w io.Writer, db *sql.DB, user int64, since time.Time, ws *int64) error
 	stageDone    chan int64 // receives a user id when a restore stage finishes validating or restoring

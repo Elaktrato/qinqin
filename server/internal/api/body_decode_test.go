@@ -262,6 +262,9 @@ var bodyCases = []bodyCase{
 	// id has no recipe, so nothing is fetched.
 	{pattern: "POST /api/admin/packs/available/{id}", path: "/api/admin/packs/available/none", as: "admin", body: `{"license":""}`, big: 4<<10 + 1},
 	{pattern: "PUT /api/admin/speech", as: "admin", body: `{"enabled":true}`, big: 4<<10 + 1},
+	// The first start's languages (Setup); the test server has no first
+	// seeder, so nothing is installed.
+	{pattern: "POST /api/admin/setup/languages", as: "admin", body: `{"languages":["zh"],"meanings":[]}`, big: 4<<10 + 1},
 
 	// Journal and translation (bob's workspace).
 	{pattern: "POST /api/journal/conversations", path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"none"}`},

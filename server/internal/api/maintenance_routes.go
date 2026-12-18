@@ -49,6 +49,8 @@ var maintenanceClasses = map[string]maintClass{
 	"POST /api/admin/update/apply":               mAllow, // updates are maintenance work (#153, #155)
 	"POST /api/admin/update/provider/test":       mAllow, // updates are maintenance work (#155)
 	"POST /api/admin/update/seed":                mAllow, // re-seeding after an update (#155)
+	"GET /api/admin/setup/languages":             mRead,
+	"POST /api/admin/setup/languages":            mWrite,
 	"POST /api/auth/register":                    mWrite,
 	"POST /api/auth/login":                       mSignIn,
 	"POST /api/auth/login/mfa":                   mSignIn,

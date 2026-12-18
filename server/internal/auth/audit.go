@@ -80,6 +80,10 @@ var auditKeys = map[string]bool{
 	// Problem reports: the report's id (its new status goes in "to"; never the person's text, the note or the
 	// issue address) and a reader key's id (never its name or the key).
 	"problemReportId": true, "keyId": true,
+	// The first start's languages (Setup): the meaning languages besides
+	// English, as codes ("language" holds the study languages, "count" the
+	// packs installed).
+	"meanings": true,
 	// Sign-in providers (#337) use "provider" (the provider's slug, chosen by
 	// an administrator) and "field"; never a subject, an email or a token.
 }

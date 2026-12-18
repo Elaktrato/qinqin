@@ -11,6 +11,9 @@
 	// in this run is asked again after going back (meaningStep), the choice made then still selected: it is kept in
 	// this screen's state, which going back within the same mount keeps (a reload starts from the default again).
 	//
+	// A fresh server's first administrator first picks the languages the server installs (SetupServer.svelte), while
+	// the server waits for them; the steps follow once their packs are in (a reload: every list is read anew).
+	//
 	// Props: `deps` replaces the real writers (tests).
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
@@ -32,6 +35,8 @@
 	import { applyChange, lookChange, lookOf, setupLooks } from './looks';
 	import SetupModes from './SetupModes.svelte';
 	import SetupLook from './SetupLook.svelte';
+	import SetupServer from './SetupServer.svelte';
+	import { getServerLanguages, type ServerLanguages } from '#lib/api/adminSetup.ts';
 	import { getLanguage, t, type MessageKey } from '#lib/i18n/index.ts';
 	import { autonym, languageName } from '#lib/i18n/format.ts';
 	import { resolveInterfaceLanguage, switchInterfaceLanguage } from '#lib/i18n/interfaceLanguage.ts';
@@ -242,7 +247,24 @@
 		serious: 'app.setup.goal.serious'
 	};
 
+	// The server's languages, for its administrator (null: not read yet, or not an administrator).
+	const admin = $derived(app.auth.user?.admin === true);
+	let server = $state.raw<ServerLanguages | null>(null);
+	let serverRead = $state(false);
+	const serverStep = $derived(
+		step === 1 && server !== null && (server.state === 'waiting' || server.state === 'running')
+	);
+
 	onMount(() => {
+		if (admin) {
+			getServerLanguages().then(
+				(s) => {
+					server = s;
+					serverRead = true;
+				},
+				() => (serverRead = true) // the steps go on: the server's languages stay as they are
+			);
+		} else serverRead = true;
 		listLanguages().then(
 			(list) => (installed = list),
 			() => (languagesFailed = true)
@@ -405,134 +427,138 @@
 	const canGo = $derived(step === 1 ? chosen.length > 0 : true);
 </script>
 
-<AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
-	{#snippet bar()}
-		<ProgressLine
-			label={t('app.setup.progress')}
-			value={step}
-			max={LAST_STEP}
-			steps
-			dots
-			text={t('app.setup.stepOf', { n: step, total: LAST_STEP })}
-		/>
-	{/snippet}
-
-	{#if step === 1}
-		{#if languagesFailed}
-			<p class="error" role="alert">{t('app.workspaces.create.languagesFailed')}</p>
-		{:else if installed === null}
-			<Skeleton shape="grid" count={2} label={t('common.loading')} />
-		{:else if languages.length === 0}
-			<p class="hint">{t('app.workspaces.create.nothingInstalled')}</p>
-		{:else}
-			<div class="tiles" role="group" aria-label={t('app.setup.languages.title')}>
-				{#each languages as l (l.code)}
-					<CheckTile
-						label={l.hasDictionary
-							? l.label
-							: t('app.workspaces.create.noDictionary', { language: l.label })}
-						checked={chosen.includes(l.code)}
-						onchange={(c) => (chosen = c ? [...chosen, l.code] : chosen.filter((x) => x !== l.code))}
-					>
-						{#snippet lead()}<Flag code={l.code} size={34} decorative />{/snippet}
-					</CheckTile>
-				{/each}
-			</div>
-		{/if}
-		<section aria-labelledby="setup-app-language">
-			<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
-			<InlineChoice
-				label={t('app.setup.languages.appLanguage')}
-				hideLabel
-				bind:value={appLanguage}
-				options={appLanguages}
+{#if serverStep && server !== null}
+	<SetupServer initial={server} ondone={reloadPage} />
+{:else}
+	<AuthScreen bind:this={screenRef} title={t(TITLES[step][0])} sub={t(TITLES[step][1])} {back}>
+		{#snippet bar()}
+			<ProgressLine
+				label={t('app.setup.progress')}
+				value={step}
+				max={LAST_STEP}
+				steps
+				dots
+				text={t('app.setup.stepOf', { n: step, total: LAST_STEP })}
 			/>
-			<p class="hint">{t('app.setup.languages.note')}</p>
-		</section>
-	{:else if step === 2}
-		{#each mine as ws (ws.id)}
-			{@const start = starts[ws.id]}
-			{@const glosses = asksMeaning(dictionaries, meaningWorkspace(ws))
-				? glossChoices(dictionaries, ws.language)
-				: []}
-			<section class="start" aria-labelledby="setup-start-{ws.id}">
-				<h2 id="setup-start-{ws.id}" class="language">
-					<Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}
-				</h2>
-				{#if start === undefined || start.levels === null}
-					<Skeleton shape="rows" count={2} label={t('common.loading')} />
-				{:else}
-					<RadioList
-						label={t('app.setup.start.where', { language: languageLabel(ws.language) })}
-						value={start.choice}
-						options={startOptions(start)}
-						onchange={(v) => (starts[ws.id] = { ...start, choice: v as StartChoice })}
-					/>
-					{#if start.choice === 'some' && start.levels.length > 0}
-						<InlineChoice
-							label={t('app.setup.start.upTo')}
-							value={start.upTo}
-							options={start.levels}
-							onchange={(v) => (starts[ws.id] = { ...start, upTo: v })}
-						/>
-						<p class="hint">
-							{t('app.setup.start.knownNote', {
-								level: start.levels.find((l) => l.value === start.upTo)?.label ?? ''
-							})}
-						</p>
-					{/if}
-				{/if}
-				{#if glosses.length > 1}
-					<SectionHeading id="setup-meanings-{ws.id}" level={3} text={t('app.setup.start.meaningsIn')} />
-					<RadioList
-						label={t('app.setup.start.meaningsOf', { language: languageLabel(ws.language) })}
-						value={meaningOf(ws)}
-						options={glosses.map((code) => ({ value: code, label: languageName(code) }))}
-						onchange={(v) => (meanings[ws.id] = v)}
-					/>
-					<p class="hint">{t('app.setup.start.meaningsNote')}</p>
-				{/if}
-			</section>
-		{/each}
-	{:else if step === 3}
-		<RadioList
-			label={t('app.setup.goal.title')}
-			bind:value={pace}
-			options={PACES.map((p) => ({
-				value: String(p.minutes),
-				label: t(PACE_LABEL[p.id], { minutes: p.minutes })
-			}))}
-		/>
-		{#if shell}
-			<section aria-labelledby="setup-reminder">
-				<SectionHeading id="setup-reminder" text={t('app.setup.goal.reminder')} />
-				<SwitchRow
-					label={t('app.setup.goal.remindAt', { time: DEFAULT_TIME })}
-					sub={t('app.setup.goal.remindSub')}
-					bind:checked={remind}
+		{/snippet}
+
+		{#if step === 1}
+			{#if languagesFailed}
+				<p class="error" role="alert">{t('app.workspaces.create.languagesFailed')}</p>
+			{:else if installed === null || !serverRead}
+				<Skeleton shape="grid" count={2} label={t('common.loading')} />
+			{:else if languages.length === 0}
+				<p class="hint">{t('app.workspaces.create.nothingInstalled')}</p>
+			{:else}
+				<div class="tiles" role="group" aria-label={t('app.setup.languages.title')}>
+					{#each languages as l (l.code)}
+						<CheckTile
+							label={l.hasDictionary
+								? l.label
+								: t('app.workspaces.create.noDictionary', { language: l.label })}
+							checked={chosen.includes(l.code)}
+							onchange={(c) => (chosen = c ? [...chosen, l.code] : chosen.filter((x) => x !== l.code))}
+						>
+							{#snippet lead()}<Flag code={l.code} size={34} decorative />{/snippet}
+						</CheckTile>
+					{/each}
+				</div>
+			{/if}
+			<section aria-labelledby="setup-app-language">
+				<SectionHeading id="setup-app-language" text={t('app.setup.languages.appLanguage')} />
+				<InlineChoice
+					label={t('app.setup.languages.appLanguage')}
+					hideLabel
+					bind:value={appLanguage}
+					options={appLanguages}
 				/>
+				<p class="hint">{t('app.setup.languages.note')}</p>
 			</section>
+		{:else if step === 2}
+			{#each mine as ws (ws.id)}
+				{@const start = starts[ws.id]}
+				{@const glosses = asksMeaning(dictionaries, meaningWorkspace(ws))
+					? glossChoices(dictionaries, ws.language)
+					: []}
+				<section class="start" aria-labelledby="setup-start-{ws.id}">
+					<h2 id="setup-start-{ws.id}" class="language">
+						<Flag code={ws.language} size={20} decorative />{languageLabel(ws.language)}
+					</h2>
+					{#if start === undefined || start.levels === null}
+						<Skeleton shape="rows" count={2} label={t('common.loading')} />
+					{:else}
+						<RadioList
+							label={t('app.setup.start.where', { language: languageLabel(ws.language) })}
+							value={start.choice}
+							options={startOptions(start)}
+							onchange={(v) => (starts[ws.id] = { ...start, choice: v as StartChoice })}
+						/>
+						{#if start.choice === 'some' && start.levels.length > 0}
+							<InlineChoice
+								label={t('app.setup.start.upTo')}
+								value={start.upTo}
+								options={start.levels}
+								onchange={(v) => (starts[ws.id] = { ...start, upTo: v })}
+							/>
+							<p class="hint">
+								{t('app.setup.start.knownNote', {
+									level: start.levels.find((l) => l.value === start.upTo)?.label ?? ''
+								})}
+							</p>
+						{/if}
+					{/if}
+					{#if glosses.length > 1}
+						<SectionHeading id="setup-meanings-{ws.id}" level={3} text={t('app.setup.start.meaningsIn')} />
+						<RadioList
+							label={t('app.setup.start.meaningsOf', { language: languageLabel(ws.language) })}
+							value={meaningOf(ws)}
+							options={glosses.map((code) => ({ value: code, label: languageName(code) }))}
+							onchange={(v) => (meanings[ws.id] = v)}
+						/>
+						<p class="hint">{t('app.setup.start.meaningsNote')}</p>
+					{/if}
+				</section>
+			{/each}
+		{:else if step === 3}
+			<RadioList
+				label={t('app.setup.goal.title')}
+				bind:value={pace}
+				options={PACES.map((p) => ({
+					value: String(p.minutes),
+					label: t(PACE_LABEL[p.id], { minutes: p.minutes })
+				}))}
+			/>
+			{#if shell}
+				<section aria-labelledby="setup-reminder">
+					<SectionHeading id="setup-reminder" text={t('app.setup.goal.reminder')} />
+					<SwitchRow
+						label={t('app.setup.goal.remindAt', { time: DEFAULT_TIME })}
+						sub={t('app.setup.goal.remindSub')}
+						bind:checked={remind}
+					/>
+				</section>
+			{/if}
+		{:else if step === 4}
+			<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
+		{:else}
+			<SetupLook
+				{looks}
+				bind:mode={() => themeMode, (v) => (modeChosen = v)}
+				bind:look={() => look, (v) => (lookChosen = v)}
+				allowed={themeAllowed}
+				loaded={app.theme.themesLoaded}
+			/>
 		{/if}
-	{:else if step === 4}
-		<SetupModes {modes} bind:goals bind:own={() => ownModes, (v) => (own = v)} bind:open={customising} />
-	{:else}
-		<SetupLook
-			{looks}
-			bind:mode={() => themeMode, (v) => (modeChosen = v)}
-			bind:look={() => look, (v) => (lookChosen = v)}
-			allowed={themeAllowed}
-			loaded={app.theme.themesLoaded}
-		/>
-	{/if}
 
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
+		{#if error}<p class="error" role="alert">{error}</p>{/if}
 
-	{#snippet footer()}
-		<Button variant="primary" wide {busy} disabled={!canGo} onclick={next}>
-			{step === LAST_STEP ? t('app.setup.finish') : t('common.action.continue')}
-		</Button>
-	{/snippet}
-</AuthScreen>
+		{#snippet footer()}
+			<Button variant="primary" wide {busy} disabled={!canGo} onclick={next}>
+				{step === LAST_STEP ? t('app.setup.finish') : t('common.action.continue')}
+			</Button>
+		{/snippet}
+	</AuthScreen>
+{/if}
 
 <style>
 	.tiles {

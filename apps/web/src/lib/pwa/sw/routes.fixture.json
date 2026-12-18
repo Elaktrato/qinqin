@@ -476,6 +476,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "GET /api/admin/setup/languages",
+		"access": "admin"
+	},
+	{
 		"pattern": "GET /api/admin/shared-decks",
 		"access": "admin"
 	},
@@ -1442,6 +1446,10 @@
 	{
 		"pattern": "POST /api/admin/settings/smtp/test",
 		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/setup/languages",
+		"access": "admin-signed-in"
 	},
 	{
 		"pattern": "POST /api/admin/shared-decks/{id}/approve",

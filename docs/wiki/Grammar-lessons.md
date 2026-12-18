@@ -8,7 +8,7 @@ Lessons come from **grammar packs** installed on the server. The page shows the 
 
 When another pack teaches the same point as one of qinqin's lessons in the same level, it gets no row of its own: the lesson's row says "Also in Japanese grammar points (OpenJLPT):" and links its points (for example 〜ましょう, 〜ましょうか, 〜ませんか under qinqin's lesson on ませんか, ましょう and ましょうか). When the same point sits at another level, its row says "Same point as …" with the lesson and its level. A lesson lists the same point in the other packs under **The same point in other lessons**, both ways.
 
-qinqin ships three packs, all installed on the first start:
+qinqin ships three packs, installed with their language (the languages picked in Setup, or `QINQIN_SEED_LANGUAGES`):
 
 - **Chinese grammar (HSK-aligned)**: 386 lessons in seven levels, ≈ HSK 1 to 7–9, written for qinqin (CC BY 4.0). The topics follow the grammar outline of the HSK 3.0 syllabus, used as a topic index only; the explanations, examples and exercises are qinqin's own.
 - **Japanese grammar (≈ JLPT levels)**: 265 lessons in five levels, ≈ N5 to N1, written for qinqin (CC BY 4.0). The JLPT publishes no grammar list, so the choice and order of points are qinqin's own.
