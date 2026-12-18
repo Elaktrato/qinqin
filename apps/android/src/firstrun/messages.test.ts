@@ -12,6 +12,9 @@ describe('chooseLanguage', () => {
 	it('reads a Spanish device language by its primary subtag', () => {
 		expect(chooseLanguage(['es-MX', 'en'], ['en', 'de', 'es', 'ja', 'zh-Hans'])).toBe('es');
 	});
+	it('reads a Croatian device language by its primary subtag', () => {
+		expect(chooseLanguage(['hr-HR', 'de'], ['en', 'de', 'es', 'hr', 'ja', 'zh-Hans'])).toBe('hr');
+	});
 	it('reads a Chinese device language by its script (#146)', () => {
 		const available = ['en', 'de', 'ja', 'zh-Hans'];
 		expect(chooseLanguage(['zh-CN'], available)).toBe('zh-Hans');

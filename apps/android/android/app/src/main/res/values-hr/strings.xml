@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <!-- Croatian. app_name comes from identity.json (app/build.gradle resValue). -->
+    <string name="title_activity_main">qinqin</string>
+    <string name="shortcut_change_server">Promijeni poslužitelj</string>
+    <string name="lookup_in_qinqin">Potraži u qinqinu</string>
+    <!-- The home-screen widget and the app shortcuts (#468). -->
+    <string name="shortcut_study">Uči</string>
+    <string name="shortcut_look_up">Potraži</string>
+    <string name="shortcut_add_word">Dodaj riječ</string>
+    <string name="widget_label">Današnje učenje</string>
+    <string name="widget_description">Kartice na redu, nove kartice preostale za danas i tvoj niz, s gumbima „Potraži“ i „Dodaj riječ“.</string>
+    <string name="widget_due">na redu</string>
+    <string name="widget_new">nove</string>
+    <string name="widget_streak_preview">dana zaredom</string>
+    <string name="widget_open_to_update">Otvori za osvježavanje</string>
+    <string name="widget_updated">Osvježeno: %1$s</string>
+    <string name="widget_look_up">Potraži</string>
+    <string name="widget_add_word">Dodaj riječ</string>
+    <string name="widget_a11y_counts">%1$s: %2$s, %3$s, %4$s. %5$s. Otvara „Učenje“.</string>
+    <string name="widget_a11y_stale">%1$s: otvori za osvježavanje. Otvara „Učenje“.</string>
+    <plurals name="widget_streak">
+        <item quantity="one">dan zaredom</item>
+        <item quantity="few">dana zaredom</item>
+        <item quantity="other">dana zaredom</item>
+    </plurals>
+    <plurals name="widget_a11y_due">
+        <item quantity="one">%d kartica na redu</item>
+        <item quantity="few">%d kartice na redu</item>
+        <item quantity="other">%d kartica na redu</item>
+    </plurals>
+    <plurals name="widget_a11y_new">
+        <item quantity="one">%d nova kartica preostala za danas</item>
+        <item quantity="few">%d nove kartice preostale za danas</item>
+        <item quantity="other">%d novih kartica preostalo za danas</item>
+    </plurals>
+    <plurals name="widget_a11y_streak">
+        <item quantity="one">Niz: %d dan</item>
+        <item quantity="few">Niz: %d dana</item>
+        <item quantity="other">Niz: %d dana</item>
+    </plurals>
+</resources>

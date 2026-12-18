@@ -99,7 +99,7 @@ Until the add-on has a server address and an access token, or while the server r
 works. The panel never shows the token.
 
 The panel, the options page and the popups use your browser's language when qinqin has it (English, German,
-Spanish, Japanese, Simplified Chinese), English otherwise.
+Spanish, Croatian, Japanese, Simplified Chinese), English otherwise.
 
 ## Use it
 
