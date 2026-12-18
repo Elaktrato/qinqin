@@ -96,6 +96,10 @@ jobs:
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
           mkdir -p "$RUNNER_TEMP/gaps"
           mv "$RUNNER_TEMP/packs/gaps.tsv" "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/gaps/"
+          # gaps.tsv in the log too (gzip, base64, between markers): some sandboxes can read job logs but not artifacts.
+          echo '--- gaps.tsv.gz.b64 begin ---'
+          gzip -9n < "$RUNNER_TEMP/gaps/gaps.tsv" | base64
+          echo '--- gaps.tsv.gz.b64 end ---'
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server

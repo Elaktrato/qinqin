@@ -6,7 +6,7 @@ A workspace is one study space with its own language, decks, cards, study histor
 
 - The name is optional, unique per language ("Another workspace of this language already has that name"), at most 40 characters, and may not contain control or invisible characters (joiners and emoji tag sequences are allowed).
 - Without a name a workspace shows its language; several unnamed workspaces of one language are numbered ("Chinese", "Chinese 2").
-- The workspace menu, the phone drawer and Settings show a flag per language: China for `zh`, Japan for `ja`, Spain for `es`, a globe for every other language. A single unnamed workspace shows only its flag.
+- The workspace menu, the phone drawer and Settings show a flag per language: China for `zh`, Japan for `ja`, Spain for `es`, Germany for `de`, a globe for every other language. A single unnamed workspace shows only its flag.
 
 ## Default workspaces
 

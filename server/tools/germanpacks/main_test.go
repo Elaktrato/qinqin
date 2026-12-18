@@ -79,8 +79,8 @@ func TestBuildFrequencyAndGaps(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	// haus+häuser = 600, macht+machen = 500, tom 50, kinder 40, geht 30; ich and xyzzy match no lemma.
-	if want := "term,reading,rank\nHaus,,1\nmachen,,2\nTom,,3\nKind,,4\ngehen,,5\n"; string(freq) != want {
+	// haus+häuser = 600, macht+machen = 500, kinder 40, geht 30; ich and xyzzy match no lemma, Tom is a name.
+	if want := "term,reading,rank\nHaus,,1\nmachen,,2\nKind,,3\ngehen,,4\n"; string(freq) != want {
 		t.Errorf("freq.csv:\n%s\nwant:\n%s", freq, want)
 	}
 	f, err := os.Open(filepath.Join(out, "gaps.tsv"))

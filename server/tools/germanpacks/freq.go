@@ -10,21 +10,20 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"qinqin/internal/lemma"
 )
 
-// lowerIndex maps a lower-cased form or headword to the lemmas it may be.
-func (lx *lexicon) lowerIndex() map[string][]string {
+// formIndex maps a form, as written, to the lemmas it is a form of: the
+// inflection tables and the pages of inflected forms.
+func (lx *lexicon) formIndex() map[string][]string {
 	idx := map[string][]string{}
-	add := func(k, w string) {
-		k = strings.ToLower(k)
-		if !slices.Contains(idx[k], w) {
-			idx[k] = append(idx[k], w)
+	add := func(f, w string) {
+		if !slices.Contains(idx[f], w) {
+			idx[f] = append(idx[f], w)
 		}
-	}
-	for _, w := range lx.order {
-		add(w, w)
 	}
 	for _, w := range lx.order {
 		for _, f := range lx.lemmas[w].allForms {
@@ -39,6 +38,70 @@ func (lx *lexicon) lowerIndex() map[string][]string {
 		}
 	}
 	return idx
+}
+
+// usable reports whether a lemma may take a corpus count or a sentence:
+// not an abbreviation or a name alone, not written in capitals only (DAS,
+// ES).
+func (lx *lexicon) usable(w string) bool {
+	l := lx.lemmas[w]
+	if l == nil || onlyNames(l) {
+		return false
+	}
+	return utf8.RuneCountInString(w) < 2 || strings.ToUpper(w) != w || strings.ToLower(w) == w
+}
+
+// caseKeys is the spellings a word may stand for: itself, and the
+// capitalised form of a lower-case word (a noun in a lower-case list) or
+// the lower-case form of a capitalised one (a sentence start).
+func caseKeys(word string) []string {
+	keys := []string{word}
+	r, n := utf8.DecodeRuneInString(word)
+	switch {
+	case n == 0:
+		return nil
+	case unicode.IsLower(r):
+		keys = append(keys, string(unicode.ToUpper(r))+word[n:])
+	case unicode.IsUpper(r):
+		keys = append(keys, string(unicode.ToLower(r))+word[n:])
+	}
+	return keys
+}
+
+// lemmasOf is the lemmas a word may be: a headword spelled so (or with the
+// first letter's case changed), else a listed form, else a form the rule
+// table leads to a headword.
+func (lx *lexicon) lemmasOf(word string, idx map[string][]string, rules *lemma.Table) []string {
+	keys := caseKeys(word)
+	var out []string
+	add := func(ws ...string) {
+		for _, w := range ws {
+			if lx.usable(w) && !slices.Contains(out, w) {
+				out = append(out, w)
+			}
+		}
+	}
+	for _, k := range keys {
+		add(k)
+	}
+	if len(out) > 0 {
+		return out
+	}
+	for _, k := range keys {
+		add(idx[k]...)
+	}
+	if len(out) > 0 || rules == nil {
+		return out
+	}
+	for _, k := range keys {
+		for _, c := range rules.Deinflect(k) {
+			add(c.Form)
+		}
+		if len(out) > 0 {
+			return out
+		}
+	}
+	return out
 }
 
 // ranked is a lemma with its summed corpus count.
@@ -70,7 +133,7 @@ func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *le
 			st.bad++
 			continue
 		}
-		ws := lx.lemmasOf(f[0], idx, rules)
+		ws := lx.lemmasOf(strings.ToLower(f[0]), idx, rules)
 		if len(ws) == 0 {
 			st.unmapped++
 			continue
@@ -86,30 +149,6 @@ func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *le
 	}
 	slices.SortFunc(out, func(a, b ranked) int { return cmp.Or(cmp.Compare(b.count, a.count), cmp.Compare(a.word, b.word)) })
 	return out, st
-}
-
-// lemmasOf is the lemmas a lower-case word may be: from the index, else
-// from the rule table's candidates that are lemmas.
-func (lx *lexicon) lemmasOf(word string, idx map[string][]string, rules *lemma.Table) []string {
-	word = strings.ToLower(word)
-	if ws := idx[word]; len(ws) > 0 {
-		return ws
-	}
-	if rules == nil {
-		return nil
-	}
-	var out []string
-	for _, c := range rules.Deinflect(word) {
-		for _, w := range idx[c.Form] {
-			if strings.ToLower(w) == c.Form && !slices.Contains(out, w) {
-				out = append(out, w)
-			}
-		}
-		if len(out) > 0 {
-			return out
-		}
-	}
-	return out
 }
 
 // freqCSV is the frequency pack's freq.csv: term,reading,rank with an

@@ -283,14 +283,18 @@ func formKind(pos string, tags []string) string {
 	}
 	switch pos {
 	case "verb":
+		// The overview table tags its cells with the tense and mood only
+		// ("present", "past"), not always the person.
 		switch {
 		case has("participle-2"), has("participle", "perfect"), has("past", "participle"):
 			return kindParticiple
-		case has("subjunctive-ii", "first-person", "singular"):
+		case has("imperative"), has("participle"), has("infinitive"):
+			return ""
+		case has("subjunctive-ii"):
 			return kindSubjunctive
-		case has("past", "first-person", "singular"):
+		case has("past"):
 			return kindPast
-		case has("present", "third-person", "singular"), has("present", "second-person", "singular"):
+		case has("present"):
 			return kindPresent
 		}
 	case "noun":
@@ -318,7 +322,7 @@ func translations(ts []wTranslation, lang, prefix string, other map[string]int) 
 			}
 			continue
 		}
-		w := cleanText(t.Word)
+		w := cleanTranslation(t.Word)
 		if w == "" || len(w) > maxGlossBytes {
 			continue
 		}
@@ -381,6 +385,15 @@ func singleWord(s string) bool {
 }
 
 var spaceRun = regexp.MustCompile(`\s+`)
+
+// germanNotes are German labels the extract sometimes leaves inside a
+// translation ("čovjek kein Plural"): they are cut out.
+var germanNotes = regexp.MustCompile(`(?i)\b(kein Plural|nur Plural|nur Singular|Plural|Singular|umgangssprachlich|ugs\.|veraltet|selten|regional|österreichisch|schweizerisch)(\b|$)`)
+
+// cleanTranslation is a translation without German labels.
+func cleanTranslation(s string) string {
+	return cleanText(germanNotes.ReplaceAllString(cleanText(s), ""))
+}
 
 // cleanText drops control and bidi characters and collapses white space.
 func cleanText(s string) string {

@@ -11,7 +11,7 @@ export interface LanguageInfo {
 	hasDictionary: boolean;
 }
 
-export type FlagKind = 'cn' | 'jp' | 'es' | 'globe';
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'globe';
 
 /** primarySubtag returns the lowercased language part of a code (`zh` of `zh-TW`). */
 function primarySubtag(code: string): string {
@@ -37,6 +37,8 @@ export function flagFor(code: string): FlagKind {
 			return 'jp';
 		case 'es':
 			return 'es';
+		case 'de':
+			return 'de';
 		default:
 			return 'globe';
 	}

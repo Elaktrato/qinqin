@@ -5,6 +5,7 @@ import (
 	"io"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strings"
 
@@ -73,6 +74,8 @@ func build(c buildConfig, out io.Writer) error {
 	}
 	fmt.Fprintf(&rep, "\n## %s\n\n- %d words, %d senses, %d Croatian glosses, %d form lines\n", idDictionary, ds.entries, ds.senses, ds.glosses, ds.formLines)
 	rep.WriteString("\n" + sample(lines, 40))
+	rep.WriteString("\nGlosses that may hold other text (brackets, digits, capitals inside), the first 60:\n\n")
+	rep.WriteString(oddGlosses(lines, 60))
 	m := dictionaryManifest(c.version)
 	if err := writePack(filepath.Join(c.out, idDictionary), m, map[string][]byte{
 		"dictionary.json": data,
@@ -82,7 +85,7 @@ func build(c buildConfig, out io.Writer) error {
 		return err
 	}
 
-	idx := lx.lowerIndex()
+	idx := lx.formIndex()
 	if c.freq != "" {
 		fr, closeFn, err := openMaybeGzip(c.freq)
 		if err != nil {
@@ -141,8 +144,16 @@ func build(c buildConfig, out io.Writer) error {
 		}
 	}
 
-	rep.WriteString("\n## Form tags read (part of speech|tags: count, the 60 most common)\n\n")
-	rep.WriteString(topTags(lx.stats.formTags, 60))
+	rep.WriteString("\n## Form tags read (part of speech|tags: count, the 25 most common of each)\n\n")
+	for _, pos := range []string{"verb", "noun", "adj"} {
+		sub := map[string]int{}
+		for k, n := range lx.stats.formTags {
+			if strings.HasPrefix(k, pos+"|") {
+				sub[k] = n
+			}
+		}
+		rep.WriteString(topTags(sub, 25))
+	}
 	fmt.Fprint(out, rep.String())
 	return os.WriteFile(filepath.Join(c.out, "REPORT.md"), []byte(rep.String()), 0o644)
 }
@@ -184,6 +195,24 @@ func sample(lines []dictLine, n int) string {
 		b.Write(j)
 	}
 	b.WriteString("```\n")
+	return b.String()
+}
+
+var oddGloss = regexp.MustCompile(`[\[\]()0-9=]|\S\p{Lu}| \p{Lu}`)
+
+// oddGlosses lists up to n glosses of translated words that oddGloss
+// matches, with their word.
+func oddGlosses(lines []dictLine, n int) string {
+	var b strings.Builder
+	k := 0
+	for _, l := range lines {
+		for _, g := range l.Glosses {
+			if k < n && !strings.Contains(g, "„") && oddGloss.MatchString(g) {
+				fmt.Fprintf(&b, "- %s: %s\n", l.Written, g)
+				k++
+			}
+		}
+	}
 	return b.String()
 }
 

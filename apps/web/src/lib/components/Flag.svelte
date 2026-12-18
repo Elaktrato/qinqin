@@ -51,6 +51,10 @@
 	{:else if kind === 'es'}
 		<rect width="30" height="20" fill="#aa151b" />
 		<rect y="5" width="30" height="10" fill="#f1bf00" />
+	{:else if kind === 'de'}
+		<rect width="30" height="20" fill="#000000" />
+		<rect y="6.67" width="30" height="6.67" fill="#dd0000" />
+		<rect y="13.33" width="30" height="6.67" fill="#ffce00" />
 	{:else}
 		<g fill="none" stroke="currentColor" stroke-width="1.4">
 			<circle cx="15" cy="10" r="8.3" />

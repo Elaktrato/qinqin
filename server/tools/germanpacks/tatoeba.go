@@ -95,30 +95,18 @@ func tokens(s string) []string {
 	return strings.FieldsFunc(s, func(r rune) bool { return !unicode.IsLetter(r) && r != '-' })
 }
 
-// sentenceLemmas is the lemmas a sentence's words are forms of: a word as
-// written is a headword or a listed form, else its lower-case form is
-// (sentence start, nouns), else the rule table leads to one.
+// sentenceLemmas is the lemmas a sentence's words are forms of
+// (lemmasOf).
 func (lx *lexicon) sentenceLemmas(text string, idx map[string][]string, rules *lemma.Table) []string {
 	var out []string
-	add := func(ws ...string) {
-		for _, w := range ws {
-			if l := lx.lemmas[w]; l != nil && !slices.Equal(l.pos, []string{"name"}) && !slices.Contains(out, w) {
-				out = append(out, w)
-			}
-		}
-	}
 	for _, t := range tokens(text) {
-		t = strings.Trim(t, "-")
-		if t == "" {
+		if t = strings.Trim(t, "-"); t == "" {
 			continue
 		}
-		switch {
-		case lx.lemmas[t] != nil:
-			add(t)
-		case len(lx.formOf[t]) > 0:
-			add(lx.formOf[t]...)
-		default:
-			add(lx.lemmasOf(t, idx, rules)...)
+		for _, w := range lx.lemmasOf(t, idx, rules) {
+			if !slices.Contains(out, w) {
+				out = append(out, w)
+			}
 		}
 	}
 	return out
