@@ -1,6 +1,6 @@
 # Translating qinqin
 
-qinqin's interface speaks English, German, Spanish, Japanese and Simplified Chinese (`zh-Hans`). Every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a reviewed translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
+qinqin's interface speaks English, German, Spanish, Croatian, Japanese and Simplified Chinese (`zh-Hans`). Every string the web app shows comes from one message catalogue, so adding a language is a new catalogue folder and a reviewed translation — no code changes. Each person chooses their language in Settings → Account (Language, Interface language; "Browser default" follows the browser), and each workspace may choose its own in Settings → Workspaces (Interface language; "Use my account setting" is the default); the server's mails follow the same settings. The exact rules are `docs/contracts/i18n/README.md`; this page is the translator's summary.
 
 ## Adding a language
 
@@ -12,7 +12,7 @@ qinqin's interface speaks English, German, Spanish, Japanese and Simplified Chin
 
 Each translated language keeps a glossary, a review history and a per-string review record in `docs/i18n/<lang>/` (`GLOSSARY.md`, `REVIEW.md`, `reviewed.json`).
 
-No machine bulk translation is committed unreviewed: by someone who reads the language, or, where nobody is available, by agents acting as native teachers, which the language's `docs/i18n/<lang>/REVIEW.md` then says plainly (German, Spanish, Japanese and Simplified Chinese have only agent reviews so far). Product names, dictionary and pack names, licences, attributions and book data are never translated.
+No machine bulk translation is committed unreviewed: by someone who reads the language, or, where nobody is available, by agents acting as native teachers, which the language's `docs/i18n/<lang>/REVIEW.md` then says plainly (German, Spanish, Croatian, Japanese and Simplified Chinese have only agent reviews so far). Product names, dictionary and pack names, licences, attributions and book data are never translated.
 
 ## Translating on Weblate
 
@@ -20,7 +20,7 @@ People who read a language translate and review on qinqin's [Weblate](https://ho
 
 A string is *translated* when someone wrote it and *approved* when a reviewer of that language confirmed it. Agent translations already in the repository arrive as translated, not approved, so a reviewer can work through a language with Weblate's "Translated, not approved" filter (or `list` below).
 
-Before you translate, read the language's `docs/i18n/<lang>/GLOSSARY.md`: it fixes the recurring terms (and the tone, such as `tú` in Spanish). Keep every `{argument}` and `<tag>`, and give each plural exactly your language's categories (Weblate's ICU check and the catalogue tests both say when one is off).
+Before you translate, read the language's `docs/i18n/<lang>/GLOSSARY.md`: it fixes the recurring terms (and the tone, such as `tú` in Spanish or `ti` in Croatian). Keep every `{argument}` and `<tag>`, and give each plural exactly your language's categories (Weblate's ICU check and the catalogue tests both say when one is off).
 
 ### Setting up the Weblate project (maintainer, once)
 

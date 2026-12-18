@@ -28,6 +28,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
+  choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for
+  the journal's AI. Translated and reviewed by AI agents acting as native teachers; no person has reviewed it yet
+  (`docs/i18n/hr/`).
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -172,7 +177,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   settings) instead of always in English.
 - **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
   settings, the journal, translation practice and **Check my understanding** explain in your interface language
-  (German, Spanish, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
+  (German, Spanish, Croatian, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
 - **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
   „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
   (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).

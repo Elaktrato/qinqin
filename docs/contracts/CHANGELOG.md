@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Croatian (contract 223)
+
+- **`hr` is an explanation language** (`journal/entries.json` `explanationLanguages`, server
+  `journal.ExplanationLanguages`): the journal, translation practice and the comprehension check accept
+  `explanationLanguage: "hr"`, and with nothing stored a Croatian interface defaults to it. The interface catalogues
+  now include `hr` (`interfaceLanguages`, `i18n/README.md`).
+
 ## The dictionary needs a session (contract 222)
 
 - **Thirteen dictionary reads are no longer public** (`auth/permissions.json`, `access: user`): `GET /api/entries/{id}`,

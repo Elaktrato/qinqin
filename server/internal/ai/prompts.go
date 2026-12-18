@@ -9,7 +9,7 @@ import (
 
 // languageNames maps the codes the app uses to English names for prompts.
 var languageNames = map[string]string{
-	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "it": "Italian",
+	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "hr": "Croatian", "it": "Italian",
 	"pt": "Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",
 }
