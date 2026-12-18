@@ -343,6 +343,14 @@
 {/key}
 
 <style>
+	/* The scrollbar's room is kept while a page is shorter than the window: a page that grew past the window once its
+	   data came in otherwise moved the whole layout, the bar included, sideways by the scrollbar's width as it
+	   appeared (a click aimed a moment before missed). Overlay scrollbars (phones) take no room either way. Here,
+	   not in app.css, which the browser add-on's small pages share. */
+	:global(html) {
+		scrollbar-gutter: stable;
+	}
+
 	/* The frame (#99, design §9 frame A): the window frame in --chrome holds
 	   the bar; the page is a raised --panel inset 0.5rem with large corners.
 	   The page scrolls with the window (not inside the panel), so find in

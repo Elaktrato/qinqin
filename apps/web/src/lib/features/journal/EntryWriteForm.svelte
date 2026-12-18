@@ -94,7 +94,7 @@
 				count: formatNumber(chars),
 				status: draft.saveState === 'error' ? draft.saveError : saveStatusText(draft.saveState)
 			})
-		: formatNumber(chars)}
+		: ''}
 </p>
 {#if draft.saveState === 'error'}
 	<Button variant="plain" onclick={() => void draft.flush()}>{t('journal.editor.save')}</Button>

@@ -663,6 +663,19 @@ describe('the Dictionary views (#361)', () => {
 		expect(screen.queryByRole('radiogroup')).toBeNull();
 	});
 
+	it('a toned pinyin word over capped results says only those were checked, not "the first 50 shown"', async () => {
+		searchMock.mockResolvedValue([
+			zhHit(1, '事实', 'word', 'shi4 shi2'),
+			zhHit(2, '逝世', 'word', 'shi4 shi4'),
+			...Array.from({ length: 48 }, (_, i) => zhHit(100 + i, `s${i}`, 'word', 'shi2 shi4'))
+		]);
+		setUrl('/search?q=shi4shi2');
+		render(Page, { context: ctx.context });
+		await screen.findByRole('heading', { name: /Words · 1/ });
+		expect(screen.getByText(/Only the first 50 dictionary results were checked/)).toBeTruthy();
+		expect(screen.queryByText(/Showing the first 50 results/)).toBeNull();
+	});
+
 	it('the My notes tab shows your own results, not the dictionary list', async () => {
 		searchMock.mockResolvedValue([zhHit(3, '故乡', 'word', 'gu4 xiang1')]);
 		setUrl('/search?q=gu&kind=notes');
