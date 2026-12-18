@@ -73,8 +73,8 @@ func caseKeys(word string, start bool) []string {
 }
 
 // lemmasOf is the lemmas a word may be, from the first spelling
-// (caseKeys) that gives any: a headword spelled so, else a listed form,
-// else a form the rule table leads to a headword. Only usable lemmas
+// (caseKeys) that gives any: a headword spelled so or a listed form, else
+// a form the rule table leads to a headword. Only usable lemmas
 // count.
 func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, rules *lemma.Table) []string {
 	keys := caseKeys(word, start)
@@ -90,8 +90,6 @@ func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, ru
 		if add(k); len(out) > 0 {
 			return out
 		}
-	}
-	for _, k := range keys {
 		if add(idx[k]...); len(out) > 0 {
 			return out
 		}

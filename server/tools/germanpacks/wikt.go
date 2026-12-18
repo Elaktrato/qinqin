@@ -253,7 +253,7 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		if e.Pos == "verb" || e.Pos == "noun" || e.Pos == "adj" {
 			lx.stats.formTags[e.Pos+"|"+strings.Join(f.Tags, ",")]++
 		}
-		if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") {
+		if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") || !slices.ContainsFunc(f.Tags, isInflectionTag) {
 			continue
 		}
 		if !slices.Contains(l.allForms, form) {
@@ -268,6 +268,14 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		}
 	}
 }
+
+// inflectionTags mark a form of an inflection table; a form without one
+// (a language code such as "war" listed on Waray) is not indexed.
+var inflectionTags = []string{"nominative", "genitive", "dative", "accusative", "singular", "plural", "present", "past",
+	"participle", "participle-2", "subjunctive", "subjunctive-i", "subjunctive-ii", "imperative", "comparative",
+	"superlative", "positive", "infinitive", "first-person", "second-person", "third-person"}
+
+func isInflectionTag(t string) bool { return slices.Contains(inflectionTags, t) }
 
 // formKind names the forms a learner looks up and the rule table may not
 // reach: the participle, past and stem-changed present of verbs, the
