@@ -2,9 +2,12 @@
 	// Settings → Appearance (design §7): mode, a theme and an accent per
 	// light/dark slot, corners, spacing and the hanzi font; then Reading (#234):
 	// text sizes, the Latin font, line, letter and word spacing, contrast and
-	// the reader's reading ruler. Every change
-	// paints right away (a preview through the theme store); Save writes the
-	// user-global `appearance` row; leaving unsaved returns to the saved look.
+	// the reader's reading ruler. Every change paints right away and is saved
+	// to the user-global `appearance` row as it is made (owner report
+	// 2026-12-18: on the phone the Save button sat far below the themes, so
+	// Back after picking one quietly returned to the old theme). Saves run one
+	// at a time, each of the newest choice; leaving while one runs keeps the
+	// new look painted until it lands. A failed save says so and offers Try again.
 	// Settings → Appearance and Easier reading (#366, the SettingsAppearance and SettingsAccess boards): the choices
 	// are the library's underline choices and switches; the theme and accent pickers draw each theme's own colours.
 	import { onDestroy } from 'svelte';
@@ -88,6 +91,10 @@
 	let busy = $state(false);
 	let status = $state('');
 	let error = $state('');
+	// Another change came in while a save ran: the loop saves the newest draft once more.
+	let again = false;
+	// The page closed: the preview goes once no save is under way any more.
+	let leaving = false;
 
 	// Until the person edits, the form follows the saved row (it may arrive
 	// after the page opened, or change from another device).
@@ -157,6 +164,7 @@
 		status = '';
 		error = '';
 		store.setPreview(previewOf(next, slot));
+		void save();
 	}
 
 	function slotTheme(slot: Slot) {
@@ -174,37 +182,51 @@
 		update({ ...draft, [slot]: { ...draft[slot], accent: key } }, slot);
 	}
 
+	/**
+	 * save writes what the draft changed against the saved row; while one save runs, a newer change waits and is saved
+	 * next (one write at a time, always of the newest draft). Not before the saved row has loaded: then the change is
+	 * only tried out (the notLoaded hint says so).
+	 */
 	async function save(): Promise<void> {
+		if (busy) {
+			again = true;
+			return;
+		}
+		if (!store.rowLoaded) return;
 		busy = true;
 		error = '';
-		status = '';
 		try {
-			await store.save(changeFrom(draft, store.appearance));
-			touched = false;
-			editing = null;
-			store.setPreview(null);
+			do {
+				again = false;
+				const change = changeFrom(draft, store.appearance);
+				if (Object.keys(change).length > 0) await store.save(change);
+			} while (again);
 			status = t('settings.appearance.saved');
+			// The form follows the saved row again (another device's change) unless a change waits; the saved row is
+			// painted (and kept as this device's last look) unless a slot other than the one in use is being shown.
+			if (!isDirty(draft, store.appearance)) {
+				touched = false;
+				if (editing === null) store.setPreview(null);
+			}
 		} catch {
+			again = false;
+			status = '';
 			error = t('settings.appearance.saveFailed');
 		} finally {
 			busy = false;
+			if (leaving) store.setPreview(null);
 		}
-	}
-
-	function discard(): void {
-		touched = false;
-		editing = null;
-		draft = copy(store.appearance);
-		store.setPreview(null);
-		error = '';
-		status = t('settings.appearance.discarded');
 	}
 
 	function reset(): void {
 		update(copy(DEFAULT_APPEARANCE), null);
 	}
 
-	onDestroy(() => store.setPreview(null));
+	onDestroy(() => {
+		leaving = true;
+		// A save under way paints its choice when it lands; until then the preview keeps it on screen.
+		if (!busy) store.setPreview(null);
+	});
 </script>
 
 <!-- One heading only: the screen's own (PageHead). Appearance (`part` look, the SettingsAppearance board) and Easier
@@ -428,16 +450,15 @@
 	{#if !store.rowLoaded}
 		<p class="hint">{t('settings.appearance.notLoaded')}</p>
 	{/if}
-	<Button variant="primary" wide {busy} disabled={!dirty || !store.rowLoaded} onclick={save}>
-		{busy ? t('settings.appearance.saving') : t('settings.appearance.save')}
-	</Button>
-	<!-- Always in the DOM, so the save and discard results are announced. -->
-	<p class="status" role="status">{status}</p>
-	{#if error}<p class="error" role="alert">{error}</p>{/if}
-	<ActionPair
-		quiet={{ label: t('settings.appearance.reset'), disabled: busy, onclick: reset }}
-		danger={dirty ? { label: t('settings.appearance.discard'), disabled: busy, onclick: discard } : undefined}
-	/>
+	<!-- Always in the DOM, so each save is announced. -->
+	<p class="status" role="status">{busy ? t('settings.appearance.saving') : status}</p>
+	{#if error}
+		<p class="error" role="alert">{error}</p>
+		<Button variant="primary" wide disabled={!dirty || !store.rowLoaded} onclick={save}>
+			{t('common.action.retry')}
+		</Button>
+	{/if}
+	<ActionPair quiet={{ label: t('settings.appearance.reset'), onclick: reset }} />
 </div>
 
 <style>

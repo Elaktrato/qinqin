@@ -4,7 +4,7 @@ How qinqin looks is yours to choose: a colour theme for light and one for dark, 
 
 ## Where to change it
 
-- **Settings → Appearance and layout** (`/settings?tab=appearance`) holds the look: mode, themes, accents, the water, corners, spacing and the hanzi and kanji font; its row **Easier reading** (`/settings?tab=access`) holds the reading settings below. Each screen saves the whole choice with **Save**; **Reset to defaults** and **Discard changes** are text at the bottom.
+- **Settings → Appearance and layout** (`/settings?tab=appearance`) holds the look: mode, themes, accents, the water, corners, spacing and the hanzi and kanji font; its row **Easier reading** (`/settings?tab=access`) holds the reading settings below. Each change is saved as you make it; **Reset to defaults** is text at the bottom.
 - **Theme** in the account menu (your avatar, top right; in the phone drawer at the bottom) is a quick switch: it opens a list of the themes of the mode you see right now, each with a small swatch of its colours, plus **Appearance settings…**. Picking one saves it at once and keeps your accent when the new theme offers it. **Back** (or the left arrow key) returns to the account menu; Escape closes it.
 
 ## Mode, light theme and dark theme
@@ -53,16 +53,16 @@ Settings for reading comfort, for example with dyslexia or low vision (#234), on
 
 This device remembers your last sizes and spacing, so the app starts at your text size even before your account has loaded.
 
-## Preview, Save and Reset
+## Preview, saving and Reset
 
-Every change shows at once, across the whole app, and the **Preview** shows body text, secondary text, hanzi and kanji samples, the primary action, the four grade colours, the reader's word marks and a Chinese sentence with its pinyin and translation at your reading settings. **Save** keeps the change ("Appearance saved."); **Discard changes** goes back to your saved look; **Reset to defaults** puts back the System mode, qinqin Day and qinqin Night with their accents, soft corners, comfortable spacing, Sans and the standard reading settings (save to keep it). If you leave the tab without saving, the app returns to your saved look. Saving only writes what you changed, so a change made meanwhile on another device is not overwritten.
+Every change shows at once, across the whole app, and the **Preview** shows body text, secondary text, hanzi and kanji samples, the primary action, the four grade colours, the reader's word marks and a Chinese sentence with its pinyin and translation at your reading settings. Each change is saved to your account as you make it ("Appearance saved."), so going back right after picking a theme keeps it; quick changes are saved one after the other, the last one last. **Reset to defaults** puts back the System mode, qinqin Day and qinqin Night with their accents, soft corners, comfortable spacing, Sans and the standard reading settings, and saves them. While you pick a theme for the slot your device does not use now (a dark theme on a light device), the page shows that slot; leaving the page returns to the mode in use. If a save fails the page says so and offers **Try again**; your choice stays on screen until you leave. Saving only writes what you changed, so a change made meanwhile on another device is not overwritten.
 
 A theme switch you make fades the colours over briefly; with reduced motion asked for by your system it changes at once.
 
 ## What happens when...
 
 - **The theme list cannot be loaded**: the page says so and offers only the built-in qinqin Day and qinqin Night.
-- **Your saved appearance has not loaded yet**: you can try changes out, but cannot save them until it has.
+- **Your saved appearance has not loaded yet**: you can try changes out, but they are not saved, and leaving the page returns to your last look.
 - **An administrator removes a theme pack** you used: you see your mode's default theme (qinqin Day or qinqin Night) instead; your choice is kept and comes back if the pack is installed again.
 - **You open the app offline or before it has loaded**: this device remembers the colours you last used, so the app starts in your theme; a device that never saw your theme starts in qinqin Day or qinqin Night. Two accounts on one browser share that memory, so the second may see the first one's colours for a moment.
 

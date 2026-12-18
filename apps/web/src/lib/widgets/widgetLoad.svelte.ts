@@ -12,14 +12,17 @@ import { keepValue, keptValue } from './homeData';
 /**
  * The widgets whose last value is also kept on the device for the user (#485; homeData.ts, removed at sign-out): a
  * start of the app shows it at once instead of a loading line, and the first load replaces it. Home's head and the
- * Home widgets whose load waits for the server (the activity counts) or counts a goal; their values are small plain
- * data (a widget that holds cards or reviews is not kept).
+ * Home widgets whose load waits for the server (the activity counts) or counts a goal or the summary numbers, and the
+ * count on Study all; their values are small plain data (a widget that holds cards or reviews is not kept). Each keeps
+ * the last few workspaces (homeData.ts KEPT_SCOPES), so a switch after a restart does not blank and refill Home.
  */
 export const KEPT_ON_DEVICE: ReadonlySet<string> = new Set([
 	'home-head',
 	'weekly-summary',
 	'activity-heatmap',
-	'daily-goal'
+	'daily-goal',
+	'summary-numbers',
+	'study-all-count'
 ]);
 
 /** The key of a widget's value in one scope (a workspace id, or a widget's own scope string). */

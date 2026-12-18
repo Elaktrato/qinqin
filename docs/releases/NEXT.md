@@ -28,6 +28,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
+  any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
+  returned to the old one.
+- **Home no longer flickers when you switch workspaces.** The start card ("How would you like to start?") and the
+  count on **Study all** stay put while they are worked out again, and the app keeps Home's last numbers for each of
+  your recent workspaces (not only the last one), so after a restart, switching to another workspace shows its streak,
+  goal and summary at once instead of an empty page that fills in.
+
 - **Leech rescue.** A card you keep failing can now get something other than more reviews: **Rescue it** after the
   leech line in a session, or the leech's panel in the card browser, offers a memory hook written by your AI provider
   (kept as your note on the word), cards for the word's characters, a rest of 3, 7 or 14 days, or a fresh start

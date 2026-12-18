@@ -1,5 +1,6 @@
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { tick } from 'svelte';
 import { testContext, type TestContext } from '#lib/testing/context.ts';
 
 vi.mock('$app/navigation', () => ({ goto: vi.fn(() => Promise.resolve()) }));
@@ -70,6 +71,24 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('the start offer on Home (#225, #358 StartOffer board)', () => {
+	it('stays up while it is decided again, and a switch back shows it at once (no flicker on Home)', async () => {
+		const ja = { id: 2, language: 'ja', name: 'ja', settings: {} } as never;
+		const zh = { id: 1, language: 'zh', name: 'zh', settings: {} } as never;
+		ctx.session.workspaces.set({ list: [zh, ja], current: zh });
+		render(StartOffer, { context: ctx.context });
+		await screen.findByTestId('start-offer');
+		// The next decisions never answer: what shows is what was there before.
+		vi.mocked(loadStudyHistory).mockReturnValue(new Promise(() => {}));
+		ctx.session.workspaces.select(2);
+		await tick();
+		// Nothing was decided for the Japanese workspace yet: no offer.
+		expect(screen.queryByTestId('start-offer')).toBeNull();
+		ctx.session.workspaces.select(1);
+		await tick();
+		// The Chinese one shows what was decided for it at once while it is decided again.
+		expect(screen.getByTestId('start-offer').textContent).toContain('Chinese · new workspace');
+	});
+
 	it('asks how to start: the course, the Starter words, finding your place or the levels you know; Start goes that way', async () => {
 		render(StartOffer, { context: ctx.context });
 		const offer = await screen.findByTestId('start-offer');

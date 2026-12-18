@@ -13,6 +13,8 @@ import { loadLayout } from './layout';
 import { loadWidgetOptions, parseWidgetOptions } from './options';
 import {
 	forgetHomeCopies,
+	KEPT_SCOPES,
+	keptValue,
 	heldLayout,
 	heldOptions,
 	refreshLayout,
@@ -117,5 +119,33 @@ describe('Home widget values kept on the device (#485)', () => {
 		expect(heldValue(other.session, 'home-head', 7)).toBeUndefined();
 		newSession(ctx, 'signOut');
 		expect(heldValue(ctx.session, 'home-head', 7)).toBeUndefined();
+	});
+
+	it('keeps the last value of each workspace, so a switch after a restart shows it at once', async () => {
+		const { heldValue, holdValue } = await import('./widgetLoad.svelte');
+		holdValue(ctx.session, 'home-head', 7, { streak: 3 });
+		holdValue(ctx.session, 'home-head', 8, { streak: 5 });
+		holdValue(ctx.session, 'home-head', 7, { streak: 4 });
+		newSession(ctx, 'expired');
+		expect(heldValue(ctx.session, 'home-head', 7)).toEqual({ streak: 4 });
+		expect(heldValue(ctx.session, 'home-head', 8)).toEqual({ streak: 5 });
+	});
+
+	it(`keeps at most ${KEPT_SCOPES} workspaces per widget, dropping the one shown longest ago`, async () => {
+		const { heldValue, holdValue } = await import('./widgetLoad.svelte');
+		for (let ws = 1; ws <= KEPT_SCOPES + 1; ws++) holdValue(ctx.session, 'daily-goal', ws, { ws });
+		newSession(ctx, 'expired');
+		expect(heldValue(ctx.session, 'daily-goal', 1)).toBeUndefined();
+		expect(heldValue(ctx.session, 'daily-goal', 2)).toEqual({ ws: 2 });
+		expect(heldValue(ctx.session, 'daily-goal', KEPT_SCOPES + 1)).toEqual({ ws: KEPT_SCOPES + 1 });
+	});
+
+	it('reads a copy written with one scope per widget', () => {
+		localStorage.setItem(
+			'qinqin.home.v1.1',
+			JSON.stringify({ held: { 'home-head': { scope: '7', value: { streak: 2 } } } })
+		);
+		expect(keptValue(ctx.session, 'home-head', '7')).toEqual({ streak: 2 });
+		expect(keptValue(ctx.session, 'home-head', '8')).toBeUndefined();
 	});
 });

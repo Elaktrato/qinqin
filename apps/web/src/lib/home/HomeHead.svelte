@@ -22,7 +22,7 @@
 	import { levelProgress, xpFromReviews } from '#lib/studycore/exp.ts';
 	import { grammarPointStates } from '#lib/studycore/grammarReview.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
-	import { WidgetLoad } from '#lib/widgets/widgetLoad.svelte.ts';
+	import { WidgetLoad, heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 	import {
 		IconTile,
 		LotusMark,
@@ -150,7 +150,19 @@
 
 	// Study all: what Start plans today (the study sheet's own rule), and the quick icons of the members that are on.
 	const planner = createSetupPlanner(session, app, { active: () => workspaceId !== null });
-	const cardsToday = $derived(planner.cardsToday);
+	// The count on Study all: the plan's, or while it is worked out again (a workspace switch, a refresh) the last count
+	// of this workspace, so the badge does not drop out and come back.
+	const cardsToday = $derived.by(() => {
+		const planned = planner.cardsToday;
+		if (planned !== null || workspaceId === null) return planned;
+		const ws = workspaceId;
+		return untrack(() => heldValue<number>(session, 'study-all-count', ws)) ?? null;
+	});
+	$effect(() => {
+		const ws = workspaceId;
+		const planned = planner.cardsToday;
+		if (ws !== null && planned !== null) holdValue(session, 'study-all-count', ws, planned);
+	});
 	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
 	const quick = $derived(
 		membersOf(STUDY_ID, sections).filter((m) => ['courses', 'practice', 'flashcards'].includes(m.id))

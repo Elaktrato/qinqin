@@ -47,10 +47,15 @@ async function setup(
 	installed: InstalledFaces = installedFaces([]),
 	part: 'look' | 'reading' = 'look'
 ): Promise<void> {
+	let stored = row;
 	deps = {
 		fetchThemes: vi.fn(async () => ({ themes: [latte, mocha, nord], packs: [] })),
-		loadRow: vi.fn(async () => row),
-		saveRow: vi.fn(saveRow),
+		// The server: a save is read back by the next read (each save reads the row afresh first).
+		loadRow: vi.fn(async () => stored),
+		saveRow: vi.fn(async (value: unknown) => {
+			await saveRow(value);
+			stored = value;
+		}),
 		storage: () => null,
 		media: () => null,
 		contrastMedia: () => null,
@@ -89,11 +94,11 @@ describe('Settings → Appearance', () => {
 		expect(screen.queryByText(/coming update/)).toBeNull();
 	});
 
-	it("Save is the view's one primary action (#106)", async () => {
+	it('has no Save button: each change saves itself; Reset is quiet text (#106)', async () => {
 		await setup();
-		const save = screen.getByRole('button', { name: 'Save' });
-		expect(primaryActions(document.body)).toEqual([save]);
-		expect(save.className).toContain('primary');
+		expect(screen.queryByRole('button', { name: 'Save' })).toBeNull();
+		expect(screen.queryByRole('button', { name: 'Discard changes' })).toBeNull();
+		expect(primaryActions(document.body)).toEqual([]);
 		expect(screen.getByRole('button', { name: 'Reset to defaults' }).className).toContain('plain');
 	});
 
@@ -144,16 +149,53 @@ describe('Settings → Appearance', () => {
 		}
 	});
 
-	it('previews a change live without saving, and reverts when the page closes unsaved', async () => {
+	it('a picked theme is saved at once, so leaving right after (Back) keeps it', async () => {
+		await setup({ version: 1, mode: 'dark' });
+		const dark = screen.getByRole('group', { name: 'Dark theme' });
+		await fireEvent.click(within(dark).getByRole('radio', { name: 'Nord' }));
+		expect(panel()).toBe('#2e3440');
+		// Leaving before the save has landed: the new theme stays painted, and stays once it is saved.
+		cleanup();
+		expect(panel()).toBe('#2e3440');
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
+		expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ dark: { theme: 'nord', accent: null } }));
+		await waitFor(() => expect(store.preview).toBeNull());
+		expect(panel()).toBe('#2e3440');
+	});
+
+	it('the slot being edited is previewed, even on a light device; leaving paints the mode in use', async () => {
 		await setup();
 		expect(panel()).toBe('#ffffff');
 		const dark = screen.getByRole('group', { name: 'Dark theme' });
 		await fireEvent.click(within(dark).getByRole('radio', { name: 'Nord' }));
-		// The slot being edited is previewed, even on a light device.
 		expect(panel()).toBe('#2e3440');
-		expect(deps.saveRow).not.toHaveBeenCalled();
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
 		cleanup();
+		await waitFor(() => expect(store.preview).toBeNull());
 		expect(panel()).toBe('#ffffff');
+		expect(store.appearance.dark.theme).toBe('nord');
+	});
+
+	it('quick changes are saved one at a time, the newest last', async () => {
+		let release: () => void = () => {};
+		const writes: unknown[] = [];
+		await setup(null, async (value) => {
+			writes.push(value);
+			if (writes.length === 1) await new Promise<void>((resolve) => (release = resolve));
+		});
+		const corners = screen.getByRole('radiogroup', { name: 'Corners' });
+		await fireEvent.click(within(corners).getByRole('radio', { name: 'Sharp' }));
+		await waitFor(() => expect(writes).toHaveLength(1));
+		await fireEvent.click(within(corners).getByRole('radio', { name: 'Round' }));
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'Spacing' })).getByRole('radio', { name: 'Compact' })
+		);
+		// The second and third change wait for the first write.
+		expect(writes).toHaveLength(1);
+		release();
+		await waitFor(() => expect(writes).toHaveLength(2));
+		expect(writes[1]).toEqual(expect.objectContaining({ corners: 'round', spacing: 'compact' }));
+		expect(await screen.findByText('Appearance saved.')).toBeTruthy();
 	});
 
 	it('saves the whole draft to the row (unknown members kept) and announces it', async () => {
@@ -164,9 +206,10 @@ describe('Settings → Appearance', () => {
 		await fireEvent.click(
 			within(screen.getByRole('radiogroup', { name: 'Hanzi and kanji font' })).getByRole('radio', { name: 'Kai' })
 		);
-		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
-		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
-		expect(deps.saveRow).toHaveBeenCalledWith(
+		await waitFor(() =>
+			expect(deps.saveRow).toHaveBeenLastCalledWith(expect.objectContaining({ hanziFont: 'kai' }))
+		);
+		expect(deps.saveRow).toHaveBeenLastCalledWith(
 			expect.objectContaining({ version: 1, spacing: 'compact', hanziFont: 'kai', future: { x: 1 } })
 		);
 		expect(await screen.findByText('Appearance saved.')).toBeTruthy();
@@ -183,21 +226,20 @@ describe('Settings → Appearance', () => {
 		expect(koi.getAttribute('aria-checked')).toBe('false');
 		// The draft is previewed at once: the koi leave the screens behind the page.
 		expect(store.preview?.koi).toBe(false);
-		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
 		expect(deps.saveRow).toHaveBeenCalledWith(
 			expect.objectContaining({ version: 1, koi: false, waterMotion: false })
 		);
 	});
 
-	it('a failed save says so and keeps the draft previewed', async () => {
+	it('a failed save says so, keeps the draft previewed and offers Try again', async () => {
+		let fail = true;
 		await setup(null, async () => {
-			throw new Error('offline');
+			if (fail) throw new Error('offline');
 		});
 		await fireEvent.click(
 			within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' })
 		);
-		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		expect(await screen.findByText('Could not save your appearance. Try again.')).toBeTruthy();
 		expect(
 			within(screen.getByRole('radiogroup', { name: 'Corners' }))
@@ -206,9 +248,14 @@ describe('Settings → Appearance', () => {
 		).toBe('true');
 		expect(root.style.getPropertyValue('--radius')).toBe('4px');
 		expect(store.row).toBeNull();
+		fail = false;
+		await fireEvent.click(screen.getByRole('button', { name: 'Try again' }));
+		expect(await screen.findByText('Appearance saved.')).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Try again' })).toBeNull();
+		expect(store.appearance.corners).toBe('sharp');
 	});
 
-	it('Reset puts the defaults in the draft; Discard returns to the saved choice', async () => {
+	it('Reset puts the defaults back and saves them', async () => {
 		await setup({ version: 1, mode: 'dark', corners: 'round' });
 		await fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
 		expect(
@@ -221,13 +268,9 @@ describe('Settings → Appearance', () => {
 				.getByRole('radio', { name: 'Soft' })
 				.getAttribute('aria-checked')
 		).toBe('true');
-		await fireEvent.click(screen.getByRole('button', { name: 'Discard changes' }));
-		expect(
-			within(screen.getByRole('radiogroup', { name: 'Corners' }))
-				.getByRole('radio', { name: 'Round' })
-				.getAttribute('aria-checked')
-		).toBe('true');
-		expect(deps.saveRow).not.toHaveBeenCalled();
+		await waitFor(() =>
+			expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ mode: 'system', corners: 'soft' }))
+		);
 	});
 
 	it('shows a live preview sample with the grades and the reader marks', async () => {
@@ -253,7 +296,6 @@ describe('Settings → Easier reading (#366, SettingsAccess)', () => {
 		expect(screen.queryByRole('radiogroup', { name: 'Mode' })).toBeNull();
 		expect(screen.getByRole('radiogroup', { name: 'Line spacing' })).toBeTruthy();
 		await fireEvent.click(screen.getByRole('switch', { name: /Reading ruler/ }));
-		await fireEvent.click(screen.getByRole('button', { name: 'Save' }));
 		await waitFor(() =>
 			expect(deps.saveRow).toHaveBeenCalledWith(
 				expect.objectContaining({ version: 1, mode: 'dark', readingRuler: true })
