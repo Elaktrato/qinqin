@@ -176,6 +176,35 @@ describe('Settings → Appearance', () => {
 		expect(store.appearance.dark.theme).toBe('nord');
 	});
 
+	it('a page opened while the last one still saves starts from that save and never writes the old theme back', async () => {
+		let release: () => void = () => {};
+		const writes: Record<string, unknown>[] = [];
+		await setup({ version: 1, mode: 'dark' }, async (value) => {
+			writes.push(value as Record<string, unknown>);
+			if (writes.length === 1) await new Promise<void>((resolve) => (release = resolve));
+		});
+		await fireEvent.click(
+			within(screen.getByRole('group', { name: 'Dark theme' })).getByRole('radio', { name: 'Nord' })
+		);
+		await waitFor(() => expect(writes).toHaveLength(1));
+		cleanup();
+		// Back in (or on to Easier reading) before the save has landed.
+		render(AppearanceSettings, { props: { store, installed: installedFaces([]) }, context: ctx.context });
+		const nord = within(screen.getByRole('group', { name: 'Dark theme' })).getByRole('radio', { name: 'Nord' });
+		expect((nord as HTMLInputElement).checked).toBe(true);
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' })
+		);
+		expect(panel()).toBe('#2e3440');
+		release();
+		await waitFor(() => expect(store.appearance.corners).toBe('sharp'));
+		expect(store.appearance.dark.theme).toBe('nord');
+		expect(writes.at(-1)).toEqual(
+			expect.objectContaining({ corners: 'sharp', dark: { theme: 'nord', accent: null } })
+		);
+		expect(panel()).toBe('#2e3440');
+	});
+
 	it('quick changes are saved one at a time, the newest last', async () => {
 		let release: () => void = () => {};
 		const writes: unknown[] = [];
