@@ -226,8 +226,8 @@ The gloss packs give a dictionary's meanings in a language other than English (`
   **CC BY-SA 3.0**, as the header of the pinned export states. The tool reads the licence from that header at every
   build and refuses anything but a Creative Commons BY-SA licence; it only normalises white space and leaves out
   lines the importer would reject. The pack stays under CC BY-SA 3.0, with `LICENSE` naming and linking the licence
-  and `ATTRIBUTION.md` crediting HanDeDict. 3.0 is below the project's usual floor of CC BY-SA 4.0, as for KanjiVG
-  (below); accepting it for HanDeDict, as was done for KanjiVG, is the project owner's to confirm.
+  and `ATTRIBUTION.md` crediting HanDeDict. 3.0 is below the project's usual floor of CC BY-SA 4.0; the owner accepted
+  it for HanDeDict on 2026-12-18, as for KanjiVG (below).
 
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
