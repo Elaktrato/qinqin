@@ -64,6 +64,9 @@ func rememberSeedChoice(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Ch
 	if err != nil {
 		return err
 	}
+	if marker == packs.SeedRunning {
+		return finishCutSeed(ctx, sqlDB, choice)
+	}
 	if marker != "" && marker != packs.SeedWaiting {
 		return nil
 	}
@@ -72,6 +75,21 @@ func rememberSeedChoice(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Ch
 	}
 	if !choice.All {
 		if err := packs.SaveSeedChoice(ctx, sqlDB, choice); err != nil {
+			return err
+		}
+	}
+	return packs.SetSeedMarker(ctx, sqlDB, packs.SeedDone)
+}
+
+// finishCutSeed marks a first-start seed that was cut short (the marker is
+// still running) done once `qinqin seed` installed everything it wanted:
+// every pack, or the stored choice itself (plain `qinqin seed`, as the log
+// and doctor advise). Setup then stops asking, and the next start does not
+// import the same packs again.
+func finishCutSeed(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Choice) error {
+	if !choice.All {
+		stored, ok, err := packs.StoredSeedChoice(ctx, sqlDB)
+		if err != nil || !ok || stored.String() != choice.String() {
 			return err
 		}
 	}

@@ -99,6 +99,11 @@ const maxFirstSeedBody = 4 << 10
 func (s *adminAPI) firstSeedAnswer(ctx context.Context) (firstSeedAnswer, error) {
 	f := &s.firstSeed
 	out := firstSeedAnswer{SeedOffer: SeedOffer{State: SeedStateOff, Languages: []SeedLanguage{}, Meanings: []SeedMeaning{}}}
+	// Offer under the lock, as the POST does: a run that ends between
+	// reading the marker and reading running would otherwise read as a
+	// failed one (waiting, not running).
+	f.mu.Lock()
+	defer f.mu.Unlock()
 	if f.seeder != nil {
 		offer, err := f.seeder.Offer(ctx)
 		if err != nil {
@@ -106,8 +111,6 @@ func (s *adminAPI) firstSeedAnswer(ctx context.Context) (firstSeedAnswer, error)
 		}
 		out.SeedOffer = offer
 	}
-	f.mu.Lock()
-	defer f.mu.Unlock()
 	if f.running {
 		out.State = SeedStateRunning
 		out.Progress = &seedProgress{Done: f.done, Total: f.total}

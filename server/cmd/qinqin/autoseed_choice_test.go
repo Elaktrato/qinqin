@@ -346,3 +346,30 @@ func TestSeedCommandRemembersTheFirstChoice(t *testing.T) {
 		t.Errorf("a later seed replaced the first choice: %+v", c)
 	}
 }
+
+// A Setup run cut short leaves the marker running; plain `qinqin seed`
+// (the stored choice) or a seed of every pack finishes it, another
+// language does not.
+func TestSeedCommandFinishesACutSeed(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, _ := openTestDB(t)
+	zh := seedchoice.Choice{Languages: []string{"zh"}}
+	if err := packs.SaveSeedChoice(ctx, sqlDB, zh); err != nil {
+		t.Fatal(err)
+	}
+	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedRunning); err != nil {
+		t.Fatal(err)
+	}
+	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedRunning {
+		t.Fatalf("another language: marker %q, want running", m)
+	}
+	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedDone {
+		t.Errorf("the stored choice: marker %q, want done", m)
+	}
+}
