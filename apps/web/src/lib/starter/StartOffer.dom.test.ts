@@ -89,6 +89,17 @@ describe('the start offer on Home (#225, #358 StartOffer board)', () => {
 		expect(screen.getByTestId('start-offer').textContent).toContain('Chinese · new workspace');
 	});
 
+	it('Home opened again decides afresh: a decision held from an earlier visit does not flash up', async () => {
+		render(StartOffer, { context: ctx.context });
+		await screen.findByTestId('start-offer');
+		cleanup();
+		// Since then a first card was made elsewhere; the new decision is on its way.
+		vi.mocked(loadStudyHistory).mockReturnValue(new Promise(() => {}));
+		render(StartOffer, { context: ctx.context });
+		await tick();
+		expect(screen.queryByTestId('start-offer')).toBeNull();
+	});
+
 	it('asks how to start: the course, the Starter words, finding your place or the levels you know; Start goes that way', async () => {
 		render(StartOffer, { context: ctx.context });
 		const offer = await screen.findByTestId('start-offer');

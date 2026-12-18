@@ -45,9 +45,11 @@
 	let choice = $state<string>('');
 	let seq = 0;
 	// The workspace the offer shown is for. While the offer is decided again for the same workspace, it stays as it
-	// is; a switch shows what was decided for the new workspace earlier in the session (held), so Home does not
+	// is; a switch while Home is shown shows what was decided for the new workspace earlier in the session (held), so Home does not
 	// flicker (the offer going and coming back) on every change or workspace switch.
-	let shownFor: number | null = null;
+	// Starts at the workspace open when Home mounts: Home opening decides afresh (nothing held shows, since the person
+	// may have studied elsewhere since); only a switch while Home is shown puts up the held decision.
+	let shownFor: number | null = untrack(() => session.workspaces.current?.id ?? null);
 
 	interface Decided {
 		ways: StartWay[];

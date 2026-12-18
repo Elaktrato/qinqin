@@ -480,7 +480,7 @@
 	<p class="status" role="status">{busy ? t('settings.appearance.saving') : status}</p>
 	{#if error}
 		<p class="error" role="alert">{error}</p>
-		<Button variant="primary" wide disabled={!dirty || !store.rowLoaded} onclick={save}>
+		<Button variant="primary" wide disabled={!store.rowLoaded} onclick={save}>
 			{t('common.action.retry')}
 		</Button>
 	{/if}

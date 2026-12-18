@@ -374,7 +374,8 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			if (running !== null) return running;
 			// The run yields before its first change, so `running` is set before its finally can clear it (a run with
 			// nothing to write would otherwise finish first and leave `running` set for good).
-			const run = (async () => {
+			let run: Promise<void> | null = null;
+			run = (async () => {
 				await Promise.resolve();
 				try {
 					while (queued !== null) {
