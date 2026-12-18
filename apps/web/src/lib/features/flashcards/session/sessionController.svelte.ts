@@ -197,6 +197,8 @@ export class StudySessionController {
 	// after a failure, when the workspace switched them off, and offline.
 	sessionNotes = $state.raw<Map<number, string>>(new Map());
 	grading = $state(false);
+	/** Reveal and grade keys pressed while a grade saved, for the next cards in order (sessionKeys.ts). */
+	heldKeys = $state.raw<KeyboardEvent[]>([]);
 	// The names of the workspace's decks (deck · level on the kind label).
 	deckNames = $state.raw<Map<string, string>>(new Map());
 	// A level session's level, as "JLPT kanji N5".
@@ -490,6 +492,12 @@ export class StudySessionController {
 			);
 		});
 
+		// Keys pressed while the last grade saved (sessionKeys.ts) go to the next card once it is on screen.
+		$effect(() => {
+			if (this.heldKeys.length === 0 || this.grading || this.resolved === null) return;
+			untrack(() => this.releaseHeldKeys());
+		});
+
 		// Prepare the next card while this one shows (#486): load its entry and resolve it, so grading moves straight on.
 		// Not for a showing of the same card or word: its resolution may change with this one's grade.
 		$effect(() => {
@@ -747,4 +755,6 @@ export class StudySessionController {
 		sessionGrading.submitGrade(this, this.#deps, value, source);
 
 	onKeydown = (event: KeyboardEvent): void => sessionKeys.onKeydown(this, this.#deps, event);
+
+	releaseHeldKeys = (): void => sessionKeys.releaseHeldKeys(this, this.#deps);
 }

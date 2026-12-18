@@ -33,7 +33,7 @@
 		type SearchFilters
 	} from '#lib/search/searchFilters.ts';
 	import { builtWithStages, type BuiltWithView } from '#lib/search/builtWithStages.ts';
-	import { resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
+	import { cappedNote, resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
 	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
@@ -643,7 +643,7 @@
 					</section>
 				{/if}
 				{#if hits.length >= RESULT_CAP}
-					<p class="note">{t('search.capped', { count: RESULT_CAP })}</p>
+					<p class="note">{t(cappedNote(view, hits.length), { count: RESULT_CAP })}</p>
 				{/if}
 			{:else}
 				<p class="hint">{hasFilters(filters) ? t('search.enterQueryFiltered') : t('search.enterQuery')}</p>

@@ -48,13 +48,59 @@ export function revealByKey(c: StudySessionController): void {
  * tones), then 1–4 grade. The runner never handles a key before then.
  */
 export function onKeydown(c: StudySessionController, d: SessionDeps, event: KeyboardEvent): void {
-	const shortcuts = d.shortcuts;
 	// The registry refuses held, handled, composing and Ctrl/Meta presses (lib/shortcuts).
 	if (event.defaultPrevented || event.repeat) return;
+	if (holdsKey(c, d, event)) {
+		event.preventDefault();
+		// A copy: the registry refuses a press already handled, and this one is (no scroll, no button press).
+		const { key, code, altKey, shiftKey, ctrlKey, metaKey } = event;
+		c.heldKeys = [...c.heldKeys, new KeyboardEvent('keydown', { key, code, altKey, shiftKey, ctrlKey, metaKey })];
+		return;
+	}
+	handleKey(c, d, event);
+}
+
+/** The most key presses kept while a grade saves: more are typing ahead too far to mean a card. */
+export const HELD_KEYS_MAX = 8;
+
+/**
+ * holdsKey: a reveal or grade key pressed while the last grade still saves, or before the next card is on screen,
+ * belongs to the next card. Dropping it would move every later key one card off (a fast Space, 1, Space, 4 graded
+ * the wrong cards), so it waits in order and releaseHeldKeys replays it once the next card can take it.
+ */
+function holdsKey(c: StudySessionController, d: SessionDeps, event: KeyboardEvent): boolean {
+	const between = c.grading || (c.resolved === null && c.steps.length > 0 && !c.complete);
+	if (!between || c.viewing !== null || c.heldKeys.length >= HELD_KEYS_MAX) return false;
+	if (isInteractive(event.target) && !(event.target instanceof HTMLButtonElement)) return false;
+	if (blocksGradeKeys(event.target)) return false;
+	return d.shortcuts.matches('study.reveal', event) || c.gradeOfKey(event) !== undefined;
+}
+
+/**
+ * releaseHeldKeys replays the held keys one by one while the current card can take them. The controller calls it
+ * once the next card is on screen; a key that starts a grade stops the replay, and the card after it calls it again.
+ * Leaving for an earlier card (Back) or the end of the session forgets them.
+ */
+export function releaseHeldKeys(c: StudySessionController, d: SessionDeps): void {
+	if (c.viewing !== null || c.complete) {
+		c.heldKeys = [];
+		return;
+	}
+	while (c.heldKeys.length > 0 && !c.grading && c.resolved !== null) {
+		const [next, ...rest] = c.heldKeys;
+		c.heldKeys = rest;
+		handleKey(c, d, next);
+	}
+}
+
+/** handleKey runs one key press; a replayed copy has no target, like a press on the page. */
+function handleKey(c: StudySessionController, d: SessionDeps, event: KeyboardEvent): void {
+	const target = event.target;
+	const shortcuts = d.shortcuts;
 	// The leech rescue sheet is open (sessionRescue.ts): its own controls take the keys.
 	if (c.rescueOpen && c.leechCardId !== null) return;
 	// Back (#131): Z steps back, Escape returns; never into a field or a card's input.
-	if (!blocksGradeKeys(event.target)) {
+	if (!blocksGradeKeys(target)) {
 		if (shortcuts.matches('study.back', event) && c.steps.length > 0 && !c.grading) {
 			event.preventDefault();
 			void c.goBack();
@@ -74,7 +120,7 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 	}
 	const viewing = c.viewing;
 	if (viewing !== null) {
-		if (blocksGradeKeys(event.target) || viewing.suspended === true) return;
+		if (blocksGradeKeys(target) || viewing.suspended === true) return;
 		const value = c.gradeOfKey(event);
 		if (value !== undefined) {
 			event.preventDefault();
@@ -89,7 +135,7 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 		// A listening card's front is its sound (#135): P plays it again before the answer too.
 		if (
 			current.item.kind === 'listening' &&
-			!isInteractive(event.target) &&
+			!isInteractive(target) &&
 			shortcuts.matches('study.play', event) &&
 			canSound(c.currentAudio)
 		) {
@@ -100,7 +146,7 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 		// A speaking card (#136) plays its model with P before it is done too.
 		if (
 			current.item.kind === 'speaking' &&
-			!isInteractive(event.target) &&
+			!isInteractive(target) &&
 			shortcuts.matches('study.play', event) &&
 			canSound(c.currentAudio)
 		) {
@@ -114,7 +160,7 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 			c.dictationCard?.replay();
 			return;
 		}
-		if (!revealsOnKey(current.item.kind) || isInteractive(event.target)) return;
+		if (!revealsOnKey(current.item.kind) || isInteractive(target)) return;
 		if (shortcuts.matches('study.reveal', event)) {
 			event.preventDefault();
 			c.revealByKey();
@@ -122,7 +168,7 @@ export function onKeydown(c: StudySessionController, d: SessionDeps, event: Keyb
 		return;
 	}
 
-	if (blocksGradeKeys(event.target)) return;
+	if (blocksGradeKeys(target)) return;
 	if (shortcuts.matches('study.play', event) && canSound(c.currentAudio)) {
 		// Only after the reveal: this branch is past the `!done` return.
 		event.preventDefault();

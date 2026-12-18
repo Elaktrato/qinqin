@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import BookView from './BookView.svelte';
 	import ImportView from './ImportView.svelte';
@@ -20,23 +21,23 @@
 	// The part of the document title before "Reader".
 	const viewTitle = $derived(
 		route.view === 'book'
-			? 'Book'
+			? t('reader.docTitle.book')
 			: route.view === 'sources'
-				? 'Sources'
+				? t('reader.docTitle.sources')
 				: route.view === 'import'
-					? 'Import'
+					? t('reader.docTitle.import')
 					: route.view === 'feeds'
-						? 'News'
+						? t('reader.docTitle.news')
 						: route.view === 'story'
-							? 'Story'
+							? t('reader.docTitle.story')
 							: route.view === 'video'
-								? 'Video'
+								? t('reader.docTitle.video')
 								: ''
 	);
 </script>
 
 <svelte:head>
-	<title>{pageTitle(viewTitle, 'Reader')}</title>
+	<title>{pageTitle(viewTitle, t('features.reader.title'))}</title>
 </svelte:head>
 
 {#if route.view === 'sources'}

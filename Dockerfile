@@ -18,7 +18,10 @@ COPY scripts/prepare-strokes-pack.mjs /src/scripts/
 COPY apps/web/static/ARPHICPL.TXT ./static/ARPHICPL.TXT
 RUN node /src/scripts/prepare-strokes-pack.mjs --out /out/strokes/hanzi-writer-strokes
 COPY apps/web/ ./
-RUN npm run build
+# The commit names the build (build-id.js): the context has no .git, so without it the app reports `nogit` as its
+# version (problem reports, the service worker's cache name).
+ARG COMMIT=
+RUN QINQIN_COMMIT="${COMMIT}" npm run build
 
 # Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.

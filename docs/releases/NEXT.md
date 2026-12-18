@@ -35,6 +35,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   count on **Study all** stay put while they are worked out again, and the app keeps Home's last numbers for each of
   your recent workspaces (not only the last one), so after a restart, switching to another workspace shows its streak,
   goal and summary at once instead of an empty page that fills in.
+- **Fast keys in a study session grade the right cards.** A reveal or grade key pressed while the last grade was
+  still saving was dropped, so with quick typing every later grade landed one card off. Such keys now wait and go to
+  the next cards in order; after a grade that fails to save they are dropped with it.
+- **The Docker image reports its commit as the app version** (problem reports, the offline cache's name) instead of
+  `nogit`: the image's web build takes it from the `COMMIT` build argument.
+- **A toned pinyin search over many results says what it checked.** `shi4shi2` showed its 2 matches under "Showing the
+  first 50 results"; it now says only the first 50 dictionary results were checked for that reading.
+- **Smaller fixes:** pages no longer shift sideways when their scrollbar appears; the Server admin totals keep their
+  space while they load, so the tiles below do not move under the pointer; the reader's tab titles and the Graded
+  readers tab are translated; the journal editor no longer shows a stray character count under the review count;
+  the Japanese flag keeps a visible edge on light themes.
 
 - **Leech rescue.** A card you keep failing can now get something other than more reviews: **Rescue it** after the
   leech line in a session, or the leech's panel in the card browser, offers a memory hook written by your AI provider

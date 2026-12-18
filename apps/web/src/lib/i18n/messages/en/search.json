@@ -7,6 +7,7 @@
 	"search.byParts": "By parts",
 	"search.byPhoto": "Look up from a photo",
 	"search.capped": "Showing the first {count} results. Add more of the word or a filter to narrow them.",
+	"search.cappedReading": "Only the first {count} dictionary results were checked for this reading. Add more of the word to find others.",
 	"search.coverage.noDictionary": "No dictionary is installed for {language}. Ask the administrator of this server to install one.",
 	"search.coverage.noDictionaryAdmin": "No dictionary is installed for {language}. Install one in Settings → Data.",
 	"search.coverage.noLevels": "No level lists for {language}: level badges and filters are unavailable.",

@@ -77,6 +77,9 @@
 	const activeSource = $derived(shown.find((s) => s.id === active) ?? null);
 	// The graded readers (#231) list their whole catalogue instead of search and suggestions.
 	const graded = $derived(active === GRADED_SOURCE);
+	// The server names its sources in English; the others are proper names, the graded readers are ours to translate.
+	const sourceName = (source: { id: string; name: string }): string =>
+		source.id === GRADED_SOURCE ? t('reader.graded.title') : source.name;
 	const gradedBooks = $derived.by(() => {
 		const out: Record<string, Book | null> = {};
 		if (workspaceId === null) return out;
@@ -352,7 +355,7 @@
 	{:else}
 		<Tabs
 			label={t('reader.sources.tabs')}
-			tabs={shown.map((source) => ({ id: source.id, label: source.name }))}
+			tabs={shown.map((source) => ({ id: source.id, label: sourceName(source) }))}
 			selected={active}
 			onselect={(id) => pick(id)}
 			scroll
@@ -370,7 +373,7 @@
 							<div class="query">
 								<SearchField
 									label={activeSource
-										? t('reader.sources.searchNamed', { name: activeSource.name })
+										? t('reader.sources.searchNamed', { name: sourceName(activeSource) })
 										: t('reader.sources.searchSource')}
 									id="source-query"
 									data-testid="source-search"
@@ -430,7 +433,7 @@
 								{:else if !servesLanguage}
 									<p class="hint">
 										{t('reader.sources.noTexts', {
-											source: activeSource?.name ?? '',
+											source: activeSource === null ? '' : sourceName(activeSource),
 											language: languageLabel(language)
 										})}
 									</p>

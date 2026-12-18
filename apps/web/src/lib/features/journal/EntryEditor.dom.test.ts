@@ -125,6 +125,12 @@ describe('EntryEditor in three columns (#103)', () => {
 		expect(screen.getByLabelText('Entry').getAttribute('lang')).toBe('zh-Hans');
 	});
 
+	it('with nothing saved yet the save line is empty: the count shows once, above it', async () => {
+		await renderEditor();
+		expect(document.querySelector('p.foot')?.textContent?.trim()).toBe('');
+		expect(document.getElementById('entry-count')?.textContent).toMatch(/for review/);
+	});
+
 	it('typing autosaves on blur and the save status is polite', async () => {
 		await renderEditor();
 		const area = screen.getByLabelText('Entry') as HTMLTextAreaElement;

@@ -20,7 +20,8 @@ import fixture from '../../../../../../docs/contracts/graded/catalogue.json';
 import SourceBrowser from './SourceBrowser.svelte';
 
 const SOURCES: SourceInfo[] = [
-	{ id: 'graded', name: 'Graded readers', languages: ['ja', 'zh'] },
+	// The server's English name; the tab shows the translated one (reader.graded.title).
+	{ id: 'graded', name: 'Server name', languages: ['ja', 'zh'] },
 	{ id: 'gutenberg', name: 'Project Gutenberg', languages: ['zh', 'ja'] }
 ];
 const ZH = (fixture.answer.texts as GradedText[]).filter((t) => t.language === 'zh');

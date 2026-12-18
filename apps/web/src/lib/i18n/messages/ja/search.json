@@ -7,6 +7,7 @@
 	"search.byParts": "部品から",
 	"search.byPhoto": "写真から調べる",
 	"search.capped": "最初の{count}件を表示しています。絞り込むには、語の続きを入力するかフィルターを追加してください。",
+	"search.cappedReading": "この読みで確認したのは辞書の最初の{count}件だけです。ほかの語を探すには、語の続きを入力してください。",
 	"search.coverage.noDictionary": "{language}の辞書がインストールされていません。このサーバーの管理者にインストールを依頼してください。",
 	"search.coverage.noDictionaryAdmin": "{language}の辞書がインストールされていません。「設定 → データ」でインストールしてください。",
 	"search.coverage.noLevels": "{language}の級別リストがないため、級のラベルとフィルターは使えません。",
