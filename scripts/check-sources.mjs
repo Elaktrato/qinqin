@@ -58,17 +58,19 @@ import { fileURLToPath } from 'node:url';
 import { oflCopyright } from './fonts/faces.mjs';
 
 /** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
-export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
+export const PROJECT_PACKS = [
+	'zh-grammar',
+	'ja-grammar',
+	'ja-lemma',
+	'zh-course',
+	'ja-course',
+	'qinqin',
+	'qinqin-extras'
+];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
 
 /** Optional packs the docs describe that are never in the repository. */
-export const LOCAL_ONLY_PACKS = [
-	'hsk30-chars',
-	'hsk30-words',
-	'commons-audio-zh',
-	'commons-audio-ja',
-	'zh-components'
-];
+export const LOCAL_ONLY_PACKS = ['hsk30-chars', 'hsk30-words', 'commons-audio-zh', 'commons-audio-ja', 'zh-components'];
 /**
  * Packs with a clear, redistributable licence that are fetched by a script
  * instead of being committed, because of their size: the docs may name them
@@ -115,7 +117,10 @@ function speechProblems(root, doc) {
 	}
 	if (!Array.isArray(recipes)) return [`${SPEECH_RECIPES}: no recipes list`];
 	const start = doc.search(/^## Speech packs/m);
-	if (start < 0) return ['docs/sources.md: no "## Speech packs" section; add one naming each speech pack, its licence and its pins'];
+	if (start < 0)
+		return [
+			'docs/sources.md: no "## Speech packs" section; add one naming each speech pack, its licence and its pins'
+		];
 	const rest = doc.slice(start + 3);
 	const next = rest.search(/^## /m);
 	const section = next < 0 ? rest : rest.slice(0, next);
@@ -126,15 +131,28 @@ function speechProblems(root, doc) {
 			problems.push(`${SPEECH_RECIPES}: a recipe has no id`);
 			continue;
 		}
-		if (!section.includes('`' + id + '`')) problems.push(`docs/sources.md: the "Speech packs" section does not name the speech pack "${id}" in backticks`);
+		if (!section.includes('`' + id + '`'))
+			problems.push(
+				`docs/sources.md: the "Speech packs" section does not name the speech pack "${id}" in backticks`
+			);
 		if (typeof r.license === 'string' && !section.includes(r.license)) {
-			problems.push(`docs/sources.md: ${id}: the licence "${r.license}" is not stated in the "Speech packs" section`);
+			problems.push(
+				`docs/sources.md: ${id}: the licence "${r.license}" is not stated in the "Speech packs" section`
+			);
 		}
 		const urls = [...(r.files ?? []), ...(r.archives ?? [])].map((f) => (typeof f?.url === 'string' ? f.url : ''));
 		const commits = new Set(urls.flatMap((u) => [...u.matchAll(/\/resolve\/([0-9a-f]{40})\//g)].map((m) => m[1])));
 		const tags = new Set(urls.flatMap((u) => [...u.matchAll(/\/releases\/download\/([^/]+)\//g)].map((m) => m[1])));
-		for (const c of commits) if (!section.includes(c)) problems.push(`docs/sources.md: ${id}: the pinned commit ${c} is not named in the "Speech packs" section`);
-		for (const tag of tags) if (!section.includes('`' + tag + '`')) problems.push(`docs/sources.md: ${id}: the pinned release tag ${tag} is not named, in backticks, in the "Speech packs" section`);
+		for (const c of commits)
+			if (!section.includes(c))
+				problems.push(
+					`docs/sources.md: ${id}: the pinned commit ${c} is not named in the "Speech packs" section`
+				);
+		for (const tag of tags)
+			if (!section.includes('`' + tag + '`'))
+				problems.push(
+					`docs/sources.md: ${id}: the pinned release tag ${tag} is not named, in backticks, in the "Speech packs" section`
+				);
 	}
 	return problems;
 }
@@ -144,7 +162,10 @@ function speechProblems(root, doc) {
  * (scripts/images/pins.json, scripts/images/<pack>/map.tsv). When the pins exist, each pack needs its
  * mapping, and docs/sources.md must name the pack, its pinned version and its licence.
  */
-export const IMAGES_PACKS = { 'images-openmoji': ['openmoji', 'CC BY-SA 4.0'], 'images-mulberry': ['mulberry', 'CC BY-SA 4.0'] };
+export const IMAGES_PACKS = {
+	'images-openmoji': ['openmoji', 'CC BY-SA 4.0'],
+	'images-mulberry': ['mulberry', 'CC BY-SA 4.0']
+};
 
 /** Embedded project-written data: [directory, files carry a credit]. */
 const EMBEDDED_PROJECT_DATA = [
@@ -164,7 +185,9 @@ function embeddedDataProblems(root) {
 	for (const [dir, credited] of EMBEDDED_PROJECT_DATA) {
 		const abs = join(root, dir);
 		if (!existsSync(abs)) continue;
-		for (const name of readdirSync(abs).filter((n) => n.endsWith('.json')).sort()) {
+		for (const name of readdirSync(abs)
+			.filter((n) => n.endsWith('.json'))
+			.sort()) {
 			let m;
 			try {
 				m = JSON.parse(readFileSync(join(abs, name), 'utf8'));
@@ -172,14 +195,17 @@ function embeddedDataProblems(root) {
 				problems.push(`${dir}/${name}: not valid JSON (${e.message})`);
 				continue;
 			}
-			if (m.license !== 'CC-BY-4.0') problems.push(`${dir}/${name}: license must be "CC-BY-4.0", got ${JSON.stringify(m.license)}`);
+			if (m.license !== 'CC-BY-4.0')
+				problems.push(`${dir}/${name}: license must be "CC-BY-4.0", got ${JSON.stringify(m.license)}`);
 			if (credited && !(typeof m.attribution === 'string' && m.attribution.includes(PROJECT_CREDIT))) {
 				problems.push(`${dir}/${name}: attribution must carry the credit "${PROJECT_CREDIT}"`);
 			}
 		}
 		const notice = join(abs, 'NOTICE');
 		if (!existsSync(notice) || !readFileSync(notice, 'utf8').includes('Attribution 4.0 International')) {
-			problems.push(`${dir}/NOTICE: missing or not the CC BY 4.0 notice (see server/internal/lemma/tables/NOTICE)`);
+			problems.push(
+				`${dir}/NOTICE: missing or not the CC BY 4.0 notice (see server/internal/lemma/tables/NOTICE)`
+			);
 		}
 	}
 	return problems;
@@ -196,11 +222,14 @@ function imagesProblems(root, doc) {
 	}
 	const problems = [];
 	for (const [id, [dir, licence]] of Object.entries(IMAGES_PACKS)) {
-		if (!existsSync(join(root, 'scripts/images', dir, 'map.tsv'))) problems.push(`scripts/images/${dir}/map.tsv: the mapping of ${id} is missing`);
+		if (!existsSync(join(root, 'scripts/images', dir, 'map.tsv')))
+			problems.push(`scripts/images/${dir}/map.tsv: the mapping of ${id} is missing`);
 		const version = pins[dir]?.version;
 		if (!version) problems.push(`scripts/images/pins.json: no pinned version of ${dir}`);
-		if (!doc.includes('`' + id + '`')) problems.push(`docs/sources.md: images pack "${id}" is not mentioned; add it, in backticks`);
-		else if (version && !doc.includes(version)) problems.push(`docs/sources.md: the pinned ${dir} version ${version} is not mentioned`);
+		if (!doc.includes('`' + id + '`'))
+			problems.push(`docs/sources.md: images pack "${id}" is not mentioned; add it, in backticks`);
+		else if (version && !doc.includes(version))
+			problems.push(`docs/sources.md: the pinned ${dir} version ${version} is not mentioned`);
 		if (!doc.includes(licence)) problems.push(`docs/sources.md: the licence ${licence} of ${id} is not stated`);
 	}
 	return problems;
@@ -213,9 +242,9 @@ function imagesProblems(root, doc) {
 export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
 /**
  * The German packs for Croatian speakers that server/tools/germanpacks builds in the german-packs workflow; like the
- * gloss packs, documented before their zips are pinned. de-hr-ai is committed once the AI has filled the gaps.
+ * gloss packs, documented before their zips are pinned. (The AI pack de-hr-ai is committed, a bundled pack.)
  */
-export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
+export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr'];
 /**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
@@ -272,7 +301,8 @@ const GENERATORS = [
 			const out = {};
 			for (const e of Array.isArray(pin.extracts) ? pin.extracts : []) {
 				const pinned = SHA256.test(e?.sha256 ?? '') && Boolean(e?.extractDate);
-				for (const id of Array.isArray(e?.packs) ? e.packs : []) out[id] = { pinned, version: e.extractDate ?? '' };
+				for (const id of Array.isArray(e?.packs) ? e.packs : [])
+					out[id] = { pinned, version: e.extractDate ?? '' };
 			}
 			return out;
 		}
@@ -313,11 +343,17 @@ function generatedProblems(root, versions) {
 			if (!GENERATED_PACKS.includes(id)) {
 				out.push(`${id}: ${g.pin} builds it but it is not in GENERATED_PACKS (scripts/check-sources.mjs)`);
 			} else if (!st.pinned && present) {
-				out.push(`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`);
+				out.push(
+					`${id}: plugins/data/${id} exists but ${g.pin} ${g.words.unpinned}; run the tool's pin step (or remove the pack)`
+				);
 			} else if (st.pinned && !present) {
-				out.push(`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and publish it as a remote pack (or run make data)`);
+				out.push(
+					`${id}: ${g.pin} ${g.words.pins} ${st.version} but plugins/data/${id} is missing; run ${g.build} and publish it as a remote pack (or run make data)`
+				);
 			} else if (st.pinned && versions.get(id) !== st.version) {
-				out.push(`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`);
+				out.push(
+					`${id}: manifest version "${versions.get(id)}" is not the pinned ${g.words.date} ${st.version}; rebuild the pack`
+				);
 			}
 		}
 	}
@@ -348,7 +384,7 @@ const hexString = (s) => s.slice(0, 3);
  * there. Returns a message or ''.
  */
 function goUnescapeProblem(s, host) {
-	for (let i = 0; i < s.length; ) {
+	for (let i = 0; i < s.length;) {
 		const c = s[i];
 		if (c === '%') {
 			if (i + 2 >= s.length || !isHex(s[i + 1]) || !isHex(s[i + 2])) {
@@ -400,10 +436,12 @@ function goURLProblem(raw) {
 	if (host.startsWith('[')) {
 		const close = host.lastIndexOf(']');
 		if (close < 0) problem = "missing ']' in host";
-		else if (!validOptionalPort(host.slice(close + 1))) problem = `invalid port "${host.slice(close + 1)}" after host`;
+		else if (!validOptionalPort(host.slice(close + 1)))
+			problem = `invalid port "${host.slice(close + 1)}" after host`;
 	} else {
 		const colon = host.lastIndexOf(':');
-		if (colon >= 0 && !validOptionalPort(host.slice(colon))) problem = `invalid port "${host.slice(colon)}" after host`;
+		if (colon >= 0 && !validOptionalPort(host.slice(colon)))
+			problem = `invalid port "${host.slice(colon)}" after host`;
 	}
 	problem ||= goUnescapeProblem(host, true) || goUnescapeProblem(path, false) || goUnescapeProblem(fragment, false);
 	if (problem) return `invalid URL: ${problem}`;
@@ -413,7 +451,8 @@ function goURLProblem(raw) {
 	let hostname = host;
 	let port = '';
 	const colon = host.lastIndexOf(':');
-	if (colon >= 0 && validOptionalPort(host.slice(colon))) [hostname, port] = [host.slice(0, colon), host.slice(colon + 1)];
+	if (colon >= 0 && validOptionalPort(host.slice(colon)))
+		[hostname, port] = [host.slice(0, colon), host.slice(colon + 1)];
 	if (hostname.startsWith('[') && hostname.endsWith(']')) hostname = hostname.slice(1, -1);
 	if (host === '' || hostname === '') return 'the URL has no host';
 	if (port !== '' && !(Number(port) <= 65535)) return `the URL port ${port} is out of range`;
@@ -440,7 +479,9 @@ export function noticeProblems(raw) {
 			break;
 		}
 		if (isBidiControl(c)) {
-			out.push(`notice contains the bidirectional control character ${codePoint(c)}, which can reorder the displayed text`);
+			out.push(
+				`notice contains the bidirectional control character ${codePoint(c)}, which can reorder the displayed text`
+			);
 			break;
 		}
 	}
@@ -493,7 +534,8 @@ export function docPackIds(text) {
 		let scope = '';
 		if (line.startsWith('|')) {
 			const first = line.split('|')[1] ?? '';
-			if (!inTable) packTable = first.trim() === 'Pack'; // the header row
+			if (!inTable)
+				packTable = first.trim() === 'Pack'; // the header row
 			else if (packTable) scope = first;
 			inTable = true;
 		} else {
@@ -549,9 +591,14 @@ function namedWithLicence(root, doc, files, what) {
 			continue;
 		}
 		const licensed = sections.some((s) =>
-			[...s.matchAll(/`apps\/web\/static\/([A-Za-z0-9._-]+\.TXT)`/g)].some(([, f]) => existsSync(join(root, 'apps/web/static', f)))
+			[...s.matchAll(/`apps\/web\/static\/([A-Za-z0-9._-]+\.TXT)`/g)].some(([, f]) =>
+				existsSync(join(root, 'apps/web/static', f))
+			)
 		);
-		if (!licensed) problems.push(`${rel}: the docs/sources.md section naming it names no licence text that exists under apps/web/static`);
+		if (!licensed)
+			problems.push(
+				`${rel}: the docs/sources.md section naming it names no licence text that exists under apps/web/static`
+			);
 	}
 	return problems;
 }
@@ -568,7 +615,9 @@ function fontPackProblems(root, doc, fonts) {
 		const lic = join(root, rel, 'LICENSE');
 		const text = existsSync(lic) ? readFileSync(lic, 'utf8') : '';
 		if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(text)) {
-			problems.push(`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`);
+			problems.push(
+				`${rel}: LICENSE must be the SIL Open Font License 1.1 (the upstream OFL.txt byte for byte) for font pack ${id}`
+			);
 			continue;
 		}
 		const copyright = oflCopyright(text);
@@ -576,7 +625,8 @@ function fontPackProblems(root, doc, fonts) {
 			problems.push(`${rel}: LICENSE has no copyright notice before "This Font Software is licensed"`);
 			continue;
 		}
-		if (!flat.includes(copyright)) problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
+		if (!flat.includes(copyright))
+			problems.push(`${rel}: docs/sources.md does not quote its copyright notice "${copyright}"`);
 		if (typeof m.attribution !== 'string' || !m.attribution.includes(copyright)) {
 			problems.push(`${rel}/manifest.json: the attribution does not carry its copyright notice "${copyright}"`);
 		}
@@ -618,7 +668,9 @@ export function checkSources(root) {
 			if (base === BUILTIN_THEMES) {
 				const lic = join(root, rel, 'LICENSE');
 				if (!existsSync(lic) || readFileSync(lic, 'utf8').trim() === '') {
-					problems.push(`${rel}: LICENSE is missing or empty; copy the palette's licence text verbatim from upstream`);
+					problems.push(
+						`${rel}: LICENSE is missing or empty; copy the palette's licence text verbatim from upstream`
+					);
 				}
 			}
 			for (const f of ['license', 'attribution']) {
@@ -628,14 +680,18 @@ export function checkSources(root) {
 			}
 			if (PROJECT_PACKS.includes(id) && base !== 'plugins/samples') {
 				if (typeof m.license !== 'string' || !/^CC-BY-4\.0( \(.*)?$/.test(m.license)) {
-					problems.push(`${rel}/manifest.json: project-written pack must state license "CC-BY-4.0" (SPDX), got ${JSON.stringify(m.license)}`);
+					problems.push(
+						`${rel}/manifest.json: project-written pack must state license "CC-BY-4.0" (SPDX), got ${JSON.stringify(m.license)}`
+					);
 				}
 				if (typeof m.attribution !== 'string' || !m.attribution.includes(PROJECT_CREDIT)) {
 					problems.push(`${rel}/manifest.json: attribution must carry the credit "${PROJECT_CREDIT}"`);
 				}
 				const lic = join(root, rel, 'LICENSE');
 				if (!existsSync(lic) || !readFileSync(lic, 'utf8').includes('Attribution 4.0 International')) {
-					problems.push(`${rel}: LICENSE must be the CC BY 4.0 legal code (verbatim from creativecommons.org)`);
+					problems.push(
+						`${rel}: LICENSE must be the CC BY 4.0 legal code (verbatim from creativecommons.org)`
+					);
 				}
 			}
 			if (m.notice !== undefined) {
@@ -645,7 +701,9 @@ export function checkSources(root) {
 					// Beyond the server: Go's JSON decoding turns invalid UTF-8 into
 					// U+FFFD silently, so a broken encoding is caught here.
 					if (m.notice.includes('\ufffd')) {
-						problems.push(`${rel}/manifest.json: notice holds U+FFFD; the file is probably not valid UTF-8`);
+						problems.push(
+							`${rel}/manifest.json: notice holds U+FFFD; the file is probably not valid UTF-8`
+						);
 					}
 				}
 			}
@@ -670,7 +728,9 @@ export function checkSources(root) {
 	const doc = readFileSync(docFile, 'utf8');
 	for (const [id, rel] of bundled) {
 		if (!doc.includes('`' + id + '`')) {
-			problems.push(`docs/sources.md: bundled pack "${id}" (${rel}) is not mentioned; add it, in backticks, to the tables`);
+			problems.push(
+				`docs/sources.md: bundled pack "${id}" (${rel}) is not mentioned; add it, in backticks, to the tables`
+			);
 		}
 	}
 	problems.push(...embeddedDataProblems(root));

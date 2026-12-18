@@ -38,6 +38,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
+		"de-hr-ai":           {"AI model", "nobody has checked them", "CC BY-SA 4.0", "[German Wiktionary](https://de.wiktionary.org)"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},
 		"unidic-pitch":       {"[UniDic](https://clrd.ninjal.ac.jp/unidic/)", "BSD 3-clause", "2.1.2", "Tokyo accent"},
