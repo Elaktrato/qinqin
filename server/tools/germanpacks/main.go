@@ -23,8 +23,10 @@
 //   - REPORT.md: the counts.
 //
 // aipack turns gaps.tsv and the AI's answers (one JSON object per line,
-// {"word", "senses": [[gloss, ...], ...]}) into the de-hr-ai dictionary
-// pack, committed in plugins/data.
+// {"word", "senses": [[gloss, ...], ...]}, plain or .gz) into the de-hr-ai
+// dictionary pack. The answers are committed beside this file
+// (ai-glosses.jsonl.gz, sorted by word); the workflow builds the pack from
+// them and the build's gaps.tsv, so it is a remote pack like the others.
 //
 // The rule table plugins/data/de-lemma/rules.json decides which forms are
 // regular (the lookup reaches them) and which get an entry of their own.
@@ -148,11 +150,11 @@ func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	af, err := os.Open(glossesPath)
+	af, closeAI, err := openMaybeGzip(glossesPath)
 	if err != nil {
 		return err
 	}
-	defer af.Close()
+	defer closeAI()
 	lines, st, err := aiLines(gaps, af)
 	if err != nil {
 		return err

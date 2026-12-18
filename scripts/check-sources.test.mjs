@@ -98,6 +98,7 @@ test('a doc id that matches no pack is reported unless allow-listed', () => {
 test('generated sentence packs may be named while absent, and are checked once present', () => {
 	assert.deepEqual([...GENERATED_PACKS].sort(), [
 		'de-frequency',
+		'de-hr-ai',
 		'de-sentences-tatoeba-hr',
 		'dewiktionary-hr',
 		'han-origins-wiktionary',

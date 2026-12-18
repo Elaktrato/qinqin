@@ -3,6 +3,7 @@ package main
 import (
 	"bytes"
 	"encoding/json"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -174,5 +175,34 @@ func TestLemmasOfPrefersEstablishedWords(t *testing.T) {
 		if got := lx.lemmasOf(word, false, idx, nil); !slices.Equal(got, []string{want}) {
 			t.Errorf("lemmasOf(%q) = %v, want [%s]", word, got, want)
 		}
+	}
+}
+
+// TestCommittedAIAnswers: every committed answer decodes as aipack reads it, one per word, sorted by word.
+func TestCommittedAIAnswers(t *testing.T) {
+	r, closeFn, err := openMaybeGzip("ai-glosses.jsonl.gz")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer closeFn()
+	b, err := io.ReadAll(r)
+	if err != nil {
+		t.Fatal(err)
+	}
+	prev, n := "", 0
+	for i, line := range strings.Split(strings.TrimSuffix(string(b), "\n"), "\n") {
+		var a aiGloss
+		dec := json.NewDecoder(strings.NewReader(line))
+		dec.DisallowUnknownFields()
+		if err := dec.Decode(&a); err != nil || a.Word == "" {
+			t.Fatalf("line %d: %v", i+1, err)
+		}
+		if i > 0 && a.Word <= prev {
+			t.Fatalf("line %d: %q is not after %q", i+1, a.Word, prev)
+		}
+		prev, n = a.Word, n+1
+	}
+	if n < 10000 {
+		t.Errorf("only %d answers", n)
 	}
 }

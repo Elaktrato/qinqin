@@ -242,9 +242,9 @@ function imagesProblems(root, doc) {
 export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
 /**
  * The German packs for Croatian speakers that server/tools/germanpacks builds in the german-packs workflow; like the
- * gloss packs, documented before their zips are pinned. (The AI pack de-hr-ai is committed, a bundled pack.)
+ * gloss packs, documented before their zips are pinned.
  */
-export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr'];
+export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
 /**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a

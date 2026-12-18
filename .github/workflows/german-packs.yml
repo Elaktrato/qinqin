@@ -3,7 +3,8 @@ name: german-packs
 # Builds the packs that make German a study language for Croatian speakers with `go run ./tools/germanpacks build`:
 # dewiktionary-hr (German Wiktionary's Croatian translations, from the kaikki.org extract), de-frequency (Hermit Dave's
 # FrequencyWords, OpenSubtitles 2018) and de-sentences-tatoeba-hr (Tatoeba's German sentences with a Croatian
-# translation), plus gaps.tsv, the frequent words without a translation that the AI pack de-hr-ai fills in. It uploads
+# translation), plus gaps.tsv, the frequent words without a translation, and de-hr-ai, the AI's Croatian meanings for
+# them (from the committed server/tools/germanpacks/ai-glosses.jsonl.gz). It uploads
 # the pack folders, gaps.tsv and the release zips as workflow artifacts, with the report and the pin lines in the job
 # summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
 # (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `german-packs`.
@@ -94,6 +95,9 @@ jobs:
             --freq "$up/de_full.txt" \
             --tatoeba-de "$up/deu.tsv" --tatoeba-hr "$up/hrv.tsv" --tatoeba-links "$up/links.tsv" --tatoeba-version "$(date -u +%F)"
           cat "$RUNNER_TEMP/packs/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          # The AI pack: the committed AI answers for the words of this build's gaps.tsv.
+          go run ./tools/germanpacks aipack --gaps "$RUNNER_TEMP/packs/gaps.tsv" --glosses tools/germanpacks/ai-glosses.jsonl.gz \
+            --version "$(date -u +%F)" --out "$RUNNER_TEMP/packs/de-hr-ai" | tee -a "$GITHUB_STEP_SUMMARY"
           mkdir -p "$RUNNER_TEMP/gaps"
           mv "$RUNNER_TEMP/packs/gaps.tsv" "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/gaps/"
           # gaps.tsv in the log too (gzip, base64, between markers): some sandboxes can read job logs but not artifacts.
@@ -107,7 +111,7 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr; do
+          for id in dewiktionary-hr de-frequency de-sentences-tatoeba-hr de-hr-ai; do
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
