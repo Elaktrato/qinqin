@@ -84,6 +84,12 @@ describe('Setup: languages on this server', () => {
 		expect(ondone).not.toHaveBeenCalled();
 	});
 
+	it('says so when opened after an install failed', async () => {
+		open({ ...offer, failed: true }, {});
+		await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/stopped partway/));
+		expect(screen.getByRole('button', { name: 'Install' })).toBeTruthy();
+	});
+
 	it('follows an install that is already running', async () => {
 		const get = vi.fn().mockResolvedValue({ ...offer, state: 'done' });
 		const ondone = open({ ...offer, state: 'running', progress: null }, { get, wait: () => Promise.resolve() });

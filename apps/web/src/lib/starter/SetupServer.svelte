@@ -120,6 +120,15 @@
 		}
 	}
 
+	// Opened after an install from Setup failed (a reload, another tab): say so.
+	let toldFailed = false;
+	$effect(() => {
+		if (initial.failed && initial.state === 'waiting' && !toldFailed) {
+			toldFailed = true;
+			error = t('app.setup.server.failed');
+		}
+	});
+
 	// Opened while the server installs (a reload, another tab): follow it.
 	let following = false;
 	$effect(() => {
