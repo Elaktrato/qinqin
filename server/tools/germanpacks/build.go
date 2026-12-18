@@ -23,22 +23,30 @@ type buildConfig struct {
 }
 
 // openMaybeGzip opens a plain or gzip file (by its magic bytes).
-func openMaybeGzip(path string) (io.Reader, func() error, error) {
+func openMaybeGzip(path string) (io.ReadCloser, error) {
 	f, err := os.Open(path)
 	if err != nil {
-		return nil, nil, err
+		return nil, err
 	}
 	br := bufio.NewReaderSize(f, 1<<16)
 	if magic, _ := br.Peek(2); bytes.Equal(magic, []byte{0x1f, 0x8b}) {
 		zr, err := gzip.NewReader(br)
 		if err != nil {
 			f.Close()
-			return nil, nil, fmt.Errorf("%s: %w", path, err)
+			return nil, fmt.Errorf("%s: %w", path, err)
 		}
-		return zr, f.Close, nil
+		return readCloser{zr, f}, nil
 	}
-	return br, f.Close, nil
+	return readCloser{br, f}, nil
 }
+
+// readCloser reads from Reader and closes the underlying file.
+type readCloser struct {
+	io.Reader
+	f *os.File
+}
+
+func (r readCloser) Close() error { return r.f.Close() }
 
 func build(c buildConfig, out io.Writer) error {
 	rules, err := loadRules(c.rules)
@@ -48,12 +56,12 @@ func build(c buildConfig, out io.Writer) error {
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
-	r, closeFn, err := openMaybeGzip(c.wiktionary)
+	r, err := openMaybeGzip(c.wiktionary)
 	if err != nil {
 		return err
 	}
 	lx, err := readExtract(r, "hr")
-	closeFn()
+	_ = r.Close()
 	if err != nil {
 		return fmt.Errorf("%s: %w", c.wiktionary, err)
 	}
@@ -87,12 +95,12 @@ func build(c buildConfig, out io.Writer) error {
 
 	idx := lx.formIndex()
 	if c.freq != "" {
-		fr, closeFn, err := openMaybeGzip(c.freq)
+		fr, err := openMaybeGzip(c.freq)
 		if err != nil {
 			return err
 		}
 		ranks, fs := lx.readFrequency(fr, idx, rules)
-		closeFn()
+		_ = fr.Close()
 		if len(ranks) == 0 {
 			return fmt.Errorf("%s: no word matched a lemma", c.freq)
 		}
@@ -160,11 +168,11 @@ func build(c buildConfig, out io.Writer) error {
 
 func (lx *lexicon) tatoeba(c buildConfig, idx map[string][]string, rules *lemma.Table) ([]outGroup, sentenceStats, error) {
 	read := func(path, lang string) (map[int64]tSentence, error) {
-		r, closeFn, err := openMaybeGzip(path)
+		r, err := openMaybeGzip(path)
 		if err != nil {
 			return nil, err
 		}
-		defer closeFn()
+		defer r.Close()
 		m, _ := readSentences(r, lang)
 		return m, nil
 	}
@@ -176,12 +184,12 @@ func (lx *lexicon) tatoeba(c buildConfig, idx map[string][]string, rules *lemma.
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
-	lr, closeFn, err := openMaybeGzip(c.tatoebaLinks)
+	lr, err := openMaybeGzip(c.tatoebaLinks)
 	if err != nil {
 		return nil, sentenceStats{}, err
 	}
 	links := readLinks(lr, de, hr)
-	closeFn()
+	_ = lr.Close()
 	groups, st := lx.fileSentences(de, hr, links, c.perWord, idx, rules)
 	return groups, st, nil
 }

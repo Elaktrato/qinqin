@@ -180,11 +180,11 @@ func TestLemmasOfPrefersEstablishedWords(t *testing.T) {
 
 // TestCommittedAIAnswers: every committed answer decodes as aipack reads it, one per word, sorted by word.
 func TestCommittedAIAnswers(t *testing.T) {
-	r, closeFn, err := openMaybeGzip("ai-glosses.jsonl.gz")
+	r, err := openMaybeGzip("ai-glosses.jsonl.gz")
 	if err != nil {
 		t.Fatal(err)
 	}
-	defer closeFn()
+	defer r.Close()
 	b, err := io.ReadAll(r)
 	if err != nil {
 		t.Fatal(err)

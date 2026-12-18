@@ -150,11 +150,11 @@ func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	af, closeAI, err := openMaybeGzip(glossesPath)
+	af, err := openMaybeGzip(glossesPath)
 	if err != nil {
 		return err
 	}
-	defer closeAI()
+	defer af.Close()
 	lines, st, err := aiLines(gaps, af)
 	if err != nil {
 		return err
