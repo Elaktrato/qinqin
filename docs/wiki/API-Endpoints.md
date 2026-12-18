@@ -4450,7 +4450,7 @@ Answer 204: no body
 
 ### GET /api/characters
 
-Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map. It is public. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.
+Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map of a signed-in caller. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.
 
 ja lists every KANJIDIC2 character, zh every character on the 通用规范汉字表 or with a CC-CEDICT pinyin reading, in code point order. A database seeded before the importers kept the level attrs has no KANJIDIC2 marker (ja) or standard-list attr (zh): the list then falls back to every ja character with KANJIDIC2 strokes or readings, and to the zh pinyin rule, and the body carries "stale": true so the page can ask for a re-seed (`qinqin seed`).
 
@@ -4458,7 +4458,7 @@ Each character's meaning prefers the dictionaries glossed in the caller's interf
 
 The body is gzip-compressed when Accept-Encoding allows. It carries a weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the browser revalidates each visit and a matching If-None-Match gets a bodyless 304.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: query `language`
 
@@ -4496,9 +4496,9 @@ Uses [ComponentPackBody](API-Types#componentpackbody).
 
 ### GET /api/components
 
-Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is public shared data, the same for every caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.
+Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is shared data, the same for every signed-in caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: query `language`
 
@@ -4729,11 +4729,11 @@ Uses [EntryRankBody](API-Types#entryrankbody), [RankPackBody](API-Types#rankpack
 
 ### GET /api/entries/{id}
 
-Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse). Unknown and malformed ids are 404. An authenticated caller sees the entry with their own patch applied; everyone else sees the shared entry.
+Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse), for a signed-in caller with their own patch applied; ?view=shared leaves the patch out (the entry editor's baseline: a field equal to the shared value is no patch). Unknown and malformed ids are 404.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
-Parameters: path `id`
+Parameters: path `id`; query `view`
 
 Answer 200: [EntryResponse](API-Types#entryresponse)
 
@@ -4753,7 +4753,7 @@ Answer 200: [EntryResponse](API-Types#entryresponse)
 
 Serves GET /api/entries/{id}/chars with the active characters classified under the radical entry {id}, ordered by headword. A radical without characters answers an empty array; unknown and malformed ids are 404.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: path `id`
 
@@ -5386,9 +5386,9 @@ Uses [PackInfo](API-Types#packinfo).
 
 ### GET /api/grammar/{pack}/{lesson}
 
-Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words; 404 for an unknown or removed lesson. Public.
+Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words, for a signed-in caller; 404 for an unknown or removed lesson.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: path `pack`, `lesson`
 
@@ -7071,9 +7071,9 @@ Answer 200: [WatchOutAnswer](API-Types#watchoutanswer)
 
 ### GET /api/languages
 
-Serves GET /api/languages: every known language, installed or not (lang.Known). Like GET /api/dictionaries it is public.
+Serves GET /api/languages: every known language, installed or not (lang.Known), for a signed-in caller.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Answer 200:
 
@@ -7602,9 +7602,9 @@ Answer 201: [Book](API-Types#book)
 
 ### GET /api/lookup
 
-Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}. The route is public. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.
+Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: query `lang`, `text`, `offset`, `kind`
 
@@ -8356,9 +8356,9 @@ Uses [Scheme](API-Types#scheme).
 
 ### GET /api/schemes/{id}/characters
 
-Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping. It is public like GET /api/schemes; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.
+Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping of a signed-in caller; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: path `id`
 
@@ -8366,9 +8366,9 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### GET /api/schemes/{id}/entries
 
-Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it. It is public; an unknown scheme or level name is 404.
+Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: path `id`; query `level`
 
@@ -8384,9 +8384,9 @@ Uses [EntryBase](API-Types#entrybase).
 
 ### GET /api/search
 
-Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match. The route is public, like entry reads. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.
+Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: query `q`, `lang`, `kind`, `scheme`, `level`, `limit`
 
@@ -8430,9 +8430,9 @@ Uses [Match](API-Types#match).
 
 ### GET /api/segment/at
 
-Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {"match": Match|null}. The route is public. lang and text are required and offset must be an integer, otherwise 400.
+Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {"match": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: read · Owner: server
 
 Parameters: query `lang`, `text`, `offset`
 
@@ -8833,9 +8833,9 @@ Answer 200: Not JSON the generator can type: a file, bytes, a stream, a redirect
 
 ### GET /api/starter-sets
 
-Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/). Public, like the pack lists: a set is a short word list, not user data.
+Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/), for a signed-in caller choosing a set.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: — · Owner: server
 
 Answer 200:
 
@@ -8931,9 +8931,9 @@ Uses [StrokePackBody](API-Types#strokepackbody).
 
 ### GET /api/stroke-shapes
 
-Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup. Public shared data; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.
+Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup of a signed-in caller; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.
 
-Who: Public · Token: — · Owner: server
+Who: Signed-in user · Token: — · Owner: server
 
 Parameters: query `language`
 

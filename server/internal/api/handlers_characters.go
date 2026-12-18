@@ -187,7 +187,7 @@ func encodePayload(body any, version, etag string) (*charactersPayload, error) {
 
 // handleListCharacters serves GET /api/characters?language=: every
 // character of the language's universe in compact form, for the mastery
-// map. It is public. A missing or malformed language is 400; a
+// map of a signed-in caller. A missing or malformed language is 400; a
 // well-formed language without a universe (only ja and zh have one) gets
 // an empty list.
 //
@@ -216,11 +216,7 @@ func (s *dictAPI) handleListCharacters(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, "bad_request", "Invalid language.")
 		return
 	}
-	var userID int64
-	if u := s.optionalUser(r); u != nil {
-		userID = u.ID
-	}
-	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userID, false))
+	p, err := s.chars.get(r.Context(), lexicon.Store{DB: s.db}, language, s.sharedGlossPreference(r, userOf(r).ID, false))
 	if err != nil {
 		writeInternal(w, r, err)
 		return

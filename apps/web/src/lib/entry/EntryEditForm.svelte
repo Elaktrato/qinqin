@@ -47,8 +47,8 @@
 	// overlay", so the patch is built against the *shared* entry: a field
 	// that still carries the caller's overlay is sent even when the user
 	// did not touch it in this session, and editing one field never clears
-	// another. The shared entry is fetched without a token to keep it
-	// unambiguous.
+	// another. The shared entry is fetched with ?view=shared, which leaves
+	// the caller's overlay out.
 	let baseline = $state<EntryDetail | null>(null);
 	let baselineError = $state('');
 	// Bumped by "Try again" to re-run the baseline fetch below.

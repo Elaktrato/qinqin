@@ -62,7 +62,7 @@ func TestListLanguages(t *testing.T) {
 	ts, sqlDB := newServer(t)
 
 	// No dictionaries: only the code packs, not installed.
-	resp := doJSON(t, http.MethodGet, ts.URL, "/api/languages", "", nil)
+	resp := doJSON(t, http.MethodGet, ts.URL, "/api/languages", readerToken(t, ts.URL), nil)
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("GET /api/languages: status = %d, want %d", resp.StatusCode, http.StatusOK)
 	}
@@ -80,7 +80,7 @@ func TestListLanguages(t *testing.T) {
 	seedSpanish(t, sqlDB)
 	seedDeadLanguage(t, sqlDB)
 
-	resp = doJSON(t, http.MethodGet, ts.URL, "/api/languages", "", nil)
+	resp = doJSON(t, http.MethodGet, ts.URL, "/api/languages", readerToken(t, ts.URL), nil)
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("GET /api/languages: status = %d, want %d", resp.StatusCode, http.StatusOK)
 	}
@@ -242,7 +242,7 @@ func TestListLanguagesBareRowAndUninstall(t *testing.T) {
 		t.Fatal(err)
 	}
 	find := func(code string) (languageBody, bool) {
-		resp := doJSON(t, http.MethodGet, ts.URL, "/api/languages", "", nil)
+		resp := doJSON(t, http.MethodGet, ts.URL, "/api/languages", readerToken(t, ts.URL), nil)
 		var got []languageBody
 		decodeJSON(t, resp, &got)
 		for _, l := range got {

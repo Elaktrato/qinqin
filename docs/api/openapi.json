@@ -30337,7 +30337,7 @@
 		},
 		"/api/characters": {
 			"get": {
-				"description": "Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map. It is public. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.\n\nja lists every KANJIDIC2 character, zh every character on the 通用规范汉字表 or with a CC-CEDICT pinyin reading, in code point order. A database seeded before the importers kept the level attrs has no KANJIDIC2 marker (ja) or standard-list attr (zh): the list then falls back to every ja character with KANJIDIC2 strokes or readings, and to the zh pinyin rule, and the body carries \"stale\": true so the page can ask for a re-seed (`qinqin seed`).\n\nEach character's meaning prefers the dictionaries glossed in the caller's interface language, then English; the ETag names the gloss language normalised as for a shared cache (sharedGlossPreference: en when no live server dictionary is glossed in the interface language), not the interface language itself, so a revalidation (every visit) never keeps another language's list.\n\nThe body is gzip-compressed when Accept-Encoding allows. It carries a weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the browser revalidates each visit and a matching If-None-Match gets a bodyless 304.",
+				"description": "Serves GET /api/characters?language=: every character of the language's universe in compact form, for the mastery map of a signed-in caller. A missing or malformed language is 400; a well-formed language without a universe (only ja and zh have one) gets an empty list.\n\nja lists every KANJIDIC2 character, zh every character on the 通用规范汉字表 or with a CC-CEDICT pinyin reading, in code point order. A database seeded before the importers kept the level attrs has no KANJIDIC2 marker (ja) or standard-list attr (zh): the list then falls back to every ja character with KANJIDIC2 strokes or readings, and to the zh pinyin rule, and the body carries \"stale\": true so the page can ask for a re-seed (`qinqin seed`).\n\nEach character's meaning prefers the dictionaries glossed in the caller's interface language, then English; the ETag names the gloss language normalised as for a shared cache (sharedGlossPreference: en when no live server dictionary is glossed in the interface language), not the interface language itself, so a revalidation (every visit) never keeps another language's list.\n\nThe body is gzip-compressed when Accept-Encoding allows. It carries a weak ETag and `Cache-Control: private, max-age=0, must-revalidate`: the browser revalidates each visit and a matching If-None-Match gets a bodyless 304.",
 				"operationId": "get_api_characters",
 				"parameters": [
 					{
@@ -30359,13 +30359,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "Every character of the language's universe in compact form, for the mastery map",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "Every character of the language's universe in compact form, for the mastery map of a signed-in…",
 				"tags": [
 					"characters"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/client-errors": {
@@ -30441,7 +30452,7 @@
 		},
 		"/api/components": {
 			"get": {
-				"description": "Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is public shared data, the same for every caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.",
+				"description": "Serves GET /api/components?language=: for each character of the language's installed components packs the parts it contains, and every part with its stroke count and use count, for the radical and part lookup. It is shared data, the same for every signed-in caller. A missing or malformed language is 400; a language without packs gets an empty index. Validators and gzip as GET /api/characters.",
 				"operationId": "get_api_components",
 				"parameters": [
 					{
@@ -30463,13 +30474,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "For each character of the language's installed components packs the parts it contains, and every…",
 				"tags": [
 					"components"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/corrections/mine": {
@@ -31115,13 +31137,20 @@
 		},
 		"/api/entries/{id}": {
 			"get": {
-				"description": "Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse). Unknown and malformed ids are 404. An authenticated caller sees the entry with their own patch applied; everyone else sees the shared entry.",
+				"description": "Serves GET /api/entries/{id} with the lexicon entry, its forms, senses, variants, scheme badges, and example sentences (see entryResponse), for a signed-in caller with their own patch applied; ?view=shared leaves the patch out (the entry editor's baseline: a field equal to the shared value is no patch). Unknown and malformed ids are 404.",
 				"operationId": "get_api_entries_id",
 				"parameters": [
 					{
 						"in": "path",
 						"name": "id",
 						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					},
+					{
+						"in": "query",
+						"name": "view",
 						"schema": {
 							"type": "string"
 						}
@@ -31145,13 +31174,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "With the lexicon entry, its forms, senses, variants, scheme badges, and example sentences…",
 				"tags": [
 					"entries"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			},
 			"put": {
 				"description": "Serves PUT /api/entries/{id}: it stores the authenticated caller's patch of the entry — nil fields revert that field to the shared value — and responds with the caller's patched view. Unknown and malformed ids are 404 (checked before the body, which is then 400 when invalid), unauthenticated calls 401.",
@@ -31248,13 +31288,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "With the active characters classified under the radical entry {id}, ordered by headword",
 				"tags": [
 					"entries"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/entries/{id}/compounds": {
@@ -33443,7 +33494,7 @@
 		},
 		"/api/grammar/{pack}/{lesson}": {
 			"get": {
-				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words; 404 for an unknown or removed lesson. Public.",
+				"description": "Serves GET /api/grammar/{pack}/{lesson}: the full lesson with its pack's credits, neighbouring lessons and the entries of its key words, for a signed-in caller; 404 for an unknown or removed lesson.",
 				"operationId": "get_api_grammar_pack_lesson",
 				"parameters": [
 					{
@@ -33481,13 +33532,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "The full lesson with its pack's credits, neighbouring lessons and the entries of its key words",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "The full lesson with its pack's credits, neighbouring lessons and the entries of its key words, for…",
 				"tags": [
 					"grammar"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/groups": {
@@ -39206,7 +39268,7 @@
 		},
 		"/api/languages": {
 			"get": {
-				"description": "Serves GET /api/languages: every known language, installed or not (lang.Known). Like GET /api/dictionaries it is public.",
+				"description": "Serves GET /api/languages: every known language, installed or not (lang.Known), for a signed-in caller.",
 				"operationId": "get_api_languages",
 				"responses": {
 					"200": {
@@ -39229,13 +39291,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "Every known language, installed or not (lang.Known)",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "Every known language, installed or not (lang.Known), for a signed-in caller",
 				"tags": [
 					"languages"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/legal/{kind}": {
@@ -41092,7 +41165,7 @@
 		},
 		"/api/lookup": {
 			"get": {
-				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}. The route is public. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.",
+				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.",
 				"operationId": "get_api_lookup",
 				"parameters": [
 					{
@@ -41142,13 +41215,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}…",
 				"tags": [
 					"lookup"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/maintenance": {
@@ -43591,7 +43675,7 @@
 		},
 		"/api/schemes/{id}/characters": {
 			"get": {
-				"description": "Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping. It is public like GET /api/schemes; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.",
+				"description": "Serves GET /api/schemes/{id}/characters: the scheme's active levels in order, each with its Han characters as one string (see levels.SchemeCharacters), for the mastery map's scheme grouping of a signed-in caller; an unknown, uninstalled or malformed scheme id is 404. The body carries a weak ETag over the scheme's level and membership stamps and counts, revalidates each visit (a match is a bodyless 304) and is gzip-compressed when accepted.",
 				"operationId": "get_api_schemes_id_characters",
 				"parameters": [
 					{
@@ -43614,18 +43698,29 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "The scheme's active levels in order, each with its Han characters as one string…",
 				"tags": [
 					"schemes"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/schemes/{id}/entries": {
 			"get": {
-				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it. It is public; an unknown scheme or level name is 404.",
+				"description": "Serves GET /api/schemes/{id}/entries: the scheme's member entries — words and derived characters — across all its active levels, or only one level's when ?level names it, for a signed-in caller; an unknown scheme or level name is 404.",
 				"operationId": "get_api_schemes_id_entries",
 				"parameters": [
 					{
@@ -43665,18 +43760,29 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
 				"summary": "The scheme's member entries — words and derived characters — across all its active levels, or only…",
 				"tags": [
 					"schemes"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/search": {
 			"get": {
-				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match. The route is public, like entry reads. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.",
+				"description": "Serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit= with the ranked lexicon hits, each an entry's base fields plus the source of its match, for a signed-in caller. lang is required; a non-numeric or negative limit is a 400, as is a level without a scheme.",
 				"operationId": "get_api_search",
 				"parameters": [
 					{
@@ -43743,13 +43849,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the ranked lexicon hits, each an entry's base fields plus the source of its match",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the ranked lexicon hits, each an entry's base fields plus the source of its match, for a…",
 				"tags": [
 					"search"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/search/own": {
@@ -43888,7 +44005,7 @@
 		},
 		"/api/segment/at": {
 			"get": {
-				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}. The route is public. lang and text are required and offset must be an integer, otherwise 400.",
+				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400.",
 				"operationId": "get_api_segment_at",
 				"parameters": [
 					{
@@ -43946,13 +44063,24 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "With the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}",
+				"security": [
+					{
+						"session": []
+					},
+					{
+						"accessToken": []
+					}
+				],
+				"summary": "With the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for…",
 				"tags": [
 					"segment"
 				],
-				"x-qinqin-access": "public",
-				"x-qinqin-owner": "server"
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server",
+				"x-qinqin-token": {
+					"scope": "read",
+					"workspace": "any"
+				}
 			}
 		},
 		"/api/sentence-packs": {
@@ -45176,7 +45304,7 @@
 		},
 		"/api/starter-sets": {
 			"get": {
-				"description": "Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/). Public, like the pack lists: a set is a short word list, not user data.",
+				"description": "Serves GET /api/starter-sets: the Starter sets that ship with the server (docs/contracts/starter/), for a signed-in caller choosing a set.",
 				"operationId": "get_api_starter_sets",
 				"responses": {
 					"200": {
@@ -45199,12 +45327,16 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
-				"summary": "The Starter sets that ship with the server (docs/contracts/starter/)",
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The Starter sets that ship with the server (docs/contracts/starter/), for a signed-in caller…",
 				"tags": [
 					"starter-sets"
 				],
-				"x-qinqin-access": "public",
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},
@@ -45389,7 +45521,7 @@
 		},
 		"/api/stroke-shapes": {
 			"get": {
-				"description": "Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup. Public shared data; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.",
+				"description": "Serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with stroke data in the language (the strokes packs listing it), for the handwriting lookup of a signed-in caller; a regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET /api/characters.",
 				"operationId": "get_api_stroke_shapes",
 				"parameters": [
 					{
@@ -45411,12 +45543,16 @@
 						"$ref": "#/components/responses/Error"
 					}
 				},
-				"security": [],
+				"security": [
+					{
+						"session": []
+					}
+				],
 				"summary": "The compact stroke shapes of every character with stroke data in the language…",
 				"tags": [
 					"stroke-shapes"
 				],
-				"x-qinqin-access": "public",
+				"x-qinqin-access": "user",
 				"x-qinqin-owner": "server"
 			}
 		},

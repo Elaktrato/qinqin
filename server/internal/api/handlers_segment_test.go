@@ -51,7 +51,7 @@ func segmentAtPath(language, text, offset string) string {
 
 func TestSegmentAt(t *testing.T) {
 	tsURL, wordID := seedSegmentWords(t)
-	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "我学习", "1"), "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "我学习", "1"), readerToken(t, tsURL), nil)
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("status = %d, want 200", resp.StatusCode)
 	}
@@ -70,7 +70,7 @@ func TestSegmentAt(t *testing.T) {
 
 func TestSegmentAtNoMatch(t *testing.T) {
 	tsURL, _ := seedSegmentWords(t)
-	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "，学", "0"), "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "，学", "0"), readerToken(t, tsURL), nil)
 	if resp.StatusCode != http.StatusOK {
 		t.Fatalf("status = %d, want 200", resp.StatusCode)
 	}
@@ -88,7 +88,7 @@ func TestSegmentAtBadOffset(t *testing.T) {
 		segmentAtPath("", "学", "0"),
 		segmentAtPath("zh", "", "0"),
 	} {
-		resp := doJSON(t, http.MethodGet, tsURL, path, "", nil)
+		resp := doJSON(t, http.MethodGet, tsURL, path, readerToken(t, tsURL), nil)
 		if resp.StatusCode != http.StatusBadRequest {
 			t.Errorf("%s = %d, want 400", path, resp.StatusCode)
 		}
@@ -157,11 +157,11 @@ func TestSegmentTextRuneCaps(t *testing.T) {
 	if got := post(5001); got != http.StatusRequestEntityTooLarge {
 		t.Errorf("5001 runes = %d, want 413", got)
 	}
-	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", strings.Repeat("学", 64), "0"), "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", strings.Repeat("学", 64), "0"), tok, nil)
 	if resp.StatusCode != http.StatusOK {
 		t.Errorf("GET at 64 runes = %d, want 200", resp.StatusCode)
 	}
-	resp = doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", strings.Repeat("学", 65), "0"), "", nil)
+	resp = doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", strings.Repeat("学", 65), "0"), tok, nil)
 	if resp.StatusCode != http.StatusRequestEntityTooLarge {
 		t.Errorf("GET at 65 runes = %d, want 413", resp.StatusCode)
 	}
@@ -170,7 +170,7 @@ func TestSegmentTextRuneCaps(t *testing.T) {
 func TestSegmentUnsupportedLanguage(t *testing.T) {
 	tsURL, _ := seedSegmentWords(t)
 	tok := registerUser(t, tsURL, "reader", "")
-	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("xx", "学", "0"), "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("xx", "学", "0"), readerToken(t, tsURL), nil)
 	if resp.StatusCode != http.StatusBadRequest {
 		t.Errorf("GET at unknown lang = %d, want 400", resp.StatusCode)
 	}
@@ -183,7 +183,7 @@ func TestSegmentUnsupportedLanguage(t *testing.T) {
 func TestSegmentAtOutOfRangeOffset(t *testing.T) {
 	tsURL, _ := seedSegmentWords(t)
 	for _, off := range []string{"-1", "5"} {
-		resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "学", off), "", nil)
+		resp := doJSON(t, http.MethodGet, tsURL, segmentAtPath("zh", "学", off), readerToken(t, tsURL), nil)
 		raw, _ := io.ReadAll(resp.Body)
 		if got := strings.TrimSpace(string(raw)); resp.StatusCode != http.StatusOK || got != `{"match":null}` {
 			t.Errorf("offset %s = %d %s, want 200 {\"match\":null}", off, resp.StatusCode, got)

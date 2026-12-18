@@ -609,7 +609,7 @@
 	},
 	{
 		"pattern": "GET /api/characters",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/component-packs",
@@ -617,7 +617,7 @@
 	},
 	{
 		"pattern": "GET /api/components",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/corrections/mine",
@@ -649,11 +649,11 @@
 	},
 	{
 		"pattern": "GET /api/entries/{id}",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/entries/{id}/chars",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/entries/{id}/compounds",
@@ -729,7 +729,7 @@
 	},
 	{
 		"pattern": "GET /api/grammar/{pack}/{lesson}",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/groups",
@@ -885,7 +885,7 @@
 	},
 	{
 		"pattern": "GET /api/languages",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/legal/{kind}",
@@ -949,7 +949,7 @@
 	},
 	{
 		"pattern": "GET /api/lookup",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/maintenance",
@@ -1065,15 +1065,15 @@
 	},
 	{
 		"pattern": "GET /api/schemes/{id}/characters",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/schemes/{id}/entries",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/search",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/search/own",
@@ -1081,7 +1081,7 @@
 	},
 	{
 		"pattern": "GET /api/segment/at",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/sentence-packs",
@@ -1117,7 +1117,7 @@
 	},
 	{
 		"pattern": "GET /api/starter-sets",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/starter-sets/{id}",
@@ -1133,7 +1133,7 @@
 	},
 	{
 		"pattern": "GET /api/stroke-shapes",
-		"access": "public"
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/sync/pull",

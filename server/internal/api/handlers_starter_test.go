@@ -25,9 +25,12 @@ func getStarter(t *testing.T, base, path, token string) (int, []byte) {
 	return resp.StatusCode, raw
 }
 
-func TestStarterSetsListIsPublic(t *testing.T) {
+func TestStarterSetsListNeedsSignIn(t *testing.T) {
 	ts, _, _ := newServerWithDir(t)
-	code, raw := getStarter(t, ts.URL, "/api/starter-sets", "")
+	if code, _ := getStarter(t, ts.URL, "/api/starter-sets", ""); code != http.StatusUnauthorized {
+		t.Fatalf("signed out: status %d, want 401", code)
+	}
+	code, raw := getStarter(t, ts.URL, "/api/starter-sets", readerToken(t, ts.URL))
 	if code != http.StatusOK {
 		t.Fatalf("status %d", code)
 	}

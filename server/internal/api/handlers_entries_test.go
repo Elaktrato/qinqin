@@ -88,10 +88,15 @@ func newServer(t *testing.T) (*httptest.Server, *sql.DB) {
 	return ts, sqlDB
 }
 
-// getEntry fetches path from ts and returns the undecoded response.
+// getEntry fetches path from ts as a signed-in reader and returns the undecoded response.
 func getEntry(t *testing.T, tsURL, path string) *http.Response {
 	t.Helper()
-	resp, err := http.Get(tsURL + path)
+	req, err := http.NewRequest(http.MethodGet, tsURL+path, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
+	resp, err := http.DefaultClient.Do(req)
 	if err != nil {
 		t.Fatalf("GET %s: %v", path, err)
 	}
@@ -376,16 +381,20 @@ func TestPutEntryEndpoint(t *testing.T) {
 		t.Errorf("PUT response characters = %#v, want [] (a character has none)", body.Characters)
 	}
 
-	// GET applies the caller's patch for alice only; bob and anonymous
-	// callers see the shared entry.
+	// GET applies the caller's patch for alice only; bob sees the shared
+	// entry, and a signed-out caller is refused.
 	get := doJSON(t, http.MethodGet, ts.URL, path, alice, nil)
 	body = entryBody{}
 	decodeJSON(t, get, &body)
 	if body.Written != "發" || len(body.Readings) != 1 || body.Readings[0].Value != "fa4" {
 		t.Errorf("GET as alice = %q/%+v, want her patch", body.Written, body.Readings)
 	}
-	for name, token := range map[string]string{"bob": bob, "anonymous": ""} {
-		resp := doJSON(t, http.MethodGet, ts.URL, path, token, nil)
+	if resp := doJSON(t, http.MethodGet, ts.URL, path, "", nil); resp.StatusCode != http.StatusUnauthorized {
+		t.Errorf("GET signed out: status %d, want 401", resp.StatusCode)
+	}
+	// ?view=shared is the shared entry for alice too (the editor's baseline).
+	for name, c := range map[string]struct{ path, token string }{"bob": {path, bob}, "alice ?view=shared": {path + "?view=shared", alice}} {
+		resp := doJSON(t, http.MethodGet, ts.URL, c.path, c.token, nil)
 		body = entryBody{}
 		decodeJSON(t, resp, &body)
 		if body.Written != "发" {

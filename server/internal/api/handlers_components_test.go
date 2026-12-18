@@ -61,13 +61,15 @@ func loadComponentsFixture(t *testing.T) componentsFixture {
 	return fx
 }
 
-// getPlain requests path with the given headers, without transparent gzip.
+// getPlain requests path as the signed-in reader (a header may replace the
+// Authorization) with the given headers, without transparent gzip.
 func getPlain(t *testing.T, tsURL, path string, header map[string]string) (*http.Response, []byte) {
 	t.Helper()
 	req, err := http.NewRequest(http.MethodGet, tsURL+path, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
 	for k, v := range header {
 		req.Header.Set(k, v)
 	}

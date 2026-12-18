@@ -20,7 +20,7 @@ func toLanguageInfo(li lang.Info) languageInfo {
 }
 
 // handleListLanguages serves GET /api/languages: every known language,
-// installed or not (lang.Known). Like GET /api/dictionaries it is public.
+// installed or not (lang.Known), for a signed-in caller.
 func (s *dictAPI) handleListLanguages(w http.ResponseWriter, r *http.Request) {
 	known, err := lang.Known(r.Context(), s.db)
 	if err != nil {

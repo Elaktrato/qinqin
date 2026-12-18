@@ -67,13 +67,15 @@ func seedCharacters(t *testing.T, sqlDB *sql.DB) charIDs {
 }
 
 // getCharacters requests GET /api/characters with the given query and
-// request headers through a client that does not negotiate compression.
+// request headers (the signed-in reader unless they set Authorization)
+// through a client that does not negotiate compression.
 func getCharacters(t *testing.T, tsURL, query string, header map[string]string) (*http.Response, []byte) {
 	t.Helper()
 	req, err := http.NewRequest(http.MethodGet, tsURL+"/api/characters"+query, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
 	for k, v := range header {
 		req.Header.Set(k, v)
 	}
@@ -262,6 +264,7 @@ func TestCharactersConcurrentLoads(t *testing.T) {
 	if _, err := sqlDB.Exec(`UPDATE dictionaries SET updated_at = '2099-01-01T00:00:00Z'`); err != nil {
 		t.Fatal(err)
 	}
+	reader := readerToken(t, ts.URL)
 	var wg sync.WaitGroup
 	for i := 0; i < 8; i++ {
 		wg.Add(1)
@@ -272,6 +275,7 @@ func TestCharactersConcurrentLoads(t *testing.T) {
 				query, want = "?language=zh", wantZH
 			}
 			req, _ := http.NewRequest(http.MethodGet, ts.URL+"/api/characters"+query, nil)
+			req.Header.Set("Authorization", "Bearer "+reader)
 			resp, err := http.DefaultClient.Do(req)
 			if err != nil {
 				t.Error(err)

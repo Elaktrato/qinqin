@@ -26,7 +26,7 @@ func segmentable(language string) bool {
 
 // handleSegmentAt serves GET /api/segment/at?lang=&text=&offset= with the
 // longest dictionary match starting at the code-point offset, as
-// {"match": Match|null}. The route is public. lang and text are required
+// {"match": Match|null}, for a signed-in caller. lang and text are required
 // and offset must be an integer, otherwise 400.
 func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
@@ -220,8 +220,8 @@ func (s *server) correctReadings(ctx context.Context, matches []segment.Match) e
 // two more (#176). One more is 429 rate_limited.
 const MaxSegmentsInFlight = 6
 
-// allowLookup spends one token of the client's "lookup" bucket (the public
-// GET /api/lookup and /api/segment/at) or answers 429 rate_limited.
+// allowLookup spends one token of the client address's "lookup" bucket
+// (GET /api/lookup and /api/segment/at) or answers 429 rate_limited.
 func (s *server) allowLookup(w http.ResponseWriter, r *http.Request) bool {
 	if ok, retry := s.authLimiter("lookup").Allow(clientKeyString(s.clientIP(r))); !ok {
 		writeRateLimitedAs(w, retry, "lookups")

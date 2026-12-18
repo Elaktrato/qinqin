@@ -8,7 +8,7 @@ The **Token** column says whether a [personal access token](API-Access-tokens) m
 
 The **Owner** column says whose data the route reaches ([permission table](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/auth/README.md), `docs/contracts/auth/permissions.json`): `server` (shared server data or sign-in, no user's own data), `self` (the caller's own data, found from the session), `own object` (an id in the path that must be the caller's), `own workspace` (a workspace in the query or body that must be the caller's), `ticket` (the request carries its own single-use credential), `shared` (another user's object any signed-in user may see: profile pictures), `own group` (a group in the path the caller must be in, #313), `any (admin)` (server settings or any account). Another user's object or workspace answers 404, never 403.
 
-## Public (66)
+## Public (53)
 
 No session needed. A restricted session is treated as anonymous.
 
@@ -24,36 +24,23 @@ No session needed. A restricted session is treated as anonymous.
 | `GET` | `/api/auth/options` | — | server |
 | `GET` | `/api/branding` | — | server |
 | `GET` | `/api/branding/logo` | — | server |
-| `GET` | `/api/characters` | read | server |
 | `GET` | `/api/component-packs` | read | server |
-| `GET` | `/api/components` | read | server |
 | `GET` | `/api/dictionaries` | read | server |
-| `GET` | `/api/entries/{id}` | read | server |
-| `GET` | `/api/entries/{id}/chars` | read | server |
 | `GET` | `/api/export/cards/{ticket}` | — | ticket |
 | `GET` | `/api/frequency-packs` | read | server |
 | `GET` | `/api/glyph-form-packs` | — | server |
 | `GET` | `/api/grammar` | read | server |
-| `GET` | `/api/grammar/{pack}/{lesson}` | read | server |
 | `GET` | `/api/image-packs` | — | server |
-| `GET` | `/api/languages` | read | server |
 | `GET` | `/api/legal/{kind}` | — | server |
 | `GET` | `/api/lemma-packs` | read | server |
-| `GET` | `/api/lookup` | read | server |
 | `GET` | `/api/maintenance` | — | server |
 | `GET` | `/api/origin-packs` | — | server |
 | `GET` | `/api/pitch-packs` | — | server |
 | `GET` | `/api/problem-reports/reader` | — | ticket |
 | `GET` | `/api/reminders/unsubscribe` | — | ticket |
 | `GET` | `/api/schemes` | read | server |
-| `GET` | `/api/schemes/{id}/characters` | read | server |
-| `GET` | `/api/schemes/{id}/entries` | read | server |
-| `GET` | `/api/search` | read | server |
-| `GET` | `/api/segment/at` | read | server |
 | `GET` | `/api/sentence-packs` | read | server |
-| `GET` | `/api/starter-sets` | — | server |
 | `GET` | `/api/stroke-packs` | read | server |
-| `GET` | `/api/stroke-shapes` | — | server |
 | `GET` | `/api/themes` | read | server |
 | `GET` | `/api/version` | — | server |
 | `GET` | `/fonts/{file}` | — | server |
@@ -81,7 +68,7 @@ No session needed. A restricted session is treated as anonymous.
 | `POST` | `/api/csp-report` | — | server |
 | `POST` | `/api/reminders/unsubscribe` | — | ticket |
 
-## Signed-in user (291)
+## Signed-in user (304)
 
 A full session (`Authorization: Bearer <token>`).
 
@@ -146,12 +133,16 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/avatars/{user}/{hash}` | — | shared |
 | `GET` | `/api/challenges` | — | self |
 | `GET` | `/api/challenges/{id}` | — | own object |
+| `GET` | `/api/characters` | read | server |
+| `GET` | `/api/components` | read | server |
 | `GET` | `/api/corrections/mine` | — | self |
 | `GET` | `/api/courses` | — | self |
 | `GET` | `/api/courses/{id}` | — | self |
 | `GET` | `/api/dictation/sentences` | — | own workspace |
 | `GET` | `/api/dictionaries/{id}/media` | — | server |
 | `GET` | `/api/drills/counters` | — | server |
+| `GET` | `/api/entries/{id}` | read | server |
+| `GET` | `/api/entries/{id}/chars` | read | server |
 | `GET` | `/api/entries/{id}/compounds` | — | server |
 | `GET` | `/api/entries/{id}/examples` | — | self |
 | `GET` | `/api/entries/{id}/glyph-forms` | — | server |
@@ -166,6 +157,7 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/friends` | — | self |
 | `GET` | `/api/friends/candidates` | — | self |
 | `GET` | `/api/friends/nudges` | — | self |
+| `GET` | `/api/grammar/{pack}/{lesson}` | read | server |
 | `GET` | `/api/groups` | — | self |
 | `GET` | `/api/groups/{id}` | — | own group |
 | `GET` | `/api/groups/{id}/activity` | — | own group |
@@ -191,6 +183,7 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/journal/shared/{id}` | — | own object |
 | `GET` | `/api/journal/suggestions` | — | own workspace |
 | `GET` | `/api/journal/watch-out/{pack}/{lesson}` | — | own workspace |
+| `GET` | `/api/languages` | read | server |
 | `GET` | `/api/library/books` | read (workspace) | own workspace |
 | `GET` | `/api/library/books/{id}` | read (all) | own object |
 | `GET` | `/api/library/books/{id}/bookmarks` | read (all) | own object |
@@ -204,6 +197,7 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/library/sources` | — | server |
 | `GET` | `/api/library/sources/{source}/browse` | — | server |
 | `GET` | `/api/library/sources/{source}/search` | — | server |
+| `GET` | `/api/lookup` | read | server |
 | `GET` | `/api/me/time-zone` | read (all) | self |
 | `GET` | `/api/milestones/community` | — | self |
 | `GET` | `/api/notifications` | — | self |
@@ -226,7 +220,11 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/rows/{key}` | read (workspace) | own workspace |
 | `GET` | `/api/safety/blocks` | — | self |
 | `GET` | `/api/safety/warnings` | — | self |
+| `GET` | `/api/schemes/{id}/characters` | read | server |
+| `GET` | `/api/schemes/{id}/entries` | read | server |
+| `GET` | `/api/search` | read | server |
 | `GET` | `/api/search/own` | — | own workspace |
+| `GET` | `/api/segment/at` | read | server |
 | `GET` | `/api/shared-decks` | — | shared |
 | `GET` | `/api/shared-decks/{id}` | — | shared |
 | `GET` | `/api/shared-decks/{id}/comments` | — | shared |
@@ -234,8 +232,10 @@ A full session (`Authorization: Bearer <token>`).
 | `GET` | `/api/shared-notes` | — | own workspace |
 | `GET` | `/api/speech` | read | server |
 | `GET` | `/api/speech/clips/{file}` | read | server |
+| `GET` | `/api/starter-sets` | — | server |
 | `GET` | `/api/starter-sets/{id}` | — | server |
 | `GET` | `/api/stats/activity` | read (workspace) | own workspace |
+| `GET` | `/api/stroke-shapes` | — | server |
 | `GET` | `/api/sync/pull` | read (all) | self |
 | `GET` | `/api/themes/own` | — | self |
 | `GET` | `/api/themes/own/{id}/export` | — | own object |

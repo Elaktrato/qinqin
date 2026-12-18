@@ -54,7 +54,7 @@ func registerUser(t *testing.T, tsURL, username, adminToken string) string {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if n == 0 {
+		if n == 0 || (n == 1 && readerOnly(t, sqlDB)) {
 			if _, err := auth.CreateUser(context.Background(), sqlDB, username, "Secret-pass-1-"+username, true); err != nil {
 				t.Fatalf("create admin %s: %v", username, err)
 			}

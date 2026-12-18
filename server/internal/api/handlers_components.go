@@ -83,7 +83,7 @@ func (c *componentsPayloads) get(ctx context.Context, sqlDB *sql.DB, language st
 // handleListComponents serves GET /api/components?language=: for each
 // character of the language's installed components packs the parts it
 // contains, and every part with its stroke count and use count, for the
-// radical and part lookup. It is public shared data, the same for every
+// radical and part lookup. It is shared data, the same for every signed-in
 // caller. A missing or malformed language is 400; a language without
 // packs gets an empty index. Validators and gzip as GET /api/characters.
 func (s *dictAPI) handleListComponents(w http.ResponseWriter, r *http.Request) {

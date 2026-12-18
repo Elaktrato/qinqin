@@ -16,10 +16,10 @@
 		{ "name": "preflight of a method the route lacks", "preflight": true, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "DELETE", "path": "/api/lookup", "allowOrigin": null },
 		{ "name": "preflight from another add-on", "preflight": true, "origin": "chrome-extension://abcdefghijklmnopabcdefghijklmnop", "method": "GET", "path": "/api/lookup", "allowOrigin": null },
 		{ "name": "preflight from a web page", "preflight": true, "origin": "https://example.com", "method": "GET", "path": "/api/lookup", "allowOrigin": null },
-		{ "name": "a token route answers with the origin", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
+		{ "name": "a token route answers with the origin", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/dictionaries", "status": 200, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
 		{ "name": "a 401 carries the origin (the add-on reads the error)", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/workspaces", "bearer": "qq_pat_x", "status": 401, "allowOrigin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg" },
 		{ "name": "a session-only route answers without", "preflight": false, "origin": "chrome-extension://keaehilnhkohflebpfgbkgehngcoecpg", "method": "GET", "path": "/api/auth/me", "allowOrigin": null },
-		{ "name": "no Origin header, no CORS", "preflight": false, "origin": "", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": null },
-		{ "name": "a web page origin, no CORS", "preflight": false, "origin": "https://example.com", "method": "GET", "path": "/api/languages", "status": 200, "allowOrigin": null }
+		{ "name": "no Origin header, no CORS", "preflight": false, "origin": "", "method": "GET", "path": "/api/dictionaries", "status": 200, "allowOrigin": null },
+		{ "name": "a web page origin, no CORS", "preflight": false, "origin": "https://example.com", "method": "GET", "path": "/api/dictionaries", "status": 200, "allowOrigin": null }
 	]
 }
