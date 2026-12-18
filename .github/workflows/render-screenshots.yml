@@ -30,6 +30,9 @@ jobs:
           persist-credentials: false
       # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
       - uses: ./.github/actions/web-browser-setup
+      # The PDF import and photo lookup shots read their scans with the server's Tesseract, as in the e2e job.
+      - name: Install Tesseract
+        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # The README gallery's server seeds CC-CEDICT and Unihan, remote packs (#421).
       - uses: ./.github/actions/data-packs
       - name: Build web
