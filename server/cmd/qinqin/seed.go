@@ -24,7 +24,7 @@ func seedCmd(args []string, out io.Writer) error {
 	data := fset.String("data", defaultData(), "data directory holding the SQLite database (default $QINQIN_DATA or ./data)")
 	packs := rootsFlag{roots: defaultPacks()}
 	fset.Var(&packs, "packs", "directories of seed packs to import: comma-separated and/or repeated (default $QINQIN_PACKS, or plugins/data, plugins/data-audio and plugins/data-local when those exist)")
-	languages := fset.String("languages", "", "only the packs of these study languages, comma-separated, or all (default $QINQIN_SEED_LANGUAGES, else the languages the first start installed, else all)")
+	languages := fset.String("languages", "", "only the packs of these study languages, comma-separated, or all; leaves the demo packs out unless all (default: every pack of --packs when given, else $QINQIN_SEED_LANGUAGES, else the languages the first start installed, else all)")
 	meanings := fset.String("meanings", "", "with --languages: the meaning languages besides English whose dictionaries come too, comma-separated (default $QINQIN_SEED_MEANINGS)")
 	if err := fset.Parse(args); err != nil {
 		return err
@@ -45,33 +45,65 @@ func seedCmd(args []string, out io.Writer) error {
 	if !choice.All {
 		fmt.Fprintf(out, "seed: only the languages %s (%s)\n", choice, from)
 	}
-	// The demo packs come along unless languages were named on purpose.
-	return seedChosen(ctx, sqlDB, *data, packs.roots, choice, from == fromStored, out)
+	// The demo packs come along unless languages were named on the command
+	// line on purpose.
+	if err := seedChosen(ctx, sqlDB, *data, packs.roots, choice, from != fromFlags, out); err != nil {
+		return err
+	}
+	return rememberSeedChoice(ctx, sqlDB, choice)
 }
+
+// rememberSeedChoice records a seed's languages as the server's first
+// choice when the first start has not installed any yet (the marker is
+// unset or waiting for the first administrator) and the seed installed a
+// dictionary: a fresh instance seeded
+// from the command line then stops asking in Setup, and a later plain
+// `qinqin seed` keeps to the same languages.
+func rememberSeedChoice(ctx context.Context, sqlDB *sql.DB, choice seedchoice.Choice) error {
+	marker, err := packs.SeedMarker(ctx, sqlDB)
+	if err != nil {
+		return err
+	}
+	if marker != "" && marker != packs.SeedWaiting {
+		return nil
+	}
+	if ok, err := packs.HasDictionary(ctx, sqlDB); err != nil || !ok {
+		return err
+	}
+	if !choice.All {
+		if err := packs.SaveSeedChoice(ctx, sqlDB, choice); err != nil {
+			return err
+		}
+	}
+	return packs.SetSeedMarker(ctx, sqlDB, packs.SeedDone)
+}
+
+// fromFlags is seedCmdChoice's source for --languages and --meanings.
+const fromFlags = "--languages"
 
 // fromStored is seedCmdChoice's source for the first start's languages.
 const fromStored = "the languages this server installed at its first start, and the demo packs; --languages all installs every pack"
 
 // seedCmdChoice is the languages `qinqin seed` installs: the flags, else
-// QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS, else every pack when
-// --packs names the roots (packs the operator points at on purpose), else
-// the languages the first start installed, else every pack; from names
+// every pack when --packs names the roots (packs the operator points at on
+// purpose), else QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS, else the
+// languages the first start installed, else every pack; from names
 // where it came from.
 func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings string, explicitPacks bool, getenv func(string) string) (seedchoice.Choice, string, error) {
 	if c, ok, err := seedchoice.Parse(languages, meanings); err != nil || ok {
 		if err != nil {
 			err = fmt.Errorf("seed: --languages / --meanings: %w", err)
 		}
-		return c, "--languages", err
+		return c, fromFlags, err
+	}
+	if explicitPacks {
+		return seedchoice.Every, "", nil
 	}
 	if c, ok, err := config.LoadSeedChoice(getenv); err != nil || ok {
 		if err != nil {
 			err = fmt.Errorf("seed: %w", err)
 		}
 		return c, "QINQIN_SEED_LANGUAGES", err
-	}
-	if explicitPacks {
-		return seedchoice.Every, "", nil
 	}
 	c, ok, err := packs.StoredSeedChoice(ctx, sqlDB)
 	if err != nil || !ok {

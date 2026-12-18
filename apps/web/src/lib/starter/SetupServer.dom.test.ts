@@ -2,6 +2,7 @@ import { testContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { ServerLanguages } from '#lib/api/adminSetup.ts';
+import { ApiError } from '#lib/api/client.ts';
 import SetupServer from './SetupServer.svelte';
 
 const offer: ServerLanguages = {
@@ -107,5 +108,21 @@ describe('Setup: languages on this server, contact lost', () => {
 		expect(get).toHaveBeenCalledTimes(10);
 		expect(screen.getByRole('button', { name: 'Reload' })).toBeTruthy();
 		expect(ondone).not.toHaveBeenCalled();
+	});
+});
+
+describe('Setup: languages on this server, another tab', () => {
+	it('follows an install another tab started', async () => {
+		const busy = new ApiError(409, 'A seed is already running.');
+		busy.code = 'seed_running';
+		const install = vi.fn().mockRejectedValue(busy);
+		const get = vi
+			.fn()
+			.mockResolvedValueOnce({ ...offer, state: 'running', progress: { done: 2, total: 9 } })
+			.mockResolvedValue({ ...offer, state: 'done' });
+		const ondone = open(offer, { install, get, wait: () => Promise.resolve() });
+		await fireEvent.click(screen.getByRole('button', { name: 'Install' }));
+		await waitFor(() => expect(ondone).toHaveBeenCalledOnce());
+		expect(screen.queryByRole('alert')).toBeNull();
 	});
 });

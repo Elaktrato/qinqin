@@ -9,6 +9,7 @@
 	import { onDestroy } from 'svelte';
 	import AuthScreen from '#lib/account/AuthScreen.svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
+	import { ApiError } from '#lib/api/client.ts';
 	import {
 		getServerLanguages,
 		installServerLanguages,
@@ -103,6 +104,16 @@
 			current = await deps.install(languages, meaningsOn);
 			await follow();
 		} catch (err) {
+			// Started from another tab, or already done: follow the server's state instead.
+			if (err instanceof ApiError && (err.code === 'seed_running' || err.code === 'nothing_to_seed')) {
+				const now = await deps.get().catch(() => null);
+				if (now !== null) {
+					current = now;
+					if (now.state === 'running') await follow();
+					else if (now.state !== 'waiting') ondone();
+					return;
+				}
+			}
 			error = errorText(err, t('app.setup.server.startFailed'));
 		} finally {
 			busy = false;

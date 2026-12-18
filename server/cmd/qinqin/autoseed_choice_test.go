@@ -189,8 +189,14 @@ func TestSeedCommandChoice(t *testing.T) {
 		t.Errorf("--packs named: %+v, want every pack", c)
 	}
 	env["QINQIN_SEED_LANGUAGES"] = "zh"
-	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", false, getenv); c.Languages[0] != "zh" {
-		t.Errorf("environment: %+v", c)
+	if c, from, _ := seedCmdChoice(ctx, sqlDB, "", "", false, getenv); c.Languages[0] != "zh" || from == fromFlags {
+		t.Errorf("environment: %+v from %q", c, from)
+	}
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", true, getenv); !c.All {
+		t.Errorf("--packs named with the environment set: %+v, want every pack", c)
+	}
+	if c, from, _ := seedCmdChoice(ctx, sqlDB, "ja", "", true, getenv); c.All || from != fromFlags {
+		t.Errorf("--languages filters --packs: %+v from %q", c, from)
 	}
 	if c, _, _ := seedCmdChoice(ctx, sqlDB, "all", "", false, getenv); !c.All {
 		t.Errorf("--languages all: %+v", c)
@@ -301,5 +307,42 @@ func TestFirstSeederStopsAskingOnceADictionaryIsIn(t *testing.T) {
 	}
 	if got := f.mustOffer(t).State; got != api.SeedStateDone {
 		t.Errorf("after qinqin seed: %q, want done", got)
+	}
+}
+
+// `qinqin seed --languages zh` on a fresh server records the choice and
+// ends the wait for Setup; on a server the first start already seeded it
+// changes nothing.
+func TestSeedCommandRemembersTheFirstChoice(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedWaiting); err != nil {
+		t.Fatal(err)
+	}
+	zh := seedchoice.Choice{Languages: []string{"zh"}}
+	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedWaiting {
+		t.Fatalf("nothing installed yet: marker %q, want waiting", m)
+	}
+	if err := seedChosen(ctx, sqlDB, dir, []string{root}, zh, false, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if err := rememberSeedChoice(ctx, sqlDB, zh); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedDone {
+		t.Errorf("marker %q, want done", m)
+	}
+	if c, ok, _ := packs.StoredSeedChoice(ctx, sqlDB); !ok || c.All || c.Languages[0] != "zh" {
+		t.Errorf("stored %+v %v", c, ok)
+	}
+	if err := rememberSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+		t.Fatal(err)
+	}
+	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); c.Languages[0] != "zh" {
+		t.Errorf("a later seed replaced the first choice: %+v", c)
 	}
 }
