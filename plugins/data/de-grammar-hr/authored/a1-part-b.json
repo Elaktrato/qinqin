@@ -1,0 +1,1330 @@
+{
+  "level": { "id": "a1" },
+  "rows": [
+    {
+      "row": 17,
+      "label": "möchten for polite wishes (Ich möchte einen Kaffee.)",
+      "lesson": {
+        "id": "a1-moechten",
+        "level": "a1",
+        "title": "möchten: uljudna želja (Ich möchte einen Kaffee.)",
+        "summary": "Glagolom möchten (htio bih, htjela bih) uljudno kažeš što želiš. Iza njega dolazi imenica u akuzativu ili infinitiv na kraju rečenice.",
+        "pattern": [
+          "ich möchte / du möchtest / er, sie, es möchte",
+          "wir möchten / ihr möchtet / sie, Sie möchten",
+          "Subjekt + möchte (2. mjesto) + ... + Infinitiv (na kraju)"
+        ],
+        "body": [
+          "Glagol möchten znači htio bih, htjela bih ili želio bih. To je uljudan način da kažeš što želiš: u kafiću, u trgovini, na šalteru. Iza njega dolazi imenica u akuzativu (Ich möchte einen Kaffee.) ili infinitiv na kraju rečenice (Ich möchte nach Hause gehen.). S infinitivom möchten radi kao modalni glagol: stoji na drugom mjestu, a infinitiv zatvara okvir rečenice (Satzklammer).",
+          "Oblici su: ich möchte, du möchtest, er, sie, es möchte, wir möchten, ihr möchtet, sie i Sie möchten. Pazi: ich i er imaju isti oblik, bez nastavka -t, kao kod modalnih glagola (ich kann, er kann). Česte su pogreške er möchtet i ich möchtest. U pitanju glagol ide na prvo mjesto (Möchtest du ein Glas Wasser?), a s upitnom riječi na drugo (Was möchten Sie trinken?).",
+          "Hrvatski govornik često kaže Ich will einen Kaffee, jer hoću zvuči sasvim obično. Na njemačkom ich will pri naručivanju zvuči vrlo izravno, gotovo grubo, zato u kafiću i trgovini reci ich möchte. U kontrastnom primjeru vidiš glagol mögen (ich mag, du magst). Möchten je zapravo poseban oblik tog glagola, ali značenje je drukčije: mögen znači voljeti nešto općenito i uvijek (Ich mag Kaffee mit Milch, volim kavu s mlijekom), a möchten izražava želju sada (htio bih kavu)."
+        ],
+        "examples": [
+          {
+            "id": "a1-moechten-1",
+            "text": "Ich möchte einen Kaffee.",
+            "translation": "Htio bih kavu.",
+            "focus": "möchte",
+            "distractors": ["möchtest", "möchten", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-2",
+            "text": "Möchtest du ein Glas Wasser?",
+            "translation": "Želiš li čašu vode?",
+            "focus": "Möchtest",
+            "distractors": ["Möchte", "Möchten", "Möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-3",
+            "text": "Wir möchten heute Abend ins Kino gehen.",
+            "translation": "Večeras bismo htjeli ići u kino.",
+            "focus": "möchten",
+            "distractors": ["möchte", "möchtest", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-moechten-4",
+            "text": "Was möchten Sie trinken?",
+            "translation": "Što biste željeli popiti?",
+            "focus": "möchten",
+            "distractors": ["möchte", "möchtest", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-5",
+            "text": "Lena möchte eine Pizza bestellen.",
+            "translation": "Lena bi htjela naručiti pizzu.",
+            "focus": "möchte",
+            "distractors": ["möchtest", "möchten", "möchtet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-moechten-6",
+            "text": "Ich mag Kaffee mit Milch.",
+            "translation": "Volim kavu s mlijekom.",
+            "focus": "mag",
+            "distractors": ["magst", "mögen", "möchtest"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["möchten", "mögen"]
+      }
+    },
+    {
+      "row": 18,
+      "label": "Separable verbs (aufstehen: Ich stehe um 7 Uhr auf.)",
+      "lesson": {
+        "id": "a1-separable",
+        "level": "a1",
+        "title": "Razdvojni glagoli: Ich stehe um 7 Uhr auf.",
+        "summary": "Razdvojni glagoli (aufstehen, anrufen, anfangen, fernsehen) u prezentu se dijele: glagol stoji na drugom mjestu, a predmetak ide na kraj rečenice.",
+        "pattern": [
+          "Subjekt + stehe (2. mjesto) + ... + auf (na kraju)",
+          "Subjekt + muss (2. mjesto) + ... + aufstehen (na kraju, zajedno)"
+        ],
+        "body": [
+          "Mnogi njemački glagoli imaju predmetak (prefiks) koji se odvaja: aufstehen (ustati), anrufen (nazvati), anfangen (početi), einkaufen (kupovati), fernsehen (gledati televiziju), aussteigen (izaći iz vozila), mitkommen (poći s nekim). To su razdvojni glagoli (trennbare Verben). U rječniku stoje kao jedna riječ, a naglasak je uvijek na predmetku: auf-, an-, ein-, fern-.",
+          "U glavnoj rečenici u prezentu takav se glagol raspada na dva dijela. Promjenjivi dio (stehe, rufst, fängt) stoji na drugom mjestu, a predmetak ide na sam kraj rečenice: Ich stehe um sieben Uhr auf. Tako nastaje okvir rečenice (Satzklammer), kao kod modalnih glagola. Isto vrijedi za pitanja: Steigt Marko in Zagreb aus? Česta je pogreška zaboraviti predmetak (Ich stehe um sieben Uhr) ili ga ostaviti uz glagol (Ich aufstehe). Bez predmetka glagol ima drugo značenje: stehen znači stajati, a aufstehen ustati.",
+          "U kontrastnom primjeru vidiš modalni glagol: Ich muss morgen früh aufstehen. Tada se ništa ne razdvaja, jer na kraj rečenice ide cijeli infinitiv, napisan kao jedna riječ. Pazi i na glagole s predmecima be-, ver-, er- (besuchen, verstehen, erklären): oni se nikad ne razdvajaju, pa kažeš Ich verstehe dich."
+        ],
+        "examples": [
+          {
+            "id": "a1-separable-1",
+            "text": "Ich stehe um sieben Uhr auf.",
+            "translation": "Ustajem u sedam sati.",
+            "focus": "stehe",
+            "distractors": ["aufstehe", "stehst", "aufstehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-separable-2",
+            "text": "Der Film fängt um acht Uhr an.",
+            "translation": "Film počinje u osam sati.",
+            "focus": "fängt",
+            "distractors": ["anfängt", "fangen", "fängst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-separable-3",
+            "text": "Ich rufe dich morgen an.",
+            "translation": "Nazvat ću te sutra.",
+            "focus": "rufe",
+            "distractors": ["anrufe", "ruft", "rufen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-4",
+            "text": "Wir sehen am Abend fern.",
+            "translation": "Navečer gledamo televiziju.",
+            "focus": "sehen",
+            "distractors": ["fernsehen", "seht", "sieht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-separable-5",
+            "text": "Ich muss morgen früh aufstehen.",
+            "translation": "Sutra moram rano ustati.",
+            "focus": "aufstehen",
+            "distractors": ["stehen auf", "aufstehe", "stehe auf"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-separable-6",
+            "text": "Steigt Marko in Zagreb aus?",
+            "translation": "Izlazi li Marko u Zagrebu?",
+            "focus": "Steigt",
+            "distractors": ["Aussteigt", "Steigst", "Steigen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["aufstehen", "anfangen", "anrufen", "fernsehen", "aussteigen"]
+      }
+    },
+    {
+      "row": 19,
+      "label": "The imperative (Komm! Kommt! Kommen Sie!)",
+      "lesson": {
+        "id": "a1-imperative",
+        "level": "a1",
+        "title": "Imperativ: Komm! Kommt! Kommen Sie!",
+        "summary": "Imperativom daješ upute, molbe i savjete. Njemački ima tri oblika: za du (Komm!), za ihr (Kommt!) i za Sie (Kommen Sie!).",
+        "pattern": [
+          "du: Komm! / Lies! / Steh auf!",
+          "ihr: Kommt! / Lest! / Steht auf!",
+          "Sie: Kommen Sie! / Lesen Sie! / Stehen Sie auf!"
+        ],
+        "body": [
+          "Imperativ (zapovjedni način) služi za upute, molbe, savjete i zapovijedi. Glagol stoji na prvom mjestu, a rečenica često završava uskličnikom. Riječ bitte čini molbu ljubaznijom: Nehmen Sie bitte Platz! Kao i u hrvatskom (dođi, dođite), oblik ovisi o tome kome se obraćaš, ali njemački razlikuje tri oblika: za jednu osobu s kojom si na ti, za više takvih osoba i za persiranje.",
+          "Za du uzmi oblik prezenta bez zamjenice du i bez nastavka -st: du kommst postaje Komm!, du machst postaje Mach! Glagoli s promjenom e u i ili ie zadržavaju je: du liest, Lies!, du nimmst, Nimm!, du isst, Iss! Glagoli s promjenom a u ä nemaju je u imperativu: du fährst, ali Fahr! Za ihr imperativ je isti kao prezent, samo bez ihr: ihr kommt, Kommt! Za Sie uzmi oblik prezenta i stavi Sie iza glagola: Kommen Sie! Ako osnova završava na -t ili -d, za du se dodaje -e: Warte! Arbeite! Kod razdvojnih glagola predmetak ide na kraj: Steh auf! Glagol sein je nepravilan: Sei leise!, Seid leise!, Seien Sie leise!",
+          "Tipične pogreške hrvatskog govornika su Les! umjesto Lies! i Kommst! umjesto Komm!, jer ostane nastavak -st. Pazi i na to da u obliku za Sie zamjenica Sie mora ostati. U kontrastnom primjeru vidiš pitanje Kommst du heute mit? I tu glagol stoji na prvom mjestu, ali ima nastavak -st i zamjenicu du, jer je to pitanje, a ne imperativ."
+        ],
+        "examples": [
+          {
+            "id": "a1-imperative-1",
+            "text": "Luka, komm bitte her!",
+            "translation": "Luka, dođi ovamo, molim te!",
+            "focus": "komm",
+            "distractors": ["kommst", "kommt", "kommen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-2",
+            "text": "Petra, lies bitte den Text!",
+            "translation": "Petra, pročitaj tekst, molim te!",
+            "focus": "lies",
+            "distractors": ["liest", "les", "lest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-3",
+            "text": "Kinder, seid bitte leise!",
+            "translation": "Djeco, budite tiho, molim vas!",
+            "focus": "seid",
+            "distractors": ["sind", "sei", "seien"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-imperative-4",
+            "text": "Öffnen Sie das Fenster!",
+            "translation": "Otvorite prozor!",
+            "focus": "Öffnen",
+            "distractors": ["Öffne", "Öffnet", "Öffnest"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-imperative-5",
+            "text": "Steh jetzt auf!",
+            "translation": "Ustani sad!",
+            "focus": "Steh",
+            "distractors": ["Stehst", "Aufsteh", "Stehen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-imperative-6",
+            "text": "Kommst du heute mit?",
+            "translation": "Ideš li danas s nama?",
+            "focus": "Kommst",
+            "distractors": ["Komm", "Kommt", "Kommen"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["kommen", "lesen", "sein", "öffnen", "aufstehen", "bitte"]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Time prepositions am, um, im (am Montag, um acht Uhr, im Mai)",
+      "lesson": {
+        "id": "a1-time-prepositions",
+        "level": "a1",
+        "title": "Prijedlozi vremena: am Montag, um acht Uhr, im Mai",
+        "summary": "Uz dane i dijelove dana ide am (am Montag), uz točno vrijeme um (um acht Uhr), a uz mjesece i godišnja doba im (im Mai, im Winter).",
+        "pattern": [
+          "am + dan / dio dana / datum: am Montag, am Abend, am 3. Mai",
+          "um + sat: um acht Uhr, um halb neun",
+          "im + mjesec / godišnje doba: im Mai, im Winter"
+        ],
+        "body": [
+          "Hrvatski za vrijeme vrlo često koristi prijedlog u: u ponedjeljak, u osam sati, u svibnju. Njemački ima tri različita prijedloga i zato su ovdje pogreške vrlo česte. Am je skraćeno od an dem, a im od in dem; zasad ih nauči kao gotove oblike.",
+          "Am ide uz dane u tjednu (am Montag, am Wochenende), uz dijelove dana (am Morgen, am Vormittag, am Nachmittag, am Abend) i uz datume (am 3. Mai). Um ide uz točno vrijeme na satu: um acht Uhr, um halb neun, um Mitternacht. Im ide uz mjesece (im Mai, im August) i godišnja doba (im Sommer, im Winter). Godina stoji bez prijedloga (Ich fahre 2026 nach Wien.) ili s im Jahr (im Jahr 2026). Izraz vremena može stajati na prvom mjestu, a tada glagol ostaje na drugom: Im Winter ist es kalt.",
+          "U kontrastnom primjeru vidiš iznimku in der Nacht (noću): iako je noć dio dana, ne kaže se am Nacht. Zapamti i da uz heute, morgen i gestern ne treba nikakav prijedlog: Ich arbeite heute. Pogreška hrvatskog govornika je in Montag ili in acht Uhr, jer hrvatski u svim tim izrazima ima u."
+        ],
+        "examples": [
+          {
+            "id": "a1-time-prepositions-1",
+            "text": "Ich habe am Montag einen Termin.",
+            "translation": "U ponedjeljak imam termin.",
+            "focus": "am",
+            "distractors": ["um", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-2",
+            "text": "Der Kurs beginnt um acht Uhr.",
+            "translation": "Tečaj počinje u osam sati.",
+            "focus": "um",
+            "distractors": ["am", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-time-prepositions-3",
+            "text": "Wir fahren im August nach Kroatien.",
+            "translation": "U kolovozu idemo u Hrvatsku.",
+            "focus": "im",
+            "distractors": ["am", "um", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-4",
+            "text": "Im Winter ist es kalt.",
+            "translation": "Zimi je hladno.",
+            "focus": "Im",
+            "distractors": ["Am", "Um", "In"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-time-prepositions-5",
+            "text": "Petra lernt am Abend Deutsch.",
+            "translation": "Petra navečer uči njemački.",
+            "focus": "am",
+            "distractors": ["um", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-time-prepositions-6",
+            "text": "Das Baby schläft in der Nacht nicht.",
+            "translation": "Beba noću ne spava.",
+            "focus": "in",
+            "distractors": ["am", "um", "im"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["an", "um", "in"]
+      }
+    },
+    {
+      "row": 21,
+      "label": "Where to and where: in, nach, zu, aus (Ich fahre nach Berlin. Ich komme aus Kroatien.)",
+      "lesson": {
+        "id": "a1-place-in-nach-zu",
+        "level": "a1",
+        "title": "Kamo, gdje i odakle: in, nach, zu, aus",
+        "summary": "Uz gradove i većinu zemalja smjer izražavaš s nach (nach Berlin), uz osobe i mnoga mjesta sa zu (zum Arzt), uz zgrade s in (ins Kino), a podrijetlo s aus (aus Kroatien).",
+        "pattern": [
+          "Wohin? nach Berlin / nach Kroatien / nach Hause",
+          "Wohin? zum Arzt / zur Arbeit / ins Kino / in die Türkei",
+          "Wo? in Berlin / zu Hause; Woher? aus Kroatien"
+        ],
+        "body": [
+          "Hrvatski za smjer i za mjesto često koristi isti prijedlog u (idem u Berlin, živim u Berlinu), a razliku pokazuje padež. Njemački bira različite prijedloge. Na pitanje wohin? (kamo?) uz gradove i zemlje bez člana ide nach: nach Berlin, nach Zagreb, nach Kroatien, nach Österreich. Isto tako kažeš nach Hause (kući). Na pitanje wo? (gdje?) uz gradove i zemlje ide in: Ich wohne in Berlin, Wir sind in Kroatien.",
+          "Zemlje s članom (die Schweiz, die Türkei) dobivaju in: Petra fliegt in die Türkei. Uz zgrade i prostorije u koje ulaziš također ide in: ins Kino, ins Büro (ins je skraćeno od in das). Uz osobe i mnoga mjesta ide zu: zu Ana, zum Arzt, zum Bahnhof, zur Arbeit, zur Schule. Zum stoji uz imenice muškog i srednjeg roda, a zur uz imenice ženskog roda. Na pitanje woher? (odakle?) odgovaraš s aus: Ich komme aus Kroatien, Ana kommt aus Split.",
+          "Najčešća pogreška je reći in Berlin kad misliš kamo: točno je Ich fahre nach Berlin. U kontrastnom primjeru vidiš zu Hause: to znači kod kuće i odgovara na pitanje wo? (Ich bleibe zu Hause.). Nach Hause znači kući i odgovara na pitanje wohin? (Ich gehe nach Hause.). Padeže iza ovih prijedloga naučit ćeš kasnije; zasad zapamti izraze kao cjeline."
+        ],
+        "examples": [
+          {
+            "id": "a1-place-in-nach-zu-1",
+            "text": "Ich fliege morgen nach Zagreb.",
+            "translation": "Sutra letim u Zagreb.",
+            "focus": "nach",
+            "distractors": ["zu", "ins", "zum"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-2",
+            "text": "Ana kommt aus Kroatien.",
+            "translation": "Ana je iz Hrvatske.",
+            "focus": "aus",
+            "distractors": ["zu", "ins", "im"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"]
+          },
+          {
+            "id": "a1-place-in-nach-zu-3",
+            "text": "Ich gehe heute zum Arzt.",
+            "translation": "Danas idem liječniku.",
+            "focus": "zum",
+            "distractors": ["nach", "ins", "zur"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-4",
+            "text": "Wir gehen am Samstag ins Kino.",
+            "translation": "U subotu idemo u kino.",
+            "focus": "ins",
+            "distractors": ["nach", "im", "in"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-place-in-nach-zu-5",
+            "text": "Am Sonntag bleibe ich zu Hause.",
+            "translation": "U nedjelju ostajem kod kuće.",
+            "focus": "zu",
+            "distractors": ["nach", "in", "bei"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-place-in-nach-zu-6",
+            "text": "Luka geht nach Hause.",
+            "translation": "Luka ide kući.",
+            "focus": "nach",
+            "distractors": ["zu", "in", "zum"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-place-in-nach-zu-7",
+            "text": "Petra fliegt in die Türkei.",
+            "translation": "Petra leti u Tursku.",
+            "focus": "in",
+            "distractors": ["nach", "zu", "aus"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["in", "nach", "zu", "aus"]
+      }
+    },
+    {
+      "row": 22,
+      "label": "es gibt + accusative",
+      "lesson": {
+        "id": "a1-es-gibt",
+        "level": "a1",
+        "title": "es gibt + akuzativ: ima, postoji",
+        "summary": "Izrazom es gibt kažeš da nešto postoji ili da nečega ima. Glagol je uvijek gibt, i za jedninu i za množinu, a iza njega slijedi akuzativ.",
+        "pattern": [
+          "Es gibt + akuzativ: Es gibt einen Park.",
+          "Hier gibt es + akuzativ: Hier gibt es keinen Parkplatz.",
+          "Gibt es + akuzativ ...? Gibt es hier ein Café?"
+        ],
+        "body": [
+          "Es gibt odgovara hrvatskom ima ili postoji: In Zagreb gibt es einen Zoo (u Zagrebu postoji zoološki vrt). Doslovno znači to daje. Es je formalni subjekt i nikad se ne mijenja, a glagol geben uvijek je u trećem licu jednine: es gibt. Zato i uz množinu kažeš es gibt: Es gibt viele Parks, nikad es geben.",
+          "Ono što postoji nije subjekt nego objekt u akuzativu. Zato muški rod dobiva einen ili keinen: Es gibt einen Zoo, Es gibt keinen Parkplatz. Ženski i srednji rod se ne mijenjaju (eine Bank, ein Café). Kad na prvo mjesto staviš nešto drugo, na primjer In Zagreb ili Hier, glagol ostaje na drugom mjestu, a es dolazi iza njega: In Zagreb gibt es ... U pitanju gibt ide na prvo mjesto: Gibt es hier ein Café? Es gibt koristiš i za jelo: Heute gibt es Fisch.",
+          "Hrvatski govornik često napravi dvije pogreške: stavi nominativ (Es gibt ein Zoo) ili izostavi es kad ono nije na početku (In Zagreb gibt einen Zoo). U kontrastnom primjeru vidiš pitanje Wo ist der Bahnhof? Kad govoriš o točno određenoj stvari i njezinu mjestu, koristiš glagol sein i nominativ. Es gibt odgovara na pitanje postoji li nešto, a sein na pitanje gdje se nešto nalazi."
+        ],
+        "examples": [
+          {
+            "id": "a1-es-gibt-1",
+            "text": "In Zagreb gibt es einen Zoo.",
+            "translation": "U Zagrebu postoji zoološki vrt.",
+            "focus": "einen",
+            "distractors": ["ein", "eine", "einem"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-es-gibt-2",
+            "text": "Es gibt hier keinen Parkplatz.",
+            "translation": "Ovdje nema parkirališta.",
+            "focus": "keinen",
+            "distractors": ["kein", "keine", "nicht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-3",
+            "text": "Gibt es hier ein Café?",
+            "translation": "Ima li ovdje kafić?",
+            "focus": "Gibt",
+            "distractors": ["Gibst", "Geben", "Sind"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-es-gibt-4",
+            "text": "In der Stadt gibt es viele Parks.",
+            "translation": "U gradu ima mnogo parkova.",
+            "focus": "gibt es",
+            "distractors": ["es gibt", "geben es", "es geben"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-es-gibt-5",
+            "text": "Heute gibt es Fisch mit Reis.",
+            "translation": "Danas imamo ribu s rižom.",
+            "focus": "gibt",
+            "distractors": ["geben", "gibst", "gebt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-es-gibt-6",
+            "text": "Wo ist der Bahnhof?",
+            "translation": "Gdje je kolodvor?",
+            "focus": "ist",
+            "distractors": ["gibt", "gibt es", "hat"],
+            "contrast": true,
+            "kinds": ["clearly-wrong"]
+          }
+        ],
+        "words": ["geben", "es"]
+      }
+    },
+    {
+      "row": 23,
+      "label": "gern, lieber, am liebsten with verbs (Ich spiele gern Tennis.)",
+      "lesson": {
+        "id": "a1-gern",
+        "level": "a1",
+        "title": "gern, lieber, am liebsten: Ich spiele gern Tennis.",
+        "summary": "Prilogom gern uz glagol kažeš da nešto rado radiš. Lieber znači radije, a am liebsten najradije.",
+        "pattern": [
+          "Subjekt + Verb + gern + ...: Ich spiele gern Tennis.",
+          "lieber ... als ...: Ich trinke lieber Tee als Kaffee.",
+          "Am liebsten + Verb + Subjekt + ...: Am liebsten lese ich."
+        ],
+        "body": [
+          "Hrvatski kaže volim plivati ili rado plivam. Njemački to izražava prilogom gern uz glagol: Ich schwimme gern. Glagol kaže što radiš, a gern da ti se ta radnja sviđa. Gern ide iza glagola, obično ispred imenice koja je objekt: Ich spiele gern Tennis. Negacija je nicht gern: Ich koche nicht gern. Postoji i oblik gerne s istim značenjem, čest u govoru.",
+          "Gern ima nepravilno stupnjevanje: gern, lieber (radije), am liebsten (najradije). Uz lieber često dolazi als: Marko isst lieber Fisch als Fleisch. Am liebsten se često stavlja na prvo mjesto, a glagol tada ostaje na drugom mjestu: Am liebsten trinke ich Kaffee. Oblici mehr gern i am gernsten ne postoje.",
+          "Hrvatski govornik često doslovno prevodi volim i kaže Ich liebe Tennis spielen, što zvuči neprirodno. Za radnju je prirodno Ich spiele gern Tennis. U kontrastnom primjeru vidiš glagol mögen: Ich mag Schokolade. Mögen stoji uz imenicu i kaže da ti se nešto ili netko sviđa, a gern stoji uz glagol. Usporedi: Ich mag Tee, ali Ich trinke gern Tee."
+        ],
+        "examples": [
+          {
+            "id": "a1-gern-1",
+            "text": "Ich spiele gern Tennis.",
+            "translation": "Rado igram tenis.",
+            "focus": "gern",
+            "distractors": ["mag", "liebe", "gefällt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-2",
+            "text": "Marko isst lieber Fisch als Fleisch.",
+            "translation": "Marko radije jede ribu nego meso.",
+            "focus": "lieber",
+            "distractors": ["gern", "am liebsten", "mehr gern"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-3",
+            "text": "Am liebsten trinke ich Kaffee.",
+            "translation": "Najradije pijem kavu.",
+            "focus": "Am liebsten",
+            "distractors": ["Am gernsten", "Am lieber", "Am meisten gern"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-gern-4",
+            "text": "Trinkst du gern Tee?",
+            "translation": "Voliš li piti čaj?",
+            "focus": "gern",
+            "distractors": ["mag", "liebst", "gefällt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-gern-5",
+            "text": "Ich koche nicht gern.",
+            "translation": "Ne volim kuhati.",
+            "focus": "nicht gern",
+            "distractors": ["gern nicht", "kein gern", "nicht mag"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-gern-6",
+            "text": "Ich mag Schokolade.",
+            "translation": "Volim čokoladu.",
+            "focus": "mag",
+            "distractors": ["gern", "mögen", "magst"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["gern", "lieber", "am liebsten", "mögen"]
+      }
+    },
+    {
+      "row": 24,
+      "label": "Conjunctions und, aber, oder, denn, sondern (position zero, no change in word order)",
+      "lesson": {
+        "id": "a1-und-aber-oder",
+        "level": "a1",
+        "title": "Veznici und, aber, oder, denn, sondern",
+        "summary": "Veznici und, aber, oder, denn i sondern povezuju dvije glavne rečenice. Stoje na nultom mjestu, pa red riječi iza njih ostaje isti: glagol je na drugom mjestu.",
+        "pattern": [
+          "Glavna rečenica + und / aber / oder / denn + Subjekt + Verb + ...",
+          "Ich bleibe zu Hause, denn ich bin krank.",
+          "nicht / kein ..., sondern ..."
+        ],
+        "body": [
+          "Ovih pet veznika spaja dvije glavne rečenice ili dva dijela rečenice: und (i), aber (ali), oder (ili), denn (jer, naime), sondern (nego, već). Veznik ne zauzima mjesto u rečenici; kaže se da stoji na nultom mjestu. Zato iza njega dolazi obična glavna rečenica, najčešće subjekt pa glagol na drugom mjestu: Ich bleibe zu Hause, denn ich bin krank.",
+          "Ispred aber, denn i sondern piše se zarez. Ispred und i oder između dviju cijelih rečenica zarez nije obavezan, a između dviju riječi ne piše se (Tee oder Kaffee). Denn uvodi razlog i ne stoji na početku cijelog iskaza. Sondern koristiš samo nakon negacije (nicht, kein) kad ispravljaš ono što je rečeno: Lena wohnt nicht in Wien, sondern in Graz. Aber samo dodaje suprotnost: Das Hotel ist klein, aber sehr schön. Hrvatsko nego u takvim rečenicama gotovo je uvijek sondern.",
+          "Hrvatski govornik često pomiješa denn i weil. Iza weil glagol ide na kraj, a iza denn ostaje na drugom mjestu (weil ćeš učiti kasnije). U kontrastnom primjeru vidiš prilog dann (zatim): Wir essen zuerst, dann gehen wir ins Kino. Dann nije veznik nego dio rečenice i zauzima prvo mjesto, pa glagol dolazi odmah iza njega, a subjekt iza glagola. Usporedi: und wir gehen, ali dann gehen wir."
+        ],
+        "examples": [
+          {
+            "id": "a1-und-aber-oder-1",
+            "text": "Ich trinke Kaffee und Ana trinkt Tee.",
+            "translation": "Ja pijem kavu, a Ana čaj.",
+            "focus": "und",
+            "distractors": ["sondern", "weil", "dass"],
+            "contrast": false,
+            "kinds": ["clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-2",
+            "text": "Das Hotel ist klein, aber sehr schön.",
+            "translation": "Hotel je mali, ali jako lijep.",
+            "focus": "aber",
+            "distractors": ["sondern", "denn", "weil"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-3",
+            "text": "Möchtest du Tee oder Kaffee?",
+            "translation": "Želiš li čaj ili kavu?",
+            "focus": "oder",
+            "distractors": ["aber", "sondern", "denn"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-und-aber-oder-4",
+            "text": "Ich bleibe zu Hause, denn ich bin krank.",
+            "translation": "Ostajem kod kuće jer sam bolestan.",
+            "focus": "denn",
+            "distractors": ["dass", "sondern", "deshalb"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-und-aber-oder-5",
+            "text": "Lena wohnt nicht in Wien, sondern in Graz.",
+            "translation": "Lena ne živi u Beču, nego u Grazu.",
+            "focus": "sondern",
+            "distractors": ["aber", "oder", "denn"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-und-aber-oder-6",
+            "text": "Wir essen zuerst, dann gehen wir ins Kino.",
+            "translation": "Prvo jedemo, a onda idemo u kino.",
+            "focus": "gehen wir",
+            "distractors": ["wir gehen", "wir geht", "geht wir"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["und", "aber", "oder", "denn", "sondern"]
+      }
+    },
+    {
+      "row": 25,
+      "label": "The Perfekt with haben (Ich habe gearbeitet.)",
+      "lesson": {
+        "id": "a1-perfekt-haben",
+        "level": "a1",
+        "title": "Perfekt s haben: Ich habe gearbeitet.",
+        "summary": "Perfekt je glavno prošlo vrijeme u razgovoru. Većina glagola gradi ga s pomoćnim glagolom haben na drugom mjestu i participom II na kraju rečenice.",
+        "pattern": [
+          "Subjekt + haben (2. mjesto) + ... + Partizip II (na kraju)",
+          "ich habe, du hast, er hat, wir haben, ihr habt, sie haben + gemacht"
+        ],
+        "body": [
+          "Kad na njemačkom u razgovoru pričaš o prošlosti, najčešće koristiš perfekt: Ich habe gestern gearbeitet. Perfekt ima dva dijela: pomoćni glagol haben u prezentu i particip II (Partizip II) glavnog glagola. Haben se mijenja po licima (ich habe, du hast, er hat, wir haben, ihr habt, sie haben), a particip ostaje uvijek isti.",
+          "Haben stoji na drugom mjestu, a particip ide na kraj rečenice, iza objekata i priloga. Tako nastaje okvir rečenice (Satzklammer): Wir haben am Wochenende Fußball gespielt. U pitanju bez upitne riječi haben ide na prvo mjesto (Hast du schon gegessen?), a s upitnom riječi na drugo (Was habt ihr am Samstag gemacht?). Kako se particip gradi, naučit ćeš u posebnoj lekciji.",
+          "Hrvatski perfekt uvijek se gradi s biti (radio sam, jela sam), a njemački većinu glagola gradi s haben. Zato je česta pogreška Ich bin gearbeitet. Haben uzimaju gotovo svi glagoli s objektom u akuzativu i većina ostalih glagola. U kontrastnom primjeru vidiš glagol gehen: Ich bin nach Hause gegangen. Glagoli kretanja s jednog mjesta na drugo grade perfekt sa sein, o čemu govori sljedeća lekcija."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-haben-1",
+            "text": "Ich habe viel gearbeitet.",
+            "translation": "Puno sam radila.",
+            "focus": "habe",
+            "distractors": ["bin", "hat", "hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-2",
+            "text": "Hast du schon gegessen?",
+            "translation": "Jesi li već jeo?",
+            "focus": "Hast",
+            "distractors": ["Bist", "Hat", "Habe"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-3",
+            "text": "Wir haben am Wochenende Fußball gespielt.",
+            "translation": "Za vikend smo igrali nogomet.",
+            "focus": "gespielt",
+            "distractors": ["spielen", "gespielen", "spielt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-4",
+            "text": "Marko hat eine Pizza bestellt.",
+            "translation": "Marko je naručio pizzu.",
+            "focus": "hat",
+            "distractors": ["ist", "habe", "hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-5",
+            "text": "Was habt ihr am Samstag gemacht?",
+            "translation": "Što ste radili u subotu?",
+            "focus": "habt",
+            "distractors": ["seid", "haben", "hat"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-haben-6",
+            "text": "Ana hat heute Deutsch gelernt.",
+            "translation": "Ana je danas učila njemački.",
+            "focus": "gelernt",
+            "distractors": ["lernt", "gelernen", "lernen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-haben-7",
+            "text": "Ich bin nach Hause gegangen.",
+            "translation": "Otišao sam kući.",
+            "focus": "bin",
+            "distractors": ["habe", "hat", "ist"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["haben"]
+      }
+    },
+    {
+      "row": 26,
+      "label": "The Perfekt with sein (Ich bin gefahren. Er ist gekommen.)",
+      "lesson": {
+        "id": "a1-perfekt-sein",
+        "level": "a1",
+        "title": "Perfekt sa sein: Ich bin gefahren. Er ist gekommen.",
+        "summary": "Glagoli kretanja s jednog mjesta na drugo i glagoli promjene stanja grade perfekt s pomoćnim glagolom sein. Isto vrijedi za sein, bleiben i passieren.",
+        "pattern": [
+          "Subjekt + sein (2. mjesto) + ... + Partizip II (na kraju)",
+          "ich bin, du bist, er ist, wir sind, ihr seid, sie sind + gefahren"
+        ],
+        "body": [
+          "Manji broj glagola gradi perfekt s pomoćnim glagolom sein umjesto haben. To su prije svega glagoli kretanja s jednog mjesta na drugo, bez objekta u akuzativu: gehen (gegangen), kommen (gekommen), fahren (gefahren), fliegen (geflogen), laufen (gelaufen). Druga skupina su glagoli koji označavaju promjenu stanja: werden (geworden), einschlafen (zaspati), aufwachen (probuditi se), sterben (umrijeti). Treću skupinu čine sein (gewesen), bleiben (geblieben) i passieren (passiert).",
+          "Red riječi isti je kao s haben: oblik glagola sein stoji na drugom mjestu, a particip na kraju. Er ist gestern spät gekommen. Seid ihr nach Wien geflogen? Hrvatskom govorniku sein je lak jer i hrvatski perfekt ima biti (došla sam, ich bin gekommen). Teže je zapamtiti kad sein ne ide, pa uz svaki novi glagol odmah nauči i njegov pomoćni glagol; rječnik ga navodi.",
+          "U kontrastnom primjeru vidiš glagol schlafen: Ich habe gut geschlafen. Spavanje nije kretanje ni promjena stanja, pa uzima haben. Usporedi: einschlafen (zaspati) je promjena stanja i ide sa sein, a schlafen (spavati) ide s haben. Pazi i na to da bleiben (ostati) uzima sein iako se ne krećeš: Wir sind zu Hause geblieben."
+        ],
+        "examples": [
+          {
+            "id": "a1-perfekt-sein-1",
+            "text": "Ich bin mit dem Zug gefahren.",
+            "translation": "Putovao sam vlakom.",
+            "focus": "bin",
+            "distractors": ["habe", "ist", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-2",
+            "text": "Er ist gestern spät gekommen.",
+            "translation": "Jučer je došao kasno.",
+            "focus": "ist",
+            "distractors": ["hat", "bist", "sind"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-perfekt-sein-3",
+            "text": "Seid ihr nach Wien geflogen?",
+            "translation": "Jeste li letjeli u Beč?",
+            "focus": "Seid",
+            "distractors": ["Habt", "Sind", "Ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-4",
+            "text": "Wir sind zu Hause geblieben.",
+            "translation": "Ostali smo kod kuće.",
+            "focus": "sind",
+            "distractors": ["haben", "seid", "ist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-5",
+            "text": "Was ist passiert?",
+            "translation": "Što se dogodilo?",
+            "focus": "ist",
+            "distractors": ["hat", "sind", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-6",
+            "text": "Petra ist letztes Jahr Mutter geworden.",
+            "translation": "Petra je prošle godine postala majka.",
+            "focus": "ist",
+            "distractors": ["hat", "habe", "bist"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-perfekt-sein-7",
+            "text": "Ich habe gut geschlafen.",
+            "translation": "Dobro sam spavala.",
+            "focus": "habe",
+            "distractors": ["bin", "hat", "hast"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sein", "gehen", "kommen", "fahren", "fliegen", "bleiben", "passieren", "werden"]
+      }
+    },
+    {
+      "row": 27,
+      "label": "Forming the Partizip II (ge-...-t, ge-...-en; no ge- for -ieren and be-/ver-)",
+      "lesson": {
+        "id": "a1-partizip",
+        "level": "a1",
+        "title": "Particip II: gemacht, gefahren, studiert, besucht",
+        "summary": "Particip II pravilni glagoli grade s ge- i nastavkom -t, a nepravilni s ge- i nastavkom -en. Glagoli na -ieren i glagoli s predmecima be-, ver-, er- nemaju ge-.",
+        "pattern": [
+          "pravilni: ge + osnova + t: machen, gemacht; arbeiten, gearbeitet",
+          "nepravilni: ge + osnova + en: fahren, gefahren; schreiben, geschrieben",
+          "bez ge-: studieren, studiert; besuchen, besucht; verstehen, verstanden"
+        ],
+        "body": [
+          "Pravilni (slabi) glagoli grade particip II tako da osnovi dodaš ge- sprijeda i -t straga: machen, gemacht; kochen, gekocht; spielen, gespielt; kaufen, gekauft. Ako osnova završava na -t ili -d, dodaješ -et radi lakšeg izgovora: arbeiten, gearbeitet; warten, gewartet. Isto vrijedi za neke osnove na -n kao öffnen, geöffnet.",
+          "Nepravilni (jaki) glagoli dobivaju ge- i -en, a osnova se često mijenja: fahren, gefahren; kommen, gekommen; sehen, gesehen; schreiben, geschrieben; trinken, getrunken; gehen, gegangen. Promjenu samoglasnika ne možeš pogoditi, pa particip nepravilnih glagola uči zajedno s infinitivom. Neki glagoli miješaju oba tipa, jer mijenjaju osnovu, a ipak dobivaju -t: bringen, gebracht; denken, gedacht; wissen, gewusst.",
+          "Bez ge- su dvije skupine. Prva su glagoli na -ieren: studieren, studiert; telefonieren, telefoniert; passieren, passiert. Druga su glagoli s nenaglašenim predmecima be-, ver-, er-, ent-, ge-, zer-: besuchen, besucht; bezahlen, bezahlt; verstehen, verstanden; erzählen, erzählt; gehören, gehört. Česte su pogreške gestudiert i geverstanden. Razdvojni glagoli imaju ge- u sredini, između predmetka i osnove (eingekauft, aufgestanden).",
+          "U kontrastnom primjeru vidiš modalni glagol: Ich kann heute nicht kommen. Iza modalnog glagola na kraj rečenice ide infinitiv, a ne particip. Particip II dolazi uz pomoćne glagole haben i sein u perfektu: Ich bin gekommen, ali Ich kann kommen."
+        ],
+        "examples": [
+          {
+            "id": "a1-partizip-1",
+            "text": "Ich habe das Abendessen gekocht.",
+            "translation": "Skuhao sam večeru.",
+            "focus": "gekocht",
+            "distractors": ["gekochen", "kochen", "kocht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-2",
+            "text": "Wir haben drei Stunden gearbeitet.",
+            "translation": "Radili smo tri sata.",
+            "focus": "gearbeitet",
+            "distractors": ["gearbeitt", "gearbeiten", "arbeitet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-3",
+            "text": "Ana hat einen Brief geschrieben.",
+            "translation": "Ana je napisala pismo.",
+            "focus": "geschrieben",
+            "distractors": ["geschreibt", "geschriebt", "schreibt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-4",
+            "text": "Luka hat in Zagreb Medizin studiert.",
+            "translation": "Luka je studirao medicinu u Zagrebu.",
+            "focus": "studiert",
+            "distractors": ["gestudiert", "studieren", "gestudieren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-partizip-5",
+            "text": "Hast du die Frage verstanden?",
+            "translation": "Jesi li razumjela pitanje?",
+            "focus": "verstanden",
+            "distractors": ["geverstanden", "verstehen", "verstandet"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-6",
+            "text": "Am Sonntag haben wir meine Oma besucht.",
+            "translation": "U nedjelju smo posjetili baku.",
+            "focus": "besucht",
+            "distractors": ["gebesucht", "besuchen", "besuchte"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-partizip-7",
+            "text": "Ich kann heute nicht kommen.",
+            "translation": "Danas ne mogu doći.",
+            "focus": "kommen",
+            "distractors": ["gekommen", "komme", "kommt"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["machen", "arbeiten", "schreiben", "studieren", "verstehen", "besuchen"]
+      }
+    },
+    {
+      "row": 28,
+      "label": "Präteritum of sein and haben (war, hatte)",
+      "lesson": {
+        "id": "a1-war-hatte",
+        "level": "a1",
+        "title": "Preterit glagola sein i haben: war, hatte",
+        "summary": "Za prošlost glagola sein i haben i u razgovoru se umjesto perfekta najčešće koristi preterit: Ich war krank. Wir hatten keine Zeit.",
+        "pattern": [
+          "ich war, du warst, er war, wir waren, ihr wart, sie waren",
+          "ich hatte, du hattest, er hatte, wir hatten, ihr hattet, sie hatten"
+        ],
+        "body": [
+          "Većinu glagola u razgovoru stavljaš u perfekt, ali sein i haben su iznimka: za njih se i u govoru najčešće koristi preterit (Präteritum). Ich war gestern krank zvuči prirodnije od Ich bin gestern krank gewesen, a Wir hatten keine Zeit prirodnije od Wir haben keine Zeit gehabt. Perfekt tih glagola postoji i nije pogrešan, ali je rjeđi.",
+          "Oblici su: ich war, du warst, er, sie, es war, wir waren, ihr wart, sie i Sie waren. Ich hatte, du hattest, er, sie, es hatte, wir hatten, ihr hattet, sie i Sie hatten. Pazi: ich i er imaju isti oblik, bez nastavka (ich war, er war, ich hatte, er hatte). Ne miješaj ihr wart s ihr wartet: wartet je oblik glagola warten (čekati).",
+          "Preterit je jedan glagol na drugom mjestu, bez participa na kraju: Wo warst du am Wochenende? U kontrastnom primjeru vidiš prezent uz riječ morgen: Morgen habe ich keine Zeit. Za sadašnjost i budućnost ostaje prezent (bin, habe), a war i hatte koristiš samo za prošlost, često uz gestern, letztes Jahr ili am Wochenende."
+        ],
+        "examples": [
+          {
+            "id": "a1-war-hatte-1",
+            "text": "Ich war gestern krank.",
+            "translation": "Jučer sam bila bolesna.",
+            "focus": "war",
+            "distractors": ["bin", "warst", "waren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-2",
+            "text": "Wo warst du am Wochenende?",
+            "translation": "Gdje si bio za vikend?",
+            "focus": "warst",
+            "distractors": ["war", "wart", "waren"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-3",
+            "text": "Wir hatten keine Zeit.",
+            "translation": "Nismo imali vremena.",
+            "focus": "hatten",
+            "distractors": ["hatte", "hattet", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-4",
+            "text": "Hattest du gestern Geburtstag?",
+            "translation": "Jesi li jučer imala rođendan?",
+            "focus": "Hattest",
+            "distractors": ["Hatte", "Hattet", "Hast"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-5",
+            "text": "Die Kinder waren sehr müde.",
+            "translation": "Djeca su bila jako umorna.",
+            "focus": "waren",
+            "distractors": ["war", "wart", "warst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-war-hatte-6",
+            "text": "Ihr wart gestern nicht im Kurs.",
+            "translation": "Jučer niste bili na tečaju.",
+            "focus": "wart",
+            "distractors": ["wartet", "waren", "war"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-war-hatte-7",
+            "text": "Morgen habe ich keine Zeit.",
+            "translation": "Sutra nemam vremena.",
+            "focus": "habe",
+            "distractors": ["hatte", "hat", "hattest"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sein", "haben"]
+      }
+    },
+    {
+      "row": 29,
+      "label": "Dative personal pronouns in fixed phrases (Wie geht es dir? Das gefällt mir.)",
+      "lesson": {
+        "id": "a1-dative-pronouns",
+        "level": "a1",
+        "title": "Zamjenice u dativu u čestim izrazima: Wie geht es dir?",
+        "summary": "U izrazima kao Wie geht es dir? i Das gefällt mir osobna zamjenica stoji u dativu: mir, dir, ihm, ihr, uns, euch, ihnen, Ihnen.",
+        "pattern": [
+          "mir, dir, ihm, ihr, ihm / uns, euch, ihnen, Ihnen",
+          "Wie geht es dir / Ihnen? Mir geht es gut.",
+          "Das gefällt mir. Schmeckt dir die Suppe?"
+        ],
+        "body": [
+          "Neki vrlo česti izrazi traže zamjenicu u dativu. Kad pitaš kako je netko, kažeš Wie geht es dir? (kako si?) ili uljudno Wie geht es Ihnen? (kako ste?), a odgovaraš Mir geht es gut, danke. Hrvatski to radi slično kao njemački: sviđa mi se, fino mi je, dobro mi je. Zato hrvatski dativ (meni, mi, tebi, ti, njemu, mu) dobro odgovara njemačkom.",
+          "Dativni oblici su: ich, mir; du, dir; er, ihm; sie, ihr; es, ihm; wir, uns; ihr, euch; sie, ihnen; Sie, Ihnen. S dativom idu glagoli gefallen (sviđati se: Die Jacke gefällt mir) i schmecken (biti fin, biti ukusan: Schmeckt dir die Suppe?), kao i izraz es geht mir gut. Pazi: ono što se sviđa je subjekt, pa se glagol slaže s njim: Die Schuhe gefallen mir.",
+          "Hrvatski govornik često pomiješa mir i mich ili dir i dich, jer u hrvatskom me i mi, te i ti zvuče slično. U kontrastnom primjeru vidiš akuzativ: Ich besuche dich morgen. Besuchen traži akuzativ (koga, što), pa ide dich, a ne dir. Pomaže hrvatski: posjetiti tebe (akuzativ), ali sviđati se tebi (dativ). Pazi i na ihr: to je dativ od sie (njoj), ali i zamjenica ihr (vi)."
+        ],
+        "examples": [
+          {
+            "id": "a1-dative-pronouns-1",
+            "text": "Wie geht es dir?",
+            "translation": "Kako si?",
+            "focus": "dir",
+            "distractors": ["dich", "du", "dein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-2",
+            "text": "Mir geht es gut, danke.",
+            "translation": "Dobro sam, hvala.",
+            "focus": "Mir",
+            "distractors": ["Ich", "Mich", "Mein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-3",
+            "text": "Die Jacke gefällt mir.",
+            "translation": "Sviđa mi se jakna.",
+            "focus": "mir",
+            "distractors": ["mich", "ich", "mein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-4",
+            "text": "Wie geht es Ihnen, Frau Horvat?",
+            "translation": "Kako ste, gospođo Horvat?",
+            "focus": "Ihnen",
+            "distractors": ["Sie", "Ihre"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-dative-pronouns-5",
+            "text": "Schmeckt dir die Suppe?",
+            "translation": "Je li ti juha fina?",
+            "focus": "dir",
+            "distractors": ["dich", "du", "deine"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-6",
+            "text": "Das Buch gefällt ihm nicht.",
+            "translation": "Knjiga mu se ne sviđa.",
+            "focus": "ihm",
+            "distractors": ["ihn", "er", "sein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-dative-pronouns-7",
+            "text": "Ich besuche dich morgen.",
+            "translation": "Sutra ću te posjetiti.",
+            "focus": "dich",
+            "distractors": ["dir", "du", "dein"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          }
+        ],
+        "words": ["gefallen", "schmecken", "gehen"]
+      }
+    },
+    {
+      "row": 30,
+      "label": "Compound nouns take the gender of the last part (das Haus + die Tür = die Haustür)",
+      "lesson": {
+        "id": "a1-compounds",
+        "level": "a1",
+        "title": "Složenice: rod daje zadnji dio (die Haustür)",
+        "summary": "Njemačke složenice spajaju dvije ili više riječi u jednu imenicu. Rod i množinu uvijek daje zadnji dio: das Haus + die Tür = die Haustür.",
+        "pattern": [
+          "das Haus + die Tür = die Haustür",
+          "die Bahn + der Hof = der Bahnhof",
+          "die Arbeit + s + der Tag = der Arbeitstag"
+        ],
+        "body": [
+          "Njemački vrlo često spaja riječi u jednu dugu imenicu, složenicu (Kompositum). Zadnji dio je osnovna riječ i kaže što je to, a prednji dio pobliže određuje kakvo je: die Haustür su vrata kuće, die Kaffeemaschine je aparat za kavu. Hrvatski za to obično koristi pridjev ili prijedlog (kućna vrata, aparat za kavu), a njemački jednu riječ, pisanu zajedno i velikim početnim slovom.",
+          "Pravilo za rod je jednostavno: složenica ima rod zadnjeg dijela. Die Bahn i der Hof daju der Bahnhof, der Kaffee i die Maschine daju die Kaffeemaschine, fahren i die Karte daju die Fahrkarte, die Wörter i das Buch daju das Wörterbuch. Isto vrijedi za množinu: die Bahnhöfe, die Wörterbücher. Naglasak je obično na prvom dijelu.",
+          "Između dijelova ponekad stoji vezni glas -s- ili -n-: der Arbeitstag (die Arbeit i der Tag), die Straßenbahn (die Straße i die Bahn). Pogreška hrvatskog govornika je uzeti rod prvog dijela, jer se on prvi čuje: das Haustür. U kontrastnom primjeru imenica Haus stoji sama i zato ima svoj rod: das Haus. Čim postane prvi dio složenice, više ne odlučuje o rodu."
+        ],
+        "examples": [
+          {
+            "id": "a1-compounds-1",
+            "text": "Die Haustür ist offen.",
+            "translation": "Ulazna vrata su otvorena.",
+            "focus": "Die",
+            "distractors": ["Das", "Der"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-2",
+            "text": "Der Bahnhof ist nicht weit.",
+            "translation": "Kolodvor nije daleko.",
+            "focus": "Der",
+            "distractors": ["Die", "Das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-3",
+            "text": "Ich kaufe eine Fahrkarte.",
+            "translation": "Kupujem voznu kartu.",
+            "focus": "eine",
+            "distractors": ["einen", "ein"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-4",
+            "text": "Wir brauchen ein Wörterbuch.",
+            "translation": "Trebamo rječnik.",
+            "focus": "ein",
+            "distractors": ["eine", "einen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-5",
+            "text": "Die Kaffeemaschine ist kaputt.",
+            "translation": "Aparat za kavu je pokvaren.",
+            "focus": "Die",
+            "distractors": ["Der", "Das"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-6",
+            "text": "Mein Arbeitstag beginnt um acht.",
+            "translation": "Moj radni dan počinje u osam.",
+            "focus": "Mein",
+            "distractors": ["Meine", "Meinen"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-compounds-7",
+            "text": "Das Haus hat einen Garten.",
+            "translation": "Kuća ima vrt.",
+            "focus": "Das",
+            "distractors": ["Die", "Der"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["Haustür", "Bahnhof", "Fahrkarte", "Wörterbuch", "Kaffeemaschine", "Arbeitstag"]
+      }
+    },
+    {
+      "row": 31,
+      "label": "The pronoun man (Hier spricht man Deutsch.)",
+      "lesson": {
+        "id": "a1-man",
+        "level": "a1",
+        "title": "Zamjenica man: Hier spricht man Deutsch.",
+        "summary": "Zamjenicom man govoriš o ljudima općenito, kad nije važno tko nešto radi. Glagol uz man je u trećem licu jednine, a hrvatski to obično prevodi sa se.",
+        "pattern": [
+          "man + Verb (3. lice jednine): man spricht, man isst, man kann",
+          "Hier spricht man Deutsch. / Kann man hier ...?"
+        ],
+        "body": [
+          "Man znači ljudi općenito, netko ili svi. Koristiš ga kad nije važno tko nešto radi: In Deutschland isst man viel Brot. Hrvatski za to obično koristi konstrukciju sa se (ovdje se govori njemački, kako se to kaže) ili treće lice množine (kažu da ...). Na njemačkom se takve rečenice ne grade s povratnom zamjenicom, nego s man.",
+          "Glagol uz man uvijek je u trećem licu jednine, kao uz er ili sie: man spricht, man sagt, man muss, man kann. Man je subjekt, pa stoji tamo gdje i drugi subjekti: na prvom mjestu ili odmah iza glagola (Hier spricht man Deutsch. Kann man hier mit Karte bezahlen?). Kao subjekt man ima uvijek isti oblik i piše se s jednim n, malim slovom (osim na početku rečenice).",
+          "Česta je pogreška glagol u množini (man sprechen), jer man misli na mnogo ljudi. U kontrastnom primjeru vidiš imenicu der Mann (muškarac): piše se velikim slovom, s dva n i ima član. Der Mann spricht Deutsch govori o jednom određenom muškarcu, a Hier spricht man Deutsch o ljudima općenito."
+        ],
+        "examples": [
+          {
+            "id": "a1-man-1",
+            "text": "Hier spricht man Deutsch.",
+            "translation": "Ovdje se govori njemački.",
+            "focus": "man",
+            "distractors": ["Mann", "wir", "ihr"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-man-2",
+            "text": "Wie sagt man das auf Deutsch?",
+            "translation": "Kako se to kaže na njemačkom?",
+            "focus": "sagt",
+            "distractors": ["sagen", "sagst", "sage"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-man-3",
+            "text": "Im Museum muss man leise sein.",
+            "translation": "U muzeju treba biti tiho.",
+            "focus": "muss",
+            "distractors": ["müssen", "musst", "müsst"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-man-4",
+            "text": "Kann man hier mit Karte bezahlen?",
+            "translation": "Može li se ovdje platiti karticom?",
+            "focus": "Kann",
+            "distractors": ["Können", "Kannst", "Könnt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-man-5",
+            "text": "In Deutschland isst man viel Brot.",
+            "translation": "U Njemačkoj se jede puno kruha.",
+            "focus": "isst",
+            "distractors": ["essen", "esst", "isse"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-man-6",
+            "text": "Der Mann spricht Deutsch.",
+            "translation": "Taj muškarac govori njemački.",
+            "focus": "Mann",
+            "distractors": ["man", "Männer", "Mannes"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["man"]
+      }
+    },
+    {
+      "row": 32,
+      "label": "sie (she), sie (they) and Sie (formal you): telling them apart by the verb",
+      "lesson": {
+        "id": "a1-sie-sie-sie",
+        "level": "a1",
+        "title": "sie, sie ili Sie: ona, oni ili Vi",
+        "summary": "Njemački ima tri sie: sie (ona) s glagolom na -t, sie (oni) i Sie (Vi, persiranje) s glagolom na -en. Glagol i veliko slovo pomažu ti da ih razlikuješ.",
+        "pattern": [
+          "sie (ona) + Verb -t: sie wohnt, sie hat, sie ist",
+          "sie (oni) + Verb -en: sie wohnen, sie haben, sie sind",
+          "Sie (Vi) + Verb -en: Sie wohnen, Haben Sie ...?"
+        ],
+        "body": [
+          "Riječ sie može značiti tri stvari. Sie u značenju ona traži glagol u trećem licu jednine, s nastavkom -t: Ivana ist krank, sie hat Fieber. Sie u značenju oni ili one traži glagol u trećem licu množine, s nastavkom -en: Meine Eltern sind in Rente, sie wohnen jetzt in Split. Sie velikim slovom je uljudno obraćanje, hrvatsko Vi, i ima isti oblik glagola kao množina: Haben Sie Zeit?",
+          "Kako ih razlikuješ? Prvo pogledaj glagol: kommt ili hat znači ona, a kommen ili haben znači oni ili Vi. Neki glagoli nemaju nastavke -t i -en (sie ist, sie sind; sie kann, sie können), ali i kod njih se oblik za ona razlikuje od oblika za oni i Vi. Zatim pogledaj slovo: usred rečenice Sie velikim slovom uvijek je Vi. Na početku rečenice sve se piše velikim slovom, pa tada odlučuje kontekst: kome se obraćaš i o kome govoriš. Sie koristiš i za jednu i za više osoba kojima persiraš; to je hrvatskom govorniku lako, jer i hrvatski persira s Vi i glagolom u množini.",
+          "Česta je pogreška sie kommen kad misliš na jednu ženu ili Sie kommt kad nekome persiraš. U kontrastnom primjeru vidiš zamjenicu ihr (vi, kad se obraćaš dvjema ili više osoba s kojima si na ti): Ana und Marko, kommt ihr heute mit? Ihr ima nastavak -t, a Sie nastavak -en: kommt ihr, ali kommen Sie."
+        ],
+        "examples": [
+          {
+            "id": "a1-sie-sie-sie-1",
+            "text": "Meine Schwester ist Ärztin, sie arbeitet in Graz.",
+            "translation": "Moja sestra je liječnica, radi u Grazu.",
+            "focus": "arbeitet",
+            "distractors": ["arbeiten", "arbeitest", "arbeite"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-2",
+            "text": "Meine Eltern sind in Rente, sie wohnen jetzt in Split.",
+            "translation": "Moji roditelji su u mirovini, sada žive u Splitu.",
+            "focus": "wohnen",
+            "distractors": ["wohnt", "wohnst", "wohne"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-3",
+            "text": "Frau Kovač, haben Sie heute Zeit?",
+            "translation": "Gospođo Kovač, imate li danas vremena?",
+            "focus": "haben",
+            "distractors": ["hat", "hast", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"],
+            "noOrder": true
+          },
+          {
+            "id": "a1-sie-sie-sie-4",
+            "text": "Herr Novak, sprechen Sie Englisch?",
+            "translation": "Gospodine Novak, govorite li engleski?",
+            "focus": "sprechen",
+            "distractors": ["spricht", "sprichst", "sprecht"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-5",
+            "text": "Ivana ist krank, sie hat Fieber.",
+            "translation": "Ivana je bolesna, ima temperaturu.",
+            "focus": "hat",
+            "distractors": ["haben", "hast", "habt"],
+            "contrast": false,
+            "kinds": ["similar", "clearly-wrong"]
+          },
+          {
+            "id": "a1-sie-sie-sie-6",
+            "text": "Ana und Marko, kommt ihr heute mit?",
+            "translation": "Ana i Marko, idete li danas s nama?",
+            "focus": "kommt",
+            "distractors": ["kommen", "kommst", "komme"],
+            "contrast": true,
+            "kinds": ["similar", "clearly-wrong"]
+          }
+        ],
+        "words": ["sie", "Sie", "ihr"]
+      }
+    }
+  ]
+}

@@ -58,7 +58,7 @@ import { fileURLToPath } from 'node:url';
 import { oflCopyright } from './fonts/faces.mjs';
 
 /** Packs whose content the qinqin project writes: CC BY 4.0, credited "qinqin contributors, CC BY 4.0". */
-export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
+export const PROJECT_PACKS = ['zh-grammar', 'ja-grammar', 'de-grammar-hr', 'ja-lemma', 'zh-course', 'ja-course', 'qinqin', 'qinqin-extras'];
 export const PROJECT_CREDIT = 'qinqin contributors, CC BY 4.0';
 
 /** Optional packs the docs describe that are never in the repository. */
