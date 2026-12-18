@@ -120,11 +120,15 @@
 			return;
 		}
 		if (shownFor !== ws.id) {
-			const held = untrack(() => heldValue<Decided>(session, 'start-offer', ws.id));
-			ways = held?.ways ?? [];
-			offered = held?.offered ?? [];
-			course = held?.course ?? null;
-			shownFor = ws.id;
+			const id = ws.id;
+			shownFor = id;
+			untrack(() => {
+				const held = heldValue<Decided>(session, 'start-offer', id);
+				ways = held?.ways ?? [];
+				offered = held?.offered ?? [];
+				course = held?.course ?? null;
+				if (!ways.includes(choice as StartWay)) choice = ways[0] ?? '';
+			});
 		}
 		void (async () => {
 			const code = ws.language.toLowerCase().split('-')[0];

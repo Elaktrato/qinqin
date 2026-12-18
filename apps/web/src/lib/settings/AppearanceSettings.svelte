@@ -10,7 +10,7 @@
 	// new look painted until it lands. A failed save says so and offers Try again.
 	// Settings → Appearance and Easier reading (#366, the SettingsAppearance and SettingsAccess boards): the choices
 	// are the library's underline choices and switches; the theme and accent pickers draw each theme's own colours.
-	import { onDestroy } from 'svelte';
+	import { onDestroy, untrack } from 'svelte';
 	import { t, type MessageKey } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import {
@@ -84,22 +84,28 @@
 		return { ...a, light: { ...a.light }, dark: { ...a.dark } };
 	}
 
+	// A save of an earlier visit (or of the other screen, Easier reading) may still run: start from what it writes.
 	// svelte-ignore state_referenced_locally
-	let draft = $state<Appearance>(copy(store.appearance));
+	let draft = $state<Appearance>(copy(store.pending ?? store.appearance));
 	let editing = $state<Slot | null>(null);
 	let touched = $state(false);
 	let busy = $state(false);
 	let status = $state('');
 	let error = $state('');
-	// Another change came in while a save ran: the loop saves the newest draft once more.
-	let again = false;
-	// The page closed: the preview goes once no save is under way any more.
+	// The page closed: its preview goes once no save of it is under way any more.
 	let leaving = false;
+	// The preview this page put up: only that one is taken down here (another page may have put up its own since).
+	let mine: Appearance | null = null;
+
+	function clearMine(): void {
+		if (mine !== null && store.preview === mine) store.setPreview(null);
+		mine = null;
+	}
 
 	// Until the person edits, the form follows the saved row (it may arrive
 	// after the page opened, or change from another device).
 	$effect(() => {
-		const saved = store.appearance;
+		const saved = store.pending ?? store.appearance;
 		if (!touched) draft = copy(saved);
 	});
 
@@ -163,7 +169,8 @@
 		editing = slot;
 		status = '';
 		error = '';
-		store.setPreview(previewOf(next, slot));
+		mine = previewOf(next, slot);
+		store.setPreview(mine);
 		void save();
 	}
 
@@ -183,40 +190,37 @@
 	}
 
 	/**
-	 * save writes what the draft changed against the saved row; while one save runs, a newer change waits and is saved
-	 * next (one write at a time, always of the newest draft). Not before the saved row has loaded: then the change is
-	 * only tried out (the notLoaded hint says so).
+	 * save queues the draft's change against the saved row in the theme store, which writes one change at a time and
+	 * always the newest (a save of another page still running goes first). Not before the saved row has loaded: then the
+	 * change is only tried out (the notLoaded hint says so) and saved once the row arrives.
 	 */
 	async function save(): Promise<void> {
-		if (busy) {
-			again = true;
-			return;
-		}
 		if (!store.rowLoaded) return;
+		const target = copy(draft);
 		busy = true;
 		error = '';
 		try {
-			do {
-				again = false;
-				const change = changeFrom(draft, store.appearance);
-				if (Object.keys(change).length > 0) await store.save(change);
-			} while (again);
+			await store.enqueue(target, (saved) => changeFrom(target, saved));
 			status = t('settings.appearance.saved');
 			// The form follows the saved row again (another device's change) unless a change waits; the saved row is
 			// painted (and kept as this device's last look) unless a slot other than the one in use is being shown.
 			if (!isDirty(draft, store.appearance)) {
 				touched = false;
-				if (editing === null) store.setPreview(null);
+				if (editing === null) clearMine();
 			}
 		} catch {
-			again = false;
 			status = '';
 			error = t('settings.appearance.saveFailed');
 		} finally {
 			busy = false;
-			if (leaving) store.setPreview(null);
+			if (leaving) clearMine();
 		}
 	}
+
+	// A change tried out before the saved row loaded is saved once it has.
+	$effect(() => {
+		if (store.rowLoaded && untrack(() => touched && dirty && !busy)) void save();
+	});
 
 	function reset(): void {
 		update(copy(DEFAULT_APPEARANCE), null);
@@ -225,7 +229,7 @@
 	onDestroy(() => {
 		leaving = true;
 		// A save under way paints its choice when it lands; until then the preview keeps it on screen.
-		if (!busy) store.setPreview(null);
+		if (!busy) clearMine();
 	});
 </script>
 

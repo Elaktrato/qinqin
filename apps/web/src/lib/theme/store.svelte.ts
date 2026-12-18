@@ -113,6 +113,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 	let rowLoaded = $state(false);
 	let userId = $state<number | null>(null);
 	let preview = $state.raw<Appearance | null>(null);
+	// The appearance being saved (Settings saves each change as it is made): a page opened meanwhile starts from it.
+	let pending = $state.raw<Appearance | null>(null);
+	let queued: { change: (saved: Appearance) => AppearanceChange } | null = null;
+	let running: Promise<void> | null = null;
 	let own = $state.raw<ListedTheme[]>([]);
 	let ownLimit = $state(0);
 	let ownLoaded = $state(false);
@@ -218,6 +222,30 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		}
 		ownLoaded = true;
 		paint();
+	}
+
+	/**
+	 * save writes a change to the row (unknown members kept) and paints it.
+	 * The change is merged into a fresh read of the row, so a tab loaded
+	 * earlier never writes back another device's change to the members it
+	 * did not touch; the known row is the base only when the read fails.
+	 * Rejects when the write fails.
+	 */
+	async function saveChange(change: AppearanceChange): Promise<void> {
+		const id = userId;
+		let base = row;
+		try {
+			const fresh = await deps.loadRow();
+			if (userId !== id) return;
+			base = fresh ?? null;
+		} catch {
+			// Offline or a server error: the row loaded at sign-in is the base.
+		}
+		const next = writeAppearance(base, change);
+		await deps.saveRow(next);
+		row = next;
+		rowLoaded = true;
+		paint(true);
 	}
 
 	return {
@@ -328,28 +356,37 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			}
 		},
 
+		save: saveChange,
+
+		/** The appearance a queued save is writing (null when none runs). */
+		get pending() {
+			return pending;
+		},
+
 		/**
-		 * save writes a change to the row (unknown members kept) and paints it.
-		 * The change is merged into a fresh read of the row, so a tab loaded
-		 * earlier never writes back another device's change to the members it
-		 * did not touch; the known row is the base only when the read fails.
-		 * Rejects when the write fails.
+		 * enqueue saves `target` after any save under way, one write at a time and always of the newest target: a target
+		 * queued while one runs replaces any other waiting one. `change` gives the members to write against the row as
+		 * saved then. Resolves once the queue has run dry; rejects when a write fails (the queue is dropped).
 		 */
-		async save(change: AppearanceChange): Promise<void> {
-			const id = userId;
-			let base = row;
-			try {
-				const fresh = await deps.loadRow();
-				if (userId !== id) return;
-				base = fresh ?? null;
-			} catch {
-				// Offline or a server error: the row loaded at sign-in is the base.
-			}
-			const next = writeAppearance(base, change);
-			await deps.saveRow(next);
-			row = next;
-			rowLoaded = true;
-			paint(true);
+		enqueue(target: Appearance, change: (saved: Appearance) => AppearanceChange): Promise<void> {
+			pending = target;
+			queued = { change };
+			if (running !== null) return running;
+			running = (async () => {
+				try {
+					while (queued !== null) {
+						const next = queued;
+						queued = null;
+						const c = next.change(appearance);
+						if (Object.keys(c).length > 0) await saveChange(c);
+					}
+				} finally {
+					queued = null;
+					pending = null;
+					running = null;
+				}
+			})();
+			return running;
 		}
 	};
 }
