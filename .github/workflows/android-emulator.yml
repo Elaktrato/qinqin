@@ -92,8 +92,12 @@ jobs:
       # A dispatch with `suites` runs those suites in one emulator (a matrix entry named `custom`).
       matrix: ${{ fromJSON(github.event_name == 'pull_request' && '{"include":[{"name":"core","suites":"shell,core"}]}' || (inputs.suites != '' && '{"include":[{"name":"custom","suites":""}]}' || '{"include":[{"name":"core","suites":"shell,core"},{"name":"extended","suites":"pages,ime,touch,perf"}]}')) }}
     steps:
+      # A scheduled run starts only from the default branch (main, the last release), so it checks out `develop`:
+      # the nightly run tests what the next release will ship, with the driver that matches it (as race.yml does).
+      # A pull request and a run by hand test their own commit.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.event_name == 'schedule' && 'develop' || '' }}
           persist-credentials: false
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
