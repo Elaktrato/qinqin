@@ -221,9 +221,10 @@ services:
       interval: 30s
       timeout: 5s
       retries: 3
-      # The first start installs the bundled packs before it listens (about
-      # 2.5 minutes measured on a busy dev machine with the v0.8.0 packs, more
-      # on a slow disk); do not count that as unhealthy.
+      # With QINQIN_SEED_LANGUAGES set (or an image built with DATA_LANGUAGES)
+      # the first start installs those languages' packs before it listens
+      # (about 2.5 minutes for all of them, measured on a busy dev machine with
+      # the v0.8.0 packs, more on a slow disk); do not count that as unhealthy.
       start_period: 600s
     security_opt:
       - no-new-privileges:true
