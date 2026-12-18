@@ -27,6 +27,8 @@
 		TEXT_SPACINGS,
 		UI_SIZES,
 		highContrast,
+		parseAppearance,
+		writeAppearance,
 		type Appearance,
 		type Contrast,
 		type Corners,
@@ -87,6 +89,9 @@
 	// A save of an earlier visit (or of the other screen, Easier reading) may still run: start from what it writes.
 	// svelte-ignore state_referenced_locally
 	let draft = $state<Appearance>(copy(store.pending ?? store.appearance));
+	// What the draft was built from: the person's own changes are the members where the draft differs from it.
+	// svelte-ignore state_referenced_locally
+	let base: Appearance = copy(store.pending ?? store.appearance);
 	let editing = $state<Slot | null>(null);
 	let touched = $state(false);
 	let busy = $state(false);
@@ -106,7 +111,10 @@
 	// after the page opened, or change from another device).
 	$effect(() => {
 		const saved = store.pending ?? store.appearance;
-		if (!touched) draft = copy(saved);
+		if (!touched) {
+			draft = copy(saved);
+			base = copy(saved);
+		}
 	});
 
 	const dirty = $derived(isDirty(draft, store.appearance));
@@ -217,9 +225,23 @@
 		}
 	}
 
-	// A change tried out before the saved row loaded is saved once it has.
+	// Changes tried out before the saved row loaded are saved once it has: only the members the person changed, put
+	// on the loaded row (the draft was built from the defaults, which must not overwrite their saved choices).
 	$effect(() => {
-		if (store.rowLoaded && untrack(() => touched && dirty && !busy)) void save();
+		if (!store.rowLoaded) return;
+		untrack(() => {
+			if (!touched || busy) return;
+			const own = changeFrom(draft, base);
+			draft = parseAppearance(writeAppearance(store.row, own));
+			base = copy(store.appearance);
+			mine = previewOf(draft, editing);
+			store.setPreview(mine);
+			if (dirty) void save();
+			else {
+				touched = false;
+				clearMine();
+			}
+		});
 	});
 
 	function reset(): void {

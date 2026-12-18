@@ -205,6 +205,50 @@ describe('Settings → Appearance', () => {
 		expect(panel()).toBe('#2e3440');
 	});
 
+	it('a change tried out before the saved row loaded is saved on top of it once it arrives', async () => {
+		let answer: (row: unknown) => void = () => {};
+		let stored: unknown = null;
+		deps = {
+			fetchThemes: vi.fn(async () => ({ themes: [latte, mocha, nord], packs: [] })),
+			loadRow: vi.fn(() =>
+				stored === null ? new Promise<unknown>((resolve) => (answer = resolve)) : Promise.resolve(stored)
+			),
+			saveRow: vi.fn(async (value: unknown) => void (stored = value)),
+			storage: () => null,
+			media: () => null,
+			contrastMedia: () => null,
+			root: () => root
+		};
+		store = createThemeStore(deps);
+		await store.start();
+		const signedIn = store.setUser(1);
+		render(AppearanceSettings, { props: { store, installed: installedFaces([]) }, context: ctx.context });
+		expect(screen.getByText(/has not loaded yet/)).toBeTruthy();
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' })
+		);
+		expect(deps.saveRow).not.toHaveBeenCalled();
+		const saved = { version: 1, mode: 'dark', dark: { theme: 'nord', accent: 'glacier' }, spacing: 'compact' };
+		stored = saved;
+		answer(saved);
+		await signedIn;
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledTimes(1));
+		// Only the corners changed: the saved theme, mode and spacing stay (not the defaults the page started from).
+		expect(deps.saveRow).toHaveBeenCalledWith(
+			expect.objectContaining({
+				mode: 'dark',
+				dark: { theme: 'nord', accent: 'glacier' },
+				spacing: 'compact',
+				corners: 'sharp'
+			})
+		);
+		expect(
+			within(screen.getByRole('radiogroup', { name: 'Mode' }))
+				.getByRole('radio', { name: 'Dark' })
+				.getAttribute('aria-checked')
+		).toBe('true');
+	});
+
 	it('quick changes are saved one at a time, the newest last', async () => {
 		let release: () => void = () => {};
 		const writes: unknown[] = [];
