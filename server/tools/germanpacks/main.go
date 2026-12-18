@@ -1,0 +1,176 @@
+// Command germanpacks builds the packs that make German a study language
+// for Croatian speakers. Run it from server/:
+//
+//	go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir>
+//	    [--freq de_full.txt] [--tatoeba-de deu.tsv --tatoeba-hr hrv.tsv --tatoeba-links links.tsv --tatoeba-version YYYY-MM-DD]
+//	go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
+//
+// build reads the kaikki.org extract of German Wiktionary's German entries
+// (wiktextract's German edition, JSONL, plain or .gz) and writes into
+// <dir>:
+//
+//   - dewiktionary-hr: a dictionary pack (format json, glossLanguage hr)
+//     of every German word with a Croatian translation, its article and
+//     plural, its IPA, and short entries for its irregular forms;
+//   - de-frequency (with --freq): a frequency pack from Hermit Dave's
+//     FrequencyWords list, the counts of a word's forms added to its
+//     dictionary form;
+//   - de-sentences-tatoeba-hr (with the --tatoeba flags): Tatoeba's German
+//     sentences that have a Croatian translation, filed under the
+//     dictionary forms of their words;
+//   - gaps.tsv (with --freq): the frequent words without a Croatian
+//     translation, with their German meanings: what the AI fills in;
+//   - REPORT.md: the counts.
+//
+// aipack turns gaps.tsv and the AI's answers (one JSON object per line,
+// {"word", "senses": [[gloss, ...], ...]}) into the de-hr-ai dictionary
+// pack, committed in plugins/data.
+//
+// The rule table plugins/data/de-lemma/rules.json decides which forms are
+// regular (the lookup reaches them) and which get an entry of their own.
+// The upstream servers are not reachable from every sandbox: the
+// german-packs workflow downloads the files and runs build
+// (docs/wiki/Data-and-licences.md).
+package main
+
+import (
+	"errors"
+	"flag"
+	"fmt"
+	"io"
+	"os"
+	"path/filepath"
+	"regexp"
+
+	"qinqin/internal/lemma"
+)
+
+func main() {
+	if err := run(os.Args[1:], os.Stdout); err != nil {
+		fmt.Fprintln(os.Stderr, "germanpacks:", err)
+		os.Exit(1)
+	}
+}
+
+const usage = `usage (from server/):
+  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--per-word N]
+  go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>`
+
+var dateRe = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}$`)
+
+func run(args []string, out io.Writer) error {
+	if len(args) == 0 {
+		return errors.New(usage)
+	}
+	cmd, rest := args[0], args[1:]
+	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
+	fs.SetOutput(out)
+	dir := fs.String("out", "", "the directory to write")
+	version := fs.String("version", "", "the version (YYYY-MM-DD): the extract's date, or the AI pack's")
+	switch cmd {
+	case "build":
+		var c buildConfig
+		fs.StringVar(&c.wiktionary, "wiktionary", "", "the German Wiktionary extract (JSONL, plain or .gz)")
+		fs.StringVar(&c.freq, "freq", "", "a FrequencyWords list (word count per line)")
+		fs.StringVar(&c.tatoebaDE, "tatoeba-de", "", "deu_sentences_detailed.tsv")
+		fs.StringVar(&c.tatoebaHR, "tatoeba-hr", "", "hrv_sentences_detailed.tsv")
+		fs.StringVar(&c.tatoebaLinks, "tatoeba-links", "", "the links between them (two ids per line)")
+		fs.StringVar(&c.tatoebaVersion, "tatoeba-version", "", "the Tatoeba export date (YYYY-MM-DD)")
+		fs.StringVar(&c.rules, "rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
+		fs.IntVar(&c.gapLimit, "gap-limit", 20000, "how many of the most frequent words gaps.tsv considers")
+		fs.IntVar(&c.perWord, "per-word", 5, "sentences per word")
+		if err := parseFlags(fs, rest); err != nil {
+			return err
+		}
+		c.out, c.version = *dir, *version
+		if c.wiktionary == "" || c.out == "" || !dateRe.MatchString(c.version) {
+			return fmt.Errorf("build needs --wiktionary, --out and --version YYYY-MM-DD\n%s", usage)
+		}
+		tat := []string{c.tatoebaDE, c.tatoebaHR, c.tatoebaLinks, c.tatoebaVersion}
+		if n := countSet(tat...); n != 0 && (n != len(tat) || !dateRe.MatchString(c.tatoebaVersion)) {
+			return fmt.Errorf("build needs all of --tatoeba-de, --tatoeba-hr, --tatoeba-links and --tatoeba-version YYYY-MM-DD, or none\n%s", usage)
+		}
+		return build(c, out)
+	case "aipack":
+		gaps := fs.String("gaps", "", "gaps.tsv from build")
+		glosses := fs.String("glosses", "", "the AI's answers (JSONL)")
+		if err := parseFlags(fs, rest); err != nil {
+			return err
+		}
+		if *gaps == "" || *glosses == "" || *dir == "" || !dateRe.MatchString(*version) {
+			return fmt.Errorf("aipack needs --gaps, --glosses, --out and --version YYYY-MM-DD\n%s", usage)
+		}
+		return buildAI(*gaps, *glosses, *version, *dir, out)
+	}
+	return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+}
+
+func countSet(vs ...string) int {
+	n := 0
+	for _, v := range vs {
+		if v != "" {
+			n++
+		}
+	}
+	return n
+}
+
+func parseFlags(fs *flag.FlagSet, args []string) error {
+	if err := fs.Parse(args); err != nil {
+		return err
+	}
+	if fs.NArg() > 0 {
+		return fmt.Errorf("%s takes no arguments, only flags", fs.Name())
+	}
+	return nil
+}
+
+// loadRules reads the German rule table.
+func loadRules(path string) (*lemma.Table, error) {
+	b, err := os.ReadFile(path)
+	if err != nil {
+		return nil, err
+	}
+	t, err := lemma.Parse(b)
+	if err != nil {
+		return nil, fmt.Errorf("%s: %w", path, err)
+	}
+	return t, nil
+}
+
+func buildAI(gapsPath, glossesPath, version, dir string, out io.Writer) error {
+	gf, err := os.Open(gapsPath)
+	if err != nil {
+		return err
+	}
+	defer gf.Close()
+	gaps, err := readGaps(gf)
+	if err != nil {
+		return err
+	}
+	af, err := os.Open(glossesPath)
+	if err != nil {
+		return err
+	}
+	defer af.Close()
+	lines, st, err := aiLines(gaps, af)
+	if err != nil {
+		return err
+	}
+	if st.entries == 0 {
+		return errors.New("aipack: no AI answer matched a gap")
+	}
+	data, err := entriesFile(lines)
+	if err != nil {
+		return err
+	}
+	m := aiManifest(version)
+	report := fmt.Sprintf("%d gaps, %d words with AI meanings (%d senses), %d form lines, %d gaps without an answer, %d answers for unknown words\n",
+		len(gaps), st.entries, st.senses, st.formLines, st.noAnswer, st.unknown)
+	fmt.Fprint(out, report)
+	return writePack(dir, m, map[string][]byte{
+		"dictionary.json": data,
+		"LICENSE":         []byte(bySALicence("the Croatian meanings in this directory (dictionary.json), written by an AI model for qinqin from German Wiktionary's definitions (" + wiktURL + ").")),
+		"ATTRIBUTION.md":  []byte(attribution(m, "Source list: the gaps.tsv of the germanpacks build, "+filepath.Base(gapsPath)+"; "+report)),
+	})
+}

@@ -1,0 +1,319 @@
+{
+ "format": 2,
+ "language": "de",
+ "version": "2026-12-18",
+ "maxDepth": 2,
+ "classes": {
+  "w": {
+   "any": true
+  }
+ },
+ "rules": [
+  {
+   "from": "e",
+   "to": "",
+   "reason": "ending -e",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "en",
+   "to": "",
+   "reason": "ending -en",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "n",
+   "to": "",
+   "reason": "ending -n",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "er",
+   "to": "",
+   "reason": "ending -er",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "es",
+   "to": "",
+   "reason": "ending -es",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "s",
+   "to": "",
+   "reason": "ending -s",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "em",
+   "to": "",
+   "reason": "ending -em",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "ens",
+   "to": "",
+   "reason": "ending -ens",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "nen",
+   "to": "",
+   "reason": "ending -nen",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "st",
+   "to": "",
+   "reason": "ending -st",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "est",
+   "to": "",
+   "reason": "ending -est",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "t",
+   "to": "",
+   "reason": "ending -t",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "et",
+   "to": "",
+   "reason": "ending -et",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "e",
+   "to": "en",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "st",
+   "to": "en",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "t",
+   "to": "en",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "est",
+   "to": "en",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "et",
+   "to": "en",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "te",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "test",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "ten",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "tet",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "ete",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "etest",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "eten",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "etet",
+   "to": "en",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "st",
+   "to": "n",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "t",
+   "to": "n",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "te",
+   "to": "n",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "test",
+   "to": "n",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "ten",
+   "to": "n",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "tet",
+   "to": "n",
+   "reason": "past",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "le",
+   "to": "eln",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  },
+  {
+   "from": "re",
+   "to": "ern",
+   "reason": "present",
+   "in": [
+    "w"
+   ],
+   "out": "w"
+  }
+ ]
+}
