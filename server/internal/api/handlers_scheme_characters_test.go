@@ -27,14 +27,15 @@ type schemeCharsBody struct {
 	} `json:"levels"`
 }
 
-// getSchemeChars requests GET path with the request headers through a
-// client that does not negotiate compression.
+// getSchemeChars requests GET path as the signed-in reader with the request
+// headers through a client that does not negotiate compression.
 func getSchemeChars(t *testing.T, tsURL, path string, header map[string]string) (*http.Response, []byte) {
 	t.Helper()
 	req, err := http.NewRequest(http.MethodGet, tsURL+path, nil)
 	if err != nil {
 		t.Fatal(err)
 	}
+	req.Header.Set("Authorization", "Bearer "+readerToken(t, tsURL))
 	for k, v := range header {
 		req.Header.Set(k, v)
 	}

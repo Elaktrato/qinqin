@@ -956,7 +956,7 @@
 		},
 		{
 			"pattern": "GET /api/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -974,7 +974,7 @@
 		},
 		{
 			"pattern": "GET /api/components",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1028,7 +1028,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1037,7 +1037,7 @@
 		},
 		{
 			"pattern": "GET /api/entries/{id}/chars",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1172,7 +1172,7 @@
 		},
 		{
 			"pattern": "GET /api/grammar/{pack}/{lesson}",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1409,7 +1409,7 @@
 		},
 		{
 			"pattern": "GET /api/languages",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1526,7 +1526,7 @@
 		},
 		{
 			"pattern": "GET /api/lookup",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1721,7 +1721,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/characters",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1730,7 +1730,7 @@
 		},
 		{
 			"pattern": "GET /api/schemes/{id}/entries",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1739,7 +1739,7 @@
 		},
 		{
 			"pattern": "GET /api/search",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1754,7 +1754,7 @@
 		},
 		{
 			"pattern": "GET /api/segment/at",
-			"access": "public",
+			"access": "user",
 			"token": {
 				"scope": "read",
 				"workspace": "any"
@@ -1820,7 +1820,7 @@
 		},
 		{
 			"pattern": "GET /api/starter-sets",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},
@@ -1850,7 +1850,7 @@
 		},
 		{
 			"pattern": "GET /api/stroke-shapes",
-			"access": "public",
+			"access": "user",
 			"token": null,
 			"owner": "server"
 		},

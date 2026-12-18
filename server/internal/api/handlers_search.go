@@ -13,7 +13,7 @@ import (
 
 // handleSearch serves GET /api/search?q=&lang=&kind=&scheme=&level=&limit=
 // with the ranked lexicon hits, each an entry's base fields plus the
-// source of its match. The route is public, like entry reads. lang is
+// source of its match, for a signed-in caller. lang is
 // required; a non-numeric or negative limit is a 400, as is a level
 // without a scheme.
 func (s *dictAPI) handleSearch(w http.ResponseWriter, r *http.Request) {

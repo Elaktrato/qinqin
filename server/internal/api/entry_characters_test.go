@@ -257,6 +257,7 @@ func TestEntryCharactersQueriesBounded(t *testing.T) {
 
 	two := lexID(t, sqlDB, "zh", "word", "一二")
 	six := lexID(t, sqlDB, "zh", "word", "一二三四五六")
+	readerToken(t, ts.URL) // the reader's sign-in is not part of the count
 
 	count.Store(0)
 	if body := getEntryBody(t, ts.URL, two); len(body.Characters) != 2 {

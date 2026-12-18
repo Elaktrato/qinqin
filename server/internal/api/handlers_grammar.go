@@ -38,7 +38,7 @@ type lessonWord struct {
 
 // handleGrammarLesson serves GET /api/grammar/{pack}/{lesson}: the full
 // lesson with its pack's credits, neighbouring lessons and the entries of
-// its key words; 404 for an unknown or removed lesson. Public.
+// its key words, for a signed-in caller; 404 for an unknown or removed lesson.
 func (s *dictAPI) handleGrammarLesson(w http.ResponseWriter, r *http.Request) {
 	view, err := grammar.LessonByID(r.Context(), s.db, r.PathValue("pack"), r.PathValue("lesson"))
 	if errors.Is(err, grammar.ErrNotFound) {

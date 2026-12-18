@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The dictionary needs a session (contract 222)
+
+- **Thirteen dictionary reads are no longer public** (`auth/permissions.json`, `access: user`): `GET /api/entries/{id}`,
+  `/api/entries/{id}/chars`, `/api/search`, `/api/segment/at`, `/api/lookup`, `/api/languages`, `/api/characters`,
+  `/api/components`, `/api/grammar/{pack}/{lesson}`, `/api/schemes/{id}/entries`, `/api/schemes/{id}/characters`,
+  `/api/starter-sets` and `/api/stroke-shapes` answer 401 signed out and the restriction's 403 to a restricted session.
+  Access tokens keep the scopes they had. The pack and credit lists, `/api/grammar`, `/api/schemes`, `/api/themes`,
+  `/hanzi/{file}` and `/fonts/{file}` stay public for the sign-in, legal and Sources pages.
+- **`GET /api/entries/{id}?view=shared`**: the entry without the caller's own patch (it was the signed-out answer), the
+  baseline the entry editor builds its patch against.
+- **`addon/cors.json`**: the three cases that showed a token route answering 200 without credentials use
+  `GET /api/dictionaries` (still public) instead of `GET /api/languages`.
+
 ## Community achievements (contract 221)
 
 - **Five new milestone families** `friends-made`, `claps-received`, `deck-importers`, `challenges-joined`,

@@ -56,7 +56,7 @@ func TestEntryShowsTheDisplayForm(t *testing.T) {
 		{"j:1258330", "犬", "犬:"},
 	} {
 		id := lexID(t, sqlDB, "ja", "word", tt.key)
-		resp := doJSON(t, http.MethodGet, ts.URL, "/api/entries/"+strconv.FormatInt(id, 10), "", nil)
+		resp := doJSON(t, http.MethodGet, ts.URL, "/api/entries/"+strconv.FormatInt(id, 10), readerToken(t, ts.URL), nil)
 		var body struct {
 			Written string `json:"written"`
 			Forms   []struct {
@@ -113,7 +113,7 @@ func TestSearchShowsTheMatchedForm(t *testing.T) {
 		License: "CC BY-SA 4.0", Attribution: "EDRDG", Format: "jmdict",
 	}, "jmdict.xml", displayJMdict)
 	for _, tt := range []struct{ q, written string }{{"為る", "為る"}, {"之", "の"}, {"する", "する"}} {
-		resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?lang=ja&q="+tt.q, "", nil)
+		resp := doJSON(t, http.MethodGet, ts.URL, "/api/search?lang=ja&q="+tt.q, readerToken(t, ts.URL), nil)
 		var hits []struct {
 			Written string `json:"written"`
 			Source  string `json:"source"`

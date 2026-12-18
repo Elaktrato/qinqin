@@ -151,7 +151,7 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 
 // handleLookup serves GET /api/lookup?lang=&text=&offset=&kind= with the
 // ranked dictionary entries for the text at the code-point offset, as
-// {"results": [...]}. The route is public. lang, text and an integer
+// {"results": [...]}, for a signed-in caller. lang, text and an integer
 // offset are required and kind (word or character, repeatable) is
 // optional, otherwise 400; text over maxLookupRunes is 413. An offset
 // outside the text is not an error: it finds nothing.

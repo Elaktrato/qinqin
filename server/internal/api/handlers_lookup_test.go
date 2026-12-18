@@ -102,7 +102,7 @@ func lookupPath(language, text, offset string, kinds ...string) string {
 
 func lookupRaw(t *testing.T, tsURL, path string) (int, string) {
 	t.Helper()
-	resp := doJSON(t, http.MethodGet, tsURL, path, "", nil)
+	resp := doJSON(t, http.MethodGet, tsURL, path, readerToken(t, tsURL), nil)
 	defer resp.Body.Close()
 	b, err := io.ReadAll(resp.Body)
 	if err != nil {
@@ -317,15 +317,17 @@ func TestLookupEmptyResults(t *testing.T) {
 	}
 }
 
-func TestLookupIsPublicAndUncached(t *testing.T) {
+func TestLookupNeedsSignInAndIsUncached(t *testing.T) {
 	tsURL := seedLookup(t)
-	resp, err := http.Get(tsURL + lookupPath("ja", "した", "0"))
-	if err != nil {
-		t.Fatal(err)
+	anon := doJSON(t, http.MethodGet, tsURL, lookupPath("ja", "した", "0"), "", nil)
+	anon.Body.Close()
+	if anon.StatusCode != http.StatusUnauthorized {
+		t.Errorf("signed-out status = %d, want 401", anon.StatusCode)
 	}
+	resp := doJSON(t, http.MethodGet, tsURL, lookupPath("ja", "した", "0"), readerToken(t, tsURL), nil)
 	defer resp.Body.Close()
 	if resp.StatusCode != http.StatusOK {
-		t.Errorf("anonymous status = %d, want 200", resp.StatusCode)
+		t.Errorf("signed-in status = %d, want 200", resp.StatusCode)
 	}
 	if cc := resp.Header.Get("Cache-Control"); cc != "" {
 		t.Errorf("Cache-Control = %q, want none", cc)

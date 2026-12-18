@@ -101,7 +101,7 @@ func TestLemmaPackTakesEffectWithoutARestart(t *testing.T) {
 	if surface, lemmaForm := segmentLemma(t, e, "xh", "hablaba"); surface != "hablaba/past" || lemmaForm != "hablar" {
 		t.Fatalf("after the install: %s -> %s, want hablaba/past -> hablar", surface, lemmaForm)
 	}
-	look := doJSON(t, http.MethodGet, e.ts.URL, lookupPath("xh", "hablaba", "0"), "", nil)
+	look := doJSON(t, http.MethodGet, e.ts.URL, lookupPath("xh", "hablaba", "0"), e.admin, nil)
 	if text := bodyText(look); look.StatusCode != http.StatusOK || !strings.Contains(text, `"hablar"`) {
 		t.Errorf("lookup after the install = %d %s", look.StatusCode, text)
 	}

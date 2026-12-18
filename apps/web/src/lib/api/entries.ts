@@ -16,13 +16,13 @@ export function getEntry(id: number): Promise<Entry> {
 }
 
 /**
- * getSharedEntry queries GET /api/entries/{id} without the bearer token,
- * so the response is the shared entry untouched by any user's overlay.
+ * getSharedEntry queries GET /api/entries/{id}?view=shared: the shared
+ * entry untouched by the caller's overlay.
  * The editor uses it as the baseline for its patch: a field matching the
  * shared value is omitted, which the API reads as "no overlay here".
  */
 export function getSharedEntry(id: number): Promise<EntryDetail> {
-	return api<EntryDetail, 'GET /api/entries/{id}'>(`/api/entries/${id}`, { auth: false });
+	return api<EntryDetail, 'GET /api/entries/{id}'>(`/api/entries/${id}?view=shared`);
 }
 
 /**
@@ -31,7 +31,7 @@ export function getSharedEntry(id: number): Promise<EntryDetail> {
  * written form. A non-radical entry answers an empty list.
  */
 export function getCharsUnderRadical(id: number): Promise<EntryBase[]> {
-	return api<EntryBase[], 'GET /api/entries/{id}/chars'>(`/api/entries/${id}/chars`, { auth: false });
+	return api<EntryBase[], 'GET /api/entries/{id}/chars'>(`/api/entries/${id}/chars`);
 }
 
 /**

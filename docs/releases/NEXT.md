@@ -282,6 +282,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Security
 
+- **The dictionary needs a sign-in.** Looking words up, searching, entries, the character and part lists, grammar
+  lessons, level word lists, starter sets and handwriting shapes now answer only to a signed-in user (or an access
+  token, as before), so a stranger can no longer use your server as a free dictionary. The sign-in page, the legal
+  pages and Sources (the credits) work signed out as before.
+
 - **The version is hidden from strangers.** A signed-out visitor no longer sees which qinqin release a server runs
   (`GET /api/version` names it only after sign-in). Settings → About still shows it, and the Android app's first-run
   screen now says "Found a qinqin server" without a version.

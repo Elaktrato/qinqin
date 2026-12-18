@@ -48,7 +48,7 @@ func (c *strokeShapesPayloads) get(ctx context.Context, sqlDB *sql.DB, language 
 }
 
 // handleStrokeShapes serves GET /api/stroke-shapes?language=: the compact stroke shapes of every character with
-// stroke data in the language (the strokes packs listing it), for the handwriting lookup. Public shared data; a
+// stroke data in the language (the strokes packs listing it), for the handwriting lookup of a signed-in caller; a
 // regional code asks for its primary language; a missing or malformed language is 400. Validators and gzip as GET
 // /api/characters.
 func (s *dictAPI) handleStrokeShapes(w http.ResponseWriter, r *http.Request) {

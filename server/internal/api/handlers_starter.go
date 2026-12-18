@@ -20,7 +20,7 @@ type starterSetJSON struct {
 }
 
 // handleListStarterSets serves GET /api/starter-sets: the Starter sets that ship with the server
-// (docs/contracts/starter/). Public, like the pack lists: a set is a short word list, not user data.
+// (docs/contracts/starter/), for a signed-in caller choosing a set.
 func (s *dictAPI) handleListStarterSets(w http.ResponseWriter, r *http.Request) {
 	sets, err := starter.Sets()
 	if err != nil {
