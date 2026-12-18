@@ -51,28 +51,33 @@ func (lx *lexicon) usable(w string) bool {
 	return utf8.RuneCountInString(w) < 2 || strings.ToUpper(w) != w || strings.ToLower(w) == w
 }
 
-// caseKeys is the spellings a word may stand for: itself, and the
-// capitalised form of a lower-case word (a noun in a lower-case list) or
-// the lower-case form of a capitalised one (a sentence start).
-func caseKeys(word string) []string {
-	keys := []string{word}
+// caseKeys is the spellings a word may stand for, the likelier first:
+// itself, then the capitalised form of a lower-case word (a noun in a
+// lower-case list) or the lower-case form of a capitalised one. At the
+// start of a sentence the lower-case form comes first.
+func caseKeys(word string, start bool) []string {
 	r, n := utf8.DecodeRuneInString(word)
 	switch {
 	case n == 0:
 		return nil
 	case unicode.IsLower(r):
-		keys = append(keys, string(unicode.ToUpper(r))+word[n:])
+		return []string{word, string(unicode.ToUpper(r)) + word[n:]}
 	case unicode.IsUpper(r):
-		keys = append(keys, string(unicode.ToLower(r))+word[n:])
+		lower := string(unicode.ToLower(r)) + word[n:]
+		if start {
+			return []string{lower, word}
+		}
+		return []string{word, lower}
 	}
-	return keys
+	return []string{word}
 }
 
-// lemmasOf is the lemmas a word may be: a headword spelled so (or with the
-// first letter's case changed), else a listed form, else a form the rule
-// table leads to a headword.
-func (lx *lexicon) lemmasOf(word string, idx map[string][]string, rules *lemma.Table) []string {
-	keys := caseKeys(word)
+// lemmasOf is the lemmas a word may be, from the first spelling
+// (caseKeys) that gives any: a headword spelled so, else a listed form,
+// else a form the rule table leads to a headword. Only usable lemmas
+// count.
+func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, rules *lemma.Table) []string {
+	keys := caseKeys(word, start)
 	var out []string
 	add := func(ws ...string) {
 		for _, w := range ws {
@@ -82,16 +87,17 @@ func (lx *lexicon) lemmasOf(word string, idx map[string][]string, rules *lemma.T
 		}
 	}
 	for _, k := range keys {
-		add(k)
-	}
-	if len(out) > 0 {
-		return out
+		if add(k); len(out) > 0 {
+			return out
+		}
 	}
 	for _, k := range keys {
-		add(idx[k]...)
+		if add(idx[k]...); len(out) > 0 {
+			return out
+		}
 	}
-	if len(out) > 0 || rules == nil {
-		return out
+	if rules == nil {
+		return nil
 	}
 	for _, k := range keys {
 		for _, c := range rules.Deinflect(k) {
@@ -101,7 +107,7 @@ func (lx *lexicon) lemmasOf(word string, idx map[string][]string, rules *lemma.T
 			return out
 		}
 	}
-	return out
+	return nil
 }
 
 // ranked is a lemma with its summed corpus count.
@@ -133,7 +139,7 @@ func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *le
 			st.bad++
 			continue
 		}
-		ws := lx.lemmasOf(strings.ToLower(f[0]), idx, rules)
+		ws := lx.lemmasOf(strings.ToLower(f[0]), false, idx, rules)
 		if len(ws) == 0 {
 			st.unmapped++
 			continue

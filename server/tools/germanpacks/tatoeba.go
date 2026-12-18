@@ -99,11 +99,11 @@ func tokens(s string) []string {
 // (lemmasOf).
 func (lx *lexicon) sentenceLemmas(text string, idx map[string][]string, rules *lemma.Table) []string {
 	var out []string
-	for _, t := range tokens(text) {
+	for i, t := range tokens(text) {
 		if t = strings.Trim(t, "-"); t == "" {
 			continue
 		}
-		for _, w := range lx.lemmasOf(t, idx, rules) {
+		for _, w := range lx.lemmasOf(t, i == 0, idx, rules) {
 			if !slices.Contains(out, w) {
 				out = append(out, w)
 			}
