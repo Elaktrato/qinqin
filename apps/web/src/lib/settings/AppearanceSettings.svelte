@@ -97,6 +97,8 @@
 	let busy = $state(false);
 	let status = $state('');
 	let error = $state('');
+	// What Reset to defaults replaced (it saves at once): Undo puts it back, until the next change.
+	let undo = $state<Appearance | null>(null);
 	// The page closed: its preview goes once no save of it is under way any more.
 	let leaving = false;
 	// The preview this page put up: only that one is taken down here (another page may have put up its own since).
@@ -173,6 +175,7 @@
 
 	function update(next: Appearance, slot: Slot | null): void {
 		touched = true;
+		undo = null;
 		draft = next;
 		editing = slot;
 		status = '';
@@ -246,7 +249,14 @@
 	});
 
 	function reset(): void {
+		const before = copy(draft);
 		update(copy(DEFAULT_APPEARANCE), null);
+		undo = before;
+	}
+
+	function undoReset(): void {
+		const back = undo;
+		if (back !== null) update(back, null);
 	}
 
 	onDestroy(() => {
@@ -484,6 +494,9 @@
 		<Button variant="primary" wide disabled={!store.rowLoaded} onclick={save}>
 			{t('common.action.retry')}
 		</Button>
+	{/if}
+	{#if undo}
+		<Button variant="plain" onclick={undoReset}>{t('common.action.undo')}</Button>
 	{/if}
 	<ActionPair quiet={{ label: t('settings.appearance.reset'), onclick: reset }} />
 </div>

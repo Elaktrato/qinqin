@@ -356,6 +356,12 @@ describe('Settings → Appearance', () => {
 		await waitFor(() =>
 			expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ mode: 'system', corners: 'soft' }))
 		);
+		// Undo puts back what Reset replaced, and saves it.
+		await fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
+		await waitFor(() =>
+			expect(deps.saveRow).toHaveBeenLastCalledWith(expect.objectContaining({ mode: 'dark', corners: 'round' }))
+		);
+		expect(screen.queryByRole('button', { name: 'Undo' })).toBeNull();
 	});
 
 	it('shows a live preview sample with the grades and the reader marks', async () => {
