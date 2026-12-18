@@ -7617,7 +7617,7 @@ Uses [SourcesResult](API-Types#sourcesresult).
 
 ### POST /api/library/upload
 
-Serves POST /api/library/upload: the multipart "file" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the "workspace" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the "language" form field only when the epub declares none; it must be zh or ja and the workspace's (422 otherwise).
+Serves POST /api/library/upload: the multipart "file" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the "workspace" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the "language" form field only when the epub declares none; it must be the workspace's (422 otherwise).
 
 Who: Signed-in user · Token: write (all) · Owner: own workspace
 
@@ -7627,7 +7627,7 @@ Answer 201: [Book](API-Types#book)
 
 ### GET /api/lookup
 
-Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.
+Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {"results": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, "Alphabetic languages").
 
 Who: Signed-in user · Token: read · Owner: server
 
@@ -8455,7 +8455,7 @@ Uses [Match](API-Types#match).
 
 ### GET /api/segment/at
 
-Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {"match": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400.
+Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {"match": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the match is the word (or compound part) holding the offset, which may start before it.
 
 Who: Signed-in user · Token: read · Owner: server
 

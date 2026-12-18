@@ -14,7 +14,7 @@ func FromHTML(fragment, title, workspaceLanguage string) (Result, error) {
 		return Result{}, err
 	}
 	res := Result{Format: FormatHTML, Encoding: "UTF-8", Chapters: chs}
-	if res.Detected, err = detectLanguage(allText(chs)); err != nil {
+	if res.Detected, err = detectLanguage(allText(chs), workspaceLanguage); err != nil {
 		return Result{}, err
 	}
 	res.Language = workspaceLanguage

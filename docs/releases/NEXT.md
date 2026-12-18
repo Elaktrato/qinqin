@@ -28,6 +28,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **German in the reader and the browser add-on.** A German workspace can now import texts, web pages, epubs and
+  Project Gutenberg books, and the reader and the add-on look German up word by word: a capital at the start of a
+  sentence still finds the word (Der → der), inflected forms find the dictionary form with the German lemmatizer
+  (Kindern → Kind), a compound the dictionary lacks is shown as its parts (Hundehütte → Hund + Hütte), and a word is
+  never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
+  Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
+  whole-word lookups; Chinese and Japanese are unchanged.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and

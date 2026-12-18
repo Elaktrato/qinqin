@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+import { LOOKUP_WORD, lookupWindow, wordMode, wordSpan } from './lookupWindow';
+
+describe('lookupWindow', () => {
+	it('sends the code points from the offset in Chinese and Japanese', () => {
+		expect(lookupWindow('zh', '我们学习中文', 2, 3)).toEqual({ window: '学习中', at: 0, base: 2 });
+		expect(lookupWindow('ja', 'Hello です', 1, 4)).toEqual({ window: 'ello', at: 0, base: 1 });
+	});
+
+	it('sends the whole word around the offset in an alphabetic language', () => {
+		expect(lookupWindow('de', 'Die Hundehütte, bitte.', 9, 12)).toEqual({ window: 'Hundehütte', at: 5, base: 4 });
+		expect(lookupWindow('de', 'eine E-Mail-Adresse', 7, 12)).toEqual({ window: 'E-Mail-Adresse', at: 2, base: 5 });
+		expect(lookupWindow('ru', 'мой дом', 5, 12)).toEqual({ window: 'дом', at: 1, base: 4 });
+	});
+
+	it('keeps the window rule off letters: digits and Han in a German text', () => {
+		expect(lookupWindow('de', 'Jahr 2026', 6, 3)).toEqual({ window: '026', at: 0, base: 6 });
+		expect(lookupWindow('de', '東京', 0, 2)).toEqual({ window: '東京', at: 0, base: 0 });
+	});
+
+	it('is null out of range', () => {
+		expect(lookupWindow('de', 'Haus', 4, 12)).toBeNull();
+		expect(lookupWindow('de', 'Haus', -1, 12)).toBeNull();
+	});
+});
+
+describe('wordSpan', () => {
+	it('stops at spaces, punctuation and a hyphen at a word edge, and at LOOKUP_WORD code points', () => {
+		const points = Array.from('ein -Wort- hier');
+		expect(wordSpan(points, 6)).toEqual({ start: 5, end: 9 });
+		const long = Array.from('a'.repeat(LOOKUP_WORD + 10));
+		const span = wordSpan(long, 0);
+		expect(span.end - span.start).toBe(LOOKUP_WORD);
+	});
+});
+
+describe('wordMode', () => {
+	it('is on for alphabetic letters outside Chinese and Japanese', () => {
+		expect(wordMode('de', 'ä')).toBe(true);
+		expect(wordMode('el', 'λ')).toBe(true);
+		expect(wordMode('de', '7')).toBe(false);
+		expect(wordMode('ko', '한')).toBe(false);
+		expect(wordMode('ja', 'a')).toBe(false);
+	});
+});

@@ -127,7 +127,7 @@ func TestSourcesList(t *testing.T) {
 	decodeJSON(t, resp, &out)
 	if len(out) != 3 || out[0].ID != "fake" || out[0].Name != "fake" || out[0].Languages == nil ||
 		out[1].ID != "aozora" || out[1].Name != "Aozora Bunko" || strings.Join(out[1].Languages, ",") != "ja" ||
-		out[2].ID != "gutenberg" || out[2].Name != "Project Gutenberg" || strings.Join(out[2].Languages, ",") != "zh,ja" {
+		out[2].ID != "gutenberg" || out[2].Name != "Project Gutenberg" || strings.Join(out[2].Languages, ",") != "zh,ja,de" {
 		t.Errorf("sources = %+v", out)
 	}
 }

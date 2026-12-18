@@ -1,5 +1,5 @@
 import { LOOKUP_WINDOW } from '#lib/api/lookup.ts';
-import { windowAt } from '#lib/api/segment.ts';
+import { lookupWindow } from '#lib/api/lookupWindow.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 
 /** The shape of lookupAt, injected so the lookup logic runs without a server. */
@@ -21,14 +21,14 @@ export type LookupFn = (
 export function cachedLookup(inner: LookupFn, size = 300): LookupFn {
 	const cache = new Map<string, LookupResult[]>();
 	return async (lang, text, offset, kinds, signal) => {
-		const window = windowAt(text, offset, LOOKUP_WINDOW);
-		if (window === null) return [];
-		const key = `${lang}\u0000${(kinds ?? []).join(',')}\u0000${window}`;
+		const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW);
+		if (sent === null) return [];
+		const key = `${lang}\u0000${(kinds ?? []).join(',')}\u0000${sent.at}\u0000${sent.window}`;
 		let results = cache.get(key);
 		if (results) cache.delete(key);
-		else results = await inner(lang, window, 0, kinds, signal);
+		else results = await inner(lang, sent.window, sent.at, kinds, signal);
 		cache.set(key, results);
 		if (cache.size > size) cache.delete(cache.keys().next().value as string);
-		return results.map((r) => ({ ...r, start: r.start + offset, end: r.end + offset }));
+		return results.map((r) => ({ ...r, start: r.start + sent.base, end: r.end + sent.base }));
 	};
 }

@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German in the reader and the add-on (contract 225)
+
+- **Alphabetic words are looked up whole** (`lemma/README.md`, "Alphabetic languages"): in any language but `zh` and
+  `ja`, `/api/lookup`, `/api/segment/at` and `/api/segment` read a Latin, Greek or Cyrillic word whole (as written,
+  lower case or capitalised, deinflected) or as a compound's parts, never by a prefix. `/api/lookup` and
+  `/api/segment/at` answer for the word around `offset`, so a client sends the whole word (`LOOKUP_WORD` = 48 code
+  points) with the offset in it.
+- **Word characters** (`reader/coverage.json`): in any language but `zh` and `ja` every letter is a word character,
+  for tokens, unmatched runs and highlighting; a new German case.
+- **Imports** (`library/import.json` `language`): a text with letters and no Han or kana is the workspace's when the
+  workspace's language is neither Chinese nor Japanese (cases with `workspace`). `POST /api/library/upload` takes an
+  epub in any language that is the workspace's. Project Gutenberg lists German works (`gutenberg` languages
+  `zh, ja, de`).
+
 ## The server's languages at the first start (contract 224)
 
 - **`GET` and `POST /api/admin/setup/languages`** (admin; `auth/permissions.json`): the state of the first-start seed

@@ -15,6 +15,8 @@ type candidate struct {
 	// same-length inflection of a word with at least its priority (すれば
 	// of する); set by markYields from the rule table's hints.
 	yields bool
+	// folded: matched with other capitals than written (word mode).
+	folded bool
 	// expressionSense: a sense of the entry is an expression (an
 	// expression never makes another one yield: として and とする).
 	expressionSense bool
@@ -81,6 +83,9 @@ func compareCandidates(a, b candidate) int {
 		return c
 	}
 	if c := cmpTrueFirst(b.yields, a.yields); c != 0 {
+		return c
+	}
+	if c := cmpTrueFirst(b.folded, a.folded); c != 0 {
 		return c
 	}
 	if c := cmpRank(a.freqRank, b.freqRank); c != 0 {

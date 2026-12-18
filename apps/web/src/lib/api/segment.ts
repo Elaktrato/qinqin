@@ -1,4 +1,5 @@
 import { api } from './client';
+import { lookupWindow } from './lookupWindow';
 import type { SegmentMatch } from './types';
 
 const WINDOW = 16;
@@ -27,14 +28,14 @@ export async function segmentAt(
 	offset: number,
 	signal?: AbortSignal
 ): Promise<SegmentMatch | null> {
-	const window = windowAt(text, offset);
-	if (window === null) return null;
-	const query = new URLSearchParams({ lang, text: window, offset: '0' });
+	const sent = lookupWindow(lang, text, offset, WINDOW);
+	if (sent === null) return null;
+	const query = new URLSearchParams({ lang, text: sent.window, offset: String(sent.at) });
 	const { match } = await api<{ match: SegmentMatch | null }, 'GET /api/segment/at'>(`/api/segment/at?${query}`, {
 		signal
 	});
 	if (!match) return null;
-	return { ...match, start: match.start + offset, end: match.end + offset };
+	return { ...match, start: match.start + sent.base, end: match.end + sent.base };
 }
 
 /**

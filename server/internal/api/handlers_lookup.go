@@ -154,7 +154,10 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 // {"results": [...]}, for a signed-in caller. lang, text and an integer
 // offset are required and kind (word or character, repeatable) is
 // optional, otherwise 400; text over maxLookupRunes is 413. An offset
-// outside the text is not an error: it finds nothing.
+// outside the text is not an error: it finds nothing. At a Latin, Greek or
+// Cyrillic letter outside Chinese and Japanese the whole word around the
+// offset is read (the part of a compound holding it; lemma/README.md,
+// "Alphabetic languages").
 func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return
