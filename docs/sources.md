@@ -138,6 +138,14 @@ unverified facts marked unverified) must stay the same in both places.
   Its N5 lessons carry one **grammar diagram** each (#276; `authored/diagrams.json`),
   the sentence's parts and their roles, also CC BY 4.0, reviewed by agents acting as
   Japanese teachers (`DIAGRAMS-REVIEW.md`), not yet by a person.
+- **Njemačka gramatika na hrvatskom (≈ A1–B2)** (`de-grammar-hr`, type `grammar`; bundled): German grammar
+  lessons explained in Croatian, for Croatian speakers, in four levels (≈ A1 to B2), each grammar point taught with
+  4–8 example sentences, Croatian translations and exercise answers, **written for qinqin by an AI model (Claude,
+  Anthropic) and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/de-grammar-hr`, with `LICENSE` and `ATTRIBUTION.md`). The CEFR
+  publishes no grammar list; the choice and order of points per level are qinqin's own, nothing is taken from a
+  textbook or a published list, and the levels are estimates. A second AI pass checked every lesson; it **has not
+  been reviewed by a native speaker or a teacher**; errors are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
