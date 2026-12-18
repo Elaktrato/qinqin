@@ -1,0 +1,177 @@
+package main
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"io/fs"
+	"log"
+	"path/filepath"
+	"slices"
+	"sort"
+	"sync"
+
+	"qinqin/internal/api"
+	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
+)
+
+// firstSeeder is the first start's language choice (api.FirstSeeder): when
+// QINQIN_SEED_LANGUAGES named none, autoSeed leaves a fresh server waiting
+// and its first administrator picks the languages in Setup; Run then
+// installs their bundled packs through the running package builder
+// (onChange), as the auto-seed would have.
+type firstSeeder struct {
+	db       *sql.DB
+	dataDir  string
+	roots    []string
+	on       bool                               // QINQIN_AUTO_SEED is not off
+	chosen   bool                               // QINQIN_SEED_LANGUAGES names the languages: Setup never asks
+	onChange func(typ, packID, language string) // the running builder's PackChanged; nil: none
+
+	once  sync.Once
+	offer api.SeedOffer // the languages of the roots' packs; they do not change while serving
+	err   error
+}
+
+// languages reads what the bundled packs offer, once: each pack's size on
+// disk goes to its study language when its meanings are English (or it has
+// none) and to its meaning language otherwise. Packs of no language (fonts,
+// the historical forms) come with every choice and are not listed.
+func (f *firstSeeder) languages() (api.SeedOffer, error) {
+	f.once.Do(func() {
+		found, err := bundledPacks(f.roots, seedchoice.Every, "", nil)
+		if err != nil {
+			f.err = err
+			return
+		}
+		langs := map[string]*api.SeedLanguage{}
+		means := map[string]*api.SeedMeaning{}
+		for _, p := range found {
+			m := p.pack.Manifest
+			study := m.Languages
+			if m.Language != "" {
+				study = []string{m.Language}
+			}
+			if len(study) == 0 {
+				continue
+			}
+			size := dirSize(p.dir)
+			if g := m.GlossLanguage; g != "" && g != "en" {
+				me := means[g]
+				if me == nil {
+					me = &api.SeedMeaning{Code: g, Languages: []string{}}
+					means[g] = me
+				}
+				me.Packs++
+				me.Bytes += size
+				for _, l := range study {
+					if !slices.Contains(me.Languages, l) {
+						me.Languages = append(me.Languages, l)
+					}
+				}
+				continue
+			}
+			// A pack of several languages (strokes) counts for each.
+			for _, l := range study {
+				la := langs[l]
+				if la == nil {
+					la = &api.SeedLanguage{Code: l}
+					langs[l] = la
+				}
+				la.Packs++
+				la.Bytes += size / int64(len(study))
+			}
+		}
+		f.offer.Languages = []api.SeedLanguage{}
+		for _, l := range langs {
+			f.offer.Languages = append(f.offer.Languages, *l)
+		}
+		sort.Slice(f.offer.Languages, func(i, j int) bool { return f.offer.Languages[i].Code < f.offer.Languages[j].Code })
+		f.offer.Meanings = []api.SeedMeaning{}
+		for _, m := range means {
+			sort.Strings(m.Languages)
+			f.offer.Meanings = append(f.offer.Meanings, *m)
+		}
+		sort.Slice(f.offer.Meanings, func(i, j int) bool { return f.offer.Meanings[i].Code < f.offer.Meanings[j].Code })
+	})
+	return f.offer, f.err
+}
+
+// dirSize is the size of the files under dir (0 when it cannot be read).
+func dirSize(dir string) int64 {
+	var n int64
+	_ = filepath.WalkDir(dir, func(_ string, d fs.DirEntry, err error) error {
+		if err != nil {
+			return nil
+		}
+		if d.Type().IsRegular() {
+			if info, err := d.Info(); err == nil {
+				n += info.Size()
+			}
+		}
+		return nil
+	})
+	return n
+}
+
+// Offer reports the first-start seed's state from its marker, and the
+// languages the bundled packs offer. It is off when the configuration
+// decides (QINQIN_AUTO_SEED=0, QINQIN_SEED_LANGUAGES). A marker still
+// "running" while the server serves is a seed that failed: the start seeds
+// before it listens, and a run from Setup is the API's own (it reports that
+// one as running itself), so the administrator may pick again.
+func (f *firstSeeder) Offer(ctx context.Context) (api.SeedOffer, error) {
+	offer, err := f.languages()
+	if err != nil {
+		return api.SeedOffer{}, err
+	}
+	offer.State = api.SeedStateOff
+	if !f.on || f.chosen || len(offer.Languages) == 0 {
+		return offer, nil
+	}
+	marker, err := packs.SeedMarker(ctx, f.db)
+	if err != nil {
+		return api.SeedOffer{}, err
+	}
+	switch marker {
+	case packs.SeedWaiting, packs.SeedRunning:
+		offer.State = api.SeedStateWaiting
+	case packs.SeedDone:
+		offer.State = api.SeedStateDone
+	}
+	return offer, nil
+}
+
+// Run installs the bundled packs choice wants in seed's order, after
+// storing the choice and marking the seed running (a restart in between
+// goes on with them, autoSeed); done at the end. A failure sets the marker
+// back to waiting, so the administrator can pick again; the packs installed
+// before it stay.
+func (f *firstSeeder) Run(ctx context.Context, choice seedchoice.Choice, progress func(done, total int)) error {
+	found, err := bundledPacks(f.roots, choice, "setup: ", log.Printf)
+	if err != nil {
+		return err
+	}
+	if err := packs.SaveSeedChoice(ctx, f.db, choice); err != nil {
+		return err
+	}
+	if err := packs.SetSeedMarker(ctx, f.db, packs.SeedRunning); err != nil {
+		return err
+	}
+	sortSeedPacks(found)
+	progress(0, len(found))
+	log.Printf("setup: installing %d bundled packs for the languages %s", len(found), choice)
+	for i, p := range found {
+		line, err := packs.Import(ctx, f.db, p.pack, seedImportOptions(f.dataDir, f.onChange)...)
+		if err != nil {
+			if mErr := packs.SetSeedMarker(context.WithoutCancel(ctx), f.db, packs.SeedWaiting); mErr != nil {
+				log.Printf("setup: %v", mErr)
+			}
+			return fmt.Errorf("pack %s (%s): %w", p.pack.ID, p.dir, err)
+		}
+		log.Printf("setup: %-14s %-10s %s", p.pack.ID, p.pack.Type, line)
+		progress(i+1, len(found))
+	}
+	return markAutoSeedDone(ctx, f.db)
+}

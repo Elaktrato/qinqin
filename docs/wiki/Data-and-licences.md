@@ -85,6 +85,21 @@ it; a second run finds everything in place and downloads nothing. `qinqin seed` 
 **The image** downloads and checks the same zips in its `data` stage, so a server that pulls it holds every pack and
 seeds offline, as before.
 
+Each line of the list also names the pack's study language (several comma-separated; `-` for a pack of no language,
+such as the historical character forms) and the language of its meanings (`-` for English). `pack` writes both from
+the manifest and `check` compares them. `go run ./tools/datapacks fetch --languages zh,ja --meanings de` downloads
+only the packs of those study languages (English meanings, the packs of no language, and the dictionaries in the
+meaning languages named); without `--languages` it downloads every pack.
+
+### Choosing the languages of an image
+
+`docker build --build-arg DATA_LANGUAGES=zh,ja --build-arg DATA_MEANINGS=de .` downloads only those languages'
+remote packs in the `data` stage and sets `QINQIN_SEED_LANGUAGES` and `QINQIN_SEED_MEANINGS` in the image to the same,
+so its first start installs exactly them without asking ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)).
+The committed packs (level lists, grammar, courses) stay in the image for every language and take little room. Without
+the arguments (the published image) the image holds every pack, and the first administrator picks the languages in
+Setup.
+
 **Without internet:** download the zips the list names on another machine and run
 `go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is from
 **Settings → Data** (the upload takes a zip with one pack folder).

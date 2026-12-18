@@ -478,6 +478,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/admin/setup/languages",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/admin/shared-decks",
 			"class": "read"
 		},
@@ -1443,6 +1447,10 @@
 		},
 		{
 			"pattern": "POST /api/admin/settings/smtp/test",
+			"class": "write"
+		},
+		{
+			"pattern": "POST /api/admin/setup/languages",
 			"class": "write"
 		},
 		{

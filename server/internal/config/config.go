@@ -28,6 +28,7 @@ import (
 	"qinqin/internal/doctor"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
+	"qinqin/internal/seedchoice"
 	"qinqin/internal/update"
 )
 
@@ -80,6 +81,11 @@ type Config struct {
 	// AutoSeed is false when QINQIN_AUTO_SEED is 0, false or off: the first
 	// start does not install the bundled packs.
 	AutoSeed bool
+	// SeedChoice is QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS: the
+	// languages the first start installs the bundled packs of, without
+	// asking the first administrator (SeedChosen false: unset, Setup asks).
+	SeedChoice seedchoice.Choice
+	SeedChosen bool
 	// Tesseract is the offline OCR binary (#150).
 	Tesseract Tesseract
 	// Speech is the natural voice's engine and the pack fetching switch
@@ -130,6 +136,9 @@ func Load(getenv func(string) string, readFile func(string) ([]byte, error)) (Co
 	c.VAPIDSubject = getenv("QINQIN_VAPID_SUBJECT")
 	c.Bootstrap = Bootstrap{Admin: getenv("QINQIN_BOOTSTRAP_ADMIN"), Password: getenv("QINQIN_BOOTSTRAP_PASSWORD")}
 	c.AutoSeed = !autoSeedOff(getenv("QINQIN_AUTO_SEED"))
+	if c.SeedChoice, c.SeedChosen, err = seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS")); err != nil {
+		return Config{}, fmt.Errorf("QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+	}
 	c.Tesseract = Tesseract{Path: TesseractPath(getenv), DataPrefix: getenv("TESSDATA_PREFIX")}
 	c.Speech = loadSpeech(getenv)
 	c.Update = Update{

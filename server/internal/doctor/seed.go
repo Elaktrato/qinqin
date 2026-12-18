@@ -11,6 +11,7 @@ import (
 	"strings"
 
 	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
 )
 
 // PinFile is the file of a seed root that pins its upstream files by
@@ -38,8 +39,21 @@ func checkSeed(ctx context.Context, env Env, r *Report) {
 		if err != nil && !errors.Is(err, sql.ErrNoRows) {
 			return err
 		}
-		if marker == "running" {
+		switch marker {
+		case packs.SeedRunning:
 			c.add("unfinished", Warning, nil, seedFix, "The first-start seed did not finish; the next start tries again, or run qinqin seed.")
+		case packs.SeedWaiting:
+			c.add("waiting", Warning, nil, nil, "No bundled pack is installed yet: the first administrator picks the languages in Setup (or set QINQIN_SEED_LANGUAGES and restart).")
+			return nil
+		}
+		// The languages the first start installed: the others' packs are
+		// not missed.
+		choice, chosen, err := packs.StoredSeedChoice(ctx, env.DB)
+		if err != nil {
+			return err
+		}
+		if !chosen {
+			choice = seedchoice.Every
 		}
 		installed, err := packs.List(ctx, env.DB)
 		if err != nil {
@@ -53,7 +67,7 @@ func checkSeed(ctx context.Context, env Env, r *Report) {
 		bundled := 0
 		for _, f := range found {
 			m := f.Pack.Manifest
-			if packs.DemoPacks[m.ID] {
+			if packs.DemoPacks[m.ID] || !choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
 				continue
 			}
 			bundled++

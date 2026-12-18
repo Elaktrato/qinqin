@@ -403,6 +403,8 @@ export interface ApiAnswers {
 	'POST /api/admin/settings/smtp/test': {
 		sent: boolean;
 	};
+	'GET /api/admin/setup/languages': FirstSeedAnswer;
+	'POST /api/admin/setup/languages': FirstSeedAnswer;
 	'GET /api/admin/shared-decks': {
 		requireApproval: boolean;
 		pending: SharedDeckView[];
@@ -1649,6 +1651,10 @@ export interface ApiBodies {
 	'POST /api/admin/settings/smtp/test': {
 		to: string;
 		draft: SmtpBody | null;
+	};
+	'POST /api/admin/setup/languages': {
+		languages: string[];
+		meanings: string[];
 	};
 	'PUT /api/admin/shared-decks/settings': {
 		requireApproval: boolean | null;
@@ -3692,6 +3698,14 @@ export interface Finding {
 	fix: Fix | null;
 }
 
+export interface FirstSeedAnswer {
+	state: string;
+	languages: SeedLanguage[];
+	meanings: SeedMeaning[];
+	progress: SeedProgress | null;
+	failed: boolean;
+}
+
 export interface Fix {
 	command: string;
 	settings: string;
@@ -5562,6 +5576,24 @@ export interface Security {
 	lastSeenAt: string | null;
 	tokens: number;
 	tokenNextExpiry: string | null;
+}
+
+export interface SeedLanguage {
+	code: string;
+	packs: number;
+	bytes: number;
+}
+
+export interface SeedMeaning {
+	code: string;
+	languages: string[];
+	packs: number;
+	bytes: number;
+}
+
+export interface SeedProgress {
+	done: number;
+	total: number;
 }
 
 export interface SeedView {

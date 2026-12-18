@@ -14,6 +14,7 @@ import (
 
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
 )
 
 // seedCmd runs `qinqin seed --data <dir> --packs <dir>[,<dir>...]`.
@@ -22,6 +23,8 @@ func seedCmd(args []string, out io.Writer) error {
 	data := fset.String("data", defaultData(), "data directory holding the SQLite database (default $QINQIN_DATA or ./data)")
 	packs := rootsFlag{roots: defaultPacks()}
 	fset.Var(&packs, "packs", "directories of seed packs to import: comma-separated and/or repeated (default $QINQIN_PACKS, or plugins/data, plugins/data-audio and plugins/data-local when those exist)")
+	languages := fset.String("languages", "", "only the packs of these study languages, comma-separated, or all (default $QINQIN_SEED_LANGUAGES, else the languages the first start installed, else all)")
+	meanings := fset.String("meanings", "", "with --languages: the meaning languages besides English whose dictionaries come too, comma-separated (default $QINQIN_SEED_MEANINGS)")
 	if err := fset.Parse(args); err != nil {
 		return err
 	}
@@ -31,7 +34,38 @@ func seedCmd(args []string, out io.Writer) error {
 		return err
 	}
 	defer sqlDB.Close()
-	return seed(context.Background(), sqlDB, *data, packs.roots, out)
+	ctx := context.Background()
+	choice, from, err := seedCmdChoice(ctx, sqlDB, *languages, *meanings, os.Getenv)
+	if err != nil {
+		return err
+	}
+	if !choice.All {
+		fmt.Fprintf(out, "seed: only the languages %s (%s)\n", choice, from)
+	}
+	return seedChosen(ctx, sqlDB, *data, packs.roots, choice, out)
+}
+
+// seedCmdChoice is the languages `qinqin seed` installs: the flags, else
+// QINQIN_SEED_LANGUAGES and QINQIN_SEED_MEANINGS, else the languages the
+// first start installed, else every pack; from names where it came from.
+func seedCmdChoice(ctx context.Context, sqlDB *sql.DB, languages, meanings string, getenv func(string) string) (seedchoice.Choice, string, error) {
+	if c, ok, err := seedchoice.Parse(languages, meanings); err != nil || ok {
+		if err != nil {
+			err = fmt.Errorf("seed: --languages / --meanings: %w", err)
+		}
+		return c, "--languages", err
+	}
+	if c, ok, err := seedchoice.Parse(getenv("QINQIN_SEED_LANGUAGES"), getenv("QINQIN_SEED_MEANINGS")); err != nil || ok {
+		if err != nil {
+			err = fmt.Errorf("seed: QINQIN_SEED_LANGUAGES / QINQIN_SEED_MEANINGS: %w", err)
+		}
+		return c, "QINQIN_SEED_LANGUAGES", err
+	}
+	c, ok, err := packs.StoredSeedChoice(ctx, sqlDB)
+	if err != nil || !ok {
+		return seedchoice.Every, "", err
+	}
+	return c, "the languages this server installed at its first start; --languages all installs every pack", nil
 }
 
 // localPacks is the second default pack root, for packs that stay out of
@@ -129,14 +163,26 @@ func attaches(m pack.Manifest) bool {
 // error. Then the data packages of the seeded packs are built (and any
 // other package a reconcile finds missing or stale) before seed returns.
 func seed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, out io.Writer) error {
+	return seedChosen(ctx, sqlDB, dataDir, roots, seedchoice.Every, out)
+}
+
+// seedChosen is seed for the packs choice wants (seedchoice.Choice.Wants;
+// Every: all of them, the demo packs too).
+func seedChosen(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, choice seedchoice.Choice, out io.Writer) error {
 	for _, root := range roots {
-		if w := remotePacksWarning(root); w != "" {
+		if w := remotePacksWarning(root, choice); w != "" {
 			fmt.Fprintln(out, w)
 		}
 	}
-	found, err := findPacks(roots)
+	all, err := findPacks(roots)
 	if err != nil {
 		return err
+	}
+	var found []seedPack
+	for _, p := range all {
+		if m := p.pack.Manifest; choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+			found = append(found, p)
+		}
 	}
 	if len(found) == 0 {
 		return fmt.Errorf("seed: no packs (directories with a manifest.json) under %s", strings.Join(roots, ", "))
@@ -148,6 +194,34 @@ func seed(ctx context.Context, sqlDB *sql.DB, dataDir string, roots []string, ou
 // the data packages afterwards. The caller decides which packs are in
 // found.
 func seedPacks(ctx context.Context, sqlDB *sql.DB, dataDir string, found []seedPack, out io.Writer) error {
+	sortSeedPacks(found)
+
+	// Every import kicks its data packages; they build once, after the
+	// imports (kicks of one id coalesce), and seed waits for them.
+	builder := packageBuilder(sqlDB, dataDir, func(format string, args ...any) { fmt.Fprintf(out, format+"\n", args...) })
+	for _, p := range found {
+		line, err := packs.Import(ctx, sqlDB, p.pack, seedImportOptions(dataDir, builder.PackChanged)...)
+		if err != nil {
+			return fmt.Errorf("seed pack %s (%s): %w", p.pack.ID, p.dir, err)
+		}
+		fmt.Fprintf(out, "%-14s %-10s %s\n", p.pack.ID, p.pack.Type, line)
+	}
+	return buildPackages(ctx, builder, out)
+}
+
+// seedImportOptions are the stores a seeded pack's files go to under
+// dataDir, and the package builder's kick (nil: none).
+func seedImportOptions(dataDir string, onChange func(typ, packID, language string)) []packs.Option {
+	opts := []packs.Option{packs.WithAudioStore(filepath.Join(dataDir, "audio")), packs.WithFontStore(filepath.Join(dataDir, "fonts")),
+		packs.WithSpeechStore(packs.SpeechStore(dataDir))}
+	if onChange != nil {
+		opts = append(opts, packs.WithOnChange(onChange))
+	}
+	return opts
+}
+
+// sortSeedPacks puts found in seed's import order (see seed).
+func sortSeedPacks(found []seedPack) {
 	sort.SliceStable(found, func(i, j int) bool {
 		ri, rj := importRank(found[i].pack.Type), importRank(found[j].pack.Type)
 		if ri != rj {
@@ -158,20 +232,6 @@ func seedPacks(ctx context.Context, sqlDB *sql.DB, dataDir string, found []seedP
 		}
 		return found[i].dir < found[j].dir
 	})
-
-	// Every import kicks its data packages; they build once, after the
-	// imports (kicks of one id coalesce), and seed waits for them.
-	builder := packageBuilder(sqlDB, dataDir, func(format string, args ...any) { fmt.Fprintf(out, format+"\n", args...) })
-	for _, p := range found {
-		line, err := packs.Import(ctx, sqlDB, p.pack, packs.WithAudioStore(filepath.Join(dataDir, "audio")), packs.WithFontStore(filepath.Join(dataDir, "fonts")),
-			packs.WithSpeechStore(packs.SpeechStore(dataDir)),
-			packs.WithOnChange(builder.PackChanged))
-		if err != nil {
-			return fmt.Errorf("seed pack %s (%s): %w", p.pack.ID, p.dir, err)
-		}
-		fmt.Fprintf(out, "%-14s %-10s %s\n", p.pack.ID, p.pack.Type, line)
-	}
-	return buildPackages(ctx, builder, out)
 }
 
 // findPacks loads every pack directory under each of roots; a root that

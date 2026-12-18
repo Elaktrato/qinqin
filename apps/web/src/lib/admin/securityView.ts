@@ -89,6 +89,7 @@ const ACTION_TEXT: Record<string, MessageKey> = {
 	update_failed: 'admin.audit.action.updateFailed',
 	update_completed: 'admin.audit.action.updateCompleted',
 	packs_reseeded: 'admin.audit.action.packsReseeded',
+	packs_seeded: 'admin.audit.action.packsSeeded',
 	bulk_password_change_forced: 'admin.audit.action.bulkPasswordChangeForced',
 	bulk_signed_out: 'admin.audit.action.bulkSignedOut',
 	password_expired: 'admin.audit.action.passwordExpired',

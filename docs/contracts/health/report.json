@@ -25,7 +25,7 @@
     { "id": "storage.disk", "codes": { "ok": "ok", "low": "warning", "critical": "problem" } },
     { "id": "storage.orphans", "codes": { "ok": "ok", "orphans": "warning", "strays": "warning" } },
     { "id": "storage.backup", "codes": { "ok": "ok", "none": "warning", "old": "warning" } },
-    { "id": "seed.missing", "codes": { "ok": "ok", "noRoots": "ok", "missing": "warning", "outdated": "warning", "unfinished": "warning" } },
+    { "id": "seed.missing", "codes": { "ok": "ok", "noRoots": "ok", "missing": "warning", "outdated": "warning", "unfinished": "warning", "waiting": "warning" } },
     { "id": "seed.pins", "codes": { "ok": "ok", "skipped": "ok", "missingFile": "warning", "mismatch": "problem" } }
   ],
   "answer": {

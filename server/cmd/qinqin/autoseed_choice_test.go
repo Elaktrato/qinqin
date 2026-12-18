@@ -1,0 +1,198 @@
+package main
+
+import (
+	"context"
+	"io"
+	"reflect"
+	"strings"
+	"testing"
+
+	"qinqin/internal/api"
+	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
+)
+
+// seedEvery is a configuration that names every language: the auto-seed
+// installs every bundled pack, as it did before the choice existed.
+var seedEvery = autoSeedConfig{On: true, Choice: seedchoice.Every, Chosen: true}
+
+func TestAutoSeedWithoutLanguagesWaitsForTheAdministrator(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	for start := 1; start <= 2; start++ {
+		var rec logRecorder
+		if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, rec.logf); err != nil {
+			t.Fatalf("start %d: %v", start, err)
+		}
+		if ids := installedIDs(t, sqlDB); len(ids) != 0 {
+			t.Fatalf("start %d installed %v while waiting", start, ids)
+		}
+		if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedWaiting {
+			t.Fatalf("start %d: marker %q, want waiting", start, m)
+		}
+		if len(rec.lines) != 1 || !strings.Contains(rec.lines[0], "Setup") || !strings.Contains(rec.lines[0], "QINQIN_SEED_LANGUAGES") {
+			t.Errorf("start %d: log %q", start, rec.lines)
+		}
+	}
+	// The strokes install themselves at every start: still waiting.
+	if err := autoInstallStrokes(ctx, sqlDB, []string{root}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if m, _ := packs.SeedMarker(ctx, sqlDB); m != packs.SeedWaiting {
+		t.Fatalf("after the strokes: marker %q, want waiting", m)
+	}
+	// Seeded by hand meanwhile: the next start is done with it.
+	if err := seed(ctx, sqlDB, dir, []string{root}, io.Discard); err != nil {
+		t.Fatal(err)
+	}
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if done, _ := autoSeedDone(ctx, sqlDB); !done {
+		t.Error("a waiting server seeded by hand is not done")
+	}
+}
+
+func TestAutoSeedInstallsTheLanguagesNamed(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	zh := seedchoice.Choice{Languages: []string{"zh"}, Meanings: []string{}}
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true, Choice: zh, Chosen: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	ids := installedIDs(t, sqlDB)
+	for _, want := range []string{"zh-mini", "hsk-mini", "hw-strokes"} {
+		if !ids[want] {
+			t.Errorf("%s not installed: %v", want, ids)
+		}
+	}
+	for _, not := range []string{"ja-mini", "jlpt-mini", "es-demo"} {
+		if ids[not] {
+			t.Errorf("%s installed for zh alone", not)
+		}
+	}
+	if c, ok, err := packs.StoredSeedChoice(ctx, sqlDB); err != nil || !ok || !reflect.DeepEqual(c, zh) {
+		t.Errorf("stored choice %+v, %v, %v", c, ok, err)
+	}
+	if done, _ := autoSeedDone(ctx, sqlDB); !done {
+		t.Error("marker not done")
+	}
+}
+
+// A seed cut short goes on at the next start with the languages it began
+// with, though the configuration names none.
+func TestAutoSeedResumesWithTheStoredLanguages(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	if err := packs.SaveSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+		t.Fatal(err)
+	}
+	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedRunning); err != nil {
+		t.Fatal(err)
+	}
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	ids := installedIDs(t, sqlDB)
+	if !ids["ja-mini"] || ids["zh-mini"] {
+		t.Errorf("resumed with %v, want Japanese alone", ids)
+	}
+}
+
+func TestFirstSeederOffersAndInstallsTheLanguagesPicked(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, dir := openTestDB(t)
+	root := autoSeedRoot(t)
+	f := &firstSeeder{db: sqlDB, dataDir: dir, roots: []string{root}, on: true}
+	offer, err := f.Offer(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if offer.State != api.SeedStateOff {
+		t.Errorf("before the first start: state %q, want off", offer.State)
+	}
+	var codes []string
+	for _, l := range offer.Languages {
+		codes = append(codes, l.Code)
+		if l.Packs == 0 || l.Bytes <= 0 {
+			t.Errorf("language %+v without packs or size", l)
+		}
+	}
+	if strings.Join(codes, ",") != "ja,zh" {
+		t.Errorf("languages %v, want ja,zh (no demo)", codes)
+	}
+	if err := autoSeed(ctx, sqlDB, dir, []string{root}, autoSeedConfig{On: true}, func(string, ...any) {}); err != nil {
+		t.Fatal(err)
+	}
+	if offer, _ = f.Offer(ctx); offer.State != api.SeedStateWaiting {
+		t.Fatalf("state %q, want waiting", offer.State)
+	}
+	var steps [][2]int
+	if err := f.Run(ctx, seedchoice.Choice{Languages: []string{"zh"}}, func(done, total int) { steps = append(steps, [2]int{done, total}) }); err != nil {
+		t.Fatal(err)
+	}
+	if len(steps) < 2 || steps[0] != [2]int{0, steps[0][1]} || steps[len(steps)-1][0] != steps[len(steps)-1][1] {
+		t.Errorf("progress %v", steps)
+	}
+	ids := installedIDs(t, sqlDB)
+	if !ids["zh-mini"] || ids["ja-mini"] {
+		t.Errorf("installed %v, want Chinese alone", ids)
+	}
+	if offer, _ = f.Offer(ctx); offer.State != api.SeedStateDone {
+		t.Errorf("state %q after the run, want done", offer.State)
+	}
+	if (&firstSeeder{db: sqlDB, roots: []string{root}}).mustOffer(t).State != api.SeedStateOff {
+		t.Error("QINQIN_AUTO_SEED=0 must read as off")
+	}
+	// A seed that failed before the server listened: the administrator may pick again.
+	if err := packs.SetSeedMarker(ctx, sqlDB, packs.SeedRunning); err != nil {
+		t.Fatal(err)
+	}
+	if got := (&firstSeeder{db: sqlDB, roots: []string{root}, on: true}).mustOffer(t).State; got != api.SeedStateWaiting {
+		t.Errorf("a failed seed reads as %q, want waiting", got)
+	}
+	if got := (&firstSeeder{db: sqlDB, roots: []string{root}, on: true, chosen: true}).mustOffer(t).State; got != api.SeedStateOff {
+		t.Errorf("QINQIN_SEED_LANGUAGES set: %q, want off", got)
+	}
+}
+
+func (f *firstSeeder) mustOffer(t *testing.T) api.SeedOffer {
+	t.Helper()
+	o, err := f.Offer(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	return o
+}
+
+func TestSeedCommandChoice(t *testing.T) {
+	ctx := context.Background()
+	sqlDB, _ := openTestDB(t)
+	env := map[string]string{}
+	getenv := func(k string) string { return env[k] }
+	if c, _, err := seedCmdChoice(ctx, sqlDB, "", "", getenv); err != nil || !c.All {
+		t.Fatalf("nothing named or stored: %+v, %v", c, err)
+	}
+	if err := packs.SaveSeedChoice(ctx, sqlDB, seedchoice.Choice{Languages: []string{"ja"}}); err != nil {
+		t.Fatal(err)
+	}
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", getenv); c.All || c.Languages[0] != "ja" {
+		t.Errorf("stored: %+v", c)
+	}
+	env["QINQIN_SEED_LANGUAGES"] = "zh"
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "", "", getenv); c.Languages[0] != "zh" {
+		t.Errorf("environment: %+v", c)
+	}
+	if c, _, _ := seedCmdChoice(ctx, sqlDB, "all", "", getenv); !c.All {
+		t.Errorf("--languages all: %+v", c)
+	}
+	if _, _, err := seedCmdChoice(ctx, sqlDB, "z;h", "", getenv); err == nil {
+		t.Error("a bad flag must fail")
+	}
+}

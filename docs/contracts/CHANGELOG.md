@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The server's languages at the first start (contract 224)
+
+- **`GET` and `POST /api/admin/setup/languages`** (admin; `auth/permissions.json`): the state of the first-start seed
+  (`waiting` for the first administrator's languages, also after a failed seed; `running` with `progress` in packs while an install from Setup runs; `done`; `off`, also when `QINQIN_SEED_LANGUAGES` decides), the study
+  languages and the meaning languages besides English the bundled packs offer with their size, and the pick
+  `{languages, meanings}` (202; `409 seed_running`, `409 nothing_to_seed` when the server does not wait). Audited
+  `packs_seeded`. A fresh server without `QINQIN_SEED_LANGUAGES` installs nothing until then.
+- **Health check `seed.missing`** has the code `waiting` (warning; `health/report.json`).
+
 ## Croatian (contract 223)
 
 - **`hr` is an explanation language** (`journal/entries.json` `explanationLanguages`, server

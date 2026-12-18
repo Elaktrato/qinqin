@@ -4,14 +4,16 @@
 // GitHub release of qinqin. The zip's one top folder is the pack directory,
 // with its manifest.json, LICENSE and ATTRIBUTION.md. Run it from server/:
 //
-//	go run ./tools/datapacks fetch [--from <dir>] [--force] [id...]
+//	go run ./tools/datapacks fetch [--from <dir>] [--force] [--languages zh,ja [--meanings de]] [id...]
 //	go run ./tools/datapacks pack --release data-YYYY-MM-DD id...
 //	go run ./tools/datapacks check [id...]
 //
 // fetch downloads every pinned pack that is missing or out of date into
 // plugins/data, checks its size and SHA-256 and unpacks
 // it; --from takes the zips from a folder instead (a manual download, for a
-// machine without internet). pack builds the zips of pack directories into
+// machine without internet); --languages and --meanings keep only the packs
+// of those study languages and meaning languages (seedchoice.Choice.Wants:
+// the image build's DATA_LANGUAGES and DATA_MEANINGS). pack builds the zips of pack directories into
 // dist/data and pins them in the list under the release tag they will be
 // uploaded to; the same files always give the same bytes. check rebuilds the
 // zips of the pinned packs and fails unless they match the pins (the
@@ -32,6 +34,8 @@ import (
 	"runtime"
 	"strings"
 	"syscall"
+
+	"qinqin/internal/seedchoice"
 )
 
 func main() {
@@ -44,7 +48,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/datapacks fetch [--packs <dir>] [--from <dir>] [--force] [id...]
+  go run ./tools/datapacks fetch [--packs <dir>] [--from <dir>] [--force] [--languages zh,ja [--meanings de]] [id...]
   go run ./tools/datapacks pack --release data-YYYY-MM-DD [--out <dir>] [--base-url <url>] id...
   go run ./tools/datapacks check [--packs <dir>] [--out <dir>] [id...]
 common flags: --root (repository root, default ..), --lock (default <root>/plugins/data/remote-packs.tsv)`
@@ -80,12 +84,28 @@ func run(ctx context.Context, args []string, out io.Writer) error {
 	case "fetch":
 		from := fs.String("from", "", "take <id>.zip from this folder instead of downloading it")
 		force := fs.Bool("force", false, "replace a pack directory this tool did not write")
+		languages := fs.String("languages", "", "only the packs of these study languages, comma-separated (default: every pack)")
+		meanings := fs.String("meanings", "", "with --languages: the meaning languages besides English whose dictionaries come too")
 		if err := fs.Parse(rest); err != nil {
 			return err
 		}
 		entries, err := lockEntries(lockPath(), fs.Args())
 		if err != nil {
 			return err
+		}
+		choice, ok, err := seedchoice.Parse(*languages, *meanings)
+		if err != nil {
+			return fmt.Errorf("fetch: %w", err)
+		}
+		if ok && !choice.All {
+			var kept []entry
+			for _, e := range entries {
+				if e.wanted(choice) {
+					kept = append(kept, e)
+				}
+			}
+			fmt.Fprintf(out, "fetch: the packs of %s: %d of %d\n", choice, len(kept), len(entries))
+			entries = kept
 		}
 		f := &fetcher{Log: out}
 		return f.fetchAll(ctx, packsDir(), *from, entries, *force)
@@ -183,7 +203,7 @@ func packCmd(lock, packs, outDir, releaseURL string, ids []string, out io.Writer
 		if err != nil {
 			return fmt.Errorf("%s: %w", id, err)
 		}
-		e := entry{ID: id, Version: m.Version, Bytes: size, SHA256: sum, URL: releaseURL + "/" + id + ".zip"}
+		e := entry{ID: id, Version: m.Version, Bytes: size, SHA256: sum, URL: releaseURL + "/" + id + ".zip", Language: m.pinLanguage(), Gloss: m.pinGloss()}
 		if err := e.validate(); err != nil {
 			return err
 		}
@@ -231,6 +251,10 @@ func checkCmd(packs, outDir string, entries []entry, out io.Writer) error {
 		}
 		if m.Version != e.Version {
 			bad = append(bad, fmt.Sprintf("%s: manifest version %q, pinned %q", e.ID, m.Version, e.Version))
+			continue
+		}
+		if m.pinLanguage() != e.Language || m.pinGloss() != e.Gloss {
+			bad = append(bad, fmt.Sprintf("%s: manifest languages %s/%s, pinned %s/%s", e.ID, m.pinLanguage(), m.pinGloss(), e.Language, e.Gloss))
 			continue
 		}
 		size, sum, err := buildZip(dir, e.ID, filepath.Join(outDir, e.ID+".zip"))

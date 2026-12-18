@@ -13,6 +13,10 @@ vi.mock('#lib/api/languages.ts', () => ({
 	])
 }));
 
+vi.mock('#lib/api/adminSetup.ts', () => ({ getServerLanguages: vi.fn(), installServerLanguages: vi.fn() }));
+vi.mock('#lib/i18n/reloadPage.ts', () => ({ reloadPage: vi.fn() }));
+
+import { getServerLanguages } from '#lib/api/adminSetup.ts';
 import { setUrl } from '#lib/testing/appState.svelte.ts';
 import { testContext, updateWorkspaces, type TestContext } from '#lib/testing/context.ts';
 import type { Workspace } from '#lib/api/types.ts';
@@ -55,6 +59,41 @@ afterEach(() => {
 });
 
 const show = () => render(SetupScreen, { props: { deps }, context: ctx.context });
+
+describe('Setup on a fresh server', () => {
+	const offer = {
+		languages: [{ code: 'zh', packs: 2, bytes: 1000 }],
+		meanings: [],
+		progress: null,
+		failed: false
+	};
+
+	it('asks its administrator for the server languages first', async () => {
+		vi.mocked(getServerLanguages).mockResolvedValue({ ...offer, state: 'waiting' });
+		ctx = testContext({ user: { admin: true } });
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [], current: null }));
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'Languages on this server' })).toBeTruthy();
+	});
+
+	it('goes straight to the steps once the server has its languages', async () => {
+		vi.mocked(getServerLanguages).mockResolvedValue({ ...offer, state: 'done' });
+		ctx = testContext({ user: { admin: true } });
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [], current: null }));
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'What are you learning?' })).toBeTruthy();
+		expect(screen.queryByRole('heading', { name: 'Languages on this server' })).toBeNull();
+	});
+
+	it('never asks a learner', async () => {
+		setUrl('/setup');
+		show();
+		expect(await screen.findByRole('heading', { name: 'What are you learning?' })).toBeTruthy();
+		expect(getServerLanguages).not.toHaveBeenCalled();
+	});
+});
 
 describe('Setup', () => {
 	it('step 1: one workspace per chosen language, then step 2 with the workspaces in the address', async () => {
