@@ -1,0 +1,1669 @@
+{
+  "level": {
+    "id": "b1"
+  },
+  "rows": [
+    {
+      "row": 14,
+      "label": "Konjunktiv II in the past (hätte gemacht, wäre gegangen)",
+      "lesson": {
+        "id": "b1-konjunktiv-past",
+        "level": "b1",
+        "title": "Konjunktiv II u prošlosti: hätte gemacht, wäre gegangen",
+        "summary": "Konjunktiv II prošli (hätte ili wäre + particip II) govori o onome što je bilo moguće, a nije se dogodilo: žaljenje, propuštene prilike i nestvarni uvjeti u prošlosti.",
+        "pattern": [
+          "hätte + ... + Partizip II: Ich hätte das gemacht.",
+          "wäre + ... + Partizip II: Ich wäre gegangen.",
+          "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
+        ],
+        "body": [
+          "Konjunktiv II u prošlosti služi za radnje koje su bile moguće, ali se nisu ostvarile. Hrvatski za to ima kondicional prošli (bio bih došao) ili, češće u govoru, običan kondicional s kontekstom (došao bih da sam znao). Njemački to izražava jasno i jednim oblikom: Ich hätte dir gern geholfen znači da pomoć nije stigla, iako bi bila moguća. Tipične situacije su žaljenje, propuštene prilike, savjet unatrag (Was hättest du an meiner Stelle gemacht?) i nestvarni uvjet u prošlosti.",
+          "Gradi se kao perfekt, samo pomoćni glagol stoji u konjunktivu II: umjesto habe ili hat dolazi hätte, umjesto bin ili ist dolazi wäre. Izbor između haben i sein isti je kao u perfektu: glagoli kretanja i promjene stanja (gehen, kommen, fahren, einschlafen) te bleiben uzimaju wäre, ostali hätte. Oblici su ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten te ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären. Particip II stoji na kraju rečenice, kao u perfektu. Würde ovdje ne trebaš: oblik Ich würde geholfen haben postoji, ali je rijedak i nespretan, a u svakodnevnom njemačkom kaže se Ich hätte geholfen.",
+          "U nestvarnom uvjetu o prošlosti oba dijela rečenice imaju taj oblik: Wenn du früher gekommen wärst, hättest du ihn gesehen (Da si ranije došao, vidio bi ga). U zavisnoj rečenici s wenn pomoćni glagol ide na sam kraj, iza participa. Želje i žaljenja često počinju glagolom i imaju doch: Wärst du doch mitgekommen! znači Da si barem pošao s nama! Česta pogreška hrvatskog govornika je da uzme indikativ (Ich habe dir geholfen) jer kondicional prošli u hrvatskom zvuči knjiški. U njemačkom su hätte i wäre posve obični razgovorni oblici.",
+          "U kontrastnom primjeru stoji indikativ perfekta: Leider habe ich den Zug verpasst. To se stvarno dogodilo, pa nema konjunktiva. Usporedi: Ich habe den Zug verpasst (propustio sam vlak, to je činjenica) i Ich hätte den Zug fast verpasst (zamalo sam ga propustio, ali nisam). Zapamti: habe i bin opisuju stvarnost, hätte i wäre ono što se nije dogodilo."
+        ],
+        "examples": [
+          {
+            "id": "b1-konjunktiv-past-1",
+            "text": "Ich hätte dir gern geholfen.",
+            "translation": "Rado bih ti pomogla.",
+            "focus": "hätte",
+            "distractors": [
+              "wäre",
+              "würde",
+              "hättest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-2",
+            "text": "Wenn du früher gekommen wärst, hättest du ihn gesehen.",
+            "translation": "Da si ranije došao, vidio bi ga.",
+            "focus": "wärst",
+            "distractors": [
+              "hättest",
+              "warst",
+              "würdest"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-3",
+            "text": "Wir wären gern länger am Meer geblieben.",
+            "translation": "Rado bismo ostali dulje na moru.",
+            "focus": "wären",
+            "distractors": [
+              "hätten",
+              "würden",
+              "wärt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-konjunktiv-past-4",
+            "text": "Wärst du doch mitgekommen!",
+            "translation": "Da si barem pošla s nama!",
+            "focus": "Wärst",
+            "distractors": [
+              "Hättest",
+              "Würdest",
+              "Wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-5",
+            "text": "Was hättest du an meiner Stelle gemacht?",
+            "translation": "Što bi ti napravio na mom mjestu?",
+            "focus": "hättest",
+            "distractors": [
+              "wärst",
+              "würdest",
+              "hätte"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-konjunktiv-past-6",
+            "text": "Leider habe ich den Zug verpasst.",
+            "translation": "Nažalost, propustila sam vlak.",
+            "focus": "habe",
+            "distractors": [
+              "bin",
+              "hat",
+              "haben"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "haben",
+          "sein"
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Unreal conditions: Wenn ich Zeit hätte, würde ich ...",
+      "lesson": {
+        "id": "b1-irreal-condition",
+        "level": "b1",
+        "title": "Nestvarni uvjet: Wenn ich Zeit hätte, würde ich ...",
+        "summary": "Nestvarni uvjet u sadašnjosti gradi se s konjunktivom II: wenn + hätte, wäre ili könnte, a u glavnoj rečenici würde + infinitiv. Odgovara hrvatskom „da imam vremena, čitao bih“.",
+        "pattern": [
+          "Wenn + Subjekt + ... + hätte/wäre, würde + Subjekt + ... + Infinitiv",
+          "Hätte ich ..., würde ich ... (bez wenn)",
+          "Ich würde ..., wenn ich ... hätte."
+        ],
+        "body": [
+          "Nestvarni uvjet govori o situaciji koja sada nije takva: Wenn ich mehr Zeit hätte, würde ich öfter lesen znači da vremena nemam. Hrvatski ovdje koristi da + prezent i kondicional: Da imam više vremena, češće bih čitala. Njemački u oba dijela rečenice uzima konjunktiv II. Kod haben, sein, modalnih glagola i nekoliko čestih glagola koristi se vlastiti oblik (hätte, wäre, könnte, müsste, wüsste), a kod ostalih glagola würde + infinitiv na kraju: ich würde lesen, wir würden essen.",
+          "Red riječi: zavisna rečenica s wenn ima glagol na kraju (wenn ich ein Auto hätte). Ako ona stoji prva, cijela zavisna rečenica zauzima prvo mjesto, pa odmah iza zareza dolazi glagol glavne rečenice: Wenn Luka hier wäre, könnte er uns helfen. Ako glavna rečenica stoji prva, red je normalan: Ich würde dich abholen, wenn ich ein Auto hätte. Wenn se može izostaviti, a tada glagol ide na početak: Hätte ich Geld, würde ich eine Weltreise machen. To je čest i prirodan oblik, osobito u pisanom jeziku.",
+          "Tipične pogreške su indikativ u jednom dijelu (Wenn ich Zeit habe, würde ich ...) i würde u oba dijela (Wenn ich Zeit haben würde ...). Drugo se u govoru čuje, ali u standardnom jeziku u rečenici s wenn stoje hätte i wäre, a ne würde haben ili würde sein. Pazi i na razliku između wurde (preterit od werden) i würde: samo würde s preglasom znači bi.",
+          "U kontrastnom primjeru uvjet je stvaran: Wenn ich morgen Zeit habe, komme ich vorbei. Situacija je moguća i otvorena, pa stoji indikativ, kao uz hrvatski ako: Ako sutra budem imao vremena, svratit ću. Usporedi s Wenn ich Zeit hätte, würde ich vorbeikommen (da imam vremena, ali nemam). Hrvatsko ako odgovara njemačkom indikativu, a hrvatsko da + kondicional njemačkom konjunktivu II."
+        ],
+        "examples": [
+          {
+            "id": "b1-irreal-condition-1",
+            "text": "Wenn ich mehr Zeit hätte, würde ich öfter lesen.",
+            "translation": "Da imam više vremena, češće bih čitala.",
+            "focus": "hätte",
+            "distractors": [
+              "habe",
+              "hatte",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-2",
+            "text": "Wenn es nicht so kalt wäre, würden wir im Garten essen.",
+            "translation": "Da nije tako hladno, jeli bismo u vrtu.",
+            "focus": "würden",
+            "distractors": [
+              "werden",
+              "wurden",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-3",
+            "text": "Ich würde dich abholen, wenn ich ein Auto hätte.",
+            "translation": "Došao bih po tebe da imam auto.",
+            "focus": "würde",
+            "distractors": [
+              "werde",
+              "wurde",
+              "wäre"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-4",
+            "text": "Wenn Luka hier wäre, könnte er uns helfen.",
+            "translation": "Da je Luka ovdje, mogao bi nam pomoći.",
+            "focus": "wäre",
+            "distractors": [
+              "war",
+              "hätte",
+              "würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-irreal-condition-5",
+            "text": "Hätte ich Geld, würde ich eine Weltreise machen.",
+            "translation": "Da imam novca, otišla bih na putovanje oko svijeta.",
+            "focus": "Hätte",
+            "distractors": [
+              "Habe",
+              "Wäre",
+              "Würde"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-irreal-condition-6",
+            "text": "Wenn ich morgen Zeit habe, komme ich vorbei.",
+            "translation": "Ako sutra budem imao vremena, svratit ću.",
+            "focus": "habe",
+            "distractors": [
+              "hätte",
+              "hat",
+              "bin"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "wenn",
+          "haben",
+          "sein",
+          "werden"
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Verbs with fixed prepositions (warten auf, denken an, sich freuen auf/über)",
+      "lesson": {
+        "id": "b1-verbs-prepositions",
+        "level": "b1",
+        "title": "Glagoli sa stalnim prijedlogom: warten auf, denken an, sich freuen auf/über",
+        "summary": "Mnogi njemački glagoli traže točno određen prijedlog i padež. Prijedlog često nije isti kao u hrvatskom, zato ga uči zajedno s glagolom.",
+        "pattern": [
+          "warten auf + Akk., denken an + Akk., sich ärgern über + Akk.",
+          "sich freuen auf + Akk. (što dolazi) / über + Akk. (što je već tu)",
+          "träumen von + Dat., teilnehmen an + Dat."
+        ],
+        "body": [
+          "Neki se glagoli vežu uz stalan prijedlog, i taj prijedlog gubi svoje osnovno značenje: u warten auf den Bus prijedlog auf ne znači na, nego je dio glagola čekati. Hrvatski često nema prijedlog (čekati autobus) ili ima drugi (misliti na, sanjati o). Zato glagol uči uvijek s prijedlogom i padežom: warten auf + akuzativ, denken an + akuzativ, träumen von + dativ, teilnehmen an + dativ, sich interessieren für + akuzativ, sich ärgern über + akuzativ.",
+          "Padež ovisi o prijedlogu i glagolu. Von, mit, bei i zu uvijek traže dativ, für uvijek akuzativ. Kod prijedloga koji mogu imati oba padeža (an, auf, über, in) u ovim spojevima ne pitaš wo ili wohin, nego učiš padež uz glagol: auf i über uz glagole gotovo uvijek traže akuzativ (warten auf den Bus, sprechen über das Wetter), a kod an ovisi o glagolu: denken an + akuzativ, ali teilnehmen an + dativ. Prijedložna skupina obično stoji pri kraju srednjeg dijela rečenice, ispred participa, infinitiva ili razdvojenog dijela glagola: Wir nehmen morgen an einem Deutschkurs teil.",
+          "Česte pogreške hrvatskih govornika su Ich warte für den Bus (prema engleskom) umjesto auf, Ich denke über dich kad se misli na osobu (ispravno je an dich, a denken über znači imati mišljenje o nečemu) i Ich träume über ... umjesto von. Najbolje je napraviti popis i učiti cijele izraze: auf den Bus warten, an den Urlaub denken, von einem Haus träumen.",
+          "U kontrastnom primjeru isti glagol sich freuen ima drugi prijedlog. Sich freuen auf znači veseliti se nečemu što tek dolazi: Die Kinder freuen sich schon auf Weihnachten. Sich freuen über znači radovati se nečemu što se već dogodilo ili je već tu: Ana hat sich sehr über dein Geschenk gefreut. Hrvatski u oba slučaja kaže veseliti se ili radovati se, pa na razliku moraš paziti samo u njemačkom."
+        ],
+        "examples": [
+          {
+            "id": "b1-verbs-prepositions-1",
+            "text": "Ich warte seit einer Stunde auf den Bus.",
+            "translation": "Već sat vremena čekam autobus.",
+            "focus": "auf",
+            "distractors": [
+              "für",
+              "an",
+              "nach"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-2",
+            "text": "Denkst du noch an unseren Urlaub?",
+            "translation": "Misliš li još na naš godišnji odmor?",
+            "focus": "an",
+            "distractors": [
+              "auf",
+              "über",
+              "von"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-3",
+            "text": "Die Kinder freuen sich schon auf Weihnachten.",
+            "translation": "Djeca se već vesele Božiću.",
+            "focus": "auf",
+            "distractors": [
+              "an",
+              "für",
+              "mit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-4",
+            "text": "Wir nehmen morgen an einem Deutschkurs teil.",
+            "translation": "Sutra sudjelujemo u tečaju njemačkog.",
+            "focus": "an",
+            "distractors": [
+              "in",
+              "auf",
+              "zu"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-verbs-prepositions-5",
+            "text": "Ich träume von einem eigenen Haus.",
+            "translation": "Sanjam o vlastitoj kući.",
+            "focus": "von",
+            "distractors": [
+              "über",
+              "auf",
+              "an"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-verbs-prepositions-6",
+            "text": "Ana hat sich sehr über dein Geschenk gefreut.",
+            "translation": "Ana se jako obradovala tvom poklonu.",
+            "focus": "über",
+            "distractors": [
+              "an",
+              "für",
+              "von"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "warten",
+          "denken",
+          "freuen",
+          "teilnehmen",
+          "träumen",
+          "auf",
+          "an",
+          "über",
+          "von"
+        ]
+      }
+    },
+    {
+      "row": 17,
+      "label": "Pronominal adverbs: darauf, daran, worauf, woran",
+      "lesson": {
+        "id": "b1-da-wo-compounds",
+        "level": "b1",
+        "title": "Zamjenički prilozi: darauf, daran, worauf, woran",
+        "summary": "Kad glagol sa stalnim prijedlogom govori o stvari, umjesto prijedloga i zamjenice koristiš da(r) + prijedlog (darauf, daran), a u pitanju wo(r) + prijedlog (worauf, woran).",
+        "pattern": [
+          "da + prijedlog: damit, dafür, davon; dar + samoglasnik: darauf, daran, darüber",
+          "wo(r) + prijedlog u pitanju: womit, worauf, woran, worüber",
+          "osoba: an ihn, auf sie; An wen? Auf wen?"
+        ],
+        "body": [
+          "Kad glagol traži stalan prijedlog (warten auf, denken an, sprechen über), a stvar ne želiš ponoviti, njemački ne kaže auf es ili an es, nego spaja prijedlog s da: darauf, daran, darüber, damit, dafür, davon. Ako prijedlog počinje samoglasnikom, umeće se r: dar-auf, dar-an, dar-über. Hrvatski tu ima zamjenicu (veselim se tome, mislim na to, razgovarali smo o tome), a njemački jednu riječ: Ich freue mich darauf. Isto vrijedi i za obične prijedloge: Kannst du damit das Brot schneiden? (njime, s tim).",
+          "U pitanju o stvari na isti način nastaje wo(r) + prijedlog: Worauf wartet ihr? Woran denkst du? Worüber sprecht ihr? Womit schreibst du? Upitna riječ stoji na prvom mjestu, a glagol odmah iza nje. U razgovornom jeziku čut ćeš i Auf was wartest du?, ali u standardnom i pisanom jeziku koristi worauf. Pazi da prijedlog ostane isti kao uz glagol: denken an daje daran i woran, warten auf daje darauf i worauf.",
+          "Zamjenički prilog obično stoji pri kraju srednjeg dijela rečenice, kao i prijedložna skupina koju zamjenjuje: Wir haben lange darüber gesprochen. Za naglasak može stajati i na prvom mjestu: Darauf freue ich mich. Česta pogreška je pogrešan prijedlog (daran umjesto darauf) jer hrvatski u svim slučajevima ima to ili tome, pa uvijek provjeri koji prijedlog traži glagol.",
+          "U kontrastnom primjeru govori se o osobi, a za osobe se oblici s da- i wo- ne koriste. Tada ostaje prijedlog sa zamjenicom: Mein Bruder wohnt in Kanada. Ich denke oft an ihn. Pitanje glasi An wen denkst du? ili Auf wen wartest du? Zapamti: stvar daje daran i woran, osoba daje an ihn i an wen."
+        ],
+        "examples": [
+          {
+            "id": "b1-da-wo-compounds-1",
+            "text": "Der Urlaub? Ich freue mich schon sehr darauf.",
+            "translation": "Godišnji odmor? Već mu se jako veselim.",
+            "focus": "darauf",
+            "distractors": [
+              "davon",
+              "dafür",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-2",
+            "text": "Woran denkst du gerade?",
+            "translation": "Na što upravo misliš?",
+            "focus": "Woran",
+            "distractors": [
+              "Worauf",
+              "Wovon",
+              "Womit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-3",
+            "text": "Worauf wartet ihr noch?",
+            "translation": "Što još čekate?",
+            "focus": "Worauf",
+            "distractors": [
+              "Woran",
+              "Wofür",
+              "Worüber"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-da-wo-compounds-4",
+            "text": "Wir haben lange darüber gesprochen.",
+            "translation": "Dugo smo razgovarali o tome.",
+            "focus": "darüber",
+            "distractors": [
+              "daran",
+              "darauf",
+              "damit"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-5",
+            "text": "Hier ist ein Messer. Kannst du damit das Brot schneiden?",
+            "translation": "Evo noža. Možeš li njime narezati kruh?",
+            "focus": "damit",
+            "distractors": [
+              "darauf",
+              "daran",
+              "davon"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-da-wo-compounds-6",
+            "text": "Mein Bruder wohnt in Kanada. Ich denke oft an ihn.",
+            "translation": "Moj brat živi u Kanadi. Često mislim na njega.",
+            "focus": "an ihn",
+            "distractors": [
+              "an ihm",
+              "an er",
+              "woran"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "darauf",
+          "daran",
+          "darüber",
+          "damit",
+          "worauf",
+          "woran"
+        ]
+      }
+    },
+    {
+      "row": 18,
+      "label": "lassen (have something done, let, leave)",
+      "lesson": {
+        "id": "b1-lassen",
+        "level": "b1",
+        "title": "Glagol lassen: dati nešto napraviti, pustiti, ostaviti",
+        "summary": "Lassen s infinitivom znači da netko drugi nešto napravi za tebe (Ich lasse mein Auto reparieren) ili da nekome nešto dopustiš. Bez drugog glagola lassen znači ostaviti.",
+        "pattern": [
+          "lassen + ... + Infinitiv (na kraju): Ich lasse mein Auto reparieren.",
+          "jemanden etwas tun lassen: Sie lassen mich allein reisen.",
+          "lassen = ostaviti: Ich lasse den Hund zu Hause."
+        ],
+        "body": [
+          "Glagol lassen ima tri glavna značenja. Prvo: dati da netko drugi nešto napravi. Ich lasse mein Auto reparieren znači da auto popravlja mehaničar, a ne govornik. Hrvatski tu kaže dati na popravak ili dati popraviti. Drugo: pustiti, dopustiti: Meine Eltern lassen mich nicht allein reisen (roditelji mi ne daju da putujem sam). Treće, bez drugog glagola, lassen znači ostaviti: Heute lasse ich den Hund zu Hause.",
+          "Lassen je nepravilan glagol: ich lasse, du lässt, er lässt, wir lassen, ihr lasst, sie lassen; imperativ glasi lass!, lasst! i lassen Sie!. U prvom i drugom značenju lassen se ponaša kao modalni glagol: drugi glagol stoji u infinitivu bez zu na kraju rečenice. Osoba koja nešto radi ili smije raditi stoji u akuzativu (lassen mich), a kod tijela i odjeće često dolazi povratna zamjenica u dativu: Lässt du dir die Haare schneiden?",
+          "Hrvatski govornici često kažu Ich repariere mein Auto kad zapravo misle da ga popravlja servis, ili Ich schneide mir die Haare kad idu frizeru. Nijemac će to shvatiti doslovno: da sam popravljaš auto ili se sam šišaš. Ako posao radi netko drugi, uzmi lassen. Izrazi Lass mich in Ruhe! i Lass das! vrlo su česti u svakodnevnom govoru.",
+          "U kontrastnom primjeru nema lassen jer radnju obavlja sam govornik: Ich repariere mein Fahrrad selbst. Riječ selbst to još naglašava. Usporedi: Ich lasse mein Fahrrad reparieren (popravlja ga netko drugi) i Ich repariere mein Fahrrad selbst (popravlja ga govornik osobno)."
+        ],
+        "examples": [
+          {
+            "id": "b1-lassen-1",
+            "text": "Ich lasse mein Auto in der Werkstatt reparieren.",
+            "translation": "Auto dajem na popravak u servis.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "habe",
+              "bin"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-2",
+            "text": "Lässt du dir die Haare schneiden?",
+            "translation": "Ideš li se šišati?",
+            "focus": "Lässt",
+            "distractors": [
+              "Lasst",
+              "Lasse",
+              "Hast"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-3",
+            "text": "Meine Eltern lassen mich nicht allein reisen.",
+            "translation": "Roditelji mi ne daju da putujem sama.",
+            "focus": "lassen",
+            "distractors": [
+              "lässt",
+              "lasst",
+              "sind"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-4",
+            "text": "Lass mich in Ruhe!",
+            "translation": "Pusti me na miru!",
+            "focus": "Lass",
+            "distractors": [
+              "Lässt",
+              "Lassen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-lassen-5",
+            "text": "Heute lasse ich den Hund zu Hause.",
+            "translation": "Danas ostavljam psa kod kuće.",
+            "focus": "lasse",
+            "distractors": [
+              "lässt",
+              "lassen",
+              "bleibe"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-lassen-6",
+            "text": "Ich repariere mein Fahrrad selbst.",
+            "translation": "Bicikl popravljam sam.",
+            "focus": "repariere",
+            "distractors": [
+              "lasse",
+              "reparierst",
+              "reparieren"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "lassen"
+        ]
+      }
+    },
+    {
+      "row": 19,
+      "label": "The n-declension (der Junge, den Jungen, dem Kunden)",
+      "lesson": {
+        "id": "b1-n-declension",
+        "level": "b1",
+        "title": "N-deklinacija: der Junge, den Jungen, dem Kunden",
+        "summary": "Mala skupina imenica muškog roda dobiva nastavak -n ili -en u svim padežima osim nominativa jednine: der Junge, den Jungen, dem Jungen, des Jungen.",
+        "pattern": [
+          "der Junge – den Jungen – dem Jungen – des Jungen",
+          "der Student – den Studenten – dem Studenten – des Studenten",
+          "der Herr – den Herrn – dem Herrn – des Herrn"
+        ],
+        "body": [
+          "Većina imenica muškog roda u jednini mijenja samo član: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
+          "Koje imenice pripadaju n-deklinaciji? Prvo, imenice muškog roda na -e koje označuju osobe i životinje: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, te nazivi naroda: der Kroate, der Franzose. Drugo, imenice stranog podrijetla na -ent, -ant, -ist, -at i -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Treće, nekoliko kratkih imenica: der Mensch, der Herr, der Nachbar, der Bauer. Herr dobiva u jednini samo -n (den Herrn, dem Herrn), a u množini die Herren. Množina svih tih imenica završava na -n ili -en: die Jungen, die Kunden, die Studenten.",
+          "Nekoliko imenica u genitivu dobiva još i -s: der Name, den Namen, dem Namen, des Namens; tako idu i der Gedanke i der Glaube. U obraćanju pazi na Herrn: Sehr geehrter Herr Müller, ali Ich habe mit Herrn Müller gesprochen. Tipične pogreške su Ich kenne den neuen Kollege ili mit dem Student; Nijemci će te razumjeti, ali to zvuči pogrešno.",
+          "U kontrastnom primjeru imenica stoji u nominativu jednine, i tu nema nastavka: Der Junge spielt im Garten. Nastavak -n dolazi tek kad imenica prijeđe u drugi padež: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Zato najprije odredi padež, pa tek onda nastavak."
+        ],
+        "examples": [
+          {
+            "id": "b1-n-declension-1",
+            "text": "Kennst du den neuen Kollegen?",
+            "translation": "Poznaješ li novog kolegu?",
+            "focus": "Kollegen",
+            "distractors": [
+              "Kollege",
+              "Kolleges",
+              "Kollegens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-2",
+            "text": "Die Verkäuferin hilft dem Kunden.",
+            "translation": "Prodavačica pomaže kupcu.",
+            "focus": "Kunden",
+            "distractors": [
+              "Kunde",
+              "Kundes",
+              "Kundem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-3",
+            "text": "Ich habe gestern einen Studenten aus Zagreb kennengelernt.",
+            "translation": "Jučer sam upoznala jednog studenta iz Zagreba.",
+            "focus": "Studenten",
+            "distractors": [
+              "Student",
+              "Studentes",
+              "Studentem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-4",
+            "text": "Das ist das Fahrrad des Jungen.",
+            "translation": "To je dječakov bicikl.",
+            "focus": "Jungen",
+            "distractors": [
+              "Junge",
+              "Junges",
+              "Jungens"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-n-declension-5",
+            "text": "Wir haben mit Herrn Müller gesprochen.",
+            "translation": "Razgovarali smo s gospodinom Müllerom.",
+            "focus": "Herrn",
+            "distractors": [
+              "Herr",
+              "Herren",
+              "Herrem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-n-declension-6",
+            "text": "Der Junge spielt im Garten.",
+            "translation": "Dječak se igra u vrtu.",
+            "focus": "Junge",
+            "distractors": [
+              "Jungen",
+              "Junges",
+              "Jung"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Junge",
+          "Kunde",
+          "Kollege",
+          "Student",
+          "Herr",
+          "Mensch"
+        ]
+      }
+    },
+    {
+      "row": 20,
+      "label": "Adjectives used as nouns (der Deutsche, ein Deutscher, die Bekannte)",
+      "lesson": {
+        "id": "b1-adjective-nouns",
+        "level": "b1",
+        "title": "Pridjevi kao imenice: der Deutsche, ein Deutscher, die Bekannte",
+        "summary": "Neki pridjevi i participi služe kao imenice (der Kranke, die Bekannte, die Erwachsenen). Pišu se velikim slovom, ali se sklanjaju kao pridjevi, ovisno o članu ispred njih.",
+        "pattern": [
+          "der Deutsche / ein Deutscher; die Deutsche / eine Deutsche",
+          "die Deutschen / Deutsche (bez člana)",
+          "dem Bekannten, einem Bekannten, mit Bekannten"
+        ],
+        "body": [
+          "Iz pridjeva i participa mogu nastati imenice za osobe: iz deutsch nastaje der Deutsche, iz krank der Kranke, iz bekannt der Bekannte i die Bekannte, iz verwandt der Verwandte, iz erwachsen der Erwachsene. Hrvatski to također poznaje (bolesni, odrasli, poznati), pa ti ideja nije strana. U njemačkom se takva riječ piše velikim slovom jer je imenica, ali zadržava nastavke pridjeva. Muški rod označuje muškarca, ženski ženu, a srednji rod nešto apstraktno: das Gute, das Neue.",
+          "Nastavci su isti kao kod pridjeva ispred imenice. S određenim članom: der Deutsche, die Deutsche, den Deutschen, dem Deutschen, u množini die Deutschen. S neodređenim članom: ein Deutscher, eine Deutsche, einen Deutschen, einem Deutschen. Bez člana: Deutscher, Deutsche, u množini Deutsche. Zato ista riječ ima različite oblike: Er ist Deutscher, ali Er ist der Deutsche aus dem Kurs. Iza alle dolazi -en: alle Erwachsenen.",
+          "Najčešća pogreška je isti nastavak bez obzira na član, npr. ein Deutsche umjesto ein Deutscher ili eine Bekannter umjesto eine Bekannte. Pomaže ako u mislima dodaš imenicu: ein deutscher Mann, eine bekannte Frau, einem verwandten Menschen; nastavak ostaje isti i kad imenicu izostaviš. Tako ide i der Beamte (službenik): ein Beamter; ženski oblik die Beamtin je iznimka s nastavkom -in.",
+          "U kontrastnom primjeru krank je običan pridjev ispred imenice Mann, pa se piše malim slovom: Der kranke Mann wartet beim Arzt. Kad imenica nestane, pridjev postaje imenica i piše se velikim slovom: Der Kranke wartet beim Arzt. Nastavak je u oba slučaja isti, mijenja se samo veliko slovo."
+        ],
+        "examples": [
+          {
+            "id": "b1-adjective-nouns-1",
+            "text": "Im Zug habe ich einen Deutschen kennengelernt.",
+            "translation": "U vlaku sam upoznao jednog Nijemca.",
+            "focus": "Deutschen",
+            "distractors": [
+              "Deutscher",
+              "Deutsche",
+              "Deutsches"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-2",
+            "text": "Der Kranke muss im Bett bleiben.",
+            "translation": "Bolesnik mora ostati u krevetu.",
+            "focus": "Kranke",
+            "distractors": [
+              "Kranker",
+              "Kranken",
+              "Krankes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-3",
+            "text": "Ivana ist eine Bekannte von mir.",
+            "translation": "Ivana je moja poznanica.",
+            "focus": "Bekannte",
+            "distractors": [
+              "Bekannter",
+              "Bekannten",
+              "Bekanntes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-4",
+            "text": "Ich habe gestern mit einem Verwandten telefoniert.",
+            "translation": "Jučer sam razgovarala telefonom s jednim rođakom.",
+            "focus": "Verwandten",
+            "distractors": [
+              "Verwandter",
+              "Verwandte",
+              "Verwandtem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-adjective-nouns-5",
+            "text": "Alle Erwachsenen zahlen zehn Euro.",
+            "translation": "Svi odrasli plaćaju deset eura.",
+            "focus": "Erwachsenen",
+            "distractors": [
+              "Erwachsene",
+              "Erwachsener",
+              "Erwachsenes"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-adjective-nouns-6",
+            "text": "Der kranke Mann wartet beim Arzt.",
+            "translation": "Bolesni muškarac čeka kod liječnika.",
+            "focus": "kranke",
+            "distractors": [
+              "Kranke",
+              "kranken",
+              "kranker"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "Deutsche",
+          "Kranke",
+          "Bekannte",
+          "Verwandte",
+          "Erwachsene"
+        ]
+      }
+    },
+    {
+      "row": 21,
+      "label": "je ... desto/umso",
+      "lesson": {
+        "id": "b1-je-desto",
+        "level": "b1",
+        "title": "je ... desto/umso: što više ..., to bolje",
+        "summary": "Je ... desto (ili umso) povezuje dvije promjene: kad raste jedno, raste ili pada i drugo. Odgovara hrvatskom „što ..., to ...“, a u oba dijela stoji komparativ.",
+        "pattern": [
+          "Je + Komparativ + ... + Verb (na kraju),",
+          "desto/umso + Komparativ + Verb + Subjekt ...",
+          "Je mehr du übst, desto besser sprichst du."
+        ],
+        "body": [
+          "Konstrukcija je ... desto izražava da se dvije stvari mijenjaju zajedno: Je mehr du übst, desto besser sprichst du (Što više vježbaš, to bolje govoriš). Hrvatska konstrukcija što ..., to ... gotovo je jednaka, i u njoj također stoji komparativ. Umjesto desto možeš reći umso; značenje je isto.",
+          "Pazi na red riječi. Prvi dio s je zavisna je rečenica: odmah iza je stoji komparativ (s riječima koje uz njega idu), a glagol ide na kraj: je mehr du übst, je länger ich in Berlin lebe. Drugi dio je glavna rečenica: desto ili umso s komparativom zauzima prvo mjesto, iza toga odmah dolazi glagol, pa tek onda subjekt: desto besser sprichst du, umso ruhiger ist er. Hrvatski govornici često zadrže hrvatski red (desto besser du sprichst) ili u prvom dijelu stave glagol na drugo mjesto (je mehr übst du); oboje je pogrešno.",
+          "Komparativ se gradi kao inače: mehr, weniger, besser, älter, früher, teurer (iz teuer otpada e), höher (hoch gubi c). Komparativ može stajati i uz imenicu: desto weniger Verkehr. Pazi da u oba dijela bude komparativ, a ne osnovni oblik ili superlativ.",
+          "U kontrastnom primjeru nema usporedne promjene, nego običan uvjet: Wenn ich viel übe, spreche ich besser (Ako puno vježbam, bolje govorim). Rečenica ne kaže da svaki dodatni sat donosi još više napretka. Je stoji samo uz komparativ i uvijek traži desto ili umso u drugom dijelu, dok wenn uvodi bilo kakav uvjet."
+        ],
+        "examples": [
+          {
+            "id": "b1-je-desto-1",
+            "text": "Je mehr du übst, desto besser sprichst du.",
+            "translation": "Što više vježbaš, to bolje govoriš.",
+            "focus": "desto",
+            "distractors": [
+              "dann",
+              "so",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-2",
+            "text": "Je älter er wird, umso ruhiger ist er.",
+            "translation": "Što je stariji, to je mirniji.",
+            "focus": "umso",
+            "distractors": [
+              "als",
+              "dann",
+              "wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-3",
+            "text": "Je früher wir losfahren, desto weniger Verkehr gibt es.",
+            "translation": "Što ranije krenemo, to će biti manje prometa.",
+            "focus": "Je",
+            "distractors": [
+              "Wenn",
+              "Als",
+              "Wie"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-4",
+            "text": "Je länger ich in Berlin lebe, desto besser gefällt mir die Stadt.",
+            "translation": "Što dulje živim u Berlinu, to mi se grad više sviđa.",
+            "focus": "besser",
+            "distractors": [
+              "gut",
+              "am besten",
+              "gute"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-je-desto-5",
+            "text": "Je teurer das Hotel ist, desto höher sind die Erwartungen.",
+            "translation": "Što je hotel skuplji, to su očekivanja veća.",
+            "focus": "teurer",
+            "distractors": [
+              "teuer",
+              "teuerste",
+              "am teuersten"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-je-desto-6",
+            "text": "Wenn ich viel übe, spreche ich besser.",
+            "translation": "Ako puno vježbam, bolje govorim.",
+            "focus": "Wenn",
+            "distractors": [
+              "Je",
+              "Als",
+              "Desto"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "je",
+          "desto",
+          "umso"
+        ]
+      }
+    },
+    {
+      "row": 22,
+      "label": "nicht brauchen ... zu (no need to) and nur brauchen ... zu",
+      "lesson": {
+        "id": "b1-brauchen-zu",
+        "level": "b1",
+        "title": "nicht brauchen ... zu i nur brauchen ... zu",
+        "summary": "Nicht brauchen + zu + infinitiv znači da nešto nije potrebno (ne moraš), a nur brauchen + zu da je potrebno samo to (samo trebaš). To je zamjena za nicht müssen i nur müssen.",
+        "pattern": [
+          "nicht/kein ... brauchen + zu + Infinitiv = ne moraš",
+          "nur ... brauchen + zu + Infinitiv = samo trebaš",
+          "Du brauchst nicht zu kommen. = Du musst nicht kommen."
+        ],
+        "body": [
+          "Kad nešto nije potrebno, njemački može reći nicht müssen ili nicht brauchen zu: Du brauchst morgen nicht zu kommen znači isto što i Du musst morgen nicht kommen (Sutra ne moraš doći). S nur dobivaš značenje samo trebaš: Du brauchst mich nur anzurufen (Samo me trebaš nazvati). Bez nicht, kein, nur ili sličnih riječi (erst, bloß, kaum) ova se konstrukcija u standardnom jeziku ne koristi; za obvezu reci müssen: Du musst kommen.",
+          "Brauchen se mijenja kao pravilan glagol (ich brauche, du brauchst, er braucht, wir brauchen, ihr braucht), a drugi glagol stoji na kraju u infinitivu sa zu. Kod razdvojnih glagola zu ulazi u sredinu: anzurufen, mitzubringen, aufzuräumen. Negacija može biti i kein: Ihr braucht keine Angst zu haben. Pazi: iza müssen nikad ne dolazi zu (Du musst nicht kommen), a iza brauchen u ovom značenju dolazi.",
+          "U govornom jeziku Nijemci često izostavljaju zu (Du brauchst nicht kommen), pa brauchen zvuči kao modalni glagol. U pisanom i standardnom jeziku ipak napiši zu. Česta hrvatska pogreška je miješanje dvaju glagola: Du musst nicht zu kommen. Zapamti par: musst bez zu, brauchst sa zu.",
+          "U kontrastnom primjeru brauchen ima osnovno značenje trebati nešto i uz njega stoji imenica u akuzativu, bez zu i bez infinitiva: Ich brauche einen neuen Laptop. To značenje je moguće i u jesnoj rečenici, bez nicht ili nur, dok brauchen sa zu traži negaciju ili nur."
+        ],
+        "examples": [
+          {
+            "id": "b1-brauchen-zu-1",
+            "text": "Du brauchst morgen nicht zu kommen.",
+            "translation": "Sutra ne moraš doći.",
+            "focus": "brauchst",
+            "distractors": [
+              "musst",
+              "brauchen",
+              "braucht"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-2",
+            "text": "Ihr braucht keine Angst zu haben.",
+            "translation": "Ne trebate se bojati.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-brauchen-zu-3",
+            "text": "Sie brauchen hier nur zu unterschreiben.",
+            "translation": "Ovdje se samo trebate potpisati.",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "brauchst",
+              "sollen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-4",
+            "text": "Du brauchst mich nur anzurufen.",
+            "translation": "Samo me trebaš nazvati.",
+            "focus": "anzurufen",
+            "distractors": [
+              "zu anrufen",
+              "angerufen",
+              "anrufst"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-5",
+            "text": "Wir brauchen heute nicht zu arbeiten.",
+            "translation": "Danas ne moramo raditi.",
+            "focus": "brauchen",
+            "distractors": [
+              "müssen",
+              "braucht",
+              "brauche"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-brauchen-zu-6",
+            "text": "Ich brauche einen neuen Laptop.",
+            "translation": "Treba mi novi laptop.",
+            "focus": "brauche",
+            "distractors": [
+              "brauchst",
+              "muss",
+              "brauchen"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "brauchen",
+          "zu",
+          "nicht",
+          "nur"
+        ]
+      }
+    },
+    {
+      "row": 23,
+      "label": "sondern vs. aber after a negation",
+      "lesson": {
+        "id": "b1-sondern-aber",
+        "level": "b1",
+        "title": "sondern ili aber nakon negacije",
+        "summary": "Nakon nicht ili kein veznik sondern ispravlja ono što je zanijekano (ne ovo, nego ono), a aber dodaje nešto što vrijedi usprkos negaciji (ne ovo, ali ono).",
+        "pattern": [
+          "nicht/kein ..., sondern ... = ne ..., nego/već ...",
+          "nicht/kein ..., aber ... = ne ..., ali ...",
+          "sondern, aber: ne mijenjaju red riječi iza sebe"
+        ],
+        "body": [
+          "Hrvatski razlikuje nego ili već od ali, i njemački ima isti par. Sondern dolazi samo nakon negacije (nicht, kein, nie) i zamjenjuje zanijekani dio nečim drugim: Das ist kein Tee, sondern Kaffee (To nije čaj, nego kava). Marko kommt nicht heute, sondern morgen (Marko ne dolazi danas, nego sutra). Ono što stoji iza sondern zauzima mjesto onoga što je zanijekano.",
+          "Aber ne ispravlja, nego dodaje suprotnost: prva tvrdnja ostaje točna, a druga joj se suprotstavlja. Brzi test: ako u hrvatskom možeš reći nego ili već, u njemačkom je sondern; ako ide samo ali, onda aber. Hrvatski govornici često uzmu aber za sve, jer je ali najčešća hrvatska riječ za suprotnost, pa nastaje pogrešno Das ist kein Tee, aber Kaffee.",
+          "Kao veznici, sondern i aber stoje ispred rečenice, kao und i oder, pa ne mijenjaju red riječi iza sebe: ..., aber ich bin glücklich. Aber može stajati i unutar rečenice (Ich bin aber glücklich), a sondern ne može. Ako je subjekt isti, može se izostaviti: Wir fahren nicht mit dem Auto, sondern nehmen den Zug. Često se izostavlja sve što se ponavlja: Sie wohnt nicht in Zagreb, sondern in Split. Ispred sondern i aber uvijek stoji zarez. Izraz nicht nur ..., sondern auch obrađen je u posebnoj lekciji.",
+          "U kontrastnom primjeru ništa se ne ispravlja, pa stoji aber: Ich habe nicht viel Geld, aber ich bin glücklich (Nemam puno novca, ali sam sretan). Novac i sreća ne zamjenjuju jedno drugo, obje tvrdnje vrijede, zato bi sondern tu bio pogrešan."
+        ],
+        "examples": [
+          {
+            "id": "b1-sondern-aber-1",
+            "text": "Das ist kein Tee, sondern Kaffee.",
+            "translation": "To nije čaj, nego kava.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "denn"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-2",
+            "text": "Marko kommt nicht heute, sondern morgen.",
+            "translation": "Marko ne dolazi danas, nego sutra.",
+            "focus": "sondern",
+            "distractors": [
+              "denn",
+              "und",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-3",
+            "text": "Wir fahren nicht mit dem Auto, sondern nehmen den Zug.",
+            "translation": "Ne idemo autom, nego vlakom.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "oder"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-4",
+            "text": "Ich trinke keinen Alkohol, sondern nur Wasser.",
+            "translation": "Ne pijem alkohol, nego samo vodu.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "denn",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-5",
+            "text": "Sie wohnt nicht in Zagreb, sondern in Split.",
+            "translation": "Ona ne živi u Zagrebu, nego u Splitu.",
+            "focus": "sondern",
+            "distractors": [
+              "aber",
+              "oder",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-sondern-aber-6",
+            "text": "Ich habe nicht viel Geld, aber ich bin glücklich.",
+            "translation": "Nemam puno novca, ali sam sretna.",
+            "focus": "aber",
+            "distractors": [
+              "sondern",
+              "als",
+              "wie"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sondern",
+          "aber"
+        ]
+      }
+    },
+    {
+      "row": 24,
+      "label": "indem (by doing) and sodass / so ..., dass (result)",
+      "lesson": {
+        "id": "b1-indem-sodass",
+        "level": "b1",
+        "title": "indem (tako što) i sodass / so ..., dass (posljedica)",
+        "summary": "Indem kaže na koji se način nešto postiže (tako što). Sodass i so ..., dass kažu koja je posljedica nečega (tako da). Obje su zavisne rečenice s glagolom na kraju.",
+        "pattern": [
+          "..., indem + Subjekt + ... + Verb (na kraju)",
+          "..., sodass + Subjekt + ... + Verb (na kraju)",
+          "so + Adjektiv ..., dass + ... + Verb (na kraju)"
+        ],
+        "body": [
+          "Indem odgovara na pitanje kako, na koji način: Man lernt eine Sprache am besten, indem man viel spricht (Jezik se najbolje uči tako što se puno govori). Hrvatski tu ima tako što ili glagolski prilog sadašnji (govoreći mnogo). Subjekt obiju rečenica obično je isti. Indem je veznik zavisne rečenice, pa glagol ide na kraj, a u perfektu pomoćni glagol na sam kraj: indem er jeden Tag Podcasts gehört hat.",
+          "Sodass (piše se i so dass) izražava posljedicu: Es hat stark geregnet, sodass das Spiel abgesagt wurde (Jako je padala kiša, tako da je utakmica otkazana). Rečenica sa sodass uvijek dolazi iza glavne. Ako želiš naglasiti koliko je nešto bilo jako, so stoji u glavnoj rečenici ispred pridjeva ili priloga, a dass otvara zavisnu: Der Kaffee war so heiß, dass ich ihn nicht trinken konnte. Hrvatski ovdje kaže tako ... da, pa je struktura poznata.",
+          "Tipične pogreške su weil umjesto indem kad se opisuje način i sehr umjesto so: Der Kaffee war sehr heiß, dass ... nije točno, uz dass mora stajati so. U obje vrste zavisne rečenice glagol stoji na kraju: dass ich sofort eingeschlafen bin.",
+          "U kontrastnom primjeru stoji damit, koji izražava svrhu, a ne posljedicu: Sprich bitte lauter, damit dich alle hören (Govori glasnije da te svi čuju). Damit kaže što netko želi postići, a sodass što se stvarno dogodilo kao posljedica. Usporedi: Er sprach laut, damit ihn alle hörten (htio je da ga čuju) i Er sprach laut, sodass ihn alle hörten (svi su ga čuli)."
+        ],
+        "examples": [
+          {
+            "id": "b1-indem-sodass-1",
+            "text": "Man lernt eine Sprache am besten, indem man viel spricht.",
+            "translation": "Jezik se najbolje uči tako što se puno govori.",
+            "focus": "indem",
+            "distractors": [
+              "ohne",
+              "um",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-2",
+            "text": "Er hat sein Deutsch verbessert, indem er jeden Tag Podcasts gehört hat.",
+            "translation": "Popravio je svoj njemački tako što je svaki dan slušao podcaste.",
+            "focus": "indem",
+            "distractors": [
+              "um",
+              "ohne",
+              "statt"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-indem-sodass-3",
+            "text": "Es hat stark geregnet, sodass das Spiel abgesagt wurde.",
+            "translation": "Jako je padala kiša, tako da je utakmica otkazana.",
+            "focus": "sodass",
+            "distractors": [
+              "indem",
+              "um",
+              "ohne"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-4",
+            "text": "Der Kaffee war so heiß, dass ich ihn nicht trinken konnte.",
+            "translation": "Kava je bila tako vruća da je nisam mogla piti.",
+            "focus": "so",
+            "distractors": [
+              "zu",
+              "sehr",
+              "als"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-5",
+            "text": "Ich war so müde, dass ich sofort eingeschlafen bin.",
+            "translation": "Bio sam tako umoran da sam odmah zaspao.",
+            "focus": "dass",
+            "distractors": [
+              "damit",
+              "als",
+              "indem"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-indem-sodass-6",
+            "text": "Sprich bitte lauter, damit dich alle hören.",
+            "translation": "Molim te, govori glasnije da te svi čuju.",
+            "focus": "damit",
+            "distractors": [
+              "indem",
+              "ohne",
+              "um"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "indem",
+          "sodass",
+          "so",
+          "dass"
+        ]
+      }
+    },
+    {
+      "row": 25,
+      "label": "Reciprocal sich and einander (Wir treffen uns. Sie helfen einander.)",
+      "lesson": {
+        "id": "b1-reciprocal",
+        "level": "b1",
+        "title": "Uzajamnost: sich i einander (Wir treffen uns. Sie helfen einander.)",
+        "summary": "Kad dvije ili više osoba nešto rade jedna drugoj, njemački koristi povratnu zamjenicu u množini (uns, euch, sich) ili riječ einander, kao hrvatski se ili jedan drugoga.",
+        "pattern": [
+          "wir ... uns / ihr ... euch / sie ... sich: Wir treffen uns.",
+          "einander = jedan drugoga: Sie helfen einander.",
+          "prijedlog + einander: miteinander, voneinander, aufeinander"
+        ],
+        "body": [
+          "Uzajamna radnja znači da osobe u subjektu rade nešto jedna drugoj: Ana und Marko kennen sich (Ana i Marko se poznaju). Njemački za to koristi povratnu zamjenicu u množini: uns uz wir, euch uz ihr, sich uz sie i Sie. To je isto kao hrvatsko se: vidimo se, poznaju se, posvađali su se. Zamjenica mora biti u istoj osobi kao subjekt: Wir treffen uns, Habt ihr euch gestritten?",
+          "Umjesto povratne zamjenice može stajati einander (jedan drugoga, međusobno). Einander se ne mijenja i isti je za sve osobe: Die Geschwister helfen einander. Zvuči malo knjiški, pa je u govoru češće sich ili uns. Ali kad uz glagol stoji prijedlog, koristi se einander i spaja se s prijedlogom u jednu riječ: miteinander sprechen, voneinander lernen, sich aufeinander verlassen. Hrvatski tu kaže jedni s drugima, jedni od drugih.",
+          "Pazi: sich einander je pogrešno, uzmi ili sich ili einander. Isto tako ne kaže se mit uns kad misliš jedni s drugima, nego miteinander: Wir haben lange miteinander gesprochen. U množini sich ponekad može značiti i sami sebe i jedni druge (Sie waschen sich); ako treba biti jasno da je radnja uzajamna, uzmi einander ili dodaj gegenseitig.",
+          "U kontrastnom primjeru subjekt je jedna osoba, pa sich nije uzajaman, nego obično povratan: Luka freut sich auf die Ferien. Glagol sich freuen uvijek ima povratnu zamjenicu, a einander tu nije moguć. Uzajamnost postoji samo kad su u subjektu barem dvije osobe."
+        ],
+        "examples": [
+          {
+            "id": "b1-reciprocal-1",
+            "text": "Wir treffen uns jeden Freitag im Café.",
+            "translation": "Nalazimo se svakog petka u kafiću.",
+            "focus": "uns",
+            "distractors": [
+              "sich",
+              "euch",
+              "unser"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-2",
+            "text": "Ana und Marko kennen sich seit der Schule.",
+            "translation": "Ana i Marko se poznaju još od škole.",
+            "focus": "sich",
+            "distractors": [
+              "uns",
+              "euch",
+              "ihnen"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-3",
+            "text": "Die Geschwister helfen einander bei den Hausaufgaben.",
+            "translation": "Braća i sestre pomažu jedni drugima oko domaće zadaće.",
+            "focus": "einander",
+            "distractors": [
+              "uns",
+              "euch"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-4",
+            "text": "Wir haben lange miteinander gesprochen.",
+            "translation": "Dugo smo međusobno razgovarali.",
+            "focus": "miteinander",
+            "distractors": [
+              "mit sich",
+              "aufeinander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-reciprocal-5",
+            "text": "Habt ihr euch gestern gestritten?",
+            "translation": "Jeste li se jučer posvađali?",
+            "focus": "euch",
+            "distractors": [
+              "sich",
+              "uns",
+              "einander"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-reciprocal-6",
+            "text": "Luka freut sich auf die Ferien.",
+            "translation": "Luka se veseli praznicima.",
+            "focus": "sich",
+            "distractors": [
+              "einander",
+              "ihn",
+              "mich"
+            ],
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "sich",
+          "einander",
+          "miteinander"
+        ]
+      }
+    },
+    {
+      "row": 26,
+      "label": "ohne ... zu and (an)statt ... zu",
+      "lesson": {
+        "id": "b1-statt-ohne-zu",
+        "level": "b1",
+        "title": "ohne ... zu i (an)statt ... zu",
+        "summary": "Ohne ... zu znači a da ne (Er ging, ohne sich zu verabschieden). (An)statt ... zu znači umjesto da (Statt zu lernen, hat er gespielt). U obje konstrukcije infinitiv sa zu stoji na kraju.",
+        "pattern": [
+          "..., ohne + ... + zu + Infinitiv = a da ne ...",
+          "(An)statt + ... + zu + Infinitiv, ... = umjesto da ...",
+          "ohne dass / statt dass + rečenica (drugi subjekt)"
+        ],
+        "body": [
+          "Ohne ... zu kaže da se nešto očekivano nije dogodilo: Er ist gegangen, ohne sich zu verabschieden (Otišao je, a da se nije pozdravio). Anstatt ... zu ili kraće statt ... zu kaže da je netko napravio nešto drugo umjesto očekivanog: Statt zu lernen, hat Jonas den ganzen Abend gespielt (Umjesto da uči, Jonas se cijelu večer igrao). Anstatt i statt znače isto; statt je kraći i češći.",
+          "Građa je kao kod um ... zu: ohne ili statt otvara skupinu, ostale riječi dolaze u sredinu, a infinitiv sa zu stoji na kraju. Kod razdvojnih glagola zu ulazi u glagol: ohne den Fernseher auszuschalten. Ta skupina nema vlastiti subjekt: radnju obavlja subjekt glavne rečenice. Može stajati iza glavne rečenice ili ispred nje; kad stoji ispred, zauzima prvo mjesto i iza zareza odmah dolazi glagol: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+          "Hrvatski govornici često zaborave zu (ohne sich verabschieden nije točno) ili stave objekt iza infinitiva prema hrvatskom redu. Ispravan red je ohne + objekt + zu + infinitiv: ohne Fehler zu machen, a ne ohne zu machen Fehler. Pazi i da hrvatsko bez + imenica ostaje ohne + akuzativ: ohne Fehler, ohne meinen Bruder.",
+          "U kontrastnom primjeru dvije rečenice imaju različite subjekte: Ivana izlazi iz sobe, a nitko to ne primijeti. Tada infinitiv sa zu nije moguć, nego dolazi zavisna rečenica s ohne dass (ili statt dass) i glagolom na kraju: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Hrvatski u oba slučaja kaže a da, pa ovdje uvijek provjeri subjekt."
+        ],
+        "examples": [
+          {
+            "id": "b1-statt-ohne-zu-1",
+            "text": "Er ist gegangen, ohne sich zu verabschieden.",
+            "translation": "Otišao je, a da se nije pozdravio.",
+            "focus": "ohne",
+            "distractors": [
+              "damit",
+              "dass",
+              "sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-2",
+            "text": "Statt zu lernen, hat Jonas den ganzen Abend gespielt.",
+            "translation": "Umjesto da uči, Jonas se cijelu večer igrao.",
+            "focus": "Statt",
+            "distractors": [
+              "Damit",
+              "Sondern",
+              "Dass"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-3",
+            "text": "Sie hat den Vertrag unterschrieben, ohne ihn zu lesen.",
+            "translation": "Potpisala je ugovor, a da ga nije pročitala.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "für",
+              "zum"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-4",
+            "text": "Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
+            "translation": "Umjesto da uzmemo autobus, idemo pješice.",
+            "focus": "Anstatt",
+            "distractors": [
+              "Damit",
+              "Dass",
+              "Sondern"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-5",
+            "text": "Man kann keine Sprache lernen, ohne Fehler zu machen.",
+            "translation": "Ne može se naučiti jezik, a da se ne griješi.",
+            "focus": "zu",
+            "distractors": [
+              "um",
+              "zum",
+              "für"
+            ],
+            "contrast": false,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          },
+          {
+            "id": "b1-statt-ohne-zu-6",
+            "text": "Er ist eingeschlafen, ohne den Fernseher auszuschalten.",
+            "translation": "Zaspao je, a da nije ugasio televizor.",
+            "focus": "auszuschalten",
+            "distractors": [
+              "zu ausschalten",
+              "ausschalten",
+              "ausgeschaltet"
+            ],
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "b1-statt-ohne-zu-7",
+            "text": "Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat.",
+            "translation": "Ivana je izašla iz sobe, a da to nitko nije primijetio.",
+            "focus": "dass",
+            "distractors": [
+              "zu",
+              "um",
+              "damit"
+            ],
+            "contrast": true,
+            "kinds": [
+              "clearly-wrong"
+            ],
+            "noOrder": true
+          }
+        ],
+        "words": [
+          "ohne",
+          "statt",
+          "anstatt",
+          "zu"
+        ]
+      }
+    }
+  ]
+}

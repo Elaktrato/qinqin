@@ -4,6 +4,8 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"unicode"
+	"unicode/utf8"
 
 	"qinqin/internal/dbtest"
 	"qinqin/internal/grammar"
@@ -105,6 +107,75 @@ func TestBundledGrammarPack(t *testing.T) {
 		if _, err := grammar.LessonByID(ctx, sqlDB, "zh-grammar", summary.ID); err != nil {
 			t.Errorf("LessonByID(%s): %v", summary.ID, err)
 		}
+	}
+}
+
+// TestBundledGermanGrammarPack checks the committed de-grammar-hr pack (German
+// explained in Croatian): the manifest, the four CEFR levels without a badge,
+// 100–200 lessons with every level populated, examples with no reading and a
+// whole-word cloze, and the import.
+func TestBundledGermanGrammarPack(t *testing.T) {
+	dir := filepath.Join("..", "..", "..", "plugins", "data", "de-grammar-hr")
+	pk, err := pack.LoadPack(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if pk.Manifest.ID != "de-grammar-hr" || pk.Manifest.Language != "de" || pk.Manifest.License != "CC-BY-4.0" {
+		t.Fatalf("manifest: %+v", pk.Manifest)
+	}
+	data, err := grammar.ReadData(dir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var levels []string
+	for _, l := range data.Levels {
+		levels = append(levels, l.ID)
+		if len(l.SchemeLevels) != 0 {
+			t.Errorf("level %s: scheme levels %+v, want none (no German levels pack)", l.ID, l.SchemeLevels)
+		}
+	}
+	if strings.Join(levels, ",") != "a1,a2,b1,b2" {
+		t.Fatalf("levels = %v, want a1..b2", levels)
+	}
+	if len(data.Lessons) < 100 || len(data.Lessons) > 200 {
+		t.Fatalf("lessons = %d, want 100..200", len(data.Lessons))
+	}
+	perLevel := map[string]int{}
+	wordChar := func(r rune) bool { return unicode.IsLetter(r) || unicode.IsDigit(r) }
+	for _, l := range data.Lessons {
+		perLevel[l.Level]++
+		if n := len(l.Examples); n < 4 || n > 8 {
+			t.Errorf("%s: %d examples, want 4..8", l.ID, n)
+		}
+		for _, e := range l.Examples {
+			if e.Reading != "" || e.Translation == "" || e.Focus == "" || len(e.Distractors) < 2 {
+				t.Errorf("%s: want no reading, a translation, a focus and 2+ distractors", e.ID)
+			}
+			at := strings.Index(e.Text, e.Focus)
+			if strings.Count(e.Text, e.Focus) != 1 {
+				t.Errorf("%s: focus %q occurs %d times, want 1", e.ID, e.Focus, strings.Count(e.Text, e.Focus))
+				continue
+			}
+			before, _ := utf8.DecodeLastRuneInString(e.Text[:at])
+			after, _ := utf8.DecodeRuneInString(e.Text[at+len(e.Focus):])
+			if wordChar(before) || wordChar(after) {
+				t.Errorf("%s: focus %q is part of a word", e.ID, e.Focus)
+			}
+		}
+	}
+	for _, id := range levels {
+		if perLevel[id] == 0 {
+			t.Errorf("level %s has no lessons", id)
+		}
+	}
+	sqlDB := dbtest.Open(t)
+	ctx := t.Context()
+	if _, err := grammar.Import(ctx, sqlDB, pk); err != nil {
+		t.Fatal(err)
+	}
+	packs, err := grammar.ListPacks(ctx, sqlDB, "de")
+	if err != nil || len(packs) != 1 || len(packs[0].Lessons) != len(data.Lessons) {
+		t.Fatalf("ListPacks = %+v, %v", packs, err)
 	}
 }
 

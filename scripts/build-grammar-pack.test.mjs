@@ -1,11 +1,11 @@
-// Tests of the grammar pack builder (zh-grammar and ja-grammar), on a two-row fixture level (not the
+// Tests of the grammar pack builder (zh-grammar, ja-grammar and de-grammar-hr), on a two-row fixture level (not the
 // real seven levels): node --test scripts/build-grammar-pack.test.mjs
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { JA_LEVELS, LEVELS, PACKS, PackError, buildGrammarPack } from './build-grammar-pack.mjs';
+import { DE_LEVELS, JA_LEVELS, LEVELS, PACKS, PackError, buildGrammarPack, wholeWords } from './build-grammar-pack.mjs';
 
 const FIXTURE_LEVELS = [{ id: 'x', name: 'X', schemeLevel: 'HSK 1', rows: 2 }];
 
@@ -306,3 +306,70 @@ for (const [name, diagrams, want] of [
 		assert.match(error, want);
 	});
 }
+
+// deFragment is a valid German fragment: no readings, whole-word gaps.
+const deExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Ich habe keinen Hund.' : 'Ich bin müde.',
+	translation: 'prijevod',
+	focus: contrast ? 'keinen' : 'bin',
+	distractors: contrast ? ['kein', 'keine'] : ['bist', 'ist'],
+	contrast,
+	kinds: ['similar', 'clearly-wrong']
+});
+const deFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [deExample('l1-1'), deExample('l1-2'), deExample('l1-3'), deExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+async function deErrorOf(frag) {
+	const dir = mkdtempSync(join(tmpdir(), 'grammar-'));
+	try {
+		writeFileSync(join(dir, 'x.json'), JSON.stringify(frag, null, 2));
+		try {
+			await buildGrammarPack({ authoredDir: dir, outDir: dir, levels: FIXTURE_LEVELS, pack: PACKS.de });
+			return { error: '', lessons: JSON.parse(readFileSync(join(dir, 'lessons.json'), 'utf8')) };
+		} catch (err) {
+			return { error: err.message, lessons: null };
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('DE_LEVELS is the four CEFR levels, and the de pack has no level badge', async () => {
+	assert.deepEqual(
+		DE_LEVELS.map((l) => l.id),
+		['a1', 'a2', 'b1', 'b2']
+	);
+	assert.equal(PACKS.de.levels, DE_LEVELS);
+	const { error, lessons } = await deErrorOf(deFragment());
+	assert.equal(error, '');
+	assert.deepEqual(lessons.levels[0].schemeLevels, []);
+	assert.equal('reading' in lessons.lessons[0].examples[0], false);
+});
+
+test('the de pack refuses a reading and a focus cut out of a word', async () => {
+	const withReading = await deErrorOf(deFragment((e) => ({ ...e, reading: 'x' })));
+	assert.match(withReading.error, /reading: this pack has no readings/);
+	const partWord = await deErrorOf(deFragment((e) => (e.contrast ? { ...e, focus: 'Hun', distractors: ['Kat', 'Mau'] } : e)));
+	assert.match(partWord.error, /is part of a word in text, want whole words/);
+});
+
+test('wholeWords: letters next to the focus or at its edges fail', () => {
+	assert.equal(wholeWords('Ich habe keinen Hund.', 'keinen'), true);
+	assert.equal(wholeWords('Ich habe keinen Hund.', 'ein'), false);
+	assert.equal(wholeWords('Weil ich müde bin, schlafe ich.', 'Weil'), true);
+	assert.equal(wholeWords('Ich bin müde.', 'müde.'), false);
+	assert.equal(wholeWords('Ich lerne heute, und du?', 'lerne heute'), true);
+	assert.equal(wholeWords('Straße', 'Straße'), true);
+});
