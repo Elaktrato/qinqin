@@ -249,6 +249,18 @@ describe('Settings → Appearance', () => {
 		).toBe('true');
 	});
 
+	it('a save with nothing to write (Reset when already at the defaults) leaves later changes saved', async () => {
+		await setup();
+		await fireEvent.click(screen.getByRole('button', { name: 'Reset to defaults' }));
+		expect(await screen.findByText('Appearance saved.')).toBeTruthy();
+		expect(deps.saveRow).not.toHaveBeenCalled();
+		await fireEvent.click(
+			within(screen.getByRole('radiogroup', { name: 'Corners' })).getByRole('radio', { name: 'Sharp' })
+		);
+		await waitFor(() => expect(deps.saveRow).toHaveBeenCalledWith(expect.objectContaining({ corners: 'sharp' })));
+		expect(store.pending).toBeNull();
+	});
+
 	it('quick changes are saved one at a time, the newest last', async () => {
 		let release: () => void = () => {};
 		const writes: unknown[] = [];

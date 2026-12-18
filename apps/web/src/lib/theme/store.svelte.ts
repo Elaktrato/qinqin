@@ -372,7 +372,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 			pending = target;
 			queued = { change };
 			if (running !== null) return running;
-			running = (async () => {
+			// The run yields before its first change, so `running` is set before its finally can clear it (a run with
+			// nothing to write would otherwise finish first and leave `running` set for good).
+			const run = (async () => {
+				await Promise.resolve();
 				try {
 					while (queued !== null) {
 						const next = queued;
@@ -383,9 +386,10 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 				} finally {
 					queued = null;
 					pending = null;
-					running = null;
+					if (running === run) running = null;
 				}
 			})();
+			running = run;
 			return running;
 		}
 	};
