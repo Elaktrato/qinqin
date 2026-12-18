@@ -211,10 +211,11 @@
 			await store.enqueue(target, (saved) => changeFrom(target, saved));
 			status = t('settings.appearance.saved');
 			// The form follows the saved row again (another device's change) unless a change waits; the saved row is
-			// painted (and kept as this device's last look) unless a slot other than the one in use is being shown.
+			// painted unless a slot other than the one in use is being shown (the store keeps the saved row as this device's
+			// last look either way).
 			if (!isDirty(draft, store.appearance)) {
 				touched = false;
-				if (editing === null) clearMine();
+				if (editing === null || editing === store.resolveFor(draft).slot) clearMine();
 			}
 		} catch {
 			status = '';

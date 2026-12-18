@@ -188,8 +188,18 @@ export function createThemeStore(overrides: Partial<ThemeStoreDeps> = {}) {
 		const current = pair[pair.slot];
 		if (animate) animateThemeChange(root);
 		applySlot(slotTokens(painted(current), current.accent), adjustmentVars(a), root);
-		if (preview === null) {
-			const last = lastTokensFor(a, painted(pair.light), pair.light.accent, painted(pair.dark), pair.dark.accent);
+		// This device's last look is the saved row's, also while a preview shows (Settings saves each change as it is
+		// made and may stay open, so the next start paints the saved choice even if the page never closed).
+		const savedOwn = appearance.light.theme.startsWith(OWN_PREFIX) || appearance.dark.theme.startsWith(OWN_PREFIX);
+		if (rowLoaded && (ownLoaded || !savedOwn || highContrast(appearance, prefersMore))) {
+			const saved = preview === null ? pair : resolveFor(appearance);
+			const last = lastTokensFor(
+				appearance,
+				painted(saved.light),
+				saved.light.accent,
+				painted(saved.dark),
+				saved.dark.accent
+			);
 			saveLastTokens(last, deps.storage());
 		}
 		return true;

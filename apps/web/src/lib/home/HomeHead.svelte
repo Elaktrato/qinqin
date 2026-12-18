@@ -152,16 +152,21 @@
 	const planner = createSetupPlanner(session, app, { active: () => workspaceId !== null });
 	// The count on Study all: the plan's, or while it is worked out again (a workspace switch, a refresh) the last count
 	// of this workspace, so the badge does not drop out and come back.
+	// A level setup plans nothing (0) until its level's words have loaded: that 0 is not a count yet.
+	const planned = $derived(
+		planner.setup?.mode === 'levels' && (!planner.data.schemesLoaded || planner.data.levelLoading)
+			? null
+			: planner.cardsToday
+	);
 	const cardsToday = $derived.by(() => {
-		const planned = planner.cardsToday;
 		if (planned !== null || workspaceId === null) return planned;
 		const ws = workspaceId;
 		return untrack(() => heldValue<number>(session, 'study-all-count', ws)) ?? null;
 	});
 	$effect(() => {
 		const ws = workspaceId;
-		const planned = planner.cardsToday;
-		if (ws !== null && planned !== null) holdValue(session, 'study-all-count', ws, planned);
+		const count = planned;
+		if (ws !== null && count !== null) holdValue(session, 'study-all-count', ws, count);
 	});
 	const sections = $derived(frameSections(session.features, session.workspaces.current?.language ?? null));
 	const quick = $derived(
