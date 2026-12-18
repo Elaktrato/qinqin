@@ -76,12 +76,22 @@ describe('selectionTarget', () => {
 
 describe('hoverable', () => {
 	it('accepts CJK characters and kana', () => {
-		for (const ch of ['学', '學', 'す', 'ス', 'ー', '𠮷']) expect(hoverable(ch)).toBe(true);
+		for (const ch of ['学', '學', 'す', 'ス', 'ー', '𠮷']) expect(hoverable(ch, 'ja')).toBe(true);
 	});
 
-	it('rejects Latin letters, digits, punctuation and whitespace', () => {
-		for (const ch of ['a', 'Z', 'é', 'ａ', '7', '７', '½', '。', '，', ' ', '!', '「', '']) {
-			expect(hoverable(ch), ch).toBe(false);
+	it('rejects Latin letters, digits, punctuation and whitespace in Chinese and Japanese', () => {
+		for (const lang of ['zh', 'ja', 'zh-TW', '']) {
+			for (const ch of ['a', 'Z', 'é', 'ａ', '7', '７', '½', '。', '，', ' ', '!', '「', '']) {
+				expect(hoverable(ch, lang), `${lang} ${ch}`).toBe(false);
+			}
+		}
+	});
+
+	it('accepts letters of any script in another language, never digits or punctuation', () => {
+		for (const lang of ['de', 'es', '*']) {
+			for (const ch of ['a', 'Ä', 'ß', 'é', 'д', '学']) expect(hoverable(ch, lang), `${lang} ${ch}`).toBe(true);
+			for (const ch of ['7', '½', '.', '„', ' ', '-', ''])
+				expect(hoverable(ch, lang), `${lang} ${ch}`).toBe(false);
 		}
 	});
 });

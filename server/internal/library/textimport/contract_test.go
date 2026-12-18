@@ -71,9 +71,10 @@ type fixture struct {
 		MarkerShare       float64 `json:"markerShare"`
 		SimplifiedMarkers string  `json:"simplifiedMarkers"`
 		Cases             []struct {
-			Text     string `json:"text"`
-			Detected string `json:"detected"`
-			Empty    bool   `json:"empty"`
+			Text      string `json:"text"`
+			Workspace string `json:"workspace"`
+			Detected  string `json:"detected"`
+			Empty     bool   `json:"empty"`
 		} `json:"cases"`
 	} `json:"language"`
 	Encodings struct {
@@ -252,7 +253,7 @@ func TestContractSubtitleLines(t *testing.T) {
 func TestContractLanguage(t *testing.T) {
 	fx := loadFixture(t)
 	for _, c := range fx.Language.Cases {
-		got, err := detectLanguage(c.Text)
+		got, err := detectLanguage(c.Text, c.Workspace)
 		if c.Empty {
 			if !errors.Is(err, ErrEmpty) {
 				t.Errorf("%q: %q, %v; want ErrEmpty", c.Text, got, err)

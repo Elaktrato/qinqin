@@ -9,6 +9,7 @@ import (
 	"encoding/json"
 	"errors"
 	"slices"
+	"strings"
 	"unicode"
 
 	"qinqin/internal/segment"
@@ -56,13 +57,17 @@ type Figures struct {
 	NewWords int  `json:"newWords"`
 }
 
-// isWordRune: Han (and 々 〆); in Japanese also hiragana and katakana (the lone ー is neither) — the reader's word
-// characters (docs/contracts/reader/coverage.json).
+// isWordRune: Han (and 々 〆); in Japanese also hiragana and katakana (the lone ー is neither); in any language but
+// Chinese and Japanese every letter — the reader's word characters (docs/contracts/reader/coverage.json).
 func isWordRune(r rune, lang string) bool {
+	primary, _, _ := strings.Cut(strings.ToLower(lang), "-")
+	if primary != "zh" && primary != "ja" {
+		return unicode.IsLetter(r)
+	}
 	if unicode.Is(unicode.Han, r) || r == '々' || r == '〆' {
 		return true
 	}
-	return lang == "ja" && (unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r))
+	return primary == "ja" && (unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r))
 }
 
 // isWordToken: the surface holds a word character.

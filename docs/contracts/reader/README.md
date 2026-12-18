@@ -96,8 +96,8 @@ highlight no state is drawn. The text and its offsets are unchanged.
 ## Coverage (`coverage.json`)
 
 - **Token**: a match whose surface holds at least one word character: Han, `々`, `〆` (zh); also hiragana
-  and katakana, but not the lone `ー` (ja). Punctuation, digits (ASCII or full width), Latin and symbols
-  never form tokens; Han numerals do.
+  and katakana, but not the lone `ー` (ja); in any other language (German) a letter of any script. Punctuation,
+  digits (ASCII or full width) and symbols never form tokens, nor does Latin in zh and ja; Han numerals do.
 - A **function word** (`function: true`, `segment/README.md`) is not a token, and its characters are covered, so
   not unmatched either.
 - **Type**: the first candidate's entry id (inflected forms share their lemma's entry).

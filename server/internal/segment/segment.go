@@ -80,19 +80,36 @@ type Service struct {
 
 // MatchAt returns the longest dictionary match starting at the code-point
 // offset, or nil, nil when nothing matches there (or the offset is out of
-// range).
+// range). At an alphabetic letter outside zh and ja it is the word, or the
+// compound part, holding the offset (lookup word mode), which may start
+// before it.
 //
 // The match is the longest text any lookup result matched; its lemma and
 // reason come from the best-ranked result of that length, and its
 // entries are the results of that length in ranking order.
 func (s Service) MatchAt(ctx context.Context, language, text string, offset int) (*Match, error) {
-	return s.matchAt(ctx, lookup.LangOf(language), []rune(text), offset)
+	runes := []rune(text)
+	if lookup.WordMode(language, runes, offset) {
+		start, end := lookup.WordSpan(runes, offset)
+		parts, err := s.Lookup.Parts(ctx, lookup.LangOf(language), runes, start, end, nil)
+		if err != nil {
+			return nil, fmt.Errorf("segment: %w", err)
+		}
+		for _, p := range parts {
+			if offset >= p.Start && offset < p.End {
+				return s.matchOf(p.Results, p.Results[0].Matched, 0), nil
+			}
+		}
+		return nil, nil
+	}
+	return s.matchAt(ctx, lookup.LangOf(language), runes, offset)
 }
 
 // Segment returns the non-overlapping matches of text in ascending order;
 // runs without a match are skipped. With segmentation rules the matches
 // are the cheapest reading of the whole text (lattice); otherwise a match
-// is the longest one at its position. Either way an expression never cuts
+// is the longest one at its position, and an alphabetic word is matched
+// whole or as a compound's parts (lookup word mode). Either way an expression never cuts
 // a longer word (splitParticle).
 func (s Service) Segment(ctx context.Context, language, text string) ([]Match, error) {
 	runes := []rune(text)
@@ -122,6 +139,19 @@ func (s Service) greedy(ctx context.Context, l lookup.Lang, runes []rune) ([]Mat
 	hints := hintsOf(l)
 	at := func(offset int) (*Match, []lookup.Result, error) { return s.lookupAt(ctx, l, runes, offset) }
 	for i := 0; i < len(runes); {
+		if lookup.WordMode(l.Code, runes, i) {
+			// A whole word, or the parts of a compound (lookup word mode).
+			_, end := lookup.WordSpan(runes, i)
+			parts, err := s.Lookup.Parts(ctx, l, runes, i, end, nil)
+			if err != nil {
+				return nil, fmt.Errorf("segment: %w", err)
+			}
+			for _, p := range parts {
+				matches = append(matches, *s.matchOf(p.Results, p.Results[0].Matched, 0))
+			}
+			i = end
+			continue
+		}
 		m, results, err := s.lookupAt(ctx, l, runes, i)
 		if err != nil {
 			return nil, err

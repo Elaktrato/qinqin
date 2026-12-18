@@ -128,7 +128,9 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   holds the user's one import slot (429 `import_busy`). The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
-- **Language** (`language`): no Han and no kana → 422 `import_empty`. `detectedLanguage` is `ja` when kana are at
+- **Language** (`language`): no Han and no kana → 422 `import_empty`, unless the workspace's language is another than
+  Chinese or Japanese (German, Spanish) and the text has letters: then `detectedLanguage` is empty and the book is the
+  workspace's. `detectedLanguage` is `ja` when kana are at
   least `kanaShare` of the Han and kana, `zh` when at least `markerShare` of the Han are `simplifiedMarkers`, else
   empty (fits both). The book's `language` is the detected one when there is one, else the workspace's; a commit in
   another language than the workspace's is 422 `language_mismatch`. An epub: its `dc:language` (primary subtag), the

@@ -40,12 +40,17 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	if offset < 0 || offset >= len(runes) || !wordStart(l.Code, runes[offset]) {
 		return nil, nil, false
 	}
+	words := WordMode(l.Code, runes, offset)
 	window := runes[offset:min(offset+MaxWindowRunes, len(runes))]
+	if words {
+		_, end := WordSpan(runes, offset)
+		window = runes[offset:end]
+	}
 	limit := MaxWindowWork + MaxCompoundWork
 	if budget != nil {
 		limit = budget.left
 	}
-	key := probeKey{string(window), probeLimit(limit)}
+	key := probeKey{string(window), probeLimit(limit), words}
 	got, ok := probed{}, false
 	if c != nil {
 		got, ok = c.probes[key]
@@ -54,7 +59,11 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 		}
 	}
 	if !ok {
-		got.probes, got.work = buildProbes(l.Rules, window, limit)
+		if words {
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit)
+		} else {
+			got.probes, got.work = buildProbes(l.Rules, window, limit)
+		}
 		if remember && c != nil {
 			c.probes[key] = got
 		}
@@ -151,6 +160,11 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	var forms, plains []string
 	seenForm, seenPlain := map[string]bool{}, map[string]bool{}
 	for i := range runes {
+		// In word mode only words are prefetched: a compound's parts are
+		// read when a word matches nothing whole.
+		if WordMode(l.Code, runes, i) && inWord(runes, i-1) {
+			continue
+		}
 		_, probes, ok := windowProbes(l, runes, i, budget, c, true)
 		if !ok {
 			continue

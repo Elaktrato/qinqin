@@ -32,6 +32,7 @@ type Cache struct {
 type probeKey struct {
 	window string
 	limit  int
+	words  bool // word mode (words.go)
 }
 
 // probed is a window's probes and the work building them spent.

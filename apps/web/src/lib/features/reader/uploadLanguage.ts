@@ -1,4 +1,8 @@
-/** Default upload language: the workspace language when the reader supports it, else detect from the file. */
-export function initialUploadLanguage(workspaceLanguage: string | null): 'zh' | 'ja' | '' {
-	return workspaceLanguage === 'zh' || workspaceLanguage === 'ja' ? workspaceLanguage : '';
+/**
+ * Default upload language: the workspace language when the reader supports it (Chinese, Japanese and the alphabetic
+ * languages with whole-word reading: German), else detect from the file.
+ */
+export function initialUploadLanguage(workspaceLanguage: string | null): string {
+	const primary = (workspaceLanguage ?? '').split(/[-_]/)[0].toLowerCase();
+	return primary === 'zh' || primary === 'ja' || primary === 'de' ? primary : '';
 }
