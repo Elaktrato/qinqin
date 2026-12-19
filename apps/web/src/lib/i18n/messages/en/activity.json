@@ -1,6 +1,8 @@
 {
 	"activity.source.course.count": "{count, plural, one {{n} course lesson} other {{n} course lessons}}",
 	"activity.source.course.label": "Course lessons",
+	"activity.source.drill.articles.count": "{count, plural, one {{n} article answer} other {{n} article answers}}",
+	"activity.source.drill.articles.label": "Articles",
 	"activity.source.drill.conjugation.count": "{count, plural, one {{n} conjugation answer} other {{n} conjugation answers}}",
 	"activity.source.drill.conjugation.label": "Conjugation drill",
 	"activity.source.drill.counterReadings.count": "{count, plural, one {{n} counter-reading answer} other {{n} counter-reading answers}}",

@@ -6,6 +6,7 @@ import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { answerKey } from '#lib/exercises/cloze.ts';
 import { typesSpelledOut } from '#lib/languages/typedSpelling.ts';
+import { nounArticles } from '#lib/aids/genders.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { cardSenses, shownGlossesLang, type CardDictionaries } from './cardView';
 
@@ -62,21 +63,6 @@ export function acceptedReverseAnswers(
 		.map((text) => answerKey(text, entry.language))
 		.filter((text) => text !== '');
 	return new Set(all);
-}
-
-const ARTICLES = new Set(['der', 'die', 'das']);
-
-/**
- * nounArticles: the articles of a German noun from its `article` reading ("das Haus, die Häuser"; "der/die See, die
- * Seen" gives both), none when it has no such reading.
- */
-export function nounArticles(readings: readonly { type: string; value: string }[]): string[] {
-	const line = readings.find((r) => r.type === 'article')?.value.trim() ?? '';
-	const head = line.split(/\s+/u)[0] ?? '';
-	return head
-		.split('/')
-		.map((a) => a.toLowerCase())
-		.filter((a) => ARTICLES.has(a));
 }
 
 /**

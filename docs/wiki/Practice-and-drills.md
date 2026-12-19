@@ -4,8 +4,9 @@
 flashcards. The drills of v0.9.0 are the conjugation trainer (Japanese verbs and adjectives, below), measure words
 and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in the navigation once a drill applies
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
-Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, and Chinese, Japanese,
-Spanish, Korean and Russian with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
+Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
+[der, die or das](#der-die-or-das-german) and translation, and Chinese, Japanese, German, Spanish, Korean and Russian
+with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -140,7 +141,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese and Japanese)
+## Translation (Chinese, Japanese and German)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
 (Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
@@ -191,6 +192,17 @@ two words is asked once. Each sentence is an item with its own schedule; new one
   memory strength is untouched: the review that follows is an early review, as when you study ahead. Cards you never
   reviewed stay new, and suspended cards stay suspended.
 - Offline there are no sentences to dictate (the list comes from the server).
+
+## der, die or das (German)
+
+**der, die or das** asks the article of the German nouns you study: the nouns of your cards whose dictionary entry
+names an article (the German dictionary's "das Haus, die Häuser" line). Each noun is an item with its own schedule.
+
+- **A question** shows the noun and three buttons, **der**, **die** and **das**. A noun with two articles (der or die
+  See) takes either.
+- After you answer, the dictionary line with the article and the plural is shown. A right answer is Good, a wrong one
+  Again, and the noun goes into the [mistake notebook](Mistake-notebook).
+- With [gender colours](Settings-tour#reading-aids) on, the answer shows the noun in its gender's colour.
 
 ## What a drill answer counts for
 

@@ -15,5 +15,6 @@ export const DRILL_NAMES: Readonly<Record<string, MessageKey>> = Object.freeze({
 	translation: 'practice.translation.title',
 	'sentence-dictation': 'practice.dictation.title',
 	'hear-tones': 'practice.hearTones.title',
-	'hear-pitch': 'practice.hearPitch.title'
+	'hear-pitch': 'practice.hearPitch.title',
+	articles: 'practice.articles.title'
 });

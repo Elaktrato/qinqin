@@ -39,6 +39,8 @@
 	"settings.ai.note": "Review, Ideas and Read with AI are the journal's button labels; use the same words as those buttons.",
 	"settings.ai.privacy": "{name} is the AI provider's name (\"Anthropic\", \"OpenAI\").",
 	"settings.ai.usage": "All four arguments are formatted numbers.",
+	"settings.aids.genderColors": "Visual aids switch (#429): German nouns coloured by grammatical gender.",
+	"settings.aids.genderColorsNote": "Help text of the gender colours switch. Keep der, die, das untranslated; the colours and underline styles must match the app (blue solid, orange dashed, green dotted).",
 	"settings.appearance.contrast.active": "Hint shown instead while high contrast is in effect (chosen, or the device asks for it).",
 	"settings.appearance.contrast.high": "Contrast option: always the high-contrast theme.",
 	"settings.appearance.contrast.hint": "Hint under the contrast choice.",

@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "moon",
 	"settings.aids.anatomyNote": "The parts a character is built from, each with its meaning, on a word's page and after a writing card. It needs a components pack (Japanese kanji ships with one).",
 	"settings.aids.anatomySun": "sun",
+	"settings.aids.genderColors": "Gender colours",
+	"settings.aids.genderColorsNote": "A German noun in the colour of its gender: der blue with a solid underline, die orange with a dashed one, das green with a dotted one. On a word's page, on the front of a card, in its article line and in the reader's popup, where the dictionary gives the article.",
 	"settings.aids.grammarDiagrams": "Grammar diagrams",
 	"settings.aids.grammarDiagramsNote": "The parts of an example sentence drawn as labelled blocks (subject, predicate, object, particles) on a grammar lesson, where the lesson has one.",
 	"settings.aids.intro": "Visual aids add pictures and colour to words. Each one can be switched off. Saved per workspace.",

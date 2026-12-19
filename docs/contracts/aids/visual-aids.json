@@ -10,7 +10,8 @@
   "anatomy",
   "grammarDiagrams",
   "wordMaps",
-  "pitchAccent"
+  "pitchAccent",
+  "genderColors"
  ],
  "defaults": {
   "pictures": true,
@@ -19,7 +20,8 @@
   "anatomy": true,
   "grammarDiagrams": true,
   "wordMaps": true,
-  "pitchAccent": true
+  "pitchAccent": true,
+  "genderColors": true
  },
  "parse": [
   {
@@ -32,7 +34,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -49,7 +52,8 @@
     "anatomy": false,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -66,7 +70,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -84,7 +89,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -101,7 +107,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -124,7 +131,8 @@
     "anatomy": false,
     "grammarDiagrams": false,
     "wordMaps": false,
-    "pitchAccent": false
+    "pitchAccent": false,
+    "genderColors": true
    }
   },
   {
@@ -144,7 +152,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -162,7 +171,8 @@
     "anatomy": false,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -179,7 +189,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -196,7 +207,8 @@
     "anatomy": true,
     "grammarDiagrams": false,
     "wordMaps": true,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -213,7 +225,8 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": false,
-    "pitchAccent": true
+    "pitchAccent": true,
+    "genderColors": true
    }
   },
   {
@@ -230,7 +243,26 @@
     "anatomy": true,
     "grammarDiagrams": true,
     "wordMaps": true,
-    "pitchAccent": false
+    "pitchAccent": false,
+    "genderColors": true
+   }
+  },
+  {
+   "name": "the gender colours off alone (#429)",
+   "settings": {
+    "visualAids": {
+     "genderColors": false
+    }
+   },
+   "expect": {
+    "pictures": true,
+    "toneColors": true,
+    "toneContour": true,
+    "anatomy": true,
+    "grammarDiagrams": true,
+    "wordMaps": true,
+    "pitchAccent": true,
+    "genderColors": false
    }
   }
  ],

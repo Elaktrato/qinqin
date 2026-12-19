@@ -1,4 +1,6 @@
 <script lang="ts">
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { genderOf } from '#lib/aids/genders.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -373,7 +375,7 @@
 						tabindex="-1"
 						lang={studyLang(entry.language)}
 					>
-						{entry.written}
+						<GenderWord text={entry.written} gender={genderOf(entry.language, entry.readings)} />
 					</svelte:element>
 					{#each entry.variants as variant (variant.id)}
 						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}>

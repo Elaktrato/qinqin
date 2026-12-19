@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "月",
 	"settings.aids.anatomyNote": "字を構成する部品とそれぞれの意味を、単語のページと手書きカードのあとに表示します。部品データのパックが必要です（日本語の漢字には同梱されています）。",
 	"settings.aids.anatomySun": "太陽",
+	"settings.aids.genderColors": "性の色分け",
+	"settings.aids.genderColorsNote": "ドイツ語の名詞をその性の色で表示します。der は青に実線の下線、die はオレンジに破線、das は緑に点線です。単語のページ、カードの表面、冠詞の行、リーダーのポップアップで、辞書に冠詞がある場合に表示されます。",
 	"settings.aids.grammarDiagrams": "文法図解",
 	"settings.aids.grammarDiagramsNote": "文法レッスンの例文を、ラベル付きのブロック（主語・述語・目的語・助詞）で図示します（図解のあるレッスンのみ）。",
 	"settings.aids.intro": "視覚的な補助は、単語に絵や色を添えます。それぞれオフにできます。ワークスペースごとに保存されます。",

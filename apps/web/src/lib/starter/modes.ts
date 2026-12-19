@@ -37,7 +37,14 @@ const ALWAYS_ON_AREAS: readonly string[] = ['stats'];
  */
 export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.freeze({
 	// Words: the cards and lessons in order, plus the drills about words themselves.
-	words: ['area:courses', 'card:reverse', 'drill:measure-words', 'drill:counters', 'drill:counter-readings'],
+	words: [
+		'area:courses',
+		'card:reverse',
+		'drill:measure-words',
+		'drill:counters',
+		'drill:counter-readings',
+		'drill:articles'
+	],
 	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating and conjugating.
 	reading: ['area:reader', 'area:grammar', 'card:cloze', 'drill:translation', 'drill:conjugation'],
 	// Listen and speak: cards by ear and out loud, the tone and pitch drills, dictation, talking with the AI partner.

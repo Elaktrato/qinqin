@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "mjesec",
 	"settings.aids.anatomyNote": "Dijelovi od kojih je znak sastavljen, svaki sa svojim značenjem, na stranici riječi i nakon kartice za pisanje. Potreban je paket sastavnica (japanski kanji dolazi s jednim).",
 	"settings.aids.anatomySun": "sunce",
+	"settings.aids.genderColors": "Boje roda",
+	"settings.aids.genderColorsNote": "Njemačka imenica u boji svog roda: der plavo s punom podcrtom, die narančasto s isprekidanom, das zeleno s točkastom. Na stranici riječi, na prednjoj strani kartice, u retku s članom i u skočnom prozoru Čitača, ako rječnik navodi član.",
 	"settings.aids.grammarDiagrams": "Gramatički dijagrami",
 	"settings.aids.grammarDiagramsNote": "Dijelovi primjera rečenice prikazani kao označeni blokovi (subjekt, predikat, objekt, partikule) u gramatičkoj lekciji, ako ih lekcija ima.",
 	"settings.aids.intro": "Vizualna pomagala riječima dodaju slike i boje. Svako se može isključiti. Sprema se za svaki radni prostor.",

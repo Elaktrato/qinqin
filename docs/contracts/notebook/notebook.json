@@ -22,7 +22,8 @@
    "counter-readings": "words",
    "look-alikes": "characters",
    "hear-tones": "tones",
-   "hear-pitch": "words"
+   "hear-pitch": "words",
+   "articles": "grammar"
   },
   "defaultDrillGroup": "words"
  },

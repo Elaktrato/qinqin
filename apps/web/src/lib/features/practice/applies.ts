@@ -31,6 +31,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// Tones are Mandarin's (as the tone pairs); the pitch accent is Japanese.
 	'hear-tones': hasToneSettings,
 	'hear-pitch': japanese,
+	// The gender of a noun is German's (its dictionary gives the article).
+	articles: (language: string) => primary(language) === 'de',
 	[SAMPLE_DRILL]: () => true
 });
 

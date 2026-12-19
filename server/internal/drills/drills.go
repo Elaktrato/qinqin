@@ -48,6 +48,7 @@ var IDs = []string{
 	"sentence-dictation", // dictation of saved sentences
 	"hear-tones",         // hear a word's tones, no text (Chinese)
 	"hear-pitch",         // hear a word's pitch pattern, no text (Japanese)
+	"articles",           // der, die or das: the gender of a German noun
 }
 
 var idPattern = regexp.MustCompile(`^[a-z][a-z0-9]*(-[a-z0-9]+)*$`)

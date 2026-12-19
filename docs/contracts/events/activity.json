@@ -113,6 +113,12 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.articles",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

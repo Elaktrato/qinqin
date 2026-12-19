@@ -7,13 +7,14 @@
 	import PitchAccentLine from '#lib/aids/PitchAccentLine.svelte';
 	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import ToneText from '#lib/aids/ToneText.svelte';
+	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import type { DiagramPart } from '#lib/aids/diagrams.ts';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import type { MapBranch } from '#lib/aids/wordMap.ts';
 	import { AID_KEYS, readVisualAids, visualAidPatch, type AidKey } from '#lib/aids/visualAids.ts';
 	import Section from '#lib/ui/Section.svelte';
 
-	// Settings > Study > Visual aids (#212, #276, #281): one switch per aid, with a preview. Stored in the workspace's
+	// Settings > Study > Visual aids (#212, #276, #281, #429): one switch per aid, with a preview. Stored in the workspace's
 	// settings (synced and part of a backup); the rules are in lib/aids/visualAids.ts.
 	const session = useSession();
 	const workspace = $derived(session.workspaces.current);
@@ -28,7 +29,8 @@
 		anatomy: t('settings.aids.anatomy'),
 		grammarDiagrams: t('settings.aids.grammarDiagrams'),
 		wordMaps: t('settings.aids.wordMaps'),
-		pitchAccent: t('settings.aids.pitchAccent')
+		pitchAccent: t('settings.aids.pitchAccent'),
+		genderColors: t('settings.aids.genderColors')
 	};
 	const NOTES: Record<AidKey, string> = {
 		pictures: t('settings.aids.picturesNote'),
@@ -37,7 +39,8 @@
 		anatomy: t('settings.aids.anatomyNote'),
 		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
 		wordMaps: t('settings.aids.wordMapsNote'),
-		pitchAccent: t('settings.aids.pitchAccentNote')
+		pitchAccent: t('settings.aids.pitchAccentNote'),
+		genderColors: t('settings.aids.genderColorsNote')
 	};
 
 	// The diagram preview: a first-level sentence (zh-grammar, hsk1-modal-verbs-3).
@@ -166,6 +169,18 @@
 					>
 						<PitchAccentLine readings={PREVIEW_PITCH} credit={false} />
 					</div>
+				{:else if key === 'genderColors'}
+					<p
+						class="preview"
+						role="group"
+						data-testid="gender-preview"
+						aria-label={t('settings.aids.preview')}
+						lang={studyLang('de')}
+					>
+						<GenderWord text="der Tisch" gender="der" force />,
+						<GenderWord text="die Lampe" gender="die" force />,
+						<GenderWord text="das Buch" gender="das" force />
+					</p>
 				{:else if key === 'wordMaps'}
 					<div
 						class="preview"
