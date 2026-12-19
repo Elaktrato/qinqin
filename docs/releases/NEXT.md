@@ -65,6 +65,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   study, each on its own schedule. German nouns are shown in their gender's colour in the dictionary, the reader's
   word card and on flashcards (der blue, die orange, das green, each also with its own underline), with a switch
   under Settings → Visual aids.
+- **German conjugation and declension tables, and case colours (#429).** A German word's page now shows its forms
+  under its meanings: a noun's declension in all four cases with its articles, a verb's present, Präteritum, Perfekt
+  and Konjunktiv II (where German Wiktionary has the full table; otherwise ich, du and er/sie/es in the present), its
+  imperative, past participle and haben or sein, and an adjective's comparative and superlative. With the new **Case
+  colours** switch (Settings → Visual aids, on by default) each case row has its own colour. The tables come with
+  updated German dictionary packs.
 - **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
   exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**

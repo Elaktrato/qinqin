@@ -63,6 +63,7 @@
 	import EntryExamples from './EntryExamples.svelte';
 	import EntryNotes from './EntryNotes.svelte';
 	import EntryRadical from './EntryRadical.svelte';
+	import EntryInflection from './EntryInflection.svelte';
 	import EntryRelated from './EntryRelated.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
 	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
@@ -462,6 +463,7 @@
 			<div class="columns">
 				<div class="main">
 					{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
+					<EntryInflection attrs={entry.attrs} language={entry.language} />
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
 					{#key entry.id}<EntryCorrections {entry} />{/key}
 					{#key entry.id}<CharacterOrigin

@@ -20,10 +20,11 @@ const (
 // (server/internal/dict/import.go): the importer merges lines of the same
 // written form and kind, each line one sense.
 type dictLine struct {
-	Written  string        `json:"written"`
-	Kind     string        `json:"kind"`
-	Readings []dictReading `json:"readings,omitempty"`
-	Glosses  []string      `json:"glosses"`
+	Written  string            `json:"written"`
+	Kind     string            `json:"kind"`
+	Readings []dictReading     `json:"readings,omitempty"`
+	Glosses  []string          `json:"glosses"`
+	Attrs    map[string]string `json:"attrs,omitempty"` // the lemma's tables (tables.go), on its first line only
 }
 
 type dictReading struct {
@@ -156,7 +157,7 @@ func formLines(word string, forms []formOf, meaning string) []dictLine {
 
 // dictStats counts what the dictionary pack holds.
 type dictStats struct {
-	entries, senses, glosses, formLines int
+	entries, senses, glosses, formLines, tables int
 }
 
 // dictionaryLines is the dictionary of every translated lemma, in the
@@ -172,8 +173,16 @@ func (lx *lexicon) dictionaryLines(rules *lemma.Table) ([]dictLine, dictStats) {
 		}
 		st.entries++
 		rs := l.readings()
-		for _, g := range gl {
-			lines = append(lines, dictLine{Written: l.word, Kind: "word", Readings: rs, Glosses: g})
+		attrs := l.tableAttrs()
+		if attrs != nil {
+			st.tables++
+		}
+		for i, g := range gl {
+			line := dictLine{Written: l.word, Kind: "word", Readings: rs, Glosses: g}
+			if i == 0 {
+				line.Attrs = attrs
+			}
+			lines = append(lines, line)
 			st.senses++
 			st.glosses += len(g)
 		}

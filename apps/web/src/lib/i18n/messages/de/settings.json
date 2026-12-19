@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "Mond",
 	"settings.aids.anatomyNote": "Die Teile, aus denen ein Zeichen besteht, jeweils mit Bedeutung, auf der Seite eines Worts und nach einer Schreibkarte. Dafür ist ein Paket mit Zeichenbestandteilen nötig (für japanische Kanji ist eines dabei).",
 	"settings.aids.anatomySun": "Sonne",
+	"settings.aids.caseColors": "Kasusfarben",
+	"settings.aids.caseColorsNote": "Die Zeilen der Deklinationstabelle eines deutschen Nomens in der Farbe ihres Kasus: Nominativ blau, Genitiv lila, Dativ orange, Akkusativ gelb, jede Zeile mit ihrem Namen. Auf der Seite eines Wortes, sofern das Wörterbuch die Tabelle enthält.",
 	"settings.aids.genderColors": "Genusfarben",
 	"settings.aids.genderColorsNote": "Ein deutsches Nomen in der Farbe seines Genus: der blau mit durchgezogener Unterstreichung, die orange mit gestrichelter, das grün mit gepunkteter. Auf der Seite eines Wortes, auf der Vorderseite einer Karte, in seiner Artikelzeile und im Nachschlage-Popup beim Lesen, sofern das Wörterbuch den Artikel angibt.",
 	"settings.aids.grammarDiagrams": "Grammatikdiagramme",

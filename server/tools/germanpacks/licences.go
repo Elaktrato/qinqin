@@ -24,7 +24,8 @@ func dictionaryManifest(version string) manifest {
 		Notice: "The Croatian translations that [German Wiktionary](" + wiktURL + ") lists for German words, with the article and plural of nouns " +
 			"and the IPA pronunciation, from the [kaikki.org](" + kaikkiURL + ") extract of " + version + ", shared under [CC BY-SA 4.0](" + bySA4URI + "). " +
 			"Irregular forms (ging, gegangen, Häuser, besser) have short entries in Croatian that point to the dictionary form; qinqin wrote those from " +
-			"Wiktionary's inflection tables. The selection and grouping were made automatically and may contain errors.",
+			"Wiktionary's inflection tables, which the word pages also show (declension, conjugation, comparison). The selection and grouping were made " +
+			"automatically and may contain errors.",
 	}
 }
 
@@ -59,7 +60,8 @@ func aiManifest(version string) manifest {
 		Notice: "Croatian meanings for frequent German words that [German Wiktionary](" + wiktURL + ") gives no Croatian translation for. " +
 			"An AI model (Claude, by Anthropic) wrote them for qinqin, working from Wiktionary's German definitions; nobody has checked them " +
 			"one by one, so a meaning can be wrong or too narrow. Because they were made from Wiktionary's text, they are shared under the same " +
-			"licence, [CC BY-SA 4.0](" + bySA4URI + "). Report a wrong meaning with the entry's correction button.",
+			"licence, [CC BY-SA 4.0](" + bySA4URI + "). The words' article, IPA and inflection tables come from German Wiktionary. " +
+			"Report a wrong meaning with the entry's correction button.",
 	}
 }
 

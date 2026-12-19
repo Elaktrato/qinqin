@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "moon",
 	"settings.aids.anatomyNote": "The parts a character is built from, each with its meaning, on a word's page and after a writing card. It needs a components pack (Japanese kanji ships with one).",
 	"settings.aids.anatomySun": "sun",
+	"settings.aids.caseColors": "Case colours",
+	"settings.aids.caseColorsNote": "The rows of a German noun's declension table in the colour of their case: nominative blue, genitive purple, dative orange, accusative yellow, each row named. On a word's page, where the dictionary gives the table.",
 	"settings.aids.genderColors": "Gender colours",
 	"settings.aids.genderColorsNote": "A German noun in the colour of its gender: der blue with a solid underline, die orange with a dashed one, das green with a dotted one. On a word's page, on the front of a card, in its article line and in the reader's popup, where the dictionary gives the article.",
 	"settings.aids.grammarDiagrams": "Grammar diagrams",

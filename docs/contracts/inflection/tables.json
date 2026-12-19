@@ -1,0 +1,391 @@
+{
+ "version": 1,
+ "rule": "inflection/tables",
+ "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go). The first four cases are the attrs the tool writes for its test sample (Go: tools/germanpacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
+ "cases": [
+  {
+   "name": "a noun's declension (both dative forms, in order)",
+   "word": "Haus",
+   "attrs": {
+    "declension": "{\"plural\":{\"accusative\":[\"die Häuser\"],\"dative\":[\"den Häusern\"],\"genitive\":[\"der Häuser\"],\"nominative\":[\"die Häuser\"]},\"singular\":{\"accusative\":[\"das Haus\"],\"dative\":[\"dem Haus\",\"dem Hause\"],\"genitive\":[\"des Hauses\"],\"nominative\":[\"das Haus\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "singular",
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "das Haus"
+        ],
+        [
+         "die Häuser"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "des Hauses"
+        ],
+        [
+         "der Häuser"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "dem Haus",
+         "dem Hause"
+        ],
+        [
+         "den Häusern"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "das Haus"
+        ],
+        [
+         "die Häuser"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": null,
+    "comparison": null
+   }
+  },
+  {
+   "name": "a verb's full present, imperative, participle and auxiliary",
+   "word": "gehen",
+   "attrs": {
+    "conjugation": "{\"auxiliary\":[\"sein\"],\"imperative\":{\"2p\":[\"geht!\"],\"2s\":[\"geh!\"]},\"participle\":[\"gegangen\"],\"present\":{\"1p\":[\"gehen\"],\"1s\":[\"gehe\"],\"2p\":[\"geht\"],\"2s\":[\"gehst\"],\"3p\":[\"gehen\"],\"3s\":[\"geht\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "gehe"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "gehst"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "geht"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "gehen"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "geht"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "gehen"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "geh!"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "geht!"
+       ]
+      }
+     ],
+     "participle": [
+      "gegangen"
+     ],
+     "auxiliary": [
+      "sein"
+     ]
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "the overview's ich, du, er present only",
+   "word": "machen",
+   "attrs": {
+    "conjugation": "{\"auxiliary\":[\"haben\"],\"participle\":[\"gemacht\"],\"present\":{\"1s\":[\"mache\"],\"2s\":[\"machst\"],\"3s\":[\"macht\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "mache"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "machst"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "macht"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "participle": [
+      "gemacht"
+     ],
+     "auxiliary": [
+      "haben"
+     ]
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "an adjective's comparison",
+   "word": "gut",
+   "attrs": {
+    "comparison": "{\"comparative\":[\"besser\"],\"superlative\":[\"am besten\"]}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": null,
+    "comparison": {
+     "comparative": [
+      "besser"
+     ],
+     "superlative": [
+      "am besten"
+     ]
+    }
+   }
+  },
+  {
+   "name": "tenses in table order, a plural-only noun",
+   "word": "x",
+   "attrs": {
+    "declension": "{\"plural\":{\"accusative\":[\"die Leute\"],\"dative\":[\"den Leuten\"],\"genitive\":[\"der Leute\"],\"nominative\":[\"die Leute\"]}}",
+    "conjugation": "{\"subjunctive-ii\":{\"1p\":[\"d\"],\"1s\":[\"a\"],\"2p\":[\"e\"],\"2s\":[\"b\"],\"3p\":[\"f\"],\"3s\":[\"c\"]},\"past\":{\"1s\":[\"ging\"]},\"present\":{\"1s\":[\"gehe\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "die Leute"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "der Leute"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "den Leuten"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "die Leute"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "gehe"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "ging"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "subjunctive-ii",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "a"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "b"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "c"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "d"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "e"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "f"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "participle": [],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "what does not parse is no table; unknown members are ignored",
+   "word": "x",
+   "attrs": {
+    "declension": "not json",
+    "conjugation": "{\"present\":{\"1s\":\"gehe\"},\"future\":{\"1s\":[\"x\"]}}",
+    "comparison": "[1,2]"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": null,
+    "comparison": null
+   }
+  },
+  {
+   "name": "an empty cell list and an unknown case or person are skipped",
+   "word": "x",
+   "attrs": {
+    "declension": "{\"singular\":{\"nominative\":[\"der Mann\"],\"vocative\":[\"o Mann\"],\"dative\":[]}}",
+    "conjugation": "{\"present\":{\"1s\":[\"bin\"],\"4s\":[\"x\"]},\"participle\":[\"gewesen\", 3]}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "singular"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "der Mann"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "bin"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "participle": [
+      "gewesen"
+     ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  }
+ ]
+}

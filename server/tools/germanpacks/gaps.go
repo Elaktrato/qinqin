@@ -18,10 +18,12 @@ import (
 //
 //	rank, word, parts of speech (comma separated), article line, IPA,
 //	irregular forms (kind:form, comma separated), German meanings
-//	("1) …" joined with " ¦ ")
+//	("1) …" joined with " ¦ "), inflection tables (the entry attrs of
+//	tables.go as one JSON object, "" when none)
 //
-// The fields never hold a tab or a line break (cleanText).
-const gapHeader = "rank\tword\tpos\tarticle\tipa\tforms\tmeanings"
+// The fields never hold a tab or a line break (cleanText; JSON escapes
+// both).
+const gapHeader = "rank\tword\tpos\tarticle\tipa\tforms\tmeanings\ttables"
 
 // maxGapSenses bounds the German meanings listed per gap.
 const maxGapSenses = 6
@@ -66,8 +68,14 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, rules *lemma.Table) ([]byte, 
 			}
 			meanings = append(meanings, k+") "+strings.ReplaceAll(s.gloss, "¦", "|"))
 		}
-		fmt.Fprintf(&buf, "%d\t%s\t%s\t%s\t%s\t%s\t%s\n", i+1, l.word, strings.Join(l.pos, ","), l.articleLine(), l.ipa,
-			strings.Join(forms, ","), strings.Join(meanings, " ¦ "))
+		tables := ""
+		if a := l.tableAttrs(); a != nil {
+			if b, err := json.Marshal(a); err == nil {
+				tables = string(b)
+			}
+		}
+		fmt.Fprintf(&buf, "%d\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n", i+1, l.word, strings.Join(l.pos, ","), l.articleLine(), l.ipa,
+			strings.Join(forms, ","), strings.Join(meanings, " ¦ "), tables)
 		n++
 	}
 	return buf.Bytes(), n
@@ -80,6 +88,7 @@ type gap struct {
 	pos                []string
 	forms              []formOf
 	meanings           string
+	tables             map[string]string // the entry attrs of its inflection tables
 }
 
 // readGaps parses gaps.tsv.
@@ -97,14 +106,19 @@ func readGaps(r io.Reader) ([]gap, error) {
 			continue
 		}
 		f := strings.Split(sc.Text(), "\t")
-		if len(f) != 7 {
-			return nil, fmt.Errorf("gaps: line %d has %d fields, want 7", line, len(f))
+		if len(f) != 8 {
+			return nil, fmt.Errorf("gaps: line %d has %d fields, want 8", line, len(f))
 		}
 		rank, err := strconv.Atoi(f[0])
 		if err != nil || f[1] == "" {
 			return nil, fmt.Errorf("gaps: line %d: bad rank or empty word", line)
 		}
 		g := gap{rank: rank, word: f[1], article: f[3], ipa: f[4], meanings: f[6]}
+		if f[7] != "" {
+			if err := json.Unmarshal([]byte(f[7]), &g.tables); err != nil {
+				return nil, fmt.Errorf("gaps: line %d: tables: %w", line, err)
+			}
+		}
 		if f[2] != "" {
 			g.pos = strings.Split(f[2], ",")
 		}
@@ -198,8 +212,12 @@ func aiLines(gaps []gap, answers io.Reader) ([]dictLine, aiStats, error) {
 		if g.ipa != "" {
 			rs = append(rs, dictReading{readingIPA, g.ipa})
 		}
-		for _, s := range senses {
-			lines = append(lines, dictLine{Written: g.word, Kind: "word", Readings: rs, Glosses: s})
+		for i, s := range senses {
+			line := dictLine{Written: g.word, Kind: "word", Readings: rs, Glosses: s}
+			if i == 0 && len(g.tables) > 0 {
+				line.Attrs = g.tables
+			}
+			lines = append(lines, line)
 			st.senses++
 		}
 		forms = append(forms, formLines(g.word, g.forms, senses[0][0])...)

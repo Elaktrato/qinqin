@@ -173,14 +173,20 @@ type jsonPack struct {
 }
 
 // jsonEntry is one entry of dictionary.json: a written form, its
-// optional traditional variant, kind, readings, and glosses.
+// optional traditional variant, kind, readings, glosses, and optional
+// attrs (a German word's inflection tables,
+// docs/contracts/inflection/tables.json).
 type jsonEntry struct {
-	Written  string        `json:"written"`
-	Trad     string        `json:"trad"`
-	Kind     string        `json:"kind"`
-	Readings []jsonReading `json:"readings"`
-	Glosses  []string      `json:"glosses"`
+	Written  string            `json:"written"`
+	Trad     string            `json:"trad"`
+	Kind     string            `json:"kind"`
+	Readings []jsonReading     `json:"readings"`
+	Glosses  []string          `json:"glosses"`
+	Attrs    map[string]string `json:"attrs"`
 }
+
+// maxJSONAttrBytes bounds one attr value of a dictionary.json entry.
+const maxJSONAttrBytes = 16 << 10
 
 // jsonReading is one pronunciation in a dictionary.json entry.
 type jsonReading struct {
@@ -200,6 +206,7 @@ func (e jsonEntry) toEntry() entry {
 		Kind:     e.Kind,
 		Readings: rs,
 		Glosses:  e.Glosses,
+		Attrs:    e.Attrs,
 	}
 }
 
@@ -224,6 +231,11 @@ func readJSONPack(dir string) ([]entry, error) {
 		for j, r := range e.Readings {
 			if strings.TrimSpace(r.Type) == "" || strings.TrimSpace(r.Value) == "" {
 				return nil, fmt.Errorf("%w: entry %d (%s) of %s: reading %d needs a type and a value", pack.ErrInvalidPack, i, e.Written, dir, j)
+			}
+		}
+		for k, v := range e.Attrs {
+			if strings.TrimSpace(k) == "" || strings.TrimSpace(v) == "" || len(v) > maxJSONAttrBytes {
+				return nil, fmt.Errorf("%w: entry %d (%s) of %s: attr %q needs a name and a value of at most %d bytes", pack.ErrInvalidPack, i, e.Written, dir, k, maxJSONAttrBytes)
 			}
 		}
 		for j, g := range e.Glosses {

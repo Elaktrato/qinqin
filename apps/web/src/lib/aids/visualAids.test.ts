@@ -11,7 +11,8 @@ describe('visual aids setting (#212)', () => {
 			'grammarDiagrams',
 			'wordMaps',
 			'pitchAccent',
-			'genderColors'
+			'genderColors',
+			'caseColors'
 		]);
 		expect(AID_DEFAULTS).toEqual({
 			pictures: true,
@@ -21,7 +22,8 @@ describe('visual aids setting (#212)', () => {
 			grammarDiagrams: true,
 			wordMaps: true,
 			pitchAccent: true,
-			genderColors: true
+			genderColors: true,
+			caseColors: true
 		});
 		expect(VISUAL_AIDS_KEY).toBe('visualAids');
 	});
@@ -42,7 +44,8 @@ describe('visual aids setting (#212)', () => {
 				grammarDiagrams: true,
 				wordMaps: true,
 				pitchAccent: true,
-				genderColors: true
+				genderColors: true,
+				caseColors: true
 			}
 		);
 	});
