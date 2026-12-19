@@ -55,6 +55,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   II and more), each with example sentences, Croatian translations and the fill-the-gap and word-order exercises. A
   server that installs German gets it with the other German packs. Written by AI and checked by AI reviewers acting
   as Croatian-speaking German teachers, not yet by a human native speaker or teacher; the Sources page says so.
+- **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
+  with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
+  Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
+  and in typed answers on reverse, cloze and dictation cards and in sentence dictation, so a Croatian keyboard can
+  answer. A reverse card of a German noun also takes the noun with its article (`das Haus`), and only the right one.
+  The device's offline search does the same.
+- **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
+  exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

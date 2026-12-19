@@ -2,6 +2,7 @@
 // How a typed answer is checked and marked, how replays count, the workspace setting and the playback rates.
 // The sound itself (clip or device voice, and the no-sound state) is the listening card's (./listening.ts).
 
+import { spelledOut } from '#lib/languages/typedSpelling.ts';
 import { parsePinyin } from '#lib/exercises/tones.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { SPEECH_RATE } from '#lib/native/speech.ts';
@@ -199,6 +200,19 @@ export function checkDictation(args: {
 	if (right !== undefined) {
 		const marks = markChars(typed, right.key);
 		return { verdict: 'right', grade: 3, answer: right.form, ...marks };
+	}
+	// German typed without ä ö ü ß (ae oe ue ss, typedSpelling.ts) is the written form: every character is right.
+	const spelled = spelledOut(typed, args.language);
+	const spelledRight = keyed.find(({ key }) => spelledOut(key, args.language) === spelled);
+	if (spelledRight !== undefined) {
+		const ok = (text: string): MarkedChar[] => [...text].map((char) => ({ char, mark: 'ok' }));
+		return {
+			verdict: 'right',
+			grade: 3,
+			answer: spelledRight.form,
+			typedMarks: ok(typed),
+			answerMarks: ok(spelledRight.key)
+		};
 	}
 	const marks = best ?? { answer: '', ...markChars(typed, '') };
 	if (isReading(typed, soundReadings(args.language, args.entry, args.pinned))) {

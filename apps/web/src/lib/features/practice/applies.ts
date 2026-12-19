@@ -11,6 +11,8 @@ const japanese = (language: string) => language === 'ja';
 // A language with a profile of its own (not the fallback): the segmenter and the voices know it.
 const profiled = (language: string) => profileOf(language).code !== '*';
 const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
+// Translation exercises: the languages the AI review is written for (Chinese, Japanese and German).
+const translated = (language: string) => chineseOrJapanese(language) || primary(language) === 'de';
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
@@ -24,7 +26,7 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	counters: japanese,
 	'counter-readings': japanese,
 	'look-alikes': chineseOrJapanese,
-	translation: chineseOrJapanese,
+	translation: translated,
 	'sentence-dictation': profiled,
 	// Tones are Mandarin's (as the tone pairs); the pitch accent is Japanese.
 	'hear-tones': hasToneSettings,

@@ -1,0 +1,130 @@
+package lang
+
+import (
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+)
+
+// The written spellings of a search query in an alphabetic language
+// (docs/contracts/offline/search.json, "spellings"; the device's copy is
+// apps/web/src/lib/offline/spellings.ts). A dictionary stores a word as it is
+// written, Haus with its capital and Straße with its ß, but a learner types
+// haus, or Strasse on a keyboard without ß. Search tries these spellings
+// after the query as typed: the query in lower case and capitalised, and in
+// German each ae, oe, ue and ss also as ä, ö, ü and ß (and ß as ss), the
+// way German is written without those letters. A Han language (zh, ja)
+// writes no case and gets none.
+
+// maxSpellings caps the spellings of one query: each transcription doubles
+// them, and a long query of many vowels must stay a short IN list.
+const maxSpellings = 32
+
+// maxPrefixes caps the spellings a written prefix search tries.
+const maxPrefixes = 8
+
+// MinWrittenPrefix is the fewest code points a query needs before search
+// also finds the words it begins.
+const MinWrittenPrefix = 2
+
+// germanTranscriptions are the spellings of the letters German writes
+// without them, in the order they are tried.
+var germanTranscriptions = [][2]string{{"ae", "ä"}, {"oe", "ö"}, {"ue", "ü"}, {"Ae", "Ä"}, {"Oe", "Ö"}, {"Ue", "Ü"}, {"ss", "ß"}, {"ß", "ss"}}
+
+// WrittenSpellings returns the other spellings a query may mean as a written
+// form in language, best first and without the query itself; none for a Han
+// language.
+func WrittenSpellings(language, query string) []string {
+	if ProfileOf(language).Script == ScriptHan || query == "" {
+		return nil
+	}
+	lower := strings.ToLower(query)
+	out := []string{}
+	add := func(s string) {
+		if s != query && !slices.Contains(out, s) && len(out) < maxSpellings {
+			out = append(out, s)
+		}
+	}
+	cased := []string{query, lower, capitalise(lower)}
+	for _, s := range cased {
+		add(s)
+	}
+	if primaryCode(language) != "de" {
+		return out
+	}
+	for _, s := range cased {
+		for _, t := range transcribe(s) {
+			add(t)
+		}
+	}
+	return out
+}
+
+// WrittenPrefixes returns the spellings whose written forms a query begins:
+// the query as typed, in lower case and capitalised (in German also with
+// its transcriptions), at most maxPrefixes; none for a Han language or a
+// query shorter than MinWrittenPrefix.
+func WrittenPrefixes(language, query string) []string {
+	if ProfileOf(language).Script == ScriptHan || utf8.RuneCountInString(query) < MinWrittenPrefix {
+		return nil
+	}
+	out := []string{query}
+	for _, s := range WrittenSpellings(language, query) {
+		if len(out) == maxPrefixes {
+			break
+		}
+		out = append(out, s)
+	}
+	return out
+}
+
+// capitalise upper-cases the first letter of s.
+func capitalise(s string) string {
+	r, n := utf8.DecodeRuneInString(s)
+	if n == 0 {
+		return s
+	}
+	return string(unicode.ToUpper(r)) + s[n:]
+}
+
+// transcribe returns every spelling of s with any of its German
+// transcriptions replaced, s itself first: each occurrence is kept or
+// replaced on its own, so Strasse gives Strasse and Straße, Fussgaenger
+// gives four.
+func transcribe(s string) []string {
+	out := []string{""}
+	for i := 0; i < len(s); {
+		var next []string
+		step := 0
+		for _, tr := range germanTranscriptions {
+			if strings.HasPrefix(s[i:], tr[0]) {
+				for _, o := range out {
+					next = append(next, o+tr[0], o+tr[1])
+				}
+				step = len(tr[0])
+				break
+			}
+		}
+		if step == 0 {
+			_, step = utf8.DecodeRuneInString(s[i:])
+			for j := range out {
+				out[j] += s[i : i+step]
+			}
+		} else {
+			out = next
+			if len(out) > maxSpellings {
+				out = out[:maxSpellings]
+			}
+		}
+		i += step
+	}
+	return out
+}
+
+// primaryCode is the lower-case primary subtag of a language code.
+func primaryCode(code string) string {
+	primary, _, _ := strings.Cut(strings.ToLower(strings.TrimSpace(code)), "-")
+	primary, _, _ = strings.Cut(primary, "_")
+	return primary
+}

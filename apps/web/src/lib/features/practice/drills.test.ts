@@ -63,4 +63,10 @@ describe('the drill registry', () => {
 		expect(DRILL_LANGUAGES['hear-pitch']('ja')).toBe(true);
 		expect(DRILL_LANGUAGES['hear-pitch']('zh')).toBe(false);
 	});
+
+	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
+		expect(availableDrillIds('de', null)).toEqual(['translation', 'sentence-dictation']);
+		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
+		expect(availableDrillIds('fr', null)).toEqual([]);
+	});
 });

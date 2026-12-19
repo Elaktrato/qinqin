@@ -1,9 +1,11 @@
 // Search over the kept dictionaries (#455, docs/contracts/offline/search.json): the server's tiers
-// (server/internal/lexicon/search.go) over the device database. In order: the exact written form; the exact plain
-// reading (the query normalised by the language pack, searchPlain.ts); a plain-reading prefix (bopomofo excluded),
-// each of the two led by the readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo);
-// a bopomofo prefix of the query as typed, lower case; the glosses. Within a tier: usually-kana entries with a
-// priority first, then priority, then entry id. An entry appears once, at its best tier.
+// (server/internal/lexicon/search.go) over the device database. In order: the exact written form; in an alphabetic
+// language its other spellings (spellings.ts: haus for Haus, Strasse for Straße); the exact plain reading (the query
+// normalised by the language pack, searchPlain.ts); in an alphabetic language the written forms the query begins (by
+// rank, then the shortest form); a plain-reading prefix (bopomofo excluded), the two reading tiers each led by the
+// readings that have the tones a Chinese query gives (`hao4` puts hào before hǎo); a bopomofo prefix of the query as
+// typed, lower case; the glosses. Within a tier: usually-kana entries with a priority first, then priority, then
+// entry id. An entry appears once, at its best tier.
 //
 // The gloss tier matches whole-word prefixes (owner ruling 4): the query must start a word of a gloss (`book` finds
 // "bookstore", `ookstore` finds nothing), where the server matches any substring. The screen says offline results
@@ -14,6 +16,7 @@ import { glossWords } from './chunks';
 import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
 import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
+import { writtenPrefixes, writtenSpellings } from './spellings';
 import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
 
 export interface OfflineSearchQuery {
@@ -101,6 +104,22 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 			.filter((e) => e.forms.some((f) => f.text === text))
 			.map((entry) => ({ entry, source: 'written' }))
 	);
+	// An alphabetic language's other spellings (haus for Haus, Strasse for Straße), after the form as typed.
+	const spellings = writtenSpellings(language, text);
+	if (spellings.length > 0 && out.length < limit) {
+		const found = (await Promise.all(spellings.map((s) => db.entriesByForm(s)))).flat();
+		tier(
+			found
+				.filter((e) => e.forms.some((f) => spellings.includes(f.text)))
+				.map((entry) => ({ entry, source: 'written' }))
+		);
+	}
+	// The written forms the query begins: after the exact readings, before the reading prefixes (the server's order).
+	let prefixPending = writtenPrefixes(language, text).length > 0;
+	const writtenPrefixTier = async () => {
+		prefixPending = false;
+		if (out.length < limit) await prefixTier(db, language, text, limit, out, seen, inScope);
+	};
 	const plain = searchPlain(language, text);
 	if (plain !== '' && out.length < limit) {
 		const exact = await db.entriesByPlain(plain);
@@ -110,12 +129,14 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 		// Every exact reading before the prefixes, the toned ones first in each (the server's order).
 		if (toned !== null) readingTier(exact, (r) => isExact(r) && toned(r, false));
 		if (out.length < limit) readingTier(exact, isExact);
+		if (prefixPending) await writtenPrefixTier();
 		if (out.length < limit) {
 			const prefixed = await db.entriesByPlainPrefix(plain, TIER_CAP);
 			if (toned !== null) readingTier(prefixed, (r) => isPrefix(r) && toned(r, true));
 			if (out.length < limit) readingTier(prefixed, isPrefix);
 		}
 	}
+	if (prefixPending) await writtenPrefixTier();
 	const lower = text.toLowerCase();
 	if (out.length < limit)
 		readingTier(
@@ -124,6 +145,45 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 		);
 	if (out.length < limit) tier(await glossTier(db, lower));
 	return out;
+}
+
+/**
+ * prefixTier: the entries with a written form one of the query's prefixes begins (writtenPrefixes), by rank, then
+ * the shortest such form, then id (the server's writtenPrefixTier); appended to out as the other tiers are.
+ */
+async function prefixTier(
+	db: OfflineDB,
+	language: string,
+	text: string,
+	limit: number,
+	out: OfflineHitId[],
+	seen: Set<number>,
+	inScope: (e: EntryRecord) => boolean
+): Promise<void> {
+	const prefixes = writtenPrefixes(language, text);
+	const shortest = new Map<number, { entry: EntryRecord; length: number }>();
+	for (const p of prefixes) {
+		for (const entry of await db.entriesByFormPrefix(p, TIER_CAP)) {
+			if (!inScope(entry)) continue;
+			for (const f of entry.forms) {
+				if (!f.text.startsWith(p)) continue;
+				const length = [...f.text].length;
+				const had = shortest.get(entry.id);
+				if (had === undefined || length < had.length) shortest.set(entry.id, { entry, length });
+			}
+		}
+	}
+	const ranked = [...shortest.values()].sort((a, b) => {
+		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
+		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;
+		return bk - ak || b.entry.pri - a.entry.pri || a.length - b.length || a.entry.id - b.entry.id;
+	});
+	for (const { entry } of ranked) {
+		if (out.length >= limit) return;
+		if (seen.has(entry.id)) continue;
+		seen.add(entry.id);
+		out.push({ id: entry.id, source: 'written' });
+	}
 }
 
 /**
