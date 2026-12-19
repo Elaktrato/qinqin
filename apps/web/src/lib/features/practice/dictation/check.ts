@@ -235,7 +235,8 @@ export function checkDictation(
 		const forms = [written];
 		const reading = span.token.reading === null ? '' : normaliseDictationText(span.token.reading);
 		if (reading !== '' && reading !== written) forms.push(reading);
-		// German typed without ä ö ü ß: ae oe ue ss (typedSpelling.ts).
+		// German typed without ä ö ü ß: ae oe ue ss (typedSpelling.ts). A word is one spelling or the other, not a mix
+		// (fußgaenger is not heard), since the typed text is aligned character by character as typed.
 		const spelled = spelledOut(written, language);
 		if (spelled !== written) forms.push(spelled);
 		return [{ index, weight: Array.from(written).length, forms: forms.map((f) => Array.from(f)) }];

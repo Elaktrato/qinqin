@@ -149,7 +149,9 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 
 /**
  * prefixTier: the entries with a written form one of the query's prefixes begins (writtenPrefixes), by rank, then
- * the shortest such form, then id (the server's writtenPrefixTier); appended to out as the other tiers are.
+ * the shortest such form, then id (the server's writtenPrefixTier); appended to out as the other tiers are. Each
+ * prefix reads at most TIER_CAP index hits in key order before ranking, where the server ranks every match: a very
+ * short prefix of a large dictionary can then rank differently, as in the plain-prefix tier.
  */
 async function prefixTier(
 	db: OfflineDB,

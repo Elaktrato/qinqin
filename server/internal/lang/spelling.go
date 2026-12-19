@@ -14,8 +14,9 @@ import (
 // haus, or Strasse on a keyboard without ß. Search tries these spellings
 // after the query as typed: the query in lower case and capitalised, and in
 // German each ae, oe, ue and ss also as ä, ö, ü and ß (and ß as ss), the
-// way German is written without those letters. A Han language (zh, ja)
-// writes no case and gets none.
+// way German is written without those letters. Only a language with a
+// profile of its own that is not Han gets them (alphabetic): zh and ja write
+// no case, and a language without a profile keeps the search as typed.
 
 // maxSpellings caps the spellings of one query: each transcription doubles
 // them, and a long query of many vowels must stay a short IN list.
@@ -36,7 +37,7 @@ var germanTranscriptions = [][2]string{{"ae", "ä"}, {"oe", "ö"}, {"ue", "ü"},
 // form in language, best first and without the query itself; none for a Han
 // language.
 func WrittenSpellings(language, query string) []string {
-	if ProfileOf(language).Script == ScriptHan || query == "" {
+	if !alphabetic(language) || query == "" {
 		return nil
 	}
 	lower := strings.ToLower(query)
@@ -66,7 +67,7 @@ func WrittenSpellings(language, query string) []string {
 // its transcriptions), at most maxPrefixes; none for a Han language or a
 // query shorter than MinWrittenPrefix.
 func WrittenPrefixes(language, query string) []string {
-	if ProfileOf(language).Script == ScriptHan || utf8.RuneCountInString(query) < MinWrittenPrefix {
+	if !alphabetic(language) || utf8.RuneCountInString(query) < MinWrittenPrefix {
 		return nil
 	}
 	out := []string{query}
@@ -77,6 +78,15 @@ func WrittenPrefixes(language, query string) []string {
 		out = append(out, s)
 	}
 	return out
+}
+
+// alphabetic reports whether language has a profile of its own that is not
+// Han (de, es, ko, ru): the languages whose case rules Go and the device's
+// JavaScript agree on. The fallback profile gets none (Turkish İ and Greek
+// final sigma lower-case differently in the two).
+func alphabetic(language string) bool {
+	p := ProfileOf(language)
+	return p.Code != "*" && p.Script != ScriptHan
 }
 
 // capitalise upper-cases the first letter of s.

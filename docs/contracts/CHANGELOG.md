@@ -10,8 +10,8 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **A `de` profile** (`languages/profiles.json`): German (any region) is a Latin-script language with spaces between
   words and the plain card kinds; with a profile of its own it gets sentence dictation (`drills/`), and translation
   exercises (`translation/`) are offered for it as for Chinese and Japanese.
-- **Written spellings in search** (`offline/search.json` `spellings`, new German cases): in any language but a Han
-  one, `GET /api/search` and the device's search also find the query's other written spellings (lower case,
+- **Written spellings in search** (`offline/search.json` `spellings`, new German cases): in a language with a profile
+  of its own that is not Han (de, es, ko, ru), `GET /api/search` and the device's search also find the query's other written spellings (lower case,
   capitalised; in German ae oe ue ss for ä ö ü ß and ß for ss) after the form as typed, and the written forms the
   query begins (from 2 code points, by rank then the shortest form) after the exact readings.
 - **German typed answers** (`cards/README.md`, "Typed answers in German"; new cases in `cards/dictation.json` and

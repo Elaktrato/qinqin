@@ -180,8 +180,8 @@ is verified and written; the old rows are deleted after the switch. A dictionary
 ## Device search
 
 A client searches its kept dictionaries when the server cannot be reached (`apps/web/src/lib/offline/search.ts`), with
-the server's tiers (`server/internal/lexicon/search.go`): the exact written form; in an alphabetic language (any
-profile but a Han one) its other spellings (`lang.WrittenSpellings`, ported in `spellings.ts`: lower case,
+the server's tiers (`server/internal/lexicon/search.go`): the exact written form; in an alphabetic language (a
+profile of its own that is not Han: de, es, ko, ru) its other spellings (`lang.WrittenSpellings`, ported in `spellings.ts`: lower case,
 capitalised, and in German ae oe ue ss as ä ö ü ß and ß as ss, so `haus` finds Haus and `Strasse` Straße); the exact
 plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); in an
 alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points; by rank, then the

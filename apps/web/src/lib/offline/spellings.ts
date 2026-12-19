@@ -22,6 +22,12 @@ const GERMAN_TRANSCRIPTIONS: readonly (readonly [string, string])[] = [
 	['ß', 'ss']
 ];
 
+/** alphabetic: a language with a profile of its own that is not Han (de, es, ko, ru), as the server's lang.alphabetic. */
+function alphabetic(language: string): boolean {
+	const p = profileOf(language);
+	return p.code !== '*' && p.script !== 'han';
+}
+
 const primary = (language: string) => language.trim().toLowerCase().split(/[-_]/)[0] ?? '';
 
 /** capitalise: the first letter upper-cased, as Go's unicode.ToUpper (one code point for one: ß stays ß). */
@@ -52,7 +58,7 @@ function transcribe(s: string): string[] {
 
 /** writtenSpellings: the other spellings a query may mean as a written form, best first, without the query itself. */
 export function writtenSpellings(language: string, query: string): string[] {
-	if (profileOf(language).script === 'han' || query === '') return [];
+	if (!alphabetic(language) || query === '') return [];
 	const lower = query.toLowerCase();
 	const out: string[] = [];
 	const add = (s: string) => {
@@ -67,6 +73,6 @@ export function writtenSpellings(language: string, query: string): string[] {
 
 /** writtenPrefixes: the spellings whose written forms a query begins (none for a Han language or a short query). */
 export function writtenPrefixes(language: string, query: string): string[] {
-	if (profileOf(language).script === 'han' || [...query].length < MIN_WRITTEN_PREFIX) return [];
+	if (!alphabetic(language) || [...query].length < MIN_WRITTEN_PREFIX) return [];
 	return [query, ...writtenSpellings(language, query)].slice(0, MAX_PREFIXES);
 }

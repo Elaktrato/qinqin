@@ -39,6 +39,7 @@ var spellingQueries = map[string][]string{
 	"es": {"casa", "Árbol"},
 	"zh": {"zhong"},
 	"ja": {"taberu"},
+	"fr": {"maison"},
 }
 
 var searchQueries = []searchCase{
@@ -119,7 +120,7 @@ func TestSearchFixture(t *testing.T) {
 		}
 	}
 	spellings := []map[string]any{}
-	for _, l := range []string{"de", "es", "zh", "ja"} {
+	for _, l := range []string{"de", "es", "zh", "ja", "fr"} {
 		for _, q := range spellingQueries[l] {
 			sp, pre := lang.WrittenSpellings(l, q), lang.WrittenPrefixes(l, q)
 			if sp == nil {
