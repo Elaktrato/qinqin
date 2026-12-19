@@ -2,7 +2,7 @@
 	// One question of the der/die/das drill: the German noun with its meaning, and der, die and das to choose from.
 	// After the pick the right article is marked and the dictionary's article line (das Haus, die Häuser) is shown.
 	// The noun takes its gender colour only after the answer, so the colour never gives the article away. The component
-	// stays mounted across items and resets itself on a new one.
+	// stays mounted across items; a pick counts only for its own item.
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import type { Article } from '#lib/aids/genders.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -15,16 +15,14 @@
 
 	const data = $derived(item.data as ArticleItemData);
 	const lang = studyLang('de');
-	let picked = $state<string | null>(null);
-
-	$effect(() => {
-		void item.key;
-		picked = null;
-	});
+	// The pick belongs to its item: when the next noun comes, the old pick stops counting in the same render (an effect
+	// would clear it one render late, with the new noun already coloured).
+	let chosen = $state<{ key: string; choice: string } | null>(null);
+	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
 
 	function pick(choice: string): void {
 		if (answered || picked !== null) return;
-		picked = choice;
+		chosen = { key: item.key, choice };
 		const right = isRight(data, choice);
 		onAnswer({ mode: 'choose', grade: right ? 3 : 1, extra: { given: choice } });
 	}

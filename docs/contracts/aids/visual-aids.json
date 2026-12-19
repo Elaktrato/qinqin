@@ -121,7 +121,8 @@
      "anatomy": false,
      "grammarDiagrams": false,
      "wordMaps": false,
-     "pitchAccent": false
+     "pitchAccent": false,
+     "genderColors": false
     }
    },
    "expect": {
@@ -132,7 +133,7 @@
     "grammarDiagrams": false,
     "wordMaps": false,
     "pitchAccent": false,
-    "genderColors": true
+    "genderColors": false
    }
   },
   {

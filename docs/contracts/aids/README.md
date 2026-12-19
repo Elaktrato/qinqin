@@ -202,5 +202,5 @@ text until it reads on the panel (`readableOn`, 4.5:1, as the tone colours). Col
 solid underline, die a dashed one, das a dotted one, kept in forced colours, and the gender's name ("masculine (der)")
 is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. Where:
 the headword of a word's page, the front of a vocab card, the reader popup's term, and the singular of an article line
-wherever readings are shown (`ToneText` with type `article`). The der/die/das drill never colours its question. Web:
+wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
 `apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`. Case colours wait for the inflection data.

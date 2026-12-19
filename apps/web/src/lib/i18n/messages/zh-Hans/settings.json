@@ -200,7 +200,7 @@
 	"settings.aids.anatomyMoon": "月亮",
 	"settings.aids.anatomyNote": "组成汉字的各个部件及其含义，显示在词语页面上和手写卡片之后。需要部件数据包（日语汉字已自带）。",
 	"settings.aids.anatomySun": "太阳",
-	"settings.aids.genderColors": "词性颜色",
+	"settings.aids.genderColors": "名词性别颜色",
 	"settings.aids.genderColorsNote": "德语名词以其语法性别的颜色显示：der 为蓝色加实线下划线，die 为橙色加虚线，das 为绿色加点线。显示在词语页面、卡片正面、冠词行和阅读器弹窗中（需词典提供冠词）。",
 	"settings.aids.grammarDiagrams": "语法图解",
 	"settings.aids.grammarDiagramsNote": "在语法课中把例句的各个成分画成带标注的方块（主语、谓语、宾语、助词），前提是该课有例句图解。",
