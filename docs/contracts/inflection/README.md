@@ -17,7 +17,9 @@ full present is read, the present of an entry whose overview table gave exactly 
 (ich, du, er/sie/es, in that order, a shared form kept twice: liest, liest) stands in. A tabled finite form carries
 only person, number, tense, `active`, `indicative` or `subjunctive-ii` tags: passives, Konjunktiv I, the pluperfect,
 the futures and any other row are not tabled; the imperative keeps only the du and ihr forms, and no passive form is
-kept. Alternative spellings are left out. Keys are sorted (Go's JSON), forms in the source's order.
+kept. Alternative spellings and an adjectival noun's strong, weak and mixed columns are left out. Each table comes from
+the word's first extract entry (part of speech or paradigm) that gives it, so homographs (der and die Kiefer,
+separable and inseparable umfahren) never mix. Keys are sorted (Go's JSON), forms in the source's order.
 
 The reader (`tables.json` `cases`, web `lib/entry/inflection.ts`): a value that is not a JSON object, or a member
 that should be a list and is not, is no table (`null`); an unknown member, number, case, tense or person is skipped,

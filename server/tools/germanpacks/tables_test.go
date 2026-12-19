@@ -140,3 +140,32 @@ func TestImperativeAndParticipleCells(t *testing.T) {
 		t.Errorf("got %s\nwant %s", got, want)
 	}
 }
+
+func TestHomographsAndAdjectivalNouns(t *testing.T) {
+	cell := func(form, art string, tags ...string) string {
+		return `{"form":"` + form + `","article":"` + art + `","tags":["` + strings.Join(tags, `","`) + `"]}`
+	}
+	full := func(sg, pl string) string {
+		var fs []string
+		for _, c := range tableCases {
+			fs = append(fs, cell(sg, "der", c, "singular"), cell(pl, "die", c, "plural"))
+		}
+		return strings.Join(fs, ",")
+	}
+	jsonl := `{"word":"Kiefer","lang_code":"de","pos":"noun","tags":["masculine"],"senses":[{"glosses":["Knochen"]}],"forms":[` + full("Kiefer", "Kiefer") + `]}
+{"word":"Kiefer","lang_code":"de","pos":"noun","tags":["feminine"],"senses":[{"glosses":["Baum"]}],"forms":[` + full("Kiefer", "Kiefern") + `]}
+{"word":"Angestellte","lang_code":"de","pos":"noun","tags":["masculine"],"senses":[{"glosses":["Arbeitnehmer"]}],"forms":[` +
+		cell("Angestellter", "", "nominative", "singular", "strong") + `,` + cell("Angestellte", "der", "nominative", "singular", "weak") + `]}
+`
+	lx, err := readExtract(strings.NewReader(jsonl), "hr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	// The first entry's table, never a mix of both (die Kiefern of the tree is not in the bone's plural).
+	if got := lx.lemmas["Kiefer"].tableAttrs()[attrDeclension]; strings.Contains(got, "Kiefern") || got == "" {
+		t.Errorf("Kiefer: %s", got)
+	}
+	if got := lx.lemmas["Angestellte"].tableAttrs(); got != nil {
+		t.Errorf("Angestellte: %v, want no table", got)
+	}
+}

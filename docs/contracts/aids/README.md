@@ -10,17 +10,17 @@ readings, glosses and cross-references, the grammar packs), plus one route for t
 ## The setting (`visual-aids.json`)
 
 The workspace-settings key `visualAids` (`settings/`): `{<aid>: boolean}` with the aids `pictures`, `toneColors`, `toneContour`,
-`anatomy`, `grammarDiagrams`, `wordMaps` (#276) and `pitchAccent` (#281). **Defaults: all on** (a picture shows only where an installed images
+`anatomy`, `grammarDiagrams`, `wordMaps` (#276), `pitchAccent` (#281), `genderColors` and `caseColors` (#429). **Defaults: all on** (a picture shows only where an installed images
 pack maps the word, anatomy only where a components pack has the character, tone colours only on pinyin, a grammar
 diagram only on an annotated example, a word map only where the word has related words, a pitch line only on a
-Japanese word an installed pitch pack has). Each switch is read alone: an absent
+Japanese word an installed pitch pack has, a gender colour only on a German noun with one article, a case colour only in
+a declension table). Each switch is read alone: an absent
 member, a non-boolean, an unknown member or a non-object value is the default (never an error); one exception: a
 stored `toneColors: false` with no stored `toneContour` reads as `toneContour: false` (before the contour had its
 own switch, `toneColors` drew both, so a learner who turned it off keeps seeing no tone marks). A client writes one
 switch at a time by merge patch (`{"visualAids": {"anatomy": false}}`) and keeps members it does not know. Because it is
-a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). Aids that
-are not built yet (gender and case colours; spec "Follow-ups") add a key
-when they are; an older client ignores it.
+a workspace setting it is synced with the workspace and part of a backup (a restore keeps unknown members). A new aid
+adds a key; an older client ignores it.
 
 ## Pictures
 

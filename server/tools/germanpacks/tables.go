@@ -23,6 +23,7 @@ const maxAttrBytes = 8 << 10
 var (
 	tableCases   = []string{"nominative", "genitive", "dative", "accusative"}
 	tableNumbers = []string{"singular", "plural"}
+	nounTags     = append(slices.Clone(tableCases), tableNumbers...)
 )
 
 // Tenses of a verb's conjugation table and the persons of each, in order.
@@ -31,12 +32,14 @@ var (
 	tablePersons = []string{"1s", "2s", "3s", "1p", "2p", "3p"}
 )
 
-// inflection collects a lemma's table cells while its entries are read.
+// inflection collects the table cells of one extract entry (one part of
+// speech of a word): homographs with another paradigm (separable and
+// inseparable umfahren, der and die Kiefer) are separate entries, and their
+// cells never mix.
 type inflection struct {
 	declension  map[string][]string // "<case>/<number>" → "das Haus", in order
 	conjugation map[string][]string // "<tense>/<person>" → "gehe"
-	overviews   [][]string          // per extract entry, its overview's person-less present forms as given (ich, du, er)
-	entryForms  []string            // the person-less present forms of the entry being read
+	overview    []string            // the overview's person-less present forms as given (ich, du, er; duplicates kept)
 	imperative  map[string][]string // "2s", "2p"
 	participle  []string
 	auxiliary   []string
@@ -133,7 +136,9 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 	has := func(t string) bool { return slices.Contains(tags, t) }
 	switch pos {
 	case "noun":
-		if has("alternative") || has("variant") {
+		// Only plain case and number cells: an adjectival noun's strong, weak and mixed
+		// columns (der Angestellte, ein Angestellter) and alternative spellings are not tabled.
+		if !onlyTags(tags, nounTags) {
 			return
 		}
 		for _, c := range tableCases {
@@ -173,7 +178,7 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 				addCell(&in.conjugation, t+"/"+p, form)
 			} else if t == "present" && len(tags) == 1 {
 				// As given, duplicates kept: du and er share a form in liest, kann, weiß.
-				in.entryForms = append(in.entryForms, form)
+				in.overview = append(in.overview, form)
 			}
 		}
 	case "adj":
@@ -227,14 +232,10 @@ func (in *inflection) conjugationTable() string {
 			t[tense] = col
 		}
 	}
-	if _, ok := t["present"]; !ok {
-		// Only an entry whose overview gave exactly ich, du, er: one with a variant (du heißt, heißest) is not placed.
-		for _, o := range in.overviews {
-			if len(o) == 3 {
-				t["present"] = map[string][]string{"1s": {o[0]}, "2s": {o[1]}, "3s": {o[2]}}
-				break
-			}
-		}
+	if _, ok := t["present"]; !ok && len(in.overview) == 3 {
+		// Only an overview of exactly ich, du, er: one with a variant (du heißt, heißest) is not placed.
+		o := in.overview
+		t["present"] = map[string][]string{"1s": {o[0]}, "2s": {o[1]}, "3s": {o[2]}}
 	}
 	if len(in.imperative) > 0 {
 		t["imperative"] = in.imperative
@@ -277,32 +278,30 @@ func encodeTable(v any) string {
 	return string(b)
 }
 
-// tableAttrs are the attrs of a lemma: its declension, conjugation and
-// comparison, each when the extract gives it; nil when none.
-func (l *headword) tableAttrs() map[string]string {
-	out := map[string]string{}
-	if s := l.infl.declensionTable(); s != "" {
-		out[attrDeclension] = s
+// addTables keeps the tables of one extract entry of l: a table kind the
+// lemma already has from an earlier entry (its first part of speech or
+// paradigm) is not replaced.
+func (l *headword) addTables(in *inflection) {
+	for k, v := range map[string]string{
+		attrDeclension:  in.declensionTable(),
+		attrConjugation: in.conjugationTable(),
+		attrComparison:  in.comparisonTable(),
+	} {
+		if v == "" {
+			continue
+		}
+		if l.tables == nil {
+			l.tables = map[string]string{}
+		}
+		if _, have := l.tables[k]; !have {
+			l.tables[k] = v
+		}
 	}
-	if s := l.infl.conjugationTable(); s != "" {
-		out[attrConjugation] = s
-	}
-	if s := l.infl.comparisonTable(); s != "" {
-		out[attrComparison] = s
-	}
-	if len(out) == 0 {
-		return nil
-	}
-	return out
 }
 
-// endEntry closes the extract entry whose forms were just added.
-func (in *inflection) endEntry() {
-	if len(in.entryForms) > 0 {
-		in.overviews = append(in.overviews, in.entryForms)
-		in.entryForms = nil
-	}
-}
+// tableAttrs are the attrs of a lemma: its declension, conjugation and
+// comparison, each from the first extract entry that gives it; nil when none.
+func (l *headword) tableAttrs() map[string]string { return l.tables }
 
 // tableReport shows the tables of a few common lemmas and how many lemmas
 // have each table, for the build report.
