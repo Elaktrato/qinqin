@@ -33,6 +33,28 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for
   (marked as AI-made on the Sources page), a frequency list for starter decks, Tatoeba example sentences with Croatian
   translations, and lookup rules that find *machte* under *machen*. German workspaces show the German flag.
+- **German in the reader and the browser add-on.** A German workspace can now import texts, web pages, epubs and
+  Project Gutenberg books, and the reader and the add-on look German up word by word: a capital at the start of a
+  sentence still finds the word (Der → der), inflected forms find the dictionary form with the German lemmatizer
+  (Kindern → Kind), a compound the dictionary lacks is shown as its parts (Hundehütte → Hund + Hütte), and a word is
+  never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
+  Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
+  whole-word lookups; Chinese and Japanese are unchanged.
+- **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
+  server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
+  and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
+  `QINQIN_SEED_MEANINGS`) decide it without asking, and an image built with `--build-arg DATA_LANGUAGES=...` only
+  downloads those languages' packs. Existing servers are not affected.
+- **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
+  shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
+  choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for
+  the journal's AI. Translated and reviewed by AI agents acting as native teachers; no person has reviewed it yet
+  (`docs/i18n/hr/`).
+- **German grammar explained in Croatian.** A new grammar pack, `de-grammar-hr`, teaches German to Croatian speakers:
+  109 lessons from ≈ A1 to ≈ B2 (cases, word order, the Perfekt, subordinate clauses, the passive, Konjunktiv I and
+  II and more), each with example sentences, Croatian translations and the fill-the-gap and word-order exercises. A
+  server that installs German gets it with the other German packs. Written and checked by AI, not yet by a native
+  speaker or teacher; the Sources page says so.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -40,6 +62,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   count on **Study all** stay put while they are worked out again, and the app keeps Home's last numbers for each of
   your recent workspaces (not only the last one), so after a restart, switching to another workspace shows its streak,
   goal and summary at once instead of an empty page that fills in.
+- **Fast keys in a study session grade the right cards.** A reveal or grade key pressed while the last grade was
+  still saving was dropped, so with quick typing every later grade landed one card off. Such keys now wait and go to
+  the next cards in order; after a grade that fails to save they are dropped with it.
+- **The Docker image reports its commit as the app version** (problem reports, the offline cache's name) instead of
+  `nogit`: the image's web build takes it from the `COMMIT` build argument.
+- **A toned pinyin search over many results says what it checked.** `shi4shi2` showed its 2 matches under "Showing the
+  first 50 results"; it now says only the first 50 dictionary results were checked for that reading.
+- **Smaller fixes:** pages no longer shift sideways when their scrollbar appears; the Server admin totals keep their
+  space while they load, so the tiles below do not move under the pointer; the reader's tab titles and the Graded
+  readers tab are translated; the journal editor no longer shows a stray character count under the review count;
+  the Japanese flag keeps a visible edge on light themes.
 
 - **Leech rescue.** A card you keep failing can now get something other than more reviews: **Rescue it** after the
   leech line in a session, or the leech's panel in the card browser, offers a memory hook written by your AI provider
@@ -177,7 +210,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   settings) instead of always in English.
 - **AI explanations start in your interface language.** Until you choose an explanation language in the journal's
   settings, the journal, translation practice and **Check my understanding** explain in your interface language
-  (German, Spanish, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
+  (German, Spanish, Croatian, Japanese or Simplified Chinese when the interface is in one of them) instead of English. A language you chose stays.
 - **German: one word for each thing.** The German interface now always says „API-Schlüssel“ (no more
   „KI-Schlüssel“), and an account that was turned off, by an administrator or for being unused, is always „gesperrt“
   (the inactivity steps, their log lines and the e-mails used to say „deaktiviert“).

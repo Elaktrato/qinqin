@@ -5562,6 +5562,46 @@
 				],
 				"type": "object"
 			},
+			"FirstSeedAnswer": {
+				"properties": {
+					"state": {
+						"type": "string"
+					},
+					"languages": {
+						"items": {
+							"$ref": "#/components/schemas/SeedLanguage"
+						},
+						"type": "array"
+					},
+					"meanings": {
+						"items": {
+							"$ref": "#/components/schemas/SeedMeaning"
+						},
+						"type": "array"
+					},
+					"progress": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/SeedProgress"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"failed": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"state",
+					"languages",
+					"meanings",
+					"progress",
+					"failed"
+				],
+				"type": "object"
+			},
 			"Fix": {
 				"properties": {
 					"command": {
@@ -12508,6 +12548,66 @@
 					"lastSeenAt",
 					"tokens",
 					"tokenNextExpiry"
+				],
+				"type": "object"
+			},
+			"SeedLanguage": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"packs",
+					"bytes"
+				],
+				"type": "object"
+			},
+			"SeedMeaning": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"languages": {
+						"items": {
+							"type": "string"
+						},
+						"type": "array"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"languages",
+					"packs",
+					"bytes"
+				],
+				"type": "object"
+			},
+			"SeedProgress": {
+				"properties": {
+					"done": {
+						"type": "number"
+					},
+					"total": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"done",
+					"total"
 				],
 				"type": "object"
 			},
@@ -24397,6 +24497,97 @@
 					"admin"
 				],
 				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/setup/languages": {
+			"get": {
+				"description": "Serves GET /api/admin/setup/languages: the state of the first-start seed (waiting for the administrator's languages, running, done or off), the study and meaning languages the bundled packs offer with their size on disk, and a running seed's progress in packs.",
+				"operationId": "get_api_admin_setup_languages",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FirstSeedAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The state of the first-start seed…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"post": {
+				"description": "Serves POST /api/admin/setup/languages {languages, meanings}: on a server waiting for its languages, installs the bundled packs of the study languages named (at least one, each offered) with the dictionaries in the meaning languages named besides English, in the background; audited packs_seeded. Answers 202 with the state; 409 seed_running while a seed runs, nothing_to_seed when the server is not waiting.",
+				"operationId": "post_api_admin_setup_languages",
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"languages": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									},
+									"meanings": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/FirstSeedAnswer"
+								}
+							}
+						},
+						"description": "Accepted"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "On a server waiting for its languages, installs the bundled packs of the study languages named…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin-signed-in",
 				"x-qinqin-owner": "admin"
 			}
 		},
@@ -41123,7 +41314,7 @@
 		},
 		"/api/library/upload": {
 			"post": {
-				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be zh or ja and the workspace's (422 otherwise).",
+				"description": "Serves POST /api/library/upload: the multipart \"file\" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the \"workspace\" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the \"language\" form field only when the epub declares none; it must be the workspace's (422 otherwise).",
 				"operationId": "post_api_library_upload",
 				"responses": {
 					"201": {
@@ -41165,7 +41356,7 @@
 		},
 		"/api/lookup": {
 			"get": {
-				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing.",
+				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, \"Alphabetic languages\").",
 				"operationId": "get_api_lookup",
 				"parameters": [
 					{
@@ -44005,7 +44196,7 @@
 		},
 		"/api/segment/at": {
 			"get": {
-				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400.",
+				"description": "Serves GET /api/segment/at?lang=&text=&offset= with the longest dictionary match starting at the code-point offset, as {\"match\": Match|null}, for a signed-in caller. lang and text are required and offset must be an integer, otherwise 400. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the match is the word (or compound part) holding the offset, which may start before it.",
 				"operationId": "get_api_segment_at",
 				"parameters": [
 					{

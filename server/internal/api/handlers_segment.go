@@ -27,7 +27,9 @@ func segmentable(language string) bool {
 // handleSegmentAt serves GET /api/segment/at?lang=&text=&offset= with the
 // longest dictionary match starting at the code-point offset, as
 // {"match": Match|null}, for a signed-in caller. lang and text are required
-// and offset must be an integer, otherwise 400.
+// and offset must be an integer, otherwise 400. At a Latin, Greek or Cyrillic
+// letter outside Chinese and Japanese the match is the word (or compound
+// part) holding the offset, which may start before it.
 func (s *dictAPI) handleSegmentAt(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return

@@ -527,10 +527,21 @@ func TestSeedStateAndPins(t *testing.T) {
 	}
 	in.root = []string{root}
 	expect(t, in.run(), doctor.CheckSeedMissing, "missing:warning")
+	// The first start installed another language: this pack is not missed.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_seed_choice', '{"languages":["xx"],"meanings":[]}')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "ok:ok")
+	// Waiting for the first administrator's languages.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_auto_seed', 'waiting')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "waiting:warning")
+	in.exec(`DELETE FROM server_meta WHERE key IN ('packs_seed_choice', 'packs_auto_seed')`)
 	importPack(t, in.db, dict)
 	expect(t, in.run(), doctor.CheckSeedMissing, "ok:ok")
 	in.exec(`UPDATE dictionaries SET version = '0' WHERE pack_id = 'dbtest-dict'`)
 	expect(t, in.run(), doctor.CheckSeedMissing, "outdated:warning")
+	// Installed though another language was chosen: still checked for drift.
+	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_seed_choice', '{"languages":["xx"],"meanings":[]}')`)
+	expect(t, in.run(), doctor.CheckSeedMissing, "outdated:warning")
+	in.exec(`DELETE FROM server_meta WHERE key = 'packs_seed_choice'`)
 	in.exec(`INSERT INTO server_meta (key, value) VALUES ('packs_auto_seed', 'running')`)
 	expect(t, in.run(), doctor.CheckSeedMissing, "unfinished:warning", "outdated:warning")
 

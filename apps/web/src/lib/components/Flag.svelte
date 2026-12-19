@@ -47,7 +47,19 @@
 	{:else if kind === 'jp'}
 		<rect width="30" height="20" fill="#ffffff" />
 		<circle cx="15" cy="10" r="6" fill="#bc002d" />
-		<rect x="0.5" y="0.5" width="29" height="19" fill="none" stroke="#000" stroke-opacity="0.2" />
+		<!-- The white field's edge: a full pixel at any size, firm enough that on a light panel the flag is not a lone
+		     red dot (at 16 px a 0.2 hairline vanished). -->
+		<rect
+			x="0.5"
+			y="0.5"
+			width="29"
+			height="19"
+			fill="none"
+			stroke="#000"
+			stroke-opacity="0.35"
+			stroke-width="1"
+			vector-effect="non-scaling-stroke"
+		/>
 	{:else if kind === 'es'}
 		<rect width="30" height="20" fill="#aa151b" />
 		<rect y="5" width="30" height="10" fill="#f1bf00" />

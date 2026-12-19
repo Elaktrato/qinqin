@@ -154,6 +154,27 @@ written forms only. Two rules outside the table stay with the language code (the
 display, not lemmatization): which letters can start a word (Latin letters never in zh/ja) and that a
 Japanese form match shows the matched written form as the headword.
 
+## Alphabetic languages (word mode)
+
+Text in an alphabet that writes spaces between inflected words — a letter of the Latin, Greek or Cyrillic script —
+is read **a whole word at a time** in every language but Chinese and Japanese (`server/internal/lookup/words.go`;
+German is the first, with the `de-lemma` table). Han, kana and Hangul keep the prefix rules above.
+
+- **The word** around an offset: the run of letters and combining marks holding it, a hyphen (`-`, U+2011) between
+  two of them included (`E-Mail-Adresse`); at most **48** code points (`MaxWordRunes`, the web's `LOOKUP_WORD`). A
+  lookup at any offset of the word answers for the word, so the web sends the word and the offset in it.
+- **A whole match**: the prefixes of the word from its start are probed longest first, each as written, then in
+  lower case, then capitalised (`Der` → `der`, `ZIMMER` → `Zimmer`), each spelling followed by its deinflections. The
+  word matches only by a probe of its full length — never `Kinder` inside `Kindergarten`. A spelling other than the
+  written one ranks after the written one right after the matched length (`Essen` the noun before `essen`).
+- **A compound**: a word of at most **32** code points (`MaxCoverRunes`) that matches nothing whole is read as the
+  fewest parts of at least **3** code points (`MinPartRunes`), each a whole match of its text (so a part's
+  deinflection drops a linking element: `Hunde|hütte` → `Hund`, `Hütte`; `Arbeits|zimmer` → `Arbeit`), hyphens between
+  parts skipped; on a tie the longer first part. A word the parts do not cover (`beinahe`: `Bein` + `ahe`) stays
+  unmatched. A lookup answers the part under its offset; segmentation (`/api/segment`) gives each part as a token.
+- **Bounds**: as for any window above; the probes of a word are one window. Segmentation prefetches whole words
+  only; a compound's parts are read when a word matches nothing whole.
+
 ## Ranking keys and the boundary rule
 
 Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **expression

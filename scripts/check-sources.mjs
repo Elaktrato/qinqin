@@ -61,6 +61,7 @@ import { oflCopyright } from './fonts/faces.mjs';
 export const PROJECT_PACKS = [
 	'zh-grammar',
 	'ja-grammar',
+	'de-grammar-hr',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',

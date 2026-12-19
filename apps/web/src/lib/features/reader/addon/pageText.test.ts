@@ -39,11 +39,17 @@ describe('cutSentence', () => {
 			start: 5
 		});
 	});
-	it('looks nothing up on punctuation, white space, Latin or digits', () => {
+	it('looks nothing up on punctuation, white space or digits', () => {
 		expect(cutSentence(runs('猫。'), 0, 1)).toBeNull();
 		expect(cutSentence(runs('猫 です'), 0, 1)).toBeNull();
-		expect(cutSentence(runs('Hello 猫'), 0, 1)).toBeNull();
 		expect(cutSentence(runs('2026年'), 0, 0)).toBeNull();
+	});
+	it('cuts around a Latin letter: the page does not know the language, the frame checks it', () => {
+		expect(cutSentence(runs('Der Hund schläft. Die Katze nicht.'), 0, 5)).toEqual({
+			sentence: 'Der Hund schläft.',
+			offset: 5,
+			start: 0
+		});
 	});
 	it('is null outside the runs', () => {
 		expect(cutSentence(runs('猫'), 0, 1)).toBeNull();

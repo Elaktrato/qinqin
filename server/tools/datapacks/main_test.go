@@ -15,6 +15,8 @@ import (
 	"strings"
 	"sync/atomic"
 	"testing"
+
+	"qinqin/internal/seedchoice"
 )
 
 // writePack writes a small pack directory id under root with the given
@@ -169,8 +171,8 @@ func TestExtractRefusesLinksAndStrayMembers(t *testing.T) {
 }
 
 func TestLockRoundTripAndValidation(t *testing.T) {
-	e := entry{ID: "cedict", Version: "2026-11-11", Bytes: 10, SHA256: strings.Repeat("a", 64), URL: "https://github.com/o/r/releases/download/data-2026-12-15/cedict.zip"}
-	b := entry{ID: "a-pack", Version: "v 1", Bytes: 1, SHA256: strings.Repeat("0", 64), URL: "https://example.org/a-pack.zip"}
+	e := entry{ID: "cedict", Version: "2026-11-11", Bytes: 10, SHA256: strings.Repeat("a", 64), URL: "https://github.com/o/r/releases/download/data-2026-12-15/cedict.zip", Language: "zh", Gloss: "-"}
+	b := entry{ID: "a-pack", Version: "v 1", Bytes: 1, SHA256: strings.Repeat("0", 64), URL: "https://example.org/a-pack.zip", Language: "ja,zh", Gloss: "de"}
 	got, err := parseLock(formatLock([]entry{e, b}), "lock")
 	if err != nil {
 		t.Fatal(err)
@@ -186,6 +188,10 @@ func TestLockRoundTripAndValidation(t *testing.T) {
 		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: "http://example.org/cedict.zip"},
 		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: "https://example.org/jmdict.zip"},
 		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: "https://u:p@example.org/cedict.zip"},
+		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: e.URL, Language: "", Gloss: "-"},
+		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: e.URL, Language: "ZH", Gloss: "-"},
+		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: e.URL, Language: "zh,", Gloss: "-"},
+		{ID: "cedict", Version: "1", Bytes: 1, SHA256: e.SHA256, URL: e.URL, Language: "zh", Gloss: ""},
 	}
 	for _, x := range bad {
 		if err := x.validate(); err == nil {
@@ -232,7 +238,7 @@ func published(t *testing.T, id, version string) (*release, *httptest.Server, en
 	rel := &release{files: map[string][]byte{id + ".zip": z}}
 	srv := httptest.NewTLSServer(rel)
 	t.Cleanup(srv.Close)
-	return rel, srv, entry{ID: id, Version: version, Bytes: int64(len(z)), SHA256: sha(z), URL: srv.URL + "/data-2026-12-15/" + id + ".zip"}
+	return rel, srv, entry{ID: id, Version: version, Bytes: int64(len(z)), SHA256: sha(z), URL: srv.URL + "/data-2026-12-15/" + id + ".zip", Language: "-", Gloss: "-"}
 }
 
 func TestFetchDownloadsChecksAndKeepsCurrentPacks(t *testing.T) {
@@ -464,6 +470,42 @@ func TestFetchKeepsALocalChangeUnderTheSamePin(t *testing.T) {
 	}
 	if !strings.Contains(log.String(), "changed locally") || rel.requests.Load() != n {
 		t.Errorf("log = %q, requests %d -> %d", log.String(), n, rel.requests.Load())
+	}
+}
+
+func TestFetchKeepsTheChosenLanguages(t *testing.T) {
+	zh := entry{Language: "zh", Gloss: "-"}
+	de := entry{Language: "zh", Gloss: "de"}
+	ja := entry{Language: "ja", Gloss: "-"}
+	none := entry{Language: "-", Gloss: "-"}
+	both := entry{Language: "ja,zh", Gloss: "-"}
+	c := seedchoice.Choice{Languages: []string{"zh"}}
+	for _, tc := range []struct {
+		e    entry
+		want bool
+	}{{zh, true}, {de, false}, {ja, false}, {none, true}, {both, true}} {
+		if got := tc.e.wanted(c); got != tc.want {
+			t.Errorf("%+v wanted = %v", tc.e, got)
+		}
+	}
+	if c.Meanings = []string{"de"}; !de.wanted(c) {
+		t.Error("German meanings were picked")
+	}
+	// A choice that keeps nothing downloads nothing (the URLs are never reached).
+	root := t.TempDir()
+	lock := filepath.Join(root, "plugins", "data", lockName)
+	os.MkdirAll(filepath.Dir(lock), 0o755)
+	pinned := entry{ID: "cedict", Version: "1", Bytes: 1, SHA256: strings.Repeat("a", 64), URL: "https://example.invalid/cedict.zip", Language: "zh", Gloss: "-"}
+	os.WriteFile(lock, formatLock([]entry{pinned}), 0o644)
+	var log bytes.Buffer
+	if err := run(context.Background(), []string{"fetch", "--root", root, "--languages", "ja"}, &log); err != nil {
+		t.Fatalf("fetch: %v", err)
+	}
+	if !strings.Contains(log.String(), "0 of 1") {
+		t.Errorf("log = %q", log.String())
+	}
+	if err := run(context.Background(), []string{"fetch", "--root", root, "--languages", "j;a"}, io.Discard); err == nil {
+		t.Error("a bad language passed")
 	}
 }
 

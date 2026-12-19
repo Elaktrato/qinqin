@@ -11,6 +11,7 @@ import (
 	"net/url"
 	"os"
 	"reflect"
+	"slices"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -450,5 +451,21 @@ func TestSearchRanksBeforeTruncating(t *testing.T) {
 	}
 	if n := len(cat.search(normalize("月"), "", 100)); n != 4 {
 		t.Errorf("search all = %d hits, want 4", n)
+	}
+}
+
+// TestGutenbergGermanWorks: German texts are in the catalog for German
+// workspaces, by search and by assortment.
+func TestGutenbergGermanWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"5200", "Text", "2005-08-17", "Die Verwandlung", "de", "Kafka, Franz, 1883-1924", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "verwandlung", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "5200" || rs[0].Language != "de" {
+		t.Fatalf("Search(verwandlung) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "de", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "5200" {
+		t.Fatalf("Browse(de) = %+v, %v", rs, err)
 	}
 }

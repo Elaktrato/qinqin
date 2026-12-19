@@ -12,6 +12,7 @@ import (
 	"strings"
 
 	"qinqin/internal/intake"
+	"qinqin/internal/lang"
 	"qinqin/internal/library"
 	"qinqin/internal/library/epub"
 )
@@ -64,15 +65,15 @@ func parseWorkspaceID(raw string) (int64, bool) {
 	return id, err == nil && id > 0
 }
 
-// epubLanguage maps a language tag to a supported language code.
+// epubLanguage maps a language tag to its primary subtag (zh of zh-CN,
+// de of de_AT); "" for an empty or malformed tag.
 func epubLanguage(tag string) string {
-	tag = strings.ToLower(strings.TrimSpace(tag))
-	for _, code := range []string{"zh", "ja"} {
-		if tag == code || strings.HasPrefix(tag, code+"-") || strings.HasPrefix(tag, code+"_") {
-			return code
-		}
+	code, ok := lang.ValidCode(tag)
+	if !ok {
+		return ""
 	}
-	return ""
+	primary, _, _ := strings.Cut(code, "-")
+	return primary
 }
 
 // handleUploadBook serves POST /api/library/upload: the multipart
@@ -80,8 +81,7 @@ func epubLanguage(tag string) string {
 // library of the caller's workspace named by the "workspace" field
 // (required; 404 when it is not the caller's). The book's language is
 // the epub's dc:language, or the "language" form field only when the
-// epub declares none; it must be zh or ja and the workspace's (422
-// otherwise).
+// epub declares none; it must be the workspace's (422 otherwise).
 func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 	u := userOf(r)
 	up, err := intake.Receive(w, r, intake.Epub, "")
@@ -133,9 +133,9 @@ func (s *studyAPI) handleUploadBook(w http.ResponseWriter, r *http.Request) {
 		language = epubLanguage(formField(up, r, "language"))
 	}
 	if language == "" {
-		msg := "language must be zh or ja"
+		msg := "language must be a language code"
 		if declared {
-			msg = "the epub's language must be zh or ja"
+			msg = "the epub's language must be a language code"
 		}
 		writeError(w, http.StatusUnprocessableEntity, "invalid_request", msg+".")
 		return

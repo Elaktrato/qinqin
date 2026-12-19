@@ -91,6 +91,7 @@ export async function submitGrade(
 
 	c.gradeError = '';
 	c.grading = true;
+	let moved = false;
 	try {
 		const step = await applyGrade({
 			queue: c.queue,
@@ -215,8 +216,12 @@ export async function submitGrade(
 		// Screen readers hear the new card; keyboard users keep Space/Enter.
 		await tick();
 		c.focusNewCard();
+		moved = true;
 	} finally {
 		c.grading = false;
+		// The keys pressed while this grade saved go to the next card (the controller replays them once it shows);
+		// after a grade that did not save they are not meant for the cards after it.
+		if (!moved) c.heldKeys = [];
 	}
 }
 

@@ -5,6 +5,36 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German in the reader and the add-on (contract 225)
+
+- **Alphabetic words are looked up whole** (`lemma/README.md`, "Alphabetic languages"): in any language but `zh` and
+  `ja`, `/api/lookup`, `/api/segment/at` and `/api/segment` read a Latin, Greek or Cyrillic word whole (as written,
+  lower case or capitalised, deinflected) or as a compound's parts, never by a prefix. `/api/lookup` and
+  `/api/segment/at` answer for the word around `offset`, so a client sends the whole word (`LOOKUP_WORD` = 48 code
+  points) with the offset in it.
+- **Word characters** (`reader/coverage.json`): in any language but `zh` and `ja` every letter is a word character,
+  for tokens, unmatched runs and highlighting; a new German case.
+- **Imports** (`library/import.json` `language`): a text with letters and no Han or kana is the workspace's when the
+  workspace's language is neither Chinese nor Japanese (cases with `workspace`). `POST /api/library/upload` takes an
+  epub in any language that is the workspace's. Project Gutenberg lists German works (`gutenberg` languages
+  `zh, ja, de`).
+
+## The server's languages at the first start (contract 224)
+
+- **`GET` and `POST /api/admin/setup/languages`** (admin; `auth/permissions.json`): the state of the first-start seed
+  (`waiting` for the first administrator's languages, also after a failed seed; `running` with `progress` in packs while an install from Setup runs; `done`; `off`, also when `QINQIN_SEED_LANGUAGES` decides), the study
+  languages and the meaning languages besides English the bundled packs offer with their size, and the pick
+  `{languages, meanings}` (202; `409 seed_running`, `409 nothing_to_seed` when the server does not wait). Audited
+  `packs_seeded`. A fresh server without `QINQIN_SEED_LANGUAGES` installs nothing until then.
+- **Health check `seed.missing`** has the code `waiting` (warning; `health/report.json`).
+
+## Croatian (contract 223)
+
+- **`hr` is an explanation language** (`journal/entries.json` `explanationLanguages`, server
+  `journal.ExplanationLanguages`): the journal, translation practice and the comprehension check accept
+  `explanationLanguage: "hr"`, and with nothing stored a Croatian interface defaults to it. The interface catalogues
+  now include `hr` (`interfaceLanguages`, `i18n/README.md`).
+
 ## The dictionary needs a session (contract 222)
 
 - **Thirteen dictionary reads are no longer public** (`auth/permissions.json`, `access: user`): `GET /api/entries/{id}`,

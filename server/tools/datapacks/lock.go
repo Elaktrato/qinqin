@@ -12,6 +12,8 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+
+	"qinqin/internal/seedchoice"
 )
 
 // lockName is the pinned list of the packs shipped as release assets, in the
@@ -23,17 +25,38 @@ const lockName = "remote-packs.tsv"
 const lockHeader = `# The large bundled data packs (#421): each is published as a zip on a GitHub release, pinned here by its
 # size and SHA-256. Written by ` + "`go run ./tools/datapacks pack`" + ` (from server/), never edited by hand.
 # Download and check them with ` + "`make data`" + ` (or ` + "`go run ./tools/datapacks fetch`" + `); docs/wiki/Data-and-licences.md.
-# id	version	bytes	sha256	url
+# The language is the pack's study language (several: comma-separated; - for none), the gloss the language of its
+# meanings (- for English): fetch --languages and --meanings download only the chosen languages' packs.
+# id	version	bytes	sha256	url	language	gloss
 `
 
 // entry is one pinned pack: its id (the directory and the zip's top folder),
-// the version its manifest states, and the archive's size, SHA-256 and URL.
+// the version its manifest states, the archive's size, SHA-256 and URL, and
+// the manifest's language (pinLanguage) and meaning language (pinGloss).
 type entry struct {
-	ID      string
-	Version string
-	Bytes   int64
-	SHA256  string
-	URL     string
+	ID       string
+	Version  string
+	Bytes    int64
+	SHA256   string
+	URL      string
+	Language string
+	Gloss    string
+}
+
+// langColRe is a language column: "-", or language codes comma-separated.
+var langColRe = regexp.MustCompile(`^(-|[a-z]{2,3}(-[a-z0-9]{2,8})*(,[a-z]{2,3}(-[a-z0-9]{2,8})*)*)$`)
+
+// wanted reports whether the choice wants the pinned pack.
+func (e entry) wanted(c seedchoice.Choice) bool {
+	var langs []string
+	if e.Language != "-" {
+		langs = strings.Split(e.Language, ",")
+	}
+	gloss := e.Gloss
+	if gloss == "-" {
+		gloss = ""
+	}
+	return c.Wants("", langs, gloss)
 }
 
 var (
@@ -63,6 +86,12 @@ func (e entry) validate() error {
 	if path.Base(u.Path) != e.ID+".zip" {
 		return fmt.Errorf("%s: URL %q does not end in /%s.zip", e.ID, e.URL, e.ID)
 	}
+	if !langColRe.MatchString(e.Language) {
+		return fmt.Errorf("%s: language %q is not - or language codes", e.ID, e.Language)
+	}
+	if e.Gloss != "-" && !seedchoice.ValidCode(e.Gloss) {
+		return fmt.Errorf("%s: gloss %q is not - or a language code", e.ID, e.Gloss)
+	}
 	return nil
 }
 
@@ -88,14 +117,14 @@ func parseLock(raw []byte, name string) ([]entry, error) {
 			continue
 		}
 		f := strings.Split(line, "\t")
-		if len(f) != 5 {
-			return nil, fmt.Errorf("%s:%d: want 5 tab-separated fields (id, version, bytes, sha256, url), got %d", name, n, len(f))
+		if len(f) != 7 {
+			return nil, fmt.Errorf("%s:%d: want 7 tab-separated fields (id, version, bytes, sha256, url, language, gloss), got %d", name, n, len(f))
 		}
 		size, err := strconv.ParseInt(f[2], 10, 64)
 		if err != nil {
 			return nil, fmt.Errorf("%s:%d: size %q: %v", name, n, f[2], err)
 		}
-		e := entry{ID: f[0], Version: f[1], Bytes: size, SHA256: f[3], URL: f[4]}
+		e := entry{ID: f[0], Version: f[1], Bytes: size, SHA256: f[3], URL: f[4], Language: f[5], Gloss: f[6]}
 		if err := e.validate(); err != nil {
 			return nil, fmt.Errorf("%s:%d: %w", name, n, err)
 		}
@@ -115,7 +144,7 @@ func formatLock(entries []entry) []byte {
 	var b strings.Builder
 	b.WriteString(lockHeader)
 	for _, e := range sorted {
-		fmt.Fprintf(&b, "%s\t%s\t%d\t%s\t%s\n", e.ID, e.Version, e.Bytes, e.SHA256, e.URL)
+		fmt.Fprintf(&b, "%s\t%s\t%d\t%s\t%s\t%s\t%s\n", e.ID, e.Version, e.Bytes, e.SHA256, e.URL, e.Language, e.Gloss)
 	}
 	return []byte(b.String())
 }

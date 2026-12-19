@@ -169,6 +169,9 @@ type probe struct {
 	class   string   // word class an entry must have (lemma.Table.ClassMatches); "" = any
 	// compound: the probe is a compound's stem (term is the stem of form).
 	compound bool
+	// folded: word mode looked the prefix up with other capitals than
+	// written (der for Der); the written spelling ranks first.
+	folded bool
 }
 
 // compoundKey is a compound stem probe of one prefix length.
@@ -225,6 +228,9 @@ type match struct {
 // batched store call, whatever the window length. An entry whose senses
 // all belonged to uninstalled dictionaries is not a result.
 func (s Service) Lookup(ctx context.Context, language, text string, offset int, kinds []string) ([]Result, error) {
+	if runes := []rune(text); WordMode(language, runes, offset) {
+		return s.lookupWord(ctx, LangOf(language), runes, offset, kinds)
+	}
 	return s.LookupIn(ctx, LangOf(language), text, offset, kinds)
 }
 
@@ -431,6 +437,7 @@ func rankKeys(pack lang.Pack, hints lemma.Hints, language string, m *match) cand
 	c := candidate{
 		matchedLen: m.probe.length,
 		chainLen:   len(m.probe.reasons),
+		folded:     m.probe.folded,
 		dictOrder:  math.MaxInt64,
 		ukPri:      e.UK && e.Pri > 0,
 		pri:        e.Pri,

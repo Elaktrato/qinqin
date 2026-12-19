@@ -1,6 +1,6 @@
 # Data and licences
 
-qinqin bundles dictionaries and level lists so a fresh install seeds offline: by itself on the first start ([auto-seed](Admin-deploying#the-auto-seed-on-the-first-start)), or with `qinqin seed`. Every sense, frequency rank and level badge keeps its source, licence and attribution. Two places are the licence reference, and this page only summarises them:
+qinqin bundles dictionaries and level lists so a fresh install seeds offline: on the first start for the languages `QINQIN_SEED_LANGUAGES` names, else once the first administrator picks them in Setup ([auto-seed](Admin-deploying#the-auto-seed-on-the-first-start)), or with `qinqin seed`. Every sense, frequency rank and level badge keeps its source, licence and attribution. Two places are the licence reference, and this page only summarises them:
 
 - the app's **Sources** page (`/sources`, open to everyone, signed in or not), built from what the server has actually installed;
 - [`docs/sources.md`](https://github.com/Elaktrato/qinqin/blob/develop/docs/sources.md) in the repository: attributions, upstream links, pinned versions and the redistribution decision for every source.
@@ -45,6 +45,7 @@ which the image downloads and checks when it is built):
 | Spanish–English demo dictionary (`es-demo`) | A hand-written sample | CC0 1.0 |
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
+| Njemačka gramatika na hrvatskom (≈ A1–B2) (`de-grammar-hr`) | German grammar lessons ≈ A1 to B2 explained in Croatian, written for qinqin by an AI model; not reviewed by a native speaker | CC BY 4.0 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
@@ -84,6 +85,22 @@ it; a second run finds everything in place and downloads nothing. `qinqin seed` 
 
 **The image** downloads and checks the same zips in its `data` stage, so a server that pulls it holds every pack and
 seeds offline, as before.
+
+Each line of the list also names the pack's study language (several comma-separated; `-` for a pack of no language,
+such as the historical character forms) and the language of its meanings (`-` for English). `pack` writes both from
+the manifest and `check` compares them. `go run ./tools/datapacks fetch --languages zh,ja --meanings de` downloads
+only the packs of those study languages (English meanings, the packs of no language, and the dictionaries in the
+meaning languages named); without `--languages` it downloads every pack.
+
+### Choosing the languages of an image
+
+`docker build --build-arg DATA_LANGUAGES=zh,ja --build-arg DATA_MEANINGS=de .` downloads only those languages'
+remote packs in the `data` stage and sets `QINQIN_DATA_LANGUAGES` and `QINQIN_DATA_MEANINGS` in the image to the same
+(they stand in for `QINQIN_SEED_LANGUAGES` and `QINQIN_SEED_MEANINGS` while those are empty),
+so its first start installs exactly them without asking ([Deploying](Admin-deploying#the-auto-seed-on-the-first-start)).
+The committed packs (level lists, grammar, courses) stay in the image for every language and take little room. Without
+the arguments (the published image) the image holds every pack, and the first administrator picks the languages in
+Setup.
 
 **Without internet:** download the zips the list names on another machine and run
 `go run ./tools/datapacks fetch --from <folder>` from `server/`. A server can also install one zip as it is from

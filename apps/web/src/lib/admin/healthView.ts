@@ -99,6 +99,7 @@ export const FINDING_KEYS: Readonly<Record<string, MessageKey>> = {
 	'seed.missing.missing': 'admin.health.f.seed.missing.missing',
 	'seed.missing.outdated': 'admin.health.f.seed.missing.outdated',
 	'seed.missing.unfinished': 'admin.health.f.seed.missing.unfinished',
+	'seed.missing.waiting': 'admin.health.f.seed.missing.waiting',
 	'seed.pins.skipped': 'admin.health.f.seed.pins.skipped'
 };
 

@@ -8,13 +8,14 @@ Lessons come from **grammar packs** installed on the server. The page shows the 
 
 When another pack teaches the same point as one of qinqin's lessons in the same level, it gets no row of its own: the lesson's row says "Also in Japanese grammar points (OpenJLPT):" and links its points (for example 〜ましょう, 〜ましょうか, 〜ませんか under qinqin's lesson on ませんか, ましょう and ましょうか). When the same point sits at another level, its row says "Same point as …" with the lesson and its level. A lesson lists the same point in the other packs under **The same point in other lessons**, both ways.
 
-qinqin ships three packs, all installed on the first start:
+qinqin ships four packs, installed with their language (the languages picked in Setup, or `QINQIN_SEED_LANGUAGES`):
 
 - **Chinese grammar (HSK-aligned)**: 386 lessons in seven levels, ≈ HSK 1 to 7–9, written for qinqin (CC BY 4.0). The topics follow the grammar outline of the HSK 3.0 syllabus, used as a topic index only; the explanations, examples and exercises are qinqin's own.
 - **Japanese grammar (≈ JLPT levels)**: 265 lessons in five levels, ≈ N5 to N1, written for qinqin (CC BY 4.0). The JLPT publishes no grammar list, so the choice and order of points are qinqin's own.
+- **Njemačka gramatika na hrvatskom (≈ A1–B2)**: German grammar explained in Croatian, for Croatian speakers: 109 lessons in four levels, ≈ A1 to B2, written for qinqin by an AI model and checked by AI reviewers (CC BY 4.0). The explanations and translations are in Croatian whatever the interface language; the examples have no readings. The CEFR publishes no grammar list, so the choice and order of points are qinqin's own.
 - **Japanese grammar points (OpenJLPT)**: the 526 grammar points of [OpenJLPT](https://github.com/evanclan/OpenJLPT) (CC BY-SA 4.0, written by the OpenJLPT contributors), N5 to N1 by OpenJLPT's placement. Each has its pattern, meaning, how it is formed, a note and two or three examples with readings and translations. They have no fill-the-gap answers, so their practice and review are word order only. 328 of them teach the same point as one of qinqin's lessons and show with it.
 
-qinqin's lessons have 4–8 example sentences each. The levels are estimates, not official HSK or JLPT levels, and no pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
+qinqin's lessons have 4–8 example sentences each. The levels are estimates, not official HSK, JLPT or CEFR levels, and no pack has been reviewed by a native speaker yet. For a language without a pack the page says "No grammar lessons for this language yet" and links to the Sources page, which lists the packs that are installed. An administrator can install more packs ([installing packs](Admin-data-packs); format: [Data pack format](Data-pack-format)).
 
 ## A lesson
 

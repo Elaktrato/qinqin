@@ -51,7 +51,10 @@ export class NestedScan {
 	/** The pointer moved inside a popup, over `req` or over no scan region (null). */
 	move(req: ScanRequest | null): void {
 		if (!this.#deps.isShift()) return this.#cancelPending();
-		if (req && (!this.canScan(req.parentId) || !hoverable(sliceCodePoints(req.text, req.offset, req.offset + 1)))) {
+		if (
+			req &&
+			(!this.canScan(req.parentId) || !hoverable(sliceCodePoints(req.text, req.offset, req.offset + 1), req.lang))
+		) {
 			req = null;
 		}
 		if (!req) {

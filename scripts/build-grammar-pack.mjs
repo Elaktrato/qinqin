@@ -6,11 +6,12 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
-// plugins/data/ja-grammar). Defaults: --authored <pack dir>/authored and
+// plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
+// in Croatian). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -53,6 +54,17 @@ export const JA_LEVELS = [
 	{ id: 'n1', name: 'Level N1 · Mastery', schemeLevel: 'N1', rows: 60 }
 ];
 
+// The German pack's four levels (German explained in Croatian). The CEFR
+// levels are a scale, not a grammar list: the points per level and their
+// order are qinqin's own. No German levels pack exists, so the levels carry
+// no badge (scheme null).
+export const DE_LEVELS = [
+	{ id: 'a1', name: 'Razina A1 · Prve rečenice', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Razina A2 · Svakodnevni njemački', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Razina B1 · Povezani govor', schemeLevel: 'B1', rows: 26 },
+	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -65,9 +77,19 @@ const JA_SOURCE =
 	'preparation books or other published lists; the levels are estimates. Explanations, examples and\n' +
 	'exercises are qinqin\u2019s own.';
 
+const DE_SOURCE =
+	'German grammar explained in Croatian, for Croatian speakers. The CEFR (Common European Framework of\n' +
+	'Reference) describes what a learner can do, not which grammar to teach: the selection and order of\n' +
+	'grammar points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples,\n' +
+	'translations and exercises were written by an AI model (Claude, Anthropic) and checked by AI reviewers;\n' +
+	'no native speaker or teacher has reviewed them yet.';
+
 // PACKS describes each grammar pack the script builds: its directory, its
-// levels, the level scheme its badges use, its COVERAGE.md heading and
-// source paragraph, and the lesson range --complete requires.
+// levels, the level scheme its badges use (null: no badge), its COVERAGE.md
+// heading and source paragraph, the lesson range --complete requires,
+// whether examples carry a reading (readings) and whether a focus must be
+// whole words (latin: a space-separated script, where a focus cut out of a
+// word would make a cloze that gives the answer away).
 export const PACKS = {
 	zh: {
 		dir: 'zh-grammar',
@@ -77,7 +99,9 @@ export const PACKS = {
 		source: ZH_SOURCE,
 		rowColumn: 'Syllabus row (qinqin\u2019s words)',
 		minLessons: 300,
-		maxLessons: 500
+		maxLessons: 500,
+		readings: true,
+		latin: false
 	},
 	ja: {
 		dir: 'ja-grammar',
@@ -87,7 +111,21 @@ export const PACKS = {
 		source: JA_SOURCE,
 		rowColumn: 'Grammar point (qinqin\u2019s selection)',
 		minLessons: 250,
-		maxLessons: 500
+		maxLessons: 500,
+		readings: true,
+		latin: false
+	},
+	de: {
+		dir: 'de-grammar-hr',
+		levels: DE_LEVELS,
+		scheme: null,
+		heading: '# German grammar explained in Croatian — coverage',
+		source: DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 100,
+		maxLessons: 200,
+		readings: false,
+		latin: true
 	}
 };
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -140,7 +178,7 @@ async function readFragment(authoredDir, id) {
 // validateLesson checks one lesson against the schema and the pack's content
 // rules, pushing its example ids and its contrast count. The path is the
 // row's prefix, for example "hsk-1 rows[3]".
-function validateLesson(path, lesson, levelId, lessonIds, exampleIds) {
+function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PACKS.zh) {
 	checkID(`${path}.lesson.id`, lesson.id);
 	if (lessonIds.has(lesson.id)) fail(`${path}.lesson.id: ${JSON.stringify(lesson.id)} is used twice`);
 	lessonIds.add(lesson.id);
@@ -173,11 +211,15 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds) {
 		if (exampleIds.has(ex.id)) fail(`${ep}.id: ${JSON.stringify(ex.id)} is used twice`);
 		exampleIds.add(ex.id);
 		checkText(`${ep}.text`, ex.text, true, 500);
-		checkText(`${ep}.reading`, ex.reading, true, 500);
+		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
+		else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
 		checkText(`${ep}.translation`, ex.translation, true, 500);
 		checkText(`${ep}.focus`, ex.focus, true, 500);
 		if (typeof ex.focus === 'string' && typeof ex.text === 'string' && count(ex.text, ex.focus) !== 1) {
 			fail(`${ep}.focus: ${JSON.stringify(ex.focus)} occurs ${count(ex.text, ex.focus)} times in text, want 1`);
+		}
+		if (pack.latin && typeof ex.focus === 'string' && typeof ex.text === 'string' && !wholeWords(ex.text, ex.focus)) {
+			fail(`${ep}.focus: ${JSON.stringify(ex.focus)} is part of a word in text, want whole words`);
 		}
 		const distractors = ex.distractors;
 		if (!Array.isArray(distractors) || distractors.length < 2 || distractors.length > 4) {
@@ -278,6 +320,19 @@ function applyDiagrams(diagrams, lessons) {
 	}
 }
 
+// wholeWords: the focus occurs in text with no letter or digit right before or after it (and starts and ends with
+// one), so the gap of the cloze is whole words.
+const WORD_CHAR = /[\p{L}\p{N}]/u;
+export function wholeWords(text, focus) {
+	const at = text.indexOf(focus);
+	if (at < 0 || focus === '') return false;
+	const chars = Array.from(focus);
+	if (!WORD_CHAR.test(chars[0]) || !WORD_CHAR.test(chars.at(-1))) return false;
+	const before = Array.from(text.slice(0, at)).at(-1);
+	const after = Array.from(text.slice(at + focus.length))[0];
+	return !(before && WORD_CHAR.test(before)) && !(after && WORD_CHAR.test(after));
+}
+
 function count(haystack, needle) {
 	if (needle === '') return 0;
 	return haystack.split(needle).length - 1;
@@ -293,7 +348,11 @@ export function renderLessons(levels, lessons, pack = PACKS.zh) {
 		.map((l, i) => ({ ...l, i }))
 		.sort((a, b) => index.get(a.levelId) - index.get(b.levelId) || a.row - b.row || a.i - b.i);
 	return {
-		levels: levels.map((lv) => ({ id: lv.id, name: lv.name, schemeLevels: [{ scheme: pack.scheme, level: lv.schemeLevel }] })),
+		levels: levels.map((lv) => ({
+			id: lv.id,
+			name: lv.name,
+			schemeLevels: pack.scheme ? [{ scheme: pack.scheme, level: lv.schemeLevel }] : []
+		})),
 		lessons: ordered.map(({ lesson }) => ({
 			id: lesson.id,
 			level: lesson.level,
@@ -376,7 +435,7 @@ export async function buildGrammarPack({ authoredDir, outDir, levels, pack = PAC
 			}
 			const lesson = entry?.lesson;
 			if (!lesson || typeof lesson !== 'object' || Array.isArray(lesson)) fail(`${path}.lesson: is required`);
-			validateLesson(path, lesson, lv.id, lessonIds, exampleIds);
+			validateLesson(path, lesson, lv.id, lessonIds, exampleIds, pack);
 			covered.get(lv.id).add(row);
 			lessons.push({ lesson, levelId: lv.id, row, label });
 		});
@@ -418,13 +477,13 @@ async function main(argv) {
 	};
 	const packName = flag('--pack') || 'zh';
 	const pack = PACKS[packName];
-	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (zh, ja)`);
+	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (zh, ja, de)`);
 	const authored = flag('--authored');
 	const out = flag('--out');
 	const check = args.includes('--check');
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
-		fail('usage: node scripts/build-grammar-pack.mjs [--pack zh|ja] [--check] [--complete] [--authored <dir>] [--out <dir>]');
+		fail('usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de] [--check] [--complete] [--authored <dir>] [--out <dir>]');
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const authoredDir = authored ? resolve(authored) : join(root, 'plugins', 'data', pack.dir, 'authored');

@@ -110,9 +110,9 @@ docker compose up -d
 docker compose logs qinqin | grep 'bootstrap:'
 ```
 
-The first start installs the bundled dictionaries, frequency and level lists, stroke data and audio by itself
-before it listens (about 2 minutes, once; `QINQIN_AUTO_SEED=0` turns that off). Then open
-<http://localhost:8080> and sign in as `admin` with the password from the log.
+Then open <http://localhost:8080> and sign in as `admin` with the password from the log. Setup first asks which
+languages the server is for and installs their bundled packs (a few minutes, once; `QINQIN_SEED_LANGUAGES=zh,ja`
+installs them on the first start instead, `QINQIN_AUTO_SEED=0` turns that off).
 
 - **The first start creates the administrator `admin`** before it opens the port and prints a one-time
   password in the container log (`docker compose logs qinqin | grep bootstrap:`); it must be changed at the

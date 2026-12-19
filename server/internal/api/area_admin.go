@@ -18,6 +18,7 @@ type adminAPI struct {
 	packRoots []string        // the seed roots the health checks read (WithPackRoots)
 	doctorSet doctor.Settings // the configuration the health checks read (WithDoctorSettings)
 	apply     applyState      // the deployment provider, the image and the reseed (#153, #155)
+	firstSeed firstSeedState  // the first start's language choice (Setup, WithFirstSeeder)
 	offsite   *offsite.Runner // off-site backups and restore tests (#233); set by newServer
 }
 
@@ -50,6 +51,10 @@ func (s *adminAPI) routes() []route {
 		{"POST /api/admin/update/apply", s.handleApplyUpdate, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/provider/test", s.handleTestUpdateProvider, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"POST /api/admin/update/seed", s.handleRunSeed, accAdminSignedIn, nil, noTok, ownAdmin},
+		// The first start's languages (Setup): what the bundled packs
+		// offer, and the first administrator's pick.
+		{"GET /api/admin/setup/languages", s.handleGetFirstSeed, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/setup/languages", s.handleStartFirstSeed, accAdminSignedIn, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/auth", s.handleGetAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/settings/auth", s.handlePatchAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/smtp", s.handleGetSMTP, accAdmin, nil, noTok, ownAdmin},

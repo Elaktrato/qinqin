@@ -70,7 +70,8 @@ var (
 	ErrUnsupported = errors.New("textimport: unsupported format")
 	// ErrEncoding: a text file in no encoding the detector recognises.
 	ErrEncoding = errors.New("textimport: encoding not recognised")
-	// ErrEmpty: no readable Chinese or Japanese text.
+	// ErrEmpty: no readable text: no Chinese or Japanese, or for a
+	// workspace in another language no letters.
 	ErrEmpty = errors.New("textimport: no readable text")
 	// ErrTooLarge: over MaxBytes, or more chapters or paragraphs than a
 	// book may have.
@@ -203,7 +204,7 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 			return Result{}, err
 		}
 		res.Encoding, res.Author, metaTitle = "UTF-8", meta.author, meta.title
-		if res.Detected, err = detectLanguage(allText(res.Chapters)); err != nil {
+		if res.Detected, err = detectLanguage(allText(res.Chapters), in.WorkspaceLanguage); err != nil {
 			return Result{}, err
 		}
 		res.Language = in.WorkspaceLanguage
@@ -254,7 +255,7 @@ func (im Importer) Import(ctx context.Context, in Input) (Result, error) {
 			return Result{}, err
 		}
 	}
-	res.Detected, err = detectLanguage(allText(res.Chapters))
+	res.Detected, err = detectLanguage(allText(res.Chapters), in.WorkspaceLanguage)
 	if err != nil {
 		return Result{}, err
 	}
@@ -374,11 +375,16 @@ const (
 
 // detectLanguage: "ja" when kana are at least kanaShare of the Han and
 // kana, "zh" when at least markerShare of the Han are simplified-only
-// characters, otherwise "" (Han only fits both). ErrEmpty: neither Han
-// nor kana.
-func detectLanguage(text string) (string, error) {
-	han, kana, markers := 0, 0, 0
+// characters, otherwise "" (Han only fits both). Text with neither Han nor
+// kana is "" too when it has letters and the workspace's language is
+// another than Chinese or Japanese (German, Spanish: the workspace's
+// language decides); ErrEmpty otherwise.
+func detectLanguage(text, workspace string) (string, error) {
+	han, kana, markers, letters := 0, 0, 0, 0
 	for _, r := range text {
+		if unicode.IsLetter(r) {
+			letters++
+		}
 		switch {
 		case unicode.Is(unicode.Han, r):
 			han++
@@ -390,6 +396,8 @@ func detectLanguage(text string) (string, error) {
 		}
 	}
 	switch {
+	case han+kana == 0 && letters > 0 && alphabeticWorkspace(workspace):
+		return "", nil
 	case han+kana == 0:
 		return "", ErrEmpty
 	case float64(kana) >= kanaShare*float64(han+kana):
@@ -398,6 +406,13 @@ func detectLanguage(text string) (string, error) {
 		return "zh", nil
 	}
 	return "", nil
+}
+
+// alphabeticWorkspace reports whether a workspace's language is one whose
+// texts need no Han or kana: any but Chinese and Japanese ("" is unknown).
+func alphabeticWorkspace(language string) bool {
+	primary, _, _ := strings.Cut(strings.ReplaceAll(strings.ToLower(language), "_", "-"), "-")
+	return primary != "" && primary != "zh" && primary != "ja"
 }
 
 func allText(chs []library.Chapter) string {
