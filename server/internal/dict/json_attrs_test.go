@@ -33,8 +33,17 @@ func TestJSONPackAttrs(t *testing.T) {
 	m.Version = "1.1"
 	importLexiconPack(t, sqlDB, lexPack(t, m, "dictionary.json", `{"entries": [
 		{"written": "Haus", "kind": "word", "glosses": ["kuća"], "attrs": {"declension": "new"}}]}`))
-	if got := lexByKey(t, sqlDB, "de", "word", "Haus").Attrs["declension"]; got != "new" {
-		t.Errorf("Haus declension after a refresh = %q, want new", got)
+	// A key the refreshed pack writes nowhere ("other") is not its own, and stays.
+	if got := lexByKey(t, sqlDB, "de", "word", "Haus").Attrs; got["declension"] != "new" || got["other"] != "x" {
+		t.Errorf("Haus attrs after a refresh = %v, want declension new, other kept", got)
+	}
+	// A refresh that gives the word no table drops it, as long as the pack still writes that key.
+	m.Version = "1.2"
+	importLexiconPack(t, sqlDB, lexPack(t, m, "dictionary.json", `{"entries": [
+		{"written": "Haus", "kind": "word", "glosses": ["kuća"]},
+		{"written": "gut", "kind": "word", "glosses": ["dobar"], "attrs": {"declension": "x"}}]}`))
+	if got := lexByKey(t, sqlDB, "de", "word", "Haus").Attrs; got["declension"] != "" {
+		t.Errorf("Haus attrs after a refresh without its table = %v", got)
 	}
 }
 

@@ -130,10 +130,19 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		if err != nil {
 			return Result{}, err
 		}
+		// The pack owns every attr key it writes: a refresh that no longer gives a word a key (a table) drops it.
+		var owned []string
+		for _, e := range es {
+			for k := range e.Attrs {
+				if !slices.Contains(owned, k) {
+					owned = append(owned, k)
+				}
+			}
+		}
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			var result Result
 			for _, le := range jsonLexiconEntries(es, m.Language) {
-				if _, err := putMerged(ctx, tx, store, le, dictID, nil); err != nil {
+				if _, err := putMerged(ctx, tx, store, le, dictID, owned); err != nil {
 					return Result{}, err
 				}
 				result.Entries++

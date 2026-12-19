@@ -88,6 +88,8 @@ func TestTenseOf(t *testing.T) {
 		{[]string{"second-person", "singular", "perfect", "active", "subjunctive-i"}, ""},
 		{[]string{"first-person", "singular", "present", "processual-passive", "indicative"}, ""},
 		{[]string{"third-person", "singular", "future-ii", "active", "indicative"}, ""},
+		{[]string{"first-person", "singular", "present", "active", "indicative", "subordinate-clause"}, ""},
+		{[]string{"present"}, "present"},
 	} {
 		if got := tenseOf(c.tags); got != c.want {
 			t.Errorf("tenseOf(%v) = %q, want %q", c.tags, got, c.want)
@@ -113,5 +115,28 @@ func TestOverviewPresentKeepsSharedForms(t *testing.T) {
 		if got := lx.lemmas[word].tableAttrs()[attrConjugation]; got != want {
 			t.Errorf("%s: %s, want %s", word, got, want)
 		}
+	}
+}
+
+func TestImperativeAndParticipleCells(t *testing.T) {
+	var in inflection
+	for _, f := range []struct {
+		form string
+		tags []string
+	}{
+		{"geh!", []string{"imperative", "second-person", "singular", "present", "active"}},
+		{"geht!", []string{"imperative", "plural"}},
+		{"gehen wir!", []string{"imperative", "first-person", "plural"}},
+		{"gehen Sie!", []string{"imperative", "third-person", "plural"}},
+		{"werde gewaschen!", []string{"imperative", "second-person", "singular", "processual-passive"}},
+		{"seid gewaschen!", []string{"imperative", "plural", "statal-passive"}},
+		{"gegangen", []string{"participle-2", "perfect"}},
+		{"gewaschen worden", []string{"participle-2", "perfect", "processual-passive"}},
+	} {
+		in.addForm("verb", f.form, "", f.tags)
+	}
+	want := `{"imperative":{"2p":["geht!"],"2s":["geh!"]},"participle":["gegangen"]}`
+	if got := in.conjugationTable(); got != want {
+		t.Errorf("got %s\nwant %s", got, want)
 	}
 }

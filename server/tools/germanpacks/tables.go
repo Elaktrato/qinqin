@@ -81,14 +81,30 @@ func personOf(tags []string) string {
 	return ""
 }
 
+// finiteTags are the only tags a tabled finite form may carry: a form
+// with any other tag (passive, Konjunktiv I, pluperfect, future, a
+// subordinate-clause row, an infinitive or participle) is not tabled.
+var finiteTags = []string{"first-person", "second-person", "third-person", "singular", "plural", "present", "past", "perfect",
+	"active", "indicative", "subjunctive-ii"}
+
+// passiveTags mark a passive form, never tabled.
+var passiveTags = []string{"passive", "processual-passive", "statal-passive"}
+
+func onlyTags(tags, allowed []string) bool {
+	for _, t := range tags {
+		if !slices.Contains(allowed, t) {
+			return false
+		}
+	}
+	return true
+}
+
 // tenseOf is the table tense of a finite active form: the indicative
 // present, past (Präteritum) and perfect, and the simple Konjunktiv II.
-// "" for any other form (passive, Konjunktiv I, pluperfect, future, the
-// compound Konjunktiv II).
+// "" for any other form (see finiteTags; the compound Konjunktiv II).
 func tenseOf(tags []string) string {
 	has := func(t string) bool { return slices.Contains(tags, t) }
-	if has("passive") || has("processual-passive") || has("statal-passive") || has("subjunctive-i") || has("imperative") ||
-		has("pluperfect") || has("future-i") || has("future-ii") || has("infinitive") || has("participle") {
+	if !onlyTags(tags, finiteTags) {
 		return ""
 	}
 	if has("subjunctive-ii") {
@@ -135,16 +151,17 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 		switch {
 		case has("auxiliary"):
 			in.auxiliary = appendNew(in.auxiliary, form)
+		case slices.ContainsFunc(tags, func(t string) bool { return slices.Contains(passiveTags, t) }):
+			return
 		case has("participle-2"):
 			in.participle = appendNew(in.participle, form)
 		case has("imperative"):
-			if has("passive") {
-				return
-			}
+			// Only the du and ihr forms: a row of another person (gehen wir!, gehen Sie!) is not tabled.
+			p := personOf(tags)
 			switch {
-			case has("singular"):
+			case p == "2s" || p == "" && has("singular"):
 				addCell(&in.imperative, "2s", form)
-			case has("plural"):
+			case p == "2p" || p == "" && has("plural"):
 				addCell(&in.imperative, "2p", form)
 			}
 		default:
