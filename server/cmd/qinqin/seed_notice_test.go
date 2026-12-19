@@ -60,6 +60,11 @@ func TestCommittedPackNotices(t *testing.T) {
 		// Built by server/tools/glosspacks: JMdict with only one language's meanings, so the notice says what changed.
 		"jmdict-es": {"[EDRDG](https://www.edrdg.org/)", "only the Spanish meanings are kept"},
 		"jmdict-de": {"[EDRDG](https://www.edrdg.org/)", "only the German meanings are kept"},
+		// Built by server/tools/germanpacks (German for Croatian speakers).
+		"dewiktionary-hr":         {"[German Wiktionary](https://de.wiktionary.org)", "CC BY-SA 4.0", "may contain errors"},
+		"de-frequency":            {"[FrequencyWords](https://github.com/hermitdave/FrequencyWords)", "CC BY-SA 4.0", "counts of every form"},
+		"de-sentences-tatoeba-hr": {"[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR"},
+		"de-hr-ai":                {"AI model", "nobody has checked them", "CC BY-SA 4.0"},
 	}
 	// handedict, like cedict, is a whole dictionary in the same format (its LICENSE and ATTRIBUTION.md credit it).
 	noNotice := []string{"cedict", "es-demo", "handedict", "jmdict", "kanjidic2", "unihan"}
