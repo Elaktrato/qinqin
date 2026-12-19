@@ -27,7 +27,9 @@ type workspaceBody struct {
 }
 
 // testDBs maps a test server's URL to its database, so registerUser can
-// create the first administrator the way an operator does (#211).
+// create the first administrator the way an operator does (#211). A port
+// reused by a later server is stored again, so the URL always names the
+// newest server's database.
 var testDBs sync.Map
 
 // newTestServer starts h (built on sqlDB) and remembers the database.
