@@ -19,10 +19,9 @@ import {
 	summary,
 	textHash
 } from '../../../scripts/i18n-review.mjs';
-import { approvedKeys, client, languageOf, run as runWeblate, syncNotes } from '../../../scripts/i18n-weblate.mjs';
 
-// The per-string review record (docs/i18n/<lang>/reviewed.json) and its tools, scripts/i18n-review.mjs and
-// scripts/i18n-weblate.mjs. The scripts/ folder is outside vitest's include, so their tests live here.
+// The per-string review record (docs/i18n/<lang>/reviewed.json) and its tool, scripts/i18n-review.mjs. The scripts/
+// folder is outside vitest's include, so its tests live here.
 
 describe('the review records in the repository', () => {
 	const en = readStrings('en');
@@ -35,9 +34,9 @@ describe('the review records in the repository', () => {
 	});
 });
 
-describe('catalogue files are written the way Weblate writes them', () => {
-	// Weblate's "JSON file" format with indent 1, tabs and case-sensitive key sort (docs/wiki/Translating-qinqin.md)
-	// writes exactly this, so a Weblate commit changes only the strings it changed.
+describe('catalogue files are tab-indented with sorted keys', () => {
+	// One fixed layout (tabs, case-sensitive key sort), so a translation pull request changes only the strings it
+	// changed and its diff is easy to review.
 	const files = [
 		...readdirSync(MESSAGES_DIR, { withFileTypes: true })
 			.filter((e) => e.isDirectory())
@@ -274,177 +273,5 @@ describe('i18n-review command line', () => {
 		expect(() => run(['mark', 'de', '--by', 'Ana', '--keys', 'app.a', '--to', 'HEAD'], opts)).toThrow(
 			/--to goes with/
 		);
-	});
-});
-
-describe('languageOf', () => {
-	it('reads the language where the file mask has its star', () => {
-		expect(
-			languageOf(
-				'apps/web/src/lib/i18n/messages/*/admin.json',
-				'apps/web/src/lib/i18n/messages/zh-Hans/admin.json'
-			)
-		).toBe('zh-Hans');
-		expect(languageOf('server/internal/mail/messages/*.json', 'server/internal/mail/messages/de.json')).toBe('de');
-		expect(languageOf('server/internal/mail/messages/*.json', 'other/de.json')).toBeNull();
-		expect(languageOf('a/*/b/*.json', 'a/x/b/y.json')).toBeNull();
-	});
-});
-
-/** A fake Weblate: one web component and the mail component, English source and German, paged by one. */
-function fakeWeblate(
-	units: Record<string, { context: string; source?: string; target: string; explanation?: string; state?: string }[]>
-) {
-	const patches: { url: string; body: unknown }[] = [];
-	const seen: string[] = [];
-	const W = 'https://weblate.test';
-	const pages = (path: string, items: unknown[]): Record<string, unknown> => {
-		const out: Record<string, unknown> = {};
-		items.forEach((item, i) => {
-			out[i === 0 ? path : `${path}${path.includes('?') ? '&' : '?'}page=${i + 1}`] = {
-				results: [item],
-				next: i + 1 < items.length ? `${W}${path}${path.includes('?') ? '&' : '?'}page=${i + 2}` : null
-			};
-		});
-		return out;
-	};
-	const routes: Record<string, unknown> = {
-		...pages('/api/projects/qinqin/components/', [
-			{ slug: 'app', filemask: 'm/*/app.json', translations_url: `${W}/t/app/`, is_glossary: false },
-			{ slug: 'glossary', filemask: 'g/*.tbx', translations_url: `${W}/t/glossary/`, is_glossary: true }
-		]),
-		...pages('/t/app/', [
-			{ filename: 'm/en/app.json', is_source: true, units_list_url: `${W}/u/app/en/` },
-			{ filename: 'm/de/app.json', is_source: false, units_list_url: `${W}/u/app/de/` }
-		])
-	};
-	for (const [lang, list] of Object.entries(units)) {
-		const withUrls = list.map((u, i) => ({
-			...u,
-			url: `${W}/api/units/${lang}${i}/`,
-			source: [u.source ?? en[u.context as keyof typeof en] ?? ''],
-			target: [u.target]
-		}));
-		Object.assign(routes, pages(`/u/app/${lang}/`, withUrls));
-		Object.assign(
-			routes,
-			pages(
-				`/u/app/${lang}/?q=state:approved`,
-				withUrls.filter((u) => u.state === 'approved')
-			)
-		);
-	}
-	const fetchFn = async (url: string, init?: RequestInit) => {
-		const u = new URL(url);
-		u.searchParams.delete('page_size');
-		const path = decodeURIComponent(u.href.replace(W, ''));
-		seen.push(
-			`${init?.method ?? 'GET'} ${path} ${(init?.headers as Record<string, string>)?.Authorization ?? '-'}`
-		);
-		if (init?.method === 'PATCH') {
-			patches.push({ url: path, body: JSON.parse(String(init.body)) });
-			return new Response('{}');
-		}
-		if (!(path in routes)) return new Response('{}', { status: 404 });
-		return new Response(JSON.stringify(routes[path]));
-	};
-	return { fetchFn, patches, seen, url: W };
-}
-
-describe('i18n-weblate', () => {
-	it('syncNotes makes each source explanation the repository note, following pages', async () => {
-		const w = fakeWeblate({
-			en: [
-				{ context: 'app.a', target: 'Apple', explanation: '' },
-				{ context: 'app.b', target: 'Bread', explanation: 'old note' },
-				{ context: 'app.c', target: 'Cheese', explanation: 'same' }
-			]
-		});
-		const api = client({ url: w.url, project: 'qinqin', token: 'tok', fetchFn: w.fetchFn });
-		expect(await syncNotes(api, { 'app.a': 'The fruit', 'app.c': 'same' })).toEqual(['app.a', 'app.b']);
-		expect(w.patches).toEqual([
-			{ url: '/api/units/en0/', body: { explanation: 'The fruit' } },
-			{ url: '/api/units/en1/', body: { explanation: '' } }
-		]);
-		expect(w.seen.every((s) => s.endsWith('Token tok'))).toBe(true);
-		expect(w.seen.some((s) => s.includes('glossary') && !s.startsWith('GET /api/projects'))).toBe(false);
-	});
-
-	it('asks for large pages, refuses links to another origin and compares notes trimmed', async () => {
-		const w = fakeWeblate({ en: [{ context: 'app.a', target: 'Apple', explanation: 'note' }] });
-		const urls: string[] = [];
-		const api = client({
-			url: w.url,
-			project: 'qinqin',
-			token: 'tok',
-			fetchFn: (url, init) => {
-				urls.push(url);
-				return w.fetchFn(url, init);
-			}
-		});
-		expect(await syncNotes(api, { 'app.a': 'note ' })).toEqual([]);
-		expect(urls[0]).toBe(`${w.url}/api/projects/qinqin/components/?page_size=1000`);
-		const evil = client({
-			url: w.url,
-			project: 'qinqin',
-			token: 'tok',
-			fetchFn: async () =>
-				new Response(JSON.stringify({ results: [], next: 'http://weblate.test/api/x/?page=2' }))
-		});
-		const sub: string[] = [];
-		const nested = client({
-			url: 'https://example.test/weblate/',
-			project: 'qinqin',
-			fetchFn: async (url) => {
-				sub.push(url);
-				return new Response(JSON.stringify({ results: [], next: null }));
-			}
-		});
-		expect(await nested.translations()).toEqual([]);
-		expect(sub).toEqual(['https://example.test/weblate/api/projects/qinqin/components/?page_size=1000']);
-		await expect(evil.translations()).rejects.toThrow(/outside https:\/\/weblate\.test/);
-	});
-
-	it('a dry run changes nothing; notes refuses to run without a token', async () => {
-		const w = fakeWeblate({ en: [{ context: 'app.a', target: 'Apple', explanation: '' }] });
-		const api = client({ url: w.url, project: 'qinqin', fetchFn: w.fetchFn });
-		expect(await syncNotes(api, { 'app.a': 'x' }, { dryRun: true })).toEqual(['app.a']);
-		expect(w.patches).toEqual([]);
-		await expect(runWeblate(['notes'], { env: {}, fetchFn: w.fetchFn })).rejects.toThrow(/WEBLATE_TOKEN/);
-	});
-
-	it('approvedKeys keeps approved strings whose text and English are still the repository ones', async () => {
-		const w = fakeWeblate({
-			de: [
-				{ context: 'app.a', target: 'Apfel', state: 'approved' },
-				{ context: 'app.b', target: 'Brot alt', state: 'approved' },
-				{ context: 'nav.home', target: 'Start', source: 'Home page', state: 'approved' },
-				{ context: 'app.c', target: 'Käse' }
-			]
-		});
-		const api = client({ url: w.url, project: 'qinqin', fetchFn: w.fetchFn });
-		expect(await approvedKeys(api, await api.translations(), 'de', en, de)).toEqual(['app.a']);
-	});
-
-	it('approved records Weblate approvals and keeps a person already recorded', async () => {
-		const f = fixture();
-		const opts = { messagesDir: f.messagesDir, mailDir: f.mailDir, reviewDir: f.reviewDir, today: '2026-12-17' };
-		run(['mark', 'de', '--by', 'Ana', '--keys', 'app.b'], opts);
-		const w = fakeWeblate({
-			de: [
-				{ context: 'app.a', target: 'Apfel', state: 'approved' },
-				{ context: 'app.b', target: 'Brot', state: 'approved' }
-			]
-		});
-		const env = { WEBLATE_URL: w.url };
-		expect(await runWeblate(['approved', 'de', '--dry-run'], { ...opts, env, fetchFn: w.fetchFn })).toBe(
-			'de: 1 approved strings would be recorded\n'
-		);
-		expect(Object.keys(readRecord('de', f.reviewDir))).toEqual(['app.b']);
-		expect(await runWeblate(['approved', 'de'], { ...opts, env, fetchFn: w.fetchFn })).toBe(
-			'de: 1 approved strings recorded\n'
-		);
-		const rec = readRecord('de', f.reviewDir);
-		expect([rec['app.a'].by, rec['app.b'].by]).toEqual(['Weblate review', 'Ana']);
 	});
 });
