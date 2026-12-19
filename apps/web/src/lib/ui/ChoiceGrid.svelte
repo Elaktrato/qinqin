@@ -8,7 +8,7 @@
 	// API: <ChoiceGrid label choices answered right? picked? columns? big? lang? onpick />
 	//   choices   { value, label?, lang?, key? }[] — key { key, text }: aria-keyshortcuts and the small key shown
 	//   answered  the question is over: buttons disabled, the right and the picked marked
-	//   right     the right value (marked once answered); picked the person's pick
+	//   right     the right value, or several (marked once answered); picked the person's pick
 	//   columns   2 (default) | 3
 	//   big       the choices are words in the studied language (20px)
 	import { t } from '#lib/i18n/index.ts';
@@ -29,7 +29,7 @@
 		label: string;
 		choices: Choice[];
 		answered?: boolean;
-		right?: string | null;
+		right?: string | readonly string[] | null;
 		picked?: string | null;
 		columns?: 2 | 3;
 		big?: boolean;
@@ -39,7 +39,7 @@
 
 	function stateOf(value: string): 'right' | 'wrong' | 'idle' {
 		if (!answered) return 'idle';
-		if (value === right) return 'right';
+		if (typeof right === 'string' ? value === right : right?.includes(value)) return 'right';
 		return value === picked ? 'wrong' : 'idle';
 	}
 

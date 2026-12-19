@@ -3,6 +3,7 @@
 	// (#429): der, die, das each with its colour, its own underline (solid, dashed, dotted: the cue that is not a
 	// colour, kept in forced colours) and its name for screen readers and as a tooltip. Anything else, two genders, or
 	// the aid off, is the plain text. `force` draws it whatever the switch says (the preview in Settings).
+	import { getLanguage } from '#lib/i18n/index.ts';
 	import { genderName, type Article } from './genders';
 	import { useVisualAids } from './useAids';
 
@@ -13,7 +14,7 @@
 </script>
 
 {#if on && gender !== null}<span class="gender {gender}" style:color title={genderName(gender)}>
-		{text}<span class="sr-only">, {genderName(gender)}</span>
+		{text}<span class="sr-only" lang={getLanguage()}>, {genderName(gender)}</span>
 	</span>{:else}{text}{/if}
 
 <style>

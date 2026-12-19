@@ -27,7 +27,8 @@
 		onAnswer({ mode: 'choose', grade: right ? 3 : 1, extra: { given: choice } });
 	}
 
-	const right = $derived(picked !== null && isRight(data, picked) ? picked : data.articles[0]);
+	// Every accepted article is marked: a noun of two genders (der/die See) has two.
+	const right = $derived(data.articles);
 	const done = $derived(answered || picked !== null);
 	// A noun of two genders stays plain, as everywhere else.
 	const gender = $derived(done && data.articles.length === 1 ? (data.articles[0] as Article) : null);
