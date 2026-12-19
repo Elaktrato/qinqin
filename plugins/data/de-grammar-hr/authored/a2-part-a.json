@@ -294,7 +294,7 @@
         "body": [
           "Glagoli kao geben (dati), schenken (pokloniti), zeigen (pokazati), bringen (donijeti), erklären (objasniti) i schicken (poslati) imaju dva objekta, kao i u hrvatskom: komu dajem (dativ, osoba) i što dajem (akuzativ, stvar). Ich schenke meiner Schwester ein Buch znači Sestri poklanjam knjigu.",
           "Za razliku od hrvatskog, gdje je red riječi slobodan, njemački ima pravila za red objekata. Kad su oba objekta imenice, obično prvo ide dativ, a zatim akuzativ: Ich gebe dem Kind den Ball. Kad je jedan objekt zamjenica, zamjenica ide ispred imenice: Kannst du mir das Foto zeigen? Kad su oba objekta zamjenice, akuzativ ide ispred dativa: Ich gebe es dir, Ich zeige ihn dir. Pitanje za osobu je wem? (komu?), za stvar was? (što?).",
-          "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je doslovno prenijeti hrvatski red Dajem ga bratu kao Ich gebe meinem Bruder es, što je pogrešno."
+          "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je zamjenicu staviti iza dativa, kao kad su oba objekta imenice: Ich gebe meinem Bruder es, što je pogrešno."
         ],
         "examples": [
           {
@@ -1469,13 +1469,13 @@
         "id": "a2-wenn",
         "level": "a2",
         "title": "Wenn: uvjet i radnje koje se ponavljaju",
-        "summary": "Wenn znači ako (uvjet) ili kad, kadgod (radnja koja se ponavlja). Uvodi zavisnu rečenicu, pa glagol ide na kraj: Wenn ich Zeit habe, rufe ich dich an.",
+        "summary": "Wenn znači ako (uvjet) ili kad, kad god (radnja koja se ponavlja). Uvodi zavisnu rečenicu, pa glagol ide na kraj: Wenn ich Zeit habe, rufe ich dich an.",
         "pattern": [
           "Wenn + ... + Verb, Verb + Subjekt + ...",
           "Hauptsatz, wenn + ... + Verb."
         ],
         "body": [
-          "Wenn ima dva glavna značenja. Prvo je uvjet, hrvatski ako: Wenn ich Zeit habe, rufe ich dich an (Ako budem imala vremena, nazvat ću te). Drugo je radnja koja se ponavlja ili uvijek vrijedi, hrvatski kad ili kadgod: Immer wenn ich müde bin, trinke ich Kaffee. Uz wenn se u njemačkom za budućnost obično koristi prezent, a hrvatski često koristi futur II (budem imao, budem imala): wenn ich Zeit habe znači ako budem imao ili imala vremena.",
+          "Wenn ima dva glavna značenja. Prvo je uvjet, hrvatski ako: Wenn ich Zeit habe, rufe ich dich an (Ako budem imala vremena, nazvat ću te). Drugo je radnja koja se ponavlja ili uvijek vrijedi, hrvatski kad ili kad god: Immer wenn ich müde bin, trinke ich Kaffee. Uz wenn se u njemačkom za budućnost obično koristi prezent, a hrvatski često koristi futur II (budem imao, budem imala): wenn ich Zeit habe znači ako budem imao ili imala vremena.",
           "Wenn uvodi zavisnu rečenicu, pa konjugirani glagol ide na kraj: wenn du Fragen hast. Kad rečenica s wenn stoji na početku, glavna rečenica počinje glagolom: Wenn es regnet, bleiben wir zu Hause. Tipična pogreška je reći wir bleiben iza zareza, jer hrvatski ondje ima normalan red (ostajemo kod kuće). U njemačkom cijela zavisna rečenica zauzima prvo mjesto, pa glagol mora doći odmah iza nje. Za jedan događaj u prošlosti ne koristi se wenn nego als, što ćeš učiti na razini B1.",
           "U kontrastnom primjeru Wann beginnt der Kurs? stoji upitna riječ wann (kada?), kojom se pita za vrijeme. Hrvatski kad pokriva oba značenja, a njemački ih razlikuje: wann je pitanje (i u neizravnom pitanju: Ich weiß nicht, wann er kommt), a wenn je veznik uvjeta ili ponavljanja."
         ],
@@ -1528,7 +1528,7 @@
           {
             "id": "a2-wenn-4",
             "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
-            "translation": "Kadgod sam umoran, pijem kavu.",
+            "translation": "Kad god sam umoran, pijem kavu.",
             "focus": "wenn",
             "distractors": [
               "wann",

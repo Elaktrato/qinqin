@@ -739,7 +739,7 @@
         "summary": "Za prošlost hrvatski kaže kad, a njemački bira: als za jedan događaj ili jedno razdoblje u prošlosti, wenn (immer wenn) za radnju koja se u prošlosti ponavljala. Oba veznika šalju glagol na kraj.",
         "pattern": ["Als + ... + Verb, Verb + Subjekt ... (jednom)", "(Immer) wenn + ... + Verb, Verb + Subjekt ... (više puta)"],
         "body": [
-          "Hrvatski veznik kad u njemačkom ima nekoliko prijevoda, a izbor ovisi o vremenu i o tome koliko se puta nešto dogodilo. Za jedan događaj u prošlosti ili jedno razdoblje koje se ne ponavlja koristiš als: Als Petra in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. Djetinjstvo ili godina u kojoj ti je bilo deset godina samo je jedno razdoblje, zato als: Als wir Kinder waren, spielten wir oft im Park.",
+          "Hrvatski veznik kad u njemačkom ima nekoliko prijevoda, a izbor ovisi o vremenu i o tome koliko se puta nešto dogodilo. Za jedan događaj u prošlosti ili jedno razdoblje koje se ne ponavlja koristiš als: Als Petra gestern in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. Djetinjstvo ili godina u kojoj ti je bilo deset godina samo je jedno razdoblje, zato als: Als wir Kinder waren, spielten wir oft im Park.",
           "Ako se radnja u prošlosti ponavljala, svaki put, uvijek kad, koristiš wenn, često s immer ili jedes Mal: Immer wenn wir Oma besuchten, backte sie einen Kuchen. Er war immer nervös, wenn er eine Prüfung hatte. Za sadašnjost i budućnost uvijek se koristi wenn, bez obzira na to događa li se nešto jednom ili više puta (to već znaš iz lekcije o wenn). Als i wenn su veznici zavisne rečenice: glagol ide na kraj, a ako zavisna rečenica stoji prva, glavna počinje glagolom.",
           "Tipična pogreška hrvatskog govornika je wenn za jedan događaj u prošlosti (Wenn ich in Berlin ankam), jer hrvatski tu razliku ne pravi. Pitaj se: dogodilo se to jednom ili više puta? Jednom znači als, više puta znači wenn.",
           "U kontrastnom primjeru Weißt du, wann der Zug ankommt? stoji wann. Wann je upitna riječ (kada?) i koristi se u izravnim i neizravnim pitanjima, nikad kao vremenski veznik. Hrvatski kad pokriva sva tri značenja, ali njemački ih strogo razdvaja: wann pita, als i wenn povezuju."
@@ -765,8 +765,8 @@
           },
           {
             "id": "b1-als-wenn-past-3",
-            "text": "Als Petra in Berlin ankam, regnete es.",
-            "translation": "Kad je Petra stigla u Berlin, padala je kiša.",
+            "text": "Als Petra gestern in Berlin ankam, regnete es.",
+            "translation": "Kad je Petra jučer stigla u Berlin, padala je kiša.",
             "focus": "Als",
             "distractors": ["Wenn", "Wann", "Ob"],
             "contrast": false,

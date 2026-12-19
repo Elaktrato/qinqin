@@ -771,7 +771,7 @@
       ],
       "body": [
         "U hrvatskom ne stoji ispred glagola: Danas ne radim. U njemačkom nicht nikad ne stoji ispred glagola s nastavkom u glavnoj rečenici. Kad niječeš cijelu rečenicu, nicht ide na kraj: Ich arbeite heute nicht. Lena kommt heute nicht. Tipična greška Hrvata je Ich nicht arbeite, a ispravno je Ich arbeite heute nicht. Ich arbeite nicht heute znači nešto drugo: ne radim danas, nego neki drugi dan.",
-        "Nicht stoji iza glagola, iza određenog objekta i iza priloga vremena (Ich kenne den Mann nicht, Er kommt heute nicht), ali ispred pridjeva (Das ist nicht teuer), ispred mjesta i prijedložnog izraza (Wir wohnen nicht in München) i ispred priloga kao što je gut (Er spricht nicht gut Deutsch). Kad u rečenici ima i infinitiv na kraju, nicht ide ispred njega, o čemu ćeš više naučiti kod modalnih glagola. U pitanju je pravilo isto: Warum kommst du nicht?",
+        "Nicht stoji iza glagola, iza određenog objekta i iza priloga vremena (Ich kenne den Mann nicht, Er kommt heute nicht), ali ispred pridjeva (Das ist nicht teuer), ispred mjesta i prijedložnog izraza (Wir wohnen nicht in München) i ispred priloga kao što je gut (Er spricht nicht gut Deutsch). Kad je u rečenici i infinitiv na kraju, nicht ide ispred njega, o čemu ćeš više naučiti kod modalnih glagola. U pitanju je pravilo isto: Warum kommst du nicht?",
         "U kontrastnom primjeru vidiš kein umjesto nicht. Imenicu koja bi inače imala neodređeni član ili nijedan član ne niječeš s nicht, nego s kein: Das ist ein Problem, ali Das ist kein Problem. Rečenica Das ist nicht ein Problem nije uobičajena. Nicht niječe glagol, pridjev ili imenicu s određenim ili posvojnim članom, a kein niječe imenicu koja bi inače imala neodređeni član ili ne bi imala nikakav član."
       ],
       "examples": [
@@ -1060,7 +1060,7 @@
       ],
       "body": [
         "Akuzativ je padež izravnog objekta i odgovara na pitanja wen? (koga?) i was? (što?), baš kao u hrvatskom: Vidim autobus, Imam brata. Akuzativ traže mnogi česti glagoli: haben, sehen, kaufen, brauchen, suchen, kennen, trinken, essen, besuchen. Akuzativ se često poklapa s hrvatskim, ali ne uvijek: uz niječni glagol i uz količinu hrvatski često ima genitiv (Nemam brata, Imam vremena), a njemački i tu ima akuzativ (Ich habe keinen Bruder, Ich habe Zeit).",
-        "U hrvatskom se u akuzativu mijenja nastavak imenice (brat → brata, knjiga → knjigu). U njemačkom imenica najčešće ostaje ista, a mijenja se član, i to samo u muškom rodu: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Rijetke imenice muškog roda dobivaju i nastavak (der Herr → den Herrn), o čemu ćeš učiti kasnije. Ženski rod (die, eine Jacke), srednji rod (das, ein Buch) i množina (die Kinder) u akuzativu izgledaju jednako kao u nominativu. Tipična greška je zaboraviti -en: Ich habe ein Bruder je pogrešno.",
+        "U hrvatskom se u akuzativu mijenja nastavak imenice (brat → brata, knjiga → knjigu). U njemačkom imenica najčešće ostaje ista, a mijenja se član, i to samo u muškom rodu: der Bus → den Bus, ein Bruder → einen Bruder, kein Tisch → keinen Tisch. Neke imenice muškog roda dobivaju i nastavak (der Herr → den Herrn), o čemu ćeš učiti kasnije. Ženski rod (die, eine Jacke), srednji rod (das, ein Buch) i množina (die Kinder) u akuzativu izgledaju jednako kao u nominativu. Tipična greška je zaboraviti -en: Ich habe ein Bruder je pogrešno.",
         "U kontrastnom primjeru vidiš nominativ iza glagola sein: Das ist der Bahnhof. Sein nema objekt, pa ono što stoji iza njega ostaje u nominativu, kao i u hrvatskom (To je moj brat, a ne To je mog brata). Zato iza ist nikad ne stavljaš den ili einen."
       ],
       "examples": [
@@ -3312,7 +3312,7 @@
       "body": [
         "Glagoli kao geben (dati), schenken (pokloniti), zeigen (pokazati), bringen (donijeti), erklären (objasniti) i schicken (poslati) imaju dva objekta, kao i u hrvatskom: komu dajem (dativ, osoba) i što dajem (akuzativ, stvar). Ich schenke meiner Schwester ein Buch znači Sestri poklanjam knjigu.",
         "Za razliku od hrvatskog, gdje je red riječi slobodan, njemački ima pravila za red objekata. Kad su oba objekta imenice, obično prvo ide dativ, a zatim akuzativ: Ich gebe dem Kind den Ball. Kad je jedan objekt zamjenica, zamjenica ide ispred imenice: Kannst du mir das Foto zeigen? Kad su oba objekta zamjenice, akuzativ ide ispred dativa: Ich gebe es dir, Ich zeige ihn dir. Pitanje za osobu je wem? (komu?), za stvar was? (što?).",
-        "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je doslovno prenijeti hrvatski red Dajem ga bratu kao Ich gebe meinem Bruder es, što je pogrešno."
+        "U kontrastnom primjeru Ich gebe es meinem Bruder stvar je zamjenica es (akuzativ), pa dolazi ispred dativa meinem Bruder. Usporedi: Ich gebe meinem Bruder das Geld (dvije imenice, dativ prvi) i Ich gebe es meinem Bruder (zamjenica u akuzativu prva). Tipična pogreška je zamjenicu staviti iza dativa, kao kad su oba objekta imenice: Ich gebe meinem Bruder es, što je pogrešno."
       ],
       "examples": [
         {
@@ -4152,13 +4152,13 @@
       "id": "a2-wenn",
       "level": "a2",
       "title": "Wenn: uvjet i radnje koje se ponavljaju",
-      "summary": "Wenn znači ako (uvjet) ili kad, kadgod (radnja koja se ponavlja). Uvodi zavisnu rečenicu, pa glagol ide na kraj: Wenn ich Zeit habe, rufe ich dich an.",
+      "summary": "Wenn znači ako (uvjet) ili kad, kad god (radnja koja se ponavlja). Uvodi zavisnu rečenicu, pa glagol ide na kraj: Wenn ich Zeit habe, rufe ich dich an.",
       "pattern": [
         "Wenn + ... + Verb, Verb + Subjekt + ...",
         "Hauptsatz, wenn + ... + Verb."
       ],
       "body": [
-        "Wenn ima dva glavna značenja. Prvo je uvjet, hrvatski ako: Wenn ich Zeit habe, rufe ich dich an (Ako budem imala vremena, nazvat ću te). Drugo je radnja koja se ponavlja ili uvijek vrijedi, hrvatski kad ili kadgod: Immer wenn ich müde bin, trinke ich Kaffee. Uz wenn se u njemačkom za budućnost obično koristi prezent, a hrvatski često koristi futur II (budem imao, budem imala): wenn ich Zeit habe znači ako budem imao ili imala vremena.",
+        "Wenn ima dva glavna značenja. Prvo je uvjet, hrvatski ako: Wenn ich Zeit habe, rufe ich dich an (Ako budem imala vremena, nazvat ću te). Drugo je radnja koja se ponavlja ili uvijek vrijedi, hrvatski kad ili kad god: Immer wenn ich müde bin, trinke ich Kaffee. Uz wenn se u njemačkom za budućnost obično koristi prezent, a hrvatski često koristi futur II (budem imao, budem imala): wenn ich Zeit habe znači ako budem imao ili imala vremena.",
         "Wenn uvodi zavisnu rečenicu, pa konjugirani glagol ide na kraj: wenn du Fragen hast. Kad rečenica s wenn stoji na početku, glavna rečenica počinje glagolom: Wenn es regnet, bleiben wir zu Hause. Tipična pogreška je reći wir bleiben iza zareza, jer hrvatski ondje ima normalan red (ostajemo kod kuće). U njemačkom cijela zavisna rečenica zauzima prvo mjesto, pa glagol mora doći odmah iza nje. Za jedan događaj u prošlosti ne koristi se wenn nego als, što ćeš učiti na razini B1.",
         "U kontrastnom primjeru Wann beginnt der Kurs? stoji upitna riječ wann (kada?), kojom se pita za vrijeme. Hrvatski kad pokriva oba značenja, a njemački ih razlikuje: wann je pitanje (i u neizravnom pitanju: Ich weiß nicht, wann er kommt), a wenn je veznik uvjeta ili ponavljanja."
       ],
@@ -4196,7 +4196,7 @@
         {
           "id": "a2-wenn-4",
           "text": "Immer wenn ich müde bin, trinke ich Kaffee.",
-          "translation": "Kadgod sam umoran, pijem kavu.",
+          "translation": "Kad god sam umoran, pijem kavu.",
           "focus": "wenn",
           "distractors": [
             "wann",
@@ -6791,7 +6791,7 @@
         "(Immer) wenn + ... + Verb, Verb + Subjekt ... (više puta)"
       ],
       "body": [
-        "Hrvatski veznik kad u njemačkom ima nekoliko prijevoda, a izbor ovisi o vremenu i o tome koliko se puta nešto dogodilo. Za jedan događaj u prošlosti ili jedno razdoblje koje se ne ponavlja koristiš als: Als Petra in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. Djetinjstvo ili godina u kojoj ti je bilo deset godina samo je jedno razdoblje, zato als: Als wir Kinder waren, spielten wir oft im Park.",
+        "Hrvatski veznik kad u njemačkom ima nekoliko prijevoda, a izbor ovisi o vremenu i o tome koliko se puta nešto dogodilo. Za jedan događaj u prošlosti ili jedno razdoblje koje se ne ponavlja koristiš als: Als Petra gestern in Berlin ankam, regnete es. Als ich zehn Jahre alt war, zogen wir nach Zagreb. Djetinjstvo ili godina u kojoj ti je bilo deset godina samo je jedno razdoblje, zato als: Als wir Kinder waren, spielten wir oft im Park.",
         "Ako se radnja u prošlosti ponavljala, svaki put, uvijek kad, koristiš wenn, često s immer ili jedes Mal: Immer wenn wir Oma besuchten, backte sie einen Kuchen. Er war immer nervös, wenn er eine Prüfung hatte. Za sadašnjost i budućnost uvijek se koristi wenn, bez obzira na to događa li se nešto jednom ili više puta (to već znaš iz lekcije o wenn). Als i wenn su veznici zavisne rečenice: glagol ide na kraj, a ako zavisna rečenica stoji prva, glavna počinje glagolom.",
         "Tipična pogreška hrvatskog govornika je wenn za jedan događaj u prošlosti (Wenn ich in Berlin ankam), jer hrvatski tu razliku ne pravi. Pitaj se: dogodilo se to jednom ili više puta? Jednom znači als, više puta znači wenn.",
         "U kontrastnom primjeru Weißt du, wann der Zug ankommt? stoji wann. Wann je upitna riječ (kada?) i koristi se u izravnim i neizravnim pitanjima, nikad kao vremenski veznik. Hrvatski kad pokriva sva tri značenja, ali njemački ih strogo razdvaja: wann pita, als i wenn povezuju."
@@ -6821,8 +6821,8 @@
         },
         {
           "id": "b1-als-wenn-past-3",
-          "text": "Als Petra in Berlin ankam, regnete es.",
-          "translation": "Kad je Petra stigla u Berlin, padala je kiša.",
+          "text": "Als Petra gestern in Berlin ankam, regnete es.",
+          "translation": "Kad je Petra jučer stigla u Berlin, padala je kiša.",
           "focus": "Als",
           "distractors": [
             "Wenn",
@@ -7647,7 +7647,7 @@
         "der Herr – den Herrn – dem Herrn – des Herrn"
       ],
       "body": [
-        "Većina imenica muškog roda u jednini mijenja samo član: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
+        "Većina imenica muškog roda u jednini u akuzativu i dativu mijenja samo član, a u genitivu dobiva -s ili -es: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
         "Koje imenice pripadaju n-deklinaciji? Prvo, imenice muškog roda na -e koje označuju osobe i životinje: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, te nazivi naroda: der Kroate, der Franzose. Drugo, imenice stranog podrijetla na -ent, -ant, -ist, -at i -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Treće, nekoliko kratkih imenica: der Mensch, der Herr, der Nachbar, der Bauer. Herr dobiva u jednini samo -n (den Herrn, dem Herrn), a u množini die Herren. Množina svih tih imenica završava na -n ili -en: die Jungen, die Kunden, die Studenten.",
         "Nekoliko imenica u genitivu dobiva još i -s: der Name, den Namen, dem Namen, des Namens; tako idu i der Gedanke i der Glaube. U obraćanju pazi na Herrn: Sehr geehrter Herr Müller, ali Ich habe mit Herrn Müller gesprochen. Tipične pogreške su Ich kenne den neuen Kollege ili mit dem Student; Nijemci će te razumjeti, ali to zvuči pogrešno.",
         "U kontrastnom primjeru imenica stoji u nominativu jednine, i tu nema nastavka: Der Junge spielt im Garten. Nastavak -n dolazi tek kad imenica prijeđe u drugi padež: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Zato najprije odredi padež, pa tek onda nastavak."
@@ -10252,7 +10252,7 @@
         "Je nachdem znači ovisno o tome i uvodi zavisnu rečenicu s ob, wie ili drugom upitnom riječi (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Iza je nachdem obično dolazi zarez, a glagol zavisne rečenice ide na kraj. Ob se upotrebljava kad postoje dvije mogućnosti (da ili ne), a wie kad je riječ o načinu ili mjeri: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
         "Rečenica s je nachdem može stajati na početku, a tada glavna rečenica počinje glagolom, ili iza glavne rečenice. U razgovoru se je nachdem često upotrebljava i sam kao kratak odgovor: Kommst du morgen? Je nachdem. (Ovisi.) Ne miješaj ga s je ... desto, koje izražava razmjer (što više, to bolje), iako oba počinju s je.",
         "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
-        "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
+        "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i, kad uvodi rečenicu, iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
       ],
       "examples": [
         {
