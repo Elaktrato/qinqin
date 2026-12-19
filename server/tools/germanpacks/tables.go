@@ -232,6 +232,18 @@ func (in *inflection) conjugationTable() string {
 			t[tense] = col
 		}
 	}
+	if _, ok := t["present"]; !ok {
+		// An overview whose present names the persons: ich, du and er/sie/es alone.
+		sg := map[string][]string{}
+		for _, p := range tablePersons[:3] {
+			if forms := in.conjugation["present/"+p]; len(forms) > 0 {
+				sg[p] = forms
+			}
+		}
+		if len(sg) == 3 {
+			t["present"] = sg
+		}
+	}
 	if _, ok := t["present"]; !ok && len(in.overview) == 3 {
 		// Only an overview of exactly ich, du, er: one with a variant (du heißt, heißest) is not placed.
 		o := in.overview

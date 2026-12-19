@@ -169,3 +169,13 @@ func TestHomographsAndAdjectivalNouns(t *testing.T) {
 		t.Errorf("Angestellte: %v, want no table", got)
 	}
 }
+
+func TestPersonTaggedOverviewPresent(t *testing.T) {
+	var in inflection
+	for _, f := range []struct{ form, person string }{{"laufe", "first-person"}, {"läufst", "second-person"}, {"läuft", "third-person"}} {
+		in.addForm("verb", f.form, "", []string{"present", f.person, "singular"})
+	}
+	if got, want := in.conjugationTable(), `{"present":{"1s":["laufe"],"2s":["läufst"],"3s":["läuft"]}}`; got != want {
+		t.Errorf("got %s, want %s", got, want)
+	}
+}

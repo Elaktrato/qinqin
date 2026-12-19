@@ -13,7 +13,7 @@ pack owns the attr keys it writes anywhere: a refresh replaces them, and drops o
 | `comparison` | `comparative`, `superlative` (lists) | `{"comparative":["besser"],"superlative":["am besten"]}` |
 
 The writer: a noun's number column only when all four cases have a form; a tense only with all six persons. When no
-full present is read, the present of an entry whose overview table gave exactly three person-less present forms
+full present is read, the ich, du and er/sie/es cells of the present stand in when all three are there, else the present of an entry whose overview table gave exactly three person-less present forms
 (ich, du, er/sie/es, in that order, a shared form kept twice: liest, liest) stands in. A tabled finite form carries
 only person, number, tense, `active`, `indicative` or `subjunctive-ii` tags: passives, Konjunktiv I, the pluperfect,
 the futures and any other row are not tabled; the imperative keeps only the du and ihr forms, and no passive form is
