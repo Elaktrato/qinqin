@@ -48,8 +48,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **German grammar explained in Croatian.** A new grammar pack, `de-grammar-hr`, teaches German to Croatian speakers:
   109 lessons from ≈ A1 to ≈ B2 (cases, word order, the Perfekt, subordinate clauses, the passive, Konjunktiv I and
   II and more), each with example sentences, Croatian translations and the fill-the-gap and word-order exercises. A
-  server that installs German gets it with the other German packs. Written and checked by AI, not yet by a native
-  speaker or teacher; the Sources page says so.
+  server that installs German gets it with the other German packs. Written by AI and checked by AI reviewers acting
+  as Croatian-speaking German teachers, not yet by a human native speaker or teacher; the Sources page says so.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

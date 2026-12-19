@@ -17,7 +17,7 @@
           "Wenn ... Partizip II + wäre/hätte, hätte/wäre ... Partizip II"
         ],
         "body": [
-          "Konjunktiv II u prošlosti služi za radnje koje su bile moguće, ali se nisu ostvarile. Hrvatski za to ima kondicional prošli (bio bih došao) ili, češće u govoru, običan kondicional s kontekstom (došao bih da sam znao). Njemački to izražava jasno i jednim oblikom: Ich hätte dir gern geholfen znači da pomoć nije stigla, iako bi bila moguća. Tipične situacije su žaljenje, propuštene prilike, savjet unatrag (Was hättest du an meiner Stelle gemacht?) i nestvarni uvjet u prošlosti.",
+          "Konjunktiv II u prošlosti služi za radnje koje su bile moguće, ali se nisu ostvarile. Hrvatski za to ima kondicional prošli (bio bih došao) ili, češće u govoru, običan kondicional s kontekstom (došao bih da sam znao). Njemački to izražava jasno i jednim oblikom: Ich hätte dir gern geholfen znači da pomoć nije stigla, iako ju je govornik želio pružiti. Tipične situacije su žaljenje, propuštene prilike, savjet unatrag (Was hättest du an meiner Stelle gemacht?) i nestvarni uvjet u prošlosti.",
           "Gradi se kao perfekt, samo pomoćni glagol stoji u konjunktivu II: umjesto habe ili hat dolazi hätte, umjesto bin ili ist dolazi wäre. Izbor između haben i sein isti je kao u perfektu: glagoli kretanja i promjene stanja (gehen, kommen, fahren, einschlafen) te bleiben uzimaju wäre, ostali hätte. Oblici su ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten te ich wäre, du wärst, er wäre, wir wären, ihr wärt, sie wären. Particip II stoji na kraju rečenice, kao u perfektu. Würde ovdje ne trebaš: oblik Ich würde geholfen haben postoji, ali je rijedak i nespretan, a u svakodnevnom njemačkom kaže se Ich hätte geholfen.",
           "U nestvarnom uvjetu o prošlosti oba dijela rečenice imaju taj oblik: Wenn du früher gekommen wärst, hättest du ihn gesehen (Da si ranije došao, vidio bi ga). U zavisnoj rečenici s wenn pomoćni glagol ide na sam kraj, iza participa. Želje i žaljenja često počinju glagolom i imaju doch: Wärst du doch mitgekommen! znači Da si barem pošao s nama! Česta pogreška hrvatskog govornika je da uzme indikativ (Ich habe dir geholfen) jer kondicional prošli u hrvatskom zvuči knjiški. U njemačkom su hätte i wäre posve obični razgovorni oblici.",
           "U kontrastnom primjeru stoji indikativ perfekta: Leider habe ich den Zug verpasst. To se stvarno dogodilo, pa nema konjunktiva. Usporedi: Ich habe den Zug verpasst (propustio sam vlak, to je činjenica) i Ich hätte den Zug fast verpasst (zamalo sam ga propustio, ali nisam). Zapamti: habe i bin opisuju stvarnost, hätte i wäre ono što se nije dogodilo."
@@ -315,7 +315,7 @@
             "translation": "Djeca se već vesele Božiću.",
             "focus": "auf",
             "distractors": [
-              "an",
+              "von",
               "für",
               "mit"
             ],
@@ -659,7 +659,7 @@
           "der Herr – den Herrn – dem Herrn – des Herrn"
         ],
         "body": [
-          "Većina imenica muškog roda u jednini mijenja samo član: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
+          "Većina imenica muškog roda u jednini u akuzativu i dativu mijenja samo član, a u genitivu dobiva -s ili -es: der Mann, den Mann, dem Mann, des Mannes. Postoji ipak skupina imenica muškog roda koje u akuzativu, dativu i genitivu jednine dobivaju nastavak -n ili -en. To je n-deklinacija (n-Deklination). Hrvatskom govorniku promjena imenice nije strana, ali zamka je u tome što se tako mijenja samo ta mala skupina, a nastavak je isti u sva tri padeža.",
           "Koje imenice pripadaju n-deklinaciji? Prvo, imenice muškog roda na -e koje označuju osobe i životinje: der Junge, der Kunde, der Kollege, der Neffe, der Löwe, te nazivi naroda: der Kroate, der Franzose. Drugo, imenice stranog podrijetla na -ent, -ant, -ist, -at i -oge: der Student, der Präsident, der Polizist, der Soldat, der Biologe. Treće, nekoliko kratkih imenica: der Mensch, der Herr, der Nachbar, der Bauer. Herr dobiva u jednini samo -n (den Herrn, dem Herrn), a u množini die Herren. Množina svih tih imenica završava na -n ili -en: die Jungen, die Kunden, die Studenten.",
           "Nekoliko imenica u genitivu dobiva još i -s: der Name, den Namen, dem Namen, des Namens; tako idu i der Gedanke i der Glaube. U obraćanju pazi na Herrn: Sehr geehrter Herr Müller, ali Ich habe mit Herrn Müller gesprochen. Tipične pogreške su Ich kenne den neuen Kollege ili mit dem Student; Nijemci će te razumjeti, ali to zvuči pogrešno.",
           "U kontrastnom primjeru imenica stoji u nominativu jednine, i tu nema nastavka: Der Junge spielt im Garten. Nastavak -n dolazi tek kad imenica prijeđe u drugi padež: Ich sehe den Jungen, Ich gebe dem Jungen den Ball. Zato najprije odredi padež, pa tek onda nastavak."
@@ -1461,8 +1461,9 @@
             "translation": "Braća i sestre pomažu jedni drugima oko domaće zadaće.",
             "focus": "einander",
             "distractors": [
-              "uns",
-              "euch"
+              "sich einander",
+              "aufeinander",
+              "voneinander"
             ],
             "contrast": false,
             "kinds": [
@@ -1544,7 +1545,7 @@
           "Ohne ... zu kaže da se nešto očekivano nije dogodilo: Er ist gegangen, ohne sich zu verabschieden (Otišao je, a da se nije pozdravio). Anstatt ... zu ili kraće statt ... zu kaže da je netko napravio nešto drugo umjesto očekivanog: Statt zu lernen, hat Jonas den ganzen Abend gespielt (Umjesto da uči, Jonas se cijelu večer igrao). Anstatt i statt znače isto; statt je kraći i češći.",
           "Građa je kao kod um ... zu: ohne ili statt otvara skupinu, ostale riječi dolaze u sredinu, a infinitiv sa zu stoji na kraju. Kod razdvojnih glagola zu ulazi u glagol: ohne den Fernseher auszuschalten. Ta skupina nema vlastiti subjekt: radnju obavlja subjekt glavne rečenice. Može stajati iza glavne rečenice ili ispred nje; kad stoji ispred, zauzima prvo mjesto i iza zareza odmah dolazi glagol: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
           "Hrvatski govornici često zaborave zu (ohne sich verabschieden nije točno) ili stave objekt iza infinitiva prema hrvatskom redu. Ispravan red je ohne + objekt + zu + infinitiv: ohne Fehler zu machen, a ne ohne zu machen Fehler. Pazi i da hrvatsko bez + imenica ostaje ohne + akuzativ: ohne Fehler, ohne meinen Bruder.",
-          "U kontrastnom primjeru dvije rečenice imaju različite subjekte: Ivana izlazi iz sobe, a nitko to ne primijeti. Tada infinitiv sa zu nije moguć, nego dolazi zavisna rečenica s ohne dass (ili statt dass) i glagolom na kraju: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Hrvatski u oba slučaja kaže a da, pa ovdje uvijek provjeri subjekt."
+          "U kontrastnom primjeru dvije rečenice imaju različite subjekte: Ivana je izašla iz sobe, a nitko to nije primijetio. Tada infinitiv sa zu nije moguć, nego dolazi zavisna rečenica s ohne dass (ili statt dass) i glagolom na kraju: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Hrvatski u oba slučaja kaže a da, pa ovdje uvijek provjeri subjekt."
         ],
         "examples": [
           {
