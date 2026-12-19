@@ -319,7 +319,7 @@
         "pattern": ["Könnten Sie / Könntest du / Würdest du ... bitte + infinitiv?", "Ich hätte gern + akuzativ. Ich wäre gern + mjesto. Ich würde gern + infinitiv."],
         "body": [
           "Konjunktiv II odgovara hrvatskom kondicionalu (bih, bi, bismo). Na razini A2 trebaš ga za dvije stvari: za uljudne molbe i za želje. Umjesto Kannst du mir helfen? uljudnije je Könntest du mir helfen? ili Würdest du mir bitte helfen? U kafiću ili trgovini kaže se Ich hätte gern einen Kaffee (Htjela bih kavu).",
-          "Najvažniji oblici su: hätte (od haben), wäre (od sein), könnte (od können) i würde (od werden). Svi imaju preglas, a nastavci su kao u preteritu: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. Kod wäre se uvijek dodaje -e: ich wäre, du wär(e)st, wir wären. Za ostale glagole koristi se würde + infinitiv na kraju: Wir würden gern nach Split fahren (Rado bismo otišli u Split). Riječ gern pokazuje da je to želja.",
+          "Najvažniji oblici su: hätte (od haben), wäre (od sein), könnte (od können) i würde (od werden). Svi imaju preglas, a nastavci su kao u preteritu: ich hätte, du hättest, er hätte, wir hätten, ihr hättet, sie hätten. Za razliku od preterita war, wäre u prvom i trećem licu jednine ima -e: ich wäre, er wäre (ali ich war, er war); dalje du wär(e)st, wir wären. Za ostale glagole koristi se würde + infinitiv na kraju: Wir würden gern nach Split fahren (Rado bismo otišli u Split). Riječ gern pokazuje da je to želja.",
           "Pazi na preglas, jer bez njega dobivaš preterit: hatte je imao, a hätte bi imao; war je bio, a wäre bi bio; konnte je mogao, a könnte bi mogao. Hrvatski govornik u pisanju često ispusti točkice, a time se mijenja značenje.",
           "U kontrastnom primjeru stoji wurde bez preglasa: Letztes Jahr wurde Marko Vater. To je preterit glagola werden i znači postao je. S preglasom würde ta rečenica ne bi imala smisla, jer govori o nečemu što se stvarno dogodilo."
         ],
@@ -787,7 +787,7 @@
       "lesson": {
         "id": "a2-deshalb-trotzdem",
         "level": "a2",
-        "title": "deshalb, trotzdem, dann, danach: glagol odmah iza veznika",
+        "title": "deshalb, trotzdem, dann, danach: glagol odmah iza priloga",
         "summary": "Kad deshalb (zato), trotzdem (ipak), dann (onda) ili danach (nakon toga) stoje na početku rečenice, zauzimaju prvo mjesto, pa glagol dolazi odmah iza njih, a subjekt iza glagola.",
         "pattern": ["..., deshalb / trotzdem + glagol + subjekt + ...", "Dann / Danach + glagol + subjekt + ..."],
         "body": [
@@ -871,7 +871,7 @@
         "body": [
           "U hrvatskom je red priloških oznaka slobodan, a u njemačkom postoji uobičajen, neutralan redoslijed. Pamti ga kao te-ka-mo-lo: prvo vrijeme (temporal, wann?), zatim uzrok (kausal, warum?), onda način (modal, wie? womit?) i na kraju mjesto ili smjer (lokal, wo? wohin?). Na primjer: Ana bleibt heute wegen ihrer Erkältung zu Hause. Ich fahre morgen mit dem Zug nach Wien.",
           "Najvažniji dio pravila na razini A2 je da vrijeme stoji prije mjesta: Wir gehen heute ins Kino, a ne Wir gehen ins Kino heute. Oznaka mjesta ili smjera, osobito kod glagola kretanja (fahren, gehen, kommen), stoji najbliže kraju rečenice, jer je usko vezana uz glagol. Rijetko su sve četiri oznake u istoj rečenici, ali dvije ili tri su česte.",
-          "Hrvatski govornik često stavi mjesto prije vremena, kako zvuči prirodno u hrvatskom (Idemo u kino danas). Pazi i na prijedloge u tim oznakama: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo je osnovni red; ako nešto želiš posebno naglasiti, možeš ga pomaknuti, ali neutralno je ovako.",
+          "Hrvatski govornik često stavi mjesto prije vremena, jer je u hrvatskom i taj red moguć (Idemo u kino danas). Pazi i na prijedloge u tim oznakama: ins Kino, zum Bäcker, in Graz, mit dem Zug. Te-ka-mo-lo je osnovni red; ako nešto želiš posebno naglasiti, možeš ga pomaknuti, ali neutralno je ovako.",
           "U kontrastnom primjeru oznaka vremena stoji na prvom mjestu: Am Montag fahre ich mit dem Bus zur Arbeit. Tada glagol ostaje na drugom mjestu, subjekt dolazi iza njega, a preostale oznake zadržavaju red te-ka-mo-lo: prvo način, pa mjesto."
         ],
         "examples": [
@@ -946,7 +946,7 @@
         "summary": "Kod razdvojnih glagola ge- stoji između predmetka i osnove: aufgestanden, eingekauft. Nerazdvojni glagoli (be-, ver-, er-, ge-, ent-, emp-, zer-, miss-) nemaju ge-: verstanden, bezahlt.",
         "pattern": ["razdvojni: predmetak + ge + osnova: auf-ge-standen, ein-ge-kauft, an-ge-rufen", "nerazdvojni: bez ge-: verstanden, bezahlt, bekommen"],
         "body": [
-          "Razdvojni glagoli (trennbares Verb) kao aufstehen, einkaufen, ankommen, anrufen u prezentu odvajaju predmetak i šalju ga na kraj rečenice. U participu II predmetak ostaje sprijeda, a ge- se umeće između predmetka i ostatka glagola: aufstehen daje aufgestanden, einkaufen daje eingekauft, ankommen daje angekommen, anrufen daje angerufen. Ostatak participa gradi se kao kod osnovnog glagola: stehen, gestanden, dakle aufgestanden.",
+          "Razdvojni glagoli (trennbare Verben) kao aufstehen, einkaufen, ankommen, anrufen u prezentu odvajaju predmetak i šalju ga na kraj rečenice. U participu II predmetak ostaje sprijeda, a ge- se umeće između predmetka i ostatka glagola: aufstehen daje aufgestanden, einkaufen daje eingekauft, ankommen daje angekommen, anrufen daje angerufen. Ostatak participa gradi se kao kod osnovnog glagola: stehen, gestanden, dakle aufgestanden.",
           "Nerazdvojni glagoli imaju predmetke be-, ver-, er-, ge-, ent-, emp-, zer- i miss-. Ti predmeci nikad se ne odvajaju i nisu naglašeni. U participu II nemaju ge-: verstehen daje verstanden, bezahlen daje bezahlt, bekommen daje bekommen. Za pomoćni glagol vrijede ista pravila kao inače: glagoli kretanja i promjene stanja imaju sein (Ich bin aufgestanden, Der Zug ist angekommen), ostali haben (Wir haben eingekauft).",
           "Tipične pogreške su geaufstanden, s ge- na početku, i geverstanden, s ge- koje tu ne pripada. Pomaže naglasak: kod razdvojnih glagola naglašen je predmetak (AUFstehen), a kod nerazdvojnih osnova (verSTEhen).",
           "U kontrastnim primjerima stoje nerazdvojni glagoli verstehen i bezahlen. Verstanden ima istu osnovu kao aufgestanden, ali jer je ver- nerazdvojni predmetak, ge- se uopće ne dodaje. Usporedi: aufgestanden, ali verstanden."
@@ -1094,7 +1094,7 @@
         "level": "a2",
         "title": "Pridjevi bez člana: kalter Kaffee, frisches Brot, mit kaltem Wasser",
         "summary": "Kad ispred pridjeva nema člana, pridjev preuzima nastavak koji bi imao član: der daje kalter, das daje frisches, dem daje kaltem.",
-        "pattern": ["pridjev + nastavak člana: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)", "mit + pridjev-em: mit kaltem Wasser; množina: deutsche Autos"],
+        "pattern": ["pridjev + nastavak člana: kalter Kaffee (der), kalte Milch (die), frisches Brot (das)", "dativ m. i s.: pridjev-em (mit kaltem Wasser); množina: deutsche Autos"],
         "body": [
           "Bez člana nema riječi koja pokazuje rod i padež, pa taj posao preuzima pridjev. Nastavak pridjeva tada je gotovo isti kao zadnje slovo određenog člana: der Kaffee, dakle kalter Kaffee; die Milch, dakle kalte Milch; das Brot, dakle frisches Brot; den Fisch, dakle frischen Fisch; dem Wasser, dakle mit kaltem Wasser. U množini je deutsche Autos (kao die Autos), a u dativu množine mit deutschen Autos.",
           "Pridjevi bez člana česti su uz nebrojive imenice (Kaffee, Milch, Wasser, Brot), u množini bez člana (deutsche Autos, frische Eier), na jelovnicima i u oglasima. Jedina iznimka koju treba zapamtiti je genitiv muškog i srednjeg roda, ali njega ćeš rijetko trebati na ovoj razini.",

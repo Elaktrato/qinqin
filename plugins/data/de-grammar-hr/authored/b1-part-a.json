@@ -22,7 +22,7 @@
             "text": "Gestern ging Marko früh ins Bett.",
             "translation": "Marko je jučer rano otišao na spavanje.",
             "focus": "ging",
-            "distractors": ["geht", "gang", "gingen"],
+            "distractors": ["gehte", "gang", "gingen"],
             "contrast": false,
             "kinds": ["similar", "clearly-wrong"],
             "noOrder": true
@@ -179,7 +179,7 @@
           "Odnosna rečenica (Relativsatz) daje dodatnu informaciju o imenici, kao u hrvatskom: čovjek koji tamo stoji, film koji smo gledali. Njemačka odnosna zamjenica izgleda gotovo jednako kao određeni član: der, die, das, a u množini die. Odnosna rečenica je zavisna rečenica, zato je uvijek odvojena zarezom i glagol stoji na kraju: Der Mann, der dort steht, ist mein Onkel. Ako odnosna rečenica stoji usred glavne, zatvara se i drugim zarezom.",
           "Rod i broj zamjenica uzima od imenice na koju se odnosi: der Mann → der, die Frau → die, das Hotel → das, die Leute → die. Padež pak ovisi samo o tome kakvu ulogu zamjenica ima u odnosnoj rečenici. Ako je ona subjekt, stoji u nominativu (der Mann, der dort steht). Ako je ona objekt, stoji u akuzativu (der Film, den wir gesehen haben). Kao i kod člana, u akuzativu se mijenja samo muški rod: der → den. To ti je poznato iz hrvatskog: čovjek koji stoji, ali čovjek kojega vidim.",
           "Hrvatski govornik često pogriješi tako da padež prepiše iz glavne rečenice. U kontrastnom primjeru Ich kenne den Lehrer, der hier unterrichtet imenica den Lehrer je u akuzativu jer je objekt glagola kennen, ali odnosna zamjenica je der jer je u svojoj rečenici subjekt (on predaje). Pitaj se uvijek: tko što radi u odnosnoj rečenici?",
-          "Pazi i na pravopis: odnosna zamjenica das piše se s jednim s, a veznik dass sa dva. Ich suche ein Hotel, das nicht zu teuer ist: das se odnosi na Hotel. Ako umjesto das možeš reći welches, riječ je o odnosnoj zamjenici."
+          "Pazi i na pravopis: odnosna zamjenica das piše se s jednim s, a veznik dass s dva. Ich suche ein Hotel, das nicht zu teuer ist: das se odnosi na Hotel. Ako umjesto das možeš reći welches, riječ je o odnosnoj zamjenici."
         ],
         "examples": [
           {
@@ -497,7 +497,7 @@
           "Infinitiv sa zu je skraćena zavisna rečenica bez subjekta. Hrvatski tu obično ima običan infinitiv ili da + prezent: Nemam volje kuhati danas, Važno je piti dovoljno vode. U njemačkom ispred infinitiva stoji zu, a cijela skupina ide na kraj: Ich habe keine Lust, heute zu kochen. Es ist wichtig, genug Wasser zu trinken. Ostali dijelovi (objekti, vrijeme, mjesto) stoje ispred zu.",
           "Infinitiv sa zu dolazi nakon izraza poput Lust haben, Zeit haben, keine Angst haben, es ist wichtig, es ist schwer, es macht Spaß te nakon glagola kao što su vergessen, versuchen, versprechen, anfangen, aufhören, vorhaben, sich freuen. Zarez je obavezan kad infinitiv ovisi o imenici (Lust, Zeit) ili kad ga u glavnoj rečenici najavljuje es (es ist wichtig, es macht Spaß); nakon samog glagola (vergessen, versprechen) zarez je dopušten i preporučuje se. Kod razdvojnih glagola zu se umeće između prefiksa i glagola i piše se zajedno: abschließen → abzuschließen, anrufen → anzurufen, einkaufen → einzukaufen.",
           "Tipične pogreške: izostavljanje zu (Ich habe keine Lust kochen), stavljanje glagola s nastavkom za lice (zu kochst) i pisanje zu odvojeno kod razdvojnih glagola (zu abschließen). Pazi i na zum: zum Lernen je imenica s prijedlogom i pišeš je velikim slovom, a ne infinitiv sa zu.",
-          "U kontrastnom primjeru Ich muss heute lange arbeiten stoji modalni glagol. Nakon modalnih glagola (müssen, können, wollen, dürfen, sollen, möchten) te nakon werden infinitiv dolazi bez zu. Zapamti: Ich muss arbeiten, ali Ich habe keine Lust zu arbeiten."
+          "U kontrastnom primjeru Ich muss heute lange arbeiten stoji modalni glagol. Nakon modalnih glagola (müssen, können, wollen, dürfen, sollen, möchten) te nakon werden infinitiv dolazi bez zu. Zapamti: Ich muss heute arbeiten, ali Ich habe keine Lust, heute zu arbeiten."
         ],
         "examples": [
           {
@@ -582,7 +582,7 @@
         "body": [
           "Kad govoriš zašto netko nešto radi, odnosno s kojim ciljem, njemački ima dvije mogućnosti. Ako je subjekt glavne rečenice ujedno i onaj koji ostvaruje cilj, koristiš um ... zu s infinitivom: Ich lerne Deutsch, um in Deutschland zu arbeiten (ja učim, ja ću raditi). Um stoji na početku skupine, zu i infinitiv na kraju, a ostali dijelovi između njih. Kod razdvojnih glagola zu je u sredini: um früh aufzustehen.",
           "Ako su subjekti različiti, moraš uzeti veznik damit i cijelu zavisnu rečenicu s glagolom na kraju: Ich spare Geld, damit meine Kinder studieren können (ja štedim, djeca će studirati). Damit možeš koristiti i kad su subjekti isti (Ich lerne, damit ich die Prüfung bestehe), ali um ... zu je tada kraće i prirodnije. Hrvatski u oba slučaja kaže da ili kako bi, pa pazi na subjekt.",
-          "Tipične pogreške hrvatskog govornika su für umjesto um (für in Deutschland zu arbeiten, po uzoru na razgovorno hrvatsko za raditi) i izostavljanje zu. Für stoji samo ispred imenice ili zamjenice, nikad ispred infinitiva. Pazi i na to da damit kao veznik šalje glagol na kraj, a damit kao prilog (s tim, time) ne mijenja red riječi.",
+          "Tipične pogreške hrvatskog govornika su für umjesto um (für in Deutschland zu arbeiten, po uzoru na razgovorno hrvatsko za raditi) i izostavljanje zu. Für stoji samo ispred imenice ili zamjenice, nikad ispred infinitiva. Pazi i na to da damit kao veznik šalje glagol na kraj, a damit kao prilog (s tim, time) ne šalje glagol na kraj (Damit bin ich zufrieden).",
           "U kontrastnom primjeru Ich brauche das Geld für eine neue Wohnung cilj je izražen imenicom, a ne glagolom. Tada nije potrebna rečenica nego samo prijedlog für + akuzativ. Usporedi: für eine neue Wohnung, ali um eine neue Wohnung zu kaufen."
         ],
         "examples": [

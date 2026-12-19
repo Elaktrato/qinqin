@@ -315,7 +315,7 @@
             "translation": "Djeca se već vesele Božiću.",
             "focus": "auf",
             "distractors": [
-              "an",
+              "von",
               "für",
               "mit"
             ],
@@ -1461,8 +1461,9 @@
             "translation": "Braća i sestre pomažu jedni drugima oko domaće zadaće.",
             "focus": "einander",
             "distractors": [
-              "uns",
-              "euch"
+              "sich einander",
+              "aufeinander",
+              "voneinander"
             ],
             "contrast": false,
             "kinds": [
@@ -1544,7 +1545,7 @@
           "Ohne ... zu kaže da se nešto očekivano nije dogodilo: Er ist gegangen, ohne sich zu verabschieden (Otišao je, a da se nije pozdravio). Anstatt ... zu ili kraće statt ... zu kaže da je netko napravio nešto drugo umjesto očekivanog: Statt zu lernen, hat Jonas den ganzen Abend gespielt (Umjesto da uči, Jonas se cijelu večer igrao). Anstatt i statt znače isto; statt je kraći i češći.",
           "Građa je kao kod um ... zu: ohne ili statt otvara skupinu, ostale riječi dolaze u sredinu, a infinitiv sa zu stoji na kraju. Kod razdvojnih glagola zu ulazi u glagol: ohne den Fernseher auszuschalten. Ta skupina nema vlastiti subjekt: radnju obavlja subjekt glavne rečenice. Može stajati iza glavne rečenice ili ispred nje; kad stoji ispred, zauzima prvo mjesto i iza zareza odmah dolazi glagol: Anstatt den Bus zu nehmen, gehen wir zu Fuß.",
           "Hrvatski govornici često zaborave zu (ohne sich verabschieden nije točno) ili stave objekt iza infinitiva prema hrvatskom redu. Ispravan red je ohne + objekt + zu + infinitiv: ohne Fehler zu machen, a ne ohne zu machen Fehler. Pazi i da hrvatsko bez + imenica ostaje ohne + akuzativ: ohne Fehler, ohne meinen Bruder.",
-          "U kontrastnom primjeru dvije rečenice imaju različite subjekte: Ivana izlazi iz sobe, a nitko to ne primijeti. Tada infinitiv sa zu nije moguć, nego dolazi zavisna rečenica s ohne dass (ili statt dass) i glagolom na kraju: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Hrvatski u oba slučaja kaže a da, pa ovdje uvijek provjeri subjekt."
+          "U kontrastnom primjeru dvije rečenice imaju različite subjekte: Ivana je izašla iz sobe, a nitko to nije primijetio. Tada infinitiv sa zu nije moguć, nego dolazi zavisna rečenica s ohne dass (ili statt dass) i glagolom na kraju: Ivana hat das Zimmer verlassen, ohne dass es jemand bemerkt hat. Hrvatski u oba slučaja kaže a da, pa ovdje uvijek provjeri subjekt."
         ],
         "examples": [
           {
