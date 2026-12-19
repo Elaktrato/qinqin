@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "luna",
 	"settings.aids.anatomyNote": "Las partes que forman un carácter, cada una con su significado, en la página de una palabra y después de una tarjeta de escritura. Necesita un paquete de componentes (para los kanji japoneses ya se incluye uno).",
 	"settings.aids.anatomySun": "sol",
+	"settings.aids.genderColors": "Colores de género",
+	"settings.aids.genderColorsNote": "Un sustantivo alemán en el color de su género: der en azul con subrayado continuo, die en naranja con uno discontinuo y das en verde con uno punteado. En la página de una palabra, en el anverso de una tarjeta, en su línea de artículo y en la ventana emergente del Lector, cuando el diccionario da el artículo.",
 	"settings.aids.grammarDiagrams": "Diagramas gramaticales",
 	"settings.aids.grammarDiagramsNote": "Las partes de una oración de ejemplo dibujadas como bloques con etiqueta (sujeto, predicado, objeto, partículas) en una lección de gramática que lo incluya.",
 	"settings.aids.intro": "Las ayudas visuales añaden imágenes y color a las palabras. Cada una se puede desactivar. Se guarda por espacio de trabajo.",

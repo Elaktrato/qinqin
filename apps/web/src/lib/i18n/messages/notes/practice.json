@@ -1,6 +1,10 @@
 {
 	"practice.allHidden": "Practice page, empty state text: points to the screen where hidden drills are shown again. Name the screens as the app does.",
 	"practice.allHiddenTitle": "Practice page, empty state title: every drill of the language is hidden in this workspace.",
+	"practice.articles.ask": "Drill question above the three article buttons (der, die, das).",
+	"practice.articles.choicesLabel": "Accessible name of the group of the three article buttons.",
+	"practice.articles.description": "Practice list, drill description: the drill asks the grammatical gender of German nouns the learner studies. Keep der, die, das untranslated.",
+	"practice.articles.title": "Practice drill title: choosing the German article (der, die, das) of a noun. Keep der, die, das untranslated.",
 	"practice.conjugation.typeFirst": "Shown when Check or Enter is pressed on an empty answer field; \"the form\" is the conjugated form the question asks for (polite, past, ...). Nothing is graded.",
 	"practice.dictation.description": "Description of the sentence dictation drill on the Practice list. \"Saved\": sentences saved from the reader, videos, grammar lessons or conversations. \"Reviews\": the flashcard reviews.",
 	"practice.dictation.extra": "{text}: the typed characters that match no word of the sentence.",

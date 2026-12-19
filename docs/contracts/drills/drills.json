@@ -17,7 +17,7 @@
    4
   ]
  },
- "registry": ["tone-pairs", "conjugation", "measure-words", "counters", "counter-readings", "look-alikes", "translation", "sentence-dictation", "hear-tones", "hear-pitch"],
+ "registry": ["tone-pairs", "conjugation", "measure-words", "counters", "counter-readings", "look-alikes", "translation", "sentence-dictation", "hear-tones", "hear-pitch", "articles"],
  "ids": [
   {
    "name": "a one-word id",

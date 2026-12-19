@@ -1,4 +1,7 @@
 {
+	"study.aids.gender.feminine": "Screen-reader name and tooltip of a noun coloured as feminine; keep (die).",
+	"study.aids.gender.masculine": "Screen-reader name and tooltip of a noun coloured as masculine; keep (der).",
+	"study.aids.gender.neuter": "Screen-reader name and tooltip of a noun coloured as neuter; keep (das).",
 	"study.aids.pitch.credit": "Small source credit under Japanese pitch-accent lines (#281). It must read as a credit, not as the accent's value (#504): no \"label: value\" form. {name} is the pitch pack's name (e.g. \"UniDic accent types\"), {license} its licence (e.g. \"BSD-3-Clause\").",
 	"study.aids.pitch.dropAfter": "Part of the screen-reader name of a pitch-accent line: the pitch falls after the n-th mora (the n-th kana unit) of the word. {n} is a number from 1.",
 	"study.aids.pitch.kind.heiban": "The Japanese pitch-accent type 平板 (flat, no fall), named as the term learners meet in textbooks. The kind names are interface terms, not a romanisation of the word.",

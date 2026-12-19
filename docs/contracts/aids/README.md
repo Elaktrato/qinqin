@@ -192,3 +192,15 @@ up the layout).
 - **Credit**: each source pack once, as `study.aids.pitch.credit` ("Pitch accent from UniDic accent types (BSD-3-Clause)",
   worded as a credit so it does not read as the accent's value, #504), wherever lines are drawn.
 - A client asks once per entry per session and remembers "none"; the service worker keeps no copy (contract 128).
+
+## Gender colours (#429)
+
+The switch `genderColors` (default on). A German noun (`de`, any region) whose entry has an `article` reading (the
+article line of dewiktionary-hr, `das Haus, die Häuser`) with one article is drawn in its gender's colour: der from
+Okabe-Ito blue `#0072b2`, die from vermillion `#d55e00`, das from bluish green `#009e73`, each moved toward the theme's
+text until it reads on the panel (`readableOn`, 4.5:1, as the tone colours). Colour is never the only cue: der has a
+solid underline, die a dashed one, das a dotted one, kept in forced colours, and the gender's name ("masculine (der)")
+is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. Where:
+the headword of a word's page, the front of a vocab card, the reader popup's term, and the singular of an article line
+wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
+`apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`. Case colours wait for the inflection data.

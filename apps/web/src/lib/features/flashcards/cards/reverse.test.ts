@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import type { Entry } from '#lib/api/types.ts';
 import { dictionaryPrefs } from '#lib/workspace/dictionaryPrefs.ts';
-import { acceptedReverseAnswers, buildReverseFront, nounArticles, suggestReverseGrade } from './reverse';
+import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
 
 function sense(gloss: string, dictionaryName = 'CC-CEDICT') {
 	return { dictionaryId: 1, dictionaryName, packId: 'p', license: 'l', attribution: 'a', gloss };
@@ -200,14 +200,5 @@ describe('typed answers in German', () => {
 		const e = entry({ language: 'es', written: 'bär' });
 		expect(grade(e, 'baer')).toBe(1);
 		expect(grade(entry({ language: 'es', written: 'casa' }), 'la casa')).toBe(1);
-	});
-});
-
-describe('nounArticles', () => {
-	it('reads the article line of a German noun', () => {
-		expect(nounArticles([{ type: 'article', value: 'das Haus, die Häuser' }])).toEqual(['das']);
-		expect(nounArticles([{ type: 'article', value: 'der/die See, die Seen' }])).toEqual(['der', 'die']);
-		expect(nounArticles([{ type: 'ipa', value: 'haʊ̯s' }])).toEqual([]);
-		expect(nounArticles([])).toEqual([]);
 	});
 });

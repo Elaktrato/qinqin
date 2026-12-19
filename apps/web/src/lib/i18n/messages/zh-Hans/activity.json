@@ -1,6 +1,8 @@
 {
 	"activity.source.course.count": "{count, plural, other {{n} 节课程}}",
 	"activity.source.course.label": "课程",
+	"activity.source.drill.articles.count": "{count, plural, other {{n} 道冠词题}}",
+	"activity.source.drill.articles.label": "冠词",
 	"activity.source.drill.conjugation.count": "{count, plural, other {{n} 道活用题}}",
 	"activity.source.drill.conjugation.label": "活用专项练习",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {{n} 道助数词读音题}}",

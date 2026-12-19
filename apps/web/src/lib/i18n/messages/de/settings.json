@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "Mond",
 	"settings.aids.anatomyNote": "Die Teile, aus denen ein Zeichen besteht, jeweils mit Bedeutung, auf der Seite eines Worts und nach einer Schreibkarte. Dafür ist ein Paket mit Zeichenbestandteilen nötig (für japanische Kanji ist eines dabei).",
 	"settings.aids.anatomySun": "Sonne",
+	"settings.aids.genderColors": "Genusfarben",
+	"settings.aids.genderColorsNote": "Ein deutsches Nomen in der Farbe seines Genus: der blau mit durchgezogener Unterstreichung, die orange mit gestrichelter, das grün mit gepunkteter. Auf der Seite eines Wortes, auf der Vorderseite einer Karte, in seiner Artikelzeile und im Nachschlage-Popup beim Lesen, sofern das Wörterbuch den Artikel angibt.",
 	"settings.aids.grammarDiagrams": "Grammatikdiagramme",
 	"settings.aids.grammarDiagramsNote": "Die Teile eines Beispielsatzes als beschriftete Blöcke (Subjekt, Prädikat, Objekt, Partikeln) in einer Grammatiklektion, sofern die Lektion ein solches Diagramm hat.",
 	"settings.aids.intro": "Visuelle Hilfen ergänzen Wörter um Bilder und Farbe. Jede lässt sich einzeln ausschalten. Die Einstellung gilt pro Arbeitsbereich.",

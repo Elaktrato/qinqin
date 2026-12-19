@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { AID_DEFAULTS, AID_KEYS, VISUAL_AIDS_KEY, readVisualAids, visualAidPatch } from './visualAids';
 
 describe('visual aids setting (#212)', () => {
-	it('has the pinned defaults: every aid on (#212, #276, #281)', () => {
+	it('has the pinned defaults: every aid on (#212, #276, #281, #429)', () => {
 		expect([...AID_KEYS]).toEqual([
 			'pictures',
 			'toneColors',
@@ -10,7 +10,8 @@ describe('visual aids setting (#212)', () => {
 			'anatomy',
 			'grammarDiagrams',
 			'wordMaps',
-			'pitchAccent'
+			'pitchAccent',
+			'genderColors'
 		]);
 		expect(AID_DEFAULTS).toEqual({
 			pictures: true,
@@ -19,7 +20,8 @@ describe('visual aids setting (#212)', () => {
 			anatomy: true,
 			grammarDiagrams: true,
 			wordMaps: true,
-			pitchAccent: true
+			pitchAccent: true,
+			genderColors: true
 		});
 		expect(VISUAL_AIDS_KEY).toBe('visualAids');
 	});
@@ -39,7 +41,8 @@ describe('visual aids setting (#212)', () => {
 				anatomy: true,
 				grammarDiagrams: true,
 				wordMaps: true,
-				pitchAccent: true
+				pitchAccent: true,
+				genderColors: true
 			}
 		);
 	});

@@ -1,6 +1,10 @@
 {
 	"practice.allHidden": "このワークスペースのドリルをすべて非表示にしています。「設定」→「機能」→「練習ドリル」で再表示できます。",
 	"practice.allHiddenTitle": "すべてのドリルが非表示です",
+	"practice.articles.ask": "この名詞の冠詞は？",
+	"practice.articles.choicesLabel": "冠詞を選ぶ",
+	"practice.articles.description": "学習しているドイツ語名詞の性：der、die、das のどれ？",
+	"practice.articles.title": "der・die・das",
 	"practice.chooseWorkspace": "ドリルで練習するには、ワークスペースを選んでください。",
 	"practice.conjugation.accepted": "正解。標準の形は{answer}です。",
 	"practice.conjugation.answerHint": "かなまたは漢字で入力。Enterで答え合わせ。",

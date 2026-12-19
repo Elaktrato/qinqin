@@ -65,7 +65,7 @@ describe('the drill registry', () => {
 	});
 
 	it('offers German its sentence dictation and translation exercises (its own profile)', () => {
-		expect(availableDrillIds('de', null)).toEqual(['translation', 'sentence-dictation']);
+		expect(availableDrillIds('de', null)).toEqual(['translation', 'sentence-dictation', 'articles']);
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('fr', null)).toEqual([]);
 	});

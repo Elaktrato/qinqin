@@ -80,12 +80,22 @@
      "unit": "count"
     },
     {
+     "type": "drill.sentence-dictation",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
      "type": "drill.hear-tones",
      "feature": "practice",
      "unit": "count"
     },
     {
      "type": "drill.hear-pitch",
+     "feature": "practice",
+     "unit": "count"
+    },
+    {
+     "type": "drill.articles",
      "feature": "practice",
      "unit": "count"
     }

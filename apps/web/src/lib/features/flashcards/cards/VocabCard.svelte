@@ -1,4 +1,6 @@
 <script lang="ts">
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { genderOf } from '#lib/aids/genders.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import SentenceSource from '#lib/entry/SentenceSource.svelte';
 	import AiTag from '#lib/components/AiTag.svelte';
@@ -121,7 +123,9 @@
 			</span>
 		{/if}
 	{:else}
-		<p class="fp-word" lang={studyLang(entry.language)}>{faces.front.written}</p>
+		<p class="fp-word" lang={studyLang(entry.language)}>
+			<GenderWord text={faces.front.written} gender={genderOf(entry.language, entry.readings)} />
+		</p>
 	{/if}
 </FacePrompt>
 

@@ -61,6 +61,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and in typed answers on reverse, cloze and dictation cards and in sentence dictation, so a Croatian keyboard can
   answer. A reverse card of a German noun also takes the noun with its article (`das Haus`), and only the right one.
   The device's offline search does the same.
+- **der, die or das, and gender colours (#429).** A new Practice drill for German asks the article of the nouns you
+  study, each on its own schedule. German nouns are shown in their gender's colour in the dictionary, the reader's
+  word card and on flashcards (der blue, die orange, das green, each also with its own underline), with a switch
+  under Settings → Visual aids.
 - **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
   exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**

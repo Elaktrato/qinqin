@@ -1,6 +1,8 @@
 {
 	"activity.source.course.count": "{count, plural, other {コースのレッスン{n}件}}",
 	"activity.source.course.label": "コースのレッスン",
+	"activity.source.drill.articles.count": "{count, plural, other {冠詞の解答{n}問}}",
+	"activity.source.drill.articles.label": "冠詞",
 	"activity.source.drill.conjugation.count": "{count, plural, other {活用の解答{n}問}}",
 	"activity.source.drill.conjugation.label": "活用ドリル",
 	"activity.source.drill.counterReadings.count": "{count, plural, other {助数詞の読みの解答{n}問}}",

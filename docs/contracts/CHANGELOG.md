@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## der, die or das and gender colours (contract 227)
+
+- **The drill `articles`** (`drills/drills.json` registry, `events/activity.json` rule, `notebook/notebook.json`
+  group `grammar`): German der/die/das, one item per noun (`<entryId>`), mode `choose`, grade 3 or 1 with the extra
+  member `given`.
+- **The visual aid `genderColors`** (`aids/visual-aids.json`, #429): on by default, off in "no aids"; a German noun
+  with one article in its `article` reading is drawn in its gender's colour.
+
 ## German search, typed answers and Practice (contract 226)
 
 - **A `de` profile** (`languages/profiles.json`): German (any region) is a Latin-script language with spaces between

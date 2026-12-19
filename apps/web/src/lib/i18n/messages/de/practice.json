@@ -1,6 +1,10 @@
 {
 	"practice.allHidden": "Du hast alle Übungen dieses Arbeitsbereichs ausgeblendet. Unter Einstellungen → Funktionen → Übungen kannst du sie wieder anzeigen.",
 	"practice.allHiddenTitle": "Alle Übungen ausgeblendet",
+	"practice.articles.ask": "Welchen Artikel hat dieses Nomen?",
+	"practice.articles.choicesLabel": "Wähle den Artikel",
+	"practice.articles.description": "Das Genus der deutschen Nomen, die du lernst: der, die oder das?",
+	"practice.articles.title": "Der, die oder das",
 	"practice.chooseWorkspace": "Wähle einen Arbeitsbereich, um seine Übungen zu machen.",
 	"practice.conjugation.accepted": "Richtig. Die Standardform ist {answer}.",
 	"practice.conjugation.answerHint": "Kana oder Kanji. Enter prüft deine Antwort.",

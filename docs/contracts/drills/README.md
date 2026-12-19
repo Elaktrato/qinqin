@@ -27,6 +27,7 @@ across them. Drill work counts in the heatmap, the weekly summary, goals, EXP an
   | sentence dictation (`dictation/`; mode `type`): `sentence-dictation` | the saved sentence's id | `4711` |
   | hear the tones (contract 211; mode `hear`): `hear-tones` | the tone pair's item (`tones/pairs.json`), its own schedule | `3-4` |
   | hear the pitch (contract 211; mode `hear`): `hear-pitch` | the pitch kind (`pitch/patterns.json`) | `odaka` |
+  | der, die or das (German nouns, web `features/practice/articles/`; mode `choose`): `articles` | the noun: `<entryId>` | `5678` |
 
 - The **schedule key is the item**, whatever the mode: a drill that wants separate schedules per direction puts the
   direction into its item keys.
@@ -58,7 +59,7 @@ answer and counts nowhere.
 `registry` in `drills.json` lists the drills a **server counts as activity** and a client offers as an activity
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
-`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below). Go `drills.IDs` and the web's `DRILL_IDS`
+`lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill

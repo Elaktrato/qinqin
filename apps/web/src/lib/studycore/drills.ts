@@ -33,7 +33,8 @@ export const DRILL_IDS: readonly string[] = Object.freeze<string[]>([
 	'translation', // translation exercises (#307)
 	'sentence-dictation', // dictation of saved sentences
 	'hear-tones', // hear a word's tones, no text (Chinese)
-	'hear-pitch' // hear a word's pitch pattern, no text (Japanese)
+	'hear-pitch', // hear a word's pitch pattern, no text (Japanese)
+	'articles' // der, die or das: the gender of a German noun
 ]);
 
 export const MAX_DRILL_ID_LENGTH = 32;

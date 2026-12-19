@@ -36,7 +36,8 @@ export const DRILL_GROUPS: Readonly<Record<string, NotebookGroup>> = Object.free
 	'counter-readings': 'words',
 	'look-alikes': 'characters',
 	'hear-tones': 'tones',
-	'hear-pitch': 'words'
+	'hear-pitch': 'words',
+	articles: 'grammar'
 });
 export const DEFAULT_DRILL_GROUP: NotebookGroup = 'words';
 

@@ -1,6 +1,10 @@
 {
 	"practice.allHidden": "You hid every drill of this workspace. Show them again in Settings → Features → Practice drills.",
 	"practice.allHiddenTitle": "All drills are hidden",
+	"practice.articles.ask": "Which article does this noun take?",
+	"practice.articles.choicesLabel": "Choose the article",
+	"practice.articles.description": "The gender of the German nouns you study: der, die or das?",
+	"practice.articles.title": "Der, die or das",
 	"practice.chooseWorkspace": "Choose a workspace to practise its drills.",
 	"practice.conjugation.accepted": "Right. The standard form is {answer}.",
 	"practice.conjugation.answerHint": "Kana or kanji. Enter checks your answer.",

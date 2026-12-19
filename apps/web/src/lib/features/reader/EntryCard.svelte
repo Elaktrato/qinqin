@@ -1,4 +1,6 @@
 <script lang="ts">
+	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { genderOf } from '#lib/aids/genders.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { tick } from 'svelte';
 	import type { LookupResult } from '#lib/api/types.ts';
@@ -160,7 +162,10 @@
 	<header>
 		<span class="word">
 			<span class="term" lang={textLang}>
-				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else}{result.term}{/if}
+				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else}<GenderWord
+						text={result.term}
+						gender={genderOf(lang, result.readings)}
+					/>{/if}
 			</span>
 			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
 			{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
