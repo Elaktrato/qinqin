@@ -20,7 +20,7 @@
           "Funkcijski glagolski spojevi (Funktionsverbgefüge) su čvrsti spojevi imenice i glagola u kojima glagol gotovo gubi svoje vlastito značenje, a glavni sadržaj nosi imenica. Eine Entscheidung treffen znači isto što i entscheiden (odlučiti), iako treffen inače znači sresti ili pogoditi. Takvi su spojevi vrlo česti u novinama, na poslu i u službenim dopisima jer zvuče formalnije od jednostavnog glagola. I hrvatski ima mnogo takvih spojeva (donijeti odluku, staviti na raspolaganje, dolaziti u obzir, stupiti na snagu), ali se glagoli u njima često ne podudaraju s njemačkima, pa ih ne prevodi doslovno.",
           "Postoje dvije vrste. U prvoj je imenica objekt u akuzativu: eine Entscheidung treffen, eine Frage stellen, Kritik üben, Bescheid geben. U drugoj imenica stoji uz prijedlog: zur Verfügung stellen (staviti na raspolaganje), in Frage kommen (dolaziti u obzir), in Kraft treten (stupiti na snagu), zum Ausdruck bringen (izraziti). Glagol se mijenja po licima i stoji na drugom mjestu, a imenički dio ide na kraj rečenice, slično kao prefiks razdvojnog glagola: Die Firma stellt den Mitarbeitern neue Laptops zur Verfügung. Tako nastaje okvir rečenice (Satzklammer). Niječe se s nicht ispred prijedložnog dijela (Das kommt nicht in Frage), a kod imenice s neodređenim članom s kein (keine Entscheidung treffen).",
           "Tipična pogreška hrvatskog govornika je doslovan prijevod glagola. Donijeti odluku nije eine Entscheidung bringen, nego eine Entscheidung treffen. Pitanje se postavlja: eine Frage stellen, nikako eine Frage fragen. Zakon na snagu ne dolazi, nego stupa: in Kraft treten. Zato uči svaki spoj kao cjelinu, zajedno s glagolom i prijedlogom.",
-          "U kontrastnom primjeru vidiš par zur Verfügung stellen i zur Verfügung stehen. Stellen je radnja: netko nešto stavlja na raspolaganje, pa glagol ima objekt u akuzativu (Die Firma stellt neue Laptops zur Verfügung). Stehen je stanje: nešto je na raspolaganju, a osoba kojoj je na raspolaganju stoji u dativu (Der Raum steht Ihnen zur Verfügung). Isti odnos radnje i stanja poznaješ od stellen i stehen u prostoru."
+          "U kontrastnom primjeru vidiš par zur Verfügung stellen i zur Verfügung stehen. Stellen je radnja: netko nešto stavlja na raspolaganje, pa glagol ima objekt u akuzativu (Die Firma stellt neue Laptops zur Verfügung). Stehen je stanje: nešto je na raspolaganju, a osoba kojoj je na raspolaganju stoji u dativu (Der Raum steht Ihnen zur Verfügung). Isti odnos radnje i stanja poznaješ iz para stellen i stehen u prostoru."
         ],
         "examples": [
           {
@@ -147,7 +147,7 @@
           "Wo warst du denn? (denn samo u pitanjima)"
         ],
         "body": [
-          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru zvuči hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali se ne preklapaju jedna prema jedna, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
+          "Modalne čestice (Modalpartikeln) su kratke riječi poput doch, ja, mal, eben, halt i wohl koje ne mijenjaju sadržaj rečenice, nego pokazuju stav govornika: iznenađenje, nestrpljenje, ljubaznost, rezignaciju ili pretpostavku. Bez njih je rečenica gramatički ispravna, ali u govoru zvuči hladno i strogo. Hrvatski ima slične riječi (pa, ma, ipak, valjda, eto, de), ali im ne odgovaraju jedna prema jednoj, pa ih treba učiti kroz tipične situacije. Čestice su nenaglašene i stoje u sredini rečenice, iza glagola i obično iza zamjenica, nikad na prvom mjestu.",
           "Doch u izjavnoj rečenici podsjeća na nešto poznato ili izražava blagi prigovor, a u imperativu pojačava poziv ili savjet: Komm doch vorbei! (Ma svrati!). Ja označava ono što oba sugovornika već znaju ili izražava čuđenje: Du weißt ja ... (Pa znaš ...). Mal ublažava molbu ili zapovijed i čini je ležernijom: Kannst du mir mal helfen? Eben i halt izražavaju da se nešto ne može promijeniti i da to treba prihvatiti; halt je češći na jugu Njemačke i u Austriji, eben na sjeveru. Wohl izražava pretpostavku, slično kao valjda ili vjerojatno: Sie wird wohl im Stau stehen.",
           "Pazi na vrstu rečenice. Ja dolazi u izjavnim rečenicama, eben i halt u izjavnim rečenicama i ponekad u zapovijedima (Dann frag halt!), mal ponajprije u molbama i zapovijedima, a doch u izjavama i zapovijedima, ali ne u običnim pitanjima. Hrvatski govornici čestice obično izostavljaju pa zvuče prestrogo. Ne miješaj ni česticu s riječju odgovora: ja na početku rečenice znači da, a Doch! kao odgovor na niječno pitanje (Hast du keinen Hunger? Doch!) znači ma da, jesam. To nisu modalne čestice.",
           "U kontrastnom primjeru vidiš česticu denn, koja pripada pitanjima: Wo warst du denn so lange? Denn pitanje čini prirodnijim i pokazuje zanimanje ili čuđenje, otprilike kao hrvatski pa ili uopće. U pitanje zato ne možeš staviti ja, eben ni halt, a u izjavnoj rečenici denn ne dolazi kao čestica, nego samo kao veznik (jer)."
@@ -259,7 +259,7 @@
             "distractors": [
               "ja",
               "halt",
-              "eben"
+              "nämlich"
             ],
             "contrast": true,
             "kinds": [
@@ -387,7 +387,7 @@
             "focus": "woran",
             "distractors": [
               "daran",
-              "worüber",
+              "wofür",
               "wovon"
             ],
             "contrast": false,
@@ -825,7 +825,7 @@
         ],
         "body": [
           "U pisanom i službenom jeziku uzrok i posljedicu često izražavaju formalniji veznici i prilozi. Da je veznik zavisne rečenice kao weil, pa glagol ide na kraj: Da der Zug Verspätung hatte, kam ich zu spät. Upotrebljava se ponajprije kad je razlog poznat ili manje važan, i zato rečenica s da obično stoji na početku. Na pitanje warum? odgovara se s weil, ne s da. Ne miješaj ovaj da s prilogom da (tamo, tada): samo kao veznik on šalje glagol na kraj.",
-          "Folglich (stoga, prema tome), infolgedessen (uslijed toga) i somit (time, dakle) su prilozi koji uvode posljedicu. Ponašaju se kao deshalb: mogu stajati na prvom mjestu glavne rečenice, a tada glagol dolazi odmah iza njih (folglich müssen wir ...), ili iza glagola (wir müssen folglich ...). Nisu veznici, pa iza njih ne dolazi red riječi zavisne rečenice. Infolgedessen je vrlo formalan i čest u vijestima, a somit često zaključuje argument: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
+          "Folglich (stoga, prema tome), infolgedessen (zbog toga, posljedično) i somit (time, dakle) su prilozi koji uvode posljedicu. Ponašaju se kao deshalb: mogu stajati na prvom mjestu glavne rečenice, a tada glagol dolazi odmah iza njih (folglich müssen wir ...), ili iza glagola (wir müssen folglich ...). Nisu veznici, pa iza njih ne dolazi red riječi zavisne rečenice. Infolgedessen je vrlo formalan i čest u vijestima, a somit često zaključuje argument: Alle Unterlagen liegen vor, somit können wir den Antrag prüfen.",
           "Nämlich (naime) naknadno daje razlog za ono što je upravo rečeno. Nikad ne stoji na prvom mjestu, nego u sredini rečenice, obično iza glagola i zamjenica: Ich kann heute nicht kommen, ich muss nämlich arbeiten. Hrvatski govornici često počnu rečenicu s Nämlich ..., jer hrvatski naime može stajati na početku, ali u njemačkom je to pogrešno.",
           "U kontrastnom primjeru stoji denn, koji znači gotovo isto što i nämlich, ali je veznik: stoji na početku druge glavne rečenice, ne zauzima mjesto u njoj i ne mijenja red riječi (denn ich bin krank). Usporedi ..., denn ich bin krank i ..., ich bin nämlich krank. Rečenica s denn uvijek dolazi iza glavne rečenice, nikad ispred nje."
         ],
@@ -1101,7 +1101,7 @@
           "Je nachdem znači ovisno o tome i uvodi zavisnu rečenicu s ob, wie ili drugom upitnom riječi (wann, wo, wie viel): Je nachdem, wie das Wetter ist, fahren wir ans Meer oder bleiben zu Hause. Iza je nachdem obično dolazi zarez, a glagol zavisne rečenice ide na kraj. Ob se upotrebljava kad postoje dvije mogućnosti (da ili ne), a wie kad je riječ o načinu ili mjeri: je nachdem, ob genug Leute kommen; je nachdem, wie stark der Verkehr ist.",
           "Rečenica s je nachdem može stajati na početku, a tada glavna rečenica počinje glagolom, ili iza glavne rečenice. U razgovoru se je nachdem često upotrebljava i sam kao kratak odgovor: Kommst du morgen? Je nachdem. (Ovisi.) Ne miješaj ga s je ... desto, koje izražava razmjer (što više, to bolje), iako oba počinju s je.",
           "Ob ... oder (nicht) izražava da je svejedno koja od mogućnosti vrijedi, slično kao hrvatski bilo ... bilo, htio ne htio ili svejedno je li: Ob du mitkommst oder nicht, wir fahren morgen los. Takva rečenica stoji ispred glavne, a glavna rečenica u pravilu zadržava običan red riječi, sa subjektom na početku. Isto vrijedi za kratke oblike bez glagola: Ob jung oder alt, alle hatten Spaß. Tipična je pogreška wenn ili falls umjesto ob, jer se na hrvatskom ovdje ponekad kaže i ako.",
-          "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
+          "U kontrastnom primjeru stoji samo nachdem, bez je: Nachdem wir gegessen hatten, gingen wir spazieren. To je vremenski veznik (nakon što) iz razine B1 i nema veze s ovisnošću. Je nachdem uvijek ima oba dijela i, kad uvodi rečenicu, iza sebe ob ili upitnu riječ, a nachdem sam obično stoji uz pluskvamperfekt i govori što se dogodilo prije."
         ],
         "examples": [
           {

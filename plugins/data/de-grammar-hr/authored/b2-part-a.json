@@ -248,7 +248,7 @@
         "pattern": ["Artikel + Infinitiv + d + Endung + Nomen (das schlafende Kind)", "Artikel + Partizip II + Endung + Nomen (das gekochte Ei)"],
         "body": [
           "Particip I (Partizip I) gradi se od infinitiva i nastavka -d: schlafen, schlafend; lachen, lachend. Ima aktivno značenje i opisuje radnju koja traje u isto vrijeme: das schlafende Kind je dijete koje spava. Na hrvatski ga obično prevodiš odnosnom rečenicom (dijete koje spava) ili pridjevom na -ći (rastuće cijene), ali u njemačkom je to običan pridjev s nastavcima.",
-          "Particip II (Partizip II) kao pridjev obično ima pasivno i prošlo značenje: das gekochte Ei je jaje koje je skuhano, das gestohlene Fahrrad bicikl koji je ukraden. Odgovara hrvatskom trpnom pridjevu: kuhano jaje, ukradeni bicikl. Kod glagola koji u perfektu idu sa sein particip II ima aktivno značenje: der angekommene Zug je vlak koji je stigao.",
+          "Particip II (Partizip II) kao pridjev obično ima pasivno i prošlo značenje: das gekochte Ei je jaje koje je skuhano, das gestohlene Fahrrad bicikl koji je ukraden. Odgovara hrvatskom trpnom pridjevu: kuhano jaje, ukradeni bicikl. Kod glagola koji u perfektu idu sa sein i označuju promjenu stanja ili završenu radnju particip II ima aktivno značenje: der angekommene Zug je vlak koji je stigao.",
           "Kad particip stoji ispred imenice, sklanja se kao svaki pridjev: das schlafende Kind, ein schlafendes Kind, mit dem schlafenden Kind, die steigenden Preise. Najčešća greška je zaboraviti nastavak ili staviti pogrešan. Pazi i na to da particip I uvijek ima d: schlafende, a ne schlafene.",
           "U kontrastnom primjeru Das Ei ist schon gekocht particip stoji iza glagola sein kao dio predikata. Tada nema nastavka, kao ni pridjev u rečenici Das Ei ist weich. Nastavak dobiva samo particip ispred imenice: das gekochte Ei."
         ],
@@ -799,7 +799,7 @@
         "summary": "Falls i sofern uvode uvjet, a sobald (čim), solange (dok god) i sooft (svaki put kad) vrijeme. Svi su zavisni veznici s glagolom na kraju.",
         "pattern": ["falls / sofern / sobald / solange / sooft + ... + Verb (na kraju)", "Falls es regnet, bleiben wir zu Hause."],
         "body": [
-          "Falls i sofern uvode uvjet, slično kao wenn. Falls naglašava da je uvjet samo moguć: Falls es regnet, bleiben wir zu Hause, ako slučajno bude kiše, ostajemo kod kuće. Sofern je formalniji i znači pod uvjetom da, ukoliko: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
+          "Falls i sofern uvode uvjet, slično kao wenn. Falls naglašava da je uvjet samo moguć: Falls es regnet, bleiben wir zu Hause, ako slučajno bude kiše, ostajemo kod kuće. Sofern je formalniji i znači pod uvjetom da: Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
           "Sobald, solange i sooft vremenski su veznici. Sobald znači čim: Ruf mich an, sobald du in Zagreb bist. Solange znači dokle god, sve dok: Solange du Fieber hast, solltest du nicht arbeiten. Sooft znači svaki put kad: Sooft ich in Wien bin, besuche ich meine Tante. Svi su ovi veznici zavisni, pa glagol stoji na kraju zavisne rečenice, a razdvojni glagoli ostaju spojeni: sofern das Wetter mitspielt.",
           "Kad zavisna rečenica stoji na početku, ona zauzima prvo mjesto, pa glavna rečenica počinje glagolom: Falls es regnet, bleiben wir zu Hause. Hrvatski ovdje ima slobodan red riječi, pa hrvatski govornici često pogriješe i stave subjekt ispred glagola (wir bleiben). Zapamti: zavisna rečenica, zarez, glagol, subjekt.",
           "U kontrastnom primjeru Ich rufe dich sofort an stoji prilog sofort (odmah), a ne veznik sobald. Sofort ne uvodi rečenicu i ne mijenja red riječi, dok sobald uvodi zavisnu rečenicu s glagolom na kraju. Slično je i so oft, pisano odvojeno: to je prilog (tako često), a sooft kao jedna riječ je veznik."
@@ -844,7 +844,7 @@
           {
             "id": "b2-falls-sobald-5",
             "text": "Sofern das Wetter mitspielt, findet das Konzert draußen statt.",
-            "translation": "Ukoliko vrijeme dopusti, koncert će se održati na otvorenom.",
+            "translation": "Ako vrijeme dopusti, koncert će se održati na otvorenom.",
             "focus": "mitspielt",
             "distractors": ["spielt mit", "mitspielen", "mit spielt"],
             "contrast": false,

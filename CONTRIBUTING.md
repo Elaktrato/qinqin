@@ -36,9 +36,8 @@ your pull request anyway.
 
 ## Translations
 
-You do not need git to translate or review the interface: qinqin's project on
-[Weblate](https://hosted.weblate.org/projects/qinqin/) (being set up; until it is open, a pull request works too)
-works in the browser and sends its changes as pull requests.
+The interface is translated and reviewed through pull requests into `develop`; GitHub's file editor opens one from
+the browser, so you do not need git on your computer.
 [Translating qinqin](docs/wiki/Translating-qinqin.md) explains the message format, the glossaries in `docs/i18n/` and
 how a checked string is recorded.
 

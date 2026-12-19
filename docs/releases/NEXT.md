@@ -53,8 +53,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **German grammar explained in Croatian.** A new grammar pack, `de-grammar-hr`, teaches German to Croatian speakers:
   109 lessons from ≈ A1 to ≈ B2 (cases, word order, the Perfekt, subordinate clauses, the passive, Konjunktiv I and
   II and more), each with example sentences, Croatian translations and the fill-the-gap and word-order exercises. A
-  server that installs German gets it with the other German packs. Written and checked by AI, not yet by a native
-  speaker or teacher; the Sources page says so.
+  server that installs German gets it with the other German packs. Written by AI and checked by AI reviewers acting
+  as Croatian-speaking German teachers, not yet by a human native speaker or teacher; the Sources page says so.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -116,10 +116,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now
   be hidden one by one in a workspace (Settings → Features → Practice drills). **Use AI features** (Setup, and
   Settings → Features) switches off everything AI-powered for those who would rather not use AI.
-- **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
-  `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
+- **Translations by people:** the interface is translated and reviewed through pull requests (GitHub's file editor
+  works from the browser), and `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
   (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;
-  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-on-weblate)).
+  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-and-reviewing-through-pull-requests)).
 - **Audio files and automatic subtitles on the video page.** Read → Add text → **Watch a video or listen to audio
   with subtitles** now plays audio files too, such as a downloaded podcast episode (.mp3, .m4a, ...), with the same
   clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech
