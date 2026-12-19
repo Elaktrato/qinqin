@@ -8,7 +8,7 @@
 	import { choiceKey, choiceOfKey } from '#lib/shortcuts/choices.ts';
 	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
-	import { normalizeAnswer, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
+	import { answerKey, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import ChoiceGrid from '#lib/ui/ChoiceGrid.svelte';
 	import Field from '#lib/ui/Field.svelte';
@@ -60,7 +60,7 @@
 
 	function check(): void {
 		if (typed.trim() === '') return;
-		finish(accepted.has(normalizeAnswer(typed)) ? 'right' : 'wrong');
+		finish(accepted.has(answerKey(typed, entry.language)) ? 'right' : 'wrong');
 	}
 
 	function pick(choice: string): void {

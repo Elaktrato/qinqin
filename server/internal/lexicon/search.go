@@ -194,6 +194,18 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 			GROUP BY e.id` + rankOrder,
 		args: with(text),
 	}}
+	// An alphabetic language's other spellings of the query (haus for Haus,
+	// Strasse for Straße: lang.WrittenSpellings) rank after the form as typed.
+	if spellings := lang.WrittenSpellings(q.Lang, text); len(spellings) > 0 {
+		tiers = append(tiers, searchTier{
+			query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE f.text IN (` + placeholders(len(spellings)) + `) AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id` + rankOrder,
+			args: with(anys(spellings)...),
+		})
+	}
+	writtenPrefix := writtenPrefixTier(q.Lang, text, filter, with)
 	pk := lang.For(q.Lang)
 	if plain := pk.SearchPlain(text); plain != "" {
 		lo, hi := prefixRange(plain)
@@ -204,7 +216,12 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 		exact := readingTier(`r.plain = ?`, plain)
 		prefixed := readingTier(`r.plain >= ? AND r.plain < ? AND r.type != 'bopomofo'`, lo, hi)
 		if match == nil {
-			tiers = append(tiers, exact, prefixed)
+			tiers = append(tiers, exact)
+			if writtenPrefix != nil {
+				tiers = append(tiers, *writtenPrefix)
+				writtenPrefix = nil
+			}
+			tiers = append(tiers, prefixed)
 		} else {
 			// A query that gives tones ranks the readings with those tones
 			// first: the exact ones before the other exact ones, the
@@ -228,6 +245,9 @@ func searchTiers(q SearchQuery, text, local, localEntry string) []searchTier {
 				prefixed,
 			)
 		}
+	}
+	if writtenPrefix != nil {
+		tiers = append(tiers, *writtenPrefix)
 	}
 	lo, hi := prefixRange(strings.ToLower(text))
 	tiers = append(tiers,
@@ -344,6 +364,41 @@ func candidateFilter(q SearchQuery) (string, []any) {
 		where += `)`
 	}
 	return where, args
+}
+
+// writtenPrefixTier finds the written forms an alphabetic language's query
+// begins (Hau finds Haus, lang.WrittenPrefixes), after the exact readings and
+// before the reading prefixes: within it by rank, then the shortest form, so
+// the nearest words come first where a dictionary ranks none. Nil for a Han
+// language or a short query.
+func writtenPrefixTier(language, text, filter string, with func(...any) []any) *searchTier {
+	prefixes := lang.WrittenPrefixes(language, text)
+	if len(prefixes) == 0 {
+		return nil
+	}
+	conds := make([]string, 0, len(prefixes))
+	args := make([]any, 0, 2*len(prefixes))
+	for _, p := range prefixes {
+		lo, hi := prefixRange(p)
+		conds = append(conds, `(f.text >= ? AND f.text < ?)`)
+		args = append(args, lo, hi)
+	}
+	return &searchTier{
+		query: `SELECT e.id, 'written' FROM forms f
+			CROSS JOIN entries e ON e.id = f.entry_id
+			WHERE (` + strings.Join(conds, " OR ") + `) AND f.deleted_at IS NULL` + filter + `
+			GROUP BY e.id ORDER BY (e.uk = 1 AND e.pri > 0) DESC, e.pri DESC, MIN(length(f.text)), e.id`,
+		args: with(args...),
+	}
+}
+
+// anys converts strings to query arguments.
+func anys(ss []string) []any {
+	out := make([]any, len(ss))
+	for i, s := range ss {
+		out[i] = s
+	}
+	return out
 }
 
 // prefixRange returns the half-open text range [lo, hi) holding every

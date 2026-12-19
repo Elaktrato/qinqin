@@ -3,6 +3,7 @@
 // is aligned against them, and every word is heard (typed exactly, in its characters or, in Japanese, its kana) or
 // missed. Punctuation, symbols, spaces, width and letter case never count. Pure.
 
+import { spelledOut } from '#lib/languages/typedSpelling.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -216,14 +217,15 @@ function entryOf(m: SegmentMatch, saved: readonly number[]): number | null {
 
 /**
  * checkDictation aligns the typed answer with the sentence's words: the alignment that hears the most characters,
- * where a word is heard only when the answer holds it whole (its written form, or its kana reading) at that place,
- * in sentence order. Typed characters outside any heard word are extra.
+ * where a word is heard only when the answer holds it whole (its written form, its kana reading, or in German its
+ * spelling with ae oe ue ss for ä ö ü ß) at that place, in sentence order. Typed characters outside any heard word are extra.
  */
 export function checkDictation(
 	text: string,
 	matches: readonly SegmentMatch[],
 	answer: string,
-	saved: readonly number[] = []
+	saved: readonly number[] = [],
+	language = ''
 ): DictationCheck {
 	const { points, spans } = dictationSpans(text, matches, saved);
 	const words = spans.flatMap((span, index) => {
@@ -233,6 +235,10 @@ export function checkDictation(
 		const forms = [written];
 		const reading = span.token.reading === null ? '' : normaliseDictationText(span.token.reading);
 		if (reading !== '' && reading !== written) forms.push(reading);
+		// German typed without ä ö ü ß: ae oe ue ss (typedSpelling.ts). A word is one spelling or the other, not a mix
+		// (fußgaenger is not heard), since the typed text is aligned character by character as typed.
+		const spelled = spelledOut(written, language);
+		if (spelled !== written) forms.push(spelled);
 		return [{ index, weight: Array.from(written).length, forms: forms.map((f) => Array.from(f)) }];
 	});
 	const typed = Array.from(normaliseDictationText(answer));

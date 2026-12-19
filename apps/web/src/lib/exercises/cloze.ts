@@ -3,6 +3,7 @@
 // Offsets are code points (as /api/segment returns them), never UTF-16.
 // Rule and fixture: docs/contracts/cards/.
 
+import { spelledOut } from '#lib/languages/typedSpelling.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { shuffleTokens, type SaladTier } from './wordSalad';
 
@@ -230,22 +231,32 @@ export function normalizeAnswer(text: string): string {
 	return stripped === '' ? folded : stripped;
 }
 
-/** The accepted answers: the surface, plus every form when the surface is a plain one. */
+/**
+ * answerKey: what a typed answer is matched by in a language: normalizeAnswer, and in German ä ö ü ß as ae oe ue ss
+ * (typedSpelling.ts), so a keyboard without them types the right answer.
+ */
+export function answerKey(text: string, language?: string | null): string {
+	return spelledOut(normalizeAnswer(text), language);
+}
+
+/** The accepted answers (answerKey in the entry's language): the surface, plus every form when the surface is a plain one. */
 export function acceptedClozeAnswers(
 	answer: string,
 	entry: {
 		written: string;
+		language?: string;
 		forms?: readonly { text: string }[];
 		variants?: readonly { written: string }[];
 	}
 ): Set<string> {
-	const accepted = new Set([normalizeAnswer(answer)]);
+	const key = (text: string) => answerKey(text, entry.language);
+	const accepted = new Set([key(answer)]);
 	const all = [
 		entry.written,
 		...(entry.forms ?? []).map((f) => f.text),
 		...(entry.variants ?? []).map((v) => v.written)
 	]
-		.map(normalizeAnswer)
+		.map(key)
 		.filter((text) => text !== '');
 	const plain = [entry.written, ...(entry.forms ?? []).map((f) => f.text)].map(normalizeAnswer);
 	if (plain.includes(normalizeAnswer(answer))) for (const text of all) accepted.add(text);

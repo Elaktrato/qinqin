@@ -61,7 +61,7 @@
 	let typed = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
 
-	const typedGrade = $derived(suggestReverseGrade({ typed, accepted }));
+	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
 
 	onMount(() => field?.focus());
@@ -70,7 +70,7 @@
 	export function finish(): void {
 		if (revealed) return;
 		// A hint asked for with the Hint control is added by the session (lib/features/flashcards/face/hints.ts).
-		const suggested = suggestReverseGrade({ typed, accepted });
+		const suggested = suggestReverseGrade({ typed, accepted, language: entry.language });
 		const meta: ReviewMeta = {};
 		if (suggested === 1) meta.mistakes = 1;
 		onDone({ suggested, meta });

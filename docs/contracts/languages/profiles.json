@@ -46,6 +46,20 @@
    "writingSystems": []
   },
   {
+   "code": "de",
+   "script": "latin",
+   "readings": [],
+   "romanisations": [],
+   "segmentation": "spaces",
+   "tones": false,
+   "strokes": false,
+   "kana": false,
+   "variants": false,
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
+   "practiceModes": ["decks", "levels"],
+   "writingSystems": []
+  },
+  {
    "code": "ko",
    "script": "other",
    "readings": [],
@@ -97,6 +111,8 @@
   {"code": "ja-JP", "profile": "ja"},
   {"code": "es", "profile": "es"},
   {"code": "es-419", "profile": "es"},
+  {"code": "de", "profile": "de"},
+  {"code": "de-AT", "profile": "de"},
   {"code": "ko", "profile": "ko"},
   {"code": "ko-KR", "profile": "ko"},
   {"code": "ru", "profile": "ru"},

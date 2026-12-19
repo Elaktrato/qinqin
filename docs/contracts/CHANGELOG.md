@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German search, typed answers and Practice (contract 226)
+
+- **A `de` profile** (`languages/profiles.json`): German (any region) is a Latin-script language with spaces between
+  words and the plain card kinds; with a profile of its own it gets sentence dictation (`drills/`), and translation
+  exercises (`translation/`) are offered for it as for Chinese and Japanese.
+- **Written spellings in search** (`offline/search.json` `spellings`, new German cases): in a language with a profile
+  of its own that is not Han (de, es, ko, ru), `GET /api/search` and the device's search also find the query's other written spellings (lower case,
+  capitalised; in German ae oe ue ss for ä ö ü ß and ß for ss) after the form as typed, and the written forms the
+  query begins (from 2 code points, by rank then the shortest form) after the exact readings.
+- **German typed answers** (`cards/README.md`, "Typed answers in German"; new cases in `cards/dictation.json` and
+  `dictation/check.json`): ae oe ue ss match ä ö ü ß on reverse, cloze and dictation cards and in sentence
+  dictation, and a reverse card of a noun takes it with its right article.
+
 ## German in the reader and the add-on (contract 225)
 
 - **Alphabetic words are looked up whole** (`lemma/README.md`, "Alphabetic languages"): in any language but `zh` and

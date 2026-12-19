@@ -98,6 +98,17 @@ matchesBySentence: {"<id>": [{start, end, entries: [{id}]}]}, reviews: n, eligib
 spans: [[s, e]], before, after, answer}`; `before`/`after` are arrays of strings and extra gaps `{"gap": true, "answer": "<that span's own text>"}`
 (shown after the answer, so 食べて … 食べた keep their own forms).
 
+## Typed answers in German
+
+A keyboard without ä, ö, ü and ß (a Croatian one) writes them ae, oe, ue and ss, as German itself does where the
+letters are missing. In a German workspace (`de`, any region) the typed answer of a reverse card, a cloze card in type
+mode, a dictation card (`dictation.json`) and a sentence dictation (`dictation/check.json`) matches its answers with
+that spelling too (`apps/web/src/lib/languages/typedSpelling.ts`): `Strasse` is right for Straße, `schoen` for schön.
+A letter left out is still wrong (`uber` is not über). In a sentence dictation each word is typed one way or the other, not mixed (`fußgaenger` is not heard). A **reverse card** of a German noun also accepts the noun with
+its article (`das Haus`), read from the entry's `article` reading (`das Haus, die Häuser`; `der/die See, …` gives
+both), and only with the right one: `der Haus` is wrong, so the gender can be practised by typing it. Other languages
+are unchanged.
+
 ## Word salad (`word-salad.json`)
 
 The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:

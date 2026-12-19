@@ -4,7 +4,8 @@
 
 import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
-import { normalizeAnswer } from '#lib/exercises/cloze.ts';
+import { answerKey } from '#lib/exercises/cloze.ts';
+import { typesSpelledOut } from '#lib/languages/typedSpelling.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { cardSenses, shownGlossesLang, type CardDictionaries } from './cardView';
 
@@ -43,24 +44,51 @@ export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDic
 	]);
 }
 
-/** The accepted typed answers (normalised): written, forms and variants. */
-export function acceptedReverseAnswers(entry: Pick<Entry, 'written' | 'forms' | 'variants'>): Set<string> {
-	const all = [
+/**
+ * The accepted typed answers (answerKey in the entry's language: in German ae oe ue ss for ä ö ü ß): written, forms
+ * and variants; in German a noun also with its article (`das Haus`), so the gender can be typed, and only the right
+ * article is accepted.
+ */
+export function acceptedReverseAnswers(
+	entry: Pick<Entry, 'written' | 'forms' | 'variants'> & Partial<Pick<Entry, 'language' | 'readings'>>
+): Set<string> {
+	const written = [
 		entry.written,
 		...(entry.forms ?? []).map((f) => f.text),
 		...(entry.variants ?? []).map((v) => v.written)
-	]
-		.map(normalizeAnswer)
+	];
+	const articles = typesSpelledOut(entry.language) ? nounArticles(entry.readings ?? []) : [];
+	const all = [...written, ...articles.flatMap((article) => written.map((w) => `${article} ${w}`))]
+		.map((text) => answerKey(text, entry.language))
 		.filter((text) => text !== '');
 	return new Set(all);
+}
+
+const ARTICLES = new Set(['der', 'die', 'das']);
+
+/**
+ * nounArticles: the articles of a German noun from its `article` reading ("das Haus, die Häuser"; "der/die See, die
+ * Seen" gives both), none when it has no such reading.
+ */
+export function nounArticles(readings: readonly { type: string; value: string }[]): string[] {
+	const line = readings.find((r) => r.type === 'article')?.value.trim() ?? '';
+	const head = line.split(/\s+/u)[0] ?? '';
+	return head
+		.split('/')
+		.map((a) => a.toLowerCase())
+		.filter((a) => ARTICLES.has(a));
 }
 
 /**
  * Nothing typed: no suggestion (self-grade). Accepted: Good. Not accepted:
  * Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
  */
-export function suggestReverseGrade(result: { typed: string; accepted: ReadonlySet<string> }): ReviewGrade | null {
-	const typed = normalizeAnswer(result.typed);
+export function suggestReverseGrade(result: {
+	typed: string;
+	accepted: ReadonlySet<string>;
+	language?: string | null;
+}): ReviewGrade | null {
+	const typed = answerKey(result.typed, result.language);
 	if (typed === '') return null;
 	if (!result.accepted.has(typed)) return 1;
 	return 3;

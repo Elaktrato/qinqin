@@ -100,6 +100,20 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: []
 	},
 	{
+		code: 'de',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: []
+	},
+	{
 		code: 'ko',
 		script: 'other',
 		readings: [],

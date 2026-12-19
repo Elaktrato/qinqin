@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -678,6 +678,138 @@
      "written"
     ]
    ]
+  },
+  {
+   "name": "de: an exact written form",
+   "lang": "de",
+   "query": "Haus",
+   "expect": [
+    [
+     39,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: lower case finds the capitalised noun",
+   "lang": "de",
+   "query": "haus",
+   "expect": [
+    [
+     39,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: the form as typed before its other case",
+   "lang": "de",
+   "query": "weg",
+   "expect": [
+    [
+     44,
+     "written"
+    ],
+    [
+     45,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: capitalised finds the lower-case word",
+   "lang": "de",
+   "query": "Weg",
+   "expect": [
+    [
+     45,
+     "written"
+    ],
+    [
+     44,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: ss for ß",
+   "lang": "de",
+   "query": "Strasse",
+   "expect": [
+    [
+     42,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: ae, oe, ue for the umlauts",
+   "lang": "de",
+   "query": "fussgaenger",
+   "expect": [
+    [
+     43,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: a capital umlaut spelled out",
+   "lang": "de",
+   "query": "aerger",
+   "expect": [
+    [
+     46,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: a prefix, the shortest forms first",
+   "lang": "de",
+   "query": "hau",
+   "expect": [
+    [
+     39,
+     "written"
+    ],
+    [
+     41,
+     "written"
+    ],
+    [
+     40,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "de: one letter is no prefix",
+   "lang": "de",
+   "query": "h",
+   "expect": []
+  },
+  {
+   "name": "de: an article line reading",
+   "lang": "de",
+   "query": "das Haus",
+   "expect": [
+    [
+     39,
+     "article"
+    ]
+   ]
+  },
+  {
+   "name": "de: a gloss word",
+   "lang": "de",
+   "query": "kuća",
+   "expect": [
+    [
+     39,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -767,6 +899,30 @@
     "[\"s\",33,0,[\"n\",\"vs\"],[],[\"telephone\"],[],\"\"]",
     "[\"e\",34,\"character\",0,false,{},[[\"食\",[],0]],[[\"on\",\"ショク\",\"しょく\",[],0],[\"kun\",\"た.べる\",\"たべる\",[],0]]]",
     "[\"s\",34,0,[],[],[\"eat\",\"food\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 3,
+   "language": "de",
+   "lines": [
+    "[\"e\",39,\"word\",0,false,{},[[\"Haus\",[],0]],[[\"article\",\"das Haus, die Häuser\",\"das haus, die häuser\",[],0]]]",
+    "[\"s\",39,0,[],[],[\"kuća\"],[],\"\"]",
+    "[\"e\",40,\"word\",0,false,{},[[\"Hauptbahnhof\",[],0]],[[\"article\",\"der Hauptbahnhof, die Hauptbahnhöfe\",\"der hauptbahnhof, die hauptbahnhöfe\",[],0]]]",
+    "[\"s\",40,0,[],[],[\"glavni kolodvor\"],[],\"\"]",
+    "[\"e\",41,\"word\",0,false,{},[[\"Haut\",[],0]],[[\"article\",\"die Haut, die Häute\",\"die haut, die häute\",[],0]]]",
+    "[\"s\",41,0,[],[],[\"koža\"],[],\"\"]",
+    "[\"e\",42,\"word\",0,false,{},[[\"Straße\",[],0]],[[\"article\",\"die Straße, die Straßen\",\"die straße, die straßen\",[],0]]]",
+    "[\"s\",42,0,[],[],[\"ulica\"],[],\"\"]",
+    "[\"e\",43,\"word\",0,false,{},[[\"Fußgänger\",[],0]],[[\"article\",\"der Fußgänger, die Fußgänger\",\"der fußgänger, die fußgänger\",[],0]]]",
+    "[\"s\",43,0,[],[],[\"pješak\"],[],\"\"]",
+    "[\"e\",44,\"word\",0,false,{},[[\"weg\",[],0]],[]]",
+    "[\"s\",44,0,[],[],[\"odsutan\"],[],\"\"]",
+    "[\"e\",45,\"word\",0,false,{},[[\"Weg\",[],0]],[[\"article\",\"der Weg, die Wege\",\"der weg, die wege\",[],0]]]",
+    "[\"s\",45,0,[],[],[\"put\"],[],\"\"]",
+    "[\"e\",46,\"word\",0,false,{},[[\"Ärger\",[],0]],[[\"article\",\"der Ärger\",\"der ärger\",[],0]]]",
+    "[\"s\",46,0,[],[],[\"ljutnja\"],[],\"\"]",
+    "[\"e\",47,\"word\",0,false,{},[[\"schön\",[],0]],[]]",
+    "[\"s\",47,0,[],[],[\"lijep\"],[],\"\"]"
    ]
   }
  ],
@@ -1070,8 +1226,329 @@
    "lang": "es",
    "plain": "niño",
    "query": "niño"
+  },
+  {
+   "lang": "de",
+   "plain": "haus",
+   "query": "Haus"
+  },
+  {
+   "lang": "de",
+   "plain": "strasse",
+   "query": "STRASSE"
+  },
+  {
+   "lang": "de",
+   "plain": "schön",
+   "query": "schön"
   }
  ],
  "rule": "offline/search",
+ "spellings": [
+  {
+   "lang": "de",
+   "prefixes": [
+    "haus",
+    "Haus"
+   ],
+   "query": "haus",
+   "spellings": [
+    "Haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Haus",
+    "haus"
+   ],
+   "query": "Haus",
+   "spellings": [
+    "haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "HAUS",
+    "haus",
+    "Haus"
+   ],
+   "query": "HAUS",
+   "spellings": [
+    "haus",
+    "Haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [],
+   "query": "h",
+   "spellings": [
+    "H"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Strasse",
+    "strasse",
+    "Straße",
+    "straße"
+   ],
+   "query": "Strasse",
+   "spellings": [
+    "strasse",
+    "Straße",
+    "straße"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "straße",
+    "Straße",
+    "strasse",
+    "Strasse"
+   ],
+   "query": "straße",
+   "spellings": [
+    "Straße",
+    "strasse",
+    "Strasse"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "schoen",
+    "Schoen",
+    "schön",
+    "Schön"
+   ],
+   "query": "schoen",
+   "spellings": [
+    "Schoen",
+    "schön",
+    "Schön"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Fussgaenger",
+    "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
+    "Fussgänger",
+    "Fußgaenger",
+    "fussgänger",
+    "fußgaenger"
+   ],
+   "query": "Fussgaenger",
+   "spellings": [
+    "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
+    "Fussgänger",
+    "Fußgaenger",
+    "fussgänger",
+    "fußgaenger"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "aerger",
+    "Aerger",
+    "ärger",
+    "Ärger"
+   ],
+   "query": "aerger",
+   "spellings": [
+    "Aerger",
+    "ärger",
+    "Ärger"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "Ueberfall",
+    "ueberfall",
+    "Überfall",
+    "überfall"
+   ],
+   "query": "Ueberfall",
+   "spellings": [
+    "ueberfall",
+    "Überfall",
+    "überfall"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "das Haus",
+    "das haus",
+    "Das haus"
+   ],
+   "query": "das Haus",
+   "spellings": [
+    "das haus",
+    "Das haus"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [],
+   "query": "",
+   "spellings": []
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "fussgaengerue",
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue"
+   ],
+   "query": "fussgaengerue",
+   "spellings": [
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue",
+    "fußgaengerü",
+    "fußgängerue",
+    "Fussgaengerü",
+    "Fussgängerue",
+    "Fussgängerü",
+    "Fußgaengerue",
+    "Fußgaengerü",
+    "Fußgängerue"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "schluesselstoessel",
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel"
+   ],
+   "query": "schluesselstoessel",
+   "spellings": [
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel",
+    "schlueßelstoeßel",
+    "schlueßelstössel",
+    "schlueßelstößel",
+    "schlüsselstoessel",
+    "schlüsselstoeßel",
+    "schlüsselstössel",
+    "schlüsselstößel",
+    "schlüßelstoessel",
+    "schlüßelstoeßel",
+    "schlüßelstössel",
+    "Schluesselstoeßel",
+    "Schluesselstössel",
+    "Schluesselstößel",
+    "Schlueßelstoessel",
+    "Schlueßelstoeßel",
+    "Schlueßelstössel",
+    "Schlueßelstößel",
+    "Schlüsselstoessel",
+    "Schlüsselstoeßel",
+    "Schlüsselstössel",
+    "Schlüsselstößel",
+    "Schlüßelstoessel",
+    "Schlüßelstoeßel",
+    "Schlüßelstössel"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "İstanbul",
+    "istanbul",
+    "Istanbul"
+   ],
+   "query": "İstanbul",
+   "spellings": [
+    "istanbul",
+    "Istanbul"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "ΟΔΟΣ",
+    "οδοσ",
+    "Οδοσ"
+   ],
+   "query": "ΟΔΟΣ",
+   "spellings": [
+    "οδοσ",
+    "Οδοσ"
+   ]
+  },
+  {
+   "lang": "es",
+   "prefixes": [
+    "casa",
+    "Casa"
+   ],
+   "query": "casa",
+   "spellings": [
+    "Casa"
+   ]
+  },
+  {
+   "lang": "es",
+   "prefixes": [
+    "Árbol",
+    "árbol"
+   ],
+   "query": "Árbol",
+   "spellings": [
+    "árbol"
+   ]
+  },
+  {
+   "lang": "zh",
+   "prefixes": [],
+   "query": "zhong",
+   "spellings": []
+  },
+  {
+   "lang": "ja",
+   "prefixes": [],
+   "query": "taberu",
+   "spellings": []
+  },
+  {
+   "lang": "fr",
+   "prefixes": [],
+   "query": "maison",
+   "spellings": []
+  }
+ ],
  "version": 1
 }

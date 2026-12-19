@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictation/check",
- "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check; saved (optional, default none) is the item's entryIds.",
+ "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check; saved (optional, default none) is the item's entryIds. language (optional, default none) is the workspace language: in German a word is also heard typed with ae oe ue ss for ä ö ü ß.",
  "hardShare": 0.8,
  "cases": [
   {
@@ -2181,6 +2181,211 @@
     "grade": 1,
     "missedEntries": [
      71
+    ]
+   }
+  },
+  {
+   "name": "German: a word typed with ss for ß and oe for ö is heard",
+   "language": "de",
+   "text": "Die Straße ist schön.",
+   "matches": [
+    {
+     "surface": "Die",
+     "start": 0,
+     "end": 3,
+     "lemma": "die",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "Straße",
+     "start": 4,
+     "end": 10,
+     "lemma": "Straße",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "ist",
+     "start": 11,
+     "end": 14,
+     "lemma": "sein",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "schön",
+     "start": 15,
+     "end": 20,
+     "lemma": "schön",
+     "reason": "",
+     "entries": [
+      {
+       "id": 4,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "die strasse ist schoen",
+   "expect": {
+    "pieces": [
+     {
+      "text": "Die",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "Straße",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "ist",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "schön",
+      "heard": true
+     },
+     {
+      "text": ".",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 17,
+    "total": 17,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "outside German ss is not ß",
+   "text": "Die Straße ist schön.",
+   "matches": [
+    {
+     "surface": "Die",
+     "start": 0,
+     "end": 3,
+     "lemma": "die",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "Straße",
+     "start": 4,
+     "end": 10,
+     "lemma": "Straße",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "ist",
+     "start": 11,
+     "end": 14,
+     "lemma": "sein",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "schön",
+     "start": 15,
+     "end": 20,
+     "lemma": "schön",
+     "reason": "",
+     "entries": [
+      {
+       "id": 4,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "die strasse ist schön",
+   "expect": {
+    "pieces": [
+     {
+      "text": "Die",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "Straße",
+      "heard": false
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "ist",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "schön",
+      "heard": true
+     },
+     {
+      "text": ".",
+      "heard": null
+     }
+    ],
+    "extra": "strasse",
+    "extraTyped": "strasse",
+    "heard": 11,
+    "total": 17,
+    "grade": 1,
+    "missedEntries": [
+     2
     ]
    }
   }

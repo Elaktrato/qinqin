@@ -180,9 +180,12 @@ is verified and written; the old rows are deleted after the switch. A dictionary
 ## Device search
 
 A client searches its kept dictionaries when the server cannot be reached (`apps/web/src/lib/offline/search.ts`), with
-the server's tiers (`server/internal/lexicon/search.go`): the exact written form; the exact plain reading of the query
-normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); a plain-reading prefix (bopomofo
-excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
+the server's tiers (`server/internal/lexicon/search.go`): the exact written form; in an alphabetic language (a
+profile of its own that is not Han: de, es, ko, ru) its other spellings (`lang.WrittenSpellings`, ported in `spellings.ts`: lower case,
+capitalised, and in German ae oe ue ss as ä ö ü ß and ß as ss, so `haus` finds Haus and `Strasse` Straße); the exact
+plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`); in an
+alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points; by rank, then the
+shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
 `search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
 glosses. Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
 **whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",
