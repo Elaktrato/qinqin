@@ -9,7 +9,10 @@ import (
 	"qinqin/internal/auth"
 )
 
-// readerTokens caches readerToken's token per test server URL.
+// readerTokens caches readerToken's token per test server database. It is
+// keyed by the *sql.DB and not the URL: a closed test server's port can be
+// handed to a later server, and a token cached by URL then belongs to the old
+// server's database and answers 401 on the new one.
 var readerTokens sync.Map
 
 // readerName is the account readerToken signs in as.
@@ -24,18 +27,19 @@ const readerName = "dict-reader"
 // it runs before this.
 func readerToken(t *testing.T, tsURL string) string {
 	t.Helper()
-	if tok, ok := readerTokens.Load(tsURL); ok {
-		return tok.(string)
-	}
 	v, ok := testDBs.Load(tsURL)
 	if !ok {
 		t.Fatalf("readerToken: %s was not started with newTestServer", tsURL)
 	}
-	if _, err := auth.CreateUser(context.Background(), v.(*sql.DB), readerName, "Secret-pass-1-"+readerName, false); err != nil {
+	sqlDB := v.(*sql.DB)
+	if tok, ok := readerTokens.Load(sqlDB); ok {
+		return tok.(string)
+	}
+	if _, err := auth.CreateUser(context.Background(), sqlDB, readerName, "Secret-pass-1-"+readerName, false); err != nil {
 		t.Fatalf("create %s: %v", readerName, err)
 	}
 	tok := login(t, tsURL, readerName)
-	readerTokens.Store(tsURL, tok)
+	readerTokens.Store(sqlDB, tok)
 	return tok
 }
 
