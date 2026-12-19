@@ -616,8 +616,8 @@ func importUnihanLexicon(ctx context.Context, tx *sql.Tx, store lexicon.Store, d
 // jsonLexiconEntries builds the lexicon entries of a dictionary.json:
 // one per distinct (kind, written) in order of first appearance, so
 // Result.Entries counts entries, not lines. Lines for one written form
-// merge: forms and readings are unioned, and each line contributes its
-// own sense.
+// merge: forms and readings are unioned, an attr comes from the first
+// line that has it, and each line contributes its own sense.
 func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 	var (
 		out []*lexicon.Entry
@@ -635,6 +635,11 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 		m := out[i]
 		m.Forms = unionForms(m.Forms, le.Forms)
 		m.Readings = unionReadings(m.Readings, le.Readings)
+		for k, v := range le.Attrs {
+			if _, have := m.Attrs[k]; !have {
+				m.Attrs[k] = v
+			}
+		}
 		for _, sense := range le.Senses {
 			// An identical line says nothing new: one sense, not two.
 			if !slices.ContainsFunc(m.Senses, func(have lexicon.Sense) bool {
@@ -648,7 +653,7 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 }
 
 // jsonLexiconEntry builds the lexicon entry of one dictionary.json
-// line: Key = written, Kind as the pack gives it, the written form then
+// line: Key = written, Kind as the pack gives it, its attrs, the written form then
 // its traditional twin (flag "trad") as forms, the readings as given
 // with Plain and derived readings through the language pack, and one
 // sense of the glosses when there are any, tagged with the line's own
@@ -660,7 +665,10 @@ func jsonLexiconEntry(e entry, language string) *lexicon.Entry {
 		Key:      e.Written,
 		Forms:    []lexicon.Form{{Text: e.Written}},
 		Readings: lexiconReadings(lang.For(language), e.Readings, false),
-		Attrs:    map[string]string{},
+		Attrs:    maps.Clone(e.Attrs),
+	}
+	if le.Attrs == nil {
+		le.Attrs = map[string]string{}
 	}
 	for _, trad := range e.Forms {
 		le.Forms = append(le.Forms, lexicon.Form{Text: trad, Flags: []string{"trad"}})

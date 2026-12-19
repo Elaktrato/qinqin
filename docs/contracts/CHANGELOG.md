@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German inflection tables and case colours (contract 228)
+
+- **Inflection tables** (new `inflection/`, fixture `tables.json`): a dictionary entry's attrs `declension`,
+  `conjugation` and `comparison`, each a JSON object; a `json` pack's `dictionary.json` entry may carry `attrs`
+  (string values, at most 16 KiB).
+- **The visual aid `caseColors`** (`aids/visual-aids.json`, #429): on by default, off in "no aids"; each row of a
+  declension table in its case's colour.
+
 ## der, die or das and gender colours (contract 227)
 
 - **The drill `articles`** (`drills/drills.json` registry, `events/activity.json` rule, `notebook/notebook.json`

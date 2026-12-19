@@ -200,6 +200,8 @@
 	"settings.aids.anatomyMoon": "luna",
 	"settings.aids.anatomyNote": "Las partes que forman un carácter, cada una con su significado, en la página de una palabra y después de una tarjeta de escritura. Necesita un paquete de componentes (para los kanji japoneses ya se incluye uno).",
 	"settings.aids.anatomySun": "sol",
+	"settings.aids.caseColors": "Colores de caso",
+	"settings.aids.caseColorsNote": "Las filas de la tabla de declinación de un sustantivo alemán en el color de su caso: nominativo azul, genitivo morado, dativo naranja, acusativo amarillo, cada fila con su nombre. En la página de una palabra, cuando el diccionario incluye la tabla.",
 	"settings.aids.genderColors": "Colores de género",
 	"settings.aids.genderColorsNote": "Un sustantivo alemán en el color de su género: der en azul con subrayado continuo, die en naranja con uno discontinuo y das en verde con uno punteado. En la página de una palabra, en el anverso de una tarjeta, en su línea de artículo y en la ventana emergente del Lector, cuando el diccionario da el artículo.",
 	"settings.aids.grammarDiagrams": "Diagramas gramaticales",

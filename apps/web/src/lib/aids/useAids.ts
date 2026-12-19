@@ -7,6 +7,8 @@ import { fallbackTheme } from '#lib/theme/fallback.ts';
 import { roleStyle } from './diagrams';
 import { toneColors } from './tones';
 import { genderColors, type Article } from './genders';
+import { caseColors } from './cases';
+import type { Case } from '#lib/entry/inflection.ts';
 import { NO_AIDS, readVisualAids, type VisualAids } from './visualAids';
 import type { PictureCache } from './pictures';
 import type { PitchCache } from '#lib/pitch/cache.ts';
@@ -20,6 +22,8 @@ export interface VisualAidsView {
 	readonly roleStyle: string;
 	/** The colours of der, die and das for the painted theme (#429); null outside an app. */
 	readonly genderColors: Record<Article, string> | null;
+	/** The colours of the four German cases for the painted theme (#429); null outside an app. */
+	readonly caseColors: Record<Case, string> | null;
 	/** The session's picture cache, or null without a session. */
 	readonly pictures: PictureCache | null;
 	/** The session's pitch-accent cache (#281), or null without a session. */
@@ -50,6 +54,11 @@ export function useVisualAids(): VisualAidsView {
 			if (!app) return null;
 			const current = app.theme.current;
 			return genderColors((app.theme.themeOf(current.theme) ?? fallbackTheme(current.slot)).colors);
+		},
+		get caseColors(): Record<Case, string> | null {
+			if (!app) return null;
+			const current = app.theme.current;
+			return caseColors((app.theme.themeOf(current.theme) ?? fallbackTheme(current.slot)).colors);
 		},
 		get pictures(): PictureCache | null {
 			return app?.session?.caches.pictures ?? null;

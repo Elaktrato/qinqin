@@ -1,0 +1,321 @@
+package main
+
+import (
+	"encoding/json"
+	"fmt"
+	"slices"
+	"strings"
+)
+
+// The inflection tables of a lemma, written as entry attrs of its
+// dictionary line (docs/contracts/inflection/tables.json): each
+// attr value is a JSON object, and the app draws it as a table.
+const (
+	attrDeclension  = "declension"
+	attrConjugation = "conjugation"
+	attrComparison  = "comparison"
+)
+
+// maxAttrBytes bounds one table attr; a larger table is left out.
+const maxAttrBytes = 8 << 10
+
+// Cases and numbers of a noun's declension, in table order.
+var (
+	tableCases   = []string{"nominative", "genitive", "dative", "accusative"}
+	tableNumbers = []string{"singular", "plural"}
+)
+
+// Tenses of a verb's conjugation table and the persons of each, in order.
+var (
+	tableTenses  = []string{"present", "past", "perfect", "subjunctive-ii"}
+	tablePersons = []string{"1s", "2s", "3s", "1p", "2p", "3p"}
+)
+
+// inflection collects a lemma's table cells while its entries are read.
+type inflection struct {
+	declension  map[string][]string // "<case>/<number>" → "das Haus", in order
+	conjugation map[string][]string // "<tense>/<person>" → "gehe"
+	overviews   [][]string          // per extract entry, its overview's person-less present forms as given (ich, du, er)
+	entryForms  []string            // the person-less present forms of the entry being read
+	imperative  map[string][]string // "2s", "2p"
+	participle  []string
+	auxiliary   []string
+	comparative []string
+	superlative []string
+}
+
+func appendNew(xs []string, x string) []string {
+	if x == "" || slices.Contains(xs, x) {
+		return xs
+	}
+	return append(xs, x)
+}
+
+func addCell(m *map[string][]string, key, form string) {
+	if *m == nil {
+		*m = map[string][]string{}
+	}
+	(*m)[key] = appendNew((*m)[key], form)
+}
+
+// personOf is the table person of a form's tags ("1s" … "3p"), "" when
+// the tags name no person and number.
+func personOf(tags []string) string {
+	p := ""
+	switch {
+	case slices.Contains(tags, "first-person"):
+		p = "1"
+	case slices.Contains(tags, "second-person"):
+		p = "2"
+	case slices.Contains(tags, "third-person"):
+		p = "3"
+	default:
+		return ""
+	}
+	switch {
+	case slices.Contains(tags, "singular"):
+		return p + "s"
+	case slices.Contains(tags, "plural"):
+		return p + "p"
+	}
+	return ""
+}
+
+// tenseOf is the table tense of a finite active form: the indicative
+// present, past (Präteritum) and perfect, and the simple Konjunktiv II.
+// "" for any other form (passive, Konjunktiv I, pluperfect, future, the
+// compound Konjunktiv II).
+func tenseOf(tags []string) string {
+	has := func(t string) bool { return slices.Contains(tags, t) }
+	if has("passive") || has("processual-passive") || has("statal-passive") || has("subjunctive-i") || has("imperative") ||
+		has("pluperfect") || has("future-i") || has("future-ii") || has("infinitive") || has("participle") {
+		return ""
+	}
+	if has("subjunctive-ii") {
+		if has("perfect") {
+			return ""
+		}
+		return "subjunctive-ii"
+	}
+	switch {
+	case has("perfect"):
+		return "perfect"
+	case has("past"):
+		return "past"
+	case has("present"):
+		return "present"
+	}
+	return ""
+}
+
+// addForm files one form of an extract entry into the tables. form is the
+// cleaned form text, article its article (nouns).
+func (in *inflection) addForm(pos, form, article string, tags []string) {
+	if form == "" {
+		return
+	}
+	has := func(t string) bool { return slices.Contains(tags, t) }
+	switch pos {
+	case "noun":
+		if has("alternative") || has("variant") {
+			return
+		}
+		for _, c := range tableCases {
+			for _, n := range tableNumbers {
+				if has(c) && has(n) {
+					cell := form
+					if article != "" {
+						cell = article + " " + form
+					}
+					addCell(&in.declension, c+"/"+n, cell)
+				}
+			}
+		}
+	case "verb":
+		switch {
+		case has("auxiliary"):
+			in.auxiliary = appendNew(in.auxiliary, form)
+		case has("participle-2"):
+			in.participle = appendNew(in.participle, form)
+		case has("imperative"):
+			if has("passive") {
+				return
+			}
+			switch {
+			case has("singular"):
+				addCell(&in.imperative, "2s", form)
+			case has("plural"):
+				addCell(&in.imperative, "2p", form)
+			}
+		default:
+			t := tenseOf(tags)
+			if t == "" {
+				return
+			}
+			if p := personOf(tags); p != "" {
+				addCell(&in.conjugation, t+"/"+p, form)
+			} else if t == "present" && len(tags) == 1 {
+				// As given, duplicates kept: du and er share a form in liest, kann, weiß.
+				in.entryForms = append(in.entryForms, form)
+			}
+		}
+	case "adj":
+		switch {
+		case has("comparative") && !hasCase(tags):
+			in.comparative = appendNew(in.comparative, form)
+		case has("superlative") && !hasCase(tags):
+			in.superlative = appendNew(in.superlative, form)
+		}
+	}
+}
+
+func hasCase(tags []string) bool {
+	return slices.ContainsFunc(tableCases, func(c string) bool { return slices.Contains(tags, c) })
+}
+
+// declensionTable is the JSON of a noun's declension, "" when the extract
+// gives no full singular or plural column.
+func (in *inflection) declensionTable() string {
+	t := map[string]map[string][]string{}
+	for _, n := range tableNumbers {
+		col := map[string][]string{}
+		for _, c := range tableCases {
+			if forms := in.declension[c+"/"+n]; len(forms) > 0 {
+				col[c] = forms
+			}
+		}
+		if len(col) == len(tableCases) {
+			t[n] = col
+		}
+	}
+	if len(t) == 0 {
+		return ""
+	}
+	return encodeTable(t)
+}
+
+// conjugationTable is the JSON of a verb's conjugation: the tenses with
+// all six persons, else the overview's ich, du, er present; then the
+// imperative, the participle and the auxiliary. "" when it holds nothing.
+func (in *inflection) conjugationTable() string {
+	t := map[string]any{}
+	for _, tense := range tableTenses {
+		col := map[string][]string{}
+		for _, p := range tablePersons {
+			if forms := in.conjugation[tense+"/"+p]; len(forms) > 0 {
+				col[p] = forms
+			}
+		}
+		if len(col) == len(tablePersons) {
+			t[tense] = col
+		}
+	}
+	if _, ok := t["present"]; !ok {
+		// Only an entry whose overview gave exactly ich, du, er: one with a variant (du heißt, heißest) is not placed.
+		for _, o := range in.overviews {
+			if len(o) == 3 {
+				t["present"] = map[string][]string{"1s": {o[0]}, "2s": {o[1]}, "3s": {o[2]}}
+				break
+			}
+		}
+	}
+	if len(in.imperative) > 0 {
+		t["imperative"] = in.imperative
+	}
+	if len(in.participle) > 0 {
+		t["participle"] = in.participle
+	}
+	if len(in.auxiliary) > 0 {
+		t["auxiliary"] = in.auxiliary
+	}
+	if len(t) == 0 {
+		return ""
+	}
+	return encodeTable(t)
+}
+
+// comparisonTable is the JSON of an adjective's comparative and
+// superlative, "" when the extract gives neither.
+func (in *inflection) comparisonTable() string {
+	t := map[string][]string{}
+	if len(in.comparative) > 0 {
+		t["comparative"] = in.comparative
+	}
+	if len(in.superlative) > 0 {
+		t["superlative"] = in.superlative
+	}
+	if len(t) == 0 {
+		return ""
+	}
+	return encodeTable(t)
+}
+
+// encodeTable is v as compact JSON (map keys sorted), "" when it is
+// larger than maxAttrBytes.
+func encodeTable(v any) string {
+	b, err := json.Marshal(v)
+	if err != nil || len(b) > maxAttrBytes {
+		return ""
+	}
+	return string(b)
+}
+
+// tableAttrs are the attrs of a lemma: its declension, conjugation and
+// comparison, each when the extract gives it; nil when none.
+func (l *headword) tableAttrs() map[string]string {
+	out := map[string]string{}
+	if s := l.infl.declensionTable(); s != "" {
+		out[attrDeclension] = s
+	}
+	if s := l.infl.conjugationTable(); s != "" {
+		out[attrConjugation] = s
+	}
+	if s := l.infl.comparisonTable(); s != "" {
+		out[attrComparison] = s
+	}
+	if len(out) == 0 {
+		return nil
+	}
+	return out
+}
+
+// endEntry closes the extract entry whose forms were just added.
+func (in *inflection) endEntry() {
+	if len(in.entryForms) > 0 {
+		in.overviews = append(in.overviews, in.entryForms)
+		in.entryForms = nil
+	}
+}
+
+// tableReport shows the tables of a few common lemmas and how many lemmas
+// have each table, for the build report.
+func tableReport(lx *lexicon, sample []string) string {
+	var decl, conj, comp, full int
+	for _, l := range lx.lemmas {
+		a := l.tableAttrs()
+		if a[attrDeclension] != "" {
+			decl++
+		}
+		if c := a[attrConjugation]; c != "" {
+			conj++
+			if strings.Contains(c, `"past"`) {
+				full++
+			}
+		}
+		if a[attrComparison] != "" {
+			comp++
+		}
+	}
+	var b strings.Builder
+	fmt.Fprintf(&b, "\n### Inflection tables\n\n- %d declensions, %d conjugations (%d with the past tense), %d comparisons over all lemmas\n\n", decl, conj, full, comp)
+	for _, w := range sample {
+		if l := lx.lemmas[w]; l != nil {
+			for _, k := range []string{attrDeclension, attrConjugation, attrComparison} {
+				if v := l.tableAttrs()[k]; v != "" {
+					fmt.Fprintf(&b, "- %s %s: `%s`\n", w, k, v)
+				}
+			}
+		}
+	}
+	return b.String()
+}

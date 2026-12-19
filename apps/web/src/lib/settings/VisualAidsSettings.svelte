@@ -8,6 +8,7 @@
 	import type { ReadingPitch } from '#lib/pitch/answer.ts';
 	import ToneText from '#lib/aids/ToneText.svelte';
 	import GenderWord from '#lib/aids/GenderWord.svelte';
+	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import type { DiagramPart } from '#lib/aids/diagrams.ts';
 	import WordMap from '#lib/aids/WordMap.svelte';
 	import type { MapBranch } from '#lib/aids/wordMap.ts';
@@ -30,7 +31,8 @@
 		grammarDiagrams: t('settings.aids.grammarDiagrams'),
 		wordMaps: t('settings.aids.wordMaps'),
 		pitchAccent: t('settings.aids.pitchAccent'),
-		genderColors: t('settings.aids.genderColors')
+		genderColors: t('settings.aids.genderColors'),
+		caseColors: t('settings.aids.caseColors')
 	};
 	const NOTES: Record<AidKey, string> = {
 		pictures: t('settings.aids.picturesNote'),
@@ -40,8 +42,18 @@
 		grammarDiagrams: t('settings.aids.grammarDiagramsNote'),
 		wordMaps: t('settings.aids.wordMapsNote'),
 		pitchAccent: t('settings.aids.pitchAccentNote'),
-		genderColors: t('settings.aids.genderColorsNote')
+		genderColors: t('settings.aids.genderColorsNote'),
+		caseColors: t('settings.aids.caseColorsNote')
 	};
+
+	// The case-colour preview: der Mann in its four cases, drawn whatever the switch says.
+	const view = useVisualAids();
+	const PREVIEW_CASES = [
+		{ name: () => t('entry.inflection.case.nominative'), form: 'der Mann', key: 'nominative' },
+		{ name: () => t('entry.inflection.case.genitive'), form: 'des Mannes', key: 'genitive' },
+		{ name: () => t('entry.inflection.case.dative'), form: 'dem Mann', key: 'dative' },
+		{ name: () => t('entry.inflection.case.accusative'), form: 'den Mann', key: 'accusative' }
+	] as const;
 
 	// The diagram preview: a first-level sentence (zh-grammar, hsk1-modal-verbs-3).
 	const PREVIEW_DIAGRAM: DiagramPart[] = [
@@ -180,6 +192,11 @@
 						<GenderWord text="der Tisch" gender="der" force />,
 						<GenderWord text="die Lampe" gender="die" force />,
 						<GenderWord text="das Buch" gender="das" force />
+					</p>
+				{:else if key === 'caseColors'}
+					<p class="preview" role="group" data-testid="case-preview" aria-label={t('settings.aids.preview')}>
+						{#each PREVIEW_CASES as c, i (c.key)}{#if i > 0}{' · '}{/if}{c.name()}
+							<span lang={studyLang('de')} style:color={view.caseColors?.[c.key]}>{c.form}</span>{/each}
 					</p>
 				{:else if key === 'wordMaps'}
 					<div

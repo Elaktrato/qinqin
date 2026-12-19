@@ -80,7 +80,8 @@ func build(c buildConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
-	fmt.Fprintf(&rep, "\n## %s\n\n- %d words, %d senses, %d Croatian glosses, %d form lines\n", idDictionary, ds.entries, ds.senses, ds.glosses, ds.formLines)
+	fmt.Fprintf(&rep, "\n## %s\n\n- %d words, %d senses, %d Croatian glosses, %d form lines, %d words with an inflection table\n", idDictionary, ds.entries, ds.senses, ds.glosses, ds.formLines, ds.tables)
+	rep.WriteString(tableReport(lx, []string{"Haus", "Frau", "Kind", "gehen", "machen", "sein", "haben", "gut", "schön"}))
 	rep.WriteString("\n" + sample(lines, 40))
 	rep.WriteString("\nGlosses that may hold other text (brackets, digits, capitals inside), the first 60:\n\n")
 	rep.WriteString(oddGlosses(lines, 60))

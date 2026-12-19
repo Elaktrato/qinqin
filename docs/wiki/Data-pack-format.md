@@ -34,7 +34,7 @@ A data pack carries content: a dictionary, a level list, a frequency list, sente
 
 | Type | Format | Data file |
 |---|---|---|
-| `dictionary` | `json` | `dictionary.json` (entries with `written`, optional `trad`, `kind`, `readings`, `glosses`) |
+| `dictionary` | `json` | `dictionary.json` (entries with `written`, optional `trad`, `kind`, `readings`, `glosses`, optional `attrs`: string values of at most 16 KiB, such as the inflection tables of [`docs/contracts/inflection`](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)) |
 | `dictionary` | `cedict`, `unihan`, `jmdict`, `kanjidic2` | the upstream file of that format |
 | `dictionary` | `yomitan` | a Yomitan term and kanji dictionary: its `.zip`, or its unpacked `index.json` and banks (a local dictionary, below; a plain Yomitan zip needs no manifest) |
 | `dictionary` | `glosses-json` | `glosses.json`: `{"entries": [{"word", "reading", "glosses"}]}`, short meanings (1–20 glosses, most important first) added as one `short` sense to the existing word with that form and reading; never a new entry, unknown words skipped; imported after the other dictionaries; cards and the lookup popup show it first (#373) |

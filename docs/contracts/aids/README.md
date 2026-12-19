@@ -203,4 +203,13 @@ solid underline, die a dashed one, das a dotted one, kept in forced colours, and
 is in the text for screen readers and in the tooltip. A noun of two genders (`der/die See`) or none is plain. Where:
 the headword of a word's page, the front of a vocab card, the reader popup's term, and the singular of an article line
 wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
-`apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`. Case colours wait for the inflection data.
+`apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`.
+
+## Case colours (#429)
+
+The switch `caseColors` (default on). Each row of a German noun's declension table on the word page
+(`inflection/`) is drawn in its case's colour: nominative from Okabe-Ito sky blue `#56b4e9`, genitive from reddish
+purple `#cc79a7`, dative from orange `#e69f00`, accusative from yellow `#f0e442`, each made readable on the panel
+(`readableOn`, as above; four different colours on a light and a dark theme). The gender hues are not used. Colour is
+never the only cue: every row starts with the case's name (a row header); in forced colours the system's text colour
+is used. Web: `apps/web/src/lib/aids/cases.ts`, `lib/entry/EntryInflection.svelte`.

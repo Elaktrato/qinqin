@@ -97,9 +97,10 @@ type headword struct {
 	ipa      string
 	senses   []gSense // the German meanings, in order
 	trans    []hrSense
-	forms    []formOf // the forms that may need their own line (irregularForms)
-	allForms []string // every single-word form, for the form index
-	weight   int      // senses and translations into any language: how established the word is
+	forms    []formOf   // the forms that may need their own line (irregularForms)
+	allForms []string   // every single-word form, for the form index
+	weight   int        // senses and translations into any language: how established the word is
+	infl     inflection // its declension, conjugation or comparison (tables.go)
 }
 
 // gSense is one German meaning: its index ("1", "2a") and its gloss.
@@ -252,6 +253,7 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 	l.trans = append(l.trans, translations(e.Translations, lang, prefix, lx.stats.otherCodes)...)
 	for _, f := range e.Forms {
 		form := cleanText(f.Form)
+		l.infl.addForm(e.Pos, form, cleanText(f.Article), f.Tags)
 		if e.Pos == "verb" || e.Pos == "noun" || e.Pos == "adj" {
 			lx.stats.formTags[e.Pos+"|"+strings.Join(f.Tags, ",")]++
 		}
@@ -270,6 +272,7 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 			}
 		}
 	}
+	l.infl.endEntry()
 }
 
 // inflectionTags mark a form of an inflection table; a form without one
