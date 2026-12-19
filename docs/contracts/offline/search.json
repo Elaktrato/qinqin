@@ -1338,22 +1338,22 @@
    "prefixes": [
     "Fussgaenger",
     "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
     "Fussgänger",
     "Fußgaenger",
-    "Fußgänger",
     "fussgänger",
-    "fußgaenger",
-    "fußgänger"
+    "fußgaenger"
    ],
    "query": "Fussgaenger",
    "spellings": [
     "fussgaenger",
+    "Fußgänger",
+    "fußgänger",
     "Fussgänger",
     "Fußgaenger",
-    "Fußgänger",
     "fussgänger",
-    "fußgaenger",
-    "fußgänger"
+    "fußgaenger"
    ]
   },
   {
@@ -1404,6 +1404,110 @@
    "prefixes": [],
    "query": "",
    "spellings": []
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "fussgaengerue",
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue"
+   ],
+   "query": "fussgaengerue",
+   "spellings": [
+    "Fussgaengerue",
+    "fußgängerü",
+    "Fußgängerü",
+    "fussgaengerü",
+    "fussgängerue",
+    "fussgängerü",
+    "fußgaengerue",
+    "fußgaengerü",
+    "fußgängerue",
+    "Fussgaengerü",
+    "Fussgängerue",
+    "Fussgängerü",
+    "Fußgaengerue",
+    "Fußgaengerü",
+    "Fußgängerue"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "schluesselstoessel",
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel"
+   ],
+   "query": "schluesselstoessel",
+   "spellings": [
+    "Schluesselstoessel",
+    "schlüßelstößel",
+    "Schlüßelstößel",
+    "schluesselstoeßel",
+    "schluesselstössel",
+    "schluesselstößel",
+    "schlueßelstoessel",
+    "schlueßelstoeßel",
+    "schlueßelstössel",
+    "schlueßelstößel",
+    "schlüsselstoessel",
+    "schlüsselstoeßel",
+    "schlüsselstössel",
+    "schlüsselstößel",
+    "schlüßelstoessel",
+    "schlüßelstoeßel",
+    "schlüßelstössel",
+    "Schluesselstoeßel",
+    "Schluesselstössel",
+    "Schluesselstößel",
+    "Schlueßelstoessel",
+    "Schlueßelstoeßel",
+    "Schlueßelstössel",
+    "Schlueßelstößel",
+    "Schlüsselstoessel",
+    "Schlüsselstoeßel",
+    "Schlüsselstössel",
+    "Schlüsselstößel",
+    "Schlüßelstoessel",
+    "Schlüßelstoeßel",
+    "Schlüßelstössel"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "İstanbul",
+    "istanbul",
+    "Istanbul"
+   ],
+   "query": "İstanbul",
+   "spellings": [
+    "istanbul",
+    "Istanbul"
+   ]
+  },
+  {
+   "lang": "de",
+   "prefixes": [
+    "ΟΔΟΣ",
+    "οδοσ",
+    "Οδοσ"
+   ],
+   "query": "ΟΔΟΣ",
+   "spellings": [
+    "οδοσ",
+    "Οδοσ"
+   ]
   },
   {
    "lang": "es",

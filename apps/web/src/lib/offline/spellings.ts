@@ -56,10 +56,37 @@ function transcribe(s: string): string[] {
 	return out;
 }
 
+/** transcribeAll: s with every German transcription replaced. */
+function transcribeAll(s: string): string {
+	let out = '';
+	for (let i = 0; i < s.length;) {
+		const tr = GERMAN_TRANSCRIPTIONS.find(([from]) => s.startsWith(from, i));
+		if (tr === undefined) {
+			const ch = String.fromCodePoint(s.codePointAt(i)!);
+			out += ch;
+			i += ch.length;
+		} else {
+			out += tr[1];
+			i += tr[0].length;
+		}
+	}
+	return out;
+}
+
+/**
+ * goLower: lower case one code point at a time, as Go's strings.ToLower: İ is i (JavaScript writes i̇), a final Σ is
+ * σ (JavaScript writes ς in context).
+ */
+function goLower(s: string): string {
+	let out = '';
+	for (const ch of s) out += String.fromCodePoint(ch.toLowerCase().codePointAt(0)!);
+	return out;
+}
+
 /** writtenSpellings: the other spellings a query may mean as a written form, best first, without the query itself. */
 export function writtenSpellings(language: string, query: string): string[] {
 	if (!alphabetic(language) || query === '') return [];
-	const lower = query.toLowerCase();
+	const lower = goLower(query);
 	const out: string[] = [];
 	const add = (s: string) => {
 		if (s !== query && !out.includes(s) && out.length < MAX_SPELLINGS) out.push(s);
@@ -67,6 +94,8 @@ export function writtenSpellings(language: string, query: string): string[] {
 	const cased = [query, lower, capitalise(lower)];
 	cased.forEach(add);
 	if (primary(language) !== 'de') return out;
+	// Each case form fully spelled out first (fussgaengerue is Fußgängerü), then the mixes.
+	for (const s of cased) add(transcribeAll(s));
 	for (const s of cased) transcribe(s).forEach(add);
 	return out;
 }

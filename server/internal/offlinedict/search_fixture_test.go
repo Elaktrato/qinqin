@@ -35,7 +35,7 @@ var plainQueries = map[string][]string{
 
 // spellingQueries are the written spellings cases (lang.WrittenSpellings, lang.WrittenPrefixes) per language.
 var spellingQueries = map[string][]string{
-	"de": {"haus", "Haus", "HAUS", "h", "Strasse", "straße", "schoen", "Fussgaenger", "aerger", "Ueberfall", "das Haus", ""},
+	"de": {"haus", "Haus", "HAUS", "h", "Strasse", "straße", "schoen", "Fussgaenger", "aerger", "Ueberfall", "das Haus", "", "fussgaengerue", "schluesselstoessel", "İstanbul", "ΟΔΟΣ"},
 	"es": {"casa", "Árbol"},
 	"zh": {"zhong"},
 	"ja": {"taberu"},

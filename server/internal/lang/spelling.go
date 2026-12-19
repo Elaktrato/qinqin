@@ -54,6 +54,10 @@ func WrittenSpellings(language, query string) []string {
 	if primaryCode(language) != "de" {
 		return out
 	}
+	// Each case form fully spelled out first (fussgaengerue is Fußgängerü), then the mixes.
+	for _, s := range cased {
+		add(transcribeAll(s))
+	}
 	for _, s := range cased {
 		for _, t := range transcribe(s) {
 			add(t)
@@ -81,9 +85,8 @@ func WrittenPrefixes(language, query string) []string {
 }
 
 // alphabetic reports whether language has a profile of its own that is not
-// Han (de, es, ko, ru): the languages whose case rules Go and the device's
-// JavaScript agree on. The fallback profile gets none (Turkish İ and Greek
-// final sigma lower-case differently in the two).
+// Han (de, es, ko, ru); a language without a profile keeps its search as
+// typed. The device lower-cases one code point at a time, as Go does.
 func alphabetic(language string) bool {
 	p := ProfileOf(language)
 	return p.Code != "*" && p.Script != ScriptHan
@@ -130,6 +133,27 @@ func transcribe(s string) []string {
 		i += step
 	}
 	return out
+}
+
+// transcribeAll returns s with every German transcription replaced.
+func transcribeAll(s string) string {
+	var b strings.Builder
+	for i := 0; i < len(s); {
+		step := 0
+		for _, tr := range germanTranscriptions {
+			if strings.HasPrefix(s[i:], tr[0]) {
+				b.WriteString(tr[1])
+				step = len(tr[0])
+				break
+			}
+		}
+		if step == 0 {
+			_, step = utf8.DecodeRuneInString(s[i:])
+			b.WriteString(s[i : i+step])
+		}
+		i += step
+	}
+	return b.String()
 }
 
 // primaryCode is the lower-case primary subtag of a language code.
