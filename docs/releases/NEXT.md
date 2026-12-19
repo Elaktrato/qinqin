@@ -111,10 +111,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   area, card type and Practice drill. A last step picks light or dark and a theme, shown live. Practice drills can now
   be hidden one by one in a workspace (Settings → Features → Practice drills). **Use AI features** (Setup, and
   Settings → Features) switches off everything AI-powered for those who would rather not use AI.
-- **Translations by people:** the interface can be translated and reviewed on Weblate in the browser, and
-  `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
+- **Translations by people:** the interface is translated and reviewed through pull requests (GitHub's file editor
+  works from the browser), and `docs/i18n/<lang>/reviewed.json` records which strings a person who reads the language has checked
   (`node scripts/i18n-review.mjs status` in `apps/web` shows how far each language is;
-  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-on-weblate)).
+  [Translating qinqin](https://github.com/Elaktrato/qinqin/wiki/Translating-qinqin#translating-and-reviewing-through-pull-requests)).
 - **Audio files and automatic subtitles on the video page.** Read → Add text → **Watch a video or listen to audio
   with subtitles** now plays audio files too, such as a downloaded podcast episode (.mp3, .m4a, ...), with the same
   clickable subtitle bar, lookups and cards. Without a subtitle file, choose **Write them automatically**: your speech

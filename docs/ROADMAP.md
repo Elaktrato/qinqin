@@ -90,7 +90,7 @@ reaches `main`. [`releases/NEXT.md`](releases/NEXT.md) has the full list.
   (#342), problem reports from the app, API types and reference pages generated from the route table (#458), the web
   app inside the APK (#456) and the bundled data as release assets instead of in the repository (#421).
 - **Languages:** the interface in Spanish and Simplified Chinese (#146), German and Japanese checked again,
-  translation review on Weblate, and dictionaries with German or Spanish meanings (JMdict, HanDeDict).
+  translation review through pull requests, and dictionaries with German or Spanish meanings (JMdict, HanDeDict).
 - **Studying:** ancient script forms of characters (#312), "Was it understood?" (#430), Kanji Kentei levels,
   tone-ranked pinyin search, typed writing cards, leech rescue, setup by study goal, listening drills (hear the tones,
   hear the pitch), sentence dictation, talking out loud with the AI partner, news feeds in the reader, audio with

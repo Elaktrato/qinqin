@@ -42,7 +42,7 @@ app and a browser add-on beside it.
 - **Workspaces and themes**: keep Chinese and Japanese apart or split one language into several workspaces; a light
   and a dark theme of your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
 - **Interface language**: English, German, Japanese, Spanish and Simplified Chinese, from one catalogue that people
-  can translate and review on Weblate; the language is a per-user setting, and each workspace may choose its own.
+  translate and review through pull requests; the language is a per-user setting, and each workspace may choose its own.
 - **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in,
   passkeys (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail,
   personal backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates
