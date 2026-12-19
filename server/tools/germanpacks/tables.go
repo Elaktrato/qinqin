@@ -161,6 +161,9 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 		case has("participle-2"):
 			in.participle = appendNew(in.participle, form)
 		case has("imperative"):
+			if has("perfect") {
+				return // sei gegangen!
+			}
 			// Only the du and ihr forms: a row of another person (gehen wir!, gehen Sie!) is not tabled.
 			p := personOf(tags)
 			switch {
@@ -175,7 +178,7 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 				return
 			}
 			if p := personOf(tags); p != "" {
-				addCell(&in.conjugation, t+"/"+p, form)
+				addCell(&in.conjugation, t+"/"+p, withoutPronoun(form, p))
 			} else if t == "present" && len(tags) == 1 {
 				// As given, duplicates kept: du and er share a form in liest, kann, weiß.
 				in.overview = append(in.overview, form)
@@ -183,12 +186,37 @@ func (in *inflection) addForm(pos, form, article string, tags []string) {
 		}
 	case "adj":
 		switch {
+		case !plainComparison(form):
+			// The predicative rows (er ist besser, sie sind am besten) repeat the form.
 		case has("comparative") && !hasCase(tags):
 			in.comparative = appendNew(in.comparative, form)
 		case has("superlative") && !hasCase(tags):
 			in.superlative = appendNew(in.superlative, form)
 		}
 	}
+}
+
+// pronouns are the subject pronouns the full table writes before a form
+// ("ich gehe", "er/sie/es geht"); the app shows its own, so they are cut.
+var pronouns = map[string][]string{
+	"1s": {"ich "}, "2s": {"du "}, "3s": {"er/sie/es ", "er/sie/man ", "er ", "sie ", "es ", "man "},
+	"1p": {"wir "}, "2p": {"ihr "}, "3p": {"sie/Sie ", "sie "},
+}
+
+// withoutPronoun is form without its person's leading pronoun.
+func withoutPronoun(form, person string) string {
+	for _, p := range pronouns[person] {
+		if rest, ok := strings.CutPrefix(form, p); ok && rest != "" {
+			return rest
+		}
+	}
+	return form
+}
+
+// plainComparison reports whether a comparison form is the form itself
+// (besser, am besten), not a sentence row.
+func plainComparison(form string) bool {
+	return !strings.Contains(form, " ") || strings.HasPrefix(form, "am ") && strings.Count(form, " ") == 1
 }
 
 func hasCase(tags []string) bool {

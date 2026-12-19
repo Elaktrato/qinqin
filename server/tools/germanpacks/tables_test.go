@@ -179,3 +179,34 @@ func TestPersonTaggedOverviewPresent(t *testing.T) {
 		t.Errorf("got %s, want %s", got, want)
 	}
 }
+
+// The shapes of the real extract (the CI build report): pronouns before the full table's forms, perfect
+// imperatives, predicative comparison rows.
+func TestRealExtractShapes(t *testing.T) {
+	var in inflection
+	add := func(form string, tags ...string) { in.addForm("verb", form, "", tags) }
+	for _, p := range []struct{ form, person, number string }{
+		{"ich gehe", "first-person", "singular"}, {"du gehst", "second-person", "singular"}, {"er/sie/es geht", "third-person", "singular"},
+		{"wir gehen", "first-person", "plural"}, {"ihr geht", "second-person", "plural"}, {"sie gehen", "third-person", "plural"},
+	} {
+		add(p.form, p.person, p.number, "present", "active", "indicative")
+	}
+	add("ich bin gegangen", "first-person", "singular", "perfect", "active", "indicative")
+	add("geh!", "imperative", "singular")
+	add("sei gegangen!", "imperative", "singular", "perfect")
+	got := in.conjugationTable()
+	want := `{"imperative":{"2s":["geh!"]},"present":{"1p":["gehen"],"1s":["gehe"],"2p":["geht"],"2s":["gehst"],"3p":["gehen"],"3s":["geht"]}}`
+	if got != want {
+		t.Errorf("got %s\nwant %s", got, want)
+	}
+	var adj inflection
+	for _, f := range []string{"besser", "er ist besser", "sie sind besser"} {
+		adj.addForm("adj", f, "", []string{"comparative"})
+	}
+	for _, f := range []string{"am besten", "es ist am besten"} {
+		adj.addForm("adj", f, "", []string{"superlative"})
+	}
+	if got, want := adj.comparisonTable(), `{"comparative":["besser"],"superlative":["am besten"]}`; got != want {
+		t.Errorf("comparison %s, want %s", got, want)
+	}
+}

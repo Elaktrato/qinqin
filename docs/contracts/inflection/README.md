@@ -19,7 +19,9 @@ only person, number, tense, `active`, `indicative` or `subjunctive-ii` tags: pas
 the futures and any other row are not tabled; the imperative keeps only the du and ihr forms, and no passive form is
 kept. Alternative spellings and an adjectival noun's strong, weak and mixed columns are left out. Each table comes from
 the word's first extract entry (part of speech or paradigm) that gives it, so homographs (der and die Kiefer,
-separable and inseparable umfahren) never mix. Keys are sorted (Go's JSON), forms in the source's order.
+separable and inseparable umfahren) never mix. A finite form is written without the subject pronoun the source puts before it ("ich gehe" is `gehe`;
+the app shows its own pronouns); the perfect imperative (sei gegangen!) and the predicative comparison rows (er ist
+besser) are left out. Keys are sorted (Go's JSON), forms in the source's order.
 
 The reader (`tables.json` `cases`, web `lib/entry/inflection.ts`): a value that is not a JSON object, or a member
 that should be a list and is not, is no table (`null`); an unknown member, number, case, tense or person is skipped,
