@@ -155,6 +155,24 @@ go run ./tools/glosspacks jmdict --src JMdict.gz --lang es --out ../plugins/data
 go run ./tools/glosspacks handedict --src handedict.u8.gz --version YYYY-MM-DD --out ../plugins/data/handedict
 ```
 
+## German for Croatian speakers
+
+German is a study language with Croatian meanings, built from open data plus AI-written meanings where the open data has none. `server/tools/germanpacks` writes four dictionary-side packs and the bundled rule table `de-lemma`:
+
+- `dewiktionary-hr`: every German word German Wiktionary lists a Croatian translation for (kaikki.org's extract of the German edition, CC BY-SA 4.0), one sense per translated meaning, with the article and plural of nouns as a reading (`das Haus, die Häuser`) and the IPA. Irregular forms (ging, gegangen, Häuser, besser) that the rule table does not lead back to their word get a short Croatian entry of their own ("preterit glagola „gehen“ – ići").
+- `de-frequency`: Hermit Dave's FrequencyWords list for German (OpenSubtitles 2018, CC BY-SA 4.0), each form's count added to the words it is a form of, so starter decks and lookups have an order.
+- `de-sentences-tatoeba-hr`: Tatoeba's German sentences with a Croatian translation (CC BY 2.0 FR), at most five per word, shortest first, each with its owners.
+- `de-hr-ai`: Croatian meanings for the most frequent words that have no Croatian translation on Wiktionary, written by an AI model from Wiktionary's German definitions. Its notice says they are AI-written and unchecked; it carries Wiktionary's licence. The AI's answers are committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, and the workflow builds the pack from them.
+- `de-lemma` (committed): suffix rules for regular German inflection (Kindern, machte, sammelst), CC BY 4.0.
+
+**Building them** (maintainers): label a pull request `german-packs` (or run the `german-packs` workflow by hand once it is on the default branch). It downloads the extract named on `https://kaikki.org/dewiktionary/Deutsch/`, the FrequencyWords list and Tatoeba's per-language exports, records each file's URL, size and SHA-256 in its summary with the build report, builds `de-hr-ai` from the committed answers, uploads the packs as `german-packs`, `gaps.tsv` as `german-packs-gaps` and the zips as `german-packs-release`, and prints the `remote-packs.tsv` lines that pin them. To add AI meanings for new gaps (after a new extract), give the AI the lines of `gaps.tsv` that `ai-glosses.jsonl.gz` has no answer for, add its answers to that file (sorted by word), and check the result locally, from `server/`:
+
+```sh
+go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai-glosses.jsonl.gz --version YYYY-MM-DD --out /tmp/de-hr-ai
+```
+
+`ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists.
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

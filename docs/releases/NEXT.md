@@ -28,6 +28,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
+  dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
+  as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for
+  (marked as AI-made on the Sources page), a frequency list for starter decks, Tatoeba example sentences with Croatian
+  translations, and lookup rules that find *machte* under *machen*. German workspaces show the German flag.
 - **German in the reader and the browser add-on.** A German workspace can now import texts, web pages, epubs and
   Project Gutenberg books, and the reader and the add-on look German up word by word: a capital at the start of a
   sentence still finds the word (Der → der), inflected forms find the dictionary form with the German lemmatizer

@@ -1,0 +1,10 @@
+ich 900
+haus 500
+häuser 100
+macht 300
+machen 200
+tom 50
+kinder 40
+geht 30
+xyzzy 7
+bad line here
