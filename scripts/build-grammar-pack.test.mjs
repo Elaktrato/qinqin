@@ -478,15 +478,17 @@ test('checkStress names each problem of a reading', () => {
 	assert.equal(checkStress('Где ты?', 'Где ты?'), '');
 	assert.match(checkStress('Это творог.', 'Э́то творо́́г.'), /not on a vowel/);
 	assert.equal(checkStress('Он идёт домой.', 'Он идёт домо́й.'), '');
+	// обо and передо lean on the next word and carry no mark.
+	assert.equal(checkStress('Он думает обо мне, а она стоит передо мной.', 'Он ду́мает обо мне, а она́ стои́т передо мной.'), '');
 	// Two marks are a variant stress (тво́ро́г), allowed.
 	assert.equal(checkStress('Это творог.', 'Э́то тво́ро́г.'), '');
 });
 
-test('the ru-de pack links every lesson to the same lesson of ru-grammar', async () => {
-	const { error, lessons } = await ruBuild(ruFragment(), PACKS['ru-de'], { sameAsLessons: new Set(['l1']) });
+test('the ru-de pack teaches only lessons of ru-grammar, without naming them as sameAs', async () => {
+	const { error, lessons } = await ruBuild(ruFragment(), PACKS['ru-de'], { twinLessons: new Set(['l1']) });
 	assert.equal(error, '');
-	assert.deepEqual(lessons.lessons[0].sameAs, ['ru-grammar:l1']);
-	const missing = await ruBuild(ruFragment(), PACKS['ru-de'], { sameAsLessons: new Set(['other']) });
+	assert.equal('sameAs' in lessons.lessons[0], false);
+	const missing = await ruBuild(ruFragment(), PACKS['ru-de'], { twinLessons: new Set(['other']) });
 	assert.match(missing.error, /l1: ru-grammar has no lesson "l1"/);
 	const unchecked = await ruBuild(ruFragment(), PACKS['ru-de']);
 	assert.match(unchecked.error, /ru-grammar-de: the lessons of ru-grammar are needed/);

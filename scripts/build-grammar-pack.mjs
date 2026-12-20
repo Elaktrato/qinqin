@@ -12,8 +12,8 @@
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
 // in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
-// ru-de: plugins/data/ru-grammar-de, Russian explained in German, whose
-// lessons name the same lessons of ru-grammar, built first). Defaults: --authored <pack dir>/authored and
+// ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
+// lessons as ru-grammar, built first). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -67,8 +67,8 @@ export const DE_LEVELS = [
 	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
 ];
 
-// The Russian packs' levels (#714): the same ids in both explanation languages, so a lesson of ru-grammar-de sits in
-// the level of the ru-grammar lesson it names (sameAs). Like the German CEFR levels they are estimates, and no
+// The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
+// lessons. Like the German CEFR levels they are estimates, and no
 // Russian levels pack gives them a badge yet (scheme null). ≈ B1 follows in a later change.
 export const RU_LEVELS = [
 	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
@@ -117,8 +117,11 @@ const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. 
 // stressed vowel of every word of two or more vowels, checked by
 // checkStress, and no stress mark in a focus, distractor or key word),
 // freeOrder (every example sets noOrder: Russian word order is free, so a
-// word-order exercise would reject correct sentences) and sameAs (the pack
-// whose lesson of the same id each lesson names as sameAs).
+// word-order exercise would reject correct sentences) and twin (the pack
+// that teaches the same lessons in another explanation language: every
+// lesson id must be one of its lessons). The twins do not name each other
+// as sameAs: the Grammar page shows a lesson whose sameAs names a row of
+// the same level only inside that row, which would hide the German pack.
 export const PACKS = {
 	zh: {
 		dir: 'zh-grammar',
@@ -183,16 +186,18 @@ export const PACKS = {
 		latin: true,
 		stress: true,
 		freeOrder: true,
-		sameAs: 'ru-grammar'
+		twin: 'ru-grammar'
 	}
 };
 
 // The stress rule of the Russian packs (a local copy of the rule of R1's stress module, #709): a stress mark is
 // U+0301 right after a vowel; a word with ё or with one vowel has none; any other word of Cyrillic letters has one
-// (two for a word with two accepted stresses, тво́ро́г), except the unstressed compound prepositions below.
+// (two for a word with two accepted stresses, тво́ро́г), except the unstressed prepositions below: the compound
+// из-за and из-под, and the forms with an added о (обо мне, надо мной, передо мной), which
+// lean on the next word. Unmarked на́до (must) passes too; the teacher review checks it.
 const STRESS = '\u0301';
 const RU_VOWELS = new Set([...'аеёиоуыэюяАЕЁИОУЫЭЮЯ']);
-const RU_UNSTRESSED = new Set(['из-за', 'из-под']);
+const RU_UNSTRESSED = new Set(['из-за', 'из-под', 'обо', 'ото', 'изо', 'подо', 'надо', 'передо']);
 const RU_WORD = /[\p{L}\u0301]+(?:-[\p{L}\u0301]+)*/gu;
 const CYRILLIC = /\p{Script=Cyrillic}/u;
 
@@ -467,8 +472,7 @@ export function renderLessons(levels, lessons, pack = PACKS.zh) {
 			pattern: lesson.pattern,
 			body: lesson.body,
 			examples: lesson.examples.map(({ contrast, kinds, ...example }) => example),
-			...(lesson.words === undefined ? {} : { words: lesson.words }),
-			...(pack.sameAs ? { sameAs: [`${pack.sameAs}:${lesson.id}`] } : {})
+			...(lesson.words === undefined ? {} : { words: lesson.words })
 		}))
 	};
 }
@@ -509,8 +513,8 @@ function json(value) {
 // check — writes lessons.json and COVERAGE.md. It returns the covered row
 // count and the lesson count.
 //
-// For a pack with sameAs, sameAsLessons is the set of lesson ids of that pack (main reads them from its
-// lessons.json): every lesson must name one of them.
+// For a pack with a twin, twinLessons is the set of lesson ids of the twin (main reads them from its
+// lessons.json): every lesson must be one of them.
 export async function buildGrammarPack({
 	authoredDir,
 	outDir,
@@ -518,10 +522,10 @@ export async function buildGrammarPack({
 	pack = PACKS.zh,
 	check = false,
 	complete = false,
-	sameAsLessons
+	twinLessons
 }) {
 	levels ??= pack.levels;
-	if (pack.sameAs && !sameAsLessons) fail(`${pack.dir}: the lessons of ${pack.sameAs} are needed (build it first)`);
+	if (pack.twin && !twinLessons) fail(`${pack.dir}: the lessons of ${pack.twin} are needed (build it first)`);
 	const lessons = [];
 	const lessonIds = new Set();
 	const exampleIds = new Set();
@@ -561,9 +565,9 @@ export async function buildGrammarPack({
 	}
 
 	if (lessons.length === 0) fail('no lessons authored (write at least one authored fragment)');
-	if (pack.sameAs) {
+	if (pack.twin) {
 		for (const { lesson } of lessons) {
-			if (!sameAsLessons.has(lesson.id)) fail(`${lesson.id}: ${pack.sameAs} has no lesson ${JSON.stringify(lesson.id)}`);
+			if (!twinLessons.has(lesson.id)) fail(`${lesson.id}: ${pack.twin} has no lesson ${JSON.stringify(lesson.id)}`);
 		}
 	}
 	applyDiagrams(await readDiagrams(authoredDir), lessons);
@@ -614,12 +618,12 @@ async function main(argv) {
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const authoredDir = authored ? resolve(authored) : join(root, 'plugins', 'data', pack.dir, 'authored');
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data', pack.dir);
-	let sameAsLessons;
-	if (pack.sameAs) {
-		const main = JSON.parse(await readFile(join(root, 'plugins', 'data', pack.sameAs, 'lessons.json'), 'utf8'));
-		sameAsLessons = new Set(main.lessons.map((l) => l.id));
+	let twinLessons;
+	if (pack.twin) {
+		const twin = JSON.parse(await readFile(join(root, 'plugins', 'data', pack.twin, 'lessons.json'), 'utf8'));
+		twinLessons = new Set(twin.lessons.map((l) => l.id));
 	}
-	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete, sameAsLessons });
+	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete, twinLessons });
 	console.log(`${result.rows} rows, ${result.lessons} lessons`);
 	if (!check) console.log(`wrote ${join(outDir, 'lessons.json')} and ${join(outDir, 'COVERAGE.md')}`);
 }
