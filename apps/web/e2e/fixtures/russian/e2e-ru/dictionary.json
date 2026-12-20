@@ -1,0 +1,8 @@
+{
+  "entries": [
+    {"written": "ещё", "kind": "word", "readings": [{"type": "stress", "value": "ещё"}], "glosses": ["still; yet"]},
+    {"written": "молоко", "kind": "word", "readings": [{"type": "stress", "value": "молоко́"}], "glosses": ["milk"]},
+    {"written": "книга", "kind": "word", "readings": [{"type": "stress", "value": "кни́га"}], "glosses": ["book"]},
+    {"written": "дом", "kind": "word", "readings": [{"type": "stress", "value": "дом"}], "glosses": ["house"]}
+  ]
+}

@@ -1,6 +1,7 @@
 package lang_test
 
 import (
+	"bytes"
 	"encoding/json"
 	"os"
 	"path/filepath"
@@ -27,6 +28,22 @@ func TestProfilesFixture(t *testing.T) {
 	if err := json.Unmarshal(raw, &fx); err != nil {
 		t.Fatal(err)
 	}
+	// Every member of a fixture profile is a field of the table (#709: the
+	// new members are not silently dropped).
+	var strict struct {
+		Profiles []json.RawMessage `json:"profiles"`
+	}
+	if err := json.Unmarshal(raw, &strict); err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range strict.Profiles {
+		dec := json.NewDecoder(bytes.NewReader(p))
+		dec.DisallowUnknownFields()
+		var one Profile
+		if err := dec.Decode(&one); err != nil {
+			t.Errorf("fixture profile %s: %v", p, err)
+		}
+	}
 	if !reflect.DeepEqual(Profiles, fx.Profiles) {
 		t.Errorf("Profiles = %+v\nfixture %+v", Profiles, fx.Profiles)
 	}
@@ -48,5 +65,21 @@ func TestProfilesFixture(t *testing.T) {
 		if got := ProfileOf(code).WritingSystems; !reflect.DeepEqual(got, want) {
 			t.Errorf("WritingSystems of %q = %v, want %v", code, got, want)
 		}
+	}
+}
+
+// The Russian profile (#709): stress is its reading, typed answers and
+// search fold stress marks and ё; German keeps its umlaut spelling, its
+// article gender aid and its whole-word reading.
+func TestRussianAndGermanProfiles(t *testing.T) {
+	ru, de := ProfileOf("ru-RU"), ProfileOf("de")
+	if !reflect.DeepEqual(ru.Readings, []string{"stress"}) || !ru.Folds(FoldStress) || !ru.Folds(FoldYo) || ru.Folds(FoldUmlauts) {
+		t.Errorf("ru %+v", ru)
+	}
+	if ru.GenderAid != "" || ru.WordCounts || ru.Translation {
+		t.Errorf("ru has aids it has no data for yet: %+v", ru)
+	}
+	if !de.Folds(FoldUmlauts) || de.Folds(FoldYo) || de.GenderAid != GenderArticle || !de.WordCounts || !de.Translation {
+		t.Errorf("de %+v", de)
 	}
 }

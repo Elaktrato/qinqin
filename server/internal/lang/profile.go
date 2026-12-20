@@ -1,6 +1,9 @@
 package lang
 
-import "strings"
+import (
+	"slices"
+	"strings"
+)
 
 // The language profiles (#199, docs/contracts/languages/profiles.json): one
 // core definition per language of what it has, read by availability checks
@@ -31,7 +34,37 @@ type Profile struct {
 	PracticeModes []string `json:"practiceModes"`
 	// WritingSystems are the scripts the writing-system trainer teaches (#204, #63): ids of the script data in the web app.
 	WritingSystems []string `json:"writingSystems"`
+	// Folding is how a typed answer and a search query of the language
+	// match besides case (#709): FoldUmlauts, FoldStress, FoldYo.
+	Folding []string `json:"folding"`
+	// GenderAid is where a noun's gender comes from for the gender aids
+	// (colours, the articles drill, the article on a reverse card):
+	// GenderArticle (German), or "" for none.
+	GenderAid string `json:"genderAid"`
+	// WordCounts: the Reader reads whole words of the language (dictionary
+	// segmentation or a shipped lemmatizer table): word counts, the Words
+	// tab and the Reader's upload language.
+	WordCounts bool `json:"wordCounts"`
+	// Translation: the translation exercises' AI review is written for it.
+	Translation bool `json:"translation"`
 }
+
+// The foldings of a profile (#709, docs/contracts/languages/stress.json).
+const (
+	// FoldUmlauts: German ä ö ü ß also typed ae oe ue ss.
+	FoldUmlauts = "umlauts"
+	// FoldStress: the stress marks (combining acute and grave on a Cyrillic
+	// letter) are ignored.
+	FoldStress = "stress"
+	// FoldYo: ё and е match each other.
+	FoldYo = "yo"
+)
+
+// GenderArticle: a noun's gender is read from its article reading.
+const GenderArticle = "article"
+
+// Folds reports whether the profile folds f.
+func (p Profile) Folds(f string) bool { return slices.Contains(p.Folding, f) }
 
 // HasCardKind reports whether a session of the language may hold kind.
 func (p Profile) HasCardKind(kind string) bool {
@@ -46,19 +79,20 @@ func (p Profile) HasCardKind(kind string) bool {
 var (
 	allPractice = []string{"decks", "levels", "characterMap"}
 	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"}
+	noFolding   = []string{}
 )
 
 // Profiles are the profiles in the fixture's order; the fallback is last.
 var Profiles = []Profile{
 	{Code: "zh", Script: ScriptHan, Readings: []string{"pinyin"}, Romanisations: []string{"pinyin", "bopomofo"}, Segmentation: "dictionary", Tones: true, Strokes: true, Variants: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}},
+		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}},
-	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
-	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
-	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}},
-	{Code: "ru", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}},
-	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}},
+		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true},
+	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding},
+	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true},
+	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding},
+	{Code: "ru", Script: ScriptOther, Readings: []string{"stress"}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo}},
+	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding},
 }
 
 // ProfileOf resolves a code by its primary subtag, case-insensitive

@@ -33,6 +33,10 @@ const MinWrittenPrefix = 2
 // without them, in the order they are tried.
 var germanTranscriptions = [][2]string{{"ae", "ä"}, {"oe", "ö"}, {"ue", "ü"}, {"Ae", "Ä"}, {"Oe", "Ö"}, {"Ue", "Ü"}, {"ss", "ß"}, {"ß", "ss"}}
 
+// yoTranscriptions are the spellings of е and ё as each other (Russian
+// writes ё as е in most texts).
+var yoTranscriptions = [][2]string{{"е", "ё"}, {"ё", "е"}, {"Е", "Ё"}, {"Ё", "Е"}}
+
 // WrittenSpellings returns the other spellings a query may mean as a written
 // form in language, best first and without the query itself; none for a Han
 // language.
@@ -40,6 +44,7 @@ func WrittenSpellings(language, query string) []string {
 	if !alphabetic(language) || query == "" {
 		return nil
 	}
+	p := ProfileOf(language)
 	lower := strings.ToLower(query)
 	out := []string{}
 	add := func(s string) {
@@ -48,19 +53,31 @@ func WrittenSpellings(language, query string) []string {
 		}
 	}
 	cased := []string{query, lower, capitalise(lower)}
+	if p.Folds(FoldStress) {
+		// The written forms carry no stress marks: each case form without them.
+		for i, s := range cased {
+			cased[i] = StripStress(s)
+		}
+	}
 	for _, s := range cased {
 		add(s)
 	}
-	if primaryCode(language) != "de" {
-		return out
+	if p.Folds(FoldUmlauts) {
+		// Each case form fully spelled out first (fussgaengerue is Fußgängerü), then the mixes.
+		for _, s := range cased {
+			add(transcribeAll(s))
+		}
+		for _, s := range cased {
+			for _, t := range transcribe(s, germanTranscriptions) {
+				add(t)
+			}
+		}
 	}
-	// Each case form fully spelled out first (fussgaengerue is Fußgängerü), then the mixes.
-	for _, s := range cased {
-		add(transcribeAll(s))
-	}
-	for _, s := range cased {
-		for _, t := range transcribe(s) {
-			add(t)
+	if p.Folds(FoldYo) {
+		for _, s := range cased {
+			for _, t := range transcribe(s, yoTranscriptions) {
+				add(t)
+			}
 		}
 	}
 	return out
@@ -68,8 +85,9 @@ func WrittenSpellings(language, query string) []string {
 
 // WrittenPrefixes returns the spellings whose written forms a query begins:
 // the query as typed, in lower case and capitalised (in German also with
-// its transcriptions), at most maxPrefixes; none for a Han language or a
-// query shorter than MinWrittenPrefix.
+// its transcriptions, in Russian without stress marks and with е and ё as
+// each other), at most maxPrefixes; none for a Han language or a query
+// shorter than MinWrittenPrefix.
 func WrittenPrefixes(language, query string) []string {
 	if !alphabetic(language) || utf8.RuneCountInString(query) < MinWrittenPrefix {
 		return nil
@@ -101,16 +119,16 @@ func capitalise(s string) string {
 	return string(unicode.ToUpper(r)) + s[n:]
 }
 
-// transcribe returns every spelling of s with any of its German
-// transcriptions replaced, s itself first: each occurrence is kept or
-// replaced on its own, so Strasse gives Strasse and Straße, Fussgaenger
-// gives four.
-func transcribe(s string) []string {
+// transcribe returns every spelling of s with any of its transcriptions
+// (germanTranscriptions, yoTranscriptions) replaced, s itself first: each
+// occurrence is kept or replaced on its own, so Strasse gives Strasse and
+// Straße, Fussgaenger gives four.
+func transcribe(s string, transcriptions [][2]string) []string {
 	out := []string{""}
 	for i := 0; i < len(s); {
 		var next []string
 		step := 0
-		for _, tr := range germanTranscriptions {
+		for _, tr := range transcriptions {
 			if strings.HasPrefix(s[i:], tr[0]) {
 				for _, o := range out {
 					next = append(next, o+tr[0], o+tr[1])
@@ -154,11 +172,4 @@ func transcribeAll(s string) string {
 		i += step
 	}
 	return b.String()
-}
-
-// primaryCode is the lower-case primary subtag of a language code.
-func primaryCode(code string) string {
-	primary, _, _ := strings.Cut(strings.ToLower(strings.TrimSpace(code)), "-")
-	primary, _, _ = strings.Cut(primary, "_")
-	return primary
 }
