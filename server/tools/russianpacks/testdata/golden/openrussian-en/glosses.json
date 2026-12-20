@@ -19,6 +19,11 @@
     {"word":"замок","reading":"замо́к","key":"замо́к|noun","senses":[["lock"],["keystone","clasp","fastener"]]},
     {"word":"падёж","reading":"падёж","key":"падёж|noun","senses":[["case","loss of cattle","cattle-plague","murrain"]]},
     {"word":"маркёр","reading":"маркёр","key":"маркёр|noun","senses":[["marker","billiard-scorer"]]},
+    {"word":"феномен","reading":"феномен","key":"феномен|noun","senses":[["phenomenalism"]]},
+    {"word":"варшава","reading":"варшава","key":"варшава|noun","senses":[["Warsaw"]]},
+    {"word":"теплопрозрачность","reading":"теплопрозрачность","key":"теплопрозрачность|noun","senses":[["diathermancy"]]},
+    {"word":"атлас","reading":"а́тлас","key":"а́тлас|noun","senses":[["atlas","satin"]]},
+    {"word":"атлас","reading":"а́тлас","key":"а́тлас|noun","senses":[["atlas","satin"]]},
     {"word":"быть","reading":"быть","key":"быть|verb","senses":[["be"]]},
     {"word":"сказать","reading":"сказа́ть","key":"сказа́ть|verb","senses":[["say","tell","speak","talk"]]},
     {"word":"говорить","reading":"говори́ть","key":"говори́ть|verb","senses":[["speak","talk gapirish"]]},
@@ -38,6 +43,7 @@
     {"word":"и","reading":"и","key":"и|other","senses":[["and"]]},
     {"word":"за","reading":"за","key":"за|other","senses":[["behind"],["at (location)"],["at (direction)"],["for (in support of)"],["for (mistake for)"],["for (reason)"],["for (duration)"],["following after","chasing after"],["over (a certain age)"],["beyond","on the far side of"],["out of (location)"]]},
     {"word":"ещё","reading":"ещё","key":"ещё|other","senses":[["still","yet","as far back as","as long ago as","only","some more"]]},
-    {"word":"давным-давно","reading":"давны́м-давно́","key":"давны́м-давно́|other","senses":[["very long ago","long long ago","ages ago"]]}
+    {"word":"давным-давно","reading":"давны́м-давно́","key":"давны́м-давно́|other","senses":[["very long ago","long long ago","ages ago"]]},
+    {"word":"дабы","reading":"дабы","key":"дабы|other","senses":[["in order","in order that he","may"]]}
   ]
 }

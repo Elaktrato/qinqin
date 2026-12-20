@@ -5,5 +5,5 @@ The German meanings of Russian words from [OpenRussian](https://en.openrussian.o
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: OpenRussian.org (https://en.openrussian.org) and its contributors; the export https://github.com/Badestrand/russian-dictionary at commit 50e210c (2020-09-09)
 - Input: https://github.com/Badestrand/russian-dictionary at commit 50e210c4803237779cb562bc1abcea529066031c (export of 2020-09-09), every file checked against its SHA-256 in server/tools/russianpacks/pin.json
-- 40 words with 61 senses
+- 56 words with 79 senses
 - Built by server/tools/russianpacks (docs/wiki/Data-and-licences.md).
