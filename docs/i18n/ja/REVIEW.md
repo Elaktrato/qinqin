@@ -38,6 +38,24 @@ instruction) in `pwa.appUpdate.cancelled`; 「最新です。{date}に確認し�
 (`pwa.appUpdate.readySub`: one 確認 meaning per string). Not taken: 「〜を利用できます」 (reviewer 1; both were good),
 「チェック」 for the file's check (reviewer 2; 検証 is the more precise word).
 
+## Browser add-on updates (2026-12-20, #754)
+
+The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-Japanese
+teacher agents (R1, R2; `claude -p`, no tools) with the screens described and the glossary, then the revised strings
+again by both. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both: `available` 「バージョン{version}が公開されています。」 (no spaces around the number, as the catalogue; 利用できます
+  read as usable at once, 公開されています says released and waiting to be fetched, apart from the Android app's "ready").
+- Both: `later` 「あとで」 in hiragana, the glossary's "Not now".
+- Both: `steps` names the ZIP file, ブラウザ without ー (glossary), the page name in 「」, 拡張機能 not three times; round 2
+  (both): 「この拡張機能のフォルダー」 so it is not read as the browser's own extensions folder. Both found the English
+  unclear ("Unzip it" had no file): it now says "Download the Chromium zip, unzip it into the add-on's folder …".
+- Both: `privacy` あるかどうか, 確認します (as the switch), 「伝わるのは…だけ」 as `reader.addon.options.privacy`; round 2
+  (both): ブラウザの種類 (not the vague ブラウザの情報), 伝わりません to match 伝わる, あなた自身のこと. Both found "nothing
+  else is sent" too absolute; the English now says GitHub sees "your IP address and which browser you use, nothing
+  else about you or what you read".
+- Glossary: a section 「Browser add-on updates (#754)」.
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every Japanese string was read again by native-Japanese teacher agents (`general-purpose` subagents, no person): the
 362 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and

@@ -42,6 +42,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
+  signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
+  stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
+  updates it itself. In Chrome and Edge the add-on asks GitHub once a day for the newest release and shows "Version X
+  is available." with a dot on its button, on the toolbar panel and the options page, with the release page and
+  **Later**; **Check for add-on updates** on the options page turns it off (nothing is sent then). GitHub sees the
+  browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
+  addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
+  signing"); a release published without them keeps its unsigned zip.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
