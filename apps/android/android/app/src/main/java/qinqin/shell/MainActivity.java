@@ -11,6 +11,7 @@ import androidx.core.splashscreen.SplashScreen;
 import com.getcapacitor.BridgeActivity;
 import androidx.webkit.WebViewFeature;
 import com.getcapacitor.CapConfig;
+import com.getcapacitor.Plugin;
 
 /**
  * Capacitor's `server.url` is a build-time setting, but the server is whatever the person typed. So the
@@ -60,9 +61,23 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(FilesPlugin.class);
         registerPlugin(SharePlugin.class);
         registerPlugin(NotificationsPlugin.class);
+        registerUpdater();
         super.onCreate(savedInstanceState);
         // A share, a selected text or a notification tap that started the app: queued for the web app.
         IncomingStore.take(getIntent());
+    }
+
+    /**
+     * The app's updater (#731, src/updater/): its plugin exists only in a build with the updater; a build made with
+     * -PqinqinUpdater=off (a store build) has no such class, and the web app then shows nothing about app updates.
+     */
+    @SuppressWarnings("unchecked")
+    private void registerUpdater() {
+        try {
+            registerPlugin((Class<? extends Plugin>) Class.forName("qinqin.shell.update.UpdatePlugin"));
+        } catch (ClassNotFoundException e) {
+            // A build without the updater.
+        }
     }
 
     @Override
