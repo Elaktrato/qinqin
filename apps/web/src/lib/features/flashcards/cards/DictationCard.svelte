@@ -12,6 +12,9 @@
 	import Button from '#lib/ui/Button.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
@@ -124,6 +127,8 @@
 		typed += char;
 	}
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 	/** Plays before the answer, the automatic first one included (dictation.json `replays`). */
 	let plays = $state(0);
 	let check = $state<DictationCheck | null>(null);
@@ -270,6 +275,15 @@
 	{/if}
 </FacePrompt>
 
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
+
 <FaceWork>
 	{#if sound !== 'none'}
 		<div class="entry" class:right={revealed && check?.verdict === 'right'}>
@@ -287,8 +301,13 @@
 				disabled={revealed}
 				onkeydown={onFieldKeydown}
 				onfocus={keepInView}
+				inputmode={keyboard.inputMode}
+				end={keyboard.offered && !revealed ? keyboardToggle : undefined}
 			/>
 		</div>
+		{#if keyboard.on && !revealed}
+			<AnswerKeyboard {keyboard} target={field} />
+		{/if}
 		{#if !revealed && canWrite}
 			<div class="write">
 				<Button aria-pressed={writing} onclick={toggleWriting} data-testid="dictation-write">

@@ -1,7 +1,8 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
 	import { tick } from 'svelte';
 	import type { LookupResult } from '#lib/api/types.ts';
 	import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
@@ -191,7 +192,12 @@
 
 	{#if tags.length > 0}<TagList {tags} label={t('reader.entry.tags')} />{/if}
 
-	{#if senses.length > 0}
+	{#if senses.length === 0 && result.senses.length > 0}
+		<!-- A word whose senses carry no meaning (#710, a Russian word without a meaning pack) says so. -->
+		<p class="hidden-note">
+			{t('entry.senses.noMeaning', { language: languageName(getLanguage().split('-')[0] ?? 'en') })}
+		</p>
+	{:else if senses.length > 0}
 		<ol class="senses" bind:this={sensesList} tabindex="-1">
 			{#each shown as sense, i (i)}
 				<li>

@@ -1,0 +1,160 @@
+{
+ "version": 1,
+ "rule": "inflection/grammar",
+ "note": "The grammar of a Russian dictionary entry, kept as the entry attr grammar, a JSON object written by server/tools/russianpacks (tables.go). The cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/wordGrammar.ts). null: no grammar.",
+ "cases": [
+  {
+   "name": "an animate masculine noun with a gender partner",
+   "word": "учитель",
+   "key": "учи́тель|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"animate\":true,\"genderPartners\":[\"учи́тельница\"]}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "m",
+    "animate": true,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": [
+     "учи́тельница"
+    ]
+   }
+  },
+  {
+   "name": "an indeclinable noun",
+   "word": "кофе",
+   "key": "ко́фе|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"animate\":false,\"indeclinable\":true}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "m",
+    "animate": false,
+    "indeclinable": true,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "a plural-only noun",
+   "word": "ножницы",
+   "key": "но́жницы|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"f\",\"number\":\"plural-only\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": "f",
+    "animate": null,
+    "indeclinable": false,
+    "number": "plural-only",
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "a perfective verb with its aspect partner",
+   "word": "сказать",
+   "key": "сказа́ть|verb",
+   "attrs": {
+    "grammar": "{\"pos\":\"verb\",\"aspect\":\"perfective\",\"aspectPartners\":[\"говори́ть\"]}"
+   },
+   "expect": {
+    "pos": "verb",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": "perfective",
+    "aspectPartners": [
+     "говори́ть"
+    ],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "an adjective",
+   "word": "хороший",
+   "key": "хоро́ший|adjective",
+   "attrs": {
+    "grammar": "{\"pos\":\"adjective\"}"
+   },
+   "expect": {
+    "pos": "adjective",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "a noun whose gender the export does not give",
+   "word": "замок",
+   "key": "за́мок|noun",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "not an object is no grammar",
+   "word": "x",
+   "attrs": {
+    "grammar": "[1]"
+   },
+   "expect": null
+  },
+  {
+   "name": "broken JSON is no grammar",
+   "word": "x",
+   "attrs": {
+    "grammar": "{"
+   },
+   "expect": null
+  },
+  {
+   "name": "unknown values are null, non-string partners skipped",
+   "word": "x",
+   "attrs": {
+    "grammar": "{\"pos\":\"noun\",\"gender\":\"x\",\"animate\":\"yes\",\"number\":\"dual\",\"aspect\":\"none\",\"aspectPartners\":[1,\"а́\"],\"genderPartners\":\"b\"}"
+   },
+   "expect": {
+    "pos": "noun",
+    "gender": null,
+    "animate": null,
+    "indeclinable": false,
+    "number": null,
+    "aspect": null,
+    "aspectPartners": [
+     "а́"
+    ],
+    "genderPartners": []
+   }
+  },
+  {
+   "name": "no grammar attr",
+   "word": "x",
+   "attrs": {},
+   "expect": null
+  }
+ ]
+}

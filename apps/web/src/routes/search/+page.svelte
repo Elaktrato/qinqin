@@ -36,7 +36,6 @@
 	import { cappedNote, resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
-	import { photoLookupLanguage } from '#lib/search/photo/photoLookup.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
@@ -55,11 +54,9 @@
 	import { loadNotes } from '#lib/notes/store.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import CharTile from '#lib/ui/CharTile.svelte';
-	import IconButton from '#lib/ui/IconButton.svelte';
 	import InlineChoice from '#lib/ui/InlineChoice.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
 	import MenuItem from '#lib/ui/MenuItem.svelte';
-	import SearchField from '#lib/ui/SearchField.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import StageMark from '#lib/ui/StageMark.svelte';
@@ -68,6 +65,7 @@
 	import Tabs from '#lib/ui/Tabs.svelte';
 	import WordRow from '#lib/ui/WordRow.svelte';
 	import OwnResults from '#lib/search/own/OwnResults.svelte';
+	import SearchBox from '#lib/search/SearchBox.svelte';
 	import SearchStart from '#lib/search/start/SearchStart.svelte';
 	import EntryView from '#lib/entry/EntryView.svelte';
 	import { useApp, useSession } from '#lib/context/context.ts';
@@ -454,29 +452,7 @@
 
 	<div class="split" class:has-selection={selected !== null}>
 		<div class="list-pane">
-			<form class="search" role="search" onsubmit={submit}>
-				<SearchField
-					label={t('search.input.label')}
-					name="q"
-					data-testid="search-input"
-					bind:value={query}
-					placeholder={lang !== null
-						? t('search.input.placeholder')
-						: session.workspaces.loaded
-							? t('search.input.selectWorkspace')
-							: t('search.input.loadingWorkspaces')}
-					disabled={lang === null}
-				>
-					{#snippet trail()}
-						{#if lang !== null && photoLookupLanguage(lang)}
-							<IconButton label={t('search.byPhoto')} icon="camera" href="/search/photo" />
-						{/if}
-						{#if lang !== null && usesHan(lang)}
-							<IconButton label={t('search.byDrawing')} icon="draw" href="/search/draw" />
-						{/if}
-					{/snippet}
-				</SearchField>
-			</form>
+			<SearchBox bind:query {lang} onsubmit={submit} />
 			<SearchStart url={page.url} ready={lang !== null} />
 
 			{#if lang !== null}

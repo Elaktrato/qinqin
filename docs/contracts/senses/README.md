@@ -65,7 +65,8 @@ it everyday (喝 "to drink; variant of 嗬"). Capitalised pinyin alone does not 
 ## Short senses (#373, #503)
 
 A sense tagged **`short`** is a short meaning: a `glosses-json` dictionary (`ja-glosses-openjlpt`, Waller's glosses
-via OpenJLPT) tags every sense it adds, with the line's reading as a reading tag. Its unmarked glosses are a unit of
+via OpenJLPT) tags every sense a line's `glosses` add, with the line's reading as a reading tag (a line's `senses`,
+#710, add ordinary senses: no `short` tag, the reading tag only). Its unmarked glosses are a unit of
 class `short`; its marked glosses form a sensitive unit as usual. A short unit **never outranks the dictionary order**
 (#503): it sorts with the everyday units of its dictionary and folds nothing, so a short-meanings pack sits where the
 person placed it in Settings → Dictionaries. `short` keeps one other meaning: **the one gloss of a list** prefers it
@@ -120,3 +121,11 @@ popup, the study session's for a card, the current one for the entry page.
   the rest, whatever the caller's language, as their prompts ask for English translations. A one-gloss list applies the rule within the first of those tiers that has a gloss without a sensitive mark,
   and takes a marked one only when no tier has one; search hits list the first gloss of every dictionary in that
   order.
+
+## Senses without meanings (#710)
+
+A sense with no glosses gives no unit: a language-only dictionary (`ru-words`) holds its words with one such sense
+each (its part of speech, its reading tag), so the word is found while the meanings come from other packs. A client
+shows no row and no dictionary heading for it; an entry whose senses all lack glosses says "No meaning in
+<language> yet" on its page and in the lookup popup (the interface language's name), and an entry with no senses at
+all shows nothing, as before.

@@ -1,19 +1,28 @@
 <script lang="ts">
 	// The entry page's Forms section: a word's inflection tables from its dictionary attrs
-	// (docs/contracts/inflection/tables.json): a German noun's declension (case rows, singular and plural columns), a
-	// verb's conjugation (one small table per tense with the pronouns, then the imperative, the past participle and
-	// the perfect's auxiliary) and an adjective's comparison. Nothing renders when the attrs hold no table. With the
-	// Case colours aid on (#429), each declension row is drawn in its case's colour; the row's name is the other cue.
+	// (docs/contracts/inflection/tables.json): a noun's declension (case rows, singular and plural columns; a Russian
+	// adjective's gender and plural columns with its short form as the last row), a verb's conjugation (one small table
+	// per tense with the study language's pronouns, then the imperative, the past participle and the perfect's
+	// auxiliary) and an adjective's comparison. Nothing renders when the attrs hold no table. With the Case colours aid
+	// on (#429), each German case row is drawn in its case's colour; the row's name is the other cue.
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
-	import { PRONOUNS, hasInflection, inflectionOf, type Case, type GrammaticalNumber, type Tense } from './inflection';
+	import {
+		hasInflection,
+		inflectionOf,
+		pronounsOf,
+		type Case,
+		type GrammaticalNumber,
+		type Tense
+	} from './inflection';
 
 	let { attrs, language }: { attrs: Readonly<Record<string, string>>; language: string } = $props();
 
 	const tables = $derived(inflectionOf(attrs));
 	const lang = $derived(studyLang(language));
+	const pronouns = $derived(pronounsOf(language));
 	const view = useVisualAids();
 	const caseColor = (c: Case): string | undefined =>
 		view.aids.caseColors ? (view.caseColors?.[c] ?? undefined) : undefined;
@@ -23,18 +32,30 @@
 		nominative: () => t('entry.inflection.case.nominative'),
 		genitive: () => t('entry.inflection.case.genitive'),
 		dative: () => t('entry.inflection.case.dative'),
-		accusative: () => t('entry.inflection.case.accusative')
+		accusative: () => t('entry.inflection.case.accusative'),
+		instrumental: () => t('entry.inflection.case.instrumental'),
+		prepositional: () => t('entry.inflection.case.prepositional'),
+		short: () => t('entry.inflection.case.short')
 	};
 	const NUMBER_LABEL: Record<GrammaticalNumber, () => string> = {
 		singular: () => t('entry.inflection.number.singular'),
+		masculine: () => t('entry.inflection.gender.masculine'),
+		feminine: () => t('entry.inflection.gender.feminine'),
+		neuter: () => t('entry.inflection.gender.neuter'),
 		plural: () => t('entry.inflection.number.plural')
 	};
 	const TENSE_LABEL: Record<Tense, () => string> = {
 		present: () => t('entry.inflection.tense.present'),
+		future: () => t('entry.inflection.tense.future'),
 		past: () => t('entry.inflection.tense.past'),
 		perfect: () => t('entry.inflection.tense.perfect'),
 		'subjunctive-ii': () => t('entry.inflection.tense.subjunctive')
 	};
+	// The German simple past keeps its German name (Präteritum); another language's past is just the past.
+	const tenseLabel = (tense: Tense): string =>
+		tense === 'past' && language.toLowerCase().split('-')[0] !== 'de'
+			? t('entry.inflection.tense.pastPlain')
+			: TENSE_LABEL[tense]();
 </script>
 
 {#snippet forms(list: readonly string[])}
@@ -73,11 +94,11 @@
 				<div class="tenses">
 					{#each c.tenses as tense (tense.tense)}
 						<table class="grid">
-							<caption>{TENSE_LABEL[tense.tense]()}</caption>
+							<caption>{tenseLabel(tense.tense)}</caption>
 							<tbody>
 								{#each tense.rows as row (row.person)}
 									<tr>
-										<th scope="row" {lang}>{PRONOUNS[row.person]}</th>
+										<th scope="row" {lang}>{pronouns[row.person] ?? ''}</th>
 										<td>{@render forms(row.forms)}</td>
 									</tr>
 								{/each}
@@ -94,7 +115,9 @@
 							{#each c.imperative as row, i (row.person)}{#if i > 0}<span class="sep" aria-hidden="true">
 										{' · '}
 									</span>{/if}{@render forms(row.forms)}
-								<span class="who" {lang}>({PRONOUNS[row.person]})</span>{/each}
+								{#if pronouns[row.person]}<span class="who" {lang}>
+										({pronouns[row.person]})
+									</span>{/if}{/each}
 						</dd>
 					{/if}
 					{#if c.participle.length > 0}

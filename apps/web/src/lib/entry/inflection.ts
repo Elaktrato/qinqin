@@ -1,26 +1,40 @@
-// The inflection tables of an entry (docs/contracts/inflection/tables.json): a German noun's declension, a verb's
-// conjugation and an adjective's comparison, each a JSON object in an entry attr (`declension`, `conjugation`,
-// `comparison`) that server/tools/germanpacks writes. Whatever does not parse is no table; unknown members, cases,
-// persons and non-string forms are skipped, so a newer pack never breaks an older app.
+// The inflection tables of an entry (docs/contracts/inflection/tables.json): a German or Russian noun's declension, a
+// Russian adjective's (gender columns, short forms), a verb's conjugation and an adjective's comparison, each a JSON
+// object in an entry attr (`declension`, `conjugation`, `comparison`) that server/tools/germanpacks and
+// server/tools/russianpacks write. Whatever does not parse is no table; unknown members, cases, slots and non-string
+// forms are skipped, so a newer pack never breaks an older app.
 
-export const CASES = ['nominative', 'genitive', 'dative', 'accusative'] as const;
+/** The declension rows: the German four cases, the Russian six, and a Russian adjective's short form. */
+export const CASES = [
+	'nominative',
+	'genitive',
+	'dative',
+	'accusative',
+	'instrumental',
+	'prepositional',
+	'short'
+] as const;
 export type Case = (typeof CASES)[number];
-export const NUMBERS = ['singular', 'plural'] as const;
+/** The declension columns: a noun's numbers; a Russian adjective's genders and the plural. */
+export const NUMBERS = ['singular', 'masculine', 'feminine', 'neuter', 'plural'] as const;
 export type GrammaticalNumber = (typeof NUMBERS)[number];
-export const TENSES = ['present', 'past', 'perfect', 'subjunctive-ii'] as const;
+export const TENSES = ['present', 'future', 'past', 'perfect', 'subjunctive-ii'] as const;
 export type Tense = (typeof TENSES)[number];
 export const PERSONS = ['1s', '2s', '3s', '1p', '2p', '3p'] as const;
-export type Person = (typeof PERSONS)[number];
+/** A tense's rows: the persons; the Russian past by gender and the plural. */
+export const SLOTS = [...PERSONS, 'masculine', 'feminine', 'neuter', 'plural'] as const;
+export type Person = (typeof SLOTS)[number];
 const IMPERATIVE_PERSONS = ['2s', '2p'] as const;
 
 export interface Declension {
-	/** The numbers with a column, in table order. */
+	/** The columns with forms, in table order (named numbers for the German tables, which have only those). */
 	numbers: GrammaticalNumber[];
 	/** One row per case that has a form, in table order; `cells` follow `numbers` ([] where the column lacks it). */
 	rows: { case: Case; cells: string[][] }[];
 }
 
 export interface PersonForms {
+	/** The row's person, or for the Russian past its gender or the plural. */
 	person: Person;
 	forms: string[];
 }
@@ -108,7 +122,7 @@ export function parseConjugation(raw: string | undefined): Conjugation | null {
 	const tenses: Conjugation['tenses'] = [];
 	for (const tense of TENSES) {
 		if (o[tense] === undefined) continue;
-		const rows = personRows(o[tense], PERSONS);
+		const rows = personRows(o[tense], SLOTS);
 		if (rows === null) return null;
 		if (rows.length > 0) tenses.push({ tense, rows });
 	}
@@ -144,12 +158,27 @@ export function hasInflection(i: Inflection): boolean {
 	return i.declension !== null || i.conjugation !== null || i.comparison !== null;
 }
 
-/** The German pronoun of each person of a conjugation table (data in the studied language, not interface text). */
-export const PRONOUNS: Readonly<Record<Person, string>> = {
-	'1s': 'ich',
-	'2s': 'du',
-	'3s': 'er/sie/es',
-	'1p': 'wir',
-	'2p': 'ihr',
-	'3p': 'sie/Sie'
+/**
+ * The pronoun of each row of a conjugation table in the studied language (data in that language, not interface text):
+ * German, and Russian (its past by gender: он, она́, оно́, они́); a language without a list shows none.
+ */
+const PRONOUN_LISTS: Readonly<Record<string, Readonly<Partial<Record<Person, string>>>>> = {
+	de: { '1s': 'ich', '2s': 'du', '3s': 'er/sie/es', '1p': 'wir', '2p': 'ihr', '3p': 'sie/Sie' },
+	ru: {
+		'1s': 'я',
+		'2s': 'ты',
+		'3s': 'он/она́/оно́',
+		'1p': 'мы',
+		'2p': 'вы',
+		'3p': 'они́',
+		masculine: 'он',
+		feminine: 'она́',
+		neuter: 'оно́',
+		plural: 'они́'
+	}
 };
+
+/** pronounsOf: the pronoun list of a study language (its primary subtag); empty for a language without one. */
+export function pronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
+	return PRONOUN_LISTS[language.toLowerCase().split('-')[0] ?? ''] ?? {};
+}

@@ -219,10 +219,11 @@ func (m Manifest) validateGlossLanguage() error {
 }
 
 // glossFormats are the dictionary formats that honour glossLanguage: the
-// importer keeps (jmdict) or stores (cedict, json) the language of the
-// meanings. KANJIDIC2 and Unihan carry English meanings; a Yomitan file
-// names its own language.
-var glossFormats = []string{FormatJMdict, FormatCedict, FormatJSON}
+// importer keeps (jmdict) or stores (cedict, json, glosses-json) the
+// language of the meanings: a glosses-json pack of one language pair adds
+// meanings in its language to another pack's words (#710). KANJIDIC2 and
+// Unihan carry English meanings; a Yomitan file names its own language.
+var glossFormats = []string{FormatJMdict, FormatCedict, FormatJSON, FormatGlossesJSON}
 
 // validLanguage reports whether code is already in the normalized
 // language code form (lowercase, "-" separators, e.g. es or pt-br).
