@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "languages/profiles",
- "note": "One profile per language the app knows, and the fallback (code \"*\") for every other code. A code resolves by its primary subtag, case-insensitive (zh-TW -> zh). romanisations (#284): the reading types that are romanisation, each with its own Show switch (settings/romanisation.json). A profile says what a language has, not how its reading code works. resolve: code -> the profile's code. writingSystems (#204): the scripts of the writing-system trainer, ids of its script data (hiragana, katakana, hangul, cyrillic, bopomofo); an empty list hides the trainer.",
+ "note": "One profile per language the app knows, and the fallback (code \"*\") for every other code. A code resolves by its primary subtag, case-insensitive (zh-TW -> zh). romanisations (#284): the reading types that are romanisation, each with its own Show switch (settings/romanisation.json). A profile says what a language has, not how its reading code works. resolve: code -> the profile's code. writingSystems (#204): the scripts of the writing-system trainer, ids of its script data (hiragana, katakana, hangul, cyrillic, bopomofo); an empty list hides the trainer. folding (#709): how a typed answer and a search query of the language are matched besides case: umlauts (German ä ö ü ß also as ae oe ue ss), stress (combining acute and grave stress marks U+0301 and U+0300 ignored), yo (ё and е match each other; stress.json). genderAid: article (German: the gender of a noun from its article reading: gender colours, the articles drill, the article on a reverse card) or empty. wordCounts: the Reader reads whole words of the language (dictionary segmentation, or a shipped lemmatizer table): word counts, the Words tab and the Reader's upload language. translation: the translation exercises' AI review is written for the language. readings of ru: stress, the stressed form, written in the word (U+0301), not over it.",
  "profiles": [
   {
    "code": "zh",
@@ -15,7 +15,11 @@
    "variants": true,
    "cardKinds": ["vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels", "characterMap"],
-   "writingSystems": ["bopomofo"]
+   "writingSystems": ["bopomofo"],
+   "folding": [],
+   "genderAid": "",
+   "wordCounts": true,
+   "translation": true
   },
   {
    "code": "ja",
@@ -29,7 +33,11 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels", "characterMap"],
-   "writingSystems": ["hiragana", "katakana"]
+   "writingSystems": ["hiragana", "katakana"],
+   "folding": [],
+   "genderAid": "",
+   "wordCounts": true,
+   "translation": true
   },
   {
    "code": "es",
@@ -43,7 +51,11 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels"],
-   "writingSystems": []
+   "writingSystems": [],
+   "folding": [],
+   "genderAid": "",
+   "wordCounts": false,
+   "translation": false
   },
   {
    "code": "de",
@@ -57,7 +69,11 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels"],
-   "writingSystems": []
+   "writingSystems": [],
+   "folding": ["umlauts"],
+   "genderAid": "article",
+   "wordCounts": true,
+   "translation": true
   },
   {
    "code": "ko",
@@ -71,12 +87,16 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels"],
-   "writingSystems": ["hangul"]
+   "writingSystems": ["hangul"],
+   "folding": [],
+   "genderAid": "",
+   "wordCounts": false,
+   "translation": false
   },
   {
    "code": "ru",
    "script": "other",
-   "readings": [],
+   "readings": ["stress"],
    "romanisations": [],
    "segmentation": "spaces",
    "tones": false,
@@ -85,7 +105,11 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels"],
-   "writingSystems": ["cyrillic"]
+   "writingSystems": ["cyrillic"],
+   "folding": ["stress", "yo"],
+   "genderAid": "",
+   "wordCounts": false,
+   "translation": false
   },
   {
    "code": "*",
@@ -99,7 +123,11 @@
    "variants": false,
    "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
    "practiceModes": ["decks", "levels"],
-   "writingSystems": []
+   "writingSystems": [],
+   "folding": [],
+   "genderAid": "",
+   "wordCounts": false,
+   "translation": false
   }
  ],
  "resolve": [

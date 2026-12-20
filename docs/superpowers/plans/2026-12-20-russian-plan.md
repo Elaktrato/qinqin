@@ -1,0 +1,496 @@
+# Russian plan: dictionary, stress, forms, Cyrillic, starter course and ready-made decks (2026-12-20)
+
+It plans **Russian as a full study language**: the data packs, stress as Russian's reading,
+lemmatising, the word page and cards, learning Cyrillic, the starter course (Starter mode set, course, grammar
+lessons), frequency and level lists, ready-made decks, sentences, audio and fonts. It starts from issue **#705**
+and the owner's decisions of 2026-12-20. Merging, tagging, publishing data releases and pinning stay the owner's.
+
+Read against `origin/develop` at `f00b05107` (after #704, the German tables). The German work (#694, #697, #698,
+#702, #703, #704) is the template: it is the only space-separated language with the full data bundle, and most
+Russian gaps are the places where that work hard-codes `de`.
+
+## 1. Goal and owner decisions so far
+
+**Goal.** Someone who has never seen Cyrillic can make a Russian workspace with English or German meanings, learn
+the alphabet in the scripts trainer, follow a reviewed course from the first letter to about B1, read real Russian
+in the Reader with stress marks and lemma lookups, and study from ready-made decks (Starter words, levels, Top
+500/1000/2000, course units), all from data whose licences are recorded.
+
+Owner decisions (2026-12-20):
+
+1. Russian is a study language (#705).
+2. **OpenCorpora (CC BY-SA 3.0) is accepted, and CC BY-SA 3.0 data is accepted in general** (PR #706, open).
+   Unclear-licence data is never bundled.
+3. **German meanings are first-class**, not a later add-on. Sources: OpenRussian's German translations (main),
+   German Wiktionary to fill gaps. FreeDict deu-rus/rus-deu only if its licence is clear (not planned on).
+   dict.cc and PONS are not usable.
+4. **Every dictionary pack covers exactly one language pair** (ru→en, ru→de). No pack carries meanings in two
+   languages.
+5. **Shared data goes in its own language-only packs.** Stress, word forms, grammar tags, levels and frequency go
+   in packs that no meaning pack repeats; the meaning packs carry only their one pair's meanings.
+6. **Everything learners see in Russian is reviewed by subagents acting as native Russian teachers** (two teachers
+   and an adjudicator per item, notes in a `REVIEW.md`, `humanReviewed: false`). Interface strings keep the
+   en/de/ja reviewer rule.
+7. Tie-breakers: licensing first, then the best UX; calmer/simpler screens; more private/secure for accounts and data.
+
+## 2. What exists and what Russian lacks (survey)
+
+| Area | Where | State for `ru` | Gap |
+|---|---|---|---|
+| Language profile | `server/internal/lang/profile.go:60`, web `apps/web/src/lib/languages/profiles.ts`, fixture `docs/contracts/languages/profiles.json` | `ru`: ScriptOther, `Readings: []`, spaces, `plainKinds`, decks+levels, `cyrillic` | No reading type. Needs `Readings: ["stress"]` (not a romanisation, so `isReadingShown` always shows it unless the Reader mode hides it) |
+| Hard-coded `de` places (web) | `features/reader/uploadLanguage.ts:7`, `features/reader/wordsPanel.ts:25`, `features/practice/applies.ts:15,35`, `aids/genders.ts:37`, `languages/index.ts:14,40` (FlagKind), `languages/typedSpelling.ts:12`, `offline/spellings.ts:96`, `features/journal/languages.ts` | German only | Each needs a Russian branch or a profile flag (better: profile fields, so a third inflected language costs nothing) |
+| Hard-coded `de` places (server) | `internal/library/sources/gutenberg/gutenberg.go:135`, `internal/lang/script.go:13` | German only | Gutenberg: add `ru`. `script.go` is Latin-only, correct for ru |
+| Search | `lexicon.Store.Search`, offline device search, fixture `offline/search.json` (#702) | Case folding and prefix search apply to any alphabetic language | Russian folding: ignore U+0301 stress marks, ё ↔ е (query `еще` finds `ещё`) |
+| Typed answers | `languages/typedSpelling.ts`, reverse/cloze/dictation | German ae/oe/ue/ss | Russian: ignore stress marks, accept е for ё (shown corrected), no Latin transliteration as an answer |
+| Lemmatising | `server/internal/lemma`, `lang.Deinflector` in `internal/lookup/lookup.go:199`, `plugins/data/ja-lemma`, `de-lemma` (suffix rules; irregular forms as dictionary entries, `server/tools/germanpacks/wikt.go`) | Nothing | Suffix rules do not work for Russian (stress shifts, alternations, suppletion: шёл/идти, лучше/хороший). Needs a **form index** pack (form → lemma + tags) and a Deinflector that reads it |
+| Reader readings | `features/reader/displaySettings.ts` (`readings: never/always/smart`, ruby over words, `rubyScale`) | Ruby only | Russian stress is **in the word** (combining acute U+0301), not ruby. The same three modes, rendered inline; `smart` hides it on known words |
+| Inflection tables | `docs/contracts/inflection/` (German cases, tenses, persons), web `lib/entry/inflection.ts`, `server/tools/germanpacks/tables.go` | German shape only | Russian: six cases (+ animacy note on accusative), adjective declension by gender/plural, short forms, comparative; verbs: present/future by person, past by gender/number, imperative sg/pl, participles, aspect |
+| Gender aids, drills | `aids/genders.ts`, `features/practice/applies.ts` (`articles`), der/die/das drill (#703), case colours (#704, #429) | German only | Russian m/f/n (+ common gender), animacy, aspect pairs, case colours |
+| Dictionary packs | `docs/wiki/Data-pack-format.md`: `json` dictionary with `attrs`; `glosses-json` adds one `short` sense to an existing word by form + reading; `glossLanguage` | — | One-pair meaning packs that attach to language-only word entries need `glosses-json` to carry **several senses** and a `glossLanguage`, and the importer/lookup must accept an entry whose senses come only from other packs (see R2) |
+| Remote packs | `plugins/data/remote-packs.tsv` (#421), `server/tools/datapacks`, `.github/workflows/data-release.yml`, seed choice `server/internal/seedchoice` (`language`, `gloss` columns, #696) | — | New `ru` rows; `gloss` column `-`/`de` per pack |
+| Pack builders | `server/tools/germanpacks` (kaikki.org extract reader `wikt.go`, FrequencyWords `freq.go`, Tatoeba `tatoeba.go`, tables), workflow `.github/workflows/german-packs.yml` (label-triggered, artifacts, pin lines in the summary); `server/tools/wiktionary`; `scripts/prepare-wiktionary-pitch.mjs` (#558 dump reader) | — | A `server/tools/russianpacks` tool and a `russian-packs` workflow on the same pattern |
+| Writing-system trainer | `apps/web/src/lib/features/scripts/` (modes recognise/recall/read/type/write; `data/cyrillic.json`: 33 letters with ЙЦУКЕН keys, 22 words with English glosses, CC BY 4.0) | Print letters only | Italic and handwritten (cursive) forms, stress and vowel reduction in reading, hard/soft signs, phonetic-keyboard hint, German glosses. No write mode (no licensed stroke data) |
+| Starter mode | `server/internal/starter/sets/starter-{zh,ja}.json`, `REVIEW.md`, pictures by images packs (`images-openmoji`, `images-mulberry`) | None | `starter-ru.json`, ≈150 words, teacher-reviewed |
+| Courses | `server/internal/courses` (fill from a level list + topics + grammar; `Scripts` on units; zh/ja specifics in `course.go:492,569`, `fill.go:543`), `plugins/data/{zh,ja}-course` (titles `{"en": …}` only) | None | `ru-course` with a Cyrillic start section; topic labels `server/internal/topics/labels/ru.json`; a Russian level-word list to fill from |
+| Grammar lessons | `zh-grammar`, `ja-grammar`, `de-grammar-hr` (built from `authored/` by `scripts/build-grammar-pack.mjs`, six teacher-review rounds) | None | `ru-grammar` (English explanations) |
+| Frequency, starter decks | `docs/sources.md` "Frequency data"; Top 500/1000/2000 are computed from the first frequency pack (`freq/top.go`, `flashcards/decks/starterDecks.ts`) | None | `ru-frequency` gives the Top decks for free |
+| Level decks | `flashcards/decks/systemDecks.ts`, `ReadyDecks.svelte` (level decks of installed `levels` packs) | None | `ru-levels` gives level decks for free |
+| Shared decks (v0.10.0) | `server/internal/shareddecks` (word lists with a licence) | — | No bundled/featured-deck mechanism exists; see R17 |
+| Sentences | Tatoeba packs per pair (`de-sentences-tatoeba-hr`) | None | `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` |
+| Audio | `commons-audio-zh/ja` local-only (Lingua Libre) | None | `commons-audio-ru`, local-only |
+| Natural voice | Kokoro ja/zh in `speech-engine/`; Piper rejected for zh/ja (`docs/sources.md:1103`) | None | Kokoro has no Russian; Piper needs an espeak-ng (GPL-3.0) phonemiser and per-voice dataset licences. Device voice only in this run (ruling 7.9) |
+| Fonts | Figtree (interface), `atkinson-hyperlegible`, `opendyslexic` reading packs | **Checked today with fontTools: Figtree and Atkinson Hyperlegible 1.006 have no Cyrillic** (no Ж, no ё; they have U+0301). OpenDyslexic has Cyrillic | Russian text falls back to the device font; needs a Cyrillic face (R12) |
+| Interface languages | `apps/web/src/lib/i18n/messages/{en,de,es,hr,ja,zh-Hans}` | No `ru` | Open question Q4 |
+
+## 3. Sources and reachability
+
+Tested today from the cloud session (`curl`, 15 s): **openrussian.org, opencorpora.org, dumps.wikimedia.org,
+downloads.tatoeba.org, kaikki.org, huggingface.co, freedict.org, commons.wikimedia.org: blocked** (proxy 403).
+**raw.githubusercontent.com and `git clone` of github.com: reachable.** GitHub Actions runners reach all of them
+(the german-packs workflow downloads kaikki.org and Tatoeba).
+
+| Source | Use | Licence (as read) | Reach |
+|---|---|---|---|
+| **OpenRussian data**, `github.com/Badestrand/russian-dictionary` @ `50e210c` (export of 2020-09-02; `nouns.csv` 26,982, `verbs.csv` 14,871, `adjectives.csv` 11,941, `others.csv` 5,031 rows) | Main dictionary: stressed headword (`'` after the stressed vowel; ё kept), gender, animacy, sg/pl-only, aspect + partner (13,932 verbs), full declension/conjugation with stress, short forms, comparative; `translations_en`, `translations_de` | **CC BY-SA 4.0** (repo `LICENSE`, README "You can use the data quite freely") | **Cloud** (git clone, pinned by commit) |
+| Coverage measured today | — | — | German meanings missing for only 78 nouns and 81 verbs; **English missing for 5,122 nouns and 2,432 verbs**. German is the stronger pair here; English needs the Wiktionary fill-in |
+| OpenRussian live database (TogetherDB `russian3`, linked from the README) | Newer data, **frequency rank and A1–C2 levels** (not in the GitHub export), Tatoeba sentence links | Same README/licence; the export button is interactive | **Owner local** (Q1) |
+| **OpenCorpora** dictionary (`dict.opcorpora.xml`) | Form index: ≈400k lemmas, ≈5M forms with grammemes | CC BY-SA 3.0 (accepted) | Actions / local |
+| **English Wiktionary** via kaikki.org (`kaikki.org/dictionary/Russian/`, wiktextract JSONL) | ru→en fill-in: senses, stressed head, declension/conjugation, aspect pairs | CC BY-SA 4.0 / GFDL | Actions / local |
+| **German Wiktionary** via kaikki.org (`kaikki.org/dewiktionary/Russisch/`) | ru→de fill-in: German meanings, stress, tables | CC BY-SA 4.0 / GFDL | Actions / local (the germanpacks reader already reads the dewiktionary format) |
+| Wikimedia dumps (#558 reader `scripts/prepare-wiktionary-pitch.mjs`, `server/tools/wiktionary`) | Fallback if kaikki.org lacks a field | CC BY-SA 4.0 / GFDL | Local |
+| **FrequencyWords** `hermitdave/FrequencyWords` @ `525f9b5`, `content/2018/ru/ru_full.txt` (28,999,417 bytes) | `ru-frequency` (OpenSubtitles 2018) | README: "CC-by-sa-4.0 for content" (read today via raw GitHub) | **Cloud** |
+| **Tatoeba** per-language exports (`rus`, `eng`, `deu`, links) | Two sentence packs (one per pair) | CC BY 2.0 FR | Actions / local |
+| **Lingua Libre / Commons** | Word recordings, per-file licence | Per file | Local only, never bundled |
+| FreeDict deu-rus / rus-deu | — | Not checked (blocked); not planned on | Local check only (Appendix A.4) |
+| Not usable | Zaliznyak (copyright), Multitran, ABBYY Lingvo, dict.cc, PONS (proprietary); **TORFL/ТРКИ official lexical minimums** (published books, copyrighted); RNC frequency dictionary and Sharoff's lists (unclear licence); Silero TTS (CC BY-NC-SA) | — | — |
+
+## 4. Rules
+
+- **Licensing first.** Every pack records its licence from the source's own page or file at pin time, in its
+  `manifest.json`, `LICENSE`, `ATTRIBUTION.md`, `docs/sources.md` and `LICENSING.md`, and `node
+  scripts/check-sources.mjs` checks it. Unclear-licence data is never bundled; local-only data never leaves the
+  owner's machine. CC BY-SA 3.0 is accepted (#706); every derived pack keeps its upstream's share-alike licence.
+- **One language pair per dictionary pack.** A meaning pack holds the meanings of exactly one pair (`ru→en` or
+  `ru→de`) and nothing else. Sentence packs follow the same rule (one translation language per pack).
+- **Shared data in language-only packs** (ruling 7.1). Stressed headwords, part of speech, gender, animacy, aspect
+  and partner, inflection tables, the form index, levels and frequency live in `ru-*` packs with `gloss` `-` and no
+  meanings. No meaning pack repeats them.
+- **Native-teacher review.** Everything a learner sees in Russian that the project writes, chooses or edits is
+  reviewed by subagents acting as native Russian teachers before it merges: the course, the starter set, grammar
+  lessons, Cyrillic trainer content, ready-made deck selections, stress marks the project adds or corrects, glosses
+  the project writes or corrects, and the example sentences chosen for project content. The process copies
+  `server/internal/starter/sets/REVIEW.md` and `plugins/data/ja-course/REVIEW.md`:
+  - two teachers, independently (`claude -p --effort high`, no tools), with the whole item:
+    - `ru-teacher-1`: a native Russian speaker from Moscow, fifteen years teaching РКИ (Russian as a foreign
+      language) to adults, ТРКИ elementary to first level (A1–B1), strict about stress, ё and natural register;
+    - `ru-teacher-2`: a native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian
+      to German- and English-speaking adults and writes graded readers; checks the German and English glosses
+      and false friends as well as the Russian;
+  - `ru-adjudicator`: the head of an РКИ department, sees both reviews and the builder's hard facts (what the
+    fill cannot move, licence limits) and decides every point;
+  - the builder applies the decisions, re-runs the checks, and records rounds, changes and "not applied, and
+    why" in the item's `REVIEW.md`; `humanReviewed` stays `false`, and the attribution and manifest notice say
+    "reviewed by agents acting as native-speaker teachers, not yet by a person";
+  - review rounds repeat until the adjudicator has no blocking point (the German lessons took six).
+  Interface strings are not covered by this rule: they keep the en/de/ja reviewer rule (`docs/wiki/Translating-qinqin.md`).
+- **Third-party bulk data is not rewritten.** OpenRussian, Wiktionary and Tatoeba text is shown as theirs. The
+  teacher rule applies to the parts of it project content uses (the words of the starter set, course units of
+  ≈ A1–A2, the Cyrillic trainer, deck selections, and the sentences chosen for them); fixes go into a committed
+  overrides/skip file read by the builder (as `scripts/openjlpt-words/skip.tsv`), never into the upstream text by
+  hand.
+- **Data runs where it can reach.** Cloud agents build tools and importers against small hand-made fixtures
+  (committed under `server/tools/russianpacks/testdata/`), plus the two sources reachable from the cloud
+  (OpenRussian via git, FrequencyWords via raw GitHub). Everything else is downloaded by the `russian-packs`
+  workflow (GitHub Actions) or by the owner's local session (Appendix A), which opens the data PRs, as #451/#558
+  did. Large packs are remote packs on a `data-*` pre-release (#421); the owner uploads and pins.
+- **Profile fields, not code comparisons.** New per-language behaviour (stress reading, typed-answer folding,
+  gender aid, drills, word counts in the Reader) is a field of the language profile (`profiles.json`), read on
+  both sides, so the German special cases move to it as Russian is added and a third inflected language costs data
+  only.
+- **Unchanged repo rules.** `AGENTS.md`, the v0.13.0 plan §4 (design system, states rule, Day/Night, phone/desktop,
+  en/de/ja shots; contracts with fixtures on both sides and a `ContractVersion` bump; fuzz every new server parser;
+  never skip or loosen a test; merge `develop` in, never rebase or force-push; one PR per item; close issues by
+  hand). New screens and changed ones get screenshot baselines with Russian text.
+- **Unattended decisions** go into §7 with the date.
+
+## 5. Work items
+
+Each item is one agent and one PR, branched from the latest `develop`. "Cloud" means a cloud session can build and
+test it fully; "Actions" means the data comes from the `russian-packs` workflow; "Local" means the owner's machine.
+Teacher review (TR) means the §4 process, with its `REVIEW.md`.
+
+### Wave 0 (first, small)
+
+**R0. Licences and sources record** — Cloud.
+- Scope: merge-ready follow-up to #706: `docs/sources.md` section "Russian" (the table of §3 with what is used,
+  what is rejected and why), `LICENSING.md` rows, `check-sources` rules for every `ru-*` pack id, the `remote-packs.tsv`
+  conventions (`language ru`, `gloss -|de`), the one-pair and language-only rules written into
+  `plugins/data/README.md`.
+- Acceptance: `make docs-check` green; every source of §3 named with licence, URL and the date it was read; nothing
+  bundled yet. No TR (no learner text).
+- Depends on: #706 merged.
+
+### Wave 1 (parallel)
+
+**R1. Russian language foundation** — Cloud.
+- Scope: `ru` profile gains `Readings: ["stress"]` and the new profile fields of §4 (typed folding, gender aid,
+  word count); `profiles.json` fixture, Go and web tables. A small shared stress module on both sides (`'` →
+  U+0301; strip; never mark ё or a one-vowel word; keep two marks for variant stress). Search folding (ignore
+  U+0301, ё ↔ е) on the server and offline (`offline/search.json` regenerated). Typed answers ignore stress and
+  accept е for ё with the ё form shown in the feedback. Move the `de` checks listed in §2 to profile fields.
+  Gutenberg `ru`. Workspace creation offers Russian with meaning language en or de; seed choice lists `ru`.
+  Workspace emblem per ruling 7.8.
+- Acceptance: contracts (profiles, search, answers) with fixtures on both sides; vitest + go tests; German behaviour
+  unchanged (its tests pass untouched); e2e: create a Russian workspace (en and de meanings). No TR.
+- Depends on: none.
+
+**R2. Language-only word data and the OpenRussian meaning packs** — Cloud (tool, fixtures) + Actions (packs).
+- Scope: `server/tools/russianpacks build --openrussian <clone>` writes:
+  - `ru-words` (dictionary `json`, `gloss -`, no meanings): one entry per OpenRussian word: the bare headword, the
+    stressed form as reading type `stress`, part of speech, gender, animacy, aspect and partner, sg/pl-only,
+    indeclinable, and the inflection tables as attrs (contract extended for Russian: six cases, adjective gender
+    columns, short forms, comparative, present/future by person, past by gender, imperative, participles);
+  - `openrussian-en` and `openrussian-de` (`glosses-json`, one pair each): senses split on `;`, glosses on `,`,
+    keyed to `ru-words` entries by form + stressed reading.
+  - The engine changes this needs: `glosses-json` carries several senses and a `glossLanguage`; the importer and
+    lookup accept a word whose senses come only from other packs (a word with no meaning in the workspace's
+    meaning language shows its stress, forms and "no meaning in German yet", never an empty card); the importer
+    orders language-only packs before meaning packs.
+  - `russian-packs` workflow (label `russian-packs` and by hand), modelled on `german-packs.yml`: clones
+    OpenRussian at the pinned commit, builds, uploads the folders and release zips as artifacts, writes pin lines
+    in the summary.
+- Acceptance: hand-made fixture (≈30 words covering every table shape, homographs за́мок/замо́к, ё words,
+  indeclinables, aspect pairs, suppletive forms) and golden output; the importer fuzzed if it gains a parser; the
+  tables contract extended with Russian fixtures read on both sides; `REPORT.md` counts. Stress conversion
+  checked against the fixture by TR on a sample of 300 words (frequent, ё, variant stress).
+- Depends on: R0 (sources); the inflection contract change and the importer change may be split into R2a/R2b if
+  the PR grows past one review.
+
+**R10. Learning Cyrillic** — Cloud. TR.
+- Scope (`apps/web/src/lib/features/scripts`, `data/cyrillic.json`):
+  - recognise **upright, italic and handwritten** forms: italic/cursive т (m), и (u), д (g), п (n), г (s), the
+    look-alikes noted per letter; shown with a Cyrillic face that has a true italic, and a handwriting face only if
+    an OFL font with full Cyrillic cursive is pinned (checked in R12; else italic only);
+  - **reading** words and syllables with stress marks, with notes on vowel reduction (о → [а] unstressed), ё,
+    hard and soft signs, soft/hard consonant pairs; voice: the device's Russian voice;
+  - **typing**: the ЙЦУКЕН keys exist; add the phonetic-layout hint (ЯВЕРТЫ/"Russian – Phonetic") as a toggle
+    and the on-screen keyboard from R11;
+  - word list grown to ≈ 60 words with English and German glosses (`gloss` per meaning language), stressed;
+  - no write mode (ruling 7.6).
+- Acceptance: trainer tests; screenshots Day/Night, phone/desktop, en/de/ja; TR of every letter note, word, gloss
+  and stress, `data/REVIEW.md`.
+- Depends on: none (R11 for the keyboard; can land the keyboard toggle after R11).
+
+**R11. On-screen Cyrillic keyboard for typed answers** — Cloud.
+- Scope: a `lib/ui` keyboard sheet (ЙЦУКЕН, with ё and ъ; the phonetic order as a setting) shown by the answer field
+  of reverse, cloze, dictation, the trainer's type mode and Search in a Russian workspace when the person turns
+  it on (off by default: most people have a system keyboard); remembered per workspace.
+- Acceptance: a11y (axe), keyboard focus, phone/desktop shots. No TR.
+- Depends on: R1 (profile field).
+
+**R12. Cyrillic fonts** — Cloud.
+- Scope: a Cyrillic reading face for study text (the interface stays Figtree). Candidates, OFL only, files pinned
+  by commit from GitHub: Atkinson Hyperlegible **Next** (check its cmap for Cyrillic), PT Sans/PT Serif
+  (ParaType, designed for Russian), Golos Text, Noto Sans/Serif Cyrillic slices; a handwriting face with
+  full Cyrillic for R10 only if one is OFL. `prepare-font-pack.mjs` pins, unmodified slices; the stress mark
+  (U+0301) must render on every vowel (a render test).
+- Acceptance: `check-sources` rule j; shots of Russian text with stress in each face; OpenDyslexic (already has
+  Cyrillic) works for Russian. No TR.
+- Depends on: none.
+
+**R14. Russian grammar lessons (`ru-grammar` English, `ru-grammar-de` German explanations)** — Cloud. TR.
+- Scope: ≈ A1–B1, about 80–110 points (cases one by one with their main uses, gender and plural, aspect, verbs of
+  motion, past tense, reflexives, short adjectives, comparatives, numerals with case, conditional, participles
+  at B1), 4–8 examples each with stress and translations (English in `ru-grammar`, German in `ru-grammar-de`, one
+  explanation language per pack), `authored/` + `scripts/build-grammar-pack.mjs --pack ru`,
+  CC BY 4.0, qinqin's own selection and order (no TORFL text reproduced).
+- Acceptance: pack checks; rounds of TR until the adjudicator has no blocking point; `REVIEW.md`; `COVERAGE.md`.
+- Depends on: none (stress module of R1 for the build check, or a local copy of its rule).
+
+**R5a. `ru-frequency`** — Cloud (data reachable).
+- Scope: FrequencyWords `ru_full.txt` at the pinned commit; counts of a form added to every lemma it is a form of
+  (through `ru-words` tables now, `ru-forms` once R3 lands); е-spelled subtitle forms matched to ё lemmas only when
+  unambiguous (все/всё stay apart); a stoplist of names and junk reviewed like the ja follow-ups.
+- Acceptance: golden fixture; the Top 500/1000/2000 decks appear for a Russian workspace with no web change; TR of
+  the Top 500 words for junk, vulgarity and missing core words (the stoplist and its reasons in `REVIEW.md`).
+- Depends on: R2 (tool).
+
+### Wave 2
+
+**R3. Form index and lemmatising (`ru-forms`)** — Cloud (engine, OpenRussian forms) + Actions (OpenCorpora).
+- Scope: a `lemma-forms` pack format (`forms.tsv.gz`: form, lemma, part of speech, grammemes), a Deinflector for
+  space-segmented languages that reads it (stored in SQLite, not in memory per request), the Reader, lookups,
+  the add-on and `POST /api/segment` lead книгами, пошла, лучше, детей to their lemmas; an ambiguous form lists
+  every lemma (стали: сталь / стать). First build from the OpenRussian tables (cloud); then OpenCorpora added in
+  the workflow (CC BY-SA 3.0; the pack's licence becomes the share-alike combination recorded in R0).
+- Acceptance: lemma contract extended (forms fixture); the parser fuzzed in the nightly workflow; limits like the
+  rule tables (`budget.json`); e2e: a Russian sentence in the Reader resolves each word. No TR (machine data);
+  the owner check covers real text.
+- Depends on: R1, R2.
+
+**R4. Wiktionary fill-ins** — Actions.
+- Scope: `ru-words-wiktionary` (language-only: stressed head, part of speech, gender, aspect, tables for lemmas not
+  in `ru-words`), `enwiktionary-ru-en` (ru→en meanings) and `dewiktionary-ru-de` (ru→de meanings, reusing
+  `germanpacks/wikt.go`'s reader), from the kaikki.org extracts; the English fill-in also adds meanings to
+  OpenRussian words that have none in English (5,122 nouns, 2,432 verbs). Words already meant in the pair are not
+  repeated. A `gaps.tsv` of frequent words with no meaning in a pair.
+- Acceptance: fixtures of both extract formats; `REPORT.md`; TR not needed for bulk data, but any project-written
+  form-line gloss ("родительный падеж слова …") is reviewed.
+- Depends on: R2.
+
+**R5b. `ru-levels`** — Local (source) + Cloud (pack). TR if estimated.
+- Scope: per Q1. Either OpenRussian's A1–C2 levels from the owner's export (labelled "OpenRussian levels, not
+  official ТРКИ levels"), or a project estimate (≈ A1–B2 from `ru-frequency` + teacher placement, labelled
+  "estimated", like the estimated JLPT words of #219). Words only.
+- Acceptance: level decks appear in Ready-made decks with no web change; the course (R16) can fill from it.
+- Depends on: R2, R5a; Appendix A.2 for OpenRussian's export.
+
+**R7. Stress as Russian's reading** — Cloud.
+- Scope: the Reader's `readings` setting (never/always/smart) draws stress inline for Russian; the lookup popup,
+  word page, cards, search results and sentences show the stressed form; ё always shown. A token whose form index
+  gives different stresses (ру́ки / руки́, за́мок / замо́к) gets no mark, and the popup lists each. Default for a
+  new Russian workspace: `always` (ruling 7.4). The romanisation answer is Q2.
+- Acceptance: settings contract; Reader e2e with Russian text and shots (Day/Night, phone/desktop, en/de/ja);
+  stress never inserted into copied text or exported cards unless the person chooses it. No TR (rendering only).
+- Depends on: R1, R2 (fixture), R3 (for running text).
+
+### Wave 3
+
+**R6. Example sentences** — Actions.
+- Scope: `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de` (one translation language each), filed under
+  lemmas through `ru-forms`, at most five per word, shortest first, ≤ 200 characters; a committed skip list.
+- Acceptance: fixtures; TR of the sentences shown for the starter set and the ≈ A1–A2 course words (≈ 1,500
+  sentences): unnatural, wrong or unsuitable ones go to the skip list with the reason.
+- Depends on: R3.
+
+**R8. Word page and cards for Russian** — Cloud.
+- Scope: gender (with #429's colours and a text name), animacy, aspect pair as a link to the partner, the
+  declension/conjugation tables folded by default with stress on every form and case colours, the meanings of the
+  workspace's meaning language, examples. Card faces show gender and aspect compactly. Contracts for any new
+  field.
+- Acceptance: contract fixtures; shots; e2e of a Russian deck through a study session. No TR (layout); the labels
+  are interface strings (en/de/ja rule).
+- Depends on: R2, R7.
+
+**R9. Russian practice drills** — Cloud. TR of drill items.
+- Scope: gender drill (as der/die/das, #703), aspect-pair drill (pick the partner), case-ending drill from the
+  tables (a noun/adjective in a short frame), verbs of motion (идти/ходить) later if time. Shown by profile fields.
+- Acceptance: drill tests; shots; TR of the drill frames and the item selection.
+- Depends on: R8.
+
+**R13. Topic labels for Russian** — Cloud. TR.
+- Scope: `server/internal/topics/labels/ru.json` for the words of the first levels (≈ A1–B1) and words with a picture,
+  via `scripts/topic-agents.mjs`; CC BY-SA 4.0 (keyed to OpenRussian senses).
+- Acceptance: the existing labels process (two teacher agents + adjudicator, `humanReviewed: false`), coverage report.
+- Depends on: R2, R5b.
+
+### Wave 4
+
+**R15. Starter mode set (`starter-ru.json`)** — Cloud. TR.
+- Scope: ≈ 150 common picturable words with stress, a one-word gloss and an `images-openmoji`/`images-mulberry`
+  picture, targets in `ru-words`; the card shows the installed meaning pack's meaning in the workspace's meaning
+  language (check the format; add a German gloss field only if the format needs one).
+- Acceptance: the starter tests; TR of every word, stress, gloss (en and de) and picture pairing in
+  `server/internal/starter/sets/REVIEW.md`; `humanReviewed: false`.
+- Depends on: R2.
+
+**R16. Russian course (`ru-course`, ≈ A1–B1)** — Cloud. TR.
+- Scope: a start section "Before the words": the alphabet in groups (units whose script lessons open the R10
+  trainer), stress and reduction, reading rules, hard/soft, first phrases; then A1, A2, B1 sections filled by the
+  server from `ru-levels`, topic labels and `ru-grammar`; one short reading text per unit with stress and English and German
+  translations (≈ A1–A2); unit titles and notes in both languages (§9.3), within the four-new-word check of `server/internal/courses/realdata_test.go`. Engine
+  changes for a non-Han course (no "characters" lesson; the zh/ja branches in `course.go`/`fill.go` left as they are).
+- Acceptance: course contract tests; the real-data check; rounds of TR on the whole course (units, themes, grammar
+  placement, texts, translations), `plugins/data/ru-course/REVIEW.md`.
+- Depends on: R5b, R10, R13, R14.
+
+**R17. Ready-made decks** — Cloud. TR.
+- Scope: what comes for free (Top 500/1000/2000 from R5a, level decks from R5b, course units) plus a small
+  project-written theme pack, `ru-decks` (≈ 8 lists: survival phrases, numbers, family, food, verbs of motion,
+  the 100 most frequent aspect pairs, false friends for German speakers, false friends for English speakers), as
+  a `levels`-type pack only if its scheme can be kept out of level badges and the character map (ruling 7.7);
+  CC BY 4.0 selection of OpenRussian words.
+- Acceptance: the decks appear under Ready-made decks with their licence; TR of each list.
+- Depends on: R2, R5a, R5b.
+
+### Wave 5
+
+**R18. Audio** — Local.
+- Scope: `commons-audio-ru` from Lingua Libre, per-file licence checked, local-only like `commons-audio-zh/ja`; never
+  in git or a release.
+- Depends on: R2. Appendix A.3.
+
+**R19. Reader and add-on extras** — Cloud.
+- Scope: Russian in the browser add-on (whole-word lookup through `ru-forms`, like #698), Reader word counts,
+  translation exercises (`practice/applies.ts`), Gutenberg Russian texts (from R1), the story feature with stress.
+- Depends on: R3, R7.
+
+**R20. End-to-end, screenshots, docs, handoff** — Cloud.
+- Scope: e2e of the whole path (new workspace → trainer → course unit → Reader lookup → deck session), screenshot
+  set, wiki pages (Getting started, Scripts trainer, Reader, Data and licences), `docs/releases/NEXT.md`, the owner
+  checklist.
+- Depends on: all.
+
+Parallel plan: Wave 0 alone; then **R1, R2, R10, R11, R12, R14** at once (R5a as soon as R2's tool is in);
+then **R3, R4, R5b, R7**; then **R6, R8, R13**, then **R9, R15, R16, R17**; R18 whenever the owner's machine is
+free; R19, R20 last.
+
+## 6. Owner checks (before release)
+
+- The pins and release zips of every `ru-*` pack (upload, `data-release`, `remote-packs.tsv`).
+- Real Russian text in the Reader: stress marks (always/smart), lemmas of inflected forms, ambiguous forms, the popup.
+- A Russian deck through a study session, with typed answers with and without ё and stress, and the keyboard.
+- The Cyrillic trainer with italic/handwritten forms on the phone.
+- The first units of the course and the Starter words (the agents' review is not a person's).
+- The workspace emblem (ruling 7.8).
+- The screenshot set.
+
+## 7. Not in scope
+
+- A Russian interface (Q4).
+- A natural (server) voice for Russian (ruling 7.9; follow-up issue).
+- Course sections beyond ≈ B1; ТРКИ preparation material.
+- AI-written meanings packs (like `de-hr-ai`): only if the R4 gaps report shows frequent words without meanings,
+  and only with the owner's OK.
+- Handwriting input (drawing Cyrillic) and a write mode in the trainer.
+- Ukrainian, Belarusian or other Cyrillic languages.
+
+## 8. Rulings (2026-12-20)
+
+1. **Shared data (owner decision 5).** `ru-words` (and `ru-words-wiktionary`) hold the stressed headword, part of
+   speech, gender, animacy, aspect and partner and the tables; `ru-forms` the form index; `ru-frequency`, `ru-levels`
+   the ranks and levels. The meaning packs (`openrussian-en`, `openrussian-de`, `enwiktionary-ru-en`,
+   `dewiktionary-ru-de`) are `glosses-json` and carry only meanings, keyed to `ru-words` by form + stressed
+   reading. Reason: the owner's decision; the key is an identifier, not shown data. Cost: the `glosses-json`
+   format and the importer change in R2.
+2. **OpenRussian from the GitHub export now.** The commit-pinned 2020 export is reachable from the cloud and its
+   licence is in the repository; a newer TogetherDB export replaces it only after a local session reads its
+   licence (Q1). Reason: reproducible pins first.
+3. **kaikki.org extracts for both Wiktionaries**, with the #558 dump reader as fallback. Reason: the germanpacks
+   reader already handles the format and the workflow already fetches it.
+4. **Stress is a reading, not a romanisation**, drawn inline with U+0301, default `always` in a new Russian
+   workspace; ё is never replaced by е in display; stress marks are stripped for search, answers and copying.
+   Reason: stress is what learners cannot get from print; inline marks are how Russian textbooks show it.
+5. **Ambiguous forms get no stress mark** in running text, and the popup lists every reading. Reason: a wrong mark
+   teaches a wrong word; nothing is calmer than a wrong guess.
+6. **No write mode in the Cyrillic trainer**: there is no licensed stroke data for Cyrillic; print, italic and
+   handwriting **recognition** cover reading needs. Reason: licensing first; a project-drawn stroke set can follow.
+7. **Theme decks as a `levels` pack only if they stay out of level badges**; else they wait for a bundled-deck
+   mechanism. Reason: no new deck system for eight lists, and no "level" badge that is not a level.
+8. **Workspace emblem: a letter badge (Я), not a national flag.** Reason: Russian is spoken well beyond one state,
+   and many learners would not choose a state flag; the calmer choice. The owner can change it (§6).
+9. **No natural voice for Russian in this run.** Kokoro has no Russian; Piper's Russian voices need the espeak-ng
+   phonemiser (GPL-3.0) and per-voice dataset licences that are unchecked (Piper was rejected for zh/ja on dataset
+   licences). The device voice (Android, iOS, Windows and macOS all ship Russian) speaks. A follow-up issue
+   records the research.
+10. **Typed answers**: е for ё accepted and corrected in the feedback; stress never required; a Latin
+    transliteration never accepted as an answer. Reason: Russians write е for ё; stress is not typed.
+11. **Bulk third-party text is reviewed where project content uses it** (§4), fixes in skip/override files.
+    Reason: 58k words and tens of thousands of sentences cannot be teacher-reviewed one by one; what learners meet
+    first can.
+12. **Pins, `ru-forms` licence, sentence packs (R0 #708, 2026-12-20).** Language-only packs pin gloss `-` and come
+    with `ru` whatever the meaning languages; German packs state `"glossLanguage": "de"` and pin `de`. `ru-forms`
+    (OpenRussian + OpenCorpora) is CC BY-SA 4.0 under CC BY-SA 3.0's section 4(b), crediting OpenCorpora under 3.0;
+    if OpenCorpora's statement at pin time is not BY-SA, it ships OpenRussian's forms alone. Sentence packs follow
+    the one-pair rule (`ru-sentences-tatoeba-de` states `de`). Details and reasons: `docs/sources.md`, "Russian",
+    Rulings R0.1–R0.3.
+
+### R1 builder rulings (2026-12-20, #709)
+
+- **R1.1 The new profile members** are `folding` (`umlauts`, `stress`, `yo`), `genderAid` (`article` or empty),
+  `wordCounts` and `translation`. Russian gets `folding: ["stress", "yo"]` now and the other three later, when its
+  data comes (gender aid with `ru-words`, R8; word counts with `ru-forms`, R3/R19; translation exercises, R19). Reason:
+  a member set before its data would offer an aid that shows nothing.
+- **R1.2 `hasReadings` leaves out readings written in the word** (`stress`): the Reader's Display tab (ruby, its size,
+  the Han fonts) stays with pinyin and kana until R7 gives Russian its own display. Reason: no dead controls.
+- **R1.3 Stripping removes U+0300 as well as U+0301** on a Cyrillic letter (Wiktionary marks secondary stress with
+  the grave), also inside a composed letter (ѐ is е); marks on other scripts stay (café). Reason: R4's data has both.
+- **R1.4 Search folds in two places**: the written forms by spelling variants (`lang.WrittenSpellings`: stress
+  stripped, each е also as ё and ё as е, capped at 32 as German's), and the readings' plain form and the plain query
+  by `lang.FoldPlain` in the generic pack. Reason: a form without a stress reading (a user dictionary) is found as
+  well as one with it.
+- **R1.5 A hyphenated word is one word for the one-vowel rule** (из-за́ keeps its mark). Reason: textbooks mark it.
+- **R1.6 The letter badge is drawn as strokes in the text colour** (no font: Figtree has no Cyrillic, R12), with
+  `data-flag="ya"` for tests. Reason: calm in Day and Night alike.
+- **R1.7 Known gap for R7/R8**: once `ru-words` gives every word a stress reading, the reading hint of a reverse,
+  dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
+  same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
+
+## 9. Owner answers (2026-12-20)
+
+1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and
+   reads the licence statement there (Appendix A.2). If it is CC BY-SA 4.0, the levels are used, labelled "OpenRussian
+   levels (not official ТРКИ)". If the licence is unclear, the project estimates ≈ A1–B2 from frequency with teacher
+   placement, labelled "estimated".
+2. **Romanisation:** only inside the Cyrillic trainer, as a learning aid. None in the dictionary, the Reader or on
+   cards.
+3. **Explanations in English and German now.** The grammar lessons (R14) and the course (R16) are written with both
+   English and German explanations in this run: `ru-grammar` (English) and `ru-grammar-de` (German), and the course's
+   titles, notes and text translations in both. The German prose is reviewed twice over: by the Russian teacher
+   agents (as teachers of German-speaking learners) for the Russian and the teaching, and by two native German
+   reviewer agents for the German.
+4. **Russian interface:** not in this plan. The interface stays en/de/ja; a Russian interface would be its own issue.
+
+The proposed rulings of §8 stand as the plan's rulings, including the letter badge (Я) for the workspace (8.8) and no
+natural server voice for Russian in this run (8.9).
+
+## Appendix A. Prompts for the owner's local session
+
+**A.1 Build and pin the Russian packs (after R2/R3/R4/R6 tools are in `develop`).**
+
+> In qinqin (`develop`), build the Russian data packs and open a data PR. First try the `russian-packs` workflow
+> (`gh api` dispatch on a branch from `develop`); if it fails to reach a host, run the same steps here. Read each
+> licence again from the source's own page at download time and write what it says, the URL, size, SHA-256 and the
+> date into the pins and `ATTRIBUTION.md`, as #558 and #694 did. Inputs: OpenRussian
+> (`github.com/Badestrand/russian-dictionary` at the pinned commit), OpenCorpora `dict.opcorpora.xml.zip`
+> (opencorpora.org/?page=downloads; CC BY-SA 3.0, accepted), the kaikki.org extracts of Russian from English
+> Wiktionary (kaikki.org/dictionary/Russian/) and from German Wiktionary (kaikki.org/dewiktionary/Russisch/),
+> FrequencyWords `content/2018/ru/ru_full.txt` at the pinned commit, and Tatoeba's per-language `rus`, `eng`,
+> `deu` and the `rus-eng`, `rus-deu` links. Run `go run ./tools/russianpacks build …` from `server/`, check the
+> `REPORT.md` and `gaps.tsv`, build the release zips with `go run ./tools/datapacks pack --release data-<date>`,
+> upload them to the pre-release, add the pins to `plugins/data/remote-packs.tsv` (language `ru`, gloss `-` for
+> language-only packs, `de` for the German meaning packs), run `make data` and `QINQIN_REAL_DATA_TESTS=1 go test
+> ./cmd/qinqin -run RealPacks`, and open the PR into `develop`. Stop and ask if any licence reads differently from
+> `docs/sources.md`.
+
+**A.2 OpenRussian levels and rank.**
+
+> Open the OpenRussian database linked from `github.com/Badestrand/russian-dictionary`'s README (TogetherDB
+> `russian3`, table `words`). Read and save the licence statement shown there and on openrussian.org (about, terms).
+> If it is CC BY-SA 4.0, export `words` with its id, bare form, accented form, `rank` and `level` as CSV, note the
+> date, size and SHA-256, and put the CSV in a new folder outside the repository. Do not export user data or
+> anything not under that licence. Then give the path to `go run ./tools/russianpacks levels --openrussian-words
+> <csv>` and open a PR with `ru-levels`. If the licence is unclear, stop and report.
+
+**A.3 Lingua Libre audio (local-only).**
+
+> Build `commons-audio-ru` the way `commons-audio-zh/ja` are built (docs/sources.md "Wikimedia Commons and Lingua
+> Libre"), for the words of `ru-words` that have a Lingua Libre recording, checking each file's licence; keep it
+> local-only (never in git or a release).
+
+**A.4 Licence checks that need the open web.**
+
+> Read and record, without downloading data: FreeDict deu-rus and rus-deu (freedict.org, the TEI header's licence);
+> the MODEL_CARD of each Russian Piper voice (huggingface.co/rhasspy/piper-voices, `ru/ru_RU/*`) and the dataset it
+> names; Atkinson Hyperlegible Next's and PT Sans's OFL files and Cyrillic coverage. Report the findings for
+> `docs/sources.md`; bundle nothing.

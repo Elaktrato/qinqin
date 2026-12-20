@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -810,6 +810,132 @@
      "gloss"
     ]
    ]
+  },
+  {
+   "name": "ru: an exact written form",
+   "lang": "ru",
+   "query": "молоко",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a stressed query finds the form",
+   "lang": "ru",
+   "query": "молоко́",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: capitalised finds the lower-case word",
+   "lang": "ru",
+   "query": "Молоко",
+   "expect": [
+    [
+     48,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: е for ё finds the ё form",
+   "lang": "ru",
+   "query": "еще",
+   "expect": [
+    [
+     49,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: the form as typed before its ё spelling",
+   "lang": "ru",
+   "query": "все",
+   "expect": [
+    [
+     51,
+     "written"
+    ],
+    [
+     50,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: ё typed finds the е form after it",
+   "lang": "ru",
+   "query": "всё",
+   "expect": [
+    [
+     50,
+     "written"
+    ],
+    [
+     51,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: homographs, both, by rank",
+   "lang": "ru",
+   "query": "замок",
+   "expect": [
+    [
+     53,
+     "written"
+    ],
+    [
+     52,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a stressed homograph finds both forms",
+   "lang": "ru",
+   "query": "замо́к",
+   "expect": [
+    [
+     53,
+     "written"
+    ],
+    [
+     52,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a prefix with е for ё",
+   "lang": "ru",
+   "query": "ел",
+   "expect": [
+    [
+     54,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "ru: a gloss word",
+   "lang": "ru",
+   "query": "milk",
+   "expect": [
+    [
+     48,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -923,6 +1049,28 @@
     "[\"s\",46,0,[],[],[\"ljutnja\"],[],\"\"]",
     "[\"e\",47,\"word\",0,false,{},[[\"schön\",[],0]],[]]",
     "[\"s\",47,0,[],[],[\"lijep\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 4,
+   "language": "ru",
+   "lines": [
+    "[\"e\",48,\"word\",0,false,{},[[\"молоко\",[],0]],[[\"stress\",\"молоко́\",\"молоко\",[],0]]]",
+    "[\"s\",48,0,[],[],[\"milk\"],[],\"\"]",
+    "[\"e\",49,\"word\",0,false,{},[[\"ещё\",[],0]],[[\"stress\",\"ещё\",\"еще\",[],0]]]",
+    "[\"s\",49,0,[],[],[\"still\"],[],\"\"]",
+    "[\"e\",50,\"word\",0,false,{},[[\"всё\",[],0]],[[\"stress\",\"всё\",\"все\",[],0]]]",
+    "[\"s\",50,0,[],[],[\"everything\"],[],\"\"]",
+    "[\"e\",51,\"word\",0,false,{},[[\"все\",[],0]],[[\"stress\",\"все\",\"все\",[],0]]]",
+    "[\"s\",51,0,[],[],[\"everyone\"],[],\"\"]",
+    "[\"e\",52,\"word\",10,false,{},[[\"замок\",[],0]],[[\"stress\",\"за́мок\",\"замок\",[],0]]]",
+    "[\"s\",52,0,[],[],[\"castle\"],[],\"\"]",
+    "[\"e\",53,\"word\",20,false,{},[[\"замок\",[],0]],[[\"stress\",\"замо́к\",\"замок\",[],0]]]",
+    "[\"s\",53,0,[],[],[\"lock\"],[],\"\"]",
+    "[\"e\",54,\"word\",0,false,{},[[\"ёлка\",[],0]],[[\"stress\",\"ёлка\",\"елка\",[],0]]]",
+    "[\"s\",54,0,[],[],[\"fir tree\"],[],\"\"]",
+    "[\"e\",55,\"word\",0,false,{},[[\"еда\",[],0]],[[\"stress\",\"еда́\",\"еда\",[],0]]]",
+    "[\"s\",55,0,[],[],[\"food\"],[],\"\"]"
    ]
   }
  ],
@@ -1241,6 +1389,31 @@
    "lang": "de",
    "plain": "schön",
    "query": "schön"
+  },
+  {
+   "lang": "ru",
+   "plain": "молоко",
+   "query": "Молоко́"
+  },
+  {
+   "lang": "ru",
+   "plain": "еще",
+   "query": "ЕЩЁ"
+  },
+  {
+   "lang": "ru",
+   "plain": "замок",
+   "query": "за́мок"
+  },
+  {
+   "lang": "ru",
+   "plain": "елка",
+   "query": "ѐлка"
+  },
+  {
+   "lang": "ru",
+   "plain": "пятидесятилетний",
+   "query": "пя̀тидесятиле́тний"
   }
  ],
  "rule": "offline/search",
@@ -1548,6 +1721,207 @@
    "prefixes": [],
    "query": "maison",
    "spellings": []
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "еще",
+    "Еще",
+    "ещё",
+    "ёще",
+    "ёщё",
+    "Ещё",
+    "Ёще",
+    "Ёщё"
+   ],
+   "query": "еще",
+   "spellings": [
+    "Еще",
+    "ещё",
+    "ёще",
+    "ёщё",
+    "Ещё",
+    "Ёще",
+    "Ёщё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ],
+   "query": "ещё",
+   "spellings": [
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "молоко́",
+    "молоко",
+    "Молоко"
+   ],
+   "query": "молоко́",
+   "spellings": [
+    "молоко",
+    "Молоко"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "Москва",
+    "москва"
+   ],
+   "query": "Москва",
+   "spellings": [
+    "москва"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ЁЛКА",
+    "ёлка",
+    "Ёлка",
+    "ЕЛКА",
+    "елка",
+    "Елка"
+   ],
+   "query": "ЁЛКА",
+   "spellings": [
+    "ёлка",
+    "Ёлка",
+    "ЕЛКА",
+    "елка",
+    "Елка"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "елка",
+    "Елка",
+    "ёлка",
+    "Ёлка"
+   ],
+   "query": "елка",
+   "spellings": [
+    "Елка",
+    "ёлка",
+    "Ёлка"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [],
+   "query": "е",
+   "spellings": [
+    "Е",
+    "ё",
+    "Ё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "ещё́",
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё"
+   ],
+   "query": "ещё́",
+   "spellings": [
+    "ещё",
+    "Ещё",
+    "еще",
+    "ёщё",
+    "ёще",
+    "Еще",
+    "Ёщё",
+    "Ёще"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "перемещение",
+    "Перемещение",
+    "перемещениё",
+    "перемещёние",
+    "перемещёниё",
+    "перемёщение",
+    "перемёщениё",
+    "перемёщёние"
+   ],
+   "query": "перемещение",
+   "spellings": [
+    "Перемещение",
+    "перемещениё",
+    "перемещёние",
+    "перемещёниё",
+    "перемёщение",
+    "перемёщениё",
+    "перемёщёние",
+    "перемёщёниё",
+    "перёмещение",
+    "перёмещениё",
+    "перёмещёние",
+    "перёмещёниё",
+    "перёмёщение",
+    "перёмёщениё",
+    "перёмёщёние",
+    "перёмёщёниё",
+    "пёремещение",
+    "пёремещениё",
+    "пёремещёние",
+    "пёремещёниё",
+    "пёремёщение",
+    "пёремёщениё",
+    "пёремёщёние",
+    "пёремёщёниё",
+    "пёрёмещение",
+    "пёрёмещениё",
+    "пёрёмещёние",
+    "пёрёмещёниё",
+    "пёрёмёщение",
+    "пёрёмёщениё",
+    "пёрёмёщёние",
+    "пёрёмёщёниё"
+   ]
+  },
+  {
+   "lang": "ru",
+   "prefixes": [
+    "все",
+    "Все",
+    "всё",
+    "Всё"
+   ],
+   "query": "все",
+   "spellings": [
+    "Все",
+    "всё",
+    "Всё"
+   ]
   }
  ],
  "version": 1

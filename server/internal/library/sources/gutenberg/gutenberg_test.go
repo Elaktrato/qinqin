@@ -469,3 +469,23 @@ func TestGutenbergGermanWorks(t *testing.T) {
 		t.Fatalf("Browse(de) = %+v, %v", rs, err)
 	}
 }
+
+// TestGutenbergRussianWorks (#709): Russian texts are in the catalog for
+// Russian workspaces, by search and by assortment, and an English work is not.
+func TestGutenbergRussianWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"13437", "Text", "2004-09-12", "Анна Каренина", "ru", "Tolstoy, Leo, graf, 1828-1910", "", "", ""},
+		[]string{"1399", "Text", "1998-07-01", "Anna Karenina", "en", "Tolstoy, Leo, graf, 1828-1910", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "каренина", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "13437" || rs[0].Language != "ru" {
+		t.Fatalf("Search(каренина) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "ru", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "13437" {
+		t.Fatalf("Browse(ru) = %+v, %v", rs, err)
+	}
+	if rs, err := f.ad.Search(ctx, "anna karenina", 10); err != nil || len(rs) != 0 {
+		t.Fatalf("Search(anna karenina) = %+v, %v; an English work is not listed", rs, err)
+	}
+}

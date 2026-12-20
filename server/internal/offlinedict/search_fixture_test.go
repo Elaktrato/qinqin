@@ -31,6 +31,7 @@ var plainQueries = map[string][]string{
 		"sempai", "senpai", "x", "  hon  ", "東京", "hon'ya", "chotto", "kyou", "ryokou", "fa"},
 	"es": {"Árbol", "CASA", "niño"},
 	"de": {"Haus", "STRASSE", "schön"},
+	"ru": {"Молоко́", "ЕЩЁ", "за́мок", "ѐлка", "пя̀тидесятиле́тний"},
 }
 
 // spellingQueries are the written spellings cases (lang.WrittenSpellings, lang.WrittenPrefixes) per language.
@@ -40,6 +41,7 @@ var spellingQueries = map[string][]string{
 	"zh": {"zhong"},
 	"ja": {"taberu"},
 	"fr": {"maison"},
+	"ru": {"еще", "ещё", "молоко́", "Москва", "ЁЛКА", "елка", "е", "ещё́", "перемещение", "все"},
 }
 
 var searchQueries = []searchCase{
@@ -97,6 +99,16 @@ var searchQueries = []searchCase{
 	{Name: "de: one letter is no prefix", Lang: "de", Query: "h"},
 	{Name: "de: an article line reading", Lang: "de", Query: "das Haus"},
 	{Name: "de: a gloss word", Lang: "de", Query: "kuća"},
+	{Name: "ru: an exact written form", Lang: "ru", Query: "молоко"},
+	{Name: "ru: a stressed query finds the form", Lang: "ru", Query: "молоко́"},
+	{Name: "ru: capitalised finds the lower-case word", Lang: "ru", Query: "Молоко"},
+	{Name: "ru: е for ё finds the ё form", Lang: "ru", Query: "еще"},
+	{Name: "ru: the form as typed before its ё spelling", Lang: "ru", Query: "все"},
+	{Name: "ru: ё typed finds the е form after it", Lang: "ru", Query: "всё"},
+	{Name: "ru: homographs, both, by rank", Lang: "ru", Query: "замок"},
+	{Name: "ru: a stressed homograph finds both forms", Lang: "ru", Query: "замо́к"},
+	{Name: "ru: a prefix with е for ё", Lang: "ru", Query: "ел"},
+	{Name: "ru: a gloss word", Lang: "ru", Query: "milk"},
 }
 
 // offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
@@ -112,15 +124,16 @@ var offlineDiffers = map[string][][]any{
 func TestSearchFixture(t *testing.T) {
 	w, lines := fixtureWorld(t)
 	addGermanFixture(t, w, lines)
+	addRussianFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
-	for _, l := range []string{"zh", "ja", "es", "de"} {
+	for _, l := range []string{"zh", "ja", "es", "de", "ru"} {
 		for _, q := range plainQueries[l] {
 			plains = append(plains, map[string]string{"lang": l, "query": q, "plain": lang.For(l).SearchPlain(q)})
 		}
 	}
 	spellings := []map[string]any{}
-	for _, l := range []string{"de", "es", "zh", "ja", "fr"} {
+	for _, l := range []string{"de", "es", "zh", "ja", "fr", "ru"} {
 		for _, q := range spellingQueries[l] {
 			sp, pre := lang.WrittenSpellings(l, q), lang.WrittenPrefixes(l, q)
 			if sp == nil {
@@ -157,17 +170,21 @@ func TestSearchFixture(t *testing.T) {
 		"version": 1,
 		"rule":    "offline/search",
 		"_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search " +
-			"(lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case). " +
+			"(lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: " +
+			"languages/stress.json). " +
 			"dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] " +
 			"best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design " +
 			"(owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed " +
-			"(lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss) and the spellings whose " +
+			"(lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress " +
+			"marks and each е also as ё and ё as е) and the spellings whose " +
 			"forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
 			"web: apps/web/src/lib/offline/search.test.ts.",
-		"plain":        plains,
-		"spellings":    spellings,
-		"dictionaries": append(fixtureDictionaries(lines), map[string]any{"id": fixtureDeDict, "language": "de", "lines": lines[dictionarySubject(fixtureDeDict).String()]}),
-		"cases":        cases,
+		"plain":     plains,
+		"spellings": spellings,
+		"dictionaries": append(fixtureDictionaries(lines),
+			map[string]any{"id": fixtureDeDict, "language": "de", "lines": lines[dictionarySubject(fixtureDeDict).String()]},
+			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]}),
+		"cases": cases,
 	})
 }
 
@@ -203,6 +220,42 @@ func addGermanFixture(t *testing.T, w *world, lines map[string][]string) {
 		}
 	}
 	sub := dictionarySubject(fixtureDeDict)
+	w.build(sub)
+	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// fixtureRuDict is the Russian dictionary of the search fixture only (#709).
+const fixtureRuDict = 4
+
+// addRussianFixture writes a small Russian dictionary after the German one: bare written forms (ё kept) and the
+// stressed form as the reading type stress, as the ru-words pack has them (plan R2), and builds its offline file.
+func addRussianFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	w.dictionary(fixtureRuDict, "ru-fixture", "ru", "server", 0)
+	store := lexicon.Store{DB: w.db}
+	words := []struct {
+		key, form, stress, gloss string
+		pri                      int
+	}{
+		{"молоко", "молоко", "молоко́", "milk", 0},
+		{"ещё", "ещё", "ещё", "still", 0},
+		{"всё", "всё", "всё", "everything", 0},
+		{"все", "все", "все", "everyone", 0},
+		{"замок-1", "замок", "за́мок", "castle", 10},
+		{"замок-2", "замок", "замо́к", "lock", 20},
+		{"ёлка", "ёлка", "ёлка", "fir tree", 0},
+		{"еда", "еда", "еда́", "food", 0},
+	}
+	p := lang.For("ru")
+	for _, wd := range words {
+		le := &lexicon.Entry{Language: "ru", Kind: "word", Key: "w:" + wd.key, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},
+			Readings: []lexicon.Reading{{Type: "stress", Value: wd.stress, Plain: p.NormalizeReading("stress", wd.stress)}},
+			Senses:   []lexicon.Sense{{Glosses: []string{wd.gloss}}}}
+		if _, err := store.Put(context.Background(), le, fixtureRuDict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sub := dictionarySubject(fixtureRuDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
 }

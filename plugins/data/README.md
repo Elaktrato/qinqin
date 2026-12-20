@@ -300,3 +300,33 @@ they are removed (uninstall the dictionary, or delete the nine entries by hand);
 a re-import writes the words next to them.
 The pinyin plain form now also folds the syllabic nasals and ê (ń, ǹg, ế), so
 the stored search keys of such readings change: re-seed to refresh them.
+
+## Russian packs: one pair per pack, shared data language-only (#705)
+
+Russian (planned; `docs/superpowers/plans/2026-12-20-russian-plan.md`, `docs/sources.md`, "Russian") is the first
+language whose packs follow two rules from the start (owner, 2026-12-20):
+
+- **One language pair per dictionary pack.** A meaning pack holds the meanings of exactly one pair, ru→en
+  (`openrussian-en`, `enwiktionary-ru-en`) or ru→de (`openrussian-de`, `dewiktionary-ru-de`), and nothing else: no
+  stress, forms or grammar tags, no second meaning language. A sentence pack carries the translations of one
+  language (`ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de`), and a grammar pack explains in one language
+  (`ru-grammar` in English, `ru-grammar-de` in German).
+- **Shared data in language-only packs.** What every meaning language uses (the bare and stressed headword, part of
+  speech, gender, animacy, aspect and partner, the inflection tables, the form index, frequency, levels) is in `ru-*`
+  packs that carry no meanings: `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`. No
+  meaning pack repeats it; the meaning packs attach to these words by form and stressed reading.
+
+Manifests: every Russian pack states `"language": "ru"`. A language-only pack has no `glossLanguage`, and neither has
+an English one (English is the default); a German one states `"glossLanguage": "de"`. The licence keeps the source's:
+CC BY-SA 4.0 for the OpenRussian, Wiktionary, OpenCorpora and FrequencyWords packs, Tatoeba's CC BY 2.0 FR for the
+sentences, CC BY 4.0 for what qinqin writes.
+
+`remote-packs.tsv`: `go run ./tools/datapacks pack` writes the row from the manifest (never by hand), so a Russian
+row has language `ru` and gloss `-` (language-only or English; the column has no separate "no meanings") or `de`
+(German). The seed choice and `datapacks fetch --languages ru [--meanings de]` therefore bring the language-only and
+English packs with Russian, and the German packs only when German meanings are chosen.
+
+`node scripts/check-sources.mjs` checks this (rule l): each Russian pack is declared in `RUSSIAN_PACKS` with its kind,
+meaning language and licence; a pack under `plugins/data` or a pin row that breaks its kind, or a `ru` pack that is
+not declared, is a problem. A new Russian pack is added to `RUSSIAN_PACKS` and to `docs/sources.md`, "Russian", in
+the same change.
