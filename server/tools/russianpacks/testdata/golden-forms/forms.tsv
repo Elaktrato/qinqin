@@ -177,6 +177,55 @@
 маркёров	маркёр	noun	NOUN,accs,plur
 маркёрами	маркёр	noun	NOUN,ablt,plur
 маркёрах	маркёр	noun	NOUN,loct,plur
+феномен	феномен	noun	NOUN	феноме́н
+Варшава	Варшава	noun	NOUN	Варша́ва
+заведующая	заведующая	noun	NOUN	заве́дующая
+прощанье	прощанье	noun	NOUN
+Кишинёв	Кишинёв	noun	NOUN,nomn,sing
+Кишинёва	Кишинёв	noun	NOUN,gent,sing
+Кишинёву	Кишинёв	noun	NOUN,datv,sing
+Кишинёв	Кишинёв	noun	NOUN,accs,sing
+Кишинёвом	Кишинёв	noun	NOUN,ablt,sing
+Кишинёве	Кишинёв	noun	NOUN,loct,sing
+табличка	табличка	noun	NOUN,nomn,sing	табли́чка
+таблички	табличка	noun	NOUN,gent,sing	табли́чки
+табличке	табличка	noun	NOUN,datv,sing	табли́чке
+табличку	табличка	noun	NOUN,accs,sing	табли́чку
+табличкой	табличка	noun	NOUN,ablt,sing	табли́чкой
+табличкою	табличка	noun	NOUN,ablt,sing	табли́чкою
+табличке	табличка	noun	NOUN,loct,sing	табли́чке
+таблички	табличка	noun	NOUN,nomn,plur	табли́чки
+табличек	табличка	noun	NOUN,gent,plur	табли́чек
+табличкам	табличка	noun	NOUN,datv,plur	табли́чкам
+таблички	табличка	noun	NOUN,accs,plur	табли́чки
+табличками	табличка	noun	NOUN,ablt,plur	табли́чками
+табличках	табличка	noun	NOUN,loct,plur	табли́чках
+теплопрозрачность	теплопрозрачность	noun	NOUN	теплопрозра́чность
+ах	ах	noun	NOUN,nomn,sing
+аха	ах	noun	NOUN,gent,sing	а́ха
+аху	ах	noun	NOUN,datv,sing	а́ху
+ах	ах	noun	NOUN,accs,sing
+ахом	ах	noun	NOUN,ablt,sing	а́хом
+ахе	ах	noun	NOUN,loct,sing	а́хе
+ахи	ах	noun	NOUN,nomn,plur	а́хи
+ахов	ах	noun	NOUN,gent,plur	а́хов
+ахам	ах	noun	NOUN,datv,plur	а́хам
+ахи	ах	noun	NOUN,accs,plur	а́хи
+ахами	ах	noun	NOUN,ablt,plur	а́хами
+ахах	ах	noun	NOUN,loct,plur	а́хах
+захарова	захарова	noun	NOUN
+атлас	атлас	noun	NOUN,nomn,sing	а́тлас
+атласа	атлас	noun	NOUN,gent,sing	а́тласа
+атласу	атлас	noun	NOUN,datv,sing	а́тласу
+атлас	атлас	noun	NOUN,accs,sing	а́тлас
+атласом	атлас	noun	NOUN,ablt,sing	а́тласом
+атласе	атлас	noun	NOUN,loct,sing	а́тласе
+атласы	атлас	noun	NOUN,nomn,plur	а́тласы
+атласов	атлас	noun	NOUN,gent,plur	а́тласов
+атласам	атлас	noun	NOUN,datv,plur	а́тласам
+атласы	атлас	noun	NOUN,accs,plur	а́тласы
+атласами	атлас	noun	NOUN,ablt,plur	а́тласами
+атласах	атлас	noun	NOUN,loct,plur	а́тласах
 быть	быть	verb	INFN
 есть	быть	verb	VERB,pres,1per,sing
 есть	быть	verb	VERB,pres,2per,sing
@@ -334,6 +383,20 @@
 поднакопили	поднакопить	verb	VERB,past,plur	поднакопи́ли
 поднакопи	поднакопить	verb	VERB,impr,sing	поднакопи́
 поднакопите	поднакопить	verb	VERB,impr,plur	поднакопи́те
+планироваться	планироваться	verb	INFN
+вмешаться	вмешаться	verb	INFN	вмеша́ться
+вмешаюсь	вмешаться	verb	VERB,futr,1per,sing	вмеша́юсь
+вмешаешься	вмешаться	verb	VERB,futr,2per,sing	вмеша́ешься
+вмешается	вмешаться	verb	VERB,futr,3per,sing	вмеша́ется
+вмешаемся	вмешаться	verb	VERB,futr,1per,plur	вмеша́емся
+вмешаетесь	вмешаться	verb	VERB,futr,2per,plur	вмеша́етесь
+вмешаются	вмешаться	verb	VERB,futr,3per,plur	вмеша́ются
+вмешался	вмешаться	verb	VERB,past,masc,sing	вмеша́лся
+вмешалась	вмешаться	verb	VERB,past,femn,sing	вмеша́лась
+вмешалось	вмешаться	verb	VERB,past,neut,sing	вмеша́лось
+вмешались	вмешаться	verb	VERB,past,plur	вмеша́лись
+вмешайся	вмешаться	verb	VERB,impr,sing	вмеша́йся
+вмешайтесь	вмешаться	verb	VERB,impr,plur	вмеша́йтесь
 большой	большой	adjective	ADJF,nomn,masc,sing	большо́й
 большого	большой	adjective	ADJF,gent,masc,sing	большо́го
 большому	большой	adjective	ADJF,datv,masc,sing	большо́му
@@ -500,10 +563,106 @@
 главных	главный	adjective	ADJF,loct,plur	гла́вных
 главны	главный	adjective	ADJS,plur	гла́вны
 главнее	главный	adjective	COMP	главне́е
+сыскной	сыскной	adjective	ADJF
 и	и	other	
 за	за	other	
 ещё	ещё	other	
 давным-давно	давным-давно	other		давны́м-давно́
+безнадёжно	безнадёжно	other	
+дабы	дабы	other		да́бы
+ловко	ловко	other		ло́вко
+прощание	прощание	noun	NOUN,nomn,sing	проща́ние
+прощания	прощание	noun	NOUN,gent,sing	проща́ния
+прощанию	прощание	noun	NOUN,datv,sing	проща́нию
+прощание	прощание	noun	NOUN,accs,sing	проща́ние
+прощанием	прощание	noun	NOUN,ablt,sing	проща́нием
+прощании	прощание	noun	NOUN,loct,sing	проща́нии
+прощания	прощание	noun	NOUN,nomn,plur	проща́ния
+прощаний	прощание	noun	NOUN,gent,plur	проща́ний
+прощаниям	прощание	noun	NOUN,datv,plur	проща́ниям
+прощания	прощание	noun	NOUN,accs,plur	проща́ния
+прощаниями	прощание	noun	NOUN,ablt,plur	проща́ниями
+прощаниях	прощание	noun	NOUN,loct,plur	проща́ниях
+пылесос	пылесос	noun	NOUN,nomn,sing	пылесо́с
+пылесоса	пылесос	noun	NOUN,gent,sing	пылесо́са
+пылесосу	пылесос	noun	NOUN,datv,sing	пылесо́су
+пылесос	пылесос	noun	NOUN,accs,sing	пылесо́с
+пылесосом	пылесос	noun	NOUN,ablt,sing	пылесо́сом
+пылесосе	пылесос	noun	NOUN,loct,sing	пылесо́се
+пылесосы	пылесос	noun	NOUN,nomn,plur	пылесо́сы
+пылесосов	пылесос	noun	NOUN,gent,plur	пылесо́сов
+пылесосам	пылесос	noun	NOUN,datv,plur	пылесо́сам
+пылесосы	пылесос	noun	NOUN,accs,plur	пылесо́сы
+пылесосами	пылесос	noun	NOUN,ablt,plur	пылесо́сами
+пылесосах	пылесос	noun	NOUN,loct,plur	пылесо́сах
+пропылесосить	пропылесосить	verb	INFN	пропылесо́сить
+пропылесошу	пропылесосить	verb	VERB,futr,1per,sing	пропылесо́шу
+пропылесосишь	пропылесосить	verb	VERB,futr,2per,sing	пропылесо́сишь
+пропылесосит	пропылесосить	verb	VERB,futr,3per,sing	пропылесо́сит
+пропылесосим	пропылесосить	verb	VERB,futr,1per,plur	пропылесо́сим
+пропылесосите	пропылесосить	verb	VERB,futr,2per,plur	пропылесо́сите
+пропылесосят	пропылесосить	verb	VERB,futr,3per,plur	пропылесо́сят
+пропылесосил	пропылесосить	verb	VERB,past,masc,sing	пропылесо́сил
+пропылесосила	пропылесосить	verb	VERB,past,femn,sing	пропылесо́сила
+пропылесосило	пропылесосить	verb	VERB,past,neut,sing	пропылесо́сило
+пропылесосили	пропылесосить	verb	VERB,past,plur	пропылесо́сили
+пропылесось	пропылесосить	verb	VERB,impr,sing	пропылесо́сь
+пропылесосьте	пропылесосить	verb	VERB,impr,plur	пропылесо́сьте
+дождливый	дождливый	adjective	ADJF,nomn,masc,sing	дождли́вый
+дождливого	дождливый	adjective	ADJF,gent,masc,sing	дождли́вого
+дождливому	дождливый	adjective	ADJF,datv,masc,sing	дождли́вому
+дождливый	дождливый	adjective	ADJF,accs,masc,sing	дождли́вый
+дождливого	дождливый	adjective	ADJF,accs,masc,sing	дождли́вого
+дождливым	дождливый	adjective	ADJF,ablt,masc,sing	дождли́вым
+дождливом	дождливый	adjective	ADJF,loct,masc,sing	дождли́вом
+дождлив	дождливый	adjective	ADJS,masc,sing	дождли́в
+дождливая	дождливый	adjective	ADJF,nomn,femn,sing	дождли́вая
+дождливой	дождливый	adjective	ADJF,gent,femn,sing	дождли́вой
+дождливой	дождливый	adjective	ADJF,datv,femn,sing	дождли́вой
+дождливую	дождливый	adjective	ADJF,accs,femn,sing	дождли́вую
+дождливой	дождливый	adjective	ADJF,ablt,femn,sing	дождли́вой
+дождливой	дождливый	adjective	ADJF,loct,femn,sing	дождли́вой
+дождлива	дождливый	adjective	ADJS,femn,sing	дождли́ва
+дождливое	дождливый	adjective	ADJF,nomn,neut,sing	дождли́вое
+дождливого	дождливый	adjective	ADJF,gent,neut,sing	дождли́вого
+дождливому	дождливый	adjective	ADJF,datv,neut,sing	дождли́вому
+дождливое	дождливый	adjective	ADJF,accs,neut,sing	дождли́вое
+дождливым	дождливый	adjective	ADJF,ablt,neut,sing	дождли́вым
+дождливом	дождливый	adjective	ADJF,loct,neut,sing	дождли́вом
+дождливо	дождливый	adjective	ADJS,neut,sing	дождли́во
+дождливые	дождливый	adjective	ADJF,nomn,plur	дождли́вые
+дождливых	дождливый	adjective	ADJF,gent,plur	дождли́вых
+дождливым	дождливый	adjective	ADJF,datv,plur	дождли́вым
+дождливые	дождливый	adjective	ADJF,accs,plur	дождли́вые
+дождливых	дождливый	adjective	ADJF,accs,plur	дождли́вых
+дождливыми	дождливый	adjective	ADJF,ablt,plur	дождли́выми
+дождливых	дождливый	adjective	ADJF,loct,plur	дождли́вых
+дождливы	дождливый	adjective	ADJS,plur	дождли́вы
+дождливее	дождливый	adjective	COMP	дождли́вее
+дождливейший	дождливый	adjective	ADJF,Supr	дождли́вейший
+творог	творог	noun	NOUN	тво́ро́г
+столик	столик	noun	NOUN	сто́лик
+атлас	атлас	noun	NOUN	атла́с
+победить	победить	verb	INFN	победи́ть
+победил	победить	verb	VERB,past,masc,sing	победи́л
+победила	победить	verb	VERB,past,femn,sing	победи́ла
+победило	победить	verb	VERB,past,neut,sing	победи́ло
+победили	победить	verb	VERB,past,plur	победи́ли
+победи	победить	verb	VERB,impr,sing	победи́
+победите	победить	verb	VERB,impr,plur	победи́те
+вчера	вчера	other		вчера́
+сосулька	сосулька	noun	NOUN,nomn,sing	сосу́лька
+сосульки	сосулька	noun	NOUN,gent,sing	сосу́льки
+сосульке	сосулька	noun	NOUN,datv,sing	сосу́льке
+сосульку	сосулька	noun	NOUN,accs,sing	сосу́льку
+сосулькой	сосулька	noun	NOUN,ablt,sing	сосу́лькой
+сосульке	сосулька	noun	NOUN,loct,sing	сосу́льке
+сосульки	сосулька	noun	NOUN,nomn,plur	сосу́льки
+сосулек	сосулька	noun	NOUN,gent,plur	сосу́лек
+сосулькам	сосулька	noun	NOUN,datv,plur	сосу́лькам
+сосульки	сосулька	noun	NOUN,accs,plur	сосу́льки
+сосульками	сосулька	noun	NOUN,ablt,plur	сосу́льками
+сосульках	сосулька	noun	NOUN,loct,plur	сосу́льках
 ёж	ёж	noun	NOUN,sing,nomn
 ежа	ёж	noun	NOUN,sing,gent
 ежами	ёж	noun	NOUN,plur,ablt

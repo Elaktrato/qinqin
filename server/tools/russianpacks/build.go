@@ -15,6 +15,7 @@ import (
 
 type buildConfig struct {
 	openRussian, version, out, pin, overrides string
+	enWiktionary, deWiktionary                string // the Wiktionary extracts (#717), optional
 }
 
 // pinFile is pin.json: the export's repository, commit, date and file hashes.
@@ -72,6 +73,13 @@ func build(c buildConfig, out io.Writer) error {
 	}
 	st := buildStats{skipped: map[string]int{}, skippedExamples: map[string][]string{}}
 	words := readWords(rows, ov, &st)
+	wk, err := newWikt(c, ov)
+	if err != nil {
+		return err
+	}
+	if wk != nil {
+		wk.fillStress(words, ov)
+	}
 	lines := dictionary(words, &st)
 	var en, de meaningStats
 	enLines := meanings(words, "translations_en", &en)
@@ -79,12 +87,23 @@ func build(c buildConfig, out io.Writer) error {
 	src := source{commit: pin.Commit, exportDate: pin.ExportDate}
 
 	report := buildReport(c, pin, rs, st, en, de)
+	if wk != nil {
+		if err := wk.prepare(words, map[string][]glossLine{"en": enLines, "de": deLines}); err != nil {
+			return err
+		}
+		report += wk.report()
+	}
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
 	}
 	inputs := "Input: " + pin.Repository + " at commit " + pin.Commit + " (export of " + pin.ExportDate + "), every file checked against its SHA-256 in server/tools/russianpacks/pin.json"
 	wm := wordsManifest(c.version, src, st.overrides > 0)
+	wordsNotes := []string{inputs, fmt.Sprintf("%d words; stress corrections from the teacher review: %d (server/tools/russianpacks/stress-overrides.tsv)", st.words, st.overrides)}
+	if wk != nil {
+		wm = wk.withStressCredit(wm)
+		wordsNotes = append(wordsNotes, wk.inputs()...)
+	}
 	data, err := entriesFile(lines)
 	if err != nil {
 		return err
@@ -92,7 +111,7 @@ func build(c buildConfig, out io.Writer) error {
 	if err := writePack(filepath.Join(c.out, idWords), wm, map[string][]byte{
 		"dictionary.json": data,
 		"LICENSE":         []byte(bySALicence("the Russian words, stress marks, grammar and inflection tables in this directory (dictionary.json), from OpenRussian's export (" + exportURL + ").")),
-		"ATTRIBUTION.md":  []byte(attribution(wm, inputs, fmt.Sprintf("%d words; stress corrections from the teacher review: %d (server/tools/russianpacks/stress-overrides.tsv)", st.words, st.overrides))),
+		"ATTRIBUTION.md":  []byte(attribution(wm, wordsNotes...)),
 	}); err != nil {
 		return err
 	}
@@ -114,6 +133,11 @@ func build(c buildConfig, out io.Writer) error {
 			"LICENSE":        []byte(bySALicence("the " + p.language + " meanings of Russian words in this directory (glosses.json), from OpenRussian's export (" + exportURL + ").")),
 			"ATTRIBUTION.md": []byte(attribution(m, inputs, fmt.Sprintf("%d words with %d senses", p.st.words, p.st.senses))),
 		}); err != nil {
+			return err
+		}
+	}
+	if wk != nil {
+		if err := wk.write(c); err != nil {
 			return err
 		}
 	}

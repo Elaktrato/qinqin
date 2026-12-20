@@ -623,9 +623,9 @@ never pinned.
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 (built, see below) |
-| **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extract of English Wiktionary, `kaikki.org/dictionary/Russian/` | R4 #717 |
-| **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 |
-| **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 |
+| **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
+| **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
+| **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
@@ -663,11 +663,51 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
 - **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
   export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
 
+**Built: `ru-words-wiktionary`, `enwiktionary-ru-en`, `dewiktionary-ru-de`, and the stress fill-in of `ru-words` (R4, #717)**
+
+The same tool and workflow, given kaikki.org's extracts of English Wiktionary (`kaikki.org/dictionary/Russian/`) and
+German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-packs` workflow downloads.
+
+- **Licence at download time.** The workflow reads English Wiktionary's `Wiktionary:Copyrights` and German Wiktionary's
+  `Wiktionary:Lizenzbestimmungen` pages when it downloads the extracts and stops unless they name CC BY-SA; it writes
+  the lines that name the licence, kaikki.org's page text, each extract's URL, size, SHA-256 and the date into the job
+  summary and the report artifact (`licence-*.txt`). The packs are CC BY-SA 4.0 (Wiktionary's text is CC BY-SA 4.0 and
+  GFDL; qinqin uses CC BY-SA 4.0, as for `wiktionary-pitch` and `dewiktionary-hr`), ship its legal code as `LICENSE`
+  and name the extracts with their SHA-256 in `ATTRIBUTION.md`.
+- **Stress for the export's unmarked words.** An export word of several vowels without a stress mark or ё (about
+  2,900) takes the stress Wiktionary's lemma entries of its spelling and part of speech give, when every Wiktionary
+  that has such lemmas gives the same one; when they disagree or one gives several, the word stays unmarked. It takes
+  the lemma's ё and capital (кишинев → Кишинёв); a place name only when no Wiktionary has a common word of that
+  spelling, surnames never. Inflected-form and "alternative form" pages are never used, and the teacher review's
+  corrections are never replaced. `ru-words` then credits Wiktionary in its manifest and `ATTRIBUTION.md`; every word
+  filled in is listed in the build's `stress-filled.tsv` with the kind of fill and the meanings, and a teacher reads it
+  before the packs are pinned (`server/tools/russianpacks/REVIEW.md`, round 4).
+- **Meanings for words without one in the pair.** `enwiktionary-ru-en` gives English Wiktionary's senses to the
+  `ru-words` words `openrussian-en` has no meaning for, and to the `ru-words-wiktionary` words; `dewiktionary-ru-de`
+  the same from German Wiktionary for `openrussian-de`. A meaning the export already gives a word in that language is
+  never repeated, a word whose stress is known takes only the lemma of the same stress (за́мок and замо́к apart), a
+  word Wiktionary gives several stresses for gets none, and each sense is Wiktionary's gloss as written (German
+  Wiktionary's labels quoted in front of it). Left out: German senses that describe rather than translate (more than
+  four words), and "diminutive of …" senses of a lemma that has others.
+- **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks
+  (атла́с next to а́тлас), with their stress, part of speech, gender, animacy, aspect and partner, declension,
+  conjugation and comparison in the `ru-words` shapes; no names, no inflected forms, no spelling the teacher review
+  removed, no lemma whose every sense is labelled obsolete, archaic, dialectal, vulgar, offensive or slang, no
+  participles. The build stops if one would repeat an export word.
+- **`gaps.tsv`**: the words among the first 2,000 of each export file (the export lists each part of speech most
+  frequent first) still without a meaning in a pair, with their meanings in the other language, and the lines the
+  next review reads (surnames, mismatches, other parts of speech, homographs, alternative forms, German descriptions,
+  diminutive-only words, added homographs).
+- **Test data.** `server/tools/russianpacks/testdata/kaikki/` holds hand-made lines in the two extracts' formats
+  (written for the tests, not copied from Wiktionary).
+- **Teacher review.** The rules and their output on the test data were reviewed by agents acting as native Russian
+  teachers (`server/tools/russianpacks/REVIEW.md`, round 4).
+
 **Built: `ru-forms` (R3, #716)**
 
-`server/tools/russianpacks forms` builds the form index in the same workflow, after `ru-words`.
+`server/tools/russianpacks forms` builds the form index in the same workflow, after `ru-words` and `ru-words-wiktionary`.
 
-- **Input.** The `ru-words` pack the build just wrote (every table cell: a form, its stress and its place in the
+- **Input.** The `ru-words` and `ru-words-wiktionary` packs the build just wrote (every table cell: a form, its stress and its place in the
   table, written as OpenCorpora's grammemes, and the word itself where no cell gives it), and OpenCorpora's
   `dict.opcorpora.xml.bz2` from `https://opencorpora.org/files/export/dict/`, downloaded by the workflow with the
   downloads page and the CC BY-SA 3.0 legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). OpenCorpora
@@ -675,12 +715,12 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
   the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`); the release zip is what `remote-packs.tsv` pins.
 - **Licence at pin time.** The build quotes the downloads page's statement in the report and the pack's credits and
   joins OpenCorpora only when it reads CC BY-SA 3.0 (a link to the licence or its name with the version); otherwise
-  the pack holds OpenRussian's forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
+  the pack holds the word packs' forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
   4.0, its `LICENSE` holds both legal codes and its credit names OpenCorpora with CC BY-SA 3.0.
 - **What the build does.** OpenCorpora's linked lemmas are joined as pymorphy2 joins them (a verb's finite forms,
   participles and gerunds under its infinitive; an adjective's short forms, comparatives and superlatives under its
   full form); a root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
-  with dots) and a form OpenRussian gives already (form, lemma and part of speech) are left out; proper names get
+  with dots) and a form the word packs give already (form, lemma and part of speech) are left out; proper names get
   their capital back; a pronoun-adjective (мой, весь) is filed as `other`, as OpenRussian files it. Nothing else is
   changed; the counts are in `REPORT-forms.md`.
 - **Test data.** `server/tools/russianpacks/testdata/opencorpora/` is a hand-made file in OpenCorpora's XML format
@@ -697,9 +737,9 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 | **OpenRussian live database** (TogetherDB `russian3`, linked from that README) | **Used if its licence reads the same**: rank and A1–C2 levels for `ru-levels` (not in the GitHub export) | To be read at export time by the owner (the README's licence covers "the dictionary data"; the database page and openrussian.org's terms are not reachable from the cloud) | https://app.togetherdb.com/db/o9puugtgtauo1ih5/russian3/words | to be read at pin time |
 | **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/ru/ru_full.txt` (28,999,417 bytes, blob `30ab2d6397e9df9dcf8cf16b9e82355cd9a039bd`) | **Used**: `ru-frequency` (OpenSubtitles 2018) | README: "MIT License for code. CC-by-sa-4.0 for content." (`LICENSE` is the MIT text, for the code) | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
 | **OpenCorpora** dictionary (`dict.opcorpora.xml`) | **Used**: `ru-forms` (≈400k lemmas, ≈5M forms with grammemes) | CC BY-SA 3.0 as the project states it (owner, 2026-12-20, #706); which 3.0 (Unported or a port) to be read on the downloads page at pin time. The engine's GitHub repository is GPL-2.0 (`LICENSE`, read 2026-12-20); that covers its code, not the dictionary | https://opencorpora.org/?page=downloads | to be read at pin time |
-| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | to be read at pin time |
-| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | to be read at pin time |
-| **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
+| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en`, the stress fill-in of `ru-words` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | read by the `russian-packs` workflow at each download (Wiktionary's licence page must name CC BY-SA) |
+| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` and the stress of `ru-words` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | read by the `russian-packs` workflow at each download (the same check) |
+| **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field; not needed by R4 so far (the plan's ruling R4.8) | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
 | **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | to be read at pin time |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
 | **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |

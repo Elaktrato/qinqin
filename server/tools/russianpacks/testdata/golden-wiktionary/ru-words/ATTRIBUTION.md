@@ -1,0 +1,11 @@
+# Russian words (OpenRussian)
+
+Russian words with their stress, part of speech, gender, animacy, aspect and aspect partners, and their declension and conjugation tables, from [OpenRussian](https://en.openrussian.org)'s published export ([https://github.com/Badestrand/russian-dictionary](https://github.com/Badestrand/russian-dictionary), 2020-09-09), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). This pack holds no meanings: the meaning packs of one language each (openrussian-en, openrussian-de) add them. qinqin converted the stress marks to accents and left out forms the export marks as rare or that are not Russian letters; the conversion was made automatically and may contain errors. Stress marks the qinqin project corrected were reviewed by agents acting as native-speaker teachers of Russian, not yet by a person. The stress of 7 words the export leaves unmarked comes from English or German Wiktionary (via [kaikki.org](https://kaikki.org)), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), where Wiktionary's lemmas of that spelling give one stress.
+
+- Licence: CC BY-SA 4.0 (see LICENSE)
+- Credit: OpenRussian.org (https://en.openrussian.org) and its contributors; the export https://github.com/Badestrand/russian-dictionary at commit 50e210c (2020-09-09); stress of 7 words: Wiktionary contributors (English Wiktionary, https://en.wiktionary.org, and German Wiktionary, https://de.wiktionary.org), extracted by kaikki.org (https://kaikki.org, wiktextract)
+- Input: https://github.com/Badestrand/russian-dictionary at commit 50e210c4803237779cb562bc1abcea529066031c (export of 2020-09-09), every file checked against its SHA-256 in server/tools/russianpacks/pin.json
+- 55 words; stress corrections from the teacher review: 1 (server/tools/russianpacks/stress-overrides.tsv)
+- Input: enwiktionary-Russian.jsonl, kaikki.org's extract of English Wiktionary (https://kaikki.org/dictionary/Russian/; 16571 bytes, sha256 b9de53bef8f5207327a6276063d92883c69fdbe3eddbb155e15d3bda6ca38544)
+- Input: dewiktionary-Russisch.jsonl, kaikki.org's extract of German Wiktionary (https://kaikki.org/dewiktionary/Russisch/; 4090 bytes, sha256 2819468a31f08d5af760031414be11a80ef2d6a3985fe0eb0b1a91c9c33dca94)
+- Built by server/tools/russianpacks (docs/wiki/Data-and-licences.md).

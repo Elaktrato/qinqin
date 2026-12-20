@@ -26,14 +26,16 @@ const (
 	sampleBySA3     = "testdata/opencorpora/by-sa-3.0.txt"
 )
 
-// buildFormsSample builds the sample's ru-words, then ru-forms from it with
-// the extra flags; it returns the output directory and the log.
+// buildFormsSample builds the sample's ru-words and ru-words-wiktionary,
+// then ru-forms from them with the extra flags; it returns the output
+// directory and the log.
 func buildFormsSample(t *testing.T, extra ...string) (string, string) {
 	t.Helper()
-	words, _ := buildSample(t, sampleOverrides)
+	words, _ := buildWiktionary(t, sampleEnWikt, sampleDeWikt)
 	out := filepath.Join(t.TempDir(), "forms")
 	var log bytes.Buffer
-	args := append([]string{"forms", "--words", filepath.Join(words, idWords), "--version", "openrussian@50e210c", "--out", out}, extra...)
+	args := append([]string{"forms", "--words", filepath.Join(words, idWords), "--words", filepath.Join(words, idWordsWikt),
+		"--version", "openrussian@50e210c", "--out", out}, extra...)
 	if err := run(args, &log); err != nil {
 		t.Fatalf("forms: %v\n%s", err, log.String())
 	}
@@ -135,7 +137,7 @@ func TestFormsRows(t *testing.T) {
 			t.Errorf("a line with %q", unwanted)
 		}
 	}
-	for _, want := range []string{"revision 417150", "rows OpenRussian gives already (form, lemma and part of speech): 11",
+	for _, want := range []string{"revision 417150", "rows the words packs give already (form, lemma and part of speech): 11",
 		"a verb form without its infinitive, or no part of speech: 1 (бежим)", "not one word of letters: 1 (т.е.)"} {
 		if !strings.Contains(report, want) {
 			t.Errorf("report lacks %q:\n%s", want, report)
@@ -164,16 +166,16 @@ func TestFormsWithoutBySAStatement(t *testing.T) {
 // leads to its lemma through them: людьми to человек, шла to идти.
 func TestFormsInstallAndLookUp(t *testing.T) {
 	t.Cleanup(func() { lemmaforms.SetLive() })
-	words, _ := buildSample(t, sampleOverrides)
+	words, _ := buildWiktionary(t, sampleEnWikt, sampleDeWikt)
 	out := filepath.Join(t.TempDir(), "forms")
 	var log bytes.Buffer
-	if err := run([]string{"forms", "--words", filepath.Join(words, idWords), "--version", "v", "--out", out,
+	if err := run([]string{"forms", "--words", filepath.Join(words, idWords), "--words", filepath.Join(words, idWordsWikt), "--version", "v", "--out", out,
 		"--opencorpora", sampleOC, "--opencorpora-statement", sampleStatement, "--by-sa-3", sampleBySA3}, &log); err != nil {
 		t.Fatal(err)
 	}
 	sqlDB := dbtest.Open(t)
 	ctx := context.Background()
-	for _, dir := range []string{filepath.Join(words, idWords), filepath.Join(words, idMeaningEN)} {
+	for _, dir := range []string{filepath.Join(words, idWords), filepath.Join(words, idWordsWikt), filepath.Join(words, idMeaningEN)} {
 		p, err := pack.LoadPack(dir)
 		if err != nil {
 			t.Fatal(err)
