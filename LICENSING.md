@@ -238,6 +238,16 @@ The gloss packs give a dictionary's meanings in a language other than English (`
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
 
+### Portuguese data (#732): CC BY-SA 4.0
+
+The first Portuguese pack, `pt-frequency` (#737), is built by `server/tools/ptfrequency` and becomes a remote pack once
+the maintainer pins it; nothing Portuguese is bundled in the binary, the web build or the APK. The plan's P0 (#734)
+adds the other packs here.
+
+| Packs | Licence | From |
+|---|---|---|
+| `pt-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words` (Wiktionary, CC BY-SA 4.0) |
+
 ### Russian data (planned, #705): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 Nothing Russian is bundled yet; the packs are planned in `docs/superpowers/plans/2026-12-20-russian-plan.md` and

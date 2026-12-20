@@ -12,6 +12,7 @@ import {
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
 	RUSSIAN_PACKS,
+	PORTUGUESE_PACKS,
 	checkSources,
 	docPackIds,
 	noticeProblems
@@ -845,4 +846,56 @@ test('rule l: a local-only Russian pack is never pinned as a remote pack', () =>
 		'# id\n' + ['commons-audio-ru', '1', '1', 'x', 'y', 'ru', '-'].join('\t') + '\n'
 	);
 	assert.match(checkSources(root).join('\n'), /commons-audio-ru: a local-only pack is never pinned/);
+});
+
+// ---- Rule m: the Portuguese packs (#732, #737) ----
+
+const ptManifest = (id, extra = {}) => ({
+	id,
+	language: 'pt',
+	license: 'CC BY-SA 4.0',
+	attribution: 'FrequencyWords',
+	...extra
+});
+
+test('rule m: the real docs/sources.md names every declared Portuguese pack in its Portuguese section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Portuguese/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Portuguese" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Portuguese section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule m: a Portuguese pack follows its kind; an undeclared one, a meaning language or a lost licence is reported', () => {
+	const ok = okPacks();
+	ok['plugins/data/pt-frequency'] = ptManifest('pt-frequency');
+	assert.deepEqual(checkSources(repo(ok, ruDoc(['pt-frequency']))), []);
+	const p = okPacks();
+	p['plugins/data/pt-other'] = ptManifest('pt-other');
+	p['plugins/data/pt-frequency'] = ptManifest('pt-frequency', { glossLanguage: 'en', license: 'CC BY 4.0' });
+	const out = checkSources(repo(p, ruDoc(['pt-other', 'pt-frequency']))).join('\n');
+	assert.match(out, /pt-other: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+	assert.match(out, /pt-frequency: a language-only Portuguese pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /pt-frequency: the licence must keep CC BY-SA 4\.0/);
+});
+
+test('rule m: remote-packs.tsv pins Portuguese packs with language pt and gloss -', () => {
+	const p = okPacks();
+	p['plugins/data/pt-frequency'] = ptManifest('pt-frequency');
+	p['plugins/data/pt-oops'] = ptManifest('pt-oops');
+	const root = repo(p, ruDoc(['pt-frequency', 'pt-oops']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\tversion\n' + [row('pt-frequency', 'pt', 'de'), row('pt-oops', 'pt', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /remote-packs\.tsv: pt-frequency: gloss must be "-", got "de"/);
+	assert.match(out, /remote-packs\.tsv: pt-oops: a Portuguese pack .* not in PORTUGUESE_PACKS/);
 });

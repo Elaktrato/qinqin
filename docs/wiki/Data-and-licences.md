@@ -204,6 +204,34 @@ from `server/` (with a clone at the pinned commit):
 go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs
 ```
 
+## Portuguese
+
+European Portuguese is a study language (#732); its packs follow the Russian rules (one language pair per meaning pack,
+shared data in language-only packs). The first one:
+
+- `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
+  FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
+  `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
+  `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
+  spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
+  `server/tools/ptfrequency/` (`stoplist.tsv`, `spellings.tsv`, `brazilian.tsv`), with the teacher review in
+  `REVIEW.md` beside them; the list itself is never edited.
+
+**Building it** (maintainers), after `pt-words` is built (the `portuguese-packs` workflow, P2 #736): download the list
+at the pinned commit and run, from `server/`:
+
+```sh
+curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
+go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+```
+
+The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
+decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
+`/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
+[Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".
@@ -315,7 +343,7 @@ The Sources page is public because the CTI Legal Notice asks that the source be 
 - **Core**: material built into the app itself, shared by several features, is listed once in `apps/web/src/lib/sources/coreCredits.ts`. A licence text that ships with the app goes into `apps/web/static/` and is named in the credit's `licenseTexts`.
 - **Natural voice** (`/sources#sources-speech`): the speech packs the server speaks with (from `GET /api/speech`, for a signed-in visitor) and the models, front ends and engine behind them, listed in `speechCredits` in `apps/web/src/lib/sources/coreCredits.ts`. A test keeps that list and the "Speech packs" section of `docs/sources.md` naming the same credits.
 
-**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` declares it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
+**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian and Portuguese pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` and `PORTUGUESE_PACKS` declare it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
 
 ## Related
 

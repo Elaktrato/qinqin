@@ -702,6 +702,43 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
    German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
 
+## Portuguese (European, #732)
+
+The packs that make European Portuguese a study language (`docs/superpowers/plans/2026-12-20-portuguese-plan.md`). The
+plan's P0 (#734) records every source of its §3 here; this section starts with the first pack built. Unclear-licence
+data is never bundled. The same two rules as for Russian apply: one language pair per meaning pack, and shared data
+(frequency among it) in `pt-*` packs that carry no meanings.
+
+`node scripts/check-sources.mjs` holds the Portuguese packs to rule m (`PORTUGUESE_PACKS`), as rule l does the Russian
+ones: once a pack with `"language": "pt"` is under `plugins/data` or pinned in `remote-packs.tsv`, it is declared there
+with its kind, has no `glossLanguage` when it is language-only, pins gloss `-`, and keeps its licence.
+
+**Packs**
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
+|---|---|---|---|---|---|
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of `pt-words` headwords (each listed form's count added to every word it is a form of; pre-1990 spellings to today's word, verbs with clitics to the verb); gives the Top 500/1000/2000 decks, which skip words marked Brazilian or pre-1990 | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+
+**Built by `server/tools/ptfrequency` (P5a, #737)**
+
+- **Input.** FrequencyWords' `pt_full.txt` at the commit below, size and SHA-256 in `server/tools/ptfrequency/pin.json`
+  (the build refuses another file), and the `pt-words` pack (P2, #736) for the words and their tables.
+- **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
+  of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
+  acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
+  none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
+  `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
+  Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
+**Sources**
+
+| Source | Use | Licence (as read) | URL | Read |
+|---|---|---|---|---|
+| **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).

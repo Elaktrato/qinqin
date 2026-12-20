@@ -1,0 +1,10 @@
+{
+  "id": "pt-words",
+  "name": "Portuguese words (test)",
+  "version": "test",
+  "type": "dictionary",
+  "language": "pt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "test",
+  "format": "json"
+}

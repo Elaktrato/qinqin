@@ -55,6 +55,7 @@
 //      RUSSIAN_PACKS, and its manifest and pin row follow its kind: one meaning language per pack (a
 //      language-only pack has no "glossLanguage" and pins gloss "-"; a German one has "de" in both), its licence
 //      keeps the source's licence, and a local-only pack is never pinned.
+//   m. the Portuguese packs (#732, PORTUGUESE_PACKS): rule l's checks for a pack with "language": "pt".
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -415,27 +416,47 @@ function remoteRows(root) {
 		.map((f) => [f[0], f[5] ?? '', f[6] ?? '']);
 }
 
+// ---- Rule m: the Portuguese packs (#732) ----
+
 /**
- * russianProblems checks rule l. manifests maps the id of each pack under plugins/data to [dir, manifest].
+ * The Portuguese packs (docs/superpowers/plans/2026-12-20-portuguese-plan.md, §4), declared as RUSSIAN_PACKS are
+ * (rule m, the same checks as rule l). P0 (#734) declares the others as it records their sources.
  */
-function russianProblems(root, manifests) {
+export const PORTUGUESE_PACKS = {
+	'pt-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' }
+};
+
+/** The languages whose packs are declared (rules l and m): code, the language's name, its declarations, its section. */
+const DECLARED_LANGUAGES = [
+	{ code: 'ru', name: 'Russian', packs: RUSSIAN_PACKS, table: 'RUSSIAN_PACKS', section: 'Russian' },
+	{ code: 'pt', name: 'Portuguese', packs: PORTUGUESE_PACKS, table: 'PORTUGUESE_PACKS', section: 'Portuguese (European, #732)' }
+];
+
+/**
+ * declaredProblems checks rules l and m. manifests maps the id of each pack under plugins/data to [dir, manifest].
+ */
+function declaredProblems(root, manifests) {
+	return DECLARED_LANGUAGES.flatMap((l) => languageProblems(root, manifests, l));
+}
+
+/** languageProblems checks one declared language's packs (rule l for ru, m for pt). */
+function languageProblems(root, manifests, { code, name, packs, table, section }) {
 	const problems = [];
-	const undeclared =
-		'a Russian pack ("language": "ru") that is not in RUSSIAN_PACKS (scripts/check-sources.mjs); declare its kind, meaning language and licence there and in docs/sources.md, "Russian"';
+	const undeclared = `a ${name} pack ("language": "${code}") that is not in ${table} (scripts/check-sources.mjs); declare its kind, meaning language and licence there and in docs/sources.md, "${section}"`;
 	for (const [id, [rel, m]] of manifests) {
-		const declared = RUSSIAN_PACKS[id];
+		const declared = packs[id];
 		if (!declared) {
-			if (m.language === 'ru' && m.type !== 'font') problems.push(`${rel}/manifest.json: ${id}: ${undeclared}`);
+			if (m.language === code && m.type !== 'font') problems.push(`${rel}/manifest.json: ${id}: ${undeclared}`);
 			continue;
 		}
 		const where = `${rel}/manifest.json: ${id}`;
-		if (m.language !== 'ru') problems.push(`${where}: a Russian pack must state "language": "ru"`);
+		if (m.language !== code) problems.push(`${where}: a ${name} pack must state "language": "${code}"`);
 		const gloss = m.glossLanguage;
 		// A project pack in German (the German grammar) may leave "glossLanguage" out: it then comes with every choice.
 		const unmarkedProject = declared.kind === 'project' && gloss === undefined;
 		if (declared.kind === 'language') {
 			if (gloss !== undefined)
-				problems.push(`${where}: a language-only Russian pack has no meanings, so no "glossLanguage"`);
+				problems.push(`${where}: a language-only ${name} pack has no meanings, so no "glossLanguage"`);
 		} else if (declared.gloss === 'en') {
 			if (gloss !== undefined && gloss !== 'en')
 				problems.push(`${where}: one language pair per pack: "glossLanguage" must be absent (English)`);
@@ -449,17 +470,17 @@ function russianProblems(root, manifests) {
 			problems.push(`${where}: the licence must keep ${declared.licence}, got ${JSON.stringify(m.license)}`);
 	}
 	for (const [id, language, gloss] of remoteRows(root)) {
-		const declared = RUSSIAN_PACKS[id];
+		const declared = packs[id];
 		const where = `plugins/data/remote-packs.tsv: ${id}`;
 		if (!declared) {
-			if (language === 'ru') problems.push(`${where}: ${undeclared}`);
+			if (language === code) problems.push(`${where}: ${undeclared}`);
 			continue;
 		}
 		if (declared.kind === 'local') {
 			problems.push(`${where}: a local-only pack is never pinned as a remote pack`);
 			continue;
 		}
-		if (language !== 'ru') problems.push(`${where}: language must be "ru", got "${language}"`);
+		if (language !== code) problems.push(`${where}: language must be "${code}", got "${language}"`);
 		const want = declared.gloss === 'en' ? '-' : declared.gloss;
 		if (gloss !== want) problems.push(`${where}: gloss must be "${want}", got "${gloss}"`);
 	}
@@ -747,7 +768,7 @@ export function checkSources(root) {
 	const bundled = new Map(); // manifest id -> dir (plugins/data)
 	const versions = new Map(); // manifest id -> version (plugins/data)
 	const fonts = new Map(); // manifest id -> [dir, manifest] of a font pack (plugins/data)
-	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS, ...Object.keys(RUSSIAN_PACKS)]);
+	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS, ...Object.keys(RUSSIAN_PACKS), ...Object.keys(PORTUGUESE_PACKS)]);
 	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
 	for (const base of ['plugins/data', 'plugins/samples', BUILTIN_THEMES]) {
@@ -848,7 +869,7 @@ export function checkSources(root) {
 	problems.push(...fontProblems(root, doc));
 	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));
-	problems.push(...russianProblems(root, manifests));
+	problems.push(...declaredProblems(root, manifests));
 	for (const id of docPackIds(doc)) {
 		if (!known.has(id)) {
 			problems.push(
