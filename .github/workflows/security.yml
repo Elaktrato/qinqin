@@ -4,8 +4,9 @@ name: security
 # advisories appear without a commit) and by hand:
 # - go: the module downloads match go.sum (go mod verify); govulncheck fails on any vulnerability with a call path
 #   from qinqin's code; the licences of every Go dependency against the project's rule.
-# - npm (web and add-on, Android shell, font tools): install from the lockfile without install scripts, check the
-#   registry signatures and provenance (npm audit signatures), fail on high and critical advisories, check licences.
+# - npm (web and add-on, Android shell, font tools, the Firefox signing tool): install from the lockfile without
+#   install scripts, check the registry signatures and provenance (npm audit signatures), fail on high and critical
+#   advisories, check licences.
 # - gradle-wrapper: the committed gradle-wrapper.jar is an official Gradle release.
 # - image: the Docker image (on a pull request only when it changes what goes into the image, #416), built without
 #   the data downloads (WITH_AUDIO/IMAGES/KANJIVG=0: data, not software), scanned by Trivy (owner decision); HIGH
@@ -84,8 +85,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # apps/web's lockfile also builds the browser add-on (apps/extension has no dependencies of its own).
-        dir: [apps/web, apps/android, scripts/fonts]
+        # apps/web's lockfile also builds the browser add-on (apps/extension has no dependencies of its own);
+        # scripts/addon-sign holds web-ext, which signs the Firefox add-on (addon-sign.yml, #754).
+        dir: [apps/web, apps/android, scripts/fonts, scripts/addon-sign]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

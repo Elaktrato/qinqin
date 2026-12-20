@@ -83,6 +83,19 @@ test('the frame is web-accessible in both, behind a per-session URL in Chromium;
 	assert.deepEqual(firefox.web_accessible_resources, [{ resources: ['frame.html', 'assets/*'], matches: ['<all_urls>'] }], 'Firefox knows no use_dynamic_url (its origin is per installation)');
 });
 
+test('Firefox updates the signed add-on from the newest release’s update manifest; Chromium names none (#754)', () => {
+	const firefox = manifestFor(template, 'firefox', '0.9.0');
+	assert.equal(
+		firefox.browser_specific_settings.gecko.update_url,
+		'https://github.com/Elaktrato/qinqin/releases/latest/download/updates.json'
+	);
+	assert.equal(firefox.browser_specific_settings.gecko.id, 'lookup-addon@qinqin', 'the id AMO signs; it never changes');
+	assert.equal(manifestFor(template, 'chromium', '0.9.0').update_url, undefined, 'an unpacked Chromium add-on is not updated');
+	// AMO signs a new add-on only with Firefox's data consent declaration (addons-linter's
+	// MISSING_DATA_COLLECTION_PERMISSIONS): the sentence pointed at goes to the server the person chose.
+	assert.deepEqual(firefox.browser_specific_settings.gecko.data_collection_permissions, { required: ['websiteContent'] });
+});
+
 test('both browsers open the toolbar panel from the add-on’s button (#372)', () => {
 	for (const browser of BROWSERS) {
 		const m = manifestFor(template, browser, '0.9.0');
