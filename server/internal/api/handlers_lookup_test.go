@@ -15,8 +15,8 @@ import (
 	"qinqin/internal/dict"
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
-	"qinqin/internal/levels"
 	"qinqin/internal/lemmaforms"
+	"qinqin/internal/levels"
 	"qinqin/internal/pack"
 )
 
