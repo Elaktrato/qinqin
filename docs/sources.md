@@ -199,8 +199,8 @@ layout facts (Korean 2-set, Russian ЙЦУКЕН). The Sources page lists them u
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
 
-- **KanjiVG** (kana stroke order): CC BY-SA **3.0** (project README and `COPYING`), below the project's usual
-  floor of CC BY-SA 4.0. The owner accepted it on 2026-11-26: the `kanjivg-strokes` pack (see "Stroke-order data")
+- **KanjiVG** (kana stroke order): CC BY-SA **3.0** (project README and `COPYING`). The owner accepted
+  it on 2026-11-26, before CC BY-SA 3.0 was accepted in general (2026-12-20, `LICENSING.md`): the `kanjivg-strokes` pack (see "Stroke-order data")
   gives the kana trainer its write mode, and `kanjivg-components` stays.
 - **Lingua Libre / Wikimedia Commons** (sound recordings): the licence is per file (often CC BY-SA 4.0, some
   CC BY-SA 3.0 or CC0). Nothing was downloaded; each file would have to be checked at download time. The trainer
@@ -618,7 +618,8 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).
-Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
+Only CC BY-SA 3.0 or 4.0, or more permissive, data with clear notices is bundled (3.0 accepted in general on
+2026-12-20, `LICENSING.md`).
 
 - **UniDic** (NINJAL, © The UniDic Consortium): **bundled** as `unidic-pitch`. Read in the `unidic-lite` 1.0.8 sdist
   on PyPI (SHA-256 `db9d4572d9fdd4d00a97949d4b0741ec480ee05a7e7e2e32f547500dae27b245`, UniDic 2.1.2):
