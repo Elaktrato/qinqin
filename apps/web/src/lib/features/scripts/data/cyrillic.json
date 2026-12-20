@@ -95,8 +95,8 @@
 					"key": "T",
 					"phonetic": "E",
 					"note": {
-						"en": "Sounds like ye in yes; after a consonant it softens it and sounds like e.",
-						"de": "Klingt wie je in jetzt; nach einem Konsonanten macht es ihn weich und klingt wie e."
+						"en": "Sounds like ye in yes; after a consonant it softens it and sounds like e (except after ж, ш and ц, which stay hard).",
+						"de": "Klingt wie je in jetzt; nach einem Konsonanten macht es ihn weich und klingt wie e (außer nach ж, ш und ц, die hart bleiben)."
 					}
 				},
 				{
@@ -131,7 +131,7 @@
 					"phonetic": "Z",
 					"note": {
 						"en": "A voiced z as in zoo.",
-						"de": "Ein stimmhaftes, summendes s wie in Sonne (norddeutsch); nie wie deutsches z, das ist ц."
+						"de": "Ein stimmhaftes, summendes s wie in Sonne (norddeutsch) oder wie englisches z in zoo; nie wie deutsches z, das ist ц."
 					}
 				},
 				{
@@ -271,7 +271,7 @@
 					"lookalike": true,
 					"note": {
 						"en": "Looks like Latin C but sounds like s in sun.",
-						"de": "Sieht aus wie ein lateinisches C, klingt aber wie ss in Wasser."
+						"de": "Sieht aus wie ein lateinisches C, klingt aber immer wie ss in Wasser, auch am Wortanfang (сок), nie wie s in Sonne."
 					}
 				},
 				{
@@ -286,7 +286,8 @@
 						"de": "Kursiv und handschriftlich: wie ein lateinisches m."
 					},
 					"italicLike": [
-						"м"
+						"м",
+						"ш"
 					]
 				},
 				{
@@ -385,7 +386,7 @@
 					"phonetic": "]",
 					"note": {
 						"en": "A long soft sh, as in fresh sheets said quickly. The Latin shch is only a convention.",
-						"de": "Ein langes, weiches sch, wie in frisch schälen. Die Umschrift shch ist nur Konvention."
+						"de": "Ein langes, weiches sch ohne Lippenrundung, zwischen sch und dem ch in ich. Die Umschrift shch ist nur Konvention."
 					},
 					"italic": {
 						"en": "Italic and handwriting: like ш with a small tail.",
@@ -717,7 +718,7 @@
 					"roman": "rúchka",
 					"gloss": {
 						"en": "pen",
-						"de": "Stift, Kuli"
+						"de": "Kuli, Füller"
 					}
 				},
 				{
@@ -982,7 +983,7 @@
 					},
 					"note": {
 						"en": "After ч, ь changes nothing in the sound; it is only spelling.",
-						"de": "Nach ч ändert ь nichts am Klang; man schreibt es nur."
+						"de": "Nach ч ändert ь nichts am Klang; man schreibt es nur. Die Umschrift ch steht hier für tsch, nicht für ch wie in doch: [dotsch]."
 					}
 				},
 				{
@@ -1103,8 +1104,8 @@
 						"de": "Neujahrsbaum (Weihnachtsbaum); Fichte"
 					},
 					"note": {
-						"en": "ё is always stressed, so it needs no mark.",
-						"de": "ё ist immer betont und braucht kein Zeichen."
+						"en": "ё is always stressed, so it needs no stress mark in Cyrillic.",
+						"de": "ё ist immer betont und braucht im Kyrillischen kein Betonungszeichen."
 					}
 				},
 				{
@@ -1116,8 +1117,8 @@
 						"de": "noch"
 					},
 					"note": {
-						"en": "ё is always stressed, so it needs no mark. The е sounds like [yi]; after щ, yo is just o, with no y sound.",
-						"de": "ё ist immer betont und braucht kein Zeichen. Das е klingt wie [ji]; nach щ ist yo nur o, ohne j."
+						"en": "ё is always stressed, so it needs no stress mark in Cyrillic. The е sounds like [yi]; after щ, yo is just o, with no y sound.",
+						"de": "ё ist immer betont und braucht im Kyrillischen kein Betonungszeichen. Das е klingt wie [ji]; nach щ ist yo nur o, ohne j."
 					}
 				},
 				{
@@ -1217,8 +1218,8 @@
 						"de": "Hauseingang, Treppenhaus"
 					},
 					"note": {
-						"en": "ъ keeps д hard and starts е with a y sound: [padyést].",
-						"de": "ъ hält д hart, und е beginnt mit j: [padjést]."
+						"en": "ъ keeps д hard and starts е with a y sound; the final зд sounds like ст: [padyést].",
+						"de": "ъ hält д hart, und е beginnt mit j; das зд am Ende klingt wie ст: [padjést]."
 					}
 				}
 			],
@@ -1393,7 +1394,7 @@
 					},
 					"text": {
 						"en": "Consonant letters follow English: kh is ch in Scottish loch, zh is s in pleasure, ts as in cats, shch is a long soft sh. Vowels are read as in the chart, never as in English spelling: a as in father, e as in met, i as in meet, o as in more, u as oo in boot, never as in bus (муж [mush], авто́бус [aftóbus]). y is y in yes. Right after a consonant, ya, yo and yu only show that the consonant is soft (myáso); e and i make it soft too (net, déti), except after zh, sh and ts, which stay hard (zhená, tsirk); and y on its own is ы (ty, syr; written ɨ in the chart, the syllables and [brackets]). ' stands for ь, \" for ъ. In the syllables and in [brackets], ʲ marks a soft consonant (not an extra y): in the syllables, me is the hard мэ and mʲe the soft ме. In [brackets], ə is the weak a in about, and the accent marks the stress.",
-						"de": "Die Umschrift folgt dem Englischen: v = w, z = stimmhaftes s (nie wie deutsches z), s = stimmloses s wie ss, auch am Wortanfang vor t und p (stol, spasíbo: wie st und sp in Last und Wespe, nie scht oder schp wie in Stuhl), ts = deutsches z, zh = g in Etage, kh = ch in Bach, ch = tsch, sh = sch, shch = langes weiches sch. y = j. Direkt nach einem Konsonanten zeigen ya, yo und yu nur, dass er weich ist (myáso); auch e und i machen ihn weich (net, déti), außer nach zh, sh und ts, die hart bleiben (zhená, tsirk); und y allein ist ы (ty, syr; in der Tabelle, in Silben und in [Klammern] ɨ). ' steht für ь, \" für ъ. In den Silben und in [Klammern] zeigt ʲ einen weichen Konsonanten (kein eigenes j): in den Silben ist me das harte мэ, mʲe das weiche ме. In [Klammern] stehen dieselben Zeichen, aber eingedeutscht: j statt y, w statt v, sch statt sh, tsch statt ch; z, s, zh, kh und ts bleiben. ə = schwaches e wie in bitte, der Akzent zeigt die Betonung."
+						"de": "Die Umschrift folgt dem Englischen: v = w, z = stimmhaftes s (nie wie deutsches z), s = immer stimmloses s wie ss, auch am Wortanfang (sok, syn: nie wie in Sonne) und vor t und p (stol, spasíbo: wie st und sp in Last und Wespe, nie scht oder schp wie in Stuhl), ts = deutsches z, zh = g in Etage, kh = ch in Bach, ch = tsch, sh = sch, shch = langes weiches sch. y = j. Direkt nach einem Konsonanten zeigen ya, yo und yu nur, dass er weich ist (myáso); auch e und i machen ihn weich (net, déti), außer nach zh, sh und ts, die hart bleiben (zhená, tsirk); und y allein ist ы (ty, syr; in der Tabelle, in Silben und in [Klammern] ɨ). ' steht für ь, \" für ъ. In den Silben und in [Klammern] zeigt ʲ einen weichen Konsonanten (kein eigenes j): in den Silben ist me das harte мэ, mʲe das weiche ме. In [Klammern] stehen dieselben Zeichen, aber eingedeutscht: j statt y, w statt v, sch statt sh, tsch statt ch; z, s, zh, kh und ts bleiben. ə = schwaches e wie in bitte, der Akzent zeigt die Betonung."
 					},
 					"examples": [
 						"хлеб",

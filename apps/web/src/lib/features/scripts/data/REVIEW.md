@@ -78,6 +78,15 @@ of this review.
   explains its р distractor; ш is also mistaken for т; здра́вствуйте ends in [tʲi]; все left out of the ё examples
   (a voice may read it as всё); two German phrasings.
 
+## Round 4
+
+- **No blocking point** from either teacher. The adjudicator took these suggestions: Е "except after ж, ш and ц";
+  подъе́зд's final зд said as ст; ру́чка "Kuli, Füller" (Stift alone often means a pencil); German С always voiceless,
+  also at the start of a word (сок), and the same in the Latin-letters rule (sok, syn); German З also "wie englisches
+  z in zoo" (southern German, Austrian and Swiss Sonne has no voiced s); German дочь "ch steht hier für tsch"; German
+  Щ without lip rounding, between sch and the ch in ich; ё "needs no stress mark in Cyrillic" (the Latin answer does
+  carry one); italic т is also mistaken for ш.
+
 ## Owner checks
 
 - Listen to the syllables and rule examples with the device voices you use (a voice may spell a syllable such as ды).
