@@ -9,6 +9,8 @@
 	import { useShortcuts } from '#lib/shortcuts/store.svelte.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { answerKey, suggestClozeGrade, type ClozeMode, type ClozePrompt } from '#lib/exercises/cloze.ts';
+	import { typedSlip } from '#lib/languages/typedSpelling.ts';
+	import { cardSlipSearch, slipOthers } from './slips';
 	import Button from '#lib/ui/Button.svelte';
 	import ChoiceGrid from '#lib/ui/ChoiceGrid.svelte';
 	import Field from '#lib/ui/Field.svelte';
@@ -50,8 +52,15 @@
 	// Choose mode: the picked choice (picking is the answer).
 	let picked = $state<string | null>(null);
 
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	const slipSearch = cardSlipSearch();
+
 	onMount(() => {
-		if (mode === 'type') field?.focus();
+		if (mode === 'type') {
+			field?.focus();
+			void slipOthers(entry.language, prompt.answer, entry.id, slipSearch).then((found) => (others = found));
+		}
 	});
 
 	function finish(result: 'right' | 'wrong' | 'gaveUp'): void {
@@ -65,7 +74,9 @@
 
 	function check(): void {
 		if (typed.trim() === '') return;
-		finish(accepted.has(answerKey(typed, entry.language)) ? 'right' : 'wrong');
+		const key = answerKey(typed, entry.language);
+		const slipped = [...accepted].some((answer) => typedSlip(key, answer, entry.language, others) !== null);
+		finish(accepted.has(key) || slipped ? 'right' : 'wrong');
 	}
 
 	function pick(choice: string): void {

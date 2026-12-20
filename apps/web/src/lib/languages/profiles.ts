@@ -12,9 +12,12 @@ export type Script = 'han' | 'latin' | 'other';
 export type PracticeMode = 'decks' | 'levels' | 'characterMap';
 /**
  * How typed answers and search queries match besides case (#709, docs/contracts/languages/stress.json): `umlauts`
- * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other).
+ * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other);
+ * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
+ * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
+ * agreement is taken as the current one: acção is ação).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
 /** Where a noun's gender comes from for the gender aids: `article` (German's article reading), or none. */
 export type GenderAid = 'article' | '';
 
@@ -45,6 +48,8 @@ export interface LanguageProfile {
 	wordCounts: boolean;
 	/** The translation exercises' AI review is written for the language. */
 	translation: boolean;
+	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
+	compounds: boolean;
 }
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
@@ -88,7 +93,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: [],
 		genderAid: '',
 		wordCounts: true,
-		translation: true
+		translation: true,
+		compounds: true
 	},
 	{
 		code: 'ja',
@@ -106,7 +112,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: [],
 		genderAid: '',
 		wordCounts: true,
-		translation: true
+		translation: true,
+		compounds: true
 	},
 	{
 		code: 'es',
@@ -124,7 +131,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: [],
 		genderAid: '',
 		wordCounts: false,
-		translation: false
+		translation: false,
+		compounds: true
 	},
 	{
 		code: 'de',
@@ -142,7 +150,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: ['umlauts'],
 		genderAid: 'article',
 		wordCounts: true,
-		translation: true
+		translation: true,
+		compounds: true
 	},
 	{
 		code: 'ko',
@@ -160,7 +169,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: [],
 		genderAid: '',
 		wordCounts: false,
-		translation: false
+		translation: false,
+		compounds: true
 	},
 	{
 		code: 'ru',
@@ -178,7 +188,27 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: ['stress', 'yo'],
 		genderAid: '',
 		wordCounts: false,
-		translation: false
+		translation: false,
+		compounds: true
+	},
+	{
+		code: 'pt',
+		script: 'latin',
+		readings: [],
+		romanisations: [],
+		segmentation: 'spaces',
+		tones: false,
+		strokes: false,
+		kana: false,
+		variants: false,
+		cardKinds: PLAIN_KINDS,
+		practiceModes: ['decks', 'levels'],
+		writingSystems: [],
+		folding: ['diacritics', 'ao1990'],
+		genderAid: '',
+		wordCounts: false,
+		translation: false,
+		compounds: false
 	},
 	{
 		code: '*',
@@ -196,7 +226,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		folding: [],
 		genderAid: '',
 		wordCounts: false,
-		translation: false
+		translation: false,
+		compounds: true
 	}
 ];
 

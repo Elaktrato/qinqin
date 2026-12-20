@@ -183,11 +183,16 @@ A client searches its kept dictionaries when the server cannot be reached (`apps
 the server's tiers (`server/internal/lexicon/search.go`): the exact written form; in an alphabetic language (a
 profile of its own that is not Han: de, es, ko, ru) its other spellings (`lang.WrittenSpellings`, ported in `spellings.ts`: lower case,
 capitalised, and in German ae oe ue ss as ä ö ü ß and ß as ss, so `haus` finds Haus and `Strasse` Straße; in Russian
-without stress marks and with each е also as ё and ё as е, so `еще` finds ещё, #709); the exact
+without stress marks and with each е also as ё and ё as е, so `еще` finds ещё, #709); in Portuguese the forms whose
+key is the query's (lower case without accents, tilde or cedilla: `lang.FormFold`, ported in
+`languages/diacritics.ts`; `cafe` finds café, `acao` ação; the device indexes each form's key with its text, the
+server in `forms.fold`), then, only when no tier so far found a word, the forms whose key is a current spelling's of
+the query read as one from before the 1990 agreement (`lang.CurrentSpellings`: `acção` finds ação, `pacto` never
+pato; #735, `languages/diacritics.json`); the exact
 plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`; the generic
 pack folds Russian stress marks and ё in the query and in a reading's plain form, `languages/stress.json`); in an
-alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points; by rank, then the
-shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
+alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points, and in Portuguese
+the forms whose key the query's begins; by rank, then the shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
 `search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
 glosses. Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
 **whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",

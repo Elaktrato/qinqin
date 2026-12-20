@@ -528,6 +528,8 @@
 	"reader.sources.noSuggestions": "現在おすすめはありません。カタログがまだ利用できない可能性があります。検索するか、あとでもう一度お試しください。",
 	"reader.sources.noTexts": "{source}には{language}の文章がありません。",
 	"reader.sources.none": "利用できるソースはありません。",
+	"reader.sources.olderSpelling": "旧表記",
+	"reader.sources.olderSpellingNote": "これらの本の多くは1911年・1945年・1990年の正書法改革より前の表記で書かれており、ブラジル・ポルトガル語の本も含まれます。",
 	"reader.sources.open": "開く",
 	"reader.sources.placeholder": "タイトル、著者、またはローマ字／ピンイン",
 	"reader.sources.results": "検索結果",
