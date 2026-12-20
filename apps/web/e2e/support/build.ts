@@ -25,6 +25,8 @@ export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation')
 export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
 /** Two small Russian packs, one meaning language each (English, German): the Russian workspace spec (#709). */
 export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
+/** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */
+export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */
 export const fixtureNoDrill = resolve(here, '..', 'fixtures', 'no-drill');
 

@@ -32,6 +32,7 @@ var plainQueries = map[string][]string{
 	"es": {"Árbol", "CASA", "niño"},
 	"de": {"Haus", "STRASSE", "schön"},
 	"ru": {"Молоко́", "ЕЩЁ", "за́мок", "ѐлка", "пя̀тидесятиле́тний"},
+	"pt": {"Café", "AÇÃO", "pôr"},
 }
 
 // spellingQueries are the written spellings cases (lang.WrittenSpellings, lang.WrittenPrefixes) per language.
@@ -42,6 +43,7 @@ var spellingQueries = map[string][]string{
 	"ja": {"taberu"},
 	"fr": {"maison"},
 	"ru": {"еще", "ещё", "молоко́", "Москва", "ЁЛКА", "елка", "е", "ещё́", "перемещение", "все"},
+	"pt": {"cafe", "Café", "acção", "AVÓ", "lisboa"},
 }
 
 var searchQueries = []searchCase{
@@ -109,6 +111,31 @@ var searchQueries = []searchCase{
 	{Name: "ru: a stressed homograph finds both forms", Lang: "ru", Query: "замо́к"},
 	{Name: "ru: a prefix with е for ё", Lang: "ru", Query: "ел"},
 	{Name: "ru: a gloss word", Lang: "ru", Query: "milk"},
+	{Name: "pt: an exact written form", Lang: "pt", Query: "café"},
+	{Name: "pt: no accent finds the accented form", Lang: "pt", Query: "cafe"},
+	{Name: "pt: no tilde and no cedilla", Lang: "pt", Query: "acao"},
+	{Name: "pt: a capital and no accent", Lang: "pt", Query: "CAFE"},
+	{Name: "pt: a minimal pair: both words, by rank", Lang: "pt", Query: "avo"},
+	{Name: "pt: the form as typed before the other marks", Lang: "pt", Query: "avó"},
+	{Name: "pt: e before é", Lang: "pt", Query: "e", Limit: 2},
+	{Name: "pt: por before pôr", Lang: "pt", Query: "por"},
+	{Name: "pt: a prefix without accents, the shortest forms first", Lang: "pt", Query: "caf"},
+	{Name: "pt: capitalised finds the place name", Lang: "pt", Query: "lisboa"},
+	{Name: "pt: a spelling from before 1990", Lang: "pt", Query: "acção"},
+	{Name: "pt: a spelling from before 1990 with a capital", Lang: "pt", Query: "Óptimo"},
+	{Name: "pt: an old spelling typed without marks", Lang: "pt", Query: "accao"},
+	{Name: "pt: recepção is receção", Lang: "pt", Query: "recepção"},
+	{Name: "pt: a word as typed is no old spelling", Lang: "pt", Query: "pacto"},
+	{Name: "pt: facto stays facto", Lang: "pt", Query: "facto"},
+	{Name: "pt: a pronounced consonant stays: opção", Lang: "pt", Query: "opção"},
+	{Name: "pt: a pronounced consonant stays: secção", Lang: "pt", Query: "secção"},
+	{Name: "pt: apto never becomes ato", Lang: "pt", Query: "apto"},
+	{Name: "pt: rapto never becomes rato", Lang: "pt", Query: "rapto"},
+	{Name: "pt: a plural no entry has finds no fato", Lang: "pt", Query: "factos"},
+	{Name: "pt: a plural no entry has finds no pato", Lang: "pt", Query: "pactos"},
+	{Name: "pt: a plural no entry has finds no contato", Lang: "pt", Query: "contactos"},
+	{Name: "pt: a plural no entry has finds no rato", Lang: "pt", Query: "raptos"},
+	{Name: "pt: a gloss word", Lang: "pt", Query: "coffee"},
 }
 
 // offlineDiffers are the device answers of the cases its gloss tier answers differently (owner ruling 4).
@@ -125,15 +152,16 @@ func TestSearchFixture(t *testing.T) {
 	w, lines := fixtureWorld(t)
 	addGermanFixture(t, w, lines)
 	addRussianFixture(t, w, lines)
+	addPortugueseFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
-	for _, l := range []string{"zh", "ja", "es", "de", "ru"} {
+	for _, l := range []string{"zh", "ja", "es", "de", "ru", "pt"} {
 		for _, q := range plainQueries[l] {
 			plains = append(plains, map[string]string{"lang": l, "query": q, "plain": lang.For(l).SearchPlain(q)})
 		}
 	}
 	spellings := []map[string]any{}
-	for _, l := range []string{"de", "es", "zh", "ja", "fr", "ru"} {
+	for _, l := range []string{"de", "es", "zh", "ja", "fr", "ru", "pt"} {
 		for _, q := range spellingQueries[l] {
 			sp, pre := lang.WrittenSpellings(l, q), lang.WrittenPrefixes(l, q)
 			if sp == nil {
@@ -177,13 +205,18 @@ func TestSearchFixture(t *testing.T) {
 			"(owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed " +
 			"(lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress " +
 			"marks and each е also as ё and ё as е) and the spellings whose " +
-			"forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
+			"forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, " +
+			"languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: " +
+			"lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far " +
+			"found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: " +
+			"acção finds ação, pacto never pato). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
 			"web: apps/web/src/lib/offline/search.test.ts.",
 		"plain":     plains,
 		"spellings": spellings,
 		"dictionaries": append(fixtureDictionaries(lines),
 			map[string]any{"id": fixtureDeDict, "language": "de", "lines": lines[dictionarySubject(fixtureDeDict).String()]},
-			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]}),
+			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]},
+			map[string]any{"id": fixturePtDict, "language": "pt", "lines": lines[dictionarySubject(fixturePtDict).String()]}),
 		"cases": cases,
 	})
 }
@@ -256,6 +289,59 @@ func addRussianFixture(t *testing.T, w *world, lines map[string][]string) {
 		}
 	}
 	sub := dictionarySubject(fixtureRuDict)
+	w.build(sub)
+	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// fixturePtDict is the Portuguese dictionary of the search fixture only (#735).
+const fixturePtDict = 5
+
+// addPortugueseFixture writes a small European Portuguese dictionary after the Russian one: minimal pairs that differ
+// only in their marks (avô/avó, e/é, por/pôr), words a learner types without them (café, ação), current spellings an
+// older one stands for (ação, ótimo, receção) and words Portugal writes with a pronounced c or p that a dropped one
+// would turn into another word (facto/fato, pacto/pato, apto/ato, rapto/rato; opção, secção, contacto: the teachers'
+// regression cases, docs/contracts/languages/REVIEW.md).
+func addPortugueseFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	w.dictionary(fixturePtDict, "pt-fixture", "pt", "server", 0)
+	store := lexicon.Store{DB: w.db}
+	words := []struct {
+		form, gloss string
+		pri         int
+	}{
+		{"café", "coffee", 30},
+		{"cafeteira", "coffee pot", 0},
+		{"cafetaria", "café; coffee shop", 0},
+		{"ação", "action", 0},
+		{"avô", "grandfather", 10},
+		{"avó", "grandmother", 20},
+		{"e", "and", 50},
+		{"é", "is", 40},
+		{"por", "by; through", 30},
+		{"pôr", "to put", 20},
+		{"ótimo", "excellent", 0},
+		{"receção", "reception", 0},
+		{"facto", "fact", 0},
+		{"fato", "suit", 0},
+		{"pacto", "pact", 0},
+		{"pato", "duck", 0},
+		{"Lisboa", "Lisbon", 0},
+		{"contacto", "contact", 0},
+		{"opção", "option", 0},
+		{"secção", "section", 0},
+		{"apto", "fit; able", 0},
+		{"ato", "act", 0},
+		{"rapto", "kidnapping", 0},
+		{"rato", "mouse", 0},
+	}
+	for _, wd := range words {
+		le := &lexicon.Entry{Language: "pt", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}},
+			Senses: []lexicon.Sense{{Glosses: []string{wd.gloss}}}}
+		if _, err := store.Put(context.Background(), le, fixturePtDict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sub := dictionarySubject(fixturePtDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
 }

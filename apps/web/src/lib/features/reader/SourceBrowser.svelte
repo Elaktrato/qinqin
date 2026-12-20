@@ -22,7 +22,7 @@
 	import { apiErrorMessage } from './errors';
 	import { libraryKey } from './libraryKey';
 	import { LIBRARY_HREF, bookHref } from './route';
-	import { resultCountText } from './sourceResults';
+	import { resultCountText, sourceListNote, sourceNote } from './sourceResults';
 	import { Button, PageHead, SearchField, SectionHeading, StateNote, SwitchRow, Tabs } from '#lib/ui/index.ts';
 	import { useSession } from '#lib/context/context.ts';
 
@@ -96,6 +96,8 @@
 		return importing.startsWith(prefix) ? importing.slice(prefix.length) : null;
 	});
 	const servesLanguage = $derived(!!activeSource && !!language && activeSource.languages.includes(language));
+	// The older-spelling line above the list (Gutenberg's Portuguese books, #735).
+	const listNote = $derived(servesLanguage ? sourceListNote(active, language) : '');
 	const visible = $derived(showAll ? results : results.filter((r) => !r.language || r.language === language));
 	const showingSearch = $derived(searched || searching);
 
@@ -287,6 +289,7 @@
 	{@const key = workspaceId === null ? '' : libraryKey(workspaceId, active, result.sourceId)}
 	{@const done = key !== '' && key in inLibrary}
 	{@const other = !!result.language && result.language !== language}
+	{@const spelling = sourceNote(active, result.language)}
 	<li>
 		<div class="info">
 			<strong class="title" lang={result.language || undefined}>{result.title}</strong>
@@ -295,7 +298,7 @@
 					{result.author || t('reader.library.unknownAuthor')}
 				</span>{result.language ? ` · ${languageLabel(result.language)}` : ''}{result.note
 					? ` · ${result.note}`
-					: ''}
+					: ''}{spelling ? ` · ${spelling}` : ''}
 			</span>
 			{#if result.reading && roman.text(result.reading, result.language ?? '')}
 				<span class="reading">
@@ -390,6 +393,9 @@
 								</Button>
 							{/if}
 						</form>
+						{#if listNote}
+							<p class="hint">{listNote}</p>
+						{/if}
 
 						{#if showingSearch}
 							<section aria-labelledby="results-heading">

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { createPlayer, deviceVoiceFor } from './player';
+import { createPlayer, deviceVoiceFor, otherVariantVoice } from './player';
 import type { AudioClip } from '../api/audio';
 
 const clip = (n: string): AudioClip => ({
@@ -224,6 +224,22 @@ describe('deviceVoiceFor', () => {
 		expect(deviceVoiceFor('zh-TW', [v('zh_TW')])?.lang).toBe('zh_TW');
 		expect(deviceVoiceFor('zh-TW', [v('zh-HK'), v('zh-CN')])?.lang).toBe('zh-CN');
 		expect(deviceVoiceFor('zh-TW', [v('en-US')])).toBeNull();
+	});
+	it('prefers a European Portuguese voice, also when the device lists a Brazilian one first (#735)', () => {
+		const brFirst = [v('en-US'), v('pt-BR'), v('pt_BR'), v('pt-PT'), v('es-ES')];
+		expect(deviceVoiceFor('pt', brFirst)?.lang).toBe('pt-PT');
+		expect(deviceVoiceFor('pt-PT', brFirst)?.lang).toBe('pt-PT');
+		// Only Brazilian voices: one is used (silence would be worse), and the hint says so.
+		expect(deviceVoiceFor('pt', [v('pt-BR'), v('en-GB')])?.lang).toBe('pt-BR');
+		expect(deviceVoiceFor('pt', [v('pt')])?.lang).toBe('pt');
+	});
+	it('otherVariantVoice: the voice that would speak is of another variety than the one taught (#735)', () => {
+		expect(otherVariantVoice('pt', [v('pt-BR'), v('en-GB')])).toBe(true);
+		expect(otherVariantVoice('pt', [v('pt-BR'), v('pt-PT')])).toBe(false);
+		expect(otherVariantVoice('pt', [v('en-GB')])).toBe(false);
+		expect(otherVariantVoice('pt', [v('pt')])).toBe(false);
+		expect(otherVariantVoice('zh', [v('zh-TW')])).toBe(false);
+		expect(otherVariantVoice('de', [v('de-AT')])).toBe(false);
 	});
 	it('is null when no voice speaks the language', () => {
 		expect(deviceVoiceFor('zh', [v('en-US'), v('ja-JP')])).toBeNull();

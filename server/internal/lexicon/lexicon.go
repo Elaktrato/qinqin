@@ -176,9 +176,9 @@ func (s Store) put(ctx context.Context, tx *sql.Tx, e *Entry, dictionaryID int64
 	}{
 		{
 			name:   "forms",
-			load:   `SELECT text, ord, flags, pri FROM forms WHERE entry_id = ? AND deleted_at IS NULL ORDER BY ord, id`,
+			load:   `SELECT text, ord, flags, pri, fold FROM forms WHERE entry_id = ? AND deleted_at IS NULL ORDER BY ord, id`,
 			retire: `UPDATE forms SET deleted_at = ?, updated_at = ? WHERE entry_id = ? AND deleted_at IS NULL`,
-			insert: `INSERT INTO forms (entry_id, text, ord, flags, pri, updated_at) VALUES (?, ?, ?, ?, ?, ?)`,
+			insert: `INSERT INTO forms (entry_id, text, ord, flags, pri, fold, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?)`,
 			rows:   forms,
 		},
 		{
@@ -788,8 +788,8 @@ func loadRows(ctx context.Context, tx *sql.Tx, query string, args ...any) ([][]s
 }
 
 // encodeChildren renders e's forms, readings and senses as the text
-// column values Put writes and compares, ord being the slice position.
-// Column order matches the load and insert statements in put.
+// column values Put writes and compares, ord being the slice position (a
+// form's last: its search key, lang.FormFold). Column order matches put.
 func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 	forms, readings, senses = [][]string{}, [][]string{}, [][]string{}
 	for i, f := range e.Forms {
@@ -797,7 +797,7 @@ func encodeChildren(e *Entry) (forms, readings, senses [][]string, err error) {
 		if err != nil {
 			return nil, nil, nil, err
 		}
-		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri)})
+		forms = append(forms, []string{f.Text, strconv.Itoa(i), flags, strconv.Itoa(f.Pri), lang.FormFold(e.Language, f.Text)})
 	}
 	for i, r := range e.Readings {
 		flags, err := encodeList(r.Flags)

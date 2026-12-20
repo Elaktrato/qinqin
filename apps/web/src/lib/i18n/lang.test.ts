@@ -12,6 +12,12 @@ describe('studyLang', () => {
 		expect(studyLang('ja')).toBe('ja');
 		expect(studyLang('ko')).toBe('ko');
 	});
+	it('reads bare Portuguese as European Portuguese and keeps a region given (#735, plan ruling 8.4)', () => {
+		expect(studyLang('pt')).toBe('pt-PT');
+		expect(studyLang('PT')).toBe('pt-PT');
+		expect(studyLang('pt-PT')).toBe('pt-PT');
+		expect(studyLang('pt-BR')).toBe('pt-BR');
+	});
 	it('follows a script variant: converted text names its script, the original keeps the stored language', () => {
 		expect(studyLang('zh', { variant: 'simplified' })).toBe('zh-Hans');
 		expect(studyLang('zh', { variant: 'traditional' })).toBe('zh-Hant');
