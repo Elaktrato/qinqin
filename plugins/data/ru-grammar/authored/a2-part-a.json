@@ -1,0 +1,2337 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Prepositional: adjectives and the plural",
+      "lesson": {
+        "id": "a2-prep-plural",
+        "level": "a2",
+        "title": "Prepositional: adjectives and the plural (в но́вом до́ме, в больши́х города́х)",
+        "summary": "After в and на (for places) and о (about), an adjective takes prepositional endings together with its noun: в но́вом до́ме, в большо́й кварти́ре. In the plural both words change too: в больши́х города́х, о на́ших пла́нах.",
+        "pattern": [
+          "masculine and neuter: в но́вом до́ме, в си́нем мо́ре (-ом/-ем)",
+          "feminine: в большо́й кварти́ре, в хоро́шей шко́ле (-ой/-ей)",
+          "plural: в больши́х города́х, о на́ших друзья́х (-ых/-их, -ах/-ях)"
+        ],
+        "body": [
+          "You already know that nouns take -е after в, на and о: в до́ме, в кварти́ре (but -и for nouns in -ий, -ия and -ие and for feminine nouns in -ь: о Дми́трии, в Росси́и, в зда́нии, на пло́щади; and a few masculine nouns take a stressed -у after в and на: в лесу́, в саду́, на полу́, в аэропорту́, while the adjective still ends in -ом: в большо́м саду́). An adjective in front of the noun changes too, and it answers the question в како́м? or в како́й? (in which?). Masculine and neuter adjectives end in -ом: в но́вом до́ме (in a new house), в большо́м го́роде (in a big city). Feminine adjectives end in -ой: в большо́й кварти́ре (in a big flat), на ста́рой у́лице (on an old street). After a soft stem, and after ж, ш, ч, щ when the ending is unstressed, you write -ем and -ей instead: в си́нем мо́ре, в хоро́шей шко́ле. Possessives follow a similar pattern: в моём до́ме, в мое́й ко́мнате, в на́шем до́ме, в на́шей шко́ле. The preposition о becomes об before a word starting with а, э, и, о or у: об э́том, об интере́сных кни́гах.",
+          "In the plural, nouns of every gender end in -ах, or -ях after a soft stem: го́род → в города́х, кварти́ра → в кварти́рах, мо́ре → в моря́х, дере́вня → в деревня́х. Plural adjectives end in -ых, or -их after a soft stem and after г, к, х, ж, ш, ч, щ: в но́вых дома́х, в больши́х города́х, в ру́сских деревня́х. The same endings serve all three genders, so the plural is actually easier than the singular. Possessives and э́тот do the same: в мои́х кни́гах, о на́ших пла́нах, в э́тих города́х. Nouns with an irregular plural build on it: де́ти → о де́тях, лю́ди → о лю́дях, друзья́ → о друзья́х. Watch the stress: nouns with a stressed plural ending, such as города́ and дома́, keep it here too: в города́х, в дома́х. Some nouns move the stress to the ending even though the nominative plural is stressed on the stem: дере́вня, дере́вни → в деревня́х.",
+          "Watch out for adjectives with a stressed ending, such as большо́й, молодо́й and друго́й. In the nominative the -ой ending is masculine (большо́й дом), but in the prepositional the same -ой ending belongs to the feminine: в большо́й кварти́ре. A masculine noun in the prepositional needs -ом: в большо́м до́ме, never в большо́й до́ме. So look at the noun first. If it is masculine or neuter, the adjective ends in -ом or -ем; if it is feminine, in -ой or -ей; if it is plural, in -ых or -их. And remember to change both words in the plural: в большо́м го́роде (in a big city), but в больши́х города́х (in big cities)."
+        ],
+        "examples": [
+          {
+            "id": "a2-prep-plural-1",
+            "text": "Мы живём в большом доме.",
+            "reading": "Мы живём в большо́м до́ме.",
+            "translation": "We live in a big house.",
+            "focus": "большом",
+            "distractors": [
+              "большой",
+              "большая",
+              "большим"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-2",
+            "text": "Ольга работает в новой школе.",
+            "reading": "О́льга рабо́тает в но́вой шко́ле.",
+            "translation": "Olga works at a new school.",
+            "focus": "новой",
+            "distractors": [
+              "новом",
+              "новая",
+              "новую"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-3",
+            "text": "В больших городах всегда шумно.",
+            "reading": "В больши́х города́х всегда́ шу́мно.",
+            "translation": "It's always noisy in big cities.",
+            "focus": "больших",
+            "distractors": [
+              "большие",
+              "большой",
+              "большом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-4",
+            "text": "Мои друзья живут в разных странах.",
+            "reading": "Мои́ друзья́ живу́т в ра́зных стра́нах.",
+            "translation": "My friends live in different countries.",
+            "focus": "странах",
+            "distractors": [
+              "страны",
+              "стране",
+              "странам"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-5",
+            "text": "Мы долго говорили о наших планах.",
+            "reading": "Мы до́лго говори́ли о на́ших пла́нах.",
+            "translation": "We talked about our plans for a long time.",
+            "focus": "наших",
+            "distractors": [
+              "наши",
+              "нашей",
+              "нашим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prep-plural-6",
+            "text": "Мой брат живёт в соседнем доме.",
+            "reading": "Мой брат живёт в сосе́днем до́ме.",
+            "translation": "My brother lives in the house next door.",
+            "focus": "соседнем",
+            "distractors": [
+              "соседний",
+              "соседней",
+              "соседнего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Accusative of people and animals",
+      "lesson": {
+        "id": "a2-acc-people",
+        "level": "a2",
+        "title": "Accusative of people and animals: ви́жу бра́та, ви́жу сестру́",
+        "summary": "When a person or an animal is the direct object (кого́?), masculine nouns ending in a consonant, -ь or -й take the genitive ending: ви́жу бра́та. Feminine nouns, and masculine nouns in -а/-я like па́па, change just as things do: ви́жу сестру́, ви́жу па́пу.",
+        "pattern": [
+          "брат → бра́та, учи́тель → учи́теля (кого́?)",
+          "но́вый учи́тель → Мы зна́ем но́вого учи́теля.",
+          "сестра́ → сестру́, па́па → па́пу, but стол → стол"
+        ],
+        "body": [
+          "When a person or an animal is the direct object, Russian asks кого́? (whom?) instead of что? (what?). With things, masculine nouns do not change in the accusative: Я ви́жу дом. With people and animals (animate nouns), masculine nouns take the genitive ending instead: -я after -ь or -й, and -а after any other consonant, including ж, ш, ч, щ and ц. So брат becomes бра́та, Ива́н becomes Ива́на, кот becomes кота́, врач becomes врача́, учи́тель becomes учи́теля, Андре́й becomes Андре́я: Я ви́жу бра́та (I can see my brother), Ты зна́ешь Ива́на? (Do you know Ivan?). In оте́ц the е drops out: Я ви́жу отца́. Useful verbs that take a direct object are ви́деть (to see), знать (to know), люби́ть (to love), понима́ть (to understand), встреча́ть (to meet) and спра́шивать (to ask).",
+          "Words that go with an animate masculine noun take the genitive endings too. Adjectives end in -ого or -его, and the г is said like в (но́вого sounds like 'NO-va-va'): Мы зна́ем но́вого учи́теля. Possessives change the same way: мой → моего́, твой → твоего́, наш → на́шего, ваш → ва́шего, as in Де́ти лю́бят на́шего кота́. Feminine nouns behave exactly as they do with things: -а becomes -у, -я becomes -ю, and -ь does not change (мать, дочь). Adjectives end in -ую, or -юю in soft ones like си́няя → си́нюю, and possessives change моя́ → мою́, на́ша → на́шу: Я ви́жу сестру́, Мы лю́бим на́шу но́вую учи́тельницу, Ты зна́ешь мою́ дочь? Masculine nouns that end in -а or -я, like па́па, дя́дя and Ми́ша, change like feminine nouns (-а → -у, -я → -ю), but the words that go with them stay masculine: Я встреча́ю па́пу. Ты зна́ешь моего́ дя́дю? In the plural, all animate nouns look like the genitive plural (Я ви́жу студе́нтов); you will meet those forms a little later.",
+          "The key question is: is it alive? English speakers often forget the change and say Я зна́ю Ива́н, which sounds wrong to a Russian ear; you need Я зна́ю Ива́на. The opposite mistake also happens once you have learned the rule: adding -а to things. A table, a house or a film is not alive, so a masculine thing stays as it is: Макси́м покупа́ет но́вый стол (Maxim is buying a new table), not но́вого стола́. Compare Я ви́жу стол (a thing, no change) with Я ви́жу бра́та (a person, -а). Only the meaning decides, so кот (a cat) changes to кота́, while суп or чай never do."
+        ],
+        "examples": [
+          {
+            "id": "a2-acc-people-1",
+            "text": "Я вижу брата.",
+            "reading": "Я ви́жу бра́та.",
+            "translation": "I can see my brother.",
+            "focus": "брата",
+            "distractors": [
+              "брат",
+              "брату",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-2",
+            "text": "Мы знаем нового учителя.",
+            "reading": "Мы зна́ем но́вого учи́теля.",
+            "translation": "We know the new teacher.",
+            "focus": "нового учителя",
+            "distractors": [
+              "новый учитель",
+              "новому учителю",
+              "нового учителем"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-3",
+            "text": "Анна часто видит сестру.",
+            "reading": "А́нна ча́сто ви́дит сестру́.",
+            "translation": "Anna often sees her sister.",
+            "focus": "сестру",
+            "distractors": [
+              "сестра",
+              "сестры",
+              "сестре"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-4",
+            "text": "Ты знаешь Ивана?",
+            "reading": "Ты зна́ешь Ива́на?",
+            "translation": "Do you know Ivan?",
+            "focus": "Ивана",
+            "distractors": [
+              "Иван",
+              "Ивану",
+              "Иваном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-5",
+            "text": "Дети любят нашего кота.",
+            "reading": "Де́ти лю́бят на́шего кота́.",
+            "translation": "The children love our cat.",
+            "focus": "нашего кота",
+            "distractors": [
+              "наш кот",
+              "нашего кот",
+              "наша кота"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-6",
+            "text": "Я встречаю папу на вокзале.",
+            "reading": "Я встреча́ю па́пу на вокза́ле.",
+            "translation": "I'm meeting Dad at the station.",
+            "focus": "папу",
+            "distractors": [
+              "папа",
+              "папы",
+              "папе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-acc-people-7",
+            "text": "Максим покупает новый стол.",
+            "reading": "Макси́м покупа́ет но́вый стол.",
+            "translation": "Maxim is buying a new table.",
+            "focus": "новый стол",
+            "distractors": [
+              "нового стола",
+              "новую стол"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Genitive: of and whose",
+      "lesson": {
+        "id": "a2-gen-of",
+        "level": "a2",
+        "title": "Genitive for 'of' and 'whose': дом бра́та, центр го́рода",
+        "summary": "The genitive case says whose something is, what it is part of, or what a container holds, like English 's and 'of': дом бра́та (my brother's house), центр го́рода (the city centre), ча́шка ча́я (a cup of tea). The genitive noun comes second.",
+        "pattern": [
+          "дом бра́та, центр го́рода, кни́га сестры́",
+          "-а/-я (брат → бра́та, мо́ре → мо́ря); -ы/-и (сестра́ → сестры́, кни́га → кни́ги)",
+          "но́вого/хоро́шего (г said в), но́вой/хоро́шей"
+        ],
+        "body": [
+          "To say whose something is, or what it is part of, Russian puts the second noun in the genitive case, after the first one. English says 'my brother's house' or 'the centre of the city'; Russian says дом бра́та and центр го́рода. The genitive also names what a container holds: ча́шка ча́я (a cup of tea), буты́лка воды́ (a bottle of water). The genitive answers the questions кого́? (of whom?) and чего́? (of what?), and it is also the usual answer to чей? (whose?): Чей э́то дом? — Э́то дом бра́та. Masculine and neuter nouns take -а or -я: брат → бра́та, го́род → го́рода, учи́тель → учи́теля, письмо́ → письма́, мо́ре → мо́ря. Some masculine nouns lose the е or о of their last syllable: оте́ц → отца́, день → дня, пода́рок → пода́рка, as in маши́на отца́. Feminine nouns take -ы or -и: сестра́ → сестры́, ко́мната → ко́мнаты, Та́ня → Та́ни, пло́щадь → пло́щади. After к, г, х, ж, ш, ч and щ you write -и: кни́га → кни́ги, Ма́ша → Ма́ши. So кни́га сестры́ is 'my sister's book'. Masculine nouns that end in -а or -я, like па́па and дя́дя, take -ы/-и too: маши́на па́пы, дом дя́ди. Note also two irregular feminine nouns: мать → ма́тери, дочь → до́чери, as in ко́мната до́чери.",
+          "Adjectives and possessives in front of the genitive noun agree with it. Masculine and neuter forms end in -ого or -его, feminine forms in -ой or -ей: маши́на на́шего учи́теля (our teacher's car), окно́ мое́й но́вой ко́мнаты (the window of my new room). In the endings -ого and -его of adjectives and possessives the г is said like в: но́вого, хоро́шего, моего́. You already know this sound from его́ and сего́дня. In ordinary words that just happen to end in -ого, like мно́го, the г stays г. Watch the stress of сестра́: the genitive singular is сестры́, but the nominative plural is сёстры. Some words borrowed from other languages, such as ко́фе, метро́ and кафе́, never change: ча́шка ко́фе (a cup of coffee), ста́нция метро́ (a metro station). Most other drinks change as usual: ча́шка ча́я (a cup of tea), стака́н со́ка (a glass of juice).",
+          "Do not use the genitive for 'my', 'your' or 'our'. Possessives like мой, твой, наш and ваш stand before the noun and agree with it, in whatever case the sentence needs: Э́то на́ша маши́на (This is our car), not на́шей or на́шего. In this kind of phrase, the genitive appears only when there is a second noun, the owner: Э́то маши́на на́шего учи́теля. Here на́шего is genitive because it belongs to учи́теля, not to маши́на. His, her and their, его́, её and их, never change at all: Э́то маши́на его́ бра́та. Also keep the order in mind: in normal speech the thing comes first and the owner second: дом бра́та, not бра́та дом."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-of-1",
+            "text": "Это дом брата.",
+            "reading": "Э́то дом бра́та.",
+            "translation": "This is my brother's house.",
+            "focus": "брата",
+            "distractors": [
+              "брат",
+              "брате",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-2",
+            "text": "Мы живём в центре города.",
+            "reading": "Мы живём в це́нтре го́рода.",
+            "translation": "We live in the city centre.",
+            "focus": "города",
+            "distractors": [
+              "город",
+              "городе",
+              "городу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-3",
+            "text": "Вот чашка чая.",
+            "reading": "Вот ча́шка ча́я.",
+            "translation": "Here's a cup of tea.",
+            "focus": "чая",
+            "distractors": [
+              "чай",
+              "чаем",
+              "чае"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-4",
+            "text": "Это книга сестры.",
+            "reading": "Э́то кни́га сестры́.",
+            "translation": "This is my sister's book.",
+            "focus": "сестры",
+            "distractors": [
+              "сестра",
+              "сестру",
+              "сестрой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-5",
+            "text": "Где машина нашего учителя?",
+            "reading": "Где маши́на на́шего учи́теля?",
+            "translation": "Where is our teacher's car?",
+            "focus": "нашего учителя",
+            "distractors": [
+              "наш учитель",
+              "нашим учителем",
+              "нашей учителя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-6",
+            "text": "Это окно моей новой комнаты.",
+            "reading": "Э́то окно́ мое́й но́вой ко́мнаты.",
+            "translation": "This is the window of my new room.",
+            "focus": "моей новой комнаты",
+            "distractors": [
+              "моя новая комната",
+              "мою новую комнату",
+              "моего нового комнаты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-of-7",
+            "text": "Это наша машина.",
+            "reading": "Э́то на́ша маши́на.",
+            "translation": "This is our car.",
+            "focus": "наша",
+            "distractors": [
+              "нашей",
+              "нашего"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Genitive after prepositions",
+      "lesson": {
+        "id": "a2-gen-prepositions",
+        "level": "a2",
+        "title": "Genitive after prepositions: у, из, с, от, до, по́сле, без",
+        "summary": "Many common prepositions take the genitive: у (at someone's), из and с (from a place), от (from a person), до (until, before), по́сле (after), без (without), о́коло (near), для (for), напро́тив (opposite). Only с can also take another case: с + instrumental means 'with'.",
+        "pattern": [
+          "у бра́та, из Москвы́, с рабо́ты, от ма́мы, до ве́чера",
+          "по́сле уро́ка, без молока́, о́коло шко́лы, для сестры́, напро́тив па́рка",
+          "в шко́лу → из шко́лы, на рабо́ту → с рабо́ты"
+        ],
+        "body": [
+          "Many short everyday prepositions are always followed by the genitive, with the endings you already know (-а/-я, -ы/-и). у means 'at someone's place' or 'next to, by': Я живу́ у бра́та (I'm living at my brother's), Стол стои́т у окна́ (The table is by the window). This is the same у as in У меня́ есть брат and У бра́та есть маши́на (My brother has a car). до means 'until', 'before' or 'as far as': до ве́чера (until evening), до уро́ка (before the lesson), до вокза́ла (as far as the station). по́сле means 'after': по́сле уро́ка. без means 'without': ко́фе без молока́. о́коло means 'near': о́коло шко́лы. для means 'for': пода́рок для ма́мы (a present for Mum). напро́тив means 'opposite': Апте́ка напро́тив па́рка. The pronouns его́, её and их (from он, она́, оно́ and они́) add н- after these prepositions: у него́, у неё, без них, для неё. The other pronouns have no н-: у меня́, для тебя́, без нас. But when его́, её and их mean 'his', 'her' or 'their', they never take н-: у него́ (at his place), but у его́ бра́та (at his brother's), для её ма́мы (for her mum).",
+          "Three prepositions mean 'from', and choosing between them is easy if you think of where the person was. Places that take в take из: в шко́ле → из шко́лы, в Москве́ → из Москвы́. Places that take на take с: на рабо́те → с рабо́ты, на по́чте → с по́чты, на конце́рте → с конце́рта. So из and с mirror в and на. With people you use от, which mirrors у: Я был у врача́ → Я иду́ от врача́ (I'm coming from the doctor's); письмо́ от сестры́ (a letter from my sister). Note that с with the genitive means 'from', while с with the instrumental means 'with': с рабо́ты (from work), but с дру́гом (with a friend). с with the genitive also means 'from' in time, often together with до: Магази́н рабо́тает с утра́ до ве́чера (The shop is open from morning till evening).",
+          "The usual mistake is to translate 'from' with из every time. Ask yourself where the person was. Mum was на рабо́те, so she comes с рабо́ты: Ма́ма идёт с рабо́ты (Mum is coming home from work). Из рабо́ты sounds as odd to a Russian as 'out of the work' does in English. In the same way you come с конце́рта, с уро́ка and с по́чты, but из шко́лы, из магази́на and из Москвы́. And when the 'place' is a person, use neither: письмо́ от дру́га, never из дру́га."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-prepositions-1",
+            "text": "Я живу у брата.",
+            "reading": "Я живу́ у бра́та.",
+            "translation": "I'm living at my brother's.",
+            "focus": "у брата",
+            "distractors": [
+              "у брату",
+              "у брат",
+              "в брата"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-2",
+            "text": "Анна пьёт кофе без молока.",
+            "reading": "А́нна пьёт ко́фе без молока́.",
+            "translation": "Anna drinks her coffee without milk.",
+            "focus": "без молока",
+            "distractors": [
+              "без молоко",
+              "без молоком",
+              "с молока"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-3",
+            "text": "После урока мы идём в кафе.",
+            "reading": "По́сле уро́ка мы идём в кафе́.",
+            "translation": "After the lesson we're going to a café.",
+            "focus": "После урока",
+            "distractors": [
+              "После урок",
+              "После уроке",
+              "После уроком"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-4",
+            "text": "Это подарок для мамы.",
+            "reading": "Э́то пода́рок для ма́мы.",
+            "translation": "This is a present for Mum.",
+            "focus": "мамы",
+            "distractors": [
+              "мама",
+              "маме",
+              "маму"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-5",
+            "text": "Мария из Москвы.",
+            "reading": "Мари́я из Москвы́.",
+            "translation": "Maria is from Moscow.",
+            "focus": "из Москвы",
+            "distractors": [
+              "с Москвы",
+              "из Москва",
+              "из Москве"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-6",
+            "text": "Я получил письмо от сестры.",
+            "reading": "Я получи́л письмо́ от сестры́.",
+            "translation": "I got a letter from my sister.",
+            "focus": "от сестры",
+            "distractors": [
+              "из сестры",
+              "от сестре",
+              "от сестра"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-7",
+            "text": "Магазин работает до вечера.",
+            "reading": "Магази́н рабо́тает до ве́чера.",
+            "translation": "The shop is open until evening.",
+            "focus": "до вечера",
+            "distractors": [
+              "до вечер",
+              "до вечеру",
+              "до вечером"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-prepositions-8",
+            "text": "Мама идёт с работы.",
+            "reading": "Ма́ма идёт с рабо́ты.",
+            "translation": "Mum is coming home from work.",
+            "focus": "с работы",
+            "distractors": [
+              "из работы",
+              "с работе",
+              "из работе"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "у",
+          "из",
+          "с",
+          "от",
+          "до",
+          "после",
+          "без",
+          "около",
+          "для",
+          "напротив"
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Genitive plural",
+      "lesson": {
+        "id": "a2-gen-plural",
+        "level": "a2",
+        "title": "Genitive plural: студе́нтов, друзе́й, книг",
+        "summary": "The genitive plural follows мно́го, ма́ло, ско́лько and numbers from пять to два́дцать with things you can count (мно́го студе́нтов, ма́ло друзе́й, пять книг), and нет when you mean more than one (нет оши́бок). Its endings are -ов/-ев, -ей or no ending at all.",
+        "pattern": [
+          "-ов/-ев: студе́нт → студе́нтов, музе́й → музе́ев",
+          "-ей (after -ь, ж, ш, ч, щ): ночь → ноче́й, врач → враче́й; irregular: друг → друзе́й",
+          "no ending: кни́га → книг, ме́сто → мест, студе́нтка → студе́нток, оши́бка → оши́бок"
+        ],
+        "body": [
+          "You need the genitive plural after мно́го (a lot of, many), ма́ло (not many, few), ско́лько? (how many?), numbers from пять to два́дцать (пять студе́нтов, де́сять мину́т; but after оди́н the noun stays in the nominative, оди́н студе́нт, and after два, три and четы́ре it is genitive singular: два студе́нта, три мину́ты; in bigger numbers the last word decides: два́дцать оди́н студе́нт, два́дцать пять студе́нтов), нет when you mean more than one (нет оши́бок), and anywhere else the genitive is needed in the plural, for example after у or без: Я живу́ у друзе́й. With just one thing, нет takes the genitive singular: У меня́ нет бра́та (I don't have a brother). The ending depends on the last letter of the noun in the nominative singular. Most masculine nouns ending in a consonant take -ов: студе́нт → студе́нтов, магази́н → магази́нов, дом → домо́в. Nouns ending in -й take -ев: музе́й → музе́ев, трамва́й → трамва́ев; after ц it is -ов when stressed and -ев when not: оте́ц → отцо́в, ме́сяц → ме́сяцев. Nouns ending in -ь or in ж, ш, ч, щ take -ей, whatever their gender: учи́тель → учителе́й, врач → враче́й, каранда́ш → карандаше́й, ночь → ноче́й, пло́щадь → площаде́й. A few common words are irregular: друг → друзе́й, брат → бра́тьев, ребёнок → дете́й, год → лет (ско́лько лет?), and 'many people' is мно́го люде́й, but when you count people you usually say челове́к: пять челове́к, Ско́лько челове́к в гру́ппе? Also раз (time, occasion) has no ending: пять раз, мно́го раз.",
+          "Feminine nouns in -а and neuter nouns in -о simply drop the ending, so the genitive plural has no ending at all: кни́га → книг, ко́мната → ко́мнат, ме́сто → мест, сло́во → слов. Sometimes Russian puts -о- or -е- between the last two consonants. This happens mostly with nouns in -ка (студе́нтка → студе́нток, оши́бка → оши́бок, ру́чка → ру́чек, де́вушка → де́вушек) and a few others: сестра́ → сестёр (with ё), окно́ → о́кон, письмо́ → пи́сем. Many words simply end in two consonants: ме́сто → мест, ка́рта → карт. Nouns in -я after a consonant usually keep the soft sound with ь: неде́ля → неде́ль (but пе́сня → пе́сен). The family words дя́дя and тётя take -ей instead: дя́дя → дя́дей, тётя → тётей (the same form as the instrumental singular). Nouns in -ия and -ие end in -ий: экску́рсия → экску́рсий, зда́ние → зда́ний. Two common neuter nouns in -е, мо́ре and по́ле, take -ей: мо́ре → море́й, по́ле → поле́й. Listen for stress changes, which are common in the plural: окно́ but о́кон, письмо́ but пи́сем.",
+          "Learners sometimes use the genitive plural for everything after мно́го, but it is only for things you can count. Things you cannot count, such as молоко́, вода́ or суп, stay singular in the genitive: мно́го молока́ (a lot of milk), ма́ло воды́ (not much water), but мно́го книг, ма́ло друзе́й. Ask yourself whether you could say 'two of them': two books, yes, so книг; two milks, no, so молока́. Ско́лько works the same way: Ско́лько молока́? but Ско́лько студе́нтов? Watch out for де́ньги (money): it exists only in the plural in Russian, so it is мно́го де́нег, even though you cannot say 'two moneys' in English."
+        ],
+        "examples": [
+          {
+            "id": "a2-gen-plural-1",
+            "text": "В нашем городе много музеев.",
+            "reading": "В на́шем го́роде мно́го музе́ев.",
+            "translation": "There are a lot of museums in our town.",
+            "focus": "музеев",
+            "distractors": [
+              "музеи",
+              "музей",
+              "музеям"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-2",
+            "text": "Сколько студентов в группе?",
+            "reading": "Ско́лько студе́нтов в гру́ппе?",
+            "translation": "How many students are in the group?",
+            "focus": "студентов",
+            "distractors": [
+              "студенты",
+              "студента",
+              "студентах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-3",
+            "text": "У меня мало друзей.",
+            "reading": "У меня́ ма́ло друзе́й.",
+            "translation": "I don't have many friends.",
+            "focus": "друзей",
+            "distractors": [
+              "друзья",
+              "друга",
+              "друзьях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-4",
+            "text": "На полке много книг.",
+            "reading": "На по́лке мно́го книг.",
+            "translation": "There are a lot of books on the shelf.",
+            "focus": "книг",
+            "distractors": [
+              "книги",
+              "книга",
+              "книгах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-5",
+            "text": "В тесте нет ошибок.",
+            "reading": "В те́сте нет оши́бок.",
+            "translation": "There are no mistakes in the test.",
+            "focus": "ошибок",
+            "distractors": [
+              "ошибка",
+              "ошибкам",
+              "ошибками"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-6",
+            "text": "Сколько у вас комнат?",
+            "reading": "Ско́лько у вас ко́мнат?",
+            "translation": "How many rooms do you have?",
+            "focus": "комнат",
+            "distractors": [
+              "комнаты",
+              "комната",
+              "комнатах"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-7",
+            "text": "На улице много людей.",
+            "reading": "На у́лице мно́го люде́й.",
+            "translation": "There are a lot of people in the street.",
+            "focus": "людей",
+            "distractors": [
+              "люди",
+              "людям",
+              "людях"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-gen-plural-8",
+            "text": "В холодильнике много молока.",
+            "reading": "В холоди́льнике мно́го молока́.",
+            "translation": "There's a lot of milk in the fridge.",
+            "focus": "молока",
+            "distractors": [
+              "молоко",
+              "молоку",
+              "молоком"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Numbers, сколько and много with the right case",
+      "lesson": {
+        "id": "a2-quantity",
+        "level": "a2",
+        "title": "Quantity: оди́н стол, два стола́, пять столо́в; мно́го книг",
+        "summary": "After a number, the case of the noun depends on the last word of the number: after 1 the noun is singular and оди́н agrees with it, 2 to 4 take the genitive singular, 5 to 20 the genitive plural. Ско́лько, мно́го, ма́ло and не́сколько take the genitive too.",
+        "pattern": [
+          "1 (21, 31…) + singular, оди́н agrees: оди́н биле́т, одна́ кни́га (object: одну́ кни́гу)",
+          "2–4 (22, 33…) + genitive singular: два биле́та, три кни́ги; 5–20 (25–30, 35…) + genitive plural: пять биле́тов",
+          "мно́го, ма́ло, ско́лько, не́сколько + gen. plural: мно́го книг; mass nouns (not не́сколько): gen. sg., ма́ло вре́мени"
+        ],
+        "body": [
+          "In Russian a number decides the case of the noun after it. After оди́н (одна́, одно́) the noun is in the nominative singular when it is the subject, and оди́н agrees with it like an adjective: оди́н брат, одна́ сестра́, одно́ окно́. After два (две with feminine nouns), три and четы́ре you use the genitive singular: два бра́та, две сестры́, четы́ре биле́та. From пять to два́дцать you use the genitive plural: пять бра́тьев, шесть сестёр, де́сять о́кон, двена́дцать биле́тов. These rules are for the subject and, from 2 upwards, for the object too (Я купи́л три биле́та, Я ви́жу пять бра́тьев); only people and animals after 2–4 are different (see below). After оди́н (also in 21, 31…) the noun takes the case the sentence needs, and оди́н agrees with it: Я купи́л одну́ кни́гу. After prepositions, and with people or animals as the object after 2–4 (Я ви́жу двух бра́тьев, двух ко́шек), the number and the noun change in other ways; you will learn that later.",
+          "With bigger numbers only the last word counts. Два́дцать оди́н год ends in оди́н, so год stays in the nominative. Два́дцать два го́да ends in два, so you need the genitive singular. Два́дцать пять лет ends in пять, so you need the genitive plural. Note that год has a special genitive plural, лет. The numbers оди́ннадцать to четы́рнадцать do not count as 'ending in 1 to 4': all numbers from 11 to 19 take the genitive plural, like пять: оди́ннадцать лет, четы́рнадцать столо́в. The words ско́лько (how many, how much), мно́го (a lot), ма́ло (not many, not much) and не́сколько (a few) also take the genitive plural: мно́го книг, ма́ло друзе́й, не́сколько дней. With things you cannot count, such as time, water or milk, use the genitive singular: мно́го вре́мени, ма́ло воды́, мно́го молока́. Не́сколько is used only with things you can count; for 'a little water' say немно́го воды́. Де́ньги (money) has no singular, so it takes the genitive plural: ско́лько де́нег, ма́ло де́нег. Челове́к is special too: after numbers that take the genitive plural (пять, де́сять, два́дцать пять…) you say челове́к, not люде́й (пять челове́к); after 2–4 it is regular (два челове́ка); but after мно́го and ма́ло you say люде́й (мно́го люде́й). After ско́лько and не́сколько both are possible.",
+          "English speakers often think: 'three tickets is plural, so the noun must be plural'. But after два, три and четы́ре Russian uses the genitive singular. For many feminine nouns this looks like the plural (три кни́ги), though the stress can differ: две сестры́, but the plural is сёстры. For most masculine nouns it does not look like the plural: three tickets is три биле́та, not три биле́ты and not три биле́тов. (With some nouns only the stress differs: два до́ма, but the plural is дома́; два окна́, but the plural is о́кна.) The contrast example, Я купи́л три биле́та, shows exactly this. A second common mistake is to keep the nominative plural after мно́го: say мно́го друзе́й, not мно́го друзья́."
+        ],
+        "examples": [
+          {
+            "id": "a2-quantity-1",
+            "text": "В классе двадцать один ученик.",
+            "reading": "В кла́ссе два́дцать оди́н учени́к.",
+            "translation": "There are twenty-one pupils in the class.",
+            "focus": "ученик",
+            "distractors": [
+              "ученика",
+              "учеников"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-2",
+            "text": "В нашем доме двадцать две квартиры.",
+            "reading": "В на́шем до́ме два́дцать две кварти́ры.",
+            "translation": "There are twenty-two flats in our building.",
+            "focus": "квартиры",
+            "distractors": [
+              "квартира",
+              "квартир"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-3",
+            "text": "Я купил три билета.",
+            "reading": "Я купи́л три биле́та.",
+            "translation": "I bought three tickets.",
+            "focus": "билета",
+            "distractors": [
+              "билетов",
+              "билеты",
+              "билет"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-4",
+            "text": "Анна жила в Москве пять лет.",
+            "reading": "А́нна жила́ в Москве́ пять лет.",
+            "translation": "Anna lived in Moscow for five years.",
+            "focus": "лет",
+            "distractors": [
+              "года",
+              "год"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-5",
+            "text": "В этом городе много музеев.",
+            "reading": "В э́том го́роде мно́го музе́ев.",
+            "translation": "There are a lot of museums in this city.",
+            "focus": "музеев",
+            "distractors": [
+              "музеи",
+              "музей",
+              "музея"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-6",
+            "text": "У нас мало времени.",
+            "reading": "У нас ма́ло вре́мени.",
+            "translation": "We don't have much time.",
+            "focus": "времени",
+            "distractors": [
+              "время",
+              "времена"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-7",
+            "text": "Я знаю несколько слов.",
+            "reading": "Я зна́ю не́сколько слов.",
+            "translation": "I know a few words.",
+            "focus": "слов",
+            "distractors": [
+              "слова",
+              "слово"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-quantity-8",
+            "text": "Сколько у тебя сегодня уроков?",
+            "reading": "Ско́лько у тебя́ сего́дня уро́ков?",
+            "translation": "How many lessons do you have today?",
+            "focus": "уроков",
+            "distractors": [
+              "урок",
+              "урока",
+              "уроки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "сколько",
+          "много",
+          "мало",
+          "несколько"
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Dative: to whom",
+      "lesson": {
+        "id": "a2-dative-to",
+        "level": "a2",
+        "title": "Dative: to whom (звоню́ ма́ме, иду́ к врачу́)",
+        "summary": "The dative case answers кому́? (to whom? for whom?). You use it for the person who receives something or is called, helped or written to, and after к when you go to see someone.",
+        "pattern": [
+          "-у/-ю (masculine, neuter): бра́ту, учи́телю, окну́; -е (-а/-я): ма́ме, па́пе; -и (-ия, feminine -ь): Мари́и, две́ри",
+          "дать, сказа́ть, писа́ть, звони́ть, помога́ть + dative (кому́?): звоню́ ма́ме, помога́ю бра́ту",
+          "к + dative (to a person): иду́ к врачу́, иду́ к ба́бушке"
+        ],
+        "body": [
+          "The dative case answers the question кому́? (to whom?), or чему́? for things. Masculine nouns take -ю if they end in -ь or -й, and -у after any other consonant, including ж, ч, ш and щ: брат becomes бра́ту, врач becomes врачу́, учи́тель becomes учи́телю, Андре́й becomes Андре́ю. Watch nouns that lose a vowel: оте́ц becomes отцу́. Nouns in -ия and feminine nouns in -ь take -и: Мари́я becomes Мари́и, дверь becomes две́ри. All other feminine and masculine nouns in -а or -я take -е: ма́ма becomes ма́ме, сестра́ becomes сестре́, Та́ня becomes Та́не, па́па becomes па́пе, де́душка becomes де́душке. Neuter nouns in -о take -у, and those in -е take -ю: окно́ becomes окну́, мо́ре becomes мо́рю, зда́ние becomes зда́нию. After ц it is -у: со́лнце becomes со́лнцу. Neuter nouns in -мя are different: и́мя becomes и́мени, вре́мя becomes вре́мени. Learn мать (ма́тери) and дочь (до́чери) on their own. In the plural the ending is -ам or -ям: друзья́м, роди́телям. The dative pronouns are мне, тебе́, ему́, ей, нам, вам, им: Я звоню́ ей ка́ждый день.",
+          "You use the dative for the person on the receiving end. English sometimes says 'to' (I gave the book to Anna) and sometimes hides it (I gave Anna the book), but Russian always uses the dative: Я дал кни́гу А́нне. The same goes for сказа́ть (to say, to tell), писа́ть (to write), покупа́ть (to buy; the person you buy for is in the dative) and дари́ть (to give as a present). Two everyday verbs surprise English speakers: звони́ть (to call) and помога́ть (to help) also take the dative, not the accusative. Note the stress of звони́ть: звоню́, звони́шь, звони́т, звоня́т. So you say Я звоню́ ма́ме (I'm calling Mum) and Она́ помога́ет бра́ту (She helps her brother).",
+          "The preposition к also takes the dative. With a person it means going to see them, to their place: иду́ к врачу́ (I'm going to the doctor's), иду́ к дру́гу (I'm going to my friend's). This is the trap in the contrast example. For places you use в or на with the accusative (иду́ в шко́лу, иду́ на рабо́ту), but when you go to see a person you never use в or на: you use к with the dative. So Ве́чером я иду́ к ба́бушке is right, and 'в ба́бушку' or 'на ба́бушку' is wrong. With pronouns, к becomes ко before мне, and ему́, ей, им take н-: ко мне, к тебе́, к нему́, к ней, к нам, к вам, к ним (Приходи́ ко мне!)."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-to-1",
+            "text": "Я звоню маме каждый день.",
+            "reading": "Я звоню́ ма́ме ка́ждый день.",
+            "translation": "I call my mum every day.",
+            "focus": "маме",
+            "distractors": [
+              "маму",
+              "мама",
+              "мамой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-2",
+            "text": "Ольга помогает брату.",
+            "reading": "О́льга помога́ет бра́ту.",
+            "translation": "Olga helps her brother.",
+            "focus": "брату",
+            "distractors": [
+              "брата",
+              "брат",
+              "братом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-3",
+            "text": "Я пишу Марии письмо.",
+            "reading": "Я пишу́ Мари́и письмо́.",
+            "translation": "I'm writing a letter to Maria.",
+            "focus": "Марии",
+            "distractors": [
+              "Марию",
+              "Мария",
+              "Марие"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-4",
+            "text": "Иван подарил сестре цветы.",
+            "reading": "Ива́н подари́л сестре́ цветы́.",
+            "translation": "Ivan gave his sister some flowers.",
+            "focus": "сестре",
+            "distractors": [
+              "сестру",
+              "сестра",
+              "сестры"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-5",
+            "text": "Иногда мы звоним учителю.",
+            "reading": "Иногда́ мы звони́м учи́телю.",
+            "translation": "Sometimes we call our teacher.",
+            "focus": "учителю",
+            "distractors": [
+              "учителя",
+              "учитель",
+              "учителе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-6",
+            "text": "Что ты сказал другу?",
+            "reading": "Что ты сказа́л дру́гу?",
+            "translation": "What did you tell your friend?",
+            "focus": "другу",
+            "distractors": [
+              "друга",
+              "другом"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-7",
+            "text": "Вечером я иду к бабушке.",
+            "reading": "Ве́чером я иду́ к ба́бушке.",
+            "translation": "This evening I'm going to see my grandma.",
+            "focus": "к бабушке",
+            "distractors": [
+              "в бабушку",
+              "на бабушку",
+              "к бабушку"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-to-8",
+            "text": "Мы купили папе новый телефон.",
+            "reading": "Мы купи́ли па́пе но́вый телефо́н.",
+            "translation": "We bought Dad a new phone.",
+            "focus": "папе",
+            "distractors": [
+              "папу",
+              "папа",
+              "папы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Dative for how someone feels and their age",
+      "lesson": {
+        "id": "a2-dative-feel",
+        "level": "a2",
+        "title": "Dative for feelings, age and need: мне хо́лодно, мне два́дцать лет, мне ну́жен слова́рь",
+        "summary": "With words in -о such as хо́лодно and ску́чно, Russian puts the person who feels something in the dative, and there is no 'I' or 'he': мне хо́лодно (I'm cold), ему́ ску́чно (he's bored). Age (мне два́дцать лет) and need (мне на́до, мне ну́жен) also put the person in the dative.",
+        "pattern": [
+          "dative + word in -о: мне хо́лодно, ему́ ску́чно, нам интере́сно",
+          "dative + number + год / го́да / лет: мне два́дцать лет, бра́ту три го́да",
+          "dative + ну́жен / нужна́ / ну́жно / нужны́ + nominative: мне нужна́ ру́чка"
+        ],
+        "body": [
+          "In English the person who feels something is the subject: I am cold, he is bored. In Russian, with feelings like these, that person goes into the dative case, and the feeling is a word ending in -о: Мне хо́лодно. Ему́ ску́чно. Нам интере́сно. There is no subject and no 'to be'. Useful words: хо́лодно (cold), жа́рко (hot), тепло́ (warm), ску́чно (bored), ве́село (having fun), гру́стно (sad), интере́сно (interested, finding it interesting), тру́дно (finding it hard), легко́ (finding it easy). Without a person the same words describe the weather or a place: На у́лице хо́лодно. Здесь ти́хо и тепло́. You can add an infinitive to say what is hard, easy or interesting to do: Мне тру́дно говори́ть по-ру́сски. Ива́ну интере́сно чита́ть о Москве́. The dative pronouns are мне, тебе́, ему́, ей, нам, вам, им; with a noun you use the dative ending: Ма́ме хо́лодно, Ива́ну ску́чно. For the past add бы́ло, for the future бу́дет: Мне бы́ло ве́село. Вам бу́дет интере́сно. With these -о words it is always бы́ло, even for a woman: Ей бы́ло ве́село, not Ей была́ ве́село.",
+          "Age works the same way: the person is in the dative, and the number takes год, го́да or лет as in the lesson on numbers: Мне два́дцать лет. Бра́ту три го́да. Ба́бушке во́семьдесят оди́н год. To ask, say Ско́лько тебе́ лет? (How old are you?). На́до and ну́жно (it is necessary) also go with the dative, plus an infinitive: Мне на́до рабо́тать. Тебе́ ну́жно отдохну́ть. With an infinitive, на́до and ну́жно never change; for the past add бы́ло, for the future бу́дет: Мне на́до бы́ло рабо́тать. Мне ну́жно бу́дет рабо́тать. When you need a thing rather than an action, use ну́жен, нужна́, ну́жно or нужны́. This word agrees with the thing, which is in the nominative, not with the person: Мне ну́жен слова́рь. Мне нужна́ ру́чка. Мне ну́жно пальто́. Мне нужны́ де́ньги. Note that ну́жно does both jobs: Мне ну́жно рабо́тать (I need to work) and Мне ну́жно пальто́ (I need a coat). In the past, ну́жен and the verb both agree with the thing: Мне ну́жен был слова́рь. Мне нужна́ была́ ру́чка. Мне ну́жно бы́ло пальто́. Мне нужны́ бы́ли де́ньги.",
+          "The usual mistake is to translate English word for word and start with я. Я холо́дный (note the stress: хо́лодно, but холо́дный) means that your body is cold to the touch or that you are a cold person, and Я ску́чный means that you are a boring person. To say how you feel right now with these -о words, use the dative. (Some feelings are not -о words and keep я: я рад, я уста́л, я бо́лен.) The contrast example, Мне ску́чно на э́том уро́ке, means 'I'm bored in this lesson'; with я instead of мне the sentence is wrong. The same is true for age: to give your age, say Мне два́дцать лет, never 'Я два́дцать лет'."
+        ],
+        "examples": [
+          {
+            "id": "a2-dative-feel-1",
+            "text": "Мне холодно в этой комнате.",
+            "reading": "Мне хо́лодно в э́той ко́мнате.",
+            "translation": "I'm cold in this room.",
+            "focus": "холодно",
+            "distractors": [
+              "холодный",
+              "холодная"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-2",
+            "text": "Ивану интересно читать о Москве.",
+            "reading": "Ива́ну интере́сно чита́ть о Москве́.",
+            "translation": "Ivan finds it interesting to read about Moscow.",
+            "focus": "Ивану",
+            "distractors": [
+              "Иван",
+              "Иваном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-3",
+            "text": "Моей сестре пять лет.",
+            "reading": "Мое́й сестре́ пять лет.",
+            "translation": "My sister is five.",
+            "focus": "сестре",
+            "distractors": [
+              "сестра",
+              "сестру",
+              "сестры"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-4",
+            "text": "Мне нужна новая сумка.",
+            "reading": "Мне нужна́ но́вая су́мка.",
+            "translation": "I need a new bag.",
+            "focus": "нужна",
+            "distractors": [
+              "нужен",
+              "нужно",
+              "нужны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-5",
+            "text": "Нам нужны билеты на поезд.",
+            "reading": "Нам нужны́ биле́ты на по́езд.",
+            "translation": "We need train tickets.",
+            "focus": "нужны",
+            "distractors": [
+              "нужен",
+              "нужна"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-6",
+            "text": "Тебе надо отдохнуть.",
+            "reading": "Тебе́ на́до отдохну́ть.",
+            "translation": "You need to rest.",
+            "focus": "Тебе",
+            "distractors": [
+              "Ты",
+              "Тебя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-7",
+            "text": "Мне скучно на этом уроке.",
+            "reading": "Мне ску́чно на э́том уро́ке.",
+            "translation": "I'm bored in this lesson.",
+            "focus": "Мне",
+            "distractors": [
+              "Я",
+              "Меня"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-dative-feel-8",
+            "text": "Мне нужно купить хлеб.",
+            "reading": "Мне ну́жно купи́ть хлеб.",
+            "translation": "I need to buy some bread.",
+            "focus": "нужно",
+            "distractors": [
+              "нужен",
+              "нужна",
+              "нужны"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "надо",
+          "нужно",
+          "нужен"
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "по + dative",
+      "lesson": {
+        "id": "a2-po",
+        "level": "a2",
+        "title": "по + dative: по у́лице, по телефо́ну, по суббо́там",
+        "summary": "In this lesson the preposition по takes the dative. It tells you where you move around (по у́лице), how you communicate (по телефо́ну), what happens regularly (по суббо́там, every Saturday) and the subject of an exam or a textbook (экза́мен по исто́рии).",
+        "pattern": [
+          "по + dative (moving around): по у́лице, по го́роду, по па́рку",
+          "по + dative (channel): по телефо́ну, по электро́нной по́чте, по ра́дио (ра́дио never changes), по телеви́зору",
+          "по + dative plural (every): по суббо́там, по утра́м; subject: экза́мен по исто́рии"
+        ],
+        "body": [
+          "In the four uses in this lesson, по takes the dative case (кому́? чему́?). Its first meaning is movement over a surface or around an area, often without one fixed goal: Мы гуля́ем по па́рку (We're walking around the park). Маши́на е́дет по у́лице (The car is driving along the street). Тури́сты хо́дят по го́роду (The tourists are walking around the town). English says 'along' or 'around', but Russian has one word, по. (To cross a place, 'through' it from one side to the other, Russian uses че́рез: че́рез парк.) Remember the dative endings: по па́рку, по у́лице, по пло́щади.",
+          "Secondly, по names the channel you communicate through: говори́ть по телефо́ну (to talk on the phone), смотре́ть фильм по телеви́зору (to watch a film on TV), слу́шать но́вости по ра́дио (to listen to the news on the radio), отпра́вить письмо́ по электро́нной по́чте (to send a message by email). Thirdly, по with days of the week or parts of the day in the dative plural means something happens regularly: по суббо́там (on Saturdays, every Saturday), по утра́м (in the mornings), по вечера́м (in the evenings). Finally, по names the subject of an exam, a book or homework: экза́мен по исто́рии, уче́бник по фи́зике, дома́шнее зада́ние по ру́сскому языку́. (For a school lesson Russians usually say уро́к ру́сского языка́.)",
+          "The trap is regular days. В суббо́ту (в + accusative singular) usually means one particular Saturday, this Saturday: В суббо́ту я иду́ в кино́. По суббо́там (по + dative plural) clearly means every Saturday, as a habit: По суббо́там я хожу́ в бассе́йн. In the contrast example you need the dative plural суббо́там, not the singular. Also do not confuse по у́лице (moving along the street) with на у́лице (being outside): Де́ти игра́ют на у́лице, but Мы идём по у́лице. One more trap: in the pattern с … по … (from … to …) with days and dates, по takes the accusative and means 'up to and including': с понеде́льника по пя́тницу (from Monday to Friday), с пе́рвого по пя́тое ма́я (from 1 to 5 May). Do not mix up по пя́тницу with по пя́тницам (on Fridays)."
+        ],
+        "examples": [
+          {
+            "id": "a2-po-1",
+            "text": "Вечером мы гуляем по парку.",
+            "reading": "Ве́чером мы гуля́ем по па́рку.",
+            "translation": "In the evening we walk around the park.",
+            "focus": "парку",
+            "distractors": [
+              "парк",
+              "парке",
+              "парка"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-2",
+            "text": "Мама говорит по телефону.",
+            "reading": "Ма́ма говори́т по телефо́ну.",
+            "translation": "Mum is on the phone.",
+            "focus": "телефону",
+            "distractors": [
+              "телефон",
+              "телефоне",
+              "телефоном"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-3",
+            "text": "Мы часто смотрим футбол по телевизору.",
+            "reading": "Мы ча́сто смо́трим футбо́л по телеви́зору.",
+            "translation": "We often watch football on TV.",
+            "focus": "телевизору",
+            "distractors": [
+              "телевизор",
+              "телевизоре",
+              "телевизором"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-4",
+            "text": "По субботам я хожу в бассейн.",
+            "reading": "По суббо́там я хожу́ в бассе́йн.",
+            "translation": "On Saturdays I go to the swimming pool.",
+            "focus": "субботам",
+            "distractors": [
+              "субботе",
+              "субботах",
+              "суббота",
+              "субботу"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-5",
+            "text": "Завтра у нас экзамен по истории.",
+            "reading": "За́втра у нас экза́мен по исто́рии.",
+            "translation": "We have a history exam tomorrow.",
+            "focus": "истории",
+            "distractors": [
+              "историю",
+              "история",
+              "историей"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-po-6",
+            "text": "Мы долго ходили по городу.",
+            "reading": "Мы до́лго ходи́ли по го́роду.",
+            "translation": "We walked around town for a long time.",
+            "focus": "городу",
+            "distractors": [
+              "город",
+              "городе",
+              "города"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "по"
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Instrumental: who you are, what you do",
+      "lesson": {
+        "id": "a2-instr-role",
+        "level": "a2",
+        "title": "Instrumental for roles: рабо́тать врачо́м, стать инжене́ром",
+        "summary": "After рабо́тать, стать and быть (past, future and infinitive), a job or role goes into the instrumental case: Он стал инжене́ром. The verbs занима́ться and интересова́ться take the instrumental too.",
+        "pattern": [
+          "рабо́тать + instrumental: Он рабо́тает врачо́м.",
+          "был / была́ / бу́дет / быть / стал + instrumental: Она́ ста́ла учи́тельницей.",
+          "занима́ться спо́ртом, интересова́ться му́зыкой"
+        ],
+        "body": [
+          "You already know the instrumental case from с (with): с дру́гом, с ма́мой. The same endings answer the questions кем? and чем?, the instrumental forms of кто? (who?) and что? (what?): Кем он рабо́тает? means 'What does he do for a living?', and Чем ты занима́ешься? means 'What do you do?' (for work or as a hobby). Masculine and neuter nouns take -ом: инжене́р — инжене́ром, врач — врачо́м. After a soft consonant or й they take -ем, or -ём when the ending is stressed: учи́тель — учи́телем, секрета́рь — секретарём. After ж, ш, ч, щ, ц they also take -ем when the ending is not stressed: муж — му́жем (but врачо́м, because there the ending is stressed). Feminine nouns in -а take -ой: студе́нтка — студе́нткой, медсестра́ — медсестро́й. Masculine nouns in -а, such as па́па and мужчи́на, take -ой too: па́пой. Nouns in -я take -ей (неде́ля — неде́лей), or -ёй when the ending is stressed (семья́ — семьёй). Nouns in -а after ж, ш, ч, щ, ц also take -ей when the ending is not stressed: учи́тельница — учи́тельницей, да́ча — да́чей. Feminine nouns in a soft sign take -ью: тетра́дь — тетра́дью; мать and дочь also add -ер-: ма́терью, до́черью. An adjective in front takes -ым (masculine and neuter) or -ой (feminine): но́вым врачо́м, но́вой медсестро́й. Spelling rules change some of these endings: after к, г, х, ж, ш, ч, щ the masculine and neuter ending is -им (ру́сским, хоро́шим врачо́м), and after ж, ш, ч, щ an unstressed feminine ending is -ей (хоро́шей медсестро́й). Soft adjectives such as после́дний take -им and -ей as well: после́дним, после́дней.",
+          "Use the instrumental for a job or role after рабо́тать (to work as): Мой брат рабо́тает инжене́ром. Use it after стать (to become; past стал, ста́ла, ста́ли; future ста́ну, ста́нет): Он ста́нет музыка́нтом. Она́ ста́ла врачо́м. Words like врач and инжене́р keep the masculine ending -ом even when they refer to a woman. And use it after быть in the past, the future and the infinitive: Ра́ньше я была́ студе́нткой. Ско́ро он бу́дет учи́телем. Я хочу́ быть врачо́м. The infinitive стать works the same way: Она́ хо́чет стать инжене́ром. Two very common verbs also take the instrumental: занима́ться (to do, to study, to go in for), as in занима́ться спо́ртом, му́зыкой, ру́сским языко́м, and интересова́ться (to be interested in), as in Я интересу́юсь исто́рией.",
+          "The trap for English speakers is the sentence with no verb. In the present tense Russian has no 'is', so the noun simply stays in the nominative, and in writing a dash stands between two nouns: Мой па́па — врач. Ма́ма — учи́тельница. After a pronoun there is no dash: Он врач. As soon as one of these verbs appears (был, была́, бу́дет, быть, стал, рабо́тает), the role moves into the instrumental: Па́па был врачо́м. Па́па рабо́тает врачо́м. So врачо́м with no verb is wrong, and врач after рабо́тает or стал is wrong too. With был and была́ you will sometimes also see the nominative, especially with an adjective: Он был хоро́ший челове́к. This is correct too, but the instrumental is the safer choice, so use it yourself: Он был хоро́шим челове́ком. One exception: when the sentence starts with э́то (this, that, it) and the verb is a past form of быть, the noun stays in the nominative, and the verb agrees with that noun, not with э́то: Э́то был мой брат. Э́то была́ моя́ учи́тельница. Э́то бы́ли мои́ роди́тели. With стать the noun stays in the instrumental and the verb agrees with э́то (neuter ста́ло): Э́то ста́ло тради́цией (This has become a tradition). Also remember that after занима́ться and интересова́ться the activity or interest is in the instrumental, never in the accusative and never with a preposition: say занима́ться спо́ртом and интересова́ться му́зыкой, not интересова́ться му́зыку or интересова́ться в му́зыке."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-role-1",
+            "text": "Мой брат работает инженером.",
+            "reading": "Мой брат рабо́тает инжене́ром.",
+            "translation": "My brother works as an engineer.",
+            "focus": "инженером",
+            "distractors": [
+              "инженер",
+              "инженера",
+              "инженеру"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-2",
+            "text": "Анна стала врачом.",
+            "reading": "А́нна ста́ла врачо́м.",
+            "translation": "Anna became a doctor.",
+            "focus": "врачом",
+            "distractors": [
+              "врач",
+              "врача",
+              "врачу"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-3",
+            "text": "Раньше я была студенткой.",
+            "reading": "Ра́ньше я была́ студе́нткой.",
+            "translation": "I used to be a student.",
+            "focus": "студенткой",
+            "distractors": [
+              "студентку",
+              "студентке",
+              "студентки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-4",
+            "text": "Мой сын занимается спортом.",
+            "reading": "Мой сын занима́ется спо́ртом.",
+            "translation": "My son does sport.",
+            "focus": "спортом",
+            "distractors": [
+              "спорт",
+              "спорта",
+              "спорту"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-5",
+            "text": "Ольга интересуется музыкой.",
+            "reading": "О́льга интересу́ется му́зыкой.",
+            "translation": "Olga is interested in music.",
+            "focus": "музыкой",
+            "distractors": [
+              "музыку",
+              "музыка",
+              "музыке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-6",
+            "text": "Скоро Максим будет учителем.",
+            "reading": "Ско́ро Макси́м бу́дет учи́телем.",
+            "translation": "Maxim will soon be a teacher.",
+            "focus": "учителем",
+            "distractors": [
+              "учителя",
+              "учителю",
+              "учителе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-role-7",
+            "text": "Мой папа — врач.",
+            "reading": "Мой па́па — врач.",
+            "translation": "My dad is a doctor.",
+            "focus": "врач",
+            "distractors": [
+              "врачом",
+              "врача"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Instrumental: tools and seasons",
+      "lesson": {
+        "id": "a2-instr-means",
+        "level": "a2",
+        "title": "Instrumental for tools and times: ру́чкой, ле́том, у́тром",
+        "summary": "With no preposition, the instrumental case names the tool you use: писа́ть ру́чкой (to write with a pen). Seasons and parts of the day are instrumental forms that answer когда́?: ле́том, зимо́й, у́тром, ве́чером.",
+        "pattern": [
+          "чем? писа́ть ру́чкой, есть суп ло́жкой (to eat soup with a spoon), ре́зать хлеб ножо́м (to cut bread with a knife)",
+          "когда́? у́тром, днём, ве́чером, но́чью",
+          "когда́? весно́й, ле́том, о́сенью, зимо́й"
+        ],
+        "body": [
+          "When you do something with a tool, the tool goes into the instrumental case with no preposition. The question is чем? (with what?). Я пишу́ ру́чкой (I write with a pen). Мы еди́м суп ло́жкой (We eat soup with a spoon). Он ре́жет хлеб ножо́м (He is cutting the bread with a knife). The endings are the ones you already know: -ом or -ем for masculine and neuter nouns (нож — ножо́м, каранда́ш — карандашо́м, полоте́нце — полоте́нцем), -ой or -ей for feminine nouns in -а or -я (ру́чка — ру́чкой, ви́лка — ви́лкой), and -ью for feminine nouns in a soft sign (кисть — ки́стью: рисова́ть ки́стью, to paint with a brush).",
+          "Some instrumental forms have become time words. The seasons: весно́й (in spring), ле́том (in summer), о́сенью (in autumn), зимо́й (in winter). The parts of the day: у́тром (in the morning), днём (in the daytime, in the afternoon), ве́чером (in the evening), но́чью (at night). They answer когда́? (when?) and need no preposition: Ле́том мы живём на да́че. Ве́чером я чита́ю. Notice that о́сень and ночь are feminine nouns ending in a soft sign, so they take -ью: о́сенью, но́чью. But день is masculine: it takes the stressed ending -ём, and its е drops out: днём.",
+          "English 'with' covers two different ideas, and Russian keeps them apart. A tool takes the bare instrumental, with no preposition: Я пишу́ ру́чкой. A person you do something together with takes с plus the instrumental: Ве́чером я гуля́ю с дру́гом. So do not add с before a tool (я пишу́ с ру́чкой sounds as if the pen is keeping you company), and do not leave с out before a person (я гуля́ю дру́гом is not Russian). With these time words, leave the preposition out as well: ле́том and у́тром are complete answers to когда́?, so never say в ле́те or в у́тре. Months and days of the week are different: they take в, with the prepositional for months (в ма́рте) and the accusative for days (в сре́ду)."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-means-1",
+            "text": "Анна пишет письмо ручкой.",
+            "reading": "А́нна пи́шет письмо́ ру́чкой.",
+            "translation": "Anna is writing a letter with a pen.",
+            "focus": "ручкой",
+            "distractors": [
+              "ручку",
+              "ручка",
+              "ручке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-2",
+            "text": "Мы едим суп ложкой.",
+            "reading": "Мы еди́м суп ло́жкой.",
+            "translation": "We eat soup with a spoon.",
+            "focus": "ложкой",
+            "distractors": [
+              "ложку",
+              "ложка",
+              "ложки"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-3",
+            "text": "Папа режет хлеб ножом.",
+            "reading": "Па́па ре́жет хлеб ножо́м.",
+            "translation": "Dad is cutting the bread with a knife.",
+            "focus": "ножом",
+            "distractors": [
+              "нож",
+              "ножа",
+              "ноже"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-4",
+            "text": "Летом мы живём на даче.",
+            "reading": "Ле́том мы живём на да́че.",
+            "translation": "In summer we live at our dacha.",
+            "focus": "Летом",
+            "distractors": [
+              "Лету",
+              "Лета",
+              "В лете"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-5",
+            "text": "Зимой здесь очень холодно.",
+            "reading": "Зимо́й здесь о́чень хо́лодно.",
+            "translation": "It's very cold here in winter.",
+            "focus": "Зимой",
+            "distractors": [
+              "Зима",
+              "Зиму",
+              "В зиме"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-6",
+            "text": "Утром я пью кофе.",
+            "reading": "У́тром я пью ко́фе.",
+            "translation": "In the morning I drink coffee.",
+            "focus": "Утром",
+            "distractors": [
+              "Утро",
+              "Утра",
+              "В утре"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-7",
+            "text": "Вечером я гуляю с другом.",
+            "reading": "Ве́чером я гуля́ю с дру́гом.",
+            "translation": "In the evening I go for a walk with a friend.",
+            "focus": "с другом",
+            "distractors": [
+              "другом",
+              "с друга",
+              "с друг"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-means-8",
+            "text": "Осенью здесь часто идёт дождь.",
+            "reading": "О́сенью здесь ча́сто идёт дождь.",
+            "translation": "It often rains here in autumn.",
+            "focus": "Осенью",
+            "distractors": [
+              "Осень",
+              "Осени",
+              "В осени"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Instrumental after над, под, перед, за, между",
+      "lesson": {
+        "id": "a2-instr-place",
+        "level": "a2",
+        "title": "Where? над, под, пе́ред, за, ме́жду + instrumental",
+        "summary": "To say that something is above, under, in front of, behind or between something else, use над, под, пе́ред, за or ме́жду with the instrumental case. ря́дом с (next to) takes the instrumental too.",
+        "pattern": [
+          "над столо́м, под крова́тью, пе́ред до́мом, за до́мом",
+          "ме́жду окно́м и две́рью",
+          "ря́дом с ба́нком, ря́дом с метро́ (метро́ never changes)"
+        ],
+        "body": [
+          "These prepositions answer the question где? (where?) and are followed by the instrumental case: над (above, over), под (under), пе́ред (in front of), за (behind), ме́жду (between). Ла́мпа виси́т над столо́м. Ко́шка спит под крова́тью. Маши́на стои́т пе́ред до́мом. За до́мом есть сад. With a table or desk, за means 'at': Мы сиди́м за столо́м (We are sitting at the table). The endings are the usual ones: -ом or -ем for masculine and neuter nouns, -ой or -ей for feminine nouns in -а or -я, and -ью for feminine nouns in a soft sign: крова́ть — крова́тью, дверь — две́рью. пе́ред can also mean 'before' in time, again with the instrumental: пе́ред обе́дом (before lunch), пе́ред сном (before bed).",
+          "ме́жду usually joins two things with и, and both go into the instrumental: ме́жду окно́м и две́рью, ме́жду ба́нком и по́чтой. It can also take one plural noun or a plural pronoun: ме́жду дома́ми, ме́жду на́ми, ме́жду ни́ми. For 'next to', Russian says ря́дом с plus the instrumental: ря́дом с ба́нком, ря́дом с па́рком. Some borrowed nouns never change, so after ря́дом с you still say метро́ and кафе́: Наш дом ря́дом с метро́. Like с (со мной), над, под and пе́ред add an о before мной: надо мной, подо мной, передо мной. The о is never stressed: say each phrase as one word, with the stress on мной: Ла́мпа виси́т надо мной. за and ме́жду do not change: за мной, ме́жду на́ми. With the third-person pronouns these prepositions take н-: над ним, пе́ред ней, за ни́ми.",
+          "Two of these prepositions, под and за, can also take the accusative. Then they answer куда́? (where to?) and describe moving something into that position, not the position itself. (За + accusative has other meanings too, such as спаси́бо за по́мощь, but here we only look at place.) Compare: Су́мка стои́т под столо́м (where is it? instrumental) and Я ста́влю су́мку под стол (where to? accusative). It is the same logic as в шко́ле (where?) and в шко́лу (where to?). With verbs like стоя́ть, лежа́ть, висе́ть, сиде́ть and жить, use the instrumental. When something or someone moves into the position (ста́вить, класть, сади́ться, or going somewhere: Ко́шка бежи́т под крова́ть), use the accusative. So: Мы сиди́м за столо́м, but Сади́тесь за стол! (Sit down at the table!) One exception you will meet soon: after a verb of going, за + instrumental means 'to fetch' or 'to follow': Я иду́ в магази́н за хле́бом (I'm going to the shop to get bread). Иди́ за мной (Follow me). над, пе́ред and ме́жду take only the instrumental."
+        ],
+        "examples": [
+          {
+            "id": "a2-instr-place-1",
+            "text": "Лампа висит над столом.",
+            "reading": "Ла́мпа виси́т над столо́м.",
+            "translation": "The lamp is hanging over the table.",
+            "focus": "столом",
+            "distractors": [
+              "стол",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-2",
+            "text": "Кошка спит под кроватью.",
+            "reading": "Ко́шка спит под крова́тью.",
+            "translation": "The cat is sleeping under the bed.",
+            "focus": "кроватью",
+            "distractors": [
+              "кровать",
+              "кровати"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-3",
+            "text": "Машина стоит перед домом.",
+            "reading": "Маши́на стои́т пе́ред до́мом.",
+            "translation": "The car is parked in front of the house.",
+            "focus": "домом",
+            "distractors": [
+              "дом",
+              "доме",
+              "дома"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-4",
+            "text": "За школой есть большой сад.",
+            "reading": "За шко́лой есть большо́й сад.",
+            "translation": "There's a big garden behind the school.",
+            "focus": "школой",
+            "distractors": [
+              "школа",
+              "школу",
+              "школе"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-5",
+            "text": "Стол стоит между окном и дверью.",
+            "reading": "Стол стои́т ме́жду окно́м и две́рью.",
+            "translation": "The table stands between the window and the door.",
+            "focus": "дверью",
+            "distractors": [
+              "дверь",
+              "двери",
+              "дверей"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-6",
+            "text": "Аптека рядом с банком.",
+            "reading": "Апте́ка ря́дом с ба́нком.",
+            "translation": "The pharmacy is next to the bank.",
+            "focus": "банком",
+            "distractors": [
+              "банк",
+              "банка",
+              "банке"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-7",
+            "text": "Я ставлю сумку под стол.",
+            "reading": "Я ста́влю су́мку под стол.",
+            "translation": "I'm putting my bag under the table.",
+            "focus": "стол",
+            "distractors": [
+              "столом",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-instr-place-8",
+            "text": "Садитесь за стол!",
+            "reading": "Сади́тесь за стол!",
+            "translation": "Come and sit down at the table!",
+            "focus": "стол",
+            "distractors": [
+              "столом",
+              "столе",
+              "стола"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "над",
+          "под",
+          "перед",
+          "за",
+          "между",
+          "рядом"
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Personal pronouns in all cases",
+      "lesson": {
+        "id": "a2-pronoun-cases",
+        "level": "a2",
+        "title": "Personal pronouns in all cases: меня́, мне, мной, у него́",
+        "summary": "Each personal pronoun changes for case (я: меня́, мне, мной). After a preposition the forms of он, она́, оно́ and они́ start with н-: у него́, к ней, с ни́ми, but the possessives его́, её, их never change.",
+        "pattern": [
+          "(gen./acc., dat., instr., prep.) я: меня́, мне, мной, мне; ты: тебя́, тебе́, тобо́й, тебе́; мы: нас, нам, на́ми, нас",
+          "вы: вас, вам, ва́ми, вас; он/оно́: его́, ему́, им, нём; она́: её, ей, ей, ней; они́: их, им, и́ми, них",
+          "after a preposition: у него́, к ней, с ни́ми, о нём (but у его́ бра́та)"
+        ],
+        "body": [
+          "Russian pronouns change for case, just like nouns. Learn them in this order: nominative, genitive, dative, accusative, instrumental, prepositional. For я: я, меня́, мне, меня́, мной, мне. For ты: ты, тебя́, тебе́, тебя́, тобо́й, тебе́. For мы: мы, нас, нам, нас, на́ми, нас. For вы: вы, вас, вам, вас, ва́ми, вас. Notice that the genitive and the accusative are always the same. In the pattern lines above they are given only once, as gen./acc. You already know many of these forms: у меня́ есть (genitive), мне нра́вится (dative), Я люблю́ тебя́ (accusative), со мной (instrumental). Some prepositions add -о before мне and мной: say со мной and ко мне, not с мной or к мне. The preposition о (about) becomes обо before мне: обо мне (about me), as in Он ча́сто говори́т обо мне. Never say о мне. These added letters are never stressed: the stress falls on мне or мной.",
+          "Now the third person. он and оно́ give его́, ему́, его́, им, нём. она́ gives её, ей, её, ей, ней. In books you will also see е́ю instead of the instrumental ей (с не́ю); both are correct. они́ gives их, им, их, и́ми, них. Note that им has two jobs: it is the instrumental of он/оно́ (always ним after a preposition: с ним) and the dative of они́ (Я звоню́ им; к ним). The word его́ is pronounced with a v sound in the middle. After a preposition these forms add н- at the start: у него́ (he has), к ней (to her), с ни́ми (with them), о нём (about him), для них (for them). This also applies to longer prepositions such as по́сле, о́коло and напро́тив: по́сле него́, о́коло неё. Only a few prepositions are exceptions, such as благодаря́ ему́ (thanks to him), but you will rarely need them at this level. Without a preposition there is no н-: Я ви́жу его́. Я звоню́ ей. The prepositional case is only used after a preposition, so its forms always have н-: нём, ней, них.",
+          "Be careful: его́, её and их are also possessives (his, her, their). As possessives they never change and never take н-, even after a preposition: у его́ бра́та (his brother has), с её подру́гой (with her friend), в их до́ме (in their house). So ask yourself whether the word means 'him' or 'his'. у него́ means 'he has'; у его́ бра́та means 'his brother has'. English speakers also often forget the н- after a preposition and say с им; the correct form is с ним."
+        ],
+        "examples": [
+          {
+            "id": "a2-pronoun-cases-1",
+            "text": "Мама мне часто звонит.",
+            "reading": "Ма́ма мне ча́сто звони́т.",
+            "translation": "Mum often calls me.",
+            "focus": "мне",
+            "distractors": [
+              "меня",
+              "мной",
+              "я"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-2",
+            "text": "Я давно тебя не видел.",
+            "reading": "Я давно́ тебя́ не ви́дел.",
+            "translation": "I haven't seen you for a long time.",
+            "focus": "тебя",
+            "distractors": [
+              "тебе",
+              "тобой",
+              "ты"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-3",
+            "text": "Это мой брат. Я живу с ним.",
+            "reading": "Э́то мой брат. Я живу́ с ним.",
+            "translation": "This is my brother. I live with him.",
+            "focus": "ним",
+            "distractors": [
+              "им",
+              "его",
+              "нему"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-4",
+            "text": "У неё есть собака.",
+            "reading": "У неё есть соба́ка.",
+            "translation": "She has a dog.",
+            "focus": "неё",
+            "distractors": [
+              "её",
+              "ей",
+              "она"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-5",
+            "text": "Мы часто говорим о них.",
+            "reading": "Мы ча́сто говори́м о них.",
+            "translation": "We often talk about them.",
+            "focus": "них",
+            "distractors": [
+              "их",
+              "ними",
+              "им"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-6",
+            "text": "Иван работает с нами.",
+            "reading": "Ива́н рабо́тает с на́ми.",
+            "translation": "Ivan works with us.",
+            "focus": "нами",
+            "distractors": [
+              "нас",
+              "нам",
+              "мы"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-pronoun-cases-7",
+            "text": "У его брата есть машина.",
+            "reading": "У его́ бра́та есть маши́на.",
+            "translation": "His brother has a car.",
+            "focus": "его",
+            "distractors": [
+              "него",
+              "нему"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "Adjectives in all singular cases",
+      "lesson": {
+        "id": "a2-adj-cases",
+        "level": "a2",
+        "title": "Adjectives in all singular cases: но́вого, но́вому, но́вым, но́вой, но́вую",
+        "summary": "Russian adjectives change their ending to match the case and gender of their noun. Here are all the singular endings, so you can say в но́вом до́ме, с но́вой подру́гой or Я ви́жу но́вую маши́ну.",
+        "pattern": [
+          "masc./neut.: но́вого (gen.), но́вому (dat.), но́вым (instr.), о но́вом (prep.)",
+          "acc.: но́вый дом / но́вого врача́ (masc., thing / person), но́вое окно́ (neut.), но́вую кни́гу (fem.)",
+          "feminine: но́вой (gen., dat., instr., prep.); soft stem: си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю"
+        ],
+        "body": [
+          "An adjective always takes the same case, gender and number as its noun. In the singular there are only a few endings to learn. Masculine and neuter adjectives take -ого in the genitive (но́вого), -ому in the dative (но́вому), -ым in the instrumental (но́вым) and -ом in the prepositional (о но́вом). The г in -ого is pronounced like в. In the accusative, a masculine adjective looks like the nominative for things (Я ви́жу но́вый дом) but like the genitive for people and animals (Я ви́жу но́вого врача́). A neuter one simply stays as it is (но́вое окно́). The feminine is even easier: -ой in the genitive, dative, instrumental and prepositional (но́вой), and -ую in the accusative (но́вую).",
+          "Adjectives with a soft stem, such as си́ний (dark blue), ле́тний (summer) and после́дний (last), use soft endings: -его, -ему, -им, -ем, and -ей or -юю for the feminine (си́него, си́нему, си́ним, о си́нем; си́ней, си́нюю). Two spelling rules also apply. After к, г, х, ж, ш, ч, щ you write и, not ы (с ру́сским дру́гом). After ж, ш, ч, щ an unstressed о turns into е (хоро́шего, хоро́шей), while a stressed ending keeps о (большо́го, большо́й). To ask about an adjective, change the question word in the same way: како́й? како́го? како́му? каки́м? о како́м? For the feminine: кака́я? како́й? каку́ю?",
+          "English adjectives never change, so it is easy to forget the ending, or to use one ending for everything. Two mistakes are typical, and the contrast examples show them. First, the feminine accusative is -ую, not -ой: Я люблю́ ру́сскую му́зыку. In the genitive, dative, instrumental and prepositional you write -ой (с ру́сской подру́гой, в ру́сской кни́ге). Second, the masculine accusative depends on whether the noun is animate (a person or an animal): Я зна́ю э́тот ста́рый го́род (a thing, so it looks like the nominative), but Я зна́ю но́вого учи́теля (a person, so it looks like the genitive)."
+        ],
+        "examples": [
+          {
+            "id": "a2-adj-cases-1",
+            "text": "Мы живём в большом доме.",
+            "reading": "Мы живём в большо́м до́ме.",
+            "translation": "We live in a big house.",
+            "focus": "большом",
+            "distractors": [
+              "большой",
+              "большого",
+              "большим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-2",
+            "text": "У меня нет синего платья.",
+            "reading": "У меня́ нет си́него пла́тья.",
+            "translation": "I don't have a blue dress.",
+            "focus": "синего",
+            "distractors": [
+              "синий",
+              "синему",
+              "синим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-3",
+            "text": "Я знаю нового учителя.",
+            "reading": "Я зна́ю но́вого учи́теля.",
+            "translation": "I know the new teacher.",
+            "focus": "нового",
+            "distractors": [
+              "новый",
+              "новому",
+              "новым"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-4",
+            "text": "Анна гуляет с младшей сестрой.",
+            "reading": "А́нна гуля́ет с мла́дшей сестро́й.",
+            "translation": "Anna is out for a walk with her younger sister.",
+            "focus": "младшей",
+            "distractors": [
+              "младшая",
+              "младшую",
+              "младшим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-5",
+            "text": "Я люблю русскую музыку.",
+            "reading": "Я люблю́ ру́сскую му́зыку.",
+            "translation": "I love Russian music.",
+            "focus": "русскую",
+            "distractors": [
+              "русской",
+              "русская",
+              "русский"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-6",
+            "text": "Какому врачу ты звонишь?",
+            "reading": "Како́му врачу́ ты звони́шь?",
+            "translation": "Which doctor are you calling?",
+            "focus": "Какому",
+            "distractors": [
+              "Какого",
+              "Каким",
+              "Какой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-adj-cases-7",
+            "text": "Я пишу красным карандашом.",
+            "reading": "Я пишу́ кра́сным карандашо́м.",
+            "translation": "I'm writing with a red pencil.",
+            "focus": "красным",
+            "distractors": [
+              "красного",
+              "красному",
+              "красной"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "свой: one's own",
+      "lesson": {
+        "id": "a2-svoy",
+        "level": "a2",
+        "title": "свой: one's own (Он лю́бит свою́ жену́)",
+        "summary": "свой means 'one's own' and points back to the subject of the same sentence: Он лю́бит свою́ жену́. It changes like мой; with он, она́ and они́ it does not mean the same as его́, её or их.",
+        "pattern": [
+          "Он лю́бит свою́ жену́. (his own wife) / Он лю́бит его́ жену́. (another man's wife)",
+          "свой, своя́, своё, свои́; свою́; своего́, своему́, свои́м, о своём; свое́й; plural: свои́х, свои́м, свои́ми, о свои́х",
+          "Его́ жена́ — врач. (жена́ is the subject here, so его́, not свой)"
+        ],
+        "body": [
+          "свой means 'one's own'. It points back to the doer of the action, usually the subject of the sentence: whoever does the action is also the owner. It changes like мой and agrees with the thing owned, not with the owner: свой, своя́, своё, свои́ in the nominative; свою́ in the feminine accusative; своего́, своему́, свои́м, о своём for masculine and neuter (in the masculine accusative, свой for things and своего́ for people and animals: Он ви́дит свой дом, Он ви́дит своего́ бра́та); свое́й for the other feminine cases; and in the plural свои́х, свои́м, свои́ми, о свои́х (in the accusative, свои́ for things and свои́х for people). So you say Ма́ша чита́ет свою́ кни́гу and Макси́м чита́ет свою́ кни́гу: the ending depends on кни́га, not on who is reading it.",
+          "With он, она́ and они́ the choice changes the meaning, and English 'his' or 'her' cannot show the difference. Ива́н лю́бит свою́ жену́ means he loves his own wife. Ива́н лю́бит его́ жену́ means he loves another man's wife, for example his friend's. In the same way, Она́ звони́т свое́й ма́ме is her own mother, and Она́ звони́т её ма́ме is someone else's. Remember that его́, её and их never change their form, and as possessives they never take н- after a preposition: с его́ жено́й, у её ма́мы. With я, ты, мы and вы both words are possible and the meaning is the same: Я ищу́ свои́ ключи́ and Я ищу́ мои́ ключи́. In everyday speech свой is more usual here.",
+          "свой points back to the person who does the action, so it is normally not used in the subject itself: there is no other doer there for it to point back to. The contrast example shows this: Его́ жена́ — врач (His wife is a doctor). Here жена́ is the subject, so you must use его́, and свой would be wrong. Learners who have just met свой sometimes put it everywhere. Ask yourself: is the owner the person who does the action in this sentence, and is the thing owned something else in the sentence? If yes, use свой (with он, она́ and они́ you must; with я, ты, мы and вы it is the usual choice). The doer is usually the subject, but not always: Мне на́до позвони́ть свое́й ма́ме (I need to call my mum). One more use you will soon meet: У меня́ своя́ ко́мната (I have my own room). Here свой simply means 'own, separate'."
+        ],
+        "examples": [
+          {
+            "id": "a2-svoy-1",
+            "text": "Иван любит свою жену.",
+            "reading": "Ива́н лю́бит свою́ жену́.",
+            "translation": "Ivan loves his wife.",
+            "focus": "свою",
+            "distractors": [
+              "своя",
+              "своей",
+              "свой"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-2",
+            "text": "Анна часто звонит своей маме.",
+            "reading": "А́нна ча́сто звони́т свое́й ма́ме.",
+            "translation": "Anna often calls her mum.",
+            "focus": "своей",
+            "distractors": [
+              "свою",
+              "своя",
+              "своего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-3",
+            "text": "Максим рассказывает о своём брате.",
+            "reading": "Макси́м расска́зывает о своём бра́те.",
+            "translation": "Maxim is talking about his brother.",
+            "focus": "своём",
+            "distractors": [
+              "свой",
+              "своему",
+              "своего"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-4",
+            "text": "Мы гуляем со своей собакой.",
+            "reading": "Мы гуля́ем со свое́й соба́кой.",
+            "translation": "We're out walking our dog.",
+            "focus": "своей",
+            "distractors": [
+              "своя",
+              "свою",
+              "своим"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-5",
+            "text": "Студенты читают свои тексты.",
+            "reading": "Студе́нты чита́ют свои́ те́ксты.",
+            "translation": "The students are reading their texts.",
+            "focus": "свои",
+            "distractors": [
+              "свой",
+              "своих",
+              "своя"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-6",
+            "text": "Его жена — врач.",
+            "reading": "Его́ жена́ — врач.",
+            "translation": "His wife is a doctor.",
+            "focus": "Его",
+            "distractors": [
+              "Своя",
+              "Свою"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-svoy-7",
+            "text": "Это Иван, а это его жена.",
+            "reading": "Э́то Ива́н, а э́то его́ жена́.",
+            "translation": "This is Ivan, and this is his wife.",
+            "focus": "его",
+            "distractors": [
+              "своя",
+              "свою"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "свой"
+        ]
+      }
+    }
+  ]
+}
