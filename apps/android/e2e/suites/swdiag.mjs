@@ -7,8 +7,8 @@ import { SW_STATE, WHERE } from '../diagnose.mjs';
 import { shellRetries } from '../lib.mjs';
 import { sleep } from '../waits.mjs';
 
-const N_ONLINE = Number(process.env.E2E_SWDIAG_ONLINE || 12);
-const N_OFFLINE = Number(process.env.E2E_SWDIAG_OFFLINE || 60);
+const N_ONLINE = Number(process.env.E2E_SWDIAG_ONLINE || 4);
+const N_OFFLINE = Number(process.env.E2E_SWDIAG_OFFLINE || 30);
 const RELEVANT = /chromium|cr_|qinqin-shell|ServiceWorker|service_worker|embedded_worker|ActivityManager.*qinqin|Capacitor\(|WebView/i;
 
 const deviceNow = () => adb(['shell', 'date', '+%m-%d %H:%M:%S.000'], { soft: true }).trim();
@@ -124,6 +124,11 @@ export async function run(ctx) {
 			uncontrolled: off.filter((r) => !r.controller).length,
 			marks: off.map((r) => `${r.error ? 'E' : '.'}${r.controller ? 'c' : 'u'}${r.retries}`).join(' ')
 		};
+	});
+	await rec.step('swdiag: chromium lines in logcat', async () => {
+		const all = adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 }).split('\n');
+		const cr = all.filter((l) => /chromium/.test(l));
+		return { chromium: cr.length, sw: cr.filter((l) => /service_worker|embedded_worker/.test(l)).length, sample: cr.slice(-15) };
 	});
 	ctx.airplane(false);
 	await ctx.startServer();

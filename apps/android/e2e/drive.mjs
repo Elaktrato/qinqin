@@ -28,7 +28,7 @@ import { randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
-import { PKG, OUT, Recorder, logcatTail, relaunches, shellRetries, startRelaunchWatch, waitForPage } from './lib.mjs';
+import { PKG, OUT, Recorder, adb, logcatTail, relaunches, shellRetries, startRelaunchWatch, waitForPage } from './lib.mjs';
 import { airplane, airplaneOn, coldStart, forceStop, launch, reattach, startConfigWatch } from './app.mjs';
 import { apiClient, createServer, rawClient } from './server.mjs';
 import * as setup from './suites/setup.mjs';
@@ -147,6 +147,27 @@ async function main() {
 		};
 	}
 
+	// EXPERIMENT #771: WebView service worker logging from the first start; a logcat dump at every shell retry.
+	adb(
+		[
+			'shell',
+			"echo '_ --enable-logging=stderr --v=0 --vmodule=*service_worker*=2,*embedded_worker*=2,*cache_storage*=1,*navigation_request*=1' > /data/local/tmp/webview-command-line"
+		],
+		{ soft: true }
+	);
+	const dump = (n, when) => {
+		const all = adb(['logcat', '-d', '-v', 'time'], { soft: true, timeout: 60_000 }).split('\n');
+		const keep = all
+			.filter((l) => /chromium|cr_|qinqin-shell|ActivityManager|lowmemorykiller|WebView|ServiceWorker/i.test(l))
+			.filter((l) => !/Capacitor\/Console|Capacitor\/Plugin/.test(l))
+			.slice(-300)
+			.map((l) => l.slice(0, 300));
+		console.log(`SWDIAG-RETRY #${n} ${when}\n${keep.join('\n')}\nSWDIAG-RETRY-END`);
+	};
+	shellRetries.onRelaunch((n) => {
+		dump(n, 'at the retry');
+		setTimeout(() => dump(n, '6 s later'), 6000);
+	});
 	await setup.run(ctx);
 	if (rec.failed) return;
 
