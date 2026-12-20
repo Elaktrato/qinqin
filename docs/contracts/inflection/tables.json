@@ -1,7 +1,7 @@
 {
- "version": 1,
+ "version": 2,
  "rule": "inflection/tables",
- "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go). The first four cases are the attrs the tool writes for its test sample (Go: tools/germanpacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
+ "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go) for German and server/tools/russianpacks (tables.go) for Russian. The cases with a German word are the attrs germanpacks writes for its test sample (Go: tools/germanpacks tables_test.go); the cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
  "cases": [
   {
    "name": "a noun's declension (both dative forms, in order)",
@@ -208,6 +208,449 @@
    }
   },
   {
+   "name": "a Russian noun's six cases (stress shifting to the ending)",
+   "word": "рука",
+   "key": "рука́|noun",
+   "attrs": {
+    "declension": "{\"plural\":{\"accusative\":[\"ру́ки\"],\"dative\":[\"рука́м\"],\"genitive\":[\"рук\"],\"instrumental\":[\"рука́ми\"],\"nominative\":[\"ру́ки\"],\"prepositional\":[\"рука́х\"]},\"singular\":{\"accusative\":[\"ру́ку\"],\"dative\":[\"руке́\"],\"genitive\":[\"руки́\"],\"instrumental\":[\"руко́й\"],\"nominative\":[\"рука́\"],\"prepositional\":[\"руке́\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "singular",
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "рука́"
+        ],
+        [
+         "ру́ки"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "руки́"
+        ],
+        [
+         "рук"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "руке́"
+        ],
+        [
+         "рука́м"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "ру́ку"
+        ],
+        [
+         "ру́ки"
+        ]
+       ]
+      },
+      {
+       "case": "instrumental",
+       "cells": [
+        [
+         "руко́й"
+        ],
+        [
+         "рука́ми"
+        ]
+       ]
+      },
+      {
+       "case": "prepositional",
+       "cells": [
+        [
+         "руке́"
+        ],
+        [
+         "рука́х"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": null,
+    "comparison": null
+   }
+  },
+  {
+   "name": "a Russian adjective: gender columns, two accusatives, short forms, suppletive comparison",
+   "word": "хороший",
+   "key": "хоро́ший|adjective",
+   "attrs": {
+    "comparison": "{\"comparative\":[\"лу́чше\"],\"superlative\":[\"лу́чший\",\"наилу́чший\"]}",
+    "declension": "{\"feminine\":{\"accusative\":[\"хоро́шую\"],\"dative\":[\"хоро́шей\"],\"genitive\":[\"хоро́шей\"],\"instrumental\":[\"хоро́шей\",\"хоро́шею\"],\"nominative\":[\"хоро́шая\"],\"prepositional\":[\"хоро́шей\"],\"short\":[\"хороша́\"]},\"masculine\":{\"accusative\":[\"хоро́шего\",\"хоро́ший\"],\"dative\":[\"хоро́шему\"],\"genitive\":[\"хоро́шего\"],\"instrumental\":[\"хоро́шим\"],\"nominative\":[\"хоро́ший\"],\"prepositional\":[\"хоро́шем\"],\"short\":[\"хоро́ш\"]},\"neuter\":{\"accusative\":[\"хоро́шее\"],\"dative\":[\"хоро́шему\"],\"genitive\":[\"хоро́шего\"],\"instrumental\":[\"хоро́шим\"],\"nominative\":[\"хоро́шее\"],\"prepositional\":[\"хоро́шем\"],\"short\":[\"хорошо́\"]},\"plural\":{\"accusative\":[\"хоро́ших\",\"хоро́шие\"],\"dative\":[\"хоро́шим\"],\"genitive\":[\"хоро́ших\"],\"instrumental\":[\"хоро́шими\"],\"nominative\":[\"хоро́шие\"],\"prepositional\":[\"хоро́ших\"],\"short\":[\"хороши́\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "masculine",
+      "feminine",
+      "neuter",
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [
+         "хоро́ший"
+        ],
+        [
+         "хоро́шая"
+        ],
+        [
+         "хоро́шее"
+        ],
+        [
+         "хоро́шие"
+        ]
+       ]
+      },
+      {
+       "case": "genitive",
+       "cells": [
+        [
+         "хоро́шего"
+        ],
+        [
+         "хоро́шей"
+        ],
+        [
+         "хоро́шего"
+        ],
+        [
+         "хоро́ших"
+        ]
+       ]
+      },
+      {
+       "case": "dative",
+       "cells": [
+        [
+         "хоро́шему"
+        ],
+        [
+         "хоро́шей"
+        ],
+        [
+         "хоро́шему"
+        ],
+        [
+         "хоро́шим"
+        ]
+       ]
+      },
+      {
+       "case": "accusative",
+       "cells": [
+        [
+         "хоро́шего",
+         "хоро́ший"
+        ],
+        [
+         "хоро́шую"
+        ],
+        [
+         "хоро́шее"
+        ],
+        [
+         "хоро́ших",
+         "хоро́шие"
+        ]
+       ]
+      },
+      {
+       "case": "instrumental",
+       "cells": [
+        [
+         "хоро́шим"
+        ],
+        [
+         "хоро́шей",
+         "хоро́шею"
+        ],
+        [
+         "хоро́шим"
+        ],
+        [
+         "хоро́шими"
+        ]
+       ]
+      },
+      {
+       "case": "prepositional",
+       "cells": [
+        [
+         "хоро́шем"
+        ],
+        [
+         "хоро́шей"
+        ],
+        [
+         "хоро́шем"
+        ],
+        [
+         "хоро́ших"
+        ]
+       ]
+      },
+      {
+       "case": "short",
+       "cells": [
+        [
+         "хоро́ш"
+        ],
+        [
+         "хороша́"
+        ],
+        [
+         "хорошо́"
+        ],
+        [
+         "хороши́"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": null,
+    "comparison": {
+     "comparative": [
+      "лу́чше"
+     ],
+     "superlative": [
+      "лу́чший",
+      "наилу́чший"
+     ]
+    }
+   }
+  },
+  {
+   "name": "a perfective Russian verb: future by person, past by gender, imperative",
+   "word": "сказать",
+   "key": "сказа́ть|verb",
+   "attrs": {
+    "conjugation": "{\"future\":{\"1p\":[\"ска́жем\"],\"1s\":[\"скажу́\"],\"2p\":[\"ска́жете\"],\"2s\":[\"ска́жешь\"],\"3p\":[\"ска́жут\"],\"3s\":[\"ска́жет\"]},\"imperative\":{\"2p\":[\"скажи́те\"],\"2s\":[\"скажи́\"]},\"past\":{\"feminine\":[\"сказа́ла\"],\"masculine\":[\"сказа́л\"],\"neuter\":[\"сказа́ло\"],\"plural\":[\"сказа́ли\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "скажу́"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "ска́жешь"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "ска́жет"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "ска́жем"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "ска́жете"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "ска́жут"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past",
+       "rows": [
+        {
+         "person": "masculine",
+         "forms": [
+          "сказа́л"
+         ]
+        },
+        {
+         "person": "feminine",
+         "forms": [
+          "сказа́ла"
+         ]
+        },
+        {
+         "person": "neuter",
+         "forms": [
+          "сказа́ло"
+         ]
+        },
+        {
+         "person": "plural",
+         "forms": [
+          "сказа́ли"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "скажи́"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "скажи́те"
+       ]
+      }
+     ],
+     "participle": [],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "an imperfective Russian verb: present, suppletive past",
+   "word": "идти",
+   "key": "идти́|verb",
+   "attrs": {
+    "conjugation": "{\"imperative\":{\"2p\":[\"иди́те\"],\"2s\":[\"иди́\"]},\"past\":{\"feminine\":[\"шла\"],\"masculine\":[\"шёл\"],\"neuter\":[\"шло\"],\"plural\":[\"шли\"]},\"present\":{\"1p\":[\"идём\"],\"1s\":[\"иду́\"],\"2p\":[\"идёте\"],\"2s\":[\"идёшь\"],\"3p\":[\"иду́т\"],\"3s\":[\"идёт\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "иду́"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "идёшь"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "идёт"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "идём"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "идёте"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "иду́т"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past",
+       "rows": [
+        {
+         "person": "masculine",
+         "forms": [
+          "шёл"
+         ]
+        },
+        {
+         "person": "feminine",
+         "forms": [
+          "шла"
+         ]
+        },
+        {
+         "person": "neuter",
+         "forms": [
+          "шло"
+         ]
+        },
+        {
+         "person": "plural",
+         "forms": [
+          "шли"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "иди́"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "иди́те"
+       ]
+      }
+     ],
+     "participle": [],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
    "name": "tenses in table order, a plural-only noun",
    "word": "x",
    "attrs": {
@@ -382,6 +825,91 @@
      "participle": [
       "gewesen"
      ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "columns, cases and slots in table order whatever the key order; an unknown slot or case is skipped",
+   "word": "x",
+   "attrs": {
+    "declension": "{\"plural\":{\"short\":[\"x\"]},\"neuter\":{\"nominative\":[\"n\"]},\"singular\":{\"instrumental\":[\"i\"],\"vocative\":[\"v\"]}}",
+    "conjugation": "{\"past\":{\"plural\":[\"p\"],\"masculine\":[\"m\"],\"4s\":[\"?\"]},\"future\":{\"1s\":[\"f\"]}}"
+   },
+   "expect": {
+    "declension": {
+     "numbers": [
+      "singular",
+      "neuter",
+      "plural"
+     ],
+     "rows": [
+      {
+       "case": "nominative",
+       "cells": [
+        [],
+        [
+         "n"
+        ],
+        []
+       ]
+      },
+      {
+       "case": "instrumental",
+       "cells": [
+        [
+         "i"
+        ],
+        [],
+        []
+       ]
+      },
+      {
+       "case": "short",
+       "cells": [
+        [],
+        [],
+        [
+         "x"
+        ]
+       ]
+      }
+     ]
+    },
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "f"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "past",
+       "rows": [
+        {
+         "person": "masculine",
+         "forms": [
+          "m"
+         ]
+        },
+        {
+         "person": "plural",
+         "forms": [
+          "p"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "participle": [],
      "auxiliary": []
     },
     "comparison": null

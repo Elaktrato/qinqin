@@ -91,6 +91,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   updated German dictionary packs.
 - **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
   exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
+- **Words without meanings, and meanings one language at a time (#710).** A dictionary pack can now hold a
+  language's words with their stress, grammar and tables and no meanings, and a meaning pack can add a word's senses
+  in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
+  interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
+  six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

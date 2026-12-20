@@ -95,6 +95,14 @@ sense display rule shows a short sense first and folds the rest behind it on car
 Settings → Data, it needs JMdict (or the dictionary it attaches to) installed first. A re-import rewrites only the
 words whose line changed.
 
+A line may give `senses` instead of `glosses` (#710): 1 to 32 lists of 1 to 20 glosses, each list one sense (not
+tagged `short`), in order; and a `key`, the entry key of the word it attaches to (the line then needs no matching
+form and reading). The manifest's `glossLanguage` names the language of the meanings. This is how a **meaning pack of
+one language pair** (`openrussian-en`, `openrussian-de`) adds meanings to the words of a **language-only** dictionary
+(`ru-words`: a `json` dictionary whose lines give `key`, `pos`, readings and `attrs` and no `glosses`, so each word
+holds one sense without meanings and stays found when no meaning pack is installed). The rules for
+the Russian packs are under "Russian packs" below.
+
 Grammar pack format (`format: json`): `lessons.json` is `{"levels": [{"id",
 "name", "schemeLevels": [{"scheme": "<levels pack id>", "level": "<level name>"}]}],
 "lessons": [{"id", "level", "title", "summary", "pattern": [...], "body": [...],
