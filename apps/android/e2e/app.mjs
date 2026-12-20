@@ -3,7 +3,7 @@
 import { jsLiteral } from './jsLiteral.mjs';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OUT, PKG, adb, appPid, connectPage, pidofProbe } from './lib.mjs';
+import { OUT, PKG, adb, appKills, appPid, connectPage, pidofProbe } from './lib.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import { WHERE, errorPage } from './diagnose.mjs';
 import {
@@ -241,8 +241,12 @@ export async function reattach(ctx) {
 	// failed run at f7cb99b1: "Killing <pid>:io.github.elaktrato.qinqin: depends on provider ...FontsProvider in dying
 	// proc", then "app died, no saved state"): no page ever comes back by itself, so the driver starts the app again.
 	if (pid === 'none') {
-		console.log('the app is not running (killed, not relaunched); starting it again');
+		const reasons = appKills();
+		console.log(
+			`the app is not running (killed, not relaunched${reasons.length ? `: ${reasons.join(' | ')}` : ''}); starting it again`
+		);
 		ctx.num.appStartsAfterKill = (ctx.num.appStartsAfterKill || 0) + 1;
+		(ctx.num.appKills ||= []).push(...reasons);
 		launch();
 	}
 	// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round):
