@@ -8,6 +8,7 @@ import { workspaceDisplay } from '#lib/languages/index.ts';
 import { setupCacheWorkspace } from '#lib/features/flashcards/setup/setupStore.svelte.ts';
 import { PENDING_REVIEWS_KEY } from '#lib/studycore/events.ts';
 import { forgetPending } from '#lib/features/scripts/pending.ts';
+import { writeLayout } from '#lib/features/scripts/layout.ts';
 import { forgetWorkspaceMirror } from '#lib/i18n/interfaceLanguage.ts';
 import { reportDeviceOutbox } from '#lib/native/index.ts';
 
@@ -86,6 +87,8 @@ export function forgetWorkspace(id: number, local: Storage | null): void {
 		// Offline script answers of a workspace that is gone can never be sent (and would hold the Android app's
 		// switch to its built-in web app, #456).
 		forgetPending(local, id);
+		// The Cyrillic trainer's keyboard layout choice (#711): standard is stored as nothing.
+		writeLayout(local, id, 'standard');
 		// What went may have been all that held the switch: tell the shell the new count.
 		void reportDeviceOutbox();
 	}

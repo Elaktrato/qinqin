@@ -18,8 +18,12 @@ All of it was written by the qinqin project; no third-party data file was downlo
   spelling (the character the voice says for each is its traditional name, 玻 for ㄅ …). These are facts about
   writing systems (the characters themselves are not copyrightable); the selection and the notes are the project's own text.
 - **Katakana** is generated from the hiragana table by the Unicode offset (U+0060) and checked by a test.
-- **Example words** (20 to 30 per system) are common everyday words chosen by the project, with an English gloss.
-  They are not copied from a dictionary or a word list.
+- **Example words** (20 to 30 per system, about 65 for Russian) are common everyday words chosen by the project, with
+  an English gloss (Russian: English and German, and the stress mark). They are not copied from a dictionary or a
+  word list.
+- **Russian reading content** (#711): the hard and soft syllables, the reading rules, the letter notes and the
+  italic-form notes in English and German are the project's own sentences. They were **reviewed by agents acting as
+  native Russian teachers, not yet by a person** (`REVIEW.md`; `"humanReviewed": false` in `cyrillic.json`).
 - **Keyboard keys**: the QWERTY key of each Hangul jamo on the Korean 2-set layout and of each Cyrillic letter on
   the Russian ЙЦУКЕН layout, and of each bopomofo symbol on the standard (Dai-Chien) bopomofo layout. Layout facts,
   written down by the project.
@@ -36,5 +40,6 @@ All of it was written by the qinqin project; no third-party data file was downlo
 
 ## Checks
 
-`apps/web/src/lib/features/scripts/packs.test.ts` pins the counts (46, 20, 5 and 33 kana per script, 40 Hangul
+`apps/web/src/lib/features/scripts/packs.test.ts` pins the Russian stress marks (one on a word of more than one
+vowel, none on ё or a one-vowel word), the English and German text, the hard/soft pairs and the phonetic keys, and the counts (46, 20, 5 and 33 kana per script, 40 Hangul
 jamo, 33 Cyrillic letters), the katakana mirror and that every example word uses letters of its own chart.

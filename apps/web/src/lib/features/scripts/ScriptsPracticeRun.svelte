@@ -6,10 +6,21 @@
 	import { untrack } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
-	import { Button, ChoiceGrid, Field, ProgressLine, ResultHead, StateNote, Tabs } from '#lib/ui/index.ts';
+	import {
+		Button,
+		ChoiceGrid,
+		Field,
+		InlineChoice,
+		ProgressLine,
+		ResultHead,
+		StateNote,
+		Tabs
+	} from '#lib/ui/index.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
-	import { keyboardNote, modeLabel, promptLabel, systemLabel } from './labels';
+	import { keyboardNote, layoutLabel, modeLabel, promptLabel, systemLabel } from './labels';
+	import { KEYBOARD_LAYOUTS, type KeyboardLayout } from './layout';
+	import { pick } from './localised';
 	import { buildRound } from './queue';
 	import type { CharOutcome } from '#lib/exercises/writing.ts';
 	import { advance, startRun, submit, type RunState } from './run';
@@ -19,7 +30,7 @@
 	import ScriptsWritePad from './ScriptsWritePad.svelte';
 	import { writeAnswer, writeVerdict } from './write';
 	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
-	import { canWrite, MODES } from './types';
+	import { systemModes } from './types';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
 	let {
@@ -27,12 +38,23 @@
 		mode,
 		progress,
 		deviceVoice,
+		glossLanguage = 'en',
+		noteLanguage = 'en',
+		layout = 'standard',
+		onlayout,
 		onanswer
 	}: {
 		system: ScriptSystem;
 		mode: Mode;
 		progress: ReadonlyMap<string, ItemState>;
 		deviceVoice: boolean;
+		/** The language a word's gloss is shown in (the workspace's meaning language). */
+		glossLanguage?: string;
+		/** The language a note is shown in (the interface language). */
+		noteLanguage?: string;
+		/** The keyboard layout the Type mode hints at, for a system with a phonetic layout (Cyrillic). */
+		layout?: KeyboardLayout;
+		onlayout?: (layout: KeyboardLayout) => void;
 		onanswer: (q: Question, ok: boolean) => void;
 	} = $props();
 
@@ -55,16 +77,32 @@
 	const back = $derived(scriptsHref({ view: 'overview', system: system.id }));
 	// The modes as route tabs (the overview offers the same; Write when the system has strokes to write by).
 	const modeTabs = $derived(
-		practiceModes(
-			MODES.filter((m) => m !== 'write' || canWrite(system.id)),
-			noRomaji
-		).map((m) => ({
+		practiceModes(systemModes(system, true), noRomaji).map((m) => ({
 			id: m,
 			label: modeLabel(m),
 			href: scriptsHref({ view: 'practice', system: system.id, mode: m })
 		}))
 	);
 	const right = $derived(q === null ? null : (q.options.find((o) => q.accepts.includes(o)) ?? q.answer));
+	// A system with a phonetic layout (Cyrillic, #711): the Type mode offers it beside the standard one.
+	const phoneticLayout = $derived(system.items.some((i) => i.phonetic !== undefined));
+	const phonetic = $derived(phoneticLayout && layout === 'phonetic');
+	const layoutOptions = KEYBOARD_LAYOUTS.map((l) => ({ value: l, label: layoutLabel(l) }));
+	// The choice shows at once; the page keeps it (onlayout) and hands it back.
+	let layoutValue = $derived<string>(layout);
+	const typeHint = $derived(phonetic ? t('scripts.keyboard.cyrillicPhonetic') : keyboardNote(system.id) || undefined);
+	const keyShown = $derived(
+		q === null
+			? ''
+			: phonetic
+				? q.phonetic
+					? t('scripts.run.keyHint', { key: q.phonetic })
+					: t('scripts.run.keyVaries')
+				: q.key
+					? t('scripts.run.keyHint', { key: q.key })
+					: ''
+	);
+	const hasKey = $derived(q !== null && (phonetic ? q.phonetic !== undefined : q.key !== undefined));
 
 	function answer(text: string): void {
 		const current = q;
@@ -170,7 +208,10 @@
 			<p class="ask">{promptLabel(mode)}</p>
 			{#if !promptHidden}<span
 					class="shown"
-					lang={q.mode === 'recognise' || q.mode === 'read' ? system.language : undefined}
+					class:italic={q.face === 'italic'}
+					lang={q.mode === 'recognise' || q.mode === 'read' || q.mode === 'forms'
+						? system.language
+						: undefined}
 				>
 					{q.prompt}
 				</span>{/if}
@@ -192,9 +233,17 @@
 
 		{#if q.mode === 'type'}
 			<div class="typed">
+				{#if phoneticLayout}
+					<InlineChoice
+						label={t('scripts.run.layout')}
+						bind:value={layoutValue}
+						options={layoutOptions}
+						onchange={(v) => onlayout?.(v === 'phonetic' ? 'phonetic' : 'standard')}
+					/>
+				{/if}
 				<Field
 					label={t('scripts.run.typeLabel')}
-					hint={keyboardNote(system.id) || undefined}
+					hint={typeHint}
 					bind:value={typed}
 					disabled={run.answered}
 					lang={system.language}
@@ -203,11 +252,13 @@
 					spellcheck={false}
 					{onkeydown}
 				/>
-				{#if q.key}
+				{#if hasKey}
 					{#if showKey}
-						<p class="hint">{t('scripts.run.keyHint', { key: q.key })}</p>
+						<p class="hint">{keyShown}</p>
 					{:else}
-						<Button variant="plain" onclick={() => (showKey = true)}>{t('scripts.run.showKey')}</Button>
+						<Button variant="plain" onclick={() => (showKey = true)} data-testid="show-key">
+							{t('scripts.run.showKey')}
+						</Button>
 					{/if}
 				{/if}
 			</div>
@@ -227,12 +278,12 @@
 				label={promptLabel(mode)}
 				choices={q.options.map((option) => ({
 					value: option,
-					lang: q.mode === 'recall' ? system.language : undefined
+					lang: q.mode === 'recall' || q.mode === 'forms' ? system.language : undefined
 				}))}
 				answered={run.answered}
 				{right}
 				picked={run.answered ? given : null}
-				big={q.mode === 'recall'}
+				big={q.mode === 'recall' || q.mode === 'forms'}
 				onpick={answer}
 			/>
 		{/if}
@@ -240,7 +291,10 @@
 		<p class="feedback" class:bad={run.answered && !run.ok} role="status">
 			{#if run.answered}
 				{run.ok ? t('scripts.run.right') : t('scripts.run.wrong', { answer: q.answer })}
-				{#if q.gloss}<span class="gloss">{t('scripts.run.gloss', { gloss: q.gloss })}</span>{/if}
+				{#if q.gloss}<span class="gloss">
+						{t('scripts.run.gloss', { gloss: pick(q.gloss, glossLanguage) })}
+					</span>{/if}
+				{#if q.note}<span class="gloss">{pick(q.note, noteLanguage)}</span>{/if}
 			{/if}
 		</p>
 
@@ -306,6 +360,22 @@
 		font-size: calc(3 * var(--font-size-xxl));
 		line-height: 1;
 		overflow-wrap: anywhere;
+	}
+
+	/* The forms mode (#711): the letter in an italic face with true italic Cyrillic forms (т drawn as m). The Cyrillic
+	   reading face of #713 sets --font-cyrillic-italic; until then a serif italic, whose Cyrillic italics are drawn
+	   (a sans italic is often only slanted). */
+	.shown.italic {
+		font-family: var(
+			--font-cyrillic-italic,
+			'Noto Serif',
+			'PT Serif',
+			'Liberation Serif',
+			'Times New Roman',
+			Georgia,
+			serif
+		);
+		font-style: italic;
 	}
 
 	.typed {

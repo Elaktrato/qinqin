@@ -12,7 +12,9 @@
 	import { summarise, type ItemState } from './progress';
 	import { scriptsHref } from './route';
 	import LetterSheet from './LetterSheet.svelte';
-	import { canWrite, MODES, type ScriptItem, type ScriptSystem } from './types';
+	import RuleSheet from './RuleSheet.svelte';
+	import { pick } from './localised';
+	import { canWrite, systemModes, type ScriptItem, type ScriptRule, type ScriptSystem } from './types';
 	import { hidesRomaji, practiceModes } from './romaji';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
 
@@ -20,12 +22,15 @@
 		system,
 		systems,
 		progress,
-		deviceVoice
+		deviceVoice,
+		noteLanguage = 'en'
 	}: {
 		system: ScriptSystem;
 		systems: readonly ScriptSystem[];
 		progress: ReadonlyMap<string, ItemState>;
 		deviceVoice: boolean;
+		/** The language the notes and reading rules are shown in (the interface language). */
+		noteLanguage?: string;
 	} = $props();
 
 	const session = useSession();
@@ -53,12 +58,7 @@
 	// it), and no mode that answers by choosing a romaji.
 	const roman = useRomanisation();
 	const noRomaji = $derived(hidesRomaji(system.id, roman.shows));
-	const modes = $derived(
-		practiceModes(
-			MODES.filter((m) => m !== 'write' || (canWrite(system.id) && strokesReady === true)),
-			noRomaji
-		)
-	);
+	const modes = $derived(practiceModes(systemModes(system, strokesReady === true), noRomaji));
 	const writeMissing = $derived(canWrite(system.id) && strokesReady === false);
 
 	const now = Date.now();
@@ -101,6 +101,18 @@
 	function toggle(item: ScriptItem): void {
 		openId = item.id;
 		sheetOpen = true;
+	}
+
+	// The reading rules (Cyrillic, #711): each opens in its own sheet.
+	let rule = $state.raw<ScriptRule | null>(null);
+	let ruleOpen = $state(false);
+	$effect(() => {
+		if (!ruleOpen) rule = null;
+	});
+
+	function openRule(r: ScriptRule): void {
+		rule = r;
+		ruleOpen = true;
 	}
 </script>
 
@@ -150,6 +162,7 @@
 		stage={openCell.stage}
 		writeHref={modes.includes('write') ? modeHref('write') : null}
 		{deviceVoice}
+		{noteLanguage}
 	/>
 {/if}
 
@@ -171,6 +184,17 @@
 			/>
 		{/if}
 	</section>
+{/if}
+{#if system.rules.length > 0}
+	<section aria-labelledby="scripts-rules">
+		<SectionHeading id="scripts-rules" text={t('scripts.rules.title')} />
+		{#each system.rules as r (r.id)}
+			<Row label={pick(r.title, noteLanguage)} onclick={() => openRule(r)} chevron />
+		{/each}
+	</section>
+{/if}
+{#if rule}
+	<RuleSheet bind:open={ruleOpen} {rule} {system} {deviceVoice} {noteLanguage} />
 {/if}
 {#if writeMissing}
 	<p class="note">{t('scripts.mode.writeMissing')}</p>

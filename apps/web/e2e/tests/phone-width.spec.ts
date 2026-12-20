@@ -25,6 +25,7 @@ import { ulid, signInPage } from '../support/api';
 import { interfaceLang, msg, msgPattern, startButton } from '../support/messages';
 import { fakeVoice } from '../support/voice';
 import { ADMIN } from '../support/build';
+import { russianWorkspace } from '../support/russian';
 
 test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
 // Many pages per test: a longer hang backstop than the suite's 60 s.
@@ -254,6 +255,28 @@ for (const [name, pagesOf] of MAIN_PAGE_GROUPS) {
 		for (const path of pagesOf(ids, learner)) await check(page, path);
 	});
 }
+
+test('the Cyrillic trainer fits a 360 px phone: the chart, its rules and every mode (#711)', async ({
+	page,
+	admin,
+	learner
+}) => {
+	const ws = await russianWorkspace(admin, learner);
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws);
+	for (const path of [
+		'/scripts',
+		'/scripts/cyrillic/practice/read',
+		'/scripts/cyrillic/practice/type',
+		'/scripts/cyrillic/practice/forms'
+	])
+		await check(page, path);
+	// The type mode's layout choice, with the phonetic key shown.
+	await open(page, '/scripts/cyrillic/practice/type');
+	await page.getByRole('radiogroup').getByRole('radio').nth(1).click();
+	await page.getByTestId('show-key').click();
+	await expectNoSidewaysScroll(page, 'type, phonetic');
+	await expectNoWrappedActions(page, 'type, phonetic');
+});
 
 test('the search in your own texts fits a 360 px phone: a long title, a long snippet, the filter (#308)', async ({
 	page,

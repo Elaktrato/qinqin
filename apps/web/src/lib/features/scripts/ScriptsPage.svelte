@@ -2,7 +2,7 @@
 	// The writing-system trainer (#204, kana #63): the chart of a writing system and its practice rounds. The page
 	// owns the progress of the workspace (derived from its `script` events, plus answers still waiting to be sent)
 	// and records each answer; the views only show and ask.
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { writingSystemsOf } from '#lib/languages/profiles.ts';
@@ -11,6 +11,8 @@
 	import type { StudyEventBody } from '#lib/api/types.ts';
 	import { Button, PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { scriptPayload } from './events';
+	import { readLayout, writeLayout, type KeyboardLayout } from './layout';
+	import { meaningLanguage } from './localised';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
 	import {
@@ -42,6 +44,19 @@
 	);
 	const system = $derived(systems.find((s) => s.id === route.system));
 	const deviceVoice = $derived(readAudioSettings(workspace?.settings).deviceVoice);
+	// Content text (#711): explanations in the interface language, a word's gloss in the workspace's meaning language.
+	const noteLanguage = getLanguage();
+	const glossLanguage = $derived(
+		meaningLanguage(
+			session.dictionaries.list,
+			session.dictionaries.prefs(workspace).order,
+			workspace?.language ?? '',
+			noteLanguage
+		)
+	);
+	$effect(() => {
+		void session.dictionaries.ready();
+	});
 
 	let progress = $state.raw<ReadonlyMap<string, ItemState>>(new Map());
 	let status = $state<'loading' | 'ready' | 'error'>('loading');
@@ -53,6 +68,17 @@
 		} catch {
 			return null;
 		}
+	}
+
+	// The keyboard layout the Type mode hints at (Cyrillic: ЙЦУКЕН or phonetic), per workspace on this device.
+	let layout = $state<KeyboardLayout>('standard');
+	$effect(() => {
+		if (workspace !== null) layout = readLayout(storage(), workspace.id);
+	});
+
+	function chooseLayout(next: KeyboardLayout): void {
+		layout = next;
+		if (workspace !== null) writeLayout(storage(), workspace.id, next);
 	}
 
 	// What waited from an earlier, offline round is also sent by the app shell on start, on coming online and on coming back to the front.
@@ -156,12 +182,22 @@
 			<Skeleton shape="grid" count={10} />
 		{:else if route.view === 'practice'}
 			{#key `${system.id}/${route.mode}`}
-				<ScriptsPracticeRun {system} mode={route.mode} {progress} {deviceVoice} onanswer={answer} />
+				<ScriptsPracticeRun
+					{system}
+					mode={route.mode}
+					{progress}
+					{deviceVoice}
+					{glossLanguage}
+					{noteLanguage}
+					{layout}
+					onlayout={chooseLayout}
+					onanswer={answer}
+				/>
 			{/key}
 		{:else if route.view === 'build'}
 			<SyllableBuilder {system} {deviceVoice} />
 		{:else}
-			<ScriptsOverview {system} {systems} {progress} {deviceVoice} />
+			<ScriptsOverview {system} {systems} {progress} {deviceVoice} {noteLanguage} />
 		{/if}
 	{/if}
 </div>

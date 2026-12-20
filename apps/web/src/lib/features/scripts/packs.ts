@@ -5,7 +5,11 @@ import kana from './data/kana.json';
 import hangul from './data/hangul.json';
 import cyrillic from './data/cyrillic.json';
 import bopomofo from './data/bopomofo.json';
+import { localise } from './localised';
 import { SYSTEM_IDS, type ScriptItem, type ScriptSystem, type SystemId } from './types';
+
+/** Text in the data: a plain string (English) or one per language (`{"en": …, "de": …}`). */
+type RawText = string | { en: string; [lang: string]: string };
 
 interface RawItem {
 	glyph: string;
@@ -15,8 +19,21 @@ interface RawItem {
 	group: string;
 	sound?: string;
 	key?: string;
-	note?: string;
+	phonetic?: string;
+	note?: RawText;
 	lookalike?: boolean;
+	italic?: RawText;
+	italicLike?: string[];
+}
+
+interface RawWord {
+	text: string;
+	/** The word with its stress marked (U+0301), when the system marks stress. */
+	stressed?: string;
+	roman: string;
+	gloss: RawText;
+	note?: RawText;
+	sound?: string;
 }
 
 interface RawSystem {
@@ -25,8 +42,13 @@ interface RawSystem {
 	voice?: string;
 	groups: string[];
 	items: RawItem[];
-	words: { text: string; roman: string; gloss: string; sound?: string }[];
+	words: RawWord[];
+	syllables?: { text: string; roman: string; pair?: string }[];
+	rules?: { id: string; title: RawText; text: RawText; examples: string[] }[];
 }
+
+/** The combining acute that marks stress (U+0301). */
+export const STRESS = '\u0301';
 
 /** buildSystem turns one raw system into the trainer's shape. */
 export function buildSystem(raw: RawSystem): ScriptSystem {
@@ -41,11 +63,45 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 		group: r.group,
 		sound: r.sound ?? r.glyph,
 		...(r.key === undefined ? {} : { key: r.key }),
-		...(r.note === undefined ? {} : { note: r.note }),
-		...(r.lookalike === true ? { lookalike: true } : {})
+		...(r.phonetic === undefined ? {} : { phonetic: r.phonetic }),
+		...(r.note === undefined ? {} : { note: localise(r.note, r.glyph) }),
+		...(r.lookalike === true ? { lookalike: true } : {}),
+		...(r.italic === undefined ? {} : { italic: localise(r.italic, r.glyph) }),
+		...(r.italicLike === undefined ? {} : { italicLike: r.italicLike })
 	}));
-	const words = raw.words.map((w) => ({ text: w.text, roman: w.roman, gloss: w.gloss, sound: w.sound ?? w.text }));
-	return { id, language: raw.language, voice: raw.voice ?? raw.language, groups: raw.groups, items, words };
+	const words = raw.words.map((w) => {
+		const shown = w.stressed ?? w.text;
+		if (shown.replaceAll(STRESS, '') !== w.text) throw new Error(`script data: ${w.text} is stressed as ${shown}`);
+		return {
+			text: w.text,
+			shown,
+			roman: w.roman,
+			gloss: localise(w.gloss, w.text),
+			...(w.note === undefined ? {} : { note: localise(w.note, w.text) }),
+			sound: w.sound ?? w.text
+		};
+	});
+	const syllables = (raw.syllables ?? []).map((y) => ({
+		text: y.text,
+		roman: y.roman,
+		...(y.pair === undefined ? {} : { pair: y.pair })
+	}));
+	const rules = (raw.rules ?? []).map((r) => ({
+		id: r.id,
+		title: localise(r.title, r.id),
+		text: localise(r.text, r.id),
+		examples: r.examples
+	}));
+	return {
+		id,
+		language: raw.language,
+		voice: raw.voice ?? raw.language,
+		groups: raw.groups,
+		items,
+		words,
+		syllables,
+		rules
+	};
 }
 
 const ALL: readonly ScriptSystem[] = [...kana.systems, ...hangul.systems, ...cyrillic.systems, ...bopomofo.systems].map(

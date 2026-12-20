@@ -502,3 +502,12 @@ Settled by the #376 adjudication (2026-12-03) from two independent agent reviews
 | since + a formatted date | seit dem {date} | as the „am“ rule for dates |
 | ellipsis after a word | „Wird geladen…“, „Teilen…“ | no space before a trailing ellipsis; a space only where „…“ stands for left-out words („Reisen …“, „Weiter mit …“) |
 | decimal numbers shown to people | formatted in the interface locale: „4,5 ★ (12)“, „4,5 von 5“ | the code formats them (`formatNumber`, `formatRating`); never a raw number in a message |
+
+## Cyrillic trainer (#711)
+
+| English | German | Note |
+|---|---|---|
+| italic / in italics | kursiv / Kursivschrift | „Kursiv“ as the mode's tab |
+| upright (letter form) | aufrecht | never „gerade“ (also "just now", "even") |
+| phonetic keyboard layout | „Russisch – Phonetisch“ (option label: Phonetisch) | the macOS name, quoted where it names the setting; Windows' „Mnemonisch“ is another layout |
+| keyboard (layout choice) | Tastatur | not „Layout“ |

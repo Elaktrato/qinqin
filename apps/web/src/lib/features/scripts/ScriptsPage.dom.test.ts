@@ -269,3 +269,77 @@ describe('the kana trainer with romaji hidden (#284)', () => {
 		expect(container.querySelector('.choice-grid')).toBeNull();
 	});
 });
+
+describe('the Cyrillic trainer (#711)', () => {
+	it('opens a reading rule in a sheet with its examples, and a letter with its italic form and phonetic key', async () => {
+		open('ru');
+		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
+		expect(await screen.findByRole('heading', { name: 'Reading rules' })).toBeTruthy();
+		expect(screen.getByRole('link', { name: /^Italic/ }).getAttribute('href')).toBe(
+			'/scripts/cyrillic/practice/forms'
+		);
+		await fireEvent.click(screen.getByRole('button', { name: /^Unstressed о and а/ }));
+		const sheet = await screen.findByRole('dialog', { name: 'Unstressed о and а' });
+		expect(within(sheet).getByText('вода\u0301')).toBeTruthy();
+		cleanup();
+
+		open('ru');
+		render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
+		await fireEvent.click(await screen.findByRole('button', { name: /^Т, t/ }));
+		const letter = await screen.findByRole('dialog', { name: 'Т' });
+		expect(within(letter).getByText('In italics and handwriting')).toBeTruthy();
+		expect(letter.querySelector('.italic')?.textContent?.trim()).toBe('Т т');
+		expect(within(letter).getByText('On a phonetic keyboard').closest('.row')?.textContent).toContain('T');
+	});
+
+	it('an Italic round shows the letter in italics and offers upright letters', async () => {
+		const post = open('ru');
+		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/forms' }, context: ctx.context });
+		const shown = await shownText(container);
+		expect(container.querySelector('.shown')?.classList.contains('italic')).toBe(true);
+		expect(screen.getByText('Which letter is this in italics?')).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: shown.trim() }));
+		expect(await screen.findByText('Correct.')).toBeTruthy();
+		expect(post.mock.calls[0][0][0]).toMatchObject({
+			payload: { system: 'cyrillic', item: `cyrillic:italic:${shown.trim()}`, mode: 'forms', ok: true }
+		});
+	});
+
+	it('a Read round shows the word stressed and its gloss in the meaning language of the workspace', async () => {
+		open('ru');
+		ctx.session.dictionaries.set([{ id: 4, language: 'ru', glossLanguage: 'de' }]);
+		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/read' }, context: ctx.context });
+		const c = systemById('cyrillic')!;
+		// Answer until a word comes up (a round mixes words and hard/soft syllables).
+		for (let n = 0; n < 10; n++) {
+			const prompt = (await shownText(container)).trim();
+			const word = c.words.find((w) => w.shown === prompt);
+			const syllable = c.syllables.find((y) => y.text === prompt);
+			await fireEvent.click(screen.getByRole('button', { name: (word ?? syllable)!.roman }));
+			if (word !== undefined) {
+				expect(await screen.findByText(`Meaning: ${word.gloss.de}`)).toBeTruthy();
+				return;
+			}
+			await fireEvent.click(await screen.findByRole('button', { name: 'Next' }));
+		}
+		throw new Error('no word in the round');
+	});
+
+	it('typing: the phonetic layout is a choice, remembered, and its key is the hint', async () => {
+		open('ru');
+		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/type' }, context: ctx.context });
+		const romanShown = (await shownText(container)).trim();
+		const item = systemById('cyrillic')!.items.find((i) => i.roman === romanShown)!;
+		await fireEvent.click(await screen.findByRole('radio', { name: 'Phonetic (ЯВЕРТЫ)' }));
+		expect(localStorage.getItem('qinqin.scripts.layout.7')).toBe('phonetic');
+		expect(screen.getByText(/Russian – Phonetic/)).toBeTruthy();
+		await fireEvent.click(screen.getByRole('button', { name: 'Show the key' }));
+		expect(
+			screen.getByText(
+				item.phonetic === undefined
+					? 'Phonetic layouts put this letter on different keys; check yours.'
+					: `Key: ${item.phonetic}`
+			)
+		).toBeTruthy();
+	});
+});

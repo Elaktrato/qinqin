@@ -537,3 +537,12 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | last used (a sign-in credential) / last active (a person) | 最終使用 / 最終利用 | linked accounts, passkeys, tokens = 最終使用 |
 | date fields (start / end) | 開始日時 / 終了日時 | 開始 / 終了 alone read as buttons or states |
 | buttons | verb stems: 参加, 除外, 送信 | as the general rule above; some older 〜する buttons (コメントする, 提案する) were not changed in #376 |
+
+## Cyrillic trainer (#711)
+
+| English | Japanese | Note |
+|---|---|---|
+| italic / in italics | 斜体 | the Word/Docs label; short enough for a tab; never イタリック体 |
+| upright (letter form) | 通常の字形 | not 立てた形 or 立体 |
+| phonetic keyboard layout | フォネティック配列 (option label: フォネティック) | the OS name; never 音声配列 (音声 is audio or voice) |
+| keyboard layout (a choice) | キー配列 | standard = 標準 |

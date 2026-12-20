@@ -1,0 +1,15 @@
+{
+	"scripts.keyboard.cyrillicPhonetic": "Hint under the answer field of the Type mode when the learner chose the phonetic Russian keyboard layout (ЯВЕРТЫ, called 'Russian – Phonetic' on many systems). Use the name the operating systems use in your language.",
+	"scripts.letter.about": "Heading in a letter's sheet above notes on its sound.",
+	"scripts.letter.italic": "Heading in a letter's sheet above the letter drawn in italics and a note on how it looks.",
+	"scripts.letter.phonetic": "Row label in a letter's sheet; the value is the key on the phonetic Russian layout.",
+	"scripts.mode.forms": "Name of a practice mode of the Russian alphabet trainer (a tab and a row): a lower-case letter is shown in an italic typeface (italic т looks like m) and the learner picks the ordinary upright letter.",
+	"scripts.mode.formsHint": "Sub line under the Italic practice mode.",
+	"scripts.rules.examples": "Heading in a reading rule's sheet above example words, each with a play button.",
+	"scripts.rules.title": "Section heading on the Russian alphabet page: rows that each open a short reading rule (stress, unstressed vowels, the signs).",
+	"scripts.run.keyVaries": "Shown instead of 'Key: X' for the few letters (ё, ъ, ь, э, ю) that phonetic layouts place differently.",
+	"scripts.run.layout": "Label of a two-way choice of keyboard layout in the Type mode of the Russian alphabet trainer.",
+	"scripts.run.layout.phonetic": "The phonetic Russian keyboard layout; ЯВЕРТЫ is its name and stays in Cyrillic.",
+	"scripts.run.layout.standard": "The standard Russian keyboard layout; ЙЦУКЕН is its name and stays in Cyrillic.",
+	"scripts.run.prompt.forms": "Question above a large italic Cyrillic letter; four upright letters are the choices."
+}
