@@ -451,6 +451,27 @@ free; R19, R20 last.
   dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
   same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
 
+### R14 builder rulings (2026-12-20, #714)
+
+- **R14.1 Stress in grammar examples is the `reading`**: the `text` stays plain (gaps and answers compare plain text),
+  the `reading` is the text with U+0301, and the builder checks that stripping the marks gives back the exact text;
+  the prose (titles, explanations) carries the marks in the word. Reason: a client can draw the reading in place of
+  the text, and no exercise compares a stressed answer.
+- **R14.2 No word-order exercise for Russian**: every example sets `noOrder`. Reason: free word order would reject
+  correct sentences.
+- **R14.3 `ru-grammar` and `ru-grammar-de` do not name each other as `sameAs`**; the builder only refuses a German
+  lesson the English pack lacks. Reason: the Grammar page shows a lesson whose `sameAs` names a row of the same level
+  only inside that row and does not draw those nested rows, so the German pack would vanish. Both packs are listed
+  under their own names; a per-workspace explanation-language choice is a separate follow-up.
+- **R14.4 Leaning prepositions may stay unmarked**: из-за, из-под and обо, надо, подо, передо, изо, ото (обо мне,
+  передо мной). A marked из-за́ (R1.5) passes as well. Reason: they lean on the next word; the review first wrote
+  around them.
+- **R14.5 Russian key words are dictionary forms**: lessons that list vocabulary name none, and быть and есть
+  (also "to eat") name no lesson; the zh/ja rule that a gap contains the key word does not apply. Reason: a gap holds
+  an inflected form (свою for свой).
+- **R14.6 ≈ A1–A2 first (#762), ≈ B1 in a second PR.** Reason: about 60 points in two languages with teacher review
+  rounds fill one PR.
+
 ### R11 builder rulings (2026-12-20, #712)
 
 - **R11.1 The keyboard's setting is kept per workspace on this device** (localStorage `qinqin.screenKeyboard.<id>`:
