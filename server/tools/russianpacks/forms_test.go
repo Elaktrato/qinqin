@@ -200,3 +200,20 @@ func TestFormsInstallAndLookUp(t *testing.T) {
 		}
 	}
 }
+
+// The statement check reads a link to the licence by its host and path only.
+func TestLinksBySA3(t *testing.T) {
+	for page, want := range map[string]bool{
+		`<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ru">x</a>`:      true,
+		`<a href='http://www.creativecommons.org/licenses/by-sa/3.0'>x</a>`:           true,
+		`<a href="https://creativecommons.org.example/licenses/by-sa/3.0/">x</a>`:     false,
+		`<a href="https://example.org/creativecommons.org/licenses/by-sa/3.0/">x</a>`: false,
+		`<a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">x</a>`:          false,
+		`<a href="https://creativecommons.org/licenses/by-sa/3.01/">x</a>`:            false,
+		`<p>https://creativecommons.org/licenses/by-sa/3.0/ (not a link)</p>`:         false,
+	} {
+		if got := linksBySA3(page); got != want {
+			t.Errorf("linksBySA3(%s) = %v, want %v", page, got, want)
+		}
+	}
+}

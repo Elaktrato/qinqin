@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"html"
 	"io"
+	"net/url"
 	"os"
 	"regexp"
 	"slices"
@@ -310,13 +311,32 @@ func ocCase(s string, l ocLemma) string {
 	return string(unicode.ToUpper(r)) + s[size:]
 }
 
-// statementBySA finds a CC BY-SA 3.0 statement: a link to the licence, or
-// its name with the version near it.
+// The patterns of a CC BY-SA 3.0 statement: the licence's name with the
+// version near it (or a link to it, linksBySA3), and the page's links and
+// tags.
 var (
-	statementLink = regexp.MustCompile(`(?i)creativecommons\.org/licenses/by-sa/3\.0`)
+	hrefPattern   = regexp.MustCompile(`(?i)href\s*=\s*["']([^"']+)["']`)
 	statementName = regexp.MustCompile(`(?i)(cc[ -]?by[ -]?sa|attribution[ -]?share[ -]?alike)[^<>]{0,40}3\.0`)
 	tagPattern    = regexp.MustCompile(`<[^>]*>`)
 )
+
+// linksBySA3 reports whether the page links to the CC BY-SA 3.0 deed or
+// legal code: an href whose host is creativecommons.org and whose path is
+// /licenses/by-sa/3.0 or below it.
+func linksBySA3(page string) bool {
+	for _, m := range hrefPattern.FindAllStringSubmatch(page, -1) {
+		u, err := url.Parse(html.UnescapeString(m[1]))
+		if err != nil {
+			continue
+		}
+		host := strings.TrimPrefix(strings.ToLower(u.Hostname()), "www.")
+		path := strings.ToLower(u.Path)
+		if host == "creativecommons.org" && (path == "/licenses/by-sa/3.0" || strings.HasPrefix(path, "/licenses/by-sa/3.0/")) {
+			return true
+		}
+	}
+	return false
+}
 
 // readStatement reads OpenCorpora's downloads page as saved at pin time and
 // reports whether it states CC BY-SA 3.0, with the text around the
@@ -330,7 +350,7 @@ func readStatement(path string) (string, bool, error) {
 		b = b[:2<<20]
 	}
 	raw := string(b)
-	ok := statementLink.MatchString(raw)
+	ok := linksBySA3(raw)
 	text := strings.Join(strings.Fields(html.UnescapeString(tagPattern.ReplaceAllString(raw, " "))), " ")
 	loc := statementName.FindStringIndex(text)
 	ok = ok || loc != nil
