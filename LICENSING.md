@@ -142,6 +142,9 @@ CC BY-SA, which asks for share-alike). They are listed, with links and pinned ve
 [`docs/sources.md`](docs/sources.md) and on the app's Sources page, and each pack carries its licence text
 and an `ATTRIBUTION.md` in `plugins/data/<pack>/`.
 
+CC BY-SA 3.0 and 4.0 are both accepted for bundled data (owner, 2026-12-20); a 3.0 source needs no separate
+decision. A pack keeps its source's version and says which in `LICENSE`, `ATTRIBUTION.md` and its manifest notice.
+
 The large packs built from upstream data (CC-CEDICT, Unihan, JMdict and its German and Spanish adaptations,
 KANJIDIC2, HanDeDict, the Jiten frequency list, the Tatoeba and OpenJLPT sentences, OpenJLPT's short meanings, the
 pitch accents, the KanjiVG components and the historical character forms, #421) are not in git: each is a zip on a
@@ -226,8 +229,8 @@ The gloss packs give a dictionary's meanings in a language other than English (`
   **CC BY-SA 3.0**, as the header of the pinned export states. The tool reads the licence from that header at every
   build and refuses anything but a Creative Commons BY-SA licence; it only normalises white space and leaves out
   lines the importer would reject. The pack stays under CC BY-SA 3.0, with `LICENSE` naming and linking the licence
-  and `ATTRIBUTION.md` crediting HanDeDict. 3.0 is below the project's usual floor of CC BY-SA 4.0; the owner accepted
-  it for HanDeDict on 2026-12-18, as for KanjiVG (below).
+  and `ATTRIBUTION.md` crediting HanDeDict. The owner accepted it for HanDeDict on 2026-12-18,
+  before CC BY-SA 3.0 was accepted in general (2026-12-20, above).
 
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
@@ -283,8 +286,9 @@ contributors, CC BY-SA 4.0); the pack is derived from them and stays under CC BY
 ### Stroke-order data (KanjiVG): CC BY-SA 3.0, accepted
 
 The Japanese stroke-order data (`kanjivg-strokes`, #62) and the component index (`kanjivg-components`) are derived from
-[KanjiVG](https://kanjivg.tagaini.net) (© Ulrich Apel, CC BY-SA **3.0**). 3.0 is below the project's usual floor of
-CC BY-SA 4.0; the owner accepted it for KanjiVG on 2026-11-26 (KanjiVG offers no other licence and the data has no substitute with a clear licence).
+[KanjiVG](https://kanjivg.tagaini.net) (© Ulrich Apel, CC BY-SA **3.0**). The owner accepted it for KanjiVG on
+2026-11-26 (KanjiVG offers no other licence and the data has no substitute with a clear licence), before CC BY-SA 3.0
+was accepted in general (2026-12-20, above).
 Both packs are adaptations of KanjiVG and stay under CC BY-SA 3.0 (the stroke pack says it changed the drawings: the
 centre lines were widened into outlines in the stroke-data format). Like every BY-SA pack (OpenMoji, Mulberry,
 KanjiVG) each stays its own data pack, served by the running server: never compiled into the Go binary
