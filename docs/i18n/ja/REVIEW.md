@@ -1,5 +1,16 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## ロシア語の変化表と意味のない語 (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-Japanese reviewer agents (`claude -p --effort high`, no tools; an app localiser from Tokyo who knows the terms of
+Japanese textbooks of Russian, a university teacher of Russian from Kyoto). **Agent reviews only; no person has reviewed
+these strings.** Applied: `entry.senses.noMeaning` 「{language}での意味はまだありません。」 (both: with の, 「日本語の意味」
+can read as the meaning of the word 日本語). Kept: 造格（5格）, 前置格（6格） (the numbering of Japanese textbooks, as
+主格（1格）…対格（4格）), 短語尾形, 男性, 女性, 中性, 未来形, 過去形. The Russian teacher agents of #710 read the labels too and
+agreed. Open: the shared genitive label 属格（2格） is the German grammars' term; Japanese textbooks of Russian say
+生格. A Russian word page that names its cases per language is the word-page item (#721).
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every Japanese string was read again by native-Japanese teacher agents (`general-purpose` subagents, no person): the
 362 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and
