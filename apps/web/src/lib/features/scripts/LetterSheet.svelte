@@ -10,6 +10,9 @@
 	import { stageLabel, type Stage } from '#lib/stages/stages.ts';
 	import { Button, Row, SectionHeading, Sheet } from '#lib/ui/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useApp } from '#lib/context/context.ts';
+	import { cyrillicStack } from '#lib/fonts/hanzi.ts';
+	import { stripStress } from '#lib/languages/stress.ts';
 	import { systemLabel } from './labels';
 	import { pick } from './localised';
 	import { hidesRomaji } from './romaji';
@@ -34,6 +37,11 @@
 		noteLanguage?: string;
 	} = $props();
 
+	const app = useApp();
+	// The forms in the Cyrillic faces of #713 (the handwriting face has no stress mark: its text carries none).
+	const italicFont = $derived(cyrillicStack('serif', app.fonts.installed));
+	const handFont = $derived(cyrillicStack('hand', app.fonts.installed));
+	const forms = $derived(item.lower === undefined ? item.glyph : `${item.glyph} ${item.lower}`);
 	const roman = useRomanisation();
 	const hidden = $derived(hidesRomaji(system.id, roman.shows));
 </script>
@@ -57,9 +65,10 @@
 	{#if item.italic}
 		<SectionHeading text={t('scripts.letter.italic')} />
 		<div class="form">
-			<span class="italic" lang={system.language}>
-				{item.lower === undefined ? item.glyph : `${item.glyph} ${item.lower}`}
-			</span>
+			<div class="glyphs">
+				<span class="italic" lang={system.language} style:font-family={italicFont}>{forms}</span>
+				<span class="hand" lang={system.language} style:font-family={handFont}>{stripStress(forms)}</span>
+			</div>
 			<p class="note">{pick(item.italic, noteLanguage)}</p>
 		</div>
 	{/if}
@@ -110,27 +119,27 @@
 	.write {
 		margin-top: var(--space-4);
 	}
+	/* The two forms side by side, the note under them (room for both on a phone). */
 	.form {
-		display: flex;
-		align-items: center;
-		gap: var(--space-3);
+		display: grid;
+		gap: var(--space-2);
+		margin-top: var(--space-2);
 	}
-	/* The italic form (#711): the Cyrillic reading face of #713 sets --font-cyrillic-italic; until then a serif italic,
-	   whose Cyrillic italics are drawn (a sans italic is often only slanted). */
-	.italic {
+	.glyphs {
+		display: flex;
+		align-items: baseline;
+		gap: var(--space-4);
+	}
+	/* The italic and handwritten forms (#711): the Cyrillic serif's true italic and the handwriting face (#713), set
+	   inline from cyrillicStack. */
+	.italic,
+	.hand {
 		flex: none;
-		font-family: var(
-			--font-cyrillic-italic,
-			'Noto Serif',
-			'PT Serif',
-			'Liberation Serif',
-			'Times New Roman',
-			Georgia,
-			serif
-		);
 		font-size: calc(1.5 * var(--font-size-xxl));
-		font-style: italic;
 		line-height: 1;
+	}
+	.italic {
+		font-style: italic;
 	}
 	.form .note {
 		margin: 0;

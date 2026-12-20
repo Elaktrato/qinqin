@@ -5,14 +5,41 @@
 // account follows). Compared with e2e/screenshots/baselines/<theme>/cyrillic-<screen>[.<lang>].<width>.png.
 //
 // Deterministic as baselines.spec.ts (baseline.ts: learner `mei`, the clock, the seed, the theme row). The elements
-// are found by structure, not by text, so one test serves every interface language. The italic face is pinned by
-// capture.css (Liberation Serif, which Playwright's Linux dependencies install).
+// are found by structure, not by text, so one test serves every interface language. The server holds the committed
+// Cyrillic font packs (#713: PT Serif's italic, the handwriting face Marck Script; plugins/data, seeded as a real
+// server does), and every shot waits until both faces are drawn.
 
+import { cpSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import type { Api } from '../support/api';
+import { repoRoot, scratchDir } from '../support/build';
 import { expect, seedRandom, type Learner } from '../support/fixtures';
 import { russianWorkspace } from '../support/russian';
-import { MAIN, NOW, SEED, WIDTHS, test, useTheme, type Theme, type Width } from './baseline';
+import { startServer, type RunningServer } from '../support/server';
+import { MAIN, NOW, SEED, WIDTHS, test as base, useTheme, type Theme, type Width } from './baseline';
+
+const PACKS = ['pt-sans', 'pt-serif', 'marck-script'];
+
+const test = base.extend<object, { server: RunningServer }>({
+	server: [
+		async ({}, use, workerInfo) => {
+			const packs = join(scratchDir('qinqin-e2e-cyrillic-trainer-'), 'packs');
+			mkdirSync(packs, { recursive: true });
+			for (const id of PACKS) cpSync(join(repoRoot, 'plugins/data', id), join(packs, id), { recursive: true });
+			const server = await startServer(
+				workerInfo.project.outputDir,
+				`cyrillic-trainer-w${workerInfo.workerIndex}`,
+				{
+					seed: packs
+				}
+			);
+			await use(server);
+			await server.stop();
+		},
+		{ scope: 'worker', timeout: 60_000 }
+	]
+});
 
 interface Screen {
 	name: string;
@@ -44,7 +71,7 @@ const SCREENS: Screen[] = [
 		name: 'italic',
 		path: '/scripts/cyrillic/practice/forms',
 		act: async (page) => {
-			await expect(page.locator('.shown.italic')).toBeVisible();
+			await expect(page.locator('.shown.italic, .shown.hand')).toBeVisible();
 		}
 	},
 	{
@@ -71,6 +98,10 @@ async function shoot(page: Page, admin: Api, learner: Learner, t: Theme, screen:
 	await expect(page.locator('html')).toHaveAttribute('data-scheme', t.scheme);
 	await page.waitForLoadState('networkidle');
 	await screen.act(page);
+	// The trainer's faces are registered (#713) before the shot waits for whatever is loading.
+	const registered = (family: string) =>
+		page.evaluate((f) => [...document.fonts].some((face) => face.family.replaceAll('"', '') === f), family);
+	for (const family of ['qq-serif-Cyrl', 'qq-hand-Cyrl']) await expect.poll(() => registered(family)).toBe(true);
 	await page.evaluate(() => document.fonts.ready.then(() => undefined));
 	await expect(page).toHaveScreenshot([t.id, file]);
 }

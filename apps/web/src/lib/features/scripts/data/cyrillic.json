@@ -65,11 +65,11 @@
 						"de": "Klingt wie g in gut, auch vor e und i (nie wie in Genie)."
 					},
 					"italic": {
-						"en": "Italic: a slanted г that is easy to misread as a Latin r, and so as р; in handwriting it often looks like a backward s (ƨ).",
-						"de": "Kursiv: ein schräges г, leicht mit einem lateinischen r und damit mit р zu verwechseln; handschriftlich oft wie ein spiegelverkehrtes s (ƨ)."
+						"en": "Italic and handwriting: looks like a backward s (ƨ), almost like a z.",
+						"de": "Kursiv und handschriftlich: wie ein spiegelverkehrtes s (ƨ), fast wie ein z."
 					},
 					"italicLike": [
-						"р"
+						"з"
 					]
 				},
 				{
@@ -197,7 +197,8 @@
 						"de": "Kursiv und handschriftlich: wie das aufrechte л, mit einem Haken am linken Fuß."
 					},
 					"italicLike": [
-						"м"
+						"м",
+						"п"
 					]
 				},
 				{
@@ -389,8 +390,8 @@
 						"de": "Ein langes, weiches sch ohne Lippenrundung, zwischen sch und dem ch in ich. Die Umschrift shch ist nur Konvention."
 					},
 					"italic": {
-						"en": "Italic and handwriting: like ш with a small tail.",
-						"de": "Kursiv und handschriftlich: wie ш mit kleinem Schwänzchen."
+						"en": "Italic and handwriting: looks like a Latin w with a small tail.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches w mit kleinem Schwänzchen."
 					},
 					"italicLike": [
 						"ш",

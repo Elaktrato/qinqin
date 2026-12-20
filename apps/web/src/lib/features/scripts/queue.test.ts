@@ -240,14 +240,23 @@ describe('Cyrillic italic forms, stress and hard and soft syllables (#711)', () 
 				mode: 'forms',
 				itemId: 'cyrillic:italic:т',
 				prompt: 'т',
-				answer: 'т',
-				face: 'italic'
+				answer: 'т'
 			});
 			expect(q.options).toHaveLength(4);
 			expect(new Set(q.options).size).toBe(4);
 			expect(q.options).toEqual(expect.arrayContaining(['т', 'м']));
 			expect(q.note?.en).toMatch(/m/);
 		}
+	});
+
+	it('draws the letter in italics or in handwriting (#713), never with a stress mark', () => {
+		const faces = new Set<string>();
+		for (let seed = 1; seed < 40; seed++) {
+			const q = formQuestion(cyr, letter('д'), seeded(seed));
+			faces.add(q.face!);
+			expect(q.prompt).not.toContain('\u0301');
+		}
+		expect([...faces].sort()).toEqual(['hand', 'italic']);
 	});
 
 	it('a forms round asks only the letters whose italic differs, under their own keys', () => {

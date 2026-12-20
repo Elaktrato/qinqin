@@ -6,7 +6,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
 	import { SectionHeading, Sheet } from '#lib/ui/index.ts';
-	import { STRESS } from './packs';
+	import { stripStress } from '#lib/languages/stress.ts';
 	import { pick } from './localised';
 	import type { ScriptRule, ScriptSystem } from './types';
 
@@ -38,7 +38,7 @@
 					<span class="word" lang={system.language}>{word}</span>
 					<PlayButton
 						clips={[]}
-						speakText={word.replaceAll(STRESS, '')}
+						speakText={stripStress(word)}
 						lang={system.voice}
 						{deviceVoice}
 						label={word}

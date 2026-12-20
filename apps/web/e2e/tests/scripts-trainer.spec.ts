@@ -75,7 +75,7 @@ test('a Russian workspace practises italic Cyrillic letters and reads the readin
 
 	await page.getByRole('link', { name: /^Italic/ }).click();
 	await expect(page).toHaveURL(/\/scripts\/cyrillic\/practice\/forms$/);
-	const letter = ((await page.locator('.shown.italic').textContent()) ?? '').trim();
+	const letter = ((await page.locator('.shown.italic, .shown.hand').textContent()) ?? '').trim();
 	await page.getByRole('button', { name: letter, exact: true }).click();
 	await expect(page.getByText('Correct.')).toBeVisible();
 	await expect

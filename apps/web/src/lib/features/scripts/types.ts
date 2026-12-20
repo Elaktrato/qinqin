@@ -135,6 +135,6 @@ export interface Question {
 	key?: string;
 	/** The key on the phonetic layout, when the system has one (null: phonetic layouts disagree for it). */
 	phonetic?: string | null;
-	/** How the prompt is drawn: in the system's italic face (the forms mode). */
-	face?: 'italic';
+	/** How the prompt is drawn (the forms mode): in the Cyrillic serif italic or the handwriting face (#713). */
+	face?: 'italic' | 'hand';
 }
