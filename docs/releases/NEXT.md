@@ -28,6 +28,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
+  newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
+  **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
+  project's key, and Android asks you to install it (the first time, Android asks you to allow qinqin to install apps).
+  Settings, About and licences shows the state and has the switch **Check for app updates** (on by default); off, the
+  app sends nothing. GitHub sees one request a day from your phone's address and nothing else
+  ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
+  app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
+  published as pre-releases, and both APK files must be attached under their usual names.
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for

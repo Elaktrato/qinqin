@@ -51,3 +51,23 @@ one request per 30 s). All answer `{installed, settings, check}` (`update-check.
 `check.state` is `disabled`, `unchecked`, `ok` or `error` (`check.error`: `offline`, `rate_limited`,
 `bad_response`; `check.stale` is true when `check.latest` is the last good answer). Release notes are plain
 text, at most 16 KiB.
+
+## Android release assets (#731)
+
+The Android app updates itself from the project's GitHub releases (`apps/android/android/app/src/updater/`,
+`docs/wiki/Android.md` "App updates"), so the release's asset names are a contract between the release flow
+(`apps/android/scripts/release-local.sh`, `docs/release-checklist.md`) and every installed app:
+
+- The release the app asks for is `GET https://api.github.com/repos/Elaktrato/qinqin/releases/latest` (GitHub never
+  answers a draft or a pre-release there). Its `tag_name` is exactly `v<version>`, `<version>` a semantic version
+  without a pre-release part. A hyphenated tag is a pre-release and never reaches phones; so is any release marked as one.
+- Two assets, each `state: "uploaded"`, named exactly `qinqin-<version>.apk` (1 byte to 100 MiB) and
+  `qinqin-<version>.apk.sha256` (1 byte to 1 KiB, `sha256sum` format: 64 hex digits, optionally two spaces and the
+  APK's name), each at `https://github.com/Elaktrato/qinqin/releases/download/v<version>/<name>`. Another asset with
+  either name makes the release unreadable to the app; other assets are ignored.
+- The APK's package name is the installed app's, its `versionName` is `<version>`, its `versionCode` above the
+  installed one, and it is signed with the certificate pinned in `apps/android/release-fingerprint.txt`.
+- The release notes (`body`) are shown as plain text, the first 16 KiB at most.
+
+No server answer depends on it: `ContractVersion` does not change for it. The app's tests hold these rules on
+fixtures of their own (`apps/android/android/app/src/testUpdater/resources/update/`).
