@@ -408,6 +408,21 @@ free; R19, R20 last.
 11. **Bulk third-party text is reviewed where project content uses it** (§4), fixes in skip/override files.
     Reason: 58k words and tens of thousands of sentences cannot be teacher-reviewed one by one; what learners meet
     first can.
+12. **A language-only word holds one sense without glosses** (R2a, 2026-12-20). A `json` line with `pos` and no
+    `glosses` gives a sense with the part of speech and no meanings. Reason: every "is this word installed" check
+    (lookups, search, the language list, homophones) already reads live senses, so the word is found with no meaning
+    pack, stays when a meaning pack is uninstalled and goes with its own pack; no new table or migration. The views
+    skip a sense without glosses.
+13. **Entries are keyed, and meaning packs attach by key** (R2a). `dictionary.json` and `glosses.json` lines may
+    give the entry key; `ru-words` keys a word `<stressed form>|<part of speech>`, so за́мок and замо́к, and the noun
+    and the verb стать, are separate entries with their own tables, and the key stays put whatever order the export
+    lists its words in. Reason: form + reading cannot tell a noun from a verb of the same stress.
+14. **"No meaning in <language> yet" only when no sense has a meaning** (R2a). A word with meanings only in another
+    language shows them as before (Japanese and Chinese words with no Spanish meaning keep their English). Reason:
+    never an empty card, and no new note on screens that work today; a per-workspace meaning language is R1's.
+15. **The Russian past is captioned "Past"** (de: Präteritum, ja: 過去形), the German one keeps "Simple past
+    (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
+    German tense; teacher review (R2b `REVIEW.md`, round 3).
 
 ## 9. Owner answers (2026-12-20)
 
