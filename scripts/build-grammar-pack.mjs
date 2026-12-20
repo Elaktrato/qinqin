@@ -69,14 +69,16 @@ export const DE_LEVELS = [
 
 // The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
 // lessons. Like the German CEFR levels they are estimates, and no
-// Russian levels pack gives them a badge yet (scheme null). ≈ B1 follows in a later change.
+// Russian levels pack gives them a badge yet (scheme null).
 export const RU_LEVELS = [
 	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
-	{ id: 'a2', name: 'Level A2 · Everyday Russian', schemeLevel: 'A2', rows: 30 }
+	{ id: 'a2', name: 'Level A2 · Everyday Russian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 30 }
 ];
 export const RU_DE_LEVELS = [
 	{ id: 'a1', name: 'Stufe A1 · Erste Schritte', schemeLevel: 'A1', rows: 31 },
-	{ id: 'a2', name: 'Stufe A2 · Russisch im Alltag', schemeLevel: 'A2', rows: 30 }
+	{ id: 'a2', name: 'Stufe A2 · Russisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 30 }
 ];
 
 const ZH_SOURCE =
@@ -166,7 +168,7 @@ export const PACKS = {
 		heading: '# Russian grammar — coverage',
 		source: RU_SOURCE,
 		rowColumn: 'Grammar point (qinqin\u2019s selection)',
-		minLessons: 55,
+		minLessons: 85,
 		maxLessons: 130,
 		readings: true,
 		latin: true,
@@ -180,7 +182,7 @@ export const PACKS = {
 		heading: '# Russian grammar explained in German — coverage',
 		source: RU_DE_SOURCE,
 		rowColumn: 'Grammar point (qinqin\u2019s selection)',
-		minLessons: 55,
+		minLessons: 85,
 		maxLessons: 130,
 		readings: true,
 		latin: true,

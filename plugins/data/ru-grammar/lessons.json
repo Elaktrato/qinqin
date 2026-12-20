@@ -9,6 +9,11 @@
       "id": "a2",
       "name": "Level A2 · Everyday Russian",
       "schemeLevels": []
+    },
+    {
+      "id": "b1",
+      "name": "Level B1 · Connected speech",
+      "schemeLevels": []
     }
   ],
   "lessons": [
@@ -6485,6 +6490,3228 @@
         "назад",
         "в течение",
         "каждый"
+      ]
+    },
+    {
+      "id": "b1-chtoby",
+      "level": "b1",
+      "title": "Purpose: что́бы + infinitive or past form; для + genitive",
+      "summary": "Use что́бы to say why you do something (in order to, so that). After что́бы comes the infinitive when the same person acts and the past-tense form when someone else acts; before a noun, use для + genitive.",
+      "pattern": [
+        "Я учу́ ру́сский, что́бы чита́ть кни́ги. (same person: infinitive)",
+        "Я говорю́ ме́дленно, что́бы ты по́нял. (another person: past form)",
+        "Я купи́л цветы́ для ма́мы. (для + genitive)"
+      ],
+      "body": [
+        "Что́бы (in order to, so that) adds a purpose to a sentence. It answers the question заче́м? (what for?). When the same person does both actions, put the infinitive after что́бы: Я учу́ ру́сский, что́бы чита́ть Толсто́го (I'm learning Russian so that I can read Tolstoy). А́нна встаёт ра́но, что́бы бе́гать в па́рке (Anna gets up early to go running in the park). There is no new subject after что́бы here, because the subject of the main clause does the action. Separate the что́бы clause with a comma: before что́бы in the middle of a sentence, and after the whole что́бы clause when it comes first (Что́бы чита́ть Толсто́го, я учу́ ру́сский). After verbs of motion, the infinitive alone often does the job: Я пришёл помо́чь (I've come to help).",
+        "When someone else does the action, что́бы is followed by a subject and a verb in the past-tense form: Я говорю́ ме́дленно, что́бы ты по́нял (I'm speaking slowly so that you understand). This past form does not mean the past here. It only shows a purpose or a wish. The verb agrees with its subject: что́бы ты по́нял, что́бы она́ поняла́, что́бы они́ по́няли. If you want to say who or what something is for, use для + genitive (для кого́? для чего́?): Я купи́л пода́рок для бра́та (I bought a present for my brother). Э́та кни́га для дете́й (This book is for children). After a verb of motion, 'for' meaning 'to get or fetch' is за + instrumental, not для: Я иду́ в магази́н за хле́бом (I'm going to the shop for bread).",
+        "English speakers often copy the English verb after что́бы: 'so that you understand' becomes что́бы ты понима́ешь, which is wrong. Others use the infinitive even when another person acts: что́бы ты поня́ть is wrong too. Some also try to use для with a verb, but для goes only with nouns and pronouns (для ма́мы, для тебя́). Before a verb you need что́бы, or the longer для того́, что́бы: Я учу́ ру́сский для того́, что́бы чита́ть Толсто́го (I'm learning Russian in order to read Tolstoy). Remember: with a new subject after что́бы, the verb is always in the past form. Look at the contrast example: Мы говори́м ти́хо, что́бы ребёнок не просну́лся (We're talking quietly so that the baby doesn't wake up). It's the baby who might wake up, not us, so you say не просну́лся, not не просну́ться. Also keep что́бы apart from что (that): Я зна́ю, что он спит (I know that he's asleep) simply reports a fact."
+      ],
+      "examples": [
+        {
+          "id": "b1-chtoby-1",
+          "text": "Я учу русский, чтобы читать Толстого.",
+          "reading": "Я учу́ ру́сский, что́бы чита́ть Толсто́го.",
+          "translation": "I'm learning Russian so that I can read Tolstoy.",
+          "focus": "читать",
+          "distractors": [
+            "читал",
+            "читаю",
+            "читает"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-2",
+          "text": "Я говорю медленно, чтобы ты понял.",
+          "reading": "Я говорю́ ме́дленно, что́бы ты по́нял.",
+          "translation": "I'm speaking slowly so that you understand.",
+          "focus": "понял",
+          "distractors": [
+            "понять",
+            "понимаешь",
+            "поймёшь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-3",
+          "text": "Анна встаёт рано, чтобы бегать в парке.",
+          "reading": "А́нна встаёт ра́но, что́бы бе́гать в па́рке.",
+          "translation": "Anna gets up early to go running in the park.",
+          "focus": "чтобы",
+          "distractors": [
+            "что",
+            "потому что",
+            "поэтому"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-4",
+          "text": "Я купил подарок для брата.",
+          "reading": "Я купи́л пода́рок для бра́та.",
+          "translation": "I bought a present for my brother.",
+          "focus": "для брата",
+          "distractors": [
+            "для брат",
+            "для брату",
+            "для братом"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-5",
+          "text": "Папа купил машину, чтобы мы ездили на дачу.",
+          "reading": "Па́па купи́л маши́ну, что́бы мы е́здили на да́чу.",
+          "translation": "Dad bought a car so that we could drive to the dacha.",
+          "focus": "ездили",
+          "distractors": [
+            "ездить",
+            "ездим",
+            "поедем"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-6",
+          "text": "Мы говорим тихо, чтобы ребёнок не проснулся.",
+          "reading": "Мы говори́м ти́хо, что́бы ребёнок не просну́лся.",
+          "translation": "We're talking quietly so that the baby doesn't wake up.",
+          "focus": "проснулся",
+          "distractors": [
+            "проснуться",
+            "проснётся",
+            "просыпается"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "чтобы"
+      ]
+    },
+    {
+      "id": "b1-chtoby-want",
+      "level": "b1",
+      "title": "Wanting someone else to act: хочу́, что́бы ты позвони́л",
+      "summary": "When you want, ask, tell or advise someone else to do something, use хоте́ть, проси́ть, сказа́ть or сове́товать + что́бы + the past-tense form. For your own action, use хоте́ть + infinitive.",
+      "pattern": [
+        "Я хочу́ позвони́ть. (I do it myself)",
+        "Я хочу́, что́бы ты позвони́л. (someone else does it)",
+        "Он сказа́л, что́бы я пришёл. (order) / Он сказа́л, что придёт. (report)"
+      ],
+      "body": [
+        "In English you say 'I want you to call'. Russian can't do this with an infinitive. When the action belongs to another person, you need a whole clause with что́бы, its own subject and a verb in the past-tense form: Ма́ма хо́чет, что́бы я позвони́л (Mum wants me to call). The verb agrees with the new subject: что́бы я позвони́л (a man speaking), что́бы я позвони́ла (a woman speaking), что́бы вы позвони́ли. Just as with purpose, the past form has nothing to do with the past here. Compare: Я хочу́ позвони́ть (I want to call, I'll do it myself) and Я хочу́, что́бы ты позвони́л (I want you to call).",
+        "The same pattern works with verbs of asking, telling and advising: проси́ть (to ask), сказа́ть (to tell), сове́товать (to advise), and the perfectives попроси́ть, посове́товать. Сказа́ть is already perfective; its imperfective partner is говори́ть: Ма́ма всегда́ говори́т, что́бы я надева́л ша́пку (Mum always tells me to wear a hat). Учи́тель про́сит, что́бы мы говори́ли по-ру́сски (The teacher asks us to speak Russian). Врач посове́товал, что́бы он бо́льше гуля́л (The doctor advised that he should go for more walks). With проси́ть, сове́товать and сказа́ть you can also use the person + infinitive, and with сове́товать this is the more common choice. Watch the case: проси́ть кого́? (accusative): Я прошу́ тебя́ помо́чь; сове́товать кому́? (dative): Врач посове́товал ему́ бо́льше гуля́ть; сказа́ть кому́? (dative): Он сказа́л мне прийти́ в во́семь. With хоте́ть this is impossible: never say хочу́ тебя́ прийти́; say Я хочу́, что́бы ты пришёл. Careful: Я хочу́ тебе́ позвони́ть is correct, but it means 'I want to call you': you do the calling.",
+        "Watch сказа́ть, because it can introduce two different things. Сказа́ть, что + an ordinary tense reports what someone said: А́нна сказа́ла, что придёт за́втра (Anna said she would come tomorrow). This is the contrast example. Anna's own words were Я приду́ (I'll come), and Russian keeps that future tense: придёт. English shifts to 'would'. Сказа́ть, что́бы + past form passes on an order or a request: Он сказа́л, что́бы я пришёл в во́семь (He told me to come at eight). One small syllable changes the meaning, so listen for the бы. And after хочу́, что́бы never use the infinitive or the future: что́бы ты отдохну́ть and что́бы ты отдохнёшь are both wrong."
+      ],
+      "examples": [
+        {
+          "id": "b1-chtoby-want-1",
+          "text": "Мама хочет, чтобы я позвонил.",
+          "reading": "Ма́ма хо́чет, что́бы я позвони́л.",
+          "translation": "Mum wants me to call.",
+          "focus": "позвонил",
+          "distractors": [
+            "позвонить",
+            "позвоню",
+            "позвонит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-2",
+          "text": "Я хочу отдохнуть в субботу.",
+          "reading": "Я хочу́ отдохну́ть в суббо́ту.",
+          "translation": "I want to have a rest on Saturday.",
+          "focus": "отдохнуть",
+          "distractors": [
+            "отдохнул",
+            "отдохну",
+            "отдохнёт"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-3",
+          "text": "Учитель просит, чтобы мы говорили по-русски.",
+          "reading": "Учи́тель про́сит, что́бы мы говори́ли по-ру́сски.",
+          "translation": "The teacher asks us to speak Russian.",
+          "focus": "говорили",
+          "distractors": [
+            "говорить",
+            "говорим",
+            "говорят"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-4",
+          "text": "Врач посоветовал, чтобы он больше гулял.",
+          "reading": "Врач посове́товал, что́бы он бо́льше гуля́л.",
+          "translation": "The doctor advised that he should go for more walks.",
+          "focus": "гулял",
+          "distractors": [
+            "гулять",
+            "гуляет",
+            "гуляли"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-5",
+          "text": "Он сказал, чтобы я пришёл в восемь.",
+          "reading": "Он сказа́л, что́бы я пришёл в во́семь.",
+          "translation": "He told me to come at eight.",
+          "focus": "пришёл",
+          "distractors": [
+            "прийти",
+            "приду",
+            "придёт"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-6",
+          "text": "Анна сказала, что придёт завтра.",
+          "reading": "А́нна сказа́ла, что придёт за́втра.",
+          "translation": "Anna said she would come tomorrow.",
+          "focus": "что придёт",
+          "distractors": [
+            "чтобы придёт",
+            "что прийти",
+            "что пришла"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-chtoby-want-7",
+          "text": "Я хочу, чтобы вы прочитали эту статью.",
+          "reading": "Я хочу́, что́бы вы прочита́ли э́ту статью́.",
+          "translation": "I want you to read this article.",
+          "focus": "прочитали",
+          "distractors": [
+            "прочитать",
+            "прочитаете",
+            "прочитаю"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "чтобы"
+      ]
+    },
+    {
+      "id": "b1-esli",
+      "level": "b1",
+      "title": "Real conditions: е́сли + future where English uses the present",
+      "summary": "Use е́сли (if) for conditions that can really come true. Unlike English, a future condition takes the future after е́сли, and the result has the future or an imperative; for general truths, habits and things that are true right now, use the present.",
+      "pattern": [
+        "Е́сли бу́дет вре́мя, я приду́.",
+        "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+        "Е́сли идёт дождь, (то) мы сиди́м до́ма."
+      ],
+      "body": [
+        "Е́сли (if) introduces a condition that can really happen. The big difference from English is the tense. In English you say 'If I have time, I'll come', with the present after 'if'. In Russian, when the condition is in the future, the verb after е́сли is in the future too: Е́сли бу́дет вре́мя, я приду́ (If I have time, I'll come). Е́сли ты позвони́шь, я тебе́ всё расскажу́ (If you call, I'll tell you everything). Choose the aspect as usual: the perfective for one complete action (позвони́шь, ку́пишь), бу́ду + imperfective infinitive for a process or a habit (е́сли ты бу́дешь занима́ться ка́ждый день). The main clause can also be an imperative: Е́сли уви́дишь А́нну, переда́й ей приве́т (If you see Anna, say hello to her).",
+        "For things that are generally true, happen regularly or are true right now, use the present after е́сли. For general truths and habits, the main clause is in the present too: Е́сли идёт дождь, мы сиди́м до́ма (If it rains, we stay at home). Е́сли я пью ко́фе ве́чером, я пло́хо сплю (If I drink coffee in the evening, I sleep badly). For something true right now, the main clause is often an imperative: Е́сли у тебя́ есть вре́мя, помоги́ мне (If you have time, help me). The е́сли clause can come first or second. When it comes first, the main clause may start with то or тогда́ (then): Е́сли ты не хо́чешь, то не ходи́. Тогда́ can also refer back to a whole previous sentence or question: Ты уста́л? Тогда́ отдохни́. Put a comma between the two clauses.",
+        "The most common mistake with a future condition is copying the English present or using the past. Look at the contrast example: Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу (If the weather is good tomorrow, we'll go to the dacha). За́втра shows the future, so both verbs are future: бу́дет and пое́дем, never была́ or есть. Also keep е́сли apart from 'if' meaning 'whether'. Russian uses ли for that: Я не зна́ю, придёт ли он (I don't know if he'll come)."
+      ],
+      "examples": [
+        {
+          "id": "b1-esli-1",
+          "text": "Если будет время, я приду.",
+          "reading": "Е́сли бу́дет вре́мя, я приду́.",
+          "translation": "If I have time, I'll come.",
+          "focus": "будет",
+          "distractors": [
+            "было",
+            "будут",
+            "будешь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-2",
+          "text": "Если ты позвонишь, я тебе всё расскажу.",
+          "reading": "Е́сли ты позвони́шь, я тебе́ всё расскажу́.",
+          "translation": "If you call, I'll tell you everything.",
+          "focus": "позвонишь",
+          "distractors": [
+            "позвонить",
+            "позвоню",
+            "позвонит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-3",
+          "text": "Если идёт дождь, мы сидим дома.",
+          "reading": "Е́сли идёт дождь, мы сиди́м до́ма.",
+          "translation": "If it rains, we stay at home.",
+          "focus": "сидим",
+          "distractors": [
+            "сидели",
+            "сидит",
+            "сиди"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-4",
+          "text": "Если я завтра куплю билеты, мы пойдём в театр.",
+          "reading": "Е́сли я за́втра куплю́ биле́ты, мы пойдём в теа́тр.",
+          "translation": "If I buy the tickets tomorrow, we'll go to the theatre.",
+          "focus": "куплю",
+          "distractors": [
+            "купил",
+            "купить",
+            "купит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-5",
+          "text": "Если ты не хочешь, то не ходи.",
+          "reading": "Е́сли ты не хо́чешь, то не ходи́.",
+          "translation": "If you don't want to, then don't go.",
+          "focus": "то",
+          "distractors": [
+            "что",
+            "чтобы",
+            "потому"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-6",
+          "text": "Ты устал? Тогда отдохни.",
+          "reading": "Ты уста́л? Тогда́ отдохни́.",
+          "translation": "Are you tired? Then have a rest.",
+          "focus": "Тогда",
+          "distractors": [
+            "Если",
+            "Когда",
+            "Потому что"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-esli-7",
+          "text": "Если завтра будет хорошая погода, мы поедем на дачу.",
+          "reading": "Е́сли за́втра бу́дет хоро́шая пого́да, мы пое́дем на да́чу.",
+          "translation": "If the weather is good tomorrow, we'll go to the dacha.",
+          "focus": "будет",
+          "distractors": [
+            "была",
+            "есть",
+            "будут"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "если"
+      ]
+    },
+    {
+      "id": "b1-by-unreal",
+      "level": "b1",
+      "title": "Unreal conditions: е́сли бы + past form, бы in both parts",
+      "summary": "Use е́сли бы for conditions that are not real: imagined now or missed in the past. Both parts take the past-tense form with бы, and since there is no separate form for the past, one sentence can mean 'if I had' or 'if I had had'.",
+      "pattern": [
+        "Е́сли бы + past form, (то) … бы + past form",
+        "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+        "Я бы пришёл, е́сли бы ты позвони́л."
+      ],
+      "body": [
+        "To talk about something that isn't true or didn't happen, Russian uses е́сли бы in the condition and бы in the result, and the verb in both parts is in the past-tense form: Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (If I had time, I would come). The verb agrees with its subject just as in the past tense: я бы пришёл, она́ бы пришла́, мы бы пришли́. Бы itself never changes. You have already met this past form after что́бы, and that is no accident: что́бы is simply что + бы.",
+        "Russian has no separate form for the past here. Е́сли бы ты позвони́л, я бы тебе́ помо́г means both 'If you called, I would help you' (now, but you aren't calling) and 'If you had called, I would have helped you' (yesterday, but you didn't). Context or a time word decides: Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли. Where does бы go? In the condition it comes straight after е́сли. In the main clause it usually stands after the subject or after the verb: я бы пришёл or я пришёл бы. Бы never starts a sentence. Бы can also be used without an е́сли clause, for a wish, a regret or a polite request: Я бы с удово́льствием пое́хал, но у меня́ нет де́нег (I'd love to go, but I don't have any money). Я бы хоте́л ча́шку ко́фе (I'd like a cup of coffee; a woman says хоте́ла) is the polite way to ask for something.",
+        "Compare a real and an unreal condition. Е́сли у меня́ бу́дет вре́мя, я приду́ (If I have time, I'll come) is the contrast example: it's possible, maybe I will have time. Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл (If I had time, I would come) means I don't have time, so I'm not coming. With a real condition about the future, е́сли takes the future (бу́дет); е́сли бы always takes the past form (бы́ло). Don't mix them: е́сли бы with the future is a mistake, and in a sentence with е́сли бы the result part needs бы too (е́сли бы… я бы пришёл, not е́сли бы… я приду́)."
+      ],
+      "examples": [
+        {
+          "id": "b1-by-unreal-1",
+          "text": "Если бы у меня было время, я бы пришёл.",
+          "reading": "Е́сли бы у меня́ бы́ло вре́мя, я бы пришёл.",
+          "translation": "If I had time, I would come.",
+          "focus": "было",
+          "distractors": [
+            "будет",
+            "есть",
+            "была"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-unreal-2",
+          "text": "Если бы ты позвонил, я бы тебе помог.",
+          "reading": "Е́сли бы ты позвони́л, я бы тебе́ помо́г.",
+          "translation": "If you had called, I would have helped you.",
+          "focus": "помог",
+          "distractors": [
+            "помогу",
+            "помогаю",
+            "помочь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-unreal-3",
+          "text": "Если бы вчера была хорошая погода, мы бы погуляли.",
+          "reading": "Е́сли бы вчера́ была́ хоро́шая пого́да, мы бы погуля́ли.",
+          "translation": "If the weather had been good yesterday, we would have gone for a walk.",
+          "focus": "погуляли",
+          "distractors": [
+            "погуляем",
+            "погулять",
+            "погулял"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-unreal-4",
+          "text": "Я бы с удовольствием поехал, но у меня нет денег.",
+          "reading": "Я бы с удово́льствием пое́хал, но у меня́ нет де́нег.",
+          "translation": "I'd love to go, but I don't have any money.",
+          "focus": "поехал",
+          "distractors": [
+            "поеду",
+            "поехать",
+            "поедем"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-unreal-5",
+          "text": "Если бы Мария жила в Москве, мы бы часто встречались.",
+          "reading": "Е́сли бы Мари́я жила́ в Москве́, мы бы ча́сто встреча́лись.",
+          "translation": "If Maria lived in Moscow, we would see each other often.",
+          "focus": "жила",
+          "distractors": [
+            "живёт",
+            "будет жить",
+            "жил"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-unreal-6",
+          "text": "Если у меня будет время, я приду.",
+          "reading": "Е́сли у меня́ бу́дет вре́мя, я приду́.",
+          "translation": "If I have time, I'll come.",
+          "focus": "будет",
+          "distractors": [
+            "было",
+            "будут"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "если",
+        "бы"
+      ]
+    },
+    {
+      "id": "b1-by-wish",
+      "level": "b1",
+      "title": "Wishes and polite requests with бы: Я бы хоте́л…, Вы не могли́ бы…?",
+      "summary": "Бы with a past-tense verb makes a wish, request or advice softer and more polite: Я бы хоте́л… (I'd like…), Вы не могли́ бы…? (Could you…?). Хорошо́ бы + infinitive means It would be nice to…",
+      "pattern": [
+        "я бы хоте́л / я бы хоте́ла / мы бы хоте́ли + infinitive or accusative",
+        "Вы не могли́ бы + infinitive? / Ты не мог бы…? (to a man) / Ты не могла́ бы…? (to a woman)",
+        "Хорошо́ бы + infinitive / Я бы на твоём ме́сте + past tense"
+      ],
+      "body": [
+        "You already know бы from unreal conditions (е́сли бы). The same particle with a past-tense verb also makes an everyday wish or request sound softer. The verb agrees with the subject, as in any past tense: a man says я бы хоте́л, a woman says я бы хоте́ла, a group says мы бы хоте́ли. The form is past, but the meaning is about now or the future. Бы is a short particle with no stress of its own. It usually stands after the first word or right after the verb: Я бы хоте́л ко́фе and Я хоте́л бы ко́фе are both correct.",
+        "Four phrases cover most situations. Я бы хоте́л(а)… (I'd like…) is the polite way to say what you want in a shop, a café or a hotel; it is softer than я хочу́. Вы не могли́ бы…? (Could you…?) is the standard polite request to a stranger, followed by an infinitive: Вы не могли́ бы мне помо́чь? You will hear the same request just as often in the order Не могли́ бы вы…? With Вы the verb is always plural, могли́, even when you speak to one man or one woman. The не here does not make the question negative; it only adds politeness. To a friend you say Ты не мог бы…? to a man and Ты не могла́ бы…? to a woman. Here the verb agrees with ты, the person you are asking, not with your own gender. Хорошо́ бы… (It would be nice to…) is a wish with no subject, followed by an infinitive: Хорошо́ бы отдохну́ть. Я бы на твоём ме́сте… (If I were you…) gives advice: Я бы на твоём ме́сте позвони́л ему́. To someone you call Вы, say на ва́шем ме́сте.",
+        "English speakers often forget бы and use the plain present. Я хочу́… and Вы мо́жете…? are not wrong, but Я хочу́… can sound blunt to a stranger, and Я бы хоте́л… and Вы не могли́ бы…? sound softer and more polite than both. The other common mistake is the verb form: with бы the verb is always in the past tense (хоте́л, могли́, пошёл), never the present, so never say я бы хочу́. The one exception is Хорошо́ бы…, which takes an infinitive. The contrast example, Я хочу́ ко́фе с молоко́м, is the plain present without бы: a direct statement of what you want, fine among friends and family. Add бы and switch to the past, Я бы хоте́л ко́фе с молоко́м, and the same wish becomes a polite request. In a café you will also often hear Мне, пожа́луйста, ко́фе с молоко́м."
+      ],
+      "examples": [
+        {
+          "id": "b1-by-wish-1",
+          "text": "Я бы хотел заказать столик на вечер.",
+          "reading": "Я бы хоте́л заказа́ть сто́лик на ве́чер.",
+          "translation": "I'd like to book a table for the evening.",
+          "focus": "хотел",
+          "distractors": [
+            "хочу",
+            "хотеть",
+            "хотим"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-wish-2",
+          "text": "Вы не могли бы закрыть окно?",
+          "reading": "Вы не могли́ бы закры́ть окно́?",
+          "translation": "Could you close the window?",
+          "focus": "могли",
+          "distractors": [
+            "можете",
+            "могут",
+            "мочь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-wish-3",
+          "text": "Хорошо бы поехать летом на море.",
+          "reading": "Хорошо́ бы пое́хать ле́том на мо́ре.",
+          "translation": "It would be nice to go to the seaside in the summer.",
+          "focus": "поехать",
+          "distractors": [
+            "поеду",
+            "поедем",
+            "поедет"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-wish-4",
+          "text": "Я бы на твоём месте пошёл к врачу.",
+          "reading": "Я бы на твоём ме́сте пошёл к врачу́.",
+          "translation": "If I were you, I'd go to the doctor.",
+          "focus": "пошёл",
+          "distractors": [
+            "пойду",
+            "иду",
+            "пойдёшь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-wish-5",
+          "text": "Мы бы хотели посмотреть эту квартиру.",
+          "reading": "Мы бы хоте́ли посмотре́ть э́ту кварти́ру.",
+          "translation": "We'd like to see this flat.",
+          "focus": "хотели",
+          "distractors": [
+            "хотим",
+            "хотел",
+            "хотеть"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-by-wish-6",
+          "text": "Я хочу кофе с молоком.",
+          "reading": "Я хочу́ ко́фе с молоко́м.",
+          "translation": "I want coffee with milk.",
+          "focus": "хочу",
+          "distractors": [
+            "хочет",
+            "хотим",
+            "хотеть"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "бы"
+      ]
+    },
+    {
+      "id": "b1-li",
+      "level": "b1",
+      "title": "Indirect questions with ли: Я не зна́ю, придёт ли он",
+      "summary": "To put a yes/no question inside a sentence, put the word you are asking about first in the clause and ли right after it: Я не зна́ю, придёт ли он (I don't know if he'll come). Do not use е́сли for this 'if'.",
+      "pattern": [
+        "Я не зна́ю, + word asked about + ли + the rest: …, придёт ли он",
+        "Спроси́, до́ма ли Ма́ша. / Спроси́, Ма́ша ли звони́ла.",
+        "Скажи́, где ты живёшь. (question word: no ли)"
+      ],
+      "body": [
+        "When a yes/no question becomes part of a longer sentence (I don't know if…, Ask whether…), Russian uses the particle ли. Take the direct question Он придёт? To make it indirect, put the word you are asking about at the start of the clause and ли right after it: Я не зна́ю, придёт ли он. Ли is a short particle with no stress of its own; it never comes first in its clause, and there is a comma before the clause. Common verbs before it are знать, спра́шивать and спроси́ть, по́мнить, понима́ть, and the phrase Мне интере́сно (I wonder).",
+        "The position of ли shows what you are asking about. Usually it is the verb: Спроси́, рабо́тает ли магази́н в воскресе́нье (Ask if the shop is open on Sunday). But any word can come first if that is the point of the question: Я не по́мню, в воскресе́нье ли рабо́тает магази́н (I don't remember whether it's on Sunday that the shop is open), or Не зна́ю, Ива́н ли э́то сказа́л (I don't know if it was Ivan who said it). With есть the same rule applies: Спроси́, есть ли у них хлеб. Questions with a question word (где, когда́, почему́, кто, что) simply keep that word and take no ли: Скажи́, где ты живёшь. Скажи́, когда́ начина́ется фильм. As in reported speech, the verb does not move into the past just because the main verb is past: Мы не зна́ли, есть ли у них свобо́дные места́ (We didn't know if they had any free seats). The question at that moment was in the present: Есть у них свобо́дные места́? In everyday speech you will also hear и́ли нет instead of ли: Я не зна́ю, придёт он и́ли нет.",
+        "English 'if' has two jobs, and Russian has a different word for each. If it means 'on condition that', it is е́сли: Е́сли он придёт, мы пойдём в кино́ (If he comes, we'll go to the cinema). If it means 'whether', it is ли. English speakers often say Я не зна́ю, е́сли он придёт, which is a mistake. A quick test: if you can replace 'if' with 'whether', you need ли. The contrast example, Е́сли бу́дет дождь, мы оста́немся до́ма, is a real condition, so е́сли is correct there and ли is impossible."
+      ],
+      "examples": [
+        {
+          "id": "b1-li-1",
+          "text": "Я не знаю, придёт ли он сегодня.",
+          "reading": "Я не зна́ю, придёт ли он сего́дня.",
+          "translation": "I don't know if he's coming today.",
+          "focus": "придёт ли",
+          "distractors": [
+            "если придёт",
+            "ли придёт",
+            "придёт бы"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-li-2",
+          "text": "Спроси, работает ли магазин в воскресенье.",
+          "reading": "Спроси́, рабо́тает ли магази́н в воскресе́нье.",
+          "translation": "Ask if the shop is open on Sunday.",
+          "focus": "ли",
+          "distractors": [
+            "если",
+            "что",
+            "бы"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-li-3",
+          "text": "Мы не знали, есть ли у них свободные места.",
+          "reading": "Мы не зна́ли, есть ли у них свобо́дные места́.",
+          "translation": "We didn't know if they had any free seats.",
+          "focus": "есть ли",
+          "distractors": [
+            "если есть",
+            "ли есть"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-li-4",
+          "text": "Не помню, Анна ли звонила вчера.",
+          "reading": "Не по́мню, А́нна ли звони́ла вчера́.",
+          "translation": "I don't remember if it was Anna who rang yesterday.",
+          "focus": "Анна ли",
+          "distractors": [
+            "ли Анна",
+            "если Анна"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-li-5",
+          "text": "Скажи, где ты живёшь.",
+          "reading": "Скажи́, где ты живёшь.",
+          "translation": "Tell me where you live.",
+          "focus": "где",
+          "distractors": [
+            "ли",
+            "где ли"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-li-6",
+          "text": "Если будет дождь, мы останемся дома.",
+          "reading": "Е́сли бу́дет дождь, мы оста́немся до́ма.",
+          "translation": "If it rains, we'll stay at home.",
+          "focus": "Если",
+          "distractors": [
+            "Ли",
+            "Чтобы",
+            "Бы"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "ли"
+      ]
+    },
+    {
+      "id": "b1-reported",
+      "level": "b1",
+      "title": "Reported speech: Он сказа́л, что уста́л",
+      "summary": "To report what someone said or asked, use что for statements, ли for yes/no questions and что́бы for requests. Unlike English, the verb keeps the tense of the original words: Она́ сказа́ла, что живёт в Москве́.",
+      "pattern": [
+        "Я уста́л. → Он сказа́л, что уста́л.",
+        "Ты придёшь? → Она́ спроси́ла, приду́ ли я.",
+        "Позвони́ мне! → Он попроси́л, что́бы я позвони́л ему́."
+      ],
+      "body": [
+        "Reported speech retells someone's words: He said that…, She asked whether…, They asked me to… Russian chooses the linking word by the type of the original sentence. A statement takes что: Он сказа́л, что уста́л. A yes/no question takes ли after the word asked about: Она́ спроси́ла, приду́ ли я. A question with a question word keeps that word: Он спроси́л, где я живу́. A request or command takes что́бы with the past tense: Ма́ма попроси́ла, что́бы мы купи́ли хлеб. There is always a comma between the two parts of the sentence. When you name the person asked, an infinitive is just as common, with no second clause: Ма́ма попроси́ла нас купи́ть хлеб. Что́бы also works with сказа́ть, and there one word changes the meaning: Он сказа́л, что́бы я позвони́л means 'He told me to call', but Он сказа́л, что я позвони́л means 'He said that I had called'.",
+        "The big difference from English is the tense. English moves it back: 'I live in Moscow' becomes 'She said she lived in Moscow'. Russian keeps the tense of the original words, as if you were quoting them: Она́ сказа́ла, что живёт в Москве́. If she said 'I'll call', you report Она́ сказа́ла, что позвони́т, not позвони́ла. A past tense in the reported part usually means the action happened before the words were spoken. Он сказа́л, что уста́л is a special case: it simply repeats his words Я уста́л, a past form that Russian uses for 'I'm tired'.",
+        "What does change is the person, just as in English: я becomes он or она́, мой becomes его́ or её, and ты often becomes я. Свой does not change: Ива́н says Я люблю́ свою́ рабо́ту, and you report Ива́н сказа́л, что лю́бит свою́ рабо́ту. With его́ рабо́ту it would be someone else's work. The contrast example shows the most common mistake of English speakers. О́льга сказа́ла, что рабо́тает в больни́це reports her words Я рабо́таю в больни́це: she was working there when she said it, even though English says 'she said she worked there'. If you move the verb back to рабо́тала, the meaning changes: she said she used to work there."
+      ],
+      "examples": [
+        {
+          "id": "b1-reported-1",
+          "text": "Максим сказал, что устал.",
+          "reading": "Макси́м сказа́л, что уста́л.",
+          "translation": "Maxim said he was tired.",
+          "focus": "что",
+          "distractors": [
+            "чтобы",
+            "ли",
+            "если"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-2",
+          "text": "Она сказала, что живёт в Москве.",
+          "reading": "Она́ сказа́ла, что живёт в Москве́.",
+          "translation": "She said she lived in Moscow.",
+          "focus": "живёт",
+          "distractors": [
+            "жить",
+            "жил",
+            "живи"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-3",
+          "text": "Дмитрий спросил, приду ли я на вечеринку.",
+          "reading": "Дми́трий спроси́л, приду́ ли я на вечери́нку.",
+          "translation": "Dmitry asked if I was coming to the party.",
+          "focus": "ли",
+          "distractors": [
+            "что",
+            "если",
+            "чтобы"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-4",
+          "text": "Мама попросила, чтобы мы купили хлеб.",
+          "reading": "Ма́ма попроси́ла, что́бы мы купи́ли хлеб.",
+          "translation": "Mum asked us to buy some bread.",
+          "focus": "чтобы",
+          "distractors": [
+            "что",
+            "ли",
+            "если"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-5",
+          "text": "Анна спросила меня, где я работаю.",
+          "reading": "А́нна спроси́ла меня́, где я рабо́таю.",
+          "translation": "Anna asked me where I worked.",
+          "focus": "работаю",
+          "distractors": [
+            "работает",
+            "работаешь",
+            "работаем"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-6",
+          "text": "Он обещал, что позвонит завтра.",
+          "reading": "Он обеща́л, что позвони́т за́втра.",
+          "translation": "He promised he would call tomorrow.",
+          "focus": "позвонит",
+          "distractors": [
+            "позвонил",
+            "позвоню",
+            "позвонишь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-7",
+          "text": "Ольга сказала, что работает в больнице.",
+          "reading": "О́льга сказа́ла, что рабо́тает в больни́це.",
+          "translation": "Olga said she worked at a hospital (her words: 'I work at a hospital').",
+          "focus": "работает",
+          "distractors": [
+            "работать",
+            "работал",
+            "работай"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-carry",
+      "level": "b1",
+      "title": "Carrying and leading: нести́, везти́, вести́",
+      "summary": "Нести́/носи́ть mean carry on foot, везти́/вози́ть carry or take by transport, and вести́/води́ть lead or take a person on foot. As with идти́ and ходи́ть, the first verb is one trip in one direction, the second repeated or round trips.",
+      "pattern": [
+        "нести́: несу́, несёшь, несу́т; нёс, несла́ / носи́ть: ношу́, но́сишь",
+        "везти́: везу́, везёшь; вёз, везла́ / вози́ть: вожу́, во́зишь",
+        "вести́: веду́, ведёшь; вёл, вела́ / води́ть: вожу́, во́дишь"
+      ],
+      "body": [
+        "These three pairs work exactly like идти́/ходи́ть and е́хать/е́здить, but you move something or someone along with you. Нести́ and носи́ть mean to carry in your hands, on foot: Я несу́ су́мку. Носи́ть also means to wear: Она́ но́сит очки́ (She wears glasses). In this meaning it has no one-way partner. Везти́ and вози́ть mean to take something or someone by car, bus or another vehicle: Па́па везёт нас на вокза́л. Вести́ and води́ть mean to lead or take a person or an animal on foot: Ма́ма ведёт сы́на в шко́лу. What you take goes into the accusative (что? кого́?), and the destination into в or на + accusative, or к + dative for a person (куда́? к кому́?): Я везу́ ба́бушку к врачу́.",
+        "The first verb of each pair (нести́, везти́, вести́) is one trip in one direction, happening now or at a given moment: Я веду́ соба́ку в парк. The second (носи́ть, вози́ть, води́ть) is for repeated trips, trips there and back, and habits: Ка́ждое у́тро я вожу́ дочь в де́тский сад. Note that вожу́ belongs to both вози́ть and води́ть, so this sentence can mean on foot or by car; add пешко́м or на маши́не if it matters. The other forms differ: во́дишь / во́зишь, води́л / вози́л. In the present, the one-way verbs are stressed on the ending (несу́, несёшь, везу́, веду́). In the masculine past, нёс and вёз have no -л, while вести́ gives вёл. Feminine and plural: несла́, несли́, везла́, везли́, вела́, вели́.",
+        "Two things surprise English speakers. First, води́ть маши́ну means to drive a car, that is, to know how to drive or to be at the wheel regularly: Он хорошо́ во́дит маши́ну (He's a good driver). Вести́ маши́ну means being at the wheel at a given moment: Сейча́с маши́ну ведёт па́па (Dad is driving right now). But 'drive someone somewhere' is везти́ or вози́ть: Па́па везёт нас на вокза́л (Dad is driving us to the station). Second, English 'take' covers all three verbs, but in Russian you must choose by how you travel and whether a person walks with you. The contrast example, Ма́ма везёт сы́на в шко́лу на маши́не, is about transport, so везти́ is right. If they walk, it is Ма́ма ведёт сы́на в шко́лу, and a child too small to walk is carried: Па́па несёт сы́на на рука́х."
+      ],
+      "examples": [
+        {
+          "id": "b1-carry-1",
+          "text": "Я несу тяжёлую сумку домой.",
+          "reading": "Я несу́ тяжёлую су́мку домо́й.",
+          "translation": "I'm carrying a heavy bag home.",
+          "focus": "несу",
+          "distractors": [
+            "несёт",
+            "несут",
+            "нести"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-2",
+          "text": "Каждый день Иван возит детей в школу и обратно.",
+          "reading": "Ка́ждый день Ива́н во́зит дете́й в шко́лу и обра́тно.",
+          "translation": "Ivan drives the children to school and back every day.",
+          "focus": "возит",
+          "distractors": [
+            "везёт",
+            "возят",
+            "вожу"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-3",
+          "text": "Смотри, Мария ведёт собаку в парк.",
+          "reading": "Смотри́, Мари́я ведёт соба́ку в парк.",
+          "translation": "Look, Maria's taking the dog to the park.",
+          "focus": "ведёт",
+          "distractors": [
+            "водит",
+            "веду",
+            "ведут"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-4",
+          "text": "Анна несла цветы, а Максим нёс торт.",
+          "reading": "А́нна несла́ цветы́, а Макси́м нёс торт.",
+          "translation": "Anna was carrying flowers and Maxim was carrying a cake.",
+          "focus": "несла",
+          "distractors": [
+            "нёс",
+            "несли",
+            "нести"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-5",
+          "text": "Мой брат хорошо водит машину.",
+          "reading": "Мой брат хорошо́ во́дит маши́ну.",
+          "translation": "My brother is a good driver.",
+          "focus": "водит",
+          "distractors": [
+            "возит",
+            "носит",
+            "водят"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-6",
+          "text": "Вчера я возил бабушку к врачу.",
+          "reading": "Вчера́ я вози́л ба́бушку к врачу́.",
+          "translation": "Yesterday I drove my grandmother to the doctor's.",
+          "focus": "возил",
+          "distractors": [
+            "возит",
+            "вожу",
+            "возили"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-carry-7",
+          "text": "Мама везёт сына в школу на машине.",
+          "reading": "Ма́ма везёт сы́на в шко́лу на маши́не.",
+          "translation": "Mum is driving her son to school.",
+          "focus": "везёт",
+          "distractors": [
+            "ведёт",
+            "несёт",
+            "везу"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "нести",
+        "носить",
+        "везти",
+        "возить",
+        "вести",
+        "водить"
+      ]
+    },
+    {
+      "id": "b1-motion-prefixes-2",
+      "level": "b1",
+      "title": "More prefixes of motion: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́",
+      "summary": "Prefixes added to идти́ and е́хать give a movement its direction: up to, away from, across, past, in for a moment, as far as, around. Most of these verbs go with a fixed preposition, so learn them together: подойти́ к, отойти́ от, дойти́ до.",
+      "pattern": [
+        "подойти́ к + dative; отойти́ от + genitive; дойти́ до + genitive",
+        "перейти́ (че́рез) + accusative; пройти́ ми́мо + genitive; обойти́ + accusative",
+        "зайти́ в/на + accusative (a place); зайти́ к + dative (a person); зайти́ за + instrumental (to pick up)"
+      ],
+      "body": [
+        "You already know при- (arrive), у- (leave) and по- (set off). Russian has more prefixes like these, and each one gives идти́ (on foot) or е́хать (by transport) a direction. With идти́ the verb ends in -йти: подойти́, отойти́, перейти́, пройти́, зайти́, дойти́, обойти́. After под-, от- and об- an о is added before -йти: подойти́, отойти́, обойти́. With е́хать there is no о; you write a hard sign after these prefixes instead: подъе́хать, отъе́хать, объе́хать, but перее́хать, прое́хать, зае́хать, дое́хать. The forms are built like идти́ with a prefix: past подошёл, подошла́, подошли́; future подойду́, подойдёшь, подойду́т. The й stays in the future: пройду́, зайду́, дойду́. Only прийти́ loses it: приду́, придёшь, приду́т. These are perfective verbs; their imperfective partners come in the next lesson.",
+        "Most of these verbs go with a fixed preposition. под- means coming up close: подойти́ к окну́ (to go up to the window), with к + dative. от- is the opposite, moving a little away: отойти́ от две́ри (to step away from the door), with от + genitive. пере- means across: перейти́ у́лицу or перейти́ че́рез у́лицу; перее́хать also means to move house: Мы перее́хали в но́вую кварти́ру. про- means past or through: пройти́ ми́мо шко́лы (genitive), пройти́ че́рез парк; прое́хать свою́ остано́вку means to miss your stop (but прое́хать две остано́вки means to ride two stops). за- means dropping in on the way somewhere else: зайти́ в апте́ку, зайти́ на по́чту, зайти́ к дру́гу. With за + instrumental, зайти́ means to call for someone or pick something up: Я зайду́ за тобо́й в семь. до- means reaching a point: дойти́ до ста́нции. об- means going around something: обойти́ дом, объе́хать про́бку (no preposition). English uses 'go' plus a small word; in Russian the prefix does that work. от- and до- repeat themselves as a preposition: отойти́ от, дойти́ до. The others mostly take a different one: под- takes к, not под; за- takes в, на or к, and за only in the meaning above (зайти́ за дру́гом) or for going behind something (зайти́ за дом, with the accusative: to go behind the house); пере- takes че́рез or nothing when it means 'across' (перейти́ у́лицу, перейти́ че́рез у́лицу), and в/на + accusative for where you end up (перейти́ на другу́ю сто́рону, перее́хать в но́вую кварти́ру); про- takes ми́мо, че́рез, по, в or nothing (пройти́ по коридо́ру, пройти́ в ко́мнату); об- usually takes no preposition (обойти́ дом, though обойти́ вокру́г до́ма is also possible). Don't drop the preposition where one is needed: say подойти́ к до́му, not подойти́ дом.",
+        "Learners often mix up подойти́ к and дойти́ до, because English can translate both as 'get to'. подойти́ к means to come up close to something, so that you end up next to it: А́нна подошла́ к окну́. дойти́ до means to get as far as a point on your way, to reach it: Дойди́ до угла́ и поверни́ напра́во. Мы дошли́ до реки́ то́лько ве́чером. Distance does not decide it: дойти́ до угла́ can be a few steps, and after a long walk you can still say Мы подошли́ к реке́. The case is different too: к takes the dative (к реке́), до takes the genitive (до реки́). And each verb keeps its own preposition: подошли́ к реке́, дошли́ до реки́; подошли́ до реки́ is wrong."
+      ],
+      "examples": [
+        {
+          "id": "b1-motion-prefixes-2-1",
+          "text": "Анна подошла к окну.",
+          "reading": "А́нна подошла́ к окну́.",
+          "translation": "Anna went up to the window.",
+          "focus": "подошла к",
+          "distractors": [
+            "отошла от",
+            "дошла до",
+            "подошла от"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-2",
+          "text": "Отойди от двери, пожалуйста.",
+          "reading": "Отойди́ от две́ри, пожа́луйста.",
+          "translation": "Move away from the door, please.",
+          "focus": "от двери",
+          "distractors": [
+            "от дверь",
+            "от дверью",
+            "от двере"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-3",
+          "text": "Мы перешли улицу на зелёный свет.",
+          "reading": "Мы перешли́ у́лицу на зелёный свет.",
+          "translation": "We crossed the street when the light was green.",
+          "focus": "перешли",
+          "distractors": [
+            "подошли",
+            "дошли",
+            "отошли"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-4",
+          "text": "Мы прошли мимо твоего дома.",
+          "reading": "Мы прошли́ ми́мо твоего́ до́ма.",
+          "translation": "We walked past your house.",
+          "focus": "мимо",
+          "distractors": [
+            "через",
+            "к",
+            "по"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-5",
+          "text": "По дороге домой я зашёл в магазин.",
+          "reading": "По доро́ге домо́й я зашёл в магази́н.",
+          "translation": "I stopped by the shop on the way home.",
+          "focus": "зашёл",
+          "distractors": [
+            "подошёл",
+            "дошёл",
+            "обошёл"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-6",
+          "text": "После работы Ольга зашла к подруге.",
+          "reading": "По́сле рабо́ты О́льга зашла́ к подру́ге.",
+          "translation": "After work Olga dropped in on a friend.",
+          "focus": "к подруге",
+          "distractors": [
+            "в подруге",
+            "в подругу",
+            "на подругу"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-7",
+          "text": "Мы дошли до реки только вечером.",
+          "reading": "Мы дошли́ до реки́ то́лько ве́чером.",
+          "translation": "We didn't reach the river until the evening.",
+          "focus": "дошли",
+          "distractors": [
+            "подошли",
+            "перешли",
+            "обошли"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-prefixes-2-8",
+          "text": "Мы обошли дом и нашли вход.",
+          "reading": "Мы обошли́ дом и нашли́ вход.",
+          "translation": "We went round the house and found the entrance.",
+          "focus": "обошли",
+          "distractors": [
+            "подошли",
+            "дошли",
+            "отошли"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "подойти",
+        "отойти",
+        "перейти",
+        "пройти",
+        "зайти",
+        "дойти",
+        "обойти"
+      ]
+    },
+    {
+      "id": "b1-motion-pairs",
+      "level": "b1",
+      "title": "Prefixed motion verbs in aspect pairs: приходи́ть / прийти́, приезжа́ть / прие́хать",
+      "summary": "With a prefix such as при-, у- or пере- (not по-), a motion verb forms an ordinary aspect pair: -ходи́ть / -йти, -езжа́ть / -е́хать (imperfective / perfective). Use the imperfective for habits and processes, the perfective for one completed arrival or departure.",
+      "pattern": [
+        "приходи́ть / прийти́, уходи́ть / уйти́, переходи́ть / перейти́ (imperfective / perfective)",
+        "приезжа́ть / прие́хать, уезжа́ть / уе́хать, переезжа́ть / перее́хать",
+        "Он ча́сто прихо́дит (often comes) / Он пришёл (has come)"
+      ],
+      "body": [
+        "Without a prefix, идти́ and ходи́ть are both imperfective: one is a trip in one direction, the other is movement in general or there and back. Once you add a prefix, the two become an ordinary aspect pair. The -ходи́ть verb is imperfective and the -йти verb is perfective: приходи́ть / прийти́ (to come), уходи́ть / уйти́ (to leave), подходи́ть / подойти́, переходи́ть / перейти́, заходи́ть / зайти́. This works for при-, у-, под-, от-, пере-, про-, за-, до-, об-, в-, вы-. With вы- the perfective is always stressed on the prefix: вы́йти, вы́йду, вы́шел (but выходи́ть, выхожу́). One exception: по- does not make a pair. пойти́ and пое́хать have no imperfective partner, and походи́ть and пое́здить mean 'to walk around, to drive around for a while', not 'to set off'. Careful with с- too: сходи́ть in Сходи́ в магази́н is a perfective meaning 'go there and come back'. There is also an ordinary pair сходи́ть / сойти́ meaning 'to get off, to go down': Я схожу́ на сле́дующей (остано́вке). By transport, the imperfective is not built on е́здить but on -езжа́ть, a first-conjugation verb: приезжа́ть / прие́хать, уезжа́ть / уе́хать, заезжа́ть / зае́хать. Spelling: after под-, от-, об- and в- the -езжа́ть verb keeps the hard sign (подъезжа́ть, отъезжа́ть, объезжа́ть, въезжа́ть), but the extra о stays in the -йти verb only: подходи́ть / подойти́, отходи́ть / отойти́, обходи́ть / обойти́, входи́ть / войти́. Present tense: я прихожу́, ты прихо́дишь, они́ прихо́дят; я приезжа́ю, ты приезжа́ешь, они́ приезжа́ют. Perfective future: я приду́, ты придёшь, они́ приду́т; я прие́ду, ты прие́дешь, они́ прие́дут.",
+        "Now the usual aspect rules apply. Use the imperfective for habits and repeated trips: Ка́ждый день я ухожу́ в во́семь. Он ча́сто прихо́дит к нам. Use it also for something in progress: Я уже́ ухожу́ (I'm leaving now). Use the perfective for one completed arrival or departure with a result, and for a single event in the future: Он пришёл (he has come, he is here), Ма́ма прие́дет за́втра. For a planned, scheduled arrival or departure the imperfective present is also common: За́втра ма́ма приезжа́ет. Я уезжа́ю в пя́тницу. The prefix keeps its meaning in both verbs: прихо́дит means 'comes', not 'walks about'. English speakers sometimes expect a -ходи́ть verb to behave like ходи́ть (movement in general); with a prefix it does not. (In the past tense, приходи́л can mean 'came and left again'; see below.)",
+        "Watch the past tense. Ива́н пришёл (perfective) means the arrival happened and its result is still here: Ivan is with us now, so you can say Ива́н пришёл и ждёт тебя́ на ку́хне. The imperfective past of these verbs often means a visit that is already over: Вчера́ к тебе́ приходи́л Ива́н means Ivan came and has left again, much like был. That is why приходи́л cannot go with 'and is waiting for you': he is not here any more. In the same way, Ле́том к нам приезжа́ла сестра́ means my sister came for a visit and then went home."
+      ],
+      "examples": [
+        {
+          "id": "b1-motion-pairs-1",
+          "text": "Каждый день я ухожу из дома в восемь.",
+          "reading": "Ка́ждый день я ухожу́ из до́ма в во́семь.",
+          "translation": "Every day I leave home at eight.",
+          "focus": "ухожу",
+          "distractors": [
+            "ушёл",
+            "уйти",
+            "уйду"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-pairs-2",
+          "text": "Он часто приходит к нам в гости.",
+          "reading": "Он ча́сто прихо́дит к нам в го́сти.",
+          "translation": "He often comes to visit us.",
+          "focus": "приходит",
+          "distractors": [
+            "пришёл",
+            "прийти",
+            "приходят"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-pairs-3",
+          "text": "Иван пришёл и ждёт тебя на кухне.",
+          "reading": "Ива́н пришёл и ждёт тебя́ на ку́хне.",
+          "translation": "Ivan has arrived and is waiting for you in the kitchen.",
+          "focus": "пришёл",
+          "distractors": [
+            "приходил",
+            "пришла",
+            "пришли"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-pairs-4",
+          "text": "Каждое лето к нам приезжают друзья из Казани.",
+          "reading": "Ка́ждое ле́то к нам приезжа́ют друзья́ из Каза́ни.",
+          "translation": "Every summer friends from Kazan come to visit us.",
+          "focus": "приезжают",
+          "distractors": [
+            "приехали",
+            "приехать",
+            "приезжает"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-pairs-5",
+          "text": "Завтра мама приедет в семь часов.",
+          "reading": "За́втра ма́ма прие́дет в семь часо́в.",
+          "translation": "Mum will arrive at seven tomorrow.",
+          "focus": "приедет",
+          "distractors": [
+            "приезжала",
+            "приехала",
+            "приеду"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-motion-pairs-6",
+          "text": "Мы переехали в Москву два года назад.",
+          "reading": "Мы перее́хали в Москву́ два го́да наза́д.",
+          "translation": "We moved to Moscow two years ago.",
+          "focus": "переехали",
+          "distractors": [
+            "переезжаем",
+            "переедем",
+            "переехал"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "приходить",
+        "прийти",
+        "уходить",
+        "уйти",
+        "приезжать",
+        "приехать",
+        "уезжать",
+        "уехать"
+      ]
+    },
+    {
+      "id": "b1-sebya",
+      "level": "b1",
+      "title": "The reflexive pronoun себя́: себе́, собо́й, о себе́",
+      "summary": "себя́ means 'oneself' and always points back to the person who does the action, usually the subject: myself, yourself, himself, themselves. It has no nominative and the same forms for every person: себя́, себе́, собо́й, о себе́.",
+      "pattern": [
+        "себя́ (genitive, accusative) / себе́ (dative, prepositional) / собо́й (instrumental)",
+        "Я купи́л себе́ кни́гу. Он ду́мает то́лько о себе́.",
+        "у себя́ до́ма, взять с собо́й, чу́вствовать себя́"
+      ],
+      "body": [
+        "себя́ is the Russian 'myself, yourself, himself, herself, ourselves, themselves' all in one word. It always points back to the person who does the action, usually the subject of its own clause, so it never changes for person, gender or number, only for case. It has no nominative, because it can never be the subject. The forms are: себя́ for the genitive and accusative (кого́?), себе́ for the dative and prepositional (кому́? о ком?), собо́й for the instrumental (с кем?). So я, ты, она́ and они́ all use the same word: Я ви́жу себя́ в зе́ркале, Они́ ви́дят себя́ в зе́ркале. With an infinitive or an imperative, себя́ points to the person who does that action: Ма́ма попроси́ла сы́на взять с собо́й зонт (the son takes it). Расскажи́те о себе́ (tell us about yourself).",
+        "Use себя́ where English says '-self' after a verb or a preposition: Я купи́л себе́ кни́гу (I bought myself a book), Он ду́мает то́лько о себе́ (he only thinks about himself). Several everyday phrases use it where English has no '-self' at all: у себя́ до́ма (at one's own place), взять с собо́й (to take along), чу́вствовать себя́ (to feel): Как вы себя́ чу́вствуете? Two things are not себя́. Many verbs that act on oneself use -ся instead: умыва́ться (to wash), одева́ться (to get dressed). And 'myself' meaning 'without help' is сам: Я сде́лал э́то сам.",
+        "Compare себя́ with the personal pronouns. In the third person, его́, ему́, её, им never point back to the subject of their own clause; they mean someone else: Он ду́мает о себе́ means he thinks about himself; Он ду́мает о нём means he thinks about another man. In the first and second person, мне, тебе́, нам normally do not point back to the subject either; use себя́: say Я купи́ла себе́ пла́тье, not Я купи́ла мне пла́тье. Ива́н купи́л себе́ часы́: the watch is for Ivan himself; Ива́н купи́л ему́ часы́: the watch is for another man. In Ива́н позвони́л Макси́му и пригласи́л его́ в кино́ the invited person is Maxim, so его́ is right, and себя́ would mean that Ivan invited himself. English 'him' or 'you' can refer back to the subject ('Take an umbrella with you'), but Russian needs себя́ there: Возьми́ с собо́й зонт."
+      ],
+      "examples": [
+        {
+          "id": "b1-sebya-1",
+          "text": "Он думает только о себе.",
+          "reading": "Он ду́мает то́лько о себе́.",
+          "translation": "He only thinks about himself.",
+          "focus": "о себе",
+          "distractors": [
+            "о себя",
+            "о собой",
+            "о себой"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-sebya-2",
+          "text": "Я купила себе новое платье.",
+          "reading": "Я купи́ла себе́ но́вое пла́тье.",
+          "translation": "I bought myself a new dress.",
+          "focus": "себе",
+          "distractors": [
+            "себя",
+            "собой",
+            "мне"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-sebya-3",
+          "text": "Возьми с собой зонт: будет дождь.",
+          "reading": "Возьми́ с собо́й зонт: бу́дет дождь.",
+          "translation": "Take an umbrella with you: it's going to rain.",
+          "focus": "с собой",
+          "distractors": [
+            "с себе",
+            "с себой",
+            "с тобой"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-sebya-4",
+          "text": "Вечером я буду у себя дома.",
+          "reading": "Ве́чером я бу́ду у себя́ до́ма.",
+          "translation": "I'll be at my place this evening.",
+          "focus": "у себя",
+          "distractors": [
+            "у себе",
+            "у собой",
+            "у себой"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-sebya-5",
+          "text": "Как вы себя чувствуете?",
+          "reading": "Как вы себя́ чу́вствуете?",
+          "translation": "How are you feeling?",
+          "focus": "себя",
+          "distractors": [
+            "себе",
+            "собой",
+            "вас"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-sebya-6",
+          "text": "Иван позвонил Максиму и пригласил его в кино.",
+          "reading": "Ива́н позвони́л Макси́му и пригласи́л его́ в кино́.",
+          "translation": "Ivan rang Maxim and invited him to the cinema.",
+          "focus": "его",
+          "distractors": [
+            "себя",
+            "ему",
+            "себе"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "себя"
+      ]
+    },
+    {
+      "id": "b1-each-other",
+      "level": "b1",
+      "title": "Each other: друг дру́га, друг с дру́гом",
+      "summary": "друг дру́га means 'each other' or 'one another'. The first word never changes; the second takes the case the verb or preposition needs, and a preposition goes between the two words: друг дру́гу, друг с дру́гом, друг о дру́ге.",
+      "pattern": [
+        "друг дру́га / друг дру́гу / друг дру́гом: only the second word changes",
+        "друг с дру́гом, друг о дру́ге, друг без дру́га: the preposition goes in the middle",
+        "встреча́ться, целова́ться: the -ся already means 'each other'"
+      ],
+      "body": [
+        "друг дру́га means 'each other' or 'one another'. It is made of two forms of друг (friend), but it works for anyone: parents, colleagues, even cats. It stays masculine even for women: Ма́ша и А́нна лю́бят друг дру́га (not подру́га подру́гу). The first word never changes. The second word takes the case the verb needs, like any object: Они́ лю́бят друг дру́га (accusative, люби́ть кого́?), Мы пи́шем друг дру́гу (dative, писа́ть кому́?), Они́ интересу́ются друг дру́гом (instrumental). The phrase is the same for мы, вы and они́; it needs at least two people, so the verb is usually plural (but Вся семья́ помога́ет друг дру́гу). There is no nominative: друг дру́га can never be the subject.",
+        "When the verb needs a preposition, it goes in the middle, between the two words: друг с дру́гом (with each other), друг о дру́ге (about each other), друг без дру́га (without each other), друг к дру́гу (to each other), друг на дру́га (at each other). The second word takes the case the preposition needs. English puts 'with' in front of 'each other', so learners say с друг дру́гом. In correct Russian the preposition never goes before the first друг; you will often hear с друг дру́гом in careless speech, but it is a mistake. Examples: Они́ до́лго говори́ли друг с дру́гом. Они́ не мо́гут жить друг без дру́га.",
+        "Some verbs with -ся already mean 'each other', so they do not need друг дру́га: встреча́ться / встре́титься (to meet), целова́ться (to kiss), обнима́ться (to hug), знако́миться (to get acquainted), ссо́риться (to quarrel). With some of them you can add друг с дру́гом for emphasis (Они́ ча́сто ссо́рятся друг с дру́гом), but usually the -ся is enough. Мы встре́тились у метро́ в шесть means 'We met (each other) outside the metro station at six'. Without -ся, встре́тили needs an object: Мы встре́тили Ива́на. If only one person is the subject, name the other with с + instrumental: Я встре́тилась с подру́гой у метро́. Он поссо́рился с бра́том. So when the verb has no 'each other' form with -ся, as with люби́ть, писа́ть or помога́ть, use друг дру́га in the case the verb needs (лю́бят друг дру́га, помога́ют друг дру́гу). When it has one, the -ся form is the usual everyday choice. With some of these verbs the form without -ся plus друг дру́га is also correct, but less common: Они́ обня́ли друг дру́га, Они́ поцелова́ли друг дру́га. This does not work for all of them: ссо́рить and знако́мить without -ся mean something else (to make others quarrel, to introduce someone), so say Они́ ссо́рятся, not Они́ ссо́рят друг дру́га."
+      ],
+      "examples": [
+        {
+          "id": "b1-each-other-1",
+          "text": "Анна и Максим любят друг друга.",
+          "reading": "А́нна и Макси́м лю́бят друг дру́га.",
+          "translation": "Anna and Maxim love each other.",
+          "focus": "друг друга",
+          "distractors": [
+            "друга друг",
+            "друг другу",
+            "друзья друга"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-each-other-2",
+          "text": "Мы часто пишем друг другу.",
+          "reading": "Мы ча́сто пи́шем друг дру́гу.",
+          "translation": "We often write to each other.",
+          "focus": "друг другу",
+          "distractors": [
+            "другу друг",
+            "друг другом",
+            "друга другу"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-each-other-3",
+          "text": "Они долго говорили друг с другом.",
+          "reading": "Они́ до́лго говори́ли друг с дру́гом.",
+          "translation": "They talked to each other for a long time.",
+          "focus": "друг с другом",
+          "distractors": [
+            "с друг другом",
+            "друг с друга",
+            "друг с другу"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-each-other-4",
+          "text": "Брат и сестра всё знают друг о друге.",
+          "reading": "Брат и сестра́ всё зна́ют друг о дру́ге.",
+          "translation": "The brother and sister know everything about each other.",
+          "focus": "друг о друге",
+          "distractors": [
+            "о друг друге",
+            "друг о друга",
+            "друг о другу"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-each-other-5",
+          "text": "Они не могут жить друг без друга.",
+          "reading": "Они́ не мо́гут жить друг без дру́га.",
+          "translation": "They can't live without each other.",
+          "focus": "друг без друга",
+          "distractors": [
+            "без друг друга",
+            "друг без другу",
+            "друг без друге"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-each-other-6",
+          "text": "Мы встретились у метро в шесть.",
+          "reading": "Мы встре́тились у метро́ в шесть.",
+          "translation": "We met outside the metro station at six.",
+          "focus": "встретились",
+          "distractors": [
+            "встретили",
+            "встретилась",
+            "встретился"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "друг друга"
+      ]
+    },
+    {
+      "id": "b1-to-nibud",
+      "level": "b1",
+      "title": "Someone, something: кто́-то and кто́-нибудь",
+      "summary": "Russian builds “someone”, “something” and “somewhere” from question words. Use кто́-то, что́-то, где́-то for a definite one you don't know or don't name; use кто́-нибудь, что́-нибудь for any one at all, in questions, requests and plans.",
+      "pattern": [
+        "кто́-то, что́-то, где́-то, куда́-то: one definite, but unknown or unnamed",
+        "кто́-нибудь, что́-нибудь, где́-нибудь, куда́-нибудь: any, it doesn't matter which",
+        "Кто́-то звони́т. / Ты что́-нибудь ви́дел? / Спроси́ кого́-нибудь."
+      ],
+      "body": [
+        "Russian makes “someone”, “something” and “somewhere” from question words: кто (who), что (what), где (where), куда́ (where to), когда́ (when), како́й (what kind). You add a hyphen and a small particle: кто́-то and кто́-нибудь, что́-то and что́-нибудь, где́-то and где́-нибудь, куда́-то and куда́-нибудь. The particle never changes; only the question word takes the case you need: кого́-то (accusative, кого́?), кому́-нибудь (dative, кому́?), с ке́м-то (instrumental). The stress stays on the question word, as in что́-то and когда́-нибудь.",
+        "Use the forms with -то when there is one definite person, thing or place, and you just don't know it or don't name it. They are typical of plain statements: Кто́-то звони́т в дверь (someone's ringing the doorbell: a real person, I just don't know who), Он где́-то здесь (he's somewhere around here). Use the forms like кто́-нибудь when it does not matter which one, or none has been chosen yet: in questions (Ты что́-нибудь ви́дел? Did you see anything?), in requests (Спроси́ кого́-нибудь, ask somebody) and in plans (Ле́том мы куда́-нибудь пое́дем, we'll go somewhere in the summer). But if the speaker already has one definite person or thing in mind, the future takes -то as well: За́втра к нам кто́-то придёт (someone is coming to see us tomorrow), Я тебе́ что́-то скажу́ (I'll tell you something). A handy test: if “any, it doesn't matter which” fits, take кто́-нибудь and its family. In questions, когда́-нибудь means “ever”: Ты когда́-нибудь был в Москве́? (have you ever been to Moscow?)",
+        "English speakers often reach for кто́-нибудь whenever English has “someone”, but in a plain statement about one real event, past or happening now, it is wrong. Something really happened, so a definite person or thing was there: Я где́-то забы́л зонт (I've left my umbrella somewhere), Тебе́ вчера́ кто́-то звони́л (someone called you yesterday). Now compare the question Мне кто́-нибудь звони́л? (did anyone call me?): the speaker does not know if there was anybody at all, so кто́-нибудь fits. These last two sentences are the contrast examples. In questions you will sometimes hear кто́-то too, when the speaker already thinks there was someone, but in a statement such as Я что́-нибудь купи́л the form что́-нибудь is simply a mistake: say Я что́-то купи́л. Repeated actions are different: each time it may be a different thing, so что́-нибудь is right: Он всегда́ что́-нибудь забыва́ет (he always forgets something)."
+      ],
+      "examples": [
+        {
+          "id": "b1-to-nibud-1",
+          "text": "Кто-то звонит в дверь.",
+          "reading": "Кто́-то звони́т в дверь.",
+          "translation": "Someone's ringing the doorbell.",
+          "focus": "Кто-то",
+          "distractors": [
+            "Кто-нибудь",
+            "Кого-то",
+            "Кому-то"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-2",
+          "text": "Ты что-нибудь видел?",
+          "reading": "Ты что́-нибудь ви́дел?",
+          "translation": "Did you see anything?",
+          "focus": "что-нибудь",
+          "distractors": [
+            "кто-нибудь",
+            "кому-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-3",
+          "text": "Спроси кого-нибудь на улице.",
+          "reading": "Спроси́ кого́-нибудь на у́лице.",
+          "translation": "Ask somebody in the street.",
+          "focus": "кого-нибудь",
+          "distractors": [
+            "кто-нибудь",
+            "кому-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-4",
+          "text": "Летом мы куда-нибудь поедем.",
+          "reading": "Ле́том мы куда́-нибудь пое́дем.",
+          "translation": "We'll go somewhere in the summer.",
+          "focus": "куда-нибудь",
+          "distractors": [
+            "где-нибудь",
+            "где-то"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-5",
+          "text": "Я где-то забыл зонт.",
+          "reading": "Я где́-то забы́л зонт.",
+          "translation": "I've left my umbrella somewhere.",
+          "focus": "где-то",
+          "distractors": [
+            "где-нибудь",
+            "когда-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-6",
+          "text": "Тебе вчера кто-то звонил.",
+          "reading": "Тебе́ вчера́ кто́-то звони́л.",
+          "translation": "Someone called you yesterday.",
+          "focus": "кто-то",
+          "distractors": [
+            "кто-нибудь",
+            "кого-то"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-to-nibud-7",
+          "text": "Мне кто-нибудь звонил?",
+          "reading": "Мне кто́-нибудь звони́л?",
+          "translation": "Did anyone call me?",
+          "focus": "кто-нибудь",
+          "distractors": [
+            "кого-нибудь",
+            "кому-нибудь"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "кто-то",
+        "что-то",
+        "где-то",
+        "куда-то",
+        "кто-нибудь",
+        "что-нибудь",
+        "где-нибудь",
+        "куда-нибудь",
+        "когда-нибудь"
+      ]
+    },
+    {
+      "id": "b1-ni-ne",
+      "level": "b1",
+      "title": "Nobody, nothing: никто́ не, ничего́ не",
+      "summary": "Никто́ (nobody), ничего́ (nothing), никогда́ (never), нигде́ (nowhere) and similar words need не before the verb too: Я никого́ не ви́жу (I don't see anyone). A preposition goes inside: ни с кем, ни о чём.",
+      "pattern": [
+        "никто́, ничего́, никогда́, нигде́, никуда́ + не + verb",
+        "Я никого́ не ви́жу. Она́ ничего́ не зна́ет.",
+        "ни с кем, ни о чём, ни у кого́: the preposition goes inside"
+      ],
+      "body": [
+        "To say “nobody”, “nothing”, “never” and so on, Russian puts ни in front of a question word: никто́ (nobody), ничего́ or ничто́ (nothing), никогда́ (never), нигде́ (nowhere), никуда́ (nowhere, with verbs of motion: Я никуда́ не иду́), никако́й (no ... at all, no kind of). They take cases like the question word: никого́ (accusative and genitive, кого́?), никому́ (dative, кому́?), нике́м (instrumental). For “nothing”, everyday Russian nearly always says ничего́, the genitive of ничто́ (like чего́?) and the usual form after не: Я ничего́ не зна́ю (I don't know anything), Ничего́ не случи́лось (nothing happened). The other cases follow что: ниче́м, ни о чём. Ничто́ itself is much less common; you meet it mostly as the subject, and it sounds more formal: Ничто́ не помогло́ (nothing helped).",
+        "The key rule: a ни word never works alone in a sentence with a verb. The verb gets не as well, so the sentence has two negatives, and it can have more: Мне никто́ никогда́ ничего́ не говори́т (nobody ever tells me anything). This double negation is not slang and not extra emphasis: it is the only correct way. Никто́ takes a masculine singular verb, even about women or a group: Никто́ не пришёл (not пришли́). With нет and нельзя́ you don't add не: Ни у кого́ из нас нет маши́ны (none of us has a car), Здесь никому́ нельзя́ кури́ть (nobody is allowed to smoke here). In a short answer with no verb, the ни word stands alone: Кто там? — Никто́. Что ты де́лаешь? — Ничего́. Don't confuse this with the set phrases Ничего́! (it's OK, never mind) and Как дела́? — Ничего́ (not bad): there ничего́ does not mean “nothing”.",
+        "When a preposition is needed, it goes between ни and the rest, and you write three separate words: ни с кем (with nobody), ни о чём (about nothing), ни у кого́ (with нет: nobody has). So you say Я ни с кем не говори́л (I didn't talk to anyone) and Он ни о чём не ду́мает (he isn't thinking about anything). The preposition never goes in front: с нике́м is wrong.",
+        "English speakers make two typical mistakes. First, they leave out не, because English says either “nobody” or “not ... anybody”, never both: Я никого́ ви́жу is wrong, say Я никого́ не ви́жу. Second, they use a ни word for English “anyone” in a question. In a question without не you need the кто́-нибудь family from the last lesson: Ты кого́-нибудь там ви́дел? (did you see anyone there?). Only the negative answer switches to ни: Нет, я никого́ не ви́дел. That question is the contrast example."
+      ],
+      "examples": [
+        {
+          "id": "b1-ni-ne-1",
+          "text": "Я никого не вижу.",
+          "reading": "Я никого́ не ви́жу.",
+          "translation": "I can't see anyone.",
+          "focus": "никого",
+          "distractors": [
+            "никто",
+            "никому",
+            "кого-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-2",
+          "text": "Никто не знает, где Иван.",
+          "reading": "Никто́ не зна́ет, где Ива́н.",
+          "translation": "Nobody knows where Ivan is.",
+          "focus": "Никто",
+          "distractors": [
+            "Никого",
+            "Никому",
+            "Кто-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-3",
+          "text": "Она ничего не сказала.",
+          "reading": "Она́ ничего́ не сказа́ла.",
+          "translation": "She didn't say anything.",
+          "focus": "ничего",
+          "distractors": [
+            "никто",
+            "ничем",
+            "что-нибудь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-4",
+          "text": "Он никогда не опаздывает.",
+          "reading": "Он никогда́ не опа́здывает.",
+          "translation": "He's never late.",
+          "focus": "никогда",
+          "distractors": [
+            "когда-нибудь",
+            "никто",
+            "никого"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-5",
+          "text": "Я ни с кем не говорил.",
+          "reading": "Я ни с кем не говори́л.",
+          "translation": "I didn't talk to anyone.",
+          "focus": "ни с кем",
+          "distractors": [
+            "с никем",
+            "никем",
+            "никого"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-6",
+          "text": "Ни у кого из нас нет машины.",
+          "reading": "Ни у кого́ из нас нет маши́ны.",
+          "translation": "None of us has a car.",
+          "focus": "Ни у кого",
+          "distractors": [
+            "У никого",
+            "Никто",
+            "Никого"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ni-ne-7",
+          "text": "Ты кого-нибудь там видел?",
+          "reading": "Ты кого́-нибудь там ви́дел?",
+          "translation": "Did you see anyone there?",
+          "focus": "кого-нибудь",
+          "distractors": [
+            "никого",
+            "никто"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "никто",
+        "ничто",
+        "ничего",
+        "никогда",
+        "нигде",
+        "никуда",
+        "никакой"
+      ]
+    },
+    {
+      "id": "b1-nekogo",
+      "level": "b1",
+      "title": "There is no one to…: не́кого, не́чего, не́когда",
+      "summary": "Не́кого, не́чего, не́где, не́куда and не́когда with an infinitive say there is nobody, nothing, nowhere or no time to do something. The person goes in the dative: Мне не́когда (I've no time), Ему́ не́чего де́лать (he has nothing to do).",
+      "pattern": [
+        "кому́? + не́кого, не́чего, не́где, не́куда, не́когда + infinitive",
+        "Мне не́когда чита́ть. Ему́ не́чего де́лать. Нам не́куда идти́.",
+        "Он ничего́ не де́лает (he does nothing) / Ему́ не́чего де́лать (there's nothing for him to do)"
+      ],
+      "body": [
+        "These words look like the ни words of the last lesson, but they start with не, and that не is always stressed: не́кого (there is nobody to...), не́чего (there is nothing to...), не́где (there is nowhere to be or do something), не́куда (there is nowhere to go), не́когда (there is no time to...). Не́кого and не́чего have no nominative form; they change for case like кто and что: не́кому (nobody to tell, call or give something to), не́чем (nothing to ... with). With a preposition the word splits, as with ни, and the не still carries the stress even though you write it apart: Мне не с кем поговори́ть (I have no one to talk to). You already know one of these: Спаси́бо! — Не за что (you're welcome; literally “there is nothing to thank for”). Note the spelling: the stress is on не, so the pronoun is unstressed and is written with е, not ё: Нам не о чем говори́ть (we have nothing to talk about), but ни о чём.",
+        "These sentences have no subject in the nominative and no verb with a personal ending. You take one of these words and an infinitive, and the person goes in the dative (кому́?): Мне не́когда чита́ть (I have no time to read), Ему́ не́чего де́лать (he has nothing to do), Нам не́куда идти́ (we have nowhere to go), Ей не́кому позвони́ть (she has no one to call). When the infinitive is clear, you can drop it: Извини́, мне не́когда (sorry, I've no time). For the past add бы́ло, for the future бу́дет. They never change, whoever the person is (not был, not была́): Мне бы́ло не́где спать (I had nowhere to sleep), За́втра мне бу́дет не́когда обе́дать (tomorrow I'll have no time for lunch). You never add a second не: one stressed не is enough. Не́чего with an imperfective infinitive can also mean “there's no point, no need”: Не́чего пла́кать! (there's nothing to cry about, stop crying!)",
+        "Learners mix these words up with the ни words, and they sound alike too. Он ничего́ не де́лает is a plain fact about him: he does nothing (perhaps he is lazy). Ему́ не́чего де́лать means there is nothing for him to do, so the reason lies outside him. The ни sentence has a subject in the nominative (он) and не with the verb; the sentence with stressed не has the person in the dative (ему́), an infinitive and no second не. Listen to the stress as well: ничего́ is stressed at the end, не́чего at the start. That is also the spelling rule for these words: stressed, write не; unstressed, write ни. The contrast example shows the ни sentence."
+      ],
+      "examples": [
+        {
+          "id": "b1-nekogo-1",
+          "text": "Мне некогда читать.",
+          "reading": "Мне не́когда чита́ть.",
+          "translation": "I've got no time to read.",
+          "focus": "некогда",
+          "distractors": [
+            "никогда",
+            "некуда"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-2",
+          "text": "Ему нечего делать.",
+          "reading": "Ему́ не́чего де́лать.",
+          "translation": "He's got nothing to do.",
+          "focus": "нечего",
+          "distractors": [
+            "ничего",
+            "некого"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-3",
+          "text": "Нам некуда идти.",
+          "reading": "Нам не́куда идти́.",
+          "translation": "We have nowhere to go.",
+          "focus": "некуда",
+          "distractors": [
+            "некого",
+            "никуда"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-4",
+          "text": "Ей некому позвонить.",
+          "reading": "Ей не́кому позвони́ть.",
+          "translation": "She has no one to call.",
+          "focus": "некому",
+          "distractors": [
+            "некого",
+            "никому"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-5",
+          "text": "Анне негде жить.",
+          "reading": "А́нне не́где жить.",
+          "translation": "Anna has nowhere to live.",
+          "focus": "Анне",
+          "distractors": [
+            "Анна",
+            "Анну"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-6",
+          "text": "Вчера мне было некогда обедать.",
+          "reading": "Вчера́ мне бы́ло не́когда обе́дать.",
+          "translation": "Yesterday I had no time for lunch.",
+          "focus": "было",
+          "distractors": [
+            "был",
+            "была"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-nekogo-7",
+          "text": "Он ничего не делает.",
+          "reading": "Он ничего́ не де́лает.",
+          "translation": "He doesn't do anything.",
+          "focus": "ничего",
+          "distractors": [
+            "нечего",
+            "никто"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "некого",
+        "нечего",
+        "негде",
+        "некуда",
+        "некогда"
+      ]
+    },
+    {
+      "id": "b1-aspect-negation",
+      "level": "b1",
+      "title": "Aspect with не: Не опа́здывай! Не забу́дь!",
+      "summary": "After не, a command takes the imperfective (Не опа́здывай!), and the perfective only as a warning (Не забу́дь!). In the past, не with the imperfective says the action did not happen at all (Я не чита́л э́ту кни́гу), with the perfective that an expected result did not come (Я не успе́л).",
+      "pattern": [
+        "Не + imperfective imperative = don't: Не опа́здывай! Не говори́ ему́.",
+        "Не + perfective imperative = careful, don't let it happen: Не забу́дь! Не упади́!",
+        "не + imperfective past = it didn't happen at all: Я не чита́л э́ту кни́гу."
+      ],
+      "body": [
+        "When you tell someone not to do something, use не with the imperfective imperative: Не опа́здывай! (don't be late), Не говори́ ему́ (don't tell him), Не покупа́й э́тот телефо́н (don't buy that phone), Не открыва́йте окно́ (don't open the window). This holds even when the positive command is perfective: Скажи́ ему́! but Не говори́ ему́! Купи́ хлеб! but Не покупа́й хлеб! A perfective after не is not the normal way to forbid something, so Не купи́ хлеб sounds wrong to a Russian.",
+        "The perfective imperative with не does exist, but it is a warning: be careful, don't let this happen by accident. It is used for things nobody does on purpose: Не забу́дь! (don't forget), Не упади́! (careful, don't fall), Не урони́ ча́шку! (don't drop the cup), Не опозда́й на по́езд! (mind you don't miss the train). Often смотри́ or осторо́жно comes first: Смотри́, не потеря́й биле́т! Compare Не опа́здывай! (a request or a rule: don't be late) with Не опозда́й! (a worried warning about this one time).",
+        "Aspect after не matters in the past too. When the action did not take place at all, use the imperfective: Я не чита́л э́ту кни́гу (I haven't read this book). English says “haven't read”, learners hear a finished result in it, and so they reach for the perfective. But Я не прочита́л э́ту кни́гу (I didn't finish this book, didn't manage to read it) means something else: you began it or were meant to read it, and the result did not come. This use of the perfective is just as common: Он не пришёл (he didn't come, though we expected him), Он обеща́л позвони́ть, но не позвони́л (he promised to call but didn't), Я не успе́л (I didn't make it in time). In the past, никогда́ goes with the imperfective: Я никогда́ не чита́л э́ту кни́гу (I've never read this book), not никогда́ не прочита́л. This is the contrast example."
+      ],
+      "examples": [
+        {
+          "id": "b1-aspect-negation-1",
+          "text": "Не открывайте окно, здесь холодно.",
+          "reading": "Не открыва́йте окно́, здесь хо́лодно.",
+          "translation": "Don't open the window, it's cold in here.",
+          "focus": "открывайте",
+          "distractors": [
+            "откройте",
+            "открой"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-2",
+          "text": "Не звони мне после десяти.",
+          "reading": "Не звони́ мне по́сле десяти́.",
+          "translation": "Don't call me after ten.",
+          "focus": "звони",
+          "distractors": [
+            "позвони",
+            "позвоните"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-3",
+          "text": "Не покупай этот телефон, он плохой.",
+          "reading": "Не покупа́й э́тот телефо́н, он плохо́й.",
+          "translation": "Don't buy that phone, it's no good.",
+          "focus": "покупай",
+          "distractors": [
+            "купи",
+            "купите"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-4",
+          "text": "Осторожно, не урони чашку!",
+          "reading": "Осторо́жно, не урони́ ча́шку!",
+          "translation": "Careful, don't drop the cup!",
+          "focus": "урони",
+          "distractors": [
+            "уронить",
+            "уроню"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-5",
+          "text": "Смотри, не забудь паспорт!",
+          "reading": "Смотри́, не забу́дь па́спорт!",
+          "translation": "Mind you don't forget your passport!",
+          "focus": "забудь",
+          "distractors": [
+            "забыть",
+            "забуду"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-7",
+          "text": "Он обещал позвонить, но не позвонил.",
+          "reading": "Он обеща́л позвони́ть, но не позвони́л.",
+          "translation": "He promised to call but didn't.",
+          "focus": "позвонил",
+          "distractors": [
+            "позвонила",
+            "позвони"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-negation-6",
+          "text": "Я никогда не читал эту книгу.",
+          "reading": "Я никогда́ не чита́л э́ту кни́гу.",
+          "translation": "I've never read this book.",
+          "focus": "читал",
+          "distractors": [
+            "прочитал",
+            "читать"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-aspect-infinitive",
+      "level": "b1",
+      "title": "Aspect in the infinitive: начина́ть чита́ть, нельзя́ откры́ть",
+      "summary": "After начина́ть, зака́нчивать, продолжа́ть and переста́ть the infinitive is always imperfective; after люби́ть and уме́ть it is normally imperfective. After нельзя́ and на́до the aspect changes the meaning: a rule or something impossible, a habit or one concrete task.",
+      "pattern": [
+        "начина́ть, зака́нчивать, продолжа́ть, переста́ть + imperfective (always); люби́ть, уме́ть + imperfective (normally)",
+        "нельзя́ + imperfective = not allowed; нельзя́ + perfective = usually impossible",
+        "на́до, ну́жно + perfective = one concrete task with a result; не на́до, не ну́жно + imperfective"
+      ],
+      "body": [
+        "When an infinitive follows another word, you still have to choose its aspect, and sometimes the first verb chooses for you. After начина́ть/нача́ть (to begin), зака́нчивать/зако́нчить (to finish), продолжа́ть (to go on), and переста́ть (to stop) or бро́сить (to give up, quit) the infinitive is always imperfective, because these verbs talk about a process: Я на́чал чита́ть (I started reading), Мы зако́нчили обе́дать (we finished lunch), Он переста́л кури́ть (he stopped smoking). The same goes for стать in the meaning 'begin' (Он стал рабо́тать бо́льше, he started working more) and for уста́ть, надое́сть and привы́кнуть. Never put a perfective infinitive after these verbs. The imperfective is also the normal choice after люби́ть and уме́ть, which are about an activity in general: Я люблю́ гото́вить (I like cooking), Макси́м уме́ет пла́вать (Maxim can swim).",
+        "After на́до, ну́жно, мо́жно, хоте́ть and мочь you choose the aspect the usual way. For one concrete task with a result, use the perfective: Мне на́до купи́ть хлеб (I need to buy bread), Тебе́ ну́жно позвони́ть ма́ме (you need to ring your mum). For a habit, a repeated action or the activity as such, use the imperfective: Ка́ждый день на́до гуля́ть (you should go for a walk every day). So Я хочу́ посмотре́ть э́тот фильм is about one film, while Я хочу́ смотре́ть фи́льмы на ру́сском is about a habit you would like to have. When you mean that it is time to start something right now, the imperfective is normal even for one action: Уже́ во́семь, на́до встава́ть! (it's eight o'clock, time to get up!), Нам пора́ идти́ (it's time for us to go). But after не на́до and не ну́жно (don't, there's no need) use the imperfective, even for one concrete action: Не на́до покупа́ть хлеб, у нас есть (don't buy bread, we've got some).",
+        "The word нельзя́ has two meanings, and the aspect tells them apart. With an imperfective infinitive it is a rule, it is not allowed: Здесь нельзя́ переходи́ть у́лицу (you mustn't cross the road here), В музе́е нельзя́ фотографи́ровать (no photos in the museum). With a perfective infinitive it means it is impossible, it can't be done: Ключа́ нет, поэ́тому дверь нельзя́ откры́ть (there's no key, so the door can't be opened). English speakers often use нельзя́ + perfective for a rule, and then the meaning changes: Здесь нельзя́ перейти́ у́лицу says that crossing is physically impossible here, because of a fence or heavy traffic. One exception: with verbs for things nobody does on purpose, like опозда́ть, забы́ть or потеря́ть, нельзя́ + perfective means 'this must not happen': Нам нельзя́ опозда́ть на по́езд (we mustn't be late for the train)."
+      ],
+      "examples": [
+        {
+          "id": "b1-aspect-infinitive-1",
+          "text": "Анна начала учить русский язык в сентябре.",
+          "reading": "А́нна начала́ учи́ть ру́сский язы́к в сентябре́.",
+          "translation": "Anna started learning Russian in September.",
+          "focus": "учить",
+          "distractors": [
+            "выучить",
+            "учит",
+            "учила"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-2",
+          "text": "Мы закончили обедать в два часа.",
+          "reading": "Мы зако́нчили обе́дать в два часа́.",
+          "translation": "We finished lunch at two o'clock.",
+          "focus": "обедать",
+          "distractors": [
+            "пообедать",
+            "обедаем",
+            "обедали"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-3",
+          "text": "Максим не умеет плавать.",
+          "reading": "Макси́м не уме́ет пла́вать.",
+          "translation": "Maxim can't swim.",
+          "focus": "плавать",
+          "distractors": [
+            "поплавать",
+            "плавает",
+            "плавал"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-4",
+          "text": "Он перестал курить два года назад.",
+          "reading": "Он переста́л кури́ть два го́да наза́д.",
+          "translation": "He gave up smoking two years ago.",
+          "focus": "курить",
+          "distractors": [
+            "покурить",
+            "курит",
+            "курил"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-5",
+          "text": "Мне надо купить хлеб и молоко.",
+          "reading": "Мне на́до купи́ть хлеб и молоко́.",
+          "translation": "I need to buy bread and milk.",
+          "focus": "купить",
+          "distractors": [
+            "куплю",
+            "купил",
+            "купит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-6",
+          "text": "Здесь нельзя переходить улицу, это опасно.",
+          "reading": "Здесь нельзя́ переходи́ть у́лицу, э́то опа́сно.",
+          "translation": "You mustn't cross the road here, it's dangerous.",
+          "focus": "переходить",
+          "distractors": [
+            "переходит",
+            "переходил",
+            "переходи"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-7",
+          "text": "Ключа нет, поэтому дверь нельзя открыть.",
+          "reading": "Ключа́ нет, поэ́тому дверь нельзя́ откры́ть.",
+          "translation": "There's no key, so the door can't be opened.",
+          "focus": "открыть",
+          "distractors": [
+            "открывать",
+            "открыла",
+            "откроет"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-aspect-infinitive-8",
+          "text": "Не надо покупать хлеб, у нас есть.",
+          "reading": "Не на́до покупа́ть хлеб, у нас есть.",
+          "translation": "There's no need to buy bread, we've got some.",
+          "focus": "покупать",
+          "distractors": [
+            "купить",
+            "покупаю",
+            "покупал"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-passive-sya",
+      "level": "b1",
+      "title": "Passive with -ся: Дом стро́ится",
+      "summary": "An imperfective verb with -ся can describe a process from the point of view of the thing it happens to: Дом стро́ится (the house is being built). Use it when the doer is unknown or unimportant: in notices, instructions and explanations.",
+      "pattern": [
+        "Рабо́чие стро́ят дом. → Дом стро́ится.",
+        "thing in the nominative + imperfective verb with -ся: биле́ты продаю́тся, сло́во пи́шется",
+        "doer (rare, formal) in the instrumental: мост стро́ится иностра́нной компа́нией"
+      ],
+      "body": [
+        "Take an imperfective verb that has a direct object and add -ся: стро́ить becomes стро́иться, продава́ть becomes продава́ться, писа́ть becomes писа́ться. The thing that was the object now becomes the subject, in the nominative, and the verb agrees with it. This works when the subject is a thing. With a person as the subject, -ся usually means doing something to yourself: Ма́ма мо́ет ребёнка (Mum is washing the child), but Ребёнок мо́ется means the child is washing, not that someone is washing the child. In the present you almost only need the third person: Дом стро́ится (the house is being built), Дома́ стро́ятся (houses are being built). In the past you use the normal past endings plus -ся, or -сь after a vowel: Мост стро́ился два го́да (the bridge took two years to build), Шко́ла стро́илась, Дома́ стро́ились.",
+        "This passive describes a process, a habit or a general fact, so it is made from imperfective verbs. You meet it on signs and in explanations: Здесь продаю́тся биле́ты (tickets are sold here), Как пи́шется э́то сло́во? (how is this word spelt?), Э́тот суп гото́вится за час (this soup takes an hour to make). Usually the doer is not named at all, because it is unknown or doesn't matter. If you really need it, put it in the instrumental, and it is usually an organisation, not a person: Мост стро́ится иностра́нной компа́нией. That sounds formal, like a report or the news; in conversation it is better to use the active.",
+        "Compare the active sentence Рабо́чие стро́ят но́вый мост (the workers are building a new bridge) with the passive Но́вый мост стро́ится. The active is about the workers and what they are doing; the passive puts the bridge first and is about the process. In everyday speech Russians often hide the doer in another way: the они́ form of the verb without они́, as in Здесь продаю́т биле́ты. Do not add -ся to a perfective verb to say that something has been done: for a finished result Russian has a different form, Мост постро́ен, which comes in the next lesson."
+      ],
+      "examples": [
+        {
+          "id": "b1-passive-sya-1",
+          "text": "На нашей улице строится новая школа.",
+          "reading": "На на́шей у́лице стро́ится но́вая шко́ла.",
+          "translation": "A new school is being built on our street.",
+          "focus": "строится",
+          "distractors": [
+            "строятся",
+            "строит",
+            "строим"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-sya-2",
+          "text": "Где здесь продаются билеты?",
+          "reading": "Где здесь продаю́тся биле́ты?",
+          "translation": "Where are tickets sold here?",
+          "focus": "продаются",
+          "distractors": [
+            "продаётся",
+            "продаёмся",
+            "продаёшься"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-sya-3",
+          "text": "Как пишется это слово?",
+          "reading": "Как пи́шется э́то сло́во?",
+          "translation": "How do you spell this word?",
+          "focus": "пишется",
+          "distractors": [
+            "пишутся",
+            "пишет",
+            "пишешься"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-sya-4",
+          "text": "Этот суп готовится за сорок минут.",
+          "reading": "Э́тот суп гото́вится за со́рок мину́т.",
+          "translation": "This soup takes forty minutes to make.",
+          "focus": "готовится",
+          "distractors": [
+            "готовятся",
+            "готовит",
+            "готовлюсь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-sya-5",
+          "text": "Такие вопросы решаются очень быстро.",
+          "reading": "Таки́е вопро́сы реша́ются о́чень бы́стро.",
+          "translation": "Questions like that are sorted out very quickly.",
+          "focus": "решаются",
+          "distractors": [
+            "решается",
+            "решаемся",
+            "решаешься"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-sya-6",
+          "text": "Рабочие строят новый мост.",
+          "reading": "Рабо́чие стро́ят но́вый мост.",
+          "translation": "The workers are building a new bridge.",
+          "focus": "строят",
+          "distractors": [
+            "строятся",
+            "строится",
+            "строит"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-short-participles",
+      "level": "b1",
+      "title": "Short passive participles: закры́т, напи́сано",
+      "summary": "A short passive participle says that something has been done and the result is there now: Магази́н закры́т (the shop is closed), Письмо́ напи́сано (the letter is written). It agrees with its subject and takes был, была́, бы́ло, бы́ли or бу́дет, бу́дут for the past and the future.",
+      "pattern": [
+        "магази́н закры́т / дверь закры́та / окно́ закры́то / две́ри закры́ты",
+        "письмо́ напи́сано, зада́ча решена́, всё сде́лано",
+        "Магази́н был закры́т. Магази́н бу́дет закры́т."
+      ],
+      "body": [
+        "These participles are made from perfective verbs. Verbs in -ать and -ять usually take -н: написа́ть gives напи́сан, сде́лать gives сде́лан, прочита́ть gives прочи́тан. Verbs in -ить and -еть take -ен (written -ён when it is stressed), often with the same consonant change as in the я form: реши́ть gives решён, купи́ть gives ку́плен (я куплю́), пригото́вить gives пригото́влен (я пригото́влю); but уви́деть gives уви́ден, without the ж of я уви́жу. A small group takes -т: закры́ть gives закры́т, откры́ть gives откры́т, забы́ть gives забы́т, and also приня́ть gives при́нят, поня́ть gives по́нят, заня́ть gives за́нят, нача́ть gives на́чат, взять gives взят. Then add the short adjective endings, as in гото́в, гото́ва, гото́во, гото́вы: nothing for the masculine, -а for the feminine, -о for the neuter, -ы for the plural.",
+        "The short participle is the predicate of the sentence: it tells you the state something is in because of an earlier action. Магази́н закры́т (the shop is closed: someone has closed it), Всё сде́лано (everything's done), Биле́ты уже́ ку́плены (the tickets have been bought). In the present there is no verb, just as with short adjectives. For the past add был, была́, бы́ло, бы́ли, for the future бу́дет or бу́дут: Музе́й был закры́т, Рабо́та бу́дет зако́нчена в пя́тницу. Watch the stress: if the infinitive ends in a stressed -ать or -ять, the stress usually moves one syllable back: прочита́ть gives прочи́тан, написа́ть gives напи́сан, потеря́ть gives поте́рян. With -ить verbs, look at the ты form: if its stress is on the ending, the participle ends in a stressed -ён (реши́шь → решён); if it is on the stem, the participle is stressed on the same syllable (ку́пишь → ку́плен, полу́чишь → полу́чен, пригото́вишь → пригото́влен). In the other forms it usually stays where it is (закры́т, закры́та; напи́сан, напи́сана), but some participles move it to the ending, like решён, решена́, решены́ or при́нят, принята́, при́няты.",
+        "Compare Ива́н закры́л окно́ (Ivan closed the window) with Окно́ закры́то (the window is closed). The first is about Ivan and his action; the second is about the window and its state now, and nobody is mentioned. Also keep apart Магази́н закры́т (the shop is closed, a state) and Магази́н закрыва́ется (the shop is closing, or closes, a process from the last lesson). English speakers sometimes use the long form here (магази́н закры́тый); in a sentence about a state, the short form is the normal choice."
+      ],
+      "examples": [
+        {
+          "id": "b1-short-participles-1",
+          "text": "Извините, магазин уже закрыт.",
+          "reading": "Извини́те, магази́н уже́ закры́т.",
+          "translation": "Sorry, the shop is already closed.",
+          "focus": "закрыт",
+          "distractors": [
+            "закрыта",
+            "закрыто",
+            "закрыты"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-2",
+          "text": "Письмо написано, его можно отправить.",
+          "reading": "Письмо́ напи́сано, его́ мо́жно отпра́вить.",
+          "translation": "The letter is written, so it can be sent.",
+          "focus": "написано",
+          "distractors": [
+            "написан",
+            "написана",
+            "написаны"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-3",
+          "text": "Все задачи решены, можно идти домой.",
+          "reading": "Все зада́чи решены́, мо́жно идти́ домо́й.",
+          "translation": "All the problems are solved, we can go home.",
+          "focus": "решены",
+          "distractors": [
+            "решён",
+            "решена",
+            "решено"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-4",
+          "text": "Билеты уже куплены.",
+          "reading": "Биле́ты уже́ ку́плены.",
+          "translation": "The tickets have already been bought.",
+          "focus": "куплены",
+          "distractors": [
+            "куплен",
+            "куплена",
+            "куплено"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-5",
+          "text": "Вчера музей был закрыт весь день.",
+          "reading": "Вчера́ музе́й был закры́т весь день.",
+          "translation": "Yesterday the museum was closed all day.",
+          "focus": "был",
+          "distractors": [
+            "была",
+            "было",
+            "будет"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-6",
+          "text": "Работа будет закончена в пятницу.",
+          "reading": "Рабо́та бу́дет зако́нчена в пя́тницу.",
+          "translation": "The work will be finished on Friday.",
+          "focus": "закончена",
+          "distractors": [
+            "закончен",
+            "закончено",
+            "закончены"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-short-participles-7",
+          "text": "Иван закрыл окно, потому что было холодно.",
+          "reading": "Ива́н закры́л окно́, потому́ что бы́ло хо́лодно.",
+          "translation": "Ivan closed the window because it was cold.",
+          "focus": "закрыл",
+          "distractors": [
+            "закрыт",
+            "закрыто",
+            "закрыта"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-long-passive-participles",
+      "level": "b1",
+      "title": "Long passive participles: прочи́танная кни́га, люби́мый",
+      "summary": "Long passive participles are adjectives made from verbs: прочи́танная кни́га (a book that has been read), откры́тое окно́ (an open window), люби́мый фильм (a favourite film). They decline like adjectives and often replace a кото́рый clause.",
+      "pattern": [
+        "напи́сан → напи́санный, ку́плен → ку́пленный, закры́т → закры́тый",
+        "(мы) лю́бим → люби́мый, (мы) уважа́ем → уважа́емый",
+        "кни́га, кото́рую я прочита́л = прочи́танная мной кни́га"
+      ],
+      "body": [
+        "The long past passive participle is the full form of the participle from the last lesson. Take the short form and add -ный after н or -ый after т: напи́сан gives напи́санный, ку́плен gives ку́пленный, решён gives решённый, закры́т gives закры́тый. Note the double н. The stress is the same as in the masculine short form: прочи́танная кни́га, откры́тое окно́, ку́пленные биле́ты. This participle describes a thing as the result of a finished action: Мы нашли́ поте́рянный ключ (we found the lost key).",
+        "The present passive participle is made from imperfective verbs: take the мы form and add -ый: (мы) лю́бим gives люби́мый, (мы) уважа́ем gives уважа́емый, (мы) изуча́ем gives изуча́емый. Not every imperfective verb has this form (there is none from писа́ть, пить or брать), so learn the common ones as words. Verbs like продава́ть keep the ва of the infinitive: (мы) продаём, but продава́емый. Note that the stress can move, as in лю́бим but люби́мый. This participle describes something that people do to the thing regularly or right now. Several of these have become ordinary adjectives: люби́мый (favourite, beloved), уважа́емый (respected; also Dear at the start of a formal letter, and the usual way to address people in announcements: Уважа́емые пассажи́ры, ladies and gentlemen). Both kinds agree with their noun in gender, number and case, exactly like adjectives: в откры́том окне́, с люби́мой ко́шкой, о прочи́танных кни́гах.",
+        "A long participle often does the same job as a кото́рый clause: кни́га, кото́рую я прочита́л means the same as прочи́танная мной кни́га (the book I have read); the doer, if named, goes into the instrumental. In conversation Russians usually prefer the кото́рый clause, and participles belong to books, the news and formal writing, so you mainly need to recognise them. Keep the long and short forms apart: прочи́танная кни́га (a book that has been read) is a phrase, while Кни́га прочи́тана (the book has been read) is a whole sentence."
+      ],
+      "examples": [
+        {
+          "id": "b1-long-passive-participles-1",
+          "text": "Я поставил прочитанную книгу на полку.",
+          "reading": "Я поста́вил прочи́танную кни́гу на по́лку.",
+          "translation": "I put the book I had read on the shelf.",
+          "focus": "прочитанную",
+          "distractors": [
+            "прочитанная",
+            "прочитанной",
+            "прочитана"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-2",
+          "text": "В открытое окно влетела птица.",
+          "reading": "В откры́тое окно́ влете́ла пти́ца.",
+          "translation": "A bird flew in through the open window.",
+          "focus": "открытое",
+          "distractors": [
+            "открытая",
+            "открытом",
+            "открыто"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-3",
+          "text": "Это мой любимый фильм.",
+          "reading": "Э́то мой люби́мый фильм.",
+          "translation": "This is my favourite film.",
+          "focus": "любимый",
+          "distractors": [
+            "любимая",
+            "любимое",
+            "любимым"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-4",
+          "text": "Уважаемые пассажиры, поезд отправляется через пять минут.",
+          "reading": "Уважа́емые пассажи́ры, по́езд отправля́ется че́рез пять мину́т.",
+          "translation": "Ladies and gentlemen, the train departs in five minutes.",
+          "focus": "Уважаемые",
+          "distractors": [
+            "Уважаемый",
+            "Уважаемая",
+            "Уважаемых"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-5",
+          "text": "Мы долго искали потерянные ключи.",
+          "reading": "Мы до́лго иска́ли поте́рянные ключи́.",
+          "translation": "We spent a long time looking for the lost keys.",
+          "focus": "потерянные",
+          "distractors": [
+            "потерянный",
+            "потерянных",
+            "потеряны"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-6",
+          "text": "Купленные вчера билеты лежат на столе.",
+          "reading": "Ку́пленные вчера́ биле́ты лежа́т на столе́.",
+          "translation": "The tickets bought yesterday are on the table.",
+          "focus": "Купленные",
+          "distractors": [
+            "Куплены",
+            "Купленный",
+            "Купленных"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-long-passive-participles-7",
+          "text": "Книга, которую я прочитал, лежит на столе.",
+          "reading": "Кни́га, кото́рую я прочита́л, лежи́т на столе́.",
+          "translation": "The book I've read is on the table.",
+          "focus": "которую",
+          "distractors": [
+            "которая",
+            "которой",
+            "который"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-active-participles",
+      "level": "b1",
+      "title": "Active participles to recognise: чита́ющий, чита́вший",
+      "summary": "Active participles are adjectives made from verbs: чита́ющий (who is reading) and чита́вший (who was reading, who read). They replace кото́рый + verb, mostly in written Russian, so you mainly need to recognise them.",
+      "pattern": [
+        "чита́ют → чита́ющий, говоря́т → говоря́щий (who is doing)",
+        "чита́л → чита́вший, пришёл → прише́дший (who did, who was doing)",
+        "студе́нт, кото́рый чита́ет = чита́ющий студе́нт"
+      ],
+      "body": [
+        "An active participle is an adjective made from a verb. It describes a person or thing by what they do or did, and it takes ordinary adjective endings, so it agrees with its noun in gender, number and case. The present active participle comes from the они́ form of the present: take off -т and add -щий. So чита́ют gives чита́ющий (reading), пи́шут gives пи́шущий (writing), говоря́т gives говоря́щий (speaking), лежа́т gives лежа́щий (lying). First-conjugation verbs end in -ущий or -ющий, second-conjugation verbs in -ащий or -ящий. Only imperfective verbs have this participle: прочита́ют is a future, so there is no прочита́ющий. In second-conjugation verbs the stress can move: хо́дят → ходя́щий, у́чатся → уча́щийся. Verbs with -ся keep it, always in the form -ся: занима́ющийся (studying).",
+        "The past active participle comes from the past tense: take off -л and add -вший. So чита́л gives чита́вший, сказа́л gives сказа́вший, прочита́л gives прочита́вший. Идти́ and its prefixed verbs have -ше́дший: прише́дший (who came), уше́дший (who left). If the masculine past has no -л, add -ший: принёс → принёсший, у́мер → уме́рший. Past participles come from both aspects: чита́вший says the action was going on, прочита́вший that it was finished. A participle can stand before its noun (чита́ющий студе́нт) or after it, between commas, together with the words that depend on it: студе́нт, чита́ющий газе́ту.",
+        "You meet participles all the time in books, news and notices, but people rarely use them in conversation. In speech Russians say кото́рый + verb instead: де́вушка, кото́рая пришла́ means the same as прише́дшая де́вушка. So when you see a word in -щий, -вший or -ший (прише́дший), turn it back into кото́рый + verb in your head. The tense matters: -щий describes an action going on at the same time as the main verb; -вший describes a past action, either one that happened before the main verb or, when the main verb is in the past, one going on at the same time: Я ви́дел де́вушку, сиде́вшую у окна́ (I saw a girl who was sitting by the window). In the contrast example, Де́вушка, сиде́вшая у окна́, уже́ ушла́, she was sitting by the window earlier and has now left, so you need the past participle сиде́вшая. Сидя́щая would mean she was sitting there at the same moment as she left, or is still sitting there now, which makes no sense."
+      ],
+      "examples": [
+        {
+          "id": "b1-active-participles-1",
+          "text": "Мальчик, читающий газету, — мой брат.",
+          "reading": "Ма́льчик, чита́ющий газе́ту, — мой брат.",
+          "translation": "The boy reading the newspaper is my brother.",
+          "focus": "читающий",
+          "distractors": [
+            "читающая",
+            "читающее",
+            "читающим"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-active-participles-2",
+          "text": "Я не знаю людей, живущих в этом доме.",
+          "reading": "Я не зна́ю люде́й, живу́щих в э́том до́ме.",
+          "translation": "I don't know the people who live in this house.",
+          "focus": "живущих",
+          "distractors": [
+            "живущие",
+            "живущий",
+            "живущими"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-active-participles-3",
+          "text": "На столе лежит письмо, пришедшее вчера.",
+          "reading": "На столе́ лежи́т письмо́, прише́дшее вчера́.",
+          "translation": "There's a letter on the table that came yesterday.",
+          "focus": "пришедшее",
+          "distractors": [
+            "приходящее",
+            "пришедший",
+            "пришедшую"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-active-participles-4",
+          "text": "Девушка, сидевшая у окна, уже ушла.",
+          "reading": "Де́вушка, сиде́вшая у окна́, уже́ ушла́.",
+          "translation": "The girl who was sitting by the window has already left.",
+          "focus": "сидевшая",
+          "distractors": [
+            "сидящая",
+            "сидевший",
+            "сидевшую"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-active-participles-5",
+          "text": "Студенты, сдавшие экзамен, могут идти домой.",
+          "reading": "Студе́нты, сда́вшие экза́мен, мо́гут идти́ домо́й.",
+          "translation": "Students who have passed the exam may go home.",
+          "focus": "сдавшие",
+          "distractors": [
+            "сдавший",
+            "сдавших",
+            "сдавшими"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-active-participles-6",
+          "text": "Мы говорили с человеком, знающим пять языков.",
+          "reading": "Мы говори́ли с челове́ком, зна́ющим пять языко́в.",
+          "translation": "We talked to a man who knows five languages.",
+          "focus": "знающим",
+          "distractors": [
+            "знающий",
+            "знающего",
+            "знающем"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-gerunds",
+      "level": "b1",
+      "title": "Verbal adverbs: чита́я, прочита́в",
+      "summary": "Verbal adverbs add a second action done by the same subject: чита́я means 'while reading', прочита́в 'having read'. They belong mostly to written Russian; in conversation people usually say когда́ or join two verbs with и.",
+      "pattern": [
+        "чита́ют → чита́я, говоря́т → говоря́ (while doing)",
+        "прочита́л → прочита́в, сде́лал → сде́лав (having done)",
+        "Прочита́в письмо́, она́ улыбну́лась. = Она́ прочита́ла письмо́ и улыбну́лась."
+      ],
+      "body": [
+        "A verbal adverb (often called a gerund) is a verb form that never changes. It adds a second action done by the same person as the main verb. The imperfective one comes from the они́ form of the present: take off the ending and add -я, or -а after ж, ш, ч, щ. So чита́ют gives чита́я (reading), говоря́т gives говоря́ (speaking), слы́шат gives слы́ша (hearing). Reflexive verbs end in -ясь, or -ась after ж, ш, ч, щ: улыба́ясь (smiling), держа́сь (holding on). Verbs like дава́ть and встава́ть keep -ва-: дава́я, встава́я. Note that the stress moves to the stem in лёжа (lying; они́ лежа́т, and е becomes ё) and си́дя (sitting; они́ сидя́т). The imperfective form means 'while doing': the two actions happen at the same time. Some everyday verbs, such as писа́ть and пить, have no such form at all.",
+        "The perfective verbal adverb comes from the past tense: take off -л and add -в. So прочита́л gives прочита́в (having read), сде́лал gives сде́лав (having done), сказа́л gives сказа́в. Reflexive verbs end in -вшись: верну́вшись (having come back). This form means the action was finished before the main one: Прочита́в письмо́, она́ улыбну́лась (When she had read the letter, she smiled). Prefixed verbs of motion with -йти form it from the future: приду́ gives придя́ (having come), уйду́ gives уйдя́ (having left).",
+        "Two things to remember. First, the verbal adverb and the main verb must have the same subject: in Прочита́в письмо́, она́ позвони́ла ма́ме, she both read and phoned. Second, these forms sound bookish. In conversation Russians usually say когда́ or join two verbs with и: Когда́ она́ прочита́ла письмо́, она́ позвони́ла ма́ме, or Она́ прочита́ла письмо́ и позвони́ла ма́ме. The contrast example is about aspect, which learners often mix up. In Прочита́в кни́гу, он верну́л её в библиоте́ку the reading was finished first, so you need the perfective прочита́в. Чита́я would mean he was still reading while handing the book back."
+      ],
+      "examples": [
+        {
+          "id": "b1-gerunds-1",
+          "text": "Гуляя по парку, мы говорили о работе.",
+          "reading": "Гуля́я по па́рку, мы говори́ли о рабо́те.",
+          "translation": "Walking in the park, we talked about work.",
+          "focus": "Гуляя",
+          "distractors": [
+            "Гуляли",
+            "Гулять",
+            "Гуляет"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerunds-2",
+          "text": "Он слушал музыку, лёжа на диване.",
+          "reading": "Он слу́шал му́зыку, лёжа на дива́не.",
+          "translation": "He listened to music lying on the sofa.",
+          "focus": "лёжа",
+          "distractors": [
+            "лежать",
+            "лежащая",
+            "лежит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerunds-3",
+          "text": "Вернувшись домой, Анна сразу легла спать.",
+          "reading": "Верну́вшись домо́й, А́нна сра́зу легла́ спать.",
+          "translation": "When Anna got home, she went straight to bed.",
+          "focus": "Вернувшись",
+          "distractors": [
+            "Возвращаясь",
+            "Вернулась",
+            "Вернуться"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerunds-4",
+          "text": "Сделав уроки, дети пошли гулять.",
+          "reading": "Сде́лав уро́ки, де́ти пошли́ гуля́ть.",
+          "translation": "Having done their homework, the children went out to play.",
+          "focus": "Сделав",
+          "distractors": [
+            "Делая",
+            "Сделали",
+            "Сделать"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerunds-5",
+          "text": "Разговаривая по телефону, она готовила ужин.",
+          "reading": "Разгова́ривая по телефо́ну, она́ гото́вила у́жин.",
+          "translation": "She was making dinner while talking on the phone.",
+          "focus": "Разговаривая",
+          "distractors": [
+            "Разговаривает",
+            "Разговаривать",
+            "Разговаривала"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerunds-6",
+          "text": "Прочитав книгу, он вернул её в библиотеку.",
+          "reading": "Прочита́в кни́гу, он верну́л её в библиоте́ку.",
+          "translation": "Having read the book, he took it back to the library.",
+          "focus": "Прочитав",
+          "distractors": [
+            "Читая",
+            "Прочитать",
+            "Прочитая"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-plural-cases",
+      "level": "b1",
+      "title": "Plural cases: но́вым студе́нтам, с но́выми студе́нтами, о но́вых студе́нтах",
+      "summary": "In the dative, instrumental and prepositional plural, almost all nouns share the same endings: -ам/-ям, -ами/-ями, -ах/-ях (but с людьми́, с детьми́). Adjectives take -ым/-им, -ыми/-ими, -ых/-их; for people and animals, the accusative plural looks like the genitive plural.",
+      "pattern": [
+        "dative -ам/-ям: но́вым студе́нтам; instrumental -ами/-ями: с но́выми студе́нтами",
+        "prepositional -ах/-ях: о но́вых студе́нтах; animate accusative = genitive: ви́жу но́вых студе́нтов",
+        "лю́ди → с людьми́, де́ти → с детьми́"
+      ],
+      "body": [
+        "Good news: in the dative, instrumental and prepositional plural, gender no longer matters. Masculine, feminine and neuter nouns all take the same endings. Dative (кому́? чему́?): -ам or -ям: студе́нтам, кни́гам, о́кнам, гостя́м. Instrumental (кем? чем?): -ами or -ями: студе́нтами, кни́гами, гостя́ми. Prepositional (о ком? о чём? где?): -ах or -ях: о студе́нтах, в кни́гах, о гостя́х. Use -я- when the stem ends in a soft consonant or й (гость, музе́й, неде́ля, пла́тье: гостя́м, музе́ям, неде́лям, пла́тьям) and after a plural in -ья (друзья́м, бра́тьям); otherwise use -а- (кни́гам). After ж, ш, ч, щ, ц it is always -а-, even when the noun ends in -ь: врача́м, ноча́м, веща́м. The stress usually stays where it is in the nominative plural: города́, города́м; о́кна, о́кнам. Some nouns move it to the ending: го́сти, гостя́м; ве́щи, веща́м; две́ри, дверя́м.",
+        "Adjectives in these cases are also the same for all genders. Dative: -ым or -им (но́вым, хоро́шим, ру́сским). Instrumental: -ыми or -ими (но́выми, хоро́шими). Prepositional, like the genitive: -ых or -их (о но́вых, о хоро́ших). Write -и- after к, г, х, ж, ш, ч, щ and after soft stems: си́ним, ру́сскими, хоро́ших. Possessives and э́тот follow the same pattern: на́шим, мои́ми, э́тих. Two very common nouns are irregular in the instrumental: лю́ди gives людьми́ and де́ти gives детьми́ (с друзья́ми и детьми́). Their dative and prepositional are regular: лю́дям, о лю́дях, де́тям, о де́тях. Дочь also has -ьми in the instrumental: с дочерьми́.",
+        "The accusative plural has two forms. For things it looks like the nominative: Мы ви́дели ста́рые дома́. For people and animals of any gender it is the same as the genitive plural, and the adjective follows: Я ви́жу но́вых студе́нтов, Она́ лю́бит ко́шек. This is the mistake English speakers make most often: they keep the nominative for people. In the contrast example, На у́лице мы встре́тили ста́рых друзе́й, the friends are people, so you need ста́рых друзе́й, not ста́рые друзья́. Ask yourself whether the object is a person or an animal; if it is, use the genitive form."
+      ],
+      "examples": [
+        {
+          "id": "b1-plural-cases-1",
+          "text": "Я часто пишу письма своим друзьям.",
+          "reading": "Я ча́сто пишу́ пи́сьма свои́м друзья́м.",
+          "translation": "I often write letters to my friends.",
+          "focus": "своим друзьям",
+          "distractors": [
+            "своими друзьями",
+            "свои друзья",
+            "своих друзьях"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-2",
+          "text": "Мы гуляли с детьми в парке.",
+          "reading": "Мы гуля́ли с детьми́ в па́рке.",
+          "translation": "We went for a walk in the park with the children.",
+          "focus": "детьми",
+          "distractors": [
+            "детями",
+            "детям",
+            "детях"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-3",
+          "text": "В больших городах много машин.",
+          "reading": "В больши́х города́х мно́го маши́н.",
+          "translation": "There are a lot of cars in big cities.",
+          "focus": "больших городах",
+          "distractors": [
+            "большим городам",
+            "большие города",
+            "большими городами"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-4",
+          "text": "Учитель объяснил правило новым ученикам.",
+          "reading": "Учи́тель объясни́л пра́вило но́вым ученика́м.",
+          "translation": "The teacher explained the rule to the new pupils.",
+          "focus": "новым ученикам",
+          "distractors": [
+            "новыми учениками",
+            "новых учениках",
+            "новые ученики"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-5",
+          "text": "Мы долго говорили о русских писателях.",
+          "reading": "Мы до́лго говори́ли о ру́сских писа́телях.",
+          "translation": "We talked about Russian writers for a long time.",
+          "focus": "русских писателях",
+          "distractors": [
+            "русским писателям",
+            "русские писатели",
+            "русскими писателями"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-6",
+          "text": "Она интересуется современными художниками.",
+          "reading": "Она́ интересу́ется совреме́нными худо́жниками.",
+          "translation": "She is interested in contemporary artists.",
+          "focus": "современными художниками",
+          "distractors": [
+            "современным художникам",
+            "современных художниках",
+            "современные художники"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-plural-cases-7",
+          "text": "На улице мы встретили старых друзей.",
+          "reading": "На у́лице мы встре́тили ста́рых друзе́й.",
+          "translation": "We ran into some old friends in the street.",
+          "focus": "старых друзей",
+          "distractors": [
+            "старые друзья",
+            "старым друзьям",
+            "старыми друзьями"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-numerals-cases",
+      "level": "b1",
+      "title": "Numbers in other cases: с двумя́ друзья́ми, о пяти́ кни́гах",
+      "summary": "In the nominative, and in the accusative of things, два, три, четы́ре take the genitive singular and пять the genitive plural. In the other cases the number and the noun share one case and the noun is plural: с двумя́ друзья́ми, о пяти́ кни́гах.",
+      "pattern": [
+        "genitive and prepositional: двух, трёх, четырёх, пяти́; dative: двум, трём, четырём, пяти́",
+        "instrumental: двумя́, тремя́, четырьмя́, пятью́ + plural noun in the same case",
+        "с двумя́ друзья́ми, от трёх до пяти́, о пяти́ кни́гах"
+      ],
+      "body": [
+        "You already know that in the nominative and accusative, the number decides the case of the noun: два студе́нта, пять студе́нтов. Careful with people and animals: in the accusative, два, три, четы́ре take their genitive form and the noun goes into the genitive plural: Я ви́жу двух студе́нтов, but Я ви́жу два до́ма. From пять on nothing changes: Я ви́жу пять студе́нтов. In the other four cases the number no longer decides the case. In the genitive, dative, instrumental and prepositional, the number changes its own ending and the noun simply takes the same case, always in the plural: у двух студе́нтов, к трём студе́нтам, с пятью́ студе́нтами, о шести́ студе́нтах. Adjectives go into the plural of the same case too: с двумя́ но́выми друзья́ми.",
+        "The forms of два (and две), три, четы́ре look like plural adjective endings: двух, трёх, четырёх (genitive and prepositional), двум, трём, четырём (dative), двумя́, тремя́, четырьмя́ (instrumental). Два and две share these forms: двух сестёр, с двумя́ сёстрами. Пять to два́дцать, and also три́дцать, change like a feminine noun in -ь such as тетра́дь: пяти́, десяти́, двадцати́ in the genitive, dative and prepositional, and пятью́, десятью́, двадцатью́ in the instrumental. Unlike тетра́ди, пять to де́сять, два́дцать and три́дцать have the stress on the ending, while 11 to 19 keep it on the stem: оди́ннадцати, пятна́дцати. Во́семь loses its е: восьми́, восемью́ (с восьми́ до пяти́). Оди́н changes like э́тот and stays with a singular noun: с одни́м дру́гом, в одно́й ко́мнате. О́ба (with masculine and neuter nouns) and о́бе (with feminine ones) mean 'both': о́ба бра́та, о́бе сестры́; in the other cases the forms are обо́их, обо́им, обо́ими (masculine, neuter) and обе́их, обе́им, обе́ими (feminine): у обо́их бра́тьев, обе́им сёстрам, с обе́ими сёстрами.",
+        "Time and distance phrases follow the same rule after prepositions that need these cases: с двух до четырёх (from two to four), от трёх до пяти́ лет (from three to five years old), к пяти́ часа́м (by five o'clock), в двух киломе́трах от до́ма (two kilometres from home). But в with the accusative, as when you say at what time something happens, keeps the nominative pattern, and that is the contrast example: По́езд прихо́дит в пять часо́в, not в пяти́ часа́х. Compare до пяти́ часо́в, where до needs the genitive and the number changes. English speakers either leave the number in its basic form after every preposition or, once they know the rule, change it after every preposition; first check which case the preposition asks for."
+      ],
+      "examples": [
+        {
+          "id": "b1-numerals-cases-1",
+          "text": "Я снимаю квартиру с двумя друзьями.",
+          "reading": "Я снима́ю кварти́ру с двумя́ друзья́ми.",
+          "translation": "I share a flat with two friends.",
+          "focus": "двумя друзьями",
+          "distractors": [
+            "два друга",
+            "двумя друзей",
+            "двух друзьях"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-numerals-cases-2",
+          "text": "Библиотека работает с десяти до шести.",
+          "reading": "Библиоте́ка рабо́тает с десяти́ до шести́.",
+          "translation": "The library is open from ten to six.",
+          "focus": "десяти",
+          "distractors": [
+            "десять",
+            "десятью"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-numerals-cases-3",
+          "text": "Мы говорили о трёх новых фильмах.",
+          "reading": "Мы говори́ли о трёх но́вых фи́льмах.",
+          "translation": "We talked about three new films.",
+          "focus": "трёх новых фильмах",
+          "distractors": [
+            "три новых фильма",
+            "трём новым фильмам",
+            "трёх новых фильмов"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-numerals-cases-4",
+          "text": "Он помогает четырём студентам.",
+          "reading": "Он помога́ет четырём студе́нтам.",
+          "translation": "He is helping four students.",
+          "focus": "четырём студентам",
+          "distractors": [
+            "четыре студента",
+            "четырёх студентов",
+            "четырьмя студентами"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-numerals-cases-5",
+          "text": "Я позвонила обеим сёстрам.",
+          "reading": "Я позвони́ла обе́им сёстрам.",
+          "translation": "I phoned both of my sisters.",
+          "focus": "обеим",
+          "distractors": [
+            "обе",
+            "обоим",
+            "обеих"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-numerals-cases-6",
+          "text": "Поезд приходит в пять часов.",
+          "reading": "По́езд прихо́дит в пять часо́в.",
+          "translation": "The train arrives at five o'clock.",
+          "focus": "пять часов",
+          "distractors": [
+            "пяти часах",
+            "пятью часами",
+            "пяти часов"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-time-clauses",
+      "level": "b1",
+      "title": "Time clauses: когда́, пока́, как то́лько, по́сле того́ как",
+      "summary": "Time clauses say when the main action happens: когда́ (when), пока́ (while), пока́ не (until), как то́лько (as soon as), по́сле того́ как (after), пе́ред тем как (before). With когда́, the aspect of the verbs shows the order of events.",
+      "pattern": [
+        "Когда́ я чита́л письмо́, … (at the same time) / Когда́ я прочита́л письмо́, я позвони́л … (one after the other)",
+        "Подожди́, пока́ я не приду́. (until)",
+        "как то́лько / по́сле того́ как + perfective (one-off action); пе́ред тем как + infinitive (one subject) or clause"
+      ],
+      "body": [
+        "A time clause tells you when the main action happens. The most common linking word is когда́ (when), and with it the aspect of the two verbs tells you the order of events. Two imperfective verbs in one past scene mean the two actions ran at the same time: Когда́ я чита́л, брат смотре́л телеви́зор (while I was reading, my brother was watching TV). With repeated actions they mean 'whenever': Когда́ он приходи́л, мы пи́ли чай (whenever he came, we had tea). Two perfective verbs mean one action followed the other: Когда́ я прочита́л письмо́, я позвони́л ма́ме (when I had read the letter, I called Mum). A perfective verb after когда́ with an imperfective in the main clause usually means the main action was already going on: Когда́ я пришёл домо́й, ма́ма гото́вила у́жин (when I got home, Mum was cooking dinner). It can also be a longer action that began afterwards: Когда́ он пришёл, мы до́лго разгова́ривали (when he arrived, we talked for a long time). An imperfective verb after когда́ with a perfective in the main clause means something happened in the middle of a longer action: Когда́ я шёл домо́й, я встре́тил дру́га (as I was walking home, I met a friend). English often just says 'when' in all these cases, so let the aspect do the work.",
+        "Пока́ (while) works like когда́ with an imperfective verb: Пока́ ты спал, я пригото́вил обе́д (while you were sleeping, I made lunch). Add не and you get пока́ не (until): Подожди́, пока́ я не приду́ (wait until I come). This не does not make anything negative; it only marks the point where the waiting stops, and the verb is usually perfective. Как то́лько (as soon as) and по́сле того́ как (after) normally take a perfective verb, because the first action has to be complete. Пе́ред тем как (just before) and до того́ как (before, at any earlier time) both translate 'before'; when both parts have the same subject, put an infinitive after them: Пе́ред тем как вы́йти, вы́ключи свет (before you go out, switch off the light). With different subjects use a full clause: Пе́ред тем как ты уйдёшь, я тебе́ всё объясню́ (before you leave, I'll explain everything to you). По́сле того́ как never takes an infinitive: say по́сле того́ как мы поу́жинали, not по́сле того́ как поу́жинать.",
+        "The trap for English speakers is the future. In English you say 'when I arrive', 'as soon as she calls', 'until I come' with a present tense, even though you mean the future. Russian is logical here: if the action is in the future, the verb after когда́, как то́лько or пока́ не is in the future too, usually the perfective future. So you say Когда́ я прие́ду в Москву́, я тебе́ позвоню́ (when I get to Moscow, I'll call you), never когда́ я приезжа́ю for one future arrival."
+      ],
+      "examples": [
+        {
+          "id": "b1-time-clauses-1",
+          "text": "Пока ты спал, я приготовил обед.",
+          "reading": "Пока́ ты спал, я пригото́вил обе́д.",
+          "translation": "While you were sleeping, I made lunch.",
+          "focus": "спал",
+          "distractors": [
+            "спать",
+            "спит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-2",
+          "text": "Как только Максим пришёл, мы начали обедать.",
+          "reading": "Как то́лько Макси́м пришёл, мы на́чали обе́дать.",
+          "translation": "As soon as Maxim arrived, we started lunch.",
+          "focus": "пришёл",
+          "distractors": [
+            "приходил",
+            "придёт",
+            "приходит"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-3",
+          "text": "Подожди, пока я не приду.",
+          "reading": "Подожди́, пока́ я не приду́.",
+          "translation": "Wait until I come.",
+          "focus": "приду",
+          "distractors": [
+            "пришёл",
+            "прихожу",
+            "придёт"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-4",
+          "text": "Перед тем как выйти, выключи свет.",
+          "reading": "Пе́ред тем как вы́йти, вы́ключи свет.",
+          "translation": "Before you go out, switch off the light.",
+          "focus": "выйти",
+          "distractors": [
+            "вышел",
+            "выходи",
+            "выйдя"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-5",
+          "text": "После того как мы поужинали, мы пошли гулять.",
+          "reading": "По́сле того́ как мы поу́жинали, мы пошли́ гуля́ть.",
+          "translation": "After we'd had dinner, we went for a walk.",
+          "focus": "поужинали",
+          "distractors": [
+            "ужинаем",
+            "поужинаем",
+            "поужинал"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-6",
+          "text": "Когда я приеду в Москву, я тебе позвоню.",
+          "reading": "Когда́ я прие́ду в Москву́, я тебе́ позвоню́.",
+          "translation": "When I get to Moscow, I'll call you.",
+          "focus": "приеду",
+          "distractors": [
+            "приезжаю",
+            "приехал",
+            "приедет"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-time-clauses-7",
+          "text": "Когда я пришёл домой, мама готовила ужин.",
+          "reading": "Когда́ я пришёл домо́й, ма́ма гото́вила у́жин.",
+          "translation": "When I got home, Mum was cooking dinner.",
+          "focus": "готовила",
+          "distractors": [
+            "готовит",
+            "приготовит",
+            "готовлю"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "пока",
+        "как только",
+        "после того как",
+        "перед тем как",
+        "до того как"
+      ]
+    },
+    {
+      "id": "b1-cause-concession",
+      "level": "b1",
+      "title": "Because of and although: потому́ что, из-за, благодаря́, хотя́, несмотря́ на",
+      "summary": "To give a reason, use потому́ что or так как with a clause, and из-за (a bad result) or благодаря́ (a good result) with a noun. To say although or despite, use хотя́ with a clause and несмотря́ на with a noun.",
+      "pattern": [
+        "потому́ что / так как / из-за того́, что / благодаря́ тому́, что + clause",
+        "из-за + genitive (bad result); благодаря́ + dative (good result)",
+        "хотя́ + clause (no но needed); несмотря́ на + accusative; несмотря́ на то что + clause"
+      ],
+      "body": [
+        "To give a reason with a full clause, use потому́ что (because): Я не пришёл, потому́ что боле́л (I didn't come because I was ill). Так как means the same but sounds a little more formal, and unlike потому́ что it can easily start the sentence: Так как бы́ло по́здно, мы взя́ли такси́ (as it was late, we took a taxi). Поэ́тому, which you already know, goes the other way: it introduces the result, not the cause.",
+        "When the reason is just a noun, use a preposition. Из-за takes the genitive (из-за чего́?) and is used when the result is bad or unwanted: Из-за дождя́ мы оста́лись до́ма (because of the rain, we stayed at home). Благодаря́ takes the dative (благодаря́ кому́? чему́?) and is used when the result is good, like English 'thanks to': Благодаря́ дру́гу я нашёл рабо́ту (thanks to a friend, I found a job). For although, use хотя́ with a clause; for despite, use несмотря́ на with a noun in the accusative: Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть (despite the bad weather, we went for a walk). If a whole clause follows, use несмотря́ на то что: Несмотря́ на то что бы́ло хо́лодно, мы пошли́ гуля́ть (even though it was cold, we went for a walk). The same trick works for cause: before a whole clause say из-за того́, что or благодаря́ тому́, что, never just из-за: Мы опозда́ли из-за того́, что слома́лся авто́бус (we were late because the bus broke down).",
+        "Two things trip learners up. First, хотя́ already means 'although', so the main clause needs no extra word: Хотя́ бы́ло хо́лодно, мы купа́лись (although it was cold, we went swimming). You will also hear хотя́…, но…: Хотя́ бы́ло хо́лодно, но мы купа́лись. This is correct Russian too, and the но adds emphasis (in books you will often meet хотя́ и…, но…). But it is never required, so you can safely leave it out. In English 'although… but' is simply wrong. Second, из-за and благодаря́ differ in case as well as in meaning: Из-за Ива́на мы опозда́ли (because of Ivan, we were late) takes the genitive and blames him, while благодаря́ Ива́ну takes the dative and thanks him."
+      ],
+      "examples": [
+        {
+          "id": "b1-cause-concession-1",
+          "text": "Я не пришёл, потому что болел.",
+          "reading": "Я не пришёл, потому́ что боле́л.",
+          "translation": "I didn't come because I was ill.",
+          "focus": "потому что",
+          "distractors": [
+            "поэтому",
+            "из-за",
+            "благодаря"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-2",
+          "text": "Из-за дождя мы остались дома.",
+          "reading": "Из-за дождя́ мы оста́лись до́ма.",
+          "translation": "Because of the rain, we stayed at home.",
+          "focus": "дождя",
+          "distractors": [
+            "дождь",
+            "дождю",
+            "дожде"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-3",
+          "text": "Благодаря другу я нашёл работу.",
+          "reading": "Благодаря́ дру́гу я нашёл рабо́ту.",
+          "translation": "Thanks to a friend, I found a job.",
+          "focus": "другу",
+          "distractors": [
+            "друга",
+            "друг",
+            "другом"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-4",
+          "text": "Несмотря на плохую погоду, мы пошли гулять.",
+          "reading": "Несмотря́ на плоху́ю пого́ду, мы пошли́ гуля́ть.",
+          "translation": "Despite the bad weather, we went for a walk.",
+          "focus": "плохую погоду",
+          "distractors": [
+            "плохая погода",
+            "плохой погоды",
+            "плохой погоде"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-5",
+          "text": "Так как было поздно, мы взяли такси.",
+          "reading": "Так как бы́ло по́здно, мы взя́ли такси́.",
+          "translation": "As it was late, we took a taxi.",
+          "focus": "Так как",
+          "distractors": [
+            "Поэтому",
+            "Из-за",
+            "Несмотря на"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-6",
+          "text": "Хотя было холодно, мы купались.",
+          "reading": "Хотя́ бы́ло хо́лодно, мы купа́лись.",
+          "translation": "Although it was cold, we went swimming.",
+          "focus": "Хотя",
+          "distractors": [
+            "Потому что",
+            "Несмотря на",
+            "Из-за"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-7",
+          "text": "Из-за Ивана мы опоздали.",
+          "reading": "Из-за Ива́на мы опозда́ли.",
+          "translation": "Because of Ivan, we were late.",
+          "focus": "Из-за",
+          "distractors": [
+            "Благодаря",
+            "Потому что"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "так как",
+        "из-за",
+        "благодаря",
+        "хотя",
+        "несмотря на"
+      ]
+    },
+    {
+      "id": "b1-comparison-2",
+      "level": "b1",
+      "title": "More comparison: чем бо́льше…, тем лу́чше; всё лу́чше; как мо́жно скоре́е",
+      "summary": "Чем бо́льше…, тем лу́чше means the more…, the better. Всё plus a comparative means more and more, как мо́жно plus a comparative means as … as possible, and по- makes a comparative softer: подеше́вле (a bit cheaper).",
+      "pattern": [
+        "Чем + comparative…, тем + comparative…",
+        "всё + comparative: всё холодне́е; как мо́жно + comparative: как мо́жно скоре́е",
+        "по- + comparative: подеше́вле; -ейший: интере́снейший"
+      ],
+      "body": [
+        "To say 'the more…, the better', Russian uses чем…, тем… with two comparatives and a comma between the two halves: Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь (the more you read, the better you write). Чем opens the first half and тем opens the second. The halves can be very short: Чем ра́ньше, тем лу́чше (the earlier, the better). The English 'the… the…' simply becomes чем… тем…; you don't need any other word for it.",
+        "Всё before a comparative means 'more and more', usually with a verb such as станови́ться (to become): Стано́вится всё холодне́е (it's getting colder and colder). Как мо́жно plus a comparative means 'as … as possible': Приходи́ как мо́жно скоре́е (come as soon as you can). The prefix по- makes a comparative softer, 'a little more', and you hear it all the time in shops: У вас есть что́-нибудь подеше́вле? (do you have anything a bit cheaper?). Finally, the form in -ейший, such as интере́снейший (extremely interesting), means 'most, extremely'; stems in к, г, х change them to ч, ж, ш and take -а́йший: высо́кий → высоча́йший, стро́гий → строжа́йший. It sounds emphatic or written, and at this level you mostly need to recognise it: интере́снейшая кни́га. One such form worth learning now is ближа́йший (the nearest, from бли́зкий): Где ближа́йшая апте́ка? (where is the nearest chemist's?)",
+        "Learners often repeat чем in both halves, because it looks like the чем that means 'than': Ле́том доро́же, чем зимо́й (it's more expensive in summer than in winter). In the 'the more, the better' pattern the second half always starts with тем: Чем ра́ньше, тем лу́чше, never чем ра́ньше, чем лу́чше. Think of it this way: чем sets up the condition, тем gives the result."
+      ],
+      "examples": [
+        {
+          "id": "b1-comparison-2-1",
+          "text": "Чем больше ты читаешь, тем лучше ты пишешь.",
+          "reading": "Чем бо́льше ты чита́ешь, тем лу́чше ты пи́шешь.",
+          "translation": "The more you read, the better you write.",
+          "focus": "лучше",
+          "distractors": [
+            "хорошо",
+            "лучший",
+            "хороший"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-2",
+          "text": "В ноябре становится всё холоднее.",
+          "reading": "В ноябре́ стано́вится всё холодне́е.",
+          "translation": "In November it gets colder and colder.",
+          "focus": "холоднее",
+          "distractors": [
+            "холодно",
+            "холодный",
+            "холодная"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-3",
+          "text": "Приходи как можно скорее.",
+          "reading": "Приходи́ как мо́жно скоре́е.",
+          "translation": "Come as soon as you can.",
+          "focus": "скорее",
+          "distractors": [
+            "скоро",
+            "скорый",
+            "скорая"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-4",
+          "text": "У вас есть что-нибудь подешевле?",
+          "reading": "У вас есть что́-нибудь подеше́вле?",
+          "translation": "Do you have anything a bit cheaper?",
+          "focus": "подешевле",
+          "distractors": [
+            "дёшево",
+            "дешёвый",
+            "дешёвая"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-5",
+          "text": "Это интереснейшая книга.",
+          "reading": "Э́то интере́снейшая кни́га.",
+          "translation": "It's an extremely interesting book.",
+          "focus": "интереснейшая",
+          "distractors": [
+            "интереснейший",
+            "интереснейшее",
+            "интереснее"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-6",
+          "text": "Чем раньше, тем лучше.",
+          "reading": "Чем ра́ньше, тем лу́чше.",
+          "translation": "The earlier, the better.",
+          "focus": "тем",
+          "distractors": [
+            "чем",
+            "так",
+            "то"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-impersonal",
+      "level": "b1",
+      "title": "Impersonal sentences: мне хо́чется, стемне́ло, мне бы́ло хо́лодно",
+      "summary": "Impersonal sentences have no subject: the verb is third person singular, or neuter in the past, and the person who feels something is usually in the dative. Use them for weather, feelings and states: Мне хо́лодно, Стемне́ло, Мне хо́чется спать.",
+      "pattern": [
+        "Мне хо́чется спать. / Мне не спи́тся.",
+        "мне хо́лодно / мне бы́ло хо́лодно / мне бу́дет хо́лодно",
+        "Стемне́ло. (impersonal) / Говоря́т, что… (no subject, plural verb: 'people say')"
+      ],
+      "body": [
+        "An impersonal sentence has no subject in the nominative. The verb stands in the third person singular in the present and future, and in the neuter in the past: Темне́ет (it's getting dark), Стемне́ло (it got dark). Russian uses these sentences a lot for weather, time of day and states of body and mind. When a person is involved, that person goes into the dative (кому́?): Мне хо́чется спать (I'm sleepy, I could do with some sleep). Мне хо́чется is softer than я хочу́: it is a wish that comes over you rather than a decision. A few verbs about the body take the accusative instead: Меня́ тошни́т (I feel sick). With не and a -ся verb you get a very typical pattern for something that just won't happen for you: Мне не спи́тся (I can't get to sleep), Сего́дня мне не рабо́тается (I just can't work today).",
+        "You already know adverb predicates such as хо́лодно, ску́чно, на́до and мо́жно: Мне хо́лодно (I'm cold). In the past and future you add бы́ло and бу́дет, and these forms never change, whoever the person is: Мне бы́ло хо́лодно (I was cold), Ей бу́дет ску́чно (she'll be bored), Мне на́до бу́дет уйти́ пора́ньше (I'll have to leave a bit early). Another sentence without a subject uses the third person plural with no они́: Говоря́т, что за́втра бу́дет снег (they say it will snow tomorrow). Nobody in particular is meant here; it is 'people' in general.",
+        "The commonest mistake is to keep the English subject. 'I am cold' is not я хо́лодно, and я холо́дный sounds as if you were cold to the touch or cold-hearted. The person goes into the dative: Мне хо́лодно — закро́й окно́. And because there is no subject, there is nothing for the verb to agree with: in the past it is always бы́ло, never был or была́, whether you are a man or a woman: Вчера́ мне бы́ло хо́лодно."
+      ],
+      "examples": [
+        {
+          "id": "b1-impersonal-1",
+          "text": "Мне хочется спать.",
+          "reading": "Мне хо́чется спать.",
+          "translation": "I'm sleepy.",
+          "focus": "хочется",
+          "distractors": [
+            "хочу",
+            "хочет",
+            "хочешь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-2",
+          "text": "Вечером быстро стемнело.",
+          "reading": "Ве́чером бы́стро стемне́ло.",
+          "translation": "In the evening it got dark quickly.",
+          "focus": "стемнело",
+          "distractors": [
+            "стемнел",
+            "стемнела",
+            "стемнели"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-3",
+          "text": "Сегодня мне не спится.",
+          "reading": "Сего́дня мне не спи́тся.",
+          "translation": "I can't get to sleep tonight.",
+          "focus": "спится",
+          "distractors": [
+            "сплю",
+            "спит",
+            "спишь"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-4",
+          "text": "Завтра мне надо будет уйти пораньше.",
+          "reading": "За́втра мне на́до бу́дет уйти́ пора́ньше.",
+          "translation": "Tomorrow I'll have to leave a bit early.",
+          "focus": "будет",
+          "distractors": [
+            "был",
+            "буду",
+            "будут"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-5",
+          "text": "Говорят, что завтра будет снег.",
+          "reading": "Говоря́т, что за́втра бу́дет снег.",
+          "translation": "They say it will snow tomorrow.",
+          "focus": "Говорят",
+          "distractors": [
+            "Говоря",
+            "Говорить"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-6",
+          "text": "Мне холодно — закрой окно.",
+          "reading": "Мне хо́лодно — закро́й окно́.",
+          "translation": "I'm cold — close the window.",
+          "focus": "Мне",
+          "distractors": [
+            "Я",
+            "Меня",
+            "Мой"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-impersonal-7",
+          "text": "Вчера мне было холодно.",
+          "reading": "Вчера́ мне бы́ло хо́лодно.",
+          "translation": "I was cold yesterday.",
+          "focus": "было",
+          "distractors": [
+            "был",
+            "была",
+            "будет"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-tot-kto",
+      "level": "b1",
+      "title": "Relative clauses with то, что and тот, кто",
+      "summary": "Use то, что (what, the thing that) and тот, кто (the one who) to make a whole clause act like a noun: то or тот takes the case the main clause needs, что or кто the case its own clause needs. Так, как (the way that) and тако́й, как (like) are built the same way, but как never changes.",
+      "pattern": [
+        "Мне нра́вится то, что ты де́лаешь. / Я ду́маю о том, что ты сказа́л.",
+        "тот, кто… / те, кто… / все, кто… (the one who, those who, everyone who)",
+        "case of то/тот: the main clause; case of что/кто: its own clause"
+      ],
+      "body": [
+        "Sometimes a whole clause does the job of a noun, as in 'I like what you are doing' or 'the one who came first'. Russian builds this with a pointer word plus a question word: то, что (what, the thing that) and тот, кто (the one who). Мне нра́вится то, что ты де́лаешь (I like what you're doing). Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й (Whoever has finished the task can go home). For several people say те, кто (those who) or все, кто (everyone who). The verb after кто is usually singular: Все, кто хо́чет, мо́гут пойти́ с на́ми (Everyone who wants to can come with us). In the past it is usually masculine, even for a group that includes women (те, кто не пришёл); only with та, кто is the feminine normal: та, кто пришла́ пе́рвой (the woman who came first). The same idea works with manner and kind: так, как means 'the way that' and тако́й, как means 'like, the same sort as'. Сде́лай так, как я сказа́л (Do it the way I told you). Она́ не така́я, как её сестра́ (She is not like her sister).",
+        "The key is that each half has its own case. First ask what the main clause needs and put то or тот in that case. Then ask what the second clause needs and put что or кто in that case. Ду́мать needs о + prepositional (о чём?), so you say Я ду́маю о том, что ты сказа́л (I'm thinking about what you said). Here что is the object of сказа́л, so it stays in the accusative. Позвони́ть needs the dative (кому́?), while кто is the subject of its own clause: Я позвоню́ тем, кто не пришёл (I'll call those who didn't come). A preposition can also belong to the second clause. Then it sits on что: Мне интере́сно то, о чём ты пи́шешь (I'm interested in what you write about), because писа́ть needs о чём. The forms, in the order nominative, genitive, dative, instrumental, prepositional, are: то, того́, тому́, тем, о том; тот, того́, тому́, тем, о том; те, тех, тем, те́ми, о тех; что, чего́, чему́, чем, о чём; кто, кого́, кому́, кем, о ком. The accusative is the same as the nominative for то and что. It is the same as the genitive for кто always, and for тот and те when they mean people: Спроси́ того́, кто зна́ет (Ask someone who knows). English speakers often drop то after a preposition and say 'о что' or 'с что'. A preposition from the main clause has to sit on то: о том, что; с тем, что.",
+        "Don't mix these with three look-alikes. First, after an ordinary noun (ма́льчик, кни́га, го́род) you need кото́рый, not кто or что: Ма́льчик, кото́рый сиди́т у окна́, — мой сын (The boy sitting by the window is my son). Кто and что follow pointer words such as тот, те, все, то and всё. Second, что can be a plain linking word meaning 'that', joining a verb to a whole fact. After verbs like знать and сказа́ть there is no то: Я зна́ю, что Ива́н до́ма (I know that Ivan is at home). But many verbs that need a preposition or another case keep it on то: Он горди́тся тем, что сдал экза́мен (He is proud that he passed the exam). Я ду́маю о том, что за́втра экза́мен (I'm thinking about the fact that the exam is tomorrow), but Я ду́маю, что за́втра экза́мен means 'I think the exam is tomorrow'. Finally, after verbs of knowing, understanding and asking (знать, понима́ть, спроси́ть) a clause with что or кто can be an indirect question, and then there is no то at all, even when a preposition sits on что: Я понима́ю, что ты говори́шь (I understand what you're saying). Я не зна́ю, о чём он ду́мает (I don't know what he's thinking about). You can hear which что it is: the pronoun что (in a question, an indirect question, or after то) carries stress; the linking word что never does. So Я понима́ю, что ты говори́шь with a stressed что means 'I understand what you're saying'; compare Я зна́ю, что Ива́н до́ма (I know that Ivan is at home), where что is unstressed. In writing, only the context tells them apart. Мне интере́сно, о чём ты пи́шешь is also an indirect question: 'I wonder what you're writing about'. Compare Мне интере́сно то, о чём ты пи́шешь: 'I'm interested in what you write about'. То can also go when it would be a plain object: Я сде́лаю, что смогу́ (I'll do what I can). But when the main verb itself needs a preposition or another case, то must stay: о том, что; с тем, что."
+      ],
+      "examples": [
+        {
+          "id": "b1-tot-kto-1",
+          "text": "Мне нравится то, что ты делаешь.",
+          "reading": "Мне нра́вится то, что ты де́лаешь.",
+          "translation": "I like what you're doing.",
+          "focus": "то, что",
+          "distractors": [
+            "тот, кто",
+            "того, что",
+            "то, кто"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-2",
+          "text": "Мы долго говорили о том, что случилось.",
+          "reading": "Мы до́лго говори́ли о том, что случи́лось.",
+          "translation": "We talked for a long time about what had happened.",
+          "focus": "о том",
+          "distractors": [
+            "о то",
+            "о тем",
+            "о тот"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-9",
+          "text": "Это тот, о ком я тебе рассказывал.",
+          "reading": "Э́то тот, о ком я тебе́ расска́зывал.",
+          "translation": "That's the person I told you about.",
+          "focus": "о ком",
+          "distractors": [
+            "о кто",
+            "о кого",
+            "о кем"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-4",
+          "text": "Мне интересно то, о чём ты пишешь.",
+          "reading": "Мне интере́сно то, о чём ты пи́шешь.",
+          "translation": "I'm interested in what you write about.",
+          "focus": "о чём",
+          "distractors": [
+            "о что",
+            "о чего",
+            "о чему"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-5",
+          "text": "Тот, кто сделал задание, может идти домой.",
+          "reading": "Тот, кто сде́лал зада́ние, мо́жет идти́ домо́й.",
+          "translation": "Whoever has finished the task can go home.",
+          "focus": "Тот",
+          "distractors": [
+            "То",
+            "Того",
+            "Тем"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-6",
+          "text": "Я позвоню тем, кто не пришёл на урок.",
+          "reading": "Я позвоню́ тем, кто не пришёл на уро́к.",
+          "translation": "I'll call the people who didn't come to class.",
+          "focus": "тем",
+          "distractors": [
+            "те",
+            "тех",
+            "том"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-7",
+          "text": "Сделай это так, как я сказал.",
+          "reading": "Сде́лай э́то так, как я сказа́л.",
+          "translation": "Do it the way I told you.",
+          "focus": "так",
+          "distractors": [
+            "такой",
+            "то",
+            "тот"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-tot-kto-8",
+          "text": "Мальчик, который сидит у окна, — мой сын.",
+          "reading": "Ма́льчик, кото́рый сиди́т у окна́, — мой сын.",
+          "translation": "The boy sitting by the window is my son.",
+          "focus": "который",
+          "distractors": [
+            "кто",
+            "которая",
+            "которого"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-particles",
+      "level": "b1",
+      "title": "The particles же and ведь: emphasis, 'the same' and 'after all'",
+      "summary": "Же adds emphasis (Я же говори́л!) and means 'the same' in тот же and там же. Ведь gives a reason or fact the listener already knows ('after all', 'you know'); emphatic же is mostly spoken, while ведь and тот же are fine in writing too.",
+      "pattern": [
+        "Я же говори́л! / Где же он? (emphasis)",
+        "тот же, та же, то же, те же; там же, тогда́ же (the same)",
+        "Возьми́ зонт, ведь идёт дождь. (a reason you both know)"
+      ],
+      "body": [
+        "Же is a short word that is never stressed. It leans on the word before it, so Я же говори́л is said as if я же were a single word. It has two jobs. The first is emphasis. It insists that something is obvious or has already been said, often with a little impatience: Я же говори́л! (I told you so!) Ты же зна́ешь, что я за́нят (You know perfectly well I'm busy). In a question it presses for an answer: Где же он? (Where on earth is he?) The second job comes after тот, там, так, тогда́ and similar words, where же means 'the same': тот же челове́к (the same person), в то же вре́мя (at the same time), Мы живём там же, где и вы (We live in the same place as you). Careful: in сейча́с же the же is the emphatic one, so it means 'right now, at once', not 'the same now': Иди́ сюда́ сейча́с же! (Come here this minute!) Тот же changes like тот: та же кни́га, те же лю́ди, в том же до́ме. Тот же and там же need a point of reference: something already named, or a clause with что и, где и or как и, as in то же, что и ты (the same as you). For 'the same … as each other' Russian uses оди́н: Мы живём в одно́м до́ме (We live in the same building). Тако́й же means 'the same kind': У меня́ тако́й же телефо́н (I've got the same kind of phone). Так же, written as two words, means 'in the same way': Де́лай так же, как я (Do it the same way I do). Don't confuse it with та́кже (also), written as one word.",
+        "Ведь usually comes at the start of a clause or right after its first word. It offers a reason or a fact that the listener already knows, or ought to know, so it gently reminds or softens advice: Возьми́ зонт, ведь идёт дождь (Take an umbrella — it's raining, after all). Ведь ты обеща́л! (But you promised!) In a question it expects the answer 'yes', much like an English tag: Вы ведь из Москвы́? (You're from Moscow, aren't you?) Say both particles lightly: the voice falls on the word next to them, not on the particle itself. Emphatic же and ведь are typical of conversation, and ведь is also common in ordinary writing when the author appeals to the reader. The two can even go together: Ведь я же говори́л! Just don't put them in every sentence: too many make you sound pushy or cross. Тот же, там же and в то же вре́мя are neutral and fine in any text.",
+        "Don't confuse то же (the same thing), written as two words, with то́же (also, too), written as one. They sound exactly the same, but they mean different things. Я то́же хочу́ ко́фе means 'I want coffee too'. Я хочу́ то же, что и ты means 'I want the same as you'. Here то же is the pointer то plus the particle же. A quick test: if 'also' fits and you can replace the word with та́кже, write то́же. If 'the same thing' fits and you can add са́мое (то же са́мое), write то же; it is usually followed by что."
+      ],
+      "examples": [
+        {
+          "id": "b1-particles-1",
+          "text": "Где же Максим? Он обещал прийти.",
+          "reading": "Где же Макси́м? Он обеща́л прийти́.",
+          "translation": "Where on earth is Maxim? He promised to come.",
+          "focus": "же",
+          "distractors": [
+            "ведь",
+            "тоже",
+            "то же"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-2",
+          "text": "Мы живём в том же доме, что и Анна.",
+          "reading": "Мы живём в том же до́ме, что и А́нна.",
+          "translation": "We live in the same building as Anna.",
+          "focus": "том же",
+          "distractors": [
+            "тот же",
+            "той же",
+            "то же"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-3",
+          "text": "Он опять сделал ту же ошибку.",
+          "reading": "Он опя́ть сде́лал ту же оши́бку.",
+          "translation": "He made the same mistake again.",
+          "focus": "ту же",
+          "distractors": [
+            "та же",
+            "тот же",
+            "те же"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-4",
+          "text": "Я работаю там же, где и мой брат.",
+          "reading": "Я рабо́таю там же, где и мой брат.",
+          "translation": "I work in the same place as my brother.",
+          "focus": "там же",
+          "distractors": [
+            "тот же",
+            "то же",
+            "так же"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-5",
+          "text": "Возьми зонт, ведь идёт дождь.",
+          "reading": "Возьми́ зонт, ведь идёт дождь.",
+          "translation": "Take an umbrella — it's raining, after all.",
+          "focus": "ведь",
+          "distractors": [
+            "же",
+            "тоже",
+            "поэтому"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-6",
+          "text": "Не волнуйся, ведь ты всё знаешь.",
+          "reading": "Не волну́йся, ведь ты всё зна́ешь.",
+          "translation": "Don't worry — you know everything, after all.",
+          "focus": "ведь",
+          "distractors": [
+            "же",
+            "тоже",
+            "поэтому"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-particles-7",
+          "text": "Я тоже хочу кофе.",
+          "reading": "Я то́же хочу́ ко́фе.",
+          "translation": "I'd like coffee too.",
+          "focus": "тоже",
+          "distractors": [
+            "то же",
+            "тот же",
+            "та же"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "же",
+        "ведь"
       ]
     }
   ]

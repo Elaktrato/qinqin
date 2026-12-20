@@ -417,11 +417,11 @@ func TestBundledRussianGrammarPacks(t *testing.T) {
 				t.Errorf("level %s: scheme levels %+v, want none (no Russian levels pack)", l.ID, l.SchemeLevels)
 			}
 		}
-		if strings.Join(levels, ",") != "a1,a2" {
-			t.Fatalf("levels = %v, want a1,a2", levels)
+		if strings.Join(levels, ",") != "a1,a2,b1" {
+			t.Fatalf("levels = %v, want a1,a2,b1", levels)
 		}
-		if len(data.Lessons) < 55 || len(data.Lessons) > 130 {
-			t.Fatalf("lessons = %d, want 55..130", len(data.Lessons))
+		if len(data.Lessons) < 85 || len(data.Lessons) > 130 {
+			t.Fatalf("lessons = %d, want 85..130", len(data.Lessons))
 		}
 	}
 	if len(en.Lessons) != len(de.Lessons) {
