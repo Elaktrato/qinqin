@@ -423,6 +423,16 @@ free; R19, R20 last.
 15. **The Russian past is captioned "Past"** (de: Präteritum, ja: 過去形), the German one keeps "Simple past
     (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
     German tense; teacher review (R2b `REVIEW.md`, round 3).
+16. **ru-words from the 2020 export, with the teacher review's fixes in an overrides file** (R2b, 2026-12-20). The
+    build converts the stress mechanically (a hyphenated compound is one word, so конфере́нц-за́л keeps both marks;
+    R1's stress module should treat compounds the same when the two are unified), leaves out forms the export marks
+    rare (`*`) or that are not Russian letters (notes such as `_устар._`, Latin look-alikes), and reads the review's
+    219 stress, ё and letter-case corrections and 102 removals (surnames, fragments, inflected forms, organisation
+    names) from `server/tools/russianpacks/stress-overrides.tsv`. The review covered a 300-word sample and the 314
+    frequent words without stress; about 2,900 rarer unstressed words stay unmarked, counted in `REPORT.md`, for R4.
+    Reason: §4 (third-party text not rewritten; fixes in a committed file the builder reads).
+17. **A pack version names its inputs**: `openrussian@<export commit>+qinqin@<last commit of the tool>`, so a new
+    review gives a new version while the export pin stays (R2b). Reason: reproducible pins, as `ja-glosses-openjlpt`.
 
 ## 9. Owner answers (2026-12-20)
 
