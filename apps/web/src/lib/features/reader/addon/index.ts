@@ -10,8 +10,11 @@
 export type { AddonBrowser } from './browserApi';
 // The background worker: the settings' on/off part, the toolbar button's look, the worker itself.
 export { readEnabled } from './settings';
-export { ICON_PATH, ICON_SIZES, dimPixels, paintToolbar, type ToolbarAction } from './toolbarIcon';
+export { ICON_PATH, ICON_SIZES, dimPixels, paintBadge, paintToolbar, type ToolbarAction } from './toolbarIcon';
 export { AddonWorker } from './worker';
+// The update notice of a Chromium add-on (#754): the once-a-day check and what makes the badge's dot.
+export { addonVersion, updateNotice, updatesItself } from './update';
+export { UPDATE_CHECK, UPDATE_DISMISSED, UPDATE_STATUS, UpdateChecker } from './updateCheck';
 // The background's runtime messages and the browser objects it reads, shared with the sender (browser.ts).
 export {
 	workerMessage,

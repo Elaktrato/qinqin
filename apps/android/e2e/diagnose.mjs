@@ -107,3 +107,40 @@ export function diagnose(state) {
 	if (state.readyState !== 'complete') return `the document is still loading (${state.readyState})`;
 	return 'the page and its worker answer: look at the text and the path';
 }
+
+/**
+ * LOGCAT_NOISE: lines that name the app without saying anything about it: the package filter logs a line for every
+ * other package at each start of the app (about 90 lines), which pushed the kill of #767 out of the job log's tail.
+ */
+const LOGCAT_NOISE = /\sI\/AppsFilter\(/;
+const LOGCAT_RELEVANT = /chromium|Capacitor|qinqin|WebView|ServiceWorker|AndroidRuntime|FATAL/i;
+
+/** relevantLogcat: the lines of `adb logcat -d -v time` text worth printing in the job log when a run fails. */
+export function relevantLogcat(all) {
+	return String(all ?? '')
+		.split('\n')
+		.filter((l) => LOGCAT_RELEVANT.test(l) && !LOGCAT_NOISE.test(l));
+}
+
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/**
+ * killReasons: the logcat lines that tell how the app's process `pkg` went away (#767): the ActivityManager's
+ * "Killing <pid>:<pkg>/... (adj n): <reason>", "Force removing ActivityRecord{... <pkg>/...}: app died, no saved
+ * state", "Process <pkg> (pid n) has died", the low-memory killer's "Kill '<pkg>'", and a crash's "Process: <pkg>, PID".
+ */
+export function killReasons(logcat, pkg) {
+	const p = escape(pkg);
+	const patterns = [
+		new RegExp(`Killing \\d+:${p}/\\S+ \\(adj -?\\d+\\): `),
+		new RegExp(`Force removing ActivityRecord\\{[^}]* ${p}/[^}]*\\}: `),
+		new RegExp(`Process ${p} \\(pid \\d+\\) has died`),
+		new RegExp(`lowmemorykiller.*Kill '${p}'`),
+		new RegExp(`AndroidRuntime.*Process: ${p}, PID`)
+	];
+	return String(logcat ?? '')
+		.split('\n')
+		.map((l) => l.replace(/\r$/, ''))
+		.filter((l) => patterns.some((re) => re.test(l)))
+		.map((l) => l.slice(0, 300));
+}
