@@ -474,8 +474,9 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P2.1 One shared kit, `server/tools/internal/packkit`** (§4 "Shared tooling"): reading a kaikki.org extract (plain or
   gzip, line by line), cleaning its text, and writing a pack (manifest, one entry per line, the CC BY-SA 4.0 legal
   code). germanpacks reads its extract through it (its sample builds byte for byte as before); portuguesepacks reads
-  both editions with one entry type. russianpacks is left as it is while its builders work on R3–R5 (it reads CSV, not
-  kaikki). Reason: one reader, no copies, and no conflict with parallel work.
+  both editions with one entry type. russianpacks is left as it is: R4 (#774, merged while this was built) gave it its
+  own kaikki reader (`russianpacks/wiktionary.go`); moving that onto packkit is a follow-up. Reason: one reader, no
+  copies, and no conflict with parallel work.
 - **P2.2 Key `<word>|<part of speech>`, `|2`, `|3` for further homographs**, words of Portugal and of both countries
   first, then Brazilian words, then other spellings (fato "suit" `fato|noun`, the Brazilian spelling of facto
   `fato|noun|2`; teacher review). No IPA in the key (R2's rule: it can be missing or change).
