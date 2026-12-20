@@ -1,4 +1,12 @@
 {
+	"banners.appUpdate.allow": "許可",
+	"banners.appUpdate.allowNeeded": "qinqinがアップデートをインストールするには、Androidでの許可が必要です。",
+	"banners.appUpdate.confirm": "Androidの確認画面でインストールを進めてください。",
+	"banners.appUpdate.downloading": "ダウンロード中…{percent}%",
+	"banners.appUpdate.heading": "バージョン{version}が利用可能です",
+	"banners.appUpdate.later": "あとで",
+	"banners.appUpdate.page": "リリースページ",
+	"banners.appUpdate.update": "アップデート",
 	"banners.dismiss": "閉じる",
 	"banners.email.add": "追加",
 	"banners.email.heading": "メールアドレスを追加",

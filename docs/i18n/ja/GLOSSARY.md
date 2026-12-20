@@ -537,3 +537,20 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | last used (a sign-in credential) / last active (a person) | 最終使用 / 最終利用 | linked accounts, passkeys, tokens = 最終使用 |
 | date fields (start / end) | 開始日時 / 終了日時 | 開始 / 終了 alone read as buttons or states |
 | buttons | verb stems: 参加, 除外, 送信 | as the general rule above; some older 〜する buttons (コメントする, 提案する) were not changed in #376 |
+
+## The Android app's own update (#731)
+
+Settled by the #731 adjudication (2026-12-20) from two agent reviews.
+
+| English | Japanese | Note |
+|---|---|---|
+| app update / Update (button) | アップデート | not 更新 in qinqin's own strings (Android's dialog says 更新) |
+| Version X is ready (an update to install) | バージョン{version}が利用可能です | |
+| check for updates (GitHub) | アップデートの確認, 確認 | the status 「{date}に確認しました」 |
+| verify (checksum, signature) | 検証 | not 確認 |
+| Android's install dialog | Androidの確認画面 | |
+| release / release page / release notes | リリース / リリースページ / リリースノート | |
+| checksum / signing key / free space | チェックサム / 鍵 / 空き容量 | |
+| Allow (button) / Later | 許可 / あとで | |
+| "Install unknown apps" (Android's setting) | 不明なアプリのインストール | Android's own name, when a string names it |
+| progress | {percent}% | no space before % |

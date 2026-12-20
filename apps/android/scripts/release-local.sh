@@ -172,3 +172,6 @@ echo
 echo "Smoke-test the APK on a phone, then upload it to the (draft) release and publish it:"
 echo
 echo "  gh release upload $tag dist/$apk_name dist/$apk_name.sha256 --clobber"
+echo
+echo "Installed apps update themselves from the latest published release (#731): attach both files under these names."
+echo "A release that should not reach phones is published as a pre-release."

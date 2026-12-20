@@ -1,10 +1,10 @@
 <script lang="ts">
 	// The notices at the top of the page (#365 Banners board; #320 announcements, #340 maintenance, the app update,
-	// #316 the email address, #329 a moderator's warning, #236 a friend's nudge, #334 a challenge's notice, #59 journal
+	// the Android app's own update (#731), #316 the email address, #329 a moderator's warning, #236 a friend's nudge, #334 a challenge's notice, #59 journal
 	// shares): ONE banner at a time under the top bar, the most important first (order.ts), with its place in words
 	// ("1 of 4") and Next while there are more; dismissing one shows the next. Each still tells the server what it told
 	// it before (seen, dismissed); the kinds the inbox has (announcements, nudges, challenges, journal shares) are also in
-	// the bell. Maintenance and the update show signed out too. A polite status region is always mounted, so a
+	// the bell. Maintenance and the two updates show signed out too. A polite status region is always mounted, so a
 	// banner's arrival and its end are announced.
 	//
 	// API: <NoticeBanners session? />   (session: the signed-in session with full access, else null)
@@ -22,6 +22,7 @@
 	import type { Session } from '#lib/context/session.svelte.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { maintenanceEndText, maintenanceMessageText } from '#lib/maintenance/state.svelte.ts';
+	import { appUpdateBanner } from '#lib/pwa/appUpdateView.ts';
 	import { reasonLabel } from '#lib/safety/rules.ts';
 	import { Banner } from '#lib/ui/index.ts';
 	import { orderBanners, type BannerSource } from './order.ts';
@@ -40,6 +41,8 @@
 		body?: { text: string; lang: string };
 		action?: { label: string; href?: string; onclick?: () => void };
 		dismiss?: { label: string; run: () => void };
+		/** A quiet "Later" instead of the dismiss button (the Android app's update). */
+		later?: { label: string; run: () => void };
 	}
 
 	let policy = $state<AuthOptions['emailPolicy'] | null>(null);
@@ -103,6 +106,34 @@
 				text: t('pwa.update.available'),
 				action: { label: t('pwa.update.reload'), onclick: () => app.worker.apply() }
 			});
+		const appUpdate = appUpdateBanner(app.appUpdate.status);
+		if (appUpdate) {
+			const a = appUpdate.action;
+			out.push({
+				id: 'appUpdate',
+				source: 'appUpdate',
+				tone: 'info',
+				heading: appUpdate.heading,
+				text: '',
+				lines: appUpdate.lines,
+				action:
+					a === null
+						? undefined
+						: 'href' in a
+							? { label: a.label, href: a.href }
+							: {
+									label: a.label,
+									onclick: () =>
+										void (a.run === 'allow'
+											? app.appUpdate.allowInstalls()
+											: app.appUpdate.update())
+								},
+				later:
+					appUpdate.later === null
+						? undefined
+						: { label: appUpdate.later, run: () => void app.appUpdate.later() }
+			});
+		}
 		if (!session) return out;
 		for (const w of session.warnings.list)
 			out.push({
@@ -237,6 +268,8 @@
 			actionLabel={b.action?.label}
 			actionHref={b.action?.href}
 			onaction={b.action?.onclick}
+			laterLabel={b.later?.label}
+			onlater={b.later ? () => b.later!.run() : undefined}
 			{queue}
 		>
 			{#if b.text}<p class="line">{b.text}</p>{/if}
