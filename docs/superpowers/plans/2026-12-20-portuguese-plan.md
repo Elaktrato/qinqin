@@ -450,9 +450,55 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P14.6 Key words are dictionary forms** (the infinitive, the masculine singular); lessons that list vocabulary or a
   whole class of words (pronouns, numbers, question words, days, articles) name none. Reason: R14.5's rule.
 - **P14.7 ≈ A1–A2 first, ≈ B1 in a second PR, the P10 sounds-and-spelling lessons in a third.** Reason: as R14.6.
-- **P14.8 The packs do not need the Portuguese profile (P1, #735).** They import and list for language `pt` today;
-  the Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA reading line draws in a
-  fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs before R0.
+- **P14.8 The packs do not need anything of the Portuguese profile (P1, #735)** beyond the language code: they import
+  and list for language `pt`, and the device voice that plays the examples prefers pt-PT through P1's
+  `deviceVoiceFor`. The Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA
+  reading line draws in a fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs
+  before R0.
+
+### P1 builder rulings (2026-12-20, #735)
+
+- **P1.1 The foldings are named `diacritics` and `ao1990`** (the plan's `diacritics-checked` is `diacritics`; its
+  "checked" part, the minimal-pair check, is the typed-answer rule of any language with that folding). Reason: one name
+  per behaviour, as `umlauts`, `stress`, `yo`.
+- **P1.2 `genderAid` and `wordCounts` stay off for Portuguese until their data lands** (gender with `pt-words` and the
+  word page, P2/P8; word counts with `pt-forms` and the clitic rules, P3), as Russian's R1.1; `translation` with P19.
+  Reason: a member set before its data would offer an aid that shows nothing, and without a form index every inflected
+  verb would count as an unknown word.
+- **P1.3 New profile member `compounds`** (R1 added no such field): true for every language but Portuguese, so the
+  German, Russian and other word-mode languages behave exactly as before. Whole hyphenated words and clitics stay P3's.
+- **P1.4 Search folds by a stored key, not by spelling variants.** Each written form keeps a key (lower case without
+  accents, tilde or cedilla: `forms.fold`, migration 141, filled by `lexicon.Put`; the device indexes it with the
+  form's text). Reason: a Portuguese word can carry two marks (*informações*, *órgão*), so generating accented spellings
+  of `informacoes` would pass the 32-spelling cap, where one indexed key always finds it. The migration fills the key of
+  Portuguese forms already stored (an administrator's own words) in SQL, for the letters Portuguese uses.
+- **P1.5 Older spellings are tried only when the query finds no word as typed or folded** (search), and in a typed
+  answer only when the typed form is not another word of the dictionary. Reason: dropping a "silent" c or p is a guess
+  (*pacto* would give *pato*, *facto* *fato*); the fallback finds *acção* → *ação* without ever showing *pato* for *pacto*.
+- **P1.6 The minimal-pair check reads the dictionary once, when a typed card opens, with a curated list of pairs**
+  (`slips.ts`: a search for the answer's key and for its possible older spellings, online or in the kept dictionaries;
+  `minimalPairs.ts`: a/à, esta/está, tem/têm, pode/pôde … chosen by the teacher review, since most pairs are inflected
+  forms headwords do not show until P3). Entries whose `variety` attr is `BR` or `pre1990` (P2's model, §4) are
+  spellings of the same word, never "another word"; P2 must store a double spelling (sector/setor) as one entry. A slip
+  is wrong when the typed form is another word, or has no marks at all while the answer has a partner (avo); a
+  Brazilian accent spelling that is no word (bebê) is a slip. A search that fails leaves its part out and the slip is
+  accepted, its correction shown. Reason: the card still shows the right spelling, and a learner offline with no
+  Portuguese dictionary kept should not be failed for *cafe*. Teacher review: `docs/contracts/languages/REVIEW.md`.
+- **P1.6a -ámos** (teacher review, adjudicated): *falamos* typed for the past *falámos* is right with a correction,
+  *falámos* for the present *falamos* is wrong. Reason: Portugal writes the accent, and AO1990 leaves it optional, so
+  the unaccented past cannot be marked wrong.
+- **P1.7 The shell asks Android for `pt-PT`, then `pt-BR`, then `pt`, and `pt-PT` counts only when the engine has a
+  voice of that country** (Android answers "language available" for pt-PT with only a Brazilian voice). Settings → Audio
+  shows the one-line hint from the engine's answer (the shell) or the page's voices (a browser).
+- **P1.8 The "Older spelling" note on Gutenberg's Portuguese books is an interface string** chosen on the device by
+  source and language (`sourceResults.ts`), not a server note, with one line above the list that names the reforms
+  (1911, 1945, 1990) and says some books are Brazilian Portuguese (teacher review). Reason: it is translated with the
+  interface, and per book the variety cannot be known.
+- **P1.9 P1 grades; the correction's label on the card is P8's** (the teacher review asks that it ship in the same
+  release). A typed slip is graded right and the card shows the answer as written (a dictation card also marks the
+  letters that differ); "older spelling" / "accents" labels come with the Portuguese card work.
+- **P1.10 No Portuguese voice at all**: Settings → Audio in the Android app says no Portuguese voice is installed (as
+  for Chinese and Japanese); the device voice stays silent and its play buttons do not appear (as for any language).
 
 ## 9. Owner answers (2026-12-20)
 

@@ -6,6 +6,7 @@
 
 import { folds, profileOf } from '#lib/languages/profiles.ts';
 import { stripStress } from '#lib/languages/stress.ts';
+import { goLower } from '#lib/languages/diacritics.ts';
 
 const MAX_SPELLINGS = 32;
 const MAX_PREFIXES = 8;
@@ -81,16 +82,6 @@ function transcribeAll(s: string): string {
 			i += tr[0].length;
 		}
 	}
-	return out;
-}
-
-/**
- * goLower: lower case one code point at a time, as Go's strings.ToLower: İ is i (JavaScript writes i̇), a final Σ is
- * σ (JavaScript writes ς in context).
- */
-function goLower(s: string): string {
-	let out = '';
-	for (const ch of s) out += String.fromCodePoint(ch.toLowerCase().codePointAt(0)!);
 	return out;
 }
 

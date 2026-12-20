@@ -293,8 +293,8 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 
 - A human native teacher's review (`humanReviewed` stays false until then).
 - The IPA readings draw in a fallback font until the IPA face (P12, #739) is in.
-- The device voice that plays the examples prefers a European Portuguese (pt-PT) voice only once the Portuguese
-  profile is in (P1, #735); until then a device with only a Brazilian voice reads them with Brazilian sounds.
+- The device voice that plays the examples prefers a European Portuguese (pt-PT) voice (P1, #735); a device with only
+  a Brazilian voice reads them with Brazilian sounds, and Settings → Audio says so.
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
 - ≈ B1 and the sounds-and-spelling lessons (P10, #738) follow in their own PRs.

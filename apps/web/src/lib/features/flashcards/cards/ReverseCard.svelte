@@ -14,6 +14,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
+	import { cardSlipSearch, slipOthers } from './slips';
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -66,16 +67,22 @@
 	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
 	const keyboard = useScreenKeyboard(() => language);
 
-	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language }));
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	const slipSearch = cardSlipSearch();
+	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language, others }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
 
-	onMount(() => field?.focus());
+	onMount(() => {
+		field?.focus();
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch).then((found) => (others = found));
+	});
 
 	/** Finishes the card with what was typed; the runner's Space/Enter calls it too. */
 	export function finish(): void {
 		if (revealed) return;
 		// A hint asked for with the Hint control is added by the session (lib/features/flashcards/face/hints.ts).
-		const suggested = suggestReverseGrade({ typed, accepted, language: entry.language });
+		const suggested = suggestReverseGrade({ typed, accepted, language: entry.language, others });
 		const meta: ReviewMeta = {};
 		if (suggested === 1) meta.mistakes = 1;
 		onDone({ suggested, meta });

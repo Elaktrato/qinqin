@@ -42,6 +42,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **European Portuguese groundwork (#735).** A Portuguese workspace shows the flag of Portugal, and its study text is
+  marked as European Portuguese (`pt-PT`), so the device voice prefers a voice of Portugal; when the device has only a
+  Brazilian voice, that one speaks and Settings → Audio says so. Search in Portuguese ignores accents, the tilde and
+  the cedilla (`cafe` finds café, `acao` ação) and finds a spelling from before the 1990 agreement as today's (`acção`
+  finds ação), on the server and in the offline dictionary. Typed answers on cards take a slip of the accents or an
+  older spelling as right and show the correct spelling, but where the accent makes another word (avô/avó, e/é,
+  a/à, tem/têm) it has to be typed. The Reader lists Project Gutenberg's Portuguese books, marked "Older spelling"
+  (some of them are Brazilian Portuguese, the list says). Setup
+  offers Portuguese, with German meanings as an extra choice, once Portuguese dictionaries are bundled (they follow in
+  later changes). Server admins: the first start adds a search key to every written form (migration 141; Portuguese
+  forms only get one, so it is quick).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -97,7 +108,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   para, and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
   sound matters. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI and reviewed by AI
   agents acting as native European Portuguese teachers (and native German speakers for the German), not yet by a
-  person; the Sources page says so. They install once Portuguese is a study language (#735); ≈ B1 follows.
+  person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name; ≈ B1 follows.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
@@ -121,6 +133,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
   interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
   six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian words and meanings, as data packs (#710).** A new `russian-packs` workflow builds three packs from
+  OpenRussian's export (CC BY-SA 4.0): `ru-words`, about 58,700 Russian words with their stress, grammar (gender,
+  animacy, aspect and partner) and declension and conjugation tables, and no meanings; and one meaning pack per
+  language, `openrussian-en` and `openrussian-de`, which add English or German meanings to those words. Agents acting
+  as native Russian teachers checked the stress of the most frequent words (not yet a person). Administrators: the
+  packs become available once their zips are pinned (`make data`).
+- **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
+  Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
+  stress where it gives one; `ru-words-wiktionary` adds the words OpenRussian lacks, with their stress, grammar and
+  tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
+  that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
+  zips are pinned (`make data`).
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -391,6 +415,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   CI fails on a route without a description.
 - **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
   that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
+  the server can read, the page threw that answer away and kept **Read the text** off until the device was back
+  online. It now keeps it: the read is offered, and says it needs the server.
 
 ## Security
 

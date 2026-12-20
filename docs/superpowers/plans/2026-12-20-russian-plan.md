@@ -429,6 +429,16 @@ free; R19, R20 last.
 16. **The Russian past is captioned "Past"** (de: Präteritum, ja: 過去形), the German one keeps "Simple past
     (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
     German tense; teacher review (R2b `REVIEW.md`, round 3).
+17. **ru-words from the 2020 export, with the teacher review's fixes in an overrides file** (R2b, 2026-12-20). The
+    build converts the stress with R1's shared module (`lang.MarkStress`; a hyphenated compound is one word, R1.5,
+    so конфере́нц-за́л keeps both marks), leaves out forms the export marks
+    rare (`*`) or that are not Russian letters (notes such as `_устар._`, Latin look-alikes), and reads the review's
+    219 stress, ё and letter-case corrections and 102 removals (surnames, fragments, inflected forms, organisation
+    names) from `server/tools/russianpacks/stress-overrides.tsv`. The review covered a 300-word sample and the 314
+    frequent words without stress; about 2,900 rarer unstressed words stay unmarked, counted in `REPORT.md`, for R4.
+    Reason: §4 (third-party text not rewritten; fixes in a committed file the builder reads).
+18. **A pack version names its inputs**: `openrussian@<export commit>+qinqin@<last commit of the tool>`, so a new
+    review gives a new version while the export pin stays (R2b). Reason: reproducible pins, as `ja-glosses-openjlpt`.
 
 ### R1 builder rulings (2026-12-20, #709)
 
@@ -499,6 +509,39 @@ free; R19, R20 last.
 - **R11.7 For R10 (#711):** the Type mode's layout hint can follow this keyboard's order
   (`readScreenKeyboard(storage, id).order` from `lib/languages/screenKeyboard.ts`, the same `standard`/`phonetic`
   values) once both are in; the component is `ScreenKeyboard` in `lib/ui` and its domain wrapper `AnswerKeyboard`.
+
+### R4 builder rulings (2026-12-20, #717)
+
+- **R4.1 The export's unmarked words take Wiktionary's stress inside `ru-words`**, not in a pack of their own: the
+  `build` command takes `--enwiktionary` and `--dewiktionary`, and a word of several vowels with no mark or ё takes the
+  stress every Wiktionary that has lemmas of its spelling and part of speech gives alike (one stressed form; several
+  or a disagreement leave it unmarked), with the lemma's ё and capital, so its key changes with it. `ru-words` credits
+  Wiktionary when it does, and `stress-filled.tsv` lists every fill. Reason: an entry and its key belong to one pack; a
+  second entry in `ru-words-wiktionary` would show the word twice; `ru-words` is not pinned yet, so no key moves under a
+  learner.
+- **R4.2 One version for the six packs**: `openrussian@<export commit>+kaikki@<download date>+qinqin@<tool commit>`.
+  Reason: `ru-words` (and the keys `openrussian-en`/`-de` use) now depend on the extracts as well.
+- **R4.3 The rules are the teacher review's** (`server/tools/russianpacks/REVIEW.md`, round 4, decisions D1–D29):
+  surnames never fill or add; a name gives its capital only when no common word has that spelling; labelled variant
+  stresses give way; German senses that describe rather than translate, and "diminutive of" senses of a lemma with
+  others, are left out; a word with several Wiktionary stresses gets no meaning; homographs the export lacks are added
+  as their own words; every new noun has its animacy; the build stops if a new word repeats an export word.
+- **R4.4 Before the six packs are pinned, a teacher reads the whole first `stress-filled.tsv`** (D29) and the review
+  lines of `gaps.tsv`; corrections go into `stress-overrides.tsv`. Reason: the rules were reviewed on hand-made data
+  (kaikki.org is not reachable from the cloud); the first real build is where a rule's mistake would show.
+- **R4.5 No form lines, so no project-written Russian.** Inflected-form pages are left out (the form index, R3 #716,
+  leads forms to lemmas); the packs carry only Wiktionary's own text and the project's choice of it. Reason: plan R4's
+  "form-line gloss" review is then not needed.
+- **R4.6 The #558 dump reader is not built** (ruling 8.3's fallback): both extracts carry every field the build reads
+  (English canonical forms and German hyphenation for the stress, tags, table forms, senses), and `REPORT.md` counts per
+  extract the heads with a stress, with grammar and with tables, so a missing field shows in the first build. Reason:
+  no code for a case that may not come.
+- **R4.7 `gaps.tsv` takes "frequent" from the export's order** (each file lists its words most frequent first): the
+  first 2,000 of each. R5a's `ru-frequency` can replace it. AI-written meanings for the gaps stay out of scope (§7)
+  unless the owner agrees.
+- **R4.8 Not done here:** correcting the export's parts of speech (ах, тут, уж filed as nouns): it changes keys and
+  tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
+  (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
 
 ## 9. Owner answers (2026-12-20)
 

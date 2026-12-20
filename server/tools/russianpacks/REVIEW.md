@@ -1,0 +1,127 @@
+# Russian words: teacher review notes (#710)
+
+The stress `ru-words` shows comes from OpenRussian's export (CC BY-SA 4.0), converted by this tool
+(`stress.go`: an apostrophe after the stressed vowel becomes U+0301; ё and one-vowel words get no mark; a hyphenated
+compound keeps two marks; ё is put back where the export's bare and accented columns disagree only in е/ё). The
+export's text is never edited: the review's corrections and removals are in `stress-overrides.tsv`, which the build
+reads. **Reviewed by agents acting as native-speaker teachers of Russian, not yet by a person** (`humanReviewed` would
+be `false`; `ru-words`' notice says so). The owner reviews in use (plan §6).
+
+## Who reviewed
+
+Two teachers, independently, and an adjudicator who saw both reviews and the builder's hard facts (`claude -p --effort
+high`, no tools; plan §4):
+
+- `ru-teacher-1`: a native Russian speaker from Moscow, fifteen years teaching РКИ to adults, ТРКИ A1–B1, strict about
+  stress, ё and natural register;
+- `ru-teacher-2`: a native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian to
+  German- and English-speaking adults and writes graded readers;
+- `ru-adjudicator`: the head of an РКИ department.
+
+## Round 1 (2026-12-20): the stress conversion on 300 headwords
+
+The sample: the 60 most frequent nouns, 50 verbs, 40 adjectives and 50 other words of the export (its own order), 50
+words with ё, 40 words that keep two marks, and 10 words the export gives no stress for. Every stressed form was
+checked against the modern orthoepic norm, with ё, letter case and two-mark compounds.
+
+- **Both teachers found the conversion right** for the 200 frequent words, the 50 ё words and 39 of the 40 two-mark
+  compounds; the adjudicator checked the remaining 289 lines and agreed.
+- **Applied (11 lines):** слесарь-водопроводчик → сле́сарь-водопрово́дчик (the export stresses водопро́водчик, a
+  common error); the export's lower-case, unstressed proper names → Аме́рика, Коре́я, Кита́й, Сиби́рь; лежа → лёжа;
+  мерседес → мерседе́с (the car, lower case); оон → ОО́Н; мгновенье → мгнове́нье. Left out: никитина (a surname),
+  пина (not a Russian word).
+- **Not applied:** чём as its own headword (the form index, #716, leads it to что; its stress is right).
+- **No action:** a hyphenated compound keeps a one-vowel part's mark (за́л, жу́к, са́нкт): the contract says a compound
+  is one word.
+- **Follow-ups:** show only the main stress of a two-mark compound at A1–A2 (the display item, #719); the export's
+  parts of speech (тут, уж as nouns, как as an adjective, лёжа as a noun) and variant labels (мгнове́ние before
+  мгнове́нье) go to the Wiktionary fill-in (#717) or a later overrides column; ту́т ("mulberry") and у́ж ("grass snake")
+  are real nouns whose frequency belongs to the adverb and the particle (the frequency item, #715).
+- **Blocking, then resolved in round 2:** all 10 sampled words without stress were faulty, so the adjudicator asked
+  for the frequent part of that group to get the same pass before the pack reaches learners.
+
+## Round 2 (2026-12-20): the frequent words without stress
+
+The 314 words among the 2,000 most frequent of each part of speech (export order) that have several vowels and no
+stress or ё, each with the export's English and German meanings. For each line the teachers gave the stressed form (ё
+written out, letter case corrected) or "remove".
+
+- **The teachers agreed on 307 of 314 lines.** The adjudicator decided the 7 others (мемуар removed: a rare singular,
+  learners meet мемуа́ры; насторо́женно, the first form of the dictionaries; рао removed: an organisation name; сломя
+  removed: a gerund; мудрёно: the adverb of мудрёный, as the glosses say; жуткова́то; местно removed: a fragment) and
+  overruled 3 agreed lines (плавной removed: the text form is пла́вной of пла́вный; каролина and филькин removed: a
+  place-name fragment and a surname).
+- **Result:** 214 words gained their stress (or ё, or a capital: Аме́рика, Кита́й; four of them already in round 1),
+  100 were left out (surnames, first names, fragments such as северо and военно, inflected forms such as сего,
+  organisation names, misspellings). With round 1: **219 corrections and 102 removals**, all in
+  `stress-overrides.tsv` with their reasons.
+- **Blocking left: none.**
+- **Notes:** налито́й is stressed right, but the export's glosses ("gegossen, eingeschenkt") belong to the participle
+  нали́тый (a meaning-pack question, left as the export's); the Wiktionary fill-in (#717) must not bring back the words
+  removed here for what they are (surnames, fragments, inflected forms, organisation names), only add stress to the
+  words still without it. About 2,900 rarer words of several vowels still have no stress; each build's `REPORT.md`
+  counts them.
+
+## Round 3 (2026-12-20): the pronouns and labels of the tables
+
+The pronouns the app writes before a Russian conjugation's rows (я, ты, он/она́/оно́, мы, вы, они́; the past's он, она́,
+оно́, они́; "(ты)" and "(вы)" after the imperative, `apps/web/src/lib/entry/inflection.ts`) and the new labels in
+English, German and Japanese. Both teachers: correct, as A1–B1 textbooks show them. **Blocking left: none.**
+Follow-ups for the word page (#721): a note under the Past table that the past agrees in gender and number (я сказа́л,
+я сказа́ла), and one on imperfective pages that the future is бу́ду + infinitive (the export has no compound future).
+
+## Round 4 (2026-12-20): the Wiktionary fill-ins (#717)
+
+What was reviewed: the rules by which the build takes stress, meanings and new words from English and German Wiktionary
+(kaikki.org's extracts), and their output on the test sample (`testdata/kaikki/`, hand-made lines in the extracts'
+formats, with real OpenRussian lines). Wiktionary's text is never rewritten; the rules only decide which entry belongs
+to which word. The real extracts are reached by the `russian-packs` workflow only, so the real output is read later
+(below). Same two teachers and adjudicator; the adjudicator saw the builder's hard facts (the sample's Wiktionary lines
+are hand-made; Wiktionary's glosses may be left out, reordered or have their own labels quoted, never edited; the app
+reads tables in contract order; a word without a meaning in the learner's language already shows "No meaning in
+English yet", ruling 8.15).
+
+- **Both teachers found every stress, ё and capital of the sample right** (Варша́ва, заве́дующая, Кишинёв,
+  теплопрозра́чность, безнадёжно, да́бы, проща́ние, пылесо́с, пропылесо́сить with пропылесо́шу, дождли́вый, сосу́лька with
+  сосу́лек), and every table right (the inanimate-then-animate accusative, the short forms, the perfective future).
+- **Applied (29 decisions, D1–D29; the code names them):**
+  - D1 both Wiktionaries are asked for every word, and a fill needs every one that has lemmas to give the same single
+    stressed form; D2 marks are cleaned the same way as the export's, and stress is read from the headword only, never
+    the IPA; D10 across parts of speech every lemma must agree.
+  - D3 surnames are never a candidate; such words are listed for removal (`gaps.tsv`, `surname`).
+  - D4 a fill whose export meaning shares no word with Wiktionary's is tagged `mismatch`; D5–D7 every line of
+    `stress-filled.tsv` names its kinds (`ё`, `proper`, `two-marks`, `de`, `other-pos`, `mismatch`) and shows the
+    export's meanings and Wiktionary's; D6 a name gives its capital only when no Wiktionary has a common word of that
+    spelling and the export's English meaning, if any, is a name too (во́лга, ве́ра stay lower case).
+  - D8 a labelled variant (dated, colloquial …) gives way to the unlabelled stress; only unlabelled variants keep two
+    marks; variants in е and ё leave the word unmarked. D9 **феноме́н** (the teachers disagreed: фено́мен or феноме́н;
+    the adjudicator: dictionaries give феноме́н first) is a correction in `stress-overrides.tsv`.
+  - D12 German senses that describe rather than translate (more than four words, brackets and sich, jemand, etwas
+    aside) are left out, the word listed as `definition`; D13 German Wiktionary's labels are quoted in front of its gloss
+    (English Wiktionary's raw glosses already carry theirs); D14 "diminutive of …" senses are left out when the lemma
+    has others, kept and listed (`diminutive-only`) when they are all it has; D15 a word of unknown stress that the
+    Wiktionaries give several stresses for gets no meaning from them (`homographs` when one Wiktionary has separate
+    lemmas, `stress-conflict` when the two disagree).
+  - D17 lemmas whose every sense is obsolete, archaic, dialectal, vulgar, offensive or slang are not added; D18 the
+    build stops if a new word would repeat an export word; D19 (the teachers disagreed; teacher 2's view decided)
+    homographs the export lacks are added as their own words (атла́с next to а́тлас), listed as `homograph-added`; D20
+    every new noun has its animacy (from Wiktionary's tags or its own table), else it is left out; D22 a defective verb
+    keeps no future table; D23 the poetic -ою/-ею is left out where the cell has -ой/-ей.
+  - D27 `gaps.tsv` lists, with a reason, the frequent words without a meaning and everything the next review reads.
+- **Not applied, and why:** a note such as "also: фено́мен, colloq." (project text with no field for it); labelling
+  each homograph's meanings (composes project text; such words get none); cutting a gloss after its colon, and the
+  wording notes on сыскной, "to hoover" and Wärmedurchlässigkeit (Wiktionary's text is not edited); leaving out
+  words without a meaning in the learner's language (ruling 8.15 and owner decision 5 already cover them);
+  дождли́вейший (correct Russian); a link from прощанье to проща́ние (listed as `alternative-form` for now).
+- **Rounds 5 and 6 (the adjudicator, after the changes):** every blocking decision met but D15, whose check was per
+  language (планироваться and сыскной kept an English meaning); it now looks across both Wiktionaries, tested with the
+  real unmarked export line планироваться (Wiktionary's плани́роваться and планирова́ться) since the export has замок only
+  with its stress. D18 (letter case ignored, е = ё for an export word of unknown stress) has a unit test; поднакопи́ть
+  was stressed by the export itself (round 1). The adjudicator's suggested `stress-conflict` reason was applied.
+  **Blocking left: none** (for this code; the reading below is for the pin).
+- **Before the packs are pinned (D29, blocking for the pin, not for this code):** a teacher reads the **whole
+  `stress-filled.tsv` of the first real build** (at most about 2,900 lines; the workflow prints it in its log and
+  uploads it with the report), and the `surname`, `mismatch`, `homograph-added` and `other-pos` lines of `gaps.tsv`.
+  Corrections go into `stress-overrides.tsv` and the build is run again. For later builds: every changed line of the
+  kinds `ё`, `proper`, `two-marks`, `de`, `other-pos` or `mismatch` in full, and a random sample of 300 of the other
+  changed lines (all of them if fewer), split by part of speech; one error in the sample means reading them all.

@@ -58,7 +58,7 @@ export async function offlineDbWith(
 	for (const d of dictionaries) {
 		await writeLines(
 			await db.db(),
-			{ kind: 'dictionary', id: d.id, rev: 1 },
+			{ kind: 'dictionary', id: d.id, rev: 1, language: d.language },
 			decodeChunk(d.lines.map((l) => `${l}\n`).join('')),
 			0
 		);
