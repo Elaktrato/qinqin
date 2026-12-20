@@ -20,6 +20,16 @@
 //     keyed to the ru-words entries;
 //   - REPORT.md: the counts.
 //
+// frequency (R5a, #715; frequency.go) reads the ru-words pack build wrote and
+// FrequencyWords' Russian list and writes ru-frequency, the ranks that give
+// the Top 500/1000/2000 decks:
+//
+//	go run ./tools/russianpacks frequency --words <dir>/ru-words --list ru_full.txt --version <version> --out <dir>
+//
+// build lists first, among words of one written form, the one
+// homograph-order.tsv names (the word a learner means: стать the verb), so
+// that rows naming only the form resolve to it (homographs.go).
+//
 // The teacher review's stress corrections are read from
 // stress-overrides.tsv (REVIEW.md); the export's text is never edited.
 // The russian-packs workflow clones the export and runs build
@@ -49,8 +59,12 @@ func run(args []string, out io.Writer) error {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
-	if cmd != "build" {
-		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+	switch cmd {
+	case "build":
+	case "frequency":
+		return runFrequency(rest, out)
+	default:
+		return fmt.Errorf("unknown command %q\n%s\n%s", cmd, usage, frequencyUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)

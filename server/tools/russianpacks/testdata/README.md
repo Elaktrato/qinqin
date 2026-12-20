@@ -14,3 +14,9 @@ meaning (переборот). `nouns.csv` keeps the export's CRLF line ends; the
 
 `golden/` is what `build` writes for it (`go test ./tools/russianpacks -run Golden -update` rewrites it after a
 deliberate change; read the diff).
+
+`frequency/` is the frequency command's fixture: `ru_list.txt`, a hand-made twenty-line list in FrequencyWords' format
+(lower-case form, a space, a count; no upstream text) whose forms are the sample's words and table forms (люди for
+человек, лет for год, еще and идет written with е for ё, a homograph form замок, a name, junk and two malformed
+lines), `pin.json` (its size and SHA-256) and `stoplist.tsv`. `golden-frequency/` is what `frequency` writes for it
+from the sample's `ru-words` (rewritten by `-run FrequencyGolden -update`).

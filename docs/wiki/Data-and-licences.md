@@ -188,20 +188,31 @@ names, CC BY-SA 4.0):
   ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
 - `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+- `ru-frequency` (language-only, #715): Hermit Dave's FrequencyWords list for Russian (OpenSubtitles 2018, CC BY-SA
+  4.0, at the commit `server/tools/russianpacks/frequency-pin.json` names), each listed form's count added to the
+  `ru-words` words it is a form of (their headwords and table forms). It gives a Russian workspace the Top
+  500/1000/2000 starter decks. A form of several words counts for the established ones (by the counts of the forms
+  that are theirs alone), and a form written with е for ё counts for its ё word only when that is its one known ё
+  spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
+  `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
+  come from the teacher review in `REVIEW.md`.
 
 The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
-against the pin and the licence text), builds the three packs, writes the build report and the `remote-packs.tsv`
-lines (language `ru`; gloss `-` for `ru-words` and `openrussian-en`, `de` for `openrussian-de`) into its summary, and
+against the pin and the licence text), downloads the FrequencyWords list at its pinned commit (checked against its
+size and SHA-256), builds the four packs, writes the build report and the `remote-packs.tsv`
+lines (language `ru`; gloss `-` for `ru-words`, `ru-frequency` and `openrussian-en`, `de` for `openrussian-de`) into
+its summary, and
 uploads the pack folders as `russian-packs` and the zips as `russian-packs-release`. Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
 from `server/` (with a clone at the pinned commit):
 
 ```sh
 go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs
+go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
 ```
 
 ## Local-only packs
