@@ -30,6 +30,8 @@ func TestCommittedPackNotices(t *testing.T) {
 		"zh-grammar":      {"CC BY 4.0", "grammar outline", "not been reviewed by a native speaker"},
 		"ja-grammar":      {"CC BY 4.0", "no grammar list", "not been reviewed by a native speaker"},
 		"de-grammar-hr":   {"CC BY 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},
+		"ru-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "ТРКИ"},
+		"ru-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "ru-grammar"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
 			"0d1d341", "Tatoeba id"},
 		"ja-glosses-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[tanos.co.uk](https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "CC BY-SA 4.0",

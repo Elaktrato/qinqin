@@ -30,7 +30,10 @@ of the speech sidecar in the `speech-engine` workflow; a new dependency with ano
 Tools that only check the code run beside it and are not dependencies: golangci-lint (GPL-3.0, `make lint-go`) is
 fetched at a pinned version with `go run`, never vendored, linked, shipped or listed in `server/go.mod`. The npm lint
 and format tools (Prettier, ESLint and their plugins) are development dependencies in the lockfiles, checked like the
-rest (all MIT).
+rest (all MIT). Mozilla's web-ext (MPL-2.0, with addons-linter), which has the Firefox add-on signed when a release is
+published (`.github/workflows/addon-sign.yml`, #754), is a development dependency of its own lockfile
+(`scripts/addon-sign/`); it runs only in that job and nothing of it goes into the add-on. Its Windows-only `winreg`
+is pinned to 1.2.5 there, whose licence is declared (BSD-2-Clause); 0.0.12 said only "BSD".
 
 The speech sidecar (`speech-engine/`, the natural voice) is MIT; its crates are listed with their licences and licence
 texts in `speech-engine/THIRD-PARTY.md`, generated from `Cargo.lock` by `scripts/speech-third-party.mjs` (the workflow
@@ -74,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.

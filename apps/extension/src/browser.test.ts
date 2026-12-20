@@ -28,6 +28,28 @@ describe('ext', () => {
 	});
 });
 
+describe('webExtension update keys (#754)', () => {
+	it('keeps the switch, the status and Later under their own keys, and tells their changes once per write', async () => {
+		const { fake, browser } = install();
+		const seen: number[] = [];
+		const off = browser.onUpdateChange(() => seen.push(1));
+		await browser.saveUpdateCheck(false);
+		await browser.saveUpdateDismissed('0.15.0');
+		await fake.api.storage.local.set({ updateStatus: { checkedAt: 1, latest: '0.15.0' }, updateCheck: true });
+		await browser.saveEnabled(true);
+		expect(seen).toHaveLength(3);
+		expect(await browser.loadUpdate()).toEqual({
+			check: true,
+			status: { checkedAt: 1, latest: '0.15.0' },
+			dismissed: '0.15.0'
+		});
+		off();
+		await browser.saveUpdateCheck(false);
+		expect(seen).toHaveLength(3);
+		expect(browser.manifest()).toEqual({ version: '0.14.0' });
+	});
+});
+
 describe('webExtension storage', () => {
 	it('keeps the settings and the switch under their own keys in storage.local', async () => {
 		const { fake, browser } = install();
