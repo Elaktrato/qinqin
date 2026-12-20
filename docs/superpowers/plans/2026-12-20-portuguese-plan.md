@@ -425,6 +425,35 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
     mostly Brazilian; a wrong-variant example teaches the wrong norm.
 12. **Bulk third-party text is reviewed where project content uses it** (as Russian 8.11).
 
+### P14 builder rulings (2026-12-20, #740)
+
+- **P14.1 IPA in grammar examples is the optional `reading`**: only where the sound teaches something about the point
+  (à and a, falámos and falamos, têm and tem, -ões and -ães, a linked s), the whole sentence in a broad transcription
+  of Lisbon European Portuguese between slashes, as Wiktionary's phonemic line for Portugal writes words; the builder
+  accepts only that transcription's symbols (`checkIpa`: no spelling letters, capitals, punctuation or ã). Prose quotes
+  sounds between slashes too, because the build forbids square brackets in prose. Reason: the lesson page shows a
+  reading as its own line under the text (with Show/Hide readings), so it never replaces the text, and an IPA line
+  under every example would be noise (ruling 8.1).
+- **P14.2 Portuguese keeps the word-order exercise**: every example states `noOrder`, true when the same words in
+  another order also make a correct sentence or the sentence has fewer than four words; the teachers check each
+  `false`. Reason: unlike Russian (R14.2), Portuguese word order is mostly fixed, and the exercise practises clitic
+  placement (Não me lembro / Lembro-me).
+- **P14.3 `pt-grammar` and `pt-grammar-de` do not name each other as `sameAs`** (as R14.3): the builder only refuses
+  a German lesson the English pack lacks.
+- **P14.4 Tenses and moods by their Portuguese names as used in Portugal** (pretérito perfeito, pretérito imperfeito,
+  pretérito perfeito composto, condicional, conjuntivo), with the English or German term the first time in a lesson;
+  other terms in the explanation language. Reason: the plan's "Portuguese grammar terms as used in Portugal", and the
+  names learners meet in Portuguese materials.
+- **P14.5 Brazilian forms only in the explanation, labelled**; never in an example sentence. A Brazilian form is a
+  wrong choice in an exercise only where it is clearly wrong in European Portuguese in that gap (Me chamo at the start
+  of a sentence), never the gerund (heard in southern Portugal). Reason: §4, ruling 8.7.
+- **P14.6 Key words are dictionary forms** (the infinitive, the masculine singular); lessons that list vocabulary or a
+  whole class of words (pronouns, numbers, question words, days, articles) name none. Reason: R14.5's rule.
+- **P14.7 ≈ A1–A2 first, ≈ B1 in a second PR, the P10 sounds-and-spelling lessons in a third.** Reason: as R14.6.
+- **P14.8 The packs do not need the Portuguese profile (P1, #735).** They import and list for language `pt` today;
+  the Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA reading line draws in a
+  fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs before R0.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings

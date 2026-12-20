@@ -1,5 +1,5 @@
-// Tests of the grammar pack builder (zh-grammar, ja-grammar and de-grammar-hr), on a two-row fixture level (not the
-// real seven levels): node --test scripts/build-grammar-pack.test.mjs
+// Tests of the grammar pack builder (zh-grammar, ja-grammar, de-grammar-hr, the Russian and the Portuguese packs), on
+// a two-row fixture level (not the real seven levels): node --test scripts/build-grammar-pack.test.mjs
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -11,9 +11,12 @@ import {
 	LEVELS,
 	PACKS,
 	PackError,
+	PT_DE_LEVELS,
+	PT_LEVELS,
 	RU_DE_LEVELS,
 	RU_LEVELS,
 	buildGrammarPack,
+	checkIpa,
 	checkStress,
 	wholeWords
 } from './build-grammar-pack.mjs';
@@ -492,4 +495,79 @@ test('the ru-de pack teaches only lessons of ru-grammar, without naming them as 
 	assert.match(missing.error, /l1: ru-grammar has no lesson "l1"/);
 	const unchecked = await ruBuild(ruFragment(), PACKS['ru-de']);
 	assert.match(unchecked.error, /ru-grammar-de: the lessons of ru-grammar are needed/);
+});
+
+// The European Portuguese packs (#740): pt-grammar (English) and pt-grammar-de (German).
+const ptExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Não me chamo Ana.' : 'Chamo-me Ana.',
+	translation: contrast ? 'My name is not Ana.' : 'My name is Ana.',
+	focus: contrast ? 'me chamo' : 'Chamo-me',
+	distractors: contrast ? ['chamo-me', 'chamo me'] : ['Me chamo', 'Chamo'],
+	noOrder: false,
+	contrast,
+	kinds: ['similar', 'clearly-wrong']
+});
+const ptFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [ptExample('l1-1'), ptExample('l1-2'), ptExample('l1-3'), ptExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('PT_LEVELS and PT_DE_LEVELS share their ids, the Portuguese packs have no level badge, and a reading is optional', async () => {
+	assert.deepEqual(
+		PT_LEVELS.map((l) => l.id),
+		PT_DE_LEVELS.map((l) => l.id)
+	);
+	assert.equal(PT_LEVELS[0].id, 'a1');
+	assert.equal(PACKS.pt.dir, 'pt-grammar');
+	assert.equal(PACKS['pt-de'].dir, 'pt-grammar-de');
+	const { error, lessons } = await ruBuild(
+		ptFragment((e) => (e.id === 'l1-1' ? { ...e, reading: '/ˈʃɐmu mɨ ˈɐnɐ/' } : e)),
+		PACKS.pt
+	);
+	assert.equal(error, '');
+	assert.deepEqual(lessons.levels[0].schemeLevels, []);
+	assert.equal(lessons.lessons[0].examples[0].reading, '/ˈʃɐmu mɨ ˈɐnɐ/');
+	assert.equal('reading' in lessons.lessons[0].examples[1], false);
+	assert.equal(lessons.lessons[0].examples[0].noOrder, false);
+	assert.equal('sameAs' in lessons.lessons[0], false);
+});
+
+for (const [name, mutate, message] of [
+	['an IPA reading without slashes', (e) => ({ ...e, reading: 'ˈʃɐmu mɨ ˈɐnɐ' }), /reading: .*between slashes/],
+	['a reading in spelling, not IPA', (e) => ({ ...e, reading: '/chamo-me Ana/' }), /reading: "c" is not a symbol of the Portuguese IPA/],
+	['a capital letter in an IPA reading', (e) => ({ ...e, reading: '/ˈʃɐmu mɨ ˈAnɐ/' }), /reading: "A" is not a symbol/],
+	['an example that does not say whether another word order is correct', ({ noOrder, ...e }) => e, /noOrder: say whether/],
+	['a one-letter gap inside other words', (e) => (e.contrast ? e : { ...e, text: 'O Pedro e a Ana.', focus: 'e', distractors: ['é', 'a'] }), /focus: "e" occurs/]
+]) {
+	test(`the pt pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(ptFragment(mutate), PACKS.pt);
+		assert.match(error, message);
+	});
+}
+
+test('checkIpa accepts nasal vowels, glides, linking and secondary stress', () => {
+	assert.equal(checkIpa('/ɐ̃ ˈmɐ̃w̃/'), '');
+	assert.equal(checkIpa('/uz‿ɐˈmiɡuʃ/'), '');
+	assert.equal(checkIpa('/ˌɐ̃tiˈɡu/'), '');
+	assert.equal(checkIpa('/ˈpɐ̃j̃ʃ/'), '');
+	assert.equal(checkIpa('/ˈpõj̃ʃ/'), '');
+	assert.match(checkIpa('/ˈpão/'), /"ã" is not a symbol/);
+});
+
+test('the pt-de pack teaches only lessons of pt-grammar, without naming them as sameAs', async () => {
+	const { error, lessons } = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['l1']) });
+	assert.equal(error, '');
+	assert.equal('sameAs' in lessons.lessons[0], false);
+	const missing = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['other']) });
+	assert.match(missing.error, /l1: pt-grammar has no lesson "l1"/);
 });
