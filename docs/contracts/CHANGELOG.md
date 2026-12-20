@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Cyrillic faces (contract 230)
+## Cyrillic faces (contract 231)
 
 - **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces
   `sans` and `serif`, and a new face `hand` (Cyrillic handwriting) that takes only `Cyrl`; `kai` and the Latin reading
