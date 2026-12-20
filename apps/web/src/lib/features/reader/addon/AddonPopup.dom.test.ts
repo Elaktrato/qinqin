@@ -25,8 +25,11 @@ const workspaces = () =>
 		headers: { 'content-type': 'application/json' }
 	});
 
-function fakeBrowser(stored: { settings?: unknown; enabled?: unknown }) {
+type Stored = { settings?: unknown; enabled?: unknown; updateStatus?: unknown; manifest?: unknown };
+
+function fakeBrowser(stored: Stored) {
 	const state = { ...stored };
+	let updateListeners: (() => void)[] = [];
 	return {
 		state,
 		browser: {
@@ -42,12 +45,23 @@ function fakeBrowser(stored: { settings?: unknown; enabled?: unknown }) {
 			registerFrame: async () => false,
 			claimFrame: async () => false,
 			pageSettings: async () => undefined,
-			onPageSettingsChange: () => () => undefined
+			onPageSettingsChange: () => () => undefined,
+			loadUpdate: async () => ({ check: undefined, status: state.updateStatus, dismissed: undefined }),
+			saveUpdateCheck: vi.fn(async () => undefined),
+			saveUpdateDismissed: vi.fn(async (_version: string) => {
+				state.updateStatus = undefined;
+				updateListeners.forEach((fn) => fn());
+			}),
+			onUpdateChange: (fn: () => void) => {
+				updateListeners.push(fn);
+				return () => (updateListeners = updateListeners.filter((f) => f !== fn));
+			},
+			manifest: () => state.manifest ?? { version: '0.14.0' }
 		} satisfies AddonBrowser
 	};
 }
 
-async function show(stored: { settings?: unknown; enabled?: unknown }) {
+async function show(stored: Stored) {
 	const fake = fakeBrowser(stored);
 	const model = new PopupModel({
 		browser: fake.browser,
@@ -55,6 +69,7 @@ async function show(stored: { settings?: unknown; enabled?: unknown }) {
 	});
 	const view = render(AddonPopup, { props: { model } });
 	await model.load();
+	await model.update.load();
 	return { ...fake, model, view };
 }
 
@@ -123,5 +138,32 @@ describe('AddonPopup', () => {
 		await show({ settings: { ...SET_UP, trigger: 'alt' }, enabled: false });
 		expect(await screen.findByRole('switch', { name: 'Wörter nachschlagen' })).toBeTruthy();
 		expect(screen.getByText('Das Nachschlagen ist auf allen Seiten ausgeschaltet.')).toBeTruthy();
+	});
+
+	// #754: the update notice, a calm line under the head, in a Chromium browser.
+	it('a newer release: one line, the two steps, the release page and Later', async () => {
+		const { browser } = await show({ settings: SET_UP, updateStatus: { checkedAt: 1, latest: '0.15.0' } });
+		const notice = await screen.findByRole('region', { name: 'Version 0.15.0 is available.' });
+		expect(within(notice).getByText(/unzip it into the add-on's folder over the old files/)).toBeTruthy();
+		await fireEvent.click(within(notice).getByRole('button', { name: 'Release page' }));
+		expect(browser.openTab).toHaveBeenCalledWith('https://github.com/Elaktrato/qinqin/releases/tag/v0.15.0');
+		await fireEvent.click(within(notice).getByRole('button', { name: 'Later' }));
+		expect(browser.saveUpdateDismissed).toHaveBeenCalledWith('0.15.0');
+	});
+
+	it('shows the notice before the add-on is set up too, and never in Firefox', async () => {
+		await show({ updateStatus: { checkedAt: 1, latest: '0.15.0' } });
+		expect(await screen.findByText('Version 0.15.0 is available.')).toBeTruthy();
+		cleanup();
+		await show({
+			settings: SET_UP,
+			updateStatus: { checkedAt: 1, latest: '0.15.0' },
+			manifest: {
+				version: '0.14.0',
+				browser_specific_settings: { gecko: { update_url: 'https://x.example/u.json' } }
+			}
+		});
+		await screen.findByRole('switch', { name: 'Look up words' });
+		expect(screen.queryByText(/is available/)).toBeNull();
 	});
 });
