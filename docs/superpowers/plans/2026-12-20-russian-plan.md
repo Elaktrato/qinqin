@@ -414,6 +414,17 @@ free; R19, R20 last.
     if OpenCorpora's statement at pin time is not BY-SA, it ships OpenRussian's forms alone. Sentence packs follow
     the one-pair rule (`ru-sentences-tatoeba-de` states `de`). Details and reasons: `docs/sources.md`, "Russian",
     Rulings R0.1–R0.3.
+13. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic forms are their own practice mode, **Italic** (event mode
+    `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; the italic letter is drawn with
+    `--font-cyrillic-italic` (#713 sets it) and a serif italic until then (Cyrillic serif italics draw т as m; sans
+    italics are often only slanted); no handwriting face is pinned, so the mode shows italics. (b) The trainer's
+    content text is per language (`{"en", "de"}`): explanations follow the interface language (as course titles do),
+    a word's gloss follows the workspace's meaning language (the gloss language of its first dictionary in the
+    person's order, else the interface language). (c) The phonetic layout is a per-device choice per workspace
+    (localStorage), naming a key only where ЯВЕРТЫ-type layouts agree; R11's keyboard may take the choice over.
+    (d) Transliteration letter by letter with an acute on the stressed vowel; Ъ and Ь labelled `"` and `'`; the
+    hard/soft syllables write softness as ʲ. (e) Key hints name US keys, with a line for QWERTZ and JIS. Reasons:
+    calmer screens, one rule per thing, the reviewers' findings (`scripts/data/REVIEW.md`).
 
 ## 9. Owner answers (2026-12-20)
 
