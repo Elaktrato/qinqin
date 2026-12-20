@@ -6,16 +6,23 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.CookieHandler;
 import java.net.HttpURLConnection;
+import java.net.URI;
 import java.net.URL;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 
 /**
  * The updater's requests (#731), plain java.net. Every address is checked before it is asked (`Allow`), redirects are
  * followed by hand (at most three, each checked; none for the release answer), no cache, only the headers given (the
- * fixed user agent): no cookie, no token. What is read is limited: a text to its maximum, a file to exactly the size
+ * fixed user agent), no token, and no cookie: java.net hands the WebView's cookies to every request through the
+ * process's default CookieHandler (Capacitor's), so the updater's threads go through NoCookies, which neither sends nor
+ * keeps any while every other request of the app keeps its cookies (the emulator suite saw the server's session cookie
+ * go to a release feed on the same host name). What is read is limited: a text to its maximum, a file to exactly the size
  * GitHub named, hashed with SHA-256 while it is written and deleted when anything is refused.
  */
 final class Fetch {
@@ -51,8 +58,51 @@ final class Fetch {
 
     private Fetch() {}
 
+    /** The default CookieHandler, wrapped: nothing in or out on a thread inside Fetch, the wrapped one elsewhere. */
+    static final class NoCookies extends CookieHandler {
+        private static final ThreadLocal<Boolean> INSIDE = new ThreadLocal<>();
+        private final CookieHandler inner;
+
+        NoCookies(CookieHandler inner) {
+            this.inner = inner;
+        }
+
+        @Override
+        public Map<String, List<String>> get(URI uri, Map<String, List<String>> headers) throws IOException {
+            if (Boolean.TRUE.equals(INSIDE.get()) || inner == null) return Collections.emptyMap();
+            return inner.get(uri, headers);
+        }
+
+        @Override
+        public void put(URI uri, Map<String, List<String>> headers) throws IOException {
+            if (!Boolean.TRUE.equals(INSIDE.get()) && inner != null) inner.put(uri, headers);
+        }
+
+        /** Runs `call` on this thread with no cookie, putting the wrapper in place first when it is not. */
+        static <T> T without(IoCall<T> call) throws IOException {
+            synchronized (NoCookies.class) {
+                CookieHandler current = CookieHandler.getDefault();
+                if (!(current instanceof NoCookies)) CookieHandler.setDefault(new NoCookies(current));
+            }
+            INSIDE.set(Boolean.TRUE);
+            try {
+                return call.run();
+            } finally {
+                INSIDE.remove();
+            }
+        }
+    }
+
+    interface IoCall<T> {
+        T run() throws IOException;
+    }
+
     /** GET `url` (no redirect) and read at most `max` bytes of a 200 answer. */
     static byte[] text(String url, Allow allow, int max, Map<String, String> headers) throws IOException {
+        return NoCookies.without(() -> readText(url, allow, max, headers));
+    }
+
+    private static byte[] readText(String url, Allow allow, int max, Map<String, String> headers) throws IOException {
         HttpURLConnection c = open(new URL(url), allow, headers);
         try {
             int status = c.getResponseCode();
@@ -82,7 +132,7 @@ final class Fetch {
     static String file(String url, Allow allow, long size, File out, Map<String, String> headers, Progress progress) throws IOException {
         boolean ok = false;
         try {
-            String hash = download(new URL(url), allow, size, out, headers, progress);
+            String hash = NoCookies.without(() -> download(new URL(url), allow, size, out, headers, progress));
             ok = true;
             return hash;
         } finally {

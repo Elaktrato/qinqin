@@ -148,6 +148,41 @@ public class FetchTest {
         assertTrue(cookies.isEmpty());
     }
 
+    /**
+     * The app's WebView cookies reach java.net through a default CookieHandler (Capacitor's): the emulator suite saw the
+     * server's session cookie go to the release feed on the same host name. The updater sends and keeps no cookie, and
+     * every other request of the process still gets them.
+     */
+    @Test
+    public void sendsNoCookieAndKeepsNone() throws Exception {
+        java.net.CookieHandler before = java.net.CookieHandler.getDefault();
+        List<String> stored = Collections.synchronizedList(new ArrayList<>());
+        java.net.CookieHandler.setDefault(new java.net.CookieHandler() {
+            @Override
+            public Map<String, List<String>> get(java.net.URI uri, Map<String, List<String>> headers) {
+                return Collections.singletonMap("Cookie", Collections.singletonList("qinqin_session=secret"));
+            }
+
+            @Override
+            public void put(java.net.URI uri, Map<String, List<String>> headers) {
+                stored.add(uri.toString());
+            }
+        });
+        try {
+            Fetch.text(base + "/feed", local(), 1024, headers());
+            Fetch.file(base + "/hop1", local(), APK.length, new File(dir, "a.apk"), headers());
+            assertTrue("cookies sent: " + cookies, cookies.isEmpty());
+            assertTrue("cookies kept: " + stored, stored.isEmpty());
+            // Any other request of the app (the WebView's own server check) still has them.
+            java.net.HttpURLConnection other = (java.net.HttpURLConnection) new java.net.URL(base + "/feed").openConnection();
+            assertEquals(200, other.getResponseCode());
+            other.disconnect();
+            assertEquals(Collections.singletonList("qinqin_session=secret"), cookies);
+        } finally {
+            java.net.CookieHandler.setDefault(before);
+        }
+    }
+
     @Test
     public void refusesALongTextAndAnError() throws Exception {
         refused(() -> Fetch.text(base + "/big", local(), 1024, headers()), "tooLarge");

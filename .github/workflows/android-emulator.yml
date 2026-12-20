@@ -262,7 +262,7 @@ jobs:
           ./gradlew --no-daemon -PqinqinUpdater=off :app:processReleaseMainManifest :app:compileReleaseJavaWithJavac
           manifest=$(find app/build/intermediates -path '*merged_manifest*release*' -name AndroidManifest.xml | head -1)
           [ -n "$manifest" ] || { echo "::error::no merged release manifest"; exit 1; }
-          if grep -Eq 'REQUEST_INSTALL_PACKAGES|InstallReceiver' "$manifest"; then
+          if grep -En 'REQUEST_INSTALL_PACKAGES|InstallReceiver' "$manifest"; then
             echo "::error::the store build's manifest names the updater ($manifest)"; exit 1
           fi
           if find app/build/intermediates/javac/release -path '*qinqin/shell/update*' | grep -q .; then

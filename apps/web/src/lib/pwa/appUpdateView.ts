@@ -38,8 +38,7 @@ export function plainNotes(notes: string): string[] {
 		.split(/\r?\n/)
 		.map((line) =>
 			line
-				.replace(/<[^<>]*>/g, '')
-				.replace(/[<>]/g, '')
+				.replace(/<[^<>]*>|[<>]/g, '')
 				.replace(/^\s*#{1,6}\s+/, '')
 				.replace(/^\s*[-*+]\s+/, '• ')
 				.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')

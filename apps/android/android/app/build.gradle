@@ -17,6 +17,7 @@ def pkg = new groovy.json.JsonSlurper().parse(file('../../package.json'))
 // The app's updater (#731, src/updater/): on unless the build is made with -PqinqinUpdater=off (a Play Store or F-Droid
 // build), which leaves out its code, its tests, the REQUEST_INSTALL_PACKAGES permission and its receiver.
 def updaterOn = (findProperty('qinqinUpdater') ?: 'on').toString() != 'off'
+logger.lifecycle("qinqin: the app updater is ${updaterOn ? 'on' : 'off (-PqinqinUpdater=off)'}")
 // The project's release certificate (apps/android/release-fingerprint.txt): the updater runs only in an app signed with
 // it. '#' lines are comments; anything but one SHA-256 fingerprint leaves it empty (the updater then never runs).
 def releasePin = ''
