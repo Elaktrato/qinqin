@@ -1,0 +1,9 @@
+{
+	"entries": [
+		{ "written": "café", "kind": "word", "glosses": ["coffee"] },
+		{ "written": "ação", "kind": "word", "glosses": ["action"] },
+		{ "written": "avó", "kind": "word", "glosses": ["grandmother"] },
+		{ "written": "avô", "kind": "word", "glosses": ["grandfather"] },
+		{ "written": "livro", "kind": "word", "glosses": ["book"] }
+	]
+}

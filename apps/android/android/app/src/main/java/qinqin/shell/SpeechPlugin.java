@@ -112,8 +112,8 @@ public class SpeechPlugin extends Plugin {
     private Locale pick(TextToSpeech engine, String lang) {
         String tag = voices.pick(lang, t -> {
             int r = engine.isLanguageAvailable(Locale.forLanguageTag(t));
-            return r == TextToSpeech.LANG_AVAILABLE || r == TextToSpeech.LANG_COUNTRY_AVAILABLE
-                || r == TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE;
+            boolean country = r == TextToSpeech.LANG_COUNTRY_AVAILABLE || r == TextToSpeech.LANG_COUNTRY_VAR_AVAILABLE;
+            return country || (r == TextToSpeech.LANG_AVAILABLE && !SpeechLangs.needsCountry(t));
         });
         return tag == null ? null : Locale.forLanguageTag(tag);
     }

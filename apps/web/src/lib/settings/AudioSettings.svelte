@@ -10,7 +10,7 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { aiVoiceSample } from '#lib/audio/aiVoice.ts';
 	import type { NaturalVoice } from '#lib/audio/naturalVoice.svelte.ts';
-	import { naturalClip, type Player } from '#lib/audio/player.ts';
+	import { naturalClip, otherVariantTag, otherVariantVoice, taughtRegion, type Player } from '#lib/audio/player.ts';
 	import {
 		AUDIO_AUTOPLAY_KEY,
 		AUDIO_DEVICE_VOICE_KEY,
@@ -22,7 +22,7 @@
 	} from '#lib/audio/settings.ts';
 	import { onMount } from 'svelte';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { openVoiceSettings, probeVoice, nativeSpeech } from '#lib/native/speech.ts';
+	import { openVoiceSettings, probeVoice, nativeSpeech, voiceTag } from '#lib/native/speech.ts';
 	import Section from '#lib/ui/Section.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import RadioList from '#lib/ui/RadioList.svelte';
@@ -60,15 +60,37 @@
 	// Japanese voice installed: say so, with where to fix it. Nothing is asked in a browser.
 	// Asked again when the learner comes back from the system's voice settings (#594): a voice installed there shows.
 	let missing = $state<string[]>([]);
+	// Portuguese (#735, plan ruling 8.9): the device voice that would speak is Brazilian, not the European Portuguese
+	// taught. It still speaks (silence would be worse), and this says so.
+	let otherVariant = $state(false);
 	async function checkVoices(): Promise<void> {
-		if (nativeSpeech() === null) return;
+		if (nativeSpeech() === null) {
+			checkBrowserVoices();
+			return;
+		}
 		const out: string[] = [];
-		for (const lang of ['zh', 'ja']) if ((await probeVoice(lang)) === 'missing') out.push(lang);
+		// Chinese and Japanese always; a language that teaches one country's variety (Portuguese) when it is the workspace's.
+		const asked = taughtRegion(language) === undefined ? ['zh', 'ja'] : ['zh', 'ja', language];
+		for (const lang of asked) if ((await probeVoice(lang)) === 'missing') out.push(lang);
 		missing = out;
+		otherVariant =
+			language !== '' &&
+			taughtRegion(language) !== undefined &&
+			(await probeVoice(language)) === 'ok' &&
+			otherVariantTag(language, voiceTag(language) ?? '');
+	}
+	/** In a browser, the page's voices answer (they may arrive after the first ask: voiceschanged). */
+	function checkBrowserVoices(): void {
+		const synth = typeof speechSynthesis === 'undefined' ? null : speechSynthesis;
+		otherVariant = synth !== null && language !== '' && otherVariantVoice(language, synth.getVoices());
 	}
 	onMount(() => {
 		void natural?.getSpeechStatus();
 		void checkVoices();
+		if (nativeSpeech() !== null || typeof speechSynthesis === 'undefined') return;
+		const synth = speechSynthesis;
+		synth.addEventListener?.('voiceschanged', checkBrowserVoices);
+		return () => synth.removeEventListener?.('voiceschanged', checkBrowserVoices);
 	});
 
 	// The natural voice: shown only while the server offers it for this language (GET /api/speech).
@@ -163,6 +185,9 @@
 		{#each missing as lang (lang)}
 			<p class="hint" role="status">{t('settings.audio.voiceMissing', { language: languageLabel(lang) })}</p>
 		{/each}
+		{#if otherVariant}
+			<p class="hint" role="status">{t('settings.audio.voiceBrazilianOnly')}</p>
+		{/if}
 		{#if missing.length > 0}
 			<p>
 				<Button onclick={() => void openVoiceSettings({ onReturn: () => void checkVoices() })}>
