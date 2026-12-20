@@ -277,7 +277,7 @@
         ],
         "body": [
           "You already know the future with бу́ду: я бу́ду рабо́тать (I will work, I will be working). It works only with imperfective verbs. A perfective verb has no present tense, so the endings other verbs use for the present give it a future meaning: я прочита́ю, ты прочита́ешь, они́ прочита́ют (I will read it, I will finish reading it). The endings are the ones you know from the present: сде́лать (to do) gives я сде́лаю, мы сде́лаем; написа́ть gives я напишу́, ты напи́шешь; позвони́ть gives я позвоню́, ты позвони́шь; купи́ть gives я куплю́, ты ку́пишь.",
-          "Choose бу́ду + imperfective when you see the action as a process, as something that will go on for a while, or as something you will do again and again: За́втра я бу́ду весь день отдыха́ть (Tomorrow I'll be relaxing all day). Ле́том я бу́ду ка́ждый день пла́вать (In the summer I'll swim every day). Choose the perfective when you promise or plan one complete action with a result: Я позвоню́ тебе́ ве́чером (I'll call you this evening). Я куплю́ хлеб (I'll buy some bread). Questions about when something will be done usually take the perfective: Когда́ ты сде́лаешь дома́шнее зада́ние? (When will you get your homework done?)",
+          "Choose бу́ду + imperfective when you see the action as a process, as something that will go on for a while, or as something you will do again and again: За́втра я бу́ду весь день отдыха́ть (Tomorrow I'll be relaxing all day). Ле́том я бу́ду ка́ждый день пла́вать (In the summer I'll swim every day). Use it too when you simply say what you will be doing, without thinking about a result: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (What are you doing this evening? — I'm going to watch a film). Choose the perfective when you promise or plan one complete action with a result: Я позвоню́ тебе́ ве́чером (I'll call you this evening). Я куплю́ хлеб (I'll buy some bread). Questions about when something will be done usually take the perfective: Когда́ ты сде́лаешь дома́шнее зада́ние? (When will you get your homework done?)",
           "English 'will' covers both, so learners say бу́ду прочита́ть or бу́ду сказа́ть. That is always wrong: бу́ду never goes with a perfective infinitive. The other trap: прочита́ю looks like a present tense, but it means 'I will read'; for what you are doing now you need the imperfective, я чита́ю. Compare the contrast pair: Весь ве́чер я бу́ду писа́ть письмо́ (I'll be writing a letter all evening: the process, maybe without finishing) and За́втра я напишу́ тебе́ письмо́ (I'll write you a letter tomorrow, and it will be done). Both are correct; they answer different questions: what will you be doing? and will it get done?"
         ],
         "examples": [
@@ -509,8 +509,8 @@
             "focus": "купить",
             "distractors": [
               "куплю",
-              "купил",
-              "купит"
+              "покупаю",
+              "купил"
             ],
             "noOrder": true,
             "contrast": false,
@@ -657,7 +657,7 @@
             "focus": "Садитесь",
             "distractors": [
               "Садятся",
-              "Садиться",
+              "Садишься",
               "Садились"
             ],
             "noOrder": true,
@@ -709,13 +709,13 @@
         "examples": [
           {
             "id": "a2-idti-hodit-1",
-            "text": "Сейчас я иду на работу.",
-            "reading": "Сейча́с я иду́ на рабо́ту.",
-            "translation": "I'm on my way to work now.",
+            "text": "Не могу говорить, я иду на работу.",
+            "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+            "translation": "I can't talk, I'm on my way to work.",
             "focus": "иду",
             "distractors": [
-              "идёшь",
-              "идут",
+              "хожу",
+              "идёт",
               "идти"
             ],
             "noOrder": true,

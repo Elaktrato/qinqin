@@ -598,14 +598,14 @@
         "id": "a1-numbers",
         "level": "a1",
         "title": "Numbers with nouns: оди́н, два, пять",
-        "summary": "After a number, a Russian noun changes its form. Оди́н agrees like an adjective, два, три, четы́ре take the genitive singular, and пять to два́дцать take the genitive plural. In bigger numbers the last word decides. You need this for counting and for prices.",
+        "summary": "After a number, a Russian noun often changes its form. Оди́н agrees like an adjective, два, три, четы́ре take the genitive singular, and пять to два́дцать take the genitive plural.",
         "pattern": [
           "оди́н брат / одна́ сестра́ / одно́ окно́",
           "два (две), три, четы́ре (also 22, 23, 24 …, but not 12–14) + genitive singular: два бра́та, две сестры́",
           "пять to два́дцать (including 11–14), and numbers ending in 0 or 5–9 + genitive plural: пять бра́тьев, пять лет"
         ],
         "body": [
-          "The number оди́н (one) behaves like an adjective: it agrees with the noun in gender. You say оди́н брат (one brother), одна́ сестра́ (one sister) and одно́ окно́ (one window), and the noun stays in the nominative. Two also has two forms: два for masculine and neuter nouns (два бра́та, два окна́) and две for feminine ones (две сестры́). Numbers that end in one, such as два́дцать оди́н, follow оди́н, and the noun stays in the nominative singular: два́дцать одна́ кни́га (twenty-one books). The teens are different: оди́ннадцать to четы́рнадцать (11–14) do not follow оди́н or два but take the genitive plural like пять: двена́дцать часо́в.",
+          "The number оди́н (one) behaves like an adjective: it agrees with the noun in gender. You say оди́н брат (one brother), одна́ сестра́ (one sister) and одно́ окно́ (one window), and the noun stays in the nominative. Two also has two forms: два for masculine and neuter nouns (два бра́та, два окна́) and две for feminine ones (две сестры́). Numbers that end in one, such as два́дцать оди́н, follow оди́н, and the noun stays in the nominative singular: два́дцать одна́ кни́га (twenty-one books). The teens are different: оди́ннадцать to четы́рнадцать (11–14) do not follow оди́н, два, три or четы́ре; they work like пять, which you will see below: двена́дцать часо́в.",
           "After два, три and четы́ре (two, three, four) the noun takes the genitive singular. For masculine and neuter nouns that is usually -а or -я: два бра́та, три стола́, четы́ре окна́. Feminine nouns change -а to -ы (but to -и after г, к, х, ж, ш, ч, щ), and -я or -ь to -и: три кни́ги, четы́ре ла́мпы, две неде́ли, две тетра́ди. From пять (five) to два́дцать (twenty), and after round numbers like три́дцать or сто, the noun takes the genitive plural, which often ends in -ов or -ей or has no ending at all: пять столо́в, шесть рубле́й, семь книг. Two common words are irregular after пять: год (year) becomes лет (два го́да, but пять лет), and челове́к (person) stays челове́к (пять челове́к), although after два, три and четы́ре it is regular: два челове́ка. For bigger numbers only the last word counts: два́дцать два бра́та, but два́дцать пять лет.",
           "To ask a price, say Ско́лько сто́ит? (How much is it?) for one thing and Ско́лько сто́ят? for several things. The answer uses the same rules with рубль (rouble): оди́н рубль, два рубля́, пять рубле́й. The most common mistake is to treat every number like English and always use a plural after it. In Russian the form depends on the number: after два the noun is in the genitive singular (два стола́, not два стол or два столы́), but after пять it is in the genitive plural (пять столо́в). The contrast example В ко́мнате пять столо́в shows this: стола́ would be right after два, три or четы́ре, but not after пять."
         ],
@@ -717,13 +717,14 @@
           },
           {
             "id": "a1-numbers-7",
-            "text": "Сколько стоят яблоки?",
-            "reading": "Ско́лько сто́ят я́блоки?",
-            "translation": "How much are the apples?",
-            "focus": "стоят",
+            "text": "Сколько стоят три яблока?",
+            "reading": "Ско́лько сто́ят три я́блока?",
+            "translation": "How much do three apples cost?",
+            "focus": "яблока",
             "distractors": [
-              "стоит",
-              "стою"
+              "яблоко",
+              "яблоки",
+              "яблок"
             ],
             "noOrder": true,
             "contrast": false,
@@ -751,7 +752,7 @@
         "body": [
           "To ask the time, say Кото́рый час? (What time is it?). In everyday speech you will also hear Ско́лько сейча́с вре́мени? (literally 'How much time is it now?'), which means the same. The answer uses the number rules from the last lesson with the word час (hour): час (one o'clock, usually without оди́н), два, три, четы́ре часа́, and пять, шесть … двена́дцать часо́в. Note the stress: after два, три and четы́ре it is часа́ (два часа́), with the stress on the ending. Сейча́с (now) often starts the answer: Сейча́с три часа́ (It's three o'clock). Minutes follow the same rules: пять мину́т, две мину́ты.",
           "To say on which day or at what time something happens (когда́? when?), use в with the accusative. The masculine and neuter days do not change, but the feminine ones change -а to -у: в понеде́льник, во вто́рник, в сре́ду, в четве́рг, в пя́тницу, в суббо́ту, в воскресе́нье. Before вт- the preposition becomes во, which is easier to say: во вто́рник. Watch the stress: среда́, but в сре́ду. Clock times take в too: в час, в два часа́, в семь часо́в. The number is in the accusative here; час takes the form the number needs, as in the last lesson. For the parts of the day Russian uses one word with no preposition: у́тром (in the morning), днём (in the afternoon), ве́чером (in the evening), но́чью (at night).",
-          "English says 'on Monday' and 'at five', so learners sometimes reach for на or the prepositional case here. Neither is right: with days of the week and clock times, always use в + accusative, as in в суббо́ту, never в суббо́те. (Months are different, as you will see later: в ма́е, in May.) В суббо́ту means one particular Saturday: the coming one, or the last one if the verb is in the past (В суббо́ту я был в кино́, I was at the cinema on Saturday). For a regular habit Russians say по суббо́там (on Saturdays). When you simply say what day it is, there is no в at all: the day is the subject of the sentence. In the contrast example Сего́дня среда́ (Today is Wednesday), среда́ stays in the nominative. Compare: Сего́дня среда́, but В сре́ду я рабо́таю (I'm working on Wednesday)."
+          "English says 'on Monday' and 'at five', so learners sometimes reach for на or the prepositional case here. Neither is right: with days of the week and full hours, use в + accusative, as in в суббо́ту, never в суббо́те. (Months are different, as you will see later: в ма́е, in May.) В суббо́ту usually means one particular Saturday: the coming one, or the last one if the verb is in the past (В суббо́ту я был в кино́, I was at the cinema on Saturday; the past tense comes in the next lesson). To make it clear that something happens every week, Russians say по суббо́там (on Saturdays). When you simply say what day it is, there is no в at all: the day is the subject of the sentence. In the contrast example Сего́дня среда́ (Today is Wednesday), среда́ stays in the nominative. Compare: Сего́дня среда́, but В сре́ду я рабо́таю (I'm working on Wednesday)."
         ],
         "examples": [
           {
@@ -885,7 +886,7 @@
         "title": "Past tense: чита́л, чита́ла, чита́ло, чита́ли",
         "summary": "To talk about the past, drop -ть from the infinitive and add -л, -ла, -ло or -ли. The ending agrees with the gender and number of the subject, not with the person: он чита́л, она́ чита́ла, они́ чита́ли.",
         "pattern": [
-          "он чита́л / она́ чита́ла / оно́ чита́ло / они́ чита́ли",
+          "он чита́л / она́ чита́ла / ра́дио рабо́тало / они́ чита́ли",
           "был / была́ / бы́ло / бы́ли",
           "я, ты: чита́л (a man), чита́ла (a woman)"
         ],
@@ -1039,7 +1040,7 @@
         ],
         "body": [
           "Бу́ду is the future of быть (to be). It has regular endings: я бу́ду, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. To talk about the future, put бу́ду in the right form and add the infinitive of the main verb: Я бу́ду рабо́тать (I will work), Они́ бу́дут смотре́ть фильм (They will watch a film). The infinitive never changes; only бу́ду shows who does the action.",
-          "This future suits actions you see as a process or a habit, or that will go on for some time: За́втра я бу́ду рабо́тать весь день. All the verbs you know so far (чита́ть, говори́ть, рабо́тать, жить) are imperfective and make their future this way. Later you will meet perfective verbs, which have a future of their own and never take бу́ду. On its own, бу́ду means 'will be'. In the present you leave 'to be' out, but in the future you cannot: За́втра я бу́ду до́ма (Tomorrow I will be at home), Ве́чером мы бу́дем в теа́тре (This evening we will be at the theatre). Never add быть to it: я бу́ду до́ма, not я бу́ду быть до́ма.",
+          "This future suits actions you see as a process or a habit, or that will go on for some time: За́втра я бу́ду рабо́тать весь день. The verbs you have practised so far (чита́ть, говори́ть, рабо́тать, смотре́ть, жить) are imperfective and make their future this way. Later you will meet perfective verbs, which have a future of their own and never take бу́ду. Two verbs from the past-tense lesson need care: for 'I will go' Russians normally say я пойду́, and for 'I will be able to' they say я смогу́, not я бу́ду мочь. You will learn these forms later. On its own, бу́ду means 'will be'. In the present you leave 'to be' out, but in the future you cannot: За́втра я бу́ду до́ма (Tomorrow I will be at home), Ве́чером мы бу́дем в теа́тре (This evening we will be at the theatre). Never add быть to it: я бу́ду до́ма, not я бу́ду быть до́ма.",
           "In the present, есть says that something exists or that someone has it: У меня́ есть маши́на. In the future, есть goes and бу́дет takes its place, as in the contrast example За́втра у меня́ бу́дет вре́мя (I will have time tomorrow). Do not say бу́ду here: the thing you have (вре́мя) is the subject, so the verb agrees with it, not with the owner у меня́. For several things use бу́дут: За́втра у нас бу́дут го́сти. And never add есть after бу́дет: бу́дет есть means 'will eat'."
         ],
         "examples": [

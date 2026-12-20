@@ -16,16 +16,16 @@
       "id": "a1-gender",
       "level": "a1",
       "title": "Noun gender: он, она́, оно́",
-      "summary": "Every Russian noun is masculine, feminine or neuter. You can usually tell which from the ending, and you need the gender to choose он, она́ or оно́. For things, он and она́ also mean 'it'.",
+      "summary": "Every Russian noun that has a singular is masculine, feminine or neuter, and you can usually tell which from the ending. You need the gender to choose он, она́ or оно́; for things, он and она́ also mean 'it'.",
       "pattern": [
         "он: стол, музе́й (consonant, -й)",
         "она́: ма́ма, ку́хня (-а, -я); оно́: окно́, мо́ре (-о, -е)",
         "-ь: слова́рь (он), тетра́дь (она́); па́па, дя́дя: он"
       ],
       "body": [
-        "Every Russian noun is masculine, feminine or neuter, and the gender matters. It decides which word you use for 'he', 'she' or 'it', and later it decides the endings of adjectives and of verbs in the past tense. You can usually see the gender from the last letter of the dictionary form. A consonant or -й means masculine: стол (table), дом (house), музе́й (museum). The ending -а or -я means feminine: ма́ма (mum), кни́га (book), ку́хня (kitchen). The ending -о or -е means neuter: окно́ (window), мо́ре (sea), пла́тье (dress). Learn three common exceptions now: и́мя (name) and вре́мя (time) end in -я but are neuter (оно́), and ко́фе (coffee) is masculine (он) in standard Russian.",
+        "Every Russian noun that has a singular is masculine, feminine or neuter, and the gender matters. It decides which word you use for 'he', 'she' or 'it', and later it decides the endings of adjectives and of verbs in the past tense. You can usually see the gender from the last letter of the dictionary form. A consonant or -й means masculine: стол (table), дом (house), музе́й (museum). The ending -а or -я means feminine: ма́ма (mum), кни́га (book), ку́хня (kitchen). The ending -о or -е means neuter: окно́ (window), мо́ре (sea), пла́тье (dress). Learn three common exceptions now: и́мя (name) and вре́мя (time) end in -я but are neuter (оно́), and ко́фе (coffee) is masculine (он) in standard Russian.",
         "Nouns ending in -ь (the soft sign) can be masculine or feminine, and the ending will not tell you which. Learn each one together with its pronoun: слова́рь (dictionary) is он, but тетра́дь (notebook) and дверь (door) are она́. In Russian, the pronoun for a thing follows the noun's gender. English uses 'it' for every object, so English speakers often say оно́ about a table or a book. Don't: стол is он, кни́га is она́, and only a neuter noun such as окно́ is оно́. Где стол? Вот он. (Where's the table? Here it is.)",
-        "Meaning wins over the ending when a noun names a man. Па́па (dad), дя́дя (uncle) and short names such as Ми́ша and Ко́ля end in -а or -я, but they are masculine, so you say он: Где па́па? Вот он. (Where's Dad? There he is.) The same goes for мужчи́на (man). This is the example to watch: the ending looks feminine, but a dad is a man, so она́ would be wrong."
+        "Meaning wins over the ending when a noun names a man. Па́па (dad), дя́дя (uncle) and the everyday short forms of men's names, such as Ми́ша (from Михаи́л) and Ко́ля (from Никола́й), end in -а or -я, but they are masculine, so you say он: Где па́па? Вот он. (Where's Dad? There he is.) The same goes for мужчи́на (man). This is the example to watch: the ending looks feminine, but a dad is a man, so она́ would be wrong."
       ],
       "examples": [
         {
@@ -125,9 +125,9 @@
         "noun — noun: Москва́ — столи́ца. pronoun + noun: Он врач."
       ],
       "body": [
-        "Э́то points at something and names it. It means 'this is', 'that is', 'these are' or 'those are', and in this use it never changes: Э́то стол. (This is a table.) Э́то ма́ма. (This is Mum.) Э́то кни́ги. (These are books.) (Later you will meet э́тот, э́та, э́то meaning 'this' before a noun, as in э́та кни́га, 'this book'. That is a different use.) To ask, put кто or что in front: Кто э́то? (Who is this?) Что э́то? (What is this?) The answer starts with э́то again: Что э́то? Э́то слова́рь. (What's this? It's a dictionary.)",
-        "Russian leaves out 'am', 'is' and 'are' in the present tense. Он врач means 'He is a doctor', and Я студе́нт means 'I am a student'. There are no articles either: no 'a', no 'the'. Дом can be 'a house' or 'the house', and the situation tells you which. So don't look for a Russian word for 'is'; just put the two parts side by side. In writing, when both parts are nouns, a dash stands where English has 'is': Москва́ — столи́ца. (Moscow is the capital.) Мой брат — врач. (My brother is a doctor.) After a pronoun there is normally no dash: Он врач.",
-        "Learners often mix up кто and что. Russian uses кто for people, and for animals too, and что only for things. So when you ask about a person, it must be Кто э́то? Э́то Ива́н. (Who's this? This is Ivan.) That is the example to watch: Что э́то? would sound as if Ivan were an object. Even for a cat or a dog you say Кто э́то?, where English says 'What is it?'."
+        "Э́то points at something and names it. It means 'this is', 'that is', 'these are' or 'those are', and in this use it never changes: Э́то стол. (This is a table.) Э́то ма́ма. (This is Mum.) Э́то кни́ги. (These are books.) (Later you will meet э́тот, э́та, э́то, э́ти meaning 'this' or 'these' before a noun, as in э́та кни́га, 'this book'. That is a different use.) To ask, put кто or что in front: Кто э́то? (Who is this?) Что э́то? (What is this?) The answer starts with э́то again: Что э́то? Э́то слова́рь. (What's this? It's a dictionary.)",
+        "Russian leaves out 'am', 'is' and 'are' in the present tense. Он врач means 'He is a doctor', and Я студе́нт means 'I am a student'. There are no articles either: no 'a', no 'the'. Дом can be 'a house' or 'the house', and the situation tells you which. So don't look for a Russian word for 'is'; just put the two parts side by side. In writing, when both parts are nouns, a dash stands where English has 'is': Москва́ — столи́ца. (Moscow is the capital.) Мой брат — врач. (My brother is a doctor.) After a pronoun, and after э́то, there is normally no dash: Он врач. Э́то мой брат.",
+        "Learners often mix up кто and что. Russian uses кто for people, and for animals too, and что only for things. So when you ask about a person, it must be Кто э́то? Э́то Ива́н. (Who's this? This is Ivan.) That is the first example to watch: Что э́то? would sound as if Ivan were an object. Even for a cat or a dog you say Кто э́то?, where English often says 'What is it?': Кто э́то? Э́то Му́рка, на́ша ко́шка. (Who's that? That's Murka, our cat.) That is the second example to watch."
       ],
       "examples": [
         {
@@ -144,9 +144,9 @@
         },
         {
           "id": "a1-eto-2",
-          "text": "Кто это? Это кошка.",
-          "reading": "Кто э́то? Э́то ко́шка.",
-          "translation": "What's that? It's a cat.",
+          "text": "Кто это? Это Мурка, наша кошка.",
+          "reading": "Кто э́то? Э́то Му́рка, на́ша ко́шка.",
+          "translation": "Who's that? That's Murka, our cat.",
           "focus": "Кто",
           "distractors": [
             "Что",
@@ -161,7 +161,7 @@
           "translation": "This is my brother. He's a student.",
           "focus": "Это",
           "distractors": [
-            "Эта",
+            "Этот",
             "Эти"
           ],
           "noOrder": true
@@ -213,7 +213,7 @@
       "id": "a1-pronouns",
       "level": "a1",
       "title": "Personal pronouns: я, ты, он, она́, оно́, мы, вы, они́; ты and Вы",
-      "summary": "Russian has eight personal pronouns (я, ты, он, она́, оно́, мы, вы, они́). Use ты for one person you know well and Вы for one person you speak to politely; вы, with a small letter, is also the 'you' for two or more people.",
+      "summary": "Russian has eight personal pronouns (я, ты, он, она́, оно́, мы, вы, они́). Use ты for one person you know well and вы for one person you speak to politely (in this course written Вы); вы is also the 'you' for two or more people.",
       "pattern": [
         "я, ты, он, она́, оно́ / мы, вы, они́",
         "ты: one person you know well; Вы: one person, politely",
@@ -221,7 +221,7 @@
       ],
       "body": [
         "Here are the Russian personal pronouns: я (I), ты (you, one person), он (he), она́ (she), оно́ (it, for a neuter noun such as окно́), мы (we), вы (you: polite, or more than one person), они́ (they). Я is written with a small letter unless it starts a sentence. Он and она́ also mean 'it' when they stand for a masculine or feminine noun: Где кни́га? Вот она́. (Where's the book? Here it is.) Они́ is for all plurals, people or things, with no gender.",
-        "English has one 'you'; Russian has two. Use ты with one person you know well: family, friends, children, and people your own age when they use it with you. Use Вы with one person you don't know well, someone older or senior, a teacher, a doctor, a shop assistant, or a colleague you address by first name and patronymic, such as А́нна Петро́вна. Saying ты too early sounds rude, so when you are not sure, start with Вы and let the other person suggest ты. In letters and e-mails to one person, Russians often write Вы with a capital letter as a sign of respect; in formal letters it is expected, but in everyday chat messages many people write a small вы. In this course we also write Вы with a capital in dialogues, so you can see at once that it means one person, politely. In books, dialogues usually have a small вы. Вы always takes the plural form of the verb, even for one person: Вы зна́ете? (Do you know?) But a noun after Вы stays singular when you speak to one person: Вы врач? (Are you a doctor?)",
+        "English has one 'you'; Russian has two. Use ты with one person you know well: family, friends, children, and people your own age when they use it with you. Use Вы with one person you don't know well, someone older or senior, a teacher, a doctor, a shop assistant, or a colleague you address by first name and patronymic, such as А́нна Петро́вна. Saying ты too early sounds rude, so when you are not sure, start with Вы and let the other person suggest ты. The greeting usually goes with the choice: Приве́т (hi) with ты, Здра́вствуйте (hello) with Вы. In letters and e-mails to one person, Russians often write Вы with a capital letter as a sign of respect; in formal letters it is expected, but in everyday chat messages many people write a small вы. In this course we also write Вы with a capital in dialogues, so you can see at once that it means one person, politely. In books, dialogues usually have a small вы. Вы always takes the plural form of the verb, even for one person: Вы зна́ете? (Do you know?) But a noun after Вы stays singular when you speak to one person: Вы врач? (Are you a doctor?)",
         "Вы has a second job: it is also the plural 'you', for any two or more people, even close friends or your own children. Then it is written with a small letter. In Ма́ша, Ива́н, вы брат и сестра́? (Masha, Ivan, are you brother and sister?) you are speaking to two people, so ты is wrong, however well you know them. Remember the rule: one friend, ты; one stranger, Вы; two or more people, вы."
       ],
       "examples": [
@@ -263,13 +263,13 @@
         },
         {
           "id": "a1-pronouns-4",
-          "text": "Анна Петровна, Вы врач?",
-          "reading": "А́нна Петро́вна, Вы врач?",
-          "translation": "Are you a doctor, Anna Petrovna?",
+          "text": "Здравствуйте, Анна Петровна! Вы врач?",
+          "reading": "Здра́вствуйте, А́нна Петро́вна! Вы врач?",
+          "translation": "Hello, Anna Petrovna! Are you a doctor?",
           "focus": "Вы",
           "distractors": [
-            "ты",
-            "они"
+            "Ты",
+            "Они"
           ],
           "noOrder": true
         },
@@ -309,7 +309,7 @@
         "кто, что, где, как, когда́, почему́ + what you ask about"
       ],
       "body": [
-        "A yes/no question uses exactly the same words, in the same order, as a statement. There is no 'do' and nothing moves: Э́то твой дом. (This is your house.) Э́то твой дом? (Is this your house?) Only your voice changes: it rises sharply on the word you are asking about and falls straight after it. With the rise on твой, Э́то твой дом? asks 'Is this YOUR house?'; with the rise on дом, it asks 'Is this your HOUSE?' In writing, the question mark does the job. Answer with да (yes) or нет (no), and Russians usually repeat a word or two: Ива́н врач? Да, врач. (Is Ivan a doctor? Yes, he is.)",
+        "A yes/no question uses exactly the same words, in the same order, as a statement. There is no 'do' and nothing moves: Э́то твой дом. (This is your house.) Э́то твой дом? (Is this your house?) Only your voice changes: it rises sharply on the word you are asking about and falls straight after it. With the rise on твой, Э́то твой дом? asks 'Is this YOUR house?'; with the rise on дом, it asks 'Is this your HOUSE?' In writing, the question mark does the job. Answer with да (yes) or нет (no), and Russians usually repeat a word or two: Ива́н — врач? Да, врач. (Is Ivan a doctor? Yes, he is.)",
         "Other questions start with a question word: кто (who), что (what; it is said 'shto'), где (where), как (how), когда́ (when), почему́ (why). After it, you simply add what you are asking about, again with no word for 'is' or 'do': Где Ива́н? (Where is Ivan?) Когда́ уро́к? (When is the lesson?) Почему́ ты до́ма? (Why are you at home?) Here the question word carries the main stress and your voice falls; the question word itself shows that it is a question. Кто он? can ask for a name or for a job: Кто он? Он врач. (Who is he? He's a doctor.)",
         "English uses 'what' in some questions where Russian uses как (how). 'What's your name?' is Как тебя́ зову́т? (literally 'How do they call you?'), and to a person you call Вы it is Как Вас зову́т? The answer is Меня́ зову́т А́нна. (My name is Anna.) 'What's the Russian for table?' is Как по-ру́сски 'table'? (literally 'How in Russian...?'). The typical beginner mistake is to translate 'what' as что: Что тебя́ зову́т? or Что твоё и́мя? Both are wrong; ask with как. This is the example to watch."
       ],
@@ -364,8 +364,8 @@
         },
         {
           "id": "a1-questions-5",
-          "text": "Иван врач? Да, он врач.",
-          "reading": "Ива́н врач? Да, он врач.",
+          "text": "Иван — врач? Да, он врач.",
+          "reading": "Ива́н — врач? Да, он врач.",
           "translation": "Is Ivan a doctor? Yes, he is.",
           "focus": "Да",
           "distractors": [
@@ -2046,14 +2046,14 @@
       "id": "a1-numbers",
       "level": "a1",
       "title": "Numbers with nouns: оди́н, два, пять",
-      "summary": "After a number, a Russian noun changes its form. Оди́н agrees like an adjective, два, три, четы́ре take the genitive singular, and пять to два́дцать take the genitive plural. In bigger numbers the last word decides. You need this for counting and for prices.",
+      "summary": "After a number, a Russian noun often changes its form. Оди́н agrees like an adjective, два, три, четы́ре take the genitive singular, and пять to два́дцать take the genitive plural.",
       "pattern": [
         "оди́н брат / одна́ сестра́ / одно́ окно́",
         "два (две), три, четы́ре (also 22, 23, 24 …, but not 12–14) + genitive singular: два бра́та, две сестры́",
         "пять to два́дцать (including 11–14), and numbers ending in 0 or 5–9 + genitive plural: пять бра́тьев, пять лет"
       ],
       "body": [
-        "The number оди́н (one) behaves like an adjective: it agrees with the noun in gender. You say оди́н брат (one brother), одна́ сестра́ (one sister) and одно́ окно́ (one window), and the noun stays in the nominative. Two also has two forms: два for masculine and neuter nouns (два бра́та, два окна́) and две for feminine ones (две сестры́). Numbers that end in one, such as два́дцать оди́н, follow оди́н, and the noun stays in the nominative singular: два́дцать одна́ кни́га (twenty-one books). The teens are different: оди́ннадцать to четы́рнадцать (11–14) do not follow оди́н or два but take the genitive plural like пять: двена́дцать часо́в.",
+        "The number оди́н (one) behaves like an adjective: it agrees with the noun in gender. You say оди́н брат (one brother), одна́ сестра́ (one sister) and одно́ окно́ (one window), and the noun stays in the nominative. Two also has two forms: два for masculine and neuter nouns (два бра́та, два окна́) and две for feminine ones (две сестры́). Numbers that end in one, such as два́дцать оди́н, follow оди́н, and the noun stays in the nominative singular: два́дцать одна́ кни́га (twenty-one books). The teens are different: оди́ннадцать to четы́рнадцать (11–14) do not follow оди́н, два, три or четы́ре; they work like пять, which you will see below: двена́дцать часо́в.",
         "After два, три and четы́ре (two, three, four) the noun takes the genitive singular. For masculine and neuter nouns that is usually -а or -я: два бра́та, три стола́, четы́ре окна́. Feminine nouns change -а to -ы (but to -и after г, к, х, ж, ш, ч, щ), and -я or -ь to -и: три кни́ги, четы́ре ла́мпы, две неде́ли, две тетра́ди. From пять (five) to два́дцать (twenty), and after round numbers like три́дцать or сто, the noun takes the genitive plural, which often ends in -ов or -ей or has no ending at all: пять столо́в, шесть рубле́й, семь книг. Two common words are irregular after пять: год (year) becomes лет (два го́да, but пять лет), and челове́к (person) stays челове́к (пять челове́к), although after два, три and четы́ре it is regular: два челове́ка. For bigger numbers only the last word counts: два́дцать два бра́та, but два́дцать пять лет.",
         "To ask a price, say Ско́лько сто́ит? (How much is it?) for one thing and Ско́лько сто́ят? for several things. The answer uses the same rules with рубль (rouble): оди́н рубль, два рубля́, пять рубле́й. The most common mistake is to treat every number like English and always use a plural after it. In Russian the form depends on the number: after два the noun is in the genitive singular (два стола́, not два стол or два столы́), but after пять it is in the genitive plural (пять столо́в). The contrast example В ко́мнате пять столо́в shows this: стола́ would be right after два, три or четы́ре, but not after пять."
       ],
@@ -2135,13 +2135,14 @@
         },
         {
           "id": "a1-numbers-7",
-          "text": "Сколько стоят яблоки?",
-          "reading": "Ско́лько сто́ят я́блоки?",
-          "translation": "How much are the apples?",
-          "focus": "стоят",
+          "text": "Сколько стоят три яблока?",
+          "reading": "Ско́лько сто́ят три я́блока?",
+          "translation": "How much do three apples cost?",
+          "focus": "яблока",
           "distractors": [
-            "стоит",
-            "стою"
+            "яблоко",
+            "яблоки",
+            "яблок"
           ],
           "noOrder": true
         }
@@ -2160,7 +2161,7 @@
       "body": [
         "To ask the time, say Кото́рый час? (What time is it?). In everyday speech you will also hear Ско́лько сейча́с вре́мени? (literally 'How much time is it now?'), which means the same. The answer uses the number rules from the last lesson with the word час (hour): час (one o'clock, usually without оди́н), два, три, четы́ре часа́, and пять, шесть … двена́дцать часо́в. Note the stress: after два, три and четы́ре it is часа́ (два часа́), with the stress on the ending. Сейча́с (now) often starts the answer: Сейча́с три часа́ (It's three o'clock). Minutes follow the same rules: пять мину́т, две мину́ты.",
         "To say on which day or at what time something happens (когда́? when?), use в with the accusative. The masculine and neuter days do not change, but the feminine ones change -а to -у: в понеде́льник, во вто́рник, в сре́ду, в четве́рг, в пя́тницу, в суббо́ту, в воскресе́нье. Before вт- the preposition becomes во, which is easier to say: во вто́рник. Watch the stress: среда́, but в сре́ду. Clock times take в too: в час, в два часа́, в семь часо́в. The number is in the accusative here; час takes the form the number needs, as in the last lesson. For the parts of the day Russian uses one word with no preposition: у́тром (in the morning), днём (in the afternoon), ве́чером (in the evening), но́чью (at night).",
-        "English says 'on Monday' and 'at five', so learners sometimes reach for на or the prepositional case here. Neither is right: with days of the week and clock times, always use в + accusative, as in в суббо́ту, never в суббо́те. (Months are different, as you will see later: в ма́е, in May.) В суббо́ту means one particular Saturday: the coming one, or the last one if the verb is in the past (В суббо́ту я был в кино́, I was at the cinema on Saturday). For a regular habit Russians say по суббо́там (on Saturdays). When you simply say what day it is, there is no в at all: the day is the subject of the sentence. In the contrast example Сего́дня среда́ (Today is Wednesday), среда́ stays in the nominative. Compare: Сего́дня среда́, but В сре́ду я рабо́таю (I'm working on Wednesday)."
+        "English says 'on Monday' and 'at five', so learners sometimes reach for на or the prepositional case here. Neither is right: with days of the week and full hours, use в + accusative, as in в суббо́ту, never в суббо́те. (Months are different, as you will see later: в ма́е, in May.) В суббо́ту usually means one particular Saturday: the coming one, or the last one if the verb is in the past (В суббо́ту я был в кино́, I was at the cinema on Saturday; the past tense comes in the next lesson). To make it clear that something happens every week, Russians say по суббо́там (on Saturdays). When you simply say what day it is, there is no в at all: the day is the subject of the sentence. In the contrast example Сего́дня среда́ (Today is Wednesday), среда́ stays in the nominative. Compare: Сего́дня среда́, but В сре́ду я рабо́таю (I'm working on Wednesday)."
       ],
       "examples": [
         {
@@ -2255,7 +2256,7 @@
       "title": "Past tense: чита́л, чита́ла, чита́ло, чита́ли",
       "summary": "To talk about the past, drop -ть from the infinitive and add -л, -ла, -ло or -ли. The ending agrees with the gender and number of the subject, not with the person: он чита́л, она́ чита́ла, они́ чита́ли.",
       "pattern": [
-        "он чита́л / она́ чита́ла / оно́ чита́ло / они́ чита́ли",
+        "он чита́л / она́ чита́ла / ра́дио рабо́тало / они́ чита́ли",
         "был / была́ / бы́ло / бы́ли",
         "я, ты: чита́л (a man), чита́ла (a woman)"
       ],
@@ -2370,7 +2371,7 @@
       ],
       "body": [
         "Бу́ду is the future of быть (to be). It has regular endings: я бу́ду, ты бу́дешь, он бу́дет, мы бу́дем, вы бу́дете, они́ бу́дут. To talk about the future, put бу́ду in the right form and add the infinitive of the main verb: Я бу́ду рабо́тать (I will work), Они́ бу́дут смотре́ть фильм (They will watch a film). The infinitive never changes; only бу́ду shows who does the action.",
-        "This future suits actions you see as a process or a habit, or that will go on for some time: За́втра я бу́ду рабо́тать весь день. All the verbs you know so far (чита́ть, говори́ть, рабо́тать, жить) are imperfective and make their future this way. Later you will meet perfective verbs, which have a future of their own and never take бу́ду. On its own, бу́ду means 'will be'. In the present you leave 'to be' out, but in the future you cannot: За́втра я бу́ду до́ма (Tomorrow I will be at home), Ве́чером мы бу́дем в теа́тре (This evening we will be at the theatre). Never add быть to it: я бу́ду до́ма, not я бу́ду быть до́ма.",
+        "This future suits actions you see as a process or a habit, or that will go on for some time: За́втра я бу́ду рабо́тать весь день. The verbs you have practised so far (чита́ть, говори́ть, рабо́тать, смотре́ть, жить) are imperfective and make their future this way. Later you will meet perfective verbs, which have a future of their own and never take бу́ду. Two verbs from the past-tense lesson need care: for 'I will go' Russians normally say я пойду́, and for 'I will be able to' they say я смогу́, not я бу́ду мочь. You will learn these forms later. On its own, бу́ду means 'will be'. In the present you leave 'to be' out, but in the future you cannot: За́втра я бу́ду до́ма (Tomorrow I will be at home), Ве́чером мы бу́дем в теа́тре (This evening we will be at the theatre). Never add быть to it: я бу́ду до́ма, not я бу́ду быть до́ма.",
         "In the present, есть says that something exists or that someone has it: У меня́ есть маши́на. In the future, есть goes and бу́дет takes its place, as in the contrast example За́втра у меня́ бу́дет вре́мя (I will have time tomorrow). Do not say бу́ду here: the thing you have (вре́мя) is the subject, so the verb agrees with it, not with the owner у меня́. For several things use бу́дут: За́втра у нас бу́дут го́сти. And never add есть after бу́дет: бу́дет есть means 'will eat'."
       ],
       "examples": [
@@ -3753,7 +3754,7 @@
       ],
       "body": [
         "In Russian a number decides the case of the noun after it. After оди́н (одна́, одно́) the noun is in the nominative singular when it is the subject, and оди́н agrees with it like an adjective: оди́н брат, одна́ сестра́, одно́ окно́. After два (две with feminine nouns), три and четы́ре you use the genitive singular: два бра́та, две сестры́, четы́ре биле́та. From пять to два́дцать you use the genitive plural: пять бра́тьев, шесть сестёр, де́сять о́кон, двена́дцать биле́тов. These rules are for the subject and, from 2 upwards, for the object too (Я купи́л три биле́та, Я ви́жу пять бра́тьев); only people and animals after 2–4 are different (see below). After оди́н (also in 21, 31…) the noun takes the case the sentence needs, and оди́н agrees with it: Я купи́л одну́ кни́гу. After prepositions, and with people or animals as the object after 2–4 (Я ви́жу двух бра́тьев, двух ко́шек), the number and the noun change in other ways; you will learn that later.",
-        "With bigger numbers only the last word counts. Два́дцать оди́н год ends in оди́н, so год stays in the nominative. Два́дцать два го́да ends in два, so you need the genitive singular. Два́дцать пять лет ends in пять, so you need the genitive plural. Note that год has a special genitive plural, лет. The numbers оди́ннадцать to четы́рнадцать do not count as 'ending in 1 to 4': all numbers from 11 to 19 take the genitive plural, like пять: оди́ннадцать лет, четы́рнадцать столо́в. The words ско́лько (how many, how much), мно́го (a lot), ма́ло (not many, not much) and не́сколько (a few) also take the genitive plural: мно́го книг, ма́ло друзе́й, не́сколько дней. With things you cannot count, such as time, water or milk, use the genitive singular: мно́го вре́мени, ма́ло воды́, мно́го молока́. Не́сколько is used only with things you can count; for 'a little water' say немно́го воды́. Де́ньги (money) has no singular, so it takes the genitive plural: ско́лько де́нег, ма́ло де́нег. Челове́к is special too: after numbers that take the genitive plural (пять, де́сять, два́дцать пять…) you say челове́к, not люде́й (пять челове́к); after 2–4 it is regular (два челове́ка); but after мно́го and ма́ло you say люде́й (мно́го люде́й). After ско́лько and не́сколько both are possible.",
+        "With bigger numbers only the last word counts. Два́дцать оди́н год ends in оди́н, so год stays in the nominative. Два́дцать два го́да ends in два, so you need the genitive singular. Два́дцать пять лет ends in пять, so you need the genitive plural. Note that год has a special genitive plural, лет. Numbers ending in 0 (три́дцать, со́рок, сто…) also take the genitive plural: со́рок лет, сто рубле́й. The numbers оди́ннадцать to четы́рнадцать do not count as 'ending in 1 to 4': all numbers from 11 to 19 take the genitive plural, like пять: оди́ннадцать лет, четы́рнадцать столо́в. The words ско́лько (how many, how much), мно́го (a lot), ма́ло (not many, not much) and не́сколько (a few) also take the genitive plural: мно́го книг, ма́ло друзе́й, не́сколько дней. With things you cannot count, such as time, water or milk, use the genitive singular: мно́го вре́мени, ма́ло воды́, мно́го молока́. Не́сколько is used only with things you can count; for 'a little water' say немно́го воды́. Де́ньги (money) has no singular, so it takes the genitive plural: ско́лько де́нег, ма́ло де́нег. Челове́к is special too: after numbers that take the genitive plural (пять, де́сять, два́дцать пять…) you say челове́к, not люде́й (пять челове́к); after 2–4 it is regular (два челове́ка); but after мно́го and ма́ло you say люде́й (мно́го люде́й). After ско́лько and не́сколько both are possible.",
         "English speakers often think: 'three tickets is plural, so the noun must be plural'. But after два, три and четы́ре Russian uses the genitive singular. For many feminine nouns this looks like the plural (три кни́ги), though the stress can differ: две сестры́, but the plural is сёстры. For most masculine nouns it does not look like the plural: three tickets is три биле́та, not три биле́ты and not три биле́тов. (With some nouns only the stress differs: два до́ма, but the plural is дома́; два окна́, but the plural is о́кна.) The contrast example, Я купи́л три биле́та, shows exactly this. A second common mistake is to keep the nominative plural after мно́го: say мно́го друзе́й, not мно́го друзья́."
       ],
       "examples": [
@@ -3868,7 +3869,7 @@
       "id": "a2-dative-to",
       "level": "a2",
       "title": "Dative: to whom (звоню́ ма́ме, иду́ к врачу́)",
-      "summary": "The dative case answers кому́? (to whom? for whom?). You use it for the person who receives something or is called, helped or written to, and after к when you go to see someone.",
+      "summary": "The dative case answers кому́? (to whom? for whom?). You use it for the person who receives something or whom you phone, help or write to, and after к when you go to see someone.",
       "pattern": [
         "-у/-ю (masculine, neuter): бра́ту, учи́телю, окну́; -е (-а/-я): ма́ме, па́пе; -и (-ия, feminine -ь): Мари́и, две́ри",
         "дать, сказа́ть, писа́ть, звони́ть, помога́ть + dative (кому́?): звоню́ ма́ме, помога́ю бра́ту",
@@ -3989,7 +3990,7 @@
       "id": "a2-dative-feel",
       "level": "a2",
       "title": "Dative for feelings, age and need: мне хо́лодно, мне два́дцать лет, мне ну́жен слова́рь",
-      "summary": "With words in -о such as хо́лодно and ску́чно, Russian puts the person who feels something in the dative, and there is no 'I' or 'he': мне хо́лодно (I'm cold), ему́ ску́чно (he's bored). Age (мне два́дцать лет) and need (мне на́до, мне ну́жен) also put the person in the dative.",
+      "summary": "With words in -о such as хо́лодно and ску́чно, Russian puts the person who feels something in the dative, and there is no я or он: мне хо́лодно (I'm cold), ему́ ску́чно (he's bored). Age (мне два́дцать лет) and need (мне на́до, мне ну́жен) also put the person in the dative.",
       "pattern": [
         "dative + word in -о: мне хо́лодно, ему́ ску́чно, нам интере́сно",
         "dative + number + год / го́да / лет: мне два́дцать лет, бра́ту три го́да",
@@ -3998,7 +3999,7 @@
       "body": [
         "In English the person who feels something is the subject: I am cold, he is bored. In Russian, with feelings like these, that person goes into the dative case, and the feeling is a word ending in -о: Мне хо́лодно. Ему́ ску́чно. Нам интере́сно. There is no subject and no 'to be'. Useful words: хо́лодно (cold), жа́рко (hot), тепло́ (warm), ску́чно (bored), ве́село (having fun), гру́стно (sad), интере́сно (interested, finding it interesting), тру́дно (finding it hard), легко́ (finding it easy). Without a person the same words describe the weather or a place: На у́лице хо́лодно. Здесь ти́хо и тепло́. You can add an infinitive to say what is hard, easy or interesting to do: Мне тру́дно говори́ть по-ру́сски. Ива́ну интере́сно чита́ть о Москве́. The dative pronouns are мне, тебе́, ему́, ей, нам, вам, им; with a noun you use the dative ending: Ма́ме хо́лодно, Ива́ну ску́чно. For the past add бы́ло, for the future бу́дет: Мне бы́ло ве́село. Вам бу́дет интере́сно. With these -о words it is always бы́ло, even for a woman: Ей бы́ло ве́село, not Ей была́ ве́село.",
         "Age works the same way: the person is in the dative, and the number takes год, го́да or лет as in the lesson on numbers: Мне два́дцать лет. Бра́ту три го́да. Ба́бушке во́семьдесят оди́н год. To ask, say Ско́лько тебе́ лет? (How old are you?). На́до and ну́жно (it is necessary) also go with the dative, plus an infinitive: Мне на́до рабо́тать. Тебе́ ну́жно отдохну́ть. With an infinitive, на́до and ну́жно never change; for the past add бы́ло, for the future бу́дет: Мне на́до бы́ло рабо́тать. Мне ну́жно бу́дет рабо́тать. When you need a thing rather than an action, use ну́жен, нужна́, ну́жно or нужны́. This word agrees with the thing, which is in the nominative, not with the person: Мне ну́жен слова́рь. Мне нужна́ ру́чка. Мне ну́жно пальто́. Мне нужны́ де́ньги. Note that ну́жно does both jobs: Мне ну́жно рабо́тать (I need to work) and Мне ну́жно пальто́ (I need a coat). In the past, ну́жен and the verb both agree with the thing: Мне ну́жен был слова́рь. Мне нужна́ была́ ру́чка. Мне ну́жно бы́ло пальто́. Мне нужны́ бы́ли де́ньги.",
-        "The usual mistake is to translate English word for word and start with я. Я холо́дный (note the stress: хо́лодно, but холо́дный) means that your body is cold to the touch or that you are a cold person, and Я ску́чный means that you are a boring person. To say how you feel right now with these -о words, use the dative. (Some feelings are not -о words and keep я: я рад, я уста́л, я бо́лен.) The contrast example, Мне ску́чно на э́том уро́ке, means 'I'm bored in this lesson'; with я instead of мне the sentence is wrong. The same is true for age: to give your age, say Мне два́дцать лет, never 'Я два́дцать лет'."
+        "The usual mistake is to translate English word for word and start with я. Я холо́дный (note the stress: хо́лодно, but холо́дный) means that your body is cold to the touch or that you are a cold person, and Я ску́чный means that you are a boring person. To say how you feel right now with these -о words, use the dative. (Some feelings are not -о words and keep я: я рад, я уста́л, я бо́лен.) The contrast example, Мне ску́чно на э́том уро́ке, means 'I'm bored in this lesson'; with я instead of мне the sentence is wrong. The same is true for age: to give your age, say Мне два́дцать лет, never 'Я два́дцать лет'. And Я ну́жен means 'I am needed', not 'I need': for 'I need a dictionary' say Мне ну́жен слова́рь."
       ],
       "examples": [
         {
@@ -4120,7 +4121,7 @@
       "body": [
         "In the four uses in this lesson, по takes the dative case (кому́? чему́?). Its first meaning is movement over a surface or around an area, often without one fixed goal: Мы гуля́ем по па́рку (We're walking around the park). Маши́на е́дет по у́лице (The car is driving along the street). Тури́сты хо́дят по го́роду (The tourists are walking around the town). English says 'along' or 'around', but Russian has one word, по. (To cross a place, 'through' it from one side to the other, Russian uses че́рез: че́рез парк.) Remember the dative endings: по па́рку, по у́лице, по пло́щади.",
         "Secondly, по names the channel you communicate through: говори́ть по телефо́ну (to talk on the phone), смотре́ть фильм по телеви́зору (to watch a film on TV), слу́шать но́вости по ра́дио (to listen to the news on the radio), отпра́вить письмо́ по электро́нной по́чте (to send a message by email). Thirdly, по with days of the week or parts of the day in the dative plural means something happens regularly: по суббо́там (on Saturdays, every Saturday), по утра́м (in the mornings), по вечера́м (in the evenings). Finally, по names the subject of an exam, a book or homework: экза́мен по исто́рии, уче́бник по фи́зике, дома́шнее зада́ние по ру́сскому языку́. (For a school lesson Russians usually say уро́к ру́сского языка́.)",
-        "The trap is regular days. В суббо́ту (в + accusative singular) usually means one particular Saturday, this Saturday: В суббо́ту я иду́ в кино́. По суббо́там (по + dative plural) clearly means every Saturday, as a habit: По суббо́там я хожу́ в бассе́йн. In the contrast example you need the dative plural суббо́там, not the singular. Also do not confuse по у́лице (moving along the street) with на у́лице (being outside): Де́ти игра́ют на у́лице, but Мы идём по у́лице. One more trap: in the pattern с … по … (from … to …) with days and dates, по takes the accusative and means 'up to and including': с понеде́льника по пя́тницу (from Monday to Friday), с пе́рвого по пя́тое ма́я (from 1 to 5 May). Do not mix up по пя́тницу with по пя́тницам (on Fridays)."
+        "The trap is regular days. В суббо́ту (в + accusative singular) usually means one particular Saturday, this Saturday: В суббо́ту я иду́ в кино́. With a 'habit' verb such as хожу́, в суббо́ту can also mean every Saturday, but по суббо́там (по + dative plural) makes the habit clear: По суббо́там я хожу́ в бассе́йн. In the contrast example you need the dative plural суббо́там, not the singular. Also do not confuse по у́лице (moving along the street) with на у́лице (being outside): Де́ти игра́ют на у́лице, but Мы идём по у́лице. One more trap: in the pattern с … по … (from … to …) with days and dates, по takes the accusative and means 'up to and including': с понеде́льника по пя́тницу (from Monday to Friday), с пе́рвого по пя́тое ма́я (from 1 to 5 May). Do not mix up по пя́тницу with по пя́тницам (on Fridays)."
       ],
       "examples": [
         {
@@ -5096,7 +5097,7 @@
       ],
       "body": [
         "You already know the future with бу́ду: я бу́ду рабо́тать (I will work, I will be working). It works only with imperfective verbs. A perfective verb has no present tense, so the endings other verbs use for the present give it a future meaning: я прочита́ю, ты прочита́ешь, они́ прочита́ют (I will read it, I will finish reading it). The endings are the ones you know from the present: сде́лать (to do) gives я сде́лаю, мы сде́лаем; написа́ть gives я напишу́, ты напи́шешь; позвони́ть gives я позвоню́, ты позвони́шь; купи́ть gives я куплю́, ты ку́пишь.",
-        "Choose бу́ду + imperfective when you see the action as a process, as something that will go on for a while, or as something you will do again and again: За́втра я бу́ду весь день отдыха́ть (Tomorrow I'll be relaxing all day). Ле́том я бу́ду ка́ждый день пла́вать (In the summer I'll swim every day). Choose the perfective when you promise or plan one complete action with a result: Я позвоню́ тебе́ ве́чером (I'll call you this evening). Я куплю́ хлеб (I'll buy some bread). Questions about when something will be done usually take the perfective: Когда́ ты сде́лаешь дома́шнее зада́ние? (When will you get your homework done?)",
+        "Choose бу́ду + imperfective when you see the action as a process, as something that will go on for a while, or as something you will do again and again: За́втра я бу́ду весь день отдыха́ть (Tomorrow I'll be relaxing all day). Ле́том я бу́ду ка́ждый день пла́вать (In the summer I'll swim every day). Use it too when you simply say what you will be doing, without thinking about a result: Что ты бу́дешь де́лать ве́чером? — Бу́ду смотре́ть фильм (What are you doing this evening? — I'm going to watch a film). Choose the perfective when you promise or plan one complete action with a result: Я позвоню́ тебе́ ве́чером (I'll call you this evening). Я куплю́ хлеб (I'll buy some bread). Questions about when something will be done usually take the perfective: Когда́ ты сде́лаешь дома́шнее зада́ние? (When will you get your homework done?)",
         "English 'will' covers both, so learners say бу́ду прочита́ть or бу́ду сказа́ть. That is always wrong: бу́ду never goes with a perfective infinitive. The other trap: прочита́ю looks like a present tense, but it means 'I will read'; for what you are doing now you need the imperfective, я чита́ю. Compare the contrast pair: Весь ве́чер я бу́ду писа́ть письмо́ (I'll be writing a letter all evening: the process, maybe without finishing) and За́втра я напишу́ тебе́ письмо́ (I'll write you a letter tomorrow, and it will be done). Both are correct; they answer different questions: what will you be doing? and will it get done?"
       ],
       "examples": [
@@ -5269,8 +5270,8 @@
           "focus": "купить",
           "distractors": [
             "куплю",
-            "купил",
-            "купит"
+            "покупаю",
+            "купил"
           ],
           "noOrder": true
         },
@@ -5378,7 +5379,7 @@
           "focus": "Садитесь",
           "distractors": [
             "Садятся",
-            "Садиться",
+            "Садишься",
             "Садились"
           ],
           "noOrder": true
@@ -5416,13 +5417,13 @@
       "examples": [
         {
           "id": "a2-idti-hodit-1",
-          "text": "Сейчас я иду на работу.",
-          "reading": "Сейча́с я иду́ на рабо́ту.",
-          "translation": "I'm on my way to work now.",
+          "text": "Не могу говорить, я иду на работу.",
+          "reading": "Не могу́ говори́ть, я иду́ на рабо́ту.",
+          "translation": "I can't talk, I'm on my way to work.",
           "focus": "иду",
           "distractors": [
-            "идёшь",
-            "идут",
+            "хожу",
+            "идёт",
             "идти"
           ],
           "noOrder": true

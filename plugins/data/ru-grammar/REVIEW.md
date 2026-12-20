@@ -30,29 +30,36 @@ reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
    stress rule of `checkStress`) after every round, and a new round of both teachers and the adjudicator on every
    chunk until a round had **no blocking point** (rounds 2 to 9; the A2 chunk with the instrumental and the pronouns
    took nine).
+7. **Cross-check with the German pack.** `ru-grammar-de` was written from these lessons and reviewed again by the
+   same teachers (as teachers of German speakers), who changed some Russian examples there. The adjudicator compared
+   every difference: four were real problems here and took the German pack's Russian (`a1-pronouns-4`: the
+   capital Вы gave the answer away against lower-case choices; `a1-numbers-7`: the gap now tests три я́блока;
+   `a2-po-4`: по суббо́ту is a real construction, so it is no wrong answer; `a2-imperative-5`: Сади́ться! is a
+   possible command), and one change here went the other way (the dash in Ива́н — врач?). The chunks with them had
+   another round each until no blocking point was left. The other differences are equally good choices and stay.
 
 ## Rounds
 
 | Lessons | Rounds | Points per round: applied (blocking) / rejected |
 |---|---|---|
-| a1-gender, a1-eto, a1-pronouns, a1-questions | 3 | r1: 23 (2) / 1; r2: 6 (1) / 1; r3: 6 (0) / 0 |
+| a1-gender, a1-eto, a1-pronouns, a1-questions | 6 | r1: 23 (2) / 1; r2: 6 (1) / 1; r3: 6 (0) / 0; r4: 5 (1) / 3; r5: 3 (1) / 0; r6: 4 (0) / 0 |
 | a1-plural, a1-possessives, a1-adjectives, a1-present-1 | 2 | r1: 14 (2) / 0; r2: 8 (0) / 0 |
 | a1-present-2, a1-present-stems, a1-negation, a1-prep-location | 2 | r1: 25 (9) / 0; r2: 11 (0) / 2 |
 | a1-v-or-na, a1-prep-about, a1-acc-things, a1-acc-direction | 3 | r1: 18 (0) / 0; r2: 7 (2) / 0; r3: 9 (0) / 0 |
 | a1-here-there, a1-u-menya-est, a1-net-gen, a1-pronoun-objects | 2 | r1: 17 (6) / 0; r2: 11 (0) / 2 |
-| a1-numbers, a1-time, a1-past, a1-future-budu | 2 | r1: 18 (1) / 1; r2: 15 (0) / 1 |
+| a1-numbers, a1-time, a1-past, a1-future-budu | 3 | r1: 18 (1) / 1; r2: 15 (0) / 1; r3: 9 (0) / 1 |
 | a1-modal, a1-mozhno-nado, a1-reflexive, a1-nravitsya | 3 | r1: 24 (3) / 1; r2: 14 (1) / 1; r3: 2 (0) / 2 |
 | a1-adverbs, a1-conjunctions, a1-with, a2-prep-plural | 4 | r1: 24 (5) / 0; r2: 17 (0) / 1; r3: 10 (2) / 1; r4: 10 (0) / 2 |
 | a2-acc-people, a2-gen-of, a2-gen-prepositions, a2-gen-plural | 3 | r1: 29 (8) / 1; r2: 19 (2) / 1; r3: 10 (0) / 2 |
-| a2-quantity, a2-dative-to, a2-dative-feel, a2-po | 4 | r1: 33 (12) / 2; r2: 20 (2) / 1; r3: 12 (1) / 2; r4: 13 (0) / 1 |
+| a2-quantity, a2-dative-to, a2-dative-feel, a2-po | 5 | r1: 33 (12) / 2; r2: 20 (2) / 1; r3: 12 (1) / 2; r4: 13 (0) / 1; r5: 6 (0) / 3 |
 | a2-instr-role, a2-instr-means, a2-instr-place, a2-pronoun-cases | 9 | r1: 29 (8) / 0; r2: 13 (1) / 3; r3: 12 (1) / 1; r4: 9 (1) / 1; r5: 12 (2) / 1; r6: 10 (2) / 1; r7: 10 (4) / 1; r8: 5 (2) / 3; r9: 6 (0) / 1 |
 | a2-adj-cases, a2-svoy, a2-aspect, a2-aspect-past | 2 | r1: 22 (4) / 2; r2: 12 (0) / 0 |
-| a2-aspect-future, a2-aspect-pairs, a2-imperative, a2-idti-hodit | 3 | r1: 28 (4) / 0; r2: 11 (2) / 1; r3: 12 (0) / 1 |
+| a2-aspect-future, a2-aspect-pairs, a2-imperative, a2-idti-hodit | 4 | r1: 28 (4) / 0; r2: 11 (2) / 1; r3: 12 (0) / 1; r4: 3 (0) / 0 |
 | a2-ehat-ezdit, a2-hodil-byl, a2-motion-prefixes, a2-short-adj | 6 | r1: 27 (12) / 0; r2: 15 (3) / 0; r3: 12 (3) / 0; r4: 12 (1) / 0; r5: 11 (1) / 0; r6: 6 (0) / 0 |
 | a2-comparative, a2-superlative, a2-kotoryi, a2-dates | 3 | r1: 27 (3) / 1; r2: 19 (4) / 1; r3: 7 (0) / 3 |
 | a2-time-expr | 3 | r1: 16 (0) / 0; r2: 8 (2) / 0; r3: 6 (0) / 1 |
 
-In all: 782 points applied (119 of them blocking), 48 rejected. The last round of every row had no blocking point.
+In all: 812 points applied (121 of them blocking), 55 rejected. The last round of every row had no blocking point.
 
 ## By hand (the builder)
 
@@ -82,6 +89,8 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 
 - r1 `a1-pronouns` (summary): Capital Вы for the plural states a wrong spelling rule and contradicts body[2]. Fixed with T1's wording.
 - r2 `a1-eto` (example a1-eto-3, distractors): Этот used on its own as a pronoun ('this one') is normal when pointing: Этот — мой брат. That gives the gap a second correct answer. Эта and Эти cannot agree with брат, so they are clearly wrong. The answer Это still checks that …
+- r4 `a1-eto` (example a1-eto-2 (text, reading, translation)): Что это? Это кошка. is natural for an unidentified thing, so the distractor Что was a second correct answer. With a named pet (Мурка, наша кошка) only Кто fits. Focus Кто still occurs once and the stress marks are checked.
+- r5 `a1-questions` (body[0]; a1-questions-5 text and reading): Between two nominative nouns the written norm has a dash, in questions too. a1-eto has just taught this, so 'Ива́н врач?' contradicted it. The dash now appears in body[0] and in example 5. The focus 'Да' still occurs exactly …
 - r1 `a1-present-1` (body[0]): The rule as written was false for писа́ть, спать, дава́ть etc. Merged with teacher-2 #6: the rule is limited to the чита́ть type, with counterexamples and the advice to learn the я and ты forms. Now resolved.
 - r1 `a1-present-2` (summary): They говоря́т has я, not и, so the summary misstated the rule. 'Change or add' also covers the extra л in люблю́.
 - r1 `a1-present-2` (body[0]): The ending of чита́ют is written with ю. The text named the wrong letter.
@@ -174,12 +183,16 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 
 - r1 `a1-questions` (-, teacher-1 #11): No change proposed; nothing to apply.
 - r2 `a1-eto` (example a1-eto-2, focus and distractors, teacher-2 #1): This conflicts with teacher-1 #3, which replaces the example. The proposal also has the same flaw teacher-1 #2 found: Эта used on its own when pointing (А эта — Анна) is acceptable spoken Russian, so it is not clearly wrong. …
+- r4 `a1-gender` (-, teacher-1 #2): The teacher raised no point here.
+- r4 `a1-pronouns` (-, teacher-1 #3): The teacher raised no point here.
+- r4 `a1-questions` (-, teacher-1 #4): The teacher raised no point here.
 - r2 `a1-prep-location` (body[1], dictionary flag аэропорту́, adjudicator): False positive on a homograph. The locative after в/на is в аэропорту́; аэропо́рту is the dative. Both teachers agree, so the text stays.
 - r2 `a1-present-stems` (whole lesson, teacher-2 #3): Nothing was proposed here. The lesson still changes under teacher-1 #3 and #4.
 - r2 `a1-here-there` (whole lesson, teacher-1 #1): No point raised; nothing to apply.
 - r2 `a1-u-menya-est` (whole lesson, teacher-1 #2): No point raised; nothing to apply.
 - r1 `a1-time` (title, summary, pattern[1], body[1] x2, body[2]: сре́ду (dictionary check), adjudicator): False positive, and both teachers agree. The weekday is в сре́ду; среду́ is the homograph среда́ 'environment'. The six marks stay unchanged.
 - r2 `a1-time` (title, summary, pattern[1], body[1] (3x), a1-time-7 reading: сре́ду, adjudicator): All seven dictionary flags are false positives, as both teachers say. среду́ is the accusative of среда́ meaning 'environment'. The weekday form is в сре́ду. No change.
+- r3 `a1-time` (title, summary, pattern[1], body[1] (x3 incl. body[2]), example a1-time-7: dictionary flag сре́ду vs среду́, adjudicator): False alarm from a homograph. The day of the week has the normative accusative сре́ду (в сре́ду); среду́ is the form of среда́ meaning 'environment'. Both teachers agree, and every сре́ду stays.
 - r1 `a1-nravitsya` (body[0], dictionary mismatch кому́, adjudicator): False alarm, as both teachers say. кому́ (dative of кто) is stressed on the ending; ко́му is the dative of the homograph ком 'lump'.
 - r2 `a1-nravitsya` (body[0], dictionary flag кому́, adjudicator): False positive from a homograph. Both teachers agree, and кому́ is correct.
 - r3 `a1-nravitsya` (body[0], кому́ (dictionary mismatch), adjudicator): Both teachers are right. The dative of кто is кому́. Ко́му is a homograph, the dative of ком ('lump'). No change.
@@ -198,6 +211,9 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r3 `a2-dative-to` (dictionary check: кому́ in summary, pattern[1], body[0], adjudicator): False positive. Кому́ is the dative of кто. Ко́му is the homograph from ко́ма. Both teachers agree, so the marks stay.
 - r3 `a2-po` (dictionary check: кому́ in body[0], adjudicator): Same false positive. The dative of кто is кому́, so there is no change.
 - r4 `a2-dative-to, a2-po` (dictionary mismatches: a2-dative-to summary, pattern, body; a2-po body, adjudicator): Both teachers are right: the pronoun is кому́. ко́му is the dative of the noun ком, so the flags are homograph false positives. Nothing changed.
+- r5 `a2-dative-to` (summary, pattern, body: кому́, adjudicator): Dictionary false positive, as both teachers said. кому́ is the dative of кто. ко́му is the dative of the noun ком 'lump'. The mark stays.
+- r5 `a2-po` (body[0]: кому́, adjudicator): Same homograph false positive. кому́ is correct.
+- r5 `all` (full check, adjudicator): I checked the stress in every reading and in the Russian in title, summary, pattern and body. I also checked focus uniqueness, the distractors, the contrast counts, the lengths and the forbidden characters. No further changes are …
 - r2 `a2-instr-means` (body[2], teacher-2 #4): е́хать по́ездом and авто́бусом are not errors, so the note would teach a false contrast. Transport also belongs to the lesson on verbs of motion, not this one.
 - r2 `a2-pronoun-cases` (body[0], teacher-1 #6): Correct in substance, but the build requires a stress mark on every word of two or more vowels. обо is an unstressed proclitic in обо мне, so any mark would teach a false stress. The builder should exempt unstressed prepositions; …
 - r2 `a2-pronoun-cases` (body[0], teacher-2 #9): Same build conflict as teacher-1 #6: обо, надо, подо and передо are unstressed before мне and мной and cannot be marked correctly. Defer until the builder allows unstressed function words.

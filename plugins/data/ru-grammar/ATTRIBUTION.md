@@ -30,8 +30,8 @@ No Russian levels pack gives them a badge yet.
 
 - The source is `authored/<level>-part-<x>.json`, two fragments per level (the row, an English label and the
   lesson). `node scripts/build-grammar-pack.mjs --pack ru` validates the fragments and writes `lessons.json` and
-  `COVERAGE.md` (the row-to-lesson table). Build this pack before `ru-grammar-de`, whose lessons name these. Never
-  edit `lessons.json` by hand.
+  `COVERAGE.md` (the row-to-lesson table). Build this pack before `ru-grammar-de`, whose build refuses a lesson this pack
+  does not have. Never edit `lessons.json` by hand.
 - **Stress.** An example's `reading` is its `text` with stress marks: U+0301 after the stressed vowel of every word of
   two or more vowels, none on a word with ё (always stressed) or of one vowel, none on the unstressed prepositions
   из-за and из-под. The builder checks that removing the marks gives the text exactly, so a client may draw the reading

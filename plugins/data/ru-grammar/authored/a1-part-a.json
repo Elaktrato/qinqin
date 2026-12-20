@@ -10,16 +10,16 @@
         "id": "a1-gender",
         "level": "a1",
         "title": "Noun gender: он, она́, оно́",
-        "summary": "Every Russian noun is masculine, feminine or neuter. You can usually tell which from the ending, and you need the gender to choose он, она́ or оно́. For things, он and она́ also mean 'it'.",
+        "summary": "Every Russian noun that has a singular is masculine, feminine or neuter, and you can usually tell which from the ending. You need the gender to choose он, она́ or оно́; for things, он and она́ also mean 'it'.",
         "pattern": [
           "он: стол, музе́й (consonant, -й)",
           "она́: ма́ма, ку́хня (-а, -я); оно́: окно́, мо́ре (-о, -е)",
           "-ь: слова́рь (он), тетра́дь (она́); па́па, дя́дя: он"
         ],
         "body": [
-          "Every Russian noun is masculine, feminine or neuter, and the gender matters. It decides which word you use for 'he', 'she' or 'it', and later it decides the endings of adjectives and of verbs in the past tense. You can usually see the gender from the last letter of the dictionary form. A consonant or -й means masculine: стол (table), дом (house), музе́й (museum). The ending -а or -я means feminine: ма́ма (mum), кни́га (book), ку́хня (kitchen). The ending -о or -е means neuter: окно́ (window), мо́ре (sea), пла́тье (dress). Learn three common exceptions now: и́мя (name) and вре́мя (time) end in -я but are neuter (оно́), and ко́фе (coffee) is masculine (он) in standard Russian.",
+          "Every Russian noun that has a singular is masculine, feminine or neuter, and the gender matters. It decides which word you use for 'he', 'she' or 'it', and later it decides the endings of adjectives and of verbs in the past tense. You can usually see the gender from the last letter of the dictionary form. A consonant or -й means masculine: стол (table), дом (house), музе́й (museum). The ending -а or -я means feminine: ма́ма (mum), кни́га (book), ку́хня (kitchen). The ending -о or -е means neuter: окно́ (window), мо́ре (sea), пла́тье (dress). Learn three common exceptions now: и́мя (name) and вре́мя (time) end in -я but are neuter (оно́), and ко́фе (coffee) is masculine (он) in standard Russian.",
           "Nouns ending in -ь (the soft sign) can be masculine or feminine, and the ending will not tell you which. Learn each one together with its pronoun: слова́рь (dictionary) is он, but тетра́дь (notebook) and дверь (door) are она́. In Russian, the pronoun for a thing follows the noun's gender. English uses 'it' for every object, so English speakers often say оно́ about a table or a book. Don't: стол is он, кни́га is она́, and only a neuter noun such as окно́ is оно́. Где стол? Вот он. (Where's the table? Here it is.)",
-          "Meaning wins over the ending when a noun names a man. Па́па (dad), дя́дя (uncle) and short names such as Ми́ша and Ко́ля end in -а or -я, but they are masculine, so you say он: Где па́па? Вот он. (Where's Dad? There he is.) The same goes for мужчи́на (man). This is the example to watch: the ending looks feminine, but a dad is a man, so она́ would be wrong."
+          "Meaning wins over the ending when a noun names a man. Па́па (dad), дя́дя (uncle) and the everyday short forms of men's names, such as Ми́ша (from Михаи́л) and Ко́ля (from Никола́й), end in -а or -я, but they are masculine, so you say он: Где па́па? Вот он. (Where's Dad? There he is.) The same goes for мужчи́на (man). This is the example to watch: the ending looks feminine, but a dad is a man, so она́ would be wrong."
         ],
         "examples": [
           {
@@ -158,9 +158,9 @@
           "noun — noun: Москва́ — столи́ца. pronoun + noun: Он врач."
         ],
         "body": [
-          "Э́то points at something and names it. It means 'this is', 'that is', 'these are' or 'those are', and in this use it never changes: Э́то стол. (This is a table.) Э́то ма́ма. (This is Mum.) Э́то кни́ги. (These are books.) (Later you will meet э́тот, э́та, э́то meaning 'this' before a noun, as in э́та кни́га, 'this book'. That is a different use.) To ask, put кто or что in front: Кто э́то? (Who is this?) Что э́то? (What is this?) The answer starts with э́то again: Что э́то? Э́то слова́рь. (What's this? It's a dictionary.)",
-          "Russian leaves out 'am', 'is' and 'are' in the present tense. Он врач means 'He is a doctor', and Я студе́нт means 'I am a student'. There are no articles either: no 'a', no 'the'. Дом can be 'a house' or 'the house', and the situation tells you which. So don't look for a Russian word for 'is'; just put the two parts side by side. In writing, when both parts are nouns, a dash stands where English has 'is': Москва́ — столи́ца. (Moscow is the capital.) Мой брат — врач. (My brother is a doctor.) After a pronoun there is normally no dash: Он врач.",
-          "Learners often mix up кто and что. Russian uses кто for people, and for animals too, and что only for things. So when you ask about a person, it must be Кто э́то? Э́то Ива́н. (Who's this? This is Ivan.) That is the example to watch: Что э́то? would sound as if Ivan were an object. Even for a cat or a dog you say Кто э́то?, where English says 'What is it?'."
+          "Э́то points at something and names it. It means 'this is', 'that is', 'these are' or 'those are', and in this use it never changes: Э́то стол. (This is a table.) Э́то ма́ма. (This is Mum.) Э́то кни́ги. (These are books.) (Later you will meet э́тот, э́та, э́то, э́ти meaning 'this' or 'these' before a noun, as in э́та кни́га, 'this book'. That is a different use.) To ask, put кто or что in front: Кто э́то? (Who is this?) Что э́то? (What is this?) The answer starts with э́то again: Что э́то? Э́то слова́рь. (What's this? It's a dictionary.)",
+          "Russian leaves out 'am', 'is' and 'are' in the present tense. Он врач means 'He is a doctor', and Я студе́нт means 'I am a student'. There are no articles either: no 'a', no 'the'. Дом can be 'a house' or 'the house', and the situation tells you which. So don't look for a Russian word for 'is'; just put the two parts side by side. In writing, when both parts are nouns, a dash stands where English has 'is': Москва́ — столи́ца. (Moscow is the capital.) Мой брат — врач. (My brother is a doctor.) After a pronoun, and after э́то, there is normally no dash: Он врач. Э́то мой брат.",
+          "Learners often mix up кто and что. Russian uses кто for people, and for animals too, and что only for things. So when you ask about a person, it must be Кто э́то? Э́то Ива́н. (Who's this? This is Ivan.) That is the first example to watch: Что э́то? would sound as if Ivan were an object. Even for a cat or a dog you say Кто э́то?, where English often says 'What is it?': Кто э́то? Э́то Му́рка, на́ша ко́шка. (Who's that? That's Murka, our cat.) That is the second example to watch."
         ],
         "examples": [
           {
@@ -182,9 +182,9 @@
           },
           {
             "id": "a1-eto-2",
-            "text": "Кто это? Это кошка.",
-            "reading": "Кто э́то? Э́то ко́шка.",
-            "translation": "What's that? It's a cat.",
+            "text": "Кто это? Это Мурка, наша кошка.",
+            "reading": "Кто э́то? Э́то Му́рка, на́ша ко́шка.",
+            "translation": "Who's that? That's Murka, our cat.",
             "focus": "Кто",
             "distractors": [
               "Что",
@@ -204,7 +204,7 @@
             "translation": "This is my brother. He's a student.",
             "focus": "Это",
             "distractors": [
-              "Эта",
+              "Этот",
               "Эти"
             ],
             "noOrder": true,
@@ -280,7 +280,7 @@
         "id": "a1-pronouns",
         "level": "a1",
         "title": "Personal pronouns: я, ты, он, она́, оно́, мы, вы, они́; ты and Вы",
-        "summary": "Russian has eight personal pronouns (я, ты, он, она́, оно́, мы, вы, они́). Use ты for one person you know well and Вы for one person you speak to politely; вы, with a small letter, is also the 'you' for two or more people.",
+        "summary": "Russian has eight personal pronouns (я, ты, он, она́, оно́, мы, вы, они́). Use ты for one person you know well and вы for one person you speak to politely (in this course written Вы); вы is also the 'you' for two or more people.",
         "pattern": [
           "я, ты, он, она́, оно́ / мы, вы, они́",
           "ты: one person you know well; Вы: one person, politely",
@@ -288,7 +288,7 @@
         ],
         "body": [
           "Here are the Russian personal pronouns: я (I), ты (you, one person), он (he), она́ (she), оно́ (it, for a neuter noun such as окно́), мы (we), вы (you: polite, or more than one person), они́ (they). Я is written with a small letter unless it starts a sentence. Он and она́ also mean 'it' when they stand for a masculine or feminine noun: Где кни́га? Вот она́. (Where's the book? Here it is.) Они́ is for all plurals, people or things, with no gender.",
-          "English has one 'you'; Russian has two. Use ты with one person you know well: family, friends, children, and people your own age when they use it with you. Use Вы with one person you don't know well, someone older or senior, a teacher, a doctor, a shop assistant, or a colleague you address by first name and patronymic, such as А́нна Петро́вна. Saying ты too early sounds rude, so when you are not sure, start with Вы and let the other person suggest ты. In letters and e-mails to one person, Russians often write Вы with a capital letter as a sign of respect; in formal letters it is expected, but in everyday chat messages many people write a small вы. In this course we also write Вы with a capital in dialogues, so you can see at once that it means one person, politely. In books, dialogues usually have a small вы. Вы always takes the plural form of the verb, even for one person: Вы зна́ете? (Do you know?) But a noun after Вы stays singular when you speak to one person: Вы врач? (Are you a doctor?)",
+          "English has one 'you'; Russian has two. Use ты with one person you know well: family, friends, children, and people your own age when they use it with you. Use Вы with one person you don't know well, someone older or senior, a teacher, a doctor, a shop assistant, or a colleague you address by first name and patronymic, such as А́нна Петро́вна. Saying ты too early sounds rude, so when you are not sure, start with Вы and let the other person suggest ты. The greeting usually goes with the choice: Приве́т (hi) with ты, Здра́вствуйте (hello) with Вы. In letters and e-mails to one person, Russians often write Вы with a capital letter as a sign of respect; in formal letters it is expected, but in everyday chat messages many people write a small вы. In this course we also write Вы with a capital in dialogues, so you can see at once that it means one person, politely. In books, dialogues usually have a small вы. Вы always takes the plural form of the verb, even for one person: Вы зна́ете? (Do you know?) But a noun after Вы stays singular when you speak to one person: Вы врач? (Are you a doctor?)",
           "Вы has a second job: it is also the plural 'you', for any two or more people, even close friends or your own children. Then it is written with a small letter. In Ма́ша, Ива́н, вы брат и сестра́? (Masha, Ivan, are you brother and sister?) you are speaking to two people, so ты is wrong, however well you know them. Remember the rule: one friend, ты; one stranger, Вы; two or more people, вы."
         ],
         "examples": [
@@ -345,13 +345,13 @@
           },
           {
             "id": "a1-pronouns-4",
-            "text": "Анна Петровна, Вы врач?",
-            "reading": "А́нна Петро́вна, Вы врач?",
-            "translation": "Are you a doctor, Anna Petrovna?",
+            "text": "Здравствуйте, Анна Петровна! Вы врач?",
+            "reading": "Здра́вствуйте, А́нна Петро́вна! Вы врач?",
+            "translation": "Hello, Anna Petrovna! Are you a doctor?",
             "focus": "Вы",
             "distractors": [
-              "ты",
-              "они"
+              "Ты",
+              "Они"
             ],
             "noOrder": true,
             "contrast": false,
@@ -410,7 +410,7 @@
           "кто, что, где, как, когда́, почему́ + what you ask about"
         ],
         "body": [
-          "A yes/no question uses exactly the same words, in the same order, as a statement. There is no 'do' and nothing moves: Э́то твой дом. (This is your house.) Э́то твой дом? (Is this your house?) Only your voice changes: it rises sharply on the word you are asking about and falls straight after it. With the rise on твой, Э́то твой дом? asks 'Is this YOUR house?'; with the rise on дом, it asks 'Is this your HOUSE?' In writing, the question mark does the job. Answer with да (yes) or нет (no), and Russians usually repeat a word or two: Ива́н врач? Да, врач. (Is Ivan a doctor? Yes, he is.)",
+          "A yes/no question uses exactly the same words, in the same order, as a statement. There is no 'do' and nothing moves: Э́то твой дом. (This is your house.) Э́то твой дом? (Is this your house?) Only your voice changes: it rises sharply on the word you are asking about and falls straight after it. With the rise on твой, Э́то твой дом? asks 'Is this YOUR house?'; with the rise on дом, it asks 'Is this your HOUSE?' In writing, the question mark does the job. Answer with да (yes) or нет (no), and Russians usually repeat a word or two: Ива́н — врач? Да, врач. (Is Ivan a doctor? Yes, he is.)",
           "Other questions start with a question word: кто (who), что (what; it is said 'shto'), где (where), как (how), когда́ (when), почему́ (why). After it, you simply add what you are asking about, again with no word for 'is' or 'do': Где Ива́н? (Where is Ivan?) Когда́ уро́к? (When is the lesson?) Почему́ ты до́ма? (Why are you at home?) Here the question word carries the main stress and your voice falls; the question word itself shows that it is a question. Кто он? can ask for a name or for a job: Кто он? Он врач. (Who is he? He's a doctor.)",
           "English uses 'what' in some questions where Russian uses как (how). 'What's your name?' is Как тебя́ зову́т? (literally 'How do they call you?'), and to a person you call Вы it is Как Вас зову́т? The answer is Меня́ зову́т А́нна. (My name is Anna.) 'What's the Russian for table?' is Как по-ру́сски 'table'? (literally 'How in Russian...?'). The typical beginner mistake is to translate 'what' as что: Что тебя́ зову́т? or Что твоё и́мя? Both are wrong; ask with как. This is the example to watch."
         ],
@@ -485,8 +485,8 @@
           },
           {
             "id": "a1-questions-5",
-            "text": "Иван врач? Да, он врач.",
-            "reading": "Ива́н врач? Да, он врач.",
+            "text": "Иван — врач? Да, он врач.",
+            "reading": "Ива́н — врач? Да, он врач.",
             "translation": "Is Ivan a doctor? Yes, he is.",
             "focus": "Да",
             "distractors": [
