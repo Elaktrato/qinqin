@@ -48,7 +48,11 @@ func wordsManifest(version string, src source, reviewed bool) manifest {
 	}
 }
 
+// meaningManifest: an English pack states no glossLanguage (English is the default; the Russian packs' rule l).
 func meaningManifest(id, gloss, language, version string, src source) manifest {
+	if gloss == "en" {
+		gloss = ""
+	}
 	return manifest{
 		ID: id, Name: "OpenRussian Russian–" + language, Version: version, Type: "dictionary",
 		Language: "ru", GlossLanguage: gloss, License: "CC BY-SA 4.0", Format: "glosses-json",

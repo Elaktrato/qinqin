@@ -50,6 +50,11 @@
 //   k. the speech packs (the natural voice; only when server/internal/fetchpack/recipes.json exists): the
 //      "## Speech packs" section of docs/sources.md names each recipe's id in backticks, its licence as stated, and
 //      every pinned commit and release tag of its downloads.
+//   l. the Russian packs (#705, RUSSIAN_PACKS): docs/sources.md may name them before they exist. Once a pack
+//      with "language": "ru" is under plugins/data or pinned in remote-packs.tsv, it must be declared in
+//      RUSSIAN_PACKS, and its manifest and pin row follow its kind: one meaning language per pack (a
+//      language-only pack has no "glossLanguage" and pins gloss "-"; a German one has "de" in both), its licence
+//      keeps the source's licence, and a local-only pack is never pinned.
 //
 // Exit code 0 when everything agrees, 1 with one message per problem.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
@@ -247,12 +252,6 @@ export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
  */
 export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
 /**
- * The Russian packs that server/tools/russianpacks builds in the russian-packs workflow from OpenRussian's export
- * (#710): the language-only ru-words and one meaning pack per language pair; like the gloss packs, documented before
- * their zips are pinned.
- */
-export const RUSSIAN_PACKS = ['ru-words', 'openrussian-en', 'openrussian-de'];
-/**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
  * pinned Tatoeba export, server/tools/wiktionary the character origins from
@@ -268,8 +267,7 @@ export const GENERATED_PACKS = [
 	'han-origins-wiktionary',
 	'wiktionary-pitch',
 	...GLOSS_PACKS,
-	...GERMAN_PACKS,
-	...RUSSIAN_PACKS
+	...GERMAN_PACKS
 ];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';
@@ -367,6 +365,105 @@ function generatedProblems(root, versions) {
 	}
 	return out;
 }
+// ---- Rule l: the Russian packs (#705, #708) ----
+
+/**
+ * The Russian packs the plan names (docs/superpowers/plans/2026-12-20-russian-plan.md, §4 and ruling 8.1), each
+ * with its kind, its one meaning language and the licence it must keep (see docs/sources.md, "Russian"):
+ *   language  — shared, language-only data (stressed headwords, part of speech, gender, aspect, tables, the form
+ *               index, frequency, levels): no meanings, no "glossLanguage", pinned with gloss "-";
+ *   meanings  — the meanings of exactly one pair (ru→en or ru→de) and nothing else;
+ *   sentences — Tatoeba sentences with the translations of exactly one language;
+ *   project   — content qinqin writes (CC BY 4.0, rule g), in one explanation language;
+ *   local     — local-only, never committed or pinned.
+ * `gloss` is the pack's meaning (or translation, or explanation) language: "en" means none or English, which the
+ * manifest states by leaving "glossLanguage" out and remote-packs.tsv by "-". The docs may name every pack here
+ * before it exists; rule l checks each one that does.
+ */
+export const RUSSIAN_PACKS = {
+	'ru-words': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-words-wiktionary': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-forms': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-frequency': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'ru-levels': { kind: 'language', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'openrussian-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'openrussian-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'enwiktionary-ru-en': { kind: 'meanings', gloss: 'en', licence: 'CC BY-SA 4.0' },
+	'dewiktionary-ru-de': { kind: 'meanings', gloss: 'de', licence: 'CC BY-SA 4.0' },
+	'ru-sentences-tatoeba-en': { kind: 'sentences', gloss: 'en', licence: 'CC BY 2.0 FR' },
+	'ru-sentences-tatoeba-de': { kind: 'sentences', gloss: 'de', licence: 'CC BY 2.0 FR' },
+	'ru-grammar': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-grammar-de': { kind: 'project', gloss: 'de', licence: 'CC BY 4.0' },
+	'ru-course': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'ru-decks': { kind: 'project', gloss: 'en', licence: 'CC BY 4.0' },
+	'commons-audio-ru': { kind: 'local', gloss: 'en', licence: 'per file' }
+};
+
+/** A licence written as SPDX or in words compares alike: "CC-BY-SA-4.0" and "CC BY-SA 4.0". */
+const licenceWords = (s) => s.toUpperCase().replace(/[-_\s]+/g, ' ');
+
+/** remoteRows reads remote-packs.tsv rows as [id, language, gloss]; none without the file. */
+function remoteRows(root) {
+	const file = join(root, 'plugins/data/remote-packs.tsv');
+	if (!existsSync(file)) return [];
+	return readFileSync(file, 'utf8')
+		.split('\n')
+		.filter((l) => l.trim() !== '' && !l.startsWith('#'))
+		.map((l) => l.split('\t'))
+		.map((f) => [f[0], f[5] ?? '', f[6] ?? '']);
+}
+
+/**
+ * russianProblems checks rule l. manifests maps the id of each pack under plugins/data to [dir, manifest].
+ */
+function russianProblems(root, manifests) {
+	const problems = [];
+	const undeclared =
+		'a Russian pack ("language": "ru") that is not in RUSSIAN_PACKS (scripts/check-sources.mjs); declare its kind, meaning language and licence there and in docs/sources.md, "Russian"';
+	for (const [id, [rel, m]] of manifests) {
+		const declared = RUSSIAN_PACKS[id];
+		if (!declared) {
+			if (m.language === 'ru' && m.type !== 'font') problems.push(`${rel}/manifest.json: ${id}: ${undeclared}`);
+			continue;
+		}
+		const where = `${rel}/manifest.json: ${id}`;
+		if (m.language !== 'ru') problems.push(`${where}: a Russian pack must state "language": "ru"`);
+		const gloss = m.glossLanguage;
+		// A project pack in German (the German grammar) may leave "glossLanguage" out: it then comes with every choice.
+		const unmarkedProject = declared.kind === 'project' && gloss === undefined;
+		if (declared.kind === 'language') {
+			if (gloss !== undefined)
+				problems.push(`${where}: a language-only Russian pack has no meanings, so no "glossLanguage"`);
+		} else if (declared.gloss === 'en') {
+			if (gloss !== undefined && gloss !== 'en')
+				problems.push(`${where}: one language pair per pack: "glossLanguage" must be absent (English)`);
+		} else if (gloss !== declared.gloss && !unmarkedProject) {
+			problems.push(`${where}: one language pair per pack: "glossLanguage" must be "${declared.gloss}"`);
+		}
+		if (
+			declared.kind !== 'local' &&
+			!(typeof m.license === 'string' && licenceWords(m.license).includes(licenceWords(declared.licence)))
+		)
+			problems.push(`${where}: the licence must keep ${declared.licence}, got ${JSON.stringify(m.license)}`);
+	}
+	for (const [id, language, gloss] of remoteRows(root)) {
+		const declared = RUSSIAN_PACKS[id];
+		const where = `plugins/data/remote-packs.tsv: ${id}`;
+		if (!declared) {
+			if (language === 'ru') problems.push(`${where}: ${undeclared}`);
+			continue;
+		}
+		if (declared.kind === 'local') {
+			problems.push(`${where}: a local-only pack is never pinned as a remote pack`);
+			continue;
+		}
+		if (language !== 'ru') problems.push(`${where}: language must be "ru", got "${language}"`);
+		const want = declared.gloss === 'en' ? '-' : declared.gloss;
+		if (gloss !== want) problems.push(`${where}: gloss must be "${want}", got "${gloss}"`);
+	}
+	return problems;
+}
+
 export const MAX_NOTICE_BYTES = 4000;
 /** The theme packs built into the server binary (server/internal/themes). */
 export const BUILTIN_THEMES = 'server/internal/themes/builtin';
@@ -648,7 +745,8 @@ export function checkSources(root) {
 	const bundled = new Map(); // manifest id -> dir (plugins/data)
 	const versions = new Map(); // manifest id -> version (plugins/data)
 	const fonts = new Map(); // manifest id -> [dir, manifest] of a font pack (plugins/data)
-	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS]);
+	const known = new Set([...LOCAL_ONLY_PACKS, ...FETCHED_PACKS, ...GENERATED_PACKS, ...Object.keys(RUSSIAN_PACKS)]);
+	const manifests = new Map(); // manifest id -> [dir, manifest] (plugins/data), for rule l
 
 	for (const base of ['plugins/data', 'plugins/samples', BUILTIN_THEMES]) {
 		for (const name of packDirs(join(root, base))) {
@@ -672,6 +770,7 @@ export function checkSources(root) {
 				if (base !== 'plugins/samples') bundled.set(id, rel);
 				if (base === 'plugins/data') versions.set(id, m.version);
 				if (base === 'plugins/data' && m.type === 'font') fonts.set(id, [rel, m]);
+				if (base === 'plugins/data') manifests.set(id, [rel, m]);
 			}
 			if (base === BUILTIN_THEMES) {
 				const lic = join(root, rel, 'LICENSE');
@@ -747,6 +846,7 @@ export function checkSources(root) {
 	problems.push(...fontProblems(root, doc));
 	problems.push(...fontPackProblems(root, doc, fonts));
 	problems.push(...namedWithLicence(root, doc, iconFiles(root), 'vendored icon set'));
+	problems.push(...russianProblems(root, manifests));
 	for (const id of docPackIds(doc)) {
 		if (!known.has(id)) {
 			problems.push(
