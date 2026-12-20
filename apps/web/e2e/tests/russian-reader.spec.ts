@@ -13,9 +13,13 @@ import { addBook } from '../support/study';
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
-			const server = await startServer(workerInfo.project.outputDir, `russian-reader-w${workerInfo.workerIndex}`, {
-				seed: fixtureRussianReader
-			});
+			const server = await startServer(
+				workerInfo.project.outputDir,
+				`russian-reader-w${workerInfo.workerIndex}`,
+				{
+					seed: fixtureRussianReader
+				}
+			);
 			await use(server);
 			await server.stop();
 		},

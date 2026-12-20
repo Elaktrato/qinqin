@@ -14,3 +14,11 @@ meaning (переборот). `nouns.csv` keeps the export's CRLF line ends; the
 
 `golden/` is what `build` writes for it (`go test ./tools/russianpacks -run Golden -update` rewrites it after a
 deliberate change; read the diff).
+
+`opencorpora/` is hand-made test data for `forms` (#716), written for these tests and not taken from OpenCorpora:
+`dict.opcorpora.xml` is thirteen lemmas in OpenCorpora's XML format (a noun with ё, an infinitive with its finite
+forms and a participle linked to it, an adjective with its comparative and short forms, a pronoun-adjective, a proper
+name, a finite verb without its infinitive, an abbreviation with dots, a link type that files nothing),
+`statement.html` and `statement-other.html` stand in for the downloads page (a CC BY-SA 3.0 statement and one that is
+not), and `by-sa-3.0.txt` for the legal code. `golden-forms/` is what `forms` writes for the sample and that file
+(`forms.tsv` uncompressed; `go test ./tools/russianpacks -run FormsGolden -update` rewrites it).

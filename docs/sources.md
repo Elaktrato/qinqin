@@ -622,7 +622,7 @@ never pinned.
 | **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 (built, see below) |
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
-| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 |
+| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 (built, see below) |
 | **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extract of English Wiktionary, `kaikki.org/dictionary/Russian/` | R4 #717 |
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 |
@@ -662,6 +662,30 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
   `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
 - **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
   export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
+
+**Built: `ru-forms` (R3, #716)**
+
+`server/tools/russianpacks forms` builds the form index in the same workflow, after `ru-words`.
+
+- **Input.** The `ru-words` pack the build just wrote (every table cell: a form, its stress and its place in the
+  table, written as OpenCorpora's grammemes, and the word itself where no cell gives it), and OpenCorpora's
+  `dict.opcorpora.xml.bz2` from `https://opencorpora.org/files/export/dict/`, downloaded by the workflow with the
+  downloads page and the CC BY-SA 3.0 legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). OpenCorpora
+  refreshes the file at one address, so a build pins what it read by the dictionary's revision, size and SHA-256 (in
+  the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`); the release zip is what `remote-packs.tsv` pins.
+- **Licence at pin time.** The build quotes the downloads page's statement in the report and the pack's credits and
+  joins OpenCorpora only when it reads CC BY-SA 3.0 (a link to the licence or its name with the version); otherwise
+  the pack holds OpenRussian's forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
+  4.0, its `LICENSE` holds both legal codes and its credit names OpenCorpora with CC BY-SA 3.0.
+- **What the build does.** OpenCorpora's linked lemmas are joined as pymorphy2 joins them (a verb's finite forms,
+  participles and gerunds under its infinitive; an adjective's short forms, comparatives and superlatives under its
+  full form); a root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
+  with dots) and a form OpenRussian gives already (form, lemma and part of speech) are left out; proper names get
+  their capital back; a pronoun-adjective (мой, весь) is filed as `other`, as OpenRussian files it. Nothing else is
+  changed; the counts are in `REPORT-forms.md`.
+- **Test data.** `server/tools/russianpacks/testdata/opencorpora/` is a hand-made file in OpenCorpora's XML format
+  (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
+  code; the real ones are only read by the workflow.
 
 **Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
 environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the

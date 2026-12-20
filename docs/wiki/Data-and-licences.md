@@ -188,21 +188,35 @@ names, CC BY-SA 4.0):
   ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
 - `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+- `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
+  to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
+  every form of the `ru-words` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
+  verb forms, participles and gerunds filed under the infinitive, its short forms and comparatives under the
+  adjective) when its downloads page reads CC BY-SA 3.0 at pin time. The pack is CC BY-SA 4.0 and carries both legal
+  codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
 
 The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
-against the pin and the licence text), builds the three packs, writes the build report and the `remote-packs.tsv`
-lines (language `ru`; gloss `-` for `ru-words` and `openrussian-en`, `de` for `openrussian-de`) into its summary, and
+against the pin and the licence text), builds the three packs, downloads OpenCorpora's dictionary with its downloads
+page and the CC BY-SA 3.0 legal code and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence
+statement go into the summary, the report and the pack's `ATTRIBUTION.md`), writes the build reports and the
+`remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-forms` and `openrussian-en`, `de` for
+`openrussian-de`) into its summary, and
 uploads the pack folders as `russian-packs` and the zips as `russian-packs-release`. Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
 from `server/` (with a clone at the pinned commit):
 
 ```sh
 go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs
+go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --version openrussian@50e210c --out /tmp/ru-packs \
+  --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
 ```
+
+Without the three `--opencorpora` flags `forms` writes the OpenRussian forms alone. Read `REPORT-forms.md` before
+pinning: the OpenCorpora section quotes the licence statement it read and says when OpenCorpora was left out.
 
 ## Local-only packs
 
