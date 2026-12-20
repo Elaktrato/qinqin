@@ -139,6 +139,8 @@ export async function run(ctx) {
 
 	await rec.step('update: an APK signed with another key is refused', async () => {
 		feed.serve({ apk: otherKey, sha: shaFile(sha256(otherKey), feed.apkName) });
+		// The release now names the other file's size: the app learns it from a new answer, as from GitHub.
+		await forceCheck(ctx.cdp);
 		await ctx.cdp.eval(`${U}.update()`);
 		const s = await statusWhen(ctx, 'the other key refused', (x) => x.phase === 'idle' && x.error !== null);
 		if (s.error !== 'certificate') throw new Error(`error ${s.error}, want certificate`);
@@ -151,6 +153,7 @@ export async function run(ctx) {
 
 	await rec.step('update: the checked APK goes to Android’s installer, the file already gone', async () => {
 		feed.serve({ apk: newer, sha: shaFile(sha256(newer), feed.apkName) });
+		await forceCheck(ctx.cdp);
 		await ctx.cdp.eval(`${U}.update()`);
 		await waitFor('Android’s install prompt', () => /packageinstaller/i.test(resumedActivity()), {
 			timeout: 90_000,

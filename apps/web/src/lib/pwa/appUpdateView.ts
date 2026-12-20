@@ -29,16 +29,33 @@ export interface AppUpdateAbout {
 }
 
 /**
- * plainNotes: the release notes (Markdown as GitHub shows it) as plain lines, without marks or empty lines. HTML in
- * the notes is dropped, comments and tags first, then any angle bracket left (the lines are shown as text anyway).
+ * withoutHtml: the text without HTML: a tag or comment (from "<" before a letter, "/" or "!" to the next ">") is left
+ * out, and so is every other angle bracket, so nothing that reads as markup is left (the lines are shown as text).
  */
+export function withoutHtml(text: string): string {
+	let out = '';
+	let inTag = false;
+	for (let i = 0; i < text.length; i++) {
+		const c = text[i];
+		if (inTag) {
+			if (c === '>') inTag = false;
+			continue;
+		}
+		if (c === '<') {
+			inTag = /[A-Za-z/!]/.test(text[i + 1] ?? '');
+			continue;
+		}
+		if (c !== '>') out += c;
+	}
+	return out;
+}
+
+/** plainNotes: the release notes (Markdown as GitHub shows it) as plain lines, without marks or empty lines. */
 export function plainNotes(notes: string): string[] {
-	return notes
-		.replace(/<!--[\s\S]*?(?:-->|$)/g, '')
+	return withoutHtml(notes)
 		.split(/\r?\n/)
 		.map((line) =>
 			line
-				.replace(/<[^<>]*>|[<>]/g, '')
 				.replace(/^\s*#{1,6}\s+/, '')
 				.replace(/^\s*[-*+]\s+/, '• ')
 				.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')

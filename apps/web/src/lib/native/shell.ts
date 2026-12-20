@@ -15,15 +15,8 @@ export interface PluginListener {
 interface CapacitorGlobal {
 	isNativePlatform?: () => boolean;
 	getPlatform?: () => string;
-	/** Whether the shell registered a native plugin of this name (an optional one: the updater, #731). */
-	isPluginAvailable?: (name: string) => boolean;
 	Plugins?: Record<string, unknown>;
 	registerPlugin?: (name: string) => unknown;
-}
-
-/** capacitorGlobal: the injected global, or null outside the shell's pages. */
-export function capacitorGlobal(): CapacitorGlobal | null {
-	return capacitor();
 }
 
 function capacitor(): CapacitorGlobal | null {

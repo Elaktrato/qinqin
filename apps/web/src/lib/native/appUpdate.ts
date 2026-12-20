@@ -2,7 +2,7 @@
 // "Check for app updates" is on), downloads it, checks it and lets Android ask the person to install it. The shell
 // decides all of that (QinqinUpdate, apps/android/android/app/src/updater/); this door only reads its status and passes
 // the person's taps on. Everything answers null in a browser, in an older app and in a store build (no plugin).
-import { capacitorGlobal, isShell } from './shell';
+import { isShell } from './shell';
 
 export type AppUpdatePhase = 'idle' | 'checking' | 'downloading' | 'installing';
 /** What went wrong with the last Update: the shell's codes (Updater.java). */
@@ -62,9 +62,15 @@ const ERRORS: readonly AppUpdateError[] = ['network', 'sha', 'certificate', 'apk
 const MAX_NOTES = 16_384;
 const VERSION = /^\d+\.\d+\.\d+$/;
 
+interface CapacitorWithPlugins {
+	/** Whether the shell registered a native plugin of this name (the updater is optional). */
+	isPluginAvailable?: (name: string) => boolean;
+	Plugins?: Record<string, unknown>;
+}
+
 function updatePlugin(): UpdatePlugin | null {
 	if (!isShell()) return null;
-	const cap = capacitorGlobal();
+	const cap = (window as unknown as { Capacitor?: CapacitorWithPlugins }).Capacitor;
 	const listed = cap?.Plugins?.[PLUGIN];
 	const available = cap?.isPluginAvailable?.(PLUGIN) ?? listed !== undefined;
 	return available && listed !== undefined ? (listed as UpdatePlugin) : null;
@@ -102,11 +108,11 @@ export function parseAppUpdateStatus(raw: unknown): AppUpdateStatus | null {
 	};
 }
 
-async function ask(call: (p: UpdatePlugin) => Promise<unknown>): Promise<AppUpdateStatus | null> {
+async function ask(run: (p: UpdatePlugin) => Promise<unknown>): Promise<AppUpdateStatus | null> {
 	const p = updatePlugin();
 	if (p === null) return null;
 	try {
-		return parseAppUpdateStatus(await call(p));
+		return parseAppUpdateStatus(await run(p));
 	} catch {
 		return null;
 	}

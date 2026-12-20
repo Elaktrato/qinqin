@@ -152,7 +152,7 @@ UI in native code.
   (`lib/search/start`). `QinqinShell.widgetState` and `.pinWidget` serve the emulator suite.
 - **The app's own update (#731, plan `docs/superpowers/plans/2026-12-20-731-android-self-update.md`).** A plugin
   `QinqinUpdate` in a source folder of its own (`apps/android/android/app/src/updater/`: the Java, and a manifest with
-  `REQUEST_INSTALL_PACKAGES` and the not-exported install receiver) that Gradle adds to every build type only while the
+  the permission REQUEST_INSTALL_PACKAGES and the not-exported install receiver) that Gradle adds to every build type only while the
   updater is on; `-PqinqinUpdater=off` (a store build) leaves the code, the permission and the receiver out, and
   MainActivity registers the plugin by its class name only when it exists. The page (`lib/native/appUpdate.ts`, door;
   `lib/pwa/appUpdate.svelte.ts`, the app context's state) asks it to check on start, on coming back to the front and on
@@ -162,7 +162,7 @@ UI in native code.
   the answer read with limits (`Json.java`, `Release.java`), downloads only from the project's release-download
   address and GitHub's release-asset hosts (`Feed.java`, `Fetch.java`: redirects checked by hand, at most three),
   the size and SHA-256 of the `.sha256` file, the package, version and signing certificates of the APK
-  (`ApkRules.java`, `Signers.java`) before a `PackageInstaller` session (`Installer.java`), the file deleted once the
+  (`ApkRules.java`, `Signers.java`) before a PackageInstaller session (`Installer.java`), the file deleted once the
   session has it. Versions compare as the server's release check (`SemVer.java`, its tests read
   `docs/contracts/version/update-check.json`). The emulator's test build alone takes `-PqinqinUpdateTestFeed` (a fake
   GitHub of the `update` suite). A server's page may call the plugin: it can ask for a check (still once a day), turn

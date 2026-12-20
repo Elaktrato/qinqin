@@ -29,6 +29,7 @@ describe('the release notes as plain text', () => {
 		]);
 		expect(plainNotes('<b>bold</b> and <!-- note --> text\r\n1. first')).toEqual(['bold and text', '1. first']);
 		expect(plainNotes('a <<script>script> b\n<!-- open')).toEqual(['a script b']);
+		expect(plainNotes('<!-- one\ntwo -->\nAndroid < 8 and > 7')).toEqual(['Android 8 and 7']);
 	});
 
 	it('cuts the excerpt at a line end, or at a word with an ellipsis', () => {
