@@ -87,11 +87,13 @@ export const RU_DE_LEVELS = [
 // badge (no Portuguese levels pack names them).
 export const PT_LEVELS = [
 	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
-	{ id: 'a2', name: 'Level A2 · Everyday Portuguese', schemeLevel: 'A2', rows: 31 }
+	{ id: 'a2', name: 'Level A2 · Everyday Portuguese', schemeLevel: 'A2', rows: 31 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
 ];
 export const PT_DE_LEVELS = [
 	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 32 },
-	{ id: 'a2', name: 'Stufe A2 · Portugiesisch im Alltag', schemeLevel: 'A2', rows: 31 }
+	{ id: 'a2', name: 'Stufe A2 · Portugiesisch im Alltag', schemeLevel: 'A2', rows: 31 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
 ];
 
 const ZH_SOURCE =

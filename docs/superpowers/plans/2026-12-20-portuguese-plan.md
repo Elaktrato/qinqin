@@ -455,6 +455,10 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   `deviceVoiceFor`. The Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA
   reading line draws in a fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs
   before R0.
+- **P14.9 The cross-check between the two packs ends with an adjudicated pass**: its decisions are applied without a
+  further teacher round when they change only wrong choices or `noOrder` (no prose, no sentence), and a Brazilian or
+  southern gerund that a review brought back as a wrong choice is replaced by hand (P14.5). Reason: the teacher rounds
+  of one pack and the cross-check otherwise trade the same choice back and forth (`b1-futuro-conjuntivo-8`).
 
 ### P1 builder rulings (2026-12-20, #735)
 

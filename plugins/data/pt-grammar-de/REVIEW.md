@@ -1,6 +1,6 @@
 # European Portuguese grammar explained in German: review notes (#740)
 
-`humanReviewed: false`. The 63 lessons of ≈ A1–A2 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of European Portuguese and by agents acting as native German speakers, not yet by a
 person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
@@ -31,16 +31,18 @@ person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LIC
 4. **Applied and checked** by the builder: the build (`--pack pt-de`) after every round; when it refused a lesson
    (a list of key words over 12, a one-letter gap that also occurred inside another word), the adjudicator fixed it
    with the smallest change and the next round re-checked it. Rounds repeated until a round had **no blocking point**
-   (rounds 2 to 6).
+   (rounds 2 to 7).
 5. **Cross-check with the English pack.** The review here changed some Portuguese examples. The adjudicator compared
    every difference with `pt-grammar` in three passes: 24 were real problems there and went into `pt-grammar` (see its
    `REVIEW.md`); one change there went the other way (`a1-adjectives-7`, re-checked here in one more round), and for
    `a1-ir-infinitive-5` the builder kept the English pack's gap in both (see `pt-grammar`'s `REVIEW.md`, "By hand").
-   The other differences are equally good choices (a sentence a German speaker needs, a clearer contrast) and stay; the
-   two packs teach the same 63 points with the same lesson ids.
+   For ≈ B1 the three passes took 18 fixes into `pt-grammar` and 3 into this pack (`noOrder` for clauses that can swap,
+   a wrong choice that was also correct), the last pass applied without a further round. The other differences are
+   equally good choices (a sentence a German speaker needs, a clearer contrast) and stay; the two packs teach the same
+   91 points with the same lesson ids.
 6. **Names.** Both German reviewers read the pack's name and the level names (Portugiesische Grammatik auf Deutsch
-   (Portugal, ≈ A1–A2); Stufe A1 · Erste Sätze; Stufe A2 · Portugiesisch im Alltag): no blocking point; the range in
-   the name becomes ≈ A1–B1 when ≈ B1 is added.
+   (Portugal, ≈ A1–A2); Stufe A1 · Erste Sätze; Stufe A2 · Portugiesisch im Alltag; Stufe B1 · Zusammenhängend
+   sprechen): no blocking point; with ≈ B1 the name says ≈ A1–B1, as both asked.
 7. **Key words**: the same as in `pt-grammar` (ruling P14.6, its `REVIEW.md`, "By hand"); `a2-superlatives` names
    none, as there.
 
@@ -64,8 +66,15 @@ person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LIC
 | a2-time-expressions, a2-periphrases, a2-a-gente, a2-diminutives | 2 | r1: 86 (11) / 0; r2: 60 (0) / 0 |
 | a2-indefinites, a2-relatives, a2-saber-conhecer, a2-ficar | 5 | r1: 67 (9) / 1; r2: 42 (2) / 1; r3: 40 (2) / 2; r4: 19 (2) / 1; r5: 21 (0) / 0 |
 | a2-se-impersonal, a2-adverbs, a2-answers | 4 | r1: 62 (7) / 0; r2: 34 (2) / 0; r3: 21 (7) / 0; r4: 31 (0) / 0 |
+| b1-conjuntivo-forms, b1-conjuntivo-wishes, b1-conjuntivo-doubt, b1-conjuntivo-impersonal | 2 | r1: 69 (2) / 0; r2: 48 (0) / 3 |
+| b1-conjuntivo-conjunctions, b1-conjuntivo-relative, b1-futuro-conjuntivo, b1-imperfeito-conjuntivo | 7 | r1: 75 (7) / 1; r2: 52 (2) / 2; r3: 50 (4) / 1; r4: 36 (2) / 2; r5: 31 (1) / 2; r6: 35 (5) / 2; r7: 28 (0) / 1 |
+| b1-conditions, b1-personal-infinitive, b1-clitic-contractions, b1-mesoclisis | 2 | r1: 63 (6) / 1; r2: 36 (0) / 1 |
+| b1-clitic-placement-2, b1-mais-que-perfeito, b1-passive, b1-double-participles | 4 | r1: 70 (6) / 1; r2: 43 (3) / 0; r3: 27 (3) / 0; r4: 24 (0) / 0 |
+| b1-reported-speech, b1-relatives-2, b1-haver-de, b1-gerund | 7 | r1: 65 (8) / 1; r2: 45 (3) / 0; r3: 33 (1) / 1; r4: 21 (0) / 1; r5: 21 (3) / 2; r6: 22 (5) / 0; r7: 18 (0) / 3 |
+| b1-andar-ficar, b1-cause-concession, b1-connectors, b1-qualquer-cada | 3 | r1: 66 (7) / 1; r2: 48 (2) / 1; r3: 43 (0) / 2 |
+| b1-verb-prepositions, b1-ser-estar-3, b1-comparison-2, b1-formal-address | 6 | r1: 76 (12) / 0; r2: 51 (3) / 1; r3: 40 (4) / 1; r4: 35 (2) / 4; r5: 22 (6) / 0; r6: 17 (0) / 0 |
 
-In all: 2577 points applied (199 of them blocking), 94 rejected. The last round of every row had no blocking point.
+In all: 3887 points applied (296 of them blocking), 129 rejected. The last round of every row had no blocking point.
 
 ## Blocking corrections (applied)
 
@@ -193,6 +202,71 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r2 `a2-answers` (summary): The comma before und is gone, and the summary now says 'Não und dem Verb' instead of generalising from one phrase. Written as two sentences.
 - r3 `a2-adverbs` (body[3], Faustregel): The rule contradicted Estou bem in body[2]. It is now limited to 'before a noun or after ser', with a pointer back to estar. Merged with teacher-2 #2 and german-2 #7.
 - r3 `a2-answers` (body[0]): 'Always the eu-form' was wrong and contradicted Sai in body[1]. The answer now takes the person that fits it. The o senhor sentence is kept, a 3rd-person case (O Rui vem? Vem. A sopa está boa? Está.) is added, and vocês → Vimos …
+- r1 `b1-conjuntivo-wishes` (body[3] (was body[2]), first sentence): The general rule was false, because doubt and possibility allow the same subject. The rule is now limited to verbs of wanting, hoping and preferring. Hoffens was added because Espero chegar is one of the examples.
+- r1 `b1-conjuntivo-wishes` (body[3]): Same as teacher-1 #1.
+- r1 `b1-futuro-conjuntivo` (body[0]): The rule was wrong for irregular verbs. Limited to regular verbs and added contrasts from teacher-1 and teacher-2.
+- r1 `b1-conjuntivo-relative` (body[1]): Capital letter after the colon. Merged with the Algarve addition.
+- r1 `b1-conjuntivo-relative` (body[0]): Ebenso pointed to the indicativo. Also changed the following auch to manchmal auch.
+- r2 `b1-conjuntivo-conjunctions` (body[3], antes que chova): The example contradicted body[2], and antes de chover is equally correct. Replaced with Sai antes que o chefe chegue. Glosses were added for both examples.
+- r3 `b1-imperfeito-conjuntivo` (example -1 translation): The translation left out vir, the verb in the gap. Now: Ich hätte gern, dass du zum Abendessen zu uns kommst.
+- r3 `b1-futuro-conjuntivo` (body[1]): The rule now refers to an irregular pretérito perfeito. Added that verbs irregular only in the presente are formed like regular verbs: ler, sair, pedir.
+- r3 `b1-imperfeito-conjuntivo` (example -8 noOrder): A Sofia quer que vá eu com ela is grammatical European Portuguese with contrastive focus, so noOrder is now true.
+- r3 `b1-conjuntivo-conjunctions` (body[1]): The variant is antes que, not antes de. Now: 'Zu antes de gibt es die Variante antes que ..., zu depois de nicht'.
+- r4 `b1-conjuntivo-relative` (body[0], body[2]): Correct: what decides is a specific versus a non-specific referent, not whether something exists. As written, learners would pick tem in example 1. The body now matches the summary.
+- r4 `b1-futuro-conjuntivo` (body[3]): Correct: bestimmt is the criterion for the indicativo in the relative-clause lesson, so the old wording led learners to the wrong conclusion.
+- r5 `b1-imperfeito-conjuntivo` (example b1-imperfeito-conjuntivo-2, distractors): Pedi ao Rui que esperassem is grammatical: the subject of the que-clause need not be the person asked. It is replaced by esperar, which is ungrammatical after que.
+- r6 `b1-futuro-conjuntivo` (example b1-futuro-conjuntivo-8 distractors): Quando chover with a generic, forward-looking reading is accepted by many speakers, so chover is a second defensible answer. Chovesse is clearly wrong in this sequence; text and body[3] stay.
+- r6 `b1-conjuntivo-relative` (body[0], last sentence): The statement contradicted Procurava ... tivesse. Merged with german-2 #6, using Verb im Hauptsatz instead of Hauptverb.
+- r6 `b1-conjuntivo-relative` (body[2], menina): Menina means a girl, not a child of either sex.
+- r1 `b1-mesoclisis` (body[0]): As written, 'dieser Verben' limited mesoclisis to dizer, fazer and trazer. The rule now covers every verb. Wording merged with german-2 #16.
+- r1 `b1-conditions` (body[2]): 'genauso' could teach that Portuguese also distinguishes wenn and ob.
+- r1 `b1-clitic-contractions` (body[0]): The rule said only lo, which contradicts vo-las.
+- r1 `b1-clitic-placement-2` (body[1], climbing to first verb): Aprendi-o a fazer is wrong. Climbing is now restricted to voltar a and começar a, mainly after não or nunca.
+- r1 `b1-clitic-placement-2` (summary): Fixed the misattached 'nie am Satzanfang' and the 'Wünsche ziehen' claim. Uses 'hängt'. Kept to two sentences.
+- r1 `b1-clitic-placement-2` (body[2], end): 'Dasselbe' pointed to the article. The sentences are reordered, and 'die Rita' is not only southern.
+- r1 `b1-passive` (body[0] sentence 1): 'womit' read as an instrument. Now 'Akkusativobjekt, also die Person oder Sache, mit der etwas gemacht wird'.
+- r1 `b1-double-participles` (body[0], morto): morto is a participle, not 'das Passiv'.
+- r1 `b1-mais-que-perfeito` (body[2], Tenho estado doente): The gloss contradicted the rule it illustrates. The sentence is split.
+- r2 `b1-clitic-placement-2` (body[1], wishes and exclamations): The old rule was false for exclamations (A Rita ligou-me!) and contradicted body[2]. Only que/como trigger proclisis in exclamations. The paragraph is reworded with German-1 #3: 'Für Wünsche nimmst du', and the counterexample now …
+- r2 `b1-mais-que-perfeito` (body[2], sich andauern): The reflexive ellipsis was ungrammatical German.
+- r2 `b1-clitic-placement-2` (summary): 'das Pronomen' is named and the article is added ('zwischen a und dem Infinitiv'). The para/de/sem clause is dropped to stay under 300 characters, and the wish wording follows teacher-2 #2.
+- r3 `b1-mais-que-perfeito` (example -7 text/translation; body[2]): Without a present anchor, 'já tinha partido' is acceptable in spoken European Portuguese, so the item had a second correct answer. Adopted the anchored sentence. In body[2] it is introduced with 'Um fünf nach acht sagst du:' to …
+- r3 `b1-passive` (body[1], pattern[2]): Correct: the ser passive is normal in speech (Fui operado, foi despedido) and se is impossible for a definite person. Softened to 'bei einer bestimmten Person', because Procuram-se voluntários and Precisa-se de empregados show …
+- r3 `b1-clitic-placement-2` (body[1]): 'im deutschen' for the language is a capitalisation error; now 'im Deutschen'.
+- r1 `b1-haver-de` (example b1-haver-de-2, distractors): Vais ver que hei de gostar is correct European Portuguese, so it gave a second right answer. The distractors are now hás, hás a, hás que.
+- r1 `b1-haver-de` (example b1-haver-de-2, noOrder): Hás de ver que vais gostar deste restaurante uses the same words, is correct and is natural. noOrder is now true.
+- r1 `b1-relatives-2` (example b1-relatives-2-6, noOrder): Conheço o senhor cuja filha vive em Sintra is correct and has a normal word order. noOrder is now true.
+- r1 `b1-reported-speech` (body[1]): Without an object, trennen is ungrammatical. This is the same fix as german-2 #3.
+- r1 `b1-relatives-2` (body[0]): Para does not contract, so the example contradicted the rule. I merged this with german-2 #11, kept a, de and em as contracting, and avoided repeating o livro do qual.
+- r1 `b1-haver-de` (pattern[1]): The old gloss was a wrong translation of Hás de gostar.
+- r2 `b1-reported-speech` (examples -1 and -5, noOrder): Disse o Pedro que… and Perguntou-me a Sofia se… are good European Portuguese narrative order. Only the capital letter on the tile rules them out, and we cannot rely on the comparison being case-sensitive, so noOrder is now true …
+- r2 `b1-relatives-2` (body[0], first sentence): As written, the sentence allows o colega com que almocei, which is not standard. The proposed sentence is used, with 'aber' dropped because nothing comes before it to contrast with. The next sentence now says 'für Sachen' before …
+- r2 `b1-relatives-2` (examples -1 and -4, noOrder): Teacher-2 #1's case issue applies here too. No Porto fica a empresa para a qual trabalho and É de Braga o colega com quem almocei are correct European Portuguese, so noOrder is now true.
+- r3 `b1-reported-speech` (body[3]): Saying se after perguntar or saber 'always' means ob is wrong: Pergunta-me se tiveres dúvidas is conditional. Used the teacher's text, with the term changed to futuro do conjuntivo (Konjunktiv Futur) to match the lesson's naming. …
+- r5 `b1-reported-speech` (example b1-reported-speech-3 distractors): After a past disse, the present subjunctive is heard as a command reading, so ligue is not clearly wrong. ligar, ligares and ligado are ungrammatical in the gap.
+- r5 `b1-reported-speech` (example b1-reported-speech-4 distractors): The same problem as teacher-1 #1: disse-me que espere ali is a possible spoken command reading. espere is replaced by esperares, which is ungrammatical here.
+- r5 `b1-reported-speech` (body[3]): wandert nicht contradicts the alternative onde o Pedro morava; muss nicht is accurate.
+- r6 `b1-reported-speech` (body[1], Vorsicht: Um Erlaubnis …): A complete sentence after a colon takes a capital letter.
+- r6 `b1-reported-speech` (body[3], Achtung: Se heißt …): Complete sentence after a colon; the lesson capitalises Portuguese words at sentence start (Cujo, Pedir).
+- r6 `b1-reported-speech` (body[1], Pedir heißt … / Vorsicht: Um Erlaubnis …): Both are complete sentences after a colon; capitalised. Overlaps german-1 #2.
+- r6 `b1-haver-de` (body[0], Lass de nie weg: Hei ir ist falsch.): Complete sentence after a colon; matches 'Hei ohne de ist immer falsch' in body[3].
+- r1 `b1-andar-ficar` (title, summary, pattern[1]): 'dabeibleiben' means persist. Used the German reviewers' 'dableiben'. Summary cut to two sentences within 300; pattern kept within 120.
+- r1 `b1-cause-concession` (b1-cause-concession-5 noOrder): 'Apesar de a Inês estar cansada, foi ao ginásio.' is correct with the same tokens. Set noOrder to true; the Portuguese is unchanged.
+- r1 `b1-cause-concession` (body[3]): Contradicted body[1] and example 5.
+- r2 `b1-andar-ficar` (body[0]): Fixes the tense sequence and the ambiguity of 'etwas weiter', and now fits 'Ficas a jantar?'.
+- r2 `b1-andar-ficar` (body[1]): 'Wie immer' contradicted the rule. Fixed with german-1 #4's word order and your 'unbetonte Pronomen' phrasing.
+- r1 `b1-comparison-2` (body[2]): The rule contradicted its own singular example. Added 'meist' per teacher-2 #4, because invariable possível is also found.
+- r1 `b1-verb-prepositions` (body[0]): The claim was false. Used the proposed text with 'Fall' instead of 'Satz', and dropped the now redundant 'Hier ist me die Person ...'.
+- r1 `b1-comparison-2` (body[1]): German does have a Konjunktiv Futur. Added german-2's tip to translate with the Präsens.
+- r1 `b1-formal-address` (summary): The contradiction is removed. Rewritten as two shorter sentences in du form, because the proposed text was about 300 characters.
+- r1 `b1-formal-address` (body[3]): 'singulare' is not German.
+- r2 `b1-comparison-2` (example b1-comparison-2-4, noOrder): Tão cansada estava que adormeci no sofá is grammatical emphatic EP, so noOrder must be true. Example 5 already has noOrder true (Tanto choveu que … is also possible).
+- r2 `b1-comparison-2` (body[2], o mais … possível): The absolute 'ändert sich nie' contradicted the later possíveis. The rule is now limited to the fixed phrase, and the noun-article case is marked as different. Merged with german-2 #7.
+- r3 `b1-ser-estar-3` (body[1]): Listing pressa among the muito nouns teaches the wrong gender. Pressa now stands in the feminine group. The useful contrast o medo vs. die Angst is added. This text is used for the merged fix of all four reviewers.
+- r4 `b1-formal-address` (body[0]): The rule is about direct address, not about the title without senhor. Merged with german-1 #12.
+- r4 `b1-verb-prepositions` (body[0]): With the accepted additions the paragraph exceeded 2000 characters. Three sentences were tightened (the esquecer exception and the que cross-reference, the pensar a note, and the Esqueci da chave note); it now has about 1930 …
+- r5 `b1-verb-prepositions` (example b1-verb-prepositions-9, noOrder): De que é que mais gostaste na viagem? is also correct and natural in European Portuguese, so the same words allow a second order. noOrder is now true.
+- r5 `b1-formal-address` (example b1-formal-address-4, translation): deine is removed. Hallo is used instead of Lieber, following the German reviewers and body[2].
 
 ## Not applied, and why
 
@@ -290,6 +364,41 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r3 `a2-saber-conhecer` (-, teacher-2 #5): No change proposed. The German reviewers' points on this lesson are decided separately.
 - r3 `a2-ficar` (-, teacher-2 #6): No change proposed. The other reviewers' points on this lesson are decided separately.
 - r4 `a2-ficar` (body[1], german-2 #7): The paragraph teaches ficar + adjective = „werden“. Translating with „war“ would hide that, and body[3] explains the ambiguity of „war“. The reviewer accepts keeping „ist … müde geworden“.
+- r2 `b1-conjuntivo-wishes` (-, teacher-1 #3): No change proposed.
+- r2 `b1-conjuntivo-impersonal` (-, teacher-1 #5): No change proposed.
+- r2 `b1-conjuntivo-impersonal` (-, teacher-2 #7): No change proposed.
+- r1 `b1-imperfeito-conjuntivo` (example 7, teacher-2 #10): Without nós the distractor percebessem becomes a correct answer. The explicit nós is acceptable in European Portuguese.
+- r2 `b1-imperfeito-conjuntivo` (example b1-imperfeito-conjuntivo-7 translation, german-2 #15): German-1 confirms the present is the natural German after damit. The past 'verstanden' would also nudge learners towards the distractor percebemos. The Portuguese tense is taught through the main verb, not through the German.
+- r2 `b1-conjuntivo-relative` (body[1], moça (spelling check), adjudicator): Moça is explicitly labelled Brazilian in the prose, which is acceptable. No change.
+- r3 `b1-conjuntivo-relative` (spelling check: moça, adjudicator): No change needed: the word is clearly labelled Brazilian.
+- r4 `b1-conjuntivo-conjunctions` (body[0], german-2 #2): The lesson already has four paragraphs, the build maximum. The paragraph stays within 2000 characters.
+- r4 `b1-conjuntivo-relative` (spelling check, body[3] moça, adjudicator): The flag is a false positive: moça is explicitly labelled as Brazilian.
+- r5 `b1-conjuntivo-conjunctions` (body[0], german-1 #1): The lesson already has the maximum of 4 body paragraphs, so body[0] cannot be split. Its readability is improved instead through german-1 #2.
+- r5 `b1-conjuntivo-relative` (body[2] (formerly body[3]), spelling flag moça, adjudicator): No change. The prose explicitly labels moça as Brazilian, and rapariga is taught as the European norm.
+- r6 `b1-futuro-conjuntivo` (whole lesson, teacher-2 #3): Teacher 1 #1 and #2 found real problems in this lesson.
+- r6 `b1-conjuntivo-relative` (body[2], spelling check moça, adjudicator): The flag is a false alarm: moça is explicitly labelled as Brazilian.
+- r7 `b1-conjuntivo-relative` (body[2], spelling flag moça, adjudicator): False positive. moça is explicitly labelled as the Brazilian word.
+- r1 `b1-mesoclisis` (example b1-mesoclisis-7 translation, german-2 #20): The original is idiomatic German and mirrors sem falar. 'vorher ... gesprochen zu haben' adds meaning that is not in the Portuguese.
+- r2 `b1-conditions` (body[0], gloss of se tivesse sabido, teacher-2 #1): German wissen needs an object here. Es adds a pronoun just as das does, and wenn ich das gewusst hätte is the idiomatic gloss. The German reviewers did not object.
+- r1 `b1-clitic-placement-2` (examples, teacher-2 #4): The lesson already has the maximum of 8 examples. The case is covered in body[0] and body[2].
+- r1 `b1-gerund` (spelling check flags, adjudicator): Falando, fazendo and indo are gerunds quoted as forms in a lesson about the gerund, and the Brazilian use is labelled. Nothing changes.
+- r3 `b1-gerund` (spelling check, adjudicator): indo, falando and fazendo are gerunds cited in a lesson about the gerund. Brazilian uses (dormindo, correndo, chovendo) are labelled. No change.
+- r4 `b1-gerund` (spelling check flags on pattern[1] and body[0] (indo, falando, fazendo), adjudicator): False positives. These are gerund forms (and the ending -indo) cited in a lesson on the gerund, and every Brazilian or regional use is labelled. No change needed.
+- r5 `b1-relatives-2` (body[0], der Grund, aus dem, german-1 #4): Correct German, and in the grammar explanation it deliberately mirrors pela qual, as German-2 #4 notes.
+- r5 `b1-gerund` (spelling check: indo, falando, fazendo, adjudicator): False alarm: these are gerunds cited in a lesson about the gerund, and the Brazilian use is labelled.
+- r7 `b1-haver-de` (-, german-1 #6): No point raised.
+- r7 `b1-relatives-2` (-, german-2 #3): No point raised.
+- r7 `b1-gerund` (spelling check: pattern[1] indo; body[0] falando, fazendo, indo, adjudicator): False positives. These are the gerund endings and forms the lesson teaches. The Brazilian progressive uses are labelled as Brazilian or regional, so no change is needed.
+- r1 `b1-andar-ficar` (spelling check: estudando in body[3] and ex. 1 distractor, adjudicator): Labelled Brazilian/regional in prose. As a distractor it is wrong by design for the European norm.
+- r2 `b1-andar-ficar` (body[3], example 1 (estudando), adjudicator): Spelling flag: the gerund is labelled as Brazilian/regional in the prose and is meant to be wrong as a distractor. Kept as is.
+- r3 `b1-andar-ficar` (pattern[2], german-1 #2): The line is already exactly 120 characters, and the proposal would make it 137. The summary already gives 'später, schließlich' and 'mit não'.
+- r3 `b1-andar-ficar` (body[3]; example b1-andar-ficar-1 distractor, adjudicator): Both spelling-check flags on estudando are fine. In the body it is explicitly labelled Brazilian or regional. As a wrong choice it is the intended error under the EP norm (both teachers agree).
+- r2 `b1-verb-prepositions` (body[0], split paragraph, german-1 #6): The lesson already has 4 body paragraphs, the builder's maximum. After the edits the paragraph is about 1880 characters, still within the limit.
+- r3 `b1-comparison-2` (whole lesson, german-2 #6): No correction proposed; nothing to change.
+- r4 `b1-ser-estar-3` (-, teacher-1 #3): No point raised; nothing to change.
+- r4 `b1-comparison-2` (example b1-comparison-2-2, teacher-1 #4): No change to the row needed: noOrder false is right, since there is no second order. String comparison is a matter for the app's checker and is passed on as a note.
+- r4 `b1-ser-estar-3` (-, teacher-2 #5): No point raised.
+- r4 `b1-formal-address` (-, teacher-2 #6): No point raised.
 
 ## Follow-ups
 
@@ -299,4 +408,4 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
   a Brazilian voice reads them with Brazilian sounds, and Settings → Audio says so.
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
-- ≈ B1 and the sounds-and-spelling lessons (P10, #738) follow in their own PRs.
+- The sounds-and-spelling lessons (P10, #738) follow in their own PR.

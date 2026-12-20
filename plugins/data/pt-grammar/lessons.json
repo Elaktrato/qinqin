@@ -9,6 +9,11 @@
       "id": "a2",
       "name": "Level A2 · Everyday Portuguese",
       "schemeLevels": []
+    },
+    {
+      "id": "b1",
+      "name": "Level B1 · Connected speech",
+      "schemeLevels": []
     }
   ],
   "lessons": [
@@ -6370,6 +6375,2957 @@
       ],
       "words": [
         "pois"
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-forms",
+      "level": "b1",
+      "title": "Presente do conjuntivo: the forms (fale, coma, parta)",
+      "summary": "The presente do conjuntivo (present subjunctive) is a second set of present-tense forms used after expressions like espero que and quero que. You build it from the eu form of the presente by swapping the vowel: falo → fale, como → coma, faço → faça.",
+      "pattern": [
+        "eu falo → fale, eu como → coma, eu parto → parta (drop -o, add the other vowel)",
+        "fale (eu), fales (tu), fale (ele, você), falemos (nós), falem (eles, vocês); coma, comas, coma, comamos, comam",
+        "seven irregular verbs: seja, esteja, vá (vamos, vão), haja, saiba, queira, dê (demos, deem)"
+      ],
+      "body": [
+        "The presente do conjuntivo (the present subjunctive) is the verb form Portuguese uses after expressions like espero que (I hope that), quero que (I want ... to) and é preciso que (it is necessary that). The next lessons show when to use it; this lesson shows how to make it. Take the eu form of the presente, drop the final -o and add the 'other' vowel: -ar verbs take e, and -er and -ir verbs take a. So falo becomes fale, como becomes coma and parto becomes parta. Then add the person endings you already know: fale, fales, fale, falemos, falem; coma, comas, coma, comamos, comam. The eu form and the ele form (also used for você and o senhor) are always the same: É preciso que eu fale com ela, É preciso que ele fale com ela.",
+        "Because you start from the eu form, verbs with an irregular eu form keep it: faço → faça, digo → diga, tenho → tenha, venho → venha, ponho → ponha, vejo → veja, posso → possa, durmo → durma, peço → peça, ouço → ouça, perco → perca, saio → saia. The new stem is kept in every person, nós included: façamos, tenhamos, durmamos, peçamos (never 'fazamos', 'dormamos'). Only seven verbs break the rule, and you simply learn them: ser (seja), estar (esteja), ir (vá), haver (haja), saber (saiba), querer (queira), dar (dê). Ir and dar need care in the nós and eles forms: vá, vás, vá, vamos, vão; dê, dês, dê, demos, deem (deem has no accent since the 1990 spelling agreement). Haver, used for things that exist, has a single form: haja lugares, never 'hajam'. The good news is that you already know these forms: the polite commands (Fale mais devagar, Venha cá) and the negative tu commands (Não fales, Não venhas) are the conjuntivo. Watch the spelling, which changes to keep the sound of the consonant: chegar → chegue, cheguemos; ficar → fique, fiquemos; começar → comece, comecemos.",
+        "Two traps catch English speakers. First, the endings swap: in the conjuntivo, -er and -ir verbs end in -a and -am, so they look like the presente of an -ar verb, while -ar verbs end in -e and -em and look like -er verbs. Espero que comam bem uses comam (conjuntivo of comer), not comem (presente). You can hear the difference too: comam /ˈkomɐ̃w̃/ keeps the closed o of como /ˈkomu/ and ends in /ɐ̃w̃/, while comem /ˈkɔmɐ̃j̃/ has an open o and ends in /ɐ̃j̃/. So check the verb's group first (-ar → e; -er/-ir → a), then swap the vowel. Second, build the form on the eu form, not on the infinitive: ter gives tenho, so Espero que o Pedro tenha tempo; dizer gives digo, so diga, never 'diza'; fazer gives faço, so faças, never 'fazas'."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-forms-1",
+          "text": "Espero que a Ana goste da prenda.",
+          "translation": "I hope Ana likes the present.",
+          "focus": "goste",
+          "distractors": [
+            "gosta",
+            "gostas",
+            "gostes"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-forms-2",
+          "text": "Quero que faças o jantar hoje.",
+          "translation": "I want you to make dinner today.",
+          "focus": "faças",
+          "distractors": [
+            "fazes",
+            "fazas",
+            "fazer"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-forms-3",
+          "text": "Espero que comam bem no Porto.",
+          "translation": "I hope you all eat well in Porto.",
+          "focus": "comam",
+          "distractors": [
+            "comem",
+            "come",
+            "comer"
+          ],
+          "noOrder": true,
+          "reading": "/ɨʃˈpɛɾu kɨ ˈkomɐ̃w̃ ˈbɐ̃j̃ nu ˈpoɾtu/"
+        },
+        {
+          "id": "b1-conjuntivo-forms-4",
+          "text": "Espero que haja lugares no comboio das oito.",
+          "translation": "I hope there are seats on the eight o'clock train.",
+          "focus": "haja",
+          "distractors": [
+            "há",
+            "haje",
+            "hajam"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-forms-5",
+          "text": "É preciso que sejas paciente com os alunos.",
+          "translation": "You need to be patient with the students.",
+          "focus": "sejas",
+          "distractors": [
+            "és",
+            "sejes",
+            "seres"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-forms-6",
+          "text": "Espero que chegues a horas ao trabalho.",
+          "translation": "I hope you get to work on time.",
+          "focus": "chegues",
+          "distractors": [
+            "chegas",
+            "cheges",
+            "chegar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-forms-7",
+          "text": "Espero que o Pedro tenha tempo amanhã.",
+          "translation": "I hope Pedro has time tomorrow.",
+          "focus": "tenha",
+          "distractors": [
+            "tem",
+            "tena",
+            "tenhe"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-wishes",
+      "level": "b1",
+      "title": "Conjuntivo after wishes and requests: quero que, espero que",
+      "summary": "When you want, hope, ask or prefer that someone else does something, the second verb goes in the conjuntivo after que: Quero que venhas. When the same person wants and acts, use the infinitive instead: Quero ir.",
+      "pattern": [
+        "querer / esperar / pedir / preferir que + conjuntivo: Quero que venhas. Oxalá + conjuntivo: Oxalá faça sol!",
+        "same person → infinitive: Quero ir. (not Quero que eu vá)",
+        "deixar + person + infinitive (usual) or deixar que + conjuntivo: Não me deixam sair."
+      ],
+      "body": [
+        "When you want, hope, ask or prefer that another person does something, Portuguese joins the two ideas with que and puts the second verb in the conjuntivo (the subjunctive). In these sentences the first verb is in the presente, so the second goes in the presente do conjuntivo (the present subjunctive): Quero que venhas (I want you to come), Espero que estejas bem (I hope you are well), Prefiro que fiques em casa (I'd rather you stayed at home). Verbs that work like this include querer que (want), esperar que (hope), pedir que (ask), preferir que (prefer) and deixar que (let, allow). With pedir, the person you ask usually comes first with a: O professor pede aos alunos que desliguem os telemóveis.",
+        "English says 'I want you to come', with the person as an object and an infinitive. With querer, esperar and preferir, Portuguese cannot build the sentence that way: you cannot say 'Quero-te vir'. Instead, the person becomes the subject of a new clause, and the ending of the conjuntivo shows who it is: Quero que venhas (tu), Quero que venha (ele, ela, você, o senhor), Quero que venham (eles, elas, vocês). With pedir, the person stays as an object with a (or me, te, lhe), but the verb after que is still in the conjuntivo: Peço-te que venhas. In everyday speech you will also hear pedir para + infinitive: Pedi-lhe para vir. Deixar is different: besides deixar que + conjuntivo, it also takes the person as an object plus the infinitive, and in everyday speech this is the usual choice: Os meus pais não me deixam sair à noite. You will also meet Oxalá (let's hope, hopefully), an old word from Arabic that is always followed by the conjuntivo: Oxalá faça sol no fim de semana! You will hear it often in Portugal; Espero que does the same job and is more neutral.",
+        "The conjuntivo needs two different people: one who wants and one who acts. When it is the same person, use the infinitive straight after the verb, as in English: Quero ir ao cinema (I want to go to the cinema), Espero chegar a horas (I hope to arrive on time), Prefiro ficar em casa. English speakers sometimes say 'Quero que eu vá', but that is wrong: with querer and preferir, as soon as the subject is the same, que and the conjuntivo disappear. With esperar, the infinitive is also the normal choice for the same person: compare Espero chegar a horas (I hope to arrive on time) with Espero que chegues a horas (I hope you arrive on time)."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-wishes-1",
+          "text": "Quero que venhas jantar connosco no sábado.",
+          "translation": "I want you to come and have dinner with us on Saturday.",
+          "focus": "venhas",
+          "distractors": [
+            "vens",
+            "vir",
+            "vinhas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-wishes-2",
+          "text": "Espero que estejas melhor da constipação.",
+          "translation": "I hope your cold is better.",
+          "focus": "estejas",
+          "distractors": [
+            "estás",
+            "sejas",
+            "estares"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-wishes-3",
+          "text": "O professor pede aos alunos que desliguem os telemóveis.",
+          "translation": "The teacher asks the students to switch off their phones.",
+          "focus": "desliguem",
+          "distractors": [
+            "desligam",
+            "desligar",
+            "desligem"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-wishes-4",
+          "text": "Prefiro que fiques em casa hoje, porque está muito frio.",
+          "translation": "I'd rather you stayed at home today, because it's very cold.",
+          "focus": "fiques",
+          "distractors": [
+            "ficas",
+            "ficar",
+            "ficavas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-wishes-5",
+          "text": "Quero ir ao cinema contigo amanhã.",
+          "translation": "I want to go to the cinema with you tomorrow.",
+          "focus": "ir",
+          "distractors": [
+            "que eu vá",
+            "vá",
+            "vou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-wishes-6",
+          "text": "Os meus pais não querem que eu saia à noite.",
+          "translation": "My parents don't want me to go out at night.",
+          "focus": "saia",
+          "distractors": [
+            "saio",
+            "sair",
+            "sais"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-wishes-7",
+          "text": "Oxalá faça sol no fim de semana!",
+          "translation": "Let's hope it's sunny at the weekend!",
+          "focus": "faça",
+          "distractors": [
+            "faz",
+            "fazer",
+            "faças"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-wishes-8",
+          "text": "Os meus pais não me deixam sair à noite.",
+          "translation": "My parents don't let me go out at night.",
+          "focus": "sair",
+          "distractors": [
+            "saia",
+            "saio",
+            "saiam"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-doubt",
+      "level": "b1",
+      "title": "Conjuntivo after feelings and doubt: tenho pena que, duvido que, talvez",
+      "summary": "After expressions of feeling (Tenho pena que, Estou contente que, Lamento que) and doubt (Duvido que, Não acho que, Talvez), use the conjuntivo. Acho que and Penso que, which state what you believe, take the indicativo.",
+      "pattern": [
+        "Tenho pena que / Estou contente que / Lamento que / Duvido que + conjuntivo",
+        "Acho que / Penso que + indicativo; Não acho que / Não creio que + conjuntivo",
+        "Talvez + conjuntivo: Talvez chova amanhã."
+      ],
+      "body": [
+        "When you react to something with a feeling, the verb after que goes in the presente do conjuntivo (the present subjunctive). The fact is not the point; your feeling about it is. Tenho pena que não possas vir (I'm sorry you can't come), Estou contente que estejas aqui (I'm glad you're here), Lamento que a loja esteja fechada (I'm sorry the shop is closed). Lamento is a little more formal than Tenho pena. As with wishes, you need two different people. When the person is the same, use the infinitive: after ter pena and estar contente, add de or por (Tenho pena de não poder ir, Estou contente por estar aqui); lamentar takes the infinitive directly (Lamento não poder ir).",
+        "Doubt works the same way. Duvido que (I doubt that) is always followed by the conjuntivo: Duvido que o Rui saiba a resposta. Talvez (maybe, perhaps) also takes the conjuntivo when it comes before the verb, which is where it normally goes: Talvez chova amanhã (Maybe it'll rain tomorrow), Talvez o Tiago tenha razão. Do not use the indicativo here (chove, vai chover): 'Talvez chove' sounds wrong to a Portuguese ear. You do not need ir + infinitive after talvez, because the presente do conjuntivo already covers the future: Talvez venham amanhã (Maybe they'll come tomorrow). In everyday speech you will also hear se calhar (maybe), which takes the indicativo: Se calhar chove amanhã.",
+        "English speakers find verbs of opinion tricky, because 'think' behaves the same way in English whether you say it or deny it. In Portuguese, Acho que, Penso que and Creio que (I think, I believe) present your opinion as true, so they take the indicativo (the indicative): Acho que a Sofia tem razão. Never say 'Acho que tenha razão'. When you put não in front, the opinion becomes doubt, and the verb switches to the conjuntivo: Não acho que seja boa ideia sair agora, Não creio que ele venha. So achar needs a different mood depending on whether achar itself is negative. Careful: in everyday speech the não usually goes after acho que. It then denies only the second verb, which stays in the indicativo: Acho que não é boa ideia sair agora. This is more common than Não acho que seja boa ideia."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-doubt-1",
+          "text": "Tenho pena que não possas vir à festa.",
+          "translation": "I'm sorry you can't come to the party.",
+          "focus": "possas",
+          "distractors": [
+            "podes",
+            "pode",
+            "poder"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-doubt-2",
+          "text": "Estou contente que estejas aqui connosco.",
+          "translation": "I'm glad you're here with us.",
+          "focus": "estejas",
+          "distractors": [
+            "estás",
+            "sejas",
+            "estar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-doubt-3",
+          "text": "Lamento que a loja esteja fechada hoje.",
+          "translation": "I'm sorry the shop is closed today.",
+          "focus": "esteja",
+          "distractors": [
+            "está",
+            "estejam",
+            "estar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-doubt-4",
+          "text": "Duvido que o Rui saiba a resposta.",
+          "translation": "I doubt Rui knows the answer.",
+          "focus": "saiba",
+          "distractors": [
+            "sabe",
+            "saibe",
+            "saber"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-doubt-5",
+          "text": "Acho que a Sofia tem razão.",
+          "translation": "I think Sofia is right.",
+          "focus": "tem",
+          "distractors": [
+            "tenha",
+            "tens",
+            "ter"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-doubt-6",
+          "text": "Não acho que seja boa ideia sair agora.",
+          "translation": "I don't think it's a good idea to go out now.",
+          "focus": "seja",
+          "distractors": [
+            "é",
+            "seje",
+            "ser"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-doubt-7",
+          "text": "Talvez chova amanhã à tarde.",
+          "translation": "Maybe it'll rain tomorrow afternoon.",
+          "focus": "chova",
+          "distractors": [
+            "chove",
+            "chovam",
+            "chover"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "talvez",
+        "duvidar"
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-impersonal",
+      "level": "b1",
+      "title": "Conjuntivo after é importante que, é preciso que",
+      "summary": "Impersonal expressions of need, advice, possibility or judgement, such as É importante que, É preciso que and É possível que, take the conjuntivo; with no person named, use the infinitive. É verdade que and É claro que state facts and take the indicativo.",
+      "pattern": [
+        "É importante / melhor / preciso / possível que + conjuntivo; Convém que + conjuntivo",
+        "É verdade que / É claro que + indicativo",
+        "no person named → infinitive: É importante dormir bem."
+      ],
+      "body": [
+        "Many Portuguese sentences start with an impersonal expression: é plus an adjective plus que. When the expression gives a need, a piece of advice or a possibility, the verb after que goes in the presente do conjuntivo (the present subjunctive). É importante que bebas muita água (It's important that you drink plenty of water), É melhor que leves um guarda-chuva (You'd better take an umbrella), É preciso que façamos as reservas (We need to make the bookings), É possível que o voo chegue atrasado (The flight may arrive late). Convém que (it's advisable that, from convir) is a little more formal and works the same way: Convém que vás ao médico. Expressions that judge or react to something work the same way: É pena que não possas vir, É normal que estejas cansado.",
+        "English often hides these structures: it says 'you need to', 'you'd better' or 'it may'. In Portuguese, the person goes into the ending of the conjuntivo, so check who does the action and choose the matching form: É preciso que vás (you), É preciso que vamos (we; the same form as the presente), É preciso que vão (they, vocês; also the same as the presente). The negative works too: Não é preciso que venhas (You don't have to come). É possível que is close in meaning to talvez, and both take the conjuntivo.",
+        "Two cases do not take the conjuntivo. First, É verdade que, É claro que and É certo que present something as a fact, so they take the indicativo (the indicative), like Acho que: É verdade que o Miguel vive em Braga. With não in front, they turn into doubt and take the conjuntivo: Não é verdade que ele viva em Braga. Second, when you speak in general and name nobody, drop que and use the infinitive, as in English: É importante dormir bem antes de um exame, É preciso ter paciência. Add que and the conjuntivo only when you mean a particular person: É importante que durmas bem. You will also hear and read the personal infinitive with the same meaning; it is very common in Portugal: É importante dormires bem, É melhor levares um guarda-chuva. Both are correct; this lesson practises the conjuntivo."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-impersonal-1",
+          "text": "É importante que bebas muita água no verão.",
+          "translation": "It's important that you drink plenty of water in summer.",
+          "focus": "bebas",
+          "distractors": [
+            "bebes",
+            "beber",
+            "bebias"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-2",
+          "text": "É melhor que leves um guarda-chuva.",
+          "translation": "You'd better take an umbrella.",
+          "focus": "leves",
+          "distractors": [
+            "levas",
+            "levar",
+            "levaste"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-3",
+          "text": "É preciso que façamos as reservas hoje.",
+          "translation": "We need to make the bookings today.",
+          "focus": "façamos",
+          "distractors": [
+            "fazemos",
+            "fazamos",
+            "fizemos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-4",
+          "text": "É possível que o voo chegue atrasado.",
+          "translation": "The flight may arrive late.",
+          "focus": "chegue",
+          "distractors": [
+            "chega",
+            "chegar",
+            "chegou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-5",
+          "text": "Convém que vás ao médico esta semana.",
+          "translation": "You should go to the doctor this week.",
+          "focus": "vás",
+          "distractors": [
+            "vais",
+            "ir",
+            "fores"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-6",
+          "text": "É verdade que o Miguel vive em Braga.",
+          "translation": "It's true that Miguel lives in Braga.",
+          "focus": "vive",
+          "distractors": [
+            "viva",
+            "vivas",
+            "viver"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-impersonal-7",
+          "text": "É importante dormir bem antes de um exame.",
+          "translation": "It's important to sleep well before an exam.",
+          "focus": "dormir",
+          "distractors": [
+            "durmas",
+            "dormes",
+            "dorme"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-conjunctions",
+      "level": "b1",
+      "title": "Para que, embora, antes que: conjunctions with the conjuntivo",
+      "summary": "Para que, embora, antes que, até que, sem que and caso take the conjuntivo (here, the presente). With the same subject in both parts, use para, antes de, sem or até + infinitive (Estudo para aprender); before a verb, depois de always takes the infinitive (Depois de jantar).",
+      "pattern": [
+        "para que, embora, antes que, até que, sem que, caso + conjuntivo: Explico outra vez para que percebas.",
+        "same subject: para, antes de, sem, até + infinitive: Estudo para aprender.",
+        "depois de + infinitive: Depois de jantar, vamos sair."
+      ],
+      "body": [
+        "Some conjunctions are followed by the conjuntivo. When the main verb is in the present, the future or the imperative, as in this lesson, that is the presente do conjuntivo (the present subjunctive); after a main verb in the past or the condicional you need the imperfeito do conjuntivo, which you will meet in a later lesson. The most useful are para que (so that), embora (although), antes que (before), até que (until), sem que (without) and caso (if, in case). Vou falar devagar para que todos percebam (I'll speak slowly so that everyone understands). Caso precises de ajuda, liga-me (if you need help, call me). Careful: caso takes the presente do conjuntivo, caso precises. The futuro do conjuntivo, se precisares, goes with se, as you will see in a later lesson, so caso precisares is wrong. Embora surprises English speakers: even when you talk about a plain fact, the verb is in the conjuntivo. Embora esteja a chover, vamos sair (although it is raining, we are going out). Embora está a chover is wrong. One exception you will meet in stories: when até que tells what actually happened in the past, it takes the indicativo: Andou, andou, até que encontrou uma casa (he walked and walked until he found a house).",
+        "Para que, antes que, sem que and até que normally join two parts with different subjects: I speak, everyone understands. When the subject is the same in both parts, Portuguese normally uses a preposition with the infinitive instead: para (in order to), antes de (before; note de, not que), sem (without), até (until). Estudo para aprender (I study to learn), not para que eu aprenda. Saí sem dizer nada (I left without saying anything). Lava as mãos antes de comer (wash your hands before you eat). Fico aqui até acabar o trabalho (I'm staying here until I finish the work). Depois de (after) is also followed by the infinitive: Depois de jantar, vamos ver um filme. Unlike antes de, it has no partner with que + presente do conjuntivo; with a different subject, European Portuguese uses depois de with the infinitivo pessoal (see below). Embora and caso do not change: they keep the conjuntivo even when the subject is the same. Embora esteja cansado, vou ao ginásio (although I'm tired, I'm going to the gym). Caso precises de ajuda, liga-me: you need, you call. You can also say apesar de (in spite of) + infinitive: Apesar de estar cansado, vou ao ginásio; Apesar de estar a chover, vamos sair. With a different subject, European Portuguese very often uses para, antes de, sem and até with the infinitivo pessoal instead: para todos perceberem (= para que todos percebam), até eu voltar (= até que eu volte). With depois de it is the normal way: depois de eles chegarem. You will meet the infinitivo pessoal in a later lesson.",
+        "The examples with para passar and Antes de sair show the trap. Once you know para que and antes que, it is tempting to use them every time you mean 'so that' or 'before', especially because English 'before I go out' has a full verb with its own subject. But in A Rita estuda muito para passar no exame, Rita studies and Rita passes: one subject, so para + infinitive. In Antes de sair, fecho sempre as janelas, I go out and I close the windows: one subject again. Keep para que and antes que for two different subjects: Explico outra vez para que percebas; Fecha a janela antes que chova. (With antes que you will sometimes hear one subject, as in Vou-me embora antes que me arrependa or antes que me esqueça. Para que with one subject also turns up, mostly in formal writing, but in everyday speech use para + infinitive: Estudo para que eu aprenda sounds odd to a Portuguese ear.) Also remember the little word: antes que needs que and a conjuntivo, antes de needs de and an infinitive. Antes sair and antes que sair are both wrong."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-conjunctions-1",
+          "text": "Vou falar devagar para que todos percebam.",
+          "translation": "I'm going to speak slowly so that everyone understands.",
+          "focus": "percebam",
+          "distractors": [
+            "percebem",
+            "perceberam",
+            "percebe"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-2",
+          "text": "Embora esteja a chover, vamos dar um passeio.",
+          "translation": "Although it's raining, we're going for a walk.",
+          "focus": "esteja",
+          "distractors": [
+            "está",
+            "estar",
+            "estava"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-3",
+          "text": "Caso precises de ajuda, liga-me.",
+          "translation": "If you need help, call me.",
+          "focus": "precises",
+          "distractors": [
+            "precisas",
+            "precisares",
+            "precisa"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-4",
+          "text": "Espera aqui até que eu volte.",
+          "translation": "Wait here until I come back.",
+          "focus": "volte",
+          "distractors": [
+            "volto",
+            "voltava",
+            "voltei"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-5",
+          "text": "O Pedro sai de casa sem que os pais saibam.",
+          "translation": "Pedro leaves the house without his parents knowing.",
+          "focus": "saibam",
+          "distractors": [
+            "sabem",
+            "saber",
+            "souberam"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-6",
+          "text": "A Rita estuda muito para passar no exame.",
+          "translation": "Rita studies hard to pass the exam.",
+          "focus": "passar",
+          "distractors": [
+            "passe",
+            "passa",
+            "passou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-7",
+          "text": "Antes de sair, fecho sempre as janelas.",
+          "translation": "Before I go out, I always close the windows.",
+          "focus": "Antes de",
+          "distractors": [
+            "Antes que",
+            "Antes",
+            "Antes da"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-conjunctions-8",
+          "text": "Depois de jantar, vamos ver um filme.",
+          "translation": "After dinner, we're going to watch a film.",
+          "focus": "Depois de",
+          "distractors": [
+            "Depois a",
+            "Depois",
+            "Depois da"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "para que",
+        "embora",
+        "antes que",
+        "até que",
+        "sem que",
+        "caso"
+      ]
+    },
+    {
+      "id": "b1-conjuntivo-relative",
+      "level": "b1",
+      "title": "Alguém que saiba: the conjuntivo in relative clauses",
+      "summary": "When you describe someone or something you have not identified (any one that fits, or one that may not exist), the verb after que goes in the conjuntivo: Procuro uma casa que tenha jardim. When you know it exists, use the indicativo: Tenho uma casa que tem jardim.",
+      "pattern": [
+        "procuro / quero / preciso de + um, uma, alguém + que + conjuntivo: uma casa que tenha jardim",
+        "Há alguém que...? / não há nada que... / não conheço ninguém que + conjuntivo",
+        "a real, known person or thing + que + indicativo: Tenho uma casa que tem jardim."
+      ],
+      "body": [
+        "You already know relative clauses with que: O homem que vive aqui é médico. The verb after que is in the indicativo when the person or thing really exists and you know it. When you describe someone or something you are still looking for, want or need, and you do not know if it exists, the verb goes in the presente do conjuntivo (the present subjunctive). Procuro um apartamento que tenha varanda (I'm looking for a flat with a balcony: any flat, as long as it has one). This often happens after procurar, querer, precisar de and preferir followed by um, uma, algum or alguém, as long as you do not mean a specific one you know: Procuro um livro que deixei aqui ontem is about a real book, so deixei stays in the indicativo. It also happens in questions such as Há alguém que fale alemão? or Conheces algum restaurante que abra ao domingo? In questions like these you will also hear the indicativo (Há alguém que fala alemão?); the conjuntivo is always correct, so use it. With a past main verb you use the imperfeito do conjuntivo instead: Procurava um apartamento que tivesse varanda. You will meet it in a later lesson.",
+        "Negative sentences work the same way. When you say that something does not exist, the verb after que goes in the conjuntivo: Não conheço ninguém que viva no Algarve; Não há nada que eu possa fazer. Onde follows the same rule: Quero viver numa cidade onde haja praia. Look at the word that introduces the person or thing, too. Um, uma, algum and alguém often point to something you cannot identify yet, so they often bring the conjuntivo. O and a usually point to one you can identify: Procuro a rapariga que trabalha aqui means a real girl who works here; you just cannot find her, so the verb stays in the indicativo.",
+        "Compare Tenho uma casa que tem jardim with Procuro uma casa que tenha jardim. The house you have is real, so tem; the house you are looking for may not exist, so tenha. In the same way, Conheço uma rapariga que fala alemão uses fala, because you know her and she really speaks German. English uses the same verb in both cases, so ask yourself one question: do I know that this person or thing exists? If yes, indicativo. If not, or if you say it does not exist, conjuntivo."
+      ],
+      "examples": [
+        {
+          "id": "b1-conjuntivo-relative-1",
+          "text": "Procuro um apartamento que tenha varanda.",
+          "translation": "I'm looking for a flat with a balcony.",
+          "focus": "tenha",
+          "distractors": [
+            "tenhas",
+            "tenham",
+            "ter"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-relative-2",
+          "text": "Há aqui alguém que fale alemão?",
+          "translation": "Does anyone here speak German?",
+          "focus": "fale",
+          "distractors": [
+            "falem",
+            "falar",
+            "falas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-relative-3",
+          "text": "Não conheço ninguém que viva no Algarve.",
+          "translation": "I don't know anyone who lives in the Algarve.",
+          "focus": "viva",
+          "distractors": [
+            "vive",
+            "vivam",
+            "viver"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-relative-4",
+          "text": "Não há nada que eu possa fazer.",
+          "translation": "There's nothing I can do.",
+          "focus": "possa",
+          "distractors": [
+            "posso",
+            "possas",
+            "poder"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-relative-5",
+          "text": "A Inês precisa de alguém que a ajude nas mudanças.",
+          "translation": "Inês needs someone to help her with the move.",
+          "focus": "ajude",
+          "distractors": [
+            "ajudem",
+            "ajudar",
+            "ajuda"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conjuntivo-relative-6",
+          "text": "Quero viver numa cidade onde haja praia.",
+          "translation": "I want to live in a town with a beach.",
+          "focus": "haja",
+          "distractors": [
+            "hajam",
+            "haver",
+            "houvesse"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-relative-7",
+          "text": "Tenho uma casa que tem jardim.",
+          "translation": "I have a house with a garden.",
+          "focus": "tem",
+          "distractors": [
+            "tenha",
+            "têm",
+            "tenho"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-conjuntivo-relative-8",
+          "text": "Conheço uma rapariga que fala alemão.",
+          "translation": "I know a girl who speaks German.",
+          "focus": "fala",
+          "distractors": [
+            "fale",
+            "falam",
+            "falar"
+          ],
+          "noOrder": false
+        }
+      ]
+    },
+    {
+      "id": "b1-futuro-conjuntivo",
+      "level": "b1",
+      "title": "Futuro do conjuntivo: quando puderes, se quiseres",
+      "summary": "The futuro do conjuntivo talks about something that may happen later, after quando, se, assim que, enquanto, como, quem and onde: Quando puderes, liga-me. It is very common in Portugal, and for regular verbs the eu and ele forms look like the infinitive.",
+      "pattern": [
+        "eles falaram → falar, falares, falar, falarmos, falarem",
+        "fizer, tiver, puder, quiser, for (ser/ir), vier (vir), vir (ver), disser, houver, estiver, souber, der, puser",
+        "quando / se / assim que / enquanto / como / quem / onde + futuro do conjuntivo: Se quiseres, vamos."
+      ],
+      "body": [
+        "The futuro do conjuntivo (the future subjunctive) is easy to build. Take the eles form of the pretérito perfeito, drop -ram, and add the endings -r, -res, -r, -rmos, -rem: falaram gives falar, falares, falar, falarmos, falarem; comeram gives comer; abriram gives abrir. For regular verbs the eu and ele forms look exactly like the infinitive, so you may already have used them without noticing, and all five forms are the same as the infinitivo pessoal you saw in para todos perceberem and depois de eles chegarem. The word before tells them apart: after a preposition such as para or depois de it is the infinitivo pessoal; after quando, se and the other words in this lesson it is the futuro do conjuntivo. Irregular verbs show the tense clearly: fizeram, fizer; tiveram, tiver; puderam, puder; quiseram, quiser; vieram, vier; disseram, disser; estiveram, estiver; souberam, souber; deram, der; puseram, puser. Haver gives houver; meaning there is or there are, it is used only in the singular: houve problemas (not houveram problemas), se houver problemas (not se houverem problemas). Ser and ir share one form, from foram: se eu for means if I am or if I go. Watch ver and vir: viram gives vir (if you see), vieram gives vier (if you come). With irregular verbs, do not reach for the infinitive: quando puderes, not quando poderes; se fores, not se ires; quando estiveres, not quando estares. Ver and vir trip up even native speakers: se eu vier (if I come), not se eu vir, which means if I see; and se eu vir (if I see), not se eu ver.",
+        "Use it when a clause talks about something that may happen in the future: after quando (when), se (if), assim que and logo que (as soon as), enquanto (while, as long as), and after como, quem, o que and onde when they mean however, whoever, whatever and wherever. Quando puderes, liga-me. Se quiseres, vamos ao cinema. Quem tiver bilhete pode entrar. Faz como quiseres. The other verb is usually in the presente, the futuro, ir + infinitive or the imperativo. English uses the simple present here (when you can, if you want), so English speakers tend to say quando podes. In Portugal you hear quando puderes all the time, in everyday speech as well as in writing, so make it a habit. Two traps: in questions, direct or indirect, quando takes the indicativo (Quando vens? Não sei quando ele vem), and so does se meaning 'whether' (Não sei se ele vem). And when se picks up something you already know or take as true (you can see it, or someone has just said it), the presente is normal: Se estás cansado, vai deitar-te ('since you say you're tired'). If you are only supposing, the futuro do conjuntivo is also correct: Se estiveres cansado, vai deitar-te.",
+        "Quando chove, costumo ir de autocarro para o trabalho uses the presente, not the futuro do conjuntivo. This is a habit, something that happens every time it rains, and for habits and general truths quando, se and sempre que take the presente, just as in English: Se chove, fico em casa. The same goes for enquanto when you mean right now or usually: Enquanto o jantar está no forno, ponho a mesa. Quando chover, levo o guarda-chuva is different: it is about one rainy day that has not come yet. Rules and instructions also look ahead, to each case that may come, so they take the futuro do conjuntivo: Quem chegar atrasado não pode entrar; Quando a água ferver, junta o arroz. So ask yourself: am I talking about what usually happens, or about something still to come? Habit: presente (Quando chove..., Se chove...). Future, rules and instructions: futuro do conjuntivo (Quando chover..., Se chover...)."
+      ],
+      "examples": [
+        {
+          "id": "b1-futuro-conjuntivo-1",
+          "text": "Quando puderes, liga-me.",
+          "translation": "Call me when you can.",
+          "focus": "puderes",
+          "distractors": [
+            "poderes",
+            "pudesses",
+            "podias"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-2",
+          "text": "Se quiseres, vamos ao cinema no sábado.",
+          "translation": "If you like, we can go to the cinema on Saturday.",
+          "focus": "quiseres",
+          "distractors": [
+            "quereres",
+            "quisesses",
+            "quererás"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-3",
+          "text": "Assim que chegarmos a Lisboa, mandamos-te uma mensagem.",
+          "translation": "As soon as we get to Lisbon, we'll send you a message.",
+          "focus": "chegarmos",
+          "distractors": [
+            "chegaríamos",
+            "chegássemos",
+            "chegaremos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-4",
+          "text": "Faz como quiseres.",
+          "translation": "Do as you like.",
+          "focus": "quiseres",
+          "distractors": [
+            "quereres",
+            "quisesses",
+            "quererás"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-5",
+          "text": "Quem tiver bilhete pode entrar já.",
+          "translation": "Anyone with a ticket can go in now.",
+          "focus": "tiver",
+          "distractors": [
+            "tiveres",
+            "terá",
+            "tivesse"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-6",
+          "text": "Enquanto estiveres em Faro, fica na nossa casa.",
+          "translation": "While you're in Faro, stay at our place.",
+          "focus": "estiveres",
+          "distractors": [
+            "estivesses",
+            "estiveste",
+            "estares"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-7",
+          "text": "Se fores ao Porto, visita a Ribeira.",
+          "translation": "If you go to Porto, visit the Ribeira.",
+          "focus": "fores",
+          "distractors": [
+            "ires",
+            "fosses",
+            "vás"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-futuro-conjuntivo-8",
+          "text": "Quando chove, costumo ir de autocarro para o trabalho.",
+          "translation": "When it rains, I usually take the bus to work.",
+          "focus": "chove",
+          "distractors": [
+            "chovesse",
+            "chova",
+            "choveu"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-imperfeito-conjuntivo",
+      "level": "b1",
+      "title": "Pretérito imperfeito do conjuntivo: queria que viesses",
+      "summary": "The pretérito imperfeito do conjuntivo is the conjuntivo you use after a main verb in the past or the condicional: Queria que viesses, Pedi-lhe que esperasse. You also need it after como se and in unreal conditions with se.",
+      "pattern": [
+        "eles falaram → falasse, falasses, falasse, falássemos, falassem",
+        "fizesse, tivesse, fosse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse",
+        "past or condicional + que + imperfeito do conjuntivo: Pedi-lhe que esperasse."
+      ],
+      "body": [
+        "The pretérito imperfeito do conjuntivo (the imperfect subjunctive) is also built from the eles form of the pretérito perfeito: drop -ram and add -sse, -sses, -sse, -ssemos, -ssem. Falaram gives falasse, falasses, falasse, falássemos, falassem; comeram gives comesse; partiram gives partisse; saíram gives saísse. The nós form takes an accent on the vowel before -ssemos, and the accent copies the sound of that vowel in the eles form: falaram → falássemos, partiram → partíssemos, comeram (closed e) → comêssemos (also lêssemos), fizeram (open e) → fizéssemos (also tivéssemos, estivéssemos, viéssemos, déssemos), viram → víssemos, foram (closed o) → fôssemos. Irregular verbs follow the same rule, so if you know the pretérito perfeito you know this tense: fizesse, tivesse, estivesse, viesse, dissesse, pudesse, quisesse, soubesse. Foram gives fosse, for both ser and ir.",
+        "You need it in the same situations as the presente do conjuntivo (wishes, requests, feelings, doubt, é importante que, para que, embora), but when the main verb is in the past or in the condicional. Quero que venhas becomes Queria que viesses (I wanted you to come, or, politely, I'd like you to come). Peço ao Rui que espere becomes Pedi ao Rui que esperasse. Era importante que todos estivessem a horas. Gostava que me dissesses a verdade. In Portugal the imperfeito (queria, gostava, ia) normally replaces the condicional (quereria, gostaria, iria) in speech, especially in polite wishes; either way, the verb after que takes the imperfeito do conjuntivo: Gostava que viesses, Gostaria que viesses. It is also the normal tense after como se (as if), even about the present: O Tiago fala como se fosse o chefe. And it appears after se in unreal conditions, Se tivesse tempo, ia contigo (ia = iria), which you will practise in the next lesson.",
+        "The example A Sofia quer que eu vá com ela shows the other side. Quer is in the presente, so the conjuntivo stays in the presente: vá, not fosse. As a rule, the tense of the main verb decides. Presente, futuro or imperativo in the main clause: presente do conjuntivo. Pretérito perfeito, imperfeito or condicional in the main clause: usually the imperfeito do conjuntivo. English speakers often mix them (queria que venhas, quer que eu fosse) because English keeps the same form after the main verb: I want you to come, I wanted you to come. Check the first verb before you choose the second. (Two exceptions you will meet later: after a pretérito perfeito you can keep the presente do conjuntivo when the purpose still lies ahead now, Trouxe-te este livro para que o leias; and a present main verb can take the imperfeito when the conjuntivo is about a past state, Duvido que ele soubesse a resposta.)"
+      ],
+      "examples": [
+        {
+          "id": "b1-imperfeito-conjuntivo-1",
+          "text": "Queria que viesses jantar connosco.",
+          "translation": "I'd like you to come and have dinner with us.",
+          "focus": "viesses",
+          "distractors": [
+            "venhas",
+            "vieste",
+            "vinhas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-2",
+          "text": "Pedi ao Rui que esperasse uns minutos.",
+          "translation": "I asked Rui to wait a few minutes.",
+          "focus": "esperasse",
+          "distractors": [
+            "esperou",
+            "esperava",
+            "esperar"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-3",
+          "text": "O Tiago fala como se fosse o chefe.",
+          "translation": "Tiago talks as if he were the boss.",
+          "focus": "fosse",
+          "distractors": [
+            "é",
+            "seja",
+            "foi"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-4",
+          "text": "Era importante que todos estivessem a horas.",
+          "translation": "It was important for everyone to be on time.",
+          "focus": "estivessem",
+          "distractors": [
+            "estejam",
+            "estavam",
+            "estivesse"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-5",
+          "text": "Gostava que me dissesses a verdade.",
+          "translation": "I'd like you to tell me the truth.",
+          "focus": "dissesses",
+          "distractors": [
+            "digas",
+            "disseste",
+            "dizias"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-6",
+          "text": "Os meus pais não queriam que eu saísse sozinho.",
+          "translation": "My parents didn't want me to go out on my own.",
+          "focus": "saísse",
+          "distractors": [
+            "saia",
+            "saí",
+            "saíssem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-7",
+          "text": "A professora explicou tudo outra vez para que nós percebêssemos.",
+          "translation": "The teacher explained everything again so that we would understand.",
+          "focus": "percebêssemos",
+          "distractors": [
+            "percebíamos",
+            "percebemos",
+            "percebessem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-imperfeito-conjuntivo-8",
+          "text": "A Sofia quer que eu vá com ela.",
+          "translation": "Sofia wants me to go with her.",
+          "focus": "vá",
+          "distractors": [
+            "fosse",
+            "vou",
+            "ir"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-conditions",
+      "level": "b1",
+      "title": "Se: real and unreal conditions (se chover, se tivesse)",
+      "summary": "A real or likely future condition takes se + futuro do conjuntivo (Se chover, fico em casa); a condition about the present takes se + presente (Se estás cansada, vai deitar-te). An unreal or unlikely one takes se + imperfeito do conjuntivo (Se tivesse tempo, ia contigo).",
+      "pattern": [
+        "se + futuro do conjuntivo, then presente, futuro or imperativo: Se chover, fico em casa.",
+        "se + imperfeito do conjuntivo, then condicional (speech: imperfeito): Se tivesse tempo, ia contigo.",
+        "se = whether, + indicativo: Não sei se ele vem."
+      ],
+      "body": [
+        "Se (if) sets up a condition. When the condition is real or likely and is about the future, the verb after se goes in the futuro do conjuntivo (the future subjunctive), which you met in an earlier lesson: se chover (if it rains), se puderes (if you can), se tivermos tempo (if we have time). English uses the present here, so learners often write se chove when they mean tomorrow. In careful European Portuguese that sounds wrong. The other half of the sentence takes the presente, the futuro or the imperativo: Se chover, fico em casa. Se puderes, liga-me. When the condition is about the present (something that may be true right now, or that you have just been told), se takes the presente: Se estás cansada, vai deitar-te. For a general rule, both are used: Se misturas azul e amarelo, dá verde, or Se misturares azul e amarelo, dá verde (if you mix blue and yellow, you get green). A condition about the past that may be true takes a past tense of the indicativo: Se ele disse isso, enganou-se (if he said that, he was wrong). Unreal conditions about the past (se tivesse sabido, if I had known) use compound tenses and are not covered here.",
+        "When the condition is unreal or unlikely (something you imagine: not true now, or not expected to happen), use se + pretérito imperfeito do conjuntivo (the imperfect subjunctive): se tivesse, se fosse, se pudesse, se soubesse. Compare Se ganharmos a lotaria (it could happen) with Se ganhássemos a lotaria (we don't expect to). In writing, the other half takes the condicional (the conditional): Se tivesse tempo, iria contigo. In everyday speech in Portugal, people very often use the pretérito imperfeito (the imperfect) there instead: Se tivesse tempo, ia contigo. Both are correct, and the imperfeito simply sounds more relaxed. Learn the fixed phrase Se eu fosse a ti (if I were you). Three forms never go straight after se in a condition: the futuro (never se choverá), the condicional (never se teria) and the presente do conjuntivo (never se tenha). Do not mix the two patterns either: se tiver goes with fico or ficarei, and se tivesse goes with ficava or ficaria.",
+        "Not every se means 'if'. After saber, perguntar, ver or não ter a certeza, se means 'whether' and introduces an indirect question, not a condition. The verb is then in the indicativo (the indicative), just as in the direct question. Ele vem? becomes Não sei se ele vem (I don't know whether he's coming). Pergunta-lhe se ela já chegou (ask him whether she has arrived yet). Unlike se in a condition, se meaning 'whether' can also be followed by the futuro or the condicional: Não sei se ele virá, Perguntei se ele viria. Here is a quick test. If you can say 'whether' in English, it is an indirect question and takes the indicativo. If only 'if' makes sense, it is a condition and the rules above apply: futuro do conjuntivo for a likely future (se chover), presente for something true now (se estás cansada), a past tense of the indicativo for a real past (se ele disse), and imperfeito do conjuntivo for something imagined (se chovesse)."
+      ],
+      "examples": [
+        {
+          "id": "b1-conditions-1",
+          "text": "Se chover amanhã, fico em casa a ler.",
+          "translation": "If it rains tomorrow, I'll stay at home and read.",
+          "focus": "chover",
+          "distractors": [
+            "chovesse",
+            "choverá",
+            "chova"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-2",
+          "text": "Se puderes, liga-me logo à noite.",
+          "translation": "If you can, call me this evening.",
+          "focus": "puderes",
+          "distractors": [
+            "pudesses",
+            "poderes",
+            "possas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-3",
+          "text": "Se tivesse mais tempo, ia contigo ao Porto.",
+          "translation": "If I had more time, I'd go to Porto with you.",
+          "focus": "tivesse",
+          "distractors": [
+            "tiver",
+            "tenho",
+            "teria"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-4",
+          "text": "Se eu fosse a ti, falava com a diretora.",
+          "translation": "If I were you, I'd talk to the director.",
+          "focus": "fosse",
+          "distractors": [
+            "for",
+            "seria",
+            "sou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-5",
+          "text": "Se ganhássemos a lotaria, compraríamos uma casa no Algarve.",
+          "translation": "If we won the lottery, we'd buy a house in the Algarve.",
+          "focus": "compraríamos",
+          "distractors": [
+            "compramos",
+            "compraremos",
+            "comprássemos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-6",
+          "text": "Se estás cansada, vai deitar-te mais cedo.",
+          "translation": "If you're tired, go to bed earlier.",
+          "focus": "estás",
+          "distractors": [
+            "estivesses",
+            "estejas",
+            "estarás"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-conditions-7",
+          "text": "Não sei se o Pedro vem ao jantar.",
+          "translation": "I don't know whether Pedro is coming to dinner.",
+          "focus": "vem",
+          "distractors": [
+            "vier",
+            "viesse",
+            "venha"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-personal-infinitive",
+      "level": "b1",
+      "title": "Infinitivo pessoal: para fazermos, antes de chegarem",
+      "summary": "Portuguese infinitives can carry person endings: falares, falarmos, falarem. You use this infinitivo pessoal when the infinitive has its own subject, mostly after prepositions and é melhor: para tu perceberes, antes de eles chegarem, é melhor irmos.",
+      "pattern": [
+        "falar, falares, falar, falarmos, falarem (eu and ele/ela: no ending)",
+        "preposition + (subject) + infinitivo pessoal: para tu perceberes, antes de eles chegarem, ao chegarmos",
+        "para que percebas = para perceberes; É melhor irmos."
+      ],
+      "body": [
+        "Portuguese has something most languages do not have: an infinitive with person endings, the infinitivo pessoal (personal infinitive). To form it, take the infinitive and add -es for tu, -mos for nós and -em for eles, elas and vocês: falar, falares, falar, falarmos, falarem. For eu, ele, ela, você and o senhor nothing is added, so it looks just like the plain infinitive. There are no irregular forms: sermos, termos, fazermos, irem, porem. Only the bare form pôr has an accent, so write pores, pormos, porem without one. Be careful not to confuse it with the futuro do conjuntivo (the future subjunctive). The two look the same for regular verbs (se falarmos) and for verbs that are irregular only in the presente (se pedirmos, se ouvirmos), but not for verbs with an irregular pretérito perfeito (fiz, tive, fui): para fazermos but se fizermos, para termos but se tivermos, é melhor irmos but se formos. Watch ver and vir in particular: para vermos but se virmos, para virmos but se viermos.",
+        "You use it when the infinitive has its own subject, especially when that subject is different from the subject of the main verb, or when you want to make clear who does the action. It is most common after prepositions such as para (so that), antes de, depois de, sem, até and ao (on, when): para tu perceberes, antes de eles chegarem, ao chegarmos (on arriving, when we got there). It also follows é melhor, é importante and é preciso: É melhor irmos. It often replaces a clause with que and the conjuntivo, and speakers like it because it is shorter: para que percebas = para perceberes, antes que eles cheguem = antes de eles chegarem. In careful writing, de does not join the article of the subject: antes de os alunos chegarem. In speech you also hear antes dos alunos chegarem.",
+        "Do not add endings everywhere. When the infinitive completes a verb and shares its subject, use the plain infinitive. This covers verbs followed directly by the infinitive (querer, poder, saber, ir) and verbs with a fixed preposition (gostar de, ter de, começar a, acabar de): Queremos sair cedo, never queremos sairmos; Temos de sair, never temos de sairmos. Vocês podem entrar. The endings belong where the infinitive has a subject of its own, mainly after prepositions such as para, antes de, depois de, sem and ao, and after é melhor. After those prepositions, when the subject is the same as that of the main verb, both forms are possible: Lavámos as mãos antes de comer, or antes de comermos."
+      ],
+      "examples": [
+        {
+          "id": "b1-personal-infinitive-1",
+          "text": "Vou explicar outra vez para tu perceberes melhor.",
+          "translation": "I'll explain again so that you understand better.",
+          "focus": "perceberes",
+          "distractors": [
+            "perceber",
+            "percebes",
+            "perceberem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-personal-infinitive-2",
+          "text": "Temos de sair antes de eles chegarem.",
+          "translation": "We have to leave before they arrive.",
+          "focus": "chegarem",
+          "distractors": [
+            "chegar",
+            "chegam",
+            "chegamos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-personal-infinitive-3",
+          "text": "É melhor irmos de comboio para o Porto.",
+          "translation": "We'd better take the train to Porto.",
+          "focus": "irmos",
+          "distractors": [
+            "vamos",
+            "iremos",
+            "formos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-personal-infinitive-4",
+          "text": "Ao chegarmos a Coimbra, ligámos à Rita.",
+          "translation": "When we got to Coimbra, we called Rita.",
+          "focus": "chegarmos",
+          "distractors": [
+            "chegamos",
+            "chegámos",
+            "chegaremos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-personal-infinitive-5",
+          "text": "Obrigado por me ajudares com as malas.",
+          "translation": "Thanks for helping me with the suitcases.",
+          "focus": "ajudares",
+          "distractors": [
+            "ajudas",
+            "ajudaste",
+            "ajudasses"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-personal-infinitive-6",
+          "text": "Fechei a janela para as crianças não terem frio.",
+          "translation": "I closed the window so the children wouldn't be cold.",
+          "focus": "terem",
+          "distractors": [
+            "ter",
+            "tenham",
+            "têm"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-personal-infinitive-7",
+          "text": "Nós queremos sair cedo amanhã.",
+          "translation": "We want to leave early tomorrow.",
+          "focus": "sair",
+          "distractors": [
+            "sairmos",
+            "saímos",
+            "sairemos"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-clitic-contractions",
+      "level": "b1",
+      "title": "Two pronouns together: mo, to, lho",
+      "summary": "When an indirect pronoun meets a direct one, European Portuguese joins them into one word: me + o = mo, te + a = ta, lhe + os = lhos. In Portugal they are normal in writing and common in everyday speech: Dá-mo. Ela deu-ma. Já lho disse.",
+      "pattern": [
+        "me + o, a, os, as = mo, ma, mos, mas; te + o, a, os, as = to, ta, tos, tas",
+        "lhe or lhes + o, a, os, as = lho, lha, lhos, lhas",
+        "Dá-mo. Ela deu-ma. Já lho disse."
+      ],
+      "body": [
+        "Sometimes a verb has two object pronouns: an indirect one (me, te, lhe, lhes) and a direct one (o, a, os, as). European Portuguese then joins them into one word. The indirect pronoun comes first and drops its e, and the direct one is added: me + o = mo, te + a = ta, lhe + os = lhos. This gives mo, ma, mos, mas; to, ta, tos, tas; and lho, lha, lhos, lhas. Lhes also becomes lho, so Dei-lho can mean I gave it to him, to her, to you or to them. The last part agrees with the thing, not the person: the book (o livro) gives mo, the key (a chave) gives ma, the tickets (os bilhetes) give mos. With nos and vos, the s drops and the direct pronoun becomes lo: no-lo, vo-las. These are formal, so you only need to recognise them.",
+        "The pair goes where a single pronoun would go. In a plain statement or a command, it follows the verb with a hyphen: Dá-mo (give it to me), Ela deu-ma (she gave it to me), Podes dar-lhos? Because mo, to, lho and the others start with a consonant, the verb keeps its final r or s in front of them, unlike before o, a, os, as alone (dá-los, damo-lo): dar-lhos, not dá-lhos; damos-lho, not damo-lho. After não, já, nunca, também, que, quem and the other trigger words, it moves before the verb, without a hyphen: Já lho disse (I've already told him), Não ta dou (I'm not giving it to you). Never keep the two pronouns apart: dá-me-o and lhe-o are wrong in European Portuguese. In Brazil these contractions are almost never used, but in Portugal they are normal in writing and common in everyday speech, especially mo and lho.",
+        "Only contract when there really is a direct object pronoun. After dizer, perguntar or pedir, the thing said is often a whole clause with que, and then you use only lhe: Disse-lhe que não podia ir (I told him I couldn't go), never disse-lho que. In relaxed everyday speech, people also often leave out the direct pronoun when it is clear what they mean: Já lhe disse, Dás-me? (will you give it to me?), Empresto-te. That is normal, but in careful writing the contracted forms are the European norm."
+      ],
+      "examples": [
+        {
+          "id": "b1-clitic-contractions-1",
+          "text": "Esse livro é meu. Dá-mo, por favor.",
+          "translation": "That book is mine. Give it to me, please.",
+          "focus": "Dá-mo",
+          "distractors": [
+            "Dá-me-o",
+            "Dá-ma",
+            "Mo dá"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-contractions-2",
+          "text": "A Rita pediu-me a chave e eu dei-lha logo.",
+          "translation": "Rita asked me for the key, and I gave it to her straight away.",
+          "focus": "dei-lha",
+          "distractors": [
+            "dei-lho",
+            "dei-ma",
+            "dei-lhe-a"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-clitic-contractions-3",
+          "text": "Deste o recado à Sofia? Sim, já lho dei.",
+          "translation": "Did you give Sofia the message? Yes, I've already given it to her.",
+          "focus": "lho",
+          "distractors": [
+            "lha",
+            "mo",
+            "lhe-o"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-contractions-4",
+          "text": "Pedi a receita à avó e ela deu-ma.",
+          "translation": "I asked Grandma for the recipe, and she gave it to me.",
+          "focus": "deu-ma",
+          "distractors": [
+            "deu-mo",
+            "deu-me-a",
+            "ma deu"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-contractions-5",
+          "text": "O Tiago precisa dos bilhetes. Podes dar-lhos?",
+          "translation": "Tiago needs the tickets. Can you give them to him?",
+          "focus": "dar-lhos",
+          "distractors": [
+            "dar-lhe-os",
+            "dar-lho",
+            "dar-lha",
+            "dá-lhos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-contractions-6",
+          "text": "Se precisares do meu carro, eu empresto-to.",
+          "translation": "If you need my car, I'll lend it to you.",
+          "focus": "empresto-to",
+          "distractors": [
+            "empresto-ta",
+            "empresto-te-o",
+            "to empresto"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-contractions-7",
+          "text": "Disse-lhe que não podia ir à festa.",
+          "translation": "I told him I couldn't go to the party.",
+          "focus": "Disse-lhe",
+          "distractors": [
+            "Disse-lho",
+            "Disse-o",
+            "Lhe disse"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-mesoclisis",
+      "level": "b1",
+      "title": "Pronouns inside the verb: dar-lhe-ei, dir-te-ia",
+      "summary": "In the futuro and the condicional, a pronoun that follows the verb goes inside it: dar-lhe-ei, dir-te-ia, fá-lo-ei. This is formal written European Portuguese, so learn to recognise it; in speech you say Vou dizer-te, or put the pronoun first after não.",
+      "pattern": [
+        "stem + pronoun + ending: dar-lhe-ei, dir-te-ia, far-se-á",
+        "with o, a, os, as the r drops: fá-lo-ei, comprá-la-ia, vê-los-emos",
+        "speech: Vou dizer-te. After a trigger: Não te direi."
+      ],
+      "body": [
+        "The futuro (the future) and the condicional (the conditional) are built on the infinitive: dar + ei = darei, dar + ia = daria. Dizer, fazer and trazer use dir-, far- and trar-: direi, faria, trarei. When a pronoun would come after one of these verbs, European Portuguese puts it inside the verb, between the stem and the ending, with two hyphens: dar-lhe-ei (I will give him, her or you), dir-te-ia (I would tell you), far-se-á (it will be done), ver-nos-emos (we will see each other). With o, a, os and as, the r of the stem drops and the pronoun becomes lo, la, los, las. A final a then takes an acute accent and a final e a circumflex: fá-lo-ei (I will do it), comprá-la-ia (I would buy it), vê-los-emos (we will see them). A final o takes a circumflex: pô-lo-ei (I will put it). A final i usually takes no accent: di-lo-ei (I will say it), parti-lo-ei (I will break it). Verbs in -uir and -air are the exception, because the i is stressed right after another vowel: construí-lo-emos (we will build it), incluí-la-ia (I would include it). This is called mesoclisis.",
+        "Mesoclisis belongs to formal written European Portuguese: official letters, laws, newspapers, books and some speeches. You need to recognise it when you read, but you do not need to produce it. In everyday speech nobody says dar-lhe-ei. Instead, you use ir + infinitive (Vou dizer-te, or in speech very often Vou-te dizer), the presente for the future (Amanhã dou-lhe a resposta), or the imperfeito instead of the condicional (Se pudesse, dizia-te). Never put the pronoun after the whole verb (darei-lhe, diria-te): in European Portuguese that is simply wrong. Starting the sentence with the pronoun (Lhe darei) is Brazilian and also wrong in Portugal.",
+        "Mesoclisis only happens where the pronoun would follow the verb. If a trigger word comes before the verb (não, nunca, já, também, que, quem or se), the pronoun goes in front of the whole verb, and the futuro or condicional stays in one piece: Não lhe direi nada (I won't tell him anything), Disse que te telefonaria (he said he would phone you). A subject in front of the verb is not a trigger: Eu dar-lhe-ei a resposta, A reunião realizar-se-á amanhã (not eu lhe darei, which is Brazilian). The exception is a subject such as ninguém, alguém or tudo, which is a trigger: Ninguém lhe dirá nada. Se is a trigger only inside its own clause: Não sei se lhe direi (I don't know whether I'll tell him). The main clause that follows a se-clause keeps the normal order: Se pudesse, dir-te-ia a verdade (in speech: dizia-te). With a trigger there is nothing to split, so the pronoun placement is the same in speech and in writing. In everyday speech, though, you would still more often say Não lhe vou dizer nada or Não lhe digo nada."
+      ],
+      "examples": [
+        {
+          "id": "b1-mesoclisis-1",
+          "text": "Dar-lhe-ei uma resposta até sexta-feira.",
+          "translation": "I'll give you an answer by Friday.",
+          "focus": "Dar-lhe-ei",
+          "distractors": [
+            "Darei-lhe",
+            "Lhe darei",
+            "Dar-ei-lhe"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-2",
+          "text": "A reunião realizar-se-á na sala do diretor.",
+          "translation": "The meeting will be held in the director's office.",
+          "focus": "realizar-se-á",
+          "distractors": [
+            "realizará-se",
+            "realizar-se-ão",
+            "realizar-se-ei"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-3",
+          "text": "Se pudesse, dir-te-ia a verdade.",
+          "translation": "If I could, I'd tell you the truth.",
+          "focus": "dir-te-ia",
+          "distractors": [
+            "diria-te",
+            "dir-te-ei",
+            "dizer-te-ia"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-4",
+          "text": "Quanto aos documentos, enviá-los-emos amanhã por correio.",
+          "translation": "As for the documents, we'll send them by post tomorrow.",
+          "focus": "enviá-los-emos",
+          "distractors": [
+            "enviaremo-los",
+            "enviar-os-emos",
+            "enviá-las-emos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-5",
+          "text": "Esta casa agrada-me muito. Comprá-la-ia, se o preço não fosse tão elevado.",
+          "translation": "I like this house very much. I would buy it if the price weren't so high.",
+          "focus": "Comprá-la-ia",
+          "distractors": [
+            "Compraria-a",
+            "Comprar-a-ia",
+            "Comprá-lo-ia"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-6",
+          "text": "Logo à noite vou dizer-te o que aconteceu.",
+          "translation": "This evening I'll tell you what happened.",
+          "focus": "dizer-te",
+          "distractors": [
+            "dir-te",
+            "dir-te-ei",
+            "direi-te"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mesoclisis-7",
+          "text": "Não lhe direi nada sem falar com o advogado.",
+          "translation": "I won't tell him anything without talking to the lawyer.",
+          "focus": "lhe direi",
+          "distractors": [
+            "dir-lhe-ei",
+            "direi-lhe",
+            "lhe-direi"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-clitic-placement-2",
+      "level": "b1",
+      "title": "More on pronoun placement: alguém me ligou, estou a vê-lo",
+      "summary": "Alguém, ninguém, toda a gente, também, só, até and wishes like Deus te ajude pull the object pronoun in front of the verb. With estar a it goes on estar or on the infinitive, after para, de or sem before or after the infinitive, but never at the start of a sentence.",
+      "pattern": [
+        "alguém, ninguém, toda a gente, todos + pronoun + verb: Alguém me ligou. Ninguém o viu.",
+        "também, só, até, já + pronoun + verb: Também te vi. Wishes: Deus te ajude!",
+        "Estou a vê-lo = Estou-o a ver; para te ver = para ver-te"
+      ],
+      "body": [
+        "You already know that in a plain statement the object pronoun goes after the verb with a hyphen (Vejo-te amanhã), and that não, nunca, question words and que pull it in front of the verb. More words do the same. When the subject is alguém (someone), ninguém (nobody), toda a gente or todos (everyone), tudo (everything) or nada (nothing), the pronoun goes before the verb: Alguém me ligou (someone called me), Ninguém o viu (nobody saw him), Toda a gente a conhece (everyone knows her). Toda a gente is the everyday word for everyone and takes a singular verb (Brazilian Portuguese says todo mundo); todos sounds more formal and works the same way: Todos a conhecem. With toda a gente and todos you will also hear the pronoun after the verb, but before it is the safe choice. Some short adverbs placed before the verb pull it too: também (also), só (only), até (even), já (already), ainda (still) and sempre (always). So you say Eu também te vi (I saw you too), Só nos falta o pão (all we still need is the bread), Já lhe disse (I've already told him or her), Sempre te disse que ele era assim (I always told you he was like that). This also works when só or até comes before a noun subject: Até o meu pai se riu (even my father laughed), Só a Rita me ligou (only Rita called me). Here it is até or só that pulls the pronoun, not o meu pai or a Rita. Other adverbs, such as ontem, hoje, amanhã or depois, do not pull it: Ontem vi-te na rua, Depois disse-lhe a verdade.",
+        "Wishes and exclamations also put the pronoun before the verb when something comes first. Wishes use the presente do conjuntivo (the present subjunctive): Deus te ajude! (may God help you!), Que tudo lhe corra bem! (I hope everything goes well for him or her!). If the verb comes first, as in Valha-me Deus! (God help me!), the pronoun follows it. Exclamations with que or como work the same way: Que bem te fica esse casaco! (that coat really suits you!). With estar a + infinitive you have two choices: attach the pronoun to the infinitive, Estou a vê-lo, or to estar, Estou-o a ver. With não, it goes before estar or stays on the infinitive: Não o estou a ver, Não estou a vê-lo. In Portugal the pronoun never goes between a and the infinitive, whether in estar a or after any other verb + a (começar a, voltar a, aprender a): Comecei a conhecer-te, Voltei a ver-te, not Comecei a te conhecer or Voltei a te ver (Brazilian). As with estar a, the pronoun can also go on the first verb: Voltei-o a ver, Nunca mais o voltei a ver. After other prepositions with an infinitive (para, de, sem), both orders are correct: para te ver or para ver-te, Gosto de te ouvir or Gosto de ouvir-te. The first one is more common in speech.",
+        "One rule has no exceptions: in European Portuguese a sentence never starts with an unstressed pronoun. Me chamo Rita is Brazilian; in Portugal you say Chamo-me Rita. Also look carefully at the subject: only words like alguém, ninguém and toda a gente pull the pronoun. An ordinary subject, a name or a noun, does not pull it on its own. So you say Alguém me ligou ontem à noite, but A Rita ligou-me ontem à noite. English speakers often learn Alguém me ligou and then write A Rita me ligou: the name changes nothing, and the pronoun stays after the verb. The same goes for personal pronouns as subjects: Ele ligou-me, Eu amo-te, not Ele me ligou, Eu te amo (Brazilian)."
+      ],
+      "examples": [
+        {
+          "id": "b1-clitic-placement-2-1",
+          "text": "Alguém me ligou enquanto eu tomava banho.",
+          "translation": "Someone called me while I was in the shower.",
+          "focus": "me ligou",
+          "distractors": [
+            "ligou-me",
+            "me liguei"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-2",
+          "text": "Ninguém nos disse que a reunião era hoje.",
+          "translation": "Nobody told us the meeting was today.",
+          "focus": "nos disse",
+          "distractors": [
+            "disse-nos",
+            "nos disseram"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-3",
+          "text": "Aqui no bairro, toda a gente a conhece.",
+          "translation": "Everyone here in the neighbourhood knows her.",
+          "focus": "a conhece",
+          "distractors": [
+            "lhe conhece",
+            "a conhecem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-4",
+          "text": "Eu também te vi na festa da Sofia.",
+          "translation": "I saw you at Sofia's party too.",
+          "focus": "te vi",
+          "distractors": [
+            "vi-te",
+            "te viu"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-5",
+          "text": "Deus te ajude no exame de amanhã!",
+          "translation": "May God help you in your exam tomorrow!",
+          "focus": "te ajude",
+          "distractors": [
+            "ajude-te",
+            "te ajudes"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-10",
+          "text": "Estou à procura da Rita, mas não a estou a ver.",
+          "translation": "I'm looking for Rita, but I can't see her.",
+          "focus": "a estou",
+          "distractors": [
+            "estou-a",
+            "lhe estou"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-9",
+          "text": "Voltei a ver-te ontem no café.",
+          "translation": "I saw you again yesterday at the café.",
+          "focus": "ver-te",
+          "distractors": [
+            "te ver",
+            "ver-ti"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-clitic-placement-2-8",
+          "text": "A Rita ligou-me ontem à noite.",
+          "translation": "Rita called me last night.",
+          "focus": "ligou-me",
+          "distractors": [
+            "me ligou",
+            "liguei-me"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-mais-que-perfeito",
+      "level": "b1",
+      "title": "Mais-que-perfeito: tinha feito, the past before the past",
+      "summary": "Tinha + past participle says that something had already happened before another moment in the past: Quando cheguei, ele já tinha saído. The one-word form (fizera, dissera) belongs to books; you only need to recognise it.",
+      "pattern": [
+        "ter in the imperfeito + past participle: eu tinha falado, tu tinhas comido, ele tinha saído",
+        "nós tínhamos feito, eles tinham visto",
+        "in books: falara, fizera, dissera = tinha falado, tinha feito, tinha dito"
+      ],
+      "body": [
+        "The pretérito mais-que-perfeito (the pluperfect) is the Portuguese 'had done'. You make it with the pretérito imperfeito (the imperfect) of ter and a past participle: eu tinha falado, tu tinhas comido, ele tinha saído, nós tínhamos feito, eles tinham visto. The participle never changes after ter: A Ana tinha saído, As raparigas tinham chegado. The irregular participles are the ones you already know: feito, dito, visto, escrito, aberto, posto, vindo. An object pronoun goes after tinha in a plain statement (Tinha-lhe dito) and before it after words like já, não and nunca (Ela já o tinha comprado), but never on the participle: not Tinha dito-lhe. In formal writing you will also see haver instead of ter: havia feito = tinha feito.",
+        "Use it for something that happened before another moment in the past: Quando cheguei à estação, o comboio já tinha partido (the train left first, then I arrived). It goes very well with já (already), ainda não (not yet) and nunca (never before): Ainda não tínhamos jantado, A Sofia nunca tinha visto o mar. Compare: Quando cheguei, ele saiu means he left when I arrived; Quando cheguei, ele já tinha saído means he was gone before I came. It is also the tense of reported speech when the speaker's words were in the pretérito perfeito: 'Já li o livro' becomes O Miguel disse-me que já tinha lido o livro. In novels, newspapers and formal writing you will also meet a one-word form: fizera, dissera, chegara, falara. It comes from the eles form of the pretérito perfeito (the preterite), with -ram changed to -ra: fizeram, fizera; disseram, dissera. It means the same as tinha feito, tinha dito. Watch the accent: falara (had spoken) is not falará (will speak). You only need to recognise it; when you speak, use tinha + participle. The exceptions are a few fixed phrases that are common in everyday speech, where the form has lost its 'had' meaning: Quem me dera! (I wish!, if only!) and Pudera! (no wonder!).",
+        "English uses 'already' with two different tenses, and so does Portuguese. If something is finished and matters now, use the pretérito perfeito with já, not tinha: O comboio já partiu, por isso temos de apanhar o próximo (the train has already left). Tinha partido needs a second moment in the past, such as Quando cheguei. And do not use tenho + participle for 'has already done': tenho feito, the pretérito perfeito composto, is for something repeated or ongoing up to now ('have been doing'), as in Tenho trabalhado muito (I've been working a lot) or Tenho estado doente (I've been ill)."
+      ],
+      "examples": [
+        {
+          "id": "b1-mais-que-perfeito-1",
+          "text": "Quando chegámos ao cinema, o filme já tinha começado.",
+          "translation": "When we got to the cinema, the film had already started.",
+          "focus": "tinha começado",
+          "distractors": [
+            "tinha começada",
+            "tem começado",
+            "tinham começado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-2",
+          "text": "A Sofia nunca tinha visto o mar antes daquela viagem.",
+          "translation": "Sofia had never seen the sea before that trip.",
+          "focus": "tinha visto",
+          "distractors": [
+            "tinha vido",
+            "tinha vista",
+            "tenho visto"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-3",
+          "text": "Nós ainda não tínhamos jantado quando o João telefonou.",
+          "translation": "We hadn't had dinner yet when João phoned.",
+          "focus": "tínhamos jantado",
+          "distractors": [
+            "tinham jantado",
+            "tínhamos jantar",
+            "temos jantado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-4",
+          "text": "O Miguel disse-me que já tinha lido o livro.",
+          "translation": "Miguel told me he had already read the book.",
+          "focus": "tinha lido",
+          "distractors": [
+            "tinha lida",
+            "tem lido",
+            "tinha ler"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-5",
+          "text": "Ofereci-lhe o livro, mas ela já o tinha comprado.",
+          "translation": "I gave her the book, but she had already bought it.",
+          "focus": "tinha comprado",
+          "distractors": [
+            "tinha comprada",
+            "tinha comprar",
+            "tem comprado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-6",
+          "text": "Ele nunca contou a ninguém o que fizera naquela noite.",
+          "translation": "He never told anyone what he had done that night.",
+          "focus": "fizera",
+          "distractors": [
+            "fazera",
+            "fezera"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-mais-que-perfeito-7",
+          "text": "O comboio já partiu, por isso temos de apanhar o próximo.",
+          "translation": "The train has already left, so we have to catch the next one.",
+          "focus": "partiu",
+          "distractors": [
+            "tinha partido",
+            "tem partido"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-passive",
+      "level": "b1",
+      "title": "The passive: foi escrito, foram vendidas",
+      "summary": "Use ser + past participle to put the thing in focus instead of the doer: O livro foi escrito em 1990. The participle agrees, the doer comes with por (pelo, pela), and estar + participle describes the state that results.",
+      "pattern": [
+        "ser + participle (agrees); doer: por + article: As casas foram vendidas pela Câmara.",
+        "state: estar + participle: A porta está fechada.",
+        "everyday: se + verb: A casa já se vendeu. Vendem-se casas."
+      ],
+      "body": [
+        "In the passive, the thing that is acted on becomes the subject. You build it with ser and a past participle, and the participle agrees with the subject like an adjective: O livro foi escrito em 1990, A ponte foi construída nos anos sessenta, As casas foram vendidas, Os resultados serão publicados amanhã. Ser can be in any tense: é feito, foi feito, era feito, será feito. To say who did it, use por with the article: pelo arquiteto, pela Câmara (the city council), pelos alunos, pelas autoridades. First names of people you know take the article in Portugal: pelo Pedro, pela Rita. With the full names of well-known people, as in news and books, the article is usually left out: escrito por José Saramago. Very often there is no doer at all, because nobody knows it or it does not matter. Only a direct object can become the subject. English 'I was given a book' cannot be copied: say Deram-me um livro (or, in formal writing, Foi-me dado um livro), never Eu fui dado um livro.",
+        "The passive with ser is typical of news, history, notices and formal writing. In conversation, people in Portugal more often use se with the verb in the third person: A casa vendeu-se (the house was sold), Alugam-se quartos (rooms to let). With se, the verb agrees with the thing: Vende-se casa, Vendem-se casas. You will often see signs like Vende-se apartamentos, but the standard form is Vendem-se apartamentos. Another everyday way is the eles form of the verb without a subject: Roubaram-me a carteira (my wallet was stolen). The usual pronoun rules apply: A casa vendeu-se, but A casa já se vendeu. With se you cannot say who did it: if you need the doer, use ser: A casa foi vendida pela Câmara, not A casa vendeu-se pela Câmara.",
+        "English 'is closed' or 'was closed' can be an action or a state, but Portuguese keeps them apart. Ser + participle is the action: A farmácia foi fechada pela Câmara (someone closed it, perhaps for good). Estar + participle is the state that results: Desculpe, a farmácia já está fechada (it is not open now), Quando lá cheguei, a farmácia estava fechada (it was not open). So for a door, a shop or a window that you find open or shut, use estar: A janela está aberta, As lojas estão fechadas. A farmácia é fechada would mean that someone closes it (as a repeated action), not how it is now. To say when a shop shuts, use fechar: A farmácia fecha às oito."
+      ],
+      "examples": [
+        {
+          "id": "b1-passive-1",
+          "text": "Este livro foi escrito por uma professora de Coimbra.",
+          "translation": "This book was written by a teacher from Coimbra.",
+          "focus": "foi escrito",
+          "distractors": [
+            "foi escrita",
+            "foi escrevido",
+            "foram escritos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-2",
+          "text": "As casas da aldeia foram vendidas no ano passado.",
+          "translation": "The houses in the village were sold last year.",
+          "focus": "foram vendidas",
+          "distractors": [
+            "foram vendidos",
+            "foi vendidas",
+            "foram vendido"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-3",
+          "text": "O jardim foi renovado pela Câmara.",
+          "translation": "The park was renovated by the city council.",
+          "focus": "pela Câmara",
+          "distractors": [
+            "pelo Câmara",
+            "por a Câmara",
+            "pelas Câmara"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-4",
+          "text": "Os resultados serão publicados na próxima semana.",
+          "translation": "The results will be published next week.",
+          "focus": "serão publicados",
+          "distractors": [
+            "serão publicadas",
+            "serão publicado",
+            "estarão publicado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-5",
+          "text": "A casa vendeu-se em menos de um mês.",
+          "translation": "The house sold in less than a month.",
+          "focus": "vendeu-se",
+          "distractors": [
+            "se vendeu",
+            "venderam-se"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-6",
+          "text": "A carta foi enviada ontem, mas ainda não chegou.",
+          "translation": "The letter was sent yesterday, but it hasn't arrived yet.",
+          "focus": "foi enviada",
+          "distractors": [
+            "foi enviado",
+            "está enviada",
+            "foi enviar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-passive-7",
+          "text": "Desculpe, a farmácia já está fechada.",
+          "translation": "Sorry, the pharmacy is already closed.",
+          "focus": "está fechada",
+          "distractors": [
+            "é fechada",
+            "está fechado"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-double-participles",
+      "level": "b1",
+      "title": "Two participles: tinha aceitado, foi aceite",
+      "summary": "Some verbs have two past participles: a regular one for ter (tinha aceitado, tinha acendido) and a short one for ser, estar and ficar (foi aceite, está entregue). In Portugal, ganho, gasto and pago are used with ter as well.",
+      "pattern": [
+        "ter + regular form: tinha aceitado, tinha acendido, tinha prendido, tinha morrido",
+        "ser, estar, ficar + short form: foi aceite, está entregue, ficou acesa, está morto",
+        "ganho, gasto, pago with ter too: Já tinha pago. A conta está paga."
+      ],
+      "body": [
+        "Most verbs have one past participle, but some have two: a regular one in -ado or -ido and a short one. The rule in Portugal: use the regular form with ter, and the short form with ser, estar and ficar (Ficou preso no trânsito, he got stuck in traffic). Aceitar: tinha aceitado, foi aceite. Entregar (to hand in, deliver): tinha entregado, está entregue. Acender (to switch on, light): tinha acendido, está aceso. Eleger: tinha elegido, foi eleito. Prender (to arrest, fasten): tinha prendido, foi preso. Limpar: tinha limpado, está limpo. Morrer: tinha morrido, está morto. Morto is also the passive of matar (to kill): foi morto means was killed. The short forms behave like adjectives and agree: as luzes estão acesas, os trabalhos estão entregues, a proposta foi aceite (aceite and entregue are the same for both genders).",
+        "Three verbs are different: ganhar, gastar and pagar. In Portugal their short forms ganho, gasto and pago are normal with ter too: Já tinha pago a conta, Tenho gasto muito dinheiro, Ele tinha ganho o prémio. The regular forms are rare in Portugal: pagado is practically never used, and ganhado and gastado, though correct, are much less common than the short forms. Note the European form aceite: in Brazil, the short participle is aceito (aceita, aceitos), which you should not use in Portugal. In Portugal, aceito is only the verb form eu aceito (I accept).",
+        "The trap is choosing the form by the verb and forgetting the auxiliary. With ter, the participle is the regular one and never changes: O diretor tinha aceitado a proposta antes da reunião. With ser, estar or ficar, the short one agrees with the subject: A proposta foi aceite. So do not write foi aceitado, está entregado, ficou prendido or foi elegido. In Portugal you will also hear and read tinha entregue, tinha aceite, tinha limpo and tinha eleito; with entregar the short form is in fact the more common one, also in writing. All of these are accepted, and with these verbs the regular form after ter is never wrong. With ganhar, gastar and pagar, though, use the short forms: tinha pago, not tinha pagado. Do not extend the short forms to other verbs: you will hear tinha chegue and tinha trago, but these are not standard; say tinha chegado and tinha trazido."
+      ],
+      "examples": [
+        {
+          "id": "b1-double-participles-1",
+          "text": "A tua proposta foi aceite pela direção.",
+          "translation": "Your proposal was accepted by the management.",
+          "focus": "foi aceite",
+          "distractors": [
+            "foi aceitado",
+            "foi aceito",
+            "foi aceita"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-2",
+          "text": "Os trabalhos já estão todos entregues.",
+          "translation": "The assignments have all been handed in.",
+          "focus": "entregues",
+          "distractors": [
+            "entregados",
+            "entregue",
+            "entregas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-3",
+          "text": "O Tiago tinha acendido a lareira antes de chegarmos.",
+          "translation": "Tiago had lit the fire before we arrived.",
+          "focus": "tinha acendido",
+          "distractors": [
+            "tinha acendida",
+            "estava acendido",
+            "tinha acender"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-4",
+          "text": "Quando chegámos, as luzes da sala estavam acesas.",
+          "translation": "When we arrived, the lights in the living room were on.",
+          "focus": "acesas",
+          "distractors": [
+            "acendidas",
+            "aceso",
+            "acesos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-5",
+          "text": "Eu já tinha pago a conta quando a Inês chegou.",
+          "translation": "I had already paid the bill when Inês arrived.",
+          "focus": "pago",
+          "distractors": [
+            "paga",
+            "pagos",
+            "pagar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-6",
+          "text": "Ultimamente tenho gasto demasiado dinheiro em restaurantes.",
+          "translation": "Lately I've been spending too much money on restaurants.",
+          "focus": "gasto",
+          "distractors": [
+            "gasta",
+            "gastos",
+            "gastar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-7",
+          "text": "O presidente da Câmara foi eleito em outubro.",
+          "translation": "The mayor was elected in October.",
+          "focus": "foi eleito",
+          "distractors": [
+            "foi elegido",
+            "foi eleita",
+            "foram eleito"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-double-participles-8",
+          "text": "O diretor tinha aceitado a proposta antes da reunião.",
+          "translation": "The director had accepted the proposal before the meeting.",
+          "focus": "tinha aceitado",
+          "distractors": [
+            "tinha aceitada",
+            "foi aceite"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-reported-speech",
+      "level": "b1",
+      "title": "Reported speech: disse que estava, perguntou se",
+      "summary": "To report what someone said or asked with a past verb such as disse or perguntou, you move the tenses one step back and change words like aqui and amanhã. Questions are reported with se or with their question word.",
+      "pattern": [
+        "disse que: estou → estava, fiz → tinha feito, farei → faria",
+        "imperativo → imperfeito do conjuntivo: 'Espere aqui.' → Disse-me que esperasse ali.",
+        "perguntou se + yes/no question; perguntou onde, quando, quem, o que + question"
+      ],
+      "body": [
+        "When you report what someone said with a verb in the past (disse, contou, explicou, prometeu), the verbs in the reported part usually move one step back, as in English. The presente becomes the pretérito imperfeito (the imperfect): 'Estou cansado.' → O Pedro disse que estava cansado. The pretérito perfeito (the simple past) becomes the mais-que-perfeito composto (the pluperfect), tinha + past participle: 'Perdi as chaves.' → Contou-me que tinha perdido as chaves. In conversation the perfeito often stays (Contou-me que perdeu as chaves), and the simple form perdera belongs to literary writing. The futuro becomes the condicional (the conditional): 'Ligarei amanhã.' → Disse que ligaria no dia seguinte. In conversation you will often hear the imperfeito instead of the condicional: Disse que ligava no dia seguinte. Both are fine. A plan with ir + infinitive shifts to the imperfeito of ir: 'Vou sair.' → Disse que ia sair. If the reporting verb is in the presente (diz que), nothing shifts: A Rita diz que está cansada. If what was said is still true now, you can also keep the presente after disse: O Pedro disse que mora no Porto. The imperfeito, the mais-que-perfeito and the condicional do not change: 'Estava a chover.' → Disse que estava a chover. The presente do conjuntivo (the present subjunctive) becomes the imperfeito do conjuntivo: 'Espero que gostes.' → Disse que esperava que eu gostasse.",
+        "A command in the imperativo (the imperative) becomes the pretérito imperfeito do conjuntivo (the past subjunctive) after que: 'Espere aqui, por favor.' → A rececionista disse-me que esperasse ali. In everyday speech you will very often hear para + infinitive instead: A rececionista disse-me para esperar ali. With pedir both are common: Pediu-me que esperasse / Pediu-me para esperar. Note that English 'ask' is two verbs in Portuguese: pedir is to ask for something or ask someone to do something (Pediu-me que esperasse), perguntar is to ask a question (Perguntou-me se eu vinha). Pediu-me se eu vinha is wrong. Words tied to the moment and place of speaking change too, because you are now somewhere else and later: aqui (here) → ali or lá (there), hoje (today) → naquele dia (that day), amanhã → no dia seguinte (the next day), ontem → no dia anterior or na véspera (the day before), este → aquele. Don't keep amanhã in a story about last month. Persons change in the natural way: eu → ele or ela, meu → dele or dela.",
+        "Reported questions have no question mark, and the verb shifts back just like in statements. A question word stays: 'Onde mora?' → O polícia perguntou-me onde eu morava. With a noun subject the verb often comes first, as in the direct question: 'Onde mora o Pedro?' → Perguntou-me onde morava o Pedro (or onde o Pedro morava). A yes or no question is introduced by se (if, whether): 'Vens ao jantar?' → A Sofia perguntou-me se eu vinha ao jantar. This is the gap learners get wrong (the contrast example): after dizer you use que, but a reported yes or no question needs se, and que or o que there make the sentence wrong. O que is right when the direct question asked 'what' (O que queres? or Que queres? → Perguntou-me o que eu queria); before a noun, que stays: 'Que horas são?' → Perguntou-me que horas eram. Remember the openings: disse que, perguntou se, perguntou onde (or quando, quem, como, o que)."
+      ],
+      "examples": [
+        {
+          "id": "b1-reported-speech-1",
+          "text": "O Pedro disse que estava cansado.",
+          "translation": "Pedro said he was tired.",
+          "focus": "estava",
+          "distractors": [
+            "estiver",
+            "estavam",
+            "estávamos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-speech-2",
+          "text": "A Ana contou-me que tinha perdido as chaves no comboio.",
+          "translation": "Ana told me she had lost her keys on the train.",
+          "focus": "tinha perdido",
+          "distractors": [
+            "tenha perdido",
+            "tinha perdida",
+            "tinha perder"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-speech-3",
+          "text": "O Rui disse que ligaria no dia seguinte.",
+          "translation": "Rui said he would call the next day.",
+          "focus": "ligaria",
+          "distractors": [
+            "ligar",
+            "ligares",
+            "ligado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-speech-4",
+          "text": "Quando cheguei, a rececionista disse-me que esperasse ali.",
+          "translation": "When I arrived, the receptionist told me to wait there.",
+          "focus": "esperasse",
+          "distractors": [
+            "esperares",
+            "esperar",
+            "esperado"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-speech-5",
+          "text": "A Sofia perguntou-me se eu vinha ao jantar.",
+          "translation": "Sofia asked me if I was coming to dinner.",
+          "focus": "se",
+          "distractors": [
+            "que",
+            "o que",
+            "onde"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-reported-speech-6",
+          "text": "O polícia perguntou-me onde eu morava.",
+          "translation": "The police officer asked me where I lived.",
+          "focus": "onde",
+          "distractors": [
+            "qual",
+            "que",
+            "o que"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-relatives-2",
+      "level": "b1",
+      "title": "Relatives: o qual, a qual, cujo",
+      "summary": "After prepositions other than a, de, em and com (para, por, sem, sobre), things usually take o qual, a qual, os quais or as quais; people usually take quem after a preposition. Cujo (whose) agrees with the thing owned; for places use em que or onde.",
+      "pattern": [
+        "preposition + o qual, a qual, os quais, as quais: a empresa para a qual trabalho",
+        "cujo, cuja, cujos, cujas + the noun owned: o senhor cuja filha conheço",
+        "places: a rua em que / onde cresci; people: o colega com quem almocei"
+      ],
+      "body": [
+        "Que is the everyday relative word, and after the prepositions a, de, em and com it works for things: o livro de que te falei, a casa em que vivo. After other prepositions (para, por, sobre, sem, entre, contra, durante) and after phrases such as perto de or por causa de, the usual choice is o qual. It agrees in gender and number with the noun it refers to, and the article contracts with the preposition wherever it normally would (por + a qual → pela qual, por causa de + o qual → por causa do qual); para, sem, sobre, entre, contra and durante do not contract: a empresa para a qual trabalho (the company I work for), a razão pela qual saí (the reason why I left), os óculos sem os quais não vejo nada, o problema por causa do qual cheguei tarde. With razão and motivo you will also meet por que: a razão por que saí is correct too. O qual is also correct after a, de, em and com (o livro do qual te falei), but it sounds more formal. Unlike English, the preposition never goes to the end: it always stands right before the relative word.",
+        "For places you can use em que or onde; both are correct and common: a rua em que cresci, a cidade onde nasci. With de and para, onde takes the preposition in front: a cidade de onde venho, o sítio para onde vamos. With verbs of movement that take a (ir, chegar), a + onde is written as one word, aonde: o sítio aonde vamos todos os verões; it is also common in questions: Aonde vais? You will also hear and read the contraction donde: a cidade donde venho. For people after a preposition, the natural word is quem: o colega com quem almocei, a amiga a quem dei o livro. O qual is also correct here (o colega com o qual almocei), but it sounds more formal. After entre and segundo, and in phrases such as dois dos quais (two of whom), o qual is the normal choice for people too: os amigos entre os quais estava o Rui. Without a preposition, use que for people too: o homem que conheci, never o homem quem conheci. Quem on its own is used when there is no noun for it to refer back to (Quem espera sempre alcança, Não sei quem fez isto) and in sentences with ser that highlight a person: Foi o Pedro quem fez isto (or Foi o Pedro que fez isto).",
+        "Cujo means whose. It stands between the owner and the thing owned, takes no article, and agrees in gender and number with the thing owned, not with the owner: o senhor cuja filha conheço (the man whose daughter I know), uma aldeia cujas casas são brancas, a senhora cujo filho trabalha comigo. This is the contrast example: English speakers look at the owner (o senhor) and write cujo, but the word that decides is filha, so it is cuja. Don't add an article after it either (cuja a filha is wrong). A preposition goes in front of cujo, never after it: a casa em cujo jardim brincávamos (the house in whose garden we used to play), o escritor de cujo livro te falei. Cujo is only a relative word, never a question word: 'Whose is this coat?' is De quem é este casaco? Cujo belongs to careful speech and writing. In conversation people often avoid it: o senhor de quem conheço a filha. You will also hear o senhor que eu conheço a filha, but that is not standard. You need to understand cujo and use it in writing."
+      ],
+      "examples": [
+        {
+          "id": "b1-relatives-2-1",
+          "text": "A empresa para a qual trabalho fica no Porto.",
+          "translation": "The company I work for is in Porto.",
+          "focus": "a qual",
+          "distractors": [
+            "o qual",
+            "os quais",
+            "as quais"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-relatives-2-2",
+          "text": "Não sei a razão pela qual a Inês saiu mais cedo.",
+          "translation": "I don't know why Inês left early.",
+          "focus": "pela qual",
+          "distractors": [
+            "pelo qual",
+            "pela que",
+            "por a qual"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-relatives-2-3",
+          "text": "Esta é a rua em que cresci.",
+          "translation": "This is the street where I grew up.",
+          "focus": "em que",
+          "distractors": [
+            "onde que",
+            "que",
+            "em qual"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-relatives-2-4",
+          "text": "O colega com quem almocei é de Braga.",
+          "translation": "The colleague I had lunch with is from Braga.",
+          "focus": "quem",
+          "distractors": [
+            "qual",
+            "cujo",
+            "onde"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-relatives-2-5",
+          "text": "Visitámos uma aldeia cujas casas são brancas.",
+          "translation": "We visited a village whose houses are white.",
+          "focus": "cujas",
+          "distractors": [
+            "cujos",
+            "cuja",
+            "cujas as"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-relatives-2-6",
+          "text": "O senhor cuja filha conheço vive em Sintra.",
+          "translation": "The man whose daughter I know lives in Sintra.",
+          "focus": "cuja",
+          "distractors": [
+            "cujo",
+            "cujas",
+            "que"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "qual",
+        "cujo"
+      ]
+    },
+    {
+      "id": "b1-haver-de",
+      "level": "b1",
+      "title": "Haver de + infinitive: hei de ir, hás de gostar",
+      "summary": "Hei de, hás de, há de + infinitive expresses a firm intention, a promise or a confident prediction: Hei de ir ao Japão. In questions it shows doubt or impatience: O que hei de fazer? Quem há de ser a esta hora?",
+      "pattern": [
+        "eu hei de, tu hás de, ele há de, nós havemos de, eles hão de + infinitive",
+        "Ainda hei de ir ao Japão. (one day, I'm determined) Hás de gostar. (you'll see)",
+        "Quem há de ser? (who on earth?) O que hei de fazer? (what should I do?)"
+      ],
+      "body": [
+        "Haver de + infinitive is formed with haver, then de, then the infinitive. It is mostly used in the presente: eu hei de, tu hás de, ele, ela, você or o senhor há de, nós havemos de, eles, elas or vocês hão de. Since the 1990 spelling agreement it is written without a hyphen: hei de, not the older hei-de, which you will still see in older books and signs. The infinitive stays the same whatever the person: Hei de ir, Havemos de ir. Never leave out de: hei ir is wrong.",
+        "In Portugal haver de is very much alive in everyday speech. It looks at the future with will and feeling: a firm intention (Ainda hei de ir ao Japão, I'll go to Japan one day, I'm determined), a promise (Havemos de resolver isto, we'll sort this out) or a confident prediction to someone else (Vais ver que hás de gostar, you'll see, you'll love it). It often goes with ainda or um dia. With no fixed time it can also be a loose, friendly intention: Havemos de combinar um café (we must get together for a coffee sometime) is often said without any real plan. In questions, haver de shows doubt or surprise, often with a touch of impatience: Quem há de ser a esta hora? (who on earth can that be at this time?), O que hei de fazer? (what should I do?). For a plain guess, use the futuro instead: Quem será? (who can it be?). As a reply, Quem há de ser? can also mean 'who else could it be?': — Quem é? — Quem há de ser? Sou eu! You will also hear the imperfeito, havia de, especially in exclamations: Havias de ver a cara dele! (you should have seen his face).",
+        "Compare the other ways to talk about the future. Ir + infinitive is the neutral, everyday future for plans and arrangements: Vou jantar com a Rita. The futuro simples (faremos, irei) is more formal, or it expresses a guess (Serão umas dez horas, it must be about ten). Haver de looks at the future with will or feeling, not as a neutral plan, so it does not fit a plain timetable. It can go with a date when you stress determination (Amanhã hei de falar com ele, I'll make sure I talk to him tomorrow), but for an ordinary arrangement it sounds far too emphatic. The contrast example shows this: for a train tomorrow at eight you say Amanhã às oito vou apanhar o comboio, or simply Amanhã às oito apanho o comboio (the presente is very common for timetables). Hei alone is always wrong; hei de apanhar would be grammatical, but it would sound as if you were determined to catch the train against all odds. For a plain arrangement use ir + infinitive or the presente. Don't read haver de as 'have to' either: an obligation is ter de. Tenho de ir means I have to go; Hei de ir means I will go, I'm determined."
+      ],
+      "examples": [
+        {
+          "id": "b1-haver-de-1",
+          "text": "Eu ainda hei de ir ao Japão.",
+          "translation": "I will go to Japan one day, I'm determined.",
+          "focus": "hei de",
+          "distractors": [
+            "há de",
+            "hás de",
+            "hei"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-haver-de-2",
+          "text": "Vais ver que hás de gostar deste restaurante.",
+          "translation": "You'll see, you're going to love this restaurant.",
+          "focus": "hás de",
+          "distractors": [
+            "hás",
+            "hás a",
+            "havemos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-haver-de-3",
+          "text": "Nós havemos de resolver este problema, prometo.",
+          "translation": "We'll sort this problem out, I promise.",
+          "focus": "havemos de",
+          "distractors": [
+            "havermos de",
+            "havemos",
+            "hão de"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-haver-de-4",
+          "text": "Quem há de ser a esta hora da noite?",
+          "translation": "Who on earth can that be at this time of night?",
+          "focus": "há de",
+          "distractors": [
+            "há",
+            "há a",
+            "haver de"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-haver-de-5",
+          "text": "Não sei o que hei de dizer à minha mãe.",
+          "translation": "I don't know what to tell my mother.",
+          "focus": "hei de",
+          "distractors": [
+            "hei",
+            "hei a",
+            "havia"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-haver-de-6",
+          "text": "Amanhã às oito vou apanhar o comboio para Faro.",
+          "translation": "Tomorrow at eight I'm catching the train to Faro.",
+          "focus": "vou",
+          "distractors": [
+            "hei",
+            "ir",
+            "vou de"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "haver"
+      ]
+    },
+    {
+      "id": "b1-gerund",
+      "level": "b1",
+      "title": "The gerund in European Portuguese: chegando and ao chegar",
+      "summary": "In Portugal the gerund (falando, saindo) is mostly written; in speech it survives in ir + gerund, directions (passando a ponte) and set phrases (pensando bem). In conversation use ao + infinitive for 'when, on doing' and estar a + infinitive for actions in progress.",
+      "pattern": [
+        "ao + infinitive = when, on doing: Ao sair, fecha a porta.",
+        "-ando, -endo, -indo (pôr → pondo), mostly in writing: Chegando a Lisboa, telefonou à mãe.",
+        "ir + gerund = gradual change: A situação vai melhorando."
+      ],
+      "body": [
+        "The gerund ends in -ando, -endo or -indo (and -ondo for pôr and its compounds: pondo, compondo): falando, fazendo, saindo. It is regular even for irregular verbs (tendo, vindo, pondo; note that vindo is also the past participle of vir: tenho vindo). In Brazil it is used all the time, but in Portugal it is much rarer, and the key is knowing when not to use it. For an action in progress, European Portuguese says estar a + infinitive: O bebé está a dormir. In Brazil, and in parts of the Alentejo and the Algarve, you hear está dormindo, but this is not the norm you learn. The same a + infinitive shows how someone does something, especially after verbs of movement: O Rui saiu de casa a correr (Rui ran out of the house); in Brazil, saiu correndo.",
+        "Where Portugal does use the gerund is mostly in writing and careful speech, to give the time or the reason of the main action, usually in a separate part of the sentence with a comma: Chegando a Lisboa, o Tiago telefonou à mãe (on arriving in Lisbon). Sabendo que ia chover, a Rita levou o guarda-chuva (knowing it was going to rain). In writing it also gives the manner: Respondeu sorrindo (answered with a smile); in speech you would say respondeu a sorrir. It can also give a condition: Havendo tempo, passamos lá (if there's time, we'll drop by). Speech also keeps a few set phrases, such as pensando bem (come to think of it), and the gerund is normal in directions: Passando a ponte, é a primeira à direita. Ir + gerund for a slow, gradual change is common in everyday speech in Portugal too: A situação vai melhorando aos poucos (is slowly getting better), Os dias vão ficando maiores.",
+        "In conversation, the usual short way to say when, as or on doing something is ao + infinitive: Ao sair, não te esqueças de fechar a porta (when you leave, don't forget to close the door). Caí ao descer as escadas (I fell going down the stairs). When you speak to someone as tu, you will often hear the personal infinitive: Ao saíres, não te esqueças de fechar a porta. Both are correct. Quando + a full verb is just as common in speech, so don't avoid it: Quando saíres, não te esqueças de fechar a porta. Ao + infinitive is the everyday partner of the written Chegando a Lisboa or Saindo de casa. The contrast example shows the trap for English speakers: the -ing in 'the baby is sleeping' pulls you towards the gerund, but in Portugal it is O bebé está a dormir, with a and the infinitive. For a reason or a condition, conversation uses como and se: Como sabia que ia chover, a Rita levou o guarda-chuva; se houver tempo, passamos lá. Keep the gerund for time, manner, reason and condition in writing (in speech, manner is a + infinitive: saiu a correr), for directions (passando a ponte), for ir + gerund and for a few set phrases."
+      ],
+      "examples": [
+        {
+          "id": "b1-gerund-1",
+          "text": "Ao sair, não te esqueças de fechar a porta.",
+          "translation": "When you leave, don't forget to close the door.",
+          "focus": "Ao sair",
+          "distractors": [
+            "Ao saindo",
+            "Ao saído",
+            "Ao saio"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-2",
+          "text": "Chegando a Lisboa, o Tiago telefonou à mãe.",
+          "translation": "On arriving in Lisbon, Tiago phoned his mother.",
+          "focus": "Chegando",
+          "distractors": [
+            "Chegar",
+            "Chega",
+            "Chegam"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-3",
+          "text": "Sabendo que ia chover, a Rita levou o guarda-chuva.",
+          "translation": "Knowing it was going to rain, Rita took her umbrella.",
+          "focus": "Sabendo",
+          "distractors": [
+            "Saber",
+            "Sabe",
+            "Sabem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-4",
+          "text": "A situação económica vai melhorando aos poucos.",
+          "translation": "The economic situation is slowly getting better.",
+          "focus": "melhorando",
+          "distractors": [
+            "melhorado",
+            "melhorou",
+            "melhora"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-5",
+          "text": "Caí ao descer as escadas do metro.",
+          "translation": "I fell going down the stairs at the metro station.",
+          "focus": "ao descer",
+          "distractors": [
+            "ao descendo",
+            "ao desci",
+            "ao descido"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-6",
+          "text": "O Rui saiu de casa a correr.",
+          "translation": "Rui ran out of the house.",
+          "focus": "a correr",
+          "distractors": [
+            "a correndo",
+            "de correr",
+            "ao correr"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-gerund-7",
+          "text": "Não faças barulho, o bebé está a dormir.",
+          "translation": "Don't make any noise, the baby's sleeping.",
+          "focus": "a dormir",
+          "distractors": [
+            "a dormindo",
+            "de dormir",
+            "ao dormir"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-andar-ficar",
+      "level": "b1",
+      "title": "Andar a, ficar a, pôr-se a, vir a, chegar a: lately, staying on, starting, going on to, going as far as",
+      "summary": "Andar a + infinitive says what you have been doing lately or on and off; ficar a, that you stayed on doing something; pôr-se a, that you started or set about doing something, often suddenly. Vir a means to go on to do something, eventually, and chegar a to go as far as doing it.",
+      "pattern": [
+        "andar a + infinitive (lately, on and off): Ando a estudar alemão.",
+        "ficar a + infinitive (stay on): Ficámos a conversar. / pôr-se a + infinitive (start, often suddenly): Pôs-se a rir.",
+        "vir a + infinitive (go on to): Veio a ser médica. / chegar a + infinitive (go as far as): Cheguei a pensar nisso."
+      ],
+      "body": [
+        "These phrases are built just like estar a: you conjugate the first verb and add a and an infinitive. Andar a describes something that has been going on lately, over days or weeks, often on and off: Ando a estudar alemão (I've been studying German), A Rita anda a dormir mal (Rita has been sleeping badly). Here andar has nothing to do with walking. Words like ultimamente and nos últimos tempos go well with it. In a question it can sound like a mild reproach: Andas a fumar outra vez? (Have you been smoking again?) Ficar a + infinitive means you stayed on and kept doing something, often after others left or after something ended: Ficámos a conversar até tarde (We stayed on chatting until late). It also means to stay for something: Ficas a jantar? (Will you stay for dinner?) Note the very common fixed phrase ficar a saber, to find out: Fiquei a saber que ela vai casar (I found out she's getting married).",
+        "Pôr-se a means to start or set about doing something, very often suddenly or as a reaction: O bebé pôs-se a chorar (The baby suddenly started crying). In a plain statement the pronoun follows the verb with a hyphen: pus-me, pôs-se, pusemo-nos (the -s of -mos drops before nos). As always in European Portuguese, it goes before the verb after não, nunca, já, também, só, ainda and similar words, after subjects like todos, ninguém and alguém, and inside a clause that begins with quando, que, se, porque and similar words: Não se pôs a chorar. Nunca me pus a pensar nisso. Todos se puseram a rir. Quando se pôs a rir, todos olharam para ela. But the pronoun stays after the verb with a plain subject such as a Sofia or ela, after e or mas, and in the main clause that follows a quando clause: A Sofia pôs-se a rir (A Sofia se pôs a rir is the Brazilian order). Olhou para mim e pôs-se a rir. Quando chegou a casa, pôs-se a cozinhar.",
+        "Vir a + infinitive means to go on to do something later; it is a little formal and common when telling a story: Ela veio a ser médica (She went on to become a doctor). It is also very common for what may happen later: Isso ainda pode vir a acontecer (That may still happen one day). For everyday 'end up', use acabar por: Acabei por ficar em casa (I ended up staying at home). Chegar a means to get as far as actually doing something: Cheguei a pensar em mudar de casa (I even thought about moving). With não or nunca it means you didn't actually get as far as doing it: Não cheguei a ver o jogo (I didn't get to see the match in the end); Nunca cheguei a ver esse filme (I never got round to seeing that film).",
+        "Two things trip English speakers up. First, andar a is not estar a. Estar a describes what is going on now, at this moment or in this period; andar a stresses something repeated or spread over a stretch of time, not a single action you are in the middle of right now. Estou a estudar alemão and Ando a estudar alemão are both fine (the second stresses 'lately'), but when you explain why you can't do something this minute, you say Estou a conduzir, not Ando a conduzir. Second, in standard European Portuguese andar a and ficar a (like estar a) take a + infinitive. In Brazil, and in regional speech in parts of southern Portugal and the Azores, you will hear the gerund instead (ando estudando, ficamos conversando), but that is not the norm you are learning. Vir a, chegar a and pôr-se a take a + infinitive everywhere."
+      ],
+      "examples": [
+        {
+          "id": "b1-andar-ficar-1",
+          "text": "A Rita anda a estudar alemão à noite.",
+          "translation": "Rita has been studying German in the evenings.",
+          "focus": "a estudar",
+          "distractors": [
+            "em estudar",
+            "estudar",
+            "de estudar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-andar-ficar-2",
+          "text": "Ontem a Inês e eu ficámos a conversar até à meia-noite.",
+          "translation": "Yesterday Inês and I stayed on chatting until midnight.",
+          "focus": "a conversar",
+          "distractors": [
+            "conversar",
+            "conversámos",
+            "em conversar"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-andar-ficar-3",
+          "text": "Quando ouviu a notícia, a Sofia pôs-se a chorar.",
+          "translation": "When she heard the news, Sofia burst into tears.",
+          "focus": "pôs-se",
+          "distractors": [
+            "se pôs",
+            "põe-se",
+            "pôr-se"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-andar-ficar-4",
+          "text": "A Beatriz veio a ser diretora da escola onde estudou.",
+          "translation": "Beatriz went on to become head of the school where she had studied.",
+          "focus": "veio",
+          "distractors": [
+            "pôs-se",
+            "põe-se",
+            "vieram"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-andar-ficar-5",
+          "text": "Nunca cheguei a ver esse filme; não tive tempo.",
+          "translation": "I never got round to seeing that film; I didn't have time.",
+          "focus": "cheguei",
+          "distractors": [
+            "chego",
+            "pus-me",
+            "chegar"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-andar-ficar-6",
+          "text": "Agora não posso atender: estou a conduzir.",
+          "translation": "I can't answer right now: I'm driving.",
+          "focus": "estou",
+          "distractors": [
+            "ando",
+            "cheguei"
+          ],
+          "noOrder": false
+        }
+      ],
+      "words": [
+        "andar",
+        "ficar",
+        "pôr",
+        "vir",
+        "chegar"
+      ]
+    },
+    {
+      "id": "b1-cause-concession",
+      "level": "b1",
+      "title": "Cause and concession: porque, como, já que, apesar de, embora",
+      "summary": "To give a reason, use porque (after the main idea), como (before it), or já que and visto que (either position). To make a concession, use apesar de with a noun or an infinitive ('despite'), and embora or ainda que ('although') or mesmo que ('even if') with the conjuntivo.",
+      "pattern": [
+        "main idea + porque + reason / Como + reason, main idea: Como estava a chover, ficámos em casa.",
+        "apesar de + noun or infinitive: apesar da chuva, apesar de estar cansada",
+        "embora / mesmo que / ainda que + conjuntivo: Embora seja tarde, ..."
+      ],
+      "body": [
+        "To give a reason, the everyday word is porque (because), and it usually comes after the main idea: Fiquei em casa porque estava com febre. If you want to put the reason first, use como (as, since); the como clause must come before the main clause, normally at the start of the sentence: Como estava a chover, ficámos em casa. Já que and visto que (since, given that) can go first or second and give a reason the listener already knows or accepts: Já que estás aqui, ajuda-me. Visto que sounds a little more formal. All of these take the normal indicative. Before a noun, use por causa de (because of), never porque: Ficámos em casa por causa da chuva.",
+        "To say that something happens in spite of something else, you have two kinds of tools. Apesar de (despite, in spite of) is a preposition, so it takes a noun or an infinitive, never a conjugated verb. De joins the article: apesar da chuva, apesar do frio. With an infinitive: Apesar de estar cansada, a Inês foi ao ginásio. The infinitive takes personal endings to match its subject (the infinitivo pessoal), whether or not that is also the subject of the main verb: Apesar de estarmos atrasados, parámos para tomar café; apesar de estares doente. With eu, ele, ela and você it looks like the plain infinitive. If the subject is a noun, put it before the infinitive: Apesar de os bilhetes serem caros, fomos ao concerto. In careful writing, de does not join the article of that subject (apesar de os bilhetes), although apesar dos bilhetes serem is common in speech. Embora (although) is a conjunction, so it takes a whole clause, and its verb is always in the conjuntivo: Embora o hotel seja caro, vale a pena. For the past, use the pretérito imperfeito do conjuntivo: embora estivesse cansada. For an action completed before a past event, use the pretérito mais-que-perfeito composto do conjuntivo: Embora tivesse estudado muito, chumbou (Although he had studied a lot, he failed; chumbar = to fail an exam). You will also meet the pretérito perfeito composto do conjuntivo: Embora tenha estudado muito, chumbou. Mesmo que (even if) also takes the conjuntivo: Mesmo que chova, vamos à praia. Ainda que means much the same as embora or mesmo que and sounds more formal.",
+        "Watch two contrasts. Como for a reason only works before the main idea: you can say Como estava com febre, fiquei em casa, but after the main idea you need porque, not como. And English 'although' and 'despite' feel close, but in Portuguese they are built differently: apesar de + infinitive (apesar de estar), but embora + conjuntivo (embora esteja). Never put a conjugated verb straight after apesar de, and never put the indicative after embora. Don't be confused by vou-me embora (I'm leaving): there embora means 'away', not 'although'."
+      ],
+      "examples": [
+        {
+          "id": "b1-cause-concession-1",
+          "text": "Como estava a chover, ficámos em casa a ver filmes.",
+          "translation": "As it was raining, we stayed at home watching films.",
+          "focus": "Como",
+          "distractors": [
+            "Embora",
+            "Apesar de",
+            "Mesmo que"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-cause-concession-2",
+          "text": "Fiquei em casa porque estava com febre.",
+          "translation": "I stayed at home because I had a temperature.",
+          "focus": "porque",
+          "distractors": [
+            "como",
+            "apesar de",
+            "embora"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-cause-concession-3",
+          "text": "Já que estás em Lisboa, vem jantar connosco amanhã.",
+          "translation": "Since you're in Lisbon, come and have dinner with us tomorrow.",
+          "focus": "Já que",
+          "distractors": [
+            "Embora",
+            "Apesar de",
+            "Mesmo que"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-4",
+          "text": "Apesar da chuva, fomos a Sintra no domingo.",
+          "translation": "Despite the rain, we went to Sintra on Sunday.",
+          "focus": "Apesar da",
+          "distractors": [
+            "Apesar a",
+            "Embora",
+            "Mesmo que"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-cause-concession-5",
+          "text": "Apesar de estar cansada, a Inês foi ao ginásio.",
+          "translation": "Despite being tired, Inês went to the gym.",
+          "focus": "estar",
+          "distractors": [
+            "esteja",
+            "está",
+            "estava"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-cause-concession-6",
+          "text": "Embora o hotel seja caro, vale a pena.",
+          "translation": "Although the hotel is expensive, it's worth it.",
+          "focus": "seja",
+          "distractors": [
+            "é",
+            "ser",
+            "era"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-cause-concession-7",
+          "text": "Mesmo que chova, vamos à praia amanhã.",
+          "translation": "Even if it rains, we're going to the beach tomorrow.",
+          "focus": "chova",
+          "distractors": [
+            "chove",
+            "choveu",
+            "chover"
+          ],
+          "noOrder": false
+        }
+      ],
+      "words": [
+        "já que",
+        "visto que",
+        "apesar de",
+        "embora",
+        "mesmo que",
+        "ainda que"
+      ]
+    },
+    {
+      "id": "b1-connectors",
+      "level": "b1",
+      "title": "Linking ideas: no entanto, portanto, aliás, ou seja",
+      "summary": "Connectors show how ideas relate: no entanto, contudo and porém (however), portanto and por isso (so), aliás (in fact; or rather), ou seja and isto é (that is), além disso (moreover), and pois (because) in writing.",
+      "pattern": [
+        "contrast: no entanto, contudo, porém / result: por isso, portanto",
+        "adding: além disso / in fact, or rather: aliás / explaining: ou seja, isto é / reason (written): pois",
+        "Sentence. No entanto, ... / ..., por isso ... / ..., ou seja, ..."
+      ],
+      "body": [
+        "Connectors show how one sentence relates to the next. Inside one sentence, everyday speech uses mas for a contrast. When you start a new sentence or write more carefully, use no entanto, contudo or porém (however). They usually come first, followed by a comma, but they can also sit inside the sentence between commas: O plano é bom. É, no entanto, muito caro. Contudo and porém sound more written than no entanto. Be careful with entretanto: in Portugal it usually means 'meanwhile' (Entretanto, a Rita chegou); the sense 'however' is much more common in Brazil. To introduce a result, use por isso (so, that's why) or portanto (therefore). In speech, então (so) is also very common: Estava a chover, então fiquei em casa. In Portugal people also use portanto in speech as a filler, a bit like 'so, right'.",
+        "Aliás is very frequent in Portugal. It adds a stronger point (in fact, actually): Gosto do Porto; aliás, é a minha cidade preferida. It can also correct what you have just said (or rather, I mean): Vemo-nos na terça, aliás, na quarta. Ou seja and isto é (that is, in other words) explain or rephrase: daqui a dois dias, ou seja, na sexta. Além disso (besides, on top of that) adds another point. Pois, in writing, means because or as: Não saí, pois estava a chover. In this sense it always comes after the main idea, never at the start of the sentence: you cannot say Pois estava a chover, não saí. In speech, pois on its own usually means 'right' or 'exactly' (Pois é!), so save pois meaning 'because' for writing.",
+        "The pair learners mix up most is por isso and porque. Por isso introduces the result, porque introduces the cause: Estava doente, por isso não fui trabalhar (I was ill, so I didn't go to work), but Não fui trabalhar porque estava doente. If you put porque in place of por isso (Estava doente porque não fui trabalhar), you would be saying that not going to work made you ill. Also, no entanto and portanto look alike but mean nearly opposite things: no entanto is 'however', portanto is 'therefore'."
+      ],
+      "examples": [
+        {
+          "id": "b1-connectors-1",
+          "text": "O hotel é bonito. No entanto, os quartos são pequenos.",
+          "translation": "The hotel is lovely. However, the rooms are small.",
+          "focus": "No entanto",
+          "distractors": [
+            "Portanto",
+            "Por isso",
+            "Ou seja"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-2",
+          "text": "O museu fecha às seis, portanto temos de sair já.",
+          "translation": "The museum closes at six, so we have to leave now.",
+          "focus": "portanto",
+          "distractors": [
+            "porque",
+            "pois",
+            "embora"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-3",
+          "text": "Estava doente, por isso não fui trabalhar.",
+          "translation": "I was ill, so I didn't go to work.",
+          "focus": "por isso",
+          "distractors": [
+            "porque",
+            "no entanto",
+            "embora"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-4",
+          "text": "Gosto muito do Porto; aliás, é a minha cidade preferida.",
+          "translation": "I really like Porto; in fact, it's my favourite city.",
+          "focus": "aliás",
+          "distractors": [
+            "porém",
+            "contudo",
+            "no entanto"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-5",
+          "text": "A reunião é na terça, ou seja, daqui a dois dias.",
+          "translation": "The meeting is on Tuesday, that is, two days from now.",
+          "focus": "ou seja",
+          "distractors": [
+            "porém",
+            "contudo",
+            "no entanto"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-6",
+          "text": "O passeio é barato. Além disso, inclui o almoço.",
+          "translation": "The tour is cheap. On top of that, it includes lunch.",
+          "focus": "Além disso",
+          "distractors": [
+            "Portanto",
+            "Por isso",
+            "Ou seja"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-connectors-7",
+          "text": "Não fui à festa, pois tinha um exame no dia seguinte.",
+          "translation": "I didn't go to the party, as I had an exam the next day.",
+          "focus": "pois",
+          "distractors": [
+            "portanto",
+            "no entanto",
+            "por isso"
+          ],
+          "noOrder": false
+        }
+      ],
+      "words": [
+        "no entanto",
+        "contudo",
+        "porém",
+        "portanto",
+        "por isso",
+        "aliás",
+        "ou seja",
+        "isto é",
+        "além disso",
+        "pois"
+      ]
+    },
+    {
+      "id": "b1-qualquer-cada",
+      "level": "b1",
+      "title": "Qualquer, cada, todo, ambos: any, each, the whole, both",
+      "summary": "Qualquer means any at all (plural quaisquer), cada means each and never changes, todo o means the whole and todos os means every, and ambos means both. For 'I don't want anything', say Não quero nada.",
+      "pattern": [
+        "qualquer + singular noun (quaisquer + plural): qualquer pessoa, a qualquer hora",
+        "cada + singular noun, never changes: cada dia, cada aluno, cada um, cada uma / every two days: de dois em dois dias",
+        "todo o dia (the whole day) / todos os dias (every day) / ambos os, ambas as + plural noun"
+      ],
+      "body": [
+        "Qualquer means any, any one at all, it does not matter which. It comes before a singular noun and is the same for masculine and feminine: qualquer livro, qualquer pessoa, a qualquer hora. Its plural is quaisquer (the -quer stays at the end), but you will rarely need it. Qualquer coisa is anything at all, and qualquer um or qualquer uma is anyone, any one of them. After the noun, with um or uma, it means some or other, nothing special: Dá-me um livro qualquer (Give me any old book).",
+        "Cada (each) never changes, and the noun after it is singular: cada dia, cada aluno, cada pessoa. With a number, cada means every and the noun is plural: cada dois dias or a cada dois dias (every two days). In everyday European Portuguese, though, de dois em dois dias is the most usual way to say this: Tomo o comprimido de oito em oito horas (I take the tablet every eight hours). On its own you say cada um or cada uma (each one). Todo works differently from English. Todo o or toda a + a singular noun means the whole: todo o dia (all day), toda a cidade (the whole city). In speech you will often hear the noun first: o dia todo, a cidade toda. Note toda a gente, which means everybody (in Brazil: todo mundo; in Portugal, todo o mundo usually means 'the whole world'). In set phrases and formal statements, todo o + singular can also mean every or any: todo o tipo de (every kind of), em todo o caso (in any case). Todos os or todas as + a plural noun means every or all: todos os dias (every day), todas as semanas. In Portugal the article after todo is needed (but not before este, esse, aquele: todo este tempo, toda essa gente); in Brazil you will see todo dia for every day, but that is not the European form. Don't confuse todo with tudo (everything), which stands alone and never changes: Comi tudo, but Comi o bolo todo. Ambos and ambas (both) agree with the noun and are followed by the article: ambos os pais, ambas as mãos. In speech, os dois and as duas are more common.",
+        "Some contrasts. Todo o dia is not 'every day': Choveu todo o dia means it rained the whole day; for every day, say todos os dias. And for 'I don't want anything', Portuguese uses nada after não: Não quero nada. Don't use qualquer coisa here: in everyday speech Não quero qualquer coisa means 'I don't want just anything'; to say that clearly, say Não quero uma coisa qualquer. In questions, English 'any' is not qualquer: Tens alguma pergunta? or simply Tens perguntas? (Do you have any questions?). For 'no ... at all' with a noun, use nenhum or nenhuma, before or after the noun; after the noun it is more emphatic: Não há nenhum problema / Não há problema nenhum. In more formal language in Portugal you will also meet qualquer before a noun after não, with the same sense: Não há qualquer problema (There is no problem at all). It is used with nouns like problema, dúvida or razão; in everyday speech, nenhum is more usual. With qualquer coisa, though, people hear the 'just anything' reading, so this formal use does not help there."
+      ],
+      "examples": [
+        {
+          "id": "b1-qualquer-cada-1",
+          "text": "Podes ligar-me a qualquer hora.",
+          "translation": "You can call me at any time.",
+          "focus": "qualquer",
+          "distractors": [
+            "quaisquer",
+            "ambas",
+            "todos"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-qualquer-cada-2",
+          "text": "Cada aluno tem de trazer um dicionário.",
+          "translation": "Each student has to bring a dictionary.",
+          "focus": "Cada",
+          "distractors": [
+            "Cadas",
+            "Todos",
+            "Ambos"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-qualquer-cada-3",
+          "text": "Comprei duas camisolas e cada uma custou vinte euros.",
+          "translation": "I bought two jumpers, and each one cost twenty euros.",
+          "focus": "cada uma",
+          "distractors": [
+            "cada um",
+            "cada umas",
+            "cadas uma"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-qualquer-cada-4",
+          "text": "Ontem choveu todo o dia, por isso ficámos em casa.",
+          "translation": "Yesterday it rained all day, so we stayed at home.",
+          "focus": "todo o dia",
+          "distractors": [
+            "todos os dias",
+            "cada dia",
+            "qualquer dia"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-qualquer-cada-5",
+          "text": "Vou ao ginásio todos os dias de manhã.",
+          "translation": "I go to the gym every morning.",
+          "focus": "todos os dias",
+          "distractors": [
+            "todo o dia",
+            "todas as dias",
+            "quaisquer dias"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-qualquer-cada-6",
+          "text": "Ambas as irmãs da Rita vivem em Braga.",
+          "translation": "Both of Rita's sisters live in Braga.",
+          "focus": "Ambas as",
+          "distractors": [
+            "Ambos os",
+            "Ambas",
+            "Ambos as"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-qualquer-cada-7",
+          "text": "Não quero nada, obrigado.",
+          "translation": "I don't want anything, thanks.",
+          "focus": "nada",
+          "distractors": [
+            "qualquer",
+            "cada coisa",
+            "alguma coisa"
+          ],
+          "noOrder": false
+        }
+      ],
+      "words": [
+        "qualquer",
+        "cada",
+        "todo",
+        "ambos"
+      ]
+    },
+    {
+      "id": "b1-verb-prepositions",
+      "level": "b1",
+      "title": "Verbs with prepositions: pensar em, gostar de, sonhar com, chegar a",
+      "summary": "Many Portuguese verbs need a fixed preposition: pensar em, sonhar com, precisar de, chegar a. Em, de and a contract with an article (no, ao), em and de also with isso or ele (nisso, dele), but com does not (com o mar); in questions the preposition always stays with the question word.",
+      "pattern": [
+        "em: pensar em, acreditar em | de: gostar de, precisar de, depender de, lembrar-se de, esquecer-se de",
+        "com: sonhar com, casar com, concordar com | movement: chegar a, ir a, ir para",
+        "em + isso = nisso; de + ele = dele; em + o = no; de + a = da; but com + o = com o"
+      ],
+      "body": [
+        "Many Portuguese verbs need a fixed preposition before the person or thing they refer to. You cannot simply leave it out, even when English uses no preposition or a different one. With em: pensar em (think about) and acreditar em (believe in): Acredito em ti (I believe you, or I believe in you). For an opinion, use pensar de or, more often, achar: O que pensas disso? or O que achas disso? (What do you think of that?) Pensar em is for what is on your mind: Penso muito nisso (I think about it a lot). With de: gostar de (like), precisar de (need), depender de (depend on), lembrar-se de (remember) and esquecer-se de (forget). Esquecer can also be used without -se and without de: Esqueci a chave means the same as Esqueci-me da chave. But Esqueci da chave, which mixes the two, is Brazilian colloquial and wrong in Portugal. In the same way, Lembro de ti without -se is Brazilian; in Portugal say Lembro-me de ti. Without -se, lembrar usually means remind: Lembra-me de ligar à Ana (Remind me to call Ana). Here me is the person who is reminded: Lembra-me (remind me) is not the same as Lembro-me (I remember). With com: sonhar com (dream about), casar com (marry) and concordar com (agree with). So you say Casou com a Rita (He married Rita); casar-se com is just as common: Casou-se com a Rita. Learn each verb and its preposition together, as one unit.",
+        "Em, de and a contract with a following article (no, do, ao, à), and so does por (pelo, pela). Em and de also contract with demonstratives (neste, desse, nisso, daquela), but a contracts only with aquele, aquela and aquilo (àquele, àquilo); a este and a isso stay separate. Em and de also contract with ele and ela (dele, nela). Some examples: Penso no exame (em + o), Preciso da chave (de + a), Gosto daquela praia (de + aquela), Lembro-me dele (de + ele), Vou pensar nisso (em + isso). Com does not contract with the article or with ele and ela (com o, com a, com ele), but com + mim, ti, si and nós become comigo, contigo, consigo and connosco. Consigo is also the formal 'with you' in Portugal (Posso falar consigo?), and with vocês you will hear both com vocês and convosco. Before a bare noun or an infinitive the preposition stays on its own: Gosto de café, Esqueci-me de fechar a porta, Preciso de sair cedo. Before que + a clause, some of these verbs usually drop the preposition: Preciso que me ajudes, Gosto que me telefonem, Concordo que é caro. Careful writing may keep it: Preciso de que me ajudes. With lembrar-se and esquecer-se the standard form keeps de: Lembro-me de que ele disse isso, Esqueci-me de que hoje é feriado; lembro-me que, without de, is colloquial. When ele or ela, or a noun with its article, is the subject of an infinitive, careful writing keeps de separate: antes de ele chegar, antes de o comboio chegar. De never contracts with the object pronouns o and a: Esqueci-me de o trazer (I forgot to bring it). In a question the preposition always stays with the question word, usually at the front: Em que estás a pensar? (What are you thinking about?), De quem gostas mais? (Who do you like best?) In speech the whole phrase can also come at the end, where que becomes quê: Estás a pensar em quê? But the preposition is never left alone at the end as in English: Que estás a pensar em? is wrong.",
+        "Verbs of movement are where learners slip most often. In Portugal you arrive at a place with a: Chegámos ao Porto às dez, Cheguei a casa tarde. Casa meaning 'home' takes no article: chegar a casa, ir a casa, ir para casa, estar em casa (not à casa, na casa). For someone's home, European Portuguese also leaves out the article: Estou em casa da Ana, Fomos a casa dos meus pais, Jantámos em casa da Ana. The article comes back when you mean the house as a building, usually with a description: Passámos o verão na casa de férias da Ana, Fomos à casa nova dos meus pais. In Brazil you often hear chegar em (chegou no Porto), but in European Portuguese you use a, so Chegámos no Porto is wrong. With ir, both a and para mean 'to'. Ir a is typical for a visit or an errand: Vou ao médico, Vamos a Sintra no domingo, Vou a casa buscar o casaco. Ir para is used for the place where you will stay or settle, and in everyday speech for your usual destinations: Vou para casa, Vou para o trabalho, O Tiago foi para Londres trabalhar."
+      ],
+      "examples": [
+        {
+          "id": "b1-verb-prepositions-1",
+          "text": "O Pedro pensa sempre no trabalho.",
+          "translation": "Pedro is always thinking about work.",
+          "focus": "no",
+          "distractors": [
+            "do",
+            "com o",
+            "ao"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-2",
+          "text": "Esta noite sonhei com o mar.",
+          "translation": "Last night I dreamt about the sea. (esta noite with a past verb = the night just gone)",
+          "focus": "com o",
+          "distractors": [
+            "do",
+            "ao",
+            "em o"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-3",
+          "text": "Lembras-te dele? Estudou connosco em Coimbra.",
+          "translation": "Do you remember him? He studied with us in Coimbra.",
+          "focus": "dele",
+          "distractors": [
+            "de ele",
+            "nele",
+            "com ele"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-4",
+          "text": "Esqueci-me de comprar pão.",
+          "translation": "I forgot to buy bread.",
+          "focus": "de",
+          "distractors": [
+            "em",
+            "a",
+            "com"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-verb-prepositions-5",
+          "text": "Vou pensar nisso e depois digo-te.",
+          "translation": "I'll think about it and then let you know.",
+          "focus": "nisso",
+          "distractors": [
+            "em isso",
+            "com isso",
+            "a isso"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-6",
+          "text": "Não concordo nada com isso.",
+          "translation": "I don't agree with that at all.",
+          "focus": "com isso",
+          "distractors": [
+            "disso",
+            "a isso",
+            "para isso"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-7",
+          "text": "Chegámos ao Porto às dez da noite.",
+          "translation": "We got to Porto at ten at night.",
+          "focus": "ao",
+          "distractors": [
+            "no",
+            "à",
+            "na"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-verb-prepositions-8",
+          "text": "Amanhã vou ao médico às nove.",
+          "translation": "Tomorrow I'm going to the doctor's at nine.",
+          "focus": "ao",
+          "distractors": [
+            "no",
+            "do",
+            "à"
+          ],
+          "noOrder": true
+        }
+      ]
+    },
+    {
+      "id": "b1-ser-estar-3",
+      "level": "b1",
+      "title": "Ser para, estar para, estar com, ficar de, ficar por",
+      "summary": "Ser, estar and ficar form fixed patterns with para, com, de and por. Use them for what something is for, what is about to happen, how you feel (estar com fome), what someone agreed to do, and what is still left to do.",
+      "pattern": [
+        "ser para + noun or infinitive: Isto é para comer? | estar para + infinitive: O comboio está para chegar.",
+        "estar com + noun: estar com fome, com sede, com sono, com frio, com pressa, com medo",
+        "ficar de + infinitive (agree to): Ficou de me ligar. | ficar por + infinitive (still to do): Ficou por fazer."
+      ],
+      "body": [
+        "With para, ser and estar mean very different things. Ser para tells you what something is for or who it is for: Este bolo é para a festa (This cake is for the party), Isto é para comer? (Is this for eating?), É para levar? (Is it to take away?). É para + infinitive also gives an instruction: É para entregar amanhã (It has to be handed in tomorrow). Estar para + infinitive means that something is about to happen: O comboio está para chegar (The train is about to arrive). With a person it often means 'be going to': Estava para te ligar (I was going to call you). In speech you will more often hear estar quase a: O comboio está quase a chegar. Estar prestes a means the same and is a little more formal. In the negative, não estar para + noun or infinitive means 'not be in the mood for': Hoje não estou para festas (I'm not in the mood for parties today).",
+        "Estar com + a noun says how you feel at the moment. English uses be + an adjective here: estar com fome (be hungry), com sede (thirsty), com sono (sleepy), com frio (cold), com calor (hot), com pressa (in a hurry), com medo (afraid). There is no article: Estou com fome, not com a fome. To say very, use muito or muita agreeing with the noun: muita fome, muita sede, muito frio, muito sono. Compare Estou com frio (I'm cold) with Está frio (It's cold, said of the weather). Ter + the same nouns means the same and is just as common in Portugal for how you feel right now: Tenho fome, Tenho frio, Tenho sono. For a general or lasting feeling, ter is the normal choice: Tenho medo de cães. Estar com is also very common for a passing illness or pain: Estou com febre, Ela está com gripe, Estou com dores de cabeça; ter is just as normal here: Tenho febre, Tenho dores de cabeça. Careful: estar constipado means to have a cold, not to be constipated (that is ter prisão de ventre). Never drop com after estar: Estou fome is wrong.",
+        "Ficar has two patterns that learners mix up. Ficar de + infinitive means that someone agreed or promised to do something later: O Miguel ficou de me ligar (Miguel said he would call me), Ficámos de jantar juntos na sexta. The subject is the person who made the promise. Ficar por + infinitive means that something was left undone and still has to be done: A louça ficou por lavar (The dishes were left unwashed), Ficaram muitas perguntas por responder. Here the subject is the thing that is waiting. A thing cannot promise anything, so A louça ficou de lavar is wrong. Estar por works the same way for the present state: A louça ainda está por lavar (The dishes still haven't been washed)."
+      ],
+      "examples": [
+        {
+          "id": "b1-ser-estar-3-1",
+          "text": "Este bolo é para a festa da Sofia.",
+          "translation": "This cake is for Sofia's party.",
+          "focus": "é para",
+          "distractors": [
+            "está para",
+            "está com",
+            "fica de"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ser-estar-3-2",
+          "text": "O comboio está para chegar.",
+          "translation": "The train is about to arrive.",
+          "focus": "está para",
+          "distractors": [
+            "está de",
+            "fica de",
+            "está com"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ser-estar-3-3",
+          "text": "Estamos com muita fome, vamos jantar?",
+          "translation": "We're really hungry, shall we have dinner?",
+          "focus": "Estamos com",
+          "distractors": [
+            "Somos com",
+            "Temos com",
+            "Estamos de"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-ser-estar-3-4",
+          "text": "A Beatriz está com medo de conduzir com esta chuva.",
+          "translation": "Beatriz is scared to drive in this rain.",
+          "focus": "está com",
+          "distractors": [
+            "é com",
+            "tem com",
+            "está de"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ser-estar-3-5",
+          "text": "O Miguel ficou de me ligar ao fim do dia.",
+          "translation": "Miguel said he would call me at the end of the day.",
+          "focus": "ficou de",
+          "distractors": [
+            "ficou por",
+            "ficou com",
+            "está com"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-ser-estar-3-6",
+          "text": "A louça ficou por lavar.",
+          "translation": "The dishes were left unwashed.",
+          "focus": "por",
+          "distractors": [
+            "de",
+            "em",
+            "com"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "ser",
+        "estar",
+        "ficar"
+      ]
+    },
+    {
+      "id": "b1-comparison-2",
+      "level": "b1",
+      "title": "More comparison: cada vez mais, quanto mais ..., mais ..., tão ... que",
+      "summary": "Use cada vez mais or menos for change over time and quanto mais ..., mais ... for two things that grow together. O mais ... possível means as ... as possible, tão ... que means so ... that, and with numbers you say mais de, not mais do que.",
+      "pattern": [
+        "cada vez mais / menos + adjective, adverb or noun: Está cada vez mais frio.",
+        "quanto mais ..., mais ...: Quanto mais estudas, mais aprendes. | o mais cedo possível",
+        "tão + adjective or adverb + que | verb + tanto que | tanto(s), tanta(s) + noun + que | mais de cem, but mais do que eu"
+      ],
+      "body": [
+        "To say that something keeps growing or shrinking over time, put cada vez mais or cada vez menos (more and more, less and less) before an adjective, an adverb or a noun: Os preços estão cada vez mais altos, Há cada vez menos gente nas aldeias. This is the natural way to say it in Portuguese. Mais e mais sounds like a translation from English. With bom and bem, mau and mal, use melhor and pior instead: Falas cada vez melhor, O tempo está cada vez pior (not cada vez mais bom, and not Falas cada vez mais bem; mais bem is used only before a past participle: Está cada vez mais bem pago). Grande becomes maior (cada vez maior, never mais grande). In Portugal the everyday form of pequeno is mais pequeno (cada vez mais pequeno); menor is more formal or abstract. With a verb, cada vez can also come first and mais after the verb: Cada vez gosto mais de Lisboa. To say that two things grow together, use quanto mais ..., mais ... (the more ..., the more ...). Unlike English, it has no article: Quanto mais leio, mais quero ler. You can combine mais and menos: Quanto mais trabalho, menos durmo. When you talk about the future, the verb after quanto mais is in the future subjunctive: Quanto mais cedo chegares, melhor (The earlier you get here, the better). There is also a short fixed form: Quanto mais cedo, melhor (The sooner, the better).",
+        "O mais ... possível means as ... as possible: Liga-me o mais depressa possível, Chega o mais cedo possível. The o never changes, and neither does possível, even when you talk about a woman: Ela chegou o mais cedo possível. An adjective in the middle does agree: Quero uma casa o mais barata possível, Tenta ficar o mais calma possível (said to a woman). When the article belongs to a noun, it agrees as usual, and then possível agrees in the plural too: a casa mais barata possível, os preços mais baixos possíveis. For so ... that, use tão before an adjective or an adverb: Estava tão cansada que adormeci no sofá. After a verb, use tanto: Choveu tanto que a rua ficou cheia de água. Before a noun, tanto agrees with the noun: tanta gente, tantos livros. For example: Havia tanta gente que não consegui entrar.",
+        "English uses 'more than' for two different things; Portuguese uses two different forms. With a number or an amount, say mais de or menos de: mais de cem pessoas (more than a hundred people), menos de dez euros, há mais de três anos. To compare two people or things, say mais do que (or mais que): O meu irmão ganha mais do que eu, Gosto mais de praia do que de campo. So Na festa havia mais do que cem pessoas sounds wrong: use mais de with a number, and mais do que only when you compare."
+      ],
+      "examples": [
+        {
+          "id": "b1-comparison-2-1",
+          "text": "Os preços estão cada vez mais altos.",
+          "translation": "Prices are getting higher and higher.",
+          "focus": "cada vez mais",
+          "distractors": [
+            "cada vez muito",
+            "cada vezes mais",
+            "toda a vez mais"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-2",
+          "text": "Quanto mais leio, mais quero ler.",
+          "translation": "The more I read, the more I want to read.",
+          "focus": "Quanto mais",
+          "distractors": [
+            "O mais",
+            "Tão mais",
+            "Cada mais"
+          ],
+          "noOrder": false
+        },
+        {
+          "id": "b1-comparison-2-3",
+          "text": "Liga-me o mais depressa possível, por favor.",
+          "translation": "Call me as soon as possible, please.",
+          "focus": "o mais",
+          "distractors": [
+            "a mais",
+            "o tão",
+            "o muito"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-4",
+          "text": "Estava tão cansada que adormeci no sofá.",
+          "translation": "I was so tired that I fell asleep on the sofa. (said by a woman: cansada)",
+          "focus": "tão",
+          "distractors": [
+            "tanto",
+            "tanta",
+            "muito"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-5",
+          "text": "Choveu tanto que a rua ficou cheia de água.",
+          "translation": "It rained so much that the street was full of water.",
+          "focus": "tanto",
+          "distractors": [
+            "tão",
+            "tanta",
+            "tantos"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-6",
+          "text": "Na festa havia mais de cem pessoas.",
+          "translation": "There were more than a hundred people at the party.",
+          "focus": "mais de",
+          "distractors": [
+            "mais do que",
+            "mais como",
+            "tantas de"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-comparison-2-7",
+          "text": "O meu irmão ganha mais do que eu.",
+          "translation": "My brother earns more than I do.",
+          "focus": "do que",
+          "distractors": [
+            "de",
+            "como",
+            "que de"
+          ],
+          "noOrder": false
+        }
+      ],
+      "words": [
+        "cada",
+        "quanto"
+      ]
+    },
+    {
+      "id": "b1-formal-address",
+      "level": "b1",
+      "title": "Writing and speaking formally: o senhor doutor, Exmo. Senhor, tratar por tu",
+      "summary": "In formal Portuguese you use titles with the article and a verb in the third person (O senhor doutor já almoçou?), and letters and emails have fixed openings and closings. In Portugal people often wait to be invited before they switch to tu.",
+      "pattern": [
+        "o senhor / a senhora (+ title) + verb in the third person: A senhora engenheira precisa de mais alguma coisa?",
+        "Exmo. Senhor / Exma. Senhora / Exmos. Senhores | Caro João, Cara Rita | Com os melhores cumprimentos",
+        "vocês / os senhores + third person plural: Os senhores querem a conta? | tratar alguém por tu"
+      ],
+      "body": [
+        "In Portugal people often use titles when they speak to someone formally. A person with a university degree is o senhor doutor or a senhora doutora. An engineer is o senhor engenheiro or a senhora engenheira, and a teacher is o professor or a professora. The title takes the article, and the verb is in the third person, as with o senhor: O senhor doutor pode assinar aqui? A doutora Marta quer um café? When you call or greet someone, there is no article: Bom dia, senhor doutor! Senhora engenheira, tem um minuto? With o senhor, a senhora and titles, 'your' is o seu or a sua (Aguardo a sua resposta), 'you' after a preposition is si (Isto é para si), com + si is consigo, and the object pronouns are o, a and lhe: Posso ajudá-lo? Já lhe telefono. In writing, titles are shortened: o Dr. Rui Lopes, a Dr.ª Marta Silva (also written Dra.), a Eng.ª Sofia Reis. Avoid saying você directly to a stranger, because it can sound abrupt. Use o senhor, a senhora or the title instead, or leave the subject out: Deseja mais alguma coisa? With colleagues or acquaintances you don't yet address as tu, people often use the first name with the article and the third person: A Ana quer um café? O Rui já viu o e-mail?",
+        "Formal letters and emails open with Exmo. Senhor (to a man) or Exma. Senhora (to a woman). Exmo. is short for Excelentíssimo and Exma. for Excelentíssima, and the title and name often follow: Exma. Senhora Dr.ª Marta Silva. To a company or an office, write Exmos. Senhores. A friendlier opening that is still polite is Caro João or Cara Rita. Close a formal message with Com os melhores cumprimentos, Cumprimentos or, in letters, Atentamente. To friends, write Um abraço or Beijinhos. In very formal letters and emails (from banks, lawyers or public offices, and to high officials) you will see Vossa Excelência (written V. Ex.ª) with a verb in the third person. You only need to recognise it.",
+        "In the plural, vocês is the normal 'you' for a group of friends or colleagues; unlike singular você, plural vocês is not abrupt. Os senhores or as senhoras is the polite form in a shop or a restaurant: Os senhores já escolheram? Both take the verb in the third person plural. The pronouns and possessives, however, are second-person plural forms: in Portugal vocês goes with vos, vosso/vossa and convosco (Vejo-vos amanhã, a vossa casa, Vou convosco). With os senhores, the careful forms are dos senhores or o seu (Este carro é dos senhores?) and the object pronouns os, as and lhes: Posso ajudá-los? Já lhes trago a conta. In everyday speech vos and vosso are also common with os senhores: Os senhores podem deixar aqui os vossos casacos. When do you switch to tu? Among young people and colleagues it happens quickly. With older people or your boss, wait until they offer it. The usual phrase is tratar por tu: Podemos tratar-nos por tu? or Trata-me por tu! Note that you say por tu here, not por ti, even though por normally takes ti (Fiz isto por ti). Por tu is a fixed expression, so Trata-me por ti is wrong."
+      ],
+      "examples": [
+        {
+          "id": "b1-formal-address-1",
+          "text": "O senhor doutor pode assinar aqui, por favor?",
+          "translation": "Could you sign here, please? (said to a man with a university degree: 'o senhor doutor')",
+          "focus": "pode",
+          "distractors": [
+            "podes",
+            "posso",
+            "podem"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-2",
+          "text": "A senhora engenheira já tem os documentos?",
+          "translation": "Do you have the documents yet? (said to a woman engineer: 'a senhora engenheira')",
+          "focus": "tem",
+          "distractors": [
+            "tens",
+            "tenho",
+            "têm"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-3",
+          "text": "Exmos. Senhores, venho por este meio pedir informações sobre o curso.",
+          "translation": "Dear Sir or Madam, I am writing to ask for information about the course.",
+          "focus": "Exmos",
+          "distractors": [
+            "Exmo",
+            "Exma",
+            "Exmas"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-4",
+          "text": "Caro João, obrigado pela mensagem.",
+          "translation": "Dear João, thank you for your message. (written by a man: obrigado)",
+          "focus": "Caro",
+          "distractors": [
+            "Cara",
+            "Caros",
+            "Exma"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-5",
+          "text": "Aguardo a sua resposta. Com os melhores cumprimentos.",
+          "translation": "I look forward to your reply. Kind regards.",
+          "focus": "sua",
+          "distractors": [
+            "seu",
+            "si",
+            "lhe"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-6",
+          "text": "Os senhores já escolheram ou precisam de mais tempo?",
+          "translation": "Have you decided yet, or do you need more time?",
+          "focus": "escolheram",
+          "distractors": [
+            "escolheste",
+            "escolhemos",
+            "escolheu"
+          ],
+          "noOrder": true
+        },
+        {
+          "id": "b1-formal-address-7",
+          "text": "Conhecemo-nos há anos, trata-me por tu!",
+          "translation": "We've known each other for years, so use tu with me!",
+          "focus": "por tu",
+          "distractors": [
+            "por ti",
+            "de tu",
+            "com tu"
+          ],
+          "noOrder": true
+        }
+      ],
+      "words": [
+        "senhor",
+        "doutor",
+        "engenheiro",
+        "excelentíssimo",
+        "caro",
+        "cumprimento",
+        "tratar"
       ]
     }
   ]

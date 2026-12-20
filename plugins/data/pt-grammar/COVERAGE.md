@@ -80,3 +80,36 @@ teachers, not yet by a person (REVIEW.md).
 | 30 | Adverbs: -mente, bem and mal | a2-adverbs |
 | 31 | Answering yes and no the Portuguese way | a2-answers |
 
+## Level B1 · Connected speech
+
+| # | Grammar point (qinqin’s selection) | Lesson(s) |
+|---|-------------------------------|-----------|
+| 1 | Presente do conjuntivo: the forms | b1-conjuntivo-forms |
+| 2 | Conjuntivo after wishes and requests | b1-conjuntivo-wishes |
+| 3 | Conjuntivo after feelings and doubt | b1-conjuntivo-doubt |
+| 4 | Conjuntivo after é importante que, é preciso que | b1-conjuntivo-impersonal |
+| 5 | Conjuntivo after para que, embora, antes que, até que | b1-conjuntivo-conjunctions |
+| 6 | Conjuntivo in relative clauses: alguém que saiba | b1-conjuntivo-relative |
+| 7 | Futuro do conjuntivo: quando puderes, se quiseres | b1-futuro-conjuntivo |
+| 8 | Pretérito imperfeito do conjuntivo | b1-imperfeito-conjuntivo |
+| 9 | Se: real and unreal conditions | b1-conditions |
+| 10 | Infinitivo pessoal: para fazermos | b1-personal-infinitive |
+| 11 | Two pronouns together: mo, lho | b1-clitic-contractions |
+| 12 | Pronouns inside the verb: dar-lhe-ei | b1-mesoclisis |
+| 13 | More on pronoun placement | b1-clitic-placement-2 |
+| 14 | Mais-que-perfeito: tinha feito | b1-mais-que-perfeito |
+| 15 | The passive: ser + participle | b1-passive |
+| 16 | Two participles: aceitado and aceite | b1-double-participles |
+| 17 | Reported speech | b1-reported-speech |
+| 18 | Relatives: o qual, cujo | b1-relatives-2 |
+| 19 | Haver de + infinitive | b1-haver-de |
+| 20 | The gerund in European Portuguese | b1-gerund |
+| 21 | Andar a, ficar a, pôr-se a | b1-andar-ficar |
+| 22 | Cause and concession: como, já que, apesar de, embora | b1-cause-concession |
+| 23 | Linking ideas: no entanto, portanto, aliás, ou seja | b1-connectors |
+| 24 | Qualquer, cada, ambos | b1-qualquer-cada |
+| 25 | Verbs with prepositions | b1-verb-prepositions |
+| 26 | Ser, estar and ficar: more uses | b1-ser-estar-3 |
+| 27 | More comparison: cada vez mais, quanto mais | b1-comparison-2 |
+| 28 | Writing and speaking formally | b1-formal-address |
+
