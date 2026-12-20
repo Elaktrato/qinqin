@@ -1,0 +1,106 @@
+name: russian-packs
+
+# Builds the Russian packs with `go run ./tools/russianpacks build` (#710): ru-words (the language-only words: stress,
+# grammar and inflection tables, no meanings), openrussian-en and openrussian-de (one meaning pack per language pair),
+# all from OpenRussian's published export, cloned at the commit server/tools/russianpacks/pin.json names (the build
+# checks every file's SHA-256 against the pin and the licence text). It uploads the pack folders and the release zips as
+# workflow artifacts, with the report and the pin lines in the job summary. Nothing is published or committed: a
+# maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull
+# request runs it when labelled `russian-packs`.
+on:
+  pull_request:
+    types: [labeled]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event_name == 'workflow_dispatch' || github.event.label.name == 'russian-packs'
+    # On the job, not the workflow, so a run for another label (whose job is skipped) never cancels a build.
+    concurrency:
+      group: russian-packs-${{ github.ref }}
+      cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # The tool's last commit names the build (the version).
+          fetch-depth: 0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: server/go.mod
+          cache-dependency-path: server/go.sum
+      - name: Clone OpenRussian's export at the pinned commit
+        run: |
+          set -euo pipefail
+          pin=server/tools/russianpacks/pin.json
+          repo="$(jq -r .repository "$pin")"
+          commit="$(jq -r .commit "$pin")"
+          up="$RUNNER_TEMP/openrussian"
+          git init -q "$up"
+          git -C "$up" fetch -q --depth 1 "$repo" "$commit"
+          git -C "$up" checkout -q FETCH_HEAD
+          {
+            printf '## Input\n\n- %s at %s\n' "$repo" "$(git -C "$up" rev-parse HEAD)"
+            for f in LICENSE nouns.csv verbs.csv adjectives.csv others.csv; do
+              printf -- '- %s (%s bytes, sha256 %s)\n' "$f" "$(stat -c %s "$up/$f")" "$(sha256sum "$up/$f" | cut -d' ' -f1)"
+            done
+            printf -- '- README.md about the data:\n\n```\n'
+            head -c 2000 "$up/README.md"
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Build the packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          commit="$(jq -r .commit tools/russianpacks/pin.json)"
+          # The version names the export and the tool's (overrides') last commit, so a new review gives a new version.
+          version="openrussian@${commit:0:7}+qinqin@$(git log -1 --format=%h -- tools/russianpacks)"
+          go run ./tools/russianpacks build --openrussian "$RUNNER_TEMP/openrussian" --version "$version" --out "$RUNNER_TEMP/packs"
+          mkdir -p "$RUNNER_TEMP/report"
+          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+      # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
+      - name: Build the release zips and their pins
+        working-directory: server
+        run: |
+          set -euo pipefail
+          release="data-$(date -u +%F)"
+          ids="ru-words openrussian-en openrussian-de"
+          for id in $ids; do
+            # This build replaces any pin of the same pack.
+            sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv
+          done
+          # shellcheck disable=SC2086 # one argument per id
+          go run ./tools/datapacks pack --packs "$RUNNER_TEMP/packs" --out "$RUNNER_TEMP/release" --release "$release" $ids
+          printf '\n## Pins\n\nUpload the zips of the `russian-packs-release` artifact to the pre-release `%s`, and pin them with these lines in plugins/data/remote-packs.tsv:\n\n```\n' "$release" >> "$GITHUB_STEP_SUMMARY"
+          for id in $ids; do
+            pin="$(grep -P "^$id\t" ../plugins/data/remote-packs.tsv)"
+            printf 'pin: %s\n' "$pin"
+            printf '%s\n' "$pin" >> "$GITHUB_STEP_SUMMARY"
+          done
+          printf '```\n' >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload the packs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: russian-packs
+          path: ${{ runner.temp }}/packs
+          retention-days: 30
+      - name: Upload the report
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: russian-packs-report
+          path: ${{ runner.temp }}/report
+          retention-days: 30
+      - name: Upload the release zips
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: russian-packs-release
+          path: ${{ runner.temp }}/release/*.zip
+          retention-days: 30
