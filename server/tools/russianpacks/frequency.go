@@ -34,17 +34,25 @@ const (
 )
 
 type freqConfig struct {
-	words, list, listPin, stoplist, version, out string
+	words                                 wordPacks
+	list, listPin, stoplist, version, out string
 }
 
+// wordPacks is the repeatable --words flag: ru-words, then any other
+// language-only word pack of the same format (ru-words-wiktionary, #717).
+type wordPacks []string
+
+func (w *wordPacks) String() string     { return strings.Join(*w, ",") }
+func (w *wordPacks) Set(v string) error { *w = append(*w, v); return nil }
+
 const frequencyUsage = `usage (from server/):
-  go run ./tools/russianpacks frequency --words <ru-words dir> --list <ru_full.txt> --version <version> --out <dir> [--list-pin <json>] [--stoplist <tsv>]`
+  go run ./tools/russianpacks frequency --words <ru-words dir> [--words <ru-words-wiktionary dir>] --list <ru_full.txt> --version <version> --out <dir> [--list-pin <json>] [--stoplist <tsv>]`
 
 func runFrequency(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("frequency", flag.ContinueOnError)
 	fs.SetOutput(out)
 	var c freqConfig
-	fs.StringVar(&c.words, "words", "", "the ru-words pack (a directory with dictionary.json), as build writes it")
+	fs.Var(&c.words, "words", "a word pack (a directory with dictionary.json) as build writes it: ru-words, and again for ru-words-wiktionary")
 	fs.StringVar(&c.list, "list", "", "FrequencyWords' ru_full.txt at the pinned commit")
 	fs.StringVar(&c.listPin, "list-pin", "tools/russianpacks/frequency-pin.json", "the pin of the list (its commit, size and SHA-256)")
 	fs.StringVar(&c.stoplist, "stoplist", "tools/russianpacks/frequency-stoplist.tsv", "the words that take no count (REVIEW.md)")
@@ -56,7 +64,7 @@ func runFrequency(args []string, out io.Writer) error {
 	if fs.NArg() > 0 {
 		return fmt.Errorf("frequency takes no arguments, only flags\n%s", frequencyUsage)
 	}
-	if c.words == "" || c.list == "" || c.listPin == "" || c.version == "" || c.out == "" {
+	if len(c.words) == 0 || c.list == "" || c.listPin == "" || c.version == "" || c.out == "" {
 		return fmt.Errorf("frequency needs --words, --list, --list-pin, --version and --out\n%s", frequencyUsage)
 	}
 	return frequency(c, out)
@@ -528,8 +536,10 @@ func frequency(c freqConfig, out io.Writer) error {
 		return err
 	}
 	ix := newLemmaIndex()
-	if err := ix.addWords(c.words); err != nil {
-		return err
+	for _, w := range c.words {
+		if err := ix.addWords(w); err != nil {
+			return err
+		}
 	}
 	// R3 (#716): read ru-forms here (ix.addForms) once it exists.
 	stop, err := readStoplist(c.stoplist)

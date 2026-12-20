@@ -1,6 +1,6 @@
 # ru-frequency FrequencyWords@525f9b5
 
-FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, content/2018/ru/ru_full.txt; 39 ru-words entries with 363 forms.
+FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, content/2018/ru/ru_full.txt; 55 ru-words entries with 423 forms.
 
 ## The list
 

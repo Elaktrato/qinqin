@@ -1,0 +1,12 @@
+{
+  "id": "dewiktionary-ru-de",
+  "name": "Wiktionary Russian–German",
+  "version": "openrussian@50e210c+kaikki@2026-12-20",
+  "type": "dictionary",
+  "language": "ru",
+  "glossLanguage": "de",
+  "license": "CC BY-SA 4.0",
+  "attribution": "German Wiktionary contributors (https://de.wiktionary.org), extracted by kaikki.org (https://kaikki.org, wiktextract)",
+  "notice": "The German meanings [German Wiktionary](https://de.wiktionary.org) gives Russian words that have none in openrussian-de, via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of ru-words and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten.",
+  "format": "glosses-json"
+}

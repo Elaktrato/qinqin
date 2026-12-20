@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
 	"encoding/csv"
+	"fmt"
 	"os"
 	"path/filepath"
 	"slices"
@@ -362,5 +364,34 @@ func TestFrequencyEstablished(t *testing.T) {
 		if got[k] != n {
 			t.Errorf("%s = %d, want %d (all: %v)", k, got[k], n, got)
 		}
+	}
+}
+
+// The words of ru-words-wiktionary (#717) count too: --words takes it after
+// ru-words, so a word the export lacks (вчера) and a form of one (пылесосом)
+// rank.
+func TestFrequencyWiktionaryWords(t *testing.T) {
+	out, _ := buildWiktionary(t, sampleEnWikt, sampleDeWikt)
+	dir := t.TempDir()
+	list := filepath.Join(dir, "ru_full.txt")
+	body := []byte("вчера 50\nпылесосом 20\nпылесос 10\nчеловека 5\n")
+	if err := os.WriteFile(list, body, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(body)
+	pin := filepath.Join(dir, "pin.json")
+	pj := fmt.Sprintf(`{"repository":"r","commit":"525f9b5","path":"p","bytes":%d,"sha256":"%x","licence":"CC BY-SA 4.0"}`, len(body), sum)
+	if err := os.WriteFile(pin, []byte(pj), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	err := run([]string{"frequency", "--words", filepath.Join(out, idWords), "--words", filepath.Join(out, "ru-words-wiktionary"),
+		"--list", list, "--list-pin", pin, "--stoplist", "", "--version", "v", "--out", out}, &bytes.Buffer{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	order, _ := freqRows(t, out)
+	want := []string{"вчера|вчера́", "пылесос|пылесо́с", "человек|челове́к"}
+	if !slices.Equal(order, want) {
+		t.Errorf("rows %v, want %v", order, want)
 	}
 }
