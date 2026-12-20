@@ -1,0 +1,123 @@
+{
+ "url": "https://api.github.com/repos/Elaktrato/qinqin/releases/1",
+ "assets_url": "https://api.github.com/repos/Elaktrato/qinqin/releases/1/assets",
+ "upload_url": "https://uploads.github.com/repos/Elaktrato/qinqin/releases/1/assets{?name,label}",
+ "html_url": "https://github.com/Elaktrato/qinqin/releases/tag/v0.15.0",
+ "id": 1,
+ "author": {
+  "login": "Elaktrato",
+  "id": 1,
+  "node_id": "U_x",
+  "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+  "type": "User",
+  "site_admin": false
+ },
+ "node_id": "RE_1",
+ "tag_name": "v0.15.0",
+ "target_commitish": "main",
+ "name": "qinqin v0.15.0",
+ "draft": false,
+ "immutable": false,
+ "prerelease": false,
+ "created_at": "2027-01-10T09:00:00Z",
+ "updated_at": "2027-01-10T10:00:00Z",
+ "published_at": "2027-01-10T10:05:00Z",
+ "assets": [
+  {
+   "url": "https://api.github.com/repos/Elaktrato/qinqin/releases/assets/11",
+   "id": 11,
+   "node_id": "RA_11",
+   "name": "qinqin-addon-chromium-0.15.0.zip",
+   "label": "",
+   "uploader": {
+    "login": "Elaktrato",
+    "id": 1,
+    "node_id": "U_x",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+    "type": "User",
+    "site_admin": false
+   },
+   "content_type": "application/zip",
+   "state": "uploaded",
+   "size": 120000,
+   "digest": null,
+   "download_count": 3,
+   "created_at": "2027-01-10T10:00:00Z",
+   "updated_at": "2027-01-10T10:00:00Z",
+   "browser_download_url": "https://github.com/Elaktrato/qinqin/releases/download/v0.15.0/qinqin-addon-chromium-0.15.0.zip"
+  },
+  {
+   "url": "https://api.github.com/repos/Elaktrato/qinqin/releases/assets/12",
+   "id": 12,
+   "node_id": "RA_12",
+   "name": "qinqin-0.15.0.apk",
+   "label": "",
+   "uploader": {
+    "login": "Elaktrato",
+    "id": 1,
+    "node_id": "U_x",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+    "type": "User",
+    "site_admin": false
+   },
+   "content_type": "application/vnd.android.package-archive",
+   "state": "starter",
+   "size": 9123456,
+   "digest": null,
+   "download_count": 3,
+   "created_at": "2027-01-10T10:00:00Z",
+   "updated_at": "2027-01-10T10:00:00Z",
+   "browser_download_url": "https://github.com/Elaktrato/qinqin/releases/download/v0.15.0/qinqin-0.15.0.apk"
+  },
+  {
+   "url": "https://api.github.com/repos/Elaktrato/qinqin/releases/assets/13",
+   "id": 13,
+   "node_id": "RA_13",
+   "name": "qinqin-0.15.0.apk.sha256",
+   "label": "",
+   "uploader": {
+    "login": "Elaktrato",
+    "id": 1,
+    "node_id": "U_x",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+    "type": "User",
+    "site_admin": false
+   },
+   "content_type": "text/plain",
+   "state": "uploaded",
+   "size": 84,
+   "digest": null,
+   "download_count": 3,
+   "created_at": "2027-01-10T10:00:00Z",
+   "updated_at": "2027-01-10T10:00:00Z",
+   "browser_download_url": "https://github.com/Elaktrato/qinqin/releases/download/v0.15.0/qinqin-0.15.0.apk.sha256"
+  },
+  {
+   "url": "https://api.github.com/repos/Elaktrato/qinqin/releases/assets/14",
+   "id": 14,
+   "node_id": "RA_14",
+   "name": "qinqin-v0.15.0-image.spdx.json",
+   "label": "",
+   "uploader": {
+    "login": "Elaktrato",
+    "id": 1,
+    "node_id": "U_x",
+    "avatar_url": "https://avatars.githubusercontent.com/u/1?v=4",
+    "type": "User",
+    "site_admin": false
+   },
+   "content_type": "application/json",
+   "state": "uploaded",
+   "size": 400000,
+   "digest": null,
+   "download_count": 3,
+   "created_at": "2027-01-10T10:00:00Z",
+   "updated_at": "2027-01-10T10:00:00Z",
+   "browser_download_url": "https://github.com/Elaktrato/qinqin/releases/download/v0.15.0/qinqin-v0.15.0-image.spdx.json"
+  }
+ ],
+ "tarball_url": "https://api.github.com/repos/Elaktrato/qinqin/tarball/v0.15.0",
+ "zipball_url": "https://api.github.com/repos/Elaktrato/qinqin/zipball/v0.15.0",
+ "body": "## Changed\n\n- **Russian.** A new study language.\n- The Android app updates itself.\n\n## Fixed\n\n- Many small things.",
+ "mentions_count": 0
+}

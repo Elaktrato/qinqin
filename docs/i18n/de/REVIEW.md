@@ -1,5 +1,18 @@
 # Review record: German interface catalogue (de, #144)
 
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice "Version X is ready" and Settings, About and
+licences, App updates) were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools,
+each told to review as a native German translator of Android apps); the builder adjudicated. **Agent reviews only; no
+person has reviewed these strings.** Applied: „Version {version} ist verfügbar“ (heading and About; „ist bereit“ was a
+calque) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; „Die heruntergeladene Datei …“ for the file in
+`pwa.appUpdate.error.apk`, `.certificate`, `.sha` (with „stimmt nicht mit ihrer Prüfsumme überein“), keeping „der
+Download“ for the process; „wurde nicht abgeschlossen … herunter“ in `.network`; „Speicherplatz“ in `.space`; „Die Suche
+nach Updates ist ausgeschaltet.“ in `pwa.appUpdate.off` („Prüfung“ is the exam in this app); „lädt sie … herunter“ in
+`pwa.appUpdate.readySub`. Not taken: „Version {version} ist da“ (reviewer 2; „verfügbar“ matches `pwa.update.available`).
+The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The downloaded file" as well.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,
