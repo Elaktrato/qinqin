@@ -286,6 +286,64 @@ export function signingProblems(text) {
 	return bad;
 }
 
+/** The two secrets of Mozilla's signing API (#754), created by the owner on addons.mozilla.org. */
+export const AMO_SECRETS = ['AMO_JWT_ISSUER', 'AMO_JWT_SECRET'];
+
+/** triggers: the event names under `on:` (a mapping, a list or one name). */
+export function triggers(text) {
+	const on = /^on:[ \t]*(.*)$/m.exec(text);
+	if (!on) return [];
+	const inline = on[1].replace(/#.*$/, '').trim();
+	if (inline) return inline.replace(/[[\]]/g, '').split(',').map((t) => t.trim()).filter(Boolean);
+	const out = [];
+	for (const l of text.slice(on.index).split('\n').slice(1)) {
+		if (isBlankOrComment(l)) continue;
+		if (indentOf(l) === 0) break;
+		const m = /^ {2}-?\s*([\w-]+):?/.exec(l);
+		if (m && indentOf(l) === 2) out.push(m[1]);
+	}
+	return out;
+}
+
+/**
+ * amoSecretProblems (#754): the AMO secrets reach one step only, of a job that runs only for a published release's
+ * v* tag and never for a pre-release, in a workflow nothing but a release starts; the step reads them from its own
+ * env, never prints them, and without them ends green with a notice instead of failing the release.
+ */
+export function amoSecretProblems(text) {
+	const uses = AMO_SECRETS.filter((s) => new RegExp(`secrets\\.${s}\\b`).test(text));
+	if (!uses.length) return [];
+	const bad = [];
+	if (uses.length !== AMO_SECRETS.length) bad.push(`only ${uses.join(', ')} of the AMO secrets`);
+	const on = triggers(text);
+	if (on.length !== 1 || on[0] !== 'release') bad.push(`started by ${on.join(', ') || 'nothing'}, not only by a release`);
+	if (!/^ {2}release:\s*\n {4}types:\s*\[\s*released\s*\]/m.test(text)) bad.push('release types other than [released]');
+	const secretLine = (l) => AMO_SECRETS.some((s) => new RegExp(`secrets\\.${s}\\b`).test(l));
+	for (const j of jobs(text)) {
+		if (!j.lines.some(secretLine)) continue;
+		const cond = j.lines.find((l) => /^ {4}if:/.test(l)) ?? '';
+		if (!/startsWith\(github\.ref, 'refs\/tags\/v'\)/.test(cond)) bad.push(`${j.name}: not limited to v* tags`);
+		if (!/!github\.event\.release\.prerelease/.test(cond)) bad.push(`${j.name}: not kept from pre-releases`);
+		const holding = steps(j.lines.join('\n')).filter((s) => s.some(secretLine));
+		if (holding.length !== 1) bad.push(`${j.name}: the AMO secrets in ${holding.length} steps, not one`);
+		for (const s of holding) {
+			const envAt = s.findIndex((l) => /^\s+env:\s*$/.test(l));
+			const runAt = s.findIndex((l) => /^\s+run:/.test(l));
+			const inEnv = s.filter(secretLine).every((l, _i, all) => {
+				const at = s.indexOf(l);
+				return envAt >= 0 && at > envAt && (runAt < 0 || at < runAt) && all.length > 0;
+			});
+			if (!inEnv) bad.push(`${j.name}: an AMO secret outside the step's env`);
+			const script = runAt >= 0 ? s.slice(runAt).join('\n') : '';
+			if (/\bset\s+-[a-z]*x/.test(script)) bad.push(`${j.name}: set -x would print the secrets`);
+			if (/\b(echo|printf)\b[^\n]*\$\{?WEB_EXT_API_(KEY|SECRET)/.test(script)) bad.push(`${j.name}: prints a secret`);
+			if (!/if \[ -z "\$WEB_EXT_API_KEY" \] \|\| \[ -z "\$WEB_EXT_API_SECRET" \]; then[\s\S]*?::notice[\s\S]*?exit 0/.test(script))
+				bad.push(`${j.name}: no notice and green end without the secrets`);
+		}
+	}
+	return bad;
+}
+
 // --- unit tests of the readers ---
 
 test('unpinnedUses accepts a SHA with a version comment and local actions, nothing else', () => {
@@ -357,6 +415,41 @@ test('secretProblems: pull-request workflows keep secrets out, GITHUB_TOKEN only
 	const bad = head + '  t:\n    steps:\n      - x: ${{ secrets.GITHUB_TOKEN }}\n      - y: ${{ secrets.NPM }}\n';
 	assert.deepEqual(secretProblems(bad), ['secrets.NPM', 't: GITHUB_TOKEN in a job a pull request runs']);
 	assert.deepEqual(secretProblems('on:\n  push:\njobs:\n  t:\n    steps:\n      - x: ${{ secrets.WIKI }}\n'), []);
+});
+
+test('triggers reads the events of a workflow in its three forms', () => {
+	assert.deepEqual(triggers('on: push\njobs:\n'), ['push']);
+	assert.deepEqual(triggers('on: [push, pull_request]\n'), ['push', 'pull_request']);
+	assert.deepEqual(triggers('on:\n  release:\n    types: [released]\n  push:\n    tags: ["v*"]\njobs:\n'), ['release', 'push']);
+});
+
+test('amoSecretProblems: one step of a release-only, tag-only job, from env, with a green skip without them (#754)', () => {
+	const job = ({ on = '  release:\n    types: [released]\n', cond = "github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease", script = '          if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then\n            echo "::notice title=Not signed::no AMO credentials"\n            exit 0\n          fi\n          npx web-ext sign --channel=unlisted\n', extra = '' } = {}) =>
+		`on:\n${on}permissions:\n  contents: read\njobs:\n  sign:\n    if: ${cond}\n    permissions:\n      contents: write\n    timeout-minutes: 30\n    steps:\n      - name: Sign\n        env:\n          WEB_EXT_API_KEY: \${{ secrets.AMO_JWT_ISSUER }}\n          WEB_EXT_API_SECRET: \${{ secrets.AMO_JWT_SECRET }}\n        run: |\n${script}${extra}`;
+	assert.deepEqual(amoSecretProblems(job()), []);
+	assert.deepEqual(amoSecretProblems('on: push\njobs:\n  a:\n    steps:\n      - run: echo\n'), [], 'no AMO secret, nothing to say');
+	assert.deepEqual(amoSecretProblems(job({ on: '  release:\n    types: [released]\n  push:\n    tags: ["v*"]\n' })), [
+		'started by release, push, not only by a release'
+	]);
+	assert.deepEqual(amoSecretProblems(job({ on: '  release:\n    types: [published]\n' })), ['release types other than [released]']);
+	assert.deepEqual(amoSecretProblems(job({ cond: '!github.event.release.prerelease' })), ['sign: not limited to v* tags']);
+	assert.deepEqual(amoSecretProblems(job({ cond: "startsWith(github.ref, 'refs/tags/v')" })), ['sign: not kept from pre-releases']);
+	assert.deepEqual(amoSecretProblems(job({ script: '          set -eux\n          npx web-ext sign\n' })), [
+		'sign: set -x would print the secrets',
+		'sign: no notice and green end without the secrets'
+	]);
+	assert.deepEqual(
+		amoSecretProblems(job({ extra: '          echo "$WEB_EXT_API_SECRET"\n' })),
+		['sign: prints a secret']
+	);
+	assert.deepEqual(
+		amoSecretProblems(job({ extra: '      - name: Again\n        env:\n          K: ${{ secrets.AMO_JWT_ISSUER }}\n        run: echo hi\n' })),
+		['sign: the AMO secrets in 2 steps, not one', 'sign: no notice and green end without the secrets']
+	);
+	assert.deepEqual(
+		amoSecretProblems(job({ script: '          npx web-ext sign --api-key ${{ secrets.AMO_JWT_ISSUER }}\n' })),
+		['sign: an AMO secret outside the step\'s env', 'sign: no notice and green end without the secrets']
+	);
 });
 
 test('unpinnedImages wants digests on every base image and the syntax line, not on stage names', () => {
@@ -501,6 +594,35 @@ test('every local action a workflow uses exists', () => {
 			);
 		}
 	}
+});
+
+test('the AMO secrets: only in addon-sign.yml, and there only as amoSecretProblems allows (#754)', () => {
+	for (const { name, text } of workflows) {
+		assert.deepEqual(amoSecretProblems(text), [], name);
+		if (name !== 'addon-sign.yml') assert.doesNotMatch(text, /AMO_JWT/, `${name} names an AMO secret`);
+	}
+	for (const { name, text } of composites) assert.doesNotMatch(text, /AMO_JWT/, `actions/${name}`);
+	const sign = workflows.find((w) => w.name === 'addon-sign.yml');
+	assert.ok(sign, 'addon-sign.yml signs the Firefox add-on');
+	for (const s of AMO_SECRETS) assert.match(sign.text, new RegExp(`secrets\\.${s}\\b`));
+});
+
+test('addon-sign.yml signs unlisted, checks what it got and publishes the update manifest beside the .xpi (#754)', () => {
+	const text = workflows.find((w) => w.name === 'addon-sign.yml').text;
+	const code = text
+		.split('\n')
+		.filter((l) => !l.trim().startsWith('#'))
+		.join('\n');
+	assert.match(code, /web-ext sign --channel=unlisted\b/);
+	assert.match(code, /npm ci --ignore-scripts\b/);
+	assert.match(code, /sha256sum -c --ignore-missing SHA256SUMS/, 'the downloaded zip is the one the release lists');
+	assert.match(code, /node scripts\/addon-update-manifest\.mjs\b/);
+	assert.match(code, /gh release upload "\$TAG"[^\n]*updates\.json[^\n]*--clobber/);
+	assert.match(code, /qinqin-addon-firefox-\$VERSION\.xpi/);
+	// The secrets come after the checkout and the install, never before code the job did not choose runs.
+	const order = ['actions/checkout@', 'npm ci --ignore-scripts', 'secrets.AMO_JWT_ISSUER', 'addon-update-manifest.mjs'];
+	const at = order.map((s) => code.indexOf(s));
+	assert.ok(at.every((n, i) => n >= 0 && (i === 0 || n > at[i - 1])), `in this order: ${order.join(', ')}`);
 });
 
 test('build.yml publishes the image from one job, and that job signs it (#450)', () => {

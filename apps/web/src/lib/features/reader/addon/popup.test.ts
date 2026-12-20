@@ -139,7 +139,12 @@ function fakeBrowser(stored: { settings?: unknown; enabled?: unknown } = {}) {
 		registerFrame: async () => false,
 		claimFrame: async () => false,
 		pageSettings: async () => undefined,
-		onPageSettingsChange: () => () => undefined
+		onPageSettingsChange: () => () => undefined,
+		loadUpdate: async () => ({ check: undefined, status: undefined, dismissed: undefined }),
+		saveUpdateCheck: async () => undefined,
+		saveUpdateDismissed: async () => undefined,
+		onUpdateChange: () => () => undefined,
+		manifest: () => ({ version: '0.14.0' })
 	} satisfies AddonBrowser;
 	return { browser, state };
 }
