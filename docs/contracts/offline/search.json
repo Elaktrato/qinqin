@@ -1,5 +1,5 @@
 {
- "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
+ "_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search (lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: languages/stress.json). dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design (owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed (lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress marks and each е also as ё and ё as е) and the spellings whose forms it may begin (lang.WrittenPrefixes, from 2 code points; ranked by rank, then the shortest form). Portuguese (#735, languages/diacritics.json): after the spellings, the forms whose key (lower case without accents, tilde or cedilla: lang.FormFold) is the query's, and with the prefixes the forms whose key the query's begins; then, only when no tier so far found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: acção finds ação, pacto never pato). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); web: apps/web/src/lib/offline/search.test.ts.",
  "cases": [
   {
    "name": "zh: an exact written form",
@@ -936,6 +936,318 @@
      "gloss"
     ]
    ]
+  },
+  {
+   "name": "pt: an exact written form",
+   "lang": "pt",
+   "query": "café",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: no accent finds the accented form",
+   "lang": "pt",
+   "query": "cafe",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: no tilde and no cedilla",
+   "lang": "pt",
+   "query": "acao",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a capital and no accent",
+   "lang": "pt",
+   "query": "CAFE",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a minimal pair: both words, by rank",
+   "lang": "pt",
+   "query": "avo",
+   "expect": [
+    [
+     61,
+     "written"
+    ],
+    [
+     60,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: the form as typed before the other marks",
+   "lang": "pt",
+   "query": "avó",
+   "expect": [
+    [
+     61,
+     "written"
+    ],
+    [
+     60,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: e before é",
+   "lang": "pt",
+   "query": "e",
+   "limit": 2,
+   "expect": [
+    [
+     62,
+     "written"
+    ],
+    [
+     63,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: por before pôr",
+   "lang": "pt",
+   "query": "por",
+   "expect": [
+    [
+     64,
+     "written"
+    ],
+    [
+     65,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a prefix without accents, the shortest forms first",
+   "lang": "pt",
+   "query": "caf",
+   "expect": [
+    [
+     56,
+     "written"
+    ],
+    [
+     57,
+     "written"
+    ],
+    [
+     58,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: capitalised finds the place name",
+   "lang": "pt",
+   "query": "lisboa",
+   "expect": [
+    [
+     72,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a spelling from before 1990",
+   "lang": "pt",
+   "query": "acção",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a spelling from before 1990 with a capital",
+   "lang": "pt",
+   "query": "Óptimo",
+   "expect": [
+    [
+     66,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: an old spelling typed without marks",
+   "lang": "pt",
+   "query": "accao",
+   "expect": [
+    [
+     59,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: recepção is receção",
+   "lang": "pt",
+   "query": "recepção",
+   "expect": [
+    [
+     67,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a word as typed is no old spelling",
+   "lang": "pt",
+   "query": "pacto",
+   "expect": [
+    [
+     70,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: facto stays facto",
+   "lang": "pt",
+   "query": "facto",
+   "expect": [
+    [
+     68,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a pronounced consonant stays: opção",
+   "lang": "pt",
+   "query": "opção",
+   "expect": [
+    [
+     74,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a pronounced consonant stays: secção",
+   "lang": "pt",
+   "query": "secção",
+   "expect": [
+    [
+     75,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: apto never becomes ato",
+   "lang": "pt",
+   "query": "apto",
+   "expect": [
+    [
+     76,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: rapto never becomes rato",
+   "lang": "pt",
+   "query": "rapto",
+   "expect": [
+    [
+     78,
+     "written"
+    ]
+   ]
+  },
+  {
+   "name": "pt: a plural no entry has finds no fato",
+   "lang": "pt",
+   "query": "factos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no pato",
+   "lang": "pt",
+   "query": "pactos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no contato",
+   "lang": "pt",
+   "query": "contactos",
+   "expect": []
+  },
+  {
+   "name": "pt: a plural no entry has finds no rato",
+   "lang": "pt",
+   "query": "raptos",
+   "expect": []
+  },
+  {
+   "name": "pt: a gloss word",
+   "lang": "pt",
+   "query": "coffee",
+   "expect": [
+    [
+     56,
+     "gloss"
+    ],
+    [
+     57,
+     "gloss"
+    ],
+    [
+     58,
+     "gloss"
+    ]
+   ]
   }
  ],
  "dictionaries": [
@@ -1071,6 +1383,60 @@
     "[\"s\",54,0,[],[],[\"fir tree\"],[],\"\"]",
     "[\"e\",55,\"word\",0,false,{},[[\"еда\",[],0]],[[\"stress\",\"еда́\",\"еда\",[],0]]]",
     "[\"s\",55,0,[],[],[\"food\"],[],\"\"]"
+   ]
+  },
+  {
+   "id": 5,
+   "language": "pt",
+   "lines": [
+    "[\"e\",56,\"word\",30,false,{},[[\"café\",[],0]],[]]",
+    "[\"s\",56,0,[],[],[\"coffee\"],[],\"\"]",
+    "[\"e\",57,\"word\",0,false,{},[[\"cafeteira\",[],0]],[]]",
+    "[\"s\",57,0,[],[],[\"coffee pot\"],[],\"\"]",
+    "[\"e\",58,\"word\",0,false,{},[[\"cafetaria\",[],0]],[]]",
+    "[\"s\",58,0,[],[],[\"café; coffee shop\"],[],\"\"]",
+    "[\"e\",59,\"word\",0,false,{},[[\"ação\",[],0]],[]]",
+    "[\"s\",59,0,[],[],[\"action\"],[],\"\"]",
+    "[\"e\",60,\"word\",10,false,{},[[\"avô\",[],0]],[]]",
+    "[\"s\",60,0,[],[],[\"grandfather\"],[],\"\"]",
+    "[\"e\",61,\"word\",20,false,{},[[\"avó\",[],0]],[]]",
+    "[\"s\",61,0,[],[],[\"grandmother\"],[],\"\"]",
+    "[\"e\",62,\"word\",50,false,{},[[\"e\",[],0]],[]]",
+    "[\"s\",62,0,[],[],[\"and\"],[],\"\"]",
+    "[\"e\",63,\"word\",40,false,{},[[\"é\",[],0]],[]]",
+    "[\"s\",63,0,[],[],[\"is\"],[],\"\"]",
+    "[\"e\",64,\"word\",30,false,{},[[\"por\",[],0]],[]]",
+    "[\"s\",64,0,[],[],[\"by; through\"],[],\"\"]",
+    "[\"e\",65,\"word\",20,false,{},[[\"pôr\",[],0]],[]]",
+    "[\"s\",65,0,[],[],[\"to put\"],[],\"\"]",
+    "[\"e\",66,\"word\",0,false,{},[[\"ótimo\",[],0]],[]]",
+    "[\"s\",66,0,[],[],[\"excellent\"],[],\"\"]",
+    "[\"e\",67,\"word\",0,false,{},[[\"receção\",[],0]],[]]",
+    "[\"s\",67,0,[],[],[\"reception\"],[],\"\"]",
+    "[\"e\",68,\"word\",0,false,{},[[\"facto\",[],0]],[]]",
+    "[\"s\",68,0,[],[],[\"fact\"],[],\"\"]",
+    "[\"e\",69,\"word\",0,false,{},[[\"fato\",[],0]],[]]",
+    "[\"s\",69,0,[],[],[\"suit\"],[],\"\"]",
+    "[\"e\",70,\"word\",0,false,{},[[\"pacto\",[],0]],[]]",
+    "[\"s\",70,0,[],[],[\"pact\"],[],\"\"]",
+    "[\"e\",71,\"word\",0,false,{},[[\"pato\",[],0]],[]]",
+    "[\"s\",71,0,[],[],[\"duck\"],[],\"\"]",
+    "[\"e\",72,\"word\",0,false,{},[[\"Lisboa\",[],0]],[]]",
+    "[\"s\",72,0,[],[],[\"Lisbon\"],[],\"\"]",
+    "[\"e\",73,\"word\",0,false,{},[[\"contacto\",[],0]],[]]",
+    "[\"s\",73,0,[],[],[\"contact\"],[],\"\"]",
+    "[\"e\",74,\"word\",0,false,{},[[\"opção\",[],0]],[]]",
+    "[\"s\",74,0,[],[],[\"option\"],[],\"\"]",
+    "[\"e\",75,\"word\",0,false,{},[[\"secção\",[],0]],[]]",
+    "[\"s\",75,0,[],[],[\"section\"],[],\"\"]",
+    "[\"e\",76,\"word\",0,false,{},[[\"apto\",[],0]],[]]",
+    "[\"s\",76,0,[],[],[\"fit; able\"],[],\"\"]",
+    "[\"e\",77,\"word\",0,false,{},[[\"ato\",[],0]],[]]",
+    "[\"s\",77,0,[],[],[\"act\"],[],\"\"]",
+    "[\"e\",78,\"word\",0,false,{},[[\"rapto\",[],0]],[]]",
+    "[\"s\",78,0,[],[],[\"kidnapping\"],[],\"\"]",
+    "[\"e\",79,\"word\",0,false,{},[[\"rato\",[],0]],[]]",
+    "[\"s\",79,0,[],[],[\"mouse\"],[],\"\"]"
    ]
   }
  ],
@@ -1414,6 +1780,21 @@
    "lang": "ru",
    "plain": "пятидесятилетний",
    "query": "пя̀тидесятиле́тний"
+  },
+  {
+   "lang": "pt",
+   "plain": "café",
+   "query": "Café"
+  },
+  {
+   "lang": "pt",
+   "plain": "ação",
+   "query": "AÇÃO"
+  },
+  {
+   "lang": "pt",
+   "plain": "pôr",
+   "query": "pôr"
   }
  ],
  "rule": "offline/search",
@@ -1921,6 +2302,63 @@
     "Все",
     "всё",
     "Всё"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "cafe",
+    "Cafe"
+   ],
+   "query": "cafe",
+   "spellings": [
+    "Cafe"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "Café",
+    "café"
+   ],
+   "query": "Café",
+   "spellings": [
+    "café"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "acção",
+    "Acção"
+   ],
+   "query": "acção",
+   "spellings": [
+    "Acção"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "AVÓ",
+    "avó",
+    "Avó"
+   ],
+   "query": "AVÓ",
+   "spellings": [
+    "avó",
+    "Avó"
+   ]
+  },
+  {
+   "lang": "pt",
+   "prefixes": [
+    "lisboa",
+    "Lisboa"
+   ],
+   "query": "lisboa",
+   "spellings": [
+    "Lisboa"
    ]
   }
  ],

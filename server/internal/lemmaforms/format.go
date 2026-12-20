@@ -4,7 +4,7 @@
 // pack of type lemma-forms lists every inflected form with its lemma, the
 // lemma's part of speech and the form's grammemes
 // (docs/contracts/lemma/README.md, "Form index packs"). The rows are kept in
-// SQLite (migration 141), read per lookup by the folded form (Key); nothing
+// SQLite (migration 142), read per lookup by the folded form (Key); nothing
 // of a pack is held in memory but the set of languages that have one (Live).
 package lemmaforms
 

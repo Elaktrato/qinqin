@@ -119,6 +119,29 @@ A Latin transliteration is never an answer (`moloko` is not молоко). What 
 written: ещё stays ещё (plan ruling 8.10). Fixture: `typed-answers.json` (`answerKey` and the reverse card's grade,
 and the dictation card's verdict and shown answer).
 
+## Typed answers in Portuguese (`typed-answers.json`)
+
+In a European Portuguese workspace (`folding`: `diacritics`, `ao1990`; #735, Portuguese plan ruling 8.6, owner answer
+1; `languages/diacritics.json`) the typed answer of a reverse card, a cloze card in type mode and a dictation card is
+right with a correction when it differs from the answer only in its accents, tilde or cedilla (`cafe` for café, `acao`
+for ação, Brazilian `econômico` for económico, `bebê` for bebé): the card shows the answer as written, and a dictation
+card marks the letters that differ. A spelling from before the 1990 agreement is right with a correction too (`acção`
+for ação, `óptimo` for ótimo, `recepção` for receção). Either is wrong when it makes another word: when the typed form
+is one of `others` (`avô` for avó, `e` for é, `a` for à, `tem` for têm, `facto` for fato), or when it has no marks at
+all and the answer has a partner in `others` that differs from it only in its marks (`avo` for avó says neither).
+Portugal writes the past tense's -ámos (AO1990 leaves it optional): `falamos` for falámos is right with a correction,
+`falámos` for the present falamos is wrong. Case is ignored (`Janeiro` for janeiro). A Brazilian word is a different
+word (`ônibus` for autocarro, `trem` for comboio, `registro` for registo: wrong).
+
+`others` is what the card gathers when it opens (`slips.ts`): the curated minimal pairs of the answer
+(`apps/web/src/lib/languages/minimalPairs.ts`: mostly inflected forms such as está, têm, pôde that headwords do not
+show), the installed dictionary's headwords that differ from the answer only in their marks, and the headwords spelled
+like one of its older spellings (`GET /api/search`, or the kept dictionaries); never the card's own entry, nor an entry
+whose `variety` attr is `BR` or `pre1990` (a spelling of the same word). A search that fails leaves its part out: the
+slip is then accepted with its correction shown. `slip` names the correction (`marks` or `older`); its label on the
+card comes with the Portuguese cards (plan P8). The rules were reviewed by agents acting as native European Portuguese
+teachers (`languages/REVIEW.md`).
+
 ## Word salad (`word-salad.json`)
 
 The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:

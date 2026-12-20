@@ -512,7 +512,7 @@ free; R19, R20 last.
 
 ### R3 builder rulings (2026-12-20, #716)
 
-- **R3.1 The form index lives in SQLite, normalised** (migration 141): each (lemma, part of speech) and each grammeme
+- **R3.1 The form index lives in SQLite, normalised** (migration 142): each (lemma, part of speech) and each grammeme
   list of a pack once, and one `WITHOUT ROWID` row per form keyed by its folded form (lower case, stress stripped, ё
   as е); a process keeps only the set of languages with a live pack in memory (reloaded after an import or uninstall,
   and by a watcher, like the rule tables). Several packs of one language may be live and are read together. Reason:
@@ -544,7 +544,7 @@ free; R19, R20 last.
 - **R3.9 Russian is looked up and segmented only with a live form index** (`/api/lookup`, `/api/segment`,
   `/api/segment/at`, as for a language with a rule table); the profile's `wordCounts` stays off until R19. Reason: a
   Russian Reader without lemmas would show the inflected words as unknown.
-- **R3.10 Contract 233** (231 and 232 are taken by the open #759 and #760).
+- **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
 
 ## 9. Owner answers (2026-12-20)
 

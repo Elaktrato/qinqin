@@ -19,7 +19,7 @@ import (
 
 // The store of installed form index packs: the registry lemma_form_packs and
 // the rows lemma_form_lemmas, lemma_form_tags and lemma_forms (migration
-// 141).
+// 142).
 
 // insertBatch is the form rows per INSERT: 6 columns each stays under
 // SQLite's 999-variable default limit.

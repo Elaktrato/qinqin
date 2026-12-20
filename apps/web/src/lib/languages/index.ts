@@ -11,8 +11,11 @@ export interface LanguageInfo {
 	hasDictionary: boolean;
 }
 
-/** A hand-drawn flag, a letter badge (`ya`: Russian, plan ruling 8.8) or the globe of every other language. */
-export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'globe';
+/**
+ * A hand-drawn flag, a letter badge (`ya`: Russian, plan ruling 8.8) or the globe of every other language. Portuguese
+ * gets Portugal's flag (`pt`, #735, Portuguese plan ruling 8.8): the variety taught is the country's.
+ */
+export type FlagKind = 'cn' | 'jp' | 'es' | 'de' | 'ya' | 'pt' | 'globe';
 
 /** primarySubtag returns the lowercased language part of a code (`zh` of `zh-TW`). */
 function primarySubtag(code: string): string {
@@ -45,6 +48,8 @@ export function flagFor(code: string): FlagKind {
 			return 'de';
 		case 'ru':
 			return 'ya';
+		case 'pt':
+			return 'pt';
 		default:
 			return 'globe';
 	}

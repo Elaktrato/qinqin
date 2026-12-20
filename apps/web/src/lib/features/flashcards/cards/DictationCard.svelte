@@ -25,6 +25,7 @@
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces, cardDictionaries } from './cardView';
+	import { cardSlipSearch, slipOthers } from './slips';
 	import { existingApp } from '#lib/context/context.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
@@ -138,8 +139,12 @@
 	// parser refuses =0 branches).
 	const counting = $derived(left === 0);
 	const marksRight = $derived(check === null ? 0 : check.answerMarks.filter((m) => m.mark === 'ok').length);
+	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
+	let others = $state<ReadonlySet<string>>(new Set());
+	const slipSearch = cardSlipSearch();
 
 	onMount(() => {
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch).then((found) => (others = found));
 		if (sound !== 'none') field?.focus();
 		// A card that leaves while its field has focus leaves no timer or resize listener behind.
 		return () => releaseView?.();
@@ -163,7 +168,7 @@
 	/** Finishes the card with what was typed; the runner's Space/Enter calls it too. */
 	export function finish(): void {
 		if (revealed) return;
-		const result = checkDictation({ language, entry, typed, pinned });
+		const result = checkDictation({ language, entry, typed, pinned, others });
 		check = result.verdict === 'empty' ? null : result;
 		// A hint asked for with the Hint control is added by the session (hints.ts); replays beyond the free ones are this card's.
 		onDone(dictationResult(result.grade, replayHints(plays, settings.freeReplays)));

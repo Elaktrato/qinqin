@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "languages/profiles",
- "note": "One profile per language the app knows, and the fallback (code \"*\") for every other code. A code resolves by its primary subtag, case-insensitive (zh-TW -> zh). romanisations (#284): the reading types that are romanisation, each with its own Show switch (settings/romanisation.json). A profile says what a language has, not how its reading code works. resolve: code -> the profile's code. writingSystems (#204): the scripts of the writing-system trainer, ids of its script data (hiragana, katakana, hangul, cyrillic, bopomofo); an empty list hides the trainer. folding (#709): how a typed answer and a search query of the language are matched besides case: umlauts (German ä ö ü ß also as ae oe ue ss), stress (combining acute and grave stress marks U+0301 and U+0300 ignored), yo (ё and е match each other; stress.json). genderAid: article (German: the gender of a noun from its article reading: gender colours, the articles drill, the article on a reverse card) or empty. wordCounts: the Reader reads whole words of the language (dictionary segmentation, or a shipped lemmatizer table): word counts, the Words tab and the Reader's upload language. translation: the translation exercises' AI review is written for the language. readings of ru: stress, the stressed form, written in the word (U+0301), not over it.",
+ "note": "One profile per language the app knows, and the fallback (code \"*\") for every other code. A code resolves by its primary subtag, case-insensitive (zh-TW -> zh). romanisations (#284): the reading types that are romanisation, each with its own Show switch (settings/romanisation.json). A profile says what a language has, not how its reading code works. resolve: code -> the profile's code. writingSystems (#204): the scripts of the writing-system trainer, ids of its script data (hiragana, katakana, hangul, cyrillic, bopomofo); an empty list hides the trainer. folding (#709): how a typed answer and a search query of the language are matched besides case: umlauts (German ä ö ü ß also as ae oe ue ss), stress (combining acute and grave stress marks U+0301 and U+0300 ignored), yo (ё and е match each other; stress.json). genderAid: article (German: the gender of a noun from its article reading: gender colours, the articles drill, the article on a reverse card) or empty. wordCounts: the Reader reads whole words of the language (dictionary segmentation, or a shipped lemmatizer table): word counts, the Words tab and the Reader's upload language. translation: the translation exercises' AI review is written for the language. readings of ru: stress, the stressed form, written in the word (U+0301), not over it. folding of pt (#735, Portuguese plan rulings 8.5 and 8.6; diacritics.json): diacritics (search ignores accents, the tilde and the cedilla: cafe finds café, acao ação; a typed answer with only a slip in its marks is right and corrected, unless the dictionary has another word that differs from the answer only in its marks: avô/avó, e/é, por/pôr), ao1990 (a spelling from before the 1990 agreement with a silent c or p before c, ç or t is found and accepted as the current one, with a note: acção is ação, óptimo ótimo; search tries it only when the query finds no word as typed). compounds (#735): a word of an alphabet that no entry matches whole is read as a compound of dictionary words (Hundehütte); false for Portuguese, whose hyphenated words and clitics are read otherwise (Portuguese plan P3).",
  "profiles": [
   {
    "code": "zh",
@@ -19,7 +19,8 @@
    "folding": [],
    "genderAid": "",
    "wordCounts": true,
-   "translation": true
+   "translation": true,
+   "compounds": true
   },
   {
    "code": "ja",
@@ -37,7 +38,8 @@
    "folding": [],
    "genderAid": "",
    "wordCounts": true,
-   "translation": true
+   "translation": true,
+   "compounds": true
   },
   {
    "code": "es",
@@ -55,7 +57,8 @@
    "folding": [],
    "genderAid": "",
    "wordCounts": false,
-   "translation": false
+   "translation": false,
+   "compounds": true
   },
   {
    "code": "de",
@@ -73,7 +76,8 @@
    "folding": ["umlauts"],
    "genderAid": "article",
    "wordCounts": true,
-   "translation": true
+   "translation": true,
+   "compounds": true
   },
   {
    "code": "ko",
@@ -91,7 +95,8 @@
    "folding": [],
    "genderAid": "",
    "wordCounts": false,
-   "translation": false
+   "translation": false,
+   "compounds": true
   },
   {
    "code": "ru",
@@ -109,7 +114,27 @@
    "folding": ["stress", "yo"],
    "genderAid": "",
    "wordCounts": false,
-   "translation": false
+   "translation": false,
+   "compounds": true
+  },
+  {
+   "code": "pt",
+   "script": "latin",
+   "readings": [],
+   "romanisations": [],
+   "segmentation": "spaces",
+   "tones": false,
+   "strokes": false,
+   "kana": false,
+   "variants": false,
+   "cardKinds": ["vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"],
+   "practiceModes": ["decks", "levels"],
+   "writingSystems": [],
+   "folding": ["diacritics", "ao1990"],
+   "genderAid": "",
+   "wordCounts": false,
+   "translation": false,
+   "compounds": false
   },
   {
    "code": "*",
@@ -127,7 +152,8 @@
    "folding": [],
    "genderAid": "",
    "wordCounts": false,
-   "translation": false
+   "translation": false,
+   "compounds": true
   }
  ],
  "resolve": [
@@ -145,7 +171,10 @@
   {"code": "ko-KR", "profile": "ko"},
   {"code": "ru", "profile": "ru"},
   {"code": "RU_ru", "profile": "ru"},
-  {"code": "pt-br", "profile": "*"},
+  {"code": "pt", "profile": "pt"},
+  {"code": "pt_pt", "profile": "pt"},
+  {"code": "pt-BR", "profile": "pt"},
+  {"code": "pts", "profile": "*"},
   {"code": "zhx", "profile": "*"},
   {"code": "", "profile": "*"}
  ]

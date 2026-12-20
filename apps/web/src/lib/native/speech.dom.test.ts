@@ -8,7 +8,8 @@ import {
 	SPEECH_RATE,
 	SYNTH_MAX_TEXT,
 	synthesizeToAudio,
-	voiceState
+	voiceState,
+	voiceTag
 } from './speech';
 import { fakeDocument } from '#lib/testing/context.ts';
 
@@ -48,6 +49,15 @@ describe('device voice in the shell', () => {
 		expect(voiceState('ja')).toBe('missing');
 		await probeVoice('zh');
 		expect(isAvailable).toHaveBeenCalledTimes(2);
+	});
+
+	it('remembers the locale the engine speaks with: a Brazilian voice for Portuguese (#735)', async () => {
+		shell({ isAvailable: vi.fn(async () => ({ available: true, engine: true, tag: 'pt-BR' })) });
+		expect(voiceTag('pt')).toBeUndefined();
+		expect(await probeVoice('pt')).toBe('ok');
+		expect(voiceTag('pt')).toBe('pt-BR');
+		resetSpeechCache();
+		expect(voiceTag('pt')).toBeUndefined();
 	});
 
 	it('a failing engine query is unknown, not missing, and is asked again', async () => {
