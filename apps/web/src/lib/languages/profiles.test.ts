@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/languages/profiles.json';
-import { PROFILES, hasCharacterMap, hasReadings, profileOf, writingSystemsOf } from './profiles';
+import { PROFILES, folds, hasCharacterMap, hasReadings, profileOf, writingSystemsOf } from './profiles';
 
 // docs/contracts/languages/profiles.json: one core definition per language
 // (#199); the Go table (server/internal/lang/profile.go) reads the same file.
@@ -42,5 +42,22 @@ describe('docs/contracts/languages/profiles.json', () => {
 			false,
 			false
 		]);
+	});
+
+	it('Russian: stress is its reading, written in the word, so the Display tab stays Han-only (#709)', () => {
+		expect(profileOf('ru-RU').readings).toEqual(['stress']);
+		expect([hasReadings('ru'), hasReadings('ru-RU')]).toEqual([false, false]);
+	});
+
+	it('folding: German umlauts, Russian stress and ё; nothing else (#709)', () => {
+		expect([folds('de-AT', 'umlauts'), folds('de', 'yo'), folds('ru', 'stress'), folds('RU_ru', 'yo')]).toEqual([
+			true,
+			false,
+			true,
+			true
+		]);
+		expect([folds('ru', 'umlauts'), folds('es', 'stress'), folds(null, 'yo'), folds(undefined, 'umlauts')]).toEqual(
+			[false, false, false, false]
+		);
 	});
 });

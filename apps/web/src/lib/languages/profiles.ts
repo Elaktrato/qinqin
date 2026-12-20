@@ -10,6 +10,13 @@ import type { StudyCardKind } from '#lib/studycore/types.ts';
 
 export type Script = 'han' | 'latin' | 'other';
 export type PracticeMode = 'decks' | 'levels' | 'characterMap';
+/**
+ * How typed answers and search queries match besides case (#709, docs/contracts/languages/stress.json): `umlauts`
+ * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other).
+ */
+export type Folding = 'umlauts' | 'stress' | 'yo';
+/** Where a noun's gender comes from for the gender aids: `article` (German's article reading), or none. */
+export type GenderAid = 'article' | '';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -30,6 +37,14 @@ export interface LanguageProfile {
 	practiceModes: readonly PracticeMode[];
 	/** The scripts the writing-system trainer teaches (#204): ids of its script data. Empty: the trainer does not appear. */
 	writingSystems: readonly string[];
+	/** How typed answers and search queries match besides case (#709). */
+	folding: readonly Folding[];
+	/** The gender aids' source: gender colours, the articles drill, the article on a reverse card (#709). */
+	genderAid: GenderAid;
+	/** The Reader reads whole words (dictionary segmentation or a shipped lemmatizer table): word counts, uploads. */
+	wordCounts: boolean;
+	/** The translation exercises' AI review is written for the language. */
+	translation: boolean;
 }
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
@@ -69,7 +84,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 			'speaking'
 		],
 		practiceModes: ALL_PRACTICE,
-		writingSystems: ['bopomofo']
+		writingSystems: ['bopomofo'],
+		folding: [],
+		genderAid: '',
+		wordCounts: true,
+		translation: true
 	},
 	{
 		code: 'ja',
@@ -83,7 +102,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: ['vocab', 'sentence', 'writing', 'reverse', 'cloze', 'read', 'listening', 'dictation', 'speaking'],
 		practiceModes: ALL_PRACTICE,
-		writingSystems: ['hiragana', 'katakana']
+		writingSystems: ['hiragana', 'katakana'],
+		folding: [],
+		genderAid: '',
+		wordCounts: true,
+		translation: true
 	},
 	{
 		code: 'es',
@@ -97,7 +120,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: []
+		writingSystems: [],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false
 	},
 	{
 		code: 'de',
@@ -111,7 +138,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: []
+		writingSystems: [],
+		folding: ['umlauts'],
+		genderAid: 'article',
+		wordCounts: true,
+		translation: true
 	},
 	{
 		code: 'ko',
@@ -125,12 +156,16 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: ['hangul']
+		writingSystems: ['hangul'],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false
 	},
 	{
 		code: 'ru',
 		script: 'other',
-		readings: [],
+		readings: ['stress'],
 		romanisations: [],
 		segmentation: 'spaces',
 		tones: false,
@@ -139,7 +174,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: ['cyrillic']
+		writingSystems: ['cyrillic'],
+		folding: ['stress', 'yo'],
+		genderAid: '',
+		wordCounts: false,
+		translation: false
 	},
 	{
 		code: '*',
@@ -153,7 +192,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		variants: false,
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
-		writingSystems: []
+		writingSystems: [],
+		folding: [],
+		genderAid: '',
+		wordCounts: false,
+		translation: false
 	}
 ];
 
@@ -175,7 +218,21 @@ export function writingSystemsOf(code: string): readonly string[] {
 	return profileOf(code).writingSystems;
 }
 
-/** hasReadings: entries carry a reading system (pinyin, kana), so the reader's Display tab applies: `readings`. */
+/**
+ * The reading types written in the word itself, not over it (plan ruling 8.4): Russian stress (молоко́). The Reader's
+ * Display tab (ruby, its size, the Han fonts) is not theirs; Russian's own display comes with the stress reading (R7).
+ */
+const IN_WORD_READINGS: ReadonlySet<string> = new Set(['stress']);
+
+/**
+ * hasReadings: entries carry a reading system drawn over the text (pinyin, kana), so the reader's Display tab
+ * applies: `readings`, without the readings written in the word (stress).
+ */
 export function hasReadings(code: string): boolean {
-	return profileOf(code).readings.length > 0;
+	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r));
+}
+
+/** folds: the language matches typed answers and search queries with `folding` (#709). */
+export function folds(code: string | null | undefined, folding: Folding): boolean {
+	return profileOf(code ?? '').folding.includes(folding);
 }
