@@ -1,0 +1,126 @@
+package lang
+
+import (
+	"strings"
+	"unicode"
+
+	"golang.org/x/text/unicode/norm"
+)
+
+// Russian stress marks (#709, docs/contracts/languages/stress.json; plan
+// ruling 8.4): the stressed form is Russian's reading, written in the word
+// with a combining acute (U+0301) after the stressed vowel. Search and typed
+// answers ignore the marks and take е for ё (FoldPlain). The web port is
+// apps/web/src/lib/languages/stress.ts.
+
+const (
+	acute = '\u0301' // the stress mark
+	grave = '\u0300' // secondary stress in some sources
+)
+
+// russianVowels are the vowels a stress mark may follow.
+const russianVowels = "аеёиоуыэюяАЕЁИОУЫЭЮЯ"
+
+func isRussianVowel(r rune) bool { return strings.ContainsRune(russianVowels, r) }
+
+// inWord: the runes a word of MarkStress is made of.
+func inWord(r rune) bool {
+	return unicode.IsLetter(r) || unicode.Is(unicode.Mn, r) || r == '\'' || r == '-'
+}
+
+// MarkStress writes a source's stress notation as marks: an apostrophe
+// after the stressed vowel (OpenRussian's молоко') becomes U+0301 after it,
+// and a mark already given counts the same. Per word, a word of one vowel
+// and ё get no mark (ё is always stressed), two marks stay (variant
+// stress), and a vowel marked twice gets one. An apostrophe after anything
+// but a vowel stays (д'Артаньян). The result is NFC.
+func MarkStress(s string) string {
+	runes := []rune(norm.NFC.String(s))
+	var b strings.Builder
+	for i := 0; i < len(runes); {
+		if !inWord(runes[i]) {
+			b.WriteRune(runes[i])
+			i++
+			continue
+		}
+		j := i
+		for j < len(runes) && inWord(runes[j]) {
+			j++
+		}
+		markWord(&b, runes[i:j])
+		i = j
+	}
+	return b.String()
+}
+
+// markWord writes one word of MarkStress.
+func markWord(b *strings.Builder, word []rune) {
+	out := make([]rune, 0, len(word))
+	marked := map[int]bool{} // index in out of a marked vowel
+	vowels := 0
+	last := -1 // the index in out of the vowel the next mark would follow
+	for _, r := range word {
+		switch {
+		case (r == '\'' || r == acute) && last >= 0:
+			marked[last] = true
+		case unicode.Is(unicode.Mn, r):
+			out = append(out, r) // another mark of the letter before
+		default:
+			last = -1
+			if isRussianVowel(r) {
+				vowels++
+				last = len(out)
+			}
+			out = append(out, r)
+		}
+	}
+	for i, r := range out {
+		b.WriteRune(r)
+		if marked[i] && vowels > 1 && r != 'ё' && r != 'Ё' {
+			b.WriteRune(acute)
+		}
+	}
+}
+
+// StripStress removes the stress marks: U+0301 and U+0300 on a Cyrillic
+// letter, also inside a composed letter (ѐ is е). ё and й stay; marks on
+// another script stay (café). The result is NFC.
+func StripStress(s string) string {
+	var b strings.Builder
+	base := rune(-1)
+	for _, r := range norm.NFD.String(s) {
+		if r == acute || r == grave {
+			if base >= 0 && unicode.Is(unicode.Cyrillic, base) {
+				continue
+			}
+		} else if !unicode.Is(unicode.Mn, r) {
+			base = r
+		}
+		b.WriteRune(r)
+	}
+	return norm.NFC.String(b.String())
+}
+
+// FoldStressYo is what Russian search and typed answers compare: the stress
+// marks stripped and ё written е (Ё as Е). Case is unchanged.
+func FoldStressYo(s string) string {
+	return foldYo(StripStress(s))
+}
+
+var yoReplacer = strings.NewReplacer("ё", "е", "Ё", "Е")
+
+func foldYo(s string) string { return yoReplacer.Replace(s) }
+
+// FoldPlain folds s as language's profile says (Profile.Folding): stress
+// marks stripped (FoldStress), ё as е (FoldYo). A language without them
+// (German: its umlauts are other spellings, WrittenSpellings) is unchanged.
+func FoldPlain(language, s string) string {
+	p := ProfileOf(language)
+	if p.Folds(FoldStress) {
+		s = StripStress(s)
+	}
+	if p.Folds(FoldYo) {
+		s = foldYo(s)
+	}
+	return s
+}

@@ -6,7 +6,7 @@ A workspace is one study space with its own language, decks, cards, study histor
 
 - The name is optional, unique per language ("Another workspace of this language already has that name"), at most 40 characters, and may not contain control or invisible characters (joiners and emoji tag sequences are allowed).
 - Without a name a workspace shows its language; several unnamed workspaces of one language are numbered ("Chinese", "Chinese 2").
-- The workspace menu, the phone drawer and Settings show a flag per language: China for `zh`, Japan for `ja`, Spain for `es`, Germany for `de`, a globe for every other language. A single unnamed workspace shows only its flag.
+- The workspace menu, the phone drawer and Settings show a flag per language: China for `zh`, Japan for `ja`, Spain for `es`, Germany for `de`, the letter Я for Russian (`ru`: a letter, not a state flag, since Russian is spoken in many countries), a globe for every other language. A single unnamed workspace shows only its flag.
 
 ## Default workspaces
 
@@ -34,7 +34,8 @@ Settings → Workspaces (`/settings?tab=workspaces`) lists your workspaces in yo
 
 - The **Characters** tab of Stats (the mastery map), character level sessions, the radical and part lookup and stroke order exist only in Chinese and Japanese workspaces.
 - **Tone** cards are only offered in Chinese workspaces.
-- The **Reader** takes Chinese and Japanese books; its import sources are matched to the workspace language: Aozora Bunko for Japanese, Project Gutenberg for Chinese and Japanese texts (see [Reader](Reader)).
+- The **Reader** takes Chinese, Japanese and German books; its import sources are matched to the workspace language: Aozora Bunko for Japanese, Project Gutenberg for Chinese, Japanese and German texts (see [Reader](Reader)). The server already lists Project Gutenberg's Russian works for the Reader's coming Russian support.
+- **Russian** (`ru`) has its meanings in English or German, from the dictionaries installed (each dictionary is one language pair; the meanings in your interface language come first, then English). Search ignores stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), and so do typed answers on cards: stress is never typed, е is right for ё, and the card then shows the word with its ё. A transliteration in Latin letters is never an answer.
 - **Starter decks** need a frequency list for the language, **level decks** and level badges a level list, and **Grammar** a grammar pack ([Grammar lessons](Grammar-lessons)). Which of these exist depends on what the administrator installed; the Sources page lists them.
 
 ## For client implementers
