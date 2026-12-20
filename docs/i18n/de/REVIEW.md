@@ -56,6 +56,18 @@ again by both. **Agent reviews only; no person has reviewed these strings.** App
   and `mail.inactiveDisabled` now say „gesperrt“ like the user list, its filter and the sign-in error („entsperren“
   for the way back). Not reviewed by a person.
 
+## Russische Tabellen und Wörter ohne Bedeutung (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-German reviewer agents (`claude -p --effort high`, no tools; a teacher and UI editor from Hamburg, a translator
+who teaches Russian at a Volkshochschule in Vienna). **Agent reviews only; no person has reviewed these strings.**
+Applied: `entry.inflection.tense.pastPlain` „Präteritum“ instead of „Vergangenheit“ (both: the Latin terms of the other
+captions, the term German grammars of Russian use; in Austrian school grammar „Vergangenheit“ is the Perfekt);
+`entry.senses.noMeaning` „Noch keine Bedeutung auf {language} vorhanden.“ (a verb, so the note does not read cut off;
+the language name is always the primary one, „Deutsch“, never „Österreichisches Deutsch“). Kept: „Instrumental“,
+„Präpositiv“ (more common in textbooks than „Präpositional“ or „Lokativ“), „Kurzform“, „Maskulinum“, „Femininum“,
+„Neutrum“, „Futur“. The Russian teacher agents of #710 read the labels too and agreed.
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362
 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and Say

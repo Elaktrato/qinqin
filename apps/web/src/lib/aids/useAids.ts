@@ -23,7 +23,7 @@ export interface VisualAidsView {
 	/** The colours of der, die and das for the painted theme (#429); null outside an app. */
 	readonly genderColors: Record<Article, string> | null;
 	/** The colours of the four German cases for the painted theme (#429); null outside an app. */
-	readonly caseColors: Record<Case, string> | null;
+	readonly caseColors: Readonly<Partial<Record<Case, string>>> | null;
 	/** The session's picture cache, or null without a session. */
 	readonly pictures: PictureCache | null;
 	/** The session's pitch-accent cache (#281), or null without a session. */
@@ -55,7 +55,7 @@ export function useVisualAids(): VisualAidsView {
 			const current = app.theme.current;
 			return genderColors((app.theme.themeOf(current.theme) ?? fallbackTheme(current.slot)).colors);
 		},
-		get caseColors(): Record<Case, string> | null {
+		get caseColors(): Readonly<Partial<Record<Case, string>>> | null {
 			if (!app) return null;
 			const current = app.theme.current;
 			return caseColors((app.theme.themeOf(current.theme) ?? fallbackTheme(current.slot)).colors);

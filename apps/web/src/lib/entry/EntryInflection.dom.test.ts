@@ -44,6 +44,36 @@ describe('EntryInflection', () => {
 		expect(text).toContain('Perfect with sein');
 	});
 
+	it('draws a Russian adjective with gender columns and its short forms (#710)', () => {
+		const ctx = testContext();
+		render(EntryInflection, { props: { attrs: attrsOf('хороший'), language: 'ru' }, context: ctx.context });
+		const table = screen.getByRole('table', { name: 'Declension' });
+		const rows = within(table).getAllByRole('row');
+		const cells = (r: HTMLElement): string =>
+			[...r.querySelectorAll('th, td')].map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()).join(' | ');
+		expect(rows.map(cells)[0]).toBe('Case | Masculine | Feminine | Neuter | Plural');
+		expect(rows.map(cells)).toContain('Instrumental | хоро́шим | хоро́шей / хоро́шею | хоро́шим | хоро́шими');
+		expect(rows.map(cells).at(-1)).toBe('Short form | хоро́ш | хороша́ | хорошо́ | хороши́');
+		expect(within(table).getByText('хоро́шею').getAttribute('lang')).toBe('ru');
+		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+		expect(text).toContain('Comparative лу́чше');
+	});
+
+	it('draws a Russian verb with Russian pronouns, its future and its past by gender (#710)', () => {
+		const ctx = testContext();
+		render(EntryInflection, { props: { attrs: attrsOf('сказать'), language: 'ru' }, context: ctx.context });
+		const future = screen.getByRole('table', { name: 'Future' });
+		expect(within(future).getByRole('rowheader', { name: 'ты' })).toBeTruthy();
+		const past = screen.getByRole('table', { name: 'Past' });
+		const rows = within(past)
+			.getAllByRole('row')
+			.map((r) => [...r.querySelectorAll('th, td')].map((c) => (c.textContent ?? '').trim()).join(' | '));
+		expect(rows).toEqual(['он | сказа́л', 'она́ | сказа́ла', 'оно́ | сказа́ло', 'они́ | сказа́ли']);
+		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+		expect(text).toContain('Imperative скажи́ (ты) · скажи́те (вы)');
+		expect(screen.queryByRole('table', { name: 'Simple past (Präteritum)' })).toBeNull();
+	});
+
 	it('draws nothing without a table', () => {
 		const ctx = testContext();
 		render(EntryInflection, { props: { attrs: { strokes: '5' }, language: 'de' }, context: ctx.context });
