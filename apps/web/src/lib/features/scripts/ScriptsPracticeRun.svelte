@@ -21,6 +21,9 @@
 	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
 	import { canWrite, MODES } from './types';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 
 	let {
 		system,
@@ -41,6 +44,9 @@
 	);
 	let given = $state('');
 	let typed = $state('');
+	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard of the Type mode (#712): offered where the system's language has one.
+	const keyboard = useScreenKeyboard(() => system.language);
 	let showKey = $state(false);
 
 	const q = $derived(run.done ? null : run.questions[run.index]);
@@ -112,6 +118,15 @@
 		else if (typed.trim() !== '') answer(typed);
 	}
 </script>
+
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
 
 <div class="run">
 	{#if modeTabs.length > 1}
@@ -202,7 +217,13 @@
 					autocapitalize="off"
 					spellcheck={false}
 					{onkeydown}
+					bind:element={field}
+					inputmode={keyboard.inputMode}
+					end={keyboard.offered && !run.answered ? keyboardToggle : undefined}
 				/>
+				{#if keyboard.on && !run.answered}
+					<AnswerKeyboard {keyboard} target={field} />
+				{/if}
 				{#if q.key}
 					{#if showKey}
 						<p class="hint">{t('scripts.run.keyHint', { key: q.key })}</p>

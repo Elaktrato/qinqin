@@ -11,6 +11,19 @@ can read as the meaning of the word 日本語). Kept: 造格（5格）, 前置�
 agreed. Open: the shared genitive label 属格（2格） is the German grammars' term; Japanese textbooks of Russian say
 生格. A Russian word page that names its cases per language is the word-page item (#721).
 
+## 画面キーボード (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its フォネティック key, and the names of its space bar and backspace key),
+read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `name` 「{language}キーボード」 instead of 「{language}のキーボード」 (the usual compound for a keyboard layout).
+- OK from both: `show` 「画面キーボード」 (a noun, one name for both states of the toggle) and `phonetic` 「フォネティック」
+  (as the Cyrillic trainer; both: never abbreviate, never break inside the word). The first phone shot broke it over
+  two lines; the key now takes the width of its word on one line.
+- Not applied: R1 asked for スペース and 削除 for the screen-reader names of the space bar and backspace key; R2 had
+  "Space" and "Backspace" OK as the shortcut screen names the same keys (`app.shortcuts.key.space`, `.backspace`), and
+  screen readers say スペース and バックスペース for them. Kept for one name per key across the app.
+
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice and Settings, About and licences, App updates)
 were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools, each told to review as
@@ -763,7 +776,6 @@ read by two native-Japanese teacher agents ("Sato", "Tanaka"). No must-fix. Appl
 - Not applied: `study.practice.count` 「対象：カード#枚」 (Tanaka, nit); `study.session.emptyText` final 「。」 (Sato, nit,
   outside #303: left for a catalogue sweep).
 
-
 ## Card browser (2026-11-30, #305)
 
 The 121 new keys of the card browser, read by two native-Japanese teacher agents ("Sato", "Tanaka"). Applied
@@ -786,7 +798,6 @@ The 121 new keys of the card browser, read by two native-Japanese teacher agents
 - Not applied (one reviewer only, nits): `linkHint` 中黒 (Sato); `title`/`flashcards.title.cards`/`listLabel`
   カード一覧, `basesLoading` 項目#件…, `count` …を表示 (Tanaka).
 - New with the #303 merge: `bulk.cram` このカードを集中練習 (#303's term).
-
 
 ## Multiple daily goals (2026-11-30, #162)
 
