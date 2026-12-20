@@ -43,7 +43,7 @@ var sourceInfo = map[string]struct {
 }{
 	graded.SourceID: {"Graded readers", graded.Languages()},
 	"aozora":        {"Aozora Bunko", []string{"ja"}},
-	"gutenberg":     {"Project Gutenberg", []string{"zh", "ja", "de"}},
+	"gutenberg":     {"Project Gutenberg", []string{"zh", "ja", "de", "ru"}},
 }
 
 // source returns the source named by the {source} path value, or answers

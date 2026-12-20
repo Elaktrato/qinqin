@@ -58,6 +58,10 @@ describe('flagFor', () => {
 		expect(flagFor('JA')).toBe('jp');
 	});
 
+	it('gives Russian a letter badge, not a state flag (#709, plan ruling 8.8)', () => {
+		expect([flagFor('ru'), flagFor('ru-RU'), flagFor('RU_ua')]).toEqual(['ya', 'ya', 'ya']);
+	});
+
 	it('shows a globe for anything else', () => {
 		expect(flagFor('jp')).toBe('globe');
 		expect(flagFor('fr')).toBe('globe');

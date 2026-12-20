@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian: stress as a reading, folding in search and typed answers (contract 229)
+
+- **The `ru` profile** (`languages/profiles.json`, #709): `readings: ["stress"]`, the stressed form written in the word
+  with U+0301 (not over it: `hasReadings` and the Reader's Display tab stay with the readings drawn over the text).
+- **New profile members** in every profile: `folding` (`umlauts`, `stress`, `yo`), `genderAid` (`article` or empty),
+  `wordCounts` and `translation`. The German checks of the web app (typed answers, search spellings, gender colours,
+  the articles drill, the article on a reverse card, word counts, the Reader's upload language, translation
+  exercises) read them; German behaves as before.
+- **Stress marks** (new `languages/stress.json`): `mark` (a source's apostrophe as U+0301; no mark on ё or a word of
+  one vowel; two marks kept), `strip`, `fold` (no marks, ё as е).
+- **Russian search** (`offline/search.json`, new `ru` cases): `GET /api/search` and the device's search ignore stress
+  marks and take е and ё as each other (`еще` finds ещё, `молоко́` finds молоко); a reading's plain form and the plain
+  query are folded the same way.
+- **Typed answers** (new `cards/typed-answers.json`): in Russian a typed answer needs no stress marks, е is right for
+  ё and ё for е, and no Latin transliteration is an answer; the card shows the answer as written.
+- **Project Gutenberg** lists Russian works for a Russian workspace (`GET /api/library/sources` languages).
+
 ## German inflection tables and case colours (contract 228)
 
 - **Inflection tables** (new `inflection/`, fixture `tables.json`): a dictionary entry's attrs `declension`,
