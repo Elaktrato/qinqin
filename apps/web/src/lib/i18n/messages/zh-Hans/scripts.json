@@ -74,6 +74,7 @@
 	"scripts.run.finish": "完成",
 	"scripts.run.gloss": "意思：{gloss}",
 	"scripts.run.keyHint": "按键：{key}",
+	"scripts.run.keyUs": "按键名称以美式键盘为准。",
 	"scripts.run.keyVaries": "不同的音标布局把这个字母放在不同的键上，请查看你的键盘。",
 	"scripts.run.layout": "键盘",
 	"scripts.run.layout.phonetic": "音标（ЯВЕРТЫ）",

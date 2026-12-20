@@ -255,6 +255,8 @@
 				{#if hasKey}
 					{#if showKey}
 						<p class="hint">{keyShown}</p>
+						<!-- The keys are a US keyboard's (#711 review): a German one names some of them differently. -->
+						{#if phoneticLayout}<p class="hint keys">{t('scripts.run.keyUs')}</p>{/if}
 					{:else}
 						<Button variant="plain" onclick={() => (showKey = true)} data-testid="show-key">
 							{t('scripts.run.showKey')}
@@ -376,6 +378,10 @@
 			serif
 		);
 		font-style: italic;
+	}
+
+	.hint.keys {
+		font-size: var(--font-size-s);
 	}
 
 	.typed {

@@ -7,6 +7,7 @@
 	"scripts.mode.formsHint": "Sub line under the Italic practice mode.",
 	"scripts.rules.examples": "Heading in a reading rule's sheet above example words, each with a play button.",
 	"scripts.rules.title": "Section heading on the Russian alphabet page: rows that each open a short reading rule (stress, unstressed vowels, the signs).",
+	"scripts.run.keyUs": "Small line under 'Key: X' in the Russian Type mode: the key names are those of a US keyboard. A language whose keyboards name some keys differently may say how (German: Z and Y swapped, Ö, Ä, Ü, +, ^).",
 	"scripts.run.keyVaries": "Shown instead of 'Key: X' for the few letters (ё, ъ, ь, э, ю) that phonetic layouts place differently.",
 	"scripts.run.layout": "Label of a two-way choice of keyboard layout in the Type mode of the Russian alphabet trainer.",
 	"scripts.run.layout.phonetic": "The phonetic Russian keyboard layout; ЯВЕРТЫ is its name and stays in Cyrillic.",

@@ -74,6 +74,7 @@
 	"scripts.run.finish": "Terminar",
 	"scripts.run.gloss": "Significado: {gloss}",
 	"scripts.run.keyHint": "Tecla: {key}",
+	"scripts.run.keyUs": "Las teclas se nombran como en un teclado estadounidense.",
 	"scripts.run.keyVaries": "Los teclados fonéticos ponen esta letra en teclas distintas; mira cuál es en el tuyo.",
 	"scripts.run.layout": "Teclado",
 	"scripts.run.layout.phonetic": "Fonético (ЯВЕРТЫ)",

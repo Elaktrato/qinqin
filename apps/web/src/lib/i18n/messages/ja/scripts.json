@@ -74,6 +74,7 @@
 	"scripts.run.finish": "終了",
 	"scripts.run.gloss": "意味：{gloss}",
 	"scripts.run.keyHint": "キー：{key}",
+	"scripts.run.keyUs": "キー名はUS配列のものです（JIS配列では [→@、]→[、'→:）。",
 	"scripts.run.keyVaries": "この文字のキーは、フォネティック配列の種類によって異なります。お使いのキーボードで確認してください。",
 	"scripts.run.layout": "キー配列",
 	"scripts.run.layout.phonetic": "フォネティック（ЯВЕРТЫ）",

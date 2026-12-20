@@ -74,6 +74,7 @@
 	"scripts.run.finish": "Beenden",
 	"scripts.run.gloss": "Bedeutung: {gloss}",
 	"scripts.run.keyHint": "Taste: {key}",
+	"scripts.run.keyUs": "Die Tasten sind wie auf einer US-Tastatur benannt. Auf einer deutschen Tastatur gilt: Z → Y, Y → Z, ; → Ö, ' → Ä, [ → Ü, ] → +, ` → ^.",
 	"scripts.run.keyVaries": "Je nach phonetischer Tastatur liegt dieser Buchstabe auf einer anderen Taste. Schau auf deiner nach.",
 	"scripts.run.layout": "Tastatur",
 	"scripts.run.layout.phonetic": "Phonetisch (ЯВЕРТЫ)",

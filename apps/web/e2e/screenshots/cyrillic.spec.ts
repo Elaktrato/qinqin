@@ -26,8 +26,8 @@ const SCREENS: Screen[] = [
 		name: 'letter',
 		path: '/scripts/cyrillic',
 		act: async (page) => {
-			// Т, the twentieth letter: its italic form looks like m.
-			await page.locator('button.cell').nth(19).click();
+			// Т: its italic form looks like m. A cell's name starts with its letter in every language ("Т, t, …", "Т、t、…").
+			await page.locator('button.cell[aria-label^="Т"]').click();
 			await expect(page.getByRole('dialog').locator('.italic')).toBeVisible();
 		}
 	},
@@ -54,7 +54,7 @@ const SCREENS: Screen[] = [
 			await page.getByRole('radiogroup').getByRole('radio').nth(1).click();
 			await expect(page.getByRole('radiogroup').getByRole('radio').nth(1)).toBeChecked();
 			await page.getByTestId('show-key').click();
-			await expect(page.locator('.typed .hint')).toBeVisible();
+			await expect(page.locator('.typed .hint.keys')).toBeVisible();
 		}
 	}
 ];

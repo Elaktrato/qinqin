@@ -74,6 +74,7 @@
 	"scripts.run.finish": "Finish",
 	"scripts.run.gloss": "Meaning: {gloss}",
 	"scripts.run.keyHint": "Key: {key}",
+	"scripts.run.keyUs": "Keys are named as on a US keyboard.",
 	"scripts.run.keyVaries": "Phonetic layouts put this letter on different keys; check yours.",
 	"scripts.run.layout": "Keyboard",
 	"scripts.run.layout.phonetic": "Phonetic (ЯВЕРТЫ)",

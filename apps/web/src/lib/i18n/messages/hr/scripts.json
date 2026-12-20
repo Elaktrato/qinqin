@@ -74,6 +74,7 @@
 	"scripts.run.finish": "Završi",
 	"scripts.run.gloss": "Značenje: {gloss}",
 	"scripts.run.keyHint": "Tipka: {key}",
+	"scripts.run.keyUs": "Tipke su označene kao na američkoj (US) tipkovnici.",
 	"scripts.run.keyVaries": "Fonetski rasporedi stavljaju ovo slovo na različite tipke; provjeri na svojoj.",
 	"scripts.run.layout": "Tipkovnica",
 	"scripts.run.layout.phonetic": "Fonetska (ЯВЕРТЫ)",

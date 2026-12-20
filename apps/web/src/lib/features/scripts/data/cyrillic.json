@@ -62,15 +62,14 @@
 					"phonetic": "G",
 					"note": {
 						"en": "Sounds like g in go, never like g in gem.",
-						"de": "Klingt wie g in gut, nie wie g in Garage."
+						"de": "Klingt immer wie g in gut, auch vor e und i (nie wie in Genie)."
 					},
 					"italic": {
-						"en": "Italic and handwriting: looks like a backward s (ƨ).",
-						"de": "Kursiv und handschriftlich: wie ein spiegelverkehrtes s (ƨ)."
+						"en": "Italic: a slanted г; in handwriting it often looks like a backward s (ƨ).",
+						"de": "Kursiv: ein schräges г; handschriftlich oft wie ein spiegelverkehrtes s (ƨ)."
 					},
 					"italicLike": [
-						"с",
-						"з"
+						"р"
 					]
 				},
 				{
@@ -85,8 +84,7 @@
 						"de": "Kursiv: wie ∂; handschriftlich oft wie ein lateinisches g."
 					},
 					"italicLike": [
-						"б",
-						"г"
+						"б"
 					]
 				},
 				{
@@ -121,7 +119,7 @@
 					"phonetic": "V",
 					"note": {
 						"en": "Like s in pleasure, but with the tongue further back; it is always hard.",
-						"de": "Wie g in Garage, aber mit der Zunge weiter hinten; immer hart."
+						"de": "Wie g in Etage, aber mit der Zunge weiter hinten; immer hart."
 					}
 				},
 				{
@@ -144,8 +142,8 @@
 					"key": "B",
 					"phonetic": "I",
 					"note": {
-						"en": "Sounds like ee in meet and softens the consonant before it.",
-						"de": "Klingt wie ie in Liebe und macht den Konsonanten davor weich."
+						"en": "Sounds like ee in meet and softens the consonant before it (except ж, ш and ц, which are always hard).",
+						"de": "Klingt wie ie in Liebe und macht den Konsonanten davor weich (außer ж, ш und ц, die immer hart sind)."
 					},
 					"italic": {
 						"en": "Italic and handwriting: looks like a Latin u.",
@@ -192,7 +190,7 @@
 					"phonetic": "L",
 					"note": {
 						"en": "Hard л is a dark l, as in full; soft ль is light, as in leaf, with the middle of the tongue raised.",
-						"de": "Hartes л ist ein dunkles l wie im Englischen full; weiches ль ist hell wie in Lied, mit angehobener Zungenmitte."
+						"de": "Hartes л ist dunkel: sprich l und hebe dabei den hinteren Zungenrücken wie bei u (wie im Englischen full); weiches ль ist hell wie in Lied, mit angehobener Zungenmitte."
 					},
 					"italic": {
 						"en": "Italic and handwriting: like the upright л, with a hook at the left foot.",
@@ -231,8 +229,8 @@
 					"key": "J",
 					"phonetic": "O",
 					"note": {
-						"en": "Stressed, it sounds like o in more (without the r), never like o in go; unstressed, it sounds like а.",
-						"de": "Betont klingt es wie o in Sonne; unbetont klingt es wie а."
+						"en": "Stressed, it sounds like o in more (without the r), never like o in go; unstressed, it sounds like а or a weak ə (see “Unstressed о and а”).",
+						"de": "Betont klingt es wie o in Sonne; unbetont wie а oder ein schwaches ə (siehe „Unbetontes о und а“)."
 					}
 				},
 				{
@@ -365,8 +363,8 @@
 					"key": "I",
 					"phonetic": "[",
 					"note": {
-						"en": "Sounds like sh in shop, and is always hard.",
-						"de": "Klingt wie sch in Schule und ist immer hart."
+						"en": "Like sh in shop, but with the tongue further back; it is always hard.",
+						"de": "Wie sch in Schule, aber mit der Zunge weiter hinten; immer hart."
 					},
 					"italic": {
 						"en": "Italic and handwriting: looks like a Latin w.",
@@ -439,8 +437,8 @@
 					"group": "vowel",
 					"key": "'",
 					"note": {
-						"en": "Sounds like e in met; it is found mostly at the start of words, as in э́то and эта́ж.",
-						"de": "Klingt wie e in Bett; es steht meist am Wortanfang, wie in э́то und эта́ж."
+						"en": "Sounds like e in met; it is found mostly at the start of words, as in э́то and э́хо.",
+						"de": "Klingt wie e in Bett; es steht meist am Wortanfang, wie in э́то und э́хо."
 					}
 				},
 				{
@@ -591,6 +589,10 @@
 					"gloss": {
 						"en": "thank you",
 						"de": "danke"
+					},
+					"note": {
+						"en": "The final о is unstressed and weak: [spasʲíbə].",
+						"de": "s wie in Wasser, nicht schp; das о am Ende ist unbetont und schwach: [spasʲíbə]."
 					}
 				},
 				{
@@ -733,6 +735,10 @@
 					"gloss": {
 						"en": "chair",
 						"de": "Stuhl"
+					},
+					"note": {
+						"en": "Close to English stool, but shorter: [stul].",
+						"de": "s wie in Wasser, nicht sch wie in Stuhl: [stul]."
 					}
 				},
 				{
@@ -1049,12 +1055,16 @@
 					}
 				},
 				{
-					"text": "фото",
-					"stressed": "фо́то",
-					"roman": "fóto",
+					"text": "ключ",
+					"stressed": "ключ",
+					"roman": "klyuch",
 					"gloss": {
-						"en": "photo",
-						"de": "Foto"
+						"en": "key",
+						"de": "Schlüssel"
+					},
+					"note": {
+						"en": "ю makes л soft: [klʲuch].",
+						"de": "ю macht л weich: [klʲutsch]."
 					}
 				},
 				{
@@ -1088,8 +1098,8 @@
 					"stressed": "ёлка",
 					"roman": "yólka",
 					"gloss": {
-						"en": "Christmas tree; spruce",
-						"de": "Weihnachtsbaum; Fichte"
+						"en": "New Year tree (Christmas tree); spruce",
+						"de": "Neujahrsbaum (Weihnachtsbaum); Fichte"
 					},
 					"note": {
 						"en": "ё is always stressed, so it needs no mark.",
@@ -1105,8 +1115,8 @@
 						"de": "noch"
 					},
 					"note": {
-						"en": "ё is always stressed, so it needs no mark; the е before it sounds like [yi].",
-						"de": "ё ist immer betont und braucht kein Zeichen; das е davor klingt wie [ji]."
+						"en": "ё is always stressed, so it needs no mark. The е sounds like [yi]; after щ, yo is just o, with no y sound.",
+						"de": "ё ist immer betont und braucht kein Zeichen. Das е klingt wie [ji]; nach щ ist yo nur o, ohne j."
 					}
 				},
 				{
@@ -1132,16 +1142,16 @@
 					}
 				},
 				{
-					"text": "ночь",
-					"stressed": "ночь",
-					"roman": "noch'",
+					"text": "мёд",
+					"stressed": "мёд",
+					"roman": "myod",
 					"gloss": {
-						"en": "night",
-						"de": "Nacht"
+						"en": "honey",
+						"de": "Honig"
 					},
 					"note": {
-						"en": "After ч, ь changes nothing in the sound; it is only spelling.",
-						"de": "Nach ч ändert ь nichts am Klang; es ist nur Schreibung."
+						"en": "ё softens м, and the final д sounds like т: [mʲot].",
+						"de": "ё macht м weich, und das д am Ende klingt wie т: [mʲot]."
 					}
 				},
 				{
@@ -1381,14 +1391,15 @@
 						"de": "Umschrift"
 					},
 					"text": {
-						"en": "Latin letters follow English: kh is ch in Scottish loch, zh is s in pleasure, ts as in cats, shch is a long soft sh. y is y in yes, except in words like ty, where it is ы (written ɨ in the chart and syllables). ' stands for ь, \" for ъ. In [brackets], ʲ marks a soft consonant (not an extra y), ə is the weak a in about, and the accent marks the stress.",
-						"de": "Die Umschrift folgt dem Englischen: v = w, z = stimmhaftes s (nie wie deutsches z), s = stimmloses s wie ss, ts = deutsches z, zh = g in Garage, kh = ch in Bach, ch = tsch, sh = sch, shch = langes weiches sch. y = j, außer in Wörtern wie ty: dort ist es ы (in der Tabelle und in Silben ɨ). ' steht für ь, \" für ъ. In [Klammern] gilt dasselbe, aber mit j, w, sch, tsch; ʲ = weicher Konsonant (kein eigenes j), ə = schwaches e wie in bitte, der Akzent zeigt die Betonung."
+						"en": "Latin letters follow English: kh is ch in Scottish loch, zh is s in pleasure, ts as in cats, shch is a long soft sh. Vowels are read as in the chart, never as in English spelling: a as in father, e as in met, i as in meet, o as in more, u as oo in boot, never as in bus (муж [mush], авто́бус [aftóbus]). y is y in yes. Right after a consonant, ya, yo and yu only show that the consonant is soft (myáso), and y on its own is ы (ty, syr; written ɨ in the chart, the syllables and [brackets]). ' stands for ь, \" for ъ. In [brackets], ʲ marks a soft consonant (not an extra y), ə is the weak a in about, and the accent marks the stress.",
+						"de": "Die Umschrift folgt dem Englischen: v = w, z = stimmhaftes s (nie wie deutsches z), s = stimmloses s wie ss, auch am Wortanfang vor t und p (stol, spasíbo: wie st und sp in Last und Wespe, nie scht oder schp wie in Stuhl), ts = deutsches z, zh = g in Etage, kh = ch in Bach, ch = tsch, sh = sch, shch = langes weiches sch. y = j. Direkt nach einem Konsonanten zeigen ya, yo und yu nur, dass er weich ist (myáso), und y allein ist ы (ty, syr; in der Tabelle, in Silben und in [Klammern] ɨ). ' steht für ь, \" für ъ. In [Klammern] stehen dieselben Zeichen, aber eingedeutscht: j statt y, w statt v, sch statt sh, tsch statt ch; z, s, zh, kh und ts bleiben. ʲ = weicher Konsonant (kein eigenes j), ə = schwaches e wie in bitte, der Akzent zeigt die Betonung."
 					},
 					"examples": [
 						"хлеб",
 						"жена́",
 						"цирк",
-						"чай"
+						"чай",
+						"стол"
 					]
 				},
 				{
@@ -1466,8 +1477,8 @@
 						"de": "Harte und weiche Konsonanten"
 					},
 					"text": {
-						"en": "Most consonants have a hard and a soft form. The letter after a consonant shows which: а, о, у, ы, э follow a hard one; я, ё, ю, и, е follow a soft one (ма and мя, мы and ми). A soft consonant is said with the middle of the tongue raised, as if saying y at the same time, not after it. Some consonants never change: see “Always hard, always soft”.",
-						"de": "Die meisten Konsonanten haben eine harte und eine weiche Form. Der Buchstabe danach zeigt welche: nach а, о, у, ы, э steht ein harter, nach я, ё, ю, и, е ein weicher (ма und мя, мы und ми). Einen weichen Konsonanten spricht man mit angehobener Zungenmitte, als spräche man gleichzeitig ein j, nicht danach. Manche Konsonanten ändern sich nie: siehe „Immer hart, immer weich“."
+						"en": "Most consonants have a hard and a soft form. The letter after a consonant shows which: а, о, у, ы, э follow a hard one; я, ё, ю, и, е follow a soft one (ма and мя, мы and ми); ь after a consonant also makes it soft (мать). A soft consonant is said with the middle of the tongue raised, as if saying y at the same time, not after it. Some consonants never change: see “Always hard, always soft”.",
+						"de": "Die meisten Konsonanten haben eine harte und eine weiche Form. Der Buchstabe danach zeigt, welche: nach а, о, у, ы, э steht ein harter, nach я, ё, ю, и, е ein weicher (ма und мя, мы und ми); auch ь nach einem Konsonanten macht ihn weich (мать). Einen weichen Konsonanten spricht man mit angehobener Zungenmitte, als spräche man gleichzeitig ein j, nicht danach. Manche Konsonanten ändern sich nie: siehe „Immer hart, immer weich“."
 					},
 					"examples": [
 						"мать",
@@ -1534,7 +1545,7 @@
 					},
 					"text": {
 						"en": "At the end of a word, б, в, г, д, ж and з sound like п, ф, к, т, ш and с: хлеб [khlʲep], друг [druk], муж [mush]. The same happens before any voiceless consonant: авто́бус [aftóbus].",
-						"de": "Am Wortende klingen б, в, г, д, ж und з wie п, ф, к, т, ш und с: хлеб [khlʲep], друг [druk], муж [musch]. Dasselbe passiert vor jedem stimmlosen Konsonanten: авто́бус [aftóbus]."
+						"de": "Am Wortende klingen б, в, г, д, ж und з wie п, ф, к, т, ш und с: хлеб [khlʲep], друг [druk], муж [musch]. Dasselbe passiert vor jedem stimmlosen Konsonanten: авто́бус [aftóbus]. Das kennst du aus dem Deutschen: Tag, Hund."
 					},
 					"examples": [
 						"хлеб",
