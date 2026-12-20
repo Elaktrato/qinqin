@@ -3,15 +3,17 @@ package main
 import (
 	"strings"
 	"unicode"
+
+	"qinqin/internal/lang"
 )
 
 // Stress marks. OpenRussian writes an apostrophe after the stressed vowel
 // (молоко'); the packs write the combining acute accent U+0301 after it
-// (молоко́), the way Russian textbooks print stress.
-//
-// This is a local copy of the stress rule of the Russian language
-// foundation (#709, R1): when its shared stress module lands, this file
-// goes and the tool uses that one.
+// (молоко́), the way Russian textbooks print stress. The conversion is the
+// shared stress module's (lang.MarkStress, #709, docs/contracts/languages/
+// stress.json); this file only drops the marks that module keeps as text (an
+// apostrophe after a consonant), counts what happens for REPORT.md, and
+// reads the export's own quirks (cleanForm, headword).
 const (
 	acute          = '\u0301'
 	sourceMark     = '\''
@@ -39,11 +41,11 @@ type stressStats struct {
 }
 
 // stressed converts one form in the source's notation (apostrophe after the
-// stressed vowel) to the packs' notation (U+0301 after it). A mark on ё, on
-// a word with one vowel (a space-separated part; a hyphenated compound is
-// one word), or after anything
-// but a vowel is dropped; ѝ is и with a mark. Two or more marks in one word
-// are kept (a compound's secondary stress, or variant stress).
+// stressed vowel) to the packs' notation (U+0301 after it) with
+// lang.MarkStress: a mark on ё or on a word of one vowel (a hyphenated
+// compound is one word, R1.5) goes, two or more marks in one word stay. An
+// apostrophe after anything but a vowel is dropped here (the export has no
+// д'Артаньян). Each mark is counted as MarkStress treats it.
 func stressed(src string, st *stressStats) string {
 	var b strings.Builder
 	runes := []rune(src)
@@ -59,16 +61,17 @@ func stressed(src string, st *stressStats) string {
 		switch {
 		case !isVowel(prev):
 			st.stray++
+			continue // dropped
 		case isYo(prev):
 			st.yoDropped++
 		case vowelsInPart(runes, i) <= 1:
 			st.oneVowel++
 		default:
-			b.WriteRune(acute)
 			st.marks++
 		}
+		b.WriteRune(r)
 	}
-	return b.String()
+	return lang.MarkStress(b.String())
 }
 
 // vowelsInPart counts the vowels of the word (the space-separated part) of

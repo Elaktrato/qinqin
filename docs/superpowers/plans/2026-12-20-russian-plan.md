@@ -430,8 +430,8 @@ free; R19, R20 last.
     (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
     German tense; teacher review (R2b `REVIEW.md`, round 3).
 17. **ru-words from the 2020 export, with the teacher review's fixes in an overrides file** (R2b, 2026-12-20). The
-    build converts the stress mechanically (a hyphenated compound is one word, so конфере́нц-за́л keeps both marks;
-    R1's stress module should treat compounds the same when the two are unified), leaves out forms the export marks
+    build converts the stress with R1's shared module (`lang.MarkStress`; a hyphenated compound is one word, R1.5,
+    so конфере́нц-за́л keeps both marks), leaves out forms the export marks
     rare (`*`) or that are not Russian letters (notes such as `_устар._`, Latin look-alikes), and reads the review's
     219 stress, ё and letter-case corrections and 102 removals (surnames, fragments, inflected forms, organisation
     names) from `server/tools/russianpacks/stress-overrides.tsv`. The review covered a 300-word sample and the 314
