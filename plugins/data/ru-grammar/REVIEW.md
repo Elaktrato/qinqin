@@ -1,17 +1,19 @@
 # Russian grammar explained in English: review notes (#714)
 
-`humanReviewed: false`. The 61 lessons of ≈ A1–A2 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers, not yet by a person**; the manifest's attribution and notice say so. The owner
 reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
 
 ## How it was made
 
-1. **Syllabus (the builder, 2026-12-20).** 61 grammar points in qinqin's own selection and order (31 at ≈ A1, 30 at
-   ≈ A2), each with a short content brief; no textbook, website or ТРКИ publication was used. ≈ B1 (about 30 more
-   points: чтобы, the conditional with бы, если, indirect questions with ли, carrying verbs нести/носить, prefixed
-   motion in full, себя and друг друга, кто-то/кто-нибудь, никто не, participles and gerunds to recognise, the passive)
-   follows in a later change.
-2. **Draft.** Sixteen chunks of four points were drafted by an AI model (Claude) with a writing guide: stress rules,
+1. **Syllabus (the builder, 2026-12-20).** 91 grammar points in qinqin's own selection and order (31 at ≈ A1, 30 at
+   ≈ A2, 30 at ≈ B1), each with a short content brief; no textbook, website or ТРКИ publication was used. ≈ A1–A2
+   came first (#762); ≈ B1 (чтобы, если and бы, ли and reported speech, the carrying verbs, more motion prefixes and
+   the prefixed pairs, себя and друг друга, -то/-нибудь, ни- and не́-, aspect with не and in the infinitive, the
+   passive with -ся, participles and verbal adverbs to recognise, the plural and numbers in all cases, time clauses,
+   cause and concession, more comparison, impersonal sentences, то, что and тот, кто, же and ведь) went through the
+   same process afterwards.
+2. **Draft.** Chunks of four points (sixteen for ≈ A1–A2, eight for ≈ B1) were drafted by an AI model (Claude) with a writing guide: stress rules,
    whole-word gaps whose wrong answers must be wrong, one or two contrast examples per lesson, the build's limits.
 3. **Dictionary check.** Every stressed word (examples, titles, summaries, patterns, explanations) was compared
    with the stressed forms of the OpenRussian export (`Badestrand/russian-dictionary` @ `50e210c`, CC BY-SA 4.0; used
@@ -29,14 +31,15 @@ reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
 6. **Applied and checked** by the builder: the build (`scripts/build-grammar-pack.mjs --pack ru`, including the
    stress rule of `checkStress`) after every round, and a new round of both teachers and the adjudicator on every
    chunk until a round had **no blocking point** (rounds 2 to 9; the A2 chunk with the instrumental and the pronouns
-   took nine).
+   took nine; the ≈ B1 chunks took 2 to 5).
 7. **Cross-check with the German pack.** `ru-grammar-de` was written from these lessons and reviewed again by the
    same teachers (as teachers of German speakers), who changed some Russian examples there. The adjudicator compared
    every difference: four were real problems here and took the German pack's Russian (`a1-pronouns-4`: the
    capital Вы gave the answer away against lower-case choices; `a1-numbers-7`: the gap now tests три я́блока;
    `a2-po-4`: по суббо́ту is a real construction, so it is no wrong answer; `a2-imperative-5`: Сади́ться! is a
    possible command), and one change here went the other way (the dash in Ива́н — врач?). The chunks with them had
-   another round each until no blocking point was left. The other differences are equally good choices and stay.
+   another round each until no blocking point was left. The other differences are equally good choices and stay; for ≈ B1 the adjudicator found no difference
+   with a blocking problem in either pack.
 
 ## Rounds
 
@@ -58,8 +61,16 @@ reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
 | a2-ehat-ezdit, a2-hodil-byl, a2-motion-prefixes, a2-short-adj | 6 | r1: 27 (12) / 0; r2: 15 (3) / 0; r3: 12 (3) / 0; r4: 12 (1) / 0; r5: 11 (1) / 0; r6: 6 (0) / 0 |
 | a2-comparative, a2-superlative, a2-kotoryi, a2-dates | 3 | r1: 27 (3) / 1; r2: 19 (4) / 1; r3: 7 (0) / 3 |
 | a2-time-expr | 3 | r1: 16 (0) / 0; r2: 8 (2) / 0; r3: 6 (0) / 1 |
+| b1-chtoby, b1-chtoby-want, b1-esli, b1-by-unreal | 2 | r1: 27 (4) / 1; r2: 12 (0) / 2 |
+| b1-by-wish, b1-li, b1-reported, b1-carry | 2 | r1: 25 (6) / 0; r2: 14 (0) / 1 |
+| b1-motion-prefixes-2, b1-motion-pairs, b1-sebya, b1-each-other | 5 | r1: 21 (6) / 1; r2: 17 (2) / 2; r3: 9 (3) / 2; r4: 6 (3) / 2; r5: 6 (0) / 2 |
+| b1-to-nibud, b1-ni-ne, b1-nekogo, b1-aspect-negation | 3 | r1: 23 (4) / 2; r2: 16 (3) / 2; r3: 11 (0) / 3 |
+| b1-aspect-infinitive, b1-passive-sya, b1-short-participles, b1-long-passive-participles | 2 | r1: 30 (8) / 1; r2: 10 (0) / 1 |
+| b1-active-participles, b1-gerunds, b1-plural-cases, b1-numerals-cases | 2 | r1: 22 (7) / 1; r2: 13 (0) / 1 |
+| b1-time-clauses, b1-cause-concession, b1-comparison-2, b1-impersonal | 3 | r1: 20 (2) / 2; r2: 11 (2) / 3; r3: 9 (0) / 2 |
+| b1-tot-kto, b1-particles | 4 | r1: 21 (6) / 2; r2: 5 (1) / 1; r3: 10 (4) / 1; r4: 7 (0) / 2 |
 
-In all: 812 points applied (121 of them blocking), 55 rejected. The last round of every row had no blocking point.
+In all: 1157 points applied (182 of them blocking), 92 rejected. The last round of every row had no blocking point.
 
 ## By hand (the builder)
 
@@ -73,7 +84,9 @@ In all: 812 points applied (121 of them blocking), 55 rejected. The last round o
   back in (`a2-instr-place`, `a2-pronoun-cases`).
 - **Key words** (after the review): the grammar contract's rule that lessons listing vocabulary name no key words
   (pronouns, question words, numbers, times, verb lists) removed them from 11 lessons; быть and есть (also "to
-  eat") name no lesson, and на, с and до are not key words of the time expressions. The zh/ja rule that a
+  eat") name no lesson, and на, с and до are not key words of the time expressions. For ≈ B1 the same rule: no key
+  words for reported speech, aspect in the infinitive, то, что and more comparison (lists of general words), and a
+  lesson keeps only its own point's words (чтобы, not хотеть or сказать; ли, not если). The zh/ja rule that a
   non-contrast gap contains the key word does not fit Russian (a gap holds an inflected form, свою for свой).
 
 ## Dictionary differences that stay
@@ -81,7 +94,8 @@ In all: 812 points applied (121 of them blocking), 55 rejected. The last round o
 All of them are homographs, and both teachers and the adjudicator confirmed the pack's stress in each round:
 в сре́ду (Wednesday; среду́ is the accusative of среда́ "environment"), кому́ (ко́му is the dative of ком "lump"),
 в аэропорту́ (locative; аэропо́рту is the dative), на́шей (наше́й is a form of another word), Ма́ши (Masha's; маши́ is the
-imperative of маха́ть).
+imperative of маха́ть), никого́ and никому́ (нико́го is another form), Толсто́го (the writer), сорока́ (of forty;
+соро́ка is the magpie), куда́-нибудь (the dictionary also lists a second mark on -нибудь).
 
 ## Blocking corrections (applied)
 
@@ -178,6 +192,47 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r2 `a2-dates` (example a2-dates-3, body[3]): Distractors changed to пятый, пятая, пятым, and the speech note was added to body[3]. dates-3 no longer tests nominative vs genitive, so contrast moves to dates-2.
 - r2 `a2-time-expr` (body[1], sentence 'In everyday talk Russians usually say весь день…'): Agreed: весь день is not a substitute for 'sometime during the day' and would give a wrong sentence for example 5. Merged with teacher-2 #1 into one sentence: днём or сего́дня for 'sometime during the day', with an example, plus …
 - r2 `a2-time-expr` (body[1], same sentence as teacher-1 #2): Same fault as teacher-1 #2, and it is blocking because the rule produces wrong Russian (Я позвоню́ вам весь день). Used T1's 'often just say' wording together with T2's two examples (Я позвоню́ вам сего́дня; Он рабо́тал весь …
+- r1 `b1-esli` (title, summary, body[0]): 'Future in both parts' is false and is contradicted by the lesson's own examples. Used teacher 1's title and imperative example; the summary is rewritten as two sentences to meet the length rule.
+- r1 `b1-esli` (title, summary): Same fix as teacher-1 #6, merged. Kept teacher 2's point that 'unlike English' applies only to the е́сли clause.
+- r1 `b1-esli` (b1-esli-5 text/reading, body[1]): A general negative imperative is не ходи́ (Не хо́чешь, не ходи́). The focus то still occurs exactly once.
+- r1 `b1-esli` (b1-esli-5, body[1]): Same fix as teacher-1 #7.
+- r1 `b1-by-wish` (body[2]): The rule was wrong because Хорошо́ бы takes an infinitive. Merged with teacher-2 #1: the verb used with бы is past, and Хорошо́ бы… is named as the one exception.
+- r1 `b1-reported` (body[2]): The present tense is relative to the moment of speaking and says nothing about now.
+- r1 `b1-carry` (example b1-carry-2): The problem is real: везёт is possible for a routine one-way leg. Fixed with teacher-2's 'и обра́тно' version, which keeps the one-way/round-trip test. With 'на машине' alone, the directional contrast would be lost.
+- r1 `b1-motion-prefixes-2` (body[0]): Correct: прийти́ is the wrong model because the lesson's verbs keep й in the future. Merged with teacher-2 #1. The text now explains the added о after под-, от-, об-, builds the forms on идти́ with a prefix, and names прийти́ …
+- r1 `b1-motion-pairs` (body[0]): The rule was false for по-. Merged with teacher-2 #4: a list of prefixes that form pairs, then the по- exception (пойти́, пое́хать have no imperfective; походи́ть, пое́здить mean 'around for a while').
+- r1 `b1-each-other` (body[2]): 'You do not add друг дру́га' was false: ссо́риться друг с дру́гом is normal. Merged with teacher-2 #10. Now: these verbs never take друг дру́га as an object; some can take друг с дру́гом for emphasis.
+- r1 `b1-motion-pairs` (summary, body[0]): Summary now has '(except по-)'. Body exception merged with teacher-1 #4.
+- r1 `b1-sebya` (body[2]): мне cannot mean 'someone else'. The rule now separates 3rd person (someone else) from 1st/2nd person (simply wrong for the subject), which also explains the мне distractor in example 2.
+- r2 `b1-motion-prefixes-2` (body[2]): Distance is not the criterion. The rule is 'come up close to' versus 'get as far as'. Teacher-1 wording used, with teacher-2's opening sentence.
+- r3 `b1-motion-prefixes-2` (body[1], the sentence 'Only от- and до- repeat themselves…'): The rule was false and contradicted зайти́ за + instrumental taught in the same paragraph. It also left out пройти́ по. I merged this with teacher-2 #1 and added the 'behind' meaning зайти́ за дом.
+- r3 `b1-each-other` (body[2], the last two sentences): The over-generalisation was false: ссо́рят друг дру́га is wrong, and познако́мили друг дру́га means something else.
+- r4 `b1-motion-prefixes-2` (body[1], preposition list for пере-): 'пере- takes че́рез or nothing' is wrong and contradicts перее́хали в но́вую кварти́ру in the same paragraph. The rule now separates 'across' (че́рез or nothing) from the end point (в/на + accusative).
+- r4 `b1-sebya` (body[2], его́, ему́, её, им): 'always mean someone else, never the subject' is false across clauses (Он сказа́л, что Ма́ша его́ лю́бит). It is now limited to the subject of their own clause, as in body[0].
+- r1 `b1-to-nibud` (body[2]): The rule was false for habitual actions (Он всегда́ что́-нибудь забыва́ет). Took T1's text, which also fixes the contrast reference and drops 'long form'. Wrote the full forms (что́-нибудь) instead of the bare particle so the …
+- r1 `b1-nekogo` (b1-nekogo-3 distractors): Нам не́где идти́ is acceptable Russian, so 'негде' was a second right answer. Replaced it with 'некого'.
+- r2 `b1-aspect-negation` (summary): The 'negated past is usually imperfective' rule was false. The proposed text is about 390 characters, over the 300 limit, so I condensed it to two sentences (about 270) that keep both past uses.
+- r2 `b1-aspect-negation` (body[2]): Merged with teacher-2 #6. I used teacher 2's fuller paragraph and added teacher 1's Он не пришёл (though we expected him).
+- r2 `b1-aspect-negation` (summary; body[2]): The false rule is removed. The summary was shortened to fit 300 characters. Body[2] is as proposed, with Он не пришёл added.
+- r1 `b1-aspect-infinitive` (summary): 'Always' after люби́ть/уме́ть is false (люблю́ поспа́ть). Split the rule as proposed and used зака́нчивать instead of конча́ть (see teacher-2 #5). 268 characters.
+- r1 `b1-aspect-infinitive` (pattern[0]): Separated 'always' from 'normally'. Used зака́нчивать for конча́ть. 115 characters.
+- r1 `b1-aspect-infinitive` (body[1], pattern[2]): Не на́до/не ну́жно + imperfective is a core rule. Without it the lesson produces *Не на́до купи́ть хлеб. Pattern line is 96 characters.
+- r1 `b1-short-participles` (body[0]): The -н rule produced *при́нян. 'All verbs in -нять take -т' is also wrong (поменя́ть → поменя́н), so the -т verbs are listed by name: приня́ть, поня́ть, заня́ть, нача́ть, взять.
+- r1 `b1-active-participles` (body[2], tense rule): Wrong rule: an imperfective -вший form with a past main verb shows simultaneity. Merged with teacher-2 #1, and T1's example sentence is kept.
+- r1 `b1-active-participles` (body[2], tense rule and contrast explanation): Same wrong rule. The contrast explanation 'sat ... before she left' also clashed with the translation 'was sitting'. I used T2's explanation of the contrast example, with slightly tighter wording.
+- r1 `b1-plural-cases` (body[0], -я-/-а- rule): Wrong rule: it produced *ночям, *вещям. I used T1's wording but moved кни́гам to 'otherwise', because к is not a hushing consonant.
+- r1 `b1-plural-cases` (body[2], 'whether the object is alive'): Wrong test: plants are alive but take the inanimate form. It also contradicted 'people and animals' earlier in the paragraph.
+- r1 `b1-numerals-cases` (summary and body[0], animate accusative): Wrong rule for people and animals. T1's summary is over 300 characters, so I used T2's summary and T2's body text, which add the contrast with два до́ма.
+- r1 `b1-time-clauses` (body[0]): The old rule was false for Когда́ я пришёл, он спал. The order of events depends on the aspect of both verbs. Teacher's text adopted as written.
+- r1 `b1-cause-concession` (pattern[1], body[2]): The lesson taught a false rule: хотя́…, но… is standard (Русская грамматика 1980). Pattern now says the но is optional. The body explains both forms and drops the wrong English comparison.
+- r2 `b1-impersonal` (example b1-impersonal-4, distractors): «Завтра мне надо было уйти…» is acceptable spoken Russian for a plan that fell through, so «было» is a second correct answer. «был» cannot fit and still tests non-agreement.
+- r2 `b1-time-clauses` (example b1-time-clauses-1, distractors): Colloquial «пока ты поспал, я…» (a delimited action) is acceptable, so «поспал» is a second answer. «спать | спит» are unambiguously wrong.
+- r1 `b1-tot-kto` (body[2]): Merged with teacher-2 #1. The old rule over-generalised. However, 'Я согласен, что он прав' and 'Я рад, что…' are normal Russian, so 'рад тому' was replaced with 'гордится тем', where то really is required. Added the contrast …
+- r1 `b1-particles` (summary): The register claim was false for тот же and там же. Condensed to two sentences, as the builder asks.
+- r1 `b1-particles` (body[1], last sentences): Merged with teacher-2 #7. 'At most one in a sentence' was an invented rule, so 'Ведь я же говорил!' was added as a normal example. Ведь in neutral writing and the neutral register of тот же were noted.
+- r2 `b1-tot-kto` (body[2], last sentences): The old rule was wrong: indirect questions after знать, понимать and спросить never take то, and dropping то there is neutral, not everyday speech. Интересно is left out of the no-то list because the lesson itself uses Мне …
+- r3 `b1-particles` (body[0], там же sentence): Merged with teacher-2 #4. A reference-point там же example was added, with the что и / где и / как и rule and то же, что и ты.
+- r3 `b1-particles` (example b1-particles-2, text/reading/translation): Without a reference point the English teaches the 'same as each other' meaning, which needs в одно́м до́ме. The focus is still unique and all distractors are still wrong.
 
 ## Not applied, and why
 
@@ -236,10 +291,46 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r3 `a2-superlative` (body[1], на́шей (dictionary check), adjudicator): Dictionary false alarm, and both teachers agree. на́шей is the correct form of наш. наше́й is the imperative of наши́ть. Stress kept.
 - r3 `a2-kotoryi` (body[2], кому́ (dictionary check), adjudicator): Dictionary false alarm, and both teachers agree. кому́ is the dative of кто. ко́му is the dative of ком ('lump'). Stress kept.
 - r3 `a2-time-expr` (example a2-time-expr-3, focus and distractors, teacher-2 #1): The diagnosis is the same as teacher-1 #3, which was applied instead. Teacher 1's choices contrast на with no preposition, the actual learner error. Teacher 2's в, до and по are more random, and по plus accusative appears in the …
+- r1 `b1-chtoby` (dictionary check: body[0], b1-chtoby-1 (Толсто́го), adjudicator): False alarm, as both teachers say. Толсто́го is the genitive of the surname Толсто́й; the dictionary matched the adjective то́лстый. Kept unchanged.
+- r2 `b1-chtoby` (dictionary check: Толсто́го ×3, adjudicator): False alarm: Толсто́й has genitive Толсто́го, while то́лстого belongs to the adjective то́лстый (teacher 1's 'толсты́й' is a slip, but the conclusion stands). No change.
+- r2 `b1-chtoby-want` (dictionary check: кому́, adjudicator): False alarm: кому́ is the only standard stress. No change.
+- r2 `b1-carry` (body[0], к кому́ (OpenRussian mismatch), adjudicator): The dictionary flag is rejected because it confused кто with ком. The stress кому́ stays.
+- r1 `b1-sebya, b1-each-other` (body[0], кому́ (dictionary check), adjudicator): False alarm, as both teachers said. кому́ is the dative of кто; ко́му is a form of the noun ком. No change.
+- r2 `b1-sebya` (body[0], dictionary mismatch кому́, adjudicator): кому́ is the dative of кто. ко́му is the noun ком, a homograph. Both teachers agree.
+- r2 `b1-each-other` (body[0], dictionary mismatch кому́, adjudicator): Same homograph. писа́ть кому́ is correct.
+- r3 `b1-sebya` (body[0], кому́ (dictionary mismatch), adjudicator): кому́ is the dative of кто and is correct. ко́му is the homograph from ком. Both teachers agree, so nothing changes.
+- r3 `b1-each-other` (body[0], кому́ (dictionary mismatch), adjudicator): Same homograph: кому́ (dative of кто) is correct, so nothing changes.
+- r4 `b1-sebya` (body[0], dictionary flag кому́, adjudicator): False positive. кому́ is the dative of кто; ко́му is the accusative of ко́ма ('coma'). Both teachers agree, so no change.
+- r4 `b1-each-other` (body[0], dictionary flag кому́, adjudicator): Same homograph false positive (кто → кому́, not ко́ма → ко́му). No change.
+- r5 `b1-sebya` (DICTIONARY CHECK body: кому́ vs ко́му, adjudicator): False alarm (homograph ком 'lump'). Both teachers concur.
+- r5 `b1-each-other` (DICTIONARY CHECK body: кому́ vs ко́му, adjudicator): False alarm (homograph ком 'lump'). Both teachers concur.
+- r1 `b1-to-nibud` (dictionary check: куда́-нибудь (pattern, body, example 4), adjudicator): -нибудь has at most a weak secondary stress. The lessons mark only the question word, consistently, and both teachers agree.
+- r1 `b1-ni-ne` (dictionary check: кому́, никого́, никому́ (b1-ni-ne, b1-nekogo, b1-to-nibud), adjudicator): Homograph false alarms: ко́му is from ком (lump), and нико́го and нико́му are not standard forms. The marks кому́, никого́, никому́ are correct.
+- r2 `b1-to-nibud, b1-ni-ne, b1-nekogo` (dictionary check (16 mismatches), adjudicator): All 16 are false alarms; both teachers agree. кому́, никого́ and никому́ are the correct pronoun forms (ко́му is from ко́ма). -нибудь is an unstressed particle, and the app marks only the question word, consistently. All marks …
+- r2 `b1-ni-ne` (body[1], teacher-1 #5): The point is correct, but the normative stress не́ было cannot be written. The build forbids a mark on one-vowel не and would demand a mark on было, which forces the wrong бы́ло. Leave it to a lesson on the past of нет.
+- r3 `b1-to-nibud` (dictionary check: куда́-нибудь, кому́, adjudicator): False alarms. -нибудь is unstressed (only the main stress is marked, as in all hyphenated forms of the lesson). The pronoun is кому́; ко́му is a different word.
+- r3 `b1-ni-ne` (dictionary check: никого́, никому́, кому́, adjudicator): False alarms. никого́, никому́ and кому́ are the correct forms; нико́го and нико́му do not exist.
+- r3 `b1-nekogo` (dictionary check: кому́ (pattern, body), adjudicator): False alarm. The pronoun is кому́; ко́му is a different word.
+- r1 `b1-passive-sya` (example b1-passive-sya-1, на́шей, adjudicator): Dictionary flag is a false alarm, as both teachers say. на́ш- is stem-stressed in every form. No change.
+- r2 `b1-passive-sya` (example b1-passive-sya-1, reading на́шей (dictionary check), adjudicator): False alarm. на́шей (possessive pronoun) is correct. The dictionary's наше́й is the imperative of наши́ть, a homograph. Both teachers agree, so the mark stays.
+- r1 `b1-plural-cases` (body[0], кому́ (dictionary check), adjudicator): False alarm, as both teachers say: кому́ is the dative of кто; ко́му is the dative of the homograph ком 'lump'. No change.
+- r2 `b1-plural-cases` (DICTIONARY MISMATCH кому́ in body[0] (also teacher-2's unnumbered note), adjudicator): The dictionary matched the homograph ко́му (dative of ком). The pronoun form is кому́, so the mark stays.
+- r1 `b1-cause-concession` (body[1] кому́, adjudicator): Dictionary mismatch rejected. Кому́ is the dative of кто; ко́му is the dative of the homograph ком. No change.
+- r1 `b1-impersonal` (body[0] кому́, adjudicator): Dictionary mismatch rejected. Кому́ is the dative of кто; ко́му is the dative of the homograph ком. No change.
+- r2 `b1-impersonal` (example b1-impersonal-2, teacher-1 #3): «Вечером быстро стемнело» is natural; «быстро» carries the information, so it is not a tautology. No change needed.
+- r2 `b1-cause-concession` (body[1] dictionary flag кому́, adjudicator): False positive: dative of кто is кому́; ко́му is from ком 'lump'. Both teachers agree. Kept.
+- r2 `b1-impersonal` (body[0] dictionary flag кому́, adjudicator): Same homograph false positive. Kept.
+- r3 `b1-cause-concession` (body[1] кому́, adjudicator): Dictionary false alarm. Кому́ is the dative of кто; ко́му is the dative of the homograph ком. No change.
+- r3 `b1-impersonal` (body[0] кому́, adjudicator): Dictionary false alarm, the same homograph ком. No change.
+- r1 `b1-tot-kto` (body, кому́ ×2, teacher-1 dictionary note): False alarm. кому́ is the dative of кто; ко́му is the homograph from ком. Both teachers agree.
+- r1 `b1-tot-kto` (body, кому́ ×2, teacher-2 dictionary note): Same as above. No change needed.
+- r2 `b1-tot-kto` (DICTIONARY CHECK кому́, adjudicator): Homograph mismatch; the stress mark is correct, so nothing changes.
+- r3 `b1-tot-kto` (body[1], кому́ (dictionary flag, twice), adjudicator): кому́ is the correct dative of кто; 'ко́му' is a dictionary error. Both teachers agree. Kept unchanged.
+- r4 `b1-tot-kto` (body[2], stressed/unstressed что in Я понима́ю, что ты говори́шь, teacher-2 #2): With conjunction что, this sentence ('I understand that you're talking') is an artificial reading a learner would not meet. The next clause already gives the clear unstressed case, Я зна́ю, что Ива́н до́ма. The paragraph is also …
+- r4 `b1-tot-kto` (body[1], кому́ ×2 (dictionary flags), adjudicator): False positive, and both teachers agree. Кому́, the dative of кто, is stressed on the ending. OpenRussian's ко́му is a form of ком ('lump'). No change.
 
 ## Follow-ups
 
-- ≈ B1 (about 30 points, listed above) in this pack and in `ru-grammar-de`.
 - A human native teacher's review (`humanReviewed` stays false until then).
 - Once R1's stress module is in (#709), check that lookups in the lesson text ignore the stress marks, and consider
   drawing an example's reading in place of its text (the builder guarantees the reading is the text with marks).

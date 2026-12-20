@@ -83,12 +83,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   server that installs German gets it with the other German packs. Written by AI and checked by AI reviewers acting
   as Croatian-speaking German teachers, not yet by a human native speaker or teacher; the Sources page says so.
 - **Russian grammar, explained in English and in German** (#714). Two new grammar packs, `ru-grammar` (English) and
-  `ru-grammar-de` (German), teach the same 61 Russian grammar points from ≈ A1 to ≈ A2 (gender, the six cases one by
-  one, the present and past, aspect, verbs of motion, short adjectives, comparatives, numbers with nouns and more),
+  `ru-grammar-de` (German), teach the same 91 Russian grammar points from ≈ A1 to ≈ B1 (gender, the six cases one by
+  one, the present and past, aspect, verbs of motion, short adjectives, comparatives, numbers with nouns, чтобы and
+  бы, reported speech, participles and verbal adverbs to recognise, and more),
   each with example sentences marked for stress, translations and fill-the-gap exercises. A server that installs
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
-  Sources page says so. ≈ B1 follows.
+  Sources page says so.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)

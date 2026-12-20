@@ -1,6 +1,6 @@
 # Russian grammar explained in German: review notes (#714)
 
-`humanReviewed: false`. The 61 lessons of ≈ A1–A2 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of Russian and by agents acting as native German speakers, not yet by a person**;
 the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
@@ -26,14 +26,15 @@ the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
    lessons.
 4. **Applied and checked** by the builder: the build (`--pack ru-de`, with the stress rule) after every round; when it
    refused a lesson (five summaries over 300 characters after round 1), the adjudicator shortened it with the smallest
-   change and the next round re-checked it. Rounds repeated until a round had **no blocking point** (rounds 1 to 8).
+   change and the next round re-checked it. Rounds repeated until a round had **no blocking point** (rounds 1 to 8; ≈ B1 took 2 to 6).
 5. **Cross-check with the English pack.** The review here changed some Russian examples. The adjudicator compared
    every difference with `ru-grammar`: four were real problems there and went into `ru-grammar` (see its
    `REVIEW.md`); one change there went the other way (`a1-questions-5`: the dash in Ива́н — врач?, re-checked here in
    one more round). The other differences are equally good choices (a sentence a German speaker needs, a clearer
-   contrast) and stay; the two packs teach the same 61 points with the same lesson ids.
+   contrast) and stay; the two packs teach the same 91 points with the same lesson ids. For ≈ B1 the
+   adjudicator found no difference with a blocking problem in either pack.
 6. **Key words**: the same rule as in `ru-grammar` (no key words for lessons that list vocabulary; not быть, есть,
-   and not на, с, до for the time expressions).
+   and not на, с, до for the time expressions; for ≈ B1 a lesson keeps only its own point's words).
 
 ## Rounds
 
@@ -55,8 +56,16 @@ the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 | a2-ehat-ezdit, a2-hodil-byl, a2-motion-prefixes, a2-short-adj | 3 | r1: 68 (12) / 1; r2: 50 (4) / 0; r3: 36 (0) / 0 |
 | a2-comparative, a2-superlative, a2-kotoryi, a2-dates | 2 | r1: 68 (1) / 4; r2: 30 (0) / 3 |
 | a2-time-expr | 1 | r1: 40 (0) / 0 |
+| b1-chtoby, b1-chtoby-want, b1-esli, b1-by-unreal | 5 | r1: 53 (6) / 2; r2: 31 (1) / 1; r3: 22 (3) / 2; r4: 20 (2) / 2; r5: 9 (0) / 1 |
+| b1-by-wish, b1-li, b1-reported, b1-carry | 6 | r1: 63 (7) / 1; r2: 42 (8) / 1; r3: 22 (1) / 3; r4: 19 (5) / 0; r5: 15 (1) / 2; r6: 12 (0) / 1 |
+| b1-motion-prefixes-2, b1-motion-pairs, b1-sebya, b1-each-other | 3 | r1: 63 (6) / 2; r2: 26 (1) / 1; r3: 21 (0) / 2 |
+| b1-to-nibud, b1-ni-ne, b1-nekogo, b1-aspect-negation | 3 | r1: 63 (6) / 1; r2: 49 (7) / 1; r3: 23 (0) / 2 |
+| b1-aspect-infinitive, b1-passive-sya, b1-short-participles, b1-long-passive-participles | 5 | r1: 66 (4) / 2; r2: 43 (1) / 1; r3: 32 (2) / 3; r4: 21 (1) / 1; r5: 23 (0) / 1 |
+| b1-active-participles, b1-gerunds, b1-plural-cases, b1-numerals-cases | 4 | r1: 66 (8) / 1; r2: 37 (2) / 2; r3: 25 (2) / 2; r4: 20 (0) / 1 |
+| b1-time-clauses, b1-cause-concession, b1-comparison-2, b1-impersonal | 2 | r1: 59 (6) / 2; r2: 42 (0) / 3 |
+| b1-tot-kto, b1-particles | 5 | r1: 69 (9) / 2; r2: 33 (3) / 2; r3: 25 (1) / 2; r4: 29 (4) / 4; r5: 19 (0) / 3 |
 
-In all: 2225 points applied (173 of them blocking), 70 rejected. The last round of every row had no blocking point.
+In all: 3387 points applied (270 of them blocking), 127 rejected. The last round of every row had no blocking point.
 
 ## Blocking corrections (applied)
 
@@ -162,6 +171,68 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r2 `a2-hodil-byl` (body[1]): Only не был is pronounced as one word. The stress is shown in Cyrillic as не́был, не́было, не́были, because the build rule forbids a mark on one-vowel не.
 - r2 `a2-motion-prefixes` (summary, body[0]): Personalformen also covers the past tense; the wording is now precise.
 - r1 `a2-comparative` (body[2] comma before als): The statement was false. Now reads: comma before 'als' only when a Nebensatz follows. Fixed.
+- r1 `b1-chtoby-want` (body[2] что́бy): Latin y instead of ы, a misspelled word exactly where the learner is told to watch бы.
+- r1 `b1-chtoby-want` (summary): The old summary described exactly сказа́ть, что, i.e. the contrast case. 272 characters.
+- r2 `b1-by-unreal` (body[0]): Removed the comma before „und“ in the list, which was a German punctuation error.
+- r3 `b1-esli` (body[2], ли sentence): The original rule hides the fronting and leads to он придёт ли. Merged with teacher-2 #4, german-1 #9 and german-2 #8: the word moves to the front, ли follows directly, both wrong forms are named.
+- r4 `b1-chtoby-want` (body[1], case error): Accusative after 'für': 'die vollendeten Formen'. Fixed.
+- r1 `b1-li` (body[0]): The literal rule produced *в ли воскресенье and contradicted body[1]. A preposition now counts with its word.
+- r1 `b1-li` (body[1]): gerade was read as right now and hid the contrastive focus.
+- r1 `b1-reported` (body[1]): The false claim about German is removed. Konjunktiv I, colloquial present and backshift are all named; Russian keeps the tense.
+- r1 `b1-carry` (body[0]): Plural agreement fixed (bedeuten) and the doubled außerdem … auch removed.
+- r1 `b1-reported` (summary): Now specifies Konjunktiv I and covers Bitten (via In der indirekten Rede …). Shortened for the 300-character limit.
+- r2 `b1-reported` (body[1], German comparison): Same problem as teacher-2 #4, german-1 #9 and german-2 #6. Fixed in one combined rewrite, which keeps teacher-1's sentence that что жила́ would mean a past residence.
+- r2 `b1-reported` (body[1]): The claims that only Konjunktiv I keeps the tense and that German backshifts like English were wrong. Fixed in the combined rewrite.
+- r2 `b1-carry` (body[0], носи́ть = tragen (Kleidung)): Fixes the missing zu with the infinitive. This wording was chosen over german-2 #9 because it is cleaner.
+- r2 `b1-carry` (body[0], wohin? + Akkusativ): wohin? does not always take the Akkusativ. The rule is now tied to in.
+- r2 `b1-carry` (body[0], zu tragen): Fixed with german-1 #14's wording.
+- r2 `b1-carry` (body[2], Wenn du selbst fährst): Selbst fahren could be read as being at the wheel, which is води́ть. Now reads Wenn du selbst irgendwohin fährst, ob am Steuer oder als Fahrgast, keeping the word fahren the paragraph is about.
+- r3 `b1-reported` (body[2], бы-Regel): 'Auf keinen Fall бы' contradicted the keep-the-original-form rule and the previous lesson. The rule now says not to add бы, but to keep it when the speaker used it.
+- r4 `b1-by-wish` (body[2] „verleiten: я бы бу́ду хоте́ть“): A full sentence after a colon starts with a capital letter, including a cited Russian word.
+- r4 `b1-reported` (body[2] „nicht indirekt“ sentence after the colon): Capitalised „Бы“ at the start of the full sentence after the colon.
+- r4 `b1-reported` (body[2] „Я wird zu он“): Capitalised the first word of the full sentence after the colon.
+- r4 `b1-carry` (body[1] „Achtung: Вожу́“): Capitalised the first word of the full sentence after the colon.
+- r4 `b1-reported` (body[1] „wohnten“ ist hier meist Konjunktiv II): Same capitalisation rule as german-2 #4/#5: a full sentence after a colon starts with a quoted word, so it becomes „Wohnten“. This matches „Ob“ heißt ли in b1-li.
+- r5 `b1-reported` (body[2], person changes): The rule мой → его́/её is wrong when the possessor is the subject of the subordinate clause, where свой is needed. The rule is now stated with both cases and the brother example. The variant мою́ рабо́ту was left out so it is not …
+- r1 `b1-sebya` (summary): The rule was wrong: it would produce я мо́ю себя́. The proposed text exceeded 300 characters, so it was shortened to two sentences: себя́ for all persons, often, with an example, and many German reflexive verbs take -ся. о себе́ …
+- r1 `b1-motion-pairs` (body[1]): Broken sentence repaired.
+- r2 `b1-each-other` (pattern[0-2]): A complete sentence after a colon starts with a capital letter. This also makes the patterns consistent with the other lessons.
+- r1 `b1-nekogo` (body[1] first sentence): Self-contradiction with бы́ло/бу́дет. Used german-1 #14's wording (das eigentliche Verb steht im Infinitiv), which holds in all tenses.
+- r1 `b1-aspect-negation` (summary, pattern[2], body[2]): The rule was false: Он не пришёл is perfective. The criterion is now expected/attempted vs simply not happened. Summary shortened to fit 300 chars.
+- r1 `b1-ni-ne` (body[0]): Declension now only for никто́/ничто́, никако́й like како́й, adverbs unchanged; Я никуда́ не иду́ glossed.
+- r1 `b1-to-nibud` (body[1]): The relative pronoun agreement error is fixed with wenn es um … geht.
+- r2 `b1-to-nibud` (body[1], test sentence): The irgend- test contradicted body[2]. It is merged with german-1 #4 so that it also works for questions: egal wer/was, or open whether anyone or anything exists. The note that irgend- alone is no reliable sign is kept.
+- r2 `b1-nekogo` (body[2], spelling rule): The rule as written was false as a general rule (Я не зна́ю). It is now limited to the prefix of these words, and the ordinary не is mentioned explicitly.
+- r2 `b1-aspect-negation` (body[2], unvollendet in der Vergangenheit): The condition „ohne dass es erwartet war“ was false: Нет, не звони́л is the normal answer. The condition is removed and the question-answer example is added.
+- r2 `b1-to-nibud` (summary): The content is applied: a specific person, thing or place, and „egal oder noch offen“. The proposed three sentences ran to about 350 characters, so the summary is reduced to two sentences of 257 characters (limit 300) and the …
+- r1 `b1-passive-sya` (body[1] and example b1-passive-sya-4 translation): The sein-passive gloss contradicted the werden rule and the next lesson. 'braucht man' renders за + time exactly.
+- r1 `b1-passive-sya` (body[1] and example 4, Suppe): Fixed with 'braucht man' (teacher-2 #4 / german-2 #12), which shows the duration of за + time more clearly.
+- r1 `b1-passive-sya` (body[1], Suppe gloss): The sein-passive gloss contradicted the rule.
+- r1 `b1-passive-sya` (example b1-passive-sya-4 translation): Same contradiction as #12.
+- r2 `b1-long-passive-participles` (body[2]): The old text contradicted the lesson's own spoken examples (люби́мый фильм, откры́тое окно́). It is now fixed.
+- r3 `b1-passive-sya` (body[0], past tense): Correct: стро́илась means 'was under construction', not a finished event. Applied your examples and the finished-event rule, combined with german-1 #7. Worded as 'das kurze Passivpartizip eines vollendeten Verbs' to match the …
+- r3 `b1-short-participles` (summary, body[1]): Correct: был + perfective short participle is the normal equivalent of 'wurde' for a finished event. The summary was rewritten to fit 300 characters and now uses Дом был постро́ен в про́шлом году́. In body[1] the insertion goes …
+- r4 `b1-short-participles` (body[2], second sentence): The rule was wrong: изме́нишь → изменён, оце́нишь → оценён. Added 'meist' and the exceptions, as proposed.
+- r1 `b1-numerals-cases` (body[1] во́семь): The rule contradicted its own example. The е now drops only in Gen/Dat/Präp, with instrumental восемью́ (seltener восьмью́).
+- r1 `b1-active-participles` (body[1]): Fixes the grammar error. Uses german-2's less absolute wording ('nicht üblich').
+- r1 `b1-gerunds` (body[0]): The verbs end in -ся. Only the form ends in -ясь/-ась.
+- r1 `b1-gerunds` (body[1]): Corrects the -вшись statement. The gloss now includes 'etwas'.
+- r1 `b1-numerals-cases` (body[1]): Uses the teachers' confirmed forms, including the rarer восьмью́.
+- r2 `b1-numerals-cases` (summary): Proposed text exceeds 300 characters. Shortened to 293: two sentences naming the accusative of persons/animals and the four oblique cases explicitly.
+- r3 `b1-active-participles` (body[2], time rule): The rule must cover simultaneity with the moment of speaking; otherwise it contradicts the later explanation of сидя́щая. Merged with teacher-2 #1 and german-1 #5.
+- r3 `b1-active-participles` (body[2]): The restriction applied to the wrong direction. Used german-2 #3's du-wording, which has the same content.
+- r1 `b1-impersonal` (example b1-impersonal-1 translation): The translation hid the wish expressed by хо́чется. Now 'Ich würde gern schlafen.', following the German reviewers.
+- r1 `b1-time-clauses` (body[2], vollendetes Futur): 'vollendetes Futur' suggests Futur II. Now 'Futur des vollendeten Aspekts'.
+- r1 `b1-particles` (body[1] (formerly body[0])): The text said там же and так же mean 'derselbe', which is false. It now says 'drückt Gleichheit aus' and lists derselbe, am selben Ort, zur selben Zeit and genauso.
+- r1 `b1-tot-kto` (body[1]): 'auf то' was misleading and could be read as на. The text now says the preposition stands 'vor то'.
+- r1 `b1-tot-kto` (body[2]): Merged with german-2 #9. 'ihn' had a wrong reference and 'auf то' was a calque. The text now says 'als den Akkusativ'.
+- r2 `b1-tot-kto` (body[2], rule on то before the dass-clause): The rule was too absolute. Now 'meistens то', limited to preposition/Genitiv/Dativ/Instrumental (teacher-2 #4), with the frequent exceptions рад, бояться, надеяться and their translations.
+- r2 `b1-tot-kto` (body[3], stress of что): Correct: the function decides. A conjunction is never stressed, even after то. This also answers the note from german-1.
+- r2 `b1-tot-kto` (body[1], typical error): Rule first, then the error stated explicitly. The asterisk is not allowed, so the form reads 'nicht о что, sondern о том, что'. „daran, dass“ was dropped per teacher-1 #4.
+- r3 `b1-tot-kto` (body[3], pronunciation of что): Correct: only interrogative что is regularly stressed. Relative что is weak and the conjunction is unstressed, so the promised audible contrast was wrong. Replaced with the grammatical test. The new wording avoids the label …
+- r4 `b1-tot-kto` (body[1], last sentence (now at the end of body[3])): The claimed 'dass' reading is wrong. The new text says that dropping то makes the sentence colloquial and ambiguous. It merges the wording of both teachers and German-1 and uses teacher-2's example with a complete clause.
+- r4 `b1-tot-kto` (example b1-tot-kto-7, distractors): Сде́лай тако́й, как я сказа́л is possible with an omitted noun, so it was a second correct answer. The distractors are now то | тот | что.
+- r4 `b1-tot-kto` (body[1], last sentence): The teachers checked the Russian. The neutral wording 'steht то im Nominativ, что dagegen im Akkusativ' is kept and extended with the teachers' explanation.
 
 ## Not applied, and why
 
@@ -235,10 +306,66 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r2 `a2-comparative` (body[1], 'Auch bei Dingen sagt man', german-2 #3): Moot: the sentence was deleted (teacher-2 #2).
 - r2 `a2-superlative` (body and a2-superlative-4, на́шей, adjudicator): The dictionary flag is wrong: наш keeps the stress on the stem (на́шей). Both teachers agree.
 - r2 `a2-kotoryi` (body[2], кому́, adjudicator): The dictionary flag is a homograph: ко́му is from ком 'lump'. The dative of кто is кому́.
+- r1 `b1-chtoby` (dictionary check Толсто́го (body, b1-chtoby-1), adjudicator): False alarm. This is the genitive of the surname Толсто́й, so Толсто́го is correct; то́лстого is the adjective.
+- r1 `b1-chtoby-want` (dictionary check кому́ (body[1]), adjudicator): False alarm. кому́ is the dative of кто; ко́му is the noun ком.
+- r2 `b1-chtoby, b1-chtoby-want` (dictionary check (Толсто́го, кому́), adjudicator): Both teachers are right that these are false alarms. Толсто́го is the surname Толсто́й, not the adjective то́лстый. кому́ is the dative of кто. No change.
+- r3 `b1-chtoby` (body, b1-chtoby-1 reading: Толсто́го (dictionary check), adjudicator): False alarm, as both teachers say: genitive of the surname Толсто́й is stressed on the ending; то́лстого is the adjective то́лстый.
+- r3 `b1-chtoby-want` (body: кому́ (dictionary check), adjudicator): False alarm: кому́ (dative of кто) is the only standard stress.
+- r4 `b1-chtoby, b1-chtoby-want` (dictionary check (Толсто́го, кому́), adjudicator): False alarms, as both teachers confirm. Толсто́го is the genitive of the surname Толсто́й, not of the adjective то́лстый, and кому́ is the only correct stress. No change.
+- r4 `b1-chtoby` (b1-chtoby-5 translation, teacher-2 #2): 'damit wir … fahren können' is the natural German rendering, and both German reviewers accept it. It does not lead to a wrong Russian form, and a parenthetical '(regelmäßig)' does not belong in a translation.
+- r5 `b1-chtoby, b1-chtoby-want` (dictionary mismatches Толсто́го (body[0], body[3], b1-chtoby-1) and кому́ (body[2]), adjudicator): Both reviewers are right that these are homographs. Толсто́го is the genitive of the surname Толсто́й, not of the adjective то́лстый, and кому́ is the dative of кто, not of ком. No change.
+- r1 `b1-carry` (body[0] кому́, adjudicator): Dictionary mismatch is a false alarm. The dative of кто is кому́; ко́му is from ком. Mark kept.
+- r2 `b1-carry` (body[0], к кому́ (dictionary mismatch), adjudicator): False alarm. кому́ is the dative of кто, stressed on the ending; ко́му is the homograph from ком. The mark stays.
+- r3 `b1-by-wish` (whole lesson, teacher-2 #1): No point was raised, so there is nothing to apply.
+- r3 `b1-li` (whole lesson, teacher-2 #2): No point was raised, so there is nothing to apply.
+- r3 `b1-carry` (body[0], к кому́ (dictionary mismatch), adjudicator): The dative of кто is кому́, stressed on the ending; both teachers agree. The dictionary flag is false and the mark stays.
+- r5 `b1-by-wish` (n/a, teacher-1 #2): Entry placeholder, see the next decision for b1-reported.
+- r5 `b1-carry` (body[0], к кому́ (dictionary mismatch), adjudicator): кому́ is the dative of кто. The dictionary's ко́му belongs to the homograph ком. Both teachers agree, so nothing was changed.
+- r6 `b1-carry` (dictionary mismatch body[0] кому́ vs ко́му, adjudicator): False positive; both teachers confirm кому́, and the form ко́му does not exist. The text is unchanged.
+- r1 `b1-sebya` (body[0] кому́, adjudicator): The dictionary mismatch is a homograph. кому́ is the dative of кто; ко́му belongs to ком. No change.
+- r1 `b1-each-other` (body[0] кому́, adjudicator): Same homograph; кому́ is correct.
+- r2 `b1-sebya, b1-each-other` (body[0], кому́ (dictionary mismatch), adjudicator): кому́ is the dative of кто and is correct. ко́му is the homograph from ком; both teachers agree. No change.
+- r3 `b1-sebya` (body[0], dictionary flag кому́, adjudicator): кому́ is the dative of кто; ко́му is the dative of the noun ком (homograph). Kept.
+- r3 `b1-each-other` (body, dictionary flag кому́, adjudicator): Same homograph: кому́ is the dative of кто. Kept.
+- r1 `b1-to-nibud, b1-ni-ne, b1-nekogo` (dictionary mismatches, adjudicator): кому́, никого́, никому́ are correct (ко́му is the dative of ком). -нибудь is an unstressed particle, so one mark on the question word is right.
+- r2 `b1-to-nibud, b1-ni-ne, b1-nekogo` (dictionary check (20 mismatches), adjudicator): All are false alarms, as both teachers say. -нибудь is unstressed and one mark goes on the question word. ко́му is the dative of ком („Klumpen“). нико́го and нико́му do not exist. No marks changed.
+- r3 `b1-to-nibud, b1-ni-ne, b1-nekogo` (20 dictionary-check flags (кому́, никого́, никому́, куда́-нибудь), adjudicator): All false alarms, as both teachers say. ко́му is the noun ком; нико́го and нико́му do not exist. -нибудь is unstressed under the app convention (кто́-нибудь, что́-нибудь). No change.
+- r3 `b1-ni-ne` (-, german-2 #3): No point raised.
+- r1 `b1-passive-sya` (example b1-passive-sya-1 reading, на́шей (dictionary mismatch), adjudicator): Both teachers are right: на́шей (possessive) is correct. The dictionary matched the homograph наше́й, the imperative of нашить. No change.
+- r1 `b1-aspect-infinitive` (body[1] and example 8, 'noch', german-1 #6): 'noch' adds meaning that is not in у нас есть. Both places now read 'wir haben welches'.
+- r2 `b1-passive-sya` (examples[0] reading, dictionary mismatch на́шей, adjudicator): Both teachers are right: на́шей (наш, на́шего, на́шей) is correct and наше́й does not exist. This is a dictionary error, so the reading stays as it is.
+- r3 `b1-passive-sya` (DICTIONARY CHECK: на́шей in body[2] and example b1-passive-sya-1, adjudicator): False flag. на́шей is a form of the possessive наш and is stressed on the stem. наше́й is the imperative of наши́ть, a homograph. No change.
+- r3 `b1-passive-sya` (example b1-passive-sya-2, translation, german-1 #9): Your note says the current sentence is acceptable. Keeping the passive visible helps in a passive lesson, and 'kaufen' would switch the verb away from продава́ться.
+- r3 `b1-aspect-infinitive` (level of all four lessons, german-1 #note): Level and ids are fixed by the builder and cannot change here. Passed to the curriculum owner: the content is ТРКИ-1/B1.
+- r4 `b1-passive-sya` (body[2] and example b1-passive-sya-1: на́шей (dictionary check), adjudicator): Dictionary false alarm, as both teachers say. наш is stressed on the stem in all forms (на́ша, на́шей, на́шу); на́шей stays.
+- r5 `b1-passive-sya` (DICTIONARY CHECK на́шей (body[2], b1-passive-sya-1), adjudicator): The dictionary form наше́й is the imperative of наши́ть. The possessive на́шей is correctly stressed, so the marks stay.
+- r1 `b1-plural-cases` (DICTIONARY CHECK body[0] кому́, adjudicator): Homograph: ко́му is the dative of ком. The dative of кто is кому́. Both teachers agree.
+- r2 `b1-active-participles` (examples[b1-active-participles-1].translation, teacher-1 #2): Russian has no article, and 'die Zeitung' is a natural rendering. It matches body[1] (der die Zeitung lesende Student), and both German reviewers accepted the translations.
+- r2 `b1-numerals-cases` (examples[b1-numerals-cases-5].translation, teacher-2 #5): Russian omits the possessive when the owner is obvious, and German needs it. 'meine beiden Schwestern' is the natural reading; the German reviewers accepted it.
+- r3 `b1-plural-cases` (body[0] кому́ (dictionary check), adjudicator): Homograph. кому́ (dative of кто) is correct; ко́му belongs to ком.
+- r3 `b1-numerals-cases` (body[1] сорока́ (dictionary check), adjudicator): Homograph. сорока́ (oblique case of со́рок) is correct; соро́ка means magpie.
+- r4 `b1-plural-cases` (example b1-plural-cases-2 distractor 'детями', adjudicator): I checked this and kept it on purpose. Unlike *Прочитая, the regularised *детями is exactly the error the lesson warns against, so it is a useful wrong choice.
+- r1 `b1-cause-concession` (body[1] кому́ (dictionary mismatch), adjudicator): кому́ (dative of кто) is correct. ко́му is a different word. Both teachers agree.
+- r1 `b1-impersonal` (body[0] кому́ (dictionary mismatch), adjudicator): Same homograph: кому́ from кто is correct.
+- r2 `b1-cause-concession` (body[1] кому́ (dictionary mismatch), adjudicator): False positive. кому́ is the dative of кто; ко́му is the dative of ко́ма. Mark kept, as both teachers say.
+- r2 `b1-impersonal` (body[0] кому́ (dictionary mismatch), adjudicator): False positive, same homograph as above. Mark kept.
+- r2 `b1-time-clauses` (level b1 vs app A1–A2 (german-1 note), adjudicator): level must stay unchanged by the build rules. B1 lessons as the course's top tier are intended.
+- r1 `b1-tot-kto` (examples, teacher-2 #5): The lesson already has the maximum of 8 examples, and each one drills a different form. Example 7 already contrasts так with такой, and тако́й, как is explained in body[0] with this very sentence.
+- r1 `b1-tot-kto` (body[1], adjudicator): The dictionary mismatch for кому́ is a false positive: кому́ is the dative of кто. ко́му belongs to the homograph ком.
+- r2 `b1-tot-kto` (examples, replace -9, teacher-2 #7): There are at most 8 examples, and the freed slot goes to the missing 'dass' contrast (teacher-1 #5). всё, что and тако́й, как stay modelled in body[0].
+- r2 `b1-tot-kto` (body[1], dictionary mismatch кому́, adjudicator): кому́ (dative of кто) is correct. ко́му is the homograph from ком 'Klumpen'. Both teachers agree.
+- r3 `b1-tot-kto` (body[1], dictionary mismatch кому́ / ко́му, adjudicator): False alarm. кому́ is the dative of кто; ко́му belongs to the noun ком. Both teachers confirm this, so the mark stays.
+- r3 `b1-tot-kto` (merge body[2] and body[3], teacher-1 #3): The merged paragraph would be about 2500 chars, over the 2000 limit. Erstens/Zweitens in body[2] and Drittens in body[3] are clear as they are.
+- r4 `b1-tot-kto` (body[1], кому́ (dictionary mismatch, twice), adjudicator): кому́ is the dative of кто. The dictionary's ко́му belongs to the homograph ком. Both teachers confirm this, so the text stays unchanged.
+- r4 `b1-tot-kto` (body[2]/body[3], contrast examples, teacher-2 #2): A merged paragraph would exceed 2000 characters. A third contrast example would break the limits of 8 examples and 2 contrast examples. Its focus о чём also does not test the indirect-question contrast. The contrast examples are …
+- r4 `b1-particles` (body[0], Заходи́ же! translation, german-1 #9): This misreads the Russian: Заходи́ же! means 'komm doch rein'. The example is replaced by Скажи́ же! (Nun sag schon!).
+- r4 `b1-particles` (body[0], Заходи́ же! translation, german-2 #9): This misreads the Russian. The example is replaced by Скажи́ же!
+- r5 `b1-tot-kto` (body[2]/body[3], teacher-1 #4): Merging all three contrasts into one paragraph would exceed 2000 chars. After the move the three contrasts follow one another without interruption (Erstens at the end of body[2], Zweitens and Drittens in body[3]).
+- r5 `b1-tot-kto` (examples, teacher-2 #3): The premise is inaccurate: example 4 (о чём) already tests что in the prepositional. The lesson is at the 8-example cap, and the того example covers accusative = genitive.
+- r5 `b1-tot-kto` (body[1] кому́ (dictionary check), adjudicator): кому́ is the standard dative of кто; ко́му is a wrong or dialect entry. No change.
 
 ## Follow-ups
 
-- ≈ B1 in both packs.
 - A human review by a native Russian teacher and a German native speaker (`humanReviewed` stays false until then).
 - A per-workspace choice of the explanation language, so a German speaker sees only this pack (today the Grammar
   page lists both Russian packs, each under its own name).

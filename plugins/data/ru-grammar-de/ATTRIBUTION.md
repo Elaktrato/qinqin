@@ -1,12 +1,12 @@
-# Russian grammar explained in German (≈ A1–A2)
+# Russian grammar explained in German (≈ A1–B1)
 
 Grammar lessons for Russian, with the explanations, the summaries and the translations of the example sentences in
 German, for German speakers who learn Russian and already read Cyrillic (the scripts trainer teaches the alphabet).
-61 lessons in two levels (≈ A1, A2), each with 4–8 example sentences that also make the fill-the-gap exercises. They
+91 lessons in three levels (≈ A1, A2, B1), each with 4–8 example sentences that also make the fill-the-gap exercises. They
 are the lessons of `ru-grammar` (explained in English), lesson for lesson, written again for German speakers, with
 the same Russian examples except where this pack's own review changed one (a clearer sentence, a contrast that
 German speakers need): the explanations compare Russian with German (cases, articles, du and Sie) and name the
-traps German speakers fall into. One explanation language per pack. ≈ B1 follows in a later change (#714).
+traps German speakers fall into. One explanation language per pack.
 
 ## Authorship and licence
 
@@ -27,7 +27,7 @@ traps German speakers fall into. One explanation language per pack. ≈ B1 follo
 
 The CEFR (Common European Framework of Reference for Languages) describes what a learner can do at each level; it
 publishes no grammar list, and the ТРКИ lexical and grammatical minimums are copyrighted books that were not used.
-The choice of grammar points per level and their order are qinqin's own; the levels are estimates ("≈ A1", "≈ A2").
+The choice of grammar points per level and their order are qinqin's own; the levels are estimates ("≈ A1" to "≈ B1").
 No Russian levels pack gives them a badge yet.
 
 ## How it is built

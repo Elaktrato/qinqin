@@ -1,10 +1,9 @@
-# Russian grammar explained in English (≈ A1–A2)
+# Russian grammar explained in English (≈ A1–B1)
 
 Grammar lessons for Russian, with the explanations, the summaries and the translations of the example sentences in
 English, for English speakers who learn Russian and already read Cyrillic (the scripts trainer teaches the alphabet).
-61 lessons in two levels (≈ A1, A2), each with 4–8 example sentences that also make the fill-the-gap exercises. This
-file records what the pack is, how it was made and the conventions it follows. ≈ B1 follows in a later change
-(#714); the same lessons explained in German are the pack `ru-grammar-de`.
+91 lessons in three levels (≈ A1, A2, B1), each with 4–8 example sentences that also make the fill-the-gap exercises. This
+file records what the pack is, how it was made and the conventions it follows. The same lessons explained in German are the pack `ru-grammar-de`.
 
 ## Authorship and licence
 
@@ -23,7 +22,7 @@ file records what the pack is, how it was made and the conventions it follows. �
 
 The CEFR (Common European Framework of Reference for Languages) describes what a learner can do at each level; it
 publishes no grammar list, and the ТРКИ lexical and grammatical minimums are copyrighted books that were not used.
-The choice of grammar points per level and their order are qinqin's own; the levels are estimates ("≈ A1", "≈ A2").
+The choice of grammar points per level and their order are qinqin's own; the levels are estimates ("≈ A1" to "≈ B1").
 No Russian levels pack gives them a badge yet.
 
 ## How it is built

@@ -77,3 +77,38 @@ teachers, not yet by a person (REVIEW.md).
 | 29 | Ordinal numbers and dates | a2-dates |
 | 30 | Time expressions: через, назад, на, с … до | a2-time-expr |
 
+## Stufe B1 · Zusammenhängend sprechen
+
+| # | Grammar point (qinqin’s selection) | Lesson(s) |
+|---|-------------------------------|-----------|
+| 1 | Purpose: чтобы | b1-chtoby |
+| 2 | Wanting someone else to act: хочу, чтобы… | b1-chtoby-want |
+| 3 | Real conditions: если | b1-esli |
+| 4 | Unreal conditions: если бы | b1-by-unreal |
+| 5 | Wishes and polite requests with бы | b1-by-wish |
+| 6 | Indirect questions with ли | b1-li |
+| 7 | Reported speech | b1-reported |
+| 8 | Carrying and leading: нести, везти, вести | b1-carry |
+| 9 | More prefixes of motion | b1-motion-prefixes-2 |
+| 10 | Prefixed motion verbs in aspect pairs | b1-motion-pairs |
+| 11 | The reflexive pronoun себя | b1-sebya |
+| 12 | Each other: друг друга | b1-each-other |
+| 13 | Someone, something: -то and -нибудь | b1-to-nibud |
+| 14 | Nobody, nothing: никто не | b1-ni-ne |
+| 15 | There is no one to…: некого, нечего, некогда | b1-nekogo |
+| 16 | Aspect in negative commands and with не | b1-aspect-negation |
+| 17 | Aspect in the infinitive | b1-aspect-infinitive |
+| 18 | Passive with -ся | b1-passive-sya |
+| 19 | Short passive participles: закрыт, написано | b1-short-participles |
+| 20 | Long passive participles: прочитанная книга | b1-long-passive-participles |
+| 21 | Active participles to recognise: читающий, читавший | b1-active-participles |
+| 22 | Verbal adverbs: читая, прочитав | b1-gerunds |
+| 23 | Nouns and adjectives in the plural cases | b1-plural-cases |
+| 24 | Numbers in other cases | b1-numerals-cases |
+| 25 | Time clauses: когда, пока, как только | b1-time-clauses |
+| 26 | Because of and although | b1-cause-concession |
+| 27 | More comparison: чем…, тем…; всё лучше | b1-comparison-2 |
+| 28 | Impersonal sentences | b1-impersonal |
+| 29 | Relative clauses with то, что and тот, кто | b1-tot-kto |
+| 30 | The particles же and ведь | b1-particles |
+
