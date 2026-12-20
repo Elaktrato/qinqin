@@ -8,6 +8,7 @@ export const BANNER_ORDER = [
 	'warning',
 	'importantAnnouncement',
 	'update',
+	'appUpdate',
 	'email',
 	'announcement',
 	'nudge',

@@ -1,4 +1,12 @@
 {
+	"banners.appUpdate.allow": "Allow",
+	"banners.appUpdate.allowNeeded": "Android needs your permission for qinqin to install updates.",
+	"banners.appUpdate.confirm": "Android asks you to confirm the update.",
+	"banners.appUpdate.downloading": "Downloading… {percent} %",
+	"banners.appUpdate.heading": "Version {version} is ready",
+	"banners.appUpdate.later": "Later",
+	"banners.appUpdate.page": "Release page",
+	"banners.appUpdate.update": "Update",
 	"banners.dismiss": "Dismiss",
 	"banners.email.add": "Add",
 	"banners.email.heading": "Add an email address",

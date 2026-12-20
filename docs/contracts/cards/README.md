@@ -109,6 +109,16 @@ its article (`das Haus`), read from the entry's `article` reading (`das Haus, di
 both), and only with the right one: `der Haus` is wrong, so the gender can be practised by typing it. Other languages
 are unchanged.
 
+## Typed answers in Russian (`typed-answers.json`)
+
+The profile's `folding` (`languages/profiles.json`, #709) decides how a typed answer matches besides case; German's
+`umlauts` is the section above. In a Russian workspace (`stress`, `yo`) the typed answer of a reverse card, a cloze card in
+type mode, a dictation card and a sentence dictation needs no stress marks and is not judged by them (`молоко` is right
+for молоко́, and so is `моло́ко`), and е is right for ё and ё for е (`еще` for ещё, `елка` for ёлка), as Russians write.
+A Latin transliteration is never an answer (`moloko` is not молоко). What the card shows afterwards is the answer as
+written: ещё stays ещё (plan ruling 8.10). Fixture: `typed-answers.json` (`answerKey` and the reverse card's grade,
+and the dictation card's verdict and shown answer).
+
 ## Word salad (`word-salad.json`)
 
 The sentence a word salad card (kind `sentence`) shows is chosen per showing, nothing stored:

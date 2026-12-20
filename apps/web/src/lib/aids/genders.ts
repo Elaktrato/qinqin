@@ -5,6 +5,7 @@
 // (aids/tones.ts readableOn). Contract: docs/contracts/aids/README.md, "Gender colours".
 
 import { t } from '#lib/i18n/index.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
 import type { ThemeColors } from '#lib/theme/types.ts';
 import { readableOn } from './tones';
 
@@ -32,9 +33,12 @@ export function articlesOf(line: string): Article[] {
 		.filter((a): a is Article => (ARTICLES as readonly string[]).includes(a));
 }
 
-/** genderOf: the one gender a noun is coloured by, or null (no article line, or two genders: der/die See). */
+/**
+ * genderOf: the one gender a noun is coloured by, or null (a language whose gender aid is not the article line, no
+ * article line, or two genders: der/die See).
+ */
 export function genderOf(language: string, readings: readonly { type: string; value: string }[]): Article | null {
-	if (language.trim().toLowerCase().split(/[-_]/)[0] !== 'de') return null;
+	if (profileOf(language).genderAid !== 'article') return null;
 	const articles = nounArticles(readings);
 	return articles.length === 1 ? articles[0] : null;
 }

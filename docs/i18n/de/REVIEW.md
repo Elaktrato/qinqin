@@ -1,5 +1,17 @@
 # Review record: German interface catalogue (de, #144)
 
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice "Version X is ready" and Settings, About and
+licences, App updates) were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools,
+each told to review as a native German translator of Android apps); the builder adjudicated. **Agent reviews only; no
+person has reviewed these strings.** Applied: „Version {version} ist verfügbar“ (heading and About; „ist bereit“ was a
+calque) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; „Die heruntergeladene Datei …“ for the file in
+`pwa.appUpdate.error.apk`, `.certificate`, `.sha` (with „stimmt nicht mit ihrer Prüfsumme überein“), keeping „der
+Download“ for the process; „wurde nicht abgeschlossen … herunter“ in `.network`; „Speicherplatz“ in `.space`; „Die Suche
+nach Updates ist ausgeschaltet.“ in `pwa.appUpdate.off` („Prüfung“ is the exam in this app); „lädt sie … herunter“ in
+`pwa.appUpdate.readySub`. Not taken: „Version {version} ist da“ (reviewer 2; „verfügbar“ matches `pwa.update.available`).
+The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The downloaded file" as well.
+
 ## Browser add-on updates (2026-12-20, #754)
 
 The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-German

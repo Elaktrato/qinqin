@@ -5,7 +5,7 @@
 import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { answerKey } from '#lib/exercises/cloze.ts';
-import { typesSpelledOut } from '#lib/languages/typedSpelling.ts';
+import { profileOf } from '#lib/languages/profiles.ts';
 import { nounArticles } from '#lib/aids/genders.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 import { cardSenses, shownGlossesLang, type CardDictionaries } from './cardView';
@@ -46,9 +46,9 @@ export function buildReverseFront(entry: Entry, pinned?: string, dicts?: CardDic
 }
 
 /**
- * The accepted typed answers (answerKey in the entry's language: in German ae oe ue ss for ä ö ü ß): written, forms
- * and variants; in German a noun also with its article (`das Haus`), so the gender can be typed, and only the right
- * article is accepted.
+ * The accepted typed answers (answerKey in the entry's language: in German ae oe ue ss for ä ö ü ß, in Russian no
+ * stress marks and е for ё): written, forms and variants; in a language whose gender aid is the article (German) a
+ * noun also with its article (`das Haus`), so the gender can be typed, and only the right article is accepted.
  */
 export function acceptedReverseAnswers(
 	entry: Pick<Entry, 'written' | 'forms' | 'variants'> & Partial<Pick<Entry, 'language' | 'readings'>>
@@ -58,7 +58,7 @@ export function acceptedReverseAnswers(
 		...(entry.forms ?? []).map((f) => f.text),
 		...(entry.variants ?? []).map((v) => v.written)
 	];
-	const articles = typesSpelledOut(entry.language) ? nounArticles(entry.readings ?? []) : [];
+	const articles = profileOf(entry.language ?? '').genderAid === 'article' ? nounArticles(entry.readings ?? []) : [];
 	const all = [...written, ...articles.flatMap((article) => written.map((w) => `${article} ${w}`))]
 		.map((text) => answerKey(text, entry.language))
 		.filter((text) => text !== '');

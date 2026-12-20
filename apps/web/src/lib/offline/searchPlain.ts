@@ -2,6 +2,17 @@
 // Generic.SearchPlain), ported for the device's search (#455). docs/contracts/offline/search.json "plain" holds the
 // cases the Go functions produce; search.test.ts checks this port against them.
 
+import { folds } from '#lib/languages/profiles.ts';
+import { foldYo, stripStress } from '#lib/languages/stress.ts';
+
+/** foldPlain: the generic pack's folding by the profile (lang.FoldPlain, #709): Russian stress marks and ё as е. */
+export function foldPlain(lang: string, s: string): string {
+	let out = s;
+	if (folds(lang, 'stress')) out = stripStress(out);
+	if (folds(lang, 'yo')) out = foldYo(out);
+	return out;
+}
+
 // --- Chinese: pinyin.Plain ---
 
 const MARKED: Record<string, string> = {
@@ -280,7 +291,7 @@ export function jaNormalizeReading(type: string, value: string): string {
 	return type === 'kana' || type === 'on' || type === 'kun' ? kanaPlain(value.toLowerCase()) : value.toLowerCase();
 }
 
-/** searchPlain: the language pack's SearchPlain (zh, ja; every other language lower-cases). */
+/** searchPlain: the language pack's SearchPlain (zh, ja; every other language lower-cases and folds: foldPlain). */
 export function searchPlain(lang: string, query: string): string {
 	switch (lang.toLowerCase()) {
 		case 'zh':
@@ -288,7 +299,7 @@ export function searchPlain(lang: string, query: string): string {
 		case 'ja':
 			return jaSearchPlain(query);
 		default:
-			return query.toLowerCase();
+			return foldPlain(lang, query.toLowerCase());
 	}
 }
 
@@ -300,6 +311,6 @@ export function normalizeReading(lang: string, type: string, value: string): str
 		case 'ja':
 			return jaNormalizeReading(type, value);
 		default:
-			return value.toLowerCase();
+			return foldPlain(lang, value.toLowerCase());
 	}
 }

@@ -503,12 +503,25 @@ Settled by the #376 adjudication (2026-12-03) from two independent agent reviews
 | ellipsis after a word | „Wird geladen…“, „Teilen…“ | no space before a trailing ellipsis; a space only where „…“ stands for left-out words („Reisen …“, „Weiter mit …“) |
 | decimal numbers shown to people | formatted in the interface locale: „4,5 ★ (12)“, „4,5 von 5“ | the code formats them (`formatNumber`, `formatRating`); never a raw number in a message |
 
+## The Android app's own update (#731)
+
+Settled by the #731 adjudication (2026-12-20) from two agent reviews.
+
+| English | German | Note |
+|---|---|---|
+| app update / Update (button) | das Update, das App-Update / „Aktualisieren“ | not „Aktualisierung“ in prose |
+| Version X is ready (an update to install) | „Version {version} ist verfügbar“ | as `pwa.update.available` |
+| check for updates (the switch, the state) | nach Updates suchen / die Suche nach Updates | never „Prüfung“ (the exam); the verb „prüfen“ for verifying a file and „Zuletzt geprüft am“ |
+| the download (the file) / the download (the process) | die heruntergeladene Datei / der Download | the verb is „herunterladen“, never a bare „laden“ |
+| release page / release notes | die Release-Seite (GitHub's page) / die Versionshinweise | everywhere else „Version“, not „Release“ |
+| free space on the phone | der Speicherplatz | a bare „Speicher“ can mean memory |
+
 ## Browser add-on updates (#754)
 
 | English | German | Note |
 |---|---|---|
-| Version X is available. | Version X ist verfügbar. | the Android app's notice says „bereit“ (ready to install); this one is downloaded by hand |
-| Release page | Release-Seite | GitHub's page of a release |
+| Version X is available. | Version X ist verfügbar. | as the Android app's „Version X ist verfügbar“ (#731) |
+| Release page | Release-Seite | GitHub's page of a release, as #731 |
 | Later (hides it until the next version) | Später | the owner's word |
 | Check for add-on updates | Nach Add-on-Updates suchen | as the Android app's „Nach App-Updates suchen“ |
 | the browser's Extensions page | die Seite „Erweiterungen“ deines Browsers | the page's name in Chrome and Edge |

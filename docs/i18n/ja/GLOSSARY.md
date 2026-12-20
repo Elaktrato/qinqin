@@ -538,11 +538,28 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | date fields (start / end) | 開始日時 / 終了日時 | 開始 / 終了 alone read as buttons or states |
 | buttons | verb stems: 参加, 除外, 送信 | as the general rule above; some older 〜する buttons (コメントする, 提案する) were not changed in #376 |
 
+## The Android app's own update (#731)
+
+Settled by the #731 adjudication (2026-12-20) from two agent reviews.
+
+| English | Japanese | Note |
+|---|---|---|
+| app update / Update (button) | アップデート | not 更新 in qinqin's own strings (Android's dialog says 更新) |
+| Version X is ready (an update to install) | バージョン{version}が利用可能です | |
+| check for updates (GitHub) | アップデートの確認, 確認 | the status 「{date}に確認しました」 |
+| verify (checksum, signature) | 検証 | not 確認 |
+| Android's install dialog | Androidの確認画面 | |
+| release / release page / release notes | リリース / リリースページ / リリースノート | |
+| checksum / signing key / free space | チェックサム / 鍵 / 空き容量 | |
+| Allow (button) / Later | 許可 / あとで | |
+| "Install unknown apps" (Android's setting) | 不明なアプリのインストール | Android's own name, when a string names it |
+| progress | {percent}% | no space before % |
+
 ## Browser add-on updates (#754)
 
 | English | Japanese | Note |
 |---|---|---|
-| Version X is available. | バージョンXが公開されています。 | not 利用できます; Android's "ready" is a different state |
+| Version X is available. | バージョンXが公開されています。 | not 利用できます: the add-on's release is downloaded by hand; Android's "ready" (#731, バージョンXが利用可能です) is installable at once |
 | Release page | リリースページ | |
 | Later (hides it until the next version) | あとで | as "Not now" |
 | Check for add-on updates | 拡張機能のアップデートを確認 | as Android's アプリのアップデートを確認 |

@@ -28,6 +28,20 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
+  newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
+  **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
+  project's key, and Android asks you to install it (the first time, Android asks you to allow qinqin to install apps).
+  Settings, About and licences shows the state and has the switch **Check for app updates** (on by default); off, the
+  app sends nothing. GitHub sees one request a day from your phone's address and nothing else
+  ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
+  app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
+  published as pre-releases, and both APK files must be attached under their usual names.
+- **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
+  stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
+  dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
+  word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
+  bundled (they follow in later changes).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
