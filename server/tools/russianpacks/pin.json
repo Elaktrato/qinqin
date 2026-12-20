@@ -1,0 +1,15 @@
+{
+  "note": "The OpenRussian export the Russian packs are built from (#710). The russian-packs workflow clones the repository at this commit; go run ./tools/russianpacks build checks every file against these hashes and the LICENSE text against its licence before it builds. Read on 2026-12-20 from github.com: LICENSE is the Creative Commons Attribution-ShareAlike 4.0 International legal code; README.md says \"You can use the data quite freely, see the LICENSE file (Creative Commons Attribution Share Alike 4.0).\"",
+  "repository": "https://github.com/Badestrand/russian-dictionary",
+  "commit": "50e210c4803237779cb562bc1abcea529066031c",
+  "exportDate": "2020-09-09",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-20",
+  "files": {
+    "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+    "nouns.csv": "c388f9e6dde51932832be8d7e9afdbe9f0acee72fcf70677f0fe25ea61293c84",
+    "verbs.csv": "8659de6799b949fb35f080b08088fb7d347ed300490954ebb380a31642646e1d",
+    "adjectives.csv": "89ab5d10dcd2f21f6b485de704aef372f32251468e3aa96f18b21e259f26b80a",
+    "others.csv": "9f22a16b17fc9a564298112168b667fced11aafb254ccebf5b7544fc37cdaa92"
+  }
+}

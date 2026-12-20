@@ -606,7 +606,8 @@ Two rules shape the packs (owner, 2026-12-20; `plugins/data/README.md`, "Russian
   and nothing else; sentence packs likewise carry the translations of one language each.
 - **Shared data in language-only packs.** The stressed headword, part of speech, gender, animacy, aspect and partner,
   the inflection tables, the form index, frequency and levels are in `ru-*` packs that carry no meanings; no meaning
-  pack repeats them. The meaning packs attach to their words by form and stressed reading.
+  pack repeats them. The meaning packs attach to their words by the `ru-words` entry key (`<stressed form>|<part of
+  speech>`), so homographs (за́мок, замо́к) and a noun and a verb of one stress (стать) each get their own meanings.
 
 `node scripts/check-sources.mjs` holds the packs to this (rule l, `RUSSIAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ru"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
@@ -618,7 +619,7 @@ never pinned.
 
 | Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
 |---|---|---|---|---|---|
-| **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 |
+| **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 (built, see below) |
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 |
@@ -638,6 +639,29 @@ never pinned.
 The project-written content outside packs (the Cyrillic trainer data and the Russian Starter set) is CC BY 4.0 under
 rule i, as "Writing-system trainer data" and "Starter sets" describe. The Cyrillic reading faces are font packs (#713,
 "Reading fonts"), under rule j.
+
+**Built: `ru-words`, `openrussian-en`, `openrussian-de` (R2, #710)**
+
+`server/tools/russianpacks` builds the three packs in the `russian-packs` workflow; they become remote packs once a
+maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`docs/wiki/Data-and-licences.md`,
+"Russian").
+
+- **Input.** The export's four CSVs (58,825 lines) at commit `50e210c`, with every file's SHA-256 in
+  `server/tools/russianpacks/pin.json`; the build refuses a file that differs and a `LICENSE` that does not read
+  "Attribution-ShareAlike 4.0 International". The packs keep CC BY-SA 4.0, ship its legal code as `LICENSE` and credit
+  OpenRussian.org with the commit in `ATTRIBUTION.md`.
+- **What the build does.** It converts the export's stress notation (an apostrophe after the stressed vowel) to
+  U+0301 (never on ё or on a word of one vowel; a hyphenated compound is one word and keeps two marks), puts ё back
+  where the bare and accented columns disagree only in е/ё, leaves out forms the export marks as rare (`*`) or that
+  are not Russian letters (notes such as `_устар._`, Latin look-alike letters) and words whose headword is not Russian
+  letters, and splits the meanings into senses on `;` and glosses on `,` outside brackets. Nothing else is changed;
+  the counts are in each build's `REPORT.md`.
+- **Teacher review.** A sample of 300 headwords and the 314 frequent words the export gives no stress for were checked
+  by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
+  102 removals (surnames, fragments, inflected forms, organisation names) are read from
+  `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+- **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
+  export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
 
 **Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
 environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the

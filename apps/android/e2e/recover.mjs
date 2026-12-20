@@ -86,6 +86,8 @@ export async function withRecovery(fn, { counter, recover, enabled = true, since
 	try {
 		return done(await fn(), false);
 	} catch (err) {
+		// A step that already recovered on its own (restartIfKilled) is not run again: its page is not where it began.
+		if (err?.final) throw err;
 		if (!enabled || !looksDead(err) || counter.count <= Math.min(before, attached())) throw err;
 		console.log(
 			`the activity was relaunched (${err.message}); attaching to the new page and running the step again`
@@ -107,4 +109,53 @@ export function pickTarget(targets, prefixes) {
 		if (hit) return hit;
 	}
 	return null;
+}
+
+/** AppGone: the app's process went away and the system did not start it again (goneWatch saw it). */
+export class AppGone extends Error {
+	constructor(message) {
+		super(message);
+		this.name = 'AppGone';
+	}
+}
+
+/**
+ * goneWatch: a reader of pidof probes (`{ ran, pid }`, waits.mjs parsePidof) that answers true once `times` readings
+ * in a row ran and found no process of the app. A running process starts the count again; an adb hiccup
+ * (`ran: false`) is no reading at all. For a wait whose process must stay: after the first-run screen's Open the shell
+ * recreates its activity in the same process, so no process means the app was killed (#767).
+ */
+export function goneWatch(times = 3) {
+	let misses = 0;
+	return (probe) => {
+		if (!probe?.ran) return false;
+		if (probe.pid) {
+			misses = 0;
+			return false;
+		}
+		misses++;
+		return misses >= times;
+	};
+}
+
+/**
+ * restartIfKilled: answers `{ value: await attach(), restarted }`. When attach() throws AppGone (the emulator image
+ * killed the app: a Google Play services restart takes every process bound to its fonts provider with it, "depends
+ * on provider ...FontsProvider in dying proc", and "app died, no saved state" brings nothing back), the app is started
+ * once with restart() and attached again, as a user would open it again (#767). A failure after that start is final:
+ * withRecovery does not run the step again from its beginning. Any other failure is thrown as it is.
+ */
+export async function restartIfKilled(attach, { restart }) {
+	try {
+		return { value: await attach(), restarted: false };
+	} catch (err) {
+		if (!(err instanceof AppGone)) throw err;
+		await restart(err);
+		try {
+			return { value: await attach(), restarted: true };
+		} catch (again) {
+			again.final = true;
+			throw again;
+		}
+	}
 }

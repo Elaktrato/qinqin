@@ -124,6 +124,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
   interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
   six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian words and meanings, as data packs (#710).** A new `russian-packs` workflow builds three packs from
+  OpenRussian's export (CC BY-SA 4.0): `ru-words`, about 58,700 Russian words with their stress, grammar (gender,
+  animacy, aspect and partner) and declension and conjugation tables, and no meanings; and one meaning pack per
+  language, `openrussian-en` and `openrussian-de`, which add English or German meanings to those words. Agents acting
+  as native Russian teachers checked the stress of the most frequent words (not yet a person). Administrators: the
+  packs become available once their zips are pinned (`make data`).
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -394,6 +400,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   CI fails on a route without a description.
 - **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
   that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
+  the server can read, the page threw that answer away and kept **Read the text** off until the device was back
+  online. It now keeps it: the read is offered, and says it needs the server.
 
 ## Security
 
