@@ -1,4 +1,12 @@
 {
+	"banners.appUpdate.allow": "Button of the Android app's update notice: opens Android's setting that lets qinqin install apps (\"Install unknown apps\").",
+	"banners.appUpdate.allowNeeded": "Android app update notice: before the first update Android must allow qinqin to install apps.",
+	"banners.appUpdate.confirm": "Android app update notice while Android's own install dialog is shown.",
+	"banners.appUpdate.downloading": "Android app update notice while the new version downloads. {percent}: 0-100. Keep the space before %, as in pwa.dictionaries.keepProgress.",
+	"banners.appUpdate.heading": "Heading of the notice that a new version of the Android app can be installed. {version}: e.g. 0.15.0.",
+	"banners.appUpdate.later": "Button of the Android app's update notice: hides it until a newer version comes out.",
+	"banners.appUpdate.page": "Button of the Android app's update notice after a failure: opens the release's page on GitHub.",
+	"banners.appUpdate.update": "Button of the Android app's update notice: downloads the new version and lets Android install it.",
 	"banners.dismiss": "Button: hide this banner.",
 	"banners.email.add": "Banner action: open the account settings to add an email address.",
 	"banners.next": "Banner button: show the next of several notices.",

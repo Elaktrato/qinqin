@@ -5,13 +5,16 @@
 	// dismiss button. The tone is a class and the dot has its words in the heading, never colour alone. No inline
 	// styles or scripts (#326's CSP). Which banner shows and its place in the bell are #365's.
 	//
-	// API: <Banner tone? heading? label? dismissLabel? ondismiss? actionLabel? actionHref? onaction?>content</Banner>
+	// API: <Banner tone? heading? label? dismissLabel? ondismiss? actionLabel? actionHref? onaction? laterLabel? onlater?>
+	//        content</Banner>
 	//   tone          'info' (default) | 'important'
 	//   heading       a short title shown in bold before the content
 	//   label         the region's accessible name (default: the heading)
 	//   dismissLabel  the dismiss button's name; with ondismiss, the button shows
 	//   ondismiss     called when the reader dismisses the banner
 	//   actionLabel   the one action ("Reload", "Add"); with actionHref a link, with onaction a button
+	//   laterLabel    a quiet text button after the action ("Later", #731) that puts the banner off, instead of the
+	//                 dismiss button; with onlater
 	//   queue         one banner of several shown one at a time (#365 Banners board): { text ("1 of 3"), nextLabel,
 	//                 onnext } — the place in words and a "Next" button that shows the following one
 	import type { Snippet } from 'svelte';
@@ -27,6 +30,8 @@
 		actionLabel?: string;
 		actionHref?: string;
 		onaction?: () => void;
+		laterLabel?: string;
+		onlater?: () => void;
 		queue?: { text: string; nextLabel: string; onnext: () => void } | null;
 		children?: Snippet;
 	};
@@ -39,6 +44,8 @@
 		actionLabel,
 		actionHref,
 		onaction,
+		laterLabel,
+		onlater,
 		queue = null,
 		children
 	}: Props = $props();
@@ -49,10 +56,13 @@
 	<div class="content">
 		{#if heading}<p class="heading">{heading}</p>{/if}
 		{#if children}<div class="text">{@render children()}</div>{/if}
-		{#if (actionLabel && (actionHref || onaction)) || queue}
+		{#if (actionLabel && (actionHref || onaction)) || (laterLabel && onlater) || queue}
 			<div class="foot">
 				{#if actionLabel && (actionHref || onaction)}
 					<Button variant="plain" href={actionHref} onclick={onaction}>{actionLabel}</Button>
+				{/if}
+				{#if laterLabel && onlater}
+					<Button variant="plain" tone="muted" onclick={onlater}>{laterLabel}</Button>
 				{/if}
 				{#if queue}
 					<span class="place">{queue.text}</span>

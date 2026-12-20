@@ -1,5 +1,11 @@
 # Review record: Spanish interface catalogue (es)
 
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` were drafted by the builder (an agent) following this
+glossary and the existing `pwa.update.*` and `pwa.dictionaries.*` wording. **Not reviewed yet** (the run's reviews were
+for German and Japanese); a review of this language should read them.
+
 ## First catalogue (2026-12-16, v0.14)
 
 **Agent translation and agent reviews only; no person has reviewed these strings.** The owner asked for Spanish as the
