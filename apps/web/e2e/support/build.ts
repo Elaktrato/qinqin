@@ -23,6 +23,8 @@ export const fixturePitch = resolve(here, '..', 'fixtures', 'pitch');
 export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation');
 /** Small CC-CEDICT and JMdict packs of nouns only the measure-word and counter spec installs (#179). */
 export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
+/** Two small Russian packs, one meaning language each (English, German): the Russian workspace spec (#709). */
+export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */
 export const fixtureNoDrill = resolve(here, '..', 'fixtures', 'no-drill');
 

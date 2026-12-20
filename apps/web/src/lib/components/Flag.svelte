@@ -28,6 +28,7 @@
 
 <svg
 	class="flag"
+	data-flag={kind}
 	role={decorative ? undefined : 'img'}
 	aria-label={decorative ? undefined : label}
 	aria-hidden={decorative ? 'true' : undefined}
@@ -67,6 +68,12 @@
 		<rect width="30" height="20" fill="#000000" />
 		<rect y="6.67" width="30" height="6.67" fill="#dd0000" />
 		<rect y="13.33" width="30" height="6.67" fill="#ffce00" />
+	{:else if kind === 'ya'}
+		<!-- A letter badge, drawn as strokes (no font needed): the letter Я in an outline, in the text colour. -->
+		<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+			<rect x="0.75" y="0.75" width="28.5" height="18.5" rx="3" stroke-width="1.4" />
+			<path d="M18.6 4V16M18.6 4H14.6A3.2 3.2 0 0 0 14.6 10.4H18.6M15.6 10.4L12 16" stroke-width="1.8" />
+		</g>
 	{:else}
 		<g fill="none" stroke="currentColor" stroke-width="1.4">
 			<circle cx="15" cy="10" r="8.3" />
