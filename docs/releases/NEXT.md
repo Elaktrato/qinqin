@@ -51,6 +51,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
+  cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
+  the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
+  a Russian keyboard. It is off until you turn it on, and it stays on or off per workspace on that device.
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for
