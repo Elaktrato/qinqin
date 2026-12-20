@@ -1,0 +1,104 @@
+name: addon-sign
+
+# The Firefox add-on, signed by Mozilla (#754). When the owner publishes a release (or turns a pre-release into one),
+# this job takes the release's Firefox zip (built and attached by build.yml's `release` job), checks it against the
+# release's SHA256SUMS, has addons.mozilla.org sign it as an **unlisted** add-on (not public on AMO) with web-ext,
+# checks the signed file (scripts/addon-update-manifest.mjs) and attaches `qinqin-addon-firefox-<version>.xpi`, the
+# update manifest `updates.json` and the SHA256SUMS with the .xpi's line. Firefox finds new versions through the
+# manifest's update_url, https://github.com/Elaktrato/qinqin/releases/latest/download/updates.json, which GitHub
+# redirects to the newest published release (docs/superpowers/plans/2026-12-20-754-addon-updates.md, rulings 1-6).
+#
+# Secrets: AMO_JWT_ISSUER and AMO_JWT_SECRET (the owner's AMO API credentials, docs/release-checklist.md). Only the
+# signing step gets them, in its env, where web-ext reads them (never on its command line, never echoed). Without them
+# the step says so and the job ends green: the release keeps its unsigned zip. A pull request never starts this
+# workflow, and the job runs only for a v* tag that is not a pre-release (AMO keeps every version number it signed,
+# and a pre-release's manifest version is its numbers only). scripts/workflows.test.mjs holds these rules.
+# Rerunning it for a release that already has its .xpi does not sign again: it rewrites updates.json from that file.
+
+on:
+  release:
+    types: [released]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: addon-sign-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    if: github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v') && !github.event.release.prerelease && !github.event.release.draft
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+      # Mozilla's web-ext from its own lockfile (scripts/addon-sign), before any secret is in the job's steps.
+      - name: Install web-ext from its lockfile, no install scripts
+        working-directory: scripts/addon-sign
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Download the release's Firefox add-on
+        id: fetch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          version="${TAG#v}"
+          if ! [[ "$version" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]]; then
+            echo "::error::$TAG is not a release tag (vX.Y.Z); pre-releases are never signed"
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          mkdir -p dist/release dist/signed
+          gh release download "$TAG" --dir dist/release -p "qinqin-addon-firefox-$version.zip" -p SHA256SUMS
+          (cd dist/release && sha256sum -c --ignore-missing SHA256SUMS)
+          unzip -q "dist/release/qinqin-addon-firefox-$version.zip" -d dist/firefox
+          if gh release view "$TAG" --json assets --jq '.assets[].name' | grep -qx "qinqin-addon-firefox-$version.xpi"; then
+            gh release download "$TAG" --dir dist/signed -p "qinqin-addon-firefox-$version.xpi"
+            echo "The release already has its signed add-on: not signed again, its update manifest is written again."
+            echo "signed=existing" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Sign with addons.mozilla.org (unlisted)
+        id: sign
+        if: steps.fetch.outputs.signed != 'existing'
+        working-directory: scripts/addon-sign
+        env:
+          WEB_EXT_API_KEY: ${{ secrets.AMO_JWT_ISSUER }}
+          WEB_EXT_API_SECRET: ${{ secrets.AMO_JWT_SECRET }}
+          NO_UPDATE_NOTIFIER: "1"
+        run: |
+          if [ -z "$WEB_EXT_API_KEY" ] || [ -z "$WEB_EXT_API_SECRET" ]; then
+            echo "::notice title=Firefox add-on not signed::The repository secrets AMO_JWT_ISSUER and AMO_JWT_SECRET are not set: the release keeps its unsigned Firefox zip and Firefox gets no update (docs/release-checklist.md, Firefox signing)."
+            echo "Firefox add-on not signed: AMO_JWT_ISSUER and AMO_JWT_SECRET are not set." >> "$GITHUB_STEP_SUMMARY"
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          npx --no-install web-ext sign --channel=unlisted --no-config-discovery \
+            --source-dir "$GITHUB_WORKSPACE/dist/firefox" --artifacts-dir "$GITHUB_WORKSPACE/dist/signed" \
+            --approval-timeout 900000
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+      - name: Publish the signed add-on and its update manifest
+        if: steps.sign.outputs.signed != 'false'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          VERSION: ${{ steps.fetch.outputs.version }}
+        run: |
+          shopt -s nullglob
+          files=(dist/signed/*.xpi)
+          if [ "${#files[@]}" -ne 1 ]; then
+            echo "::error::expected one signed .xpi, found ${#files[@]}"
+            exit 1
+          fi
+          cp "${files[0]}" "dist/qinqin-addon-firefox-$VERSION.xpi"
+          node scripts/addon-update-manifest.mjs --version "$VERSION" --xpi "dist/qinqin-addon-firefox-$VERSION.xpi" \
+            --out dist/updates.json --sums dist/release/SHA256SUMS
+          gh release upload "$TAG" "dist/qinqin-addon-firefox-$VERSION.xpi" dist/updates.json dist/release/SHA256SUMS --clobber
+          echo "Signed Firefox add-on and updates.json attached to $TAG." >> "$GITHUB_STEP_SUMMARY"

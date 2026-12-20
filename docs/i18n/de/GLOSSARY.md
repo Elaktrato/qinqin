@@ -515,3 +515,14 @@ Settled by the #731 adjudication (2026-12-20) from two agent reviews.
 | the download (the file) / the download (the process) | die heruntergeladene Datei / der Download | the verb is „herunterladen“, never a bare „laden“ |
 | release page / release notes | die Release-Seite (GitHub's page) / die Versionshinweise | everywhere else „Version“, not „Release“ |
 | free space on the phone | der Speicherplatz | a bare „Speicher“ can mean memory |
+
+## Browser add-on updates (#754)
+
+| English | German | Note |
+|---|---|---|
+| Version X is available. | Version X ist verfügbar. | as the Android app's „Version X ist verfügbar“ (#731) |
+| Release page | Release-Seite | GitHub's page of a release, as #731 |
+| Later (hides it until the next version) | Später | the owner's word |
+| Check for add-on updates | Nach Add-on-Updates suchen | as the Android app's „Nach App-Updates suchen“ |
+| the browser's Extensions page | die Seite „Erweiterungen“ deines Browsers | the page's name in Chrome and Edge |
+| which browser you use | welchen Browser du nutzt | never „sieht deinen Browser“ |
