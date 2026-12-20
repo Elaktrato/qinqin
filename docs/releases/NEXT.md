@@ -34,6 +34,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
   Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
   stress mark beside some letters.
+- **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
+  stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
+  dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
+  word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
+  bundled (they follow in later changes).
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for

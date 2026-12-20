@@ -11,8 +11,8 @@ const japanese = (language: string) => language === 'ja';
 // A language with a profile of its own (not the fallback): the segmenter and the voices know it.
 const profiled = (language: string) => profileOf(language).code !== '*';
 const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
-// Translation exercises: the languages the AI review is written for (Chinese, Japanese and German).
-const translated = (language: string) => chineseOrJapanese(language) || primary(language) === 'de';
+// Translation exercises: the languages the AI review is written for (the profile's `translation`: zh, ja, de).
+const translated = (language: string) => profileOf(language).translation;
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
 export const SAMPLE_DRILL = 'sample';
@@ -31,8 +31,8 @@ export const DRILL_LANGUAGES: Readonly<Record<string, (language: string) => bool
 	// Tones are Mandarin's (as the tone pairs); the pitch accent is Japanese.
 	'hear-tones': hasToneSettings,
 	'hear-pitch': japanese,
-	// The gender of a noun is German's (its dictionary gives the article).
-	articles: (language: string) => primary(language) === 'de',
+	// The gender of a noun from its article line (the profile's gender aid: German's dictionary gives the article).
+	articles: (language: string) => profileOf(language).genderAid === 'article',
 	[SAMPLE_DRILL]: () => true
 });
 

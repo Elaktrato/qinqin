@@ -427,6 +427,27 @@ free; R19, R20 last.
 15. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
 
+### R1 builder rulings (2026-12-20, #709)
+
+- **R1.1 The new profile members** are `folding` (`umlauts`, `stress`, `yo`), `genderAid` (`article` or empty),
+  `wordCounts` and `translation`. Russian gets `folding: ["stress", "yo"]` now and the other three later, when its
+  data comes (gender aid with `ru-words`, R8; word counts with `ru-forms`, R3/R19; translation exercises, R19). Reason:
+  a member set before its data would offer an aid that shows nothing.
+- **R1.2 `hasReadings` leaves out readings written in the word** (`stress`): the Reader's Display tab (ruby, its size,
+  the Han fonts) stays with pinyin and kana until R7 gives Russian its own display. Reason: no dead controls.
+- **R1.3 Stripping removes U+0300 as well as U+0301** on a Cyrillic letter (Wiktionary marks secondary stress with
+  the grave), also inside a composed letter (ѐ is е); marks on other scripts stay (café). Reason: R4's data has both.
+- **R1.4 Search folds in two places**: the written forms by spelling variants (`lang.WrittenSpellings`: stress
+  stripped, each е also as ё and ё as е, capped at 32 as German's), and the readings' plain form and the plain query
+  by `lang.FoldPlain` in the generic pack. Reason: a form without a stress reading (a user dictionary) is found as
+  well as one with it.
+- **R1.5 A hyphenated word is one word for the one-vowel rule** (из-за́ keeps its mark). Reason: textbooks mark it.
+- **R1.6 The letter badge is drawn as strokes in the text colour** (no font: Figtree has no Cyrillic, R12), with
+  `data-flag="ya"` for tests. Reason: calm in Day and Night alike.
+- **R1.7 Known gap for R7/R8**: once `ru-words` gives every word a stress reading, the reading hint of a reverse,
+  dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
+  same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

@@ -1,0 +1,48 @@
+{
+ "version": 1,
+ "rule": "languages/stress",
+ "note": "Russian stress marks (#709; plan ruling 8.4: stress is a reading, written in the word with U+0301). Go: server/internal/lang/stress.go (stress_test.go); web: apps/web/src/lib/languages/stress.ts (stress.test.ts). mark: a source's apostrophe after the stressed vowel (OpenRussian's молоко') becomes U+0301 after that vowel; a mark already given (U+0301) counts the same; an apostrophe after anything else stays as it is (д'Артаньян). Per word (a run of letters, marks, apostrophes and hyphens: из-за' is one word): a word of one vowel (а е ё и о у ы э ю я) gets no mark, ё gets no mark (it is always stressed), two marks are kept (variant stress: тво́ро́г), and a vowel marked twice gets one mark. The output is NFC. strip: the stress marks removed: U+0301 and U+0300 (secondary stress) on a Cyrillic letter, also inside a composed letter (ѐ is е), the text NFC afterwards; ё and й are letters, not stress, and stay; marks on other scripts stay (café). fold: what search and typed answers compare in a language whose profile folds stress and yo (profiles.json folding): strip, then ё as е (Ё as Е); case is not changed here.",
+ "mark": [
+  {"in": "молоко'", "out": "молоко́"},
+  {"in": "за'мок", "out": "за́мок"},
+  {"in": "замо'к", "out": "замо́к"},
+  {"in": "Москва'", "out": "Москва́"},
+  {"in": "А'нна", "out": "А́нна"},
+  {"in": "до свида'ния", "out": "до свида́ния"},
+  {"in": "из-за'", "out": "из-за́"},
+  {"in": "до'м", "out": "дом"},
+  {"in": "и'", "out": "и"},
+  {"in": "ещё", "out": "ещё"},
+  {"in": "ещё'", "out": "ещё"},
+  {"in": "трёхэта'жный", "out": "трёхэта́жный"},
+  {"in": "тво'ро'г", "out": "тво́ро́г"},
+  {"in": "молоко''", "out": "молоко́"},
+  {"in": "молоко́", "out": "молоко́"},
+  {"in": "до́м", "out": "дом"},
+  {"in": "д'Артаньян", "out": "д'Артаньян"},
+  {"in": "е\u0308ж", "out": "ёж"},
+  {"in": "мно'го, о'чень мно'го!", "out": "мно́го, о́чень мно́го!"},
+  {"in": "", "out": ""}
+ ],
+ "strip": [
+  {"in": "молоко́", "out": "молоко"},
+  {"in": "за́мок и замо́к", "out": "замок и замок"},
+  {"in": "ещё", "out": "ещё"},
+  {"in": "йод", "out": "йод"},
+  {"in": "пя̀тидесятиле́тний", "out": "пятидесятилетний"},
+  {"in": "ѐ", "out": "е"},
+  {"in": "Москва́!", "out": "Москва!"},
+  {"in": "café", "out": "café"},
+  {"in": "е\u0308ж", "out": "ёж"},
+  {"in": "", "out": ""}
+ ],
+ "fold": [
+  {"in": "ещё", "out": "еще"},
+  {"in": "Ёлка", "out": "Елка"},
+  {"in": "всё", "out": "все"},
+  {"in": "моло́ко", "out": "молоко"},
+  {"in": "пришёл", "out": "пришел"},
+  {"in": "е\u0308ж", "out": "еж"},
+  {"in": "straße", "out": "straße"}
+ ]
+}
