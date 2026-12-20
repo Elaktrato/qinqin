@@ -11,6 +11,7 @@ import {
 	FETCHED_PACKS,
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
+	RUSSIAN_PACKS,
 	checkSources,
 	docPackIds,
 	noticeProblems
@@ -724,4 +725,124 @@ test('rule k: a missing section, recipe, licence, commit or tag is reported', ()
 	const outside = SPEECH_DOC.replace(`commit \`${SHA_ZH}\``, 'commit') + `\n${SHA_ZH}\n`;
 	assert.match(out(outside), /kokoro-zh: the pinned commit/);
 	assert.match(checkSources(speechRepo(SPEECH_DOC, { recipes: 'x' })).join('\n'), /recipes\.json: no recipes list/);
+});
+
+// ---- Rule l: the Russian packs (#705, #708) ----
+
+/** A Russian pack's manifest as its kind wants it (rule l). */
+const ruManifest = (id, extra = {}) => ({
+	id,
+	language: 'ru',
+	license: 'CC BY-SA 4.0',
+	attribution: 'OpenRussian',
+	...extra
+});
+
+const ruDoc = (ids) =>
+	DOC + '| Pack | Provides |\n|---|---|\n' + ids.map((id) => `| **R** (\`${id}\`) | x |`).join('\n') + '\n';
+
+test('rule l: every planned Russian pack may be named while absent', () => {
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(RUSSIAN_PACKS)))), []);
+});
+
+test('rule l: the planned Russian packs declare a kind, one meaning language and a licence', () => {
+	const kinds = ['language', 'meanings', 'sentences', 'project', 'local'];
+	for (const [id, p] of Object.entries(RUSSIAN_PACKS)) {
+		assert.ok(kinds.includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		assert.ok(typeof p.licence === 'string' && p.licence !== '', `${id}: licence`);
+		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
+	}
+	// One pair per meaning pack: each pair has its own pack, never one pack for both.
+	assert.equal(RUSSIAN_PACKS['openrussian-en'].gloss, 'en');
+	assert.equal(RUSSIAN_PACKS['openrussian-de'].gloss, 'de');
+	assert.equal(RUSSIAN_PACKS['ru-words'].kind, 'language');
+	assert.ok(!LOCAL_ONLY_PACKS.includes('commons-audio-ru') || RUSSIAN_PACKS['commons-audio-ru'].kind === 'local');
+});
+
+test('rule l: the real docs/sources.md names every planned Russian pack in its Russian section, with its licence', () => {
+	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
+	const start = doc.search(/^## Russian/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Russian" section');
+	const rest = doc.slice(start + 3);
+	const next = rest.search(/^## /m);
+	const section = next < 0 ? rest : rest.slice(0, next);
+	for (const [id, p] of Object.entries(RUSSIAN_PACKS)) {
+		const row = section.split('\n').find((l) => l.startsWith('|') && l.includes('`' + id + '`'));
+		assert.ok(row, `the Russian section has a table row for ${id}`);
+		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
+	}
+});
+
+test('rule l: a Russian pack present under plugins/data passes when its manifest follows its kind', () => {
+	const p = okPacks();
+	p['plugins/data/ru-words'] = ruManifest('ru-words');
+	p['plugins/data/openrussian-en'] = ruManifest('openrussian-en');
+	p['plugins/data/openrussian-de'] = ruManifest('openrussian-de', { glossLanguage: 'de' });
+	p['plugins/data/ru-grammar'] = ruManifest('ru-grammar', { license: 'CC-BY-4.0' });
+	const out = checkSources(repo(p, ruDoc(['ru-words', 'openrussian-en', 'openrussian-de', 'ru-grammar'])));
+	// Rule g still applies to the project pack (its LICENSE file is missing here); rule l finds nothing.
+	assert.deepEqual(
+		out.filter((m) => !m.includes('LICENSE must be') && !m.includes('attribution must carry')),
+		[]
+	);
+});
+
+test('rule l: an undeclared Russian pack, a wrong language, a second meaning language or a lost licence is reported', () => {
+	const p = okPacks();
+	p['plugins/data/ru-other'] = ruManifest('ru-other');
+	p['plugins/data/ru-words'] = ruManifest('ru-words', { glossLanguage: 'en' });
+	p['plugins/data/ru-frequency'] = ruManifest('ru-frequency', { language: 'uk' });
+	p['plugins/data/openrussian-de'] = ruManifest('openrussian-de');
+	p['plugins/data/openrussian-en'] = ruManifest('openrussian-en', { glossLanguage: 'de' });
+	p['plugins/data/ru-forms'] = ruManifest('ru-forms', { license: 'CC BY 4.0' });
+	const out = checkSources(
+		repo(p, ruDoc(['ru-other', 'ru-words', 'ru-frequency', 'openrussian-de', 'openrussian-en', 'ru-forms']))
+	).join('\n');
+	assert.match(out, /ru-other: a Russian pack .* not in RUSSIAN_PACKS/);
+	assert.match(out, /ru-words: a language-only Russian pack has no meanings, so no "glossLanguage"/);
+	assert.match(out, /ru-frequency: a Russian pack must state "language": "ru"/);
+	assert.match(out, /openrussian-de: .*"glossLanguage" must be "de"/);
+	assert.match(out, /openrussian-en: .*"glossLanguage" must be absent \(English\)/);
+	assert.match(out, /ru-forms: the licence must keep CC BY-SA 4\.0/);
+});
+
+test('rule l: remote-packs.tsv pins Russian packs with language ru and gloss - or de', () => {
+	const p = okPacks();
+	const pins = {
+		'openrussian-de': ruManifest('openrussian-de', { glossLanguage: 'de' }),
+		'ru-words': ruManifest('ru-words'),
+		'openrussian-en': ruManifest('openrussian-en'),
+		'ru-oops': ruManifest('ru-oops')
+	};
+	for (const [id, m] of Object.entries(pins)) p[`plugins/data/${id}`] = m;
+	const root = repo(p, ruDoc(Object.keys(pins)));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\tversion\n' +
+			[
+				row('openrussian-de', 'ru', '-'),
+				row('ru-words', 'ru', 'de'),
+				row('openrussian-en', 'ru', '-'),
+				row('ru-oops', 'ru', '-')
+			].join('\n') +
+			'\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /remote-packs\.tsv: openrussian-de: gloss must be "de", got "-"/);
+	assert.match(out, /remote-packs\.tsv: ru-words: gloss must be "-", got "de"/);
+	assert.doesNotMatch(out, /remote-packs\.tsv: openrussian-en/);
+	assert.match(out, /remote-packs\.tsv: ru-oops: a Russian pack .* not in RUSSIAN_PACKS/);
+});
+
+test('rule l: a local-only Russian pack is never pinned as a remote pack', () => {
+	const p = okPacks();
+	p['plugins/data/commons-audio-ru'] = ruManifest('commons-audio-ru', { license: 'per file' });
+	const root = repo(p, ruDoc(['commons-audio-ru']));
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + ['commons-audio-ru', '1', '1', 'x', 'y', 'ru', '-'].join('\t') + '\n'
+	);
+	assert.match(checkSources(root).join('\n'), /commons-audio-ru: a local-only pack is never pinned/);
 });
