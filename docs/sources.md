@@ -203,8 +203,8 @@ device's serif italic until the Cyrillic reading face (#713) is pinned; no font 
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
 
-- **KanjiVG** (kana stroke order): CC BY-SA **3.0** (project README and `COPYING`), below the project's usual
-  floor of CC BY-SA 4.0. The owner accepted it on 2026-11-26: the `kanjivg-strokes` pack (see "Stroke-order data")
+- **KanjiVG** (kana stroke order): CC BY-SA **3.0** (project README and `COPYING`). The owner accepted
+  it on 2026-11-26, before CC BY-SA 3.0 was accepted in general (2026-12-20, `LICENSING.md`): the `kanjivg-strokes` pack (see "Stroke-order data")
   gives the kana trainer its write mode, and `kanjivg-components` stays.
 - **Lingua Libre / Wikimedia Commons** (sound recordings): the licence is per file (often CC BY-SA 4.0, some
   CC BY-SA 3.0 or CC0). Nothing was downloaded; each file would have to be checked at download time. The trainer
@@ -583,10 +583,99 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   that build's gaps into the pack. Being made from Wiktionary's definitions, the pack carries
   Wiktionary's licence and credits it; its notice says the meanings are AI-written and unchecked.
 
+## Russian (#705)
+
+Russian as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-20-russian-plan.md` (its §3 is the survey this section records, §4 the rules). **Nothing
+Russian is bundled yet**: the packs below are planned, and each row is filled in (version, counts, pins) by the item
+that builds it. Every licence is read again from the source's own page or file when it is pinned, and the pin, the
+pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read; a build stops if a licence reads differently
+from this section. Unclear-licence data is never bundled (owner, 2026-12-20). CC BY-SA 3.0 and 4.0 are both accepted
+(#706, `LICENSING.md`).
+
+Two rules shape the packs (owner, 2026-12-20; `plugins/data/README.md`, "Russian packs"):
+
+- **One language pair per dictionary pack.** A meaning pack holds the meanings of exactly one pair, ru→en or ru→de,
+  and nothing else; sentence packs likewise carry the translations of one language each.
+- **Shared data in language-only packs.** The stressed headword, part of speech, gender, animacy, aspect and partner,
+  the inflection tables, the form index, frequency and levels are in `ru-*` packs that carry no meanings; no meaning
+  pack repeats them. The meaning packs attach to their words by form and stressed reading.
+
+`node scripts/check-sources.mjs` holds the packs to this (rule l, `RUSSIAN_PACKS`): the docs may name them before they
+exist; once a pack with `"language": "ru"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
+there with its kind, its manifest has no `glossLanguage` (language-only and English packs) or exactly `de` (German
+packs), its pin row says language `ru` and gloss `-` or `de`, its licence keeps the one below, and a local-only pack is
+never pinned.
+
+**Planned packs**
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
+|---|---|---|---|---|---|
+| **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 |
+| **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
+| **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
+| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 |
+| **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extract of English Wiktionary, `kaikki.org/dictionary/Russian/` | R4 #717 |
+| **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 |
+| **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 |
+| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
+| **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
+| **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
+| **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
+| **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
+| **Russian grammar in German** (`ru-grammar-de`) | project, German (`de`) | The same lessons explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
+| **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
+| **Russian theme decks** (`ru-decks`) | project | About eight project-chosen word lists of OpenRussian words (only if they can stay out of level badges, the plan's ruling 8.7) | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | R17 #726 |
+| **Lingua Libre recordings** (`commons-audio-ru`) | local-only | Word recordings for `ru-words`, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | R18 #727 |
+
+The project-written content outside packs (the Cyrillic trainer data and the Russian Starter set) is CC BY 4.0 under
+rule i, as "Writing-system trainer data" and "Starter sets" describe. The Cyrillic reading faces are font packs (#713,
+"Reading fonts"), under rule j.
+
+**Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
+environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the
+`russian-packs` workflow or the owner's local session, which record what they read)
+
+| Source | Use | Licence (as read) | URL | Read |
+|---|---|---|---|---|
+| **OpenRussian export** on GitHub, commit `50e210c4803237779cb562bc1abcea529066031c` (2021-08-09; CSVs of 2020-09-09: `nouns.csv` 8,378,501 bytes, `verbs.csv` 5,650,332, `adjectives.csv` 8,343,334, `others.csv` 344,444) | **Used**: `ru-words`, `openrussian-en`, `openrussian-de`, the first `ru-forms` | **CC BY-SA 4.0**: `LICENSE` is the CC BY-SA 4.0 legal code; README: "You can use the data quite freely, see the LICENSE file (Creative Commons Attribution Share Alike 4.0)". The README credits Wiktionary among its origins and Tatoeba for its sentences | https://github.com/Badestrand/russian-dictionary | 2026-12-20 |
+| **OpenRussian live database** (TogetherDB `russian3`, linked from that README) | **Used if its licence reads the same**: rank and A1–C2 levels for `ru-levels` (not in the GitHub export) | To be read at export time by the owner (the README's licence covers "the dictionary data"; the database page and openrussian.org's terms are not reachable from the cloud) | https://app.togetherdb.com/db/o9puugtgtauo1ih5/russian3/words | to be read at pin time |
+| **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/ru/ru_full.txt` (28,999,417 bytes, blob `30ab2d6397e9df9dcf8cf16b9e82355cd9a039bd`) | **Used**: `ru-frequency` (OpenSubtitles 2018) | README: "MIT License for code. CC-by-sa-4.0 for content." (`LICENSE` is the MIT text, for the code) | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **OpenCorpora** dictionary (`dict.opcorpora.xml`) | **Used**: `ru-forms` (≈400k lemmas, ≈5M forms with grammemes) | CC BY-SA 3.0 as the project states it (owner, 2026-12-20, #706); which 3.0 (Unported or a port) to be read on the downloads page at pin time. The engine's GitHub repository is GPL-2.0 (`LICENSE`, read 2026-12-20); that covers its code, not the dictionary | https://opencorpora.org/?page=downloads | to be read at pin time |
+| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | to be read at pin time |
+| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | to be read at pin time |
+| **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
+| **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
+| **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |
+| **Silero TTS** | **Not used** (no natural voice for Russian in this run, the plan's ruling 8.9) | `LICENSE` is CC BY-NC-SA 4.0 (non-commercial: not usable); the README, read at `e382298387332f2bf461fe6eadfde99104611b0c`, says all models are under it "except for the `base` cis-tts models, which are under MIT" (`LICENSE_CIS`). Those `v5_cis_base` models cover Russian and expect stress marks in the text; their training data's licence is not stated. A lead for the natural-voice follow-up, not a decision | https://github.com/snakers4/silero-models | 2026-12-20 |
+| **Piper** Russian voices | **Not used** (the plan's ruling 8.9) | The phonemiser espeak-ng is GPL-3.0 (`COPYING`, read 2026-12-20); each voice's MODEL_CARD and dataset licence to be read (Hugging Face is not reachable from the cloud; Appendix A.4) | https://huggingface.co/rhasspy/piper-voices | to be read locally |
+| **Zaliznyak's grammatical dictionary** | **Rejected** | Copyright; no open licence | — | — |
+| **Multitran, ABBYY Lingvo, dict.cc, PONS** | **Rejected** | Proprietary terms; no data licence | — | — |
+| **TORFL/ТРКИ official lexical minimums** | **Rejected** (levels come from OpenRussian or a project estimate) | Published books, copyrighted; nothing is reproduced, and level labels never claim to be ТРКИ's | — | — |
+| **RNC frequency dictionary (Lyashevskaya and Sharoff, 2009), Sharoff's frequency lists** | **Rejected** (FrequencyWords instead) | No reuse licence stated (unclear licence: never bundled) | — | — |
+
+**Rulings (R0, 2026-12-20)**
+
+1. **Pin gloss for language-only packs is `-`.** `remote-packs.tsv` has one gloss column, where `-` means English; a
+   pack with no meanings is written `-` too, so `datapacks fetch --languages ru` and the seed choice always bring the
+   shared packs with the language, whatever meaning languages are chosen. German packs (`openrussian-de`,
+   `dewiktionary-ru-de`, `ru-sentences-tatoeba-de`) state `"glossLanguage": "de"` and pin `de`, so they come only with
+   German meanings. Reason: the existing column already gives that behaviour; no format change.
+2. **`ru-forms` is CC BY-SA 4.0.** It joins OpenRussian (CC BY-SA 4.0) and OpenCorpora (CC BY-SA 3.0). CC BY-SA 3.0
+   lets an adaptation be shared under a later version with the same licence elements (its section 4(b)), and 4.0
+   does not allow 3.0, so the joined pack is CC BY-SA 4.0; its `ATTRIBUTION.md` and notice credit OpenCorpora under
+   CC BY-SA 3.0 with a link, and `LICENSE` carries both legal codes. If OpenCorpora's statement at pin time is not
+   CC BY-SA, R3 ships the OpenRussian forms alone and reports it. Reason: one pack per job (the lemmatiser reads one
+   index), and `LICENSING.md`'s "keeps its source's version" read for a pack with two sources.
+3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
+   German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).
-Only CC BY-SA 4.0 or more permissive data with clear notices is bundled.
+Only CC BY-SA 3.0 or 4.0, or more permissive, data with clear notices is bundled (3.0 accepted in general on
+2026-12-20, `LICENSING.md`).
 
 - **UniDic** (NINJAL, © The UniDic Consortium): **bundled** as `unidic-pitch`. Read in the `unidic-lite` 1.0.8 sdist
   on PyPI (SHA-256 `db9d4572d9fdd4d00a97949d4b0741ec480ee05a7e7e2e32f547500dae27b245`, UniDic 2.1.2):
