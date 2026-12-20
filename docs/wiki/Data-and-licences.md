@@ -173,6 +173,35 @@ go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai
 
 `ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists.
 
+## Russian
+
+Russian is a study language with English or German meanings (#705). Every dictionary pack covers one language pair, and
+what every pair shares lives in a language-only pack that no meaning pack repeats. `server/tools/russianpacks` builds,
+from OpenRussian's published export (`github.com/Badestrand/russian-dictionary` at the commit `server/tools/russianpacks/pin.json`
+names, CC BY-SA 4.0):
+
+- `ru-words` (language-only, no meanings): every word with its stressed form as its reading (`молоко́`, U+0301 after
+  the stressed vowel; ё never marked), its part of speech and grammar (gender, animacy, aspect and partner, singular
+  or plural only, indeclinable) and its declension, conjugation and comparison tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
+- `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+
+The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
+`REVIEW.md` beside it; the export's text is never edited by hand.
+
+**Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
+once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
+against the pin and the licence text), builds the three packs, writes the build report and the `remote-packs.tsv`
+lines (language `ru`; gloss `-` for `ru-words` and `openrussian-en`, `de` for `openrussian-de`) into its summary, and
+uploads the pack folders as `russian-packs` and the zips as `russian-packs-release`. Upload the zips to the
+`data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
+from `server/` (with a clone at the pinned commit):
+
+```sh
+go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs
+```
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

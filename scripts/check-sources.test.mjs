@@ -106,6 +106,9 @@ test('generated sentence packs may be named while absent, and are checked once p
 		'ja-sentences-tatoeba',
 		'jmdict-de',
 		'jmdict-es',
+		'openrussian-de',
+		'openrussian-en',
+		'ru-words',
 		'wiktionary-pitch',
 		'zh-sentences-tatoeba'
 	]);

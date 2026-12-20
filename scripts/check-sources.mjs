@@ -247,6 +247,12 @@ export const GLOSS_PACKS = ['jmdict-es', 'jmdict-de', 'handedict'];
  */
 export const GERMAN_PACKS = ['dewiktionary-hr', 'de-frequency', 'de-sentences-tatoeba-hr', 'de-hr-ai'];
 /**
+ * The Russian packs that server/tools/russianpacks builds in the russian-packs workflow from OpenRussian's export
+ * (#710): the language-only ru-words and one meaning pack per language pair; like the gloss packs, documented before
+ * their zips are pinned.
+ */
+export const RUSSIAN_PACKS = ['ru-words', 'openrussian-en', 'openrussian-de'];
+/**
  * Packs a maintainer tool generates into plugins/data, documented before
  * they exist: server/tools/tatoeba writes the example sentence packs from a
  * pinned Tatoeba export, server/tools/wiktionary the character origins from
@@ -262,7 +268,8 @@ export const GENERATED_PACKS = [
 	'han-origins-wiktionary',
 	'wiktionary-pitch',
 	...GLOSS_PACKS,
-	...GERMAN_PACKS
+	...GERMAN_PACKS,
+	...RUSSIAN_PACKS
 ];
 /** The pin file of server/tools/tatoeba. */
 export const TATOEBA_PIN = 'server/tools/tatoeba/pin.json';

@@ -579,6 +579,42 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   that build's gaps into the pack. Being made from Wiktionary's definitions, the pack carries
   Wiktionary's licence and credits it; its notice says the meanings are AI-written and unchecked.
 
+## Russian (OpenRussian, #705, #710)
+
+Russian as a study language with English and German meanings. Every dictionary pack covers one language pair; what the
+pairs share (stress, grammar, tables) lives in the language-only `ru-words`, which no meaning pack repeats.
+`server/tools/russianpacks` builds the packs in the `russian-packs` workflow from OpenRussian's published export; they
+become remote packs once a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv`.
+
+| Pack | Provides | License | Upstream |
+|---|---|---|---|
+| **Russian words (OpenRussian)** (`ru-words`) | Russian words with their stress (as a reading), part of speech, gender, animacy, aspect and aspect partners, singular or plural only, indeclinable, and their declension, conjugation and comparison tables; no meanings | CC BY-SA 4.0 (OpenRussian.org and its contributors) | https://github.com/Badestrand/russian-dictionary at commit `50e210c` (export of 2020-09-09) |
+| **OpenRussian Russian–English** (`openrussian-en`) | The export's English meanings of those words, keyed to `ru-words` | CC BY-SA 4.0 (OpenRussian.org and its contributors) | as above |
+| **OpenRussian Russian–German** (`openrussian-de`) | The export's German meanings of those words, keyed to `ru-words` | CC BY-SA 4.0 (OpenRussian.org and its contributors) | as above |
+
+- **OpenRussian export.** `nouns.csv`, `verbs.csv`, `adjectives.csv` and `others.csv` (tab-separated, 58,825 lines)
+  of the repository `github.com/Badestrand/russian-dictionary`, pinned at commit
+  `50e210c4803237779cb562bc1abcea529066031c` with every file's SHA-256 in `server/tools/russianpacks/pin.json`; the
+  build refuses a file that differs and a `LICENSE` that does not read "Attribution-ShareAlike 4.0 International".
+  Read on 2026-12-20 from github.com: `LICENSE` is the Creative Commons Attribution-ShareAlike 4.0 International
+  legal code, and `README.md` says "You can use the data quite freely, see the LICENSE file (Creative Commons
+  Attribution Share Alike 4.0)" and that the data is published "for https://en.openrussian.org". The packs keep CC
+  BY-SA 4.0, ship its legal code as `LICENSE` and credit OpenRussian.org with the commit in `ATTRIBUTION.md`.
+- **What the build does.** It converts the export's stress notation (an apostrophe after the stressed vowel) to
+  U+0301 (never on ё or on a word of one vowel; two marks in a hyphenated compound), puts ё back where the bare and
+  accented columns disagree only in е/ё, leaves out forms the export marks as rare (`*`) or that are not Russian
+  letters (notes such as `_устар._`, Latin look-alike letters) and words whose headword is not Russian letters, and
+  splits the meanings into senses on `;` and glosses on `,` outside brackets. Nothing else is changed; the counts are
+  in each build's `REPORT.md`.
+- **Teacher review.** A sample of 300 headwords (the most frequent of each part of speech, ё words, two-mark
+  compounds, words the export gives no stress for) was checked by agents acting as native Russian teachers; the
+  stress corrections they decided are read from `server/tools/russianpacks/stress-overrides.tsv` (the review in
+  `REVIEW.md` beside it), never written into the export.
+- **Not in this export.** OpenRussian's frequency ranks and A1–C2 levels are only in its live database (TogetherDB
+  `russian3`), whose licence a maintainer reads before it is used (#718).
+- **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
+  export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
+
 ## Pitch accent (#182)
 
 The licence check came first (plan `docs/superpowers/plans/2026-12-04-182-pitch-accent.md`, checked 2026-12-04).

@@ -232,6 +232,16 @@ The gloss packs give a dictionary's meanings in a language other than English (`
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
 
+### Russian words and meanings (`ru-words`, `openrussian-en`, `openrussian-de`): CC BY-SA 4.0, OpenRussian
+
+The Russian packs (`server/tools/russianpacks`, built by the `russian-packs` workflow, remote packs, #710) are made
+from OpenRussian.org's published export (https://github.com/Badestrand/russian-dictionary, pinned commit 50e210c),
+whose `LICENSE` is **CC BY-SA 4.0**. `ru-words` holds the words, their stress, grammar and inflection tables and no
+meanings; `openrussian-en` and `openrussian-de` each hold one language's meanings. All three stay under CC BY-SA 4.0,
+with its legal code as `LICENSE` and an `ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. Like every
+BY-SA pack they are served by the running server and never compiled into the binary, the web build or the APK. See
+`docs/sources.md`, "Russian (OpenRussian, #705, #710)".
+
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 
 The oracle bone, bronze, seal and clerical script drawings (#312) come from the Ancient Chinese characters project on
