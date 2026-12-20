@@ -1,0 +1,480 @@
+# Portuguese plan: European Portuguese dictionary, forms, pronunciation, starter course and ready-made decks (2026-12-20)
+
+It plans **European Portuguese (pt-PT) as a full study language**: the data packs, IPA as the pronunciation aid,
+lemmatising (with clitics), the word page and cards, the starter course (Starter mode set, course, grammar
+lessons), frequency and level lists, ready-made decks, sentences, audio and fonts. It starts from issue **#732**
+and the owner's decisions of 2026-12-20. Merging, tagging, publishing data releases and pinning stay the owner's.
+
+Read against `origin/develop` at `8c4e455b1` (after #706, CC BY-SA 3.0 accepted). The **Russian plan** (PR #707,
+`docs/superpowers/plans/2026-12-20-russian-plan.md`, items #708–#729) is the template: it builds the engine
+pieces a second space-separated, inflected language needs (profile fields, language-only and one-pair packs, the
+form index, the course engine for a non-Han language). This plan **does not build them again**; each item below
+names the Russian item it waits for and plans only what is Portuguese.
+
+## 1. Goal and owner decisions so far
+
+**Goal.** Someone with no Portuguese can make a Portuguese workspace with English or German meanings, learn how
+European Portuguese sounds from its spelling, follow a reviewed course from the first sounds to about B1, read
+real Portuguese from Portugal in the Reader with lemma lookups (including clitic forms like *chama-se*,
+*dar-lhe-ei*), and study from ready-made decks (Starter words, levels, Top 500/1000/2000, course units, Portugal
+vs Brazil words), all from data whose licences are recorded, and never be taught Brazilian Portuguese as the norm.
+
+Owner decisions (2026-12-20, #732):
+
+1. Portuguese is a study language; the variant taught is **European Portuguese (Portugal)**. Brazilian-only words,
+   senses and spellings are **marked as Brazilian**, never taught as the norm.
+2. **One language pair per dictionary pack** (pt→en, pt→de). No pack carries meanings in two languages.
+3. **Shared data in its own language-only packs** (forms, grammar tags, IPA, levels, frequency).
+4. **CC BY-SA 3.0/4.0 or more permissive** data with clear notices; unclear licences are never bundled.
+5. **Everything learners see in Portuguese is reviewed by subagents acting as native European Portuguese
+   teachers** (two teachers and an adjudicator, `REVIEW.md`, `humanReviewed: false`).
+6. **Grammar and course explanations in English and German.**
+7. **No Portuguese interface** in this run.
+8. Tie-breakers (as for Russian): licensing first, then the best UX; calmer/simpler screens.
+
+## 2. What exists and what Portuguese lacks (survey)
+
+| Area | Where | State for `pt` | Gap (and the Russian item that closes the engine part) |
+|---|---|---|---|
+| Language profile | `server/internal/lang/profile.go:51`, web `apps/web/src/lib/languages/profiles.ts`, fixture `docs/contracts/languages/profiles.json` | **No `pt` profile**: `pt` falls to the `*` fallback (ScriptOther, so `FitsScript` does not even check Latin for it through the profile; `script.go:13` lists `pt` as Latin separately) | A `pt` profile: ScriptLatin, `Readings: []`, spaces, `plainKinds`, decks+levels, plus R1's (#709) new fields (typed folding, gender aid, word counts, compound splitting off) |
+| Study-text `lang` | `apps/web/src/lib/i18n/lang.ts` `studyLang` (bare `zh` → `zh-Hans`) | `pt` stays `pt` | `pt` → `pt-PT` so screen readers, hyphenation and voices pick European Portuguese |
+| Device voice | `apps/web/src/lib/audio/player.ts:47` `deviceVoiceFor` (preferred region `cn` for zh, `jp` for ja, else the **first** voice of the language) | A bare `pt` may get a **Brazilian** voice (most devices list pt-BR first) | Preferred region `pt` for Portuguese; the Android shell's native speech asked for `pt-PT`; "no European Portuguese voice" hint when only pt-BR exists (Q-free: ruling 8.9) |
+| Workspace emblem | `languages/index.ts:14` `FlagKind` (`cn`, `jp`, `es`, `de`, `globe`) | globe | A Portugal flag (ruling 8.8) |
+| Search | `lexicon.Store.Search`, offline search, fixture `offline/search.json` | Case folding only | Diacritic-insensitive (`cafe` finds *café*, `acao` *ação*, `c` matches `ç`); pre-1990 and Brazilian spellings lead to the pt-PT headword (*acção*, *econômico* → *ação*, *económico*). Engine: R1 (#709) folding as a profile field; data: P2's spelling links |
+| Typed answers | `languages/typedSpelling.ts` (German only) | Exact match | Diacritic slip accepted and corrected **unless the slip is another word** (*avô/avó*, *e/é*, *por/pôr*, *pode/pôde*); pre-1990 and Brazilian spellings accepted and corrected with a label (ruling 8.6). Engine: R1 |
+| Lookup words | `server/internal/lookup/words.go:46` (`-` joins letters into one word; German compound cover, `MinPartRunes 3`) | `chama-se`, `dar-lhe-ei`, `guarda-chuva` are one token, then German-style compound splitting would cut them | Whole hyphenated entry first (*guarda-chuva*, *pequeno-almoço*); else **clitic split** (enclisis and mesoclisis); compound cover off for `pt` (profile field from R1) |
+| Lemmatising | `server/internal/lemma`, `plugins/data/de-lemma` (rules-json, CC BY 4.0), Russian `lemma-forms` pack format and Deinflector (R3, #716) | Nothing | `pt-forms` (form index, R3's format) + `pt-lemma` (rules-json: clitics only). Verbs have ≈ 50–70 forms each; contractions (*do*, *na*, *pelo*, *daquele*, *à*) are dictionary entries |
+| Readings / pronunciation | Entry header `apps/web/src/lib/entry/Readings.svelte` already lists reading type `ipa` (German packs write it: `server/tools/germanpacks/dict.go:39`) | — | IPA (Lisbon) as a reading of type `ipa`, like German. **Font gap (checked today with fontTools):** Figtree and Atkinson Hyperlegible have **no IPA glyphs** (ɐ ɨ ɾ ʃ ʒ ɲ ʎ ɛ ɔ ˈ ʁ ɫ β ɣ missing); OpenDyslexic has them. German IPA already falls back to the device font (P12) |
+| Inflection tables | `docs/contracts/inflection/`, `lib/entry/inflection.ts`, Russian extension in R2 (#710) | — | Portuguese shape: 6 persons × the indicative, conjuntivo, conditional, imperative (affirmative and negative), **personal infinitive**, gerund, participle; nouns/adjectives gender × number; *vós* folded as "archaic/regional" |
+| Gender aids, drills | `aids/genders.ts`, der/die/das drill (#703), Russian drills R9 (#722) | German only | o/a gender drill, plural drill (*-ão → -ões/-ães/-ãos*), conjugation drill; ser/estar later |
+| Dictionary packs | `glosses-json` with several senses and `glossLanguage`, language-only base packs: R2 (#710) | — | `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de` |
+| Pack builders | `server/tools/germanpacks` (kaikki reader `wikt.go`, FrequencyWords `freq.go`, Tatoeba `tatoeba.go`, `gaps.go`), `.github/workflows/german-packs.yml`; `russianpacks` + `russian-packs.yml` (R2) | — | `server/tools/portuguesepacks` and a `portuguese-packs` workflow; the kaikki reader shared with germanpacks rather than copied (P2) |
+| Remote packs | `plugins/data/remote-packs.tsv` (`language`, `gloss` columns), `seedchoice` | — | `pt` rows, `gloss` as R0 (#708/#730) settles it |
+| Writing-system trainer | `features/scripts/` | Latin needs no script trainer | None. The "letters" part of the start is a **sounds-and-spelling** section in the course (P10), not a trainer |
+| Starter mode | `server/internal/starter/sets/starter-{zh,ja}.json`, Russian `starter-ru.json` (R15, #724) | None | `starter-pt.json` |
+| Courses | `server/internal/courses`, non-Han course engine changes in R16 (#725) | None | `pt-course` |
+| Grammar lessons | `zh-grammar`, `ja-grammar`, `de-grammar-hr`, `scripts/build-grammar-pack.mjs`; `ru-grammar(-de)` (R14, #714) | None | `pt-grammar` (English) and `pt-grammar-de` (German), Portuguese grammar terms as used in Portugal (*conjuntivo*, *complemento direto*) |
+| Frequency, Top decks | `server/internal/freq/top.go`, `flashcards/decks/starterDecks.ts` | None | `pt-frequency`; **Top decks must skip Brazilian-only entries** (P5a, a small `top.go` change) |
+| Level decks | `systemDecks.ts`, `ReadyDecks.svelte` | None | `pt-levels` (estimated, Q2) |
+| Sentences | Tatoeba packs per pair | None | `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de`, filtered for European Portuguese |
+| Audio | `commons-audio-zh/ja` local-only, Russian R18 (#727) | None | `commons-audio-pt`, **speakers from Portugal only**, local-only |
+| Natural voice | Kokoro (ja/zh); Piper rejected for zh/ja; Russian ruling 8.9 | None | Device voice only (pt-PT voices ship on Android, iOS/macOS, Windows) |
+| Fonts | Figtree / Atkinson / OpenDyslexic | **Checked today:** all three cover every Portuguese letter (ã õ ç á à â é ê í ó ô ú and capitals) | Only the IPA gap above |
+| Reader sources | Gutenberg (`library/sources/gutenberg/gutenberg.go:135`, de only; Russian adds ru in R1) | None | Gutenberg `pt` with an "older spelling" note (most Portuguese texts there predate 1945/1990) |
+
+## 3. Sources and reachability
+
+Tested today from this cloud session (`curl`, 15 s): **kaikki.org, dumps.wikimedia.org, pt.wiktionary.org,
+downloads.tatoeba.org, tatoeba.org, linguateca.pt, dicionario-aberto.net, unitexgramlab.org,
+label.tecnico.ulisboa.pt, lingualibre.org, commons.wikimedia.org, huggingface.co, freedict.org,
+instituto-camoes.pt, portaldalinguaportuguesa.org, voc.cplp.org, opus.nlpl.eu: blocked** (proxy). **raw.githubusercontent.com
+and `git ls-remote`/`git clone` of github.com: reachable** (github.com HTML pages and `gh api` for repositories
+outside this session: refused). GitHub Actions runners reach all of them (the german-packs workflow downloads
+kaikki.org and Tatoeba).
+
+| Source | Use | Licence (as read) | Variant | Reach |
+|---|---|---|---|---|
+| **English Wiktionary** via kaikki.org (`kaikki.org/dictionary/Portuguese/`, wiktextract JSONL) | **Main source**: headwords, POS, gender, plurals/feminines, full conjugations (`forms`), senses with labels (`tags: Brazil / Portugal`), alternative and superseded spellings (pre-AO1990, Brazilian standard spelling), **IPA by `{{pt-IPA}}`** for Brazil and Portugal; English meanings | CC BY-SA 4.0 / GFDL (dual; we use CC BY-SA) | Both, **labelled** per sense, spelling and pronunciation | Actions / local |
+| **German Wiktionary** via kaikki.org (`kaikki.org/dewiktionary/Portugiesisch/`) | pt→de meanings, gender, IPA; German Wiktionary's **German** entries' *Übersetzungen* tables give Portuguese translations (inverted into pt→de, P4) | CC BY-SA 4.0 / GFDL | Labels such as *brasilianisch*/*Brasilien*, *europäisches Portugiesisch*: to measure on the extract | Actions / local (germanpacks already reads the format) |
+| Portuguese Wiktionary (pt.wiktionary) | Fallback only: its *Flexão* and conjugation tables, Portugal/Brazil marks, *Tradução* sections | CC BY-SA 4.0 / GFDL | Both, marked | Blocked here; kaikki's `ptwiktionary` extract **to check at pin time**, else the #558 dump reader (local) |
+| **FrequencyWords** `hermitdave/FrequencyWords` @ `525f9b5`, `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5…8f2f`) | `pt-frequency` (OpenSubtitles 2018) | README (read today via raw GitHub): "MIT License for code, **CC-by-sa-4.0 for content**" | **`pt` is European** (checked today on the 50k lists: *comboio* 1,307 vs *trem* 7,140; *autocarro* 1,521 vs *ônibus* 11,732; *equipa* 425 vs *time* 6,467; *telemóvel* 873 vs *celular* 8,162; *tu* 54, *estás* 58, *isto* 39; the separate `pt_br` list is Brazilian). Mixed pre/post-1990 spelling (*óptimo* 330, *ótimo* 989) | **Cloud** |
+| **Tatoeba** `por`, `eng`, `deu`, links, `tags` | Two sentence packs (one per pair) | CC BY 2.0 FR (per sentence; some CC0) | **One `por` code for both variants, mostly Brazilian.** Filter in P6 | Actions / local |
+| **Lingua Libre / Commons** | Word recordings, per-file licence | Per file (mostly CC BY-SA 4.0) | Speaker's place in Lingua Libre's speaker data; **only speakers from Portugal** | Local only, never bundled |
+| OpenWordnet-PT (`own-pt/openWordnet-PT`, `git ls-remote` ok) | Not planned (synset-level, Brazilian-leaning; a possible later pt→en fill) | **CC BY 4.0** (LICENSE read today via raw GitHub); built on Princeton WordNet 3.0 (WordNet licence) | Brazilian-leaning | Cloud |
+| **MorphoBr** (`LR-POR/MorphoBr` @ `ccd83db`, release v2026.11) | Would be the best full-form lexicon (≈ 10.9M form/analysis pairs, **both varieties**, mesoclisis and enclisis generated) | Repository: **Apache 2.0** (LICENSE read today). But its README "Sources" says it is **derived from Unitex-PB's DELAF-PB** (Unitex lingua licence: **LGPLLR**, read today) and **FreeLing's Portuguese dictionary** (FreeLing `COPYING`, read today: AGPL unless listed, and the Portuguese dictionary is not listed), itself from LABEL-LEX. **The relicensing chain is unclear → not bundled** (ruling 8.3) | Both | Cloud (not used) |
+| DELAF-PB / Unitex-PB | — | LGPLLR (not on the accepted list) | Brazilian | Not usable |
+| LABEL-LEX (IST Lisbon) | — | Not read (blocked); research distribution, expected restrictive; **to read at pin time** | European | Not planned |
+| CETEMPúblico / Linguateca (AC/DC) | Would give a European newspaper frequency list | Not read (blocked). Distributed by Linguateca for research under its own terms, **not an open data licence** as far as known: **to read at pin time**; derived counts are not bundled unless the terms say so | European | Not planned |
+| Dicionário Aberto | — | Not read (blocked): **to read at pin time**. Monolingual (pt→pt), from Cândido de Figueiredo's 1913 dictionary in pre-1911 spelling: no use for pt→en/de or for learners | Old European | Not planned |
+| FreeDict por-eng, deu-por / por-deu (WikDict sets from DBnary) | Possible pt→de fill-in | Not read (blocked); the WikDict sets are Wiktionary-derived (expected CC BY-SA 3.0), others vary: **to read at pin time** (Appendix A.4) | Mixed | Local check only |
+| Piper `pt_PT` voice(s) (e.g. `tugão`) | Natural voice | Not read (blocked); Piper needs espeak-ng (GPL-3.0) as phonemiser and per-voice dataset licences: **to read at pin time**, not planned (ruling 8.10) | European | — |
+| **CEFR levels**: Camões I.P. *Referencial Camões PLE*, QuaREPE, *Português Fundamental* | — | **Published, copyrighted reference works**: their word lists are not reproduced or derived from (as the ТРКИ minimums for Russian) | European | Not usable |
+| Not usable | Priberam, Infopédia/Porto Editora, Michaelis, Aulete, Houaiss (proprietary); Portal da Língua Portuguesa / VOP / MorDebe (ILTEC; licence not read, not open as far as known); dict.cc, PONS, Linguee; DeepL/Google output | — | — | — |
+
+## 4. Rules
+
+All of the Russian plan's §4 rules apply unchanged, with Portuguese for Russian: licensing first (manifest,
+`LICENSE`, `ATTRIBUTION.md`, `docs/sources.md`, `LICENSING.md`, `node scripts/check-sources.mjs`); one language
+pair per meaning or sentence pack; shared data in `pt-*` language-only packs that no meaning pack repeats;
+third-party bulk data is not rewritten (fixes go in committed skip/override files read by the builder); data runs
+where it can reach (cloud builds tools against hand-made fixtures under `server/tools/portuguesepacks/testdata/`;
+the `portuguese-packs` workflow or the owner's local session downloads); profile fields, not code comparisons;
+unchanged repo rules (`AGENTS.md`, the v0.13.0 plan §4, contracts with fixtures on both sides and a
+`ContractVersion` bump, fuzz every new server parser, never skip or loosen a test, merge `develop` in, one PR per
+item, close issues by hand, screenshots with Portuguese text Day/Night, phone/desktop, en/de/ja). Portuguese adds:
+
+- **European Portuguese is the norm.** Everything the project writes, chooses or orders (starter set, course,
+  grammar, decks, level lists, Top decks, drill items, sentence selections) uses **pt-PT vocabulary, AO1990
+  spelling as used in Portugal** (*ação*, *ótimo*, but *facto*, *receção*, *contacto*; ruling 8.5) **and pt-PT
+  grammar** (*estou a fazer*, enclisis *chamo-me*, *tu* with second-person verbs, *o senhor/a senhora*).
+  Brazilian-only items appear only in the dictionary and in running text, **labelled "Brazil"/"Brasilien"**, and
+  in the one deck whose purpose is the difference (*Portugal vs Brazil*).
+- **Variety data model.** `pt-words` carries a `variety` attr per entry and per sense: `PT` (Portugal only),
+  `BR` (Brazil only), `pre1990` (superseded spelling, with the current form), none (common). It comes from
+  Wiktionary's labels and alternative-form links; fixes go in `server/tools/portuguesepacks/variety-overrides.tsv`
+  (reviewed by the teachers for the words project content uses).
+- **Native European Portuguese teacher review (TR).** The Russian process (`server/internal/starter/sets/REVIEW.md`,
+  `plugins/data/ja-course/REVIEW.md` pattern), with these reviewers (`claude -p --effort high`, no tools, whole
+  item):
+  - `pt-teacher-1`: a native speaker from Lisbon, fifteen years teaching *Português Língua Estrangeira* to adults
+    (A1–B2, CAPLE exam preparation), strict about pt-PT usage, AO1990 spelling, clitic placement and register
+    (*tu*/*você*/*o senhor*), and quick to flag Brazilianisms;
+  - `pt-teacher-2`: a native speaker from Porto who lived in Germany, teaches Portuguese to German- and
+    English-speaking adults and writes graded readers; checks the English and German glosses, false friends
+    (*constipação*, *puxar*, *pretender*; *Bife*/*bife*), and the pronunciation notes and IPA;
+  - `pt-adjudicator`: head of a PLE department at a Portuguese university, sees both reviews and the builder's
+    hard facts (licence limits, what the fill cannot move) and decides every point;
+  - the builder applies the decisions, re-runs checks, records rounds, changes and "not applied, and why" in the
+    item's `REVIEW.md`; `humanReviewed` stays `false`; attributions say "reviewed by agents acting as native-speaker
+    teachers, not yet by a person"; rounds repeat until the adjudicator has no blocking point.
+  - German explanation prose is reviewed twice over (as Russian §9.3): by the Portuguese teachers for the teaching
+    and by two native German reviewer agents for the German.
+  - Interface strings keep the en/de/ja reviewer rule (`docs/wiki/Translating-qinqin.md`).
+- **Shared tooling, not copies.** The kaikki.org reader, FrequencyWords reader, Tatoeba reader and gaps report move
+  from `server/tools/germanpacks` into a shared `server/tools/internal/packkit` (or whatever name R2/#710 gives
+  the Russian equivalent) the first time a second tool needs them; germanpacks' golden output must not change.
+
+## 5. Work items
+
+Each item is one agent and one PR, branched from the latest `develop`. "Cloud": a cloud session builds and tests
+it fully. "Actions": the data comes from the `portuguese-packs` workflow. "Local": the owner's machine. TR = §4
+teacher review. "Needs Rn (#n)" = the Russian item must be merged first; the Portuguese item adds only what is
+listed.
+
+### Wave 0
+
+**P0. Licences and sources record** — Cloud.
+- Scope: `docs/sources.md` section "Portuguese (European)" (the §3 table: used, rejected and why, the MorphoBr
+  chain, the CEFR-list copyright note, the FrequencyWords variant check with the numbers above), `LICENSING.md`
+  rows, `check-sources` rules for every `pt-*` pack id, `remote-packs.tsv` rows convention (`language pt`).
+- Acceptance: `make docs-check` green; every §3 source with licence, URL, date read, or "to read at pin time".
+  No TR.
+- Needs: R0 (#708, PR #730) for the section layout and the one-pair wording in `plugins/data/README.md`.
+
+### Wave 1 (parallel once their Russian items are in)
+
+**P1. Portuguese language foundation** — Cloud.
+- Scope: a `pt` profile (`ScriptLatin`, `Readings: []`, spaces, `plainKinds`, decks+levels, `WritingSystems: []`)
+  in `profile.go`, `profiles.ts` and `profiles.json`, with R1's new fields set for Portuguese: typed folding
+  `diacritics-checked` (ruling 8.6), compound splitting **off**, gender aid `o/a`, word counts on. `studyLang('pt')`
+  → `pt-PT`. `deviceVoiceFor`: preferred region `pt`; the shell's native speech requests `pt-PT`; when only a
+  pt-BR voice exists, it is used with a one-line hint in Settings → Voice ("No European Portuguese voice on this
+  device"), never silently treated as pt-PT. Search folding (diacritics, ç) on the server and offline, with
+  `offline/search.json` regenerated; typed answers per ruling 8.6 (the minimal-pair check reads the installed
+  dictionary's headwords). `FlagKind` gains `pt` (ruling 8.8). Workspace creation offers Portuguese with meanings
+  in en or de; `seedchoice` lists `pt`. Gutenberg `pt` with an "older spelling" note on its books.
+- Acceptance: contracts (profiles, search, answers) with fixtures on both sides (*avô/avó*, *e/é*, *pôr/por*,
+  *acção*→*ação*, *cafe*→*café*); vitest + go tests; German and Russian behaviour unchanged; voice-selection unit
+  test with a pt-BR-first voice list; e2e: create a Portuguese workspace (en and de meanings). No TR.
+- Needs: R1 (#709).
+
+**P2. `pt-words` and the Wiktionary meaning packs** — Cloud (tool, fixtures) + Actions (packs).
+- Scope: `server/tools/portuguesepacks build --enwikt <extract> --dewikt <extract> …` writes:
+  - `pt-words` (dictionary `json`, language-only): one entry per Portuguese lemma from both Wiktionaries (English
+    first, German adds lemmas English lacks): headword in **pt-PT AO1990 spelling**, POS, gender (incl. *m/f* and
+    *uniform*), plural and feminine forms, **IPA of Portugal** as reading type `ipa` (ruling 8.1; Brazil IPA
+    dropped; regional sub-accents dropped; several PT pronunciations kept in order), the `variety` attr, links
+    from superseded and Brazilian spellings to the pt-PT headword (short entries "Brazilian spelling of
+    *económico*", "spelling before 1990 of *ação*"), contractions as entries (*do* = *de* + *o*), and the
+    conjugation/declension tables as attrs (inflection contract extended for Portuguese, §2);
+  - `enwiktionary-pt-en` (`glosses-json`, pt→en) and `dewiktionary-pt-de` (`glosses-json`, pt→de): senses in
+    Wiktionary's order **re-ordered so Portugal and common senses come before Brazil-only ones**, each sense's
+    variety label kept (*rapariga*: "girl" first; the Brazilian sense labelled), keyed to `pt-words` by form +
+    IPA-free key (R2's key rule);
+  - `REPORT.md` (counts per variety, IPA coverage, lemmas with no meaning per pair);
+  - `portuguese-packs` workflow (label `portuguese-packs` and by hand), modelled on `german-packs.yml` /
+    `russian-packs.yml`: downloads both kaikki extracts, builds, uploads folders and release zips as artifacts,
+    writes pin lines in the summary.
+- Acceptance: hand-made fixtures of both extract formats (≈ 40 words: *ser*, *ir*, *pôr*, *dar*, *haver*; *pão*,
+  *mão*, *alemão*, *cão*; *autocarro*/*ônibus*, *facto*/*fato*, *equipa*/*time*, *rapariga*, *ação*/*acção*,
+  *económico*/*econômico*, *sede* [e]/[ɛ], *colher* verb/noun, *do*, *guarda-chuva*); golden output; parser
+  fuzzed if new; the inflection contract's Portuguese fixtures read on both sides. TR of a 300-word sample (most
+  frequent, all `BR`/`pre1990`-linked, all homographs) for variety labels and the PT IPA.
+- Needs: R2 (#710) (`glosses-json` senses, language-only entries, importer order) and P0.
+
+**P5a. `pt-frequency`** — Cloud (data reachable).
+- Scope: FrequencyWords `pt_full.txt` at `525f9b5`; counts of a form added to every lemma it is a form of
+  (`pt-words` tables now, `pt-forms` once P3 lands); pre-1990 forms (*óptimo*) counted for the AO1990 lemma;
+  a reviewed stoplist (names, subtitle junk). **`freq/top.go`**: the Top 500/1000/2000 decks skip entries whose
+  `variety` is `BR` or `pre1990` (a generic "not the taught variety" attr, so any language can use it).
+- Acceptance: golden fixture; the Top decks appear for a Portuguese workspace with no Brazilian-only word; TR of
+  the Top 500 (junk, vulgarity, Brazilianisms, missing core words), stoplist and reasons in `REVIEW.md`.
+- Needs: R5a (#715) pattern, P2.
+
+**P10. Sounds and spelling of European Portuguese** — Cloud. TR.
+- Scope: Latin needs no script trainer; instead the content the course's start section opens (P16): ≈ 12 short
+  pronunciation lessons in the grammar-pack format (`pt-grammar` points tagged `pronunciation`, en and de):
+  stressed vs unstressed vowels and **vowel reduction** (*e* → [ɨ] or silent, *o* → [u], *a* → [ɐ]), open/closed
+  *e*/*o* and the accents that show them (*é/ê*, *ó/ô*), nasal vowels and diphthongs (*ã*, *ão*, *õe*, *-em*),
+  *s/z/x* → [ʃ]/[ʒ] at syllable end, *lh*, *nh*, dark *l*, *r/rr* [ʁ], *ch/x*, the written accents and stress rules,
+  **reading IPA in this app** (the dozen symbols learners meet). Each with 5–10 words with IPA, glosses en/de,
+  played by the device voice (Lingua Libre where present, P18).
+- Acceptance: pack checks; TR rounds; `REVIEW.md`.
+- Needs: R14 (#714) for the pack layout (can start against `de-grammar-hr`'s).
+
+**P12. An IPA face** — Cloud.
+- Scope: a reading-font slice that covers IPA Extensions and Spacing Modifiers (candidates, OFL only, pinned from
+  GitHub: Charis SIL, Gentium, Noto Sans), used for `ipa` readings in every language (German gains it too) through
+  `prepare-font-pack.mjs`; a render test for ɐ̃, ɨ, ʎ, ˈ, ̃ combinations.
+- Acceptance: `check-sources` rule j; shots of Portuguese and German IPA in the entry header and on a card. No TR.
+- Needs: R12 (#713) only if it changes the font-pack mechanism; otherwise none.
+
+**P14. Grammar lessons (`pt-grammar` English, `pt-grammar-de` German)** — Cloud. TR.
+- Scope: ≈ A1–B1, 80–110 points, **pt-PT grammar with Portuguese terms as used in Portugal**: articles and
+  contractions, gender and plural (*-ão*), possessives with article (*o meu carro*), ser/estar/ficar, *tu*/*você*/
+  *o senhor* and forms of address, presente, **estar a + infinitive** (Brazilian gerund labelled), pretérito
+  perfeito vs imperfeito, *pretérito perfeito composto* (its pt-PT meaning), futuro and *ir* + infinitive,
+  condicional and imperfeito for politeness, **clitic placement** (enclisis default; proclisis triggers: negation,
+  questions, some adverbs, subordinate clauses), mesoclisis (recognise), *lhe*, imperative, presente/imperfeito/
+  **futuro do conjuntivo**, **personal infinitive**, *por*/*para*, *a gente*, diminutives, comparatives,
+  numbers, time. 4–8 examples each with IPA where it teaches something, translations (English in `pt-grammar`,
+  German in `pt-grammar-de`). `authored/` + `scripts/build-grammar-pack.mjs --pack pt`; CC BY 4.0, the project's
+  own selection (no Camões/QuaREPE text reproduced).
+- Acceptance: pack checks; TR rounds until no blocking point; `REVIEW.md`; `COVERAGE.md`.
+- Needs: R14 (#714).
+
+### Wave 2
+
+**P3. Form index and clitics (`pt-forms`, `pt-lemma`)** — Cloud (engine rules, fixtures) + Actions (pack).
+- Scope:
+  - `pt-forms` in R3's `lemma-forms` format, built from both Wiktionaries' `forms` (all conjugated forms incl.
+    personal infinitive and *vós*; plurals, feminines; Wiktionary-listed diminutives), with grammemes; ambiguous
+    forms list every lemma (*fui*: *ser*/*ir*; *foi*; *como*: *comer*/*como*; *sede*);
+  - `pt-lemma` (rules-json, project-written, CC BY 4.0): **clitic rules** only, applied after the whole-word lookup
+    fails: enclisis (*chama-se*, *diz-me*, *comprei-o*), the *-lo/-la* and *-no/-na* alternations (*amá-lo* →
+    *amar*, *fê-lo* → *fez*, *dão-no* → *dão*), the dropped *-s* (*amamo-nos* → *amamos*), mesoclisis
+    (*dar-lhe-ei* → *darei* → *dar*; *amá-lo-ia*); the popup shows the verb's lemma and the pronoun's entry;
+  - `words.go`: for a `pt` token with a hyphen, try the whole token (*guarda-chuva*), then the clitic rules, never
+    the German compound cover (profile field from P1).
+- Acceptance: lemma contract fixtures (forms and clitics); parser fuzzed; `budget.json` limits; e2e: a European
+  Portuguese paragraph in the Reader resolves each word. No TR (machine data); owner check on real text.
+- Needs: R3 (#716), P1, P2.
+
+**P4. German meanings fill-in** — Actions.
+- Scope: German Wiktionary's Portuguese entries are far fewer than English Wiktionary's (to measure in P2's
+  `REPORT.md`). Add to `dewiktionary-pt-de` the **inverted translation tables** of German Wiktionary's German
+  entries (*Haus* → Portugiesisch: *casa*), keeping their Brazil/Portugal qualifiers, marked "from the German
+  word's translations" in `ATTRIBUTION.md`; a `gaps.tsv` of frequent pt-PT lemmas with no German meaning. The
+  English Wiktionary's English-entry translation tables fill `enwiktionary-pt-en` gaps the same way. FreeDict/WikDict
+  only if A.4 finds a clear licence. An AI-written pt→de pack is **Q3**.
+- Acceptance: fixtures; `REPORT.md` coverage of the 5,000 most frequent lemmas per pair, before and after. No TR
+  for bulk data.
+- Needs: P2.
+
+**P5b. `pt-levels` (estimated)** — Cloud. TR.
+- Scope (Q2): ≈ A1–B2 word lists estimated from `pt-frequency` (BR and pre1990 excluded), the course themes and
+  teacher placement (the teachers move words between levels; they do not consult or reproduce the Camões lists),
+  labelled **"estimated levels, not the official Camões / CAPLE levels"** in the manifest and the deck names, as
+  the estimated JLPT words of #219. Words only.
+- Acceptance: level decks appear under Ready-made decks; TR of A1–A2 in full and a B1/B2 sample; `REVIEW.md`.
+- Needs: R5b (#718) pattern, P5a.
+
+### Wave 3
+
+**P6. Example sentences (European Portuguese only)** — Actions + Cloud (filter).
+- Scope: `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` (one translation language each), filed under lemmas
+  through `pt-forms`, at most five per word, shortest first, ≤ 200 characters. **Variety filter**
+  (`server/tools/portuguesepacks/variety.go`): Tatoeba sentences tagged European/Portugal (tags export, to check
+  at pin time) are kept; others are dropped when they show a Brazilian marker: a `BR`-variety word or spelling
+  from `pt-words` (*ônibus*, *econômico*, *fato* as "fact"), **progressive *estar* + gerund**, **proclisis at the
+  start of a sentence** (*Me diga*), *você* with an informal context the teachers listed, *a gente* is not a
+  marker; neutral sentences are kept. A committed `skip.tsv` with reasons.
+- Acceptance: filter fixtures (≈ 60 sentences, both varieties, neutral); report of kept/dropped counts; TR of the
+  sentences shown for the starter set and the A1–A2 course words (≈ 1,500): Brazilian, unnatural or unsuitable
+  ones go to `skip.tsv`.
+- Needs: R6 (#720), P3.
+
+**P8. Word page and cards for Portuguese** — Cloud.
+- Scope: gender (with #429's colours and a text name), plural/feminine, the IPA row (P12's face; a per-workspace
+  "Show IPA on cards" setting, default: back of the card only), the **variety label** ("Brazil", "spelling
+  before 1990") on headwords and senses with the pt-PT form linked ("In Portugal: *autocarro*"), conjugation
+  tables folded by default (6 persons, *vós* folded as "archaic/regional", personal infinitive, futuro do
+  conjuntivo, imperative affirmative/negative), the meanings of the workspace's meaning language, examples.
+- Acceptance: contract fixtures; shots (Day/Night, phone/desktop, en/de/ja); e2e of a Portuguese deck through a
+  study session with typed answers (*avo* for *avó* wrong, *acao* for *ação* corrected). No TR (layout; labels are
+  interface strings).
+- Needs: R8 (#721), R7 (#719) only for the shared readings-setting plumbing, P2, P12.
+
+**P9. Portuguese practice drills** — Cloud. TR of drill items.
+- Scope: o/a gender drill (#703's), plural drill (*-ão*, *-l* → *-is*, *-m* → *-ns*), conjugation drill from the
+  tables (a verb in a short frame, pt-PT persons incl. *tu*), ser/estar later if time. Shown by profile fields.
+- Acceptance: drill tests; shots; TR of frames and item selection.
+- Needs: R9 (#722), P8.
+
+**P13. Topic labels for Portuguese** — Cloud. TR.
+- Scope: `server/internal/topics/labels/pt.json` for A1–B1 words and words with a picture, via
+  `scripts/topic-agents.mjs`; CC BY-SA 4.0 (keyed to Wiktionary senses).
+- Acceptance: the labels process with the pt-PT teachers; coverage report.
+- Needs: R13 (#723), P2, P5b.
+
+### Wave 4
+
+**P15. Starter mode set (`starter-pt.json`)** — Cloud. TR.
+- Scope: ≈ 150 common picturable pt-PT words (*autocarro*, *comboio*, *pequeno-almoço*, *telemóvel*, *frigorífico*
+  — never the Brazilian word), each with article, IPA, a one-word gloss and an `images-openmoji`/`images-mulberry`
+  picture; targets in `pt-words`; the card shows the installed meaning pack's meaning (as R15 settles it).
+- Acceptance: starter tests; TR of every word, article, IPA, gloss (en and de) and picture in
+  `server/internal/starter/sets/REVIEW.md`; `humanReviewed: false`.
+- Needs: R15 (#724), P2.
+
+**P16. Portuguese course (`pt-course`, ≈ A1–B1)** — Cloud. TR.
+- Scope: a start section **"Sounds and spelling"** (units opening P10's lessons, the first greetings with *tu* and
+  *o senhor/a senhora*, numbers); then A1, A2, B1 sections filled by the server from `pt-levels`, topic labels and
+  `pt-grammar`; one short reading text per unit set in Portugal (Lisbon, Porto, the café, the *comboio*), pt-PT
+  throughout, with English and German translations (≈ A1–A2); unit titles and notes in both languages; within the
+  four-new-word check of `server/internal/courses/realdata_test.go`. Uses R16's non-Han course engine; no
+  Portuguese branch in `course.go`/`fill.go` unless R16 leaves one per language.
+- Acceptance: course contract tests; real-data check; TR rounds on the whole course; `plugins/data/pt-course/REVIEW.md`.
+- Needs: R16 (#725), P5b, P10, P13, P14.
+
+**P17. Ready-made decks (`pt-decks`)** — Cloud. TR.
+- Scope: what comes for free (Top 500/1000/2000 from P5a, level decks from P5b, course units) plus ≈ 8
+  project-written lists in R17's mechanism: survival phrases (Portugal), numbers and time, family, food and the
+  café (*bica*, *galão*, *pastel de nata*), **Portugal vs Brazil** (≈ 60 pairs: *autocarro/ônibus*,
+  *comboio/trem*, *pequeno-almoço/café da manhã*, *telemóvel/celular*, *ecrã/tela*, *equipa/time*,
+  *casa de banho/banheiro*, *rapariga/garota*), forms of address, false friends for English speakers
+  (*constipação*, *puxar*, *pretender*, *assistir*), false friends for German speakers (*bife*, *taxa*,
+  *salsa*); CC BY 4.0 selection of `pt-words` entries.
+- Acceptance: decks under Ready-made decks with their licence; TR of each list.
+- Needs: R17 (#726), P2, P5a, P5b.
+
+### Wave 5
+
+**P18. Audio (`commons-audio-pt`)** — Local.
+- Scope: Lingua Libre recordings for `pt-words`, **speakers whose recorded place is Portugal only** (from Lingua
+  Libre's speaker data; recordings with no place are left out), per-file licence checked, local-only like
+  `commons-audio-zh/ja`; never in git or a release.
+- Needs: R18 (#727), P2. Appendix A.3.
+
+**P19. Reader and add-on extras** — Cloud.
+- Scope: Portuguese in the browser add-on (whole-word lookup through `pt-forms` and the clitic rules, as #698),
+  Reader word counts, translation exercises (`practice/applies.ts`), suggested news feeds from Portugal (RTP,
+  Público; links only, as the existing feeds), Gutenberg texts with the older-spelling note, the story feature in
+  pt-PT.
+- Needs: R19 (#728), P3.
+
+**P20. End-to-end, screenshots, docs, handoff** — Cloud.
+- Scope: e2e of the whole path (new workspace → sounds unit → course unit → Reader lookup of *chama-se* and
+  *dar-lhe-ei* → deck session), screenshot set, wiki pages (Getting started, Reader, Data and licences),
+  `docs/releases/NEXT.md`, owner checklist.
+- Needs: all; R20 (#729) for the shared pages.
+
+Parallel plan: P0 alone (after R0); then **P1, P2, P10, P12, P14** as their Russian items land (P5a as soon as
+P2's tool is in); then **P3, P4, P5b**; then **P6, P8, P13**, then **P9, P15, P16, P17**; P18 whenever the owner's
+machine is free; P19, P20 last. Because every P item after P0 waits for its R item, Portuguese runs **one wave
+behind Russian**; P10, P12 and P14 can start early against existing packs.
+
+## 6. Owner checks (before release)
+
+- The pins and release zips of every `pt-*` pack (upload, `data-release`, `remote-packs.tsv`).
+- Real European Portuguese text in the Reader (a Público or RTP article): lemmas of inflected forms, clitics
+  (*disse-lhe*, *dar-lhe-ei*), contractions, ambiguous forms, Brazil labels where they belong and nowhere else.
+- A Portuguese deck through a study session: typed answers with and without accents, a minimal pair, a
+  pre-1990 spelling.
+- The device voice on the phone: European, not Brazilian.
+- The first units of the course and the Starter words (the agents' review is not a person's).
+- The workspace emblem (ruling 8.8), the screenshot set.
+
+## 7. Not in scope
+
+- A Portuguese interface (owner decision 7).
+- Brazilian Portuguese as a taught variant (a later pt-BR workspace could reuse the packs with the variety attr
+  flipped; not planned).
+- A natural (server) voice for Portuguese (ruling 8.10; follow-up issue).
+- Course sections beyond ≈ B1; CAPLE exam preparation.
+- MorphoBr, DELAF-PB, LABEL-LEX, CETEMPúblico-derived data (licences; §3).
+- Galician, Mirandese, African or Asian varieties of Portuguese.
+
+## 8. Rulings (2026-12-20)
+
+1. **Pronunciation: IPA of Portugal is shown, as a reading of type `ipa` on the entry, popup and card back, not as
+   ruby over running text** (the profile's `Readings` stays empty, like German). Reasons: (a) vowel reduction,
+   open/closed *e*/*o* and nasal vowels make European Portuguese spelling a poor guide to sound, and homographs
+   differ only there (*sede* [ˈseðɨ]/[ˈsɛðɨ], *colher* verb/noun, *molho*); (b) English Wiktionary's `{{pt-IPA}}`
+   gives a Portugal transcription for almost every lemma, so coverage is high and the licence is the dictionary's
+   own; (c) IPA over every word in the Reader is wide, noisy and needs IPA literacy many learners lack, while the
+   word's sound is one tap away (device voice, Lingua Libre); (d) German already shows IPA this way, so nothing new
+   is built. P10 teaches the dozen symbols learners need. Brazilian IPA is dropped (a later pt-BR variant would
+   carry it). The IPA is machine-generated by a Wiktionary module from respellings: shown as Wiktionary's,
+   reviewed by the teachers only for the words project content uses.
+2. **English Wiktionary is the main dictionary**, German Wiktionary adds lemmas and pt→de meanings, P4 adds
+   inverted translation tables. Reason: no open bilingual pt–en/pt–de dictionary with a clear licence exists;
+   Wiktionary has the variety labels the owner's decision 1 needs.
+3. **MorphoBr is not bundled.** Its Apache 2.0 file conflicts with the licences of the data it says it is derived
+   from (LGPLLR, AGPL); the form index comes from Wiktionary's tables plus the project's clitic rules. Reason:
+   unclear licences are never bundled. If MorphoBr's maintainers document a clean chain, it can replace or extend
+   `pt-forms` later.
+4. **Language code `pt`, study text `pt-PT`.** Workspaces and packs use `pt` (profiles resolve by primary subtag);
+   `studyLang` writes `pt-PT`, the voice prefers `pt-PT`. Reason: packs then match by primary subtag, and the variant
+   lives in one place.
+5. **Spelling: AO1990 as applied in Portugal** (Q1). Pre-1990 forms (*acção*, *óptimo*) and Brazilian forms
+   (*econômico*, *fato* for *facto*) are found by search and lead to the pt-PT headword, and are labelled.
+6. **Typed answers:** accents are required where they make a different word (the typed form is another headword:
+   *avô/avó*, *e/é*, *por/pôr*, *pode/pôde*, *esta/está*); otherwise an accent slip is accepted and corrected in
+   the feedback; pre-1990 and Brazilian spellings are accepted with the pt-PT form and a label; Brazilian *words*
+   (*ônibus* for *autocarro*) are wrong, with a "that is the Brazilian word" note.
+7. **Brazilian-only data stays out of everything the project chooses** (starter, course, levels, Top decks, drills,
+   sentence selections) except the *Portugal vs Brazil* deck, and is labelled wherever it appears.
+8. **Workspace emblem: the flag of Portugal.** Reason: the variant taught is defined by the country, and the
+   existing Latin-script languages (es, de) use flags. The owner can change it (§6).
+9. **Device voice prefers pt-PT** and says so when only a Brazilian voice is installed. Reason: a Brazilian voice
+   teaches the other variant's sounds; silence would be worse, so it is used, with the hint.
+10. **No natural voice in this run** (as Russian 8.9): Kokoro's Portuguese voices are Brazilian (to confirm
+    at pin time), Piper needs espeak-ng (GPL-3.0) and per-voice dataset licences that are unread.
+11. **Tatoeba is filtered, not trusted** for variety (P6). Reason: Tatoeba has one code for both variants and is
+    mostly Brazilian; a wrong-variant example teaches the wrong norm.
+12. **Bulk third-party text is reviewed where project content uses it** (as Russian 8.11).
+
+## 9. Owner answers (2026-12-20)
+
+1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings
+   (acção, óptimo) are found by search and accepted in typed answers with the current spelling shown as a correction.
+2. **Levels:** estimated A1–B2 lists, built from the European frequency list and placed by native-teacher agents,
+   labelled "estimated, not official Camões levels" (P5b).
+3. **German meanings gap:** yes. Once the coverage report is in, an AI-written pt→de pack may fill only the common
+   words that still have no German meaning, labelled as AI-written and reviewed by teacher agents, like `de-hr-ai`
+   (P4).
+
+The rulings of §8 stand as the plan's rulings.
+
+## Appendix A. Prompts for the owner's local session
+
+**A.1 Build and pin the Portuguese packs (after P2/P3/P4/P6 tools are in `develop`).**
+
+> In qinqin (`develop`), build the Portuguese data packs and open a data PR. First try the `portuguese-packs`
+> workflow (`gh api` dispatch on a branch from `develop`); if it fails to reach a host, run the same steps here.
+> Read each licence again from the source's own page at download time and write what it says, the URL, size,
+> SHA-256 and the date into the pins and `ATTRIBUTION.md`, as #558 and #694 did. Inputs: the kaikki.org extracts
+> of Portuguese from English Wiktionary (kaikki.org/dictionary/Portuguese/) and from German Wiktionary
+> (kaikki.org/dewiktionary/Portugiesisch/), German Wiktionary's German entries (for the translation tables),
+> FrequencyWords `content/2018/pt/pt_full.txt` at `525f9b5` (SHA-256 21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f),
+> and Tatoeba's per-language `por`, `eng`, `deu`, the `por-eng`, `por-deu` links and the tags export. Run
+> `go run ./tools/portuguesepacks build …` from `server/`, check `REPORT.md`, `gaps.tsv` and the variety counts,
+> build the release zips with `go run ./tools/datapacks pack --release data-<date>`, upload them, add the pins to
+> `plugins/data/remote-packs.tsv` (language `pt`), run `make data` and `QINQIN_REAL_DATA_TESTS=1 go test
+> ./cmd/qinqin -run RealPacks`, and open the PR into `develop`. Stop and ask if any licence reads differently from
+> `docs/sources.md`.
+
+**A.2 Portuguese Wiktionary extract (only if P2's report shows gaps that pt.wiktionary would fill).**
+
+> Check whether kaikki.org publishes a Portuguese-edition extract (ptwiktionary). If not, download the latest
+> `ptwiktionary-*-pages-articles.xml.bz2` from dumps.wikimedia.org, record its size, SHA-256 and the licence
+> statement, and run the #558 dump reader for Portuguese entries' *Flexão*/conjugation tables and Portugal/Brazil
+> marks. Report the counts; open a PR only for the fill the cloud tool can read.
+
+**A.3 Lingua Libre audio (local-only).**
+
+> Build `commons-audio-pt` the way `commons-audio-zh/ja` are built (docs/sources.md "Wikimedia Commons and Lingua
+> Libre"), for `pt-words` lemmas with a Lingua Libre recording **by a speaker whose recorded place is in
+> Portugal** (Lingua Libre's speaker data; skip speakers with no place or a place elsewhere), checking each
+> file's licence; keep it local-only (never in git or a release). Report how many lemmas got a recording.
+
+**A.4 Licence checks that need the open web.**
+
+> Read and record, without downloading data: FreeDict por-eng, por-deu and deu-por (freedict.org; the TEI
+> header's licence and whether each is a WikDict/DBnary set); Linguateca's CETEMPúblico and AC/DC terms (may
+> word-frequency counts derived from them be redistributed?); LABEL-LEX's licence (IST); Dicionário Aberto's
+> licence; the model card and dataset of each Piper `pt_PT` voice (huggingface.co/rhasspy/piper-voices,
+> `pt/pt_PT/*`); whether Tatoeba's tags export has a European/Portugal Portuguese tag and how many `por`
+> sentences carry it; and MorphoBr's issue tracker for any statement on the DELAF-PB/FreeLing licence chain.
+> Report the findings for `docs/sources.md`; bundle nothing.
