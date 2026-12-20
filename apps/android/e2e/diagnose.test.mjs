@@ -1,6 +1,6 @@
 // The driver's reading of a page that never navigated (#352).
 import { describe, expect, it } from 'vitest';
-import { diagnose, errorPage, PAGE_STATE, SW_STATE, WHERE } from './diagnose.mjs';
+import { diagnose, errorPage, killReasons, PAGE_STATE, relevantLogcat, SW_STATE, WHERE } from './diagnose.mjs';
 
 const ok = { status: 200, ms: 12 };
 const base = {
@@ -200,5 +200,42 @@ describe('PAGE_STATE on the error page', () => {
 		);
 		expect(state).toMatchObject({ href: ERROR_HREF, controller: null, worker: null });
 		expect(diagnose(state)).toMatch(/Chromium's error page/);
+	});
+});
+
+// #767: the job log's logcat tail is for finding why the app went away; the package filter's spam must not push the
+// kill out of it.
+describe('relevantLogcat and killReasons', () => {
+	const PKG = 'io.github.elaktrato.qinqin';
+	const log = [
+		'12-15 23:09:34.079 D/Capacitor( 5355): App destroyed',
+		`12-15 23:09:35.922 I/ActivityManager(  521): Killing 5355:${PKG}/u0a192 (adj 0): depends on provider com.google.android.gms/.fonts.provider.FontsProvider in dying proc com.google.android.gms.persistent (adj -10000)`,
+		`12-15 23:09:35.985 W/ActivityTaskManager(  521): Force removing ActivityRecord{8d6d24a u0 ${PKG}/qinqin.shell.MainActivity t9}: app died, no saved state`,
+		`12-15 23:09:36.000 I/ActivityManager(  521): Process ${PKG} (pid 5355) has died: fg  TOP`,
+		`12-20 17:20:17.853 I/AppsFilter(  517): interaction: PackageSetting{f46bc53 ${PKG}/10192} -> PackageSetting{eaa528b com.google.android.apps.docs/10155} BLOCKED`,
+		`12-15 23:09:37.000 I/lowmemorykiller(  300): Kill '${PKG}' (6000), uid 10192, oom_score_adj 0 to free 100000kB`,
+		'12-15 23:09:37.100 I/ActivityManager(  521): Killing 7000:com.other.app/u0a100 (adj 900): empty',
+		`12-15 23:09:38.000 E/AndroidRuntime( 7100): Process: ${PKG}, PID: 7100`,
+		''
+	].join('\n');
+
+	it('keeps the app and WebView lines and the kill, and leaves out the package filter lines', () => {
+		const lines = relevantLogcat(log);
+		expect(lines.some((l) => l.includes('AppsFilter'))).toBe(false);
+		expect(lines.some((l) => l.includes('depends on provider'))).toBe(true);
+		expect(lines.some((l) => l.includes('App destroyed'))).toBe(true);
+		expect(lines.some((l) => l.includes('com.other.app'))).toBe(false);
+	});
+
+	it('names every way the app process went: a kill, a death, a low-memory kill, a crash', () => {
+		const r = killReasons(log, PKG);
+		expect(r).toHaveLength(5);
+		expect(r[0]).toMatch(/depends on provider .*FontsProvider in dying proc/);
+		expect(r[1]).toMatch(/app died, no saved state/);
+		expect(r[2]).toMatch(/has died/);
+		expect(r[3]).toMatch(/lowmemorykiller/);
+		expect(r[4]).toMatch(/AndroidRuntime/);
+		expect(killReasons('', PKG)).toEqual([]);
+		expect(killReasons(undefined, PKG)).toEqual([]);
 	});
 });
