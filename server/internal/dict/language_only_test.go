@@ -76,7 +76,7 @@ func TestLanguageOnlyWordsAndOnePairMeanings(t *testing.T) {
 	if got := formList(castle); !reflect.DeepEqual(got, []string{"замок|"}) {
 		t.Errorf("за́мок forms = %v, want the bare written form", got)
 	}
-	if got := readingList(lock); !reflect.DeepEqual(got, []string{"stress|замо́к|замо́к"}) {
+	if got := readingList(lock); !reflect.DeepEqual(got, []string{"stress|замо́к|замок"}) { // plain: the stress marks stripped (#709)
 		t.Errorf("замо́к readings = %v", got)
 	}
 	if castle.Attrs["grammar"] != `{"gender":"m","pos":"noun"}` {
