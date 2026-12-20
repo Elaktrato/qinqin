@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Entry } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
@@ -279,5 +279,110 @@ describe('ReverseCard: hidden romanisation (#284, #359)', () => {
 		cleanup();
 		const shown = render(CardHarness, { card: ReverseCard, kindLabel: 'Card', cardProps: props, done: true });
 		expect(shown.container.textContent).toContain('xi3 huan5');
+	});
+});
+
+describe('ReverseCard: the on-screen keyboard (#712)', () => {
+	const book = (): Entry =>
+		entry({
+			language: 'ru',
+			written: 'книга',
+			readings: [],
+			forms: [],
+			senses: [
+				{
+					dictionaryId: 2,
+					dictionaryName: 'OpenRussian',
+					packId: 'r',
+					license: 'x',
+					attribution: 'x',
+					gloss: 'book'
+				}
+			]
+		} as Partial<Entry>);
+
+	async function inWorkspace(language: string) {
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
+		const ctx = testContext();
+		const ws = { id: 9, language, name: '', settings: {}, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		return ctx;
+	}
+
+	function open(ctx: Awaited<ReturnType<typeof inWorkspace>>, language: string, onDone = vi.fn()) {
+		render(CardHarness, {
+			props: {
+				card: ReverseCard,
+				cardProps: { item, entry: language === 'ru' ? book() : entry(), revealed: false, language, onDone }
+			},
+			context: ctx.context
+		});
+		return onDone;
+	}
+
+	afterEach(() => localStorage.clear());
+
+	it('a Russian card offers it, off by default; on, its keys type the answer and the phone keyboard stays down', async () => {
+		const ctx = await inWorkspace('ru');
+		const onDone = open(ctx, 'ru');
+		const field = screen.getByRole('textbox', { name: 'Type the word' }) as HTMLInputElement;
+		const toggle = screen.getByRole('button', { name: 'On-screen keyboard' });
+		expect(toggle.getAttribute('aria-pressed')).toBe('false');
+		expect(screen.queryByRole('group', { name: 'Russian keyboard' })).toBeNull();
+		expect(field.getAttribute('inputmode')).toBeNull();
+
+		await fireEvent.click(toggle);
+		const keys = screen.getByRole('group', { name: 'Russian keyboard' });
+		expect(toggle.getAttribute('aria-pressed')).toBe('true');
+		expect(field.getAttribute('inputmode')).toBe('none');
+		for (const letter of 'книга') await fireEvent.click(within(keys).getByRole('button', { name: letter }));
+		expect(field.value).toBe('книга');
+		await fireEvent.keyDown(field, { key: 'Enter' });
+		expect(onDone).toHaveBeenCalledWith(expect.objectContaining({ suggested: 3 }));
+	});
+
+	it('is remembered per workspace, with its order (ЙЦУКЕН or phonetic)', async () => {
+		const ctx = await inWorkspace('ru');
+		open(ctx, 'ru');
+		await fireEvent.click(screen.getByRole('button', { name: 'On-screen keyboard' }));
+		const phonetic = screen.getByRole('button', { name: 'Phonetic' });
+		const firstKey = () =>
+			screen.getByRole('group', { name: 'Russian keyboard' }).querySelector('button')?.textContent?.trim();
+		expect(firstKey()).toBe('й');
+		await fireEvent.click(phonetic);
+		expect(phonetic.getAttribute('aria-pressed')).toBe('true');
+		expect(firstKey()).toBe('я');
+		cleanup();
+
+		open(ctx, 'ru');
+		expect(screen.getByRole('button', { name: 'On-screen keyboard' }).getAttribute('aria-pressed')).toBe('true');
+		expect(firstKey()).toBe('я');
+		cleanup();
+
+		// Another workspace keeps its own setting.
+		const other = await inWorkspace('ru');
+		const ws = { id: 10, language: 'ru', name: '', settings: {}, updatedAt: 't' };
+		const { updateWorkspaces } = await import('#lib/testing/context.ts');
+		updateWorkspaces(other.session.workspaces, () => ({ list: [ws], current: ws }));
+		open(other, 'ru');
+		expect(screen.getByRole('button', { name: 'On-screen keyboard' }).getAttribute('aria-pressed')).toBe('false');
+	});
+
+	it('a language without a layout, or a revealed card, has no keyboard', async () => {
+		const ctx = await inWorkspace('zh');
+		open(ctx, 'zh');
+		expect(screen.queryByRole('button', { name: 'On-screen keyboard' })).toBeNull();
+		cleanup();
+		const ru = await inWorkspace('ru');
+		localStorage.setItem('qinqin.screenKeyboard.9', '{"on":true}');
+		render(CardHarness, {
+			props: {
+				card: ReverseCard,
+				cardProps: { item, entry: book(), revealed: true, language: 'ru', onDone: vi.fn() }
+			},
+			context: ru.context
+		});
+		expect(screen.queryByRole('button', { name: 'On-screen keyboard' })).toBeNull();
+		expect(screen.queryByRole('group', { name: 'Russian keyboard' })).toBeNull();
 	});
 });

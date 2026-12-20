@@ -103,7 +103,9 @@ describe('forgetWorkspace', () => {
 			'qinqin.reader.prefs': '{}',
 			'qq.interfaceLanguage': 'en',
 			'qq.interfaceLanguage.workspace.7': 'de',
-			'qq.interfaceLanguage.workspace.17': 'ja'
+			'qq.interfaceLanguage.workspace.17': 'ja',
+			'qinqin.screenKeyboard.7': '{"on":true,"order":"phonetic"}',
+			'qinqin.screenKeyboard.17': '{"on":true,"order":"standard"}'
 		});
 		forgetWorkspace(7, local);
 
@@ -123,7 +125,8 @@ describe('forgetWorkspace', () => {
 			]),
 			'qinqin.reader.prefs': '{}',
 			'qq.interfaceLanguage': 'en',
-			'qq.interfaceLanguage.workspace.17': 'ja'
+			'qq.interfaceLanguage.workspace.17': 'ja',
+			'qinqin.screenKeyboard.17': '{"on":true,"order":"standard"}'
 		});
 	});
 

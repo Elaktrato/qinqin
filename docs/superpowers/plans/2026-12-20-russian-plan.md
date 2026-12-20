@@ -451,6 +451,34 @@ free; R19, R20 last.
   dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
   same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
 
+### R11 builder rulings (2026-12-20, #712)
+
+- **R11.1 The keyboard's setting is kept per workspace on this device** (localStorage `qinqin.screenKeyboard.<id>`:
+  on/off and the order), not in the synced workspace settings; off until the person turns it on. Reason: whether
+  someone needs on-screen keys depends on the device's own keyboard (a laptop without a Russian layout, a phone with
+  one); R10's layout choice (#711) is kept the same way. A deleted workspace's entry is removed with its other keys.
+- **R11.2 It is turned on where it is used**: a keyboard icon button (a toggle) at the end of the answer field and of
+  the search field, like Search's draw and photo buttons; the phonetic order is a **Phonetic** toggle key on the
+  keyboard itself, remembered with it. No Settings row. Reason: one device-local switch does not need a Settings
+  screen, and the place it acts is where a person looks for it.
+- **R11.3 Availability follows the profile's `writingSystems`** (a layout per writing system, today `cyrillic`), not a
+  new profile member: no contract change, no ContractVersion. Reason: the trainer's script ids already say which
+  alphabet a language writes; a member that repeats them could disagree with them.
+- **R11.4 The keys:** the 33 letters, the hyphen (из-за), Space, Backspace, and Search's own Search key; no Shift
+  (answers and search fold case) and no stress key (stress is never typed, ruling 8.10). ЙЦУКЕН puts ё at the end of
+  the third row. The phonetic order follows ЯВЕРТЫ (Q я, W в, E е, R р, T т, Y ы, U у, I и, O о, P п, [ ш, ] щ;
+  A а, S с, D д, F ф, G г, H ч, J й, K к, L л; Z з, X х, C ц, V ж, B б, N н, M м); ь, э, ю, ё and ъ, where those
+  layouts disagree (R10 found the same), close the rows.
+- **R11.5 While it shows, the field has `inputmode="none"`**, so a phone's own keyboard stays down; a pointer press
+  on a key keeps the focus (and the caret) in the field; from the keyboard the keys are one tab stop with arrow keys,
+  Home and End. Cards hide it once the answer is in.
+- **R11.6 Keys are 44 px high and as wide as the row allows**: twelve keys on a 360 px phone are about 25 px wide,
+  above WCAG 2.5.8's 24 px but below the design's 44 px hit size. Reason: no twelve-key row is 44 px a key on a phone
+  (no phone keyboard is); the height keeps the 44 px, and the e2e test measures both on the phone.
+- **R11.7 For R10 (#711):** the Type mode's layout hint can follow this keyboard's order
+  (`readScreenKeyboard(storage, id).order` from `lib/languages/screenKeyboard.ts`, the same `standard`/`phonetic`
+  values) once both are in; the component is `ScreenKeyboard` in `lib/ui` and its domain wrapper `AnswerKeyboard`.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and
