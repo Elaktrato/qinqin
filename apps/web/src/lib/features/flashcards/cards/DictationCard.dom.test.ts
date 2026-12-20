@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/svelte';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Entry } from '#lib/api/types.ts';
 import type { CardAudio } from '#lib/audio/cue.ts';
@@ -288,5 +288,39 @@ describe('DictationCard: the field is centred only while it has focus', () => {
 		view.unmount();
 		vi.advanceTimersByTime(1000);
 		expect(scrollIntoView).not.toHaveBeenCalled();
+	});
+});
+
+describe('DictationCard: the on-screen keyboard (#712)', () => {
+	it('a Russian dictation types what it hears with the keys', async () => {
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
+		const ctx = testContext();
+		const ws = { id: 6, language: 'ru', name: '', settings: {}, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		render(CardHarness, {
+			props: {
+				card: DictationCard,
+				kindLabel: 'Listen and type',
+				cardProps: {
+					item,
+					entry: entry({ language: 'ru', written: 'дом', readings: [], forms: [] } as Partial<Entry>),
+					revealed: false,
+					language: 'ru',
+					onDone: vi.fn(),
+					audio,
+					sound: 'voice',
+					settings: SETTINGS,
+					onPlay: vi.fn(),
+					onSkip: vi.fn()
+				},
+				hintPlan: HINTS
+			},
+			context: ctx.context
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'On-screen keyboard' }));
+		const keys = screen.getByRole('group', { name: 'Russian keyboard' });
+		for (const letter of 'дом') await fireEvent.click(within(keys).getByRole('button', { name: letter }));
+		expect(field().value).toBe('дом');
+		localStorage.clear();
 	});
 });

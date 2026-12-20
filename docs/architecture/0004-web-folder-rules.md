@@ -4,7 +4,7 @@
 
 Accepted
 
-Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`), #406 (the browser add-on's entry point), #467 (the `recognize` logic folder). A merge from an issue that changes what this record names adds it here and
+Touched by: #278 (the study core), #284 (the reading convention), #222 (the courses feature stays off flashcards), #227 (the `notebook` feature folder), #226 (the `studyplan` feature folder), #70 (the `handwriting` logic folder, `HandwritingInput` in `lib/components`), #406 (the browser add-on's entry point), #467 (the `recognize` logic folder), #712 (`AnswerKeyboard` in `lib/components`). A merge from an issue that changes what this record names adds it here and
 updates the record.
 
 ## Context
@@ -53,7 +53,8 @@ Under `apps/web/src/lib/`:
 - **The other top folders** are `ui`, `frame`, `components`, `features` (the parent of the switchable
   features, holding their switches and `FeaturePage`), `testing` (the shared test support) and `assets`
   (fonts and the logo). Every top folder of `lib/` is in exactly one of these classes.
-- **`lib/components`**: only domain widgets shared by two or more features (today `AiTag`, `Flag`,
+- **`lib/components`**: only domain widgets shared by two or more features (today `AiTag`, `AnswerKeyboard` (the on-screen keyboard under an
+  answer field: flashcards, scripts and search, #712), `Flag`,
   `HandwritingInput` (search and dictation, #70), `PlayButton`, `ReadingText` and the cloze keyboard model `clozeKeys.ts`). A user is a feature folder, a
   switchable feature, the frame (the app chrome shows `Flag` beside the workspace's label), or a route that
   shows one of them (`routes/study` and `routes/flashcards` are flashcards, `routes/+layout.svelte` is the

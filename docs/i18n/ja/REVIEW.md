@@ -1,5 +1,18 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## 画面キーボード (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its フォネティック key, and the names of its space bar and backspace key),
+read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `name` 「{language}キーボード」 instead of 「{language}のキーボード」 (the usual compound for a keyboard layout).
+- OK from both: `show` 「画面キーボード」 (a noun, one name for both states of the toggle) and `phonetic` 「フォネティック」
+  (as the Cyrillic trainer; both: never abbreviate, never break inside the word). The first phone shot broke it over
+  two lines; the key now takes the width of its word on one line.
+- Not applied: R1 asked for スペース and 削除 for the screen-reader names of the space bar and backspace key; R2 had
+  "Space" and "Backspace" OK as the shortcut screen names the same keys (`app.shortcuts.key.space`, `.backspace`), and
+  screen readers say スペース and バックスペース for them. Kept for one name per key across the app.
+
 
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice and Settings, About and licences, App updates)

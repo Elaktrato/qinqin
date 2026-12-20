@@ -17,6 +17,9 @@
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -60,6 +63,8 @@
 
 	let typed = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 
 	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
@@ -113,6 +118,15 @@
 	</section>
 </FacePrompt>
 
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
+
 <FaceWork>
 	<div class="entry" class:right={revealed && verdict === 'right'}>
 		<Field
@@ -127,8 +141,13 @@
 			bind:value={typed}
 			disabled={revealed}
 			onkeydown={onFieldKeydown}
+			inputmode={keyboard.inputMode}
+			end={keyboard.offered && !revealed ? keyboardToggle : undefined}
 		/>
 	</div>
+	{#if keyboard.on && !revealed}
+		<AnswerKeyboard {keyboard} target={field} />
+	{/if}
 	{#if !revealed}
 		<HintShown {entry} />
 		<HintControl />

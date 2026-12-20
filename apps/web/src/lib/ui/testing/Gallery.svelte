@@ -82,6 +82,7 @@
 	import ChoiceList from '../ChoiceList.svelte';
 	import ResultHead from '../ResultHead.svelte';
 	import KeyGrid from '../KeyGrid.svelte';
+	import ScreenKeyboard from '../ScreenKeyboard.svelte';
 	import GradeTrail from '../GradeTrail.svelte';
 	import { rippleDelays, seeded } from '../water';
 	import CharTile from '../CharTile.svelte';
@@ -1467,6 +1468,19 @@
 				value="ㅎ"
 				lang="ko"
 				options={'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'.split('').map((j) => ({ value: j, label: j }))}
+			/>
+		</div>
+	</section>
+
+	<section data-gallery="ScreenKeyboard">
+		<SectionHeading text="On-screen keyboard" />
+		<div class="phone">
+			<ScreenKeyboard
+				label="Russian keyboard"
+				lang="ru"
+				target={null}
+				rows={['йцукенгшщзхъ', 'фывапролджэ', 'ячсмитьбюё'].map((row) => [...row])}
+				alternate={{ label: 'Phonetic', pressed: false, onchange: () => {} }}
 			/>
 		</div>
 	</section>
