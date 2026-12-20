@@ -39,9 +39,10 @@ import * as ime from './suites/ime.mjs';
 import * as touch from './suites/touch.mjs';
 import * as perf from './suites/perf.mjs';
 import * as update from './suites/update.mjs';
+import * as swdiag from './suites/swdiag.mjs';
 
 const ALL_SUITES = ['shell', 'core', 'update', 'pages', 'ime', 'touch', 'perf'];
-const LATER = { core, update, pages, ime, touch, perf };
+const LATER = { core, update, pages, ime, touch, perf, swdiag };
 const SUITES = new Set(
 	(process.env.E2E_SUITES || ALL_SUITES.join(','))
 		.split(',')
