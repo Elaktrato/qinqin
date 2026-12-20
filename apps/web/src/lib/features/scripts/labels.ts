@@ -1,7 +1,7 @@
 // The words of the trainer's ids: catalogue text for each writing system, chart group and mode.
 
 import { labelRecord } from '#lib/i18n/index.ts';
-import type { KeyboardLayout } from './layout';
+import type { KeyOrder } from '#lib/languages/screenKeyboard.ts';
 import type { Mode, SystemId } from './types';
 
 export const systemLabel = (id: string): string => (Object.hasOwn(SYSTEMS, id) ? SYSTEMS[id as SystemId] : id);
@@ -10,7 +10,7 @@ export const modeLabel = (m: Mode): string => MODES[m];
 export const modeHint = (m: Mode): string => MODE_HINTS[m];
 export const keyboardNote = (id: string): string => (Object.hasOwn(KEYBOARD, id) ? KEYBOARD[id as SystemId] : '');
 export const promptLabel = (m: Mode): string => PROMPTS[m];
-export const layoutLabel = (l: KeyboardLayout): string => LAYOUTS[l];
+export const layoutLabel = (l: KeyOrder): string => LAYOUTS[l];
 
 const SYSTEMS = labelRecord({
 	hiragana: 'scripts.system.hiragana',

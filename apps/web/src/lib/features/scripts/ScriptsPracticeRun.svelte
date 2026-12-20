@@ -19,7 +19,7 @@
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { keyboardNote, layoutLabel, modeLabel, promptLabel, systemLabel } from './labels';
-	import { KEYBOARD_LAYOUTS, type KeyboardLayout } from './layout';
+	import { KEY_ORDERS } from '#lib/languages/screenKeyboard.ts';
 	import { pick } from './localised';
 	import { buildRound } from './queue';
 	import type { CharOutcome } from '#lib/exercises/writing.ts';
@@ -32,6 +32,9 @@
 	import { hidesRomaji, practiceModes, ROMAJI_ANSWER_MODES } from './romaji';
 	import { systemModes } from './types';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 
 	let {
 		system,
@@ -40,8 +43,6 @@
 		deviceVoice,
 		glossLanguage = 'en',
 		noteLanguage = 'en',
-		layout = 'standard',
-		onlayout,
 		onanswer
 	}: {
 		system: ScriptSystem;
@@ -52,9 +53,6 @@
 		glossLanguage?: string;
 		/** The language a note is shown in (the interface language). */
 		noteLanguage?: string;
-		/** The keyboard layout the Type mode hints at, for a system with a phonetic layout (Cyrillic). */
-		layout?: KeyboardLayout;
-		onlayout?: (layout: KeyboardLayout) => void;
 		onanswer: (q: Question, ok: boolean) => void;
 	} = $props();
 
@@ -63,6 +61,9 @@
 	);
 	let given = $state('');
 	let typed = $state('');
+	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard of the Type mode (#712): offered where the system's language has one.
+	const keyboard = useScreenKeyboard(() => system.language);
 	let showKey = $state(false);
 
 	const q = $derived(run.done ? null : run.questions[run.index]);
@@ -86,10 +87,12 @@
 	const right = $derived(q === null ? null : (q.options.find((o) => q.accepts.includes(o)) ?? q.answer));
 	// A system with a phonetic layout (Cyrillic, #711): the Type mode offers it beside the standard one.
 	const phoneticLayout = $derived(system.items.some((i) => i.phonetic !== undefined));
-	const phonetic = $derived(phoneticLayout && layout === 'phonetic');
-	const layoutOptions = KEYBOARD_LAYOUTS.map((l) => ({ value: l, label: layoutLabel(l) }));
-	// The choice shows at once; the page keeps it (onlayout) and hands it back.
-	let layoutValue = $derived<string>(layout);
+	// The layout is the on-screen keyboard's key order (#712), one setting per workspace on this device: the hint names
+	// that layout's keys and the on-screen keyboard (when shown) lays its keys out the same way.
+	const phonetic = $derived(phoneticLayout && keyboard.order === 'phonetic');
+	const layoutOptions = KEY_ORDERS.map((l) => ({ value: l, label: layoutLabel(l) }));
+	// The choice shows at once; the keyboard setting keeps it and hands it back.
+	let layoutValue = $derived<string>(keyboard.order);
 	const typeHint = $derived(phonetic ? t('scripts.keyboard.cyrillicPhonetic') : keyboardNote(system.id) || undefined);
 	const keyShown = $derived(
 		q === null
@@ -150,6 +153,15 @@
 		else if (typed.trim() !== '') answer(typed);
 	}
 </script>
+
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
 
 <div class="run">
 	{#if modeTabs.length > 1}
@@ -238,7 +250,7 @@
 						label={t('scripts.run.layout')}
 						bind:value={layoutValue}
 						options={layoutOptions}
-						onchange={(v) => onlayout?.(v === 'phonetic' ? 'phonetic' : 'standard')}
+						onchange={(v) => keyboard.setOrder(v === 'phonetic' ? 'phonetic' : 'standard')}
 					/>
 				{/if}
 				<Field
@@ -251,7 +263,13 @@
 					autocapitalize="off"
 					spellcheck={false}
 					{onkeydown}
+					bind:element={field}
+					inputmode={keyboard.inputMode}
+					end={keyboard.offered && !run.answered ? keyboardToggle : undefined}
 				/>
+				{#if keyboard.on && !run.answered}
+					<AnswerKeyboard {keyboard} target={field} />
+				{/if}
 				{#if hasKey}
 					{#if showKey}
 						<p class="hint">{keyShown}</p>

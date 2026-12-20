@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Learning Cyrillic: the Italic mode (contract 230)
+## Learning Cyrillic: the Italic mode (contract 232)
 
 - **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
   its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item

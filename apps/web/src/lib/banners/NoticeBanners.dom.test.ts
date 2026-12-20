@@ -88,4 +88,40 @@ describe('NoticeBanners', () => {
 		expect(container.querySelector('.banner')).toBeNull();
 		expect(friends.myNudges).not.toHaveBeenCalled();
 	});
+
+	it('shows the Android app’s update (#731), signed out too: Update, Later, and the release page after a failure', async () => {
+		const ready = {
+			enabled: true,
+			installed: '0.14.0',
+			checkedAt: 1,
+			available: {
+				version: '0.15.0',
+				notes: '- Russian.',
+				page: 'https://github.com/Elaktrato/qinqin/releases/tag/v0.15.0'
+			},
+			notice: true,
+			phase: 'idle' as const,
+			progress: 0,
+			error: null,
+			canInstall: true
+		};
+		const update = vi.spyOn(ctx.app.appUpdate, 'update').mockResolvedValue();
+		const later = vi.spyOn(ctx.app.appUpdate, 'later').mockResolvedValue();
+		ctx.app.appUpdate.status = ready;
+		render(NoticeBanners, { props: { session: null }, context: ctx.context });
+		expect(await screen.findByRole('region', { name: 'Version 0.15.0 is ready' })).toBeTruthy();
+		expect(screen.getByText('• Russian.')).toBeTruthy();
+		expect(screen.queryByRole('button', { name: 'Dismiss' })).toBeNull();
+		await fireEvent.click(screen.getByRole('button', { name: 'Update' }));
+		expect(update).toHaveBeenCalledTimes(1);
+		await fireEvent.click(screen.getByRole('button', { name: 'Later' }));
+		expect(later).toHaveBeenCalledTimes(1);
+		ctx.app.appUpdate.status = { ...ready, error: 'certificate' };
+		expect(
+			await screen.findByText('The downloaded file is not signed with qinqin’s key, so it was not installed.')
+		).toBeTruthy();
+		expect(screen.getByRole('link', { name: 'Release page' }).getAttribute('href')).toBe(ready.available.page);
+		ctx.app.appUpdate.status = { ...ready, notice: false };
+		await waitFor(() => expect(screen.queryByRole('region', { name: 'Version 0.15.0 is ready' })).toBeNull());
+	});
 });

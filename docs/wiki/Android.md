@@ -18,7 +18,24 @@ The app needs Android 8.0 or newer. Releases up to v0.10.1 also install on Andro
    It must print `qinqin-<version>.apk: OK`. (On macOS: `shasum -a 256 -c qinqin-<version>.apk.sha256`. On Windows: `certutil -hashfile qinqin-<version>.apk SHA256` and compare with the text in the `.sha256` file.) The checksum shows the file arrived intact; it cannot prove who made it, because it sits beside the APK. Download from the project's releases page only. To check the signature as well, `apksigner verify --print-certs qinqin-<version>.apk` (Android SDK build-tools) prints the signing certificate; every release is signed with the same one, so compare its SHA-256 fingerprint (the `Signer #1 certificate SHA-256 digest` line) with the one printed in the release notes of the first Android release, or with `apps/android/release-fingerprint.txt` in the repository. A release signed with any other certificate is not from the project's key.
 3. Copy the APK to the phone, open it, and allow your file manager or browser to install apps when Android asks ("Install unknown apps"). Then open **qinqin**.
 
-Updates: install the newer APK over the old one; your server address and data stay. Android only installs an update that is signed with the same key and has a higher version, so a release APK never installs over a debug build (uninstall that first).
+Updates: from the release that has it on, the app updates itself ([App updates](#app-updates)). By hand, install the newer APK over the old one; your server address and data stay. Android only installs an update that is signed with the same key and has a higher version, so a release APK never installs over a debug build (uninstall that first).
+
+## App updates
+
+The app asks GitHub for a newer release of itself and, when there is one, offers to install it (#731). Your server is not involved: this is about the app on the phone, which is released with qinqin on GitHub.
+
+- **When it asks.** At most once a day, when the app starts or comes back to the front, and only with a connection. Never in the background, never while offline. It asks for the latest release, which never is a pre-release.
+- **What you see.** One small notice under the top bar, **Version X is ready**, with the start of the release notes, **Update** and **Later**. Later hides it until a newer version comes out; nothing else reminds you (no pop-up, no badge, no system notification). Settings, About and licences, **App updates** always shows where things stand: the new version with **Update** and a link to its release notes, or "Up to date" with the day of the last check.
+- **Update.** The app downloads the release's `qinqin-<version>.apk` and its `.sha256` from GitHub into its private storage, then checks that the file has the size and the SHA-256 the release names, that it is qinqin at that version, and that it is signed with the same certificate as the installed app (the project's release key, `apps/android/release-fingerprint.txt`). Only then does Android show its own install screen, where you confirm. The file is deleted as soon as Android has it, and whenever anything fails. If you cancel Android's screen, **Update** downloads it again.
+- **The first time** Android asks you to allow qinqin to install apps ("Install unknown apps"): the notice's **Allow** opens that setting for qinqin; come back, and the update starts.
+- **When something fails** the notice and About say what (no connection, a file that does not match its checksum, a file signed with another key, not enough space, Android refused) and link the release page, where you can download the APK by hand as under [Install](#install).
+- **Turning it off.** Settings, About and licences, App updates, **Check for app updates**. Off, the app sends no request to GitHub at all. The switch is kept on the phone, not on your server.
+
+**What GitHub sees:** one HTTPS request a day to `api.github.com` (`GET /repos/Elaktrato/qinqin/releases/latest`) from your phone's IP address, with the fixed user agent `qinqin-android-update-check`; when you press Update, the downloads from `github.com` and GitHub's file hosts (`objects.githubusercontent.com`, `release-assets.githubusercontent.com`). Not sent: your server's address, your account, the app's version, an id or a cookie. GitHub's own [privacy statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement) applies to those requests. No other host is asked, and the app follows no address the answer names outside those hosts.
+
+The notice and the switch are part of the web app, so they come with your server's version (or, on a plain-http server, with the [built-in web app](#plain-http-servers-the-built-in-web-app)): while the server runs a version from before this feature, the app shows neither and does not ask GitHub.
+
+Only the APKs on the releases page update themselves. A build signed with another key (your own build from source) and a debug build never ask. A Play Store or F-Droid build will be made without the updater (`-PqinqinUpdater=off`: no update code and no permission to install apps); such stores update the app themselves.
 
 ## Server address
 
@@ -110,5 +127,6 @@ Before a build with a new toolchain (Capacitor, the Android Gradle Plugin, Gradl
 8. The back gesture: back inside the app, and out of it from the first page.
 9. Light and dark: the page and the system bars follow the theme.
 10. The home-screen widget: place it, study a few cards, go home: the counts changed; after midnight it says **Open to update**; its buttons and the icon's shortcuts open Study and Search.
+11. App updates (on a release build, from the previous release): the notice names the new release, **Allow** opens Android's setting the first time, **Update** downloads it and Android's install screen appears; with **Check for app updates** off, no request goes to GitHub.
 
-The emulator workflow (`android-emulator.yml`) covers the offline start, a study session, the offline dictionary path and the widget's counts before and after a session (through the app; its picture on the launcher is a best-effort screenshot); this list is what only a phone shows. Building from source: [Development](Development#android-app).
+The emulator workflow (`android-emulator.yml`) covers the offline start, a study session, the offline dictionary path, the widget's counts before and after a session (through the app; its picture on the launcher is a best-effort screenshot) and the app's update against a fake GitHub (the notice, the refused wrong checksum and wrong key, Android's install screen, the switch off sending nothing); this list is what only a phone shows. Building from source: [Development](Development#android-app).

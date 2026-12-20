@@ -1,5 +1,31 @@
 # Review record: German interface catalogue (de, #144)
 
+## Bildschirmtastatur (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),
+read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- OK from both, as drafted: `show` „Bildschirmtastatur“ (a noun, so one name for both states of the toggle), `name`
+  „Tastatur: {language}“ („Russisch-Tastatur“ is wrong and an adjective cannot come from the placeholder), `phonetic`
+  „Phonetisch“ (as „Russisch – Phonetisch“ in the Cyrillic trainer), `space` „Leertaste“ and `backspace` „Rücktaste“
+  (as the shortcut screen).
+- Both warned that „Phonetisch“ could break on a 75 px key; the first phone shot showed „Phonetisc/h“. The key now
+  takes the width of its word on one line (no abbreviation, as both asked). R1's optional „Bildschirmtastatur:
+  {language}“ for `name` not taken: the group sits right under the button of that name.
+
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice "Version X is ready" and Settings, About and
+licences, App updates) were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools,
+each told to review as a native German translator of Android apps); the builder adjudicated. **Agent reviews only; no
+person has reviewed these strings.** Applied: „Version {version} ist verfügbar“ (heading and About; „ist bereit“ was a
+calque) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; „Die heruntergeladene Datei …“ for the file in
+`pwa.appUpdate.error.apk`, `.certificate`, `.sha` (with „stimmt nicht mit ihrer Prüfsumme überein“), keeping „der
+Download“ for the process; „wurde nicht abgeschlossen … herunter“ in `.network`; „Speicherplatz“ in `.space`; „Die Suche
+nach Updates ist ausgeschaltet.“ in `pwa.appUpdate.off` („Prüfung“ is the exam in this app); „lädt sie … herunter“ in
+`pwa.appUpdate.readySub`. Not taken: „Version {version} ist da“ (reviewer 2; „verfügbar“ matches `pwa.update.available`).
+The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The downloaded file" as well.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,

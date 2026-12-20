@@ -11,7 +11,6 @@
 	import type { StudyEventBody } from '#lib/api/types.ts';
 	import { Button, PageHead, Skeleton, StateNote } from '#lib/ui/index.ts';
 	import { scriptPayload } from './events';
-	import { readLayout, writeLayout, type KeyboardLayout } from './layout';
 	import { meaningLanguage } from './localised';
 	import { systemLabel } from './labels';
 	import { systemsFor } from './packs';
@@ -68,17 +67,6 @@
 		} catch {
 			return null;
 		}
-	}
-
-	// The keyboard layout the Type mode hints at (Cyrillic: ЙЦУКЕН or phonetic), per workspace on this device.
-	let layout = $state<KeyboardLayout>('standard');
-	$effect(() => {
-		if (workspace !== null) layout = readLayout(storage(), workspace.id);
-	});
-
-	function chooseLayout(next: KeyboardLayout): void {
-		layout = next;
-		if (workspace !== null) writeLayout(storage(), workspace.id, next);
 	}
 
 	// What waited from an earlier, offline round is also sent by the app shell on start, on coming online and on coming back to the front.
@@ -189,8 +177,6 @@
 					{deviceVoice}
 					{glossLanguage}
 					{noteLanguage}
-					{layout}
-					onlayout={chooseLayout}
 					onanswer={answer}
 				/>
 			{/key}

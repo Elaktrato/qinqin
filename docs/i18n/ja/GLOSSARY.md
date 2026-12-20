@@ -546,3 +546,20 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | upright (letter form) | 通常の字形 | not 立てた形 or 立体 |
 | phonetic keyboard layout | フォネティック配列 (option label: フォネティック) | the OS name; never 音声配列 (音声 is audio or voice) |
 | keyboard layout (a choice) | キー配列 | standard = 標準 |
+
+## The Android app's own update (#731)
+
+Settled by the #731 adjudication (2026-12-20) from two agent reviews.
+
+| English | Japanese | Note |
+|---|---|---|
+| app update / Update (button) | アップデート | not 更新 in qinqin's own strings (Android's dialog says 更新) |
+| Version X is ready (an update to install) | バージョン{version}が利用可能です | |
+| check for updates (GitHub) | アップデートの確認, 確認 | the status 「{date}に確認しました」 |
+| verify (checksum, signature) | 検証 | not 確認 |
+| Android's install dialog | Androidの確認画面 | |
+| release / release page / release notes | リリース / リリースページ / リリースノート | |
+| checksum / signing key / free space | チェックサム / 鍵 / 空き容量 | |
+| Allow (button) / Later | 許可 / あとで | |
+| "Install unknown apps" (Android's setting) | 不明なアプリのインストール | Android's own name, when a string names it |
+| progress | {percent}% | no space before % |

@@ -34,11 +34,24 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   end of a word, and an **Italic** mode for the letters whose italic form looks different (т looks like m, и like u).
   Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
   as native Russian teachers, not yet by a person (#711).
+- **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
+  newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
+  **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
+  project's key, and Android asks you to install it (the first time, Android asks you to allow qinqin to install apps).
+  Settings, About and licences shows the state and has the switch **Check for app updates** (on by default); off, the
+  app sends nothing. GitHub sees one request a day from your phone's address and nothing else
+  ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
+  app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
+  published as pre-releases, and both APK files must be attached under their usual names.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
+  cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
+  the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
+  a Russian keyboard. It is off until you turn it on, and it stays on or off per workspace on that device.
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for
