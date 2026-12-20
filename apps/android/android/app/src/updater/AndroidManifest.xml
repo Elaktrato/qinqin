@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The app's updater (#731): merged into every build type only while the updater is on (app/build.gradle). A build made
+     with -PqinqinUpdater=off (a store build) has neither this permission nor the receiver, nor the updater's code. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- The answer of the PackageInstaller session (Installer): not exported, only the session's own PendingIntent
+             reaches it. -->
+        <receiver android:name="qinqin.shell.update.InstallReceiver" android:exported="false" />
+    </application>
+
+    <!-- Lets the app hand a downloaded release to Android's installer. Android still asks the person, and the first time
+         the person allows "Install unknown apps" for qinqin in Android's settings. -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+</manifest>

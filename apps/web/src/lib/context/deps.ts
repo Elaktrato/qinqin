@@ -7,6 +7,7 @@
 import { api } from '../api/client';
 import { browserRegistrationEnv, type RegistrationEnv } from '../pwa/register.svelte';
 import { browserSavedCopies, type SavedCopies } from '../pwa/savedCopies';
+import type { AppUpdateDoor } from '../native/appUpdate';
 
 export type Api = typeof api;
 
@@ -53,6 +54,8 @@ export interface AppDeps {
 	saved?: SavedCopies | null;
 	/** The page's path (location.pathname); absent outside a browser. */
 	path?(): string;
+	/** The Android app's updater (#731); absent: the shell's (lib/native/appUpdate.ts), null: none. */
+	appUpdate?: AppUpdateDoor | null;
 }
 
 /** webStorage: a Web Storage area, or null where it is missing or access throws. */

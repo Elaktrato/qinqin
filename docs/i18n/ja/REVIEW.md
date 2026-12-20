@@ -1,5 +1,20 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+
+## The Android app's own update (#731, 2026-12-20)
+The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice and Settings, About and licences, App updates)
+were drafted by the builder and read by two reviewer agents (`claude -p --effort high`, no tools, each told to review as
+a native Japanese translator of Android apps); the builder adjudicated. **Agent reviews only; no person has reviewed
+these strings.** Applied: 「バージョン{version}が利用可能です」 (heading and About; 「準備ができました」 implied it was already
+downloaded) in `banners.appUpdate.heading` and `pwa.appUpdate.ready`; the button 「許可」 (`banners.appUpdate.allow`) and
+「あとで」 as the glossary's "Not now" (`banners.appUpdate.later`); 「Androidの確認画面でインストールを進めてください。」
+(`banners.appUpdate.confirm`: 「アップデートを確認」 read as "check the update"); 「もう一度試すこともできます。」 (an offer, not an
+instruction) in `pwa.appUpdate.cancelled`; 「最新です。{date}に確認しました。」 (`pwa.appUpdate.checked`); 「正しいqinqinアプリ」
+(`pwa.appUpdate.error.apk`); 「足りません」 (`pwa.appUpdate.error.space`); 「アップデートの確認はオフになっています。」
+(`pwa.appUpdate.off`); 「アプリがGitHubからダウンロードして検証したあと、Androidの確認画面が表示されます。」
+(`pwa.appUpdate.readySub`: one 確認 meaning per string). Not taken: 「〜を利用できます」 (reviewer 1; both were good),
+「チェック」 for the file's check (reviewer 2; 検証 is the more precise word).
+
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every Japanese string was read again by native-Japanese teacher agents (`general-purpose` subagents, no person): the
 362 strings that were drafted without a review (the PDF import #469, the photo lookup #467, #540, the natural voice and
