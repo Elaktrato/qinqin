@@ -435,12 +435,7 @@
           }
         ],
         "words": [
-          "ter",
-          "fome",
-          "sede",
-          "frio",
-          "calor",
-          "sono"
+          "ter"
         ]
       }
     },
@@ -1919,20 +1914,6 @@
               "clearly-wrong"
             ]
           }
-        ],
-        "words": [
-          "em",
-          "em cima de",
-          "debaixo de",
-          "dentro de",
-          "ao lado de",
-          "em frente de",
-          "em frente a",
-          "à frente de",
-          "atrás de",
-          "perto de",
-          "longe de",
-          "entre"
         ]
       }
     },

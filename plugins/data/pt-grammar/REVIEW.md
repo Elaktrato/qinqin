@@ -75,6 +75,10 @@ In all: 1083 points applied (222 of them blocking), 126 rejected. The last round
   clearly wrong in every wrong choice, and the lesson's body still explains vou ir.
 - `a1-prepositions-place` (round 2): the adjudicator's list of key words was over the build's 12; the fix call cut it
   to 12 and the next round re-checked it.
+- **Key words** (after the review, ruling P14.6): lessons that list vocabulary or a whole class of words name none
+  (`a1-prepositions-place`); a lesson keeps only its own point's words (`a1-ter`: ter, not fome, sede, frio;
+  `a2-a-gente`: gente; `a2-answers`: pois; `a2-adverbs` without melhor and pior, which are `a2-comparatives`;
+  `a2-periphrases` without estar; `a2-obligation` without the form preciso). The German pack has the same key words.
 - IPA readings: ASCII g was written as the IPA letter ɡ (U+0261) after each round (`norm.py`), and precomposed õ, ẽ,
   ĩ, ũ are accepted as the vowel and the combining tilde.
 

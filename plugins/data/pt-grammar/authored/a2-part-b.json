@@ -147,8 +147,7 @@
         "words": [
           "ter",
           "precisar",
-          "dever",
-          "preciso"
+          "dever"
         ]
       }
     },
@@ -874,8 +873,7 @@
           "continuar",
           "voltar",
           "deixar",
-          "costumar",
-          "estar"
+          "costumar"
         ]
       }
     },
@@ -1002,9 +1000,7 @@
           }
         ],
         "words": [
-          "gente",
-          "nós",
-          "nosso"
+          "gente"
         ]
       }
     },
@@ -1976,9 +1972,7 @@
           "mal",
           "bom",
           "mau",
-          "muito",
-          "melhor",
-          "pior"
+          "muito"
         ]
       }
     },
@@ -2137,10 +2131,7 @@
           }
         ],
         "words": [
-          "sim",
-          "não",
-          "pois",
-          "verdade"
+          "pois"
         ]
       }
     }

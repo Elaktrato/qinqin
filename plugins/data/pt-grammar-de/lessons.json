@@ -1980,12 +1980,7 @@
         }
       ],
       "words": [
-        "ter",
-        "fome",
-        "sede",
-        "frio",
-        "calor",
-        "sono"
+        "ter"
       ]
     },
     {
@@ -3080,20 +3075,6 @@
           ],
           "noOrder": true
         }
-      ],
-      "words": [
-        "em",
-        "em cima de",
-        "debaixo de",
-        "dentro de",
-        "ao lado de",
-        "em frente de",
-        "em frente a",
-        "à frente de",
-        "atrás de",
-        "perto de",
-        "longe de",
-        "entre"
       ]
     },
     {
@@ -5022,8 +5003,7 @@
       "words": [
         "ter",
         "precisar",
-        "dever",
-        "preciso"
+        "dever"
       ]
     },
     {
@@ -5226,15 +5206,6 @@
           ],
           "noOrder": true
         }
-      ],
-      "words": [
-        "mais",
-        "menos",
-        "melhor",
-        "pior",
-        "maior",
-        "ótimo",
-        "péssimo"
       ]
     },
     {
@@ -5565,8 +5536,7 @@
         "continuar",
         "voltar",
         "deixar",
-        "costumar",
-        "estar"
+        "costumar"
       ]
     },
     {
@@ -5659,9 +5629,7 @@
         }
       ],
       "words": [
-        "gente",
-        "nós",
-        "nosso"
+        "gente"
       ]
     },
     {
@@ -6372,9 +6340,7 @@
         "mal",
         "bom",
         "mau",
-        "muito",
-        "melhor",
-        "pior"
+        "muito"
       ]
     },
     {
@@ -6489,10 +6455,7 @@
         }
       ],
       "words": [
-        "sim",
-        "não",
-        "pois",
-        "verdade"
+        "pois"
       ]
     }
   ]

@@ -41,6 +41,8 @@ person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LIC
 6. **Names.** Both German reviewers read the pack's name and the level names (Portugiesische Grammatik auf Deutsch
    (Portugal, ≈ A1–A2); Stufe A1 · Erste Sätze; Stufe A2 · Portugiesisch im Alltag): no blocking point; the range in
    the name becomes ≈ A1–B1 when ≈ B1 is added.
+7. **Key words**: the same as in `pt-grammar` (ruling P14.6, its `REVIEW.md`, "By hand"); `a2-superlatives` names
+   none, as there.
 
 ## Rounds
 
