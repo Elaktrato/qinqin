@@ -14,18 +14,12 @@ export const PAGE_SIZE = 50;
 const n = (x: number): string => formatNumber(x);
 
 /**
- * Word counts need segmentation: dictionary segmentation (the language profile, #199), or for an alphabetic language
- * the server's whole-word reading, which German has (docs/contracts/lemma/README.md, "Alphabetic languages").
+ * Word counts need segmentation: dictionary segmentation, or for an alphabetic language the server's whole-word
+ * reading through a shipped lemmatizer table (de-lemma; docs/contracts/lemma/README.md, "Alphabetic languages"): the
+ * profile's `wordCounts` (#199, #709).
  */
 export function wordCountsSupported(lang: string): boolean {
-	return profileOf(lang).segmentation === 'dictionary' || WORD_COUNT_LANGUAGES.has(primaryOf(lang));
-}
-
-/** The alphabetic languages whose word counts are offered: those with a lemmatizer table shipped (de-lemma). */
-const WORD_COUNT_LANGUAGES: ReadonlySet<string> = new Set(['de']);
-
-function primaryOf(lang: string): string {
-	return lang.split(/[-_]/)[0].toLowerCase();
+	return profileOf(lang).wordCounts;
 }
 
 export function coverageText(c: Coverage, scope: 'chapter' | 'book'): string {

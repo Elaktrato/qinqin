@@ -1,0 +1,27 @@
+{
+ "version": 1,
+ "rule": "cards/typed-answers",
+ "note": "Typed answers by the language's profile folding (README.md, 'Typed answers in German' and 'Typed answers in Russian'; languages/profiles.json folding, languages/stress.json). A reverse card's or a cloze card's typed answer (answerKey: normalised, then folded) is right when it equals the key of an answer. German (umlauts): ae oe ue ss for ä ö ü ß. Russian (stress, yo; plan ruling 8.10): stress marks are never required and never judged, е is right for ё and ё for е, and a Latin transliteration is never an answer. Every other language is unchanged. shown: what the card shows as the answer afterwards (the answer as written: the ё form stays ё). Web: apps/web/src/lib/languages/typedSpelling.ts (apps/web/src/lib/features/flashcards/cards/typedAnswers.contract.test.ts); Go: the Russian cases by lang.FoldPlain (server/internal/lang/stress_test.go), the server's search folding.",
+ "cases": [
+  {"lang": "ru", "typed": "ещё", "answer": "ещё", "right": true, "shown": "ещё"},
+  {"lang": "ru", "typed": "еще", "answer": "ещё", "right": true, "shown": "ещё"},
+  {"lang": "ru", "typed": "Еще", "answer": "ещё", "right": true, "shown": "ещё"},
+  {"lang": "ru", "typed": "ёлка", "answer": "ёлка", "right": true, "shown": "ёлка"},
+  {"lang": "ru", "typed": "елка", "answer": "ёлка", "right": true, "shown": "ёлка"},
+  {"lang": "ru", "typed": "ёлка", "answer": "елка", "right": true, "shown": "елка"},
+  {"lang": "ru", "typed": "все", "answer": "всё", "right": true, "shown": "всё"},
+  {"lang": "ru", "typed": "молоко", "answer": "молоко́", "right": true, "shown": "молоко́"},
+  {"lang": "ru", "typed": "моло́ко", "answer": "молоко", "right": true, "shown": "молоко"},
+  {"lang": "ru-RU", "typed": "пришел", "answer": "пришёл", "right": true, "shown": "пришёл"},
+  {"lang": "ru", "typed": "ещо", "answer": "ещё", "right": false, "shown": "ещё"},
+  {"lang": "ru", "typed": "eshchyo", "answer": "ещё", "right": false, "shown": "ещё"},
+  {"lang": "ru", "typed": "moloko", "answer": "молоко", "right": false, "shown": "молоко"},
+  {"lang": "ru", "typed": "молок", "answer": "молоко", "right": false, "shown": "молоко"},
+  {"lang": "de", "typed": "Strasse", "answer": "Straße", "right": true, "shown": "Straße"},
+  {"lang": "de", "typed": "schoen", "answer": "schön", "right": true, "shown": "schön"},
+  {"lang": "de", "typed": "uber", "answer": "über", "right": false, "shown": "über"},
+  {"lang": "de", "typed": "еще", "answer": "ещё", "right": false, "shown": "ещё"},
+  {"lang": "es", "typed": "arbol", "answer": "árbol", "right": false, "shown": "árbol"},
+  {"lang": "zh", "typed": "nu", "answer": "nǚ", "right": false, "shown": "nǚ"}
+ ]
+}

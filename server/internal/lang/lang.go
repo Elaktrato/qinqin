@@ -125,9 +125,9 @@ func For(code string) Pack {
 		return p
 	}
 	if t := lemma.For(code); t != nil {
-		return tablePack{t: t}
+		return tablePack{Generic: Generic{Language: code}, t: t}
 	}
-	return Generic{}
+	return Generic{Language: code}
 }
 
 // tablePack is the generic pack of a language that has a rule table.
@@ -146,21 +146,26 @@ func (p tablePack) Deinflect(surface string) []Deinflection { return deinflect(p
 func (p tablePack) Rules() *lemma.Table { return p.t }
 
 // Generic is the fallback pack for languages without a code pack: plain
-// forms and search queries are lowercased, and readings never derive
-// anything.
-type Generic struct{}
+// forms and search queries are lowercased and folded as the language's
+// profile says (FoldPlain: Russian stress marks and ё, #709), and readings
+// never derive anything.
+type Generic struct {
+	// Language is the code the pack stands in for ("" folds nothing).
+	Language string
+}
 
 // Code is empty: the generic pack stands in for any unregistered code.
 func (Generic) Code() string { return "" }
 
-// NormalizeReading lowercases the reading's value.
-func (Generic) NormalizeReading(readType, value string) string {
-	return strings.ToLower(value)
+// NormalizeReading lowercases and folds the reading's value: a Russian
+// stressed reading молоко́ is found as молоко, ещё as еще.
+func (g Generic) NormalizeReading(readType, value string) string {
+	return FoldPlain(g.Language, strings.ToLower(value))
 }
 
-// SearchPlain lowercases the query.
-func (Generic) SearchPlain(query string) string {
-	return strings.ToLower(query)
+// SearchPlain lowercases and folds the query.
+func (g Generic) SearchPlain(query string) string {
+	return FoldPlain(g.Language, strings.ToLower(query))
 }
 
 // DeriveReadings returns its input unchanged.
