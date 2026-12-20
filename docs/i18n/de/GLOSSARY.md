@@ -502,3 +502,14 @@ Settled by the #376 adjudication (2026-12-03) from two independent agent reviews
 | since + a formatted date | seit dem {date} | as the „am“ rule for dates |
 | ellipsis after a word | „Wird geladen…“, „Teilen…“ | no space before a trailing ellipsis; a space only where „…“ stands for left-out words („Reisen …“, „Weiter mit …“) |
 | decimal numbers shown to people | formatted in the interface locale: „4,5 ★ (12)“, „4,5 von 5“ | the code formats them (`formatNumber`, `formatRating`); never a raw number in a message |
+
+## Browser add-on updates (#754)
+
+| English | German | Note |
+|---|---|---|
+| Version X is available. | Version X ist verfügbar. | the Android app's notice says „bereit“ (ready to install); this one is downloaded by hand |
+| Release page | Release-Seite | GitHub's page of a release |
+| Later (hides it until the next version) | Später | the owner's word |
+| Check for add-on updates | Nach Add-on-Updates suchen | as the Android app's „Nach App-Updates suchen“ |
+| the browser's Extensions page | die Seite „Erweiterungen“ deines Browsers | the page's name in Chrome and Edge |
+| which browser you use | welchen Browser du nutzt | never „sieht deinen Browser“ |

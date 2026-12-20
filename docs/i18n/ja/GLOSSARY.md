@@ -537,3 +537,14 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | last used (a sign-in credential) / last active (a person) | 最終使用 / 最終利用 | linked accounts, passkeys, tokens = 最終使用 |
 | date fields (start / end) | 開始日時 / 終了日時 | 開始 / 終了 alone read as buttons or states |
 | buttons | verb stems: 参加, 除外, 送信 | as the general rule above; some older 〜する buttons (コメントする, 提案する) were not changed in #376 |
+
+## Browser add-on updates (#754)
+
+| English | Japanese | Note |
+|---|---|---|
+| Version X is available. | バージョンXが公開されています。 | not 利用できます; Android's "ready" is a different state |
+| Release page | リリースページ | |
+| Later (hides it until the next version) | あとで | as "Not now" |
+| Check for add-on updates | 拡張機能のアップデートを確認 | as Android's アプリのアップデートを確認 |
+| the browser's Extensions page | ブラウザの「拡張機能」ページ | |
+| this add-on's folder | この拡張機能のフォルダー | 「この」: not the browser's own folder |

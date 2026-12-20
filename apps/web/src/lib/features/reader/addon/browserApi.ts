@@ -28,4 +28,15 @@ export interface AddonBrowser {
 	pageSettings(): Promise<unknown>;
 	/** Calls `fn` with the background's `pageSettings` message when the settings change; returns the remover. */
 	onPageSettingsChange(fn: (message: unknown) => void): () => void;
+	/**
+	 * The update notice's stored keys (#754, updateCheck.ts), as stored: the switch (`updateCheck`), the background's
+	 * last request (`updateStatus`) and Later (`updateDismissed`).
+	 */
+	loadUpdate(): Promise<{ check: unknown; status: unknown; dismissed: unknown }>;
+	saveUpdateCheck(on: boolean): Promise<void>;
+	saveUpdateDismissed(version: string): Promise<void>;
+	/** Calls `fn` when one of the three changes; returns the remover. */
+	onUpdateChange(fn: () => void): () => void;
+	/** The add-on's manifest (`runtime.getManifest()`): its version, and whether Firefox updates it. */
+	manifest(): unknown;
 }

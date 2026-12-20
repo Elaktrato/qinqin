@@ -16,6 +16,6 @@
 	"firefox": {
 		"background": { "scripts": ["background.js"] },
 		"web_accessible_resources": [{ "resources": ["frame.html", "assets/*"], "matches": ["<all_urls>"] }],
-		"browser_specific_settings": { "gecko": { "id": "lookup-addon@qinqin", "strict_min_version": "128.0" } }
+		"browser_specific_settings": { "gecko": { "id": "lookup-addon@qinqin", "strict_min_version": "128.0", "update_url": "https://github.com/Elaktrato/qinqin/releases/latest/download/updates.json", "data_collection_permissions": { "required": ["websiteContent"] } } }
 	}
 }

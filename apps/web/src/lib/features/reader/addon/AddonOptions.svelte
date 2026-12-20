@@ -3,16 +3,18 @@
 	import type { MessageKey } from '#lib/i18n/index.ts';
 	import type { Workspace } from '#lib/api/types.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
-	import { Button, Field, InlineChoice, SectionHeading } from '#lib/ui/index.ts';
+	import { Button, Field, InlineChoice, SectionHeading, SwitchRow } from '#lib/ui/index.ts';
+	import AddonUpdateNotice from './AddonUpdateNotice.svelte';
 	import type { AddonBrowser } from './browserApi';
 	import { checkServer, pickWorkspace, type CheckProblem } from './options';
 	import { ownOrigin } from './origin';
 	import { normalizeServer, readSettings, serverProblem, TRIGGER_KEYS, type TriggerKey } from './settings';
+	import type { UpdateModel } from './updateModel.svelte';
 
 	// The add-on's options page (#58): the server, the personal access token (never the password), the lookup
 	// workspace and the trigger key. "Check" lists the token's workspaces; "Save" stores the settings in the
 	// extension's storage, where the content script and the frame read them.
-	let { browser, fetchFn }: { browser: AddonBrowser; fetchFn: typeof fetch } = $props();
+	let { browser, fetchFn, update }: { browser: AddonBrowser; fetchFn: typeof fetch; update: UpdateModel } = $props();
 
 	let server = $state('');
 	let token = $state('');
@@ -49,6 +51,9 @@
 			label: w.name ? `${w.name} (${languageLabel(w.language)})` : languageLabel(w.language)
 		}))
 	);
+
+	// The update notice and its switch (#754), in a Chromium browser only.
+	$effect(() => update.start());
 
 	$effect(() => {
 		void browser.loadSettings().then(async (raw) => {
@@ -112,6 +117,7 @@
      not work. Once one is: the fields, the workspace and the hold key as underline choices, Save as the primary. -->
 <div class="options">
 	<h1>{t('reader.addon.options.title')}</h1>
+	<AddonUpdateNotice model={update} />
 	{#if setup}
 		<h2 class="setup">{t('reader.addon.options.setup.title')}</h2>
 		<p class="intro">{t('reader.addon.options.setup.text')}</p>
@@ -182,6 +188,17 @@
 				<li>{t('reader.addon.options.trouble.workspace')}</li>
 				<li>{t('reader.addon.options.trouble.unreachable')}</li>
 			</ul>
+		</section>
+	{/if}
+	{#if update.shown}
+		<section aria-labelledby="update-heading">
+			<SectionHeading id="update-heading" text={t('reader.addon.update.title')} />
+			<SwitchRow
+				label={t('reader.addon.update.switch')}
+				checked={update.checking}
+				onchange={(on) => void update.setChecking(on)}
+			/>
+			<p class="hint">{t('reader.addon.update.privacy')}</p>
 		</section>
 	{/if}
 	{#if origin}

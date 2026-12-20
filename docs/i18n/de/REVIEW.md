@@ -1,5 +1,25 @@
 # Review record: German interface catalogue (de, #144)
 
+## Browser add-on updates (2026-12-20, #754)
+
+The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-German
+teacher agents (R1, R2; `claude -p`, no tools) with the screens described and the glossary, then the revised strings
+again by both. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both, round 1: `steps` names the file and says „in den Ordner … ersetze dabei die alten Dateien“ („über den Ordner
+  entpacken“ is a calque; „sie“ pointed back to the version) and the page by its name in Chrome and Edge, „Erweiterungen“
+  in „…“. Both found the English unclear ("Unzip it" had no file): the English now says "Download the Chromium zip,
+  unzip it into the add-on's folder over the old files, then reload …". Round 2 (both, optional): „Lade das Add-on
+  danach …“ so the two sentences do not both open with the same „Lade“.
+- Both: `privacy` „dabei“ ties the IP address to the check; round 2: „welchen Browser du nutzt“ (not „deinen
+  Browser“), and „sonst nichts über dich“, because an IP address counts as personal data (DSGVO). Both also found the
+  English too absolute ("nothing else is sent": the browser sends its usual headers): the English now says GitHub sees
+  "your IP address and which browser you use, nothing else about you or what you read".
+- Not applied: R1's „Ausblenden“ for `later` (the owner chose "Later", as the Android app's notice; „Später“ is its
+  translation, R2 OK) and „Download-Seite“ for `page` (R2: „Release-Seite“ is fine for people who run a server, and it
+  names what GitHub shows).
+- Glossary: a section „Browser add-on updates (#754)“.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,

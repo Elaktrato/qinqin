@@ -11,7 +11,10 @@ import {
 	type Sender,
 	type ToolbarAction,
 	type WorkerMessage,
-	type WorkerRequest
+	type WorkerRequest,
+	UPDATE_CHECK,
+	UPDATE_DISMISSED,
+	UPDATE_STATUS
 } from '#lib/features/reader/addon/index.ts';
 
 const SETTINGS = 'settings';
@@ -31,6 +34,7 @@ export interface Ext {
 	runtime: {
 		id: string;
 		getURL(path: string): string;
+		getManifest(): unknown;
 		/** The add-on sends the background only its own messages (workerProtocol.ts). */
 		sendMessage(message: WorkerMessage): Promise<unknown>;
 		openOptionsPage(): Promise<void>;
@@ -65,9 +69,10 @@ export function webExtension(): AddonBrowser {
 			return undefined;
 		}
 	};
-	const onLocalChange = (name: string, fn: () => void): (() => void) => {
+	const onLocalChange = (names: string | string[], fn: () => void): (() => void) => {
+		const watched = Array.isArray(names) ? names : [names];
 		const listener = (changes: Record<string, unknown>, area: string): void => {
-			if (area === 'local' && name in changes) fn();
+			if (area === 'local' && watched.some((name) => name in changes)) fn();
 		};
 		api.storage.onChanged.addListener(listener);
 		return () => api.storage.onChanged.removeListener(listener);
@@ -79,6 +84,14 @@ export function webExtension(): AddonBrowser {
 		loadEnabled: async () => (await api.storage.local.get(ENABLED))[ENABLED],
 		saveEnabled: async (on) => api.storage.local.set({ [ENABLED]: on }),
 		onEnabledChange: (fn) => onLocalChange(ENABLED, fn),
+		loadUpdate: async () => {
+			const got = await api.storage.local.get(null);
+			return { check: got[UPDATE_CHECK], status: got[UPDATE_STATUS], dismissed: got[UPDATE_DISMISSED] };
+		},
+		saveUpdateCheck: async (on) => api.storage.local.set({ [UPDATE_CHECK]: on }),
+		saveUpdateDismissed: async (version) => api.storage.local.set({ [UPDATE_DISMISSED]: version }),
+		onUpdateChange: (fn) => onLocalChange([UPDATE_CHECK, UPDATE_STATUS, UPDATE_DISMISSED], fn),
+		manifest: () => api.runtime.getManifest(),
 		openOptions: () => api.runtime.openOptionsPage(),
 		openTab: async (url) => void (await api.tabs.create({ url })),
 		url: (path) => api.runtime.getURL(path),
