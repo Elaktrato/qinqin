@@ -217,6 +217,22 @@ describe('a practice round', () => {
 		expect(await screen.findByText('Correct.')).toBeTruthy();
 		expect(post.mock.calls[0][0][0]).toMatchObject({ payload: { system: 'cyrillic', mode: 'type', ok: true } });
 	});
+
+	it('typing with the on-screen keyboard (#712): its keys type the letter', async () => {
+		const post = open('ru');
+		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/type' }, context: ctx.context });
+		const romanShown = await shownText(container);
+		const item = systemById('cyrillic')!.items.find((i) => i.roman === romanShown)!;
+		await fireEvent.click(await screen.findByRole('button', { name: 'On-screen keyboard' }));
+		const keys = screen.getByRole('group', { name: 'Russian keyboard' });
+		await fireEvent.click(within(keys).getByRole('button', { name: item.lower }));
+		expect((screen.getByLabelText('Your answer') as HTMLInputElement).value).toBe(item.lower);
+		await fireEvent.click(screen.getByRole('button', { name: 'Check' }));
+		expect(await screen.findByText('Correct.')).toBeTruthy();
+		expect(post.mock.calls[0][0][0]).toMatchObject({ payload: { system: 'cyrillic', mode: 'type', ok: true } });
+		// The answer is in: the keyboard goes until the next letter.
+		expect(screen.queryByRole('group', { name: 'Russian keyboard' })).toBeNull();
+	});
 });
 
 describe('the kana trainer with romaji hidden (#284)', () => {

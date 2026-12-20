@@ -50,3 +50,13 @@ func FuzzParseUnihan(f *testing.F) {
 		dict.ParseUnihan(bytes.NewReader(data))
 	})
 }
+
+// The glosses-json reader (#373, #710): no input panics or hangs.
+func FuzzParseGlosses(f *testing.F) {
+	f.Add([]byte(`{"entries":[{"word":"成る","reading":"なる","glosses":["to become"]}]}`))
+	f.Add([]byte(`{"entries":[{"word":"замок","reading":"замо́к","key":"замо́к|noun","senses":[["lock"],["padlock"]]}]}`))
+	f.Add([]byte(`{"entries":[{"word":"x","glosses":["a"],"senses":[[]]}]}`))
+	f.Fuzz(func(t *testing.T, data []byte) {
+		dict.ParseGlosses(data)
+	})
+}

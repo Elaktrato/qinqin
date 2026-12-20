@@ -1,5 +1,18 @@
 # Review record: German interface catalogue (de, #144)
 
+## Bildschirmtastatur (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),
+read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- OK from both, as drafted: `show` „Bildschirmtastatur“ (a noun, so one name for both states of the toggle), `name`
+  „Tastatur: {language}“ („Russisch-Tastatur“ is wrong and an adjective cannot come from the placeholder), `phonetic`
+  „Phonetisch“ (as „Russisch – Phonetisch“ in the Cyrillic trainer), `space` „Leertaste“ and `backspace` „Rücktaste“
+  (as the shortcut screen).
+- Both warned that „Phonetisch“ could break on a 75 px key; the first phone shot showed „Phonetisc/h“. The key now
+  takes the width of its word on one line (no abbreviation, as both asked). R1's optional „Bildschirmtastatur:
+  {language}“ for `name` not taken: the group sits right under the button of that name.
+
 
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` (the notice "Version X is ready" and Settings, About and
@@ -22,6 +35,18 @@ The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The d
   preview and audit lines (`admin.inactivity.*`, `admin.audit.action.inactive*`) and the mails `mail.inactiveDisableOn`
   and `mail.inactiveDisabled` now say „gesperrt“ like the user list, its filter and the sign-in error („entsperren“
   for the way back). Not reviewed by a person.
+
+## Russische Tabellen und Wörter ohne Bedeutung (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-German reviewer agents (`claude -p --effort high`, no tools; a teacher and UI editor from Hamburg, a translator
+who teaches Russian at a Volkshochschule in Vienna). **Agent reviews only; no person has reviewed these strings.**
+Applied: `entry.inflection.tense.pastPlain` „Präteritum“ instead of „Vergangenheit“ (both: the Latin terms of the other
+captions, the term German grammars of Russian use; in Austrian school grammar „Vergangenheit“ is the Perfekt);
+`entry.senses.noMeaning` „Noch keine Bedeutung auf {language} vorhanden.“ (a verb, so the note does not read cut off;
+the language name is always the primary one, „Deutsch“, never „Österreichisches Deutsch“). Kept: „Instrumental“,
+„Präpositiv“ (more common in textbooks than „Präpositional“ or „Lokativ“), „Kurzform“, „Maskulinum“, „Femininum“,
+„Neutrum“, „Futur“. The Russian teacher agents of #710 read the labels too and agreed.
 
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362

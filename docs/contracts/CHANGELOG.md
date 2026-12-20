@@ -15,6 +15,18 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   font choices; the reader's `serif` and `kai` take the Cyrillic serif (`reader/display-settings.json`
   `fontStacks.langs` adds `ru`).
 
+## Russian words and one-pair meaning packs (contract 230)
+
+- **Inflection tables for Russian** (`inflection/tables.json`, #710): declension columns `masculine`, `feminine`,
+  `neuter` beside `singular` and `plural`; the cases `instrumental` and `prepositional` and an adjective's `short` row;
+  the tense `future`; the past's rows `masculine`, `feminine`, `neuter`, `plural`. New fixture `inflection/grammar.json`:
+  the entry attr `grammar` (part of speech, gender, animacy, indeclinable, singular or plural only, aspect, partners).
+- **Senses without meanings** (`senses/README.md`): a language-only dictionary (`ru-words`) gives its words a sense
+  with no glosses; a client shows no row for it, and "No meaning in <language> yet" when no sense of the entry has
+  glosses.
+- **Pack formats** (`docs/wiki/Data-pack-format.md`): a `json` dictionary line may give `key` and `pos`; a
+  `glosses-json` line may give `key` and `senses` (several ordinary senses), and such a pack may state a
+  `glossLanguage`.
 ## Russian: stress as a reading, folding in search and typed answers (contract 229)
 
 - **The `ru` profile** (`languages/profiles.json`, #709): `readings: ["stress"]`, the stressed form written in the word

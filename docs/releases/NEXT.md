@@ -48,6 +48,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
+  cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
+  the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
+  a Russian keyboard. It is off until you turn it on, and it stays on or off per workspace on that device.
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for
@@ -93,6 +97,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   updated German dictionary packs.
 - **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
   exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
+- **Words without meanings, and meanings one language at a time (#710).** A dictionary pack can now hold a
+  language's words with their stress, grammar and tables and no meanings, and a meaning pack can add a word's senses
+  in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
+  interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
+  six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

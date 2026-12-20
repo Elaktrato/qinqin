@@ -2,15 +2,17 @@
 
 A dictionary entry can carry its inflection tables as entry attrs (`attrs` of the entry base, `dictionary/`), each
 attr a JSON object in a string. The German dictionary packs write them (`server/tools/germanpacks/tables.go`, from
-German Wiktionary's inflection tables via kaikki.org); the importer keeps a `json` pack's `attrs` as they are
+German Wiktionary's inflection tables via kaikki.org), and so does `ru-words` for Russian
+(`server/tools/russianpacks/tables.go`, from OpenRussian's export, #710); the importer keeps a `json` pack's `attrs` as they are
 (`server/internal/dict/import.go`, at most 16 KiB a value; the first line of a word that has an attr gives it). A
 pack owns the attr keys it writes anywhere: a refresh replaces them, and drops one a word no longer has.
 
 | Attr | Shape | Example |
 | --- | --- | --- |
-| `declension` | `{"<number>": {"<case>": [cells]}}`: numbers `singular`, `plural`; cases `nominative`, `genitive`, `dative`, `accusative`; a cell is the article and the form | `{"singular":{"nominative":["das Haus"],"dative":["dem Haus","dem Hause"],…},"plural":{…}}` |
-| `conjugation` | tenses `present`, `past` (Präteritum), `perfect`, `subjunctive-ii` (the simple Konjunktiv II), each `{"<person>": [forms]}` with persons `1s` `2s` `3s` `1p` `2p` `3p`; `imperative` (`{"2s": […], "2p": […]}`), `participle` and `auxiliary` (lists) | `{"present":{"1s":["gehe"],…},"participle":["gegangen"],"auxiliary":["sein"]}` |
+| `declension` | `{"<column>": {"<case>": [cells]}}`: columns `singular`, `masculine`, `feminine`, `neuter`, `plural` (a noun has the numbers, a Russian adjective the three genders and the plural); cases `nominative`, `genitive`, `dative`, `accusative`, `instrumental`, `prepositional` (Russian), and the row `short` (a Russian adjective's short form); a cell is the article and the form (German) or the form (Russian) | `{"singular":{"nominative":["das Haus"],"dative":["dem Haus","dem Hause"],…},"plural":{…}}` |
+| `conjugation` | tenses `present`, `future` (a Russian perfective verb's simple future), `past` (Präteritum; Russian past), `perfect`, `subjunctive-ii` (the simple Konjunktiv II), each `{"<slot>": [forms]}` with the persons `1s` `2s` `3s` `1p` `2p` `3p`, or, for the Russian past, `masculine` `feminine` `neuter` `plural`; `imperative` (`{"2s": […], "2p": […]}`), `participle` and `auxiliary` (lists) | `{"present":{"1s":["gehe"],…},"participle":["gegangen"],"auxiliary":["sein"]}` |
 | `comparison` | `comparative`, `superlative` (lists) | `{"comparative":["besser"],"superlative":["am besten"]}` |
+| `grammar` | Russian (`grammar.json`): `{"pos", "gender", "animate", "indeclinable", "number", "aspect", "aspectPartners", "genderPartners"}`: `pos` `noun` `verb` `adjective` `other`; `gender` `m` `f` `n` `common`; `animate` a boolean; `indeclinable` true or absent; `number` `singular-only` or `plural-only`; `aspect` `imperfective`, `perfective` or `biaspectual`; the partners lists of stressed forms (a verb's aspect partners, a noun's other-gender partner). Absent members are unknown | `{"pos":"verb","aspect":"perfective","aspectPartners":["говори́ть"]}` |
 
 The writer: a noun's number column only when all four cases have a form; a tense only with all six persons. When no
 full present is read, the ich, du and er/sie/es cells of the present stand in when all three are there, else the present of an entry whose overview table gave exactly three person-less present forms
@@ -23,6 +25,18 @@ separable and inseparable umfahren) never mix. A finite form is written without 
 the app shows its own pronouns); the perfect imperative (sei gegangen!) and the predicative comparison rows (er ist
 besser) are left out. Keys are sorted (Go's JSON), forms in the source's order.
 
+The Russian writer (`ru-words`): every form carries its stress as U+0301 after the stressed vowel (never on ё, never
+on a word of one vowel; a hyphenated compound keeps two marks), as the entry's `stress` reading does. A noun's column
+only when all six cases have a form; an indeclinable noun has no declension. An adjective's gender column only when
+all six cases have a form, its `short` row whenever the export gives a short form. The masculine and plural accusative
+of an adjective, and some noun cells, hold two forms (the inanimate and the animate one, in the export's order). A
+verb's present (imperfective or biaspectual) or future (perfective) only with all six persons, its past only with all
+four columns. A cell lists the export's forms in its order, without the ones it marks rare (`*`) or that are not
+Russian letters. OpenRussian's export has no participles, so no Russian `participle` is written.
+
 The reader (`tables.json` `cases`, web `lib/entry/inflection.ts`): a value that is not a JSON object, or a member
 that should be a list and is not, is no table (`null`); an unknown member, number, case, tense or person is skipped,
-and so is a non-string form; an empty list is skipped. Rows come in the table order above, whatever the key order.
+and so is a non-string form; an empty list is skipped. Rows, columns and slots come in the table order above,
+whatever the key order. The `grammar` reader (`grammar.json`, web `lib/entry/wordGrammar.ts`): a value that is not a
+JSON object is no grammar (`null`); a member with an unknown value reads `null` (`indeclinable` false, a partner list
+`[]`); a partner that is not a non-blank string is skipped.

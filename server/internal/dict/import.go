@@ -16,6 +16,7 @@ import (
 
 	"qinqin/internal/dbx"
 	"qinqin/internal/lang"
+	"qinqin/internal/lexicon"
 	"qinqin/internal/model"
 	"qinqin/internal/pack"
 )
@@ -150,6 +151,8 @@ type RawEntry struct {
 // glosses in sense order.
 type entry struct {
 	Written  string
+	Key      string   // the entry key a json line gives ("": Written)
+	POS      []string // a json line's part of speech, on its sense
 	Forms    []string // additional written forms (a json pack's traditional twin)
 	Kind     string
 	Readings []model.Reading
@@ -175,9 +178,13 @@ type jsonPack struct {
 // jsonEntry is one entry of dictionary.json: a written form, its
 // optional traditional variant, kind, readings, glosses, and optional
 // attrs (a German word's inflection tables,
-// docs/contracts/inflection/tables.json).
+// docs/contracts/inflection/tables.json), entry key (lines of one key
+// merge; absent: the written form) and part of speech (#710: a Russian
+// word's, kept on its sense).
 type jsonEntry struct {
 	Written  string            `json:"written"`
+	Key      string            `json:"key"`
+	POS      []string          `json:"pos"`
 	Trad     string            `json:"trad"`
 	Kind     string            `json:"kind"`
 	Readings []jsonReading     `json:"readings"`
@@ -185,8 +192,12 @@ type jsonEntry struct {
 	Attrs    map[string]string `json:"attrs"`
 }
 
-// maxJSONAttrBytes bounds one attr value of a dictionary.json entry.
-const maxJSONAttrBytes = 16 << 10
+// maxJSONAttrBytes bounds one attr value of a dictionary.json entry, and
+// maxJSONKeyBytes its key.
+const (
+	maxJSONAttrBytes = 16 << 10
+	maxJSONKeyBytes  = 400
+)
 
 // jsonReading is one pronunciation in a dictionary.json entry.
 type jsonReading struct {
@@ -202,6 +213,8 @@ func (e jsonEntry) toEntry() entry {
 	}
 	return entry{
 		Written:  e.Written,
+		Key:      strings.TrimSpace(e.Key),
+		POS:      e.POS,
 		Forms:    tradForms(e.Written, e.Trad),
 		Kind:     e.Kind,
 		Readings: rs,
@@ -227,6 +240,14 @@ func readJSONPack(dir string) ([]entry, error) {
 		}
 		if e.Kind != "character" && e.Kind != "word" {
 			return nil, fmt.Errorf("%w: entry %d (%s) of %s: kind must be \"character\" or \"word\"", pack.ErrInvalidPack, i, e.Written, dir)
+		}
+		if e.Key != "" && (strings.TrimSpace(e.Key) == "" || len(e.Key) > maxJSONKeyBytes || strings.HasPrefix(strings.TrimSpace(e.Key), lexicon.LocalKeyPrefix)) {
+			return nil, fmt.Errorf("%w: entry %d (%s) of %s: a key is non-blank, at most %d bytes and does not start with %q", pack.ErrInvalidPack, i, e.Written, dir, maxJSONKeyBytes, lexicon.LocalKeyPrefix)
+		}
+		for j, p := range e.POS {
+			if strings.TrimSpace(p) == "" {
+				return nil, fmt.Errorf("%w: entry %d (%s) of %s: part of speech %d is blank", pack.ErrInvalidPack, i, e.Written, dir, j)
+			}
 		}
 		for j, r := range e.Readings {
 			if strings.TrimSpace(r.Type) == "" || strings.TrimSpace(r.Value) == "" {

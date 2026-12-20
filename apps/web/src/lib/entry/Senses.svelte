@@ -1,7 +1,8 @@
 <script lang="ts">
 	import type { SenseGroup, SenseView } from '#lib/api/types.ts';
 	import { tick } from 'svelte';
-	import { t } from '#lib/i18n/index.ts';
+	import { getLanguage, t } from '#lib/i18n/index.ts';
+	import { languageName } from '#lib/i18n/format.ts';
 	import { glossLang } from '#lib/i18n/lang.ts';
 	import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
 	import { licenseUrl } from '#lib/sources/licenses.ts';
@@ -55,6 +56,10 @@
 		)
 	);
 	const groups = $derived(orderByDictionary(page.groups, prefs.order));
+	// A word whose senses carry no meaning (#710: a Russian word of the language-only ru-words, no meaning pack of the
+	// interface language installed) says so, never an empty section; an entry without senses shows nothing, as before.
+	const noMeaning = $derived(groups.length === 0 && page.hiddenCount === 0 && senseGroups.length > 0);
+	const meaningLanguage = $derived(languageName(getLanguage().split('-')[0] ?? 'en'));
 
 	interface AttributionPart {
 		text: string;
@@ -146,6 +151,10 @@
 				{t('entry.senses.showHidden', { count: page.hiddenCount })}
 			</button>
 		{/if}
+	</section>
+{:else if noMeaning}
+	<section class="senses" aria-label={t('entry.senses.title')}>
+		<p class="hidden-note">{t('entry.senses.noMeaning', { language: meaningLanguage })}</p>
 	</section>
 {/if}
 

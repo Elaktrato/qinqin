@@ -414,17 +414,32 @@ free; R19, R20 last.
     if OpenCorpora's statement at pin time is not BY-SA, it ships OpenRussian's forms alone. Sentence packs follow
     the one-pair rule (`ru-sentences-tatoeba-de` states `de`). Details and reasons: `docs/sources.md`, "Russian",
     Rulings R0.1–R0.3.
-13. **Cyrillic faces (R12, #713, 2026-12-20): PT Sans for Russian study text, PT Serif for the reader's Serif and Kai
+13. **A language-only word holds one sense without glosses** (R2a, 2026-12-20). A `json` line with `pos` and no
+    `glosses` gives a sense with the part of speech and no meanings. Reason: every "is this word installed" check
+    (lookups, search, the language list, homophones) already reads live senses, so the word is found with no meaning
+    pack, stays when a meaning pack is uninstalled and goes with its own pack; no new table or migration. The views
+    skip a sense without glosses.
+14. **Entries are keyed, and meaning packs attach by key** (R2a). `dictionary.json` and `glosses.json` lines may
+    give the entry key; `ru-words` keys a word `<stressed form>|<part of speech>`, so за́мок and замо́к, and the noun
+    and the verb стать, are separate entries with their own tables, and the key stays put whatever order the export
+    lists its words in. Reason: form + reading cannot tell a noun from a verb of the same stress.
+15. **"No meaning in <language> yet" only when no sense has a meaning** (R2a). A word with meanings only in another
+    language shows them as before (Japanese and Chinese words with no Spanish meaning keep their English). Reason:
+    never an empty card, and no new note on screens that work today; a per-workspace meaning language is R1's.
+16. **The Russian past is captioned "Past"** (de: Präteritum, ja: 過去形), the German one keeps "Simple past
+    (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
+    German tense; teacher review (R2b `REVIEW.md`, round 3).
+17. **Cyrillic faces (R12, #713, 2026-12-20): PT Sans for Russian study text, PT Serif for the reader's Serif and Kai
     and for a true italic, Marck Script as the handwriting face**, as committed whole-file packs: the authors' TTF
     (google/fonts at `7af0d90`) compressed to WOFF2 with nothing else changed (OFL-FAQ 2.2), the WOFF2 bytes pinned
     too. Reason: of the OFL candidates only PT Sans and PT Serif place U+0301 over every vowel, capitals included
     (HarfBuzz render test); Atkinson Hyperlegible Next has no Cyrillic; Golos Text misplaces the mark on ы; Marck
     Script draws the Russian school cursive (т like *m*), which Bad Script does not.
-14. **Russian study text is never set in OpenDyslexic** (nor follows the hanzi font): OpenDyslexic has Cyrillic letters
+18. **Russian study text is never set in OpenDyslexic** (nor follows the hanzi font): OpenDyslexic has Cyrillic letters
     but puts U+0301 beside or into о э ю я and О Э Ю. With OpenDyslexic chosen the interface uses it and Russian text
     stays in PT Sans. Reason: a misplaced stress mark teaches a wrong stress (Ruling 5). Cost: no dyslexia face for
     Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
-15. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
+19. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
 
 ### R1 builder rulings (2026-12-20, #709)
@@ -447,6 +462,34 @@ free; R19, R20 last.
 - **R1.7 Known gap for R7/R8**: once `ru-words` gives every word a stress reading, the reading hint of a reverse,
   dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
   same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
+
+### R11 builder rulings (2026-12-20, #712)
+
+- **R11.1 The keyboard's setting is kept per workspace on this device** (localStorage `qinqin.screenKeyboard.<id>`:
+  on/off and the order), not in the synced workspace settings; off until the person turns it on. Reason: whether
+  someone needs on-screen keys depends on the device's own keyboard (a laptop without a Russian layout, a phone with
+  one); R10's layout choice (#711) is kept the same way. A deleted workspace's entry is removed with its other keys.
+- **R11.2 It is turned on where it is used**: a keyboard icon button (a toggle) at the end of the answer field and of
+  the search field, like Search's draw and photo buttons; the phonetic order is a **Phonetic** toggle key on the
+  keyboard itself, remembered with it. No Settings row. Reason: one device-local switch does not need a Settings
+  screen, and the place it acts is where a person looks for it.
+- **R11.3 Availability follows the profile's `writingSystems`** (a layout per writing system, today `cyrillic`), not a
+  new profile member: no contract change, no ContractVersion. Reason: the trainer's script ids already say which
+  alphabet a language writes; a member that repeats them could disagree with them.
+- **R11.4 The keys:** the 33 letters, the hyphen (из-за), Space, Backspace, and Search's own Search key; no Shift
+  (answers and search fold case) and no stress key (stress is never typed, ruling 8.10). ЙЦУКЕН puts ё at the end of
+  the third row. The phonetic order follows ЯВЕРТЫ (Q я, W в, E е, R р, T т, Y ы, U у, I и, O о, P п, [ ш, ] щ;
+  A а, S с, D д, F ф, G г, H ч, J й, K к, L л; Z з, X х, C ц, V ж, B б, N н, M м); ь, э, ю, ё and ъ, where those
+  layouts disagree (R10 found the same), close the rows.
+- **R11.5 While it shows, the field has `inputmode="none"`**, so a phone's own keyboard stays down; a pointer press
+  on a key keeps the focus (and the caret) in the field; from the keyboard the keys are one tab stop with arrow keys,
+  Home and End. Cards hide it once the answer is in.
+- **R11.6 Keys are 44 px high and as wide as the row allows**: twelve keys on a 360 px phone are about 25 px wide,
+  above WCAG 2.5.8's 24 px but below the design's 44 px hit size. Reason: no twelve-key row is 44 px a key on a phone
+  (no phone keyboard is); the height keeps the 44 px, and the e2e test measures both on the phone.
+- **R11.7 For R10 (#711):** the Type mode's layout hint can follow this keyboard's order
+  (`readScreenKeyboard(storage, id).order` from `lib/languages/screenKeyboard.ts`, the same `standard`/`phonetic`
+  values) once both are in; the component is `ScreenKeyboard` in `lib/ui` and its domain wrapper `AnswerKeyboard`.
 
 ## 9. Owner answers (2026-12-20)
 
