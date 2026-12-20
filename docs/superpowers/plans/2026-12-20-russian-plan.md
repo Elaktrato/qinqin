@@ -408,6 +408,12 @@ free; R19, R20 last.
 11. **Bulk third-party text is reviewed where project content uses it** (§4), fixes in skip/override files.
     Reason: 58k words and tens of thousands of sentences cannot be teacher-reviewed one by one; what learners meet
     first can.
+12. **Pins, `ru-forms` licence, sentence packs (R0 #708, 2026-12-20).** Language-only packs pin gloss `-` and come
+    with `ru` whatever the meaning languages; German packs state `"glossLanguage": "de"` and pin `de`. `ru-forms`
+    (OpenRussian + OpenCorpora) is CC BY-SA 4.0 under CC BY-SA 3.0's section 4(b), crediting OpenCorpora under 3.0;
+    if OpenCorpora's statement at pin time is not BY-SA, it ships OpenRussian's forms alone. Sentence packs follow
+    the one-pair rule (`ru-sentences-tatoeba-de` states `de`). Details and reasons: `docs/sources.md`, "Russian",
+    Rulings R0.1–R0.3.
 
 ## 9. Owner answers (2026-12-20)
 
