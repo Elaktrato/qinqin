@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Entry, Sentence } from '#lib/api/types.ts';
 import type { FlowItem } from '../session/cardFlow';
@@ -277,5 +277,41 @@ describe('ClozeCard with pinyin hidden (#284)', () => {
 		cleanup();
 		const shown = render(CardHarness, { card: ClozeCard, cardProps: props, done: true });
 		expect(shown.container.textContent).toContain('wo3 xi3 huan5');
+	});
+});
+
+describe('ClozeCard: the on-screen keyboard (#712)', () => {
+	it('a Russian cloze types its gap with the keys', async () => {
+		const { testContext, updateWorkspaces } = await import('#lib/testing/context.ts');
+		const ctx = testContext();
+		const ws = { id: 5, language: 'ru', name: '', settings: {}, updatedAt: 't' };
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		const onDone = vi.fn();
+		const ruEntry = { ...entry, language: 'ru', written: 'чай' } as Entry;
+		const ruSentence = { ...sentence, hanzi: 'Я пью чай.', pinyin: '', translation: 'I drink tea.' } as Sentence;
+		render(CardHarness, {
+			props: {
+				card: ClozeCard,
+				cardProps: {
+					item,
+					entry: ruEntry,
+					sentence: ruSentence,
+					prompt: clozePrompt(ruSentence.hanzi, [{ start: 6, end: 9 }]),
+					mode: 'type',
+					choices: [],
+					accepted: new Set(['чай']),
+					language: 'ru',
+					done: false,
+					onDone
+				},
+				kindLabel: 'Fill the gap'
+			},
+			context: ctx.context
+		});
+		await fireEvent.click(screen.getByRole('button', { name: 'On-screen keyboard' }));
+		const keys = screen.getByRole('group', { name: 'Russian keyboard' });
+		for (const letter of 'чай') await fireEvent.click(within(keys).getByRole('button', { name: letter }));
+		expect((screen.getByRole('textbox', { name: 'Type the word' }) as HTMLInputElement).value).toBe('чай');
+		localStorage.clear();
 	});
 });

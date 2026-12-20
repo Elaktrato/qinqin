@@ -212,3 +212,19 @@ describe('EntryCard rich glosses and nested lookups', () => {
 		expect(regions.some((r) => r.textContent?.includes('appearance'))).toBe(false);
 	});
 });
+
+describe('EntryCard of a word without a meaning (#710)', () => {
+	it('says that the word has no meaning yet', () => {
+		const word = {
+			...result,
+			term: 'замок',
+			reading: 'замо́к',
+			senses: [
+				{ dictionaryId: 7, dictionaryName: 'Russian words', pos: ['noun'], tags: [], glosses: [], xrefs: [] }
+			]
+		} as unknown as LookupResult;
+		const { container } = render(EntryCard, { result: word, lang: 'ru', textLang: 'ru' });
+		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();
+		expect(container.querySelector('ol.senses')).toBeNull();
+	});
+});

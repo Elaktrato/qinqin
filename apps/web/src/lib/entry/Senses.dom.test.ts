@@ -186,3 +186,44 @@ describe("Senses: a gloss's lang", () => {
 		expect(screen.getByText('gakkou').closest('li')?.hasAttribute('lang')).toBe(false);
 	});
 });
+
+describe('Senses of a word without a meaning (#710)', () => {
+	const wordOnly: SenseGroup = {
+		dictionaryId: 7,
+		dictionaryName: 'Russian words (OpenRussian)',
+		packId: 'ru-words',
+		license: '',
+		attribution: '',
+		pos: ['noun'],
+		tags: ['reading:замо́к'],
+		glosses: [],
+		xrefs: []
+	};
+
+	it('says that the word has no meaning yet, never an empty section', () => {
+		render(Senses, { props: { senses: [], senseGroups: [wordOnly] }, context: ctx.context });
+		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();
+		expect(screen.queryByRole('heading')).toBeNull();
+	});
+
+	it('shows nothing for an entry without senses, as before', () => {
+		const { container } = render(Senses, { props: { senses: [], senseGroups: [] }, context: ctx.context });
+		expect(container.textContent?.trim()).toBe('');
+	});
+
+	it('shows the meanings of another pack and no note', () => {
+		const de: SenseGroup = {
+			...wordOnly,
+			dictionaryId: 8,
+			dictionaryName: 'OpenRussian Russian–German',
+			pos: [],
+			glosses: ['Schloss']
+		};
+		render(Senses, {
+			props: { senses: [sense(8, 'OpenRussian Russian–German', 'Schloss')], senseGroups: [wordOnly, de] },
+			context: ctx.context
+		});
+		expect(screen.getByText('Schloss')).toBeTruthy();
+		expect(screen.queryByText(/No meaning/)).toBeNull();
+	});
+});

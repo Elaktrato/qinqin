@@ -26,6 +26,11 @@ password or a secret value in the repository, an issue or a pull request.
 6. Check the draft (image tag, APK, `.sha256`, notes with the signing fingerprint) and **publish** it
    (`gh release edit <tag> --draft=false`, or the button; a hyphenated tag stays a pre-release).
    Do not publish before the APK is attached: a public release without its APK is what the draft avoids.
+   **Installed apps update from it** (#731): once published as the latest release, every app with "Check for app
+   updates" on offers it within a day. Both files must be attached under exactly these names
+   (`qinqin-<version>.apk`, `qinqin-<version>.apk.sha256`), or the app ignores the release. A release that should not
+   reach phones is published as a **pre-release** (GitHub's "Set as a pre-release"); the app only ever takes the
+   latest full release. The rules are in [`contracts/version`](contracts/version/README.md#android-release-assets-731).
 
 ## Owner-only prerequisites (before the first APK release)
 
@@ -138,6 +143,10 @@ On a phone (or emulator) with **no earlier qinqin install** and a server reachab
 - [ ] Reminders: turn them on (Settings, Notifications), allow the permission, **Send a test**
   ([Reminders](wiki/Reminders.md)).
 - [ ] Change server (account menu or the launcher shortcut) returns to the first screen.
+- [ ] App update (#731), after publishing: a phone with the **previous** release installed shows "Version <version> is
+  ready" within a day of the app's start, **Update** downloads it and
+  Android's install screen appears; after installing, Settings, About and licences shows the new version. With
+  **Check for app updates** off no request is made (see [Android](wiki/Android.md#app-updates)).
 - [ ] The hand checklists, on a physical phone: [`android-pages.md`](superpowers/checklists/android-pages.md) (both
   themes) and [`android-ime.md`](superpowers/checklists/android-ime.md) (real keyboards and handwriting). CI cannot
   verify these; the writing pad on touch and real keyboards rest on them.

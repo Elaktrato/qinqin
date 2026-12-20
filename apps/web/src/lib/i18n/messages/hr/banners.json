@@ -1,4 +1,12 @@
 {
+	"banners.appUpdate.allow": "Dopusti",
+	"banners.appUpdate.allowNeeded": "Android treba tvoje dopuštenje da qinqin može instalirati ažuriranja.",
+	"banners.appUpdate.confirm": "Android traži da potvrdiš ažuriranje.",
+	"banners.appUpdate.downloading": "Preuzimanje… {percent} %",
+	"banners.appUpdate.heading": "Verzija {version} je spremna",
+	"banners.appUpdate.later": "Kasnije",
+	"banners.appUpdate.page": "Stranica izdanja",
+	"banners.appUpdate.update": "Ažuriraj",
 	"banners.dismiss": "Zatvori",
 	"banners.email.add": "Dodaj",
 	"banners.email.heading": "Dodaj adresu e-pošte",
