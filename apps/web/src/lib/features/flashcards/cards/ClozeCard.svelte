@@ -13,6 +13,9 @@
 	import ChoiceGrid from '#lib/ui/ChoiceGrid.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
+	import AnswerKeyboard from '#lib/components/AnswerKeyboard.svelte';
+	import { useScreenKeyboard } from '#lib/languages/useScreenKeyboard.svelte.ts';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
 	import HintControl from '../face/HintControl.svelte';
@@ -41,6 +44,8 @@
 
 	let typed = $state('');
 	let field = $state<HTMLInputElement | HTMLTextAreaElement>();
+	// The on-screen keyboard (#712): offered where the language has one, shown while the workspace keeps it on.
+	const keyboard = useScreenKeyboard(() => language);
 	let outcome = $state<'right' | 'wrong' | 'gaveUp' | null>(null);
 	// Choose mode: the picked choice (picking is the answer).
 	let picked = $state<string | null>(null);
@@ -129,6 +134,15 @@
 	<AiTag ai={sentence.ai} />
 </FacePrompt>
 
+{#snippet keyboardToggle()}
+	<IconButton
+		label={t('common.keyboard.show')}
+		icon="keyboard"
+		pressed={keyboard.on}
+		onclick={() => keyboard.toggle(field)}
+	/>
+{/snippet}
+
 <FaceWork>
 	{#if mode === 'choose'}
 		<ChoiceGrid
@@ -155,8 +169,13 @@
 				bind:value={typed}
 				disabled={done}
 				onkeydown={onFieldKeydown}
+				inputmode={keyboard.inputMode}
+				end={keyboard.offered && !done ? keyboardToggle : undefined}
 			/>
 		</div>
+		{#if keyboard.on && !done}
+			<AnswerKeyboard {keyboard} target={field} />
+		{/if}
 		{#if !done && outcome === null}
 			<Button variant="plain" onclick={() => finish('gaveUp')}>{t('flashcards.card.showAnswer')}</Button>
 		{/if}

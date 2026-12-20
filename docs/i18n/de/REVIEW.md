@@ -1,5 +1,18 @@
 # Review record: German interface catalogue (de, #144)
 
+## Bildschirmtastatur (2026-12-20, #712)
+5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
+on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),
+read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+keyboard described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- OK from both, as drafted: `show` „Bildschirmtastatur“ (a noun, so one name for both states of the toggle), `name`
+  „Tastatur: {language}“ („Russisch-Tastatur“ is wrong and an adjective cannot come from the placeholder), `phonetic`
+  „Phonetisch“ (as „Russisch – Phonetisch“ in the Cyrillic trainer), `space` „Leertaste“ and `backspace` „Rücktaste“
+  (as the shortcut screen).
+- Both warned that „Phonetisch“ could break on a 75 px key; the first phone shot showed „Phonetisc/h“. The key now
+  takes the width of its word on one line (no abbreviation, as both asked). R1's optional „Bildschirmtastatur:
+  {language}“ for `name` not taken: the group sits right under the button of that name.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,
