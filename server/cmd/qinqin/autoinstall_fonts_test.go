@@ -50,9 +50,10 @@ func installedFontPacks(t *testing.T, ctx context.Context, q dbx.Querier) []stri
 	return ids
 }
 
-// serve installs the bundled Latin reading font packs (#234) whose id has no
-// row yet: once, one log line each; a CJK font pack in a root is left to the
-// administrator; an uninstalled one stays uninstalled.
+// serve installs the bundled Latin reading font packs (#234) and Cyrillic font
+// packs (#713) whose id has no row yet: once, one log line each; a CJK font
+// pack in a root is left to the administrator; an uninstalled one stays
+// uninstalled.
 func TestAutoInstallReadingFonts(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, _ := openTestDB(t)
@@ -60,6 +61,8 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	writeFontPack(t, root, "test-legible", "legible", "Latn")
 	writeFontPack(t, root, "test-dyslexic", "dyslexic", "Latn")
 	writeFontPack(t, root, "test-kai", "kai", "Hans")
+	writeFontPack(t, root, "test-sans-sc", "sans", "Hans")
+	writeFontPack(t, root, "test-hand", "hand", "Cyrl")
 	missing := filepath.Join(t.TempDir(), "absent")
 	store := filepath.Join(data, "fonts")
 
@@ -67,10 +70,10 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{missing, root}, rec.logf); err != nil {
 		t.Fatalf("auto-install: %v", err)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-legible" {
-		t.Fatalf("installed %q, want the two Latin packs only", got)
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand,test-legible" {
+		t.Fatalf("installed %q, want the two Latin packs and the Cyrillic one only", got)
 	}
-	if len(rec.lines) != 2 || !strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
+	if len(rec.lines) != 3 || !strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
 		t.Fatalf("log %q, want one line per pack", rec.lines)
 	}
 
@@ -91,10 +94,10 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil {
 		t.Fatalf("start after a restore: %v", err)
 	}
-	if len(rec.lines) != 2 || !strings.Contains(strings.Join(rec.lines, "\n"), "wrote back") {
+	if len(rec.lines) != 3 || !strings.Contains(strings.Join(rec.lines, "\n"), "wrote back") {
 		t.Fatalf("log %q, want one write-back line per pack", rec.lines)
 	}
-	for _, id := range []string{"test-legible", "test-dyslexic"} {
+	for _, id := range []string{"test-legible", "test-dyslexic", "test-hand"} {
 		if n, err := fonts.MissingFiles(ctx, sqlDB, id, store); err != nil || n != 0 {
 			t.Fatalf("%s still misses %d file(s): %v", id, n, err)
 		}
@@ -114,15 +117,15 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if n, err := fonts.MissingFiles(ctx, sqlDB, "test-legible", store); err != nil || n != 0 {
 		t.Fatalf("an uninstalled pack misses %d file(s): %v", n, err)
 	}
-	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 1 || !strings.Contains(rec.lines[0], "test-dyslexic") {
-		t.Fatalf("after uninstall: %v %q, want only the installed pack written back", err, rec.lines)
+	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 2 || strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
+		t.Fatalf("after uninstall: %v %q, want only the installed packs written back", err, rec.lines)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic" {
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand" {
 		t.Fatalf("installed %q after the uninstall", got)
 	}
 }
 
-// The committed packs (plugins/data) are the Latin reading faces and install as such.
+// The committed packs (plugins/data) are the Latin reading faces and the Cyrillic faces (#713), and install as such.
 func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, _ := openTestDB(t)
@@ -130,7 +133,7 @@ func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(t.TempDir(), "fonts"), []string{committedPacks}, rec.logf); err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "atkinson-hyperlegible,opendyslexic" {
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "atkinson-hyperlegible,marck-script,opendyslexic,pt-sans,pt-serif" {
 		t.Fatalf("installed %q", got)
 	}
 	faces, err := fonts.Faces(ctx, sqlDB)
@@ -141,10 +144,13 @@ func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 	for _, f := range faces {
 		keys = append(keys, f.PackID+" "+f.Key())
 	}
-	want := "atkinson-hyperlegible legible/Latn 400 normal,atkinson-hyperlegible legible/Latn 700 normal," +
+	want := "pt-sans sans/Cyrl 400 normal,pt-sans sans/Cyrl 700 normal,pt-sans sans/Cyrl 400 italic,pt-sans sans/Cyrl 700 italic," +
+		"pt-serif serif/Cyrl 400 normal,pt-serif serif/Cyrl 400 italic," +
+		"atkinson-hyperlegible legible/Latn 400 normal,atkinson-hyperlegible legible/Latn 700 normal," +
 		"atkinson-hyperlegible legible/Latn 400 italic,atkinson-hyperlegible legible/Latn 700 italic," +
 		"opendyslexic dyslexic/Latn 400 normal,opendyslexic dyslexic/Latn 800 normal," +
-		"opendyslexic dyslexic/Latn 400 italic,opendyslexic dyslexic/Latn 800 italic"
+		"opendyslexic dyslexic/Latn 400 italic,opendyslexic dyslexic/Latn 800 italic," +
+		"marck-script hand/Cyrl 400 normal"
 	if got := strings.Join(keys, ","); got != want {
 		t.Fatalf("faces\n%s\nwant\n%s", got, want)
 	}

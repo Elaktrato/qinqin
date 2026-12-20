@@ -1,5 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { HANZI_FACES, hanziScript, hanziStack, installedFaces, packFamily, type HanziFace } from './hanzi';
+import {
+	CYRILLIC_FACES,
+	HANZI_FACES,
+	cyrillicStack,
+	hanziScript,
+	hanziStack,
+	installedFaces,
+	packFamily,
+	studyScript,
+	type HanziFace
+} from './hanzi';
 
 const GENERIC = ['serif', 'sans-serif'];
 const parts = (stack: string) => stack.split(',').map((p) => p.trim());
@@ -75,5 +85,58 @@ describe('hanziStack', () => {
 	it('packFamily names the FontFace family of a face and script', () => {
 		const faces: HanziFace[] = ['sans', 'serif', 'kai'];
 		expect(faces.map((f) => packFamily(f, 'Hant'))).toEqual(['qq-sans-Hant', 'qq-serif-Hant', 'qq-kai-Hant']);
+	});
+});
+
+describe('the Cyrillic faces (#713)', () => {
+	const none = installedFaces([]);
+
+	it.each([
+		['ru', 'Cyrl'],
+		['ru-RU', 'Cyrl'],
+		['RU', 'Cyrl'],
+		['zh-Hant', 'Hant'],
+		['ja', 'Jpan'],
+		['ru-Latn', null],
+		['en', null],
+		['uk', null]
+	])('studyScript(%s) -> %s', (lang, script) => {
+		expect(studyScript(lang)).toBe(script);
+	});
+
+	it('Russian is not a hanzi script', () => {
+		expect(hanziScript('ru')).toBeNull();
+	});
+
+	for (const face of CYRILLIC_FACES) {
+		it(`${face}: system families only without a pack, ending with a generic family`, () => {
+			const stack = cyrillicStack(face, none);
+			expect(['serif', 'sans-serif', 'cursive']).toContain(parts(stack).at(-1));
+			expect(stack).not.toMatch(/url\(|@font-face|https?:|qq-/);
+		});
+	}
+
+	it('each face names the original of its pack on the device first, then a fallback of the same kind', () => {
+		expect(parts(cyrillicStack('sans', none))[0]).toBe('"PT Sans"');
+		expect(parts(cyrillicStack('serif', none))[0]).toBe('"PT Serif"');
+		expect(parts(cyrillicStack('hand', none))[0]).toBe('"Marck Script"');
+	});
+
+	it('an installed Cyrillic face comes first, for its face only', () => {
+		const installed = installedFaces([
+			{ face: 'sans', script: 'Cyrl' },
+			{ face: 'hand', script: 'Cyrl' },
+			{ face: 'serif', script: 'Hans' }
+		]);
+		expect(cyrillicStack('sans', installed)).toBe(`"qq-sans-Cyrl", ${cyrillicStack('sans', none)}`);
+		expect(cyrillicStack('hand', installed)).toBe(`"qq-hand-Cyrl", ${cyrillicStack('hand', none)}`);
+		expect(cyrillicStack('serif', installed)).toBe(cyrillicStack('serif', none));
+	});
+
+	it('hanziStack for Russian: Sans the Cyrillic sans, Serif and Kai the Cyrillic serif (there is no Cyrillic Kai)', () => {
+		const installed = installedFaces([{ face: 'serif', script: 'Cyrl' }]);
+		expect(hanziStack('sans', 'ru', installed)).toBe(cyrillicStack('sans', installed));
+		expect(hanziStack('serif', 'ru', installed)).toBe(cyrillicStack('serif', installed));
+		expect(hanziStack('kai', 'ru', installed)).toBe(cyrillicStack('serif', installed));
 	});
 });

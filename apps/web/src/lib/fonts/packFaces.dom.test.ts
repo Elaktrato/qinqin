@@ -108,6 +108,21 @@ describe('packFaces', () => {
 		expect(added.size).toBe(0);
 	});
 
+	it('a need may name one script of a face (`sans-Cyrl`, #713): the other scripts of that face stay unregistered', async () => {
+		const cyrl = face({
+			script: 'Cyrl',
+			original: 'PT Sans',
+			weight: '400',
+			slices: [{ url: `/fonts/${'d'.repeat(64)}.woff2`, unicodeRange: 'U+20-7E,U+400-45F' }]
+		});
+		const { store, added } = setup({ faces: [...LIST.faces, cyrl], packs: [] });
+		await store.load();
+		store.need('app', ['kai', 'sans-Cyrl']);
+		expect([...added].map((f) => f.family).sort()).toEqual(['qq-kai-Jpan', 'qq-sans-Cyrl']);
+		store.need('app', ['sans']);
+		expect([...added].map((f) => f.family).sort()).toEqual(['qq-sans-Cyrl', 'qq-sans-Hans', 'qq-sans-Hans']);
+	});
+
 	it('is idempotent: a reload after a pack change replaces the set', async () => {
 		const { store, added, fetchFonts } = setup();
 		await store.load();

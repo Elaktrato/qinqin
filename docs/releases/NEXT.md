@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
+  device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
+  Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
+  are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
+  Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
+  stress mark beside some letters.
 - **German for Croatian speakers.** German can now be a study language with meanings in Croatian: a German–Croatian
   dictionary from German Wiktionary (with the article and plural of nouns, and short entries for irregular forms such
   as *ging* and *Häuser*), Croatian meanings written by an AI for frequent words Wiktionary has no translation for

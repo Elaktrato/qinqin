@@ -152,6 +152,15 @@ pitch accents, the KanjiVG components and the historical character forms, #421) 
 `manifest.json`, `LICENSE` and `ATTRIBUTION.md` inside the zip, as the packs in git do. `make data` and the image build download them; their licences are the ones
 below and in `docs/sources.md`, unchanged by where they are stored.
 
+### The bundled font packs: SIL OFL 1.1, unmodified
+
+The reading fonts in `plugins/data` (Atkinson Hyperlegible and OpenDyslexic for Latin text, #234; PT Sans, PT Serif
+and Marck Script for Cyrillic text, #713) are under the SIL Open Font License 1.1, whose text each pack carries as
+`LICENSE` (the upstream `OFL.txt` byte for byte). They are not modified versions: the Latin packs hold their authors'
+WOFF2 files byte for byte, the Cyrillic packs their authors' TTF files compressed to WOFF2 with nothing else changed
+(OFL-FAQ 2.2), so they keep their names, Reserved Font Names included. The copyright notices and pinned commits are in
+`docs/sources.md` ("Reading fonts (Latin)", "Cyrillic fonts").
+
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
 Both JLPT level packs take their levels from Jonathan Waller's JLPT Resources (tanos.co.uk; the site has been
