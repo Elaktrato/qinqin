@@ -61,10 +61,9 @@ class ShellWebViewClient extends BridgeWebViewClient {
                 retried = true;
                 view.setVisibility(View.INVISIBLE);
                 String url = request.getUrl().toString();
-                CharSequence description = error.getDescription();
                 handler.postDelayed(() -> {
                     if (started || activity.isFinishing() || activity.isDestroyed()) return;
-                    Log.i(LOG_TAG, "offline retry (error " + code + ", " + description + ")");
+                    Log.i(LOG_TAG, "offline retry (error " + code + ")");
                     view.loadUrl(url);
                 }, LoadFailure.RETRY_DELAY_MS);
                 break;
