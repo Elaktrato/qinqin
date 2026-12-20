@@ -37,8 +37,8 @@ build plan and the rulings made while building. Branch `feature/731-android-self
    (`apps/android/release-fingerprint.txt`, built in as a constant): the owner's release APKs. A debug build, and a
    build anyone signs with their own key, never checks (Android would refuse that key's update anyway). The emulator's
    test build is the one exception: a debuggable build given `-PqinqinUpdateTestFeed=<origin>` asks that origin instead
-   of GitHub and compares the download with its own (debug) certificate. A release build type never takes the
-   property (Gradle refuses it), and the shell ignores it in a build that is not debuggable.
+   of GitHub and compares the download with its own (debug) certificate. The release build type's value is always
+   empty whatever the property says, and the shell ignores it in a build that is not debuggable.
 4. **What is accepted.** The request is `GET https://api.github.com/repos/Elaktrato/qinqin/releases/latest`
    (no pre-releases), with the user agent `qinqin-android-update-check`, `Accept: application/vnd.github+json`, no
    cookie, no version, no id. At most 1 MiB is read. A release counts when it is not a draft or pre-release, its tag is
@@ -69,3 +69,10 @@ build plan and the rulings made while building. Branch `feature/731-android-self
     `docs/contracts/version/README.md`; no server answer changes, so `ContractVersion` stays. The release-JSON
     fixtures are Java test resources: the contracts guard reads only Go and web tests.
 11. **The switch** is stored on the phone (the shell's private preferences), not synced: it is about this phone.
+12. **No cookie, either way.** java.net hands the WebView's cookies to every request of the process through the default
+    CookieHandler (Capacitor's); the emulator suite's first run caught the server's session cookie going to the fake
+    feed on the same host name. The updater's requests go through a wrapper of the default handler that sends and
+    keeps no cookie on the updater's threads and leaves every other request alone (`Fetch.NoCookies`, FetchTest).
+13. **A size that differs from the release's** is reported as the checksum failure ("did not match its checksum"): to
+    the person both mean the file is not the release's, and the release page is linked.
+
