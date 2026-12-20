@@ -528,6 +528,8 @@
 	"reader.sources.noSuggestions": "No suggestions right now: the catalog may not be available yet. Try searching, or come back later.",
 	"reader.sources.noTexts": "{source} has no texts in {language}.",
 	"reader.sources.none": "No sources are available.",
+	"reader.sources.olderSpelling": "Older spelling",
+	"reader.sources.olderSpellingNote": "Most of these books use the spelling from before the 1911, 1945 and 1990 reforms, and some are in Brazilian Portuguese.",
 	"reader.sources.open": "Open it",
 	"reader.sources.placeholder": "Title, author, or romaji / pinyin",
 	"reader.sources.results": "Search results",

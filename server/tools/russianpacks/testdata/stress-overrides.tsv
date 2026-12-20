@@ -1,0 +1,3 @@
+# Test overrides (the format of ../stress-overrides.tsv).
+noun	ма'ркер	ма'ркер	the test: the accented column names ма́ркер; keep it
+other	перебо'рот	-	the test: a word the review leaves out

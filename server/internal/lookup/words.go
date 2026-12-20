@@ -6,6 +6,7 @@ import (
 	"strings"
 	"unicode"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 )
 
@@ -16,8 +17,9 @@ import (
 // form with other capitals (Der → der, HAUS → Haus) or a deinflection of either
 // — never by a prefix (Kinder in Kindergarten). A word no entry matches whole is
 // read as a compound when parts of at least MinPartRunes code points cover it
-// (Hundehütte → Hunde | hütte, Hund and Hütte). Han, kana and Hangul text keeps
-// the prefix rules.
+// (Hundehütte → Hunde | hütte, Hund and Hütte), unless the language's profile
+// reads no compounds (Portuguese, #735). Han, kana and Hangul text keeps the
+// prefix rules.
 const (
 	// MaxWordRunes is the longest word, in code points, word mode reads: a
 	// longer run of letters is cut there. The web client sends and caches
@@ -160,7 +162,8 @@ type Part struct {
 // Parts reads the word [start, end) of runes as dictionary words: the whole
 // word when an entry matches it whole, else the fewest parts of at least
 // MinPartRunes code points that each match (on a tie, the longer first part),
-// joiners between them left out. Nil when neither: the word stays unmatched.
+// joiners between them left out, when the language's profile reads compounds.
+// Nil when neither: the word stays unmatched.
 // Results carry offsets of runes.
 func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
 	if start >= end {
@@ -176,7 +179,9 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if whole := ofLength(at[0], n); len(whole) > 0 {
 		return []Part{{Start: start, End: end, Results: shifted(whole, start)}}, nil
 	}
-	if n > MaxCoverRunes {
+	// A language whose profile reads no compounds (Portuguese, #735) keeps
+	// an unmatched word unmatched.
+	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {
 		return nil, nil
 	}
 	for i := 1; i < n; i++ {

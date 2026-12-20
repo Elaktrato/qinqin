@@ -2,7 +2,7 @@
 // How a typed answer is checked and marked, how replays count, the workspace setting and the playback rates.
 // The sound itself (clip or device voice, and the no-sound state) is the listening card's (./listening.ts).
 
-import { spelledOut } from '#lib/languages/typedSpelling.ts';
+import { spelledOut, typedSlip } from '#lib/languages/typedSpelling.ts';
 import { parsePinyin } from '#lib/exercises/tones.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { SPEECH_RATE } from '#lib/native/speech.ts';
@@ -185,6 +185,8 @@ export function checkDictation(args: {
 	entry: DictationEntry;
 	typed: string;
 	pinned?: string;
+	/** The dictionary's other words a Portuguese slip could hit (answer keys; slips.ts). */
+	others?: ReadonlySet<string>;
 }): DictationCheck {
 	const typed = normaliseDictation(args.typed);
 	const forms = writtenForms(args.entry);
@@ -213,6 +215,12 @@ export function checkDictation(args: {
 			typedMarks: ok(typed),
 			answerMarks: ok(spelledRight.key)
 		};
+	}
+	// Portuguese (#735): a slip of the marks or a spelling from before 1990 is right, the differences marked so the
+	// learner sees the correction (typedSlip), unless it hits another word.
+	const slipped = keyed.find(({ key }) => typedSlip(typed, key, args.language, args.others) !== null);
+	if (slipped !== undefined) {
+		return { verdict: 'right', grade: 3, answer: slipped.form, ...markChars(typed, slipped.key) };
 	}
 	const marks = best ?? { answer: '', ...markChars(typed, '') };
 	if (isReading(typed, soundReadings(args.language, args.entry, args.pinned))) {

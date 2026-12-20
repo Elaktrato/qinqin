@@ -1,0 +1,15 @@
+{
+  "note": "The test excerpt's pin (testdata/openrussian), in the shape of ../pin.json.",
+  "repository": "https://github.com/Badestrand/russian-dictionary",
+  "commit": "50e210c4803237779cb562bc1abcea529066031c",
+  "exportDate": "2020-09-09",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-20",
+  "files": {
+    "LICENSE": "7abe19ec9bb73b36141b999b861d24ad855e808bafe0f81e84cce28556f6c297",
+    "nouns.csv": "4a132c88017b6fb440af78614ed8de5b3722b2e74e84da65366fd21065cf8d60",
+    "verbs.csv": "fdb11202853064cd230e525df2652af64a1773c51587f87cb1df65409c972e18",
+    "adjectives.csv": "9cf8985a1d0b0e64b2913bdc0911560981340b7adabd4f6aa75ae89a46d06284",
+    "others.csv": "97e62525149d848eb75dbddb66668e264c1c57a701651a2fda2db8514ebb2bfb"
+  }
+}
