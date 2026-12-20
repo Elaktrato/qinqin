@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<dictionary version="0.92" revision="417150">
+<grammemes>
+<grammeme parent="" inflection="0"><name>POST</name><alias>ЧР</alias><description>часть речи</description></grammeme>
+<grammeme parent="POST" inflection="0"><name>NOUN</name><alias>СУЩ</alias><description>имя существительное</description></grammeme>
+</grammemes>
+<restrictions>
+<restr type="maybe" auto="0"><left type="lemma">NOUN</left><right type="lemma">Sgtm</right></restr>
+</restrictions>
+<lemmata>
+<lemma id="1" rev="1"><l t="ёж"><g v="NOUN"/><g v="anim"/><g v="masc"/></l><f t="ёж"><g v="sing"/><g v="nomn"/></f><f t="ежа"><g v="sing"/><g v="gent"/></f><f t="ежами"><g v="plur"/><g v="ablt"/></f></lemma>
+<lemma id="2" rev="2"><l t="идти"><g v="INFN"/><g v="impf"/><g v="intr"/></l><f t="идти"/></lemma>
+<lemma id="3" rev="3"><l t="иду"><g v="VERB"/><g v="impf"/><g v="intr"/></l><f t="иду"><g v="sing"/><g v="1per"/><g v="pres"/><g v="indc"/></f><f t="шёл"><g v="masc"/><g v="sing"/><g v="past"/><g v="indc"/></f><f t="шла"><g v="femn"/><g v="sing"/><g v="past"/><g v="indc"/></f></lemma>
+<lemma id="4" rev="4"><l t="идущий"><g v="PRTF"/><g v="impf"/><g v="intr"/><g v="pres"/><g v="actv"/></l><f t="идущий"><g v="masc"/><g v="sing"/><g v="nomn"/></f><f t="идущая"><g v="femn"/><g v="sing"/><g v="nomn"/></f></lemma>
+<lemma id="5" rev="5"><l t="хороший"><g v="ADJF"/><g v="Qual"/></l><f t="хороший"><g v="masc"/><g v="sing"/><g v="nomn"/></f><f t="хорошего"><g v="masc"/><g v="sing"/><g v="gent"/></f></lemma>
+<lemma id="6" rev="6"><l t="лучше"><g v="COMP"/><g v="Qual"/></l><f t="лучше"/><f t="получше"><g v="Cmp2"/></f></lemma>
+<lemma id="7" rev="7"><l t="мой"><g v="ADJF"/><g v="Apro"/></l><f t="мой"><g v="masc"/><g v="sing"/><g v="nomn"/></f><f t="моего"><g v="masc"/><g v="sing"/><g v="gent"/></f></lemma>
+<lemma id="8" rev="8"><l t="москва"><g v="NOUN"/><g v="inan"/><g v="femn"/><g v="Sgtm"/><g v="Geox"/></l><f t="москва"><g v="sing"/><g v="nomn"/></f><f t="москвы"><g v="sing"/><g v="gent"/></f></lemma>
+<lemma id="9" rev="9"><l t="бежим"><g v="VERB"/><g v="impf"/><g v="intr"/></l><f t="бежим"><g v="plur"/><g v="1per"/><g v="pres"/><g v="indc"/></f></lemma>
+<lemma id="10" rev="10"><l t="т.е."><g v="CONJ"/><g v="Abbr"/></l><f t="т.е."/></lemma>
+<lemma id="11" rev="11"><l t="человек"><g v="NOUN"/><g v="anim"/><g v="masc"/></l><f t="человек"><g v="sing"/><g v="nomn"/></f><f t="человека"><g v="sing"/><g v="gent"/></f><f t="человече"><g v="sing"/><g v="voct"/></f></lemma>
+<lemma id="12" rev="12"><l t="хорошо"><g v="ADVB"/></l><f t="хорошо"/></lemma>
+<lemma id="13" rev="13"><l t="хорош"><g v="ADJS"/><g v="Qual"/></l><f t="хорош"><g v="masc"/><g v="sing"/></f><f t="хороша"><g v="femn"/><g v="sing"/></f></lemma>
+</lemmata>
+<link_types>
+<type id="1">ADJF-ADJS</type>
+<type id="2">ADJF-COMP</type>
+<type id="3">INFN-VERB</type>
+<type id="4">INFN-PRTF</type>
+<type id="21">ADJF-ADVB</type>
+</link_types>
+<links>
+<link id="1" from="5" to="13" type="1"/>
+<link id="2" from="5" to="6" type="2"/>
+<link id="3" from="2" to="3" type="3"/>
+<link id="4" from="2" to="4" type="4"/>
+<link id="5" from="5" to="12" type="21"/>
+</links>
+</dictionary>

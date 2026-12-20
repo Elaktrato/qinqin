@@ -1,0 +1,11 @@
+{
+  "id": "ru-forms",
+  "name": "Russian word forms (OpenRussian, OpenCorpora)",
+  "version": "openrussian@50e210c+opencorpora@417150",
+  "type": "lemma-forms",
+  "language": "ru",
+  "license": "CC BY-SA 4.0",
+  "attribution": "OpenRussian.org (https://en.openrussian.org) and its contributors; the export https://github.com/Badestrand/russian-dictionary at commit 50e210c (2020-09-09); OpenCorpora (https://opencorpora.org), dictionary revision 417150, CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/)",
+  "notice": "Russian word forms with their lemma, part of speech and grammemes, the index that leads an inflected word to its dictionary form. The forms come from the declension and conjugation tables of [OpenRussian](https://en.openrussian.org)'s published export ([https://github.com/Badestrand/russian-dictionary](https://github.com/Badestrand/russian-dictionary)), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), and from the dictionary of [OpenCorpora](https://opencorpora.org) (revision 417150), shared under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/) and adapted here under CC BY-SA 4.0. qinqin wrote the grammemes of the OpenRussian forms in OpenCorpora's names and joined the sources automatically; it holds no meanings.",
+  "format": "forms-tsv"
+}

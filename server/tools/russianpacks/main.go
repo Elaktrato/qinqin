@@ -20,6 +20,14 @@
 //     keyed to the ru-words entries;
 //   - REPORT.md: the counts.
 //
+// forms (forms.go, #716) reads the ru-words pack a build wrote and writes
+// ru-forms, the form index the Russian lemmatiser reads; with
+// --opencorpora, OpenCorpora's dictionary adds its forms when the licence
+// statement read at pin time is CC BY-SA 3.0 (opencorpora.go):
+//
+//	go run ./tools/russianpacks forms --words <dir>/ru-words --version <version> --out <dir>
+//	    [--opencorpora <dict.opcorpora.xml.zip> --opencorpora-statement <page> --by-sa-3 <legal code>]
+//
 // The teacher review's stress corrections are read from
 // stress-overrides.tsv (REVIEW.md); the export's text is never edited.
 // The russian-packs workflow clones the export and runs build
@@ -42,13 +50,17 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]`
+  go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]
+` + formsUsage
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
+	if cmd == "forms" {
+		return runForms(rest, out)
+	}
 	if cmd != "build" {
 		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
 	}
