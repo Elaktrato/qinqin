@@ -34,6 +34,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   end of a word, and an **Italic** mode for the letters whose italic form looks different (т looks like m, и like u).
   Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
   as native Russian teachers, not yet by a person (#711).
+- **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
+  device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
+  Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
+  are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
+  Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
+  stress mark beside some letters.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the

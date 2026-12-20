@@ -35,7 +35,7 @@ test: data
 	node --test scripts/*.test.mjs
 	cd apps/web && npm test
 	cd apps/android && npm test
-	node --test scripts/prepare-font-pack.test.mjs
+	node --test scripts/prepare-font-pack.test.mjs scripts/fonts/cyrillic.test.mjs
 	cd server && go test ./...
 
 # The fast local loop (#477), not a CI gate: vitest related for the changed web files, go vet and go test for the

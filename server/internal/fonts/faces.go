@@ -28,14 +28,38 @@ const (
 
 // Faces, scripts and styles, in the order GET /api/fonts lists them.
 var (
-	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic"}
-	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn"}
+	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic", "hand"}
+	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn", "Cyrl"}
 	StyleOrder  = []string{"normal", "italic"}
 )
 
 // IsLatinFace reports a Latin reading face (#234): legible and dyslexic
 // take only the script Latn, which no CJK face takes.
 func IsLatinFace(face string) bool { return face == "legible" || face == "dyslexic" }
+
+// ScriptFits reports whether face takes script (README, faces.json): the
+// Latin reading faces only Latn; sans and serif a CJK script or Cyrl
+// (#713); kai only a CJK script; hand (the Cyrillic handwriting face of
+// the script trainer) only Cyrl.
+func ScriptFits(face, script string) bool {
+	cjk := script == "Hans" || script == "Hant" || script == "Jpan"
+	switch face {
+	case "legible", "dyslexic":
+		return script == "Latn"
+	case "sans", "serif":
+		return cjk || script == "Cyrl"
+	case "kai":
+		return cjk
+	case "hand":
+		return script == "Cyrl"
+	}
+	return false
+}
+
+// IsBundledReadingFace reports a face of a whole-file pack that a server
+// installs from its bundled packs on its own: a Latin reading face or a
+// Cyrillic face. CJK faces are subset packs an administrator installs.
+func IsBundledReadingFace(f Face) bool { return IsLatinFace(f.Face) || f.Script == "Cyrl" }
 
 // Slice is one WOFF2 file of a face: its pack path, its sha256 (the hex of
 // the file name) and the code points it carries as a CSS unicode-range.
@@ -131,7 +155,7 @@ func parseFace(raw json.RawMessage, path string, earlier []Face, files map[strin
 	if f.Face, ok = jsonString(m["face"]); !ok || !oneOf(f.Face, FaceOrder) {
 		return Face{}, fail("bad-face", path+".face")
 	}
-	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) || IsLatinFace(f.Face) != (f.Script == "Latn") {
+	if f.Script, ok = jsonString(m["script"]); !ok || !oneOf(f.Script, ScriptOrder) || !ScriptFits(f.Face, f.Script) {
 		return Face{}, fail("bad-script", path+".script")
 	}
 	if f.Original, ok = jsonString(m["original"]); !ok || !validName(f.Original) {

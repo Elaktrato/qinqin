@@ -10,6 +10,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
   its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
   `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+## Cyrillic faces (contract 231)
+
+- **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces
+  `sans` and `serif`, and a new face `hand` (Cyrillic handwriting) that takes only `Cyrl`; `kai` and the Latin reading
+  faces refuse it (`bad-script`). `GET /api/fonts` lists `hand` after `dyslexic` and `Cyrl` after `Latn`. A server
+  installs its bundled Cyrillic packs on its own, like the Latin reading faces.
+- **Russian study text** (`fonts/README.md`, "Cyrillic faces"): set in the Cyrillic sans, whatever the hanzi and Latin
+  font choices; the reader's `serif` and `kai` take the Cyrillic serif (`reader/display-settings.json`
+  `fontStacks.langs` adds `ru`).
 
 ## Russian: stress as a reading, folding in search and typed answers (contract 229)
 
