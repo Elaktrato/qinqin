@@ -39,33 +39,15 @@ jobs:
         working-directory: apps/web
         run: npm run build
       # The global setup builds the binary with this build embedded (QINQIN_E2E_REUSE_BUILD=1, as `make e2e`).
-      - name: Render the README gallery
+      - name: Render the add-on baselines (#754, temporary branch)
         working-directory: apps/web
         env:
           QINQIN_E2E_REUSE_BUILD: "1"
-          QINQIN_E2E_README: "1"
-        run: npx playwright test -c e2e --project=readme
-      # Only baselines that do not exist yet are written; an existing one that differs fails here and is left as it is.
-      - name: Render the missing screenshot baselines
-        if: ${{ !cancelled() }}
-        working-directory: apps/web
-        env:
-          QINQIN_E2E_REUSE_BUILD: "1"
-        run: npx playwright test -c e2e --project=screenshots --update-snapshots=missing
-      - name: Collect the renders
-        if: ${{ !cancelled() }}
         run: |
-          mkdir -p rendered/readme rendered/baselines
-          if [ -d apps/web/e2e/readme-output ]; then cp apps/web/e2e/readme-output/*.png rendered/readme/ || true; fi
-          # New baselines are the untracked files under baselines/ (compared with git); they keep their repo path.
-          git ls-files --others --exclude-standard -- apps/web/e2e/screenshots/baselines > rendered/new-baselines.txt
-          while IFS= read -r f; do
-            mkdir -p "rendered/baselines/$(dirname "$f")"
-            cp "$f" "rendered/baselines/$f"
-          done < rendered/new-baselines.txt
-          echo "README images: $(find rendered/readme -name '*.png' | wc -l)"
-          echo "New baselines: $(wc -l < rendered/new-baselines.txt)"
-          cat rendered/new-baselines.txt
+          npx playwright test -c e2e --project=screenshots screenshots/addon.spec.ts --update-snapshots=missing || true
+          mkdir -p ../../rendered
+          for f in e2e/screenshots/baselines/qinqin-*/addon-*.png; do echo "BEGIN-SHOT $f"; base64 -w 0 "$f"; echo; echo "END-SHOT"; done
+          cp e2e/screenshots/baselines/qinqin-day/addon-panel.desktop.png ../../rendered/
       - name: Upload the renders
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
