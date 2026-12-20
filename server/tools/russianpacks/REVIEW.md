@@ -51,9 +51,10 @@ written out, letter case corrected) or "remove".
   removed: a gerund; мудрёно: the adverb of мудрёный, as the glosses say; жуткова́то; местно removed: a fragment) and
   overruled 3 agreed lines (плавной removed: the text form is пла́вной of пла́вный; каролина and филькин removed: a
   place-name fragment and a surname).
-- **Result:** 214 words gained their stress (or ё, or a capital: Аме́рика, Кита́й; four of them already in round 1), 100 were left out (surnames, first
-  names, fragments such as северо and военно, inflected forms such as сего, organisation names, misspellings). With
-  round 1: **219 corrections and 102 removals**, all in `stress-overrides.tsv` with their reasons.
+- **Result:** 214 words gained their stress (or ё, or a capital: Аме́рика, Кита́й; four of them already in round 1),
+  100 were left out (surnames, first names, fragments such as северо and военно, inflected forms such as сего,
+  organisation names, misspellings). With round 1: **219 corrections and 102 removals**, all in
+  `stress-overrides.tsv` with their reasons.
 - **Blocking left: none.**
 - **Notes:** налито́й is stressed right, but the export's glosses ("gegossen, eingeschenkt") belong to the participle
   нали́тый (a meaning-pack question, left as the export's); the Wiktionary fill-in (#717) must not bring back the words
