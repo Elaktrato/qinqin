@@ -3,6 +3,8 @@ package main
 import (
 	"bytes"
 	"compress/gzip"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"flag"
 	"fmt"
@@ -262,6 +264,9 @@ func buildForms(c formsConfig, out io.Writer) error {
 				return fmt.Errorf("%s is not the CC BY-SA 3.0 legal code", c.bySA3)
 			}
 			oc.legalCode = string(legal)
+			if oc.size, oc.sha256, err = fileHash(c.openCorpora); err != nil {
+				return err
+			}
 			if err := readOpenCorpora(c.openCorpora, &oc, func(r formRow) {
 				if seen[r.form+"\t"+r.lemma+"\t"+r.pos] {
 					oc.known++
@@ -307,6 +312,7 @@ func buildForms(c formsConfig, out io.Writer) error {
 		"Input: the ru-words pack " + wm.Version + " (its tables; " + wm.Attribution + ")"}
 	if oc.used {
 		extra = append(extra, "Input: OpenCorpora's dictionary, version "+oc.version+", revision "+oc.revision+" ("+openCorporaDownloads+
+			fmt.Sprintf("; %s, %d bytes, sha256 %s", filepath.Base(c.openCorpora), oc.size, oc.sha256)+
 			"), its licence statement as read at pin time: \""+oc.statement+"\"")
 	}
 	if err := writePack(filepath.Join(c.out, idForms), m, map[string][]byte{
@@ -353,7 +359,7 @@ func formsReport(version string, words manifest, st formStats, oc ocResult, scan
 	case !oc.used:
 		fmt.Fprintf(&b, "- **left out**: the licence statement does not read CC BY-SA 3.0 (ruling R0.2: the pack holds OpenRussian's forms alone); it reads: \"%s\"\n", oc.statement)
 	default:
-		fmt.Fprintf(&b, "- dictionary version %s, revision %s; licence statement: \"%s\"\n", oc.version, oc.revision, oc.statement)
+		fmt.Fprintf(&b, "- dictionary version %s, revision %s (%d bytes, sha256 %s); licence statement: \"%s\"\n", oc.version, oc.revision, oc.size, oc.sha256, oc.statement)
 		fmt.Fprintf(&b, "- lemmas read: %d; linked to another lemma (forms filed under it): %d; links read: %d\n", oc.lemmas, oc.linked, oc.links)
 		fmt.Fprintf(&b, "- form rows added: %d; rows OpenRussian gives already (form, lemma and part of speech): %d\n", oc.rows, oc.known)
 		for _, reason := range slices.Sorted(maps.Keys(oc.skipped)) {
@@ -362,4 +368,16 @@ func formsReport(version string, words manifest, st formStats, oc ocResult, scan
 	}
 	fmt.Fprintf(&b, "\n## ru-forms\n\n- %d lines, %d lemmas, %d grammeme lists\n", scanned.Rows, scanned.Lemmas, scanned.TagSets)
 	return b.String()
+}
+
+// fileHash is the size and hex SHA-256 of the file at path.
+func fileHash(path string) (int64, string, error) {
+	f, err := os.Open(path)
+	if err != nil {
+		return 0, "", err
+	}
+	defer f.Close()
+	h := sha256.New()
+	n, err := io.Copy(h, f)
+	return n, hex.EncodeToString(h.Sum(nil)), err
 }

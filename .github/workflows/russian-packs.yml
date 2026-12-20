@@ -3,7 +3,11 @@ name: russian-packs
 # Builds the Russian packs with `go run ./tools/russianpacks build` (#710): ru-words (the language-only words: stress,
 # grammar and inflection tables, no meanings), openrussian-en and openrussian-de (one meaning pack per language pair),
 # all from OpenRussian's published export, cloned at the commit server/tools/russianpacks/pin.json names (the build
-# checks every file's SHA-256 against the pin and the licence text). It uploads the pack folders and the release zips as
+# checks every file's SHA-256 against the pin and the licence text). Then `russianpacks forms` (#716) writes ru-forms,
+# the form index, from ru-words' tables and OpenCorpora's dictionary, downloaded here with its downloads page (the
+# licence statement as read at pin time: OpenCorpora is joined only when it reads CC BY-SA 3.0, ruling R0.2 in
+# docs/sources.md) and the CC BY-SA 3.0 legal code for the pack's LICENSE; the dictionary's size, SHA-256 and revision
+# go into the summary, the report and the pack's ATTRIBUTION.md. It uploads the pack folders and the release zips as
 # workflow artifacts, with the report and the pin lines in the job summary. Nothing is published or committed: a
 # maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull
 # request runs it when labelled `russian-packs`.
@@ -25,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -55,6 +59,22 @@ jobs:
             head -c 2000 "$up/README.md"
             printf '\n```\n'
           } >> "$GITHUB_STEP_SUMMARY"
+      # OpenCorpora publishes its dictionary at a fixed address and refreshes it; what this run read is pinned by its
+      # revision (in the file), size and SHA-256, and the release zip of ru-forms is what remote-packs.tsv pins.
+      - name: Download OpenCorpora's dictionary, its licence statement and the CC BY-SA 3.0 legal code
+        run: |
+          set -euo pipefail
+          oc="$RUNNER_TEMP/opencorpora"
+          mkdir -p "$oc"
+          curl -fsSL --retry 3 -o "$oc/statement.html" 'https://opencorpora.org/?page=downloads'
+          curl -fsSL --retry 3 -o "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2'
+          curl -fsSL --retry 3 -o "$oc/by-sa-3.0.txt" 'https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt'
+          {
+            printf '\n## OpenCorpora\n\n'
+            for f in dict.opcorpora.xml.bz2 statement.html by-sa-3.0.txt; do
+              printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$f" "$(stat -c %s "$oc/$f")" "$(sha256sum "$oc/$f" | cut -d' ' -f1)" "$(date -u +%F)"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
       - name: Build the packs
         working-directory: server
         run: |
@@ -66,13 +86,18 @@ jobs:
           mkdir -p "$RUNNER_TEMP/report"
           mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
+          oc="$RUNNER_TEMP/opencorpora"
+          go run ./tools/russianpacks forms --words "$RUNNER_TEMP/packs/ru-words" --version "$version" --out "$RUNNER_TEMP/packs" \
+            --opencorpora "$oc/dict.opcorpora.xml.bz2" --opencorpora-statement "$oc/statement.html" --by-sa-3 "$oc/by-sa-3.0.txt"
+          mv "$RUNNER_TEMP/packs/REPORT-forms.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-forms.md" >> "$GITHUB_STEP_SUMMARY"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
-          ids="ru-words openrussian-en openrussian-de"
+          ids="ru-words openrussian-en openrussian-de ru-forms"
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

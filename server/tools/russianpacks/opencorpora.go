@@ -33,6 +33,8 @@ const (
 type ocResult struct {
 	used                  bool
 	statement, legalCode  string
+	size                  int64
+	sha256                string
 	version, revision     string
 	lemmas, linked, links int
 	rows, known           int
