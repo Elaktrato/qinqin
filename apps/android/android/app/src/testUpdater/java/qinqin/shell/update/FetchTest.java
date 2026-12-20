@@ -7,10 +7,14 @@ import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
-import com.sun.net.httpserver.HttpServer;
+import java.io.BufferedReader;
 import java.io.File;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.io.OutputStream;
-import java.net.InetSocketAddress;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.security.MessageDigest;
@@ -28,7 +32,7 @@ import org.junit.Test;
  * behind when a download is refused.
  */
 public class FetchTest {
-    private HttpServer server;
+    private ServerSocket server;
     private String base;
     private final List<String> seen = Collections.synchronizedList(new ArrayList<>());
     private final List<String> cookies = Collections.synchronizedList(new ArrayList<>());
@@ -43,47 +47,71 @@ public class FetchTest {
 
     @Before
     public void start() throws Exception {
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.createContext("/", ex -> {
-            String path = ex.getRequestURI().getPath();
-            seen.add(path);
-            String c = ex.getRequestHeaders().getFirst("Cookie");
-            if (c != null) cookies.add(c);
-            agents.add(String.valueOf(ex.getRequestHeaders().getFirst("User-Agent")));
-            byte[] body = new byte[0];
-            int status = 200;
-            if (path.equals("/feed")) {
-                body = "{\"tag_name\":\"v0.15.0\"}".getBytes(StandardCharsets.UTF_8);
-            } else if (path.equals("/big")) {
-                body = new byte[5000];
-            } else if (path.equals("/missing")) {
-                status = 404;
-            } else if (path.equals("/apk")) {
-                body = APK;
-            } else if (path.startsWith("/hop")) {
-                int n = Integer.parseInt(path.substring(4));
-                ex.getResponseHeaders().add("Location", n == 0 ? "/apk" : "/hop" + (n - 1));
-                status = 302;
-            } else if (path.equals("/away")) {
-                ex.getResponseHeaders().add("Location", "http://127.0.0.2:1/apk");
-                status = 302;
-            } else if (path.equals("/relative")) {
-                ex.getResponseHeaders().add("Location", "apk");
-                status = 307;
+        server = new ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"));
+        base = "http://127.0.0.1:" + server.getLocalPort();
+        Thread t = new Thread(() -> {
+            while (!server.isClosed()) {
+                try (Socket s = server.accept()) {
+                    answer(s);
+                } catch (IOException e) {
+                    // closed
+                }
             }
-            ex.sendResponseHeaders(status, body.length == 0 ? -1 : body.length);
-            try (OutputStream o = ex.getResponseBody()) {
-                o.write(body);
-            }
-        });
-        server.start();
-        base = "http://127.0.0.1:" + server.getAddress().getPort();
+        }, "fetch-test-server");
+        t.setDaemon(true);
+        t.start();
         dir = Files.createTempDirectory("qinqin-fetch").toFile();
     }
 
+    /** A plain HTTP/1.1 answer per connection (the Android unit tests have no com.sun.net.httpserver). */
+    private void answer(Socket s) throws IOException {
+        BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.ISO_8859_1));
+        String request = in.readLine();
+        if (request == null) return;
+        String path = request.split(" ")[1];
+        String line;
+        while ((line = in.readLine()) != null && !line.isEmpty()) {
+            int colon = line.indexOf(':');
+            String name = line.substring(0, colon).trim();
+            String value = line.substring(colon + 1).trim();
+            if (name.equalsIgnoreCase("Cookie")) cookies.add(value);
+            if (name.equalsIgnoreCase("User-Agent")) agents.add(value);
+        }
+        seen.add(path);
+        byte[] body = new byte[0];
+        String status = "200 OK";
+        String location = null;
+        if (path.equals("/feed")) {
+            body = "{\"tag_name\":\"v0.15.0\"}".getBytes(StandardCharsets.UTF_8);
+        } else if (path.equals("/big")) {
+            body = new byte[5000];
+        } else if (path.equals("/missing")) {
+            status = "404 Not Found";
+        } else if (path.equals("/apk")) {
+            body = APK;
+        } else if (path.startsWith("/hop")) {
+            int n = Integer.parseInt(path.substring(4));
+            location = n == 0 ? "/apk" : "/hop" + (n - 1);
+            status = "302 Found";
+        } else if (path.equals("/away")) {
+            location = "http://127.0.0.2:1/apk";
+            status = "302 Found";
+        } else if (path.equals("/relative")) {
+            location = "apk";
+            status = "307 Temporary Redirect";
+        }
+        StringBuilder head = new StringBuilder("HTTP/1.1 ").append(status).append("\r\n");
+        if (location != null) head.append("Location: ").append(location).append("\r\n");
+        head.append("Content-Length: ").append(body.length).append("\r\nConnection: close\r\n\r\n");
+        OutputStream o = s.getOutputStream();
+        o.write(head.toString().getBytes(StandardCharsets.ISO_8859_1));
+        o.write(body);
+        o.flush();
+    }
+
     @After
-    public void stop() {
-        server.stop(0);
+    public void stop() throws IOException {
+        server.close();
         File[] left = dir.listFiles();
         if (left != null) for (File f : left) f.delete();
         dir.delete();

@@ -28,14 +28,18 @@ export interface AppUpdateAbout {
 	enabled: boolean;
 }
 
-/** plainNotes: the release notes (Markdown as GitHub shows it) as plain lines, without marks or empty lines. */
+/**
+ * plainNotes: the release notes (Markdown as GitHub shows it) as plain lines, without marks or empty lines. HTML in
+ * the notes is dropped, comments and tags first, then any angle bracket left (the lines are shown as text anyway).
+ */
 export function plainNotes(notes: string): string[] {
 	return notes
-		.replace(/<!--[\s\S]*?-->/g, '')
+		.replace(/<!--[\s\S]*?(?:-->|$)/g, '')
 		.split(/\r?\n/)
 		.map((line) =>
 			line
-				.replace(/<[^>]*>/g, '')
+				.replace(/<[^<>]*>/g, '')
+				.replace(/[<>]/g, '')
 				.replace(/^\s*#{1,6}\s+/, '')
 				.replace(/^\s*[-*+]\s+/, '• ')
 				.replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')

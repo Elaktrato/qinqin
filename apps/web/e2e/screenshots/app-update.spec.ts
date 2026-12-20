@@ -86,7 +86,9 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				await useTheme(learner, t);
 				await prepare(page, learner);
 				await page.goto('/');
-				const region = page.getByRole('region', { name: msg('banners.appUpdate.heading', { version: '0.15.0' }) });
+				const region = page.getByRole('region', {
+					name: msg('banners.appUpdate.heading', { version: '0.15.0' })
+				});
 				await expect(region.getByRole('button', { name: msg('banners.appUpdate.update') })).toBeVisible();
 				await expect(region.getByRole('button', { name: msg('banners.appUpdate.later') })).toBeVisible();
 				await capture(page, t, 'notice', width, region);
@@ -97,7 +99,9 @@ for (const width of Object.keys(WIDTHS) as Width[]) {
 				await prepare(page, learner);
 				await page.goto('/settings?tab=about');
 				const region = page.getByRole('region', { name: msg('pwa.appUpdate.title') });
-				await expect(region.getByRole('switch', { name: new RegExp(msg('pwa.appUpdate.switch')) })).toBeVisible();
+				await expect(
+					region.getByRole('switch', { name: new RegExp(msg('pwa.appUpdate.switch')) })
+				).toBeVisible();
 				await capture(page, t, 'about', width, region);
 			});
 		}

@@ -28,6 +28,7 @@ describe('the release notes as plain text', () => {
 			'• Faster sync.'
 		]);
 		expect(plainNotes('<b>bold</b> and <!-- note --> text\r\n1. first')).toEqual(['bold and text', '1. first']);
+		expect(plainNotes('a <<script>script> b\n<!-- open')).toEqual(['a script b']);
 	});
 
 	it('cuts the excerpt at a line end, or at a word with an ellipsis', () => {
