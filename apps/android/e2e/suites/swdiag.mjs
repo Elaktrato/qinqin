@@ -8,7 +8,7 @@ import { shellRetries } from '../lib.mjs';
 import { sleep } from '../waits.mjs';
 
 const N_ONLINE = Number(process.env.E2E_SWDIAG_ONLINE || 4);
-const N_OFFLINE = Number(process.env.E2E_SWDIAG_OFFLINE || 30);
+const N_OFFLINE = Number(process.env.E2E_SWDIAG_OFFLINE || 40);
 const RELEVANT = /chromium|cr_|qinqin-shell|ServiceWorker|service_worker|embedded_worker|ActivityManager.*qinqin|Capacitor\(|WebView/i;
 
 const deviceNow = () => adb(['shell', 'date', '+%m-%d %H:%M:%S.000'], { soft: true }).trim();
@@ -38,7 +38,30 @@ async function oneStart(ctx, label, i) {
 	let final = first;
 	let finalCdp = cdp;
 	let sw = null;
+	let swDomain = null;
+	let targets = null;
 	if (error) {
+		try {
+			targets = (await (await fetch('http://127.0.0.1:9222/json')).json()).map((t) => `${t.type} ${t.url}`);
+		} catch (e) {
+			targets = String(e.message);
+		}
+		try {
+			const events = [];
+			for (const m of ['ServiceWorker.workerRegistrationUpdated', 'ServiceWorker.workerVersionUpdated', 'ServiceWorker.workerErrorReported'])
+				cdp.on(m, (p) => events.push({ m, p }));
+			await cdp.send('ServiceWorker.enable', {}, 5000);
+			await sleep(1500);
+			swDomain = events;
+		} catch (e) {
+			swDomain = String(e.message);
+		}
+		console.log(`SWDIAG-ERROR targets=${JSON.stringify(targets)} sw=${JSON.stringify(swDomain).slice(0, 3000)}`);
+		const raw = adb(['logcat', '-d', '-v', 'time', '-T', t], { soft: true, timeout: 60_000 })
+			.split('\n')
+			.filter((l) => !/Capacitor\/Console|Capacitor\/Plugin|V\/Capacitor\(|AppsFilter|nativeloader/.test(l))
+			.map((l) => l.slice(0, 240));
+		console.log(`SWDIAG-RAW (${raw.length} lines)\n${raw.slice(0, 600).join('\n')}\nSWDIAG-RAW-END`);
 		cdp.close();
 		// The shell retries after a second: wait for a page that is not the error page.
 		await sleep(4000);
@@ -52,6 +75,7 @@ async function oneStart(ctx, label, i) {
 	const r = {
 		label,
 		i,
+		sinceOfflineMs: ctx.offlineAt ? Date.now() - ctx.offlineAt : null,
 		firstMs,
 		error,
 		firstText: error ? firstText : undefined,
@@ -98,6 +122,7 @@ export async function run(ctx) {
 	});
 	await rec.step('swdiag: go offline', async () => {
 		const off = await ctx.airplaneOn();
+		ctx.offlineAt = Date.now();
 		await ctx.stopServer();
 		await waitFor('offline', async () => (await ctx.cdp.eval('navigator.onLine')) === false, { timeout: 20_000 }).catch(
 			() => null
