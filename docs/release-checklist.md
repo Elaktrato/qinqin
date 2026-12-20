@@ -4,8 +4,9 @@ Two parts: the **server and image** (browser walk-through) and the **Android APK
 `main` after a `release/<version>` branch ([Development](wiki/Development.md#branches-and-releases)); pushing a
 `v*` tag builds the image and creates the GitHub Release as a **draft**. The APK is **not** built in CI: the owner
 builds and signs it on their own machine with `apps/android/scripts/release-local.sh`, uploads it to the draft and
-publishes. The keystore never leaves that machine and no signing secret exists in GitHub. Never put a keystore, a
-password or a secret value in the repository, an issue or a pull request.
+publishes. The keystore never leaves that machine and no Android signing secret exists in GitHub. The one signing
+secret GitHub holds is Mozilla's, for the Firefox add-on (below, "Firefox signing"). Never put a keystore, a password
+or a secret value in the repository, an issue or a pull request.
 
 ## The owner flow in short
 
@@ -26,6 +27,10 @@ password or a secret value in the repository, an issue or a pull request.
 6. Check the draft (image tag, APK, `.sha256`, notes with the signing fingerprint) and **publish** it
    (`gh release edit <tag> --draft=false`, or the button; a hyphenated tag stays a pre-release).
    Do not publish before the APK is attached: a public release without its APK is what the draft avoids.
+7. Publishing starts the `addon-sign` workflow (#754): Mozilla signs the Firefox add-on (unlisted) and the release
+   gets `qinqin-addon-firefox-<version>.xpi`, `updates.json` and a `SHA256SUMS` with the `.xpi`'s line. Firefox
+   installs of the add-on update themselves from it within a day. Pre-releases are never signed. Without the two
+   secrets (below) the job only says so, and the release keeps its unsigned zip.
 
 ## Owner-only prerequisites (before the first APK release)
 
@@ -44,6 +49,26 @@ Full steps: [`docs/superpowers/plans/2026-11-25-android-release-apk.md`](superpo
 - [ ] **Signing fingerprint** (the script prints the SHA-256 of the certificate): after the **first** release commit
   it, as one line, to `apps/android/release-fingerprint.txt` (public; `#` comment lines are allowed). From then on
   the script refuses to produce an APK signed with any other key. Until the file exists the script only warns.
+
+## Firefox signing (once, before the first signed add-on)
+
+Firefox keeps an add-on installed, and updates it, only when Mozilla signed it. The `addon-sign` workflow has
+addons.mozilla.org (AMO) sign the release's Firefox add-on as **unlisted**: it is not public on AMO, it is only
+signed, and the release hosts it (docs/superpowers/plans/2026-12-20-754-addon-updates.md).
+
+- [ ] Sign in to [addons.mozilla.org](https://addons.mozilla.org) with the project's Firefox account (create one if
+  needed) and accept the developer agreement (Tools → Submit a New Add-on asks for it the first time).
+- [ ] Open [Manage API Keys](https://addons.mozilla.org/developers/addon/api/key/) and **Generate new credentials**.
+  The page shows a **JWT issuer** (`user:12345:67`) and a **JWT secret** (shown once; generate new ones if lost).
+- [ ] In the repository: Settings → Secrets and variables → Actions → **New repository secret**, twice:
+  `AMO_JWT_ISSUER` (the JWT issuer) and `AMO_JWT_SECRET` (the JWT secret). Nothing else: no environment, no
+  variable. Only the signing step of `.github/workflows/addon-sign.yml` reads them; pull requests never get them.
+- [ ] The first signed release registers the add-on id `lookup-addon@qinqin` on AMO under that account. The id never
+  changes: Firefox updates an installed add-on only from the same id. Keep the account; a new account cannot sign
+  this id.
+- [ ] If AMO's reviewers ever ask for the source of a signed version, it is the tag's repository and
+  `node scripts/build-extension.mjs --version <version>` (docs/wiki/Browser-Add-on.md, "Building it yourself").
+- [ ] To sign a release published before the secrets existed: Actions → `addon-sign` → its run → **Re-run jobs**.
 
 ## Building the APK locally
 
@@ -160,6 +185,10 @@ aapt2 dump badging qinqin-<version>.apk | grep '^package:'      # versionCode / 
   `version-code.mjs` value. (The script already fails a build where these differ.)
 - [ ] The release lists the image tag, the APK and the `.sha256`, the two add-on zips and `SHA256SUMS`, and the two
   image SBOMs; a tag with a hyphen is a pre-release.
+- [ ] After publishing: the `addon-sign` run is green and the release has `qinqin-addon-firefox-<version>.xpi` and
+  `updates.json`; `curl -sL https://github.com/Elaktrato/qinqin/releases/latest/download/updates.json` names the new
+  version. In Firefox, about:addons → the add-on → **Check for updates** installs it on a profile with the previous
+  signed version.
 - [ ] The image's cosign signature verifies for the tag's digest with the release identity (#450,
   [Verifying the image](wiki/Admin-hardening.md#verifying-the-image)); on the first signed release (v0.11.0) also
   `cosign verify-attestation --type spdxjson` with the same options.
