@@ -218,6 +218,8 @@
 		margin: 0 auto;
 		padding: var(--space-4) 16px var(--space-6);
 		color: var(--text);
+		/* Chromium gives an extension's options page a font of its own (Inter, Arial): the house font, as the panel. */
+		font-family: var(--font-ui);
 	}
 	h1 {
 		font-size: var(--font-size-l);
