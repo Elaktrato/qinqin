@@ -188,3 +188,55 @@ describe('AudioSettings: the device voice in the Android app (#594)', () => {
 		expect(isAvailable).toHaveBeenCalledTimes(4);
 	});
 });
+
+describe('AudioSettings: a Portuguese workspace with only a Brazilian voice (#735, Portuguese plan ruling 8.9)', () => {
+	const win = window as unknown as { Capacitor?: unknown; speechSynthesis?: unknown };
+	const HINT = /No European Portuguese voice on this device/;
+	const voices = (...langs: string[]) => {
+		win.speechSynthesis = {
+			getVoices: () => langs.map((lang) => ({ lang })),
+			addEventListener: () => undefined,
+			removeEventListener: () => undefined
+		};
+	};
+	afterEach(() => {
+		delete win.Capacitor;
+		delete win.speechSynthesis;
+		resetSpeechCache();
+	});
+
+	it('says so in a browser whose only Portuguese voice is Brazilian', async () => {
+		voices('en-GB', 'pt-BR');
+		setup({ language: 'pt' });
+		expect(await screen.findByText(HINT)).toBeTruthy();
+	});
+
+	it('says nothing when a European Portuguese voice is there, or in another language', async () => {
+		voices('pt-BR', 'pt-PT');
+		setup({ language: 'pt' });
+		await screen.findByRole('checkbox', { name: /device voice/i });
+		expect(screen.queryByText(HINT)).toBeNull();
+		cleanup();
+		voices('pt-BR');
+		setup({ language: 'zh' });
+		await screen.findByRole('checkbox', { name: /device voice/i });
+		expect(screen.queryByText(HINT)).toBeNull();
+	});
+
+	it('says when the Android app has no Portuguese voice at all: the device voice stays silent', async () => {
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) => ({ available: lang !== 'pt' }));
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable } } };
+		setup({ language: 'pt' });
+		expect(await screen.findByText(/No Portuguese voice is installed/)).toBeTruthy();
+		expect(screen.queryByText(HINT)).toBeNull();
+	});
+
+	it('says so in the Android app when the engine answers with a Brazilian voice', async () => {
+		const isAvailable = vi.fn(async ({ lang }: { lang: string }) =>
+			lang === 'pt' ? { available: true, tag: 'pt-BR' } : { available: true }
+		);
+		win.Capacitor = { isNativePlatform: () => true, Plugins: { QinqinSpeech: { isAvailable } } };
+		setup({ language: 'pt' });
+		expect(await screen.findByText(HINT)).toBeTruthy();
+	});
+});

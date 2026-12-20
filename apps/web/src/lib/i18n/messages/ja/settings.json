@@ -329,6 +329,7 @@
 	"settings.audio.natural.title": "自然な音声（サーバーで作成）",
 	"settings.audio.natural.unavailableNow": "自然な音声は現在利用できないため、復旧するまで端末の音声で読み上げます。",
 	"settings.audio.title": "音声",
+	"settings.audio.voiceBrazilianOnly": "この端末には欧州ポルトガル語の音声がないため、ブラジル・ポルトガル語の音声で読み上げます。",
 	"settings.audio.voiceMissing": "このスマートフォンには{language}の音声がインストールされていないため、端末の音声では読み上げられません。Androidの音声出力（テキスト読み上げ）の設定で音声パックをインストールしてください（使用中のエンジンを選び、「音声データのインストール」）。",
 	"settings.audio.voiceSettings": "音声出力の設定を開く",
 	"settings.conjugation.intro": "「練習」の活用ドリルで、学習している動詞と形容詞について出題する活用形です。オンにした活用形は、単語ごとにそれぞれのスケジュールで練習します。",

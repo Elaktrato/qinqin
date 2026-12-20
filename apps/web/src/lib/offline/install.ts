@@ -190,7 +190,7 @@ async function install<R extends FileRecord>(
 export function installDictionary(db: OfflineDB, row: OfflineDictionaryRow, deps: InstallDeps): Promise<InstallResult> {
 	return install<DictionaryRecord>(
 		{
-			target: (rev) => ({ kind: 'dictionary', id: row.id, rev }),
+			target: (rev) => ({ kind: 'dictionary', id: row.id, rev, language: row.language }),
 			path: (rev, n) => dictionaryChunkPath(row.id, rev, n),
 			get: () => db.dictionary(row.id),
 			// The catalogue row names the meaning language: a record kept before it learns it here.

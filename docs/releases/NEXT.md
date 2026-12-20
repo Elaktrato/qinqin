@@ -42,6 +42,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **European Portuguese groundwork (#735).** A Portuguese workspace shows the flag of Portugal, and its study text is
+  marked as European Portuguese (`pt-PT`), so the device voice prefers a voice of Portugal; when the device has only a
+  Brazilian voice, that one speaks and Settings → Audio says so. Search in Portuguese ignores accents, the tilde and
+  the cedilla (`cafe` finds café, `acao` ação) and finds a spelling from before the 1990 agreement as today's (`acção`
+  finds ação), on the server and in the offline dictionary. Typed answers on cards take a slip of the accents or an
+  older spelling as right and show the correct spelling, but where the accent makes another word (avô/avó, e/é,
+  a/à, tem/têm) it has to be typed. The Reader lists Project Gutenberg's Portuguese books, marked "Older spelling"
+  (some of them are Brazilian Portuguese, the list says). Setup
+  offers Portuguese, with German meanings as an extra choice, once Portuguese dictionaries are bundled (they follow in
+  later changes). Server admins: the first start adds a search key to every written form (migration 141; Portuguese
+  forms only get one, so it is quick).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox

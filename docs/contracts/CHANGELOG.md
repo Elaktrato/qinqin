@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese: the profile, folding in search and typed answers (contract 233)
+
+- **The `pt` profile** (`languages/profiles.json`, #735): Latin script, no readings, spaces, the plain card kinds,
+  `folding: ["diacritics", "ao1990"]`; `pt-PT` and `pt-BR` resolve to it (a `pt-br` code got the fallback before).
+- **New profile member** `compounds` in every profile: whether an unmatched word of an alphabet is read as a compound
+  of dictionary words (`lookup.Parts`); true everywhere but Portuguese, so every other language behaves as before.
+- **Portuguese folding** (new `languages/diacritics.json`): `strip`, `formFold` (a form's search key), `currentSpellings`
+  (the current spellings of a spelling from before the 1990 agreement).
+- **Portuguese search** (`offline/search.json`, new `pt` cases): `GET /api/search` and the device's search find a form
+  by its key (`cafe` finds café, `acao` ação, `caf` begins café) and, only when the query finds no word, a spelling from
+  before 1990 as today's (`acção` finds ação; `pacto` stays pacto). The server stores each form's key (`forms.fold`,
+  migration 141); the device indexes it with the form's text.
+- **Typed answers** (`cards/typed-answers.json`, new `pt` cases, members `others` and `slip`): a slip of the marks or an
+  older spelling is right with a correction unless it makes another word of the dictionary (`avo` is wrong for avó).
+- **Study text** `lang` of Portuguese is `pt-PT`; the device voice prefers a voice of Portugal.
+- **Project Gutenberg** lists Portuguese works for a Portuguese workspace (`GET /api/library/sources` languages).
+
 ## Russian words and one-pair meaning packs (contract 230)
 
 - **Inflection tables for Russian** (`inflection/tables.json`, #710): declension columns `masculine`, `feminine`,

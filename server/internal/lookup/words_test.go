@@ -113,6 +113,33 @@ func TestWordModeCompounds(t *testing.T) {
 	}
 }
 
+// TestWordModeNoCompoundsInPortuguese (#735): the profile's compounds is off
+// for Portuguese, so a word no entry matches whole stays unmatched instead of
+// being cut into dictionary words (guarda-chuva is not guarda + chuva here;
+// whole hyphenated words and clitics are the Portuguese plan's P3), while the
+// whole word is still found.
+func TestWordModeNoCompoundsInPortuguese(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	importPack(t, sqlDB, pack.Manifest{
+		ID: "pt-test", Name: "pt", Version: "1", Type: "dictionary", Language: "pt",
+		License: "CC0-1.0", Attribution: "test", Format: "json",
+	}, "dictionary.json", `{"entries": [
+	 {"written": "guarda", "kind": "word", "glosses": ["guard"]},
+	 {"written": "chuva", "kind": "word", "glosses": ["rain"]},
+	 {"written": "casa", "kind": "word", "glosses": ["house"]}
+	]}`)
+	s := service(sqlDB)
+	if rs := run(t, s, "pt", "guarda-chuva", 8); len(rs) != 0 {
+		t.Errorf("guarda-chuva at 8 = %v, want nothing (no compound cover in Portuguese)", terms(rs))
+	}
+	if rs := run(t, s, "pt", "guardachuva", 0); len(rs) != 0 {
+		t.Errorf("guardachuva = %v, want nothing", terms(rs))
+	}
+	if rs := run(t, s, "pt", "a casa", 3); len(rs) != 1 || rs[0].Term != "casa" {
+		t.Errorf("casa = %v, want casa", terms(rs))
+	}
+}
+
 // TestWordModeOnlyForAlphabets: Han, kana and Hangul keep the prefix rules,
 // and Chinese and Japanese never read Latin words whole.
 func TestWordModeOnlyForAlphabets(t *testing.T) {

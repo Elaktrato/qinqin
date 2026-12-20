@@ -528,6 +528,8 @@
 	"reader.sources.noSuggestions": "Gerade keine Vorschläge: Der Katalog ist vielleicht noch nicht verfügbar. Versuch es mit der Suche oder schau später wieder vorbei.",
 	"reader.sources.noTexts": "{source} hat keine Texte auf {language}.",
 	"reader.sources.none": "Es sind keine Quellen verfügbar.",
+	"reader.sources.olderSpelling": "Ältere Rechtschreibung",
+	"reader.sources.olderSpellingNote": "Die meisten dieser Bücher verwenden die Rechtschreibung aus der Zeit vor den Reformen von 1911, 1945 und 1990; einige sind in brasilianischem Portugiesisch verfasst.",
 	"reader.sources.open": "Öffnen",
 	"reader.sources.placeholder": "Titel, Autor oder Romaji / Pinyin",
 	"reader.sources.results": "Suchergebnisse",

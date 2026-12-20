@@ -17,6 +17,7 @@ import type { DictionaryRecord, EntryRecord, OfflineDB } from './db';
 import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
+import { currentSpellings, formFold } from '#lib/languages/diacritics.ts';
 import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
 
 export interface OfflineSearchQuery {
@@ -114,6 +115,23 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 				.map((entry) => ({ entry, source: 'written' }))
 		);
 	}
+	// Portuguese (#735): the forms whose key is the query's (cafe finds café, acao ação: formFold), after the spellings;
+	// then, only when nothing was found, the current spellings of a spelling from before 1990 (acção finds ação).
+	const fold = formFold(language, text);
+	if (fold !== '' && out.length < limit) tier(await keyed(db, language, [fold]));
+	const current = currentSpellings(language, text);
+	if (current.length > 0 && out.length === 0) {
+		const folds = [...new Set(current.map((c) => formFold(language, c)).filter((k) => k !== ''))];
+		if (folds.length > 0) tier(await keyed(db, language, folds));
+		else {
+			const found = (await Promise.all(current.map((c) => db.entriesByForm(c)))).flat();
+			tier(
+				found
+					.filter((e) => e.forms.some((f) => current.includes(f.text)))
+					.map((entry) => ({ entry, source: 'written' }))
+			);
+		}
+	}
 	// The written forms the query begins: after the exact readings, before the reading prefixes (the server's order).
 	let prefixPending = writtenPrefixes(language, text).length > 0;
 	const writtenPrefixTier = async () => {
@@ -147,6 +165,18 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 	return out;
 }
 
+/** keyed: the entries with a written form whose key (formFold) is one of keys, as written hits. */
+async function keyed(
+	db: OfflineDB,
+	language: string,
+	keys: readonly string[]
+): Promise<{ entry: EntryRecord; source: string }[]> {
+	const found = (await Promise.all(keys.map((k) => db.entriesByForm(k)))).flat();
+	return found
+		.filter((e) => e.forms.some((f) => keys.includes(formFold(language, f.text))))
+		.map((entry) => ({ entry, source: 'written' }));
+}
+
 /**
  * prefixTier: the entries with a written form one of the query's prefixes begins (writtenPrefixes), by rank, then
  * the shortest such form, then id (the server's writtenPrefixTier); appended to out as the other tiers are. Each
@@ -164,17 +194,21 @@ async function prefixTier(
 ): Promise<void> {
 	const prefixes = writtenPrefixes(language, text);
 	const shortest = new Map<number, { entry: EntryRecord; length: number }>();
-	for (const p of prefixes) {
+	const scan = async (p: string, begins: (form: string) => boolean) => {
 		for (const entry of await db.entriesByFormPrefix(p, TIER_CAP)) {
 			if (!inScope(entry)) continue;
 			for (const f of entry.forms) {
-				if (!f.text.startsWith(p)) continue;
+				if (!begins(f.text)) continue;
 				const length = [...f.text].length;
 				const had = shortest.get(entry.id);
 				if (had === undefined || length < had.length) shortest.set(entry.id, { entry, length });
 			}
 		}
-	}
+	};
+	for (const p of prefixes) await scan(p, (form) => form.startsWith(p));
+	// Portuguese (#735): the forms whose key the query's begins (caf finds café).
+	const fold = formFold(language, text);
+	if (fold !== '') await scan(fold, (form) => formFold(language, form).startsWith(fold));
 	const ranked = [...shortest.values()].sort((a, b) => {
 		const ak = a.entry.uk && a.entry.pri > 0 ? 1 : 0;
 		const bk = b.entry.uk && b.entry.pri > 0 ? 1 : 0;

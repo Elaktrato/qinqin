@@ -221,6 +221,8 @@
 	"reader.shared.removed": "Status after a group admin removed a shared book.",
 	"reader.shared.report": "Button: report a shared book to the moderators (#329's report dialog).",
 	"reader.sources.matchedReading": "<reading> wraps the reading in the study language (romaji, pinyin or kana).",
+	"reader.sources.olderSpelling": "A short note after a book in the Reader's sources list (Project Gutenberg's Portuguese books): the text uses a spelling from before today's rules (the reforms of 1911, 1945 and 1990), so some words look different from what the learner studies.",
+	"reader.sources.olderSpellingNote": "One line above Project Gutenberg's list in a Portuguese workspace: why the books are marked \"Older spelling\", and that some of them are Brazilian, not European, Portuguese (the variety qinqin teaches).",
 	"reader.story.credits": "Credits line at the end of a story text, followed by its words.",
 	"reader.story.failed": "Error when the AI call failed without a more precise reason.",
 	"reader.story.intro": "Intro line of the story page.",
