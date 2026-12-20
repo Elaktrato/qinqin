@@ -383,6 +383,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   CI fails on a route without a description.
 - **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
   that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
+  the server can read, the page threw that answer away and kept **Read the text** off until the device was back
+  online. It now keeps it: the read is offered, and says it needs the server.
 
 ## Security
 

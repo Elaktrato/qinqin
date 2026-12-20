@@ -49,4 +49,32 @@ describe('PhotoLookup', () => {
 		expect(await screen.findByText(t('search.photo.offlineText'))).toBeTruthy();
 		expect(screen.getByRole('button', { name: t('search.photo.read') }).hasAttribute('disabled')).toBe(true);
 	});
+
+	it('keeps the capabilities that were on their way when the connection went (#765)', async () => {
+		// The answer's headers are in; its body is still coming when the browser says it is offline.
+		let finish: () => void = () => undefined;
+		const body = new ReadableStream<Uint8Array>({
+			start(controller) {
+				finish = () => {
+					controller.enqueue(new TextEncoder().encode(JSON.stringify(caps)));
+					controller.close();
+				};
+			}
+		});
+		vi.stubGlobal(
+			'fetch',
+			vi.fn(async () => new Response(body, { status: 200 }))
+		);
+		const ctx = testContext();
+		render(PhotoLookup, { props: { workspaceId: 3, language: 'ja' }, context: ctx.context });
+		await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+		await Promise.resolve();
+		ctx.app.offline.reportNetworkFailure();
+		finish();
+		await choosePhoto();
+		// Reading still needs the server; the read itself says so. The button stays on.
+		expect(await screen.findByText(t('search.photo.offlineNote'))).toBeTruthy();
+		expect(screen.getByRole('button', { name: t('search.photo.read') }).hasAttribute('disabled')).toBe(false);
+		expect(fetch).toHaveBeenCalledTimes(1);
+	});
 });
