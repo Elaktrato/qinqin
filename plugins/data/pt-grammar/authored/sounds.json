@@ -1,0 +1,1910 @@
+{
+  "level": {
+    "id": "sounds"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Reading the IPA in this app",
+      "lesson": {
+        "id": "sounds-ipa",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Reading the IPA: the symbols you will meet",
+        "summary": "Many examples in this app show their Lisbon pronunciation in IPA between slashes. Here you meet the dozen or so special symbols, such as /ɐ/, /ɨ/, /ʃ/, /ʎ/ and the tilde for nasal sounds, and learn to use them together with the voice button.",
+        "pattern": [
+          "weak a → /ɐ/: casa; weak e → /ɨ/: nome; weak o → /u/: filho; open e, o → /ɛ/, /ɔ/: janela, porta",
+          "ch, often x → /ʃ/: chá, peixe; j, g + e/i → /ʒ/: janela, gente; lh → /ʎ/: filho; nh → /ɲ/: vinho",
+          "r → /ɾ/: caro, porta; rr, initial r, r after n/l/s → /ʁ/: carro, rua, honra; ão → /ɐ̃w̃/: pão; ˈ marks stress"
+        ],
+        "body": [
+          "Many examples in this app come with their pronunciation written in IPA, the International Phonetic Alphabet, between slashes: o pão (the bread) is /u ˈpɐ̃w̃/. The IPA shows the sounds of Portugal, as they are said in Lisbon. European Portuguese sounds very different from most Brazilian Portuguese. Many unstressed vowels shrink or vanish. An s or z at the end of a syllable sounds like sh, as it also does in Rio de Janeiro: três (three) /ˈtɾeʃ/. Before b, d, g, j, l, m, n, r, v or z it sounds like the s in measure, as in mesmo (same) /ˈmeʒmu/. When the next word starts with a vowel it sounds like z, as in os amigos (the friends) /uz ɐˈmiɡuʃ/. And an l at the end of a syllable stays a 'dark' l, said with the back of the tongue raised, like the l in English full, where most Brazilians say a w: Portugal /puɾtuˈɡal/. So the readings here will not always match a Brazilian dictionary or video. The IPA is a guide taken from the dictionary; the voice button lets you hear the real word. Use both together.",
+          "Many symbols are ordinary letters, but you will also meet about a dozen new ones. /ɐ/ is the weak a, a short sound like the a in about; you also see it for a stressed a before an m, n or nh that starts the next syllable, as in cama (bed) /ˈkɐmɐ/, and with a tilde in pão. In Lisbon you often also see /ɐ/ for a stressed e before lh, nh, ch or j, as in tenho (I have) /ˈtɐɲu/; many speakers add a light y-glide, so you may hear something like /ˈtɐjɲu/. Not every word does this: velho (old) is /ˈvɛʎu/. You also see /ɐj/ for ei, as in primeiro (first) /pɾiˈmɐjɾu/. /ɨ/ is the weak e, very short and often almost silent, as at the end of nome (name) /ˈnomɨ/. /ɛ/ and /ɔ/ are the open e and o, like the e in bed and the o in British hot: janela (window), porta (door). /e/ and /o/ are the closed e and o: pure, steady vowels, like the start of say and of American go without the glide, as in the o of nome. Watch some ordinary-looking letters too. /u/ is the oo in food, and it is how an unstressed o usually sounds, including the article o (the) and every final -o: o filho (the son) /u ˈfiʎu/. /i/ is the ee in see.",
+          "The other symbols hold a few surprises too. /j/ is not the English j: it is the y in yes, and /w/ is the w in wet, both gliding off another vowel: pai (father) /ˈpaj/, pão /ˈpɐ̃w̃/. /ʃ/ is the sh in shoe, as in chá (tea); it is often written x, as in peixe (fish) /ˈpɐjʃɨ/. /ʒ/ is the s in measure, written j, or g before e and i: janela, gente (people) /ˈʒẽtɨ/. /z/ is the z in zoo, and also a single s between vowels: casa (house) /ˈkazɐ/. /ʎ/ is lh, close to the lli in million: filho (son). /ɲ/ is nh, like the ny in canyon: vinho (wine). A tilde over a vowel means it is nasal, said partly through the nose: pão /ˈpɐ̃w̃/, mãe (mother) /ˈmɐ̃j̃/. The IPA also shows a tilde where the spelling has an m or n that ends the syllable: campo (field) /ˈkɐ̃pu/, bom (good) /ˈbõ/; that m or n is not said as a consonant. The small mark ˈ comes just before the stressed syllable: /ʒɐˈnɛlɐ/.",
+          "Portuguese has two r sounds, and the IPA keeps them apart. /ɾ/ is a quick tap of the tongue, like the tt in American better; it is written with a single r between vowels, after a consonant in the same syllable and at the end of a syllable: caro (expensive) /ˈkaɾu/, três (three) /ˈtɾeʃ/, porta /ˈpɔɾtɐ/. /ʁ/ is a throaty sound made at the back of the mouth, a bit like the French r; it is written rr between vowels, and r at the start of a word or after n, l or s: carro (car) /ˈkaʁu/, rua (street) /ˈʁuɐ/, honra (honour) /ˈõʁɐ/. Some speakers, mostly older people in the north and the countryside, roll this r with the tip of the tongue instead; both are correct. Caro and carro differ only in this one sound, so listen for the tap or the throat, and check for /ɾ/ or /ʁ/ in the reading."
+        ],
+        "examples": [
+          {
+            "id": "sounds-ipa-1",
+            "text": "a porta",
+            "reading": "/ɐ ˈpɔɾtɐ/",
+            "translation": "the door",
+            "focus": "porta",
+            "distractors": [
+              "pórta",
+              "porda"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-2",
+            "text": "o chá",
+            "reading": "/u ˈʃa/",
+            "translation": "the tea",
+            "focus": "chá",
+            "distractors": [
+              "cha",
+              "shá"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-3",
+            "text": "a janela",
+            "reading": "/ɐ ʒɐˈnɛlɐ/",
+            "translation": "the window",
+            "focus": "janela",
+            "distractors": [
+              "janella",
+              "xanela"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-4",
+            "text": "o filho",
+            "reading": "/u ˈfiʎu/",
+            "translation": "the son",
+            "focus": "filho",
+            "distractors": [
+              "filio",
+              "fillo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-5",
+            "text": "o vinho",
+            "reading": "/u ˈviɲu/",
+            "translation": "the wine",
+            "focus": "vinho",
+            "distractors": [
+              "vino",
+              "vinio"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-6",
+            "text": "o pão",
+            "reading": "/u ˈpɐ̃w̃/",
+            "translation": "the bread",
+            "focus": "pão",
+            "distractors": [
+              "pao",
+              "pãu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-7",
+            "text": "o nome",
+            "reading": "/u ˈnomɨ/",
+            "translation": "the name",
+            "focus": "nome",
+            "distractors": [
+              "nom",
+              "nomi"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-ipa-8",
+            "text": "o carro",
+            "reading": "/u ˈkaʁu/",
+            "translation": "the car",
+            "focus": "carro",
+            "distractors": [
+              "caro",
+              "carru"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Where the stress falls, and the written accents",
+      "lesson": {
+        "id": "sounds-stress",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Where the stress falls, and the written accents",
+        "summary": "Almost every Portuguese word of two or more syllables has one stressed syllable, and the spelling tells you which one. You learn the two basic rules and how a written accent marks a stress that breaks them, as in café and médico.",
+        "pattern": [
+          "ends in -a, -e, -o (+ -s), -am, -em, -ens → stress on the next-to-last syllable: casa, livros, falam, homens",
+          "ends in -i, -u, -im, -um, -om, -ã, -ão or their plurals, or in -r, -l, -z → last syllable: falar, aqui, aviões",
+          "accent → stressed vowel, usually against the rules: café, médico, ténis; á é ó open (not -ém: também), â ê ô closed"
+        ],
+        "body": [
+          "Almost every Portuguese word of two or more syllables has one stressed syllable, said louder and longer than the others; only a few little grammar words, such as para (for), have none. In European Portuguese this matters even more than in English, because the vowels around the stress become weak or almost disappear. The good news: the spelling tells you where the stress is. Words that end in a, e or o, with or without an s, and words that end in -am, -em or -ens, are stressed on the next-to-last syllable: casa (house) /ˈkazɐ/, livros (books) /ˈlivɾuʃ/, falam (they speak) /ˈfalɐ̃w̃/, homens (men) /ˈɔmɐ̃j̃ʃ/. Notice that -am at the end of falam sounds like ão, but it is not stressed.",
+          "Words that end in r, l or z, in i or u with or without an s, or in -im, -um, -om, -ã or -ão and their plurals such as -ins, -uns, -ons, -ãs, -ãos, -ães or -ões, are stressed on the last syllable (-am, -em and -ens, above, are the nasal endings that are not): falar (to speak) /fɐˈlaɾ/, papel (paper) /pɐˈpɛl/, feliz (happy) /fɨˈliʃ/, aqui (here) /ɐˈki/, irmã (sister) /iɾˈmɐ̃/, avião (plane) /ɐviˈɐ̃w̃/, aviões (planes) /ɐviˈõj̃ʃ/. Words in r or z make their plural with -es, so the plural follows the first rule: flores (flowers) /ˈfloɾɨʃ/, felizes (happy) /fɨˈlizɨʃ/. When a word breaks these rules, it gets a written accent on the stressed vowel: café (coffee) /kɐˈfɛ/, médico (doctor) /ˈmɛdiku/, lâmpada (light bulb) /ˈlɐ̃pɐdɐ/, and ténis (tennis) /ˈtɛniʃ/, which ends in -is and would otherwise be stressed on the last syllable. Every word stressed on the third syllable from the end carries a written accent, as médico and lâmpada show. The acute accent (á, é, ó) also shows an open vowel, and the circumflex (â, ê, ô) a closed one. In Portugal you write ténis with an acute because the e is open; in Brazil it is written with a circumflex.",
+          "There is one common exception to the open acute: in the endings -ém and -éns the acute only marks the stress, and the sound is the nasal /ɐ̃j̃/: também (also) /tɐ̃ˈbɐ̃j̃/, parabéns (congratulations) /pɐɾɐˈbɐ̃j̃ʃ/. Short one-syllable words that end in a, e or o (with or without s) and are said with stress also take an accent: chá (tea), pé (foot), só (only), nós (we), é (is). An acute on i or u shows that it is a syllable of its own, not part of a diphthong: país (country) /pɐˈiʃ/, but pais (parents) /ˈpajʃ/; saúde (health) /sɐˈudɨ/. An accent can even mark an open vowel where the stress follows the rule, as in falámos (we spoke) in the next lesson. The tilde shows a nasal vowel. A word ending in -ã or -ão follows the rule above and is stressed on that last syllable, as irmã and avião are. So órfão (orphan) and órgão (organ), which are stressed on the first syllable, need an acute as well.",
+          "A missing accent can change the word. Esta (this) has no accent, so it follows the rule: the stress is on the first syllable, /ˈɛʃtɐ/. Está (is) carries an accent because its stress is on the last syllable, /ɨʃˈta/, as in o livro está aqui (the book is here). So for this pair: when you hear the stress at the end, write está; when it falls on the first syllable, write esta. Listen to the vowels too: in esta the stressed e is open, /ɛ/; in está the first e is the weak /ɨ/ and almost disappears, so está can sound like shta."
+        ],
+        "examples": [
+          {
+            "id": "sounds-stress-1",
+            "text": "Eles falam.",
+            "reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+            "translation": "They speak.",
+            "focus": "falam",
+            "distractors": [
+              "falão",
+              "fálam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-2",
+            "text": "falar",
+            "reading": "/fɐˈlaɾ/",
+            "translation": "to speak",
+            "focus": "falar",
+            "distractors": [
+              "falár",
+              "falá"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-3",
+            "text": "o papel",
+            "reading": "/u pɐˈpɛl/",
+            "translation": "the paper",
+            "focus": "papel",
+            "distractors": [
+              "papél",
+              "papeu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-4",
+            "text": "o café",
+            "reading": "/u kɐˈfɛ/",
+            "translation": "the coffee",
+            "focus": "café",
+            "distractors": [
+              "cafe",
+              "cafê"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-5",
+            "text": "o médico",
+            "reading": "/u ˈmɛdiku/",
+            "translation": "the doctor",
+            "focus": "médico",
+            "distractors": [
+              "medíco",
+              "médicu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-6",
+            "text": "o avião",
+            "reading": "/u ɐviˈɐ̃w̃/",
+            "translation": "the plane",
+            "focus": "avião",
+            "distractors": [
+              "aviao",
+              "aviãu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-stress-7",
+            "text": "esta casa",
+            "reading": "/ˈɛʃtɐ ˈkazɐ/",
+            "translation": "this house",
+            "focus": "esta",
+            "distractors": [
+              "está",
+              "ésta"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Stressed and weak a: /a/ and /ɐ/",
+      "lesson": {
+        "id": "sounds-weak-a",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Stressed and weak a: /a/ and /ɐ/",
+        "summary": "A stressed a is open, like the a in father; an unstressed a is the weak /ɐ/, like the a in about. In casa you hear both, and before an m, n or nh that starts the next syllable, even a stressed a becomes /ɐ/.",
+        "pattern": [
+          "stressed a → /a/: casa, batata, falar",
+          "unstressed a and the article a → /ɐ/: casa, a mesa (but /a/ in almoço, ação)",
+          "stressed a before m, n or nh + vowel → /ɐ/: cama, ano, banho; à → /a/: à porta"
+        ],
+        "body": [
+          "In English the letter a has many sounds, and English speakers tend to give every Portuguese a the same full sound. Portuguese is more regular. When a is stressed, it is open and clear, like the a in father but shorter: /a/. When it is not stressed, it usually becomes the weak /ɐ/, a short relaxed sound like the a in about or the u in cup. Casa (house) /ˈkazɐ/ has both: an open a, then a weak one. Batata (potato) /bɐˈtatɐ/ has three a's, but only the middle one is open. The article a (the) is always weak: a casa /ɐ ˈkazɐ/. A few unstressed a's stay open, and the IPA shows them: before an l that ends the syllable, as in almoço (lunch) /alˈmosu/, and in some words that lost a silent c or p in the 1990 spelling, such as ação (action) /aˈsɐ̃w̃/.",
+          "When m, n or nh starts the next syllable, even a stressed a closes to /ɐ/: cama (bed) /ˈkɐmɐ/, ano (year) /ˈɐnu/, banana /bɐˈnɐnɐ/, banho (bath) /ˈbɐɲu/. In the north of Portugal many speakers keep an open /a/ here; the readings in this app follow Lisbon. Before an m or n that ends the syllable, the a is nasal instead: campo (field) /ˈkɐ̃pu/. When a stressed a before m, n or nh needs a written accent, it takes a circumflex, because it is this same /ɐ/: câmara (camera; also the town council) /ˈkɐmɐɾɐ/. An acute accent there tells you the a is open, as in the past tense -ámos below. The grave accent of à marks an a that stays open without stress. It appears when a (to) and a (the) join: à porta (at the door) /a ˈpɔɾtɐ/. If you also speak Spanish, take care: Spanish has one clear a everywhere, and carrying it over makes your Portuguese sound too heavy. Brazilian Portuguese, like Spanish, often keeps an unstressed a before the stress open; in Portugal it is weak.",
+          "This difference can change the meaning of a verb. In the present, falamos (we speak) has the closed /ɐ/ before the m: /fɐˈlɐmuʃ/. In the past, falámos (we spoke) has an open /a/: /fɐˈlamuʃ/, and in Portugal you write an acute accent to show it (in Brazil both are written falamos). Every regular -ar verb has the same pair, such as moramos (we live) and morámos (we lived). Listen for the closed /ɐ/ or the open /a/ in the middle, and add the accent only when it is open. Many speakers in the north of Portugal say an open /a/ in both forms, just as they do in cama; you hear the difference mainly from Lisbon and the south, but everyone spells it the same way."
+        ],
+        "examples": [
+          {
+            "id": "sounds-weak-a-1",
+            "text": "a casa",
+            "reading": "/ɐ ˈkazɐ/",
+            "translation": "the house",
+            "focus": "casa",
+            "distractors": [
+              "caza",
+              "cása"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-2",
+            "text": "a batata",
+            "reading": "/ɐ bɐˈtatɐ/",
+            "translation": "the potato",
+            "focus": "batata",
+            "distractors": [
+              "bátata",
+              "batáta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-3",
+            "text": "a cama",
+            "reading": "/ɐ ˈkɐmɐ/",
+            "translation": "the bed",
+            "focus": "cama",
+            "distractors": [
+              "câma",
+              "cáma"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-4",
+            "text": "o ano",
+            "reading": "/u ˈɐnu/",
+            "translation": "the year",
+            "focus": "ano",
+            "distractors": [
+              "âno",
+              "anno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-5",
+            "text": "Estou à porta.",
+            "reading": "/ɨʃˈto a ˈpɔɾtɐ/",
+            "translation": "I'm at the door.",
+            "focus": "à",
+            "distractors": [
+              "a",
+              "á"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-6",
+            "text": "Nós falamos português.",
+            "reading": "/ˈnɔʃ fɐˈlɐmuʃ puɾtuˈɡeʃ/",
+            "translation": "We speak Portuguese.",
+            "focus": "falamos",
+            "distractors": [
+              "falámos",
+              "falâmos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-a-7",
+            "text": "Ontem falámos muito.",
+            "reading": "/ˈõtɐ̃j̃ fɐˈlamuʒ ˈmũj̃tu/",
+            "translation": "We talked a lot yesterday.",
+            "focus": "falámos",
+            "distractors": [
+              "falâmos",
+              "fálamos"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "The weak e: /ɨ/ or nothing",
+      "lesson": {
+        "id": "sounds-weak-e",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "The weak e: /ɨ/ or nothing",
+        "summary": "In Portugal an unstressed e is a very short /ɨ/ that often almost disappears, so pequeno can sound like pquenu. The little word e (and) is different: it sounds like /i/.",
+        "pattern": [
+          "unstressed e → /ɨ/ or nothing: pequeno, telefone, semana, de, que; before a vowel → /i/: teatro",
+          "weak initial e: es- → /ɨ/: estar; ex- + consonant → /ɐjʃ/: explicar; en-, em- + consonant → /ẽ/: entrar; others /i/",
+          "e (and) → /i/: pai e mãe; é (is) → /ɛ/: a Rita é fixe"
+        ],
+        "body": [
+          "This is the sound that makes European Portuguese hard to follow at first. When e is not stressed, it does not sound like the e in bed. It becomes /ɨ/, a very short vowel with the tongue high in the middle of the mouth and the lips spread, a bit like the e in roses said quickly. Often it almost disappears, especially at the end of a word and between consonants: pequeno (small) /pɨˈkenu/ often sounds like pquenu, and telefone (telephone) /tɨlɨˈfɔnɨ/ like tlfon. The little words de (of), que (that, what) and se (if) are /dɨ/, /kɨ/ and /sɨ/, said so lightly that they seem to stick to the next word.",
+          "Because so many vowels shrink, a Portuguese word can sound much shorter than it looks, and this is the main reason European Portuguese sounds so different from Brazilian Portuguese. In Brazil an unstressed e is a clear /i/ or /e/, so pequeno keeps all its vowels. In Portugal, trust the spelling: the e is written even when you can barely hear it. English speakers often add a full vowel (and if you know Spanish, don't use its clear e); keep it short and soft instead. At the start of a word, a weak e before s is a faint /ɨ/: estar (to be) /ɨʃˈtaɾ/ sounds almost like shtar, and escola (school) /ɨʃˈkɔlɐ/ like shkola (a stressed e keeps its full sound: esta /ˈɛʃtɐ/, este /ˈeʃtɨ/). When a word starts with ex followed by a consonant, Lisbon speakers say /ɐjʃ/: explicar (to explain) /ɐjʃpliˈkaɾ/. Any other weak e at the very start of a word is /i/: educado (polite) /iduˈkadu/, except before an m or n that ends the syllable, where it is a nasal /ẽ/: entrar (to come in) /ẽˈtɾaɾ/. A weak e before another vowel is /i/ too: teatro (theatre) /tiˈatɾu/. And a few words that lost a silent c or p in the 1990 spelling keep an open /ɛ/: receção (reception) /ʁɨsɛˈsɐ̃w̃/.",
+          "Two short words look almost the same but sound quite different. The word e (and) does not shrink: like the weak e at the start of educado, it is /i/, like the ee in see but short: pai e mãe (father and mother) /ˈpaj i ˈmɐ̃j̃/. The word é (is) has an acute accent and is an open, stressed /ɛ/, like the e in bed: a Rita é fixe (Rita is cool) /ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/. If you hear /i/ between two words, write e; if you hear an open /ɛ/, write é. And notice the weak e at the end of fixe."
+        ],
+        "examples": [
+          {
+            "id": "sounds-weak-e-1",
+            "text": "pequeno",
+            "reading": "/pɨˈkenu/",
+            "translation": "small",
+            "focus": "pequeno",
+            "distractors": [
+              "piqueno",
+              "pqueno"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-2",
+            "text": "o telefone",
+            "reading": "/u tɨlɨˈfɔnɨ/",
+            "translation": "the telephone",
+            "focus": "telefone",
+            "distractors": [
+              "telefon",
+              "telifone"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-3",
+            "text": "a semana",
+            "reading": "/ɐ sɨˈmɐnɐ/",
+            "translation": "the week",
+            "focus": "semana",
+            "distractors": [
+              "simana",
+              "smana"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-4",
+            "text": "Que bom!",
+            "reading": "/kɨ ˈbõ/",
+            "translation": "How nice!",
+            "focus": "Que",
+            "distractors": [
+              "Qui",
+              "Ke"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-5",
+            "text": "estar",
+            "reading": "/ɨʃˈtaɾ/",
+            "translation": "to be",
+            "focus": "estar",
+            "distractors": [
+              "star",
+              "istar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-6",
+            "text": "pai e filho",
+            "reading": "/ˈpaj i ˈfiʎu/",
+            "translation": "father and son",
+            "focus": "e",
+            "distractors": [
+              "i",
+              "é"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-e-7",
+            "text": "A Rita é fixe.",
+            "reading": "/ɐ ˈʁitɐ ˈɛ ˈfiʃɨ/",
+            "translation": "Rita is cool.",
+            "focus": "é",
+            "distractors": [
+              "e",
+              "ê"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Unstressed o: /u/",
+      "lesson": {
+        "id": "sounds-weak-o",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Unstressed o: a short /u/",
+        "summary": "When an o is not stressed, you usually hear a short /u/, like the oo in 'book'. You hear it most at the end of words (livro, obrigado) and in the little word o (the), but you always write o.",
+        "pattern": [
+          "final unstressed o → /u/: livro, gato, Porto, obrigado (a stressed final o keeps its vowel: avô, avó, só)",
+          "o, os, do, no (little words) → /u/, /uʃ/, /du/, /nu/",
+          "unstressed o inside a word → /u/ most often: comer, bonito, dormir"
+        ],
+        "body": [
+          "In European Portuguese, an o that is not stressed usually becomes a short, weak /u/, like the oo in 'book', but quicker. You hear it most clearly at the end of words: livro (book) /ˈlivɾu/, gato (cat) /ˈɡatu/, Porto /ˈpoɾtu/. The little words o (the), os (the, plural), do (of the, from the) and no (in the, on the) are said /u/, /uʃ/, /du/ and /nu/, so o livro sounds roughly like 'oo LEEV-roo'. Before a vowel, the s of os links to the next word as /z/: os amigos /uz‿ɐˈmiɡuʃ/. Before b, d, g, j, l, m, n, r, v or z it sounds /ʒ/, like the s in 'pleasure': os livros /uʒ ˈlivɾuʃ/. Before p, t, f or a c said /k/, it stays /ʃ/. The same goes for the s of as and for any s at the end of a word. English and Spanish speakers tend to say a full, round 'oh' here, and that sounds foreign at once. When you write, though, the letter stays o: never write livru or gatu. In Brazil a final o also sounds like /u/, but inside words Brazilians keep more of the o; in Portugal the vowels shrink much more, and this app teaches the sounds of Portugal.",
+          "Inside a word, an unstressed o is also /u/ most of the time: comer (to eat) /kuˈmeɾ/, bonito (pretty) /buˈnitu/, dormir (to sleep) /duɾˈmiɾ/. Some words keep a fuller, open /ɔ/ (like the o in 'hot' in British English) even without stress. This happens above all at the very start of a word, where an unstressed o is hardly ever /u/: hotel /ɔˈtɛl/ (the h is silent), ocupado (busy) /ɔkuˈpadu/, obrigado (thank you). It also often happens before an l that ends a syllable, as in voltar (to come back) /vɔlˈtaɾ/. In Lisbon, obrigado is normally /ɔbɾiˈɡadu/, and in quick, casual speech the first vowel can almost vanish. A few words that start with o have a closed /o/ instead, such as olhar (to look) /oˈʎaɾ/; you learn these one by one. In the spelling ou, an unstressed o is a closed /o/, not /u/: ouvir (to hear) /oˈviɾ/, outubro (October) /oˈtubɾu/. When the o is stressed, it can be closed /o/ (avô, todo) or open /ɔ/ (avó, porta): that comes in the next lesson.",
+          "Thank you agrees with the person who says it. A man says obrigado /ɔbɾiˈɡadu/; a woman says obrigada /ɔbɾiˈɡadɐ/. Because a final o is /u/ and a final a is the weak /ɐ/ (like the a in 'about', from the lesson on a), the whole difference is the last vowel: 'oo' or 'uh'. Listen to the end of the word, and write o for the /u/ sound. Notice the first o too: both words begin with the open /ɔ/ you met above, not /u/, but the letter is a plain o with no accent, so never write ubrigado or óbrigado."
+        ],
+        "examples": [
+          {
+            "id": "sounds-weak-o-1",
+            "text": "o livro",
+            "reading": "/u ˈlivɾu/",
+            "translation": "the book",
+            "focus": "livro",
+            "distractors": [
+              "livru",
+              "libro"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-2",
+            "text": "os amigos",
+            "reading": "/uz‿ɐˈmiɡuʃ/",
+            "translation": "the friends",
+            "focus": "amigos",
+            "distractors": [
+              "amigus",
+              "amigosh"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-3",
+            "text": "do Porto",
+            "reading": "/du ˈpoɾtu/",
+            "translation": "from Porto; of Porto",
+            "focus": "Porto",
+            "distractors": [
+              "Portu",
+              "Purto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-4",
+            "text": "bonito",
+            "reading": "/buˈnitu/",
+            "translation": "pretty, nice-looking",
+            "focus": "bonito",
+            "distractors": [
+              "bunito",
+              "bonitu",
+              "boneeto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-5",
+            "text": "comer",
+            "reading": "/kuˈmeɾ/",
+            "translation": "to eat",
+            "focus": "comer",
+            "distractors": [
+              "cumer",
+              "kumer"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-8",
+            "text": "dormir",
+            "reading": "/duɾˈmiɾ/",
+            "translation": "to sleep",
+            "focus": "dormir",
+            "distractors": [
+              "durmir",
+              "dormer",
+              "dorrmir"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-7",
+            "text": "obrigado",
+            "reading": "/ɔbɾiˈɡadu/",
+            "translation": "thank you (said by a man)",
+            "focus": "obrigado",
+            "distractors": [
+              "obrigadu",
+              "obrigada",
+              "óbrigado",
+              "ubrigado"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-weak-o-9",
+            "text": "obrigada",
+            "reading": "/ɔbɾiˈɡadɐ/",
+            "translation": "thank you (said by a woman)",
+            "focus": "obrigada",
+            "distractors": [
+              "obrigado",
+              "ubrigada",
+              "obrigadã"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Open and closed e and o",
+      "lesson": {
+        "id": "sounds-open-closed",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Open and closed e and o",
+        "summary": "A stressed e or o can be open (/ɛ/, /ɔ/) or closed (/e/, /o/). An acute accent (é, ó) shows an open vowel and a circumflex (ê, ô) a closed one, except before a final m or ns (também); with no accent, you learn the vowel with the word.",
+        "pattern": [
+          "é, ó → open /ɛ/, /ɔ/: pé, café, avó, só (but final -ém, -éns are nasal: também, parabéns)",
+          "ê, ô → closed /e/, /o/: três, avô, pôr, português (but final -êm is nasal: têm)",
+          "no accent → learn the word: porta /ɔ/, todo /o/; novo /o/ but nova /ɔ/"
+        ],
+        "body": [
+          "In a stressed syllable, e and o each have two main sounds. The open ones are said with the mouth wider: /ɛ/ like the e in 'bed', and /ɔ/ like the o in 'hot' in British English, but with the lips a little more rounded. The closed ones are said with the mouth less open: /e/ like the start of 'they', and /o/ like the o in 'go' said without any w at the end, as in Scottish English. Keep the closed ones pure: English speakers slide into a y or w (they, go), and Portuguese does not. Spanish has only one e and one o, so Spanish speakers often hear no difference at first. Remember that all this is about stressed syllables: unstressed e and o usually become weak (/ɨ/ and /u/), as you saw in the last two lessons. One more Lisbon sound to know: before lh, nh, ch or j (and x or g when they sound like ch or j), a stressed closed e usually sounds like /ɐ/, the 'uh' of 'about', often with a light y glide after it: tenho (I have) /ˈtɐɲu/, espelho (mirror) /ɨʃˈpɐʎu/, vejo (I see) /ˈvɐʒu/. An open e stays open: velho (old) /ˈvɛʎu/. In much of the north, including Porto, you hear /e/ in these words.",
+          "The accents help. An acute accent (é, ó) marks a stressed open vowel: pé (foot) /ˈpɛ/, café (coffee) /kɐˈfɛ/, avó (grandmother) /ɐˈvɔ/, só (only) /ˈsɔ/. A circumflex (ê, ô) marks a stressed closed vowel: três (three) /ˈtɾeʃ/, avô (grandfather) /ɐˈvo/, pôr (to put) /ˈpoɾ/ (the circumflex also tells it apart from por, 'by, for', said /puɾ/), português (Portuguese) /puɾtuˈɡeʃ/. One exception: before a final m or ns, the accent does not show an open or closed vowel, because the vowel is a nasal diphthong. In também and parabéns the accent marks the stress; in têm (they have) the circumflex tells the plural apart from tem (has) (see the lesson on nasal diphthongs). Most words have no accent, and then you learn the vowel together with the word: porta (door) /ˈpɔɾtɐ/ and festa (party) /ˈfɛʃtɐ/ are open; todo (all) /ˈtodu/ and mesa (table) /ˈmezɐ/ are closed. Two words can even share a spelling: sede /ˈsedɨ/ (thirst) and sede /ˈsɛdɨ/ (seat, head office). The vowel can also change inside one word family: novo (new) /ˈnovu/ is closed, but nova and novos /ˈnɔvɐ/, /ˈnɔvuʃ/ are open; o olho (the eye) /u ˈoʎu/ is closed, but eu olho (I look) /ˈew ˈɔʎu/ is open. Portugal and Brazil sometimes accent the same word differently, because the vowel is open in Portugal: ténis, género, António (Brazilian tênis, gênero, Antônio). Write the Portuguese forms.",
+          "The pair to know is avô and avó. Avô (grandfather) /ɐˈvo/ ends in a closed, rounded /o/; avó (grandmother) /ɐˈvɔ/ ends in an open /ɔ/ with the mouth wider. Think of the circumflex as a little roof that closes the vowel, and the acute as a line that opens it. The article helps too: o avô, a avó. In normal speech the two a's of a avó run together into one open a, as in the contraction à, so you hear /aˈvɔ/. In the plural, though, os avós means 'the grandparents' (os avôs is only 'the grandfathers'). In the exercise, listen to the last vowel: a tight, rounded 'oh' means ô, a wide o as in British 'hot' means ó."
+        ],
+        "examples": [
+          {
+            "id": "sounds-open-closed-1",
+            "text": "o café",
+            "reading": "/u kɐˈfɛ/",
+            "translation": "the coffee; the café",
+            "focus": "café",
+            "distractors": [
+              "cafe",
+              "cafê",
+              "kafé"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-2",
+            "text": "a avó",
+            "reading": "/ɐ ɐˈvɔ/",
+            "translation": "the grandmother",
+            "focus": "avó",
+            "distractors": [
+              "avô",
+              "ávo",
+              "abó"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-3",
+            "text": "o avô",
+            "reading": "/u ɐˈvo/",
+            "translation": "the grandfather",
+            "focus": "avô",
+            "distractors": [
+              "avó",
+              "avou",
+              "abô"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-4",
+            "text": "três",
+            "reading": "/ˈtɾeʃ/",
+            "translation": "three",
+            "focus": "três",
+            "distractors": [
+              "tres",
+              "trés",
+              "tresh"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-5",
+            "text": "a porta",
+            "reading": "/ɐ ˈpɔɾtɐ/",
+            "translation": "the door",
+            "focus": "porta",
+            "distractors": [
+              "pórta",
+              "purta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-6",
+            "text": "a casa nova",
+            "reading": "/ɐ ˈkazɐ ˈnɔvɐ/",
+            "translation": "the new house",
+            "focus": "nova",
+            "distractors": [
+              "nóva",
+              "nouva"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-7",
+            "text": "o português",
+            "reading": "/u puɾtuˈɡeʃ/",
+            "translation": "Portuguese (the language); the Portuguese man",
+            "focus": "português",
+            "distractors": [
+              "portugues",
+              "portugués",
+              "portuguêsh"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-open-closed-8",
+            "text": "a mesa",
+            "reading": "/ɐ ˈmezɐ/",
+            "translation": "the table",
+            "focus": "mesa",
+            "distractors": [
+              "mésa",
+              "mêsa",
+              "meza"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Nasal vowels",
+      "lesson": {
+        "id": "sounds-nasal",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Nasal vowels: am, em, im, om, um and ã",
+        "summary": "When m or n ends a syllable, the vowel before it is said through the nose and the m or n is not said as a full consonant: campo, tempo, sim, bom, um. The tilde in ã also marks a nasal vowel; final -am, -em and -ens are different (next lesson).",
+        "pattern": [
+          "am, an before a consonant, and ã → /ɐ̃/: campo, branco, irmã, lã",
+          "em, en → /ẽ/ and im, in → /ĩ/ before a consonant; final -im → /ĩ/: tempo, cinco, sim (final -em, -ens: next lesson)",
+          "om, on, um, un before a consonant, and final -om, -um → /õ/, /ũ/: onde, mundo, bom, um"
+        ],
+        "body": [
+          "A nasal vowel is said with air going out through the nose as well as the mouth. You may know nasal vowels from French (bon), but the Portuguese ones are said with the mouth a little more closed. Portuguese writes a nasal vowel with an m or n after it in the same syllable: campo (countryside, field) /ˈkɐ̃pu/, tempo (weather, time) /ˈtẽpu/, sim (yes) /ˈsĩ/, bom (good) /ˈbõ/, um (one, a) /ˈũ/. In the IPA, the little wave above the vowel (the tilde) shows that it is nasal: /ɐ̃ ẽ ĩ õ ũ/. The spelling rule is simple: m before p and b and at the end of a word (campo, sim), n before other consonants (branco (white), cinco (five), onde (where), mundo (world)), so the plural of bom is bons, and of um is uns. Two endings are different: a final -am, -em or -ens is a nasal diphthong (falam, bem, homens), which comes in the next lesson; and a nasal a at the end of a word is written ã, not am: irmã, lã.",
+          "The most important point: the m or n is not pronounced as a full consonant. English and Spanish speakers tend to close their lips at the end of sim and bom, or to say a clear n in words like pensar (to think) and inverno (winter), and that sounds wrong. Instead, keep the mouth open and let the vowel go into the nose: sim is just one nasal /ĩ/, with no m at the end. Before p, b, t, d, or a c or g said /k/ or /ɡ/ (campo, onde, cinco), a very short m or n sound may slip in as your mouth moves on to the next consonant; that is normal, as long as the vowel itself is already nasal. Note also that am and an sound /ɐ̃/, a short 'uh' through the nose, not an open 'ah'. The letter ã, with a tilde, is the same /ɐ̃/: irmã (sister) /iɾˈmɐ̃/, lã (wool) /ˈlɐ̃/, amanhã (tomorrow). Between two vowels, though, m and n begin the next syllable and are ordinary consonants: cama (bed) /ˈkɐmɐ/, ano (year) /ˈɐnu/. In Lisbon, the stressed a before them is the closed /ɐ/, perhaps a little nasal, but you clearly hear a real m or n after it. Compare campo /ˈkɐ̃pu/ and cama /ˈkɐmɐ/. One exception to know early: Portugal writes the past tense falámos (we spoke) with an accent and an open a, /fɐˈlamuʃ/, to tell it apart from the present falamos (we speak), /fɐˈlɐmuʃ/. In Brazil both are written falamos.",
+          "Watch the little mark on a final a. Lá (there) /ˈla/ has an acute accent: an open, bright a, said only through the mouth. Lã (wool) /ˈlɐ̃/ has a tilde: a closed 'uh' said through the nose. When a word ends in a stressed a, write ã if you hear the nose and á if you hear a wide, clear a. Inside a word, before a consonant, a nasal a is normally written am or an, not ã: campo, branco. The plural keeps the tilde: irmã → irmãs, maçã (apple) → maçãs."
+        ],
+        "examples": [
+          {
+            "id": "sounds-nasal-1",
+            "text": "o campo",
+            "reading": "/u ˈkɐ̃pu/",
+            "translation": "the countryside; the field",
+            "focus": "campo",
+            "distractors": [
+              "canpo",
+              "campu",
+              "cãpo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-2",
+            "text": "o tempo",
+            "reading": "/u ˈtẽpu/",
+            "translation": "the weather; time",
+            "focus": "tempo",
+            "distractors": [
+              "tenpo",
+              "tempu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-3",
+            "text": "sim",
+            "reading": "/ˈsĩ/",
+            "translation": "yes",
+            "focus": "sim",
+            "distractors": [
+              "sin",
+              "cim"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-4",
+            "text": "bom dia",
+            "reading": "/bõ ˈdiɐ/",
+            "translation": "good morning",
+            "focus": "bom",
+            "distractors": [
+              "bon",
+              "bõ"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-5",
+            "text": "cinco",
+            "reading": "/ˈsĩku/",
+            "translation": "five",
+            "focus": "cinco",
+            "distractors": [
+              "cimco",
+              "sinco",
+              "cinko"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-6",
+            "text": "a irmã",
+            "reading": "/ɐ iɾˈmɐ̃/",
+            "translation": "the sister",
+            "focus": "irmã",
+            "distractors": [
+              "irman",
+              "irma"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-7",
+            "text": "a cama",
+            "reading": "/ɐ ˈkɐmɐ/",
+            "translation": "the bed",
+            "focus": "cama",
+            "distractors": [
+              "cãma",
+              "kama"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-8",
+            "text": "a lã",
+            "reading": "/ɐ ˈlɐ̃/",
+            "translation": "the wool",
+            "focus": "lã",
+            "distractors": [
+              "lá",
+              "lan",
+              "la"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Nasal diphthongs: ão, ãe, õe, -em, -am",
+      "lesson": {
+        "id": "sounds-nasal-diphthongs",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Nasal diphthongs: ão, ãe, õe, -em, -am",
+        "summary": "Some nasal vowels glide into a short nasal w or y: ão and a final -am sound /ɐ̃w̃/, ãe and a final -em sound /ɐ̃j̃/, and õe sounds /õj̃/. In Lisbon, mãe and bem rhyme.",
+        "pattern": [
+          "ão, final -am → /ɐ̃w̃/: pão, não, mão, falam",
+          "ãe, final -em, -ém → /ɐ̃j̃/: mãe, pães, bem, também",
+          "õe → /õj̃/: põe, lições"
+        ],
+        "body": [
+          "A nasal diphthong is a nasal vowel that slides into a short w or y, all in one syllable and all through the nose. The most famous one is ão /ɐ̃w̃/: pão (bread) /ˈpɐ̃w̃/, não (no, not) /ˈnɐ̃w̃/, mão (hand) /ˈmɐ̃w̃/. Start with the weak 'uh' of /ɐ/ (like the a in 'about'), send it through the nose, and round your lips into a light w. It is a bit like English 'now' said through the nose, but it starts with 'uh', not 'ah'. Do not say an open 'pow', and do not split it into two syllables, pa-o. The same sound, without stress, ends verbs written with -am: falam (they speak) /ˈfalɐ̃w̃/, moram (they live) /ˈmɔɾɐ̃w̃/. So in verbs the stressed ending is spelt ão and the unstressed one -am: falaram (they spoke) /fɐˈlaɾɐ̃w̃/, but falarão (they will speak) /fɐlɐˈɾɐ̃w̃/, the same final sound with different stress and spelling. A few nouns have an unstressed ão, always with an accent on the stressed syllable: órgão (organ), sótão (attic).",
+          "With ãe /ɐ̃j̃/ the nasal 'uh' slides to a light y instead: mãe (mother) /ˈmɐ̃j̃/, pães (bread rolls, loaves; the plural of pão) /ˈpɐ̃j̃ʃ/. With õe /õj̃/ a nasal o slides to y: põe (puts) /ˈpõj̃/, lições (lessons) /liˈsõj̃ʃ/. Careful: the plural of a word in -ão can end in -ães, -ões or -ãos, and you learn it with the word: pão → pães, lição → lições, mão → mãos /ˈmɐ̃w̃ʃ/. Here is the surprise: in Lisbon, an -em or -ém at the end of a word has the same sound as ãe: bem (well) /ˈbɐ̃j̃/, também (also) /tɐ̃ˈbɐ̃j̃/, tem (has) /ˈtɐ̃j̃/, homem (man) /ˈɔmɐ̃j̃/. The plural -ens sounds the same plus /ʃ/: homens /ˈɔmɐ̃j̃ʃ/. So mãe and bem rhyme. English speakers expect an e in bem, and Spanish speakers say ben with an n; both sound wrong. In Brazil, and in parts of northern Portugal, -em sounds more like /ẽj̃/, but this app teaches the Lisbon sound. Note têm (they have) /ˈtɐ̃j̃ɐ̃j̃/: the circumflex marks the plural, and in careful speech you hear the diphthong twice (in quick speech it often sounds just like tem); tem (he or she has) is /ˈtɐ̃j̃/. One very common word has a nasal diphthong that the spelling does not show: muito (very, a lot) /ˈmũj̃tu/.",
+          "The pair to know is mão and mãe. Mão (hand) /ˈmɐ̃w̃/ and mãe (mother) /ˈmɐ̃j̃/ start the same way; only the glide at the end is different. For mão your lips round into a w; for mãe your tongue rises towards a y, with the lips spread. Both words are feminine (a mão, a mãe), so the article does not help: listen to the end. In the spelling, the o shows the w glide and the e shows the y glide."
+        ],
+        "examples": [
+          {
+            "id": "sounds-nasal-diphthongs-1",
+            "text": "o pão",
+            "reading": "/u ˈpɐ̃w̃/",
+            "translation": "the bread",
+            "focus": "pão",
+            "distractors": [
+              "pao",
+              "pãu",
+              "pan"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-2",
+            "text": "não",
+            "reading": "/ˈnɐ̃w̃/",
+            "translation": "no; not",
+            "focus": "não",
+            "distractors": [
+              "nao",
+              "naum",
+              "nãu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-3",
+            "text": "a mão",
+            "reading": "/ɐ ˈmɐ̃w̃/",
+            "translation": "the hand",
+            "focus": "mão",
+            "distractors": [
+              "mãe",
+              "mao",
+              "mãu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-4",
+            "text": "a mãe",
+            "reading": "/ɐ ˈmɐ̃j̃/",
+            "translation": "the mother",
+            "focus": "mãe",
+            "distractors": [
+              "mão",
+              "mãi",
+              "mae"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-5",
+            "text": "as lições",
+            "reading": "/ɐʒ liˈsõj̃ʃ/",
+            "translation": "the lessons",
+            "focus": "lições",
+            "distractors": [
+              "licões",
+              "lissões",
+              "liçoes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-6",
+            "text": "também",
+            "reading": "/tɐ̃ˈbɐ̃j̃/",
+            "translation": "also, too",
+            "focus": "também",
+            "distractors": [
+              "tambem",
+              "tambãe",
+              "tanbém"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-nasal-diphthongs-7",
+            "text": "eles falam",
+            "reading": "/ˈelɨʃ ˈfalɐ̃w̃/",
+            "translation": "they speak",
+            "focus": "falam",
+            "distractors": [
+              "falão",
+              "falan",
+              "falaum"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "The letters s, z and x",
+      "lesson": {
+        "id": "sounds-s-z-x",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "The letters s, z and x: /s/, /z/, /ʃ/ and /ʒ/",
+        "summary": "In Portugal the letter s can sound like s, z, sh or the s in 'measure', depending on its place in the word. You will learn the simple rules for s and z, and see that x is mostly learned word by word.",
+        "pattern": [
+          "s at word start, after a consonant before a vowel, and ss → /s/: sopa, pensar, passar; one s between vowels → /z/: casa",
+          "s, z at syllable end → /ʃ/: festa, luz; /ʒ/ before voiced consonants: mesmo; /z/ before vowels across words: os amigos",
+          "x → /ʃ/: caixa, peixe; /z/: exame; /ks/: táxi; /s/: próximo (learn x with the word)"
+        ],
+        "body": [
+          "The letter s has several sounds in European Portuguese, and the sound depends on where it stands. At the start of a word, after a consonant when a vowel follows, and when it is doubled (ss), s is a clear /s/, as in English 'sun': sopa (soup), pensar (to think), passar (to pass). One common exception: in trânsito (traffic) /ˈtɾɐ̃zitu/ and other words where trans- comes before a vowel, the s is /z/. And when s closes a syllable after a consonant, as in constante (constant) /kõʃˈtɐ̃tɨ/, the rules in the next paragraph apply. A single s between two vowels is /z/, as in English 'zoo': casa (house), mesa (table). The letter z at the start of a syllable is also /z/: zero (zero), fazer (to do, to make).",
+          "At the end of a syllable, s and z both change. Before a voiceless consonant such as p, t, c or f, and at the end of a phrase, you hear /ʃ/, the sh in 'shoe': festa (party), gosto (I like), pais (parents), luz (light), três (three). Because final s and z sound the same, learn the spelling with the word; the plural often shows it: luz, luzes; mês, meses. Before a voiced consonant such as b, d, g, l, m, n, r or v, it becomes /ʒ/, the s in 'measure': mesmo (same), Lisboa /liʒˈboɐ/. This also happens across words: os dias (the days) /uʒ ˈdiɐʃ/, but os pais (the parents) /uʃ ˈpajʃ/. When the next word starts with a vowel, a final s or z links to it as /z/: os amigos (the friends) /uz‿ɐˈmiɡuʃ/. This sh sound is one of the clearest marks of Portugal: in most of Brazil a final s is a plain /s/, but this app teaches the sounds of Portugal, so say festa as /ˈfɛʃtɐ/.",
+          "The letter x has no single rule, so learn it with each word. Most often it is /ʃ/: caixa (box), xadrez (chess), peixe (fish) /ˈpɐjʃɨ/; the ei is explained in the lesson on diphthongs. After ai, ei and ou, the sh sound is almost always written x: caixa, peixe, baixo (low). Before a consonant, x is also /ʃ/, and in Lisbon the e before it sounds like the ei of peixe: texto (text) /ˈtɐjʃtu/. In ex- before a vowel it is /z/: exame (exam) /iˈzɐmɨ/, where the unstressed e at the start sounds like /i/. In a few words it is /ks/, as in táxi (taxi), and in a few it is /s/, as in próximo (next).",
+          "Listen for the difference between casa (house) /ˈkazɐ/ and caça (hunting) /ˈkasɐ/. A single s between two vowels inside a word nearly always sounds like z, so when you hear /s/ between vowels in a word, Portuguese writes ss or ç (or c before e and i), or x in a few words such as próximo: passo (step), caça. When you hear /z/ between vowels, write a single s, z in words such as fazer, or x in a few words such as exame. English speakers often write caza or cassa for casa: remember that one s between vowels already sounds like z. Spanish speakers, careful in the other direction: say casa with /z/, not /s/, and remember that Spanish caza (hunting) is caça in Portuguese."
+        ],
+        "examples": [
+          {
+            "id": "sounds-s-z-x-1",
+            "text": "pensar",
+            "reading": "/pẽˈsaɾ/",
+            "translation": "to think",
+            "focus": "pensar",
+            "distractors": [
+              "pençar",
+              "penssar",
+              "penzar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-2",
+            "text": "a casa",
+            "reading": "/ɐ ˈkazɐ/",
+            "translation": "the house",
+            "focus": "casa",
+            "distractors": [
+              "caza",
+              "cassa",
+              "caça"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-3",
+            "text": "a festa",
+            "reading": "/ɐ ˈfɛʃtɐ/",
+            "translation": "the party",
+            "focus": "festa",
+            "distractors": [
+              "fexta",
+              "fechta",
+              "fezta"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-4",
+            "text": "a luz",
+            "reading": "/ɐ ˈluʃ/",
+            "translation": "the light",
+            "focus": "luz",
+            "distractors": [
+              "lus",
+              "luch",
+              "luj"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-5",
+            "text": "em Lisboa",
+            "reading": "/ɐ̃j̃ liʒˈboɐ/",
+            "translation": "in Lisbon",
+            "focus": "Lisboa",
+            "distractors": [
+              "Lijboa",
+              "Lizboa",
+              "Lisbôa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-6",
+            "text": "os amigos",
+            "reading": "/uz‿ɐˈmiɡuʃ/",
+            "translation": "the friends",
+            "focus": "os amigos",
+            "distractors": [
+              "oz amigos",
+              "us amigos",
+              "uz amigos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-7",
+            "text": "o peixe",
+            "reading": "/u ˈpɐjʃɨ/",
+            "translation": "the fish",
+            "focus": "peixe",
+            "distractors": [
+              "peiche",
+              "peishe",
+              "pexe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-s-z-x-8",
+            "text": "o exame",
+            "reading": "/u iˈzɐmɨ/",
+            "translation": "the exam",
+            "focus": "exame",
+            "distractors": [
+              "ezame",
+              "esame",
+              "exami"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "lh, nh, ch, j and g",
+      "lesson": {
+        "id": "sounds-lh-nh-ch",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "lh, nh, ch, j and g: the special consonants",
+        "summary": "Portuguese writes some single sounds with two letters: lh, nh and ch. You will also learn the sound of j, when c and g change their sound, how qu, gu and ç work, and that h alone is silent.",
+        "pattern": [
+          "lh → /ʎ/: filho, trabalho; nh → /ɲ/: vinho, senhor; ch → /ʃ/: chave, chá",
+          "j, and g before e or i → /ʒ/: janela, gente; g before a, o, u → /ɡ/: gato; gu before e or i → /ɡ/: guerra",
+          "c before e or i, and ç → /s/: cidade, praça; qu before e or i → /k/: aqui; h alone is silent: hoje, hotel"
+        ],
+        "body": [
+          "Three pairs of letters each stand for one sound. The pair lh is /ʎ/, a soft l made with the middle of the tongue pressed flat against the roof of the mouth, a little like the lli in 'million' but as one smooth sound: filho (son), olhar (to look), trabalho (work). The pair nh is /ɲ/, like the ny in 'canyon': vinho (wine), amanhã (tomorrow), senhor (sir). English speakers often say an l or n followed by a separate i, as in filio; try to make one sound instead. Spanish speakers already know nh: it is the Spanish ñ. The pair ch is /ʃ/, the sh in 'shoe', never the ch in 'church': chave (key), chá (tea).",
+          "The letter j is /ʒ/, the s in 'measure' or 'pleasure': janela (window), hoje (today). The letter g makes the same sound before e and i: gente (people), girafa (giraffe), gelado (ice cream). Before a, o and u, g is hard /ɡ/, as in 'go': gato (cat), gosto (I like). To keep g hard before e or i, Portuguese writes gu, and the u is usually silent: guerra (war), guitarra (the Portuguese guitar of fado; an ordinary guitar is usually a viola in Portugal). In a few words, such as pinguim (penguin) and aguentar (to bear, to stand), you do hear the u; learn them with the word. So before e and i the sound /ʒ/ can be written j or g (hoje, gente), and the sound /ʃ/ at the start of a syllable can be written ch or x before any vowel (chave, xadrez, peixe). Except after ai, ei and ou, where it is almost always x (caixa, peixe), there is no rule, so learn the spelling with each word. Spanish speakers, careful: j and g are never the throaty Spanish jota here.",
+          "The letter c works the same way as g: /k/ before a, o and u (casa, house), but /s/ before e and i (cidade, city). To keep the /k/ sound before e or i, Portuguese writes qu, and the u is usually silent: quero (I want), aqui (here); in a few words, such as cinquenta (fifty), you hear it. Before a, the u of qu and gu is always heard: quando (when) /ˈkwɐ̃du/, quatro (four), água (water) /ˈaɡwɐ/, guarda (guard). The letter ç is /s/ before a, o and u (praça, square; almoço, lunch) and is never written before e or i or at the start of a word. Finally, h on its own is always silent: hoje sounds like /ˈoʒɨ/ and hotel begins with the o. The h only matters inside lh, nh and ch.",
+          "Listen for the difference between sono (sleep) /ˈsonu/ and sonho (dream) /ˈsoɲu/. In sono you hear a plain n, made with the tip of the tongue; in sonho the middle of the tongue presses against the roof of your mouth for /ɲ/. The same small change separates fila (queue, line) /ˈfilɐ/ and filha (daughter) /ˈfiʎɐ/. When you hear that soft, flat sound, write nh or lh."
+        ],
+        "examples": [
+          {
+            "id": "sounds-lh-nh-ch-1",
+            "text": "o filho",
+            "reading": "/u ˈfiʎu/",
+            "translation": "the son",
+            "focus": "filho",
+            "distractors": [
+              "filio",
+              "filyo",
+              "fillo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-2",
+            "text": "a chave",
+            "reading": "/ɐ ˈʃavɨ/",
+            "translation": "the key",
+            "focus": "chave",
+            "distractors": [
+              "xave",
+              "shave",
+              "chabe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-3",
+            "text": "hoje",
+            "reading": "/ˈoʒɨ/",
+            "translation": "today",
+            "focus": "hoje",
+            "distractors": [
+              "oje",
+              "hoge",
+              "oge"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-4",
+            "text": "o gelado",
+            "reading": "/u ʒɨˈladu/",
+            "translation": "the ice cream",
+            "focus": "gelado",
+            "distractors": [
+              "jelado",
+              "guelado",
+              "helado"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-8",
+            "text": "a guerra",
+            "reading": "/ɐ ˈɡɛʁɐ/",
+            "translation": "the war",
+            "focus": "guerra",
+            "distractors": [
+              "gerra",
+              "gherra",
+              "guera"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-5",
+            "text": "aqui",
+            "reading": "/ɐˈki/",
+            "translation": "here",
+            "focus": "aqui",
+            "distractors": [
+              "aki",
+              "acui",
+              "aquí"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-6",
+            "text": "a praça",
+            "reading": "/ɐ ˈpɾasɐ/",
+            "translation": "the square",
+            "focus": "praça",
+            "distractors": [
+              "praca",
+              "prassa",
+              "prasa"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-lh-nh-ch-7",
+            "text": "o sonho",
+            "reading": "/u ˈsoɲu/",
+            "translation": "the dream",
+            "focus": "sonho",
+            "distractors": [
+              "sono",
+              "sonio",
+              "sonyo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "The l and the two r sounds",
+      "lesson": {
+        "id": "sounds-l-r",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "The dark l and the two r sounds: /ɾ/ and /ʁ/",
+        "summary": "At the end of a syllable, l is a deep, dark l. The letter r has two sounds: a quick tap, as in caro, and a sound from the back of the throat, as in rua and carro.",
+        "pattern": [
+          "l at the end of a syllable → dark /l/: mal, Portugal, alto",
+          "one r between vowels, after a consonant in the same syllable, ending a syllable → tap /ɾ/: caro, prato, porta, falar",
+          "r at the start of a word, after n, l or s, and rr → throaty /ʁ/: rua, carro, Henrique, honra, Israel"
+        ],
+        "body": [
+          "At the start of a syllable, l is close to an English l, though a little darker than the l in English 'leaf': lua (moon), mala (suitcase). At the end of a syllable it becomes a dark l, made with the back of the tongue raised, like the ll in English 'full' or the l in 'milk': mal (badly), Portugal, alto (tall, high), papel (paper). This is a real difference from Brazil, where this l sounds like u, so Portugal sounds like 'Portugau'. In Portugal you always keep the l, and this app teaches the sounds of Portugal. In the IPA of this app both kinds of l are written /l/.",
+          "Portuguese has two r sounds, and neither is the English r. The first is a tap, /ɾ/: one quick flick of the tongue tip against the ridge just behind the top teeth, like the tt in American 'butter' or a fast d. You hear it for a single r between vowels and after a consonant in the same syllable (pr, br, tr, dr, cr, gr, fr, vr): caro (expensive), prato (plate), três (three), livro (book). At the end of a syllable or a word r is also /ɾ/: porta (door), Portugal, falar (to speak), comer (to eat). In Portugal you always pronounce this r, and at the end of a phrase many speakers add a very short, faint vowel after it. Dropping a final r in speech, as in 'falá', is Brazilian, not European. (Later you will see forms like falá-lo, 'to speak it', where the r drops before -lo and -la; that is a grammar rule, not a pronunciation habit.) The second r is /ʁ/, made at the back of the mouth, close to the French r, a little like softly clearing your throat. You hear it for r at the start of a word (rua, street; rio, river), for rr between vowels (carro, car; terra, earth), and for r after n, l or s (Henrique, honra, honour; melro, blackbird /ˈmɛlʁu/; Israel /iʒʁɐˈɛl/). Spanish speakers, careful: in Lisbon this strong r is usually made in the throat, not rolled with the tongue tip; some speakers, mostly older people or people from the countryside, roll it, and that is correct too.",
+          "The most important pair is caro (expensive, dear) /ˈkaɾu/ and carro (car) /ˈkaʁu/. With one r between vowels you hear the light tap; with rr you hear the throaty /ʁ/. Say them together: O carro é caro (The car is expensive) /u ˈkaʁu ˈɛ ˈkaɾu/. If you write caro when you mean the car, a Portuguese reader will read 'expensive', so listen for the throat sound and write rr."
+        ],
+        "examples": [
+          {
+            "id": "sounds-l-r-1",
+            "text": "Portugal",
+            "reading": "/puɾtuˈɡal/",
+            "translation": "Portugal",
+            "focus": "Portugal",
+            "distractors": [
+              "Portugau",
+              "Purtugal",
+              "Portogal"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-2",
+            "text": "alto",
+            "reading": "/ˈaltu/",
+            "translation": "tall, high",
+            "focus": "alto",
+            "distractors": [
+              "autu",
+              "altu",
+              "aulto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-3",
+            "text": "o prato",
+            "reading": "/u ˈpɾatu/",
+            "translation": "the plate",
+            "focus": "prato",
+            "distractors": [
+              "prrato",
+              "plato",
+              "pratu"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-4",
+            "text": "a rua",
+            "reading": "/ɐ ˈʁuɐ/",
+            "translation": "the street",
+            "focus": "rua",
+            "distractors": [
+              "rrua",
+              "hrua",
+              "ruha"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-5",
+            "text": "o carro",
+            "reading": "/u ˈkaʁu/",
+            "translation": "the car",
+            "focus": "carro",
+            "distractors": [
+              "caro",
+              "caru",
+              "cahro"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-6",
+            "text": "é caro",
+            "reading": "/ˈɛ ˈkaɾu/",
+            "translation": "it is expensive",
+            "focus": "caro",
+            "distractors": [
+              "carro",
+              "caru",
+              "karo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-7",
+            "text": "falar",
+            "reading": "/fɐˈlaɾ/",
+            "translation": "to speak",
+            "focus": "falar",
+            "distractors": [
+              "falá",
+              "fallar",
+              "falarr"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-l-r-8",
+            "text": "Henrique",
+            "reading": "/ẽˈʁikɨ/",
+            "translation": "Henrique (a man's name)",
+            "focus": "Henrique",
+            "distractors": [
+              "Henrrique",
+              "Enrique",
+              "Henrike"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "Oral diphthongs: ei, ou, ai, oi, eu",
+      "lesson": {
+        "id": "sounds-diphthongs",
+        "level": "sounds",
+        "tags": [
+          "pronunciation"
+        ],
+        "title": "Oral diphthongs: ei, ou, ai, oi, eu",
+        "summary": "Two vowels that glide together in one syllable make a diphthong. Most sound as they are written, but in Lisbon ei sounds like /ɐj/ and ou is usually just /o/.",
+        "pattern": [
+          "ei → /ɐj/: primeiro, leite, sei; ou → /o/: pouco, ouro, falou",
+          "ai → /aj/: pai, mais; au → /aw/: mau, Paulo; oi → /oj/: oito, noite; ui → /uj/: fui; muito /ˈmũj̃tu/ is nasal",
+          "eu → /ew/: eu, meu; éu → /ɛw/: céu, chapéu; iu → /iw/: partiu; ói → /ɔj/: dói, herói; also joia, dezoito"
+        ],
+        "body": [
+          "A diphthong is two vowel sounds that glide together in one syllable, like the vowels in English 'my' and 'boy'. Two Portuguese diphthongs need special care, because in Lisbon they do not sound the way they look. The pair ei is /ɐj/: it starts with the short, dark vowel of 'about' and glides to an i, so it sounds a little like English 'eye' with a darker start: primeiro (first), leite (milk), sei (I know). In Brazil and in much of Portugal outside the Lisbon area you hear /ej/, like the ay in 'day', or just /e/, but this app teaches the Lisbon sound. The pair ou is usually just /o/, a closed o like the o in 'go' without any glide at the end: pouco (little, not much), ouro (gold), falou (he or she spoke). You hear one vowel, but you still write ou. In the north you will also hear ou as /ow/, with a glide.",
+          "The other diphthongs sound much as they are written. The pair ai is /aj/, like 'eye': pai (father), mais (more). The pair au is /aw/, like the ow in 'cow': mau (bad), Paulo. In Portugal mau (bad) /ˈmaw/ and mal (badly) /ˈmal/ sound different, because the l stays an l; in Brazil they sound the same. The pair oi is usually /oj/, a closed o, as in 'go', gliding to i, not the open o of 'boy': oito (eight), noite (night). With an accent, ói is always /ɔj/, with an open o like 'boy': dói (it hurts), herói (hero); in the same way éi is /ɛj/: papéis (papers). But since the 1990 spelling reform, some words with an open /ɔj/ have no accent, so learn them with the word: joia (jewel) /ˈʒɔjɐ/, heroico (heroic). The everyday word comboio (train) /kõˈbɔju/ also has an open o without an accent. Careful with dezoito (eighteen) /dɨˈzɔjtu/: unlike oito, it has an open o. The pair ui is /uj/: fui (I went, I was). The very common word muito (a lot, very) is special: it is nasal, /ˈmũj̃tu/, even though there is no tilde and no m or n after the vowel. The pair eu is /ew/, a closed e gliding to u: eu (I), meu (my). With an accent, éu is /ɛw/, with an open e: céu (sky), chapéu (hat). The pair iu is /iw/: partiu (he or she left). English speakers often turn eu into 'you'; keep the e first and the u short.",
+          "Two pairs are easy to mix up. Because the Lisbon ei is /ɐj/, sei (I know) /ˈsɐj/ sounds close to sai (he or she goes out) /ˈsaj/; in sei the first vowel is shorter, darker and more closed, and it is written e. So eu sei is 'I know'; eu sai is wrong (with an accent, eu saí /sɐˈi/, two syllables with the stress on í, means 'I went out', a different word). The second pair is céu (sky) /ˈsɛw/ and seu (your, to someone you address formally; also his, her, their, though dele and dela are more usual for these) /ˈsew/: the open e of céu is like the e in 'bed', the closed e of seu is tighter, and the acute accent on é shows you the open sound."
+        ],
+        "examples": [
+          {
+            "id": "sounds-diphthongs-1",
+            "text": "o leite",
+            "reading": "/u ˈlɐjtɨ/",
+            "translation": "the milk",
+            "focus": "leite",
+            "distractors": [
+              "laite",
+              "lete",
+              "leiti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-2",
+            "text": "pouco",
+            "reading": "/ˈpoku/",
+            "translation": "little, not much",
+            "focus": "pouco",
+            "distractors": [
+              "poco",
+              "pouko",
+              "puco"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-3",
+            "text": "o pai",
+            "reading": "/u ˈpaj/",
+            "translation": "the father",
+            "focus": "pai",
+            "distractors": [
+              "pay",
+              "pae",
+              "pái"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-4",
+            "text": "oito",
+            "reading": "/ˈojtu/",
+            "translation": "eight",
+            "focus": "oito",
+            "distractors": [
+              "oyto",
+              "oitu",
+              "oto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-5",
+            "text": "muito",
+            "reading": "/ˈmũj̃tu/",
+            "translation": "a lot, very",
+            "focus": "muito",
+            "distractors": [
+              "muinto",
+              "munto",
+              "muyto"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-6",
+            "text": "o céu",
+            "reading": "/u ˈsɛw/",
+            "translation": "the sky",
+            "focus": "céu",
+            "distractors": [
+              "ceu",
+              "seu",
+              "séu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "sounds-diphthongs-7",
+            "text": "eu sei",
+            "reading": "/ˈew ˈsɐj/",
+            "translation": "I know",
+            "focus": "sei",
+            "distractors": [
+              "sai",
+              "sey",
+              "sêi"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,13 @@
 # Review record: German interface catalogue (de, #144)
 
+## Grammar topic „Aussprache“ (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort
+high`, no tools) with the Grammar list described, together with the German pack's first level name „Laute und
+Schreibung“ (pack data, not a catalogue key). **Agent reviews only; no person has reviewed these strings.** Both: OK as
+drafted („Schreibung“, not „Rechtschreibung“, which would suggest spelling rules). Not taken: R1's optional „Laute und
+Buchstaben“.
+
 ## Portuguese voice hint and older spelling (2026-12-20, #735)
 2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
 Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read

@@ -1,6 +1,6 @@
 # European Portuguese grammar explained in German: review notes (#740)
 
-`humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 and the 12 sounds-and-spelling lessons were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of European Portuguese and by agents acting as native German speakers, not yet by a
 person**; the manifest's attribution and notice say so. Licence: CC BY 4.0 (`LICENSE`).
 
@@ -400,6 +400,79 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r4 `b1-ser-estar-3` (-, teacher-2 #5): No point raised.
 - r4 `b1-formal-address` (-, teacher-2 #6): No point raised.
 
+## Sounds and spelling (#738)
+
+The 12 lessons of the first level (tagged `pronunciation`) were made the same way, after ≈ B1: a syllabus of the
+sounds of European Portuguese and how they are written (the plan's P10), a draft with a guide for these lessons (every
+example a word or short phrase with its IPA; the gap asks for the spelling and its wrong answers are spellings a
+learner who writes what they hear would produce, never a pre-1990 or Brazilian spelling), the four reviewers and the adjudicator in rounds until no blocking point was left (the German explanations compare
+the sounds with German ones: sch, the j of Journal, the Zäpfchen-R), and the cross-check with `pt-grammar`. Both
+German reviewers read the level name „Laute und Schreibung“ (no blocking point).
+
+| Lessons | Rounds | Points per round: applied (blocking) / rejected |
+|---|---|---|
+| sounds-ipa, sounds-stress, sounds-weak-a, sounds-weak-e | 5 | r1: 104 (19) / 2; r2: 41 (3) / 1; r3: 45 (4) / 1; r4: 36 (1) / 3; r5: 34 (0) / 2 |
+| sounds-weak-o, sounds-open-closed, sounds-nasal, sounds-nasal-diphthongs | 3 | r1: 91 (5) / 3; r2: 49 (2) / 2; r3: 24 (0) / 1 |
+| sounds-s-z-x, sounds-lh-nh-ch, sounds-l-r, sounds-diphthongs | 7 | r1: 97 (3) / 0; r2: 47 (3) / 0; r3: 50 (3) / 0; r4: 23 (1) / 1; r5: 31 (3) / 0; r6: 29 (2) / 2; r7: 27 (0) / 0 |
+
+In all: 728 points applied (49 of them blocking), 18 rejected. The last round of every row had no blocking point.
+
+Blocking corrections (applied):
+
+- r1 `sounds-ipa` (body[1]): Only the closed stressed e becomes /ɐ/ before a palatal. Open e stays /ɛ/, as in velho /ˈvɛʎu/. The old rule taught a false pronunciation.
+- r1 `sounds-ipa` (body[0]): The absolute 'always sch' contradicted /uz/ and /ʒ/ just before it. Merged with the other three reviewers' points: sch at the end of a sentence and before voiceless consonants, with the example os livros /uʒ ˈlivɾuʃ/.
+- r1 `sounds-weak-a` (sounds-weak-a-7 reading): The nasal diphthong in muito needs a nasal glide, consistent with /ɐ̃j̃/ and /õj̃/ elsewhere in the app.
+- r1 `sounds-weak-a` (sounds-weak-a-6): Without a time word, falámos is also a correct answer. 'Hoje em dia' rules out the past. The translation is 'Heutzutage', since hoje em dia means nowadays.
+- r1 `sounds-ipa` (body[0], body[2], body[3]; sounds-weak-a body[0]): Fixed the gender error and uses 'die Lautschrift' throughout, as in the title, also in the last sentence of body[3]. Took german-2 #7's point that a transcription cannot fit a video.
+- r1 `sounds-stress` (title): Wrong comma before 'und'.
+- r1 `sounds-weak-a` (body[1]): Banane has two a, not three. Factual error.
+- r1 `sounds-weak-e` (body[2]): Wrong word, and a misleading claim: die Rita is colloquial throughout the German-speaking area.
+- r1 `sounds-ipa` (body[2], body[3]): Gender error fixed with 'die Lautschrift', not 'Umschrift', to match the title and german-1.
+- r1 `sounds-stress` (body[1]): Comma error and an overlong sentence. Used german-1's split version.
+- r1 `sounds-weak-a` (body[0]): Gender error fixed with 'die Lautschrift'.
+- r2 `sounds-stress` (pattern[1]): Correct: plurals in -res/-zes (flores, mulheres) are stressed on the penultimate syllable, so only the nasal plurals keep final stress. The proposed line has more than 120 characters. Shortened and merged with german-1 #7 and …
+- r2 `sounds-stress` (pattern[2]): The arrow was reversed and wrong for país, falámos and chá. The proposed line has more than 120 characters, so it is shortened to 'Betonung gegen die Regel → Akzent: …' (116 characters).
+- r2 `sounds-weak-e` (pattern[1], body[2], body[3]): The lesson defined schwaches e as /ɨ/ and then called /i/ a schwaches e. It now uses unbetontes e consistently for the spelling. The pattern line has 113 characters.
+- r3 `sounds-weak-e` (body[3]): The rule was false and would produce *Chamo-me a Rita. Applied with 'zum Beispiel', since these are not the only article-less contexts.
+- r3 `sounds-weak-e` (pattern[1], pattern[2]): The pattern stated a false rule for ex-. The proposed line was over 120 characters, so the line now ends with en-/em- and the /i/ case (educado) opens pattern[2] (118 and 107 characters).
+- r3 `sounds-ipa` (body[1]): 'der oder das' is a false equivalence (o sol, die Sonne).
+- r3 `sounds-weak-e` (pattern[1]): Same as teacher-2 #1, split across pattern[1] and pattern[2] for length.
+- r4 `sounds-ipa` (body[1], velho /ˈvɛʎu/ (note by german-1)): German-1 is right. In Lisbon, the norm this lesson declares, the stressed e before a palatal is /ɐ/ in velho too: /ˈvɐʎu/. The contrast taught a wrong Lisbon form. Changed it to 'betontes e', with tenho and velho as examples.
+- r1 `sounds-nasal` (body[0]): Fixed the miscount using german-1 #30 wording (Erstens/Zweitens).
+- r1 `sounds-weak-o` (body[1]): In Portugal olhar is /ɔˈʎaɾ/, so it moves to the /ɔ/ list. Unstressed closed /o/ is now tied to ou. Wording merged with german-1 #9/#10 and german-2 #4/#5.
+- r2 `sounds-open-closed` (body[0] /ɔ/): Lisbon /ɔ/ is at least as open as the o in 'Sonne'; telling learners to round more pushes them towards /o/. Used teacher-2's shorter wording.
+- r1 `sounds-s-z-x` (body[0], body[3]): Same issue as teacher-2 #1 and german-2 #1. The voiced s anchors are now marked as northern, southern learners get their own note, and the anchor is English zoo or northern Rose plus a larynx check. The reisen/reißen pair is …
+- r2 `sounds-lh-nh-ch` (body[1]): The rule was wrong. Merged with teacher-2 #3: encher and related words, plus en- formations from ch words (encharcado from charco), keep ch.
+- r2 `sounds-diphthongs` (body[3]): 'es kann auch sein' was misreadable. Quotation marks added and merged with teacher-2 #5.
+- r3 `sounds-diphthongs` (pattern[2]): The line read as a false general rule. Proposed text exceeded 120 characters, so eu/éu moved to pattern[0], pattern[1] now says oi → meist /oj/, and pattern[2] says: in einzelnen Wörtern auch oi ohne Akzent → /ɔj/: joia, comboio, …
+- r4 `sounds-lh-nh-ch` (body[1], viola sentence): In Portugal the orchestral viola is viola d'arco; violeta is only a dictionary synonym. Merged with the German reviewers' wording (german-1 #7, german-2 #3).
+- r5 `sounds-s-z-x` (body[1]): 'immer mit de' is a false rule: bare 'Gosto.' and 'gosto que…' take no de. The rule now applies only before a noun or infinitive, which is accurate and teachable.
+- r5 `sounds-lh-nh-ch` (body[1]): Same false rule, same fix. The German translation from german-1 #6 is added here too.
+- r5 `sounds-s-z-x, sounds-lh-nh-ch` (body[1]): Valid point; used teacher-1's clearer wording (vor einem Substantiv oder Infinitiv).
+- r6 `sounds-l-r` (body[3], last sentence): The rule as stated produced rrua in a rua. Now limited to the word interior, and word-initial r is stated explicitly.
+- r6 `sounds-lh-nh-ch` (body[0]): The contradiction with sounds-s-z-x is fixed: s/z leave the e closed, x changes it (teacher-2 #3 confirms the rule). 'geschlossen' replaced by 'ein geschlossenes /e/' to avoid a clash with /ɐ/.
+
+Not applied, and why:
+
+- r1 `sounds-ipa` (body[1], german-2 #13): The English wet example is gone; teacher-2 #2 replaces it with German au.
+- r1 `sounds-ipa` (body[0] spelling flag Janeiro, adjudicator): Part of the place name Rio de Janeiro, so the capital is correct.
+- r2 `sounds-ipa` (body[0], spelling-check flag Janeiro, adjudicator): False positive: Janeiro is part of the place name Rio de Janeiro, so the capital is correct. Only the month is written janeiro. Both teachers agree.
+- r3 `sounds-ipa` (body[0], spelling check, adjudicator): Janeiro is part of the city name Rio de Janeiro, so the capital is correct (both teachers agree).
+- r4 `sounds-ipa` (spelling check, body[0] Janeiro, adjudicator): False positive. It is part of the city name Rio de Janeiro, not the month; both teachers agree.
+- r4 `sounds-weak-a` (spelling check, body[0] acção, adjudicator): False positive. It is quoted on purpose as the former spelling next to ação.
+- r4 `sounds-weak-e` (spelling check, body[2] recepção, adjudicator): False positive. It is quoted on purpose as the former spelling next to receção.
+- r5 `sounds-ipa` (spelling check (all four lessons), adjudicator): All four flags are false alarms, as both teachers say. Rio de Janeiro is a place name, econômico is labelled Brazilian, and acção and recepção are labelled as pre-1990 spellings.
+- r5 `sounds-ipa` (body[0] s passage and new pattern[3], teacher-2 #2): Each sound is described in German words where it appears (sch, j in Journal, z in zoo), and the text already points ahead. Moving the passage would push body[2] to the 2000-character limit, and pattern is capped at 3 lines. …
+- r1 `sounds-weak-o` (examples -7, -9, teacher-1 #4): These are contrast examples built on the minimal pair. The learner hears the audio, which ends in /u/ or /ɐ/, and sees the translation. The body explicitly trains this (Hör auf das Wortende). The partner form is the point of the …
+- r1 `sounds-nasal-diphthongs` (examples -3, -4, teacher-1 #10): Same as teacher-1 #4. These are contrast examples where the audio and the translation decide, and body[2] tells the learner to listen to the ending.
+- r1 `sounds-open-closed` (body[2] gênero (spelling check), adjudicator): gênero is explicitly labelled Brazilian next to the European género. No change needed.
+- r2 `sounds-weak-o, sounds-nasal-diphthongs` (examples -7, -9, -3, -4 distractors, teacher-2 #1): These are the lessons' contrast items: by design the visible translation decides between the minimal pair. Replacing the paired word with a misspelling would remove the contrast being taught.
+- r2 `sounds-open-closed` (spelling check: gênero, adjudicator): False positive: the form is explicitly labelled Brazilian (teacher-2 says the same).
+- r3 `sounds-open-closed` (body[2], spelling flag gênero, adjudicator): False positive: gênero appears only in a parenthesis labelled Brazilian. The lesson teaches the European género. No change.
+- r4 `sounds-diphthongs` (body[1], 'obwohl das o offen bleibt', german-2 #5): In Portugal, paroxytone éi (ideia) is /ɐj/, not open, so 'der Vokal' would teach something wrong. After teacher-1 #4 the clause concerns ói only; reworded as 'auch wenn das o offen ist'.
+- r6 `sounds-s-z-x` (body[1], german-1 #3): The gosto note is removed (german-2 #1). 'Nomen' is now the only term left in these lessons.
+- r6 `sounds-lh-nh-ch` (body[1], german-1 #9): The note is removed (teacher-2 #4 / german-2 #4).
+
 ## Follow-ups
 
 - A human native teacher's review (`humanReviewed` stays false until then).
@@ -408,4 +481,4 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
   a Brazilian voice reads them with Brazilian sounds, and Settings → Audio says so.
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
-- The sounds-and-spelling lessons (P10, #738) follow in their own PR.
+- Lingua Libre recordings for the sounds lessons' words come with P18 (#751).

@@ -1,5 +1,12 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Grammar topic 「発音」 (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` 「発音」 (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p
+--effort high`, no tools) with the Grammar list described. **Agent reviews only; no person has reviewed this string.**
+Both: OK as drafted, as short as the neighbouring tags. Not taken: 「発音・綴り」 (R1) and 「発音・つづり」 (R2), both
+offered only as optional, longer than the other tags.
+
 ## Portuguese voice hint and older spelling (2026-12-20, #735)
 2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
 Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read

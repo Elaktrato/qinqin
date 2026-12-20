@@ -84,13 +84,16 @@ export const RU_DE_LEVELS = [
 ];
 
 // The European Portuguese packs' levels (#740): the same ids in both explanation languages; estimates, without a
-// badge (no Portuguese levels pack names them).
+// badge (no Portuguese levels pack names them). The first, sounds (#738), holds the sounds-and-spelling lessons that
+// open the course.
 export const PT_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 12 },
 	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
 	{ id: 'a2', name: 'Level A2 · Everyday Portuguese', schemeLevel: 'A2', rows: 31 },
 	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
 ];
 export const PT_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 12 },
 	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 32 },
 	{ id: 'a2', name: 'Stufe A2 · Portugiesisch im Alltag', schemeLevel: 'A2', rows: 31 },
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
@@ -150,7 +153,10 @@ const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for Germa
 // reading is optional and, when given, is the pt-PT pronunciation in IPA
 // between slashes, checked by checkIpa) and statedOrder (every example states
 // noOrder, true when the sentence has a second correct word order, so the
-// review decides each word-order exercise). The twins do not name each other
+// review decides each word-order exercise) and soundsLevel (#738: the level
+// of the pronunciation lessons; each is tagged pronunciation and every example
+// has its IPA, and no lesson of another level carries that tag). Any pack's
+// lesson may carry topic tags (the contract's lowercase ids). The twins do not name each other
 // as sameAs: the Grammar page shows a lesson whose sameAs names a row of
 // the same level only inside that row, which would hide the German pack.
 export const PACKS = {
@@ -231,7 +237,8 @@ export const PACKS = {
 		readings: false,
 		ipa: true,
 		latin: true,
-		statedOrder: true
+		statedOrder: true,
+		soundsLevel: 'sounds'
 	},
 	'pt-de': {
 		dir: 'pt-grammar-de',
@@ -246,6 +253,7 @@ export const PACKS = {
 		ipa: true,
 		latin: true,
 		statedOrder: true,
+		soundsLevel: 'sounds',
 		twin: 'pt-grammar'
 	}
 };
@@ -307,6 +315,11 @@ export function checkStress(text, reading) {
 	return '';
 }
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
+const TAG = /^[a-z]+(-[a-z]+)*$/;
+const MAX_TAGS = 10;
+const MAX_TAG = 40;
+const PRONUNCIATION = 'pronunciation';
 const KINDS = new Set(['similar', 'clearly-wrong']);
 const HTML_OR_MARKDOWN = /[<>[\]*`]/;
 
@@ -389,8 +402,10 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (exampleIds.has(ex.id)) fail(`${ep}.id: ${JSON.stringify(ex.id)} is used twice`);
 		exampleIds.add(ex.id);
 		checkText(`${ep}.text`, ex.text, true, 500);
+		// A sounds lesson (#738) teaches by its IPA, so every example has one.
+		const sounds = pack.soundsLevel !== undefined && levelId === pack.soundsLevel;
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
-		else if (pack.ipa && ex.reading !== undefined) {
+		else if (pack.ipa && (ex.reading !== undefined || sounds)) {
 			checkText(`${ep}.reading`, ex.reading, true, 500);
 			const problem = checkIpa(ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
@@ -434,12 +449,37 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		for (const kind of ex.kinds) if (!KINDS.has(kind)) fail(`${ep}.kinds: ${JSON.stringify(kind)} is not a valid kind`);
 	});
 	if (contrasts < 1 || contrasts > 2) fail(`${path}.lesson: ${contrasts} contrast examples, want 1 to 2`);
+	if (lesson.tags !== undefined) validateTags(`${path}.lesson.tags`, lesson.tags);
+	if (pack.soundsLevel !== undefined) {
+		const tagged = Array.isArray(lesson.tags) && lesson.tags.includes(PRONUNCIATION);
+		if (levelId === pack.soundsLevel && !tagged) {
+			fail(`${path}.lesson.tags: a lesson of level "${pack.soundsLevel}" is tagged ${PRONUNCIATION}`);
+		}
+		if (levelId !== pack.soundsLevel && tagged) {
+			fail(`${path}.lesson.tags: a ${PRONUNCIATION} lesson belongs to level "${pack.soundsLevel}"`);
+		}
+	}
 	if (lesson.words !== undefined) validateWords(`${path}.lesson.words`, lesson.words);
 	if (pack.stress && Array.isArray(lesson.words)) {
 		lesson.words.forEach((w, j) => {
 			if (w.includes(STRESS)) fail(`${path}.lesson.words[${j}]: no stress marks (a key word is written as the dictionary writes it)`);
 		});
 	}
+}
+
+// validateTags checks a lesson's optional topic tags: 1 to MAX_TAGS distinct lowercase ids.
+function validateTags(path, tags) {
+	if (!Array.isArray(tags) || tags.length < 1 || tags.length > MAX_TAGS) {
+		fail(`${path}: want 1 to ${MAX_TAGS} tags (leave the member out for none)`);
+	}
+	const seen = new Set();
+	tags.forEach((tag, j) => {
+		if (typeof tag !== 'string' || !TAG.test(tag) || tag.length > MAX_TAG) {
+			fail(`${path}[${j}]: ${JSON.stringify(tag)} is not a tag (lowercase words joined by hyphens, at most ${MAX_TAG} characters)`);
+		}
+		if (seen.has(tag)) fail(`${path}[${j}]: ${JSON.stringify(tag)} is listed twice`);
+		seen.add(tag);
+	});
 }
 
 // The key words of a lesson (docs/contracts/grammar/README.md, "Key words"; the server's limits).
@@ -558,6 +598,7 @@ export function renderLessons(levels, lessons, pack = PACKS.zh) {
 			pattern: lesson.pattern,
 			body: lesson.body,
 			examples: lesson.examples.map(({ contrast, kinds, ...example }) => example),
+			...(lesson.tags === undefined ? {} : { tags: lesson.tags }),
 			...(lesson.words === undefined ? {} : { words: lesson.words })
 		}))
 	};

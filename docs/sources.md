@@ -158,8 +158,9 @@ unverified facts marked unverified) must stay the same in both places.
   acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors are
   possible.
 - **European Portuguese grammar (≈ A1–B1)** (`pt-grammar`, type `grammar`; bundled) and **Portugiesische Grammatik
-  auf Deutsch (Portugal, ≈ A1–B1)** (`pt-grammar-de`, type `grammar`; bundled; #740): the same 91 grammar points of
-  the Portuguese of Portugal in three levels (≈ A1, A2, B1), explained in English and in German (one explanation language per
+  auf Deutsch (Portugal, ≈ A1–B1)** (`pt-grammar-de`, type `grammar`; bundled; #740, #738): 12 sounds-and-spelling
+  lessons (tagged `pronunciation`: the sounds of European Portuguese, how they are written and the IPA symbols the app
+  uses) and the same 91 grammar points of the Portuguese of Portugal in three levels (≈ A1, A2, B1), explained in English and in German (one explanation language per
   pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA transcription of
   European Portuguese where the sound teaches something, **written for qinqin by an AI model (Claude, Anthropic) and
   released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;

@@ -1,8 +1,8 @@
 # European Portuguese grammar explained in German (≈ A1–B1)
 
 Grammar lessons for the Portuguese of Portugal, with the explanations, the summaries and the translations of the
-example sentences in German, for German speakers who learn European Portuguese. 91 lessons in three levels (≈ A1, A2,
-B1), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed, the
+example sentences in German, for German speakers who learn European Portuguese. 103 lessons: 12 sounds-and-spelling lessons (the level "Laute und Schreibung", #738) and 91 grammar lessons in three
+levels (≈ A1, A2, B1), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed, the
 word-order exercises. They are the lessons of `pt-grammar` (explained in English), lesson for lesson, written again
 for German speakers, with the same Portuguese examples except where this pack's own review changed one: the
 explanations compare Portuguese with German (gender, sein for ser and estar, du and Sie, the German Perfekt) and name
@@ -28,13 +28,14 @@ As in `pt-grammar`: the choice of grammar points per level and their order are q
 
 ## How it is built
 
-- The source is `authored/<level>-part-<x>.json`, the same rows, English row labels (they only name the row in
+- The source is `authored/<level>-part-<x>.json` and `authored/sounds.json`, the same rows, English row labels (they only name the row in
   `COVERAGE.md`) and lesson ids as `pt-grammar`. Build `pt-grammar` first, then
   `node scripts/build-grammar-pack.mjs --pack pt-de`; the build refuses a lesson `pt-grammar` does not have. Never
   edit `lessons.json` by hand.
 - The two packs do not name each other as `sameAs`: the Grammar page shows a lesson whose `sameAs` names a row of the
   same level only inside that row, which would hide this pack.
-- IPA readings, cloze gaps and `noOrder` follow `pt-grammar`'s rules (its `ATTRIBUTION.md`).
+- IPA readings, the sounds-and-spelling lessons, cloze gaps and `noOrder` follow `pt-grammar`'s rules (its
+  `ATTRIBUTION.md`); the sounds lessons compare the Portuguese sounds with German ones.
 
 ## Conventions
 

@@ -527,7 +527,11 @@ test('PT_LEVELS and PT_DE_LEVELS share their ids, the Portuguese packs have no l
 		PT_LEVELS.map((l) => l.id),
 		PT_DE_LEVELS.map((l) => l.id)
 	);
-	assert.equal(PT_LEVELS[0].id, 'a1');
+	assert.equal(PT_LEVELS[0].id, 'sounds');
+	assert.deepEqual(
+		PT_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
 	assert.equal(PACKS.pt.dir, 'pt-grammar');
 	assert.equal(PACKS['pt-de'].dir, 'pt-grammar-de');
 	const { error, lessons } = await ruBuild(
@@ -570,4 +574,79 @@ test('the pt-de pack teaches only lessons of pt-grammar, without naming them as 
 	assert.equal('sameAs' in lessons.lessons[0], false);
 	const missing = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['other']) });
 	assert.match(missing.error, /l1: pt-grammar has no lesson "l1"/);
+});
+
+// The sounds-and-spelling lessons (#738): the Portuguese packs' first level, each lesson tagged pronunciation and
+// every example with its IPA.
+const soundsFragment = (mutateLesson = (l) => l) => ({
+	level: { id: 'sounds' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: mutateLesson({
+				...lesson('s1'),
+				level: 'sounds',
+				tags: ['pronunciation'],
+				examples: ['s1-1', 's1-2', 's1-3', 's1-4'].map((id, i) => ({
+					id,
+					text: 'o pão',
+					reading: '/u ˈpɐ̃w̃/',
+					translation: 'the bread',
+					focus: 'pão',
+					distractors: ['pao', 'pam'],
+					noOrder: true,
+					contrast: i === 3,
+					kinds: ['similar', 'clearly-wrong']
+				}))
+			})
+		}
+	]
+});
+async function soundsBuild(frag, pack = PACKS.pt) {
+	const dir = mkdtempSync(join(tmpdir(), 'grammar-'));
+	try {
+		writeFileSync(join(dir, 'sounds.json'), JSON.stringify(frag, null, 2));
+		const levels = [{ id: 'sounds', name: 'Sounds', schemeLevel: '', rows: 1 }];
+		try {
+			await buildGrammarPack({ authoredDir: dir, outDir: dir, levels, pack, twinLessons: new Set(['s1']) });
+			return { error: '', lessons: JSON.parse(readFileSync(join(dir, 'lessons.json'), 'utf8')) };
+		} catch (err) {
+			return { error: err.message, lessons: null };
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('a sounds lesson keeps its pronunciation tag and its IPA in lessons.json', async () => {
+	const { error, lessons } = await soundsBuild(soundsFragment());
+	assert.equal(error, '');
+	assert.deepEqual(lessons.lessons[0].tags, ['pronunciation']);
+	assert.equal(lessons.lessons[0].examples[0].reading, '/u ˈpɐ̃w̃/');
+	const de = await soundsBuild(soundsFragment(), PACKS['pt-de']);
+	assert.equal(de.error, '');
+});
+
+for (const [name, mutate, message] of [
+	['a sounds lesson without the pronunciation tag', ({ tags, ...l }) => l, /tags: a lesson of level "sounds" is tagged pronunciation/],
+	['a sounds example without IPA', (l) => ({ ...l, examples: l.examples.map(({ reading, ...e }, i) => (i === 0 ? e : { ...e, reading })) }), /examples\[0\]\.reading: is required/],
+	['a tag that is not a lowercase id', (l) => ({ ...l, tags: ['pronunciation', 'Sounds'] }), /tags\[1\]: "Sounds" is not a tag/],
+	['a tag listed twice', (l) => ({ ...l, tags: ['pronunciation', 'pronunciation'] }), /tags\[1\]: "pronunciation" is listed twice/]
+]) {
+	test(`the pt pack rejects ${name}`, async () => {
+		const { error } = await soundsBuild(soundsFragment(mutate));
+		assert.match(error, message);
+	});
+}
+
+test('a pronunciation lesson outside the sounds level is refused', async () => {
+	const { error } = await ruBuild(
+		{
+			...ptFragment(),
+			rows: ptFragment().rows.map((r) => ({ ...r, lesson: { ...r.lesson, tags: ['pronunciation'] } }))
+		},
+		PACKS.pt
+	);
+	assert.match(error, /tags: a pronunciation lesson belongs to level "sounds"/);
 });
