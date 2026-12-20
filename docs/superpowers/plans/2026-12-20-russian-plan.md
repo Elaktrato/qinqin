@@ -543,6 +543,17 @@ free; R19, R20 last.
   tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
   (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
 
+### #778 builder rulings (2026-12-20)
+
+- **778.1 Meaning corrections are lines of `server/tools/russianpacks/gloss-overrides.tsv`, applied by the build**.
+  The actions are remove, replace, add and first, per pack and `ru-words` key, for the four Russian meaning packs. Lines
+  for the export's packs apply before the Wiktionary fill-in, so a word left with no meaning can still take
+  Wiktionary's. An added sense for a word with no line in a pack applies only where no Wiktionary pack gives that word
+  a meaning. A corrected pack's notice says so. Reason: §4, third-party text is not rewritten by hand, and fixes go in
+  a committed file the builder reads, as `stress-overrides.tsv` does.
+- **778.2 The review covered the cards of the Top 2000** in both languages, not all 46,000 words. Reason: ruling 8.11,
+  what learners meet first is reviewed; the rest stays the export's.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

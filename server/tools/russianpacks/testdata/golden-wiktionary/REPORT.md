@@ -77,3 +77,7 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 ### gaps.tsv
 
 - lines by reason (no-meaning: among the first 2000 of each export file): alternative-form 1, definition 1, diminutive-only 1, homograph-added 1, homographs 1, mismatch 1, no-meaning 5, other-pos 1, stress-conflict 1, surname 1
+
+## Meaning corrections
+
+- gloss-overrides.tsv: 562 lines, 12 applied; finding nothing: 550 openrussian-de име́ть|verb remove bumsen; openrussian-de име́ть|verb remove ficken; openrussian-de име́ть|verb remove vögeln; openrussian-de краси́вый|adjective remove halskette; openrussian-de вы|other replace Sie (höfliches Du); openrussian-en у|other replace (possession); openrussian-de у|other add -; openrussian-en знать|verb remove aristocracy; openrussian-en знать|verb remove nobility; openrussian-en знать|verb remove the elite

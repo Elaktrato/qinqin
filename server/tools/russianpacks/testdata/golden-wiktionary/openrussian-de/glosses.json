@@ -1,6 +1,6 @@
 {
   "entries": [
-    {"word":"человек","reading":"челове́к","key":"челове́к|noun","senses":[["Mensch","Person"],["Mann"],["Diener","Diensbote","Lakei","Kellner"]]},
+    {"word":"человек","reading":"челове́к","key":"челове́к|noun","senses":[["Mensch","Person"],["Mann"]]},
     {"word":"год","reading":"год","key":"год|noun","senses":[["Jahr"]]},
     {"word":"время","reading":"вре́мя","key":"вре́мя|noun","senses":[["Zeit"]]},
     {"word":"рука","reading":"рука́","key":"рука́|noun","senses":[["Hand"],["Arm"]]},
@@ -33,9 +33,9 @@
     {"word":"сказать","reading":"сказа́ть","key":"сказа́ть|verb","senses":[["sagen","mitteilen"]]},
     {"word":"говорить","reading":"говори́ть","key":"говори́ть|verb","senses":[["sprechen","reden","sagen"]]},
     {"word":"хотеть","reading":"хоте́ть","key":"хоте́ть|verb","senses":[["wollen","möchten","Lust haben"]]},
-    {"word":"идти","reading":"идти́","key":"идти́|verb","senses":[["gehen","kommen","folgen","fahren","abgehen","fuhren","vergehen","stattfinden","laufen","gezeigt werden","stehen","passen"]]},
+    {"word":"идти","reading":"идти́","key":"идти́|verb","senses":[["gehen","kommen","folgen","fahren","abgehen","vergehen","stattfinden","laufen","gezeigt werden","stehen","passen"]]},
     {"word":"взять","reading":"взять","key":"взять|verb","senses":[["nehmen","holen"]]},
-    {"word":"пойти","reading":"пойти́","key":"пойти́|verb","senses":[["losgehen (gehen, aufbrechen)","loslaufen","sich auf den Weg machen","in Gang kommen","└ seinen / ihren┘ Lauf nehmen"],["anfangen / beginnen (losgehen)","starten"],["geraten nach / kommen nach"]]},
+    {"word":"пойти","reading":"пойти́","key":"пойти́|verb","senses":[["losgehen (gehen, aufbrechen)","loslaufen","sich auf den Weg machen","in Gang kommen","seinen Lauf nehmen"],["anfangen / beginnen (losgehen)","starten"],["geraten nach / kommen nach"]]},
     {"word":"брать","reading":"брать","key":"брать|verb","senses":[["nehmen","holen"],["einstellen"]]},
     {"word":"становиться","reading":"станови́ться","key":"станови́ться|verb","senses":[["werden (zu)"],["anfangen / beginnen (sich zu entwickeln)"],["sich (hin)stellen"]]},
     {"word":"застонать","reading":"застона́ть","key":"застона́ть|verb","senses":[["stöhnen"]]},
@@ -50,7 +50,7 @@
     {"word":"главный","reading":"гла́вный","key":"гла́вный|adjective","senses":[["Haupt-"],["Chef-"]]},
     {"word":"сыскной","reading":"сыскной","key":"сыскной|adjective","senses":[["Fahndung-"]]},
     {"word":"и","reading":"и","key":"и|other","senses":[["und"],["auch"]]},
-    {"word":"за","reading":"за","key":"за|other","senses":[["an / bei / hinter / nach + Dat."],["an / gegen / hinter + Akk."],["außerhalb / jenseits + Gen."],["bei(m) / im / hinter + Instr."],["für / um + Akk."],["im Laufe von / in (binnen) / (da)nach + Dat."],["um hinter + Gen."],["während / wegen + Gen."]]},
+    {"word":"за","reading":"за","key":"за|other","senses":[["an / bei / hinter / nach + Dat."],["an / gegen / hinter + Akk."],["außerhalb / jenseits + Gen."],["bei(m) / im / hinter + Instr."],["für / um + Akk."],["im Laufe von / in (binnen) / (da)nach + Dat."],["während / wegen + Gen."]]},
     {"word":"ещё","reading":"ещё","key":"ещё|other","senses":[["noch"]]},
     {"word":"давным-давно","reading":"давны́м-давно́","key":"давны́м-давно́|other","senses":[["schon sehr lange","seit langem","seit sehr langer Zeit","seit Olims Zeiten","von Anno Tobak","von Anfang an","vor (undenklichen / langen) Zeiten","vor langer / undenklicher Zeit"]]},
     {"word":"безнадёжно","reading":"безнадёжно","key":"безнадёжно|other","senses":[["hoffnungslos"]]},

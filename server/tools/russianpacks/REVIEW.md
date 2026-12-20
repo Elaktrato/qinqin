@@ -125,3 +125,75 @@ English yet", ruling 8.15).
   Corrections go into `stress-overrides.tsv` and the build is run again. For later builds: every changed line of the
   kinds `ё`, `proper`, `two-marks`, `de`, `other-pos` or `mismatch` in full, and a random sample of 300 of the other
   changed lines (all of them if fewer), split by part of speech; one error in the sample means reading them all.
+
+# Meanings of the Top 2000 (#778)
+
+The English and German meanings (`openrussian-en`, `openrussian-de`) of the 2,000 words the Russian Top 2000 deck
+shows (`ru-frequency`, #715), read as a learner's card. The corrections are data the build reads,
+`gloss-overrides.tsv`: per pack and `ru-words` key, **remove** a gloss (a sense left empty goes), **replace** a gloss,
+**add** a sense, or move the sense holding a gloss **first**. The export's text is never edited. An added meaning for a
+word with none in a language is used only where the Wiktionary pack of that language (#717) gives none. A pack the file
+corrected says so in its notice. **Reviewed by agents acting as native-speaker teachers, not yet by a person.**
+
+## Round 1 (2026-12-20): every card of the Top 2000
+
+The deck was split into four lists of 500. Each word had its English and German senses as the export splits them. Both
+teachers proposed lines in the file's format: ru-teacher-1 about 420, ru-teacher-2 about 440. The adjudicator decided
+each quarter. It rejected lines that quoted a gloss the list does not have and lines that change a correct but
+imperfect gloss ("supper" for у́жин, никогда́ "ever"), and merged the rest. The result is 497 lines. The counts
+below are for the final file, after all three rounds.
+
+- **The three blocking fixes from #715.** For име́ть (de), bumsen, ficken and vögeln are removed. For краси́вый (de),
+  halskette is removed. For говори́ть (en), "talk gapirish" becomes "talk".
+- **Removed (270).** These are glosses of another word:
+  - знать the verb had "nobility";
+  - смочь had "power";
+  - сказа́ть had "speak, talk".
+
+  Other removals are archaic or technical senses in front of the core one, words in another language, and vulgar or
+  misleading glosses on neutral words.
+- **Replaced (134).** These are typos and broken splits. Examples: "genetive" becomes "genitive", "Diensbote" becomes
+  "Dienstbote", and "└ seinen / ihren┘ Lauf nehmen" becomes "seinen Lauf nehmen". Some replacements give the right
+  sense: куда́ "wherever" becomes "where (to)", and е́хать "drive" becomes "go (by transport)".
+- **Added (134).** These are core meanings a learner needs that the export lacks:
+  - the possessive of его́ and её ("his, its", "sein, seine");
+  - всё "everything";
+  - бу́дет, себе́ and чува́к, which had no English meaning;
+  - у меня есть, "I have".
+- **Moved first (24).** The core sense now leads, for example стать "become".
+
+## Round 2 (2026-12-20): the corrected cards
+
+The adjudicator read the 336 corrected cards as they now look. Seven points blocked:
+- чём (de) had "das";
+- смочь (de) had "dürfen";
+- гей (de) had the interjection "hey, hei, hü";
+- челове́к (de) had the archaic servant sense;
+- по (en) had "hit or punch somewhere";
+- тот (en) had a bare "the right";
+- стра́нный (en) had "queer".
+
+Some non-blocking points were also applied:
+- the senses of согла́сный and по́лный are split;
+- the formal welcome sense of пожа́ловать comes first;
+- the register marks for заткну́ться are added;
+- the Swiss and pre-1996 spellings (süss, rauh) are corrected;
+- тебя́, его́, её and нас now say "accusative/genitive".
+
+A second reading of seven cards found these:
+- по (de) still had "-halber" and "ugs.: für";
+- перезвони́ть had its church-bell senses;
+- сойти́ (de) had its first sense jumbled;
+- заткну́ться (de) understated how rude it is;
+- пожа́ловать (de) had the historical rank senses;
+- равно́ (de) lacked "egal";
+- зайти́ (en) lacked "set (of the sun)".
+
+A third reading found three glosses still misleading: перезвони́ть "ring up", сойти́ "pass, be taken" without "for",
+and пожа́ловать (de) "willkommen sein". They were applied as the adjudicator worded them. In all, 562 lines are
+applied, and every line finds its gloss in the real export.
+
+- **Blocking left: none.**
+- **Not done here.** The meanings of words with no meaning in the export come from Wiktionary (#717). Those were not
+  seen, because kaikki.org is not reachable from the cloud. They are read with `gaps.tsv` before the packs are pinned
+  (round 4, D29). The file can correct them too: its pack column takes `enwiktionary-ru-en` and `dewiktionary-ru-de`.
