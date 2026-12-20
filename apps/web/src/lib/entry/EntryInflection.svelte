@@ -9,7 +9,14 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
-	import { hasInflection, inflectionOf, pronounsOf, type Case, type GrammaticalNumber, type Tense } from './inflection';
+	import {
+		hasInflection,
+		inflectionOf,
+		pronounsOf,
+		type Case,
+		type GrammaticalNumber,
+		type Tense
+	} from './inflection';
 
 	let { attrs, language }: { attrs: Readonly<Record<string, string>>; language: string } = $props();
 
@@ -108,7 +115,9 @@
 							{#each c.imperative as row, i (row.person)}{#if i > 0}<span class="sep" aria-hidden="true">
 										{' · '}
 									</span>{/if}{@render forms(row.forms)}
-								{#if pronouns[row.person]}<span class="who" {lang}>({pronouns[row.person]})</span>{/if}{/each}
+								{#if pronouns[row.person]}<span class="who" {lang}>
+										({pronouns[row.person]})
+									</span>{/if}{/each}
 						</dd>
 					{/if}
 					{#if c.participle.length > 0}

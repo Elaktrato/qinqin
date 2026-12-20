@@ -219,7 +219,9 @@ describe('EntryCard of a word without a meaning (#710)', () => {
 			...result,
 			term: 'замок',
 			reading: 'замо́к',
-			senses: [{ dictionaryId: 7, dictionaryName: 'Russian words', pos: ['noun'], tags: [], glosses: [], xrefs: [] }]
+			senses: [
+				{ dictionaryId: 7, dictionaryName: 'Russian words', pos: ['noun'], tags: [], glosses: [], xrefs: [] }
+			]
 		} as unknown as LookupResult;
 		const { container } = render(EntryCard, { result: word, lang: 'ru', textLang: 'ru' });
 		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();

@@ -191,6 +191,7 @@ describe('Senses of a word without a meaning (#710)', () => {
 	const wordOnly: SenseGroup = {
 		dictionaryId: 7,
 		dictionaryName: 'Russian words (OpenRussian)',
+		packId: 'ru-words',
 		license: '',
 		attribution: '',
 		pos: ['noun'],
@@ -211,8 +212,17 @@ describe('Senses of a word without a meaning (#710)', () => {
 	});
 
 	it('shows the meanings of another pack and no note', () => {
-		const de: SenseGroup = { ...wordOnly, dictionaryId: 8, dictionaryName: 'OpenRussian Russian–German', pos: [], glosses: ['Schloss'] };
-		render(Senses, { props: { senses: [sense(8, 'OpenRussian Russian–German', 'Schloss')], senseGroups: [wordOnly, de] }, context: ctx.context });
+		const de: SenseGroup = {
+			...wordOnly,
+			dictionaryId: 8,
+			dictionaryName: 'OpenRussian Russian–German',
+			pos: [],
+			glosses: ['Schloss']
+		};
+		render(Senses, {
+			props: { senses: [sense(8, 'OpenRussian Russian–German', 'Schloss')], senseGroups: [wordOnly, de] },
+			context: ctx.context
+		});
 		expect(screen.getByText('Schloss')).toBeTruthy();
 		expect(screen.queryByText(/No meaning/)).toBeNull();
 	});
