@@ -4,7 +4,7 @@
 	// and records each answer; the views only show and ask.
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { pageTitle } from '#lib/routing/pageTitle.ts';
-	import { useSession } from '#lib/context/context.ts';
+	import { useApp, useSession } from '#lib/context/context.ts';
 	import { writingSystemsOf } from '#lib/languages/profiles.ts';
 	import { readAudioSettings } from '#lib/audio/settings.ts';
 	import { newUlid } from '#lib/events/ulid.ts';
@@ -33,6 +33,7 @@
 	let { rest }: { rest: string } = $props();
 
 	const session = useSession();
+	const app = useApp();
 	const workspace = $derived(session.workspaces.current);
 	const systems = $derived(workspace === null ? [] : systemsFor(writingSystemsOf(workspace.language)));
 	const route = $derived(
@@ -55,6 +56,13 @@
 	);
 	$effect(() => {
 		void session.dictionaries.ready();
+	});
+	// The Cyrillic serif (its true italic) and handwriting faces (#713) for the letter sheets and the Italic mode.
+	const cyrillic = $derived(systems.some((s) => s.id === 'cyrillic'));
+	$effect(() => {
+		if (!cyrillic) return;
+		app.fonts.need('scripts', ['serif-Cyrl', 'hand-Cyrl']);
+		return () => app.fonts.need('scripts', []);
 	});
 
 	let progress = $state.raw<ReadonlyMap<string, ItemState>>(new Map());

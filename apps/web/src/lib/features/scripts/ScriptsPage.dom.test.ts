@@ -305,15 +305,33 @@ describe('the Cyrillic trainer (#711)', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: /^Т, t/ }));
 		const letter = await screen.findByRole('dialog', { name: 'Т' });
 		expect(within(letter).getByText('In italics and handwriting')).toBeTruthy();
-		expect(letter.querySelector('.italic')?.textContent?.trim()).toBe('Т т');
+		// The italic form in the Cyrillic serif italic, the handwritten one in the handwriting face (#713).
+		const italic = letter.querySelector<HTMLElement>('.italic')!;
+		expect(italic.textContent?.trim()).toBe('Т т');
+		expect(italic.style.fontFamily).toContain('PT Serif');
+		const hand = letter.querySelector<HTMLElement>('.hand')!;
+		expect(hand.textContent?.trim()).toBe('Т т');
+		expect(hand.style.fontFamily).toContain('Marck Script');
 		expect(within(letter).getByText('On a phonetic keyboard').closest('.row')?.textContent).toContain('T');
+	});
+
+	it('asks for the Cyrillic serif and handwriting faces while a Cyrillic system is shown', async () => {
+		open('ru');
+		const need = vi.spyOn(ctx.app.fonts, 'need');
+		const { unmount } = render(ScriptsPage, { props: { rest: '' }, context: ctx.context });
+		await screen.findByRole('heading', { name: 'Reading rules' });
+		expect(need).toHaveBeenCalledWith('scripts', ['serif-Cyrl', 'hand-Cyrl']);
+		unmount();
+		expect(need).toHaveBeenLastCalledWith('scripts', []);
 	});
 
 	it('an Italic round shows the letter in italics and offers upright letters', async () => {
 		const post = open('ru');
 		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/forms' }, context: ctx.context });
 		const shown = await shownText(container);
-		expect(container.querySelector('.shown')?.classList.contains('italic')).toBe(true);
+		const shownEl = container.querySelector<HTMLElement>('.shown')!;
+		expect(shownEl.classList.contains('italic') || shownEl.classList.contains('hand')).toBe(true);
+		expect(shownEl.style.fontFamily).toMatch(/PT Serif|Marck Script/);
 		expect(screen.getByText('Which letter is this in italics?')).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: shown.trim() }));
 		expect(await screen.findByText('Correct.')).toBeTruthy();

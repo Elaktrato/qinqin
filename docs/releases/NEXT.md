@@ -31,7 +31,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
   words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
   (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
-  end of a word, and an **Italic** mode for the letters whose italic form looks different (т looks like m, и like u).
+  end of a word, and an **Italic** mode for the letters whose italic or handwritten form looks different (т looks like
+  m, и like u), drawn in PT Serif Italic and the school cursive Marck Script.
   Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
   as native Russian teachers, not yet by a person (#711).
 - **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the

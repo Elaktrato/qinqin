@@ -1883,3 +1883,10 @@ has reviewed these strings.** Applied:
 - `run.layout`: R1's キー配列 (a layout is chosen, not a device); R2 had キーボード OK.
 - `letter.italic`: R1's 「斜体と手書きの形」.
 - OK from both: 標準（ЙЦУКЕН）, この文字について, 読み方のルール, 例. The glossary gained the four terms.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed), read by two reviewer agents (R1, R2,
+`claude -p --effort high`, no tools). **Agent reviews only.** Applied, from both: 筆記体 (the name Japanese
+textbooks give Russian school cursive; 手書き does not name a letter style): 「これはどの文字の筆記体ですか？」, parallel
+to 「これはどの文字の斜体ですか？」; the hint R2's 「斜体か筆記体の文字を見て通常の字形を選ぶ」 (か: each letter is in one
+style). Not applied: R1's tab label 「斜体・筆記体」 (the tab stays short; the hint says the rest).

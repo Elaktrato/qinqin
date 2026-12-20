@@ -12,8 +12,8 @@ of this review.
 1. **Draft (the builder, 2026-12-20).** The 22 words of the old list kept (their progress keys stay), about 45 more
    everyday words chosen to cover every letter, vowel reduction, ё, both signs, final devoicing and г read as в;
    stress marked with U+0301 (none on ё or a one-vowel word, as Russian textbooks do); notes and rules in English and
-   German. The italic forms were checked against the serif italic the trainer draws them in until #713 pins a
-   Cyrillic face (Liberation Serif Italic: т as m, и as u, д as ∂, п as n, г as a slanted г, б as δ, ш as w).
+   German. The italic forms were first checked against a serif italic (Liberation Serif Italic: т as m, и as u, д as
+   ∂, п as n, г as a slanted г, б as δ, ш as w); round 5 checks them against the faces #713 pinned.
 2. **Two teachers, independently** (`claude -p --effort high`, no tools), with the whole content and a description of
    how the trainer shows it:
    - `ru-teacher-1`: a native Russian speaker from Moscow, fifteen years teaching РКИ to adults, ТРКИ elementary to
@@ -87,8 +87,17 @@ of this review.
   Щ without lip rounding, between sch and the ch in ich; ё "needs no stress mark in Cyrillic" (the Latin answer does
   carry one); italic т is also mistaken for ш.
 
+## Round 5: the real faces (#713)
+
+The letter forms are now drawn in PT Serif Italic and Marck Script (school cursive), half of the Italic mode's
+letters in each; the letter sheet shows both. Both teachers checked the italic notes and distractors against the two
+faces (as the builder described the rendered glyphs). **Blocking, fixed:** г is ƨ in both faces, not a slanted г that
+reads as r: "Italic and handwriting: looks like a backward s (ƨ), almost like a z", mistaken for з (р tested a confusion
+neither face makes). **Also applied:** щ "a Latin w with a small tail" (parallel to ш); л also mistaken for п. The
+adjudicator left no blocking point.
+
 ## Owner checks
 
 - Listen to the syllables and rule examples with the device voices you use (a voice may spell a syllable such as ды).
 - The ЯВЕРТЫ keys against the phonetic layout on your own systems.
-- The italic forms once #713 pins a Cyrillic face with a true italic (the notes describe a serif italic).
+- The italic and handwritten forms on a phone, in PT Serif Italic and Marck Script (#713).

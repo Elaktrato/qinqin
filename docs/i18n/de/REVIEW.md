@@ -1939,3 +1939,11 @@ has reviewed these strings.** Applied:
   „Kursiv und handschriftlich“, „Auf einer phonetischen Tastatur“, „Leseregeln“, „Beispiele“.
 - Not applied: R2's „Auf der Standardtastatur“ for the old `letter.keyboard` row; the two rows stand together and the
   second names the phonetic one, so the old key keeps its text in every language.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed: the mode also shows letters in
+handwriting), read by two reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews only.**
+Applied: R2's „Schreibschrift“, the German name of school cursive (the letter is set in a font, so „mit der Hand
+geschrieben“ is not quite true; R1 had „handgeschrieben“): „Welcher Buchstabe ist hier in Schreibschrift
+geschrieben?“, mirroring „… kursiv geschrieben?“, and the hint „Buchstaben kursiv oder in Schreibschrift sehen,
+aufrechte Form wählen“ with the same term.

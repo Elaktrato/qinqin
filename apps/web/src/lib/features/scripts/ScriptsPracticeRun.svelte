@@ -21,6 +21,8 @@
 	import { keyboardNote, layoutLabel, modeLabel, promptLabel, systemLabel } from './labels';
 	import { KEY_ORDERS } from '#lib/languages/screenKeyboard.ts';
 	import { pick } from './localised';
+	import { useApp } from '#lib/context/context.ts';
+	import { cyrillicStack } from '#lib/fonts/hanzi.ts';
 	import { buildRound } from './queue';
 	import type { CharOutcome } from '#lib/exercises/writing.ts';
 	import { advance, startRun, submit, type RunState } from './run';
@@ -67,6 +69,13 @@
 	let showKey = $state(false);
 
 	const q = $derived(run.done ? null : run.questions[run.index]);
+	const app = useApp();
+	// A handwritten letter is asked as such (#713), an italic one as italic.
+	const ask = $derived(q?.face === 'hand' ? t('scripts.run.prompt.formsHand') : promptLabel(mode));
+	// The forms mode's faces (#713): the Cyrillic serif's italic, or the handwriting face.
+	const faceFont = $derived(
+		q?.face === undefined ? undefined : cyrillicStack(q.face === 'hand' ? 'hand' : 'serif', app.fonts.installed)
+	);
 	// Hidden romaji (#284, ./romaji.ts): a sound prompt plays the sound and keeps the romaji behind a hint; the modes
 	// that answer by choosing a romaji are not run.
 	const roman = useRomanisation();
@@ -217,10 +226,12 @@
 			/>
 		</div>
 		<div class="prompt" class:compact={q.mode === 'write' || q.mode === 'type'}>
-			<p class="ask">{promptLabel(mode)}</p>
+			<p class="ask">{ask}</p>
 			{#if !promptHidden}<span
 					class="shown"
 					class:italic={q.face === 'italic'}
+					class:hand={q.face === 'hand'}
+					style:font-family={faceFont}
 					lang={q.mode === 'recognise' || q.mode === 'read' || q.mode === 'forms'
 						? system.language
 						: undefined}
@@ -295,7 +306,7 @@
 			{/key}
 		{:else}
 			<ChoiceGrid
-				label={promptLabel(mode)}
+				label={ask}
 				choices={q.options.map((option) => ({
 					value: option,
 					lang: q.mode === 'recall' || q.mode === 'forms' ? system.language : undefined
@@ -382,19 +393,9 @@
 		overflow-wrap: anywhere;
 	}
 
-	/* The forms mode (#711): the letter in an italic face with true italic Cyrillic forms (т drawn as m). The Cyrillic
-	   reading face of #713 sets --font-cyrillic-italic; until then a serif italic, whose Cyrillic italics are drawn
-	   (a sans italic is often only slanted). */
+	/* The forms mode (#711): the letter in the Cyrillic serif's true italic (т drawn as m) or the handwriting face
+	   (#713), set inline from cyrillicStack. */
 	.shown.italic {
-		font-family: var(
-			--font-cyrillic-italic,
-			'Noto Serif',
-			'PT Serif',
-			'Liberation Serif',
-			'Times New Roman',
-			Georgia,
-			serif
-		);
 		font-style: italic;
 	}
 

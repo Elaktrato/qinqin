@@ -511,6 +511,7 @@ Settled by the #376 adjudication (2026-12-03) from two independent agent reviews
 | upright (letter form) | aufrecht | never „gerade“ (also "just now", "even") |
 | phonetic keyboard layout | „Russisch – Phonetisch“ (option label: Phonetisch) | the macOS name, quoted where it names the setting; Windows' „Mnemonisch“ is another layout |
 | keyboard (layout choice) | Tastatur | not „Layout“ |
+| school cursive (handwritten letter form) | Schreibschrift | „in Schreibschrift geschrieben“; not „handgeschrieben“ for a font |
 
 ## The Android app's own update (#731)
 

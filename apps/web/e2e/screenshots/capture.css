@@ -8,9 +8,6 @@
 	--font-hanzi-hans: 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
 	--font-hanzi-hant: 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
 	--font-hanzi-jpan: 'IPAGothic', 'WenQuanYi Zen Hei', 'Noto Color Emoji', sans-serif !important;
-	/* The Cyrillic trainer's italic letters (#711): a serif italic with true Cyrillic italics (fonts-liberation), until
-	   the Cyrillic reading face (#713) brings its own. */
-	--font-cyrillic-italic: 'Liberation Serif', serif !important;
 }
 
 /* The video page (#470): the browser's own video controls (the play button, the timeline, a loading circle while a

@@ -1,6 +1,7 @@
 // What to ask next and how to ask it: pure, with the random source passed in (tests pass a seeded one).
 
 import { composeSyllable, FINALS, INITIALS, MEDIALS, romanSyllable } from './hangul';
+import { stripStress } from '#lib/languages/stress.ts';
 import { isDue, type ItemState } from './progress';
 import {
 	canForms,
@@ -160,12 +161,14 @@ export function formId(system: ScriptSystem, item: ScriptItem): string {
 }
 
 /**
- * formQuestion (#711): a letter's italic form, lower case, to its upright letter among four. The letters its italic
- * form is mistaken for (italic т for м) come first among the wrong ones, then letters of the same group.
+ * formQuestion (#711): a letter's italic or handwritten form, lower case, to its upright letter among four. The
+ * letters that form is mistaken for (italic т for м) come first among the wrong ones, then letters of the same group.
+ * Half the questions draw it in the handwriting face (#713), which has no stress mark: its text never carries one.
  */
 export function formQuestion(system: ScriptSystem, item: ScriptItem, rng: Rng): Question {
 	const upright = (i: ScriptItem) => i.lower ?? i.glyph;
 	const answer = upright(item);
+	const face = rng() < 0.5 ? 'hand' : 'italic';
 	const like = (item.italicLike ?? []).filter((l) => l !== answer);
 	const options: string[] = [];
 	for (const l of like) if (options.length < OPTIONS - 1 && !options.includes(l)) options.push(l);
@@ -177,13 +180,13 @@ export function formQuestion(system: ScriptSystem, item: ScriptItem, rng: Rng): 
 		mode: 'forms',
 		system: system.id,
 		itemId: formId(system, item),
-		prompt: answer,
+		prompt: stripStress(answer),
 		speak: item.sound,
 		options: shuffle([answer, ...options], rng),
 		answer,
 		accepts: [answer],
 		...(item.italic === undefined ? {} : { note: item.italic }),
-		face: 'italic'
+		face
 	};
 }
 

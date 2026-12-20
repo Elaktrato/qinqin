@@ -546,6 +546,7 @@ FSRS, Anki, PWA, qinqin, dictionary/pack/font/licence names stay as they are. Pu
 | upright (letter form) | 通常の字形 | not 立てた形 or 立体 |
 | phonetic keyboard layout | フォネティック配列 (option label: フォネティック) | the OS name; never 音声配列 (音声 is audio or voice) |
 | keyboard layout (a choice) | キー配列 | standard = 標準 |
+| school cursive / handwritten letter form | 筆記体 | never 手書き for the style |
 
 ## The Android app's own update (#731)
 

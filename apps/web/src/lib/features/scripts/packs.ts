@@ -5,6 +5,7 @@ import kana from './data/kana.json';
 import hangul from './data/hangul.json';
 import cyrillic from './data/cyrillic.json';
 import bopomofo from './data/bopomofo.json';
+import { stripStress } from '#lib/languages/stress.ts';
 import { localise } from './localised';
 import { SYSTEM_IDS, type ScriptItem, type ScriptSystem, type SystemId } from './types';
 
@@ -71,7 +72,7 @@ export function buildSystem(raw: RawSystem): ScriptSystem {
 	}));
 	const words = raw.words.map((w) => {
 		const shown = w.stressed ?? w.text;
-		if (shown.replaceAll(STRESS, '') !== w.text) throw new Error(`script data: ${w.text} is stressed as ${shown}`);
+		if (stripStress(shown) !== w.text) throw new Error(`script data: ${w.text} is stressed as ${shown}`);
 		return {
 			text: w.text,
 			shown,
