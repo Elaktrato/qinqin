@@ -1,5 +1,14 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Portuguese conjugation tables (2026-12-20, #736)
+14 keys (`entry.inflection.*`: the captions and labels of a Portuguese verb's tables, as in the German record), read by
+two native-Japanese reviewer agents (R1 a localiser, R2 a university teacher of Portuguese; `claude -p --effort high`,
+no tools). **Agent reviews only; no person has reviewed these strings.** Both: every string OK as drafted, with the terms
+of Japanese grammars of Portuguese (完全過去, 不完全過去, 大過去, 過去未来 rather than 条件法, 接続法現在/不完全過去/未来, 人称不定詞,
+命令法, 否定命令, 現在分詞 rather than 動名詞, 過去分詞) and no 〜形 suffix, unlike the German and Russian captions (現在形, 未来形): the
+Portuguese captions are their own strings and keep one scheme. Not taken: 単純大過去 (the bracket's "simples" already
+tells it from tinha falado) and the shorter 接続法過去 (consistency with 不完全過去).
+
 ## Grammar topic 「発音」 (2026-12-20, #738)
 1 key: `grammar.tag.pronunciation` 「発音」 (the topic chip and filter of the sounds-and-spelling lessons of the
 Portuguese grammar packs), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p
