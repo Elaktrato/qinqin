@@ -55,7 +55,9 @@ type sentenceRow struct {
 
 // ImportPack installs the sentences pack: every sentence links to the
 // lexicon word entry its group names — resolved in the pack's language
-// through lexicon.Store.BestWordReading when the group gives a reading
+// through lexicon.Store.KeyedWord when the group gives an entry key that a
+// live word has (#720), else through lexicon.Store.BestWordReading when
+// the group gives a reading
 // (#373: the word with both the form and the reading first), else
 // lexicon.Store.BestWord: by written form, a form shared by
 // several words linking to the BEST-ranked one alone, and for a word no
@@ -98,12 +100,20 @@ func ImportPack(ctx context.Context, sqlDB *sql.DB, pk pack.Pack) (Result, error
 		written = map[[3]string]bool{} // entry, text, translation: a sentence's identity
 	)
 	for _, g := range groups {
-		// A group with a reading resolves by form and reading (#373: 下 もと
-		// is not the best-ranked 下 した), else by form alone.
+		// A group with an entry key resolves by it (#720: the noun and the
+		// verb стать share form and stress), a group with a reading by form
+		// and reading (#373: 下 もと is not the best-ranked 下 した), else
+		// by form alone; an unknown key falls back to the next.
 		var e *lexicon.Entry
-		if g.Reading != "" {
+		err = lexicon.ErrNotFound
+		if g.Key != "" {
+			e, err = store.KeyedWord(ctx, m.Language, g.Key)
+		}
+		switch {
+		case !errors.Is(err, lexicon.ErrNotFound):
+		case g.Reading != "":
 			e, err = store.BestWordReading(ctx, m.Language, g.Word, g.Reading)
-		} else {
+		default:
 			e, err = store.BestWord(ctx, m.Language, g.Word)
 		}
 		if errors.Is(err, lexicon.ErrNotFound) {
@@ -454,10 +464,12 @@ type packCredit struct {
 }
 
 // packEntry is one word group of sentences.json: the word its
-// sentences exemplify, optionally its reading (#373), and those sentences.
+// sentences exemplify, optionally its reading (#373) and its entry key
+// (#720), and those sentences.
 type packEntry struct {
 	Word      string         `json:"word"`
 	Reading   string         `json:"reading"`
+	Key       string         `json:"key"`
 	Sentences []packSentence `json:"sentences"`
 }
 
@@ -502,6 +514,7 @@ func readPack(dir string) ([]packEntry, error) {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d needs a word", pack.ErrInvalidPack, sentencesFile, dir, i)
 		}
 		p.Entries[i].Reading = strings.TrimSpace(g.Reading)
+		p.Entries[i].Key = strings.TrimSpace(g.Key)
 		if len(g.Sentences) == 0 {
 			return nil, fmt.Errorf("%w: %s of %s: entry %d (%s) lists no sentences", pack.ErrInvalidPack, sentencesFile, dir, i, g.Word)
 		}

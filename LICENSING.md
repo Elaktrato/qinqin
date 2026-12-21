@@ -273,6 +273,13 @@ The first three are built (#710) by `server/tools/russianpacks` in the `russian-
 at commit 50e210c (every file's SHA-256 checked); each ships the CC BY-SA 4.0 legal code as `LICENSE` and an
 `ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. They are remote packs once their zips are pinned.
 
+The two sentence packs (#720) are built by `server/tools/tatoeba russian` in the same workflow from Tatoeba's files of
+the day, and only when Tatoeba's downloads page, read then, states CC BY 2.0 FR. They keep Tatoeba's licence: each
+sentence carries its owner and Tatoeba id, `credits.tsv` lists every sentence with its licence (CC0 1.0 where Tatoeba
+says so), `LICENSE` gives the CC BY 2.0 FR URI (as its section 4a allows) and the CC0 1.0 legal code, and the filing
+under words is credited to `ru-forms` (CC BY-SA 4.0). One pack per translation language (`ru-sentences-tatoeba-de` states
+`"glossLanguage": "de"`).
+
 ### Portuguese data (#732): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 European Portuguese packs are planned in `docs/superpowers/plans/2026-12-20-portuguese-plan.md` and recorded, with every
