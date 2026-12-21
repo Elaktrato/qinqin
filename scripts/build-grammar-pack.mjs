@@ -6,14 +6,16 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
 // in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
 // ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
-// lessons as ru-grammar, built first). Defaults: --authored <pack dir>/authored and
+// lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
+// Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
+// lessons explained in German, built after pt-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -81,6 +83,17 @@ export const RU_DE_LEVELS = [
 	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 30 }
 ];
 
+// The European Portuguese packs' levels (#740): the same ids in both explanation languages; estimates, without a
+// badge (no Portuguese levels pack names them).
+export const PT_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Level A2 · Everyday Portuguese', schemeLevel: 'A2', rows: 31 }
+];
+export const PT_DE_LEVELS = [
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Stufe A2 · Portugiesisch im Alltag', schemeLevel: 'A2', rows: 31 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -109,6 +122,16 @@ const RU_SOURCE_TAIL =
 const RU_SOURCE = 'Russian grammar explained in English. ' + RU_SOURCE_TAIL;
 const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. ' + RU_SOURCE_TAIL;
 
+const PT_SOURCE_TAIL =
+	'The variety taught is European Portuguese (Portugal), in the spelling of the 1990 agreement as Portugal applies\n' +
+	'it; Brazilian forms are named as Brazilian, never taught as the norm. The CEFR describes what a learner can do,\n' +
+	'not which grammar to teach, and no Camões or QuaREPE text is reproduced: the selection and order of grammar\n' +
+	'points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations\n' +
+	'and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker\n' +
+	'teachers, not yet by a person (REVIEW.md).';
+const PT_SOURCE = 'European Portuguese grammar explained in English. ' + PT_SOURCE_TAIL;
+const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
+
 // PACKS describes each grammar pack the script builds: its directory, its
 // levels, the level scheme its badges use (null: no badge), its COVERAGE.md
 // heading and source paragraph, the lesson range --complete requires,
@@ -121,7 +144,11 @@ const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. 
 // freeOrder (every example sets noOrder: Russian word order is free, so a
 // word-order exercise would reject correct sentences) and twin (the pack
 // that teaches the same lessons in another explanation language: every
-// lesson id must be one of its lessons). The twins do not name each other
+// lesson id must be one of its lessons). The Portuguese packs add: ipa (a
+// reading is optional and, when given, is the pt-PT pronunciation in IPA
+// between slashes, checked by checkIpa) and statedOrder (every example states
+// noOrder, true when the sentence has a second correct word order, so the
+// review decides each word-order exercise). The twins do not name each other
 // as sameAs: the Grammar page shows a lesson whose sameAs names a row of
 // the same level only inside that row, which would hide the German pack.
 export const PACKS = {
@@ -189,8 +216,56 @@ export const PACKS = {
 		stress: true,
 		freeOrder: true,
 		twin: 'ru-grammar'
+	},
+	pt: {
+		dir: 'pt-grammar',
+		levels: PT_LEVELS,
+		scheme: null,
+		heading: '# European Portuguese grammar — coverage',
+		source: PT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		latin: true,
+		statedOrder: true
+	},
+	'pt-de': {
+		dir: 'pt-grammar-de',
+		levels: PT_DE_LEVELS,
+		scheme: null,
+		heading: '# European Portuguese grammar explained in German — coverage',
+		source: PT_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		latin: true,
+		statedOrder: true,
+		twin: 'pt-grammar'
 	}
 };
+
+// The IPA of the Portuguese packs (#740): a broad transcription of European Portuguese (Lisbon), as the
+// dictionary's phonemic line writes it, between slashes. Its symbols are the letters below, the combining tilde
+// (U+0303) of the nasal vowels and glides, the stress marks ˈ and ˌ, the linking mark ‿, the length mark ː, the
+// syllable dot and spaces between words, compared in NFD (õ is o and the tilde); a letter of the spelling (c, ç, h)
+// and ã (European Portuguese writes the nasal a ɐ̃) are refused.
+const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ\u0303ˈˌ‿ː. ']);
+
+// checkIpa returns '' when reading is a Portuguese IPA transcription by the rule above, else the first problem.
+export function checkIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈʃɐmu mɨ ˈɐnɐ/';
+	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
+	for (const [i, ch] of chars.entries()) {
+		// The nasal a of European Portuguese is ɐ̃; an ã is the spelling's letter.
+		const bad = !PT_IPA.has(ch) ? ch : ch === '\u0303' && chars[i - 1] === 'a' ? 'ã' : '';
+		if (bad) return `${JSON.stringify(bad)} is not a symbol of the Portuguese IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
 
 // The stress rule of the Russian packs (a local copy of the rule of R1's stress module, #709): a stress mark is
 // U+0301 right after a vowel; a word with ё or with one vowel has none; any other word of Cyrillic letters has one
@@ -313,7 +388,11 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		exampleIds.add(ex.id);
 		checkText(`${ep}.text`, ex.text, true, 500);
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
-		else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		else if (pack.ipa && ex.reading !== undefined) {
+			checkText(`${ep}.reading`, ex.reading, true, 500);
+			const problem = checkIpa(ex.reading);
+			if (problem) fail(`${ep}.reading: ${problem}`);
+		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
 		if (pack.stress && typeof ex.text === 'string') {
 			const problem = checkStress(ex.text, ex.reading);
 			if (problem) fail(`${ep}.reading: ${problem}`);
@@ -344,6 +423,9 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (ex.contrast) contrasts++;
 		if (ex.noOrder !== undefined && typeof ex.noOrder !== 'boolean') fail(`${ep}.noOrder: must be a boolean`);
 		if (pack.freeOrder && ex.noOrder !== true) fail(`${ep}.noOrder: Russian word order is free, want true`);
+		if (pack.statedOrder && typeof ex.noOrder !== 'boolean') {
+			fail(`${ep}.noOrder: say whether the sentence has a second correct word order (true) or not (false)`);
+		}
 		if (!Array.isArray(ex.kinds) || !ex.kinds.includes('clearly-wrong')) {
 			fail(`${ep}.kinds: must include "clearly-wrong"`);
 		}
@@ -614,7 +696,7 @@ async function main(argv) {
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
 		fail(
-			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
 		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
