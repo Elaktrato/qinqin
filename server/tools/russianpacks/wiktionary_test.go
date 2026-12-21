@@ -461,8 +461,14 @@ func TestCoarseSenses(t *testing.T) {
 		{"English derogatory and pejorative", "en", entry(sense("a", []string{"pejorative", "derogatory"})), false, []string{"(derogatory) a"}},
 		{"German colloquial and a vulgar tag", "de", entry(sense("a", []string{"vulgar"}, "umgangssprachlich")), false, []string{"(umgangssprachlich, vulgär) a"}},
 		{"German abwertend and a vulgar tag", "de", entry(sense("a", []string{"vulgar", "derogatory"}, "abwertend")), false, []string{"(abwertend, vulgär) a"}},
-		{"German slur", "de", entry(sense("a", []string{"slur"})), false, []string{"(beleidigend) a"}},
-		{"German slang, slur and derogatory", "de", entry(sense("a", []string{"slang", "slur", "derogatory", "offensive"})), false, []string{"(abwertend, beleidigend, Slang) a"}},
+		// #799: a slur is labelled „diskriminierend“, the senses contract's slur word, not „beleidigend“ (derogatory);
+		// like English, a slur label names offensive, one way only.
+		{"German slur", "de", entry(sense("a", []string{"slur"})), false, []string{"(diskriminierend) a"}},
+		{"German slang, slur and derogatory", "de", entry(sense("a", []string{"slang", "slur", "derogatory", "offensive"})), false, []string{"(abwertend, diskriminierend, Slang) a"}},
+		{"German offensive slur", "de", entry(sense("a", []string{"offensive", "slur"}), sense("b", nil)), false, []string{"b", "(diskriminierend) a"}},
+		{"German diskriminierend label of a slur", "de", entry(sense("a", []string{"offensive", "slur"}, "diskriminierend")), false, []string{"(diskriminierend) a"}},
+		{"German beleidigend label of a slur", "de", entry(sense("a", []string{"offensive", "slur"}, "beleidigend")), false, []string{"(beleidigend, diskriminierend) a"}},
+		{"German offensive without a slur", "de", entry(sense("a", []string{"offensive"})), false, []string{"(beleidigend) a"}},
 		{"German vulgar and obscene", "de", entry(sense("a", []string{"obscene", "vulgar"})), false, []string{"(vulgär, obszön) a"}},
 		// Adjudicator round 2: one way only; an offensive label does not name a slur, vulgär does not name obscene.
 		{"English offensive label of a slur", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(offensive) a"}, Tags: []string{"offensive", "slur"}}), false, []string{"(slur) (offensive) a"}},

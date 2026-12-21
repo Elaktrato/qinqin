@@ -146,8 +146,10 @@ D17 left out a new Wiktionary lemma whose every sense was vulgar, offensive or s
   bracket of its own, in the order vulgar, obscene, derogatory, pejorative, offensive, slur, slang ("(vulgar)
   (colloquial) to come"; derogatory and pejorative are one kind, and a slur label names offensive, one way only).
   German Wiktionary: its own labels first, then the German word of each tag whose kind they do not name, each once, in
-  the order vulgär, obszön, abwertend, beleidigend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
-  pejorative → abwertend, offensive and slur → beleidigend, slang → Slang; vulgär, derb and obszön name vulgar,
+  the order vulgär, obszön, abwertend, beleidigend, diskriminierend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
+  pejorative → abwertend, offensive → beleidigend, slur → diskriminierend (since #799; before, beleidigend, which the
+  app reads as derogatory; diskriminierend names beleidigend's kind, one way only, as a slur label names offensive in
+  English), slang → Slang; vulgär, derb and obszön name vulgar,
   only obszön names obscene).
 - OpenRussian (`build.go`, `words.go`) drops no word or meaning for being vulgar: its export has no such labels (three
   in the whole export, at the end of a sense), and сука, жопа, блядь, хуй, кончить keep every meaning in its order. The
@@ -465,3 +467,21 @@ one card) with none skipped.
   unfiltered.
 - **A level row cannot name its entry**: words of one written form are one card (R5a.4); a row that named its
   `ru-words` key would let за́мок and замо́к, or the noun and the verb стать, have levels of their own.
+
+# First meanings (#799, work in progress)
+
+The first meaning of every card of the Top 2000 and the A1–B1 levels (2,236 words), in English and German, built
+locally from the pinned export (50e210c) and the levels asset `data-2026-12-21/words-levels.csv` (size and SHA-256
+match `levels-pin.json`). Sole question: is the first meaning shown right for a learner? **Agent reviews only; no
+person has reviewed these lines.**
+
+- **Round 1 (2026-12-21):** ru-teacher-1 and ru-teacher-2 (`claude -p --effort high`, no tools) read five lists of
+  about 450 cards and the issue's special items (гуля́ть, стул, the starter-set review's first meanings, испо́ртить,
+  ублю́док, the hand notes on негр, цыга́н and their families, кавка́зец, чернота́, инвали́д); ru-adjudicator decided
+  368 lines (200 first, 74 replace, 42 add, 44 label, 8 remove), appended to `gloss-overrides.tsv`. All 935 lines of
+  the file find their gloss in the real export.
+- **Not applied:** испо́ртить (en) "mar" (the adjudicator: "spoil, corrupt, ruin" is a right first meaning; a sense
+  "mar" alone would read as a separate meaning); дива́н, ма́льчик, телефо́н, ро́зовый, нос (later senses only).
+- **Round 2 (German reviewers, pending):** de-reviewer-1 and de-reviewer-2 read the 140 changed German cards (26 and
+  32 points: Duden registers for гуля́ть, дерьмо́, пе́рец; чернота́ "Schwarze" is the neutral German word; articles and
+  pre-1996 spellings left in sense 1). The adjudicator's round-2 decision is not yet applied.
