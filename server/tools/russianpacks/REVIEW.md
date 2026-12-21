@@ -104,7 +104,9 @@ English yet", ruling 8.15).
     has others, kept and listed (`diminutive-only`) when they are all it has; D15 a word of unknown stress that the
     Wiktionaries give several stresses for gets no meaning from them (`homographs` when one Wiktionary has separate
     lemmas, `stress-conflict` when the two disagree).
-  - D17 lemmas whose every sense is obsolete, archaic, dialectal, vulgar, offensive or slang are not added; D18 the
+  - D17 lemmas whose every sense is obsolete, archaic or dialectal are not added (amended 2026-12-21 by the owner,
+    #783: vulgar, offensive and slang lemmas and senses stay, labelled, the coarse ones after the others; see "Vulgar,
+    offensive and slang senses" below); D18 the
     build stops if a new word would repeat an export word; D19 (the teachers disagreed; teacher 2's view decided)
     homographs the export lacks are added as their own words (атла́с next to а́тлас), listed as `homograph-added`; D20
     every new noun has its animacy (from Wiktionary's tags or its own table), else it is left out; D22 a defective verb
@@ -127,6 +129,56 @@ English yet", ruling 8.15).
   Corrections go into `stress-overrides.tsv` and the build is run again. For later builds: every changed line of the
   kinds `ё`, `proper`, `two-marks`, `de`, `other-pos` or `mismatch` in full, and a random sample of 300 of the other
   changed lines (all of them if fewer), split by part of speech; one error in the sample means reading them all.
+
+## Vulgar, offensive and slang senses (#783, 2026-12-21)
+
+The owner's decision (2026-12-21): swear words, slurs and vulgar meanings stay in the dictionaries, labelled, and are
+never a word's first meaning when it has another; frequency stoplists may still keep them out of the decks. Before it,
+D17 left out a new Wiktionary lemma whose every sense was vulgar, offensive or slang. Now:
+
+- A sense tagged vulgar, obscene, derogatory, pejorative, offensive or slur (or whose own label names one, or, in
+  German Wiktionary, labelled vulgär, derb, obszön, abwertend, pejorativ or beleidigend) is kept and comes after the
+  lemma's other senses, each group in Wiktionary's order, also across the lemmas merged into one word. A slang sense
+  is kept and labelled but stays in Wiktionary's order: common slang counts as a normal meaning (owner, 2026-12-21,
+  after teacher 2's question; бабки "money", та́чка "car" are not pushed down). Only a lemma whose every sense is
+  obsolete, archaic or dialectal stays out (басурма́н, obsolete and offensive, among them).
+- The label in front: Wiktionary's own as written, and, for a coarse tag its label does not name, the tag's word in a
+  bracket of its own, in the order vulgar, obscene, derogatory, pejorative, offensive, slur, slang ("(vulgar)
+  (colloquial) to come"; derogatory and pejorative are one kind, and a slur label names offensive, one way only).
+  German Wiktionary: its own labels first, then the German word of each tag whose kind they do not name, each once, in
+  the order vulgär, obszön, abwertend, beleidigend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
+  pejorative → abwertend, offensive and slur → beleidigend, slang → Slang; vulgär, derb and obszön name vulgar,
+  only obszön names obscene).
+- OpenRussian (`build.go`, `words.go`) drops no word or meaning for being vulgar: its export has no such labels (three
+  in the whole export, at the end of a sense), and сука, жопа, блядь, хуй, кончить keep every meaning in its order. The
+  frequency stoplist of `ru-frequency` (#775) only steers the Top decks; it removes nothing from a dictionary pack.
+
+Fixture: жо́па, конча́ть (a vulgar sense listed first by Wiktionary, without a label), моска́ль (a slur), хуй (vulgar and
+obscene) and басурма́н in the English extract, жопа, кончать and хуй in the German one; unit tests over the sense reader
+and the merge.
+
+- **Teachers (round 1):** both found the stress, gender, animacy and aspect of the fixture right (жо́па f inan., конча́ть
+  / ко́нчить, моска́ль m anim., хуй m inan.) and the ordering right. Teacher 1 (blocking): a coarse tag disappeared when
+  Wiktionary's text already had another label ("(colloquial) to come"). Both: slur → "abwertend" undersells a slur;
+  byte-wise sorting would put "Slang" first; test the de-duplication and the merge. Teacher 2: obscene → "obszön", to
+  keep мат apart from coarse words in German as English does; whether slang should also move down is the owner's.
+- **Adjudicator (round 1):** applied: a coarse tag always shows (blocking); slur → beleidigend; obscene → obszön; a
+  fixed German order; tests for the merge, the de-duplication and an obscene word in both packs. Not applied: moving
+  slang (issue #783 named it; the owner then decided otherwise, below); an easier English label for A1–A2 learners
+  (Wiktionary's words; an in-app legend is a follow-up); telling мат from merely coarse words, and usage notes (моска́ль is not москви́ч; «я ко́нчил» alone), which
+  need project text the packs have no field for.
+- **Adjudicator (round 2):** every decision applied; the builder's "a slur label names offensive" accepted one way
+  only (tested: "(slur) (offensive) a"); vulgär no longer names obscene ("(vulgär, obszön)", tested). **Blocking
+  left: none.**
+- **Owner (2026-12-21), on teacher 2's question:** common slang counts as a normal meaning; only vulgar, obscene,
+  derogatory, offensive and slur meanings go last. Slang keeps its label ("(slang)", "Slang") and Wiktionary's order
+  (tested: "(slang) money" before "grandmothers", "(Slang) Geld" before "Großmütter").
+- **Follow-ups (not this tool):** the app's sense display rule (`lexicon.glossMark`, `docs/contracts/senses`) knows
+  English marks only, so the German labels (vulgär, obszön, derb, abwertend, beleidigend) and "(obscene)" or "(slur)"
+  alone are not folded on cards or kept from a one-gloss pick; search from a meaning to a Russian word should rank
+  coarse senses below plain ones and show the label (the adjudicator: a release gate for the rebuilt packs); screens
+  that show a ru-words-wiktionary word without its meanings; obsolete, archaic and dialectal senses after current
+  ones; a per-sense coarse flag in the packs rather than a label in the text.
 
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 

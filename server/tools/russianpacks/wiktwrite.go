@@ -82,7 +82,8 @@ func wiktMeaningManifest(id, gloss, version string) manifest {
 		Language: "ru", License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: editionCredit(gloss),
 		Notice: "The " + language + " meanings " + from + " gives Russian words that have none in openrussian-" + gloss + ", via " +
 			"[kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](" + bySA4URI + "). They attach to the words of ru-words " +
-			"and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten.",
+			"and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten. " +
+			"Vulgar, obscene, derogatory and offensive senses come after the others; they and slang senses are labelled in front with Wiktionary's own label or the word of its tag.",
 	}
 	if gloss != "en" {
 		m.GlossLanguage = gloss
@@ -158,7 +159,8 @@ func (wk *wikt) report() string {
 		fmt.Fprintf(&b, "- lemmas: %d (%s; names %d), %d senses; glosses over 300 characters or with a control character left out: %d\n",
 			len(x.lemmas), strings.Join(byPos, ", "), s.names, s.senses, s.glossesLong)
 		fmt.Fprintf(&b, "- with a stressed head (a mark or ё): %d; with gender or aspect: %d; with tables: %d\n", s.stressed, s.grammar, s.tables)
-		fmt.Fprintf(&b, "- senses left out: German descriptions rather than translations %d, \"diminutive of\" senses of a lemma with others %d\n\n", s.definitions, s.diminutives)
+		fmt.Fprintf(&b, "- senses left out: German descriptions rather than translations %d, \"diminutive of\" senses of a lemma with others %d\n", s.definitions, s.diminutives)
+		fmt.Fprintf(&b, "- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): %d\n\n", s.coarse)
 	}
 	f := wk.fill
 	b.WriteString("### ru-words: stress filled in\n\n")
@@ -174,7 +176,7 @@ func (wk *wikt) report() string {
 	n := wk.newSt
 	fmt.Fprintf(&b, "### %s\n\n", idWordsWikt)
 	fmt.Fprintf(&b, "- words: %d (homographs of export words: %d; only from German Wiktionary: %d)\n", n.words, n.homographs, n.fromDE)
-	fmt.Fprintf(&b, "- left out: names %d, removed by the teacher review %d, every sense labelled (obsolete, vulgar …) %d, nouns without animacy %d, "+
+	fmt.Fprintf(&b, "- left out: names %d, removed by the teacher review %d, every sense obsolete, archaic or dialectal %d, nouns without animacy %d, "+
 		"the export's words %d, unmarked where Wiktionary gives several stresses %d, longer than 100 characters %d\n\n",
 		n.names, n.removed, n.labelled, n.noAnimacy, n.inRuWords, n.unmarkedSeveral, n.tooLong)
 	for _, p := range pairs {
