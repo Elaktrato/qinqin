@@ -113,15 +113,15 @@ export const coreCredits: SourceCredit[] = [
 		{ notice: 'sources.core.gradedReaders' }
 	),
 	// The topic labels of words (#220): built into the server (server/internal/topics/labels), written for the
-	// project and shared under CC BY-SA 4.0 (adapted from OpenMoji's groups, keyed to CC-CEDICT and JMdict); the
-	// licence name links to the legal code.
+	// project and shared under CC BY-SA 4.0 (adapted from OpenMoji's groups, keyed to CC-CEDICT, JMdict and, for
+	// Russian (#723), OpenRussian); the licence name links to the legal code.
 	credit(
 		{
 			name: 'qinqin topic labels',
 			url: 'https://github.com/Elaktrato/qinqin',
 			license: 'CC BY-SA 4.0',
 			attribution:
-				'qinqin contributors, CC BY-SA 4.0; from CC-CEDICT, JMdict (EDRDG) and OpenMoji, each CC BY-SA 4.0'
+				'qinqin contributors, CC BY-SA 4.0; from CC-CEDICT, JMdict (EDRDG), OpenRussian and OpenMoji, each CC BY-SA 4.0'
 		},
 		{ notice: 'sources.core.topicLabels' }
 	),

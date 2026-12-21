@@ -1,5 +1,9 @@
 # Review record: Simplified Chinese interface catalogue (zh-Hans, #146)
 
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now 「中文、日语和俄语」, the dictionaries
+「CC-CEDICT、JMdict 和 OpenRussian」. Read by one native-Mandarin reviewer agent (a localiser; `claude -p --effort high`,
+no tools) with the English before and after. **Agent review only; no person has reviewed this string.** OK as drafted.
 
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` were drafted by the builder (an agent) following this
