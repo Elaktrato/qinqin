@@ -8,6 +8,18 @@ tools). **Agent reviews only; no person has reviewed this string.** OK from both
 word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
 (any insult) and 蔑称 (names only) set aside.
 
+## リーダーのアクセント記号 (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-Japanese reviewer agents (R1 a localiser from Tokyo, R2 a teacher of Russian at a university in Osaka;
+`claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent reviews
+only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` 「自動（知っている単語のアクセント記号を隠す）」 for the draft 「…単語の記号を隠す」: bare 記号 is vague
+  (it can mean punctuation). The English now says "stress marks" too.
+- R1: `stress` 「アクセント記号を表示」, a verb phrase like its sibling 「単語の上に読みを表示」; R2 had the noun
+  「アクセント記号」 OK as well (both: アクセント記号 is the usual term of Japanese textbooks of Russian).
+- OK from both: `hideStress` 「記憶スコアが{score}以上の単語はアクセント記号を隠します。」 (as `hideReadings`).
+
 ## Portuguese conjugation tables (2026-12-20, #736)
 14 keys (`entry.inflection.*`: the captions and labels of a Portuguese verb's tables, as in the German record), read by
 two native-Japanese reviewer agents (R1 a localiser, R2 a university teacher of Portuguese; `claude -p --effort high`,

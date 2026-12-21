@@ -16,6 +16,7 @@ function mount(
 	over: Partial<ReaderDisplay> = {},
 	props: {
 		hasBookRuby?: boolean;
+		stress?: boolean;
 		showAll?: boolean;
 		script?: { value: Variant; error?: string };
 		error?: string;
@@ -30,6 +31,7 @@ function mount(
 		props: {
 			display: { ...DEFAULT_DISPLAY, ...over },
 			hasBookRuby: props.hasBookRuby ?? true,
+			stress: props.stress,
 			showAll: props.showAll ?? false,
 			onchange,
 			ontoggleAll,
@@ -181,6 +183,26 @@ describe('DisplayPanel', () => {
 		expect(toggle.getAttribute('aria-pressed')).toBe('true');
 		await fireEvent.click(toggle);
 		expect(ontoggleAll).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe('DisplayPanel in a Russian book (#719)', () => {
+	it('offers stress marks, and no ruby size or font', async () => {
+		const { onchange } = mount({ readings: 'smart', smartThreshold: 70 }, { hasBookRuby: false, stress: true });
+		const choice = screen.getByRole('radiogroup', { name: 'Stress marks' });
+		expect(within(choice).getByRole('radio', { checked: true }).textContent).toBe(
+			'Smart (hide stress marks on words I know)'
+		);
+		expect(screen.getByText(/Hide the stress marks of words with a memory score of 70 or more\./)).toBeTruthy();
+		expect(screen.queryByRole('radiogroup', { name: 'Readings over words' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Ruby size' })).toBeNull();
+		expect(screen.queryByRole('radiogroup', { name: 'Font' })).toBeNull();
+		await fireEvent.click(within(choice).getByRole('radio', { name: 'Never' }));
+		expect(onchange).toHaveBeenLastCalledWith({ readings: 'never' });
+		cleanup();
+		mount({}, { hasBookRuby: false });
+		expect(screen.getByRole('radiogroup', { name: 'Ruby size' })).toBeTruthy();
+		expect(screen.getByRole('radiogroup', { name: 'Font' })).toBeTruthy();
 	});
 });
 

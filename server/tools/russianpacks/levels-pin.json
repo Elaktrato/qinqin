@@ -1,0 +1,23 @@
+{
+  "note": "OpenRussian's word levels and frequency rank for ru-levels (#718): the table words of the TogetherDB database openrussian_public, exported through its public read API by the owner's local session with the columns id, bare, accented, rank and level only. Read on 2026-12-21: openrussian.org/dictionary-data links this database and says \"Please note that all data is licensed under the CC BY-SA license.\" (no version; its link goes to creativecommons.org/licenses/); the publisher's repository github.com/Badestrand/russian-dictionary says in README.md \"You can use the data quite freely, see the LICENSE file (Creative Commons Attribution Share Alike 4.0).\" and its LICENSE is the CC BY-SA 4.0 legal code. The version 4.0 is taken from that repository (owner, 2026-12-21); CC BY-SA 2.0 to 3.0 let an adaptation be shared under a later BY-SA version, so ru-levels is CC BY-SA 4.0 whichever version the site means. If OpenRussian names another version, the LICENSE beside the CSV changes with it. The README's own database link (russian3, connection o9puugtgtauo1ih5) did not load on 2026-12-21.",
+  "source": "https://app.togetherdb.com/db/fwoedz5fvtwvq03v/openrussian_public/words",
+  "licenceStatement": "https://openrussian.org/dictionary-data",
+  "licenceVersionFrom": "https://github.com/Badestrand/russian-dictionary",
+  "exportDate": "2026-12-21",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-21",
+  "rows": 90586,
+  "files": {
+    "openrussian-levels/words-levels.csv": {
+      "bytes": 4921364,
+      "sha256": "5ac61b7673c5a8deef2767dd4671a87aeb8df52d3eb0a700ac4d852dee9412eb",
+      "url": "https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv",
+      "release": "data-2026-12-21",
+      "note": "Not in git (owner, 2026-12-21): a release asset on the data-2026-12-21 pre-release. Download it to openrussian-levels/words-levels.csv and check its size and SHA-256 against this pin before building ru-levels."
+    },
+    "openrussian-levels/LICENSE": {
+      "bytes": 20138,
+      "sha256": "28a9529c7d0bb4dc51f4bf5c116a3d16ef247a052f7591466768ddf563fd1cf5"
+    }
+  }
+}

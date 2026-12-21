@@ -1,7 +1,9 @@
 <script lang="ts">
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
-	import { profileOf } from '#lib/languages/profiles.ts';
+	import { hasInWordReadings, isInWordReading, profileOf } from '#lib/languages/profiles.ts';
+	import { stressedSpellings } from '#lib/languages/stress.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import Msg from '#lib/ui/Msg.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { goto } from '$app/navigation';
@@ -106,6 +108,12 @@
 		onstate: (state) => onstate?.(state)
 	});
 	const entry = $derived(view.entry);
+	// Russian stress (#719): one stressed spelling is drawn in the heading; several (variants, homographs in one entry)
+	// are listed under it, none drawn. The stress is never a reading row of its own.
+	const stressSpellings = $derived(
+		entry && hasInWordReadings(entry.language) ? stressedSpellings(entry.written, entry.readings) : []
+	);
+	const rowReadings = $derived(entry ? entry.readings.filter((r) => !isInWordReading(r.type)) : []);
 	// The other written forms (事 on the entry shown as こと); search-only ones never.
 	const alsoWritten = $derived(entry ? otherForms({ forms: entry.forms ?? [], term: entry.written }, Infinity) : []);
 	let rank = $state<number | null>(null);
@@ -376,7 +384,13 @@
 						tabindex="-1"
 						lang={studyLang(entry.language)}
 					>
-						<GenderWord text={entry.written} gender={genderOf(entry.language, entry.readings)} />
+						{#if hasInWordReadings(entry.language)}<StressedText
+								text={entry.written}
+								stressed={stressSpellings.length === 1 ? stressSpellings[0] : null}
+							/>{:else}<GenderWord
+								text={entry.written}
+								gender={genderOf(entry.language, entry.readings)}
+							/>{/if}
 					</svelte:element>
 					{#each entry.variants as variant (variant.id)}
 						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}>
@@ -393,9 +407,17 @@
 						</Msg>
 					</p>
 				{/if}
+				{#if stressSpellings.length > 1}
+					<p class="stress-spellings" lang={studyLang(entry.language)}>
+						{#each stressSpellings as spelling, i (i)}{#if i > 0}{' · '}{/if}<StressedText
+								text={entry.written}
+								stressed={spelling}
+							/>{/each}
+					</p>
+				{/if}
 				<div class="reads">
 					<Readings
-						readings={entry.readings}
+						readings={rowReadings}
 						audioFor={audioFor ?? undefined}
 						word={entry.written}
 						lang={entry.language}
@@ -586,6 +608,12 @@
 	.also-written {
 		margin: 0;
 		color: var(--readable-muted);
+	}
+
+	.stress-spellings {
+		margin: 0;
+		font-size: var(--font-size-l);
+		color: var(--reading-accent);
 	}
 
 	.reads {

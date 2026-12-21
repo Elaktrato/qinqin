@@ -30,9 +30,13 @@ type formsLookups struct {
 		Text    string `json:"text"`
 		Offset  int    `json:"offset"`
 		Results []struct {
-			Term    string   `json:"term"`
-			Gloss   string   `json:"gloss"`
-			Reasons []string `json:"reasons"`
+			Term     string   `json:"term"`
+			Gloss    string   `json:"gloss"`
+			Reasons  []string `json:"reasons"`
+			Stressed []struct {
+				Text   string `json:"text"`
+				Reason string `json:"reason"`
+			} `json:"stressed"`
 		} `json:"results"`
 	} `json:"lookups"`
 }
@@ -78,10 +82,18 @@ func TestContractFormsLookups(t *testing.T) {
 			if len(r.Senses) > 0 && len(r.Senses[0].Glosses) > 0 {
 				gloss = r.Senses[0].Glosses[0]
 			}
-			got = append(got, r.Term+" ("+gloss+") ["+strings.Join(r.Reasons, "; ")+"]")
+			var stressed []string
+			for _, f := range r.Stressed {
+				stressed = append(stressed, f.Text+": "+f.Reason)
+			}
+			got = append(got, r.Term+" ("+gloss+") ["+strings.Join(r.Reasons, "; ")+"] {"+strings.Join(stressed, "; ")+"}")
 		}
 		for _, w := range c.Results {
-			want = append(want, w.Term+" ("+w.Gloss+") ["+strings.Join(w.Reasons, "; ")+"]")
+			var stressed []string
+			for _, f := range w.Stressed {
+				stressed = append(stressed, f.Text+": "+f.Reason)
+			}
+			want = append(want, w.Term+" ("+w.Gloss+") ["+strings.Join(w.Reasons, "; ")+"] {"+strings.Join(stressed, "; ")+"}")
 		}
 		if !slices.Equal(got, want) {
 			t.Errorf("%s: Lookup(%q, %d) =\n  %s\nwant\n  %s", c.Name, c.Text, c.Offset, strings.Join(got, "\n  "), strings.Join(want, "\n  "))

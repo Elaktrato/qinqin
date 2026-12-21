@@ -198,6 +198,12 @@ names, CC BY-SA 4.0):
   spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
   `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
   come from the teacher review in `REVIEW.md`.
+- `ru-levels` (language-only, `levels`, #718): **OpenRussian levels (not official ТРКИ levels)**, OpenRussian's own
+  A1–C2 word levels from its database, exported by the owner and kept as the asset `words-levels.csv` of the
+  `data-2026-12-21` pre-release (its URL, size and SHA-256 in `server/tools/russianpacks/levels-pin.json`). Each level
+  word is a `ru-words` word, matched by its stressed form. It gives a Russian workspace the A1–C2 level decks under
+  Ready-made decks, and a course can fill from it. `levels-overrides.tsv` holds the teacher review's placements (basic
+  words such as быть, кни́га, молоко́ moved down, rare ones up), from `REVIEW.md`.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
   every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
@@ -225,17 +231,34 @@ lacks (#717):
 A teacher reads the first build's whole `stress-filled.tsv` before its packs are pinned, and later builds' changed
 lines (`server/tools/russianpacks/REVIEW.md`, round 4).
 
+The example sentences come from Tatoeba (#720), one pack per translation language: `ru-sentences-tatoeba-en` (English
+translations) and `ru-sentences-tatoeba-de` (German, `"glossLanguage": "de"`, so it comes only with German meanings).
+`server/tools/tatoeba russian` keeps Tatoeba's Russian sentences of 4 to 200 characters with a translation in the pack's
+language, with the filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`: no orphans, flagged,
+negatively reviewed, vulgar or offensive sentences, no near duplicates) and only sentences whose every word the form
+index knows. It files each sentence under the `ru-words` entries its words are forms of (through `ru-forms`, by the
+entry key), at most five a word, shortest first; a word that could be a form of several words (стали), of homographs
+(замок) or a name (Том) is not filed. The sentences the teacher review left out are in
+`server/tools/tatoeba/skip-ru.tsv` (`REVIEW-ru.md` beside it). The packs keep Tatoeba's CC BY 2.0 FR and show each
+sentence's owner.
+
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
 and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
-SHA-256), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
+SHA-256) and OpenRussian's levels export (the pinned release asset; without it `ru-levels` is left out with a
+warning), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
-report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, writes the build reports, the extracts' URLs and SHA-256 and
-the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`,
-`openrussian-en` and `enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
-folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv` and the licence texts as
-`russian-packs-report`, and the zips as `russian-packs-release`. Upload the zips to the
+report and the pack's `ATTRIBUTION.md`), `ru-frequency` and `ru-levels`, then downloads Tatoeba's Russian, English and German
+sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page and terms of use
+(it stops unless the downloads page states CC BY 2.0 FR) and builds the two sentence packs. It writes the build reports,
+the extracts' URLs and SHA-256 and the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`,
+`ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`,
+`de` for `openrussian-de`, `dewiktionary-ru-de` and `ru-sentences-tatoeba-de`) into its summary, and uploads the pack
+folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv`, `report-ru.txt`, `review-ru.tsv` and the
+licence texts as `russian-packs-report`, and the zips as `russian-packs-release`. Before the sentence packs are pinned,
+the teacher review reads `review-ru.tsv` (also in the job log) and its removals go into `skip-ru.tsv`; the next run then
+builds the packs to pin (`server/tools/tatoeba/REVIEW-ru.md`). Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
 from `server/` (with a clone at the pinned commit):
 
@@ -247,6 +270,20 @@ go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru
   --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
 go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
+curl -fLO https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv
+go run ./tools/russianpacks levels --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --openrussian-words words-levels.csv --version openrussian-levels@2026-12-21 --out /tmp/ru-packs
+```
+
+and the sentence packs, from the files the workflow downloads:
+
+```sh
+go run ./tools/tatoeba russian --sentences rus_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 rus_sentences_CC0.tsv.bz2 --links rus-eng_links.tsv.bz2 \
+  --links rus-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/ru-packs/ru-forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/ru-packs --reports /tmp/ru-report
 ```
 
 Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
@@ -287,6 +324,31 @@ Locally, from `server/`:
 ```sh
 go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs
 ```
+
+`server/tools/ptfrequency` (#737) builds one more, from FrequencyWords:
+
+- `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
+  FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
+  `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
+  `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
+  spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
+  `server/tools/ptfrequency/` (`stoplist.tsv`, `spellings.tsv`, `brazilian.tsv`), with the teacher review in
+  `REVIEW.md` beside them; the list itself is never edited.
+
+**Building it** (maintainers), after `pt-words` is built (the `portuguese-packs` workflow, P2 #736): download the list
+at the pinned commit and run, from `server/`:
+
+```sh
+curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
+go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+```
+
+The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
+decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
+`/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
+[Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
 
 ## Local-only packs
 

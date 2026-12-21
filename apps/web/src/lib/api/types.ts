@@ -446,6 +446,11 @@ export interface LookupResult {
 	pri: number;
 	/** The entry's lowest level in each installed levels scheme, scheme order. */
 	levels: { scheme: string; level: string }[];
+	/**
+	 * An inflected Russian match's stressed spellings from the form index (#719), each with the reason of its forms
+	 * (ру́ки "nominative plural / accusative plural", руки́ "genitive singular"); absent when the index gives none.
+	 */
+	stressed?: { text: string; reason: string }[];
 }
 
 // SegmentMatch is one dictionary match from /api/segment[/at]; start and

@@ -248,3 +248,53 @@ describe('EntryCard of a word without a meaning (#710)', () => {
 		expect(container.querySelector('ol.senses')).toBeNull();
 	});
 });
+
+describe('EntryCard of a Russian word (#719)', () => {
+	const A = '\u0301';
+	const ru = (patch: Partial<LookupResult>) =>
+		({
+			...result,
+			term: 'книга',
+			reading: `кни${A}га`,
+			readings: [{ type: 'stress', value: `кни${A}га`, plain: 'книга', flags: [] }],
+			matched: 'книгами',
+			reasons: ['instrumental plural'],
+			stressed: [{ text: `кни${A}гами`, reason: 'instrumental plural' }],
+			senses: [sense(1, 'book')],
+			...patch
+		}) as LookupResult;
+
+	it('draws the stress over the headword and the inflected form; the text stays as written', () => {
+		const { container } = render(EntryCard, { result: ru({}), lang: 'ru', textLang: 'ru' });
+		const term = container.querySelector('.term');
+		expect(term?.textContent?.trim()).toBe('книга');
+		expect(term?.querySelector('.stress-mark')?.textContent).toBe('и');
+		const inflected = container.querySelector('.inflected');
+		expect(inflected?.textContent?.replace(/\s+/g, ' ').trim()).toBe('книгами instrumental plural');
+		expect(inflected?.querySelector('.stress-mark')?.textContent).toBe('и');
+		expect(container.textContent).not.toContain(A);
+		// The form is named once: not again as a tag.
+		expect(screen.getAllByText(/instrumental plural/)).toHaveLength(1);
+	});
+
+	it('lists the stressed spellings of an ambiguous headword and draws none in it', () => {
+		const { container } = render(EntryCard, {
+			result: ru({
+				term: 'замок',
+				matched: 'замок',
+				reasons: [],
+				stressed: undefined,
+				readings: [
+					{ type: 'stress', value: `за${A}мок`, plain: 'замок', flags: [] },
+					{ type: 'stress', value: `замо${A}к`, plain: 'замок', flags: [] }
+				]
+			}),
+			lang: 'ru',
+			textLang: 'ru'
+		});
+		expect(container.querySelector('.term .stress-mark')).toBeNull();
+		const line = container.querySelector('.reading');
+		expect(line?.textContent?.replace(/\s+/g, ' ').trim()).toBe('замок · замок');
+		expect([...(line?.querySelectorAll('.stress-mark') ?? [])].map((m) => m.textContent)).toEqual(['а', 'о']);
+	});
+});

@@ -619,6 +619,85 @@ free; R19, R20 last.
   Russian Reader without lemmas would show the inflected words as unknown.
 - **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
 
+### R6 builder rulings (2026-12-21, #720)
+
+- **R6.1 The sentence packs are a `russian` command of `server/tools/tatoeba`**, not of `russianpacks`: it reuses that
+  tool's export reader, `rules.json` (a new `russian` section) and filter, and reads the files the `russian-packs`
+  workflow downloads on the day (Tatoeba's per-language `rus`, `eng`, `deu` sentences and the pair links, the whole
+  export's tags, user languages and reviews). The zh and ja packs' pinned build is unchanged. The version is
+  `tatoeba@<download day>+qinqin@<tool commit>`; the release zip is the pin, as for OpenCorpora (R3.8).
+- **R6.2 A sentence group names its entry key**: `sentences.json` groups take an optional `key`, which the importer
+  resolves first (then form and reading, then form), as a `glosses-json` line does. Reason: the noun and the verb
+  стать share form and stress, so a reading cannot tell them apart. No ContractVersion: the pack format is read only by
+  the server and no answer changes (as #373's group `reading`, which took none).
+- **R6.3 A sentences pack may state `glossLanguage`** (the language of its translations); the manifest refused it for
+  any type but `dictionary`. Ruling R0.3 needs it for `ru-sentences-tatoeba-de`; the server stores nothing of it, and
+  `datapacks` writes it into the pin row (gloss `de`), so the German pack comes only with German meanings.
+- **R6.4 Only a word that leads to one entry is filed.** Rows whose form keeps the word's ё or е as written win over
+  folded ones (всё → всё, все → весь); of several lemmas, the one written as the word wins (мой is the pronoun, not
+  мыть's imperative; это, not этот); still several (стали: сталь, стать) is not filed, nor a lemma with no `ru-words`
+  entry of its part of speech (an OpenCorpora lemma) or with several (за́мок, замо́к). Reason: ruling 8.5 applied to
+  filing; a missing example costs nothing, a wrong one teaches a wrong word.
+- **R6.5 Names are not filed under the common word they spell.** Inside a sentence a capital marks a name; the first
+  word is a name when its form is written with a capital in at least half (`nameShare`) of at least three
+  (`nameMinCount`) occurrences inside sentences (Том читает: Tatoeba's Tom). A name is filed only under a proper noun
+  of the dictionary (Москве → Москва). Reason: Tatoeba's many Том sentences would otherwise fill том "volume".
+- **R6.6 Every word of a kept sentence must be known to the form index** (`minCoverage` 1; a name counts as known).
+  Reason: it drops Latin words, typos and unknown names (Мэри) at once; the rule is tunable in `rules.json`.
+- **R6.7 Shortest first, then a native owner, then the lower id.** Reason: the plan's "shortest first"; the zh and ja
+  packs rank native owners first and keep that.
+- **R6.8 The skip list** (`server/tools/tatoeba/skip-ru.tsv`) names a sentence id, the entry key or `*`, the pack
+  (`en`, `de`) or `*`, and the reason; a line that matches nothing is reported, not fatal. Reason: Tatoeba deletes
+  sentences, and a rebuild should not stop for that.
+- **R6.9 The review covers the sentences shown for the 1,500 most frequent words** (Tatoeba's own frequency: how many
+  filtered sentences are filed under a word; `ru-frequency` can replace it), with `scripts/ru-sentence-review.mjs`. The
+  real round runs on the first workflow build, before the packs are pinned (`server/tools/tatoeba/REVIEW-ru.md`); in
+  this PR it ran on the fixture. Reason: Tatoeba is not reachable from the cloud sessions. The Starter set and the
+  course words the plan names do not exist yet and are among the most frequent words.
+- **R6.10 Tatoeba's own `vulgar`, `offensive`, `insult`, `profanity`, `sexual` and `slur` tags keep a sentence out of the
+  examples** (the shared `denyTags`). Reason: the owner's rule that swear words and vulgar meanings stay in the
+  dictionary is about the dictionary; an example is a choice the project makes.
+- **R6.11 No stress on the sentences.** Reason: a stress mark on running text would be a guess where a form has two
+  (ruling 8.5); the Reader's display is R7's.
+
+### R7 builder rulings (2026-12-21, #719)
+
+- **R7.1 Marks are drawn, never written.** A stressed vowel is wrapped in a `.stress-mark` span whose `::after` is a
+  combining acute (`content: '\301' / ''`), which the font sets over the vowel as if it were in the text (checked in
+  Chrome for Testing 160 against an encoded mark: the same rendering). Copying, selecting, the Reader's offsets, search
+  and screen readers (empty alt text) get the text as written. One component draws it everywhere
+  (`lib/components/StressedText`). Reason: ruling 8.4 (stress never in copied text) without a second copy of the text.
+- **R7.2 Running text takes its stress from the server.** A segment match's reading in a stress language is its own
+  surface with marks, when every entry of the match that gives a stressed spelling agrees (an inflected form's from
+  the form index's fifth column, the word itself from its stress reading); index rows without a stressed form give no
+  evidence; ambiguity or no evidence gives none (ruling 8.5). The lookup answer carries an inflected match's stressed
+  spellings with their forms (`stressed`), which the popup lists. Contract 239 (235–238 are claimed by #759, #760,
+  #779 and #777). Reason: the stressed form of an inflected word is in the index (R3.7), not in the lemma's reading.
+- **R7.3 `always` is a default, not a write.** A workspace whose language writes its reading in the word and has no
+  stored `reader.readings` reads `always` (`defaultReadings`, from the profile); a stored choice wins. Reason: no server
+  write at workspace creation, and a Russian workspace made before R7 never had a Display tab to choose in.
+- **R7.4 The Russian Display tab** shows Stress marks (Never, Always, Smart), the known-from score, Mark words and
+  Saved sentences; not Ruby size or the Han fonts (unless the book has ruby). Concealed marks (Smart) show with Show all
+  readings (R), not on hover (one letter is too small a target). The Font choice stays hidden in a Russian book too:
+  its labels name the Han fonts (App setting names the hanzi font; Kai), and a stored `font` still reaches Russian text
+  through #713's Cyrillic stacks (contract 235); a Font choice with Russian labels is a follow-up. A mark is drawn only clear of a highlight, which is
+  never cut. Word states and the Words panel stay Chinese and Japanese (R19): the Reader loads Russian matches for the
+  marks only.
+- **R7.5 Everywhere else stress always shows**, as readings do on entry pages and cards (`reader/README.md`): the popup,
+  the word page, search results and card faces draw the word's one stressed spelling; several in one entry (variant
+  stress) are listed, none drawn; a stress reading is never a reading row.
+- **R7.6 The R1.7 gap is closed for every card**: a reading written in the word is never a reading or romanisation hint
+  (`hintsForEntry`, `cards/hints.json`), and a one-vowel word whose stress reading spells it keeps its written-form hint.
+  The keyboard shots' reverse card loses its Hint button: the stress was its only hint, and the answer.
+- **R7.7 Sentences** on the word page and on vocab and sentence cards take their marks from the sentence's own stressed
+  reading, else from `POST /api/segment` (cached per session, at most 400); offline none. The Read card (a lookup
+  paragraph like the Reader's) and the grammar lessons (whose examples already show their stressed reading, R14.1) are
+  unchanged. Sentence dictation ignores typed U+0301 and U+0300 and takes е for ё (`dictation/check.json`).
+- **R7.8 Exports unchanged**: Written, Text and sentences carry no marks; the stress stays the entry's reading in the
+  Reading column or field, as every language's reading, which the learner's own Anki template shows or not.
+- **R7.9 Interface strings in en, de and ja** (three keys, reviewed); es, hr and zh-Hans fall back to English key by key
+  until their translators take them.
+
 ### #778 builder rulings (2026-12-20)
 
 - **778.1 Meaning corrections are lines of `server/tools/russianpacks/gloss-overrides.tsv`, applied by the build**.
@@ -649,6 +728,27 @@ free; R19, R20 last.
 - **2026-12-21 (owner): common slang counts as a normal meaning; only vulgar, obscene, derogatory, offensive and slur
   meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car"); in the OpenRussian
   meanings a slang label stays where the gloss stands (#778, круто́й "tough; (slang) badass").
+
+### R5b builder rulings (2026-12-21, #718)
+
+- **R5b.1 `ru-levels` is OpenRussian's levels with reviewed placements, named "OpenRussian levels (not official ТРКИ
+  levels)"**; the level names stay A1–C2 and the notice says they are not the ТРКИ (TORFL) levels. The teacher review
+  covered every A1–B1 word and the basic words OpenRussian puts at B2–C2 or at no level (`levels-overrides.tsv`, 370
+  lines in two rounds; `server/tools/russianpacks/REVIEW.md`, "ru-levels"); B2–C2 otherwise stay OpenRussian's
+  frequency bands. Reason: OpenRussian's A1 has 83 words and puts быть, кни́га, молоко́ and the months high; §4 (fixes
+  in a committed file the build reads, the source never edited).
+- **R5b.2 A level entry is a word's written and stressed form** (`{"form", "reading"}`, the format of the JLPT and HSK
+  packs), so the server's level import resolves it unchanged, like a deck row (R5a.4): to the first word of the written
+  form, at the lowest level of its homographs. No contract change and no ContractVersion. Reason: level decks with no
+  web or server change; a row naming its `ru-words` key is the same follow-up as R5a.4's.
+- **R5b.3 An export row names a word by its stressed form, converted as the words build converts it, or by its written
+  form when `ru-words` has one stressed form of it** (14 rows whose stress the review corrected); rows naming no word
+  (25) are left out and listed. A placement line names the stressed form, and a line naming no `ru-words` word stops
+  the build. Reason: a placement must never silently miss.
+- **R5b.4 The workflow downloads the export from the URL `levels-pin.json` pins and the build checks its size,
+  SHA-256 and row count and its `LICENSE`'s; while the asset is not uploaded the other packs still build and
+  `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
+  asset's upload is an owner step that must not block the other Russian packs.
 
 ### Owner rulings (2026-12-21): rude labels in the app (#789)
 
