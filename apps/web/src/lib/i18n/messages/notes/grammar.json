@@ -53,6 +53,7 @@
 	"grammar.tag.politeness": "A grammar topic (OpenJLPT's tag \"politeness\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.possibility": "A grammar topic (OpenJLPT's tag \"possibility\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.prohibition": "A grammar topic (OpenJLPT's tag \"prohibition\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
+	"grammar.tag.pronunciation": "A grammar topic (qinqin's tag \"pronunciation\", #738): the sounds-and-spelling lessons of a pack, such as the European Portuguese ones. A filter option on the Grammar list and a chip on a lesson page. A short noun, sentence case.",
 	"grammar.tag.purpose": "A grammar topic (OpenJLPT's tag \"purpose\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.quantity": "A grammar topic (OpenJLPT's tag \"quantity\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
 	"grammar.tag.question": "A grammar topic (OpenJLPT's tag \"question\"): a filter option on the Grammar list and a chip on a lesson page. A short noun phrase in the grammar-teaching sense, sentence case.",
