@@ -9,6 +9,16 @@ of Japanese grammars of Portuguese (完全過去, 不完全過去, 大過去, �
 Portuguese captions are their own strings and keep one scheme. Not taken: 単純大過去 (the bracket's "simples" already
 tells it from tinha falado) and the shorter 接続法過去 (consistency with 不完全過去).
 
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms`: both: not 語形 (vague: word shape, word formation) but a heading tied to the 活用形 of the
+  warnings; R1's 活用形 taken over R2's 活用形一覧 (shorter, beside 原形化ルール).
+- `uninstall.lemmaForms`: R2's first sentence (～の認識がすぐに止まります, as the sibling warning); both: まったく (Russian
+  lookups stop entirely); R1: the repeated その言語の dropped; R2: 手段 for 仕組み.
+
 ## Portuguese voice hint and older spelling (2026-12-20, #735)
 2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
 Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read

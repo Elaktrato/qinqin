@@ -502,7 +502,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P2.8 Tables** (`docs/contracts/inflection/README.md`): ten tenses with the persons the source gives (an impersonal
   verb keeps chove, choveu; teacher review), both imperatives, the gerund, the masculine singular participle(s);
   Portugal's form only where the source gives both (falámos, aceite); grammar with gender `m`, `f`, `common` (none when
-  it changes with the meaning), `uniform` adjectives, plural and feminine forms, a contraction's parts. Contract 236.
+  it changes with the meaning), `uniform` adjectives, plural and feminine forms, a contraction's parts. Contract 237.
 - **P2.9 The 300-word teacher review of real data waits for the first build** (kaikki.org does not answer the cloud):
   the build writes `review-sample.tsv`, the workflow uploads it; the rules, the overrides and the test sample were
   reviewed now (`server/tools/portuguesepacks/REVIEW.md`).

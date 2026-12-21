@@ -1,0 +1,677 @@
+человек	человек	noun	NOUN,nomn,sing	челове́к
+человека	человек	noun	NOUN,gent,sing	челове́ка
+человеку	человек	noun	NOUN,datv,sing	челове́ку
+человека	человек	noun	NOUN,accs,sing	челове́ка
+человеком	человек	noun	NOUN,ablt,sing	челове́ком
+человеке	человек	noun	NOUN,loct,sing	челове́ке
+люди	человек	noun	NOUN,nomn,plur	лю́ди
+людей	человек	noun	NOUN,gent,plur	люде́й
+людям	человек	noun	NOUN,datv,plur	лю́дям
+людей	человек	noun	NOUN,accs,plur	люде́й
+людьми	человек	noun	NOUN,ablt,plur	людьми́
+людях	человек	noun	NOUN,loct,plur	лю́дях
+год	год	noun	NOUN,nomn,sing
+года	год	noun	NOUN,gent,sing	го́да
+году	год	noun	NOUN,datv,sing	го́ду
+год	год	noun	NOUN,accs,sing
+годом	год	noun	NOUN,ablt,sing	го́дом
+году	год	noun	NOUN,loct,sing	году́
+лета	год	noun	NOUN,nomn,plur	лета́
+лет	год	noun	NOUN,gent,plur
+летам	год	noun	NOUN,datv,plur	лета́м
+лета	год	noun	NOUN,accs,plur	лета́
+летами	год	noun	NOUN,ablt,plur	лета́ми
+летах	год	noun	NOUN,loct,plur	лета́х
+время	время	noun	NOUN,nomn,sing	вре́мя
+времени	время	noun	NOUN,gent,sing	вре́мени
+времени	время	noun	NOUN,datv,sing	вре́мени
+время	время	noun	NOUN,accs,sing	вре́мя
+временем	время	noun	NOUN,ablt,sing	вре́менем
+времени	время	noun	NOUN,loct,sing	вре́мени
+времена	время	noun	NOUN,nomn,plur	времена́
+времён	время	noun	NOUN,gent,plur
+временам	время	noun	NOUN,datv,plur	времена́м
+времена	время	noun	NOUN,accs,plur	времена́
+временами	время	noun	NOUN,ablt,plur	времена́ми
+временах	время	noun	NOUN,loct,plur	времена́х
+рука	рука	noun	NOUN,nomn,sing	рука́
+руки	рука	noun	NOUN,gent,sing	руки́
+руке	рука	noun	NOUN,datv,sing	руке́
+руку	рука	noun	NOUN,accs,sing	ру́ку
+рукой	рука	noun	NOUN,ablt,sing	руко́й
+руке	рука	noun	NOUN,loct,sing	руке́
+руки	рука	noun	NOUN,nomn,plur	ру́ки
+рук	рука	noun	NOUN,gent,plur
+рукам	рука	noun	NOUN,datv,plur	рука́м
+руки	рука	noun	NOUN,accs,plur	ру́ки
+руками	рука	noun	NOUN,ablt,plur	рука́ми
+руках	рука	noun	NOUN,loct,plur	рука́х
+стать	стать	noun	NOUN,nomn,sing
+стати	стать	noun	NOUN,gent,sing	ста́ти
+стати	стать	noun	NOUN,datv,sing	ста́ти
+стать	стать	noun	NOUN,accs,sing
+статью	стать	noun	NOUN,ablt,sing	ста́тью
+стати	стать	noun	NOUN,loct,sing	ста́ти
+стати	стать	noun	NOUN,nomn,plur	ста́ти
+статей	стать	noun	NOUN,gent,plur	ста́тей
+статям	стать	noun	NOUN,datv,plur	ста́тям
+стати	стать	noun	NOUN,accs,plur	ста́ти
+статями	стать	noun	NOUN,ablt,plur	ста́тями
+статях	стать	noun	NOUN,loct,plur	ста́тях
+ребёнок	ребёнок	noun	NOUN,nomn,sing
+ребёнка	ребёнок	noun	NOUN,gent,sing
+ребёнку	ребёнок	noun	NOUN,datv,sing
+ребёнка	ребёнок	noun	NOUN,accs,sing
+ребёнком	ребёнок	noun	NOUN,ablt,sing
+ребёнке	ребёнок	noun	NOUN,loct,sing
+дети	ребёнок	noun	NOUN,nomn,plur	де́ти
+детей	ребёнок	noun	NOUN,gent,plur	дете́й
+детям	ребёнок	noun	NOUN,datv,plur	де́тям
+детей	ребёнок	noun	NOUN,accs,plur	дете́й
+детьми	ребёнок	noun	NOUN,ablt,plur	детьми́
+детях	ребёнок	noun	NOUN,loct,plur	де́тях
+свет	свет	noun	NOUN,nomn,sing
+света	свет	noun	NOUN,gent,sing	све́та
+свету	свет	noun	NOUN,datv,sing	све́ту
+свет	свет	noun	NOUN,accs,sing
+светом	свет	noun	NOUN,ablt,sing	све́том
+свете	свет	noun	NOUN,loct,sing	све́те
+учитель	учитель	noun	NOUN,nomn,sing	учи́тель
+учителя	учитель	noun	NOUN,gent,sing	учи́теля
+учителю	учитель	noun	NOUN,datv,sing	учи́телю
+учителя	учитель	noun	NOUN,accs,sing	учи́теля
+учителем	учитель	noun	NOUN,ablt,sing	учи́телем
+учителе	учитель	noun	NOUN,loct,sing	учи́теле
+учителя	учитель	noun	NOUN,nomn,plur	учителя́
+учителей	учитель	noun	NOUN,gent,plur	учителе́й
+учителям	учитель	noun	NOUN,datv,plur	учителя́м
+учителей	учитель	noun	NOUN,accs,plur	учителе́й
+учителями	учитель	noun	NOUN,ablt,plur	учителя́ми
+учителях	учитель	noun	NOUN,loct,plur	учителя́х
+кофе	кофе	noun	NOUN	ко́фе
+молоко	молоко	noun	NOUN,nomn,sing	молоко́
+молока	молоко	noun	NOUN,gent,sing	молока́
+молоку	молоко	noun	NOUN,datv,sing	молоку́
+молоко	молоко	noun	NOUN,accs,sing	молоко́
+молоком	молоко	noun	NOUN,ablt,sing	молоко́м
+молоке	молоко	noun	NOUN,loct,sing	молоке́
+учительница	учительница	noun	NOUN,nomn,sing	учи́тельница
+учительницы	учительница	noun	NOUN,gent,sing	учи́тельницы
+учительнице	учительница	noun	NOUN,datv,sing	учи́тельнице
+учительницу	учительница	noun	NOUN,accs,sing	учи́тельницу
+учительницей	учительница	noun	NOUN,ablt,sing	учи́тельницей
+учительницею	учительница	noun	NOUN,ablt,sing	учи́тельницею
+учительнице	учительница	noun	NOUN,loct,sing	учи́тельнице
+учительницы	учительница	noun	NOUN,nomn,plur	учи́тельницы
+учительниц	учительница	noun	NOUN,gent,plur	учи́тельниц
+учительницам	учительница	noun	NOUN,datv,plur	учи́тельницам
+учительниц	учительница	noun	NOUN,accs,plur	учи́тельниц
+учительницами	учительница	noun	NOUN,ablt,plur	учи́тельницами
+учительницах	учительница	noun	NOUN,loct,plur	учи́тельницах
+ножницы	ножницы	noun	NOUN	но́жницы
+падёж	падёж	noun	NOUN
+падеж	падёж	noun	NOUN,nomn,sing	паде́ж
+падежа	падёж	noun	NOUN,gent,sing	падежа́
+падежу	падёж	noun	NOUN,datv,sing	падежу́
+падеж	падёж	noun	NOUN,accs,sing	паде́ж
+падежом	падёж	noun	NOUN,ablt,sing	падежо́м
+падеже	падёж	noun	NOUN,loct,sing	падеже́
+падежи	падёж	noun	NOUN,nomn,plur	падежи́
+падежей	падёж	noun	NOUN,gent,plur	падеже́й
+падежам	падёж	noun	NOUN,datv,plur	падежа́м
+падежи	падёж	noun	NOUN,accs,plur	падежи́
+падежами	падёж	noun	NOUN,ablt,plur	падежа́ми
+падежах	падёж	noun	NOUN,loct,plur	падежа́х
+маркер	маркер	noun	NOUN,nomn,sing	ма́ркер
+маркера	маркер	noun	NOUN,gent,sing	ма́ркера
+маркеру	маркер	noun	NOUN,datv,sing	ма́ркеру
+маркер	маркер	noun	NOUN,accs,sing	ма́ркер
+маркером	маркер	noun	NOUN,ablt,sing	ма́ркером
+маркере	маркер	noun	NOUN,loct,sing	ма́ркере
+маркеры	маркер	noun	NOUN,nomn,plur	ма́ркеры
+маркера	маркер	noun	NOUN,nomn,plur	маркера́
+маркеров	маркер	noun	NOUN,gent,plur	ма́ркеров
+маркеров	маркер	noun	NOUN,gent,plur	маркеро́в
+маркерам	маркер	noun	NOUN,datv,plur	ма́ркерам
+маркерам	маркер	noun	NOUN,datv,plur	маркера́м
+маркеры	маркер	noun	NOUN,accs,plur	ма́ркеры
+маркера	маркер	noun	NOUN,accs,plur	маркера́
+маркерами	маркер	noun	NOUN,ablt,plur	ма́ркерами
+маркерами	маркер	noun	NOUN,ablt,plur	маркера́ми
+маркерах	маркер	noun	NOUN,loct,plur	ма́ркерах
+маркерах	маркер	noun	NOUN,loct,plur	маркера́х
+конференц-зал	конференц-зал	noun	NOUN	конфере́нц-за́л
+замок	замок	noun	NOUN,nomn,sing	за́мок
+замка	замок	noun	NOUN,gent,sing	за́мка
+замку	замок	noun	NOUN,datv,sing	за́мку
+замок	замок	noun	NOUN,accs,sing	за́мок
+замком	замок	noun	NOUN,ablt,sing	за́мком
+замке	замок	noun	NOUN,loct,sing	за́мке
+замки	замок	noun	NOUN,nomn,plur	за́мки
+замков	замок	noun	NOUN,gent,plur	за́мков
+замкам	замок	noun	NOUN,datv,plur	за́мкам
+замки	замок	noun	NOUN,accs,plur	за́мки
+замками	замок	noun	NOUN,ablt,plur	за́мками
+замках	замок	noun	NOUN,loct,plur	за́мках
+замок	замок	noun	NOUN,nomn,sing	замо́к
+замка	замок	noun	NOUN,gent,sing	замка́
+замку	замок	noun	NOUN,datv,sing	замку́
+замок	замок	noun	NOUN,accs,sing	замо́к
+замком	замок	noun	NOUN,ablt,sing	замко́м
+замке	замок	noun	NOUN,loct,sing	замке́
+замки	замок	noun	NOUN,nomn,plur	замки́
+замков	замок	noun	NOUN,gent,plur	замко́в
+замкам	замок	noun	NOUN,datv,plur	замка́м
+замки	замок	noun	NOUN,accs,plur	замки́
+замками	замок	noun	NOUN,ablt,plur	замка́ми
+замках	замок	noun	NOUN,loct,plur	замка́х
+маркёр	маркёр	noun	NOUN,nomn,sing
+маркёра	маркёр	noun	NOUN,gent,sing
+маркёру	маркёр	noun	NOUN,datv,sing
+маркёра	маркёр	noun	NOUN,accs,sing
+маркёром	маркёр	noun	NOUN,ablt,sing
+маркёре	маркёр	noun	NOUN,loct,sing
+маркёры	маркёр	noun	NOUN,nomn,plur
+маркёров	маркёр	noun	NOUN,gent,plur
+маркёрам	маркёр	noun	NOUN,datv,plur
+маркёров	маркёр	noun	NOUN,accs,plur
+маркёрами	маркёр	noun	NOUN,ablt,plur
+маркёрах	маркёр	noun	NOUN,loct,plur
+феномен	феномен	noun	NOUN	феноме́н
+Варшава	Варшава	noun	NOUN	Варша́ва
+заведующая	заведующая	noun	NOUN	заве́дующая
+прощанье	прощанье	noun	NOUN
+Кишинёв	Кишинёв	noun	NOUN,nomn,sing
+Кишинёва	Кишинёв	noun	NOUN,gent,sing
+Кишинёву	Кишинёв	noun	NOUN,datv,sing
+Кишинёв	Кишинёв	noun	NOUN,accs,sing
+Кишинёвом	Кишинёв	noun	NOUN,ablt,sing
+Кишинёве	Кишинёв	noun	NOUN,loct,sing
+табличка	табличка	noun	NOUN,nomn,sing	табли́чка
+таблички	табличка	noun	NOUN,gent,sing	табли́чки
+табличке	табличка	noun	NOUN,datv,sing	табли́чке
+табличку	табличка	noun	NOUN,accs,sing	табли́чку
+табличкой	табличка	noun	NOUN,ablt,sing	табли́чкой
+табличкою	табличка	noun	NOUN,ablt,sing	табли́чкою
+табличке	табличка	noun	NOUN,loct,sing	табли́чке
+таблички	табличка	noun	NOUN,nomn,plur	табли́чки
+табличек	табличка	noun	NOUN,gent,plur	табли́чек
+табличкам	табличка	noun	NOUN,datv,plur	табли́чкам
+таблички	табличка	noun	NOUN,accs,plur	табли́чки
+табличками	табличка	noun	NOUN,ablt,plur	табли́чками
+табличках	табличка	noun	NOUN,loct,plur	табли́чках
+теплопрозрачность	теплопрозрачность	noun	NOUN	теплопрозра́чность
+ах	ах	noun	NOUN,nomn,sing
+аха	ах	noun	NOUN,gent,sing	а́ха
+аху	ах	noun	NOUN,datv,sing	а́ху
+ах	ах	noun	NOUN,accs,sing
+ахом	ах	noun	NOUN,ablt,sing	а́хом
+ахе	ах	noun	NOUN,loct,sing	а́хе
+ахи	ах	noun	NOUN,nomn,plur	а́хи
+ахов	ах	noun	NOUN,gent,plur	а́хов
+ахам	ах	noun	NOUN,datv,plur	а́хам
+ахи	ах	noun	NOUN,accs,plur	а́хи
+ахами	ах	noun	NOUN,ablt,plur	а́хами
+ахах	ах	noun	NOUN,loct,plur	а́хах
+захарова	захарова	noun	NOUN
+атлас	атлас	noun	NOUN,nomn,sing	а́тлас
+атласа	атлас	noun	NOUN,gent,sing	а́тласа
+атласу	атлас	noun	NOUN,datv,sing	а́тласу
+атлас	атлас	noun	NOUN,accs,sing	а́тлас
+атласом	атлас	noun	NOUN,ablt,sing	а́тласом
+атласе	атлас	noun	NOUN,loct,sing	а́тласе
+атласы	атлас	noun	NOUN,nomn,plur	а́тласы
+атласов	атлас	noun	NOUN,gent,plur	а́тласов
+атласам	атлас	noun	NOUN,datv,plur	а́тласам
+атласы	атлас	noun	NOUN,accs,plur	а́тласы
+атласами	атлас	noun	NOUN,ablt,plur	а́тласами
+атласах	атлас	noun	NOUN,loct,plur	а́тласах
+быть	быть	verb	INFN
+есть	быть	verb	VERB,pres,1per,sing
+есть	быть	verb	VERB,pres,2per,sing
+есть	быть	verb	VERB,pres,3per,sing
+есть	быть	verb	VERB,pres,1per,plur
+есть	быть	verb	VERB,pres,2per,plur
+есть	быть	verb	VERB,pres,3per,plur
+был	быть	verb	VERB,past,masc,sing
+была	быть	verb	VERB,past,femn,sing	была́
+было	быть	verb	VERB,past,neut,sing	бы́ло
+были	быть	verb	VERB,past,plur	бы́ли
+будь	быть	verb	VERB,impr,sing
+будьте	быть	verb	VERB,impr,plur	бу́дьте
+сказать	сказать	verb	INFN	сказа́ть
+скажу	сказать	verb	VERB,futr,1per,sing	скажу́
+скажешь	сказать	verb	VERB,futr,2per,sing	ска́жешь
+скажет	сказать	verb	VERB,futr,3per,sing	ска́жет
+скажем	сказать	verb	VERB,futr,1per,plur	ска́жем
+скажете	сказать	verb	VERB,futr,2per,plur	ска́жете
+скажут	сказать	verb	VERB,futr,3per,plur	ска́жут
+сказал	сказать	verb	VERB,past,masc,sing	сказа́л
+сказала	сказать	verb	VERB,past,femn,sing	сказа́ла
+сказало	сказать	verb	VERB,past,neut,sing	сказа́ло
+сказали	сказать	verb	VERB,past,plur	сказа́ли
+скажи	сказать	verb	VERB,impr,sing	скажи́
+скажите	сказать	verb	VERB,impr,plur	скажи́те
+говорить	говорить	verb	INFN	говори́ть
+говорю	говорить	verb	VERB,pres,1per,sing	говорю́
+говоришь	говорить	verb	VERB,pres,2per,sing	говори́шь
+говорит	говорить	verb	VERB,pres,3per,sing	говори́т
+говорим	говорить	verb	VERB,pres,1per,plur	говори́м
+говорите	говорить	verb	VERB,pres,2per,plur	говори́те
+говорят	говорить	verb	VERB,pres,3per,plur	говоря́т
+говорил	говорить	verb	VERB,past,masc,sing	говори́л
+говорила	говорить	verb	VERB,past,femn,sing	говори́ла
+говорило	говорить	verb	VERB,past,neut,sing	говори́ло
+говорили	говорить	verb	VERB,past,plur	говори́ли
+говори	говорить	verb	VERB,impr,sing	говори́
+говорите	говорить	verb	VERB,impr,plur	говори́те
+хотеть	хотеть	verb	INFN	хоте́ть
+хочу	хотеть	verb	VERB,pres,1per,sing	хочу́
+хочешь	хотеть	verb	VERB,pres,2per,sing	хо́чешь
+хочет	хотеть	verb	VERB,pres,3per,sing	хо́чет
+хотим	хотеть	verb	VERB,pres,1per,plur	хоти́м
+хотите	хотеть	verb	VERB,pres,2per,plur	хоти́те
+хотят	хотеть	verb	VERB,pres,3per,plur	хотя́т
+хотел	хотеть	verb	VERB,past,masc,sing	хоте́л
+хотела	хотеть	verb	VERB,past,femn,sing	хоте́ла
+хотело	хотеть	verb	VERB,past,neut,sing	хоте́ло
+хотели	хотеть	verb	VERB,past,plur	хоте́ли
+хоти	хотеть	verb	VERB,impr,sing	хоти́
+хотите	хотеть	verb	VERB,impr,plur	хоти́те
+идти	идти	verb	INFN	идти́
+иду	идти	verb	VERB,pres,1per,sing	иду́
+идёшь	идти	verb	VERB,pres,2per,sing
+идёт	идти	verb	VERB,pres,3per,sing
+идём	идти	verb	VERB,pres,1per,plur
+идёте	идти	verb	VERB,pres,2per,plur
+идут	идти	verb	VERB,pres,3per,plur	иду́т
+шёл	идти	verb	VERB,past,masc,sing
+шла	идти	verb	VERB,past,femn,sing
+шло	идти	verb	VERB,past,neut,sing
+шли	идти	verb	VERB,past,plur
+иди	идти	verb	VERB,impr,sing	иди́
+идите	идти	verb	VERB,impr,plur	иди́те
+взять	взять	verb	INFN
+возьму	взять	verb	VERB,futr,1per,sing	возьму́
+возьмёшь	взять	verb	VERB,futr,2per,sing
+возьмёт	взять	verb	VERB,futr,3per,sing
+возьмём	взять	verb	VERB,futr,1per,plur
+возьмёте	взять	verb	VERB,futr,2per,plur
+возьмут	взять	verb	VERB,futr,3per,plur	возьму́т
+взял	взять	verb	VERB,past,masc,sing
+взяла	взять	verb	VERB,past,femn,sing	взяла́
+взяло	взять	verb	VERB,past,neut,sing	взя́ло
+взяло	взять	verb	VERB,past,neut,sing	взяло́
+взяли	взять	verb	VERB,past,plur	взя́ли
+возьми	взять	verb	VERB,impr,sing	возьми́
+возьмите	взять	verb	VERB,impr,plur	возьми́те
+пойти	пойти	verb	INFN	пойти́
+пойду	пойти	verb	VERB,futr,1per,sing	пойду́
+пойдёшь	пойти	verb	VERB,futr,2per,sing
+пойдёт	пойти	verb	VERB,futr,3per,sing
+пойдём	пойти	verb	VERB,futr,1per,plur
+пойдёте	пойти	verb	VERB,futr,2per,plur
+пойдут	пойти	verb	VERB,futr,3per,plur	пойду́т
+пошёл	пойти	verb	VERB,past,masc,sing
+пошла	пойти	verb	VERB,past,femn,sing	пошла́
+пошло	пойти	verb	VERB,past,neut,sing	пошло́
+пошли	пойти	verb	VERB,past,plur	пошли́
+пойди	пойти	verb	VERB,impr,sing	пойди́
+пойдите	пойти	verb	VERB,impr,plur	пойди́те
+брать	брать	verb	INFN
+беру	брать	verb	VERB,pres,1per,sing	беру́
+берёшь	брать	verb	VERB,pres,2per,sing
+берёт	брать	verb	VERB,pres,3per,sing
+берём	брать	verb	VERB,pres,1per,plur
+берёте	брать	verb	VERB,pres,2per,plur
+берут	брать	verb	VERB,pres,3per,plur	беру́т
+брал	брать	verb	VERB,past,masc,sing
+брала	брать	verb	VERB,past,femn,sing	брала́
+брало	брать	verb	VERB,past,neut,sing	бра́ло
+брали	брать	verb	VERB,past,plur	бра́ли
+бери	брать	verb	VERB,impr,sing	бери́
+берите	брать	verb	VERB,impr,plur	бери́те
+становиться	становиться	verb	INFN	станови́ться
+становлюсь	становиться	verb	VERB,pres,1per,sing	становлю́сь
+становишься	становиться	verb	VERB,pres,2per,sing	стано́вишься
+становится	становиться	verb	VERB,pres,3per,sing	стано́вится
+становимся	становиться	verb	VERB,pres,1per,plur	стано́вимся
+становитесь	становиться	verb	VERB,pres,2per,plur	стано́витесь
+становятся	становиться	verb	VERB,pres,3per,plur	стано́вятся
+становился	становиться	verb	VERB,past,masc,sing	станови́лся
+становилась	становиться	verb	VERB,past,femn,sing	станови́лась
+становилось	становиться	verb	VERB,past,neut,sing	станови́лось
+становились	становиться	verb	VERB,past,plur	станови́лись
+становись	становиться	verb	VERB,impr,sing	станови́сь
+становитесь	становиться	verb	VERB,impr,plur	станови́тесь
+застонать	застонать	verb	INFN	застона́ть
+застону	застонать	verb	VERB,futr,1per,sing	застону́
+застону	застонать	verb	VERB,futr,2per,sing	застону́
+застону	застонать	verb	VERB,futr,3per,sing	застону́
+застону	застонать	verb	VERB,futr,1per,plur	застону́
+застону	застонать	verb	VERB,futr,2per,plur	застону́
+застону	застонать	verb	VERB,futr,3per,plur	застону́
+застонал	застонать	verb	VERB,past,masc,sing	застона́л
+застонала	застонать	verb	VERB,past,femn,sing	застона́ла
+застонало	застонать	verb	VERB,past,neut,sing	застона́ло
+застонали	застонать	verb	VERB,past,plur	застона́ли
+застону	застонать	verb	VERB,impr,sing
+застону	застонать	verb	VERB,impr,plur
+стать	стать	verb	INFN
+стану	стать	verb	VERB,futr,1per,sing	ста́ну
+станешь	стать	verb	VERB,futr,2per,sing	ста́нешь
+станет	стать	verb	VERB,futr,3per,sing	ста́нет
+станем	стать	verb	VERB,futr,1per,plur	ста́нем
+станете	стать	verb	VERB,futr,2per,plur	ста́нете
+станут	стать	verb	VERB,futr,3per,plur	ста́нут
+стал	стать	verb	VERB,past,masc,sing
+стала	стать	verb	VERB,past,femn,sing	ста́ла
+стало	стать	verb	VERB,past,neut,sing	ста́ло
+стали	стать	verb	VERB,past,plur	ста́ли
+стань	стать	verb	VERB,impr,sing
+станьте	стать	verb	VERB,impr,plur	ста́ньте
+поднакопить	поднакопить	verb	INFN	поднакопи́ть
+поднакоплю	поднакопить	verb	VERB,futr,1per,sing	поднакоплю́
+поднакопишь	поднакопить	verb	VERB,futr,2per,sing	поднако́пишь
+поднакопит	поднакопить	verb	VERB,futr,3per,sing	поднако́пит
+поднакопим	поднакопить	verb	VERB,futr,1per,plur	поднако́пим
+поднакопите	поднакопить	verb	VERB,futr,2per,plur	поднако́пите
+поднакопят	поднакопить	verb	VERB,futr,3per,plur	поднако́пят
+поднакопил	поднакопить	verb	VERB,past,masc,sing	поднакопи́л
+поднакопила	поднакопить	verb	VERB,past,femn,sing	поднакопи́ла
+поднакопило	поднакопить	verb	VERB,past,neut,sing	поднакопи́ло
+поднакопили	поднакопить	verb	VERB,past,plur	поднакопи́ли
+поднакопи	поднакопить	verb	VERB,impr,sing	поднакопи́
+поднакопите	поднакопить	verb	VERB,impr,plur	поднакопи́те
+планироваться	планироваться	verb	INFN
+вмешаться	вмешаться	verb	INFN	вмеша́ться
+вмешаюсь	вмешаться	verb	VERB,futr,1per,sing	вмеша́юсь
+вмешаешься	вмешаться	verb	VERB,futr,2per,sing	вмеша́ешься
+вмешается	вмешаться	verb	VERB,futr,3per,sing	вмеша́ется
+вмешаемся	вмешаться	verb	VERB,futr,1per,plur	вмеша́емся
+вмешаетесь	вмешаться	verb	VERB,futr,2per,plur	вмеша́етесь
+вмешаются	вмешаться	verb	VERB,futr,3per,plur	вмеша́ются
+вмешался	вмешаться	verb	VERB,past,masc,sing	вмеша́лся
+вмешалась	вмешаться	verb	VERB,past,femn,sing	вмеша́лась
+вмешалось	вмешаться	verb	VERB,past,neut,sing	вмеша́лось
+вмешались	вмешаться	verb	VERB,past,plur	вмеша́лись
+вмешайся	вмешаться	verb	VERB,impr,sing	вмеша́йся
+вмешайтесь	вмешаться	verb	VERB,impr,plur	вмеша́йтесь
+большой	большой	adjective	ADJF,nomn,masc,sing	большо́й
+большого	большой	adjective	ADJF,gent,masc,sing	большо́го
+большому	большой	adjective	ADJF,datv,masc,sing	большо́му
+большого	большой	adjective	ADJF,accs,masc,sing	большо́го
+большой	большой	adjective	ADJF,accs,masc,sing	большо́й
+большим	большой	adjective	ADJF,ablt,masc,sing	больши́м
+большом	большой	adjective	ADJF,loct,masc,sing	большо́м
+велик	большой	adjective	ADJS,masc,sing	вели́к
+большая	большой	adjective	ADJF,nomn,femn,sing	больша́я
+большой	большой	adjective	ADJF,gent,femn,sing	большо́й
+большой	большой	adjective	ADJF,datv,femn,sing	большо́й
+большую	большой	adjective	ADJF,accs,femn,sing	большу́ю
+большой	большой	adjective	ADJF,ablt,femn,sing	большо́й
+большою	большой	adjective	ADJF,ablt,femn,sing	большо́ю
+большой	большой	adjective	ADJF,loct,femn,sing	большо́й
+велика	большой	adjective	ADJS,femn,sing	велика́
+большое	большой	adjective	ADJF,nomn,neut,sing	большо́е
+большого	большой	adjective	ADJF,gent,neut,sing	большо́го
+большому	большой	adjective	ADJF,datv,neut,sing	большо́му
+большое	большой	adjective	ADJF,accs,neut,sing	большо́е
+большим	большой	adjective	ADJF,ablt,neut,sing	больши́м
+большом	большой	adjective	ADJF,loct,neut,sing	большо́м
+велико	большой	adjective	ADJS,neut,sing	велико́
+большие	большой	adjective	ADJF,nomn,plur	больши́е
+больших	большой	adjective	ADJF,gent,plur	больши́х
+большим	большой	adjective	ADJF,datv,plur	больши́м
+больших	большой	adjective	ADJF,accs,plur	больши́х
+большие	большой	adjective	ADJF,accs,plur	больши́е
+большими	большой	adjective	ADJF,ablt,plur	больши́ми
+больших	большой	adjective	ADJF,loct,plur	больши́х
+велики	большой	adjective	ADJS,plur	велики́
+больше	большой	adjective	COMP	бо́льше
+больший	большой	adjective	COMP	бо́льший
+наибольший	большой	adjective	ADJF,Supr	наибо́льший
+должный	должный	adjective	ADJF,nomn,masc,sing	до́лжный
+должного	должный	adjective	ADJF,gent,masc,sing	до́лжного
+должному	должный	adjective	ADJF,datv,masc,sing	до́лжному
+должный	должный	adjective	ADJF,accs,masc,sing	до́лжный
+должного	должный	adjective	ADJF,accs,masc,sing	до́лжного
+должным	должный	adjective	ADJF,ablt,masc,sing	до́лжным
+должном	должный	adjective	ADJF,loct,masc,sing	до́лжном
+должен	должный	adjective	ADJS,masc,sing	до́лжен
+должная	должный	adjective	ADJF,nomn,femn,sing	до́лжная
+должной	должный	adjective	ADJF,gent,femn,sing	до́лжной
+должной	должный	adjective	ADJF,datv,femn,sing	до́лжной
+должную	должный	adjective	ADJF,accs,femn,sing	до́лжную
+должной	должный	adjective	ADJF,ablt,femn,sing	до́лжной
+должною	должный	adjective	ADJF,ablt,femn,sing	до́лжною
+должной	должный	adjective	ADJF,loct,femn,sing	до́лжной
+должна	должный	adjective	ADJS,femn,sing	должна́
+должное	должный	adjective	ADJF,nomn,neut,sing	до́лжное
+должного	должный	adjective	ADJF,gent,neut,sing	до́лжного
+должному	должный	adjective	ADJF,datv,neut,sing	до́лжному
+должное	должный	adjective	ADJF,accs,neut,sing	до́лжное
+должным	должный	adjective	ADJF,ablt,neut,sing	до́лжным
+должном	должный	adjective	ADJF,loct,neut,sing	до́лжном
+должно	должный	adjective	ADJS,neut,sing	должно́
+должные	должный	adjective	ADJF,nomn,plur	до́лжные
+должных	должный	adjective	ADJF,gent,plur	до́лжных
+должным	должный	adjective	ADJF,datv,plur	до́лжным
+должные	должный	adjective	ADJF,accs,plur	до́лжные
+должных	должный	adjective	ADJF,accs,plur	до́лжных
+должными	должный	adjective	ADJF,ablt,plur	до́лжными
+должных	должный	adjective	ADJF,loct,plur	до́лжных
+должны	должный	adjective	ADJS,plur	должны́
+новый	новый	adjective	ADJF,nomn,masc,sing	но́вый
+нового	новый	adjective	ADJF,gent,masc,sing	но́вого
+новому	новый	adjective	ADJF,datv,masc,sing	но́вому
+новый	новый	adjective	ADJF,accs,masc,sing	но́вый
+нового	новый	adjective	ADJF,accs,masc,sing	но́вого
+новым	новый	adjective	ADJF,ablt,masc,sing	но́вым
+новом	новый	adjective	ADJF,loct,masc,sing	но́вом
+нов	новый	adjective	ADJS,masc,sing
+новая	новый	adjective	ADJF,nomn,femn,sing	но́вая
+новой	новый	adjective	ADJF,gent,femn,sing	но́вой
+новой	новый	adjective	ADJF,datv,femn,sing	но́вой
+новую	новый	adjective	ADJF,accs,femn,sing	но́вую
+новой	новый	adjective	ADJF,ablt,femn,sing	но́вой
+новою	новый	adjective	ADJF,ablt,femn,sing	но́вою
+новой	новый	adjective	ADJF,loct,femn,sing	но́вой
+нова	новый	adjective	ADJS,femn,sing	нова́
+новое	новый	adjective	ADJF,nomn,neut,sing	но́вое
+нового	новый	adjective	ADJF,gent,neut,sing	но́вого
+новому	новый	adjective	ADJF,datv,neut,sing	но́вому
+новое	новый	adjective	ADJF,accs,neut,sing	но́вое
+нового	новый	adjective	ADJF,accs,neut,sing	но́вого
+новым	новый	adjective	ADJF,ablt,neut,sing	но́вым
+новом	новый	adjective	ADJF,loct,neut,sing	но́вом
+ново	новый	adjective	ADJS,neut,sing	но́во
+новые	новый	adjective	ADJF,nomn,plur	но́вые
+новых	новый	adjective	ADJF,gent,plur	но́вых
+новым	новый	adjective	ADJF,datv,plur	но́вым
+новые	новый	adjective	ADJF,accs,plur	но́вые
+новых	новый	adjective	ADJF,accs,plur	но́вых
+новыми	новый	adjective	ADJF,ablt,plur	но́выми
+новых	новый	adjective	ADJF,loct,plur	но́вых
+новы	новый	adjective	ADJS,plur	но́вы
+новы	новый	adjective	ADJS,plur	новы́
+новее	новый	adjective	COMP	нове́е
+новейший	новый	adjective	ADJF,Supr	нове́йший
+хороший	хороший	adjective	ADJF,nomn,masc,sing	хоро́ший
+хорошего	хороший	adjective	ADJF,gent,masc,sing	хоро́шего
+хорошему	хороший	adjective	ADJF,datv,masc,sing	хоро́шему
+хорошего	хороший	adjective	ADJF,accs,masc,sing	хоро́шего
+хороший	хороший	adjective	ADJF,accs,masc,sing	хоро́ший
+хорошим	хороший	adjective	ADJF,ablt,masc,sing	хоро́шим
+хорошем	хороший	adjective	ADJF,loct,masc,sing	хоро́шем
+хорош	хороший	adjective	ADJS,masc,sing	хоро́ш
+хорошая	хороший	adjective	ADJF,nomn,femn,sing	хоро́шая
+хорошей	хороший	adjective	ADJF,gent,femn,sing	хоро́шей
+хорошей	хороший	adjective	ADJF,datv,femn,sing	хоро́шей
+хорошую	хороший	adjective	ADJF,accs,femn,sing	хоро́шую
+хорошей	хороший	adjective	ADJF,ablt,femn,sing	хоро́шей
+хорошею	хороший	adjective	ADJF,ablt,femn,sing	хоро́шею
+хорошей	хороший	adjective	ADJF,loct,femn,sing	хоро́шей
+хороша	хороший	adjective	ADJS,femn,sing	хороша́
+хорошее	хороший	adjective	ADJF,nomn,neut,sing	хоро́шее
+хорошего	хороший	adjective	ADJF,gent,neut,sing	хоро́шего
+хорошему	хороший	adjective	ADJF,datv,neut,sing	хоро́шему
+хорошее	хороший	adjective	ADJF,accs,neut,sing	хоро́шее
+хорошим	хороший	adjective	ADJF,ablt,neut,sing	хоро́шим
+хорошем	хороший	adjective	ADJF,loct,neut,sing	хоро́шем
+хорошо	хороший	adjective	ADJS,neut,sing	хорошо́
+хорошие	хороший	adjective	ADJF,nomn,plur	хоро́шие
+хороших	хороший	adjective	ADJF,gent,plur	хоро́ших
+хорошим	хороший	adjective	ADJF,datv,plur	хоро́шим
+хороших	хороший	adjective	ADJF,accs,plur	хоро́ших
+хорошие	хороший	adjective	ADJF,accs,plur	хоро́шие
+хорошими	хороший	adjective	ADJF,ablt,plur	хоро́шими
+хороших	хороший	adjective	ADJF,loct,plur	хоро́ших
+хороши	хороший	adjective	ADJS,plur	хороши́
+лучше	хороший	adjective	COMP	лу́чше
+лучший	хороший	adjective	ADJF,Supr	лу́чший
+наилучший	хороший	adjective	ADJF,Supr	наилу́чший
+главный	главный	adjective	ADJF,nomn,masc,sing	гла́вный
+главного	главный	adjective	ADJF,gent,masc,sing	гла́вного
+главному	главный	adjective	ADJF,datv,masc,sing	гла́вному
+главный	главный	adjective	ADJF,accs,masc,sing	гла́вный
+главного	главный	adjective	ADJF,accs,masc,sing	гла́вного
+главным	главный	adjective	ADJF,ablt,masc,sing	гла́вным
+главном	главный	adjective	ADJF,loct,masc,sing	гла́вном
+главен	главный	adjective	ADJS,masc,sing	гла́вен
+главная	главный	adjective	ADJF,nomn,femn,sing	гла́вная
+главной	главный	adjective	ADJF,gent,femn,sing	гла́вной
+главной	главный	adjective	ADJF,datv,femn,sing	гла́вной
+главную	главный	adjective	ADJF,accs,femn,sing	гла́вную
+главной	главный	adjective	ADJF,ablt,femn,sing	гла́вной
+главною	главный	adjective	ADJF,ablt,femn,sing	гла́вною
+главной	главный	adjective	ADJF,loct,femn,sing	гла́вной
+главна	главный	adjective	ADJS,femn,sing	главна́
+главное	главный	adjective	ADJF,nomn,neut,sing	гла́вное
+главного	главный	adjective	ADJF,gent,neut,sing	гла́вного
+главному	главный	adjective	ADJF,datv,neut,sing	гла́вному
+главное	главный	adjective	ADJF,accs,neut,sing	гла́вное
+главным	главный	adjective	ADJF,ablt,neut,sing	гла́вным
+главном	главный	adjective	ADJF,loct,neut,sing	гла́вном
+главно	главный	adjective	ADJS,neut,sing	гла́вно
+главные	главный	adjective	ADJF,nomn,plur	гла́вные
+главных	главный	adjective	ADJF,gent,plur	гла́вных
+главным	главный	adjective	ADJF,datv,plur	гла́вным
+главные	главный	adjective	ADJF,accs,plur	гла́вные
+главных	главный	adjective	ADJF,accs,plur	гла́вных
+главными	главный	adjective	ADJF,ablt,plur	гла́вными
+главных	главный	adjective	ADJF,loct,plur	гла́вных
+главны	главный	adjective	ADJS,plur	гла́вны
+главнее	главный	adjective	COMP	главне́е
+сыскной	сыскной	adjective	ADJF
+и	и	other	
+за	за	other	
+ещё	ещё	other	
+давным-давно	давным-давно	other		давны́м-давно́
+безнадёжно	безнадёжно	other	
+дабы	дабы	other		да́бы
+ловко	ловко	other		ло́вко
+прощание	прощание	noun	NOUN,nomn,sing	проща́ние
+прощания	прощание	noun	NOUN,gent,sing	проща́ния
+прощанию	прощание	noun	NOUN,datv,sing	проща́нию
+прощание	прощание	noun	NOUN,accs,sing	проща́ние
+прощанием	прощание	noun	NOUN,ablt,sing	проща́нием
+прощании	прощание	noun	NOUN,loct,sing	проща́нии
+прощания	прощание	noun	NOUN,nomn,plur	проща́ния
+прощаний	прощание	noun	NOUN,gent,plur	проща́ний
+прощаниям	прощание	noun	NOUN,datv,plur	проща́ниям
+прощания	прощание	noun	NOUN,accs,plur	проща́ния
+прощаниями	прощание	noun	NOUN,ablt,plur	проща́ниями
+прощаниях	прощание	noun	NOUN,loct,plur	проща́ниях
+пылесос	пылесос	noun	NOUN,nomn,sing	пылесо́с
+пылесоса	пылесос	noun	NOUN,gent,sing	пылесо́са
+пылесосу	пылесос	noun	NOUN,datv,sing	пылесо́су
+пылесос	пылесос	noun	NOUN,accs,sing	пылесо́с
+пылесосом	пылесос	noun	NOUN,ablt,sing	пылесо́сом
+пылесосе	пылесос	noun	NOUN,loct,sing	пылесо́се
+пылесосы	пылесос	noun	NOUN,nomn,plur	пылесо́сы
+пылесосов	пылесос	noun	NOUN,gent,plur	пылесо́сов
+пылесосам	пылесос	noun	NOUN,datv,plur	пылесо́сам
+пылесосы	пылесос	noun	NOUN,accs,plur	пылесо́сы
+пылесосами	пылесос	noun	NOUN,ablt,plur	пылесо́сами
+пылесосах	пылесос	noun	NOUN,loct,plur	пылесо́сах
+пропылесосить	пропылесосить	verb	INFN	пропылесо́сить
+пропылесошу	пропылесосить	verb	VERB,futr,1per,sing	пропылесо́шу
+пропылесосишь	пропылесосить	verb	VERB,futr,2per,sing	пропылесо́сишь
+пропылесосит	пропылесосить	verb	VERB,futr,3per,sing	пропылесо́сит
+пропылесосим	пропылесосить	verb	VERB,futr,1per,plur	пропылесо́сим
+пропылесосите	пропылесосить	verb	VERB,futr,2per,plur	пропылесо́сите
+пропылесосят	пропылесосить	verb	VERB,futr,3per,plur	пропылесо́сят
+пропылесосил	пропылесосить	verb	VERB,past,masc,sing	пропылесо́сил
+пропылесосила	пропылесосить	verb	VERB,past,femn,sing	пропылесо́сила
+пропылесосило	пропылесосить	verb	VERB,past,neut,sing	пропылесо́сило
+пропылесосили	пропылесосить	verb	VERB,past,plur	пропылесо́сили
+пропылесось	пропылесосить	verb	VERB,impr,sing	пропылесо́сь
+пропылесосьте	пропылесосить	verb	VERB,impr,plur	пропылесо́сьте
+дождливый	дождливый	adjective	ADJF,nomn,masc,sing	дождли́вый
+дождливого	дождливый	adjective	ADJF,gent,masc,sing	дождли́вого
+дождливому	дождливый	adjective	ADJF,datv,masc,sing	дождли́вому
+дождливый	дождливый	adjective	ADJF,accs,masc,sing	дождли́вый
+дождливого	дождливый	adjective	ADJF,accs,masc,sing	дождли́вого
+дождливым	дождливый	adjective	ADJF,ablt,masc,sing	дождли́вым
+дождливом	дождливый	adjective	ADJF,loct,masc,sing	дождли́вом
+дождлив	дождливый	adjective	ADJS,masc,sing	дождли́в
+дождливая	дождливый	adjective	ADJF,nomn,femn,sing	дождли́вая
+дождливой	дождливый	adjective	ADJF,gent,femn,sing	дождли́вой
+дождливой	дождливый	adjective	ADJF,datv,femn,sing	дождли́вой
+дождливую	дождливый	adjective	ADJF,accs,femn,sing	дождли́вую
+дождливой	дождливый	adjective	ADJF,ablt,femn,sing	дождли́вой
+дождливой	дождливый	adjective	ADJF,loct,femn,sing	дождли́вой
+дождлива	дождливый	adjective	ADJS,femn,sing	дождли́ва
+дождливое	дождливый	adjective	ADJF,nomn,neut,sing	дождли́вое
+дождливого	дождливый	adjective	ADJF,gent,neut,sing	дождли́вого
+дождливому	дождливый	adjective	ADJF,datv,neut,sing	дождли́вому
+дождливое	дождливый	adjective	ADJF,accs,neut,sing	дождли́вое
+дождливым	дождливый	adjective	ADJF,ablt,neut,sing	дождли́вым
+дождливом	дождливый	adjective	ADJF,loct,neut,sing	дождли́вом
+дождливо	дождливый	adjective	ADJS,neut,sing	дождли́во
+дождливые	дождливый	adjective	ADJF,nomn,plur	дождли́вые
+дождливых	дождливый	adjective	ADJF,gent,plur	дождли́вых
+дождливым	дождливый	adjective	ADJF,datv,plur	дождли́вым
+дождливые	дождливый	adjective	ADJF,accs,plur	дождли́вые
+дождливых	дождливый	adjective	ADJF,accs,plur	дождли́вых
+дождливыми	дождливый	adjective	ADJF,ablt,plur	дождли́выми
+дождливых	дождливый	adjective	ADJF,loct,plur	дождли́вых
+дождливы	дождливый	adjective	ADJS,plur	дождли́вы
+дождливее	дождливый	adjective	COMP	дождли́вее
+дождливейший	дождливый	adjective	ADJF,Supr	дождли́вейший
+творог	творог	noun	NOUN	тво́ро́г
+столик	столик	noun	NOUN	сто́лик
+атлас	атлас	noun	NOUN	атла́с
+победить	победить	verb	INFN	победи́ть
+победил	победить	verb	VERB,past,masc,sing	победи́л
+победила	победить	verb	VERB,past,femn,sing	победи́ла
+победило	победить	verb	VERB,past,neut,sing	победи́ло
+победили	победить	verb	VERB,past,plur	победи́ли
+победи	победить	verb	VERB,impr,sing	победи́
+победите	победить	verb	VERB,impr,plur	победи́те
+вчера	вчера	other		вчера́
+сосулька	сосулька	noun	NOUN,nomn,sing	сосу́лька
+сосульки	сосулька	noun	NOUN,gent,sing	сосу́льки
+сосульке	сосулька	noun	NOUN,datv,sing	сосу́льке
+сосульку	сосулька	noun	NOUN,accs,sing	сосу́льку
+сосулькой	сосулька	noun	NOUN,ablt,sing	сосу́лькой
+сосульке	сосулька	noun	NOUN,loct,sing	сосу́льке
+сосульки	сосулька	noun	NOUN,nomn,plur	сосу́льки
+сосулек	сосулька	noun	NOUN,gent,plur	сосу́лек
+сосулькам	сосулька	noun	NOUN,datv,plur	сосу́лькам
+сосульки	сосулька	noun	NOUN,accs,plur	сосу́льки
+сосульками	сосулька	noun	NOUN,ablt,plur	сосу́льками
+сосульках	сосулька	noun	NOUN,loct,plur	сосу́льках
+ёж	ёж	noun	NOUN,sing,nomn
+ежа	ёж	noun	NOUN,sing,gent
+ежами	ёж	noun	NOUN,plur,ablt
+идущий	идти	verb	PRTF,masc,sing,nomn
+идущая	идти	verb	PRTF,femn,sing,nomn
+получше	хороший	adjective	COMP,Cmp2
+мой	мой	other	ADJF,masc,sing,nomn
+моего	мой	other	ADJF,masc,sing,gent
+Москва	Москва	noun	NOUN,sing,nomn
+Москвы	Москва	noun	NOUN,sing,gent
+человече	человек	noun	NOUN,sing,voct
+хорошо	хорошо	other	ADVB

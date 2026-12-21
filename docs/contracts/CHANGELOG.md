@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Portuguese words: tables, grammar and variety attrs (contract 236)
+## Portuguese words: tables, grammar and variety attrs (contract 237)
 
 - **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,
   `imperfect`, `pluperfect`, `conditional`, `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive` and
@@ -21,6 +21,17 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   another spelling (`econômico` → `económico`); the typed-answer check (contract 233) reads `variety`.
 - **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
   keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
+
+## Russian word forms: form index packs and lemmas of inflected words (contract 234)
+
+- **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:
+  `forms.tsv` or `forms.tsv.gz`, one line per form with its lemma, part of speech, grammemes and an optional stressed
+  form), its limits, and how a lookup reads it. New fixture `lemma/forms.json` (limits, keys, form labels, files a
+  reader accepts or refuses, and lookups through an index). `packages/pack-types.json` gains the type (no data package).
+- **Russian lookups and segmentation**: `GET /api/lookup`, `GET /api/segment/at` and `POST /api/segment` serve a
+  language with a live form index pack (before: only one with a code pack or a rule table). An inflected word's result
+  is its lemma's entry, with one reason naming the matched forms ("instrumental plural", "past feminine singular");
+  an ambiguous form gives one result per lemma.
 
 ## Portuguese: the profile, folding in search and typed answers (contract 233)
 

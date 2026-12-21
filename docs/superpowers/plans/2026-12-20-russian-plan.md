@@ -543,6 +543,42 @@ free; R19, R20 last.
   tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
   (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
 
+### R3 builder rulings (2026-12-20, #716)
+
+- **R3.1 The form index lives in SQLite, normalised** (migration 142): each (lemma, part of speech) and each grammeme
+  list of a pack once, and one `WITHOUT ROWID` row per form keyed by its folded form (lower case, stress stripped, ё
+  as е); a process keeps only the set of languages with a live pack in memory (reloaded after an import or uninstall,
+  and by a watcher, like the rule tables). Several packs of one language may be live and are read together. Reason:
+  OpenCorpora has about five million forms; normalised rows keep a full index to a few hundred megabytes.
+- **R3.2 Only the whole word is looked up through the index**, never a shorter prefix of it. Reason: a Russian word
+  the index does not know should stay unmatched, not be cut into forms of shorter words.
+- **R3.3 An index probe holds by part of speech**: an entry with a sense of the row's part of speech, or one whose
+  senses have none (a user dictionary). The index writes the dictionaries' vocabulary (`ru-words`: noun, verb,
+  adjective, other); OpenCorpora's pronoun-adjectives (Apro: мой, весь) are `other`, as OpenRussian files them.
+  Reason: стали must not open the noun стать.
+- **R3.4 One reason per lemma, in English grammar words** ("instrumental plural", "past feminine singular"), at most
+  three distinct forms and then "…"; none when a matched form is the lemma itself (еще for ещё). Reason: the popup
+  joins a chain of reasons with arrows, and the Japanese reasons are English too; translating them is a follow-up for
+  both languages.
+- **R3.5 Grammemes are OpenCorpora's names, of the form only**: the OpenRussian table cells are written in them
+  (`NOUN,ablt,plur`, `VERB,past,femn,sing`, `ADJS,femn,sing`, `COMP`), and a word's own grammemes (a noun's gender,
+  animacy, aspect) are left out, so the label names the form. Reason: one vocabulary for both sources.
+- **R3.6 No data package for form index packs in this item.** The Reader, lookups, the add-on and `/api/segment` read
+  the server; a device that reads offline finds Russian words only as written. Reason: a full index is far larger
+  than any package so far; an offline index (a trimmed one, or Android's own) is a follow-up.
+- **R3.7 The stressed form is a fifth, optional column, stored now and not shown yet.** Reason: R7 needs it to leave
+  a mark off a form whose stress differs between lemmas (ру́ки / руки́); adding it later would change the format.
+- **R3.8 OpenCorpora is pinned by what was read**: it publishes one refreshed file, so the workflow records its
+  revision, size and SHA-256 (summary, report, `ATTRIBUTION.md`) and the release zip is pinned as usual. The build
+  joins it only when the downloads page read at that time states CC BY-SA 3.0 (a link to the licence, or its name with
+  the version); otherwise `ru-forms` holds OpenRussian's forms alone and the report says so (R0.2). The CC BY-SA 3.0
+  legal code (Unported) for `LICENSE` is downloaded by the workflow, not committed: creativecommons.org is not
+  reachable from the cloud sessions, and a hand-copied legal code is not verbatim.
+- **R3.9 Russian is looked up and segmented only with a live form index** (`/api/lookup`, `/api/segment`,
+  `/api/segment/at`, as for a language with a rule table); the profile's `wordCounts` stays off until R19. Reason: a
+  Russian Reader without lemmas would show the inflected words as unknown.
+- **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

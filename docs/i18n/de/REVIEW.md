@@ -16,6 +16,17 @@ Imperativ“). Not taken: R1's optional „vor dem Rechtschreibabkommen von 1990
 (German learners know the word), and R2 found it right. Both asked that a long caption wrap before the bracket, which it
 does (captions wrap; only row headers do not).
 
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms` „Wortformen“: OK from both.
+- `uninstall.lemmaForms`: both: „der Sprache des Pakets“ for „seiner Sprache“ (the sentence never names the pack) and
+  „funktioniert das Nachschlagen dann gar nicht mehr“ for „schlagen sie ihre Wörter gar nicht mehr nach“ (circular,
+  and „ihre“ is ambiguous). R2's „des Pakets“ taken over R1's „dieses Pakets“; „bleiben erhalten“ kept (R2; the pitch
+  and glyph-forms warnings say it; R1 preferred „bleiben“ as in the lemmaRules warning).
+
 ## Portuguese voice hint and older spelling (2026-12-20, #735)
 2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
 Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
