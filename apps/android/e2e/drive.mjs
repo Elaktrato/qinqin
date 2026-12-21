@@ -184,7 +184,8 @@ try {
 	await server.stop();
 	stopWatches();
 	// The shell's retries of the server's first page (ShellWebViewClient): on an offline cold start the service worker
-	// can miss the first navigation. A retry is not a failure; the steps still fail on any error page.
+	// can miss the first navigation. A retry is not a failure: a cold start is judged on the page the retry brings
+	// (firstPage.mjs, recorded as `shellRetry` in its numbers); an error page the shell leaves on screen still fails.
 	num.shellRetries = shellRetries.count;
 	console.log(`out dir: ${OUT}`);
 	rec.write();

@@ -117,12 +117,15 @@ type lemma struct {
 // lemmaIndex maps a form, in lower case without stress marks (ё kept), to the
 // lemmas it is a form of.
 //
-// Today its forms are ru-words' own: each headword and every form of its
-// declension, conjugation and comparison tables (addWords). Once ru-forms
-// (R3, #716) lands, its form index is one more source: an addForms(dir) that
-// calls add(form, lemma) for each of its form → ru-words key lines, called in
-// frequency() after addWords, with a --forms flag; the counting, the ё rule,
-// the stoplist and the pack stay as they are.
+// Its forms are ru-words' own: each headword and every form of its
+// declension, conjugation and comparison tables (addWords). ru-forms (R3,
+// #716) is one more possible source, not wired in yet: its lines name a
+// lemma by written form and part of speech, not by ru-words key, so homographs
+// (за́мок, замо́к) need resolving first, and OpenCorpora's forms would move the
+// ranks of the reviewed Top 2000. When it is wired in: an addForms(dir) that
+// calls add(form, lemma) per line, called in frequency() after addWords, with
+// a --forms flag; the counting, the ё rule, the stoplist and the pack stay as
+// they are.
 type lemmaIndex struct {
 	lemmas []lemma
 	byKey  map[string]int

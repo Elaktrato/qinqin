@@ -32,6 +32,14 @@
 //   - gaps.tsv (the frequent words still without a meaning in a pair) and
 //     stress-filled.tsv (every stress filled in).
 //
+// forms (forms.go, #716) reads the ru-words pack a build wrote and writes
+// ru-forms, the form index the Russian lemmatiser reads; with
+// --opencorpora, OpenCorpora's dictionary adds its forms when the licence
+// statement read at pin time is CC BY-SA 3.0 (opencorpora.go):
+//
+//	go run ./tools/russianpacks forms --words <dir>/ru-words --version <version> --out <dir>
+//	    [--opencorpora <dict.opcorpora.xml.zip> --opencorpora-statement <page> --by-sa-3 <legal code>]
+//
 // frequency (R5a, #715; frequency.go) reads the ru-words pack build wrote and
 // FrequencyWords' Russian list and writes ru-frequency, the ranks that give
 // the Top 500/1000/2000 decks:
@@ -65,7 +73,8 @@ func main() {
 
 const usage = `usage (from server/):
   go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]
-      [--enwiktionary <jsonl[.gz]>] [--dewiktionary <jsonl[.gz]>]`
+      [--enwiktionary <jsonl[.gz]>] [--dewiktionary <jsonl[.gz]>]
+` + formsUsage
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -74,6 +83,8 @@ func run(args []string, out io.Writer) error {
 	cmd, rest := args[0], args[1:]
 	switch cmd {
 	case "build":
+	case "forms":
+		return runForms(rest, out)
 	case "frequency":
 		return runFrequency(rest, out)
 	default:

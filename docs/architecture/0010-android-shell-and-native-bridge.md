@@ -41,7 +41,9 @@ UI in native code.
   Retry and Change server. When a service worker can serve the app offline, the navigation does not fail, so the
   web app's own offline start (#35) is untouched. The first page of a launch is retried once after a second, whatever
   the error (`LoadFailure.java`), with the WebView hidden meanwhile: on an offline cold start the worker sometimes
-  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE), and the second try is served by it.
+  misses the first navigation (Chromium then reports net::ERR_EMPTY_RESPONSE or net::ERR_SOCKET_NOT_CONNECTED: it asked
+  the network, not the worker), and the second try is served by it. The emulator driver judges a cold start on the
+  page that retry brings, not on the hidden error page before it (#771, `e2e/firstPage.mjs`).
   A saved origin that answers with something that is not qinqin
   (an HTTP error for the first page, or on an online start a native `GET /api/version` re-check, `ServerCheck.java`,
   that is not `"app": "qinqin"`) gets the same screen (`error=notQinqin`); a failure to reach it at all never does.

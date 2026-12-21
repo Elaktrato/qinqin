@@ -15,6 +15,7 @@ import (
 	"qinqin/internal/glyphforms"
 	"qinqin/internal/grammar"
 	"qinqin/internal/images"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/levels"
 	"qinqin/internal/origins"
@@ -336,6 +337,19 @@ var handlers = []handler{
 		},
 		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
 			return glyphforms.Uninstall(ctx, sqlDB, packID)
+		},
+	},
+	{
+		typ: pack.TypeLemmaForms,
+		importPack: func(ctx context.Context, sqlDB *sql.DB, pk pack.Pack, _ options) (string, error) {
+			r, err := lemmaforms.Import(ctx, sqlDB, pk)
+			if err != nil {
+				return "", err
+			}
+			return fmt.Sprintf("%d forms of %d lemmas", r.Forms, r.Lemmas), nil
+		},
+		uninstall: func(ctx context.Context, sqlDB *sql.DB, packID string, _ options) error {
+			return lemmaforms.Uninstall(ctx, sqlDB, packID)
 		},
 	},
 }
