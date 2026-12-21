@@ -205,7 +205,8 @@ names, CC BY-SA 4.0):
   adjective) when its downloads page reads CC BY-SA 3.0 at pin time. The pack is CC BY-SA 4.0 and carries both legal
   codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
 
-The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
+The meaning corrections of the teacher review (#778) are in `server/tools/russianpacks/gloss-overrides.tsv`: lines that
+remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export

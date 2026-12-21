@@ -21,6 +21,7 @@ type wikt struct {
 	newWords []dictLine
 	newSt    newWordStats
 	lines    map[string][]glossLine // pair -> the Wiktionary meaning pack's lines
+	reviewed map[string]bool        // Wiktionary meaning pack id -> gloss-overrides.tsv corrected it
 	meanSt   map[string]*wiktMeaningStats
 	gaps     []string       // gaps.tsv lines
 	gapCount map[string]int // reason -> lines
