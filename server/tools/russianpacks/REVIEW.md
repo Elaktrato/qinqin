@@ -500,10 +500,9 @@ read by native-German reviewers. **Agent reviews only; no person has reviewed th
     gehen" (not a German idiom) becomes "fremdgehen", "mit jemandem gehen" (to date) is added, "Aufstand haben (von
     Kranken)" becomes "wieder auf den Beinen sein"; ублю́док leads with "Mischling (bei Tieren)", not the jokey
     Promenadenmischung; дружо́к "kleiner Freund" (a euphemism for penis) becomes "Freund (Koseform)", first.
-  - чернота́ (people): its slur means people from the Caucasus and Central Asia, not Black people, so "Schwarze",
-    "Farbige" and "Neger" are removed as a wrong referent (as for кавка́зец in round 1; labelling "Schwarze" also taught
-    that the neutral German word is a slur); the Russian slur keeps a German one, "(diskriminierend) Kanaken (für
-    Menschen aus dem Kaukasus und Zentralasien)", after Schwärze. негритя́нка loses "Afrikanerin" (африка́нка).
+  - чернота́ (people): the round-2 adjudicator took its slur to mean people from the Caucasus and Central Asia only,
+    removed "Schwarze", "Farbige" and "Neger" and added "(diskriminierend) Kanaken (…)"; round 5 below corrects the
+    referent. негритя́нка loses "Afrikanerin" (африка́нка).
   - Clearer fronts: предста́вить "sich etwas vorstellen; jemanden vorstellen" (bare "sich vorstellen" reads as
     представиться); созда́ть "schaffen (schuf, geschaffen)"; взя́ться "sich an etwas machen" first; заключённый
     "Häftling" first; ну́жный "nötig"; уезжа́ть "wegfahren" and худо́й "dünn" as one gloss each (a replace does not split
@@ -518,7 +517,37 @@ read by native-German reviewers. **Agent reviews only; no person has reviewed th
   round 3 found two blocking faults of round 2's own lines (" ; " inside a replaced gloss on уезжа́ть and худо́й;
   дерьмо́'s mixed sense) and three minor ones (es treiben, "für" in чернота́'s note, Lümmel); all applied. Round 4:
   **blocking left: none.**
-- All 981 lines of the file find their gloss in the real export ("981 applied; finding nothing: 0"), and no
+- **Round 5 (2026-12-21): чернота́, чу́рка and the related slur words.** Trigger: the owner passed on one native
+  Russian speaker's remark that чернота́ targets Black foreigners and perhaps Arabs, and that чу́рка is the word for
+  people from Central Asia and the Caucasus (one person's remark, weighed, not a ruling). Two ru-teachers and two
+  de-reviewers read чернота́, чу́рка, кавка́зец, хач, чернома́зый and чурба́н in both languages; the adjudicator decided.
+  - Russian facts as decided: чернота́ (people) is a collective slur for dark-skinned non-Slavs: in Russia mostly
+    people from the Caucasus and Central Asia (the slang dictionaries, all four reviewers), also Black people and
+    Arabs (the remark, growing among younger speakers), so the card names both; чу́рка "block of wood", rude "dimwit",
+    and today the strongest slur for Central Asians, also for people from the Caucasus; хач a slur for people from the
+    Caucasus (first Armenians) with no neutral meaning; чернома́зый "dirty-faced", contemptuous "swarthy", as a noun a
+    racist slur for Black and other dark-skinned people (not a word for Roma); чурба́н "block", insult "blockhead";
+    кавка́зец neutral (unchanged).
+  - English: descriptive glosses with the slur label, not English slurs ("wog", "darkie", "blacks" each narrow or
+    shift the referent). German: „Kanake“ (a living umbrella slur for "southern" migrants) with a note on the
+    referent; „Neger“ restored on чернота́, labelled diskriminierend.
+  - Cards now: чернота́ en "blackness | (slur) dark-skinned people, as a group (mainly from the Caucasus and Central
+    Asia, also Black people and Arabs)", de "Schwärze; Dunkelheit; Finsternis | (diskriminierend) Kanaken (für Menschen
+    aus dem Kaukasus und Zentralasien, auch für Araber); (diskriminierend) Neger"; чу́рка en "block of wood | (slur)
+    person from Central Asia or the Caucasus | (derogatory) blockhead" (was "chock"), de "Holzklotz; Klotz |
+    (diskriminierend) Kanake (für Menschen aus Zentralasien und dem Kaukasus) | (abwertend) Vollidiot" (was
+    "Kaukasier | Vollidiot", a neutral word on the front of a slur); хач, which has no neutral meaning, leads with an
+    unlabelled description ("racist slur for people from the Caucasus", „rassistisches Schimpfwort für Menschen aus
+    dem Kaukasus“) and then the labelled slur sense (it showed „Kaukasier; Kaukasusbewohner“, and no English meaning);
+    чернома́зый leads with "dirty-faced" / „mit schmutzigem Gesicht“, the slur and the contemptuous "swarthy" labelled
+    („Zigeuner-“ removed: wrong referent); чурба́н loses „Ekelpaket“ and „Stummel“ (wrong referents), its insults
+    labelled.
+  - Not applied: "darkies", "wog" (English slurs that narrow the referent); „Dunkelhäutige“ for чернота́ (neutral German
+    for a hate word); the dog breed for кавка́зец (outside this issue); чурба́н as a variant of чу́рка (rare).
+  - The cards built from the real export are the ones the adjudicator predicted. **Blocking left: none.** The хач
+    pattern (a descriptive first gloss for a word that is only a slur) is the adjudicator's, within the current build
+    rule that a labelled meaning is never first; the owner may decide otherwise later.
+- All 1,016 lines of the file find their gloss in the real export ("1016 applied; finding nothing: 0"), and no
   labelled meaning comes first.
 - **How the labels order in this tool.** Here every label but slang, colloquial, Slang and umgangssprachlich moves its
   gloss to a sense after the neutral ones, so a `salopp` or `derb` gloss comes after the neutral senses. The app's
