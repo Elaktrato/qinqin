@@ -1,6 +1,6 @@
 # European Portuguese grammar explained in English: review notes (#740)
 
-`humanReviewed: false`. The 63 lessons of ≈ A1–A2 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 and the 12 sounds-and-spelling lessons were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of European Portuguese, not yet by a person**; the manifest's attribution and notice
 say so. The owner reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
 
@@ -11,7 +11,13 @@ say so. The owner reviews and corrects them later, in use. Licence: CC BY 4.0 (`
    plural, possessives with the article, ser, estar and ficar, tu, você and o senhor, estar a, the pretérito perfeito
    and imperfeito, the European meaning of the pretérito perfeito composto, polite requests with the imperfeito,
    object pronouns and where they go, por and para, a gente, diminutives, comparison, numbers and time); no textbook,
-   website, Camões publication or QuaREPE list was used. ≈ B1 follows in a second PR.
+   website, Camões publication or QuaREPE list was used. ≈ A1–A2 came first (#780); ≈ B1 (28 points: the presente do
+   conjuntivo after wishes, doubt, impersonal phrases, conjunctions and in relative clauses, the futuro do conjuntivo,
+   the imperfeito do conjuntivo and conditions with se, the personal infinitive, mo and lho, mesoclisis to recognise,
+   more on pronoun placement, the mais-que-perfeito, the passive and the double participles (aceite), reported speech,
+   o qual and cujo, haver de, the gerund in Portugal, andar a and ficar a, cause and concession, connectors, qualquer
+   and cada, verbs with prepositions, more uses of ser, estar and ficar, comparison, formal address) went through the
+   same process afterwards.
 2. **Draft.** Chunks of four points were drafted by an AI model (Claude) with a writing guide: European Portuguese as
    the norm (vocabulary, grammar, the 1990 spelling as Portugal applies it), Brazilian forms only in the explanation and
    labelled, IPA readings only where the sound teaches something, whole-word gaps whose wrong answers must be wrong in
@@ -41,8 +47,11 @@ say so. The owner reviews and corrects them later, in use. Licence: CC BY 4.0 (`
    without a named subject: estás, estou, tem, deves, tens de; a Brazilian gerund as a wrong choice; one IPA reading
    added); one change went the other way (`a1-adjectives-7`), and the passes disagreed on `a1-ir-infinitive-5` (see
    "By hand"). The chunks with them had further rounds until no
-   blocking point was left. The other differences are equally good choices and stay; the two packs teach the same 63
-   points with the same lesson ids.
+   blocking point was left. For ≈ B1 the same three passes took 18 fixes into this pack (wrong choices that were also
+   correct, such as a future-subjunctive form identical to the infinitive, and `noOrder` for clauses that can swap) and
+   3 the other way; the last pass's decisions (wrong choices and `noOrder` only) were applied without a further round.
+   The other differences are equally good choices and stay; the two packs teach the same 91 points with the same lesson
+   ids.
 
 ## Rounds
 
@@ -64,8 +73,15 @@ say so. The owner reviews and corrects them later, in use. Licence: CC BY 4.0 (`
 | a2-time-expressions, a2-periphrases, a2-a-gente, a2-diminutives | 6 | r1: 30 (8) / 2; r2: 16 (2) / 1; r3: 10 (1) / 1; r4: 12 (0) / 1; r5: 8 (1) / 2; r6: 8 (0) / 3 |
 | a2-indefinites, a2-relatives, a2-saber-conhecer, a2-ficar | 3 | r1: 24 (8) / 2; r2: 14 (0) / 2; r3: 9 (0) / 2 |
 | a2-se-impersonal, a2-adverbs, a2-answers | 5 | r1: 25 (8) / 0; r2: 13 (2) / 0; r3: 14 (4) / 0; r4: 9 (2) / 2; r5: 10 (0) / 0 |
+| b1-conjuntivo-forms, b1-conjuntivo-wishes, b1-conjuntivo-doubt, b1-conjuntivo-impersonal | 4 | r1: 30 (12) / 1; r2: 14 (6) / 1; r3: 8 (0) / 3; r4: 7 (0) / 1 |
+| b1-conjuntivo-conjunctions, b1-conjuntivo-relative, b1-futuro-conjuntivo, b1-imperfeito-conjuntivo | 8 | r1: 20 (11) / 2; r2: 24 (5) / 1; r3: 12 (3) / 4; r4: 12 (1) / 1; r5: 7 (0) / 3; r6: 4 (0) / 1; r7: 6 (1) / 4; r8: 4 (0) / 3 |
+| b1-conditions, b1-personal-infinitive, b1-clitic-contractions, b1-mesoclisis | 3 | r1: 27 (11) / 1; r2: 14 (2) / 2; r3: 11 (0) / 1 |
+| b1-clitic-placement-2, b1-mais-que-perfeito, b1-passive, b1-double-participles | 4 | r1: 24 (9) / 2; r2: 27 (4) / 1; r3: 19 (5) / 0; r4: 14 (0) / 0 |
+| b1-reported-speech, b1-relatives-2, b1-haver-de, b1-gerund | 6 | r1: 23 (8) / 1; r2: 19 (0) / 2; r3: 17 (1) / 1; r4: 11 (3) / 1; r5: 6 (0) / 1; r6: 6 (0) / 2 |
+| b1-andar-ficar, b1-cause-concession, b1-connectors, b1-qualquer-cada | 5 | r1: 38 (14) / 1; r2: 12 (1) / 1; r3: 16 (1) / 1; r4: 14 (0) / 2; r5: 10 (0) / 1 |
+| b1-verb-prepositions, b1-ser-estar-3, b1-comparison-2, b1-formal-address | 6 | r1: 44 (12) / 1; r2: 18 (3) / 1; r3: 18 (2) / 1; r4: 11 (1) / 2; r5: 11 (2) / 0; r6: 5 (0) / 1 |
 
-In all: 1083 points applied (222 of them blocking), 126 rejected. The last round of every row had no blocking point.
+In all: 1646 points applied (340 of them blocking), 178 rejected. The last round of every row had no blocking point.
 
 ## By hand (the builder)
 
@@ -78,7 +94,13 @@ In all: 1083 points applied (222 of them blocking), 126 rejected. The last round
 - **Key words** (after the review, ruling P14.6): lessons that list vocabulary or a whole class of words name none
   (`a1-prepositions-place`); a lesson keeps only its own point's words (`a1-ter`: ter, not fome, sede, frio;
   `a2-a-gente`: gente; `a2-answers`: pois; `a2-adverbs` without melhor and pior, which are `a2-comparatives`;
-  `a2-periphrases` without estar; `a2-obligation` without the form preciso). The German pack has the same key words.
+  `a2-periphrases` without estar; `a2-obligation` without the form preciso). For ≈ B1 the same rule: none for the
+  lessons that list verbs or general words (`b1-conjuntivo-wishes`, `b1-conjuntivo-impersonal`, `b1-clitic-placement-2`,
+  `b1-double-participles`, `b1-verb-prepositions`), and a lesson keeps its own words (`b1-conjuntivo-doubt`: talvez,
+  duvidar; `b1-comparison-2`: cada, quanto; `b1-cause-concession` without porque and como). The German pack has the
+  same key words.
+- `b1-andar-ficar-1` (after the review): the wrong choice estudando (A Rita anda estudando alemão) is correct in
+  Brazil and heard in southern Portugal, so by ruling P14.5 it became em estudar, in both packs.
 - IPA readings: ASCII g was written as the IPA letter ɡ (U+0261) after each round (`norm.py`), and precomposed õ, ẽ,
   ĩ, ũ are accepted as the vowel and the combining tilde.
 
@@ -261,6 +283,104 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r3 `a2-se-impersonal` (a2-se-impersonal-4 noOrder): Perto da praia alugam-se quartos is a fully natural second order.
 - r4 `a2-adverbs` (body[2], last two sentences): Recommending Estás bem? (tu) for people you don't know well teaches the wrong form of address. Kept the point that Está boa? / Estás boa? is a normal greeting. Did not tie the 'hot' meaning to ser in general, since Ela é boa …
 - r4 `a2-adverbs` (body[2], last sentence): Same address error as teacher-1 #3. Added Está bem? / Como está? for people you don't know well. Did not add 'with a woman you don't know well, use bem', because it wrongly suggests that Está boa? as a greeting is risky.
+- r1 `b1-conjuntivo-forms` (body[0], last sentence): Espero que eu chegue has the same subject in both clauses, which the next lesson calls wrong. É preciso is impersonal, so the new examples are correct, and they avoid the chegue spelling change before body[1] explains it.
+- r1 `b1-conjuntivo-forms` (pattern[2], body[1]): Adding endings to vá and dê gives the wrong forms vámos and dêm. The full forms and the AO90 spelling deem are added. The body wording is made a little clearer: 'need care in' instead of 'also change in'.
+- r1 `b1-conjuntivo-forms` (example b1-conjuntivo-forms-4, noOrder): Teacher 1's preamble point. If tiles lose case and punctuation, 'Espero que no comboio das oito haja lugares' is also correct. Setting noOrder true is the safe choice.
+- r1 `b1-conjuntivo-forms` (example b1-conjuntivo-forms-5, noOrder): Same reasoning as the preamble point: 'Com os alunos é preciso que sejas paciente' is also correct.
+- r1 `b1-conjuntivo-wishes` (body[1]): 'Never' is false for deixar, where the object plus infinitive is the everyday form. The Oxalá sentences are kept.
+- r1 `b1-conjuntivo-wishes` (body[1], body[0]): Same fix. The deixar note goes only in body[1], following teacher 1's wording, so it is not repeated in body[0].
+- r1 `b1-conjuntivo-wishes` (example b1-conjuntivo-wishes-6, noOrder): If case is dropped, 'À noite os meus pais não querem que eu saia' is also correct, so noOrder is set to true.
+- r1 `b1-conjuntivo-wishes` (example b1-conjuntivo-wishes-7, noOrder): Teacher 1's preamble point. 'Oxalá no fim de semana faça sol!' is also correct, so noOrder is set to true.
+- r1 `b1-conjuntivo-doubt` (example b1-conjuntivo-doubt-6, noOrder): 'Não acho que sair seja boa ideia agora' uses the same tiles and is correct.
+- r1 `b1-conjuntivo-impersonal` (example b1-conjuntivo-impersonal-7, noOrder): If case is dropped, 'Antes de um exame é importante dormir bem' is also correct, so noOrder is set to true.
+- r2 `b1-conjuntivo-doubt` (body[0]): The text as written leads to *Lamento de não poder ir. Lamentar takes the infinitive directly.
+- r2 `b1-conjuntivo-doubt` (examples b1-conjuntivo-doubt-1 noOrder): Tenho pena que possas não vir à festa is grammatical, so noOrder must be true. b1-conjuntivo-doubt-4 remains as the word-order item.
+- r2 `b1-conjuntivo-impersonal` (examples b1-conjuntivo-impersonal-4 noOrder): Chegar is unaccusative, so É possível que chegue o voo atrasado is correct and the same words allow other orders.
+- r2 `b1-conjuntivo-impersonal` (examples b1-conjuntivo-impersonal-6 noOrder): É verdade que em Braga vive o Miguel is marked but correct European Portuguese, so the exercise would reject a valid answer.
+- r1 `b1-conjuntivo-conjunctions` (summary; body[0] first sentence): The tense of the conjuntivo follows the main verb, so the 'always presente' rule was false. The proposed summary was over 300 characters, so it was shortened to two sentences (250 characters). It keeps the corrected rule and the …
+- r1 `b1-conjuntivo-conjunctions` (body[1]): Embora and caso keep the conjuntivo with one subject, and example 3 contradicted the old rule. Merged with teacher-2 #3, keeping the apesar de + infinitive alternative.
+- r1 `b1-conjuntivo-conjunctions` (example 8 distractors): Depois que + futuro do conjuntivo (jantar) is grammatical, which made it a second correct answer. Replaced with Depois a | Depois | Depois da.
+- r1 `b1-futuro-conjuntivo` (example 6 text): 'em nossa casa' is the Brazilian pattern. Changed to the European 'na nossa casa'; the translation is unchanged.
+- r1 `b1-imperfeito-conjuntivo` (example 4 noOrder): 'Era importante que estivessem todos a horas.' is correct with the same words and the same first and last tokens.
+- r1 `b1-conjuntivo-conjunctions` (summary): Same issue as teacher-1 #1. A shortened wording is used to respect the 300-character limit.
+- r1 `b1-conjuntivo-conjunctions` (body[0] first sentence): Same false 'always presente' rule. Teacher 2's wording is used, with 'as in this lesson' from teacher 1.
+- r1 `b1-imperfeito-conjuntivo` (example 6 noOrder): 'Os meus pais queriam que eu não saísse sozinho.' is grammatical with the same words and the same first and last tokens, so it would be marked wrong.
+- r2 `b1-imperfeito-conjuntivo` (example 7 distractors): After a pretérito perfeito, para que nós percebamos is acceptable when the purpose still lies ahead, so it is a second correct answer. Replaced it with percebíamos.
+- r2 `b1-conjuntivo-conjunctions, b1-futuro-conjuntivo` (noOrder, examples listed): The build rule counts words, so we cannot rely on tiles keeping punctuation. Set noOrder true on every example with a correct alternative order. These are conjunctions 1-6 and 8 and futuro 2, 3 and 5-8.
+- r2 `b1-conjuntivo-conjunctions` (examples 1-6, 8 noOrder): These sentences have correct alternative orders, so noOrder is now true. This is the same fix as teacher-1 #13.
+- r2 `b1-futuro-conjuntivo` (examples 2, 3, 5-8 noOrder): These sentences have correct alternative orders, including pode entrar já / já pode entrar in example 5, so noOrder is now true.
+- r2 `b1-imperfeito-conjuntivo` (example 7 distractors, body[2]): Same fix as teacher-1 #8 and #9: percebamos was replaced with percebíamos, 'usually' added, and the exception named.
+- r3 `b1-conjuntivo-relative` (example b1-conjuntivo-relative-5, noOrder): 'Nas mudanças, a Inês precisa de alguém que a ajude' uses the same words and is correct. Applied the same standard as teacher-1 #8 and teacher-2 #4, so noOrder is now true.
+- r3 `b1-imperfeito-conjuntivo` (example b1-imperfeito-conjuntivo-3, noOrder): 'O chefe fala como se fosse o Tiago' is a correct reordering of the same words, so noOrder is now true.
+- r3 `b1-imperfeito-conjuntivo` (example b1-imperfeito-conjuntivo-1, noOrder): 'Queria que viesses connosco jantar' is natural EP, and we cannot assume punctuation stays on the tiles, so noOrder is now true. The text is kept rather than replaced.
+- r4 `b1-futuro-conjuntivo-7` (distractors): Se foste ao Porto, visita a Ribeira is defensible for someone already on the trip, so it is not clearly wrong. Replaced with vás (se + presente do conjuntivo), which is clearly wrong in European Portuguese and is a typical …
+- r7 `b1-conjuntivo-conjunctions` (body[2], parenthesis): Agreed that 'always wrong' is false and antes que is not limited to set phrases. The proposed 'always use the infinitive' contradicts the teacher's own point, so the new text says same-subject para que occurs mainly in formal …
+- r1 `b1-conditions` (summary): The summary contradicted example 6 and body[0]. The proposed text was over 300 characters, so I shortened it to two sentences that keep all three cases (265 chars).
+- r1 `b1-conditions` (examples 2, 4, 5, 6 noOrder): We cannot rely on the tiles keeping capitals and punctuation, and the se-clause can follow the main clause. Set to noOrder true.
+- r1 `b1-conditions` (b1-conditions-7 noOrder): Não sei se vem o Pedro ao jantar is correct European Portuguese. Set to noOrder true.
+- r1 `b1-personal-infinitive` (body[2]): The old text listed gostar de and ter de as direct, and that allowed temos de sairmos. Fixed-preposition verbs are now separated from free prepositions.
+- r1 `b1-personal-infinitive` (examples 2, 4, 6 noOrder): The fronted or moved clauses are correct. Set to noOrder true.
+- r1 `b1-clitic-contractions` (b1-clitic-contractions-4 noOrder): Pedi à avó a receita is equally correct. Set to noOrder true.
+- r1 `b1-clitic-contractions` (examples 1, 3, 6 noOrder): The sentence swap, the object swap and the clause swap all give correct sentences. Set to noOrder true.
+- r1 `b1-clitic-contractions` (b1-clitic-contractions-5 noOrder): Same reasoning as example 1: Podes dar-lhos? O Tiago precisa dos bilhetes. is correct. Set to noOrder true.
+- r1 `b1-mesoclisis` (examples 2, 3, 5, 6, 7 noOrder): The fronted, swapped and moved orders are correct. Set to noOrder true.
+- r2 `b1-conditions` (body[2], quick test): Correct, and it blocks: the test sends every condition to the conjuntivo and contradicts body[0], the summary and example 6. Merged with teacher-2 #1. T1's note that an indirect question can take the futuro is kept and extended …
+- r1 `b1-clitic-placement-2` (example b1-clitic-placement-2-3, distractors; body[0]): Many speakers in Portugal accept enclisis with bare todos, so conhecem-na is not clearly wrong. Replaced the wrong choices with lhe conhecem and a conhece. Added one sentence to body[0]: you will hear the pronoun after the verb …
+- r1 `b1-mais-que-perfeito` (examples -1, -3, -4, -5, noOrder): tinha já começado, não tínhamos ainda jantado, tinha já lido and já ela o tinha comprado are correct in European Portuguese, even with capitals and punctuation kept on the tiles. noOrder is now true for all four.
+- r1 `b1-passive` (body[0]): Full names of well-known people normally take no article (escrito por José Saramago). The old sentence was false in exactly the register this passive belongs to.
+- r1 `b1-clitic-placement-2` (example b1-clitic-placement-2-6, noOrder): O Pedro está outra vez a ligar-te. is correct with the same tiles.
+- r1 `b1-clitic-placement-2` (example b1-clitic-placement-2-3, distractors): The problem is real. I used teacher-1's lhe conhecem instead of conhecem-a, which still shows the disputed enclitic position and mixes it with a form error.
+- r1 `b1-mais-que-perfeito` (example -1, noOrder): já o filme tinha começado and o filme tinha já começado are both correct. noOrder is now true.
+- r1 `b1-mais-que-perfeito` (example -3, noOrder): não tínhamos ainda jantado is correct. noOrder is now true.
+- r1 `b1-mais-que-perfeito` (example -4, noOrder): tinha já lido is correct in European Portuguese. noOrder is now true.
+- r1 `b1-mais-que-perfeito` (example -5, noOrder): mas já ela o tinha comprado is correct. noOrder is now true.
+- r2 `b1-clitic-placement-2, b1-mais-que-perfeito, b1-passive, b1-double-participles` (noOrder of examples -1 (clitic), -2 (mais-que-perfeito), -2 and -4 (passive), -3, -7 and -8 (double participles)): A fronted adverbial gives a second correct order with the same words. The build cannot accept alternative orders and we cannot assume the tiles keep capitals and punctuation, so these examples are now noOrder true.
+- r2 `b1-mais-que-perfeito` (example b1-mais-que-perfeito-7, noOrder): O comboio já partiu, temos por isso de apanhar o próximo is also correct, so noOrder is now true.
+- r2 `b1-double-participles` (example b1-double-participles-4, noOrder): Estavam as luzes da sala acesas and As luzes da sala estavam acesas quando chegámos are also correct, so noOrder is now true.
+- r2 `b1-passive` (example b1-passive-6, noOrder): A carta foi ontem enviada, mas ainda não chegou is natural European Portuguese, and Ontem a carta foi enviada is also possible, so noOrder is now true.
+- r3 `b1-passive` (example b1-passive-1, word order): A second order with the same words is correct (Este livro de Coimbra foi escrito por uma professora). The new text would still allow a verb-first order if tiles ignore capitals, so the text is kept and noOrder is set to true.
+- r3 `b1-passive, b1-double-participles` (examples b1-passive-3 and b1-double-participles-1, word order): The builder facts do not say whether tiles are case-sensitive, and verb-subject order is normal in European Portuguese. noOrder is set to true in both examples.
+- r3 `b1-passive` (example b1-passive-1, noOrder): A second correct order exists, so noOrder is set to true.
+- r3 `b1-double-participles` (example b1-double-participles-1, noOrder): Tua can move (pela tua direção), and verb-first order is also possible. noOrder is set to true and the text is kept.
+- r3 `b1-double-participles` (example b1-double-participles-3, distractors): The resultative reading tinha acesa a lareira is marked but grammatical. Tinha acendida tests the lesson's point that the participle does not agree after ter.
+- r1 `b1-relatives-2` (summary + body[0]): Por and sem are not longer prepositions. The real split is a, de, em, com versus the rest, and a razão/o motivo por que is standard European Portuguese. I also added from teacher-2 #5 that o qual is correct after the short …
+- r1 `b1-haver-de` (body[2]): 'Open future with no fixed date' is a false rule: Amanhã hei de falar com ele is normal European Portuguese. 'Lifelong dream' misdescribes the effect, which is emphatic determination. I added the presente-for-timetables point …
+- r1 `b1-gerund` (b1-gerund-7 noOrder): Não faças barulho, está o bebé a dormir is natural European Portuguese, so the tiles have a second correct order. I set noOrder to true.
+- r1 `b1-reported-speech` (body[2], first sentence): 'Keep normal statement order' is the English rule. In Portuguese, Perguntou onde morava o Pedro is correct and very natural, so the old rule marked correct Portuguese as wrong.
+- r1 `b1-reported-speech` (b1-reported-speech-6 noOrder): With verb-subject order now taught, the tiles also give O polícia perguntou-me onde morava eu, which is grammatical European Portuguese. I set noOrder to true.
+- r3 `b1-relatives-2` (example b1-relatives-2-5 text/translation): The floating todas allows a second correct order in a word-order exercise. Dropping todas makes the order unique and matches body[2].
+- r4 `b1-relatives-2` (body[1]): The rule was false: cleft sentences (Foi o Pedro quem fez isto) are standard European Portuguese. Applied the corrected rule, reworded so it does not open with 'Without a preposition' twice in a row.
+- r4 `b1-haver-de` (example b1-haver-de-2 distractors): Vais ver que hei de gostar is grammatical and natural, so it is a second correct answer. Replaced hei with havemos, which lacks de and is wrong. Há de was rejected as a replacement too, because it is grammatical with a null …
+- r4 `b1-haver-de` (example b1-haver-de-2 noOrder): Hás de ver que vais gostar deste restaurante is fully natural and uses the same words, so noOrder is now true.
+- r1 `b1-andar-ficar` (body[1], pronoun placement): The rule as written was false. Proclisis after não, nunca, já and after linking words is now stated, with examples.
+- r1 `b1-andar-ficar` (body[2], estar a vs andar a): The old rule was false and would make learners avoid Estou a estudar alemão. The new text keeps the Estou a conduzir contrast.
+- r1 `b1-connectors` (example 1): Muito could move to barato, giving a second correct order. Muito is removed and the translation adjusted.
+- r1 `b1-connectors` (example 2 distractors): The no entanto, porém and contudo readings are coherent. Porque and pois reverse the cause, and embora + indicative is ungrammatical.
+- r1 `b1-connectors` (example 6 distractors): 'Cheap. However, it includes lunch' is a valid reading. The replacements give a false result or rephrasing.
+- r1 `b1-connectors` (example 7 distractors): Além disso is acceptable. Used T2's set (por isso instead of ou seja), because loose spoken ou seja could also pass.
+- r1 `b1-qualquer-cada` (example 5 noOrder): Vou todos os dias ao ginásio de manhã is fully natural. noOrder set to true.
+- r1 `b1-qualquer-cada` (example 3 noOrder): The alternative order is grammatical. noOrder set to true.
+- r1 `b1-cause-concession` (body[1], infinitivo pessoal): The 'different subject' rule leads to *apesar de estar cansados. Merged with T1 #7, keeping the spoken apesar dos ... note.
+- r1 `b1-cause-concession` (example 3 noOrder): Vem connosco jantar amanhã is natural. noOrder set to true.
+- r1 `b1-connectors` (example 3 distractors): Loose spoken ou seja can pass. Replaced it with embora (ungrammatical with the indicative) rather than porém, which only duplicates no entanto.
+- r2 `b1-andar-ficar` (body[1], clitic rule): 'Other linking words' wrongly includes e and mas, which would produce *e se pôs a rir. The rule is now limited to subordinating words, with an e example and a main-clause example. Merged with teacher-1 #1.
+- r3 `b1-qualquer-cada` (example b1-qualquer-cada-6, noOrder): The tile case handling is not guaranteed. As irmãs da Rita vivem ambas em Braga uses the same words and is correct, so noOrder is now true. It costs only an ordering exercise.
+- r1 `b1-verb-prepositions` (summary): The summary wrongly said every preposition contracts, which example 2 (com o) contradicts. The proposed text was over 300 characters and four sentences, so it is cut to two sentences (271 characters): em, de and a contract, com …
+- r1 `b1-verb-prepositions` (example b1-verb-prepositions-5, word order): Vou pensar nisso e digo-te depois is equally correct, so the word order exercise is set to no (noOrder true).
+- r1 `b1-ser-estar-3` (example b1-ser-estar-3-6, distractors): A louça ficou a lavar is acceptable colloquial European Portuguese. Both teachers agree to replace it with em, and para is correctly avoided.
+- r1 `b1-ser-estar-3` (examples b1-ser-estar-3-2 and b1-ser-estar-3-6, word order): Está para chegar o comboio and Ficou por lavar a louça are natural European Portuguese, and the body itself uses this order in Ficaram muitas perguntas por responder. Both are set to noOrder true.
+- r1 `b1-comparison-2` (example b1-comparison-2-1, word order): Os preços cada vez estão mais altos is an acceptable split form, so the word order exercise is set to no.
+- r1 `b1-comparison-2` (examples b1-comparison-2-3 and b1-comparison-2-6, word order): Por favor, liga-me o mais depressa possível and Havia mais de cem pessoas na festa are equally correct, so both are set to noOrder true.
+- r1 `b1-formal-address` (example b1-formal-address-3, word order): Por este meio can move and the sentence stays correct, so the word order exercise is set to no.
+- r1 `b1-formal-address` (body[1]): Factual error on agreement, which example 3 tests. Fixed with the teacher-2 #13 wording.
+- r1 `b1-formal-address` (examples b1-formal-address-1, -4, -7, word order): Por favor, o senhor doutor pode assinar aqui?, Obrigado pela mensagem, caro João and Trata-me por tu, conhecemo-nos há anos! are all correct, so all three are set to noOrder true.
+- r2 `b1-verb-prepositions` (body[1], first sentence): Correct: pelo is por + o, and a contracts only with aquele/aquela/aquilo. Merged with teacher-2 #1 so that por (pelo, pela) is named as a contracting preposition. The ele/ela sentence now has its own forms (dele, nela) before the …
+- r2 `b1-ser-estar-3` (example b1-ser-estar-3-1, noOrder): Este bolo da festa é para a Sofia uses the same tokens and is correct, so noOrder is set to true.
+- r3 `b1-formal-address` (body[2], last sentence): The old sentence seemed to call the correct Fiz isto por ti wrong. It now names Trata-me por ti.
+- r3 `b1-verb-prepositions` (example b1-verb-prepositions-6, noOrder): Com isso não concordo nada is also correct, so the builder rule requires noOrder true, whatever the checker does with capital letters.
+- r4 `b1-comparison-2` (example b1-comparison-2-5 noOrder): Choveu tanto que ficou a rua cheia de água is acceptable spoken European Portuguese and can be built from the same tiles, so noOrder must be true.
+- r5 `b1-verb-prepositions` (body[2], sentences on na casa da / em casa de): Correct. In Portugal 'someone's home' is em casa de / a casa de without the article, and na casa / à casa means the building, usually described. The rule was reversed and leaned Brazilian. I merged this with teacher-2 #1 and …
+- r5 `b1-verb-prepositions` (body[2], same sentences): Same correct finding as teacher-1 #1. Merged into one text using teacher-2's building examples (na casa de férias da Ana, à casa nova dos meus pais).
 
 ## Not applied, and why
 
@@ -390,6 +510,124 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r3 `a2-ficar` (body[0] and body[2], spelling flags 'time', adjudicator): False positives: these are the English words in 'all the time' and 'at that time'. Both teachers agree.
 - r4 `a2-answers` (whole lesson, teacher-2 #5): No point raised; nothing to apply.
 - r4 `a2-se-impersonal, a2-adverbs, a2-answers` (all fields, adjudicator): Checked everything else: lengths, focus occurrence, distractors, noOrder, contrast counts (1, 2, 1), forbidden characters, EP norms. No further changes needed. The edited paragraphs stay under 2000 characters.
+- r1 `b1-conjuntivo-wishes` (body[2], spelling flag 'time', adjudicator): False positive. 'time' is the English word in the gloss 'on time'. Both teachers agree.
+- r2 `b1-conjuntivo-wishes` (body[2] spelling flag 'time', adjudicator): False positive. It is the English word in the gloss 'on time', and both teachers agree.
+- r3 `b1-conjuntivo-wishes` (body[2] 'time', teacher-2 #4): No change needed. Both teachers agree this is a false positive: 'time' is the English word in the gloss 'on time'.
+- r3 `b1-conjuntivo-wishes` (spelling check flag body[2] 'time', adjudicator): False positive: the word is English in a gloss, not Brazilian time = team.
+- r3 `b1-conjuntivo-doubt` (whole lesson, teacher-2 #5): The teacher raised no points for this lesson, so there was nothing to apply.
+- r4 `b1-conjuntivo-wishes` (body[2] spelling flag 'time', adjudicator): False positive, as both teachers note. 'time' is the English word in the gloss 'on time', not Brazilian time (EP equipa). No change.
+- r1 `b1-conjuntivo-relative` (whole lesson, teacher-2 #11): Teacher 1 #5 found a valid improvement to example 5, which was applied. The rest of the lesson is correct.
+- r1 `b1-conjuntivo-conjunctions, b1-futuro-conjuntivo` (spelling flags 'time' in body[2], body[1] and body[2], adjudicator): False positives: 'time' is the English word ('every time', 'all the time'). No change needed; both teachers agree.
+- r2 `b1-conjuntivo-conjunctions, b1-futuro-conjuntivo` (spelling check flags 'time', adjudicator): All four flags are the English word 'time' in English prose. There is no Portuguese time or fato in the lessons.
+- r3 `b1-conjuntivo-relative` (whole lesson, teacher-2 #2): The lesson did need changes: teacher-1 #4 and the adjudicator's noOrder fix on example 5.
+- r3 `b1-futuro-conjuntivo` (whole lesson, teacher-2 #3): Teacher-1 #5 to #7 are valid improvements, so the lesson did need changes.
+- r3 `b1-conjuntivo-conjunctions` (body[2], spelling flag 'time', adjudicator): False positive: this is the English word in 'every time'.
+- r3 `b1-futuro-conjuntivo` (body[0], body[1], body[2], spelling flags 'time', adjudicator): False positives: English 'if there is time', 'all the time' and 'every time'.
+- r4 `b1-conjuntivo-conjunctions, b1-futuro-conjuntivo` (spelling check: conjunctions body[2]; futuro body[0], body[1], body[2], adjudicator): False positives: every hit is the English word 'time' in the English explanation. There is no Portuguese 'time' or 'fato' anywhere.
+- r5 `b1-futuro-conjuntivo` (summary, teacher-2 #2): The current summary (the eu and ele forms look like the infinitive) is accurate. The proposed 'its forms look like the infinitive' is not true of falares or falarem.
+- r5 `b1-conjuntivo-conjunctions` (spelling check body[2], adjudicator): False positive: 'time' is the English word in the English explanation. Both teachers agree.
+- r5 `b1-futuro-conjuntivo` (spelling check body[0], body[1], body[2], adjudicator): False positives: 'time' is English in every case ('if there is time', 'all the time', 'every time it rains'). Both teachers agree.
+- r6 `b1-conjuntivo-conjunctions, b1-futuro-conjuntivo` (spelling-check flags: 'time' in conjunctions body[2] and futuro-conjuntivo body[0], body[1], body[2], adjudicator): False positives, as both teachers say. Every hit is the English word 'time' (every time, all the time, if there is time). It is never Portuguese time, and fato does not occur. The body[0] hit has gone anyway with teacher-1 #2.
+- r7 `b1-conjuntivo-conjunctions` (example -8 distractors, teacher-2 #3): Depois que is a real conjunction (Depois que jantarmos, vamos ver um filme is acceptable, and normal in Brazil), so it is not a safe wrong choice. The lesson does not claim depois que does not exist. The current distractors are …
+- r7 `b1-conjuntivo-conjunctions` (spelling check body[2] 'time', adjudicator): False positive. This is the English word in 'every time you mean'. Both teachers agree.
+- r7 `b1-futuro-conjuntivo` (spelling check body[1] 'time', adjudicator): False positive. This is the English word in 'all the time'.
+- r7 `b1-futuro-conjuntivo` (spelling check body[2] 'time', adjudicator): False positive. This is the English word in 'every time it rains'.
+- r8 `b1-conjuntivo-conjunctions` (body[2], spelling flag 'time', adjudicator): False positive. This is the English word time in English prose (every time you mean). Both teachers agree.
+- r8 `b1-futuro-conjuntivo` (body[1], spelling flag 'time', adjudicator): False positive. This is the English phrase all the time.
+- r8 `b1-futuro-conjuntivo` (body[2], spelling flag 'time', adjudicator): False positive. This is the English phrase every time it rains.
+- r1 `b1-conditions` (spelling check body[0] 'time', adjudicator): False positive: 'time' is the English word in the gloss (if we have time).
+- r2 `b1-conditions` (spelling check, body[0], 'time', adjudicator): False positive: 'time' is the English gloss in 'se tivermos tempo (if we have time)', not a Portuguese form. Both teachers agree. No change.
+- r2 `b1-mesoclisis` (example 5, text, teacher-1 #7): Agreed on the register problem, but teacher-2 #7 fixes it while keeping the focus and distractors, so there is less churn. T2's version is used instead.
+- r3 `b1-conditions` (body[0], spelling flag 'time', adjudicator): False positive: the English word in the gloss 'if we have time'.
+- r1 `all` (noOrder of clitic-2-1, mqp-2, passive-2, passive-4, double-3, -4, -7, -8, teacher-2 #14): Both reviewers' main word-order points assume the tiles keep capitals and punctuation, and nothing in the build facts says the checker strips them. On that assumption none of these orders can be built. If the app ever ignores …
+- r1 `b1-mais-que-perfeito` (spelling check: lendo in example -4, adjudicator): False positive. tinha lendo is a deliberate wrong choice and is never presented as a norm.
+- r2 `b1-clitic-placement-2` (example b1-clitic-placement-2-7, teacher-2 #4): The lesson already has the maximum of 8 examples. The a + infinitive rule is already tested by example -6 (wrong choice te ligar). Example -7 illustrates the para + infinitive rule from body[1], and ver-te is not offered as a …
+- r1 `b1-haver-de, b1-gerund` (spelling-check flags, adjudicator): All flags are false positives. 'time' is English prose. Falando, fazendo and indo are gerunds named as the topic of the lesson, and the Brazilian use is labelled as Brazilian.
+- r2 `b1-gerund` (spelling check: time, falando, fazendo, indo, adjudicator): False positives. 'Time' is the English word. The gerunds are the subject of the lesson, and the Brazilian or regional use is labelled. 'Indo' in pattern[1] is the ending -indo.
+- r2 `b1-haver-de` (spelling check: time in body[1], adjudicator): False positive: the English word 'time'.
+- r3 `b1-haver-de, b1-gerund` (spelling-check flags, adjudicator): All flags are false positives. Time is English prose; falando, fazendo, indo and -indo are gerunds or endings taught in a lesson that labels the Brazilian use. Fato does not appear.
+- r4 `b1-haver-de, b1-gerund` (spelling check (10 flags), adjudicator): Both teachers agree, and I confirm it: every 'time' is the English word, and falando, fazendo, saindo and indo are gerunds the gerund lesson is teaching, with the Brazilian and regional use labelled. No change.
+- r5 `b1-gerund, b1-haver-de` (spelling-check flags, adjudicator): All flags are false positives: 'time' is the English word, and falando, fazendo and indo are the gerunds the lesson teaches. Brazilian use is labelled as Brazilian. No change needed.
+- r6 `b1-haver-de` (example b1-haver-de-2 text and body[1], teacher-2 #2): 'Vais ver que hás de gostar' is natural European Portuguese: vais ver que often frames a confident prediction with haver de. The proposed sentence-initial 'Hás de' would also break the lower-case focus and distractors.
+- r6 `b1-haver-de, b1-gerund` (spelling-check flags, adjudicator): False positives. 'time' is the English word. falando, fazendo, saindo and indo are gerunds or endings cited as forms. Progressive gerund uses are labelled Brazilian or regional.
+- r1 `b1-andar-ficar` (body[2], spelling check 'estudando', adjudicator): The flag is not a problem: the form is explicitly labelled as Brazilian (and regional) in the prose.
+- r2 `b1-andar-ficar` (spelling check: body[2] and b1-andar-ficar-1 'estudando', adjudicator): Both flags are fine. The prose labels the gerund as Brazilian or regional, and as a wrong choice '*anda a estudando' is ungrammatical in every variety.
+- r3 `b1-andar-ficar` (spelling check: estudando in body[2] and example 1, adjudicator): No change needed. In body[2] estudando is labelled as Brazilian or regional and not the norm. In example 1 it is a deliberate wrong choice that the lesson explains.
+- r4 `b1-connectors` (whole lesson, teacher-1 #5): No point raised, so nothing to apply.
+- r4 `b1-andar-ficar` (spelling check: estudando in body[3] (was body[2]) and in b1-andar-ficar-1 distractors, adjudicator): False positives, as both teachers say. In the body the gerund is labelled Brazilian or regional, and as a distractor it is meant to be wrong in European Portuguese.
+- r5 `b1-andar-ficar` (body[3]: time, estudando; b1-andar-ficar-1 wrong choice estudando, adjudicator): All three spelling-check flags are fine. 'time' is English. 'estudando' is labelled as Brazilian or regional in the text. As a wrong choice it is the form the lesson teaches you to reject. No change needed.
+- r1 `b1-comparison-2` (summary and body[0], spelling flag 'time', adjudicator): False positive: 'time' is the English word in 'over time', as both teachers note.
+- r2 `b1-formal-address` (example b1-formal-address-3, focus, teacher-1 #8): The gap is already consistent. In example 3 the full stop stays in the text after the gap, so the options correctly have none. In example 4 no full stop follows the gap, so 'Exma.' needs its own. A focus with the full stop would …
+- r3 `b1-comparison-2` (summary and body[0], spelling flag 'time', adjudicator): False positive: this is the English word in 'over time'. Both teachers agree, so no change.
+- r4 `b1-comparison-2` (summary and body[0], spelling flag 'time', adjudicator): False positive, as both teachers say: this is the English word in 'over time'. No change.
+- r4 `b1-comparison-2` (example b1-comparison-2-2, two mais tiles, teacher-2 #7): There is no content change to make. The two tiles are the same string, so an app that checks text accepts either order. Tile handling is an app question, passed on to the developers.
+- r6 `b1-comparison-2` (summary and body[0], spelling flag 'time', adjudicator): False positive. 'time' is the English word in 'change over time' and 'over time', not Portuguese time or fato. Both teachers agree.
+
+## Sounds and spelling (#738)
+
+The 12 lessons of the first level (tagged `pronunciation`) were made the same way, after ≈ B1: a syllabus of the
+sounds of European Portuguese and how they are written (the plan's P10), a draft with a guide for these lessons (every
+example a word or short phrase with its IPA; the gap asks for the spelling and its wrong answers are spellings a
+learner who writes what they hear would produce, never a pre-1990 or Brazilian spelling), the same two teachers and the adjudicator in rounds until no blocking point was left (the teachers checked every IPA
+transcription and every description of a sound), and a cross-check with the German pack (one IPA fix taken from it:
+`sounds-weak-a-7`, muito /ˈmũj̃tu/ with the nasal glide, re-checked in one more round). IPA readings were brought to
+one Unicode form (NFC) in both packs.
+
+| Lessons | Rounds | Points per round: applied (blocking) / rejected |
+|---|---|---|
+| sounds-ipa, sounds-stress, sounds-weak-a, sounds-weak-e | 4 | r1: 35 (7) / 1; r2: 20 (7) / 0; r3: 21 (0) / 0; r4: 11 (0) / 1 |
+| sounds-weak-o, sounds-open-closed, sounds-nasal, sounds-nasal-diphthongs | 5 | r1: 15 (5) / 2; r2: 17 (1) / 2; r3: 17 (3) / 3; r4: 8 (1) / 3; r5: 6 (0) / 2 |
+| sounds-s-z-x, sounds-lh-nh-ch, sounds-l-r, sounds-diphthongs | 4 | r1: 36 (7) / 0; r2: 15 (1) / 0; r3: 11 (1) / 0; r4: 11 (0) / 0 |
+
+In all: 223 points applied (33 of them blocking), 14 rejected. The last round of every row had no blocking point.
+
+Blocking corrections (applied):
+
+- r1 `sounds-ipa` (body[1]): Weak o as /u/ appears in almost every reading but was never explained, so learners cannot decode the IPA. Merged with teacher-2 #1: /u/, /i/, /j/, /w/ and closed /e/, /o/ are now explained.
+- r1 `sounds-stress` (pattern[0]): Ends in a vowel contradicted the -i/-u rule and could not explain the accent on ténis. Endings are now listed explicitly, including -ens.
+- r1 `sounds-stress` (pattern[1], body[1]): -is/-us and -im/-um were missing. The pattern was shortened to stay under 120 characters, and body[1] now says why ténis needs its accent.
+- r1 `sounds-weak-e` (pattern[1], body[1]): Lisbon ex- before a consonant is /ɐjʃ/, not a short vowel plus sh. The pattern now covers initial e before s only, and explicar is described correctly.
+- r1 `sounds-ipa` (pattern[0], body[1]): Weak o was added to pattern[0]. Closed e and o are explained in body[1] only, because the pattern line would exceed 120 characters.
+- r1 `sounds-stress` (pattern[0], body[0]): Same as teacher-1 #4 and #6.
+- r2 `sounds-stress` (body[1], pattern[1]): 'A nasal vowel or diphthong such as' contradicts -am, -em and -ens in body[0]. The endings are now listed explicitly with their plurals, and aviões was added as an example.
+- r2 `sounds-stress` (body[1]): The rule as stated is false for também and parabéns, both very frequent words. The fix uses teacher-2 #3's wording, which also gives parabéns.
+- r2 `sounds-stress` (pattern[2], body[1]): The body sentence was added as proposed. The proposed pattern line ran to about 140 characters, so it was rewritten to 115 with '(not -ém: também)'.
+- r2 `sounds-stress` (body[2]): As a general rule it is false for falar, papel and avião. It is now limited to the esta/está pair.
+- r2 `sounds-weak-e` (body[0]): Roses has no i. The sound is the second e of roses.
+- r2 `sounds-weak-e` (pattern[1], body[1]): Initial em- and en- before a consonant are nasal (entrar, embora). The pattern line is shortened to fit 120 characters and says '+ consonant' so that enorme is not covered. The ex- rule stays in the body only, since there is no …
+- r1 `sounds-nasal` (summary, pattern[0], pattern[1], body[0]): Correct: final -am and -em are diphthongs, so the rule as written is false. Summary shortened to two sentences. Body sentence merged with teacher-2 #5, which also covers final ã. Pattern lines use teacher-2's wording.
+- r1 `sounds-nasal` (body[2] last sentence): The rule over-generalises: it would give cása and cãpo. Replaced by teacher-2 #6, which limits it to a stressed final a. Upgraded to blocking because it teaches a false spelling rule.
+- r1 `sounds-nasal` (pattern[0], pattern[1]): Same issue as teacher-1 #1. Teacher-2's wording is used; both lines are under 120 characters.
+- r1 `sounds-nasal` (body[0]): Added the warning about final -am/-em and the rule that a final nasal a is written ã (not irmam).
+- r1 `sounds-nasal` (body[2]): The old rule was false: cása, cãpo. Changed 'never ã' to 'normally', because derived forms such as irmãzinha have ã before a consonant.
+- r2 `sounds-open-closed` (summary, pattern[0], body[1]): Correct: before a final m or ns (também, parabéns, têm) the accent marks only stress and the vowel is /ɐ̃j̃/. Merged with teacher-2 #4. The pointer now names the nasal-diphthong lesson, because the very next lesson is …
+- r3 `sounds-nasal` (body[1], first sentences): Learners already say velar /ŋ/ before /k/ in cinco, so that is not their error. The real error is a full m/n at the word end or before s, v. A short nasal transition before stops is normal in Lisbon. 'add a clear n' changed to …
+- r3 `sounds-open-closed` (body[1], exception sentence): In têm the circumflex marks the plural, not the stress. The sentence contradicted the nasal-diphthongs lesson. Lightly reworded.
+- r3 `sounds-nasal` (body[1]): Same error as teacher-1 #1. Fixed with teacher-1's fuller rewrite, which also covers the normal nasal transition before stops.
+- r4 `sounds-nasal-diphthongs` (sounds-nasal-diphthongs-5 reading): In European Portuguese a final s is voiced to /ʒ/ before a voiced consonant. This matches the course's own os amigos /uz‿.../. I checked the other readings and none has the same problem.
+- r1 `sounds-l-r` (pattern[1], body[1]): The rule contradicted pattern[2] and did not cover porta. Merged with teacher-2 #7 and #8. The pattern was shortened to 116 characters.
+- r1 `sounds-diphthongs` (example 2 translation, body[0]): pouco means little, not much. 'A little' is um pouco.
+- r1 `sounds-diphthongs` (pattern[1], body[1], example 5 reading): The glide is nasal: /ˈmũj̃tu/. This also matches em /ɐ̃j̃/ elsewhere in the course.
+- r1 `sounds-l-r` (body[1]): European final r is always pronounced, often with a faint vowel after it, and the body now labels r-dropping as Brazilian. The falá distractor stays because it is now explained as wrong for Portugal.
+- r2 `sounds-diphthongs` (pattern[1], pattern[2], body[1]): The oi/ói rule was false for joia, heroico and the beginner word dezoito /dɨˈzɔjtu/. The proposed pattern[1] would be 138 characters, so pattern[1] is unchanged and the exceptions were added to the ói entry in pattern[2]. In …
+- r3 `sounds-s-z-x` (pattern[0], body[0]): Correct: s that closes a syllable after a consonant is /ʃ/ (constante /kõʃˈtɐ̃tɨ/), so 'after a consonant' alone was false. The proposed pattern line was 128 characters, so I shortened it to 119 ('s at word start, ...'). In …
+
+Not applied, and why:
+
+- r1 `all` (general, teacher-1 #18): In sounds-weak-a-5 the distractor a gives a valid phrase, a porta, in a non-contrast example (see teacher-2 #13).
+- r4 `sounds-ipa` (body[0] spelling check: Janeiro, adjudicator): False positive, as both teachers say. Rio de Janeiro is a place name and keeps its capital J. Only month names are lower case.
+- r1 `sounds-weak-o` (body[1] spelling flag 'time', adjudicator): False positive: 'time' is the English word in 'most of the time', not Portuguese. Both teachers agree.
+- r1 `sounds-nasal` (body[0] spelling flag 'time', adjudicator): False positive: 'time' is part of the English gloss 'tempo (weather, time)'.
+- r2 `sounds-weak-o` (spelling check body[1] 'time', adjudicator): False positive: this is the English word in 'most of the time'. Both teachers agree.
+- r2 `sounds-nasal` (spelling check body[0] 'time', adjudicator): False positive: this is the English gloss in 'tempo (weather, time)'.
+- r3 `sounds-weak-o` (spelling check body[1]: time, adjudicator): False positive: English 'most of the time'.
+- r3 `sounds-open-closed` (spelling check body[1]: gênero, adjudicator): False positive: explicitly labelled Brazilian, next to the European género.
+- r3 `sounds-nasal` (spelling check body[0]: time, adjudicator): False positive: English gloss of tempo.
+- r4 `sounds-weak-o` (body[1] spelling flag 'time', adjudicator): False positive: this is the English word in 'most of the time'.
+- r4 `sounds-nasal` (body[0] spelling flag 'time', adjudicator): False positive: this is the English gloss 'weather, time'.
+- r4 `sounds-open-closed` (body[1] spelling flag 'gênero', adjudicator): The form is explicitly labelled Brazilian, next to the European género.
+- r5 `sounds-nasal-diphthongs` (body[1], teacher-1 #5): Not needed: teacher-1 #2 now explains /ʒ/ before l in an earlier lesson and names as explicitly.
+- r5 `sounds-weak-o, sounds-open-closed, sounds-nasal` (spelling-check flags (time, gênero), adjudicator): False positives, no change: 'time' is the English word, and gênero is explicitly labelled Brazilian next to the European género.
 
 ## Follow-ups
 
@@ -399,4 +637,4 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
   a Brazilian voice reads them with Brazilian sounds, and Settings → Audio says so.
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
-- ≈ B1 and the sounds-and-spelling lessons (P10, #738) follow in their own PRs.
+- Lingua Libre recordings for the sounds lessons' words come with P18 (#751).

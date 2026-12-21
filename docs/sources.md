@@ -157,9 +157,10 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native Russian teachers** (and the German pack also by agents
   acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors are
   possible.
-- **European Portuguese grammar (≈ A1–A2)** (`pt-grammar`, type `grammar`; bundled) and **Portugiesische Grammatik
-  auf Deutsch (Portugal, ≈ A1–A2)** (`pt-grammar-de`, type `grammar`; bundled; #740): the same 63 grammar points of
-  the Portuguese of Portugal in two levels (≈ A1, A2), explained in English and in German (one explanation language per
+- **European Portuguese grammar (≈ A1–B1)** (`pt-grammar`, type `grammar`; bundled) and **Portugiesische Grammatik
+  auf Deutsch (Portugal, ≈ A1–B1)** (`pt-grammar-de`, type `grammar`; bundled; #740, #738): 12 sounds-and-spelling
+  lessons (tagged `pronunciation`: the sounds of European Portuguese, how they are written and the IPA symbols the app
+  uses) and the same 91 grammar points of the Portuguese of Portugal in three levels (≈ A1, A2, B1), explained in English and in German (one explanation language per
   pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA transcription of
   European Portuguese where the sound teaches something, **written for qinqin by an AI model (Claude, Anthropic) and
   released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
@@ -169,7 +170,7 @@ unverified facts marked unverified) must stay the same in both places.
   are copyrighted and were not used: the choice and order of points are qinqin's own and the levels are estimates.
   Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
   agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
-  are possible. ≈ B1 follows.
+  are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -639,7 +640,7 @@ never pinned.
 | **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
-| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
+| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
@@ -715,6 +716,28 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   (written for the tests, not copied from Wiktionary).
 - **Teacher review.** The rules and their output on the test data were reviewed by agents acting as native Russian
   teachers (`server/tools/russianpacks/REVIEW.md`, round 4).
+**Built: `ru-frequency` (R5a, #715)**
+
+`go run ./tools/russianpacks frequency` builds it in the same `russian-packs` workflow, from the `ru-words` pack that
+run builds (and `ru-words-wiktionary`, whose words count too) and FrequencyWords' `content/2018/ru/ru_full.txt` at commit `525f9b5` (its size and SHA-256 in
+`server/tools/russianpacks/frequency-pin.json`; the build refuses another file). The pack keeps the list's CC BY-SA
+4.0, ships its legal code as `LICENSE` and credits Hermit Dave's FrequencyWords (OpenSubtitles 2018) and OpenRussian.
+
+- **What the build does.** Each listed form's count goes to the `ru-words` words it is a form of (headwords and every
+  table form, without stress marks, ё kept). A form of several words counts for those with at least half the best
+  one's evidence (the counts of the forms that are theirs alone) and for words with no other form (adverbs,
+  particles), so уже is the adverb and not у́же of у́зкий. A form written with е that is no known form counts for its
+  ё spelling when exactly one is known (еще → ещё); a known е form never moves (все stays apart from всё). Lower-case
+  words win over capitalised ones (вера is the noun). Rows are the written and stressed form with the summed count, so
+  the starter decks resolve them to `ru-words` entries; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** Agents acting as native Russian teachers reviewed the Top 500 and the Top 2000 (not yet a
+  person): `server/tools/russianpacks/frequency-stoplist.tsv` keeps names, dubbing forms of address, мат and slurs, and
+  words that only borrowed another word's count out of the ranks, and makes some е-spelled forms count for nothing
+  (чем, черт); `homograph-order.tsv` makes `ru-words` list the word a learner means first among words of one written
+  form, which is the one a deck row or a level row resolves to (the verb стать, the adverb тут). Review in
+  `server/tools/russianpacks/REVIEW.md`, "ru-frequency".
+- **Test data.** `server/tools/russianpacks/testdata/frequency/ru_list.txt` is a hand-made twenty-line list in the
+  same format (no upstream text).
 
 **Built: `ru-forms` (R3, #716)**
 

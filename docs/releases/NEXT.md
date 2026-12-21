@@ -108,14 +108,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
-  (English) and `pt-grammar-de` (German), teach the same 63 grammar points of the Portuguese of Portugal from ≈ A1 to
-  ≈ A2 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
+  (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
+  ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
   the pretérito perfeito and imperfeito, the European meaning of tenho feito, polite requests with queria, por and
-  para, and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
-  sound matters. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI and reviewed by AI
-  agents acting as native European Portuguese teachers (and native German speakers for the German), not yet by a
-  person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
-  its own name; ≈ B1 follows.
+  para, the conjuntivo with the futuro do conjuntivo, the personal infinitive, mo and lho, mesoclisis to recognise,
+  and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
+  sound matters. Twelve "Sounds and spelling" lessons come first (#738): how European Portuguese sounds and how each
+  sound is written (the weak vowels, nasal vowels and ão, s said as sh, lh and nh, the two r sounds), how to read the
+  IPA the app shows, each word with its IPA and the device voice, and a spelling exercise; the Grammar page's new
+  topic "Pronunciation" finds them. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI
+  and reviewed by AI agents acting as native European Portuguese teachers (and native German speakers for the
+  German), not yet by a person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
@@ -158,6 +162,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
   that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
   zips are pinned (`make data`).
+- **Top 500, 1000 and 2000 for Russian (#715).** A new pack, `ru-frequency`, ranks Russian words by how often they
+  occur in film and TV subtitles (Hermit Dave's FrequencyWords list, CC BY-SA 4.0), each form counted for its
+  dictionary word through `ru-words`' tables. With it installed, a Russian workspace offers the same Top 500, 1000 and
+  2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
+  the decks (names, мат and words that only borrowed another word's count are left out; not
+  yet a person). The `russian-packs` workflow builds it with the other Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

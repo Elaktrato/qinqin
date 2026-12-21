@@ -455,6 +455,25 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   `deviceVoiceFor`. The Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA
   reading line draws in a fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs
   before R0.
+- **P14.9 The cross-check between the two packs ends with an adjudicated pass**: its decisions are applied without a
+  further teacher round when they change only wrong choices or `noOrder` (no prose, no sentence), and a Brazilian or
+  southern gerund that a review brought back as a wrong choice is replaced by hand (P14.5). Reason: the teacher rounds
+  of one pack and the cross-check otherwise trade the same choice back and forth (`b1-futuro-conjuntivo-8`).
+
+### P10 builder rulings (2026-12-20, #738)
+
+- **P10.1 The sounds-and-spelling lessons are the first level of `pt-grammar` and `pt-grammar-de`**, `sounds`
+  ("Sounds and spelling", "Laute und Schreibung"), before ≈ A1, each lesson tagged `pronunciation`; the builder
+  requires the tag and an IPA reading on every example there and refuses the tag in another level. Reason: P16's
+  start section opens them by lesson id, and the Grammar page lists them first and finds them by the topic filter.
+- **P10.2 A sounds example is a word or a short phrase whose gap asks for the spelling**: the wrong answers are
+  spellings a learner who writes what they hear would produce (fexta, filio, mao), never a valid variant (no pre-1990
+  or Brazilian spellings); the IPA shows after the answer and the voice button plays the word. Reason: the grammar
+  exercise shows the translation and hides the reading until the answer, so it practises sound to spelling.
+- **P10.3 The topic `pronunciation` is labelled in the interface** (`grammar.tag.pronunciation`, en/de/ja reviewed;
+  es, hr and zh-Hans fall back to English). Reason: an unlabelled tag shows its id.
+- **P10.4 The voice is P1's**: the examples play through `deviceVoiceFor`, which prefers a pt-PT voice (P1, merged);
+  Lingua Libre recordings come with P18. Nothing of the voice changes here.
 
 ### P1 builder rulings (2026-12-20, #735)
 

@@ -1,0 +1,96 @@
+# Words that take no count in ru-frequency, so they leave the Top 500/1000/2000 decks (R5a, #715; REVIEW.md,
+# "ru-frequency"). One line each: a ru-words key (stressed form|part of speech), a written form (every word written
+# so), or "list:" and a form as FrequencyWords writes it (the form counts for no word); a tab; the reason.
+#
+# Words that are there only because a frequent form of another word counts for them
+наши́ть|verb	its imperative нашей is "our" (на́шей): the count belongs to наш
+нико́й|adjective	archaic; its count is никого, никому (никто)
+двух|adjective	the combining form двух- (двухэтажный); its count is два's genitive
+ж|other	a clipped spelling of же; a one-letter card looks broken
+ра́да|noun	the Rada; its count is рада, рад's feminine
+ви́на|noun	a form of вино filed as a word of its own
+сей|adjective	its count is "до сих пор", a chunk, not "this"
+ком|noun	its count is кому and "о ком" (кто), not "lump"
+пра́вить|verb	its count is правила, правило, правил (пра́вило); beyond B1 on its own evidence
+лично́й|adjective	a form of ли́чный filed as a word of its own
+стен|noun	its count is стен, стены (стена́) and the name Stan
+се́мью|other	"by seven"; its count is семью́ (семья́)
+посто́й|noun	"billeting"; its count is "постой!" (постоя́ть)
+ме́на|noun	"barter"; its count is "мен", slang for "man"
+ма́ркий|adjective	its count is the name Marco and марка, марки (ма́рка)
+ввиду́|other	its count is the misspelling "имею ввиду"; the preposition is beyond B1
+# Headwords that are forms of a word already ranked (the frequent form still counts for that word)
+начала|other	нача́ть's past and нача́ло's genitive
+две́ри|noun	дверь's plural
+ко́шки|noun	ко́шка's plural
+друго́е|adjective	друго́й's neuter
+пе́рвое|other	пе́рвый's neuter
+но́вое|noun	но́вый's neuter ("что нового?" is taught under но́вый)
+готово|other	гото́вый's short neuter
+постарайтесь|verb	постара́ться's imperative
+побра́ть|verb	only in "чёрт побери", which belongs to чёрт
+при́нятый|adjective	its count is приня́ть's passive short forms (при́нят, при́нято); attributive use is rare
+# Letters, fillers and fragments
+б|other	a clipped бы, or noise
+м|other	a letter or a filler
+эм|noun	the filler "эм", not the letter's name
+де|other	the particle of foreign names (Де Ниро)
+кое|other	split from кое-что́, which has its own card
+э|other	a filler
+мм|other	a filler
+ммм|other	a filler
+ок|other	a duplicate of оке́й
+не́т-не́т|other	a duplicate of нет
+# Names, and forms of address that are dubbing translationese
+ми́стер|noun	dubbing translationese: Russians do not address each other so
+сэр|noun	dubbing translationese
+мисс|noun	dubbing translationese
+ми́ссис|noun	dubbing translationese
+мсьё|noun	dubbing translationese
+боб|noun	its count is the name Bob, not "bean"
+джин|noun	its count is the name, not "gin" or "genie"
+ник|noun	its count is the name Nick, not "nickname"
+Пи́тер|noun	its count is the name Peter, not the city
+ге́нри|noun	the name Henry
+джейн|noun	the name Jane
+дон|noun	the name and title Don
+бен|other	the name Ben
+люк|noun	its count is the name Luke, not "hatch"
+док|noun	its count is "Doc", not "dock"
+билль|noun	its count is the name Bill
+джей|noun	the name Jay
+ала́н|noun	the name Alan
+ди́на|noun	the name Dina (Dean)
+месье́|noun	a spelling of мсьё: dubbing translationese
+ле́ди|noun	a dubbing form of address
+мада́м|noun	a dubbing form of address
+фбр|noun	an organisation's name with no learner value
+кэ́трин|other	the name Catherine
+лорд|noun	a dubbing form of address ("мой лорд"), like ле́ди
+# Vulgarity: мат and slurs never reach a general deck; су́ка is too strong an insult (coarse words and general insults
+# such as дерьмо́, заткну́ться, сво́лочь and ублю́док stay: learners need to recognise them in films)
+су́ка|noun	too strong an insult for a general deck
+су́кин|adjective	built on су́ка ("сукин сын")
+су́чка|noun	built on су́ка
+шлю́ха|noun	a misogynist slur
+блядь|noun	мат
+бля́дство|noun	мат
+бля́дский|other	мат
+хуй|other	мат
+охуенный|adjective	мат
+охуи́тельный|adjective	мат
+пизда́|noun	мат
+пизде́ть|verb	мат
+еба́ть|verb	мат
+вы́ебать|verb	мат
+еба́ло|noun	мат
+еба́льник|noun	мат
+педера́ст|noun	a slur in everyday use
+# Listed forms that count for no word
+list:чем	"than" and что's instrumental, not чём (the е/ё rule would move it); чем is not in ru-words
+list:черт	almost always чёрт written without ё; a form of черта́ otherwise
+list:черта	almost always чёрта ("какого черта")
+list:черту	almost always чёрту ("к черту")
+list:нем	almost always нём ("о нём") without ё; немо́й's short form otherwise
+list:берет	almost always берёт without ё; бере́т (beret) otherwise
+list:моем	almost always моём ("в моём") without ё; мыть's моем otherwise

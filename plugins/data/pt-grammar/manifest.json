@@ -1,11 +1,11 @@
 {
   "id": "pt-grammar",
-  "name": "European Portuguese grammar (≈ A1–A2)",
-  "version": "1.0",
+  "name": "European Portuguese grammar (≈ A1–B1)",
+  "version": "1.2",
   "type": "grammar",
   "language": "pt",
   "license": "CC-BY-4.0",
   "attribution": "European Portuguese grammar lessons explained in English, written for qinqin by an AI model (Claude, Anthropic); qinqin contributors, CC BY 4.0 (https://github.com/Elaktrato/qinqin). The selection and order of grammar points per level are qinqin's own; the CEFR levels are estimates. Reviewed by agents acting as native-speaker teachers, not yet by a person (REVIEW.md).",
   "format": "json",
-  "notice": "European Portuguese grammar lessons with explanations in English, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe Portuguese taught is the Portuguese of Portugal, in the spelling of the 1990 agreement as Portugal applies it; Brazilian forms are named as Brazilian. An AI model (Claude, by Anthropic) wrote the explanations, example sentences, IPA readings, translations and exercise answers. They were reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person, so an explanation, a transcription or an exercise answer can be wrong; corrections are welcome.\n\nThe CEFR describes what a learner can do, not which grammar to teach: the choice of grammar points per level and their order are qinqin's own, no Camões or QuaREPE material is reproduced, and the levels (\"≈ A1\", \"≈ A2\") are estimates, not official ones."
+  "notice": "European Portuguese grammar lessons with explanations in English, written for qinqin and released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit: qinqin contributors, CC BY 4.0, [the qinqin repository](https://github.com/Elaktrato/qinqin).\n\nThe Portuguese taught is the Portuguese of Portugal, in the spelling of the 1990 agreement as Portugal applies it; Brazilian forms are named as Brazilian. An AI model (Claude, by Anthropic) wrote the explanations, example sentences, IPA readings, translations and exercise answers. They were reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person, so an explanation, a transcription or an exercise answer can be wrong; corrections are welcome.\n\nThe CEFR describes what a learner can do, not which grammar to teach: the choice of grammar points per level and their order are qinqin's own, no Camões or QuaREPE material is reproduced, and the levels (\"≈ A1\" to \"≈ B1\") are estimates, not official ones."
 }
