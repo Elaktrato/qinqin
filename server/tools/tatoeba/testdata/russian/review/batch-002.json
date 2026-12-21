@@ -1,0 +1,285 @@
+{
+ "version": 1,
+ "rule": "tatoeba/ru-review",
+ "note": "Russian example sentences shown for the most frequent words (#720). a and b: the two teachers, c: the adjudicator (scripts/ru-sentence-review.mjs). Answers: {n, v: keep|skip, s: ru|en|de|word, r}.",
+ "packs": [
+  "en",
+  "de"
+ ],
+ "batch": 2,
+ "items": [
+  {
+   "n": 41,
+   "rank": 11,
+   "key": "он|other",
+   "word": "он",
+   "id": 9000002,
+   "text": "Он читает старую книгу.",
+   "en": "He's reading an old book.",
+   "de": "Er liest ein altes Buch."
+  },
+  {
+   "n": 42,
+   "rank": 12,
+   "key": "э́то|other",
+   "word": "это",
+   "id": 9000029,
+   "text": "Это Том.",
+   "en": "This is Tom.",
+   "de": "Das ist Tom."
+  },
+  {
+   "n": 43,
+   "rank": 12,
+   "key": "э́то|other",
+   "word": "это",
+   "id": 9000031,
+   "text": "Это не Том.",
+   "en": "That isn't Tom.",
+   "de": "Das ist nicht Tom."
+  },
+  {
+   "n": 44,
+   "rank": 12,
+   "key": "э́то|other",
+   "word": "это",
+   "id": 9000012,
+   "text": "Это мой дом.",
+   "en": "This is my house.",
+   "de": "Das ist mein Haus."
+  },
+  {
+   "n": 45,
+   "rank": 13,
+   "key": "Москва́|noun",
+   "word": "Москва",
+   "id": 9000032,
+   "text": "Москва старая.",
+   "en": "Moscow is old.",
+   "de": "Moskau ist alt."
+  },
+  {
+   "n": 46,
+   "rank": 13,
+   "key": "Москва́|noun",
+   "word": "Москва",
+   "id": 9000003,
+   "text": "Мы были в Москве.",
+   "en": "We were in Moscow.",
+   "de": ""
+  },
+  {
+   "n": 47,
+   "rank": 14,
+   "key": "ещё|other",
+   "word": "ещё",
+   "id": 9000013,
+   "text": "Мама ещё пьёт воду.",
+   "en": "Mum is still drinking water.",
+   "de": "Mama trinkt noch Wasser."
+  },
+  {
+   "n": 48,
+   "rank": 15,
+   "key": "люби́ть|verb",
+   "word": "любить",
+   "id": 9000027,
+   "text": "Я люблю маму.",
+   "en": "I love my mother.",
+   "de": "Ich liebe meine Mutter."
+  },
+  {
+   "n": 49,
+   "rank": 15,
+   "key": "люби́ть|verb",
+   "word": "любить",
+   "id": 9000034,
+   "text": "Я люблю кота.",
+   "en": "I love the cat.",
+   "de": "Ich liebe den Kater."
+  },
+  {
+   "n": 50,
+   "rank": 16,
+   "key": "мой|other",
+   "word": "мой",
+   "id": 9000012,
+   "text": "Это мой дом.",
+   "en": "This is my house.",
+   "de": "Das ist mein Haus."
+  },
+  {
+   "n": 51,
+   "rank": 16,
+   "key": "мой|other",
+   "word": "мой",
+   "id": 9000007,
+   "text": "Мой кот пьёт воду.",
+   "en": "My cat is drinking water.",
+   "de": "Mein Kater trinkt Wasser."
+  },
+  {
+   "n": 52,
+   "rank": 17,
+   "key": "в|other",
+   "word": "в",
+   "id": 9000003,
+   "text": "Мы были в Москве.",
+   "en": "We were in Moscow.",
+   "de": ""
+  },
+  {
+   "n": 53,
+   "rank": 18,
+   "key": "весь|other",
+   "word": "весь",
+   "id": 9000011,
+   "text": "Все читают.",
+   "en": "Everyone is reading.",
+   "de": "Alle lesen."
+  },
+  {
+   "n": 54,
+   "rank": 19,
+   "key": "всё|other",
+   "word": "всё",
+   "id": 9000010,
+   "text": "Всё хорошо.",
+   "en": "Everything is fine.",
+   "de": "Alles ist gut."
+  },
+  {
+   "n": 55,
+   "rank": 20,
+   "key": "вчера́|other",
+   "word": "вчера",
+   "id": 9000028,
+   "text": "Я видел Тома вчера.",
+   "en": "I saw Tom yesterday.",
+   "de": "Ich habe Tom gestern gesehen."
+  },
+  {
+   "n": 56,
+   "rank": 21,
+   "key": "до́ма|other",
+   "word": "дома",
+   "id": 9000026,
+   "text": "Я был дома.",
+   "en": "I was at home.",
+   "de": "Ich war zu Hause."
+  },
+  {
+   "n": 57,
+   "rank": 22,
+   "key": "дом|noun",
+   "word": "дом",
+   "id": 9000012,
+   "text": "Это мой дом.",
+   "en": "This is my house.",
+   "de": "Das ist mein Haus."
+  },
+  {
+   "n": 58,
+   "rank": 23,
+   "key": "и|other",
+   "word": "и",
+   "id": 9000030,
+   "text": "И Том читает.",
+   "en": "And Tom is reading.",
+   "de": "Und Tom liest."
+  },
+  {
+   "n": 59,
+   "rank": 24,
+   "key": "на|other",
+   "word": "на",
+   "id": 9000015,
+   "text": "Мы были на даче.",
+   "en": "We were at the dacha.",
+   "de": "Wir waren auf der Datscha."
+  },
+  {
+   "n": 60,
+   "rank": 25,
+   "key": "не|other",
+   "word": "не",
+   "id": 9000031,
+   "text": "Это не Том.",
+   "en": "That isn't Tom.",
+   "de": "Das ist nicht Tom."
+  },
+  {
+   "n": 61,
+   "rank": 26,
+   "key": "том|noun",
+   "word": "том",
+   "id": 9000005,
+   "text": "Я читаю том.",
+   "en": "I'm reading a volume.",
+   "de": "Ich lese einen Band."
+  },
+  {
+   "n": 62,
+   "rank": 27,
+   "key": "хорошо́|other",
+   "word": "хорошо",
+   "id": 9000010,
+   "text": "Всё хорошо.",
+   "en": "Everything is fine.",
+   "de": "Alles ist gut."
+  }
+ ],
+ "a": [
+  "{\"n\":41,\"v\":\"keep\"}",
+  "{\"n\":42,\"v\":\"keep\"}",
+  "{\"n\":43,\"v\":\"keep\"}",
+  "{\"n\":44,\"v\":\"keep\"}",
+  "{\"n\":45,\"v\":\"keep\"}",
+  "{\"n\":46,\"v\":\"keep\"}",
+  "{\"n\":47,\"v\":\"keep\"}",
+  "{\"n\":48,\"v\":\"keep\"}",
+  "{\"n\":49,\"v\":\"keep\"}",
+  "{\"n\":50,\"v\":\"keep\"}",
+  "{\"n\":51,\"v\":\"keep\"}",
+  "{\"n\":52,\"v\":\"keep\"}",
+  "{\"n\":53,\"v\":\"keep\"}",
+  "{\"n\":54,\"v\":\"keep\"}",
+  "{\"n\":55,\"v\":\"keep\"}",
+  "{\"n\":56,\"v\":\"keep\"}",
+  "{\"n\":57,\"v\":\"keep\"}",
+  "{\"n\":58,\"v\":\"skip\",\"s\":\"word\",\"r\":\"Sentence-initial И here naturally reads as 'too/also' (Tom is reading too), so 'And Tom is reading' teaches a misleading use of и\"}",
+  "{\"n\":59,\"v\":\"keep\"}",
+  "{\"n\":60,\"v\":\"keep\"}",
+  "{\"n\":61,\"v\":\"skip\",\"s\":\"ru\",\"r\":\"Bare 'читаю том' with no ordinal or author is unnatural; a Russian would say 'первый том' or 'том Толстого'\"}",
+  "{\"n\":62,\"v\":\"keep\"}"
+ ],
+ "b": [
+  "{\"n\":41,\"v\":\"keep\"}",
+  "{\"n\":42,\"v\":\"keep\"}",
+  "{\"n\":43,\"v\":\"keep\"}",
+  "{\"n\":44,\"v\":\"keep\"}",
+  "{\"n\":45,\"v\":\"skip\",\"s\":\"ru\",\"r\":\"Bare long-form predicate 'Москва старая' sounds odd out of context; natural is 'Москва — старый город'\"}",
+  "{\"n\":46,\"v\":\"keep\"}",
+  "{\"n\":47,\"v\":\"keep\"}",
+  "{\"n\":48,\"v\":\"keep\"}",
+  "{\"n\":49,\"v\":\"keep\"}",
+  "{\"n\":50,\"v\":\"keep\"}",
+  "{\"n\":51,\"v\":\"keep\"}",
+  "{\"n\":52,\"v\":\"keep\"}",
+  "{\"n\":53,\"v\":\"keep\"}",
+  "{\"n\":54,\"v\":\"keep\"}",
+  "{\"n\":55,\"v\":\"keep\"}",
+  "{\"n\":56,\"v\":\"keep\"}",
+  "{\"n\":57,\"v\":\"keep\"}",
+  "{\"n\":58,\"v\":\"skip\",\"s\":\"word\",\"r\":\"Standalone 'И Том читает' reads as 'Tom is reading too' (и = also), so it is a misleading example of и = 'and'\"}",
+  "{\"n\":59,\"v\":\"keep\"}",
+  "{\"n\":60,\"v\":\"keep\"}",
+  "{\"n\":61,\"v\":\"skip\",\"s\":\"ru\",\"r\":\"Bare 'читаю том' with no qualifier (первый том, этот том) is unnatural\"}",
+  "{\"n\":62,\"v\":\"keep\"}"
+ ],
+ "c": [
+  "{\"n\":45,\"v\":\"keep\"}",
+  "{\"n\":58,\"v\":\"skip\",\"s\":\"word\",\"r\":\"Standalone 'И Том читает' reads as 'Tom is reading too' (и = also), so the 'And Tom is reading' gloss makes it a misleading example of и\"}",
+  "{\"n\":61,\"v\":\"skip\",\"s\":\"ru\",\"r\":\"Bare 'читаю том' with no qualifier (первый том, том Толстого) is unnatural\"}"
+ ]
+}

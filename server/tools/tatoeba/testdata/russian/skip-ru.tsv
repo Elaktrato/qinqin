@@ -1,0 +1,4 @@
+# Fixture skip list (hand-made for the tests): <Tatoeba id>\t<entry key or *>\t<en, de or *>\t<why>.
+9000014	*	*	the same sentence as 9000013 with е for ё
+9000027	ма́ма|noun	en	fixture: left out under мама in the English pack only
+9000099	*	*	fixture: a sentence that is not in the files
