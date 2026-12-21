@@ -9,7 +9,8 @@
 //
 // The gloss tier matches whole-word prefixes (owner ruling 4): the query must start a word of a gloss (`book` finds
 // "bookstore", `ookstore` finds nothing), where the server matches any substring. The screen says offline results
-// can differ. A scheme or level filter needs the server's level lists: offline search answers null for it.
+// can differ. As on the server, the words found only by rude meanings (vulgar, derogatory: the sense display rule's
+// marks, #789) come after the others of the gloss tier, each marked. A scheme or level filter needs the server's level lists: offline search answers null for it.
 
 import type { SearchGloss, SearchHit } from '#lib/api/types.ts';
 import { glossWords } from './chunks';
@@ -18,6 +19,8 @@ import { baseOf, glossLanguageOf, keptDictionaries, recordsOf } from './entry';
 import { searchPlain } from './searchPlain';
 import { writtenPrefixes, writtenSpellings } from './spellings';
 import { currentSpellings, formFold } from '#lib/languages/diacritics.ts';
+import { glossRudeMark } from '#lib/entry/senseDisplay.ts';
+import { strongerRude as stronger, type RudeMark } from '#lib/entry/glossLabels.ts';
 import { matchTones, readingTones, readQueryTones } from '#lib/search/pinyinQuery.ts';
 
 export interface OfflineSearchQuery {
@@ -29,10 +32,11 @@ export interface OfflineSearchQuery {
 	limit?: number;
 }
 
-/** One device hit: the entry id and why it matched ("written", "gloss" or a reading type). */
+/** One device hit: the entry id and why it matched ("written", "gloss" or a reading type); mark as the server's (#789). */
 export interface OfflineHitId {
 	id: number;
 	source: string;
+	mark?: RudeMark;
 }
 
 const DEFAULT_LIMIT = 50;
@@ -161,7 +165,7 @@ export async function offlineSearchIds(db: OfflineDB, q: OfflineSearchQuery): Pr
 			await db.entriesByPlainPrefix(lower, TIER_CAP),
 			(r) => r.plain.startsWith(lower) && r.type === 'bopomofo'
 		);
-	if (out.length < limit) tier(await glossTier(db, lower));
+	if (out.length < limit) glossRanked(await glossTier(db, lower), limit, out, seen, inScope);
 	return out;
 }
 
@@ -237,24 +241,72 @@ function toneMatch(language: string, text: string): ((r: Reading, prefix: boolea
 	};
 }
 
-async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; source: string }[]> {
+/**
+ * glossRanked: the gloss tier's entries appended to out, by rank, those found only by rude meanings after all the
+ * others (the server's rudeLast, #789), each with the strongest mark of its records; a plain match in any record makes
+ * the entry plain.
+ */
+function glossRanked(
+	found: readonly { entry: EntryRecord; mark: RudeMark | null }[],
+	limit: number,
+	out: OfflineHitId[],
+	seen: Set<number>,
+	inScope: (e: EntryRecord) => boolean
+): void {
+	const byId = new Map<number, { entry: EntryRecord; plain: boolean; mark: RudeMark | null }>();
+	for (const h of found) {
+		if (!inScope(h.entry)) continue;
+		const had = byId.get(h.entry.id) ?? { entry: h.entry, plain: false, mark: null };
+		had.plain ||= h.mark === null;
+		had.mark = stronger(had.mark, h.mark);
+		byId.set(h.entry.id, had);
+	}
+	const ranked = [...byId.values()].sort((a, b) => rankCompare(a.entry, b.entry));
+	for (const h of [...ranked.filter((r) => r.plain), ...ranked.filter((r) => !r.plain)]) {
+		if (out.length >= limit) return;
+		if (seen.has(h.entry.id)) continue;
+		seen.add(h.entry.id);
+		out.push(
+			h.plain || h.mark === null
+				? { id: h.entry.id, source: 'gloss' }
+				: { id: h.entry.id, source: 'gloss', mark: h.mark }
+		);
+	}
+}
+
+/**
+ * glossTier: the records with a gloss a word of which the query starts, each with the rude mark of its matching
+ * glosses (glossRudeMark; null when one of them is plain, #789).
+ */
+async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRecord; mark: RudeMark | null }[]> {
 	const words = glossWords([lower]);
 	if (words.length === 0) return [];
-	// The longest word narrows best; a single word that is the whole query needs no second look at the glosses.
+	// The longest word narrows best.
 	const key = words.reduce((a, b) => (b.length > a.length ? b : a));
 	const candidates = await db.entriesByGlossWord(key, TIER_CAP);
-	const whole = words.length === 1 && words[0] === lower;
-	const out: { entry: EntryRecord; source: string }[] = [];
+	const out: { entry: EntryRecord; mark: RudeMark | null }[] = [];
 	for (const entry of candidates) {
-		if (whole) {
-			if (entry.glossWords.some((w) => w.startsWith(lower))) out.push({ entry, source: 'gloss' });
-			continue;
-		}
-		const senses = await db.sensesOf(entry.dict, entry.rev, entry.id);
-		if (senses.some((s) => s.glosses.some((g) => startsAtWord(g.toLowerCase(), lower))))
-			out.push({ entry, source: 'gloss' });
+		let plain = false;
+		let mark: RudeMark | null = null;
+		for (const sense of await db.sensesOf(entry.dict, entry.rev, entry.id))
+			for (const gloss of sense.glosses) {
+				if (!startsAtWord(gloss.toLowerCase(), lower)) continue;
+				const m = glossRudeMark(sense, gloss);
+				if (m === null) plain = true;
+				else mark = stronger(mark, m);
+			}
+		if (plain) out.push({ entry, mark: null });
+		else if (mark !== null) out.push({ entry, mark });
 	}
 	return out;
+}
+
+/** rudeGlossOf: the first rude gloss of senses a word of which the query starts; undefined without one. */
+function rudeGlossOf(senses: readonly { tags: string[]; glosses: string[] }[], lower: string): string | undefined {
+	for (const sense of senses)
+		for (const gloss of sense.glosses)
+			if (startsAtWord(gloss.toLowerCase(), lower) && glossRudeMark(sense, gloss) !== null) return gloss;
+	return undefined;
 }
 
 /** offlineSearch: the hits as GET /api/search answers them (no levels: those need the server); null as above. */
@@ -262,8 +314,9 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 	const ids = await offlineSearchIds(db, q);
 	if (ids === null) return null;
 	const dicts: Map<number, DictionaryRecord> = await keptDictionaries(db);
+	const lower = q.text.trim().toLowerCase();
 	const hits: SearchHit[] = [];
-	for (const { id, source } of ids) {
+	for (const { id, source, mark } of ids) {
 		const records = (await recordsOf(db, id)).filter((r) => dicts.has(r.dict));
 		if (records.length === 0) continue;
 		const glosses: SearchGloss[] = [];
@@ -271,7 +324,10 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 		for (const r of records) {
 			const senses = await db.sensesOf(r.dict, r.rev, id);
 			firstSense ??= senses[0];
-			const gloss = senses.flatMap((s) => s.glosses)[0];
+			// A hit found only by rude meanings shows the one it was found by (the server's rudeGlosses, #789).
+			const gloss = mark
+				? (rudeGlossOf(senses, lower) ?? senses.flatMap((s) => s.glosses)[0])
+				: senses.flatMap((s) => s.glosses)[0];
 			const glossLanguage = glossLanguageOf(dicts.get(r.dict));
 			if (gloss !== undefined)
 				glosses.push(
@@ -289,6 +345,7 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 		hits.push({
 			...baseOf(records, dicts.get(records[0].dict)?.language ?? q.lang, firstSense, radical),
 			source,
+			...(mark ? { mark } : {}),
 			glosses,
 			levels: []
 		});

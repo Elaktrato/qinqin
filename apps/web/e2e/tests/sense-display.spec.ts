@@ -1,6 +1,7 @@
-// Flow: slang and vulgar senses at phone size (#345, docs/contracts/senses). 鸡's "(slang) prostitute" never shows
-// first: the card back folds it behind "Show 1 more meaning", the reader's lookup sheet lists it last behind "Show 1
-// more sense", and the full word page shows it last, marked "vulgar". No sideways scroll at 360 px.
+// Flow: vulgar senses at phone size (#345, #789, docs/contracts/senses). 鸡's "(slang) prostitute" (vulgar by its
+// explicit word) never shows first: the card back folds it behind "Show 1 more meaning · vulgar", the reader's lookup
+// sheet lists it last behind "Show 1 more sense · vulgar", and the full word page shows it last, marked "vulgar". No
+// sideways scroll at 360 px.
 
 import type { Page } from '@playwright/test';
 import { expect, test } from '../support/fixtures';
@@ -19,7 +20,7 @@ async function useWorkspace(page: Page, learner: Learner, language: string): Pro
 	);
 }
 
-test('the card back folds the slang meaning behind a button', async ({ page, learner }) => {
+test('the card back folds the vulgar meaning behind a button that names it', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	await addCards(learner, 'zh', [{ kind: 'vocab', written: '鸡' }]);
 	await page.goto('/study');
@@ -34,13 +35,13 @@ test('the card back folds the slang meaning behind a button', async ({ page, lea
 	await expect(answer).toContainText('chicken');
 	await expect(answer).not.toContainText('prostitute');
 	await expectNoSidewaysScroll(page, 'card back');
-	await answer.getByRole('button', { name: 'Show 1 more meaning' }).click();
+	await answer.getByRole('button', { name: 'Show 1 more meaning · vulgar' }).click();
 	await expect(answer.getByText(SLANG)).toBeVisible();
 	await expect(answer.getByText('vulgar', { exact: true })).toBeVisible();
 	await expectNoSidewaysScroll(page, 'card back, all meanings');
 });
 
-test('the lookup sheet lists the slang sense last, behind "Show 1 more sense"', async ({ page, learner }) => {
+test('the lookup sheet lists the vulgar sense last, behind "Show 1 more sense · vulgar"', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	const bookId = await addBook(learner, 'zh', '鸡的书', ['我有一只鸡。']);
 	await page.goto(`/reader/book/${bookId}/0`);
@@ -62,12 +63,12 @@ test('the lookup sheet lists the slang sense last, behind "Show 1 more sense"', 
 	const sheet = page.getByRole('dialog', { name: /鸡/ });
 	await expect(sheet).toContainText('chicken');
 	await expect(sheet).not.toContainText('prostitute');
-	await sheet.getByRole('button', { name: 'Show 1 more sense' }).click();
+	await sheet.getByRole('button', { name: 'Show 1 more sense · vulgar' }).click();
 	await expect(sheet).toContainText(SLANG);
 	await expectNoSidewaysScroll(page, 'lookup sheet');
 });
 
-test('the word page shows every meaning, the slang one last and marked', async ({ page, learner }) => {
+test('the word page shows every meaning, the vulgar one last and marked', async ({ page, learner }) => {
 	await useWorkspace(page, learner, 'zh');
 	const id = await learner.entryId('zh', '鸡');
 	await page.goto(`/entry/${id}`);

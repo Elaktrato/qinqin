@@ -63,17 +63,23 @@ For the rules (the route, the engines, the limits, the cleaning of the text) see
 
 An entry is one dictionary headword, either a **word** or a **character** (kanji or hanzi).
 
-- **Everyday meanings first.** Slang, vulgar and derogatory meanings (CC-CEDICT's "(slang)", "(vulgar)" and
-  "(derog.)" lines, JMdict's `vulg`, `sl` and `derog` senses, and a short list of explicit words the dictionaries
-  leave unmarked, such as 黄色 "pornographic") are shown last, marked "slang", "vulgar" or "derogatory". On cards they
-  are folded behind **Show n more meanings**, in the Reader's lookup they come after **Show more senses**, and lists
-  that show one meaning (search results, Starter words, a word's characters) never pick them; the word page shows
-  them all. A word whose only meaning is vulgar shows it, marked (docs/contracts/senses).
+- **Everyday meanings first.** Vulgar, derogatory and slur meanings, in English and German labels (CC-CEDICT's
+  "(vulgar)" and "(derog.)" lines, Wiktionary's "(vulgar, slang)", "(derogatory, ethnic slur)" or "(umgangssprachlich,
+  vulgär)", JMdict's `vulg` and `derog` senses, and a short list of explicit words the dictionaries leave unmarked,
+  such as 黄色 "pornographic"), are shown last, marked "vulgar", "derogatory" or "slur". On cards they are folded
+  behind **Show n more meanings · vulgar** (the button names the strongest it hides), in the Reader's lookup they come
+  after **Show more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
+  the word page shows them all. A word whose only meaning is vulgar shows it, marked. **Slang and colloquial meanings
+  are normal meanings** (owner, 2026-12-21): they keep their place and their label ("(slang)", "umgangssprachlich",
+  "salopp", "derb"; a JMdict slang sense is marked "slang") and are never folded, and a qualified label ("sometimes
+  derogatory", "pejorative, diminutive") does not fold a meaning (docs/contracts/senses, #789).
+- **Searching by a meaning** (English or German, for example) lists the words found only by a rude meaning after all
+  the others, each with a "vulgar", "derogatory" or "slur" tag before the meaning it was found by (#789).
 - **Your dictionary order wins everywhere** (#503). The order you set in Settings → Dictionaries and packs decides
   which dictionary answers first in the Reader's lookup, the browser add-on, on the word page and on every card face.
   The lookup shows your first dictionary's meanings (at most three) and the others, in your order, after **Show more
   senses**; once several dictionaries show, each one's first meaning starts with its name. Cards show every
-  dictionary at once, in your order, each under its name (the back may scroll on a phone); only slang, vulgar and
+  dictionary at once, in your order, each under its name (the back may scroll on a phone); only vulgar and
   derogatory meanings stay behind **Show n more meanings**. A dictionary you switched off or keep out of the reader
   and hover lookup is left out of cards too, in the workspace the card is studied in. A Yomitan dictionary's
   formatting (bold, tables, pictures) shows on cards as in the lookup.

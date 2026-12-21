@@ -24,6 +24,14 @@ localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a 
 - OK from both: 男性, 女性, 中性, 活動体, 不活動体, 単数のみ, 複数のみ, 不変化, 不完了体, 完了体, 両体, 「完了体：」「不完了体：」 before the
   partner, the card marks 男, 女, 中, 複, 不完, 完, 「語形変化を表示」.
 
+## Chip 「差別語」 for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` 「差別語」 (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside 「卑語」 and 「軽蔑的」, on cards, in the lookup popup, after the "more meanings" button and
+before a search result's meaning), read by two native-Japanese reviewer agents (R1, R2; `claude -p --effort high`, no
+tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: the standard term for a
+word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
+(any insult) and 蔑称 (names only) set aside.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
 languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese
@@ -1976,3 +1984,26 @@ high`, no tools) with the panel described. **Agent reviews only; no person has r
 - `strip.label` 「過去{total}日間のうち#日学習」 and `minutesOn` 「{count}分学習」 (matches 「今日{count}分学習」): OK from both.
 - Second round (the same day): the first round named the section 統計; its name is 進捗 (`nav.progress`). Two more
   reviewer runs (R1, R2) read 「{date}：その週の進捗を見る」: OK from both (進捗 is both the section and what it shows).
+
+## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
+13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,
+`run.layout`, `run.layout.standard`, `run.layout.phonetic`, `run.keyVaries`, `letter.about`, `letter.italic`,
+`letter.phonetic`, `rules.title`, `rules.examples`), read by two reviewer agents (R1, R2, `claude -p --effort
+high`, no tools) with the screens described and the existing strings of the trainer. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: 斜体, not イタリック体 (the Word/Docs label; イタリック体 is too wide for a tab), in every key.
+- Both: フォネティック, not 音声配列 (音声 reads as voice input): 「キーボードをロシア語（フォネティック）に切り替えてください。…」,
+  option 「フォネティック（ЯВЕРТЫ）」, row 「フォネティック配列では」.
+- Both: `formsHint` without 立てた形: 「斜体の文字を見て通常の字形を選ぶ」 (R2's 字形; R1 had 形).
+- `run.prompt.forms`: R1's 「これはどの文字の斜体ですか？」 (the letter is the subject, as 「これは何の音ですか？」).
+- `run.keyVaries`: R2's 「この文字のキーは、フォネティック配列の種類によって異なります。お使いのキーボードで確認してください。」.
+- `run.layout`: R1's キー配列 (a layout is chosen, not a device); R2 had キーボード OK.
+- `letter.italic`: R1's 「斜体と手書きの形」.
+- OK from both: 標準（ЙЦУКЕН）, この文字について, 読み方のルール, 例. The glossary gained the four terms.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed), read by two reviewer agents (R1, R2,
+`claude -p --effort high`, no tools). **Agent reviews only.** Applied, from both: 筆記体 (the name Japanese
+textbooks give Russian school cursive; 手書き does not name a letter style): 「これはどの文字の筆記体ですか？」, parallel
+to 「これはどの文字の斜体ですか？」; the hint R2's 「斜体か筆記体の文字を見て通常の字形を選ぶ」 (か: each letter is in one
+style). Not applied: R1's tab label 「斜体・筆記体」 (the tab stays short; the hint says the rest).

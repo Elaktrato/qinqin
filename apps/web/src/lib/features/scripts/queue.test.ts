@@ -4,7 +4,10 @@ import { DAY, MINUTE, type ItemState } from './progress';
 import {
 	buildRound,
 	distractors,
+	formId,
+	formQuestion,
 	itemQuestion,
+	pairQuestion,
 	pickIds,
 	seeded,
 	shows,
@@ -224,5 +227,77 @@ describe('buildRound', () => {
 		expect(buildRound(cyr, 'recall', new Map(), T0, seeded(9))).toEqual(
 			buildRound(cyr, 'recall', new Map(), T0, seeded(9))
 		);
+	});
+});
+
+describe('Cyrillic italic forms, stress and hard and soft syllables (#711)', () => {
+	const letter = (g: string) => cyr.items.find((i) => i.lower === g)!;
+
+	it('asks an italic letter for its upright form, the letters it is mistaken for among the options', () => {
+		for (let seed = 1; seed < 30; seed++) {
+			const q = formQuestion(cyr, letter('т'), seeded(seed));
+			expect(q).toMatchObject({
+				mode: 'forms',
+				itemId: 'cyrillic:italic:т',
+				prompt: 'т',
+				answer: 'т'
+			});
+			expect(q.options).toHaveLength(4);
+			expect(new Set(q.options).size).toBe(4);
+			expect(q.options).toEqual(expect.arrayContaining(['т', 'м']));
+			expect(q.note?.en).toMatch(/m/);
+		}
+	});
+
+	it('draws the letter in italics or in handwriting (#713), never with a stress mark', () => {
+		const faces = new Set<string>();
+		for (let seed = 1; seed < 40; seed++) {
+			const q = formQuestion(cyr, letter('д'), seeded(seed));
+			faces.add(q.face!);
+			expect(q.prompt).not.toContain('\u0301');
+		}
+		expect([...faces].sort()).toEqual(['hand', 'italic']);
+	});
+
+	it('a forms round asks only the letters whose italic differs, under their own keys', () => {
+		const round = buildRound(cyr, 'forms', new Map(), T0, seeded(3));
+		const italic = cyr.items.filter((i) => i.italic).map((i) => formId(cyr, i));
+		expect(round.length).toBe(Math.min(10, italic.length));
+		for (const q of round) expect(italic).toContain(q.itemId);
+		expect(buildRound(hira, 'forms', new Map(), T0, seeded(3))).toEqual([]);
+	});
+
+	it('shows a word with its stress mark and keeps its key unstressed', () => {
+		const w = cyr.words.find((x) => x.text === 'молоко')!;
+		const q = wordQuestion(cyr, w, seeded(2));
+		expect(q.prompt).toBe('молоко\u0301');
+		expect(q.itemId).toBe('cyrillic:word:молоко');
+		expect(q.gloss).toMatchObject({ en: 'milk', de: 'Milch' });
+		expect(q.note?.en).toBeTruthy();
+		expect(q.speak).toBe('молоко');
+	});
+
+	it('asks a syllable with its hard or soft partner among the options', () => {
+		for (const y of cyr.syllables) {
+			const q = pairQuestion(cyr, y, seeded(y.text.length + 7));
+			const partner = cyr.syllables.find((p) => p.text === y.pair)!;
+			expect(q.options).toHaveLength(4);
+			expect(new Set(q.options).size).toBe(4);
+			expect(q.options).toEqual(expect.arrayContaining([y.roman, partner.roman]));
+			expect(q.itemId).toBe(`cyrillic:syllable:${y.text}`);
+		}
+	});
+
+	it('a Cyrillic read round asks six words and four syllables', () => {
+		const round = buildRound(cyr, 'read', new Map(), T0, seeded(5));
+		expect(round).toHaveLength(10);
+		expect(round.filter((q) => q.itemId.includes(':syllable:'))).toHaveLength(4);
+		expect(round.filter((q) => q.itemId.includes(':word:'))).toHaveLength(6);
+	});
+
+	it('a type question names the phonetic key, or null where phonetic layouts disagree', () => {
+		expect(itemQuestion(cyr, 'type', letter('ч'), seeded(1)).phonetic).toBe('H');
+		expect(itemQuestion(cyr, 'type', letter('ё'), seeded(1)).phonetic).toBeNull();
+		expect(itemQuestion(hangul, 'type', hangul.items[0], seeded(1))).not.toHaveProperty('phonetic');
 	});
 });

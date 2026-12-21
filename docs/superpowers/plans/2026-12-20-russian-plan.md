@@ -451,6 +451,19 @@ free; R19, R20 last.
     Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
 21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
+22. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic and handwritten forms are their own practice mode,
+    **Italic** (event mode `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; half its
+    letters are drawn in PT Serif Italic (`cyrillicStack('serif')`, a true italic) and half in Marck Script
+    (`cyrillicStack('hand')`, no stress marks, ruling 21); the page asks for both faces only while it shows Cyrillic.
+    (b) The trainer's
+    content text is per language (`{"en", "de"}`): explanations follow the interface language (as course titles do),
+    a word's gloss follows the workspace's meaning language (the gloss language of its first dictionary in the
+    person's order, else the interface language). (c) The phonetic layout is R11's key order (R11.1: one setting
+    per workspace on this device), so the hint and the on-screen keyboard agree; a key is named only where
+    ЯВЕРТЫ-type layouts agree.
+    (d) Transliteration letter by letter with an acute on the stressed vowel; Ъ and Ь labelled `"` and `'`; the
+    hard/soft syllables write softness as ʲ. (e) Key hints name US keys, with a line for QWERTZ and JIS. Reasons:
+    calmer screens, one rule per thing, the reviewers' findings (`scripts/data/REVIEW.md`).
 
 ### R1 builder rulings (2026-12-20, #709)
 
@@ -756,7 +769,7 @@ free; R19, R20 last.
   entry's `grammar` attr (ru-words), drawn in der's, die's and das's colours and underlines and named "masculine",
   "feminine", "neuter" without an article. A common-gender noun, a plural-only noun (its gender is never seen: но́жницы)
   and other parts of speech get no colour. The `articles` drill and the reverse card's article stay `article`'s.
-  Contract 244 (240–243 are claimed by #795, #760, #798 and #741). Reason: plan §4, profile fields, not code
+  Contract 245 (renumbered at merge: 240–244 went to #795, #760, #798, #803 and #805). Reason: plan §4, profile fields, not code
   comparisons; R1.1 left the member for this item.
 - **R8.2 The line under the headword** names a noun's gender (in its colour, the name always written; a common-gender
   noun "masculine or feminine", a plural-only one no gender), animacy, singular or plural only and indeclinable, and a
@@ -825,6 +838,37 @@ free; R19, R20 last.
 - **R13.5 The Sources page credit names OpenRussian** ("qinqin topic labels": attribution and the notice
   `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
   words under CC BY-SA 4.0.
+
+### Owner rulings (2026-12-21): rude labels in the app (#789)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  common slang counts as a normal meaning, labelled but not folded and kept in place.** (#789 comments; also recorded
+  by #783/#784 for the packs.)
+- **#789.1 The app reads rude labels in English and German, from the notes at a gloss's start or end**
+  (`docs/contracts/senses`, `labelWords`, the label audit `glossMarks`): slur (… slur, homophobic, racist,
+  diskriminierend, rassistisch) > vulgar (vulgar, expletive, obscene, vulgär, obszön, ordinär) > derogatory (derog-,
+  pejorative, offensive, disparaging, contemptuous, insult, abwertend, beleidigend, abschätzig, verächtlich,
+  Schimpfwort). The Portuguese packs (#779) use the same Wiktionary labels; there is no Portuguese-only label.
+  Reason: the packs keep Wiktionary's labels as written (#783); the review below.
+- **#789.2 Register labels stay in place: slang, colloquial, salopp, derb, coarse, crude, rude.** The German
+  lexicographer agents put derb with vulgär; the adjudicator overruled them (derb is not vulgär on Duden's scale;
+  English Wiktionary labels the same Russian senses "colloquial", so folding derb would split English and German
+  learners). Reason: the owner's slang decision; one register per Russian meaning whatever the interface language.
+- **#789.3 A slur has its own, strongest mark and chip** ("slur", „diskriminierend“, 「差別語」). Reason: both Russian
+  teachers (blocking): "derogatory" put хохол beside мент.
+- **#789.4 Qualified, negated and diminutive labels do not fold** ("sometimes derog.", "non-derogatory", "pejorative,
+  diminutive"); a slur stays one when qualified; "usually", "now", "mildly" are no qualifiers. A label decides over
+  the explicit words; "obscene" left the explicit words. Reason: the teachers' review (blocking points on
+  домишко, баба, rapariga, непристойный), adjudicated.
+- **#789.5 The fold names what it hides** ("Show 1 more meaning · vulgar"). Reason: both Russian teachers' first
+  point (кончать "to finish" with a hidden vulgar sense).
+- **#789.6 Search from a meaning ranks words found only by a rude meaning last, tagged, showing that meaning**
+  (server and device). Reason: a row that shows "to finish" with a "vulgar" tag would mislabel the plain meaning.
+- **#789.7 A word shown without any meaning carries no label.** Nothing in a language-only pack says a word is a slur;
+  `ru-words-wiktionary` words always have their labelled meanings in `enwiktionary-ru-en` (one extract), and the Top
+  decks keep мат and slurs out (stoplist). Labels for such words, with мат word families in the stoplist, are a
+  follow-up (`docs/contracts/senses/REVIEW.md`). Reason: no data to label them with; no guessing.
+- **#789.8 Contract 240** (235–238 are taken by the open #759, #760, #779 and #777; 239 is kept for R7, #719).
 
 ## 9. Owner answers (2026-12-20)
 
