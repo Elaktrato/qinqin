@@ -526,6 +526,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
   the server can read, the page threw that answer away and kept **Read the text** off until the device was back
   online. It now keeps it: the read is offered, and says it needs the server.
+- **Imported decks show on the deck list at once (#806).** A deck imported from Anki could stay missing from the deck
+  list until the page was reloaded, when the app's own refresh ran in the same second as the import. The app now keeps
+  refreshing until it has read past the moment of the import.
+
 - **A large Anki import or restore shows up everywhere at once (#806).** An import or a restore that wrote for more
   than 30 seconds could commit cards, decks and reviews after an open tab or device had already synced past them,
   so that tab did not show them until its next full sync (within about 5 minutes, or on a reload or sign-in).
