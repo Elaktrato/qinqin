@@ -119,6 +119,26 @@ describe('UpdateChecker.run', () => {
 		expect(data[UPDATE_STATUS]).toEqual({ checkedAt: NOW + 5, latest: '0.16.0' });
 	});
 
+	it('a request without an answer writes nothing after it (#785)', async () => {
+		// The time is stored before the request, and a failure has nothing to add. A second write was a read and then
+		// a write, and a status stored between the two (by a test page, in e2e) was lost.
+		const { data, store } = memoryStore();
+		const writes: unknown[] = [];
+		const { checker } = setup({
+			store: {
+				...store,
+				set: async (items) => {
+					writes.push(items);
+					await store.set(items);
+				}
+			},
+			fetchFn: vi.fn(async () => Promise.reject(new TypeError('no such host'))) as unknown as typeof fetch
+		});
+		expect(await checker.run()).toBe('failed');
+		expect(writes).toEqual([{ [UPDATE_STATUS]: { checkedAt: NOW, latest: null } }]);
+		expect(data[UPDATE_STATUS]).toEqual({ checkedAt: NOW, latest: null });
+	});
+
 	it('one request at a time', async () => {
 		let release: (r: Response) => void = () => undefined;
 		const fetchFn = vi.fn(() => new Promise<Response>((r) => (release = r)));

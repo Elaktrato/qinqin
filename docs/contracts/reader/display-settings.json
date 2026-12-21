@@ -34,7 +34,7 @@
  ],
  "fontStacks": {
   "families": "system families only, every stack ends with a generic family",
-  "langs": ["zh", "ja"],
+  "langs": ["zh", "ja", "ru"],
   "fonts": ["default", "sans", "serif", "kai"]
  }
 }

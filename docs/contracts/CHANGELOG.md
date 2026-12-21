@@ -22,6 +22,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
   keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
 
+## Cyrillic faces (contract 235)
+
+- **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces
+  `sans` and `serif`, and a new face `hand` (Cyrillic handwriting) that takes only `Cyrl`; `kai` and the Latin reading
+  faces refuse it (`bad-script`). `GET /api/fonts` lists `hand` after `dyslexic` and `Cyrl` after `Latn`. A server
+  installs its bundled Cyrillic packs on its own, like the Latin reading faces.
+- **Russian study text** (`fonts/README.md`, "Cyrillic faces"): set in the Cyrillic sans, whatever the hanzi and Latin
+  font choices; the reader's `serif` and `kai` take the Cyrillic serif (`reader/display-settings.json`
+  `fontStacks.langs` adds `ru`).
+
 ## Russian word forms: form index packs and lemmas of inflected words (contract 234)
 
 - **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:

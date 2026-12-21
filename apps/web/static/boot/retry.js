@@ -5,8 +5,10 @@
 // fetch dynamically imported module"); the page then stays blank, or shows SvelteKit's error page under app.html's
 // lang="en", for good. Before the app has started (<html data-app-started>), such a failure reloads the page, at most
 // twice a minute in a row (counted in sessionStorage; no count, no reload), and once per page load.
-// - An unhandled rejection reaches it directly; a failure SvelteKit catches (a load or a page module) reaches it
-//   through the client hook handleError (src/hooks.client.ts → window.qqBootRetry).
+// - An unhandled rejection reaches it directly (SvelteKit's start imports the root layout outside its own error
+//   handling, so a failed root layout is one); a failure SvelteKit catches (a load or a page module) reaches it
+//   through the client hook handleError (src/hooks.client.ts → window.qqBootRetry). A rejection it reloads for is
+//   marked handled.
 // - The count is of failed starts in a row, not of the tab's life (#444): a start that worked (the root layout's
 //   onMount → window.qqBootStarted) clears it, so pages that recovered earlier never use up a later page's retry.
 (function () {
@@ -46,7 +48,12 @@
 
 	window.qqBootRetry = retry;
 	window.qqBootStarted = started;
+	// A rejection answered with the reload is handled: the page is replaced by a fresh start, so it is marked handled
+	// (preventDefault) and the browser does not report it as an uncaught error (Chromium's "Uncaught (in promise)",
+	// DevTools' Runtime.exceptionThrown; #786: PR #779's emulator run failed its uncaught-errors check on one the page had
+	// recovered from). One it does not reload for (another error, a started app, a spent or blocked count) stays
+	// unhandled and is reported as before.
 	window.addEventListener('unhandledrejection', function (event) {
-		retry(event.reason);
+		if (retry(event.reason)) event.preventDefault();
 	});
 })();

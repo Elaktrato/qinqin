@@ -19,7 +19,9 @@ as English Wiktionary's Russian entries (canonical forms with the stress, tags, 
 `dewiktionary-Russisch.jsonl` as German Wiktionary's (hyphenation with the stress, `sense_index`). They were written for
 the tests, not copied from Wiktionary, and cover a variant stress, names, ё and a capital the export lacks, an
 alternative-form page, an inflected-form page, a homograph pair, a removed word, a Latin letter, another language, a
-line that is not JSON, and the two editions disagreeing (German Wiktionary's сыскной is wrong on purpose).
+line that is not JSON, and the two editions disagreeing (German Wiktionary's сыскной is wrong on purpose). For #783
+they also have vulgar, obscene and slur entries (жопа, хуй, москаль), a word whose vulgar sense comes first and has no
+label (кончать) and one whose senses are obsolete and offensive (басурман).
 
 `golden/` is what `build` writes for it, and `golden-wiktionary/` what it writes with both extracts
 (`go test ./tools/russianpacks -run Golden -update` rewrites them after a deliberate change; read the diff).
@@ -31,3 +33,9 @@ name, a finite verb without its infinitive, an abbreviation with dots, a link ty
 `statement.html` and `statement-other.html` stand in for the downloads page (a CC BY-SA 3.0 statement and one that is
 not), and `by-sa-3.0.txt` for the legal code. `golden-forms/` is what `forms` writes for the sample (with the Wiktionary extracts' `ru-words-wiktionary`) and that file
 (`forms.tsv` uncompressed; `go test ./tools/russianpacks -run FormsGolden -update` rewrites it).
+
+`frequency/` is the frequency command's fixture: `ru_list.txt`, a hand-made twenty-line list in FrequencyWords' format
+(lower-case form, a space, a count; no upstream text) whose forms are the sample's words and table forms (люди for
+человек, лет for год, еще and идет written with е for ё, a homograph form замок, a name, junk and two malformed
+lines), `pin.json` (its size and SHA-256) and `stoplist.tsv`. `golden-frequency/` is what `frequency` writes for it
+from the sample's `ru-words` (rewritten by `-run FrequencyGolden -update`).
