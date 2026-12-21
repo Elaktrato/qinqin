@@ -323,7 +323,8 @@ edited by hand.
 **Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
-about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs, writes the
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
+from them, `pt-frequency` and `pt-levels`, below), writes the
 build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
 `pt-forms`, `de` for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
 teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
@@ -359,6 +360,24 @@ The build refuses a list whose size or SHA-256 differs from the pin. Check `REPO
 decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
 `/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
 [Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
+
+`server/tools/ptfrequency levels` (#743) builds `pt-levels` from `pt-frequency`:
+
+- `pt-levels` (language-only, CC BY-SA 4.0): **estimated** A1–B2 word levels of European Portuguese, "not the official
+  Camões / CAPLE levels", as four level decks "≈ A1" to "≈ B2" under Ready-made decks. A1 and A2 are the words agents
+  acting as native European Portuguese teachers placed by hand, theme by theme (`server/tools/ptfrequency/
+  levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
+  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level.
+
+The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
+`portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
+
+```sh
+go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
+```
+
+Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before
+pinning.
 
 ## Local-only packs
 

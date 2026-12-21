@@ -368,6 +368,8 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 
 - The pins and release zips of every `pt-*` pack (upload, `data-release`, `remote-packs.tsv`).
 - `pt-frequency`'s report: the Top 500 as the decks take it reviewed (P5a.6, `server/tools/ptfrequency/REVIEW.md`).
+- `pt-levels`' report: the placements naming no word or refused, and the first B1/B2 words by frequency, reviewed
+  (round 3, P5b.6, `server/tools/ptfrequency/REVIEW.md`, "pt-levels").
 - Real European Portuguese text in the Reader (a Público or RTP article): lemmas of inflected forms, clitics
   (*disse-lhe*, *dar-lhe-ei*), contractions, ambiguous forms, Brazil labels where they belong and nowhere else.
 - A Portuguese deck through a study session: typed answers with and without accents, a minimal pair, a
@@ -680,6 +682,33 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5a.7 One rule m, one Portuguese section** (integration, 2026-12-21): P2 (#736) and this item each added rule m
   (`PORTUGUESE_PACKS`) and a Portuguese section to `docs/sources.md` and `LICENSING.md`; they are folded into P2's
   (its table of every planned pack, `onePairProblems`), with `pt-frequency`'s build and source details added there.
+
+### P5b builder rulings (2026-12-21, #743)
+
+- **P5b.1 `pt-levels` is built by `ptfrequency levels`**, beside `pt-frequency`, from the `pt-frequency` and `pt-words`
+  packs as built, and the teachers' `levels-placements.tsv`. Reason: the levels come from the frequency ranks; the tool
+  already reads `pt-words` and the reviewed `brazilian.tsv`.
+- **P5b.2 A1 and A2 are the teachers' lists alone; B1 and B2 are their lines plus a frequency fill** (the most frequent
+  taught, lower-case words no line names, to 1,300 and 2,000 words; flags `--b1`, `--b2`). Reason: the subtitle list
+  overweights crime and dubbing and underweights everyday life (the P5a review), so beginner levels by rank band would
+  be poor; the plan asks for a full review of A1–A2 and a sample of B1/B2. A1–B2 come to about 4,500 words.
+- **P5b.3 The level names are "≈ A1" … "≈ B2" and the pack's name says "estimated (not official Camões levels)"**, as
+  the estimated JLPT words (#219, "≈ N5"). The deck names show both. Levels name no reading (one card per written form,
+  P5a.5).
+- **P5b.4 Brazilian words and pre-1990 spellings never get a level**, in code: a placement of a word whose every
+  `pt-words` entry is `BR` or `pre1990`, or of a `brazilian.tsv` word, is refused and reported, never placed; the fill
+  passes them over. A placement naming no `pt-words` word is reported, not an error, since the lists were made before
+  the real `pt-words` could be built (kaikki.org is not reachable from the cloud). A test keeps the committed lines
+  free of `brazilian.tsv` words, `spellings.tsv` forms and dropped silent consonants (facto, contacto, secção, pacto
+  allowed).
+- **P5b.5 `-` lines only keep a word out of the level decks**: swear words and slurs stay in the dictionary (owner,
+  2026-12-21); mild swearing (merda, porra, cu, cagar, mijar, pila) is B2 "rude/informal", the strongest obscenities
+  and slurs are `-` (they take no frequency count anyway).
+- **P5b.6 The candidate list was the pinned list's 6,000 most frequent forms** (the stoplist's forms removed), since
+  `pt-frequency`'s lemma ranking needs the real `pt-words`. The real build's `REPORT-levels.md` (placements naming no
+  word, the first 150 B1 and B2 words by frequency) gets a teachers' round 3 before the pack is pinned (owner check, §6).
+- **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
+  release zips. No contract change (the levels pack format and the server's import are unchanged).
 
 ## 9. Owner answers (2026-12-20)
 

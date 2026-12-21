@@ -304,8 +304,9 @@ labels, forms, frequency, levels) is in language-only packs with no meanings. Th
 `server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
 SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
 Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
-compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` is
-built (#737) by `server/tools/ptfrequency` and becomes a remote pack once the maintainer pins it.
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` (#737)
+and `pt-levels` (#743, estimated levels from `pt-frequency` and the teachers' placements) are built by
+`server/tools/ptfrequency` and become remote packs once the maintainer pins them.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 
