@@ -3,7 +3,8 @@
 import { jsLiteral } from './jsLiteral.mjs';
 import { writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { OUT, PKG, adb, appKills, appPid, connectPage, pidofProbe } from './lib.mjs';
+import { OUT, PKG, adb, appKills, appPid, connectPage, pidofProbe, shellRetries } from './lib.mjs';
+import { MARK_FAILED_LOAD, firstPage, pageRead } from './firstPage.mjs';
 import { showsApp, statusBarBottom, windowChrome } from './chrome.mjs';
 import { WHERE, errorPage } from './diagnose.mjs';
 import {
@@ -210,26 +211,54 @@ export async function leftFront() {
 	return true;
 }
 
-/** Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text. */
+/**
+ * shellSettled: like rendered(), for the first page of a launch of the shell (firstPage.mjs): a first load that ended on
+ * Chromium's error page is judged on the page the shell's retry brings, which the shell logs (`retriesAtLaunch`: the
+ * count of those lines before the launch). Answers firstPage's verdict; a retry is printed and recorded by the caller.
+ */
+export function shellSettled(cdp, what, minText, timeout, retriesAtLaunch) {
+	return firstPage(
+		{
+			read: () => cdp.eval(pageRead(WHERE)),
+			retried: () => shellRetries.count > retriesAtLaunch,
+			mark: () => cdp.eval(MARK_FAILED_LOAD)
+		},
+		{ what, minText, timeout }
+	);
+}
+
+/**
+ * Relaunches the app (cold) and returns { cdp, totalTimeMs, renderMs }: renderMs = until the server's page has text.
+ * A first page the shell retried (firstPage.mjs) is recorded as `shellRetry` (the net error of the failed load) in the
+ * cold start's numbers.
+ */
 export async function coldStart(ctx, label) {
 	await storageCommitted(ctx);
 	await leftFront();
 	await stopped();
+	const retriesAtLaunch = shellRetries.count;
 	const l = launch();
 	const cdp = await connectPage(ctx.ORIGIN + '/', { timeout: 90_000 });
-	await rendered(cdp, 'the app to render', 40, 60_000);
+	const first = await shellSettled(cdp, 'the app to render', 40, 60_000, retriesAtLaunch);
 	const renderMs = Date.now() - l.t0;
 	ctx.num[`coldStart_${label}`] = {
 		amStartTotalMs: l.totalTimeMs,
 		amStartWaitMs: l.waitTimeMs,
-		toRenderedPageMs: renderMs
+		toRenderedPageMs: renderMs,
+		...(first.retried ? { shellRetry: first.error ?? 'unknown' } : {})
 	};
+	if (first.retried)
+		console.log(
+			`cold start ${label}: the first load did not reach the service worker (${first.error ?? 'no net error named'}); the shell's retry was served`
+		);
 	return { cdp, ...l, renderMs };
 }
 
 /** After an unplanned relaunch of the shell's activity: attach to the page that is on screen now (recover.mjs). */
 export async function reattach(ctx) {
 	const was = ctx.cdp?.prefix || ctx.ORIGIN + '/';
+	// The relaunch came before this call: a retry of its first page counts from when the old page was attached.
+	const retriesAtLaunch = ctx.cdp?.retriesAt ?? shellRetries.count;
 	ctx.cdp?.close();
 	// Let the relaunch finish before deciding: the app's process (or its absence) holds for three readings in a row.
 	const pid = await steady('the app process to settle', () => appPid() ?? 'none', {
@@ -252,7 +281,8 @@ export async function reattach(ctx) {
 	// The relaunch may have changed the page (the first-run screen instead of the server, or the other way round):
 	// whichever of the two appears first is attached, the page in use preferred.
 	ctx.cdp = await connectPage([was, ...[ctx.ORIGIN + '/', FIRST_RUN].filter((p) => p !== was)], { timeout: 60_000 });
-	await rendered(ctx.cdp, 'the page to render', 20, 45_000);
+	const first = await shellSettled(ctx.cdp, 'the page to render', 20, 45_000, retriesAtLaunch);
+	if (first.retried) (ctx.num.reattachShellRetries ||= []).push(first.error ?? 'unknown');
 	ctx.num.recoveries = (ctx.num.recoveries || 0) + 1;
 }
 
