@@ -10,7 +10,24 @@ verb стать, an indeclinable noun (кофе), plural-only and singular-only 
 with aspect partners (сказать, говорить, брать, взять), suppletive verbs (идти, пойти, быть), a verb whose stress is a
 combining grave accent (поднакопить), notes in a cell (застонать), adjectives with suppletive comparison (хороший,
 большой) and an analytic superlative (главный), optional forms in brackets (должный), and a line with a tab inside a
-meaning (переборот). `nouns.csv` keeps the export's CRLF line ends; the other files have LF.
+meaning (переборот). For the Wiktionary fill-ins (#717) it also has export words without stress (феномен, варшава,
+заведующая, прощанье, кишинев, теплопрозрачность, планироваться, сыскной, безнадежно, дабы) and words without an English
+meaning (табличка, ах, вмешаться, ловко). `nouns.csv` keeps the export's CRLF line ends; the other files have LF.
 
-`golden/` is what `build` writes for it (`go test ./tools/russianpacks -run Golden -update` rewrites it after a
-deliberate change; read the diff).
+`kaikki/` holds hand-made lines in the formats of kaikki.org's extracts (wiktextract JSONL): `enwiktionary-Russian.jsonl`
+as English Wiktionary's Russian entries (canonical forms with the stress, tags, table forms with `source`), and
+`dewiktionary-Russisch.jsonl` as German Wiktionary's (hyphenation with the stress, `sense_index`). They were written for
+the tests, not copied from Wiktionary, and cover a variant stress, names, ё and a capital the export lacks, an
+alternative-form page, an inflected-form page, a homograph pair, a removed word, a Latin letter, another language, a
+line that is not JSON, and the two editions disagreeing (German Wiktionary's сыскной is wrong on purpose).
+
+`golden/` is what `build` writes for it, and `golden-wiktionary/` what it writes with both extracts
+(`go test ./tools/russianpacks -run Golden -update` rewrites them after a deliberate change; read the diff).
+
+`opencorpora/` is hand-made test data for `forms` (#716), written for these tests and not taken from OpenCorpora:
+`dict.opcorpora.xml` is thirteen lemmas in OpenCorpora's XML format (a noun with ё, an infinitive with its finite
+forms and a participle linked to it, an adjective with its comparative and short forms, a pronoun-adjective, a proper
+name, a finite verb without its infinitive, an abbreviation with dots, a link type that files nothing),
+`statement.html` and `statement-other.html` stand in for the downloads page (a CC BY-SA 3.0 statement and one that is
+not), and `by-sa-3.0.txt` for the legal code. `golden-forms/` is what `forms` writes for the sample (with the Wiktionary extracts' `ru-words-wiktionary`) and that file
+(`forms.tsv` uncompressed; `go test ./tools/russianpacks -run FormsGolden -update` rewrites it).

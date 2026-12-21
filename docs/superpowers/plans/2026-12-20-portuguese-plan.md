@@ -485,7 +485,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   `pre1990` entry (ruling P1.5: facto, pacto never move); `spellings.tsv` (teacher-reviewed) for what that rule cannot
   see: dropped accents and hyphens, old Brazilian spellings, clipped forms, abbreviations.
 - **P5a.4 Brazilian words keep their rank and never enter a Top deck.** `freq.Store.Top` skips an entry whose `variety`
-  attr is `BR` or `pre1990`, for any language (contract 236, `frequency/starter-variety.json`); ranks and the new-card
+  attr is `BR` or `pre1990`, for any language (contract 238, `frequency/starter-variety.json`); ranks and the new-card
   order are unchanged. A teacher-listed Brazilian-only word (`brazilian.tsv`) that `pt-words` does not mark takes no
   count, so a missing label cannot promote it. Reason: "labelled, never promoted" (ruling 8.7) holds even before P2's
   variety overrides are complete.

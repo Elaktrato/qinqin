@@ -60,6 +60,10 @@ const (
 	// named with its role in the manifest's files (docs/contracts/speech/,
 	// manifest.json).
 	FormatKokoroONNX = "kokoro-onnx-1"
+	// FormatFormsTSV is a form index pack: forms.tsv or forms.tsv.gz, form,
+	// lemma, part of speech, grammemes and an optional stressed form per line
+	// (docs/contracts/lemma/README.md, "Form index packs").
+	FormatFormsTSV = "forms-tsv"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -67,5 +71,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV,
 }
