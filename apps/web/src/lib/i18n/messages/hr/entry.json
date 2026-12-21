@@ -225,6 +225,7 @@
 	"entry.senses.hiddenShown": "Prikazano iako su njegovi rječnici skriveni u ovom radnom prostoru",
 	"entry.senses.mark.derog": "pogrdno",
 	"entry.senses.mark.sl": "sleng",
+	"entry.senses.mark.slur": "diskriminirajuće",
 	"entry.senses.mark.vulg": "vulgarno",
 	"entry.senses.noMeaning": "Još nema značenja ({language}).",
 	"entry.senses.showHidden": "Prikaži iz skrivenih rječnika: {count}",

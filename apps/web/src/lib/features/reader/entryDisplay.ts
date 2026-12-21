@@ -137,7 +137,7 @@ function correctedKeyOf(corrected: Sense['corrected']): PopupSense['correctedKey
 
 /**
  * shownSenses are the senses with something to show, in display order: dictionary by dictionary in the order given
- * (the person's, #503; a short meaning sits where its dictionary is), slang and vulgar units last.
+ * (the person's, #503; a short meaning sits where its dictionary is), vulgar and derogatory units last (slang keeps its place, #789).
  */
 export function shownSenses(r: LookupResult): PopupSense[] {
 	return unitsOf(r.senses).map((u, i, all) => {
@@ -184,7 +184,7 @@ export function dictionaryLabelShown(shown: readonly PopupSense[], index: number
 
 /**
  * senseChips are a sense's part-of-speech and other tags; "usually kana"
- * shows per entry, the slang, vulgar and derogatory tags as the unit's
+ * shows per entry, the vulgar, derogatory and slang tags as the unit's
  * mark chip, and reading tags (`reading:hē`), antonym tags (`ant:暑い`, the word map's) and the short tag (#373) not at all.
  */
 export function senseChips(s: Sense): string[] {

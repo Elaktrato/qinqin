@@ -28,7 +28,7 @@ const (
 
 // Faces, scripts and styles, in the order GET /api/fonts lists them.
 var (
-	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic", "hand"}
+	FaceOrder   = []string{"sans", "serif", "kai", "legible", "dyslexic", "hand", "ipa"}
 	ScriptOrder = []string{"Hans", "Hant", "Jpan", "Latn", "Cyrl"}
 	StyleOrder  = []string{"normal", "italic"}
 )
@@ -38,13 +38,13 @@ var (
 func IsLatinFace(face string) bool { return face == "legible" || face == "dyslexic" }
 
 // ScriptFits reports whether face takes script (README, faces.json): the
-// Latin reading faces only Latn; sans and serif a CJK script or Cyrl
-// (#713); kai only a CJK script; hand (the Cyrillic handwriting face of
-// the script trainer) only Cyrl.
+// Latin reading faces and ipa (the face of IPA readings, #739) only Latn;
+// sans and serif a CJK script or Cyrl (#713); kai only a CJK script; hand
+// (the Cyrillic handwriting face of the script trainer) only Cyrl.
 func ScriptFits(face, script string) bool {
 	cjk := script == "Hans" || script == "Hant" || script == "Jpan"
 	switch face {
-	case "legible", "dyslexic":
+	case "legible", "dyslexic", "ipa":
 		return script == "Latn"
 	case "sans", "serif":
 		return cjk || script == "Cyrl"
@@ -56,10 +56,13 @@ func ScriptFits(face, script string) bool {
 	return false
 }
 
-// IsBundledReadingFace reports a face of a whole-file pack that a server
-// installs from its bundled packs on its own: a Latin reading face or a
-// Cyrillic face. CJK faces are subset packs an administrator installs.
-func IsBundledReadingFace(f Face) bool { return IsLatinFace(f.Face) || f.Script == "Cyrl" }
+// IsBundledReadingFace reports a face of a small pack that a server installs
+// from its bundled packs on its own: a Latin reading face, a Cyrillic face or
+// the IPA face (#739, one subset slice). CJK faces are large subset packs an
+// administrator installs.
+func IsBundledReadingFace(f Face) bool {
+	return IsLatinFace(f.Face) || f.Script == "Cyrl" || f.Face == "ipa"
+}
 
 // Slice is one WOFF2 file of a face: its pack path, its sha256 (the hex of
 // the file name) and the code points it carries as a CSS unicode-range.

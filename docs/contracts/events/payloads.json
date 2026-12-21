@@ -41,9 +41,15 @@
     },
     {
       "kind": "build", "type": "script", "name": "script names the system, the item, the mode and the result",
-      "note": "{system, item, mode, ok} in this member order: system is hiragana, katakana, hangul or cyrillic; item is the chart item (\"hiragana:あ\") or example word (\"hiragana:word:ねこ\"); mode is recognise, recall, read, type or write (write: kana drawn on the writing pad, #62; a client that does not know a mode ignores the event); ok is a boolean",
+      "note": "{system, item, mode, ok} in this member order: system is hiragana, katakana, hangul, cyrillic or bopomofo; item is the chart item (\"hiragana:あ\"), example word (\"hiragana:word:ねこ\"), syllable (\"cyrillic:syllable:мя\") or italic form (\"cyrillic:italic:т\"); mode is recognise, recall, read, type, write or forms (write: kana drawn on the writing pad, #62; forms: a Cyrillic letter in italics to its upright form, #711; a client that does not know a mode ignores the event); ok is a boolean",
       "args": ["hiragana", "hiragana:あ", "recognise", true],
       "expect": {"system": "hiragana", "item": "hiragana:あ", "mode": "recognise", "ok": true}
+    },
+    {
+      "kind": "build", "type": "script", "name": "an italic form names the mode forms",
+      "note": "the Cyrillic trainer's Italic mode (#711): the item is <system>:italic:<lower-case letter>",
+      "args": ["cyrillic", "cyrillic:italic:т", "forms", false],
+      "expect": {"system": "cyrillic", "item": "cyrillic:italic:т", "mode": "forms", "ok": false}
     },
     {
       "kind": "build", "type": "grammar", "name": "grammar names the grammar point, the mode, the score and the total",

@@ -1,6 +1,8 @@
 {
 	"id": "cyrillic",
 	"license": "CC-BY-4.0",
+	"reviewedBy": "agents acting as native Russian teachers, not yet a person (data/REVIEW.md)",
+	"humanReviewed": false,
 	"systems": [
 		{
 			"id": "cyrillic",
@@ -16,14 +18,27 @@
 					"lower": "а",
 					"roman": "a",
 					"group": "vowel",
-					"key": "F"
+					"key": "F",
+					"phonetic": "A",
+					"note": {
+						"en": "Stressed, it sounds like a in father; unstressed, it is shorter and weaker.",
+						"de": "Betont klingt es wie a in Vater; unbetont kürzer und schwächer."
+					}
 				},
 				{
 					"glyph": "Б",
 					"lower": "б",
 					"roman": "b",
 					"group": "consonant",
-					"key": ","
+					"key": ",",
+					"phonetic": "B",
+					"italic": {
+						"en": "Italic and handwriting: looks like a 6 (or δ).",
+						"de": "Kursiv und handschriftlich: wie eine 6 (oder δ)."
+					},
+					"italicLike": [
+						"д"
+					]
 				},
 				{
 					"glyph": "В",
@@ -31,15 +46,31 @@
 					"roman": "v",
 					"group": "consonant",
 					"key": "D",
+					"phonetic": "W",
 					"lookalike": true,
-					"note": "Looks like Latin B but sounds like v."
+					"note": {
+						"en": "Looks like Latin B but sounds like v.",
+						"de": "Sieht aus wie ein lateinisches B, klingt aber wie w; in der Umschrift v."
+					}
 				},
 				{
 					"glyph": "Г",
 					"lower": "г",
 					"roman": "g",
 					"group": "consonant",
-					"key": "U"
+					"key": "U",
+					"phonetic": "G",
+					"note": {
+						"en": "Sounds like g in go, never like g in gem.",
+						"de": "Klingt wie g in gut, auch vor e und i (nie wie in Genie)."
+					},
+					"italic": {
+						"en": "Italic and handwriting: looks like a backward s (ƨ), almost like a z.",
+						"de": "Kursiv und handschriftlich: wie ein spiegelverkehrtes s (ƨ), fast wie ein z."
+					},
+					"italicLike": [
+						"з"
+					]
 				},
 				{
 					"glyph": "Д",
@@ -47,7 +78,14 @@
 					"roman": "d",
 					"group": "consonant",
 					"key": "L",
-					"note": "Italic and handwriting: looks like a g with a loop below."
+					"phonetic": "D",
+					"italic": {
+						"en": "Italic: looks like ∂; in handwriting often like a Latin g.",
+						"de": "Kursiv: wie ∂; handschriftlich oft wie ein lateinisches g."
+					},
+					"italicLike": [
+						"б"
+					]
 				},
 				{
 					"glyph": "Е",
@@ -55,7 +93,11 @@
 					"roman": "ye",
 					"group": "vowel",
 					"key": "T",
-					"note": "Sounds like ye in yes; after a consonant it softens it."
+					"phonetic": "E",
+					"note": {
+						"en": "Sounds like ye in yes; after a consonant it softens it and sounds like e (except after ж, ш and ц, which stay hard).",
+						"de": "Klingt wie je in jetzt; nach einem Konsonanten macht es ihn weich und klingt wie e (außer nach ж, ш und ц, die hart bleiben)."
+					}
 				},
 				{
 					"glyph": "Ё",
@@ -63,21 +105,34 @@
 					"roman": "yo",
 					"group": "vowel",
 					"key": "`",
-					"note": "Sounds like yo in yore; the dots are often left out in print."
+					"note": {
+						"en": "Sounds like yo in York and is always stressed; after a consonant it softens it. The dots are often left out in print.",
+						"de": "Klingt wie jo in Joghurt und ist immer betont; nach einem Konsonanten macht es ihn weich. Im Druck fehlen die Punkte oft."
+					}
 				},
 				{
 					"glyph": "Ж",
 					"lower": "ж",
 					"roman": "zh",
 					"group": "consonant",
-					"key": ";"
+					"key": ";",
+					"phonetic": "V",
+					"note": {
+						"en": "Like s in pleasure, but with the tongue further back; it is always hard.",
+						"de": "Wie g in Etage, aber mit der Zunge weiter hinten; immer hart. In der Umschrift zh."
+					}
 				},
 				{
 					"glyph": "З",
 					"lower": "з",
 					"roman": "z",
 					"group": "consonant",
-					"key": "P"
+					"key": "P",
+					"phonetic": "Z",
+					"note": {
+						"en": "A voiced z as in zoo.",
+						"de": "Ein stimmhaftes, summendes s wie in Sonne (norddeutsch) oder wie englisches z in zoo; nie wie deutsches z, das ist ц."
+					}
 				},
 				{
 					"glyph": "И",
@@ -85,7 +140,18 @@
 					"roman": "i",
 					"group": "vowel",
 					"key": "B",
-					"note": "Italic and handwriting: looks like a Latin u."
+					"phonetic": "I",
+					"note": {
+						"en": "Sounds like ee in meet and softens the consonant before it (except ж, ш and ц, which are always hard).",
+						"de": "Klingt wie ie in Liebe und macht den Konsonanten davor weich (außer ж, ш und ц, die immer hart sind)."
+					},
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin u.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches u."
+					},
+					"italicLike": [
+						"у"
+					]
 				},
 				{
 					"glyph": "Й",
@@ -93,14 +159,27 @@
 					"roman": "y",
 					"group": "consonant",
 					"key": "Q",
-					"note": "The short i, as in boy: и with a breve."
+					"phonetic": "J",
+					"note": {
+						"en": "Sounds like y in boy or yes. Its name, и кра́ткое, means “short и”: и with a breve.",
+						"de": "Klingt wie j in Boje oder ja; in der Umschrift y. Sein Name, и кра́ткое, heißt „kurzes и“: и mit einem Bogen."
+					},
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin u with a breve (ŭ).",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches u mit Bogen (ŭ)."
+					},
+					"italicLike": [
+						"и",
+						"у"
+					]
 				},
 				{
 					"glyph": "К",
 					"lower": "к",
 					"roman": "k",
 					"group": "consonant",
-					"key": "R"
+					"key": "R",
+					"phonetic": "K"
 				},
 				{
 					"glyph": "Л",
@@ -108,14 +187,27 @@
 					"roman": "l",
 					"group": "consonant",
 					"key": "K",
-					"note": "Italic and handwriting: has a hook, like an upside-down v."
+					"phonetic": "L",
+					"note": {
+						"en": "Hard л is a dark l, as in full; soft ль is light, as in leaf, with the middle of the tongue raised.",
+						"de": "Hartes л ist dunkel: sprich l und hebe dabei den hinteren Zungenrücken wie bei u (wie im Englischen full); weiches ль ist hell wie in Lied, mit angehobener Zungenmitte."
+					},
+					"italic": {
+						"en": "Italic and handwriting: like the upright л, with a hook at the left foot.",
+						"de": "Kursiv und handschriftlich: wie das aufrechte л, mit einem Haken am linken Fuß."
+					},
+					"italicLike": [
+						"м",
+						"п"
+					]
 				},
 				{
 					"glyph": "М",
 					"lower": "м",
 					"roman": "m",
 					"group": "consonant",
-					"key": "V"
+					"key": "V",
+					"phonetic": "M"
 				},
 				{
 					"glyph": "Н",
@@ -123,15 +215,24 @@
 					"roman": "n",
 					"group": "consonant",
 					"key": "Y",
+					"phonetic": "N",
 					"lookalike": true,
-					"note": "Looks like Latin H but sounds like n."
+					"note": {
+						"en": "Looks like Latin H but sounds like n.",
+						"de": "Sieht aus wie ein lateinisches H, klingt aber wie n."
+					}
 				},
 				{
 					"glyph": "О",
 					"lower": "о",
 					"roman": "o",
 					"group": "vowel",
-					"key": "J"
+					"key": "J",
+					"phonetic": "O",
+					"note": {
+						"en": "Stressed, it sounds like o in more (without the r), never like o in go; unstressed, it sounds like а or a weak ə (see “Unstressed о and а”).",
+						"de": "Betont klingt es wie o in Sonne; unbetont wie а oder ein schwaches ə (siehe „Unbetontes о und а“)."
+					}
 				},
 				{
 					"glyph": "П",
@@ -139,7 +240,14 @@
 					"roman": "p",
 					"group": "consonant",
 					"key": "G",
-					"note": "Italic and handwriting: looks like a Latin n."
+					"phonetic": "P",
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin n.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches n."
+					},
+					"italicLike": [
+						"н"
+					]
 				},
 				{
 					"glyph": "Р",
@@ -147,8 +255,12 @@
 					"roman": "r",
 					"group": "consonant",
 					"key": "H",
+					"phonetic": "R",
 					"lookalike": true,
-					"note": "Looks like Latin P but sounds like r."
+					"note": {
+						"en": "Looks like Latin P but sounds like a rolled r.",
+						"de": "Sieht aus wie ein lateinisches P, klingt aber wie ein mit der Zungenspitze gerolltes r, nicht wie das Rachen-r."
+					}
 				},
 				{
 					"glyph": "С",
@@ -156,8 +268,12 @@
 					"roman": "s",
 					"group": "consonant",
 					"key": "C",
+					"phonetic": "S",
 					"lookalike": true,
-					"note": "Looks like Latin C but sounds like s."
+					"note": {
+						"en": "Looks like Latin C but sounds like s in sun.",
+						"de": "Sieht aus wie ein lateinisches C, klingt aber immer wie ss in Wasser, auch am Wortanfang (сок), nie wie s in Sonne."
+					}
 				},
 				{
 					"glyph": "Т",
@@ -165,7 +281,15 @@
 					"roman": "t",
 					"group": "consonant",
 					"key": "N",
-					"note": "Italic and handwriting: looks like a small m."
+					"phonetic": "T",
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin m.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches m."
+					},
+					"italicLike": [
+						"м",
+						"ш"
+					]
 				},
 				{
 					"glyph": "У",
@@ -173,15 +297,20 @@
 					"roman": "u",
 					"group": "vowel",
 					"key": "E",
+					"phonetic": "U",
 					"lookalike": true,
-					"note": "Looks like Latin Y but sounds like oo in boot."
+					"note": {
+						"en": "Looks like Latin Y but sounds like oo in boot.",
+						"de": "Sieht aus wie ein lateinisches Y, klingt aber wie u in gut."
+					}
 				},
 				{
 					"glyph": "Ф",
 					"lower": "ф",
 					"roman": "f",
 					"group": "consonant",
-					"key": "A"
+					"key": "A",
+					"phonetic": "F"
 				},
 				{
 					"glyph": "Х",
@@ -189,44 +318,96 @@
 					"roman": "kh",
 					"group": "consonant",
 					"key": "[",
+					"phonetic": "X",
 					"lookalike": true,
-					"note": "Looks like Latin X but sounds like the ch in Scottish loch."
+					"note": {
+						"en": "Looks like Latin X but sounds like the ch in Scottish loch.",
+						"de": "Sieht aus wie ein lateinisches X, klingt aber wie ch in Bach; in der Umschrift kh (ch steht für ч)."
+					}
 				},
 				{
 					"glyph": "Ц",
 					"lower": "ц",
 					"roman": "ts",
 					"group": "consonant",
-					"key": "W"
+					"key": "W",
+					"phonetic": "C",
+					"note": {
+						"en": "Sounds like ts in cats, and is always hard.",
+						"de": "Klingt wie z in Zeit und ist immer hart."
+					},
+					"italic": {
+						"en": "Italic and handwriting: like a Latin u with a small tail.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches u mit kleinem Schwänzchen."
+					},
+					"italicLike": [
+						"и",
+						"у"
+					]
 				},
 				{
 					"glyph": "Ч",
 					"lower": "ч",
 					"roman": "ch",
 					"group": "consonant",
-					"key": "X"
+					"key": "X",
+					"phonetic": "H",
+					"note": {
+						"en": "Sounds like ch in cheap, and is always soft.",
+						"de": "Klingt wie tsch in Matsch, nur weicher; ч ist immer weich. In der Umschrift ch wie im Englischen (cheap), nie wie in Bach."
+					}
 				},
 				{
 					"glyph": "Ш",
 					"lower": "ш",
 					"roman": "sh",
 					"group": "consonant",
-					"key": "I"
+					"key": "I",
+					"phonetic": "[",
+					"note": {
+						"en": "Like sh in shop, but with the tongue further back; it is always hard.",
+						"de": "Wie sch in Schule, aber mit der Zunge weiter hinten; immer hart."
+					},
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin w.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches w."
+					},
+					"italicLike": [
+						"щ",
+						"т",
+						"в"
+					]
 				},
 				{
 					"glyph": "Щ",
 					"lower": "щ",
 					"roman": "shch",
 					"group": "consonant",
-					"key": "O"
+					"key": "O",
+					"phonetic": "]",
+					"note": {
+						"en": "A long soft sh, as in fresh sheets said quickly. The Latin shch is only a convention.",
+						"de": "Ein langes, weiches sch ohne Lippenrundung, zwischen sch und dem ch in ich. Die Umschrift shch ist nur Konvention."
+					},
+					"italic": {
+						"en": "Italic and handwriting: looks like a Latin w with a small tail.",
+						"de": "Kursiv und handschriftlich: wie ein lateinisches w mit kleinem Schwänzchen."
+					},
+					"italicLike": [
+						"ш",
+						"ц"
+					]
 				},
 				{
 					"glyph": "Ъ",
 					"lower": "ъ",
-					"roman": "hard sign",
+					"roman": "\"",
 					"group": "signs",
 					"key": "]",
-					"note": "The hard sign has no sound of its own: it separates a consonant from a following ya, ye, yo or yu."
+					"note": {
+						"en": "The hard sign (\" in Latin letters) has no sound of its own: it separates a consonant from a following я, е, ё or ю.",
+						"de": "Das Härtezeichen (in der Umschrift \") hat keinen eigenen Laut: es trennt einen Konsonanten vom folgenden я, е, ё oder ю."
+					}
 				},
 				{
 					"glyph": "Ы",
@@ -234,15 +415,23 @@
 					"roman": "ɨ",
 					"group": "vowel",
 					"key": "S",
-					"note": "A sound between i and u, with the tongue pulled back; it never starts a word."
+					"phonetic": "Y",
+					"note": {
+						"en": "Like ee, but with the tongue pulled back and the lips not rounded; it never starts a word. In words it is written y (ты = ty).",
+						"de": "Wie i, aber mit zurückgezogener Zunge und ohne Lippenrundung (kein ü); steht nie am Wortanfang. In Wörtern wird es y geschrieben (ты = ty)."
+					}
 				},
 				{
 					"glyph": "Ь",
 					"lower": "ь",
-					"roman": "soft sign",
+					"roman": "'",
 					"group": "signs",
 					"key": "M",
-					"note": "The soft sign has no sound of its own: it softens the consonant before it."
+					"lookalike": true,
+					"note": {
+						"en": "The soft sign (' in Latin letters) looks like b but has no sound of its own. It softens the consonant before it; before я, ё, ю, е, и a y sound also follows.",
+						"de": "Das Weichheitszeichen (in der Umschrift ') sieht aus wie b, hat aber keinen eigenen Laut. Es macht den Konsonanten davor weich; vor я, ё, ю, е, и folgt außerdem ein j."
+					}
 				},
 				{
 					"glyph": "Э",
@@ -250,133 +439,1140 @@
 					"roman": "e",
 					"group": "vowel",
 					"key": "'",
-					"note": "Sounds like e in met; it is found mostly in loanwords."
+					"note": {
+						"en": "Sounds like e in met; it is found mostly at the start of words, as in э́то and э́хо.",
+						"de": "Klingt wie e in Bett; es steht meist am Wortanfang, wie in э́то und э́хо."
+					}
 				},
 				{
 					"glyph": "Ю",
 					"lower": "ю",
 					"roman": "yu",
 					"group": "vowel",
-					"key": "."
+					"key": ".",
+					"note": {
+						"en": "Sounds like you; after a consonant it softens it.",
+						"de": "Klingt wie ju in Jubel; nach einem Konsonanten macht es ihn weich."
+					}
 				},
 				{
 					"glyph": "Я",
 					"lower": "я",
 					"roman": "ya",
 					"group": "vowel",
-					"key": "Z"
+					"key": "Z",
+					"phonetic": "Q",
+					"note": {
+						"en": "Sounds like ya in yard; after a consonant it softens it.",
+						"de": "Klingt wie ja; nach einem Konsonanten macht es ihn weich."
+					}
 				}
 			],
 			"words": [
 				{
 					"text": "мама",
-					"roman": "mama",
-					"gloss": "mum"
+					"stressed": "ма́ма",
+					"roman": "máma",
+					"gloss": {
+						"en": "mum",
+						"de": "Mama"
+					}
 				},
 				{
 					"text": "папа",
-					"roman": "papa",
-					"gloss": "dad"
+					"stressed": "па́па",
+					"roman": "pápa",
+					"gloss": {
+						"en": "dad",
+						"de": "Papa"
+					}
 				},
 				{
-					"text": "банк",
-					"roman": "bank",
-					"gloss": "bank"
+					"text": "да",
+					"stressed": "да",
+					"roman": "da",
+					"gloss": {
+						"en": "yes",
+						"de": "ja"
+					}
 				},
 				{
-					"text": "кофе",
-					"roman": "kofe",
-					"gloss": "coffee"
+					"text": "нет",
+					"stressed": "нет",
+					"roman": "net",
+					"gloss": {
+						"en": "no",
+						"de": "nein"
+					}
 				},
 				{
-					"text": "метро",
-					"roman": "metro",
-					"gloss": "metro"
+					"text": "я",
+					"stressed": "я",
+					"roman": "ya",
+					"gloss": {
+						"en": "I",
+						"de": "ich"
+					}
 				},
 				{
-					"text": "такси",
-					"roman": "taksi",
-					"gloss": "taxi"
+					"text": "ты",
+					"stressed": "ты",
+					"roman": "ty",
+					"gloss": {
+						"en": "you (informal)",
+						"de": "du"
+					}
 				},
 				{
-					"text": "парк",
-					"roman": "park",
-					"gloss": "park"
+					"text": "вы",
+					"stressed": "вы",
+					"roman": "vy",
+					"gloss": {
+						"en": "you (polite, or more than one)",
+						"de": "Sie; ihr"
+					}
 				},
 				{
-					"text": "театр",
-					"roman": "teatr",
-					"gloss": "theatre"
+					"text": "мы",
+					"stressed": "мы",
+					"roman": "my",
+					"gloss": {
+						"en": "we",
+						"de": "wir"
+					}
 				},
 				{
-					"text": "школа",
-					"roman": "shkola",
-					"gloss": "school"
-				},
-				{
-					"text": "вода",
-					"roman": "voda",
-					"gloss": "water"
-				},
-				{
-					"text": "дом",
-					"roman": "dom",
-					"gloss": "house"
-				},
-				{
-					"text": "кот",
-					"roman": "kot",
-					"gloss": "tomcat"
-				},
-				{
-					"text": "рука",
-					"roman": "ruka",
-					"gloss": "hand"
-				},
-				{
-					"text": "река",
-					"roman": "reka",
-					"gloss": "river"
-				},
-				{
-					"text": "хлеб",
-					"roman": "khleb",
-					"gloss": "bread"
-				},
-				{
-					"text": "молоко",
-					"roman": "moloko",
-					"gloss": "milk"
-				},
-				{
-					"text": "друг",
-					"roman": "drug",
-					"gloss": "friend"
-				},
-				{
-					"text": "спасибо",
-					"roman": "spasibo",
-					"gloss": "thank you"
+					"text": "это",
+					"stressed": "э́то",
+					"roman": "éto",
+					"gloss": {
+						"en": "this/that (is)",
+						"de": "das (ist)"
+					}
 				},
 				{
 					"text": "привет",
-					"roman": "privet",
-					"gloss": "hi"
+					"stressed": "приве́т",
+					"roman": "privét",
+					"gloss": {
+						"en": "hi (informal)",
+						"de": "hallo (informell)"
+					}
 				},
 				{
-					"text": "город",
-					"roman": "gorod",
-					"gloss": "city"
+					"text": "здравствуйте",
+					"stressed": "здра́вствуйте",
+					"roman": "zdrávstvuyte",
+					"gloss": {
+						"en": "hello (polite)",
+						"de": "guten Tag (höflich)"
+					},
+					"note": {
+						"en": "The first в is silent: [zdrástvuytʲi].",
+						"de": "Das erste в ist stumm: [zdrástwujtʲi]."
+					}
+				},
+				{
+					"text": "пока",
+					"stressed": "пока́",
+					"roman": "poká",
+					"gloss": {
+						"en": "bye",
+						"de": "tschüss"
+					},
+					"note": {
+						"en": "Unstressed о sounds like а: [paká].",
+						"de": "Unbetontes о klingt wie а: [paká]."
+					}
+				},
+				{
+					"text": "спасибо",
+					"stressed": "спаси́бо",
+					"roman": "spasíbo",
+					"gloss": {
+						"en": "thank you",
+						"de": "danke"
+					},
+					"note": {
+						"en": "The final о is unstressed and weak: [spasʲíbə].",
+						"de": "s wie in Wasser, nicht schp; das о am Ende ist unbetont und schwach: [spasʲíbə]."
+					}
+				},
+				{
+					"text": "пожалуйста",
+					"stressed": "пожа́луйста",
+					"roman": "pozháluysta",
+					"gloss": {
+						"en": "please; you're welcome",
+						"de": "bitte"
+					},
+					"note": {
+						"en": "Usually said [pazhálstə].",
+						"de": "Meist gesprochen [pazhálstə]."
+					}
+				},
+				{
+					"text": "хорошо",
+					"stressed": "хорошо́",
+					"roman": "khoroshó",
+					"gloss": {
+						"en": "good, well",
+						"de": "gut"
+					},
+					"note": {
+						"en": "Only the stressed о is an o: [khərashó].",
+						"de": "Nur das betonte о ist ein o: [khəraschó]."
+					}
+				},
+				{
+					"text": "что",
+					"stressed": "что",
+					"roman": "chto",
+					"gloss": {
+						"en": "what",
+						"de": "was"
+					},
+					"note": {
+						"en": "Here ч is said like ш: [shto].",
+						"de": "Hier spricht man ч wie ш: [schto]."
+					}
+				},
+				{
+					"text": "дом",
+					"stressed": "дом",
+					"roman": "dom",
+					"gloss": {
+						"en": "house",
+						"de": "Haus"
+					}
+				},
+				{
+					"text": "кот",
+					"stressed": "кот",
+					"roman": "kot",
+					"gloss": {
+						"en": "cat, tomcat",
+						"de": "Kater, Katze"
+					}
+				},
+				{
+					"text": "парк",
+					"stressed": "парк",
+					"roman": "park",
+					"gloss": {
+						"en": "park",
+						"de": "Park"
+					}
+				},
+				{
+					"text": "метро",
+					"stressed": "метро́",
+					"roman": "metró",
+					"gloss": {
+						"en": "underground, metro",
+						"de": "U-Bahn, Metro"
+					}
+				},
+				{
+					"text": "такси",
+					"stressed": "такси́",
+					"roman": "taksí",
+					"gloss": {
+						"en": "taxi",
+						"de": "Taxi"
+					}
+				},
+				{
+					"text": "автобус",
+					"stressed": "авто́бус",
+					"roman": "avtóbus",
+					"gloss": {
+						"en": "bus",
+						"de": "Bus"
+					},
+					"note": {
+						"en": "в before т sounds like ф: [aftóbus].",
+						"de": "в vor т klingt wie ф: [aftóbus]."
+					}
+				},
+				{
+					"text": "школа",
+					"stressed": "шко́ла",
+					"roman": "shkóla",
+					"gloss": {
+						"en": "school",
+						"de": "Schule"
+					}
+				},
+				{
+					"text": "книга",
+					"stressed": "кни́га",
+					"roman": "kníga",
+					"gloss": {
+						"en": "book",
+						"de": "Buch"
+					}
+				},
+				{
+					"text": "ручка",
+					"stressed": "ру́чка",
+					"roman": "rúchka",
+					"gloss": {
+						"en": "pen",
+						"de": "Kuli, Füller"
+					}
+				},
+				{
+					"text": "стол",
+					"stressed": "стол",
+					"roman": "stol",
+					"gloss": {
+						"en": "table",
+						"de": "Tisch"
+					}
+				},
+				{
+					"text": "стул",
+					"stressed": "стул",
+					"roman": "stul",
+					"gloss": {
+						"en": "chair",
+						"de": "Stuhl"
+					},
+					"note": {
+						"en": "Close to English stool, but shorter: [stul].",
+						"de": "s wie in Wasser, nicht sch wie in Stuhl: [stul]."
+					}
 				},
 				{
 					"text": "окно",
-					"roman": "okno",
-					"gloss": "window"
+					"stressed": "окно́",
+					"roman": "oknó",
+					"gloss": {
+						"en": "window",
+						"de": "Fenster"
+					},
+					"note": {
+						"en": "The first о is unstressed and sounds like а: [aknó].",
+						"de": "Das erste о ist unbetont und klingt wie а: [aknó]."
+					}
+				},
+				{
+					"text": "дверь",
+					"stressed": "дверь",
+					"roman": "dver'",
+					"gloss": {
+						"en": "door",
+						"de": "Tür"
+					}
+				},
+				{
+					"text": "город",
+					"stressed": "го́род",
+					"roman": "górod",
+					"gloss": {
+						"en": "city, town",
+						"de": "Stadt"
+					},
+					"note": {
+						"en": "The second о is unstressed, and the final д sounds like т: [górət].",
+						"de": "Das zweite о ist unbetont, und das д am Ende klingt wie т: [górət]."
+					}
+				},
+				{
+					"text": "улица",
+					"stressed": "у́лица",
+					"roman": "úlitsa",
+					"gloss": {
+						"en": "street",
+						"de": "Straße"
+					}
+				},
+				{
+					"text": "кофе",
+					"stressed": "ко́фе",
+					"roman": "kófe",
+					"gloss": {
+						"en": "coffee",
+						"de": "Kaffee"
+					}
+				},
+				{
+					"text": "чай",
+					"stressed": "чай",
+					"roman": "chay",
+					"gloss": {
+						"en": "tea",
+						"de": "Tee"
+					}
+				},
+				{
+					"text": "сок",
+					"stressed": "сок",
+					"roman": "sok",
+					"gloss": {
+						"en": "juice",
+						"de": "Saft"
+					}
+				},
+				{
+					"text": "вода",
+					"stressed": "вода́",
+					"roman": "vodá",
+					"gloss": {
+						"en": "water",
+						"de": "Wasser"
+					},
+					"note": {
+						"en": "Unstressed о sounds like а: [vadá].",
+						"de": "Unbetontes о klingt wie а: [wadá]."
+					}
+				},
+				{
+					"text": "молоко",
+					"stressed": "молоко́",
+					"roman": "molokó",
+					"gloss": {
+						"en": "milk",
+						"de": "Milch"
+					},
+					"note": {
+						"en": "Only the last о is stressed: [məlakó].",
+						"de": "Nur das letzte о ist betont: [məlakó]."
+					}
+				},
+				{
+					"text": "хлеб",
+					"stressed": "хлеб",
+					"roman": "khleb",
+					"gloss": {
+						"en": "bread",
+						"de": "Brot"
+					},
+					"note": {
+						"en": "At the end of a word б sounds like п: [khlʲep].",
+						"de": "Am Wortende klingt б wie п: [khlʲep]."
+					}
+				},
+				{
+					"text": "сыр",
+					"stressed": "сыр",
+					"roman": "syr",
+					"gloss": {
+						"en": "cheese",
+						"de": "Käse"
+					}
+				},
+				{
+					"text": "суп",
+					"stressed": "суп",
+					"roman": "sup",
+					"gloss": {
+						"en": "soup",
+						"de": "Suppe"
+					}
+				},
+				{
+					"text": "борщ",
+					"stressed": "борщ",
+					"roman": "borshch",
+					"gloss": {
+						"en": "borscht (beetroot soup)",
+						"de": "Borschtsch (Rote-Bete-Suppe)"
+					}
+				},
+				{
+					"text": "мясо",
+					"stressed": "мя́со",
+					"roman": "myáso",
+					"gloss": {
+						"en": "meat",
+						"de": "Fleisch"
+					}
+				},
+				{
+					"text": "рыба",
+					"stressed": "ры́ба",
+					"roman": "rýba",
+					"gloss": {
+						"en": "fish",
+						"de": "Fisch"
+					}
+				},
+				{
+					"text": "яблоко",
+					"stressed": "я́блоко",
+					"roman": "yábloko",
+					"gloss": {
+						"en": "apple",
+						"de": "Apfel"
+					},
+					"note": {
+						"en": "Both unstressed о are weak: [yábləkə].",
+						"de": "Beide unbetonten о sind schwach: [jábləkə]."
+					}
+				},
+				{
+					"text": "рука",
+					"stressed": "рука́",
+					"roman": "ruká",
+					"gloss": {
+						"en": "hand, arm",
+						"de": "Hand, Arm"
+					}
+				},
+				{
+					"text": "нога",
+					"stressed": "нога́",
+					"roman": "nogá",
+					"gloss": {
+						"en": "leg, foot",
+						"de": "Bein, Fuß"
+					}
+				},
+				{
+					"text": "друг",
+					"stressed": "друг",
+					"roman": "drug",
+					"gloss": {
+						"en": "friend",
+						"de": "Freund"
+					},
+					"note": {
+						"en": "At the end of a word г sounds like к: [druk].",
+						"de": "Am Wortende klingt г wie к: [druk]."
+					}
+				},
+				{
+					"text": "брат",
+					"stressed": "брат",
+					"roman": "brat",
+					"gloss": {
+						"en": "brother",
+						"de": "Bruder"
+					}
+				},
+				{
+					"text": "сестра",
+					"stressed": "сестра́",
+					"roman": "sestrá",
+					"gloss": {
+						"en": "sister",
+						"de": "Schwester"
+					},
+					"note": {
+						"en": "Unstressed е sounds close to и: [sʲistrá].",
+						"de": "Unbetontes е klingt fast wie и: [sʲistrá]."
+					}
+				},
+				{
+					"text": "сын",
+					"stressed": "сын",
+					"roman": "syn",
+					"gloss": {
+						"en": "son",
+						"de": "Sohn"
+					}
+				},
+				{
+					"text": "дочь",
+					"stressed": "дочь",
+					"roman": "doch'",
+					"gloss": {
+						"en": "daughter",
+						"de": "Tochter"
+					},
+					"note": {
+						"en": "After ч, ь changes nothing in the sound; it is only spelling.",
+						"de": "Nach ч ändert ь nichts am Klang; man schreibt es nur. Die Umschrift ch steht hier für tsch, nicht für ch wie in doch: [dotsch]."
+					}
+				},
+				{
+					"text": "дети",
+					"stressed": "де́ти",
+					"roman": "déti",
+					"gloss": {
+						"en": "children",
+						"de": "Kinder"
+					}
+				},
+				{
+					"text": "семья",
+					"stressed": "семья́",
+					"roman": "sem'yá",
+					"gloss": {
+						"en": "family",
+						"de": "Familie"
+					},
+					"note": {
+						"en": "Here ь softens м and adds a y sound before я: [sʲimʲyá].",
+						"de": "Hier macht ь das м weich, und vor я kommt ein j: [sʲimʲjá]."
+					}
+				},
+				{
+					"text": "жена",
+					"stressed": "жена́",
+					"roman": "zhená",
+					"gloss": {
+						"en": "wife",
+						"de": "Frau, Ehefrau"
+					},
+					"note": {
+						"en": "Unstressed е after ж (always hard) sounds like ы: [zhɨná].",
+						"de": "Unbetontes е nach ж (immer hart) klingt wie ы: [zhɨná]."
+					}
+				},
+				{
+					"text": "муж",
+					"stressed": "муж",
+					"roman": "muzh",
+					"gloss": {
+						"en": "husband",
+						"de": "Mann, Ehemann"
+					},
+					"note": {
+						"en": "At the end of a word ж sounds like ш: [mush].",
+						"de": "Am Wortende klingt ж wie ш: [musch]."
+					}
+				},
+				{
+					"text": "цирк",
+					"stressed": "цирк",
+					"roman": "tsirk",
+					"gloss": {
+						"en": "circus",
+						"de": "Zirkus"
+					},
+					"note": {
+						"en": "ц is always hard, so и after it sounds like ы: [tsɨrk].",
+						"de": "ц ist immer hart, deshalb klingt и danach wie ы: [tsɨrk]."
+					}
+				},
+				{
+					"text": "центр",
+					"stressed": "центр",
+					"roman": "tsentr",
+					"gloss": {
+						"en": "centre",
+						"de": "Zentrum"
+					}
+				},
+				{
+					"text": "ключ",
+					"stressed": "ключ",
+					"roman": "klyuch",
+					"gloss": {
+						"en": "key",
+						"de": "Schlüssel"
+					},
+					"note": {
+						"en": "ю makes л soft: [klʲuch].",
+						"de": "ю macht л weich: [klʲutsch]."
+					}
+				},
+				{
+					"text": "этаж",
+					"stressed": "эта́ж",
+					"roman": "etázh",
+					"gloss": {
+						"en": "floor, storey",
+						"de": "Stockwerk, Etage"
+					},
+					"note": {
+						"en": "Unstressed э sounds close to и, and the final ж like ш: [itásh].",
+						"de": "Unbetontes э klingt fast wie и, das ж am Ende wie ш: [itásch]."
+					}
+				},
+				{
+					"text": "юг",
+					"stressed": "юг",
+					"roman": "yug",
+					"gloss": {
+						"en": "south",
+						"de": "Süden"
+					},
+					"note": {
+						"en": "At the end of a word г sounds like к: [yuk].",
+						"de": "Am Wortende klingt г wie к: [juk]."
+					}
+				},
+				{
+					"text": "ёлка",
+					"stressed": "ёлка",
+					"roman": "yólka",
+					"gloss": {
+						"en": "New Year tree (Christmas tree); spruce",
+						"de": "Neujahrsbaum (Weihnachtsbaum); Fichte"
+					},
+					"note": {
+						"en": "ё is always stressed, so it needs no stress mark in Cyrillic.",
+						"de": "ё ist immer betont und braucht im Kyrillischen kein Betonungszeichen."
+					}
+				},
+				{
+					"text": "ещё",
+					"stressed": "ещё",
+					"roman": "yeshchyó",
+					"gloss": {
+						"en": "still; more",
+						"de": "noch"
+					},
+					"note": {
+						"en": "ё is always stressed, so it needs no stress mark in Cyrillic. The е sounds like [yi]; after щ, yo is just o, with no y sound.",
+						"de": "ё ist immer betont und braucht im Kyrillischen kein Betonungszeichen. Das е klingt wie [ji]; nach щ ist yo nur o, ohne j."
+					}
+				},
+				{
+					"text": "сегодня",
+					"stressed": "сего́дня",
+					"roman": "segódnya",
+					"gloss": {
+						"en": "today",
+						"de": "heute"
+					},
+					"note": {
+						"en": "г here sounds like в: [sʲivódnʲə].",
+						"de": "г klingt hier wie в: [sʲiwódnʲə]."
+					}
+				},
+				{
+					"text": "день",
+					"stressed": "день",
+					"roman": "den'",
+					"gloss": {
+						"en": "day",
+						"de": "Tag"
+					}
+				},
+				{
+					"text": "мёд",
+					"stressed": "мёд",
+					"roman": "myod",
+					"gloss": {
+						"en": "honey",
+						"de": "Honig"
+					},
+					"note": {
+						"en": "ё softens м, and the final д sounds like т: [mʲot].",
+						"de": "ё macht м weich, und das д am Ende klingt wie т: [mʲot]."
+					}
+				},
+				{
+					"text": "зима",
+					"stressed": "зима́",
+					"roman": "zimá",
+					"gloss": {
+						"en": "winter",
+						"de": "Winter"
+					}
+				},
+				{
+					"text": "лето",
+					"stressed": "ле́то",
+					"roman": "léto",
+					"gloss": {
+						"en": "summer",
+						"de": "Sommer"
+					}
+				},
+				{
+					"text": "море",
+					"stressed": "мо́ре",
+					"roman": "móre",
+					"gloss": {
+						"en": "sea",
+						"de": "Meer"
+					}
+				},
+				{
+					"text": "река",
+					"stressed": "река́",
+					"roman": "reká",
+					"gloss": {
+						"en": "river",
+						"de": "Fluss"
+					},
+					"note": {
+						"en": "Unstressed е sounds close to и: [rʲiká].",
+						"de": "Unbetontes е klingt fast wie и: [rʲiká]."
+					}
 				},
 				{
 					"text": "снег",
+					"stressed": "снег",
 					"roman": "sneg",
-					"gloss": "snow"
+					"gloss": {
+						"en": "snow",
+						"de": "Schnee"
+					},
+					"note": {
+						"en": "At the end of a word г sounds like к: [snʲek].",
+						"de": "Am Wortende klingt г wie к: [snʲek]."
+					}
+				},
+				{
+					"text": "подъезд",
+					"stressed": "подъе́зд",
+					"roman": "pod\"yézd",
+					"gloss": {
+						"en": "entrance, stairwell (of a block of flats)",
+						"de": "Hauseingang, Treppenhaus"
+					},
+					"note": {
+						"en": "ъ keeps д hard and starts е with a y sound; the final зд sounds like ст: [padyést].",
+						"de": "ъ hält д hart, und е beginnt mit j; das зд am Ende klingt wie ст: [padjést]."
+					}
+				}
+			],
+			"syllables": [
+				{
+					"text": "ма",
+					"roman": "ma",
+					"pair": "мя"
+				},
+				{
+					"text": "мя",
+					"roman": "mʲa",
+					"pair": "ма"
+				},
+				{
+					"text": "мо",
+					"roman": "mo",
+					"pair": "мё"
+				},
+				{
+					"text": "мё",
+					"roman": "mʲo",
+					"pair": "мо"
+				},
+				{
+					"text": "му",
+					"roman": "mu",
+					"pair": "мю"
+				},
+				{
+					"text": "мю",
+					"roman": "mʲu",
+					"pair": "му"
+				},
+				{
+					"text": "мэ",
+					"roman": "me",
+					"pair": "ме"
+				},
+				{
+					"text": "ме",
+					"roman": "mʲe",
+					"pair": "мэ"
+				},
+				{
+					"text": "на",
+					"roman": "na",
+					"pair": "ня"
+				},
+				{
+					"text": "ня",
+					"roman": "nʲa",
+					"pair": "на"
+				},
+				{
+					"text": "но",
+					"roman": "no",
+					"pair": "нё"
+				},
+				{
+					"text": "нё",
+					"roman": "nʲo",
+					"pair": "но"
+				},
+				{
+					"text": "ну",
+					"roman": "nu",
+					"pair": "ню"
+				},
+				{
+					"text": "ню",
+					"roman": "nʲu",
+					"pair": "ну"
+				},
+				{
+					"text": "ны",
+					"roman": "nɨ",
+					"pair": "ни"
+				},
+				{
+					"text": "ни",
+					"roman": "nʲi",
+					"pair": "ны"
+				},
+				{
+					"text": "ла",
+					"roman": "la",
+					"pair": "ля"
+				},
+				{
+					"text": "ля",
+					"roman": "lʲa",
+					"pair": "ла"
+				},
+				{
+					"text": "лу",
+					"roman": "lu",
+					"pair": "лю"
+				},
+				{
+					"text": "лю",
+					"roman": "lʲu",
+					"pair": "лу"
+				},
+				{
+					"text": "лы",
+					"roman": "lɨ",
+					"pair": "ли"
+				},
+				{
+					"text": "ли",
+					"roman": "lʲi",
+					"pair": "лы"
+				},
+				{
+					"text": "та",
+					"roman": "ta",
+					"pair": "тя"
+				},
+				{
+					"text": "тя",
+					"roman": "tʲa",
+					"pair": "та"
+				},
+				{
+					"text": "ды",
+					"roman": "dɨ",
+					"pair": "ди"
+				},
+				{
+					"text": "ди",
+					"roman": "dʲi",
+					"pair": "ды"
+				},
+				{
+					"text": "бы",
+					"roman": "bɨ",
+					"pair": "би"
+				},
+				{
+					"text": "би",
+					"roman": "bʲi",
+					"pair": "бы"
+				},
+				{
+					"text": "сы",
+					"roman": "sɨ",
+					"pair": "си"
+				},
+				{
+					"text": "си",
+					"roman": "sʲi",
+					"pair": "сы"
+				},
+				{
+					"text": "ры",
+					"roman": "rɨ",
+					"pair": "ри"
+				},
+				{
+					"text": "ри",
+					"roman": "rʲi",
+					"pair": "ры"
+				}
+			],
+			"rules": [
+				{
+					"id": "latin",
+					"title": {
+						"en": "Latin letters",
+						"de": "Umschrift"
+					},
+					"text": {
+						"en": "Consonant letters follow English: kh is ch in Scottish loch, zh is s in pleasure, ts as in cats, shch is a long soft sh. Vowels are read as in the chart, never as in English spelling: a as in father, e as in met, i as in meet, o as in more, u as oo in boot, never as in bus (муж [mush], авто́бус [aftóbus]). y is y in yes. Right after a consonant, ya, yo and yu only show that the consonant is soft (myáso); e and i make it soft too (net, déti), except after zh, sh and ts, which stay hard (zhená, tsirk); and y on its own is ы (ty, syr; written ɨ in the chart, the syllables and [brackets]). ' stands for ь, \" for ъ. In the syllables and in [brackets], ʲ marks a soft consonant (not an extra y): in the syllables, me is the hard мэ and mʲe the soft ме. In [brackets], ə is the weak a in about, and the accent marks the stress.",
+						"de": "Die Umschrift folgt dem Englischen: v = w, z = stimmhaftes s (nie wie deutsches z), s = immer stimmloses s wie ss, auch am Wortanfang (sok, syn: nie wie in Sonne) und vor t und p (stol, spasíbo: wie st und sp in Last und Wespe, nie scht oder schp wie in Stuhl), ts = deutsches z, zh = g in Etage, kh = ch in Bach, ch = tsch, sh = sch, shch = langes weiches sch. y = j. Direkt nach einem Konsonanten zeigen ya, yo und yu nur, dass er weich ist (myáso); auch e und i machen ihn weich (net, déti), außer nach zh, sh und ts, die hart bleiben (zhená, tsirk); und y allein ist ы (ty, syr; in der Tabelle, in Silben und in [Klammern] ɨ). ' steht für ь, \" für ъ. In den Silben und in [Klammern] zeigt ʲ einen weichen Konsonanten (kein eigenes j): in den Silben ist me das harte мэ, mʲe das weiche ме. In [Klammern] stehen dieselben Zeichen, aber eingedeutscht: j statt y, w statt v, sch statt sh, tsch statt ch; z, s, zh, kh und ts bleiben. ə = schwaches e wie in bitte, der Akzent zeigt die Betonung."
+					},
+					"examples": [
+						"хлеб",
+						"жена́",
+						"цирк",
+						"чай",
+						"стол"
+					]
+				},
+				{
+					"id": "stress",
+					"title": {
+						"en": "Stress",
+						"de": "Betonung"
+					},
+					"text": {
+						"en": "Every word of more than one syllable has one stressed syllable, and it can be any of them. Books for learners mark it with an accent (молоко́); ordinary print does not, so learn each word with its stress.",
+						"de": "Jedes Wort mit mehr als einer Silbe hat eine betonte Silbe, und das kann jede sein. Lehrbücher markieren sie mit einem Betonungszeichen (молоко́); in normalen Texten fehlt es, also lerne jedes Wort mit seiner Betonung."
+					},
+					"examples": [
+						"молоко́",
+						"го́род",
+						"рука́",
+						"ру́чка"
+					]
+				},
+				{
+					"id": "reduction",
+					"title": {
+						"en": "Unstressed о and а",
+						"de": "Unbetontes о und а"
+					},
+					"text": {
+						"en": "Only a stressed о sounds like o. Unstressed о and а sound the same: like а right before the stress and at the start of a word (вода́ [vadá], окно́ [aknó]), and like a weak [ə] everywhere else (молоко́ [məlakó], го́род [górət]).",
+						"de": "Nur ein betontes о klingt wie o. Unbetontes о und а klingen gleich: direkt vor der Betonung und am Wortanfang wie а (вода́ [wadá], окно́ [aknó]), sonst wie ein schwaches [ə], das e in bitte: молоко́ [məlakó], го́род [górət]."
+					},
+					"examples": [
+						"вода́",
+						"окно́",
+						"молоко́",
+						"го́род"
+					]
+				},
+				{
+					"id": "reduction-e",
+					"title": {
+						"en": "Unstressed е and я",
+						"de": "Unbetontes е und я"
+					},
+					"text": {
+						"en": "Before the stress, е and я sound close to и: река́ [rʲiká], язы́к [yizɨ́k]. At the end of a word, unstressed я is a weak [ə]: сего́дня [sʲivódnʲə].",
+						"de": "Vor der Betonung klingen е und я fast wie и: река́ [rʲiká], язы́к [jizɨ́k]. Am Wortende ist unbetontes я ein schwaches [ə]: сего́дня [sʲiwódnʲə]."
+					},
+					"examples": [
+						"река́",
+						"сестра́",
+						"язы́к",
+						"сего́дня"
+					]
+				},
+				{
+					"id": "yo",
+					"title": {
+						"en": "The letter ё",
+						"de": "Der Buchstabe ё"
+					},
+					"text": {
+						"en": "ё is always stressed. Ordinary print often writes it as е (еще for ещё); books for learners keep the dots. Sometimes they matter: все (everyone), всё (everything).",
+						"de": "ё ist immer betont. Im normalen Druck steht oft е dafür (еще für ещё); Lehrbücher setzen die Punkte. Manchmal zählen sie: все (alle), всё (alles)."
+					},
+					"examples": [
+						"ёлка",
+						"ещё",
+						"всё"
+					]
+				},
+				{
+					"id": "soft",
+					"title": {
+						"en": "Hard and soft consonants",
+						"de": "Harte und weiche Konsonanten"
+					},
+					"text": {
+						"en": "Most consonants have a hard and a soft form. The letter after a consonant shows which: а, о, у, ы, э follow a hard one; я, ё, ю, и, е follow a soft one (ма and мя, мы and ми); ь after a consonant also makes it soft (мать). A soft consonant is said with the middle of the tongue raised, as if saying y at the same time, not after it. Some consonants never change: see “Always hard, always soft”.",
+						"de": "Die meisten Konsonanten haben eine harte und eine weiche Form. Der Buchstabe danach zeigt, welche: vor а, о, у, ы, э steht ein harter Konsonant, vor я, ё, ю, и, е ein weicher (ма und мя, мы und ми); auch ь nach einem Konsonanten macht ihn weich (мать). Einen weichen Konsonanten spricht man mit angehobener Zungenmitte, als spräche man gleichzeitig ein j, nicht danach. Manche Konsonanten ändern sich nie: siehe „Immer hart, immer weich“."
+					},
+					"examples": [
+						"мать",
+						"мя́со",
+						"сын",
+						"си́ний"
+					]
+				},
+				{
+					"id": "soft-sign",
+					"title": {
+						"en": "The soft sign ь",
+						"de": "Das Weichheitszeichen ь"
+					},
+					"text": {
+						"en": "ь has no sound of its own. It softens the consonant before it (день, дверь), and before я, ё, ю, е or и it also separates, so a y sound follows (семья́ [sʲimʲyá]).",
+						"de": "ь hat keinen eigenen Laut. Es macht den Konsonanten davor weich (день, дверь), und vor я, ё, ю, е oder и trennt es auch, sodass ein j folgt (семья́ [sʲimʲjá])."
+					},
+					"examples": [
+						"день",
+						"дверь",
+						"соль",
+						"семья́"
+					]
+				},
+				{
+					"id": "hard-sign",
+					"title": {
+						"en": "The hard sign ъ",
+						"de": "Das Härtezeichen ъ"
+					},
+					"text": {
+						"en": "ъ has no sound of its own. It stands between a prefix and я, е, ё or ю, and shows that they start with a y sound (подъе́зд [padyést]). It is rare.",
+						"de": "ъ hat keinen eigenen Laut. Es steht zwischen einer Vorsilbe und я, е, ё oder ю und zeigt, dass diese mit j beginnen (подъе́зд [padjést]). Es ist selten."
+					},
+					"examples": [
+						"подъе́зд",
+						"съесть",
+						"объясни́ть"
+					]
+				},
+				{
+					"id": "always",
+					"title": {
+						"en": "Always hard, always soft",
+						"de": "Immer hart, immer weich"
+					},
+					"text": {
+						"en": "ж, ш and ц are always hard: жи, ши and ци are said [zhɨ], [shɨ], [tsɨ], and unstressed е after them sounds like ы (жена́ [zhɨná]). ч, щ and й are always soft.",
+						"de": "ж, ш und ц sind immer hart: жи, ши und ци spricht man [zhɨ], [schɨ], [tsɨ], und unbetontes е danach klingt wie ы (жена́ [zhɨná]). ч, щ und й sind immer weich."
+					},
+					"examples": [
+						"жить",
+						"маши́на",
+						"цирк",
+						"чай"
+					]
+				},
+				{
+					"id": "devoicing",
+					"title": {
+						"en": "Voiced consonants at the end",
+						"de": "Stimmhafte Konsonanten am Ende"
+					},
+					"text": {
+						"en": "At the end of a word, б, в, г, д, ж and з sound like п, ф, к, т, ш and с: хлеб [khlʲep], друг [druk], муж [mush]. The same happens before any voiceless consonant: авто́бус [aftóbus].",
+						"de": "Am Wortende klingen б, в, г, д, ж und з wie п, ф, к, т, ш und с: хлеб [khlʲep], друг [druk], муж [musch]. Dasselbe passiert vor jedem stimmlosen Konsonanten: авто́бус [aftóbus]. Das kennst du aus dem Deutschen: Tag, Hund."
+					},
+					"examples": [
+						"хлеб",
+						"друг",
+						"муж",
+						"го́род",
+						"авто́бус"
+					]
+				},
+				{
+					"id": "ogo",
+					"title": {
+						"en": "г said as в",
+						"de": "г gesprochen als в"
+					},
+					"text": {
+						"en": "In the ending -ого/-его of words like его́ and ничего́, and in сего́дня, г is said as в: его́ [yivó], сего́дня [sʲivódnʲə]. Not in every -ого: мно́го [mnógə] keeps its g.",
+						"de": "In der Endung -ого/-его von Wörtern wie его́ und ничего́ und in сего́дня spricht man г wie в: его́ [jiwó], сего́дня [sʲiwódnʲə]. Nicht in jedem -ого: мно́го [mnógə] behält sein g."
+					},
+					"examples": [
+						"его́",
+						"сего́дня",
+						"ничего́",
+						"мно́го"
+					]
 				}
 			]
 		}

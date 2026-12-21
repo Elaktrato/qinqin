@@ -12,8 +12,9 @@ import (
 )
 
 // The issue's words (#345) on the shipped CC-CEDICT and JMdict, imported
-// with the real importer: the first unit is an everyday meaning, and every
-// slang, vulgar or derogatory line is folded behind it.
+// with the real importer: the first unit is an everyday meaning, every
+// vulgar or derogatory line is folded behind it, and slang keeps its place,
+// unfolded (owner, 2026-12-21, #789).
 func TestDisplaySensesOnTheShippedDictionaries(t *testing.T) {
 	sqlDB := dbtest.Open(t)
 	realdict.Import(t, sqlDB, "zh", "鸡", "鸭子", "黄色", "草", "鸟", "干")
@@ -24,16 +25,17 @@ func TestDisplaySensesOnTheShippedDictionaries(t *testing.T) {
 		language, kind, form string
 		first                string   // the first gloss shown
 		folded               []string // each is a gloss of a folded unit
+		slang                []string // each is a gloss shown unfolded
 	}{
-		{"zh", "character", "鸡", "fowl", []string{"(slang) prostitute"}},
-		{"zh", "word", "鸭子", "duck (CL:隻|只[zhi1])", []string{"(slang) male prostitute"}},
-		{"zh", "word", "黄色", "yellow", []string{"vulgar; lewd; pornographic"}},
-		{"zh", "character", "草", "", []string{"variant of 肏[cao4]"}},
-		{"zh", "character", "鸟", "", []string{"penis"}},
-		{"zh", "character", "干", "", []string{"to fuck (vulgar)", "to kill (slang)"}},
-		{"ja", "word", "犬", "dog (Canis (lupus) familiaris)", []string{"squealer", "asshole"}},
-		{"ja", "word", "猫", "cat (esp. the domestic cat, Felis catus)", []string{"bottom (submissive partner of a homosexual relationship)"}},
-		{"ja", "word", "山", "mountain", []string{"(criminal) case"}},
+		{"zh", "character", "鸡", "fowl", []string{"(slang) prostitute"}, nil},
+		{"zh", "word", "鸭子", "duck (CL:隻|只[zhi1])", []string{"(slang) male prostitute"}, nil},
+		{"zh", "word", "黄色", "yellow", []string{"vulgar; lewd; pornographic"}, nil},
+		{"zh", "character", "草", "", []string{"variant of 肏[cao4]"}, nil},
+		{"zh", "character", "鸟", "", []string{"penis"}, nil},
+		{"zh", "character", "干", "", []string{"to fuck (vulgar)"}, []string{"to kill (slang)"}},
+		{"ja", "word", "犬", "dog (Canis (lupus) familiaris)", []string{"squealer", "asshole"}, nil},
+		{"ja", "word", "猫", "cat (esp. the domestic cat, Felis catus)", nil, []string{"bottom (submissive partner of a homosexual relationship)"}},
+		{"ja", "word", "山", "mountain", nil, []string{"(criminal) case"}},
 	} {
 		e, err := store.Best(ctx, c.language, c.kind, c.form)
 		if err != nil {
@@ -59,8 +61,13 @@ func TestDisplaySensesOnTheShippedDictionaries(t *testing.T) {
 				t.Errorf("%s: %q is not folded (shown %q)", c.form, g, shown)
 			}
 		}
+		for _, g := range c.slang {
+			if !slices.Contains(shown, g) {
+				t.Errorf("%s: slang %q is not shown in place (folded %q)", c.form, g, folded)
+			}
+		}
 		for _, g := range shown {
-			if strings.Contains(strings.ToLower(g), "slang") || strings.Contains(g, "vulgar") || strings.Contains(g, "prostitute") || strings.Contains(g, "肏") {
+			if strings.Contains(g, "vulgar") || strings.Contains(g, "prostitute") || strings.Contains(g, "肏") {
 				t.Errorf("%s: %q is shown unfolded", c.form, g)
 			}
 		}

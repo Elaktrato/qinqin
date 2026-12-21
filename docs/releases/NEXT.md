@@ -28,12 +28,25 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
+  words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
+  (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
+  end of a word, and an **Italic** mode for the letters whose italic or handwritten form looks different (т looks like
+  m, и like u), drawn in PT Serif Italic and the school cursive Marck Script.
+  Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
+  as native Russian teachers, not yet by a person (#711).
 - **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
   device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
   Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
   are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
   Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
   stress mark beside some letters.
+- **An IPA font (#739).** Pronunciations in IPA (German, European Portuguese, every language whose dictionary gives
+  them) are set in a font that has every IPA letter and places the marks over and under them: the word's header, the
+  readings on cards, and the IPA lines of grammar examples. Until now they fell back to the device's font letter by
+  letter. The font pack (qinqin IPA, a subset of Noto Sans, SIL OFL 1.1, about 230 KB) is bundled and installed on the
+  next start, like the reading fonts; an administrator can uninstall it under Server admin → Packs. It is used whatever
+  font you chose for Latin text.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
@@ -43,6 +56,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
   app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
   published as pre-releases, and both APK files must be attached under their usual names.
+- **Rude meanings last, slang in place (#789).** Vulgar, derogatory and slur meanings are recognised in German as well
+  as English ("vulgär", "abwertend", "diskriminierend", "(ethnic slur)" …): they come last, marked, folded on cards;
+  slurs get their own, stronger tag ("slur"). The "Show more meanings" button now says what it hides ("· vulgar").
+  Slang and colloquial meanings, and German "salopp" and "derb", now count as normal meanings: they keep their place
+  and their label. A qualified label ("sometimes derogatory") no longer folds a meaning. Searching by a meaning lists
+  the words found only by a rude meaning after all the others, tagged, with the meaning they were found by.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -73,6 +92,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
+  lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
+  verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
+  a contraction and its parts (*do*: *de* and *o*), and a verb with its pronouns joined by hyphens, as European
+  Portuguese writes them (*chama-se*, *fazê-lo*, *dão-no*, *dar-lhe-ei*): the verb first, then the pronoun. The clitic
+  rules (`pt-lemma`) come with the server. Typed answers on Portuguese cards count another form of the same word as
+  another word (*mantém* for *mantêm* is wrong), and more pairs whose accent makes another word (*crítica*/*critica*,
+  *início*/*inicio*); they accept *forma* for *fôrma*, *demos* for *dêmos* and *sentamo-nos* for *sentámo-nos* with a
+  correction, a missing or extra hyphen or space (*cor de rosa* for *cor-de-rosa*, unless that makes another word), and
+  take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
+  *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
+  instant; filled only by a Portuguese form index).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -82,6 +113,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
+  words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
+  places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
+  (ко́шка) first, then the stressed word with the picture as a hint, then the normal card; the back shows the meaning of
+  your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
+  by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -491,6 +529,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Imported decks show on the deck list at once (#806).** A deck imported from Anki could stay missing from the deck
   list until the page was reloaded, when the app's own refresh ran in the same second as the import. The app now keeps
   refreshing until it has read past the moment of the import.
+
+- **A large Anki import or restore shows up everywhere at once (#806).** An import or a restore that wrote for more
+  than 30 seconds could commit cards, decks and reviews after an open tab or device had already synced past them,
+  so that tab did not show them until its next full sync (within about 5 minutes, or on a reload or sign-in).
+  Nothing was lost on the server. Syncs that run while such a write is in progress now wait for it. If imported or
+  restored cards seem missing on a device, reload the page or sign out and in again: that syncs everything anew.
 
 ## Security
 

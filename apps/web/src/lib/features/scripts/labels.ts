@@ -1,6 +1,7 @@
 // The words of the trainer's ids: catalogue text for each writing system, chart group and mode.
 
 import { labelRecord } from '#lib/i18n/index.ts';
+import type { KeyOrder } from '#lib/languages/screenKeyboard.ts';
 import type { Mode, SystemId } from './types';
 
 export const systemLabel = (id: string): string => (Object.hasOwn(SYSTEMS, id) ? SYSTEMS[id as SystemId] : id);
@@ -9,6 +10,7 @@ export const modeLabel = (m: Mode): string => MODES[m];
 export const modeHint = (m: Mode): string => MODE_HINTS[m];
 export const keyboardNote = (id: string): string => (Object.hasOwn(KEYBOARD, id) ? KEYBOARD[id as SystemId] : '');
 export const promptLabel = (m: Mode): string => PROMPTS[m];
+export const layoutLabel = (l: KeyOrder): string => LAYOUTS[l];
 
 const SYSTEMS = labelRecord({
 	hiragana: 'scripts.system.hiragana',
@@ -39,7 +41,8 @@ const MODES = labelRecord({
 	recall: 'scripts.mode.recall',
 	read: 'scripts.mode.read',
 	type: 'scripts.mode.type',
-	write: 'scripts.mode.write'
+	write: 'scripts.mode.write',
+	forms: 'scripts.mode.forms'
 } as const);
 
 const MODE_HINTS = labelRecord({
@@ -47,7 +50,8 @@ const MODE_HINTS = labelRecord({
 	recall: 'scripts.mode.recallHint',
 	read: 'scripts.mode.readHint',
 	type: 'scripts.mode.typeHint',
-	write: 'scripts.mode.writeHint'
+	write: 'scripts.mode.writeHint',
+	forms: 'scripts.mode.formsHint'
 } as const);
 
 const PROMPTS = labelRecord({
@@ -55,7 +59,13 @@ const PROMPTS = labelRecord({
 	recall: 'scripts.run.prompt.recall',
 	read: 'scripts.run.prompt.read',
 	type: 'scripts.run.prompt.type',
-	write: 'scripts.run.prompt.write'
+	write: 'scripts.run.prompt.write',
+	forms: 'scripts.run.prompt.forms'
+} as const);
+
+const LAYOUTS = labelRecord({
+	standard: 'scripts.run.layout.standard',
+	phonetic: 'scripts.run.layout.phonetic'
 } as const);
 
 const KEYBOARD = labelRecord({

@@ -896,6 +896,10 @@
 		"access": "public"
 	},
 	{
+		"pattern": "GET /api/lemma-forms/others",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/lemma-packs",
 		"access": "public"
 	},

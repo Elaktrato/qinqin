@@ -5,6 +5,74 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian Starter mode: stages, keyed set words and German review glosses (contract 244)
+
+- **Starter stages for Russian** (`starter/stages.json`, #724): the profile `ru` with thresholds `[0, 2, 4]` and final
+  stage 3: the stressed word (the entry's `stress` reading) with the picture on the front, then with the picture as a
+  hint, then the normal card; no romanisation stage. `starterProfile` gives `ru` for a Russian workspace, so the
+  Starter offer, the Settings section and the Starter deck `d-starter-ru` appear there. Five Russian histories.
+- **Set words name their entry key** (`starter/set.json`): a word may carry `key` (the dictionary's entry key, a
+  ru-words key such as `ко́шка|noun`), resolved first, then the form and reading; and `glossDe`, a German review gloss
+  beside the English `gloss` (neither is shown or stored). A key or gloss over 100 bytes, or one key twice, is refused.
+  The answers of `GET /api/starter-sets` and `GET /api/starter-sets/{id}` are unchanged; `starter-ru` is a new set.
+
+## Portuguese word forms and clitics (contract 243)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the rules' reasons name become part entries after the verb, in the
+  order they stand in the word. Ranking key **parts last** after matched length, parts in their probes' order; a part
+  alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the form index joins `others` through the new route
+  `GET /api/lemma-forms/others` (`{others, known}`: every other form of the answer's own word; forms of words among the
+  5,000 most frequent of a decontaminated frequency pack, none yet; whether the answer written as one word is a form);
+  the optional accents fôrma and dêmos work as -ámos, also before a hyphen (sentámo-nos); a new slip `hyphen` (the
+  answer with hyphens and spaces ignored: cor de rosa for cor-de-rosa); spellings with the hyphens the 1990 agreement
+  dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
+  contra-regra, pára-quedas).
+
+## The IPA face (contract 242)
+
+- **Font packs** (`fonts/README.md`, "The IPA face"; fixtures `faces-valid.json`, `faces-invalid.json`): a new face `ipa`
+  that takes only the script `Latn` (`bad-script` with any other); `GET /api/fonts` lists it after `hand`. A server
+  installs its bundled IPA pack (`noto-sans-ipa`) on its own, like the reading faces.
+- **IPA readings** (readings of type `ipa`, any language) are set in the installed `ipa`/`Latn` face, whatever the
+  Latin reading font; the web tags them `<language>-fonipa` (`pt-PT-fonipa`, `de-fonipa`), and so does an example's
+  IPA reading line in a grammar lesson (a transcription between slashes or brackets).
+
+## Learning Cyrillic: the Italic mode (contract 241)
+
+- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
+  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
+  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+
+## Rude meanings: German labels, slurs, slang in place, search ranks them last (contract 240)
+
+- **Sense display rule** (`senses/display.json` version 2, `senses/README.md` "Marks", #789): a new mark `slur`,
+  the strongest (`slur`, `vulg`, `derog`). Labels are read from the notes at a gloss's start or end only, by word, in
+  English and German (new member `labelWords`: slur, vulg and derog words, words that are no labels, qualifiers,
+  negations, diminutives, euphemisms): "(vulgär)", "(obscene)", "(ethnic slur)", "(abwertend)" now fold; "(sometimes
+  derog.)", "(non-derogatory)", "(pejorative, diminutive)" and a note in the middle of a gloss do not. A label decides
+  over the explicit words ("obscene" left them); a euphemism keeps them off. New member `glossMarks`: the label audit,
+  one gloss and the mark it gives per line.
+- **Slang is a normal meaning** (owner, 2026-12-21): a gloss noted "(slang)" stays in its unit, in place, unfolded;
+  a JMdict `sl`, `net-sl` or `m-sl` sense stays in place too, its unit marked `sl` (a chip), never folded, and it may
+  be a list's one gloss. Before, both were sensitive, folded and last. `sl` is no longer a sensitive mark. German
+  "derb" and "salopp" are register labels like it.
+- **The fold names what it hides**: a card's "Show n more meanings" and the popup's "Show more senses" add the
+  strongest mark of the folded units ("· vulgar").
+- **Search from a meaning** (`dictionary/search.json` version 2, new member `searchMeaning`; `offline/search.json`
+  version 2): `GET /api/search` and the device's search rank the gloss hits found only by rude meanings after the
+  others, with a new hit member `mark` (`slur`, `vulg` or `derog`) and, as `glosses`, the rude glosses that matched. A
+  case hit in `offline/search.json` may be `[entryId, source, mark]`.
+
 ## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
 
 - **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and

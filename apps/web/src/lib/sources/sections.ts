@@ -254,7 +254,8 @@ export function themesSection(
  * are renamed modified versions under the OFL). A Latin reading font pack
  * (#234, script Latn) is its authors' files unmodified: no such line, and
  * `latinPacks` adds the page's note about them. A Cyrillic pack (#713) has no
- * such line either (its own notice says what it is) and counts as Russian. Shown while a pack is
+ * such line either (its own notice says what it is) and counts as Russian. The IPA pack (#739, script Latn) is a
+ * modified version, so it has the line, and no language. Shown while a pack is
  * installed, or on a load error.
  */
 export function fontsSection(
@@ -266,12 +267,14 @@ export function fontsSection(
 		const scripts = scriptsOf(packId);
 		return scripts.length > 0 && scripts.every((s) => s === script);
 	};
-	const latin = (packId: string) => only(packId, 'Latn');
+	// The IPA face (#739) is Latin too, but a modified version (subset, renamed) of no one language.
+	const latin = (packId: string) =>
+		only(packId, 'Latn') && list.faces.every((f) => f.packId !== packId || f.face !== 'ipa');
 	// The Cyrillic packs (#713) are their authors' files too (compressed to WOFF2, nothing else changed).
 	const cyrillic = (packId: string) => only(packId, 'Cyrl');
 	const language = (packId: string) => {
 		const scripts = scriptsOf(packId);
-		if (scripts.length === 0 || latin(packId)) return '';
+		if (scripts.length === 0 || only(packId, 'Latn')) return '';
 		if (cyrillic(packId)) return 'ru';
 		if (scripts.includes('Cyrl')) return '';
 		return scripts.every((s) => s === 'Jpan') ? 'ja' : scripts.every((s) => s !== 'Jpan') ? 'zh' : '';

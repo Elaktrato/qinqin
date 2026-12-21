@@ -94,14 +94,14 @@ and say if you changed it. The same credit line is used on the Sources page.
 ### The script charts and the Starter word lists: CC BY 4.0
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
-`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`
-and `starter-ja.json`, #214) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
+`starter-ja.json` and `starter-ru.json`, #214, #724) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -155,7 +155,7 @@ pitch accents, the KanjiVG components and the historical character forms, #421) 
 `manifest.json`, `LICENSE` and `ATTRIBUTION.md` inside the zip, as the packs in git do. `make data` and the image build download them; their licences are the ones
 below and in `docs/sources.md`, unchanged by where they are stored.
 
-### The bundled font packs: SIL OFL 1.1, unmodified
+### The bundled font packs: SIL OFL 1.1
 
 The reading fonts in `plugins/data` (Atkinson Hyperlegible and OpenDyslexic for Latin text, #234; PT Sans, PT Serif
 and Marck Script for Cyrillic text, #713) are under the SIL Open Font License 1.1, whose text each pack carries as
@@ -163,6 +163,11 @@ and Marck Script for Cyrillic text, #713) are under the SIL Open Font License 1.
 WOFF2 files byte for byte, the Cyrillic packs their authors' TTF files compressed to WOFF2 with nothing else changed
 (OFL-FAQ 2.2), so they keep their names, Reserved Font Names included. The copyright notices and pinned commits are in
 `docs/sources.md` ("Reading fonts (Latin)", "Cyrillic fonts").
+
+The IPA font pack `noto-sans-ipa` (#739) is the one modified version among them: Noto Sans (SIL OFL 1.1, "Copyright
+2022 The Noto Project Authors", no Reserved Font Name) subset to the code points of IPA transcriptions, its width axis
+fixed, and renamed `qinqin IPA`, as the OFL asks of a modified version; the pack carries the upstream `OFL.txt` byte
+for byte as `LICENSE` and says what was changed in `ATTRIBUTION.md` and its notice (`docs/sources.md`, "IPA font").
 
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 

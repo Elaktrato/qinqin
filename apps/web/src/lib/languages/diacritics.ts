@@ -66,26 +66,116 @@ function bitCount(m: number): number {
 	return n;
 }
 
+/** The words that link the parts of a compound the 1990 agreement writes without hyphens (fim de semana, dia a dia). */
+const LINKERS = new Set([
+	'de',
+	'da',
+	'do',
+	'das',
+	'dos',
+	'a',
+	'à',
+	'ao',
+	'aos',
+	'e',
+	'em',
+	'no',
+	'na',
+	'com',
+	'sem',
+	'que'
+]);
+/** The forms of haver before de (hei de: AO1990 drops the hyphen of hei-de). */
+const HAVER = new Set(['hei', 'hás', 'há', 'heis', 'hão']);
+/** The prefixes ending in a vowel that the agreement joins to a word beginning with r, s or another vowel. */
+const PREFIXES = new Set([
+	'ante',
+	'anti',
+	'arqui',
+	'auto',
+	'contra',
+	'extra',
+	'infra',
+	'intra',
+	'macro',
+	'micro',
+	'mini',
+	'multi',
+	'neo',
+	'pluri',
+	'proto',
+	'pseudo',
+	'retro',
+	'semi',
+	'supra',
+	'tele',
+	'ultra',
+	'agro',
+	'aero',
+	'eletro',
+	'hidro',
+	'foto',
+	'geo',
+	'bio',
+	'radio',
+	'socio',
+	'poli',
+	'mono',
+	'co'
+]);
+
+/** Older spellings the rules of hyphenSpelling do not give (teacher review): pára- compounds, manda-chuva, sócio-económico. */
+const HYPHEN_WORDS: Readonly<Record<string, string>> = {
+	'pára-quedas': 'paraquedas',
+	'pára-quedista': 'paraquedista',
+	'pára-choques': 'para-choques',
+	'pára-brisas': 'para-brisas',
+	'pára-raios': 'para-raios',
+	'pára-lamas': 'para-lamas',
+	'manda-chuva': 'mandachuva',
+	'sócio-económico': 'socioeconómico'
+};
+
 /**
- * currentSpellings: in a language whose profile folds ao1990 (Portuguese), the current spellings a spelling from
- * before the 1990 agreement may stand for: a c or p after a vowel and before c, ç or t was silent and is no longer
- * written (acção is ação, óptimo ótimo). Each such letter dropped or kept on its own, every one dropped first, then
- * more before fewer; never s itself; at most 8. Some are no words (pacto gives pato): callers try them only when s
- * itself is not one.
+ * hyphenSpelling: the spelling the 1990 agreement gives a word it no longer hyphenates, '' for none: one of HYPHEN_WORDS
+ * (pára-quedas: paraquedas, its first letter's case kept); a compound with a
+ * linking word loses its hyphens (fim-de-semana: fim de semana), haver and de too (hei-de: hei de); a prefix ending in
+ * a vowel joins a word beginning with another vowel (auto-estrada: autoestrada) or with r or s, doubled (contra-regra:
+ * contrarregra), and co any word but one beginning with h (co-autor: coautor; co-herdeiro). The same vowel, an h or
+ * another prefix keeps it.
  */
-export function currentSpellings(language: string | null | undefined, s: string): string[] {
-	if (!folds(language, 'ao1990') || s === '') return [];
+function hyphenSpelling(s: string): string {
+	const fixed = HYPHEN_WORDS[goLower(s)];
+	if (fixed !== undefined) {
+		const first = [...s][0] ?? '';
+		return first !== goLower(first) ? first.toUpperCase() + [...fixed].slice(1).join('') : fixed;
+	}
+	const parts = s.split('-');
+	if (parts.length < 2 || parts.some((p) => p === '')) return '';
+	const lower = parts.map(goLower);
+	if (parts.length === 2 && lower[1] === 'de' && HAVER.has(lower[0])) return parts.join(' ');
+	if (parts.length >= 3 && lower.slice(1, -1).some((p) => LINKERS.has(p))) return parts.join(' ');
+	if (parts.length !== 2 || !PREFIXES.has(lower[0])) return '';
+	const first = [...stripDiacritics(lower[1])][0] ?? '';
+	const last = [...lower[0]].at(-1) ?? '';
+	if (first === 'r' || first === 's') return parts[0] + [...parts[1]][0] + parts[1];
+	if ('aeiou'.includes(first) && (first !== last || lower[0] === 'co')) return parts[0] + parts[1];
+	return '';
+}
+
+/** silentSpellings: s with its silent c and p dropped (currentSpellings' first rule), more dropped first, at most max. */
+function silentSpellings(s: string, max: number): string[] {
 	const chars = [...s];
 	const silent: number[] = [];
 	for (let i = 1; i + 1 < chars.length; i++) {
 		if (silentConsonant(chars[i - 1], chars[i], chars[i + 1])) silent.push(i);
 	}
-	if (silent.length === 0) return [];
+	if (silent.length === 0 || max <= 0) return [];
 	const n = Math.min(silent.length, MAX_CURRENT_SPELLINGS);
 	const out: string[] = [];
-	for (let dropped = n; dropped >= 1 && out.length < MAX_CURRENT_SPELLINGS; dropped--) {
+	for (let dropped = n; dropped >= 1 && out.length < max; dropped--) {
 		for (let mask = 1; mask < 1 << n; mask++) {
-			if (bitCount(mask) !== dropped || out.length === MAX_CURRENT_SPELLINGS) continue;
+			if (bitCount(mask) !== dropped || out.length === max) continue;
 			let text = '';
 			let k = 0;
 			chars.forEach((ch, i) => {
@@ -97,6 +187,25 @@ export function currentSpellings(language: string | null | undefined, s: string)
 			});
 			out.push(text);
 		}
+	}
+	return out;
+}
+
+/**
+ * currentSpellings: in a language whose profile folds ao1990 (Portuguese), the current spellings a spelling from
+ * before the 1990 agreement may stand for: a c or p after a vowel and before c, ç or t was silent and is no longer
+ * written (acção is ação, óptimo ótimo), each such letter dropped or kept on its own, every one dropped first, then
+ * more before fewer; then the spelling without the hyphens the agreement dropped (hyphenSpelling: fim-de-semana is fim
+ * de semana, auto-estrada autoestrada) and its own silent letters dropped. Never s itself; at most 8. Some are no words
+ * (pacto gives pato, cor-de-rosa cor de rosa): callers try them only when s itself is not one.
+ */
+export function currentSpellings(language: string | null | undefined, s: string): string[] {
+	if (!folds(language, 'ao1990') || s === '') return [];
+	const out = silentSpellings(s, MAX_CURRENT_SPELLINGS);
+	const joined = hyphenSpelling(s);
+	if (joined !== '' && joined !== s && out.length < MAX_CURRENT_SPELLINGS) {
+		out.push(joined);
+		out.push(...silentSpellings(joined, MAX_CURRENT_SPELLINGS - out.length));
 	}
 	return out;
 }

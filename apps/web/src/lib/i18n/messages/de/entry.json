@@ -239,6 +239,7 @@
 	"entry.senses.hiddenShown": "Angezeigt, obwohl die zugehörigen Wörterbücher in diesem Arbeitsbereich ausgeblendet sind",
 	"entry.senses.mark.derog": "abwertend",
 	"entry.senses.mark.sl": "Slang",
+	"entry.senses.mark.slur": "diskriminierend",
 	"entry.senses.mark.vulg": "vulgär",
 	"entry.senses.noMeaning": "Noch keine Bedeutung auf {language} vorhanden.",
 	"entry.senses.showHidden": "{count} aus ausgeblendeten Wörterbüchern zeigen",
