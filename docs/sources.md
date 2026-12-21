@@ -642,8 +642,8 @@ never pinned.
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels, labelled "OpenRussian levels (not official ТРКИ levels)", with the teacher review's placements; gives the A1–C2 level decks | CC BY-SA 4.0 (OpenRussian) | OpenRussian database (the owner's export, a release asset; below) | R5b #718 (built, see below) |
-| **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
-| **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
+| **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`), the export's tags, user languages and reviews | R6 #720 (built, see below) |
+| **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 (built, see below) |
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian grammar in German** (`ru-grammar-de`) | project, German (`de`) | The same lessons explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
@@ -794,6 +794,36 @@ credits OpenRussian; its notice says the levels are not the official ТРКИ (T
   (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
   code; the real ones are only read by the workflow.
 
+**Built: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` (R6, #720)**
+
+`server/tools/tatoeba russian` builds both in the same workflow, after `ru-forms`.
+
+- **Input.** Tatoeba's per-language `rus`, `eng` and `deu` sentence files (`sentences_detailed` and, where Tatoeba has
+  them, `sentences_CC0`), the `rus-eng` and `rus-deu` links (else the whole links file), and the whole export's tags,
+  user languages and reviews (`users_sentences`), downloaded by the workflow on the day it builds, with each file's URL,
+  size and SHA-256 in the summary. Tatoeba refreshes the files at fixed addresses, so the release zip is what
+  `remote-packs.tsv` pins, as for OpenCorpora.
+- **Licence at pin time.** The workflow saves Tatoeba's downloads page and terms of use (`licence-tatoeba-*.txt` in the
+  report) and the build stops unless the downloads page states CC BY 2.0 FR; the lines that name a licence are quoted in
+  the summary, `report-ru.txt` and each pack's `ATTRIBUTION.md`. Each sentence keeps its owner (`by`, `tby`) and its
+  Tatoeba id, and `credits.tsv` lists them with each sentence's licence (CC0 1.0 where Tatoeba's CC0 list has the same
+  id, language and text). The packs are CC BY 2.0 FR (some sentences CC0 1.0); the filing under words derives from
+  `ru-forms` (CC BY-SA 4.0), as the zh and ja packs' readings derive from their dictionaries.
+- **What the build does.** The filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`): no orphans,
+  no sentence tagged unreliable or with a deny tag (Tatoeba's own `vulgar`, `offensive` …: an example is not the
+  dictionary, whose words and meanings stay), no negatively reviewed one, no near duplicate, 4 to 200 characters, a
+  translation of at most 200; then only sentences every word of which the form index knows (a name counts as known).
+  Each word is filed under the `ru-words` (or `ru-words-wiktionary`) entry of its lemma by the entry key; a word that
+  leads to several lemmas, a lemma with several entries of its part of speech (за́мок, замо́к) and a name are not filed.
+  At most five sentences a word, shortest first. `report-ru.txt` counts every step.
+- **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-ru.tsv`) are reviewed by agents
+  acting as native Russian teachers (`scripts/ru-sentence-review.mjs`, plan §4); the ones left out are in
+  `server/tools/tatoeba/skip-ru.tsv` with the reason, never edited in Tatoeba's text. `REVIEW-ru.md` records the rounds;
+  the first real round runs on the first workflow build, before the packs are pinned.
+- **Test data.** `server/tools/tatoeba/testdata/russian/` holds hand-made files in Tatoeba's export formats and in the
+  `ru-words` and `ru-forms` formats (written for the tests, not copied from Tatoeba, OpenRussian or OpenCorpora), and
+  a stand-in for the downloads page.
+
 **Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
 environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the
 `russian-packs` workflow or the owner's local session, which record what they read)
@@ -807,7 +837,7 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 | **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en`, the stress fill-in of `ru-words` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | read by the `russian-packs` workflow at each download (Wiktionary's licence page must name CC BY-SA) |
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` and the stress of `ru-words` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | read by the `russian-packs` workflow at each download (the same check) |
 | **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field; not needed by R4 so far (the plan's ruling R4.8) | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
-| **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) and the export's tags, user languages and reviews | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | read by the `russian-packs` workflow at each download (the downloads page must state CC BY 2.0 FR) |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
 | **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |
 | **Silero TTS** | **Not used** (no natural voice for Russian in this run, the plan's ruling 8.9) | `LICENSE` is CC BY-NC-SA 4.0 (non-commercial: not usable); the README, read at `e382298387332f2bf461fe6eadfde99104611b0c`, says all models are under it "except for the `base` cis-tts models, which are under MIT" (`LICENSE_CIS`). Those `v5_cis_base` models cover Russian and expect stress marks in the text; their training data's licence is not stated. A lead for the natural-voice follow-up, not a decision | https://github.com/snakers4/silero-models | 2026-12-20 |
@@ -862,7 +892,7 @@ the one below, and a local-only pack is never pinned.
 | **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
 | **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
 | **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
-| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
@@ -906,6 +936,20 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   English and twenty-five German entries in wiktextract's schemas, written for the tests in Wiktionary's style, not
   copied from it; CC BY 4.0, qinqin contributors).
 
+**Built: `pt-frequency` (P5a, #737)**
+
+- **Input.** FrequencyWords' `pt_full.txt` at the commit below, size and SHA-256 in `server/tools/ptfrequency/pin.json`
+  (the build refuses another file), and the `pt-words` pack (P2, #736) for the words and their tables.
+- **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
+  of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
+  acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
+  none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
+  `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
+  Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
 owner's local session, which record what they read)
@@ -915,7 +959,7 @@ owner's local session, which record what they read)
 | **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `pt-words`, `enwiktionary-pt-en` (headwords, labels Brazil/Portugal per sense, alternative and pre-reform spellings, {{pt-IPA}} for Portugal, tables) | CC BY-SA 4.0 and GFDL (Wiktionary's text); wiktextract's code MIT; kaikki.org's own statement read at pin time | https://kaikki.org/dictionary/Portuguese/ | at pin time (workflow summary) |
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
 | **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
-| **FrequencyWords** at `525f9b5`, `content/2018/pt/pt_full.txt` (9,531,379 bytes) | **Used**: `pt-frequency` (OpenSubtitles 2018; the `pt` list is European, the plan's §3 checks) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
 | **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
 | **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |

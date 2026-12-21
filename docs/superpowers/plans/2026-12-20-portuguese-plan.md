@@ -367,6 +367,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 ## 6. Owner checks (before release)
 
 - The pins and release zips of every `pt-*` pack (upload, `data-release`, `remote-packs.tsv`).
+- `pt-frequency`'s report: the Top 500 as the decks take it reviewed (P5a.6, `server/tools/ptfrequency/REVIEW.md`).
 - Real European Portuguese text in the Reader (a Público or RTP article): lemmas of inflected forms, clitics
   (*disse-lhe*, *dar-lhe-ei*), contractions, ambiguous forms, Brazil labels where they belong and nowhere else.
 - A Portuguese deck through a study session: typed answers with and without accents, a minimal pair, a
@@ -559,6 +560,35 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
   `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
   Russian messages unchanged).
+
+### P5a builder rulings (2026-12-20, #737)
+
+- **P5a.1 `pt-frequency` is built by its own command, `server/tools/ptfrequency`, from the `pt-words` pack as built**
+  (its `dictionary.json`), not inside `portuguesepacks`. Reason: P2 (#736) is built in parallel; the count needs only
+  P2's output (headwords, the tables' attrs, `variety`), as R5a's `russianpacks frequency` reads `ru-words`. The hook:
+  `tableAttrs` (frequency.go) lists the attrs read as forms (conjugation, declension, inflection, comparison, plural,
+  feminine); P2 adds a name it uses there, and the `portuguese-packs` workflow runs the command after its build. P3 adds
+  `pt-forms` as one more form source (`addForms`) and its clitic rules replace `cliticHosts`.
+- **P5a.2 A small clitic split until P3**: a hyphenated form that is no word counts for its verb (deixa-me, fazê-lo →
+  fazer, vemo-nos → vemos, dar-lhe-ei → darei). Reason: a quarter of the list's lines (2% of its running words) are such
+  forms; without it deixar, dar, ver lose a share of their counts.
+- **P5a.3 Older spellings**: P1's `lang.CurrentSpellings` (the silent c and p) only when the form is no word or only a
+  `pre1990` entry (ruling P1.5: facto, pacto never move); `spellings.tsv` (teacher-reviewed) for what that rule cannot
+  see: dropped accents and hyphens, old Brazilian spellings, clipped forms, abbreviations.
+- **P5a.4 Brazilian words keep their rank and never enter a Top deck.** `freq.Store.Top` skips an entry whose `variety`
+  attr is `BR` or `pre1990`, for any language (contract 238, `frequency/starter-variety.json`); ranks and the new-card
+  order are unchanged. A teacher-listed Brazilian-only word (`brazilian.tsv`) that `pt-words` does not mark takes no
+  count, so a missing label cannot promote it. Reason: "labelled, never promoted" (ruling 8.7) holds even before P2's
+  variety overrides are complete.
+- **P5a.5 One row per headword, empty reading.** Words written alike (colher the verb and the noun) share a row. Reason:
+  the IPA reading is machine-made with variants and would not separate homographs reliably; the Top decks resolve a
+  row to one entry anyway.
+- **P5a.6 The teacher review saw the 1,200 most frequent forms, not the lemma Top 500**, since `pt-words` cannot be
+  built in the cloud (kaikki.org is not reachable). The build's report prints the Top 500 as the decks take it; its
+  review (round 2) is an owner check before the pack is pinned (§6).
+- **P5a.7 One rule m, one Portuguese section** (integration, 2026-12-21): P2 (#736) and this item each added rule m
+  (`PORTUGUESE_PACKS`) and a Portuguese section to `docs/sources.md` and `LICENSING.md`; they are folded into P2's
+  (its table of every planned pack, `onePairProblems`), with `pt-frequency`'s build and source details added there.
 
 ## 9. Owner answers (2026-12-20)
 

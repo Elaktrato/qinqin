@@ -16,3 +16,4 @@ hand-written samples.
 - `dict/`: tiny dictionaries in the CC-CEDICT and JMdict formats.
 - `golden/`: the packs the tool must write from this fixture
   (`UPDATE_GOLDEN=1 go test ./tools/tatoeba` regenerates them).
+- `russian/`: the hand-made files of the Russian packs (#720); its own README says what is there.

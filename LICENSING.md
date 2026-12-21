@@ -273,6 +273,13 @@ The first three are built (#710) by `server/tools/russianpacks` in the `russian-
 at commit 50e210c (every file's SHA-256 checked); each ships the CC BY-SA 4.0 legal code as `LICENSE` and an
 `ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. They are remote packs once their zips are pinned.
 
+The two sentence packs (#720) are built by `server/tools/tatoeba russian` in the same workflow from Tatoeba's files of
+the day, and only when Tatoeba's downloads page, read then, states CC BY 2.0 FR. They keep Tatoeba's licence: each
+sentence carries its owner and Tatoeba id, `credits.tsv` lists every sentence with its licence (CC0 1.0 where Tatoeba
+says so), `LICENSE` gives the CC BY 2.0 FR URI (as its section 4a allows) and the CC0 1.0 legal code, and the filing
+under words is credited to `ru-forms` (CC BY-SA 4.0). One pack per translation language (`ru-sentences-tatoeba-de` states
+`"glossLanguage": "de"`).
+
 ### Portuguese data (#732): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 European Portuguese packs are planned in `docs/superpowers/plans/2026-12-20-portuguese-plan.md` and recorded, with every
@@ -282,7 +289,7 @@ reachable and to be read again at every pin:
 | Packs | Licence | From |
 |---|---|---|
 | `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
-| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); the levels are a project estimate from the frequency list |
+| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words`; the levels are a project estimate from the frequency list |
 | `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
 | `pt-lemma`, `pt-grammar`, `pt-grammar-de`, `pt-course`, `pt-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
 | `commons-audio-pt` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
@@ -292,7 +299,8 @@ labels, forms, frequency, levels) is in language-only packs with no meanings. Th
 `server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
 SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
 Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
-compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned.
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` is
+built (#737) by `server/tools/ptfrequency` and becomes a remote pack once the maintainer pins it.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

@@ -67,6 +67,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (`dewiktionary-pt-de`), the senses used in Portugal first and Brazilian ones last with a label. A Portuguese verb's
   page shows its ten tenses, both imperatives (with *não*) and its gerund. They become installable once a maintainer
   publishes them in a data release.
+- **Portuguese Top 500/1000/2000 decks (#737).** Once the `pt-frequency` pack is installed, a Portuguese workspace
+  offers the Top 500, 1000 and 2000 decks like any other language, from a European Portuguese film-subtitle list:
+  each word counts with all its forms, old spellings (óptimo) count for today's (ótimo), and names, subtitle noise and
+  the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
+  spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
+  pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -151,6 +157,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
   interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
   six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
+  Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
+  language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the
+  dictionary form of each of its words through `ru-forms` (пьёт under пить), at most five a word, shortest first; a
+  word that could belong to two words, or a name such as Том, is left out of the filing. The sentences shown for the
+  most frequent words are reviewed by agents acting as native Russian teachers before the packs are pinned (not yet
+  a person). Administrators: the packs become available once their zips are pinned (`make data`); a sentences pack may
+  now name its translations' language (`glossLanguage`), and a sentence group may name the entry key it belongs to.
 - **Russian in the Reader and lookups, with every inflected form (#716).** Pointing at a Russian word in the Reader,
   in the browser add-on or in a lookup now finds its dictionary form: книгами finds книга, пошла пойти, лучше хороший,
   and a form that belongs to two words (стали: сталь, стать) lists both; the popup names the form ("instrumental
