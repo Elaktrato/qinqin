@@ -6,9 +6,9 @@
 # id	version	bytes	sha256	url	language	gloss
 cedict	2026-11-11	3991846	d966dd56e159365476b3ce14d55c5dc8b3edf50e9d9e7eb6d99040e24872c8a2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/cedict.zip	zh	-
 de-frequency	2026-12-18	803690	ec9032dfbc393bc4444e030d58fb3ef8a615bfff05fa6feebc9d07a53e7da7df	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/de-frequency.zip	de	-
-de-hr-ai	2026-12-18	790635	636feca55593211b328edf3552a2e20c2650fd80ffcbabf5ed1330ac3d330876	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/de-hr-ai.zip	de	hr
+de-hr-ai	2026-12-19	1745999	75b1be305db0b0204ca5307290c46f300bb3bdd1c993f57e93eee531ca560fcb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-19/de-hr-ai.zip	de	hr
 de-sentences-tatoeba-hr	2026-12-18	120544	72d7d35405f0f9fb2724474fa68378ccc2b65da590e65773e1f3d9f56dd1f46c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/de-sentences-tatoeba-hr.zip	de	-
-dewiktionary-hr	2026-12-18	300605	5a242fbf36d9af91f204c366676bd5cf621569b983b963bdd59980e635e95acb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/dewiktionary-hr.zip	de	hr
+dewiktionary-hr	2026-12-19	603087	a5743155664d1b2d922d8bdf789cd0212afe6df46f5a1379052ca2f193fdaf48	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-19/dewiktionary-hr.zip	de	hr
 glyph-forms	2026-12-16	7311234	e2b576c5f016d6100e840757b7ce67dca02aeae1204c0aa21d5e5a8ad721def8	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-16/glyph-forms.zip	-	-
 handedict	2026-12-17	11007093	420b64dbd8a2f464b4da955645f087d57c2d5d8d7035063578917d8ae10ec2c2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-17/handedict.zip	zh	de
 ja-glosses-openjlpt	openjlpt@0d1d341+fixes@7e43b6c	179247	69ce3007584a32e1d766e36d9a9f4082195525aced6c7460e6cc05f8ec73d7d5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-glosses-openjlpt.zip	ja	-
