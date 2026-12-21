@@ -3,12 +3,17 @@
 // picture matcher: it needs the `claude` command line and is never part of a
 // build or a test.
 //
-//   node scripts/topic-agents.mjs plan <zh|ja> [--list <levels.json>]
+//   node scripts/topic-agents.mjs plan <zh|ja|ru> [--list <levels.json>] [--ru <dir> --cache <dir>]
 //       puts the words no batch has yet into new batches
 //       scripts/topics/<lang>/batch-NN.json (items only); existing batches
 //       are kept, so a changed list only adds work. Chinese: HSK 1-4 of plugins/data/hsk-words. Japanese:
-//       ≈ N5-N3 of --list (default plugins/data/jlpt-words/levels.json).
-//   node scripts/topic-agents.mjs run <zh|ja> <suggest|a|b|c|d> [--list <levels.json>] [--jobs N] [--batches 1,3]
+//       ≈ N5-N3 of --list (default plugins/data/jlpt-words/levels.json). Russian (#723):
+//       A1-B1 of ru-levels, then the other levels' words with an OpenMoji
+//       picture, from --ru <dir> (a russianpacks build: ru-words,
+//       openrussian-en, openrussian-de, ru-levels; none is in git) and
+//       --cache <dir> (the pinned OpenMoji data and CLDR Russian names,
+//       scripts/images/pins.json, downloaded there once).
+//   node scripts/topic-agents.mjs run <zh|ja|ru> <suggest|a|b|c|d> [--list <levels.json>] [--ru <dir> --cache <dir>] [--jobs N] [--batches 1,3]
 //       asks the stage's agent (scripts/topics/reviewers.json) about every
 //       batch and writes its answers into the batch file: `suggest` labels
 //       the words, `a` and `b` are two teachers reviewing the suggestion
@@ -16,24 +21,32 @@
 //       (the same teacher as c) checks every sense entry the decision kept.
 //       Items an agent skipped are asked again (twice at most).
 //
-// The prompts carry the dictionary senses (CC-CEDICT, JMdict) of each word;
+// The prompts carry the dictionary senses (CC-CEDICT, JMdict; OpenRussian's
+// English and German meanings) of each word;
 // the batch files keep only the words and the answers. The decision rule is
 // topics-lib.mjs `decide`; scripts/build-topic-labels.mjs makes the files.
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { gunzipSync } from 'node:zlib';
-import { parseJMdict } from './images-lib.mjs';
+import { openmojiConcepts, parseJMdict, parseTsv, svgLooksPlain } from './images-lib.mjs';
+import { fetchPinned, zipExtract, zipList } from './images-io.mjs';
+import { matchEntries } from './picture-match.mjs';
 import { batchFiles, inputs, root } from './build-topic-labels.mjs';
-import { cedictSenses, decide, jaTargets, parseJsonLines, readAnswers, zhTargets } from './topics-lib.mjs';
+import { GROUP_TOPICS_HEADER, cedictSenses, decide, groupRows, groupTopics, jaTargets, parseJsonLines, pictureTopics, readAnswers, ruTargets, senseRows, zhTargets } from './topics-lib.mjs';
 
 const BATCH = 150;
 const JA_LEVELS = ['≈ N5', '≈ N4', '≈ N3'];
+const RU_LEVELS = ['A1', 'A2', 'B1'];
+// as scripts/build-picture-map.mjs: a concept names at most this many words of a language
+const MAX_PER_CONCEPT = 12;
 
 function opts(a) {
-	const o = { list: '', jobs: 4, batches: null };
+	const o = { list: '', ru: '', cache: '', jobs: 4, batches: null };
 	for (let i = 0; i < a.length; i += 2) {
 		if (a[i] === '--list') o.list = a[i + 1];
+		else if (a[i] === '--ru') o.ru = a[i + 1];
+		else if (a[i] === '--cache') o.cache = a[i + 1];
 		else if (a[i] === '--jobs') o.jobs = Number(a[i + 1]);
 		else if (a[i] === '--batches') o.batches = a[i + 1].split(',').map(Number);
 		else throw new Error(`unknown option ${a[i]}`);
@@ -41,7 +54,55 @@ function opts(a) {
 	return o;
 }
 
-function targets(lang, list, picture) {
+const jsonOf = (file) => JSON.parse(readFileSync(file, 'utf8'));
+const entriesOfPack = (dir, file) => jsonOf(join(dir, file)).entries;
+
+/**
+ * The Russian targets (#723). The pictures: the picture matcher (scripts/picture-match.mjs) run on the words of
+ * ru-levels with OpenRussian's English meanings and CLDR's Russian emoji names, as build-picture-map.mjs runs it for
+ * Chinese and Japanese, and each matched picture's OpenMoji group read through openmoji-topics.tsv. Nothing of it is
+ * written: the pictures only choose words and give the agents a hint (no Russian picture mapping exists yet).
+ */
+async function ruTargetList(o) {
+	if (!o.ru || !o.cache) throw new Error('Russian needs --ru <dir> (a russianpacks build with ru-levels) and --cache <dir>');
+	const words = entriesOfPack(join(o.ru, 'ru-words'), 'dictionary.json');
+	const senses = (pack) => new Map(entriesOfPack(join(o.ru, pack), 'glosses.json').map((g) => [g.key, g.senses]));
+	const glosses = { en: senses('openrussian-en'), de: senses('openrussian-de') };
+	const levels = jsonOf(join(o.ru, 'ru-levels', 'levels.json'));
+	const pins = jsonOf(join(root, 'scripts/images/pins.json'));
+	const om = JSON.parse((await fetchPinned(pins.openmoji.data, o.cache)).buf.toString('utf8'));
+	const zip = (await fetchPinned(pins.openmoji.zip, o.cache)).file;
+	const svgs = zipExtract(zip, join(o.cache, 'openmoji-svg'));
+	const have = new Set(zipList(zip).filter((n) => n.endsWith('.svg')).map((n) => n.slice(0, -4)).filter((n) => svgLooksPlain(readFileSync(join(svgs, n + '.svg'), 'utf8'))));
+	const cldr = { ru: JSON.parse((await fetchPinned(pins.cldr.ru, o.cache)).buf.toString('utf8')).annotations.annotations };
+	const concepts = openmojiConcepts(om, cldr, have);
+	// every levelled word, once, as the server resolves its row (the first entry of the form)
+	const first = new Map();
+	for (const w of words) if (!first.has(w.written)) first.set(w.written, w);
+	const pool = [];
+	const seen = new Set();
+	for (const level of levels.levels) {
+		for (const e of level.entries) {
+			const w = first.get(typeof e === 'string' ? e : e.form);
+			if (!w || seen.has(w.key)) continue;
+			seen.add(w.key);
+			// OpenRussian writes a verb's meaning without "to" (кача́ть: rock, shake): the matcher reads "to" as the mark of
+			// a verb, which matches verb pictures only, so a verb never takes a thing's picture (выноси́ть "bear")
+			const verb = (w.pos ?? []).includes('verb');
+			const senses = (glosses.en.get(w.key) ?? []).map((gs) => (verb ? gs.map((g) => (/^to\s/i.test(g) ? g : `to ${g}`)) : gs));
+			pool.push({ target: w.key, forms: [w.written], senses, note: w.written, rank: pool.length });
+		}
+	}
+	const rows = matchEntries(pool, concepts, 'ru', { maxPerConcept: MAX_PER_CONCEPT }).rows.map((r) => ({ ...r, language: 'ru', sense: String(r.sense) }));
+	const table = parseTsv(readFileSync(join(root, 'scripts/topics/openmoji-topics.tsv'), 'utf8'), GROUP_TOPICS_HEADER);
+	const picture = pictureTopics(rows, 'ru', groupRows(om, new Set(rows.map((r) => r.concept))), groupTopics(table, inputs().ids));
+	return ruTargets(levels, words, glosses, picture, RU_LEVELS);
+}
+
+async function targets(lang, o) {
+	if (lang === 'ru') return ruTargetList(o);
+	const list = o.list;
+	const picture = inputs().picture(lang);
 	if (lang === 'zh') {
 		const levels = JSON.parse(readFileSync(join(root, 'plugins/data/hsk-words/levels.json'), 'utf8'));
 		const senses = cedictSenses(gunzipSync(readFileSync(join(root, 'plugins/data/cedict/dictionary.txt.gz'))).toString('utf8'));
@@ -53,18 +114,23 @@ function targets(lang, list, picture) {
 	return jaTargets(JSON.parse(readFileSync(file, 'utf8')), jmdict, picture, JA_LEVELS);
 }
 
-const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese' };
+const LANGUAGE = { zh: 'Mandarin Chinese', ja: 'Japanese', ru: 'Russian' };
 
 function topicBlock() {
 	const list = JSON.parse(readFileSync(join(root, 'docs/contracts/topics/topics.json'), 'utf8')).topics;
 	return list.map((t) => `- ${t.id}: ${t.scope}`).join('\n');
 }
 
-const sensesText = (w) => w.senses.map((s) => `${s.n})${s.reading ? ` [${s.reading}]` : ''} ${s.glosses.join('; ')}`).join('  ') || '(no dictionary entry found)';
+const senseList = (senses) => senses.map((s) => `${s.n})${s.reading ? ` [${s.reading}]` : ''} ${s.glosses.join('; ')}`).join('  ');
+const sensesText = (w) => {
+	// Russian: OpenRussian's English and German meanings (either may be missing)
+	if (w.de) return `English: ${senseList(w.senses) || '-'}; German: ${senseList(w.de) || '-'}`;
+	return senseList(w.senses) || '(no dictionary entry found)';
+};
 const labelText = (v) => (v ? `${v.t.join(', ')}${v.s ? Object.entries(v.s).map(([n, t]) => `; sense ${n}: ${t.join(', ')}`).join('') : ''}` : '-');
-const wordLine = (w) => `${w.i} | ${w.form} | ${w.reading ?? ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
+const wordLine = (w) => `${w.i} | ${w.form} | ${w.reading ?? ''}${w.pos ? ` (${w.pos})` : ''} | ${sensesText(w)} | picture: ${w.picture.join(', ') || '-'}`;
 
-const RULES = `Rules for labels:
+const RULES_COMMON = `Rules for labels:
 - 1 to 3 topic ids per word, the best fit first: the theme a teacher would teach the word in.
 - Every word gets at least one topic. Grammar words (particles, pronouns, question words, conjunctions, auxiliaries, degree and negation adverbs) are "function"; general adjectives "qualities"; general verbs "actions", "movement", "thinking" or "communication"; time words "time" or "calendar"; counters and units "measures".
 - The word is labelled as a whole by "t", as the course means it: the listed reading and the meanings a learner at HSK 1-4 or JLPT N5-N3 meets. Only when one of those common senses belongs to a clearly different topic (for example "bank" of money and of a river), add "s": {"<sense number>": [topics]} for that sense. Senses that fit "t", rare senses and senses of another reading need no entry.
@@ -72,27 +138,40 @@ const RULES = `Rules for labels:
 - "picture" is the topic of an emoji picture matched to the word; it can be wrong.
 - Use only the topic ids listed.`;
 
+// Russian labels are whole words (topics-lib.mjs senseRows): no "s"; the stress-marked form is the word
+const RULES_RU = RULES_COMMON.replace(
+	/- The word is labelled as a whole by "t"[^\n]*\n/,
+	'- The word is labelled as a whole by "t", as the course means it: the stress-marked word (stress shown with an accent, ё always written) and the meanings a learner at A1-B1 (beginner to intermediate) meets. There are no sense entries: when two common meanings belong to clearly different topics (ключ: key and spring), give both topics in "t", the more common first. Rare, figurative and vulgar meanings do not choose a topic; common slang counts as a normal meaning.\n'
+);
+const rules = (lang) => (lang === 'ru' ? RULES_RU : RULES_COMMON);
+
 function prompt(lang, stage, role, words, batch) {
-	const head = `You are ${role[0].toLowerCase()}${role.slice(1)}\n\nA language-learning app for ${LANGUAGE[lang]} fills its course units by theme. Each word gets topics from this fixed list (id: what belongs to it):\n\n${topicBlock()}\n\n${RULES}\n\n`;
-	const fmt = 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
+	const head = `You are ${role[0].toLowerCase()}${role.slice(1)}\n\nA language-learning app for ${LANGUAGE[lang]} fills its course units by theme. Each word gets topics from this fixed list (id: what belongs to it):\n\n${topicBlock()}\n\n${rules(lang)}\n\n`;
+	const fmt = lang === 'ru'
+		? 'Each word line is: number | word | stress-marked word (part of speech) | its English and German dictionary meanings (numbered) | picture topic.'
+		: 'Each word line is: number | word | reading | dictionary senses (numbered) | picture topic.';
+	// Russian labels have no sense entries (topics-lib.mjs senseRows)
+	const s = senseRows(lang) ? ', "s": {...} (only if needed)' : '';
 	if (stage === 'suggest') {
-		return `${head}Label these words. ${fmt}\n\n${words.map(wordLine).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word, in the same order: {"i": <number>, "t": ["topic", ...]} or {"i": <number>, "t": [...], "s": {"2": ["topic"]}}.`;
+		const form = senseRows(lang) ? '{"i": <number>, "t": ["topic", ...]} or {"i": <number>, "t": [...], "s": {"2": ["topic"]}}' : '{"i": <number>, "t": ["topic", ...]}';
+		return `${head}Label these words. ${fmt}\n\n${words.map(wordLine).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word, in the same order: ${form}.`;
 	}
-	const sug = readAnswers(batch.suggest, ids());
+	const sug = readAnswers(batch.suggest, ids(), { senses: senseRows(lang) });
 	if (stage === 'a' || stage === 'b') {
-		return `${head}As an experienced teacher, review the proposed labels critically; do not approve a label only because it is not wrong. For each word, think of the themed unit of a beginner or intermediate course you would teach it in, then check: is the first topic that unit? Is a topic missing that a teacher would expect? Is a topic there that would put the word into a unit where it does not belong (a loose association, a rare sense, a sense of another reading)? Is a sense entry needed, or one there that should go? Correct anything you would correct in a colleague's syllabus. ${fmt} The proposal follows "=>".\n\n${words.map((w) => `${wordLine(w)} => ${labelText(sug.get(w.i))}`).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word, in the same order: {"i": <number>, "v": "ok"} when the proposal is right, else {"i": <number>, "v": "change", "t": [...], "s": {...} (only if needed), "n": "<short reason in English>"} with the complete corrected labels.`;
+		return `${head}As an experienced teacher, review the proposed labels critically; do not approve a label only because it is not wrong. For each word, think of the themed unit of a beginner or intermediate course you would teach it in, then check: is the first topic that unit? Is a topic missing that a teacher would expect? Is a topic there that would put the word into a unit where it does not belong (a loose association, a rare sense, a sense of another reading)? ${senseRows(lang) ? 'Is a sense entry needed, or one there that should go? ' : ''}Correct anything you would correct in a colleague's syllabus. ${fmt} The proposal follows "=>".\n\n${words.map((w) => `${wordLine(w)} => ${labelText(sug.get(w.i))}`).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word, in the same order: {"i": <number>, "v": "ok"} when the proposal is right, else {"i": <number>, "v": "change", "t": [...]${s}, "n": "<short reason in English>"} with the complete corrected labels.`;
 	}
 	if (stage === 'd') {
 		return `${head}Check the sense entries of these words. Each word has its labels "t" and one or more sense entries that send one sense of the word into another unit too. Keep a sense entry only when that sense is common for a learner at this level AND a teacher would really teach the word in that unit for that sense. Drop it when the sense is rare, figurative, archaic, belongs to another reading, or already fits "t". ${fmt} The labels follow "=>".\n\n${words.map((w) => `${wordLine(w)} => ${labelText(w.decided)}`).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word: {"i": <number>, "keep": [<sense numbers to keep>], "n": "<short reason in English>"} (an empty list drops them all).`;
 	}
-	const a = readAnswers(batch.a, ids());
-	const b = readAnswers(batch.b, ids());
+	const a = readAnswers(batch.a, ids(), { senses: senseRows(lang) });
+	const b = readAnswers(batch.b, ids(), { senses: senseRows(lang) });
 	const show = (x) => (x?.ok ? 'agrees with the proposal' : `${labelText(x)}${x?.n ? ` (reason: ${x.n})` : ''}`);
-	return `${head}Two teachers reviewed the proposed labels of these words and disagree. As the head of the curriculum, decide each word's labels. ${fmt}\n\n${words.map((w) => `${wordLine(w)}\n   proposal: ${labelText(sug.get(w.i))}\n   teacher A: ${show(a.get(w.i))}\n   teacher B: ${show(b.get(w.i))}`).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word: {"i": <number>, "t": [...], "s": {...} (only if needed), "n": "<short reason in English>"}.`;
+	return `${head}Two teachers reviewed the proposed labels of these words and disagree. As the head of the curriculum, decide each word's labels. ${fmt}\n\n${words.map((w) => `${wordLine(w)}\n   proposal: ${labelText(sug.get(w.i))}\n   teacher A: ${show(a.get(w.i))}\n   teacher B: ${show(b.get(w.i))}`).join('\n')}\n\nAnswer with one JSON object per line and nothing else, one line per word: {"i": <number>, "t": [...]${s}, "n": "<short reason in English>"}.`;
 }
 
-/** Which listed word a batch item is: the form (Chinese, one item per form), or the form and reading (Japanese). */
-const identity = (lang, w) => (lang === 'zh' ? w.form : `${w.form}\t${w.reading ?? ''}`);
+/** Which listed word a batch item is: the form (Chinese, one item per form), the form and reading (Japanese), or the
+ * ru-words entry (Russian, one item per entry). */
+const identity = (lang, w) => (lang === 'zh' ? w.form : lang === 'ru' ? w.key : `${w.form}\t${w.reading ?? ''}`);
 
 let idList;
 const ids = () => (idList ??= inputs().ids);
@@ -110,13 +189,14 @@ function ask(text) {
 }
 
 /** The items of a batch this stage still has to answer. */
-function pending(stage, batch) {
+function pending(lang, stage, batch) {
 	const have = new Set((batch[stage] ?? []).map((x) => x.i));
 	if (stage === 'suggest' || stage === 'a' || stage === 'b') return batch.items.filter((it) => !have.has(it.i));
-	const sug = readAnswers(batch.suggest, ids());
-	const a = readAnswers(batch.a, ids());
-	const b = readAnswers(batch.b, ids());
-	const c = readAnswers(batch.c ?? [], ids());
+	const opt = { senses: senseRows(lang) };
+	const sug = readAnswers(batch.suggest, ids(), opt);
+	const a = readAnswers(batch.a, ids(), opt);
+	const b = readAnswers(batch.b, ids(), opt);
+	const c = readAnswers(batch.c ?? [], ids(), opt);
 	const decided = (it) => decide(sug.get(it.i), { a: a.get(it.i), b: b.get(it.i), c: stage === 'd' ? c.get(it.i) : undefined });
 	if (stage === 'c') return batch.items.filter((it) => !have.has(it.i) && sug.has(it.i) && decided(it).review === 'disputed');
 	return batch.items.filter((it) => !have.has(it.i) && sug.has(it.i) && decided(it).s).map((it) => ({ ...it, decided: decided(it) }));
@@ -126,7 +206,7 @@ async function runBatch(lang, stage, file, byWord, role) {
 	for (let attempt = 0; attempt < 3; attempt++) {
 		const batch = JSON.parse(readFileSync(file, 'utf8'));
 		// a word the current list no longer has is left as it is
-		const todo = pending(stage, batch).filter((it) => byWord.has(identity(lang, it)));
+		const todo = pending(lang, stage, batch).filter((it) => byWord.has(identity(lang, it)));
 		if (!todo.length) return;
 		const words = todo.map((it) => ({ ...byWord.get(identity(lang, it)), i: it.i, decided: it.decided }));
 		const answer = await ask(prompt(lang, stage, role, words, batch));
@@ -153,10 +233,10 @@ export function formatBatch(b) {
 
 async function main() {
 	const [cmd, lang, ...rest] = process.argv.slice(2);
-	if (!['zh', 'ja'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run <zh|ja> ...');
+	if (!['zh', 'ja', 'ru'].includes(lang)) throw new Error('usage: topic-agents.mjs plan|run <zh|ja|ru> ...');
 	if (cmd === 'plan') {
 		const o = opts(rest);
-		const t = targets(lang, o.list, inputs().picture(lang));
+		const t = await targets(lang, o);
 		const dir = join(root, 'scripts/topics', lang);
 		mkdirSync(dir, { recursive: true });
 		const reviewers = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'))[lang].reviewers;
@@ -187,7 +267,7 @@ async function main() {
 	const [stage, ...more] = rest;
 	if (!['suggest', 'a', 'b', 'c', 'd'].includes(stage)) throw new Error('stage: suggest, a, b, c or d');
 	const o = opts(more);
-	const t = targets(lang, o.list, inputs().picture(lang));
+	const t = await targets(lang, o);
 	const byWord = new Map(t.map((w) => [identity(lang, w), w]));
 	const meta = JSON.parse(readFileSync(join(root, 'scripts/topics/reviewers.json'), 'utf8'))[lang].reviewers;
 	const files = batchFiles(lang).filter((f) => !o.batches || o.batches.includes(Number(/batch-(\d+)/.exec(f)[1])));
