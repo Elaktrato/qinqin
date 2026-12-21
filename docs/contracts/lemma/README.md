@@ -26,8 +26,11 @@ Fixtures:
   `apps/web/src/lib/packages/lemmaRules.contract.test.ts`, the Reader popup's offline match, #455).
 - `segment.json` — a small lexicon and texts with the tokens the server must produce (boundaries, lemma,
   reason chain, first entry).
+- `forms.json` — form index packs ("Form index packs" below): the limits, the key a form is stored and looked up by,
+  the labels of grammemes, whole `forms-tsv` files a reader accepts or refuses, and lookups through one index.
 
-Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`.
+Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`,
+`server/internal/lemmaforms/contract_test.go`, `server/internal/lookup/forms_contract_test.go`.
 
 ## Table format (`format: 2`)
 
@@ -282,6 +285,66 @@ A table also ships as a data pack: manifest `type: lemma-rules`, `format: rules-
   never after an uninstall.
 - **Credits:** `GET /api/lemma-packs` (public) lists `{packId, name, version, language, license, attribution,
   notice}` of every live pack by pack id.
+
+## Form index packs (`lemma-forms`, #716)
+
+Suffix rules cannot lemmatise Russian (stress shifts, vowel alternations, suppletion: шёл → идти, лучше → хороший,
+детей → ребёнок). A **form index** lists every inflected form with its lemma instead; the server keeps it in SQLite
+and reads it per lookup (only the set of languages with an index is held in memory). Owner code:
+`server/internal/lemmaforms` (reader, store, labels), `server/internal/lookup/forms.go` (probes).
+
+**Pack.** Manifest `type: lemma-forms`, `format: forms-tsv`, `language` (one), and `forms.tsv.gz` (read first) or
+`forms.tsv`. No data package: the web app and the add-on read the server's lookups. Several packs of one language
+may be live; their rows are read together, pack by pack id.
+
+**File.** UTF-8, one line per form ending in a newline (no carriage return, no empty line, no header), fields
+separated by tabs:
+
+| Field | Rule |
+| --- | --- |
+| form | the inflected form as written: 1–48 code points, NFC, letters and combining marks, a hyphen only between two of them; in a language whose profile folds stress (Russian), no stress mark |
+| lemma | the dictionary form as the language's dictionaries write the word (ё kept; a proper name with its capital): the same rule |
+| part of speech | the lemma's, in the vocabulary of the language's dictionaries (`ru-words`: `noun`, `verb`, `adjective`, `other`): 1–32 of `a-z`, `0-9`, `-` |
+| grammemes | the **form's** grammemes, comma-separated, possibly none: at most 16, each 1–16 of `A-Z`, `a-z`, `0-9`, `-`, none twice. Russian packs use OpenCorpora's names: the form's own part of speech (`NOUN`, `VERB`, `INFN`, `PRTF`, `ADJS`, `COMP` …) first, then the others in any order; grammemes of the word (a noun's gender, animacy, aspect) are left out |
+| stressed form (optional) | the form with its stress marks (U+0301), NFC, at most 96 code points; stripping the marks (`languages/stress.json`) gives exactly the form. Left out when the source gives none |
+
+A repeated line is stored once. **Limits** (a file over any of them is refused as a whole): 512 MiB uncompressed,
+1,024 bytes a line, 8,000,000 lines, 1,000,000 distinct (lemma, part of speech) pairs, 4,096 distinct grammeme lists.
+A line that breaks a rule refuses the whole pack (the error names the line); nothing of it is stored.
+
+**Key.** A form is stored and looked up by its key: NFC, lower case, then the language's folding
+(`languages/profiles.json` `folding`: Russian strips stress marks and writes ё as е). So Стали, СТАЛИ and стали share
+a key, еще finds ещё, and кни́гами (a stressed text) finds книгами.
+
+**Lookup.** In a language with a live index, a **word-mode** window (the word from the offset to its end,
+"Alphabetic languages" above) is also looked up by its key; only the whole window, never a shorter prefix (a word
+the index does not know is not cut into forms of other words). The key's rows give at most **16** (lemma, part of
+speech) pairs, in pack id order and then the order the pack's file first names each; each pair becomes one probe of
+the window's full length, after the window's own probes, unless the lemma is one of the window's own spellings (the
+word as written, in lower case or capitalised: the exact probes find it). Each such probe costs 16 units of the
+request budget (`ProbeCost`, like a deinflected form) and counts against the window's 128 probes; once either is
+spent the rest are dropped.
+
+- **Part of speech:** a probe matches an entry only when a sense of the entry has the probe's part of speech, or when
+  no sense of the entry has any (a dictionary without parts of speech): стали finds the verb стать, not the noun
+  стать.
+- **Folded:** the probe is folded (it ranks after a same-length match as written, "Ranking keys") unless one of the
+  lemma's forms under the key equals the window as written with its stress marks stripped. Only those forms are
+  named then: все gives весь (nominative plural) before всё, which е for ё reached.
+- **Reasons:** an inflected match has one reason naming its forms: each form's grammemes as words — the kind of form
+  (`INFN` infinitive, `PRTF` participle, `PRTS` short participle, `GRND` adverbial participle, `ADJS` short form,
+  `COMP` comparative, `Supr` superlative), tense (`pres`, `past`, `futr`), `impr` imperative, voice (`actv`, `pssv`),
+  person (`1per` 1st person …), case (`nomn` nominative, `gent` genitive, `gen2` partitive, `datv` dative, `accs`
+  accusative, `ablt` instrumental, `loct` prepositional, `loc2` locative, `voct` vocative), gender (`masc`, `femn`,
+  `neut`), number (`sing`, `plur`), in that order; "inflected form" when none is named — distinct labels in file order
+  joined by " / ", at most 3 and then " / …". A match whose forms include the lemma itself (ещё for еще) has no reason:
+  it is the word, spelled another way. The chain length of an inflected match is 1.
+- **Ambiguous forms** list every lemma (стали: сталь, стать); the usual ranking orders them (frequency first, then
+  the headword).
+
+`/api/lookup`, `/api/segment/at` and `/api/segment` serve a language with a live form index (as they serve one with a
+code pack or a rule table); the add-on's lookups are `/api/lookup`. A segmentation token's `lemma` is its first entry's
+lemma and its `reason` the reason above.
 
 ## Android notes
 

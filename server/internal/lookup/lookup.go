@@ -18,6 +18,7 @@ import (
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 )
 
@@ -170,8 +171,13 @@ type probe struct {
 	// compound: the probe is a compound's stem (term is the stem of form).
 	compound bool
 	// folded: word mode looked the prefix up with other capitals than
-	// written (der for Der); the written spelling ranks first.
+	// written (der for Der), or the form index matched it only through its
+	// folding (Стали, еще); the written spelling ranks first.
 	folded bool
+	// pos: a form index probe (forms.go) holds only for an entry with a
+	// sense of this part of speech, or with no part of speech at all; ""
+	// any.
+	pos string
 }
 
 // compoundKey is a compound stem probe of one prefix length.
@@ -187,6 +193,9 @@ type Lang struct {
 	Code  string
 	Pack  lang.Pack
 	Rules *lemma.Table // nil: no deinflection
+	// Forms: the language has a live form index pack (lemmaforms.Live):
+	// a word-mode window is also looked up through it (forms.go).
+	Forms bool
 	// Budget, when set, is the request's shared work budget.
 	Budget *Budget
 	// Cache, when set, memoises the request's store reads (NewCache).
@@ -195,7 +204,7 @@ type Lang struct {
 
 // LangOf takes the pack and rule table of language now.
 func LangOf(language string) Lang {
-	l := Lang{Code: language, Pack: lang.For(language)}
+	l := Lang{Code: language, Pack: lang.For(language), Forms: lemmaforms.Live(language)}
 	if d, ok := l.Pack.(lang.Deinflector); ok {
 		l.Rules = d.Rules()
 	}
@@ -240,6 +249,10 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	window, probes, ok := windowProbes(l, []rune(text), offset, l.Budget, l.Cache, false)
 	if !ok {
 		return []Result{}, nil
+	}
+	probes, err := s.withForms(ctx, l, []rune(text), offset, window, probes, l.Budget)
+	if err != nil {
+		return nil, fmt.Errorf("lookup: %w", err)
 	}
 	pack, hints := l.Pack, hintsOf(l.Rules)
 	forms, plains := probeKeys(pack, hints, probes)

@@ -21,6 +21,7 @@ import (
 	"qinqin/internal/datapkg"
 	"qinqin/internal/inactivity"
 	"qinqin/internal/journal"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/mail"
 	"qinqin/internal/maintenance"
@@ -148,6 +149,8 @@ func (in *instance) startServices(ctx context.Context) {
 	// Rule tables changed by another process (`qinqin seed` while serving)
 	// take effect within half a minute (#176).
 	in.runJanitor(func() { lemmapack.Watch(bg, sqlDB, lemmaWatchEvery, nil) })
+	// So do form index packs (#716): the languages with one are served.
+	in.runJanitor(func() { lemmaforms.Watch(bg, sqlDB, lemmaWatchEvery) })
 	// Files of users that no longer exist (a deletion whose file removal failed).
 	if n, err := auth.SweepOrphanUserDirs(ctx, sqlDB, in.data); err != nil {
 		log.Printf("startup sweep of orphan user directories: %v", err)
