@@ -239,6 +239,7 @@
 	"entry.senses.hiddenShown": "このワークスペースでは辞書が非表示ですが、表示しています",
 	"entry.senses.mark.derog": "軽蔑的",
 	"entry.senses.mark.sl": "俗語",
+	"entry.senses.mark.slur": "差別語",
 	"entry.senses.mark.vulg": "卑語",
 	"entry.senses.noMeaning": "{language}での意味はまだありません。",
 	"entry.senses.showHidden": "非表示の辞書から{count}件を表示",

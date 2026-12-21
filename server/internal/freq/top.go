@@ -2,8 +2,10 @@ package freq
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"sync"
 
@@ -53,10 +55,35 @@ func Written(e lexicon.Entry, t TopEntry) string { return e.DisplayForm(t.Term) 
 // rowCap is how many pack rows a deck of size entries walks at most.
 func rowCap(size int) int { return 4 * size }
 
+// untaughtVarieties are the values of the entry attr variety that mark a
+// word or spelling of a variety the language does not teach: BR (Brazilian
+// only) and pre1990 (a spelling from before the 1990 agreement), the
+// Portuguese dictionary's (Portuguese plan §4 and ruling 8.7; #737). The
+// attr is generic: any language's dictionary may mark a word so.
+var untaughtVarieties = []string{"BR", "pre1990"}
+
+const varietyQuery = `SELECT COALESCE(json_extract(attrs, '$.variety'), '') FROM entries WHERE id = ?`
+
+// taught reports whether the entry is of a variety the language teaches
+// (untaughtVarieties).
+func (s Store) taught(ctx context.Context, id int64) (bool, error) {
+	var v sql.NullString
+	err := s.DB.QueryRowContext(ctx, varietyQuery, id).Scan(&v)
+	if errors.Is(err, sql.ErrNoRows) {
+		return true, nil
+	}
+	if err != nil {
+		return false, err
+	}
+	return !slices.Contains(untaughtVarieties, v.String), nil
+}
+
 // Top resolves the pack's first size distinct word entries by rank, then
-// row position, stopping after 4*size rows; unresolved rows and entries
-// already taken by a better row are skipped. A deck can hold fewer than
-// size entries. Contract: docs/contracts/frequency/starter-resolution.json.
+// row position, stopping after 4*size rows; unresolved rows, entries
+// already taken by a better row and entries of a variety not taught
+// (untaughtVarieties) are skipped. A deck can hold fewer than size
+// entries. Contract: docs/contracts/frequency/starter-resolution.json and
+// starter-variety.json.
 func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]TopEntry, error) {
 	if size <= 0 {
 		return nil, nil
@@ -100,6 +127,11 @@ func (s Store) Top(ctx context.Context, r Resolver, pack PackInfo, size int) ([]
 			continue
 		}
 		taken[id] = true
+		if ok, err := s.taught(ctx, id); err != nil {
+			return nil, fmt.Errorf("top of frequency pack %s: %w", pack.PackID, err)
+		} else if !ok {
+			continue
+		}
 		out = append(out, TopEntry{EntryID: id, Rank: tr.rank, Term: tr.term, row: i})
 		if len(out) == size {
 			break

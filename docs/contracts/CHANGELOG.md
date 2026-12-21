@@ -14,6 +14,58 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   Latin reading font; the web tags them `<language>-fonipa` (`pt-PT-fonipa`, `de-fonipa`), and so does an example's
   IPA reading line in a grammar lesson (a transcription between slashes or brackets).
 
+## Learning Cyrillic: the Italic mode (contract 241)
+
+- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
+  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
+  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+
+## Rude meanings: German labels, slurs, slang in place, search ranks them last (contract 240)
+
+- **Sense display rule** (`senses/display.json` version 2, `senses/README.md` "Marks", #789): a new mark `slur`,
+  the strongest (`slur`, `vulg`, `derog`). Labels are read from the notes at a gloss's start or end only, by word, in
+  English and German (new member `labelWords`: slur, vulg and derog words, words that are no labels, qualifiers,
+  negations, diminutives, euphemisms): "(vulgär)", "(obscene)", "(ethnic slur)", "(abwertend)" now fold; "(sometimes
+  derog.)", "(non-derogatory)", "(pejorative, diminutive)" and a note in the middle of a gloss do not. A label decides
+  over the explicit words ("obscene" left them); a euphemism keeps them off. New member `glossMarks`: the label audit,
+  one gloss and the mark it gives per line.
+- **Slang is a normal meaning** (owner, 2026-12-21): a gloss noted "(slang)" stays in its unit, in place, unfolded;
+  a JMdict `sl`, `net-sl` or `m-sl` sense stays in place too, its unit marked `sl` (a chip), never folded, and it may
+  be a list's one gloss. Before, both were sensitive, folded and last. `sl` is no longer a sensitive mark. German
+  "derb" and "salopp" are register labels like it.
+- **The fold names what it hides**: a card's "Show n more meanings" and the popup's "Show more senses" add the
+  strongest mark of the folded units ("· vulgar").
+- **Search from a meaning** (`dictionary/search.json` version 2, new member `searchMeaning`; `offline/search.json`
+  version 2): `GET /api/search` and the device's search rank the gloss hits found only by rude meanings after the
+  others, with a new hit member `mark` (`slur`, `vulg` or `derog`) and, as `glosses`, the rude glosses that matched. A
+  case hit in `offline/search.json` may be `[entryId, source, mark]`.
+
+## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
+
+- **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and
+  `GET /api/segment/at` with readings give a Russian match the reading `{type: "stress", value}`, the match's own
+  surface with its stress marks, when every entry of the match that gives a stressed spelling agrees (an inflected
+  form's from the form index's fifth column, the word itself from its stress reading); none when they differ (ру́ки /
+  руки́, за́мок / замо́к), when none does, or when the one spelling has no mark. Before, a Russian match read its
+  lemma's stress.
+- **Stressed forms in a lookup** (`lemma/forms.json` lookups gain `stressed`): `GET /api/lookup` gives an inflected
+  match `stressed: [{text, reason}]`, its stressed spellings in the case of the matched text, each with the reason of
+  its forms; absent when the index gives none.
+- **Writing marks into a text** (`languages/stress.json` gains `apply`): a stressed spelling's marks written into the
+  text as written (case kept, ё and е apart).
+- **Reader readings default** (`reader/display-settings.json`, cases with `language`): a workspace whose language
+  writes its reading in the word (Russian) defaults to `always`; any other still `never`.
+- **Hints** (`cards/hints.json` entries): a reading written in the word (stress) is never a reading or romanisation
+  hint.
+- **Sentence dictation** (`dictation/check.json`, Russian cases): the stress marks a learner types are ignored, and е
+  is heard for ё.
+
+## Portuguese Top decks: words of a variety not taught stay out (contract 238)
+
+- **Starter decks** (`frequency/starter-variety.json`, new; `frequency/README.md`, "Variety"; #737): the Top 500/1000/2000
+  decks skip a word whose entry attr `variety` is `BR` (Brazilian only) or `pre1990` (a spelling from before the 1990
+  agreement), as an unresolved row; frequency ranks and the new-card order are unchanged.
+
 ## Portuguese words: tables, grammar and variety attrs (contract 237)
 
 - **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,

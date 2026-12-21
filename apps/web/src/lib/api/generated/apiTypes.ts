@@ -4451,6 +4451,7 @@ export interface LookupResult {
 	senses: LookupSense[];
 	pri: number;
 	levels: LookupLevel[];
+	stressed?: LookupStressed[];
 }
 
 export interface LookupSense {
@@ -4464,6 +4465,11 @@ export interface LookupSense {
 	rich?: unknown;
 	scope?: string;
 	corrected?: string;
+}
+
+export interface LookupStressed {
+	text: string;
+	reason: string;
 }
 
 export interface MFAState {
@@ -5546,6 +5552,7 @@ export interface SearchHit {
 	updatedAt: string;
 	deletedAt: string | null;
 	source: string;
+	mark?: string;
 	glosses: SearchGloss[];
 	levels: LookupLevel[];
 }

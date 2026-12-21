@@ -19,6 +19,7 @@ import (
 	"qinqin/internal/permissions"
 	"qinqin/internal/randx"
 	"qinqin/internal/storage"
+	"qinqin/internal/writehold"
 )
 
 // Errors a restore reports before it has changed anything.
@@ -181,6 +182,10 @@ func Restore(ctx context.Context, d RestoreDeps, userID, keepSessionID int64, a 
 				log.Printf("restore of user %d: prune profile pictures: %v", userID, err)
 			}
 		}()
+		// A large restore writes for longer than a pull's cursor margin, every
+		// row stamped from its start: while it runs, pulls keep their cursors
+		// before that start (#806).
+		defer writehold.Begin(d.DB, userID, d.now())()
 		tx, err := d.DB.BeginTx(ctx, nil)
 		if err != nil {
 			return fmt.Errorf("backup: begin restore: %w", err)

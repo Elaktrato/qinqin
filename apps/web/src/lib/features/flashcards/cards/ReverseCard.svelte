@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -169,7 +170,9 @@
 				<span>{verdict === 'right' ? t('flashcards.card.correct') : t('flashcards.card.notQuite')}</span>
 			</p>
 		{/if}
-		<p class="fa-word" lang={studyLang(language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} />
+		</p>
 		<AnswerAids {entry} />
 		{#if roman.shown(faces.readings).length > 0 || audio}
 			<div class="fa-readings">

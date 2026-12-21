@@ -10,7 +10,8 @@ import (
 
 // docs/contracts/offline/search.json: the device's search (apps/web/src/lib/offline/search.ts) against the server's.
 // plain holds SearchPlain cases produced by the language packs; cases are searches over the fixture lexicon with the
-// hits lexicon.Store.Search gives ([id, source], best first). A case whose offline member is set is one where the
+// hits lexicon.Store.Search gives ([id, source], best first; [id, source, mark] for a gloss hit found only by rude
+// meanings, #789). A case whose offline member is set is one where the
 // device's whole-word prefix gloss tier (owner ruling 4) answers differently, by design: offline is what it answers.
 // UPDATE_OFFLINE_SEARCH_FIXTURE=1 rewrites the file.
 
@@ -111,6 +112,11 @@ var searchQueries = []searchCase{
 	{Name: "ru: a stressed homograph finds both forms", Lang: "ru", Query: "замо́к"},
 	{Name: "ru: a prefix with е for ё", Lang: "ru", Query: "ел"},
 	{Name: "ru: a gloss word", Lang: "ru", Query: "milk"},
+	{Name: "ru: a word found only by a vulgar meaning ranks after the plain one, marked (#789)", Lang: "ru", Query: "come"},
+	{Name: "ru: a slur ranks after the plain meaning, marked slur (#789)", Lang: "ru", Query: "russian"},
+	{Name: "ru: a German vulgar label ranks last too (#789)", Lang: "ru", Query: "kommen"},
+	{Name: "ru: a plain meaning found too: no mark, by rank (#789)", Lang: "ru", Query: "end"},
+	{Name: "ru: slang is a normal meaning (owner, 2026-12-21)", Lang: "ru", Query: "money"},
 	{Name: "pt: an exact written form", Lang: "pt", Query: "café"},
 	{Name: "pt: no accent finds the accented form", Lang: "pt", Query: "cafe"},
 	{Name: "pt: no tilde and no cedilla", Lang: "pt", Query: "acao"},
@@ -153,6 +159,7 @@ func TestSearchFixture(t *testing.T) {
 	addGermanFixture(t, w, lines)
 	addRussianFixture(t, w, lines)
 	addPortugueseFixture(t, w, lines)
+	addRudeFixture(t, w, lines)
 	store := lexicon.Store{DB: w.db}
 	var plains []map[string]string
 	for _, l := range []string{"zh", "ja", "es", "de", "ru", "pt"} {
@@ -181,7 +188,11 @@ func TestSearchFixture(t *testing.T) {
 		}
 		c.Expect = [][]any{}
 		for _, h := range hits {
-			c.Expect = append(c.Expect, []any{h.Entry.ID, h.Source})
+			hit := []any{h.Entry.ID, h.Source}
+			if h.Mark != "" {
+				hit = append(hit, h.Mark)
+			}
+			c.Expect = append(c.Expect, hit)
 		}
 		if off, ok := offlineDiffers[c.Name]; ok {
 			if len(c.Expect) == 0 {
@@ -195,13 +206,14 @@ func TestSearchFixture(t *testing.T) {
 		cases = append(cases, c)
 	}
 	checkFixture(t, "search.json", "UPDATE_OFFLINE_SEARCH_FIXTURE", map[string]any{
-		"version": 1,
+		"version": 2,
 		"rule":    "offline/search",
 		"_doc": "The device's search over the kept dictionaries (README.md, Device search) against the server's GET /api/search " +
 			"(lexicon.Store.Search). plain: the query normalisation of each language pack (SearchPlain; generic: lower case, in Russian also without stress marks and ё as е: " +
 			"languages/stress.json). " +
 			"dictionaries: the offline files of a small lexicon (every line, revision 1). cases: a search and its hits [entryId, source] " +
-			"best first; offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design " +
+			"best first ([entryId, source, mark] for a gloss hit found only by rude meanings, ranked after the other gloss hits: " +
+			"senses/README.md, #789); offline, when present, is the device's answer where its whole-word prefix gloss tier differs by design " +
 			"(owner ruling 4). spellings: the other written spellings an alphabetic language's query tries after the form as typed " +
 			"(lang.WrittenSpellings: lower case, capitalised, in German ae/oe/ue/ss as ä/ö/ü/ß and ß as ss, in Russian without stress " +
 			"marks and each е also as ё and ё as е) and the spellings whose " +
@@ -216,7 +228,8 @@ func TestSearchFixture(t *testing.T) {
 		"dictionaries": append(fixtureDictionaries(lines),
 			map[string]any{"id": fixtureDeDict, "language": "de", "lines": lines[dictionarySubject(fixtureDeDict).String()]},
 			map[string]any{"id": fixtureRuDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRuDict).String()]},
-			map[string]any{"id": fixturePtDict, "language": "pt", "lines": lines[dictionarySubject(fixturePtDict).String()]}),
+			map[string]any{"id": fixturePtDict, "language": "pt", "lines": lines[dictionarySubject(fixturePtDict).String()]},
+			map[string]any{"id": fixtureRudeDict, "language": "ru", "lines": lines[dictionarySubject(fixtureRudeDict).String()]}),
 		"cases": cases,
 	})
 }
@@ -342,6 +355,41 @@ func addPortugueseFixture(t *testing.T, w *world, lines map[string][]string) {
 		}
 	}
 	sub := dictionarySubject(fixturePtDict)
+	w.build(sub)
+	lines[sub.String()] = w.lines(sub, 1)
+}
+
+// fixtureRudeDict is a second Russian dictionary of the search fixture (#789): meanings labelled as the Wiktionary
+// meaning packs label them (#783), English and German, so a search from a meaning ranks the rude ones last. A
+// dictionary of its own, after the Portuguese one, keeps the other dictionaries' entry ids.
+const fixtureRudeDict = 6
+
+func addRudeFixture(t *testing.T, w *world, lines map[string][]string) {
+	t.Helper()
+	w.dictionary(fixtureRudeDict, "ru-rude-fixture", "ru", "server", 0)
+	store := lexicon.Store{DB: w.db}
+	words := []struct {
+		form   string
+		pri    int
+		senses [][]string
+	}{
+		{"кончать", 50, [][]string{{"to finish, to end"}, {"(vulgar, slang) to come, to cum"}, {"(vulgär) kommen (einen Orgasmus haben)"}}},
+		{"приходить", 10, [][]string{{"to come, to arrive"}, {"kommen, ankommen"}}},
+		{"москаль", 40, [][]string{{"(derogatory, ethnic slur) Russian (person), Muscovite"}}},
+		{"русский", 5, [][]string{{"Russian"}}},
+		{"бабки", 1, [][]string{{"(slang) money, dough"}, {"grandmothers"}}},
+		{"деньги", 0, [][]string{{"money"}}},
+	}
+	for _, wd := range words {
+		le := &lexicon.Entry{Language: "ru", Kind: "word", Key: "w:" + wd.form, Pri: wd.pri, Forms: []lexicon.Form{{Text: wd.form}}}
+		for _, g := range wd.senses {
+			le.Senses = append(le.Senses, lexicon.Sense{Glosses: g})
+		}
+		if _, err := store.Put(context.Background(), le, fixtureRudeDict); err != nil {
+			t.Fatal(err)
+		}
+	}
+	sub := dictionarySubject(fixtureRudeDict)
 	w.build(sub)
 	lines[sub.String()] = w.lines(sub, 1)
 }

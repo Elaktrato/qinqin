@@ -242,3 +242,32 @@ describe('planParagraph: upright digits (#150)', () => {
 		]);
 	});
 });
+
+describe('planParagraph: Russian stress marks (#719)', () => {
+	const mark = (at: number, concealed = false): Piece => ({ start: at, end: at + 1, concealed, source: 'stress' });
+	const marks = (plan: ReturnType<typeof planParagraph>) =>
+		plan.flatMap((g) => g.segs.map((s) => [s.text, s.startInRun, s.stress ?? false, s.concealed ?? false]));
+
+	it('cuts each marked vowel out as a piece of its own, the text unchanged', () => {
+		const plan = planParagraph([{ text: 'Она пошла.' }], [], [mark(2), mark(8, true)], true);
+		expect(marks(plan)).toEqual([
+			['Он', 0, false, false],
+			['а', 2, true, false],
+			[' пошл', 3, false, false],
+			['а', 8, true, true],
+			['.', 9, false, false]
+		]);
+		expect(plan.flatMap((g) => g.segs.map((s) => s.text)).join('')).toBe('Она пошла.');
+	});
+
+	it('draws no mark inside a highlight, and never cuts it', () => {
+		const plan = planParagraph([{ text: 'Она пошла.' }], [hl(1, 4, 9)], [mark(2), mark(8)], true);
+		expect(marks(plan)).toEqual([
+			['Он', 0, false, false],
+			['а', 2, true, false],
+			[' ', 3, false, false],
+			['пошла', 4, false, false],
+			['.', 9, false, false]
+		]);
+	});
+});

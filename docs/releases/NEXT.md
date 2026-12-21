@@ -28,6 +28,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
+  words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
+  (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
+  end of a word, and an **Italic** mode for the letters whose italic or handwritten form looks different (т looks like
+  m, и like u), drawn in PT Serif Italic and the school cursive Marck Script.
+  Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
+  as native Russian teachers, not yet by a person (#711).
 - **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
   device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
   Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
@@ -49,6 +56,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
   app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
   published as pre-releases, and both APK files must be attached under their usual names.
+- **Rude meanings last, slang in place (#789).** Vulgar, derogatory and slur meanings are recognised in German as well
+  as English ("vulgär", "abwertend", "diskriminierend", "(ethnic slur)" …): they come last, marked, folded on cards;
+  slurs get their own, stronger tag ("slur"). The "Show more meanings" button now says what it hides ("· vulgar").
+  Slang and colloquial meanings, and German "salopp" and "derb", now count as normal meanings: they keep their place
+  and their label. A qualified label ("sometimes derogatory") no longer folds a meaning. Searching by a meaning lists
+  the words found only by a rude meaning after all the others, tagged, with the meaning they were found by.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -73,6 +86,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (`dewiktionary-pt-de`), the senses used in Portugal first and Brazilian ones last with a label. A Portuguese verb's
   page shows its ten tenses, both imperatives (with *não*) and its gerund. They become installable once a maintainer
   publishes them in a data release.
+- **Portuguese Top 500/1000/2000 decks (#737).** Once the `pt-frequency` pack is installed, a Portuguese workspace
+  offers the Top 500, 1000 and 2000 decks like any other language, from a European Portuguese film-subtitle list:
+  each word counts with all its forms, old spellings (óptimo) count for today's (ótimo), and names, subtitle noise and
+  the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
+  spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
+  pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -121,6 +140,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **Topics for Russian words** (#723). The server now knows the themes (food, family, travel …) of 1,244 Russian
+  words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
+  by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
+  Sources page credits OpenRussian for them.
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
   (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
   ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
@@ -172,6 +195,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary (CC BY-SA). Administrators: a new pack type, **Word forms** (`lemma-forms`), appears under Server admin →
   Packs; without such a pack Russian is not looked up at all. The `ru-forms` pack becomes available once its zip is
   pinned (`make data`); a full index takes a few hundred megabytes of the database.
+- **Russian stress in the text (#719).** The Reader draws a stress mark over the stressed vowel of each Russian word
+  (кни́гами, пошла́); **Display → Stress marks** chooses Never, Always or Smart (no marks on words you know), and a
+  Russian workspace starts with Always. A word whose form can be stressed two ways (ру́ки / руки́, за́мок / замо́к) gets no
+  mark, and the lookup lists each with the forms it is. The lookup popup, a word's page, search results, cards and
+  example sentences show the word with its stress, and ё always. The marks are drawn, not written into the text:
+  copying Russian text gives it without them. Cards no longer offer the stressed word as a reading hint on reverse,
+  dictation and cloze cards (it was the answer), and sentence dictation ignores stress marks you type.
 - **Russian words and meanings, as data packs (#710).** A new `russian-packs` workflow builds three packs from
   OpenRussian's export (CC BY-SA 4.0): `ru-words`, about 58,700 Russian words with their stress, grammar (gender,
   animacy, aspect and partner) and declension and conjugation tables, and no meanings; and one meaning pack per
@@ -198,6 +228,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
   the decks (names, мат and words that only borrowed another word's count are left out; not
   yet a person). The `russian-packs` workflow builds it with the other Russian packs.
+- **Russian level decks A1–C2 (#718).** A new pack, `ru-levels`, puts about 5,200 Russian words into levels A1 to C2:
+  OpenRussian's own levels, labelled "OpenRussian levels (not official ТРКИ levels)". With it installed, a Russian
+  workspace shows the six level decks under Ready-made decks and level badges on words (no app update needed). Agents
+  acting as native Russian teachers moved 370 words: basic words OpenRussian placed high (быть, кни́га, молоко́, the
+  months, numbers and colours) now sit at A1 or A2, and rare or military words moved up (not yet checked by a person).
+  The `russian-packs` workflow builds it once the export is uploaded to the `data-2026-12-21` pre-release.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -471,6 +507,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
   the server can read, the page threw that answer away and kept **Read the text** off until the device was back
   online. It now keeps it: the read is offered, and says it needs the server.
+- **A large Anki import or restore shows up everywhere at once (#806).** An import or a restore that wrote for more
+  than 30 seconds could commit cards, decks and reviews after an open tab or device had already synced past them,
+  so that tab did not show them until its next full sync (within about 5 minutes, or on a reload or sign-in).
+  Nothing was lost on the server. Syncs that run while such a write is in progress now wait for it. If imported or
+  restored cards seem missing on a device, reload the page or sign out and in again: that syncs everything anew.
 
 ## Security
 

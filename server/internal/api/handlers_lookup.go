@@ -92,6 +92,15 @@ type lookupResult struct {
 	Pri         int               `json:"pri"`
 	// Levels: the entry's lowest level per installed levels scheme.
 	Levels []lookupLevel `json:"levels"`
+	// Stressed (#719): an inflected match's stressed spellings from the form
+	// index, each with the reason of its forms; absent when it gives none.
+	Stressed []lookupStressed `json:"stressed,omitempty"`
+}
+
+// lookupStressed is one stressed spelling of the matched text (lemma/README.md, "Form index packs").
+type lookupStressed struct {
+	Text   string `json:"text"`
+	Reason string `json:"reason"`
 }
 
 // lookupAnswer is GET /api/lookup's answer.
@@ -126,6 +135,9 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 		Senses:      make([]lookupSense, 0, len(r.Senses)),
 		Pri:         r.Pri,
 		Levels:      make([]lookupLevel, 0, len(r.Levels)),
+	}
+	for _, f := range r.Stressed {
+		out.Stressed = append(out.Stressed, lookupStressed{Text: f.Text, Reason: f.Reason})
 	}
 	for _, l := range r.Levels {
 		out.Levels = append(out.Levels, lookupLevel{Scheme: l.SchemeName, Level: l.LevelName})

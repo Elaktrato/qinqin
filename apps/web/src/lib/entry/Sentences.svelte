@@ -13,6 +13,10 @@
 	import ShareButton from '#lib/entry/ShareButton.svelte';
 	import { creditText, sentenceShareText } from '#lib/entry/shareText.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
+	import { stripStress } from '#lib/languages/stress.ts';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 
 	let {
 		sentences,
@@ -38,7 +42,20 @@
 		ownTranslation?: Snippet<[Sentence]>;
 	} = $props();
 
-	const parts = (hanzi: string) => markTerm(hanzi, term);
+	// Each part with its code-point start, so a Russian sentence's stress marks (#719) land in the right part.
+	const parts = (hanzi: string) => {
+		let at = 0;
+		return markTerm(hanzi, term).map((part) => {
+			const start = at;
+			at += [...part.text].length;
+			return { ...part, start };
+		});
+	};
+	const stress = useSentenceStress();
+	const shift = (marks: readonly number[], start: number) => marks.map((m) => m - start);
+	// A Russian sentence's reading is its stressed spelling (drawn in the text), never a line of its own.
+	const ownReading = (sentence: Sentence) =>
+		hasInWordReadings(language) && stripStress(sentence.pinyin ?? '') === sentence.hanzi;
 
 	// Pack sentences carry their source pack; user sentences have no
 	// pack, so they are labelled with the user that wrote them, or with the
@@ -61,13 +78,17 @@
 		<ul>
 			{#each sentences as sentence (sentence.id)}
 				{@const mark = aiMark(sentence.ai)}
+				{@const marks = stress.marks(language, sentence.hanzi, sentence.pinyin)}
 				<li class="sentence">
 					<p class="hanzi" id={`sentence-${sentence.id}`} lang={studyLang(language)}>
 						{#each parts(sentence.hanzi) as part, index (index)}{#if part.match}<b class="term">
-									{part.text}
-								</b>{:else}{part.text}{/if}{/each}
+									<StressedText text={part.text} marks={shift(marks, part.start)} />
+								</b>{:else}<StressedText
+									text={part.text}
+									marks={shift(marks, part.start)}
+								/>{/if}{/each}
 					</p>
-					{#if sentence.pinyin && roman.showsText(sentence.pinyin, language)}<p
+					{#if sentence.pinyin && !ownReading(sentence) && roman.showsText(sentence.pinyin, language)}<p
 							class="pinyin"
 							lang={readingLang('pinyin', language)}
 						>

@@ -220,7 +220,11 @@ project's other written content (`LICENSING.md`; issue #204 asked for CC0, the o
 there is no exception). Nothing in them is copied from another
 source: the charts are tables of facts about writing systems (modified Hepburn, Revised Romanization, a plain
 Cyrillic transliteration), the example words are common words with an English gloss, and the keyboard keys are
-layout facts (Korean 2-set, Russian ЙЦУКЕН). The Sources page lists them under the feature (`FeatureDef.sources`).
+layout facts (Korean 2-set, Russian ЙЦУКЕН and the phonetic ЯВЕРТЫ layout). The Sources page lists them under the
+feature (`FeatureDef.sources`). The Russian part (#711: stressed words with English and German glosses, hard and
+soft syllables, reading rules, italic-form notes) is likewise the project's own text, reviewed by agents acting as
+native Russian teachers, not yet by a person (`scripts/data/REVIEW.md`). The italic and handwritten letters are drawn
+with the Cyrillic font packs of #713 (PT Serif Italic, Marck Script; see "Cyrillic faces").
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
 
@@ -295,12 +299,13 @@ teachers, not yet by a person** (two Chinese and two Japanese teachers and an ad
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json` and `ja.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
-are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT and JMdict words whose senses the agents read,
-all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT community) or
-JMdict (EDRDG) and OpenMoji, as each file's `attribution` gives it:
+are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
+agents read, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT
+community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors) and OpenMoji, as each file's
+`attribution` gives it:
 
 - Words of HSK 1–4 (the bundled `hsk-words` list, used only to choose which words to label; no levels are copied)
   and ≈ N5–N3 (the estimated JLPT word list of #219) were labelled by an agent from their CC-CEDICT or JMdict senses
@@ -311,6 +316,20 @@ JMdict (EDRDG) and OpenMoji, as each file's `attribution` gives it:
   project's table `scripts/topics/openmoji-topics.tsv` (basis `picture`, not teacher-reviewed). The concept → group
   table `scripts/topics/openmoji-groups.tsv` comes from OpenMoji 17.0.0 `openmoji.json` (CC BY-SA 4.0); the labels
   files hold no emoji ids and no dictionary glosses.
+- **Russian** (#723, read 2026-12-21): the words of A1–B1 of `ru-levels` (OpenRussian's levels with the reviewed
+  placements, #718; used only to choose the words) and the other `ru-levels` words that have an OpenMoji picture, 1,244
+  words, each keyed to its `ru-words` entry (`<stressed form>|<part of speech>`, the OpenRussian export at commit
+  `50e210c`, CC BY-SA 4.0) and labelled as a whole word (no sense rows: a Russian word's senses come from its meaning
+  pack, so a sense number would differ between an English and a German workspace). The agents read OpenRussian's English
+  and German meanings (`openrussian-en`, `openrussian-de`); the batches keep only the words and the answers. Russian has
+  no picture mapping yet (`scripts/images/*/map.tsv` has no `ru` rows), so the words with a picture were found by
+  running the picture matcher (`scripts/picture-match.mjs`) on the levelled words with their English meanings and
+  CLDR 49's Russian emoji names (`cldr-annotations-full/annotations/ru`, Unicode License v3, pinned in
+  `scripts/images/pins.json`, read only for this); the matched picture's OpenMoji group was shown to the agents as a
+  hint and every one of these words is teacher-reviewed (none has basis `picture`). Reviewers: `ru-labeller`, two
+  native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
+  `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
+  local `russianpacks` build (`--ru <dir>`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
@@ -641,7 +660,7 @@ never pinned.
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
-| **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
+| **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels, labelled "OpenRussian levels (not official ТРКИ levels)", with the teacher review's placements; gives the A1–C2 level decks | CC BY-SA 4.0 (OpenRussian) | OpenRussian database (the owner's export, a release asset; below) | R5b #718 (built, see below) |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`), the export's tags, user languages and reviews | R6 #720 (built, see below) |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 (built, see below) |
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
@@ -746,6 +765,29 @@ run builds (and `ru-words-wiktionary`, whose words count too) and FrequencyWords
   `server/tools/russianpacks/REVIEW.md`, "ru-frequency".
 - **Test data.** `server/tools/russianpacks/testdata/frequency/ru_list.txt` is a hand-made twenty-line list in the
   same format (no upstream text).
+
+**Built: `ru-levels` (R5b, #718)**
+
+`go run ./tools/russianpacks levels` builds it in the same `russian-packs` workflow, from the `ru-words` pack that run
+builds (and `ru-words-wiktionary`) and OpenRussian's levels and rank export (`words-levels.csv`, the asset of the
+`data-2026-12-21` pre-release; its URL, size and SHA-256 and its `LICENSE`'s in
+`server/tools/russianpacks/levels-pin.json`; the build refuses another file). Its name says what it is: **OpenRussian
+levels (not official ТРКИ levels)**. The pack keeps OpenRussian's CC BY-SA 4.0, ships its legal code as `LICENSE` and
+credits OpenRussian; its notice says the levels are not the official ТРКИ (TORFL) levels.
+
+- **What the build does.** Each export row with a level names a `ru-words` word by its stressed form, converted as the
+  words build converts it, or else by its written form when `ru-words` has one stressed form of it; a word named by
+  several rows takes the lowest level. Rows that name no word (25: мем, вай-фай, names such as Ко́стя) are left out
+  and listed in `REPORT-levels.md`. A level entry is the word's written and stressed form, so the server's level import
+  (unchanged) resolves it like a deck row: to the first word of the written form (`homograph-order.tsv`), at the lowest
+  level of its homographs.
+- **Teacher review.** OpenRussian's A1 has 83 words, and basic words sit high (быть and кни́га at B1, молоко́ at B2,
+  ёлка at C2). Agents acting as native Russian teachers (not yet a person) reviewed every A1–B1 word and the basic
+  words of B2–C2 and of no level; `server/tools/russianpacks/levels-overrides.tsv` (370 lines) moves, places or takes
+  out words (months, numbers, colours, family, home, food and city words to A1/A2; rare and military words up; four
+  non-lemmas out). The export is never edited. Review in `server/tools/russianpacks/REVIEW.md`, "ru-levels".
+- **Test data.** `server/tools/russianpacks/testdata/levels/` is a hand-made twenty-row export in the same format (no
+  upstream rows), its pin and a stand-in `LICENSE`.
 
 **Built: `ru-forms` (R3, #716)**
 
@@ -869,7 +911,7 @@ the one below, and a local-only pack is never pinned.
 | **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
 | **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
 | **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
-| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
@@ -913,6 +955,20 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   English and twenty-five German entries in wiktextract's schemas, written for the tests in Wiktionary's style, not
   copied from it; CC BY 4.0, qinqin contributors).
 
+**Built: `pt-frequency` (P5a, #737)**
+
+- **Input.** FrequencyWords' `pt_full.txt` at the commit below, size and SHA-256 in `server/tools/ptfrequency/pin.json`
+  (the build refuses another file), and the `pt-words` pack (P2, #736) for the words and their tables.
+- **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
+  of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
+  acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
+  none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
+  `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
+  Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
 owner's local session, which record what they read)
@@ -922,7 +978,7 @@ owner's local session, which record what they read)
 | **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `pt-words`, `enwiktionary-pt-en` (headwords, labels Brazil/Portugal per sense, alternative and pre-reform spellings, {{pt-IPA}} for Portugal, tables) | CC BY-SA 4.0 and GFDL (Wiktionary's text); wiktextract's code MIT; kaikki.org's own statement read at pin time | https://kaikki.org/dictionary/Portuguese/ | at pin time (workflow summary) |
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
 | **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
-| **FrequencyWords** at `525f9b5`, `content/2018/pt/pt_full.txt` (9,531,379 bytes) | **Used**: `pt-frequency` (OpenSubtitles 2018; the `pt` list is European, the plan's §3 checks) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
 | **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
 | **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |

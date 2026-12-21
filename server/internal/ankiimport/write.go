@@ -17,6 +17,7 @@ import (
 	"qinqin/internal/model"
 	"qinqin/internal/study"
 	"qinqin/internal/study/rows"
+	"qinqin/internal/writehold"
 )
 
 // GeneralDeckID is the system deck every workspace has (no deck row).
@@ -27,6 +28,10 @@ const EventDevice = "anki"
 
 // eventChunk is how many events one transaction appends.
 const eventChunk = 2000
+
+// beforeCommit, when set, runs after the rows are written and before they
+// commit (tests run a sync pull there).
+var beforeCommit func()
 
 // DeckID is the id of the qinqin deck an Anki deck name becomes: the same
 // name finds the same deck on a re-import, even renamed in qinqin.
@@ -55,9 +60,14 @@ type Result struct {
 // settings and cards in one transaction through the study store (stamped
 // and pulled like the learner's own edits), then the review events in
 // chunks (ids from EventID, so a retry or re-import stores nothing twice).
+// The import holds its start in writehold until it returns, so a pull that
+// runs meanwhile never hands out a cursor past rows not yet committed.
 func Write(ctx context.Context, db *sql.DB, p *Plan, o Options) (Result, error) {
 	res := Result{Unmatched: p.Counts.Unmatched, OtherCards: p.Counts.OtherCards, WithoutHistory: p.Counts.WithoutHistory,
 		Media: p.Counts.Media}
+	// A large import writes for longer than a pull's cursor margin: while it
+	// runs, pulls keep their cursors before its first stamp (#806).
+	defer writehold.Begin(db, o.UserID, time.Now())()
 	tx, err := db.BeginTx(ctx, nil)
 	if err != nil {
 		return res, err
@@ -152,6 +162,9 @@ func Write(ctx context.Context, db *sql.DB, p *Plan, o Options) (Result, error) 
 		}
 		res.CardsCreated++
 		cardIDs[i] = id
+	}
+	if beforeCommit != nil {
+		beforeCommit()
 	}
 	if err := tx.Commit(); err != nil {
 		return res, err

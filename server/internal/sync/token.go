@@ -53,6 +53,19 @@ type pageToken struct {
 	Limit     int      `json:"m"`
 	Languages []string `json:"l"`
 	Restarted bool     `json:"x"`
+	// Held is the start of the user's oldest long write that was open when
+	// the round began, when before Until (writehold, #806); omitted otherwise,
+	// so tokens of other rounds keep their bytes.
+	Held string `json:"o,omitempty"`
+}
+
+// cursorBase is the time the round's cursor lags from: until, or the start
+// of a long write that was still open when the round began.
+func (t pageToken) cursorBase(until time.Time) time.Time {
+	if held, err := time.Parse(time.RFC3339, t.Held); err == nil && held.Before(until) {
+		return held
+	}
+	return until
 }
 
 // cursorToken is the since of the next round: the time, the filters and
@@ -113,7 +126,7 @@ func decodePage(s string, user int64, nSegs int) (pageToken, error) {
 	switch {
 	case t.User != user:
 		return pageToken{}, fmt.Errorf("%w: token of another user", ErrPageInvalid)
-	case t.Since != "" && !validStamp(t.Since), !validStamp(t.Until):
+	case t.Since != "" && !validStamp(t.Since), !validStamp(t.Until), t.Held != "" && (!validStamp(t.Held) || t.Held >= t.Until):
 		return pageToken{}, fmt.Errorf("%w: token window", ErrPageInvalid)
 	case t.Pos.Seg < 0 || t.Pos.Seg >= nSegs || t.Pos.RowID < 0 || (t.Pos.Stamp != "" && !validStamp(t.Pos.Stamp)):
 		return pageToken{}, fmt.Errorf("%w: token position", ErrPageInvalid)

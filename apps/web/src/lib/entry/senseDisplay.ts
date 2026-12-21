@@ -4,8 +4,22 @@
 // of starter sets, frequency lists and search hits). Stored senses are never
 // reordered: picture mappings and cross-references count them as stored.
 
+import { noteLabels, strongerRude, type RudeMark } from './glossLabels';
+
+export type { RudeMark } from './glossLabels';
+export {
+	DEROGATORY_LABEL_WORDS,
+	DIMINUTIVE_WORDS,
+	EUPHEMISM_WORDS,
+	NEGATION_WORDS,
+	NOT_LABEL_WORDS,
+	QUALIFIER_WORDS,
+	SLUR_LABEL_WORDS,
+	VULGAR_LABEL_WORDS
+} from './glossLabels';
+
 export type SenseClass = 'short' | 'everyday' | 'minor' | 'sensitive';
-export type SenseMark = 'vulg' | 'derog' | 'sl';
+export type SenseMark = RudeMark | 'sl';
 
 /** One sense as a dictionary gives it; tags and glosses, and the dictionary it comes from (absent: one dictionary). */
 export interface SenseLike {
@@ -18,6 +32,7 @@ export interface SenseLike {
 export interface SenseUnit {
 	sense: number;
 	class: SenseClass;
+	/** A sensitive unit's rude mark (slur, vulg, derog); `sl` on a slang sense's unit, which keeps its place (#789); else null. */
 	mark: SenseMark | null;
 	folded: boolean;
 	glosses: string[];
@@ -46,7 +61,6 @@ export const EXPLICIT_WORDS = [
 	'pornographic',
 	'pornography',
 	'lewd',
-	'obscene',
 	'masturbate',
 	'masturbation'
 ] as const;
@@ -114,39 +128,40 @@ function ofReading(sense: SenseLike, key: string): boolean {
 }
 
 const EXPLICIT = new RegExp(`\\b(?:${EXPLICIT_WORDS.join('|')})\\b`, 'i');
-const NOTE = /\(([^()]*)\)/g;
-const NOTE_VULGAR = /vulgar|expletive/i;
-const NOTE_DEROG = /derog|pejorative|offensive/i;
-const NOTE_SLANG = /slang/i;
 
-/** JMdict sense tags that mark every gloss of their sense. */
-const TAG_MARKS: Record<string, SenseMark> = { vulg: 'vulg', derog: 'derog', sl: 'sl', 'net-sl': 'sl', 'm-sl': 'sl' };
+/** JMdict sense tags that mark every gloss of their sense rude; SLANG_TAGS label a sense slang, in place (#789). */
+const TAG_MARKS: Record<string, RudeMark> = { vulg: 'vulg', derog: 'derog' };
+const SLANG_TAGS = ['sl', 'net-sl', 'm-sl'];
+/** JMdict sense tags of a euphemism: the explicit words stay off. */
+const EUPH_TAGS = ['euph'];
 
-const RANK: Record<SenseMark, number> = { vulg: 3, derog: 2, sl: 1 };
-
-function stronger(a: SenseMark | null, b: SenseMark | null): SenseMark | null {
-	if (b === null) return a;
-	if (a === null) return b;
-	return RANK[b] > RANK[a] ? b : a;
+/** rudeMark: whether a mark is rude (slur, vulg, derog), a sensitive unit's. */
+export function rudeMark(mark: SenseMark | null): mark is RudeMark {
+	return mark === 'slur' || mark === 'vulg' || mark === 'derog';
 }
 
-function glossMark(gloss: string, tagMark: SenseMark | null): SenseMark | null {
-	let mark = tagMark;
-	for (const [, text] of gloss.matchAll(NOTE)) {
-		if (NOTE_VULGAR.test(text)) mark = stronger(mark, 'vulg');
-		else if (NOTE_DEROG.test(text)) mark = stronger(mark, 'derog');
-		else if (NOTE_SLANG.test(text)) mark = stronger(mark, 'sl');
-	}
-	if (EXPLICIT.test(gloss) || VULGAR_CHARACTERS.some((c) => gloss.includes(c))) mark = 'vulg';
-	return mark;
+/**
+ * glossRudeMark: the rude mark of a gloss of `sense` (the server's glossMark): the strongest of its sense's tags' marks
+ * and its labels' (glossLabels.ts); only when neither gives one and nothing calls it a euphemism, vulg for an explicit
+ * word or a vulgar character (#789: a label decides over the explicit words).
+ */
+export function glossRudeMark(sense: SenseLike, gloss: string): RudeMark | null {
+	const tags = sense.tags ?? [];
+	let mark: RudeMark | null = null;
+	for (const tag of tags) mark = strongerRude(mark, TAG_MARKS[tag] ?? null);
+	const labels = noteLabels(gloss);
+	mark = strongerRude(mark, labels.mark);
+	if (mark !== null || labels.named || labels.euphemism || tags.some((t) => EUPH_TAGS.includes(t))) return mark;
+	return EXPLICIT.test(gloss) || VULGAR_CHARACTERS.some((c) => gloss.includes(c)) ? 'vulg' : null;
 }
 
 /**
  * displaySenses: with a pinned reading, only the senses of that reading (and
  * those of every reading) count, unless none of them has a gloss. Each
- * sense's unmarked glosses are an everyday unit (short for a sense tagged
- * `short`, #373; minor for a minor sense), then its marked glosses a
- * sensitive unit (their strongest mark). Units go dictionary by dictionary,
+ * sense's glosses that are not rude are an everyday unit (short for a sense
+ * tagged `short`, #373; minor for a minor sense; marked `sl` for a sense
+ * tagged slang, in place, #789), then its rude glosses a sensitive unit
+ * (their strongest mark). Units go dictionary by dictionary,
  * in the order each dictionary's first sense comes (the caller puts the
  * person's order first, #503): its everyday and short units in sense order,
  * then its minor units; every sensitive unit after all of them, in the same
@@ -165,26 +180,27 @@ export function displaySenses(senses: readonly SenseLike[], pinned?: string): Se
 			bucket = { plain: [], minor: [], sensitive: [] };
 			buckets.set(sense.dictionaryId, bucket);
 		}
-		let tagMark: SenseMark | null = null;
-		for (const tag of sense.tags ?? []) tagMark = stronger(tagMark, TAG_MARKS[tag] ?? null);
 		const cls: SenseClass = (sense.tags ?? []).includes(TAG_SHORT)
 			? 'short'
 			: minorSense(sense)
 				? 'minor'
 				: 'everyday';
-		const plain: SenseUnit = { sense: i, class: cls, mark: null, folded: false, glosses: [] };
-		const marked: SenseUnit = { sense: i, class: 'sensitive', mark: null, folded: false, glosses: [] };
+		const slang = (sense.tags ?? []).some((t) => SLANG_TAGS.includes(t));
+		const plain: SenseUnit = { sense: i, class: cls, mark: slang ? 'sl' : null, folded: false, glosses: [] };
+		const rude: string[] = [];
+		let rudest: RudeMark | null = null;
 		for (const gloss of sense.glosses) {
-			const mark = glossMark(gloss, tagMark);
+			const mark = glossRudeMark(sense, gloss);
 			if (mark === null) {
 				plain.glosses.push(gloss);
 			} else {
-				marked.mark = stronger(marked.mark, mark);
-				marked.glosses.push(gloss);
+				rudest = strongerRude(rudest, mark);
+				rude.push(gloss);
 			}
 		}
 		if (plain.glosses.length > 0) (plain.class === 'minor' ? bucket.minor : bucket.plain).push(plain);
-		if (marked.glosses.length > 0) bucket.sensitive.push(marked);
+		if (rude.length > 0)
+			bucket.sensitive.push({ sense: i, class: 'sensitive', mark: rudest, folded: false, glosses: rude });
 	});
 	const out: SenseUnit[] = [];
 	const sensitive: SenseUnit[] = [];

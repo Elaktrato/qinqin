@@ -1,0 +1,9 @@
+{
+  "note": "The pin of testdata/list.txt, a hand-made list in FrequencyWords' format for the tests.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "testdata/list.txt",
+  "bytes": 473,
+  "sha256": "81c00ca1e6dc04a3780227faed8f1005e4a2327f67a65171d981c14607ca11b5",
+  "licence": "CC BY-SA 4.0"
+}
