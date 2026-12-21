@@ -2,7 +2,7 @@
 // workspace settings (docs/contracts/reader/). Parsing is per field and
 // forgiving; unknown keys are kept on write so a newer client's fields
 // survive an older one saving.
-import { hanziScript, hanziStack, installedFaces, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+import { hanziStack, installedFaces, studyScript, type InstalledFaces } from '#lib/fonts/hanzi.ts';
 
 /** The reader's font setting; the stacks are the app-wide hanzi font's ($lib/fonts/hanzi, #97). */
 export type ReaderFont = 'default' | 'sans' | 'serif' | 'kai';
@@ -14,10 +14,25 @@ const NO_FACES = installedFaces([]);
 /**
  * fontStack maps the setting to a CSS font-family value for a study lang (`zh-Hant`, `ja`, …). `default` is the
  * app-wide hanzi font (appearance.hanziFont, `--font-hanzi` set by lib/fonts/hanzi.css) for Chinese and Japanese,
+ * the Cyrillic sans (`--font-cyrl`) for Russian (#713),
  * the app's own font otherwise; `sans`/`serif`/`kai` override it.
  */
+/**
+ * readerFaces: the pack faces (lib/fonts/packFaces need list) a reader font needs registered for text in `lang`: none
+ * for `default` (the app's own), the face itself in every script, and for Russian the one Cyrillic face fontStack
+ * maps it to (#713).
+ */
+export function readerFaces(font: ReaderFont, lang: string): string[] {
+	if (font === 'default') return [];
+	if (studyScript(lang) === 'Cyrl') return [font === 'sans' ? 'sans-Cyrl' : 'serif-Cyrl'];
+	return [font];
+}
+
 export function fontStack(font: ReaderFont, lang: string, installed: InstalledFaces = NO_FACES): string {
-	if (font === 'default') return hanziScript(lang) === null ? 'inherit' : 'var(--font-hanzi)';
+	if (font === 'default') {
+		const script = studyScript(lang);
+		return script === null ? 'inherit' : script === 'Cyrl' ? 'var(--font-cyrl)' : 'var(--font-hanzi)';
+	}
 	return hanziStack(font, lang, installed);
 }
 

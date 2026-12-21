@@ -1898,6 +1898,36 @@ licence entry); the packs keep them unchanged. Without an installed pack the set
 back to a copy of the face on the device, then Verdana (Legible) or Comic Sans MS (Dyslexic),
 then Figtree.
 
+## Cyrillic fonts
+
+Three faces for Cyrillic text (#713) come as **committed** font packs of type `font` under
+`plugins/data`, installed like the Latin reading fonts (a fresh server seeds them; `qinqin
+serve` installs one whose id has no row yet). Russian study text is set in PT Sans; the reader's
+own Serif and Kai choices use PT Serif; the script trainer shows italic letters in PT Serif's
+and PT Sans's true italics and handwritten letters in Marck Script. The interface stays in Figtree.
+Their authors publish TTF files only (google/fonts holds them at the pinned commit), so each pack
+carries the TTF files **compressed to WOFF2**, losslessly and with nothing else changed (no
+subsetting, no renaming), which OFL-FAQ 2.2 lets keep the font's name; the script pins the
+SHA-256 and size of each TTF, of each WOFF2 it writes and of each `OFL.txt` (`node
+scripts/prepare-font-pack.mjs --source <id> --out plugins/data/<id>`). Each `OFL.txt` was read on
+2026-12-20: the SIL Open Font License 1.1 text, with the copyright notice quoted below (rule j).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **PT Sans** (`pt-sans`) | Sans, Cyrillic: Regular, Italic, Bold, Bold Italic (version 2.003, 499,404 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptsans/PT_Sans-Web-*.ttf` at `7af0d90b4d53` (built from [googlefonts/ptsans](https://github.com/googlefonts/ptsans) `bcb93f7b9b2c`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans" and "ParaType" (kept: the files are not modified versions); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType"." |
+| **PT Serif** (`pt-serif`) | Serif, Cyrillic: Regular, Italic (version 1.000, 212,212 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptserif/PT_Serif-Web-{Regular,Italic}.ttf` at `7af0d90b4d53` (built from [googlefonts/ptserif](https://github.com/googlefonts/ptserif) `54cfef3107a5`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans", "PT Serif" and "ParaType" (kept, as above); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans", "PT Serif" and "ParaType"." |
+| **Marck Script** (`marck-script`) | Handwriting, Cyrillic: Regular (version 1.002, 27,280 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/marckscript/MarckScript-Regular.ttf` at `7af0d90b4d53` (built from [googlefonts/marckscript](https://github.com/googlefonts/marckscript) `f4e66d73d1cc`; designed by Denis Masharov) | SIL OFL 1.1 with the Reserved Font Name "Marck Script" (kept, as above); "Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel, with Reserved Font Name "Marck Script"." |
+
+Checked with HarfBuzz (`scripts/fonts/cyrillic.test.mjs`): all three cover the Russian alphabet;
+PT Sans and PT Serif, in every style, draw the stress mark U+0301 over each vowel, capitals
+included. OpenDyslexic (whose Latin pack has Cyrillic letters) puts it beside or into some
+letters, so Russian study text is never set in OpenDyslexic; Marck Script has no U+0301, so the
+trainer shows it without stress marks. Marck Script was chosen as the handwriting face because
+it draws the Russian school cursive (т like *m*, д like *g*, и like *u*, capital Т like a cursive
+*M*). Not bundled, and why: Atkinson Hyperlegible and Atkinson Hyperlegible Next 2.001 have no
+Cyrillic; Golos Text puts the mark between the two parts of ы; Bad Script draws т in print form
+and puts the mark beside the letter; Caveat misplaces it on capitals.
+
 ## Level packs
 
 A levels pack is a directory with a `manifest.json` (`"type": "levels"`, `language`,

@@ -4,7 +4,8 @@
    that carries a study `lang` (lib/i18n/lang.ts) picks its script's stack as
    --font-hanzi and is set in it. Only elements in body: <html lang> is the
    interface language. Romanisations (pinyin, romaji) and other languages, such
-   as glosses inside study text, stay in the interface font. */
+   as glosses inside study text, stay in the interface font. Russian takes
+   --font-cyrl (below). */
 
 [lang|='zh'] {
 	--font-hanzi: var(--font-hanzi-hans);
@@ -29,6 +30,15 @@ body [lang|='ja'] {
 }
 body [lang|='zh-Latn'],
 body [lang|='ja-Latn'] {
+	font-family: var(--font-ui);
+}
+
+/* Russian study text (#713) in the Cyrillic face (lib/fonts/hanziVars.ts sets --font-cyrl); its romanisation, which
+   only the script trainer shows, in the interface font. */
+body [lang|='ru'] {
+	font-family: var(--font-cyrl, var(--font-ui));
+}
+body [lang|='ru-Latn'] {
 	font-family: var(--font-ui);
 }
 

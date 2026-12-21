@@ -439,6 +439,18 @@ free; R19, R20 last.
     Reason: §4 (third-party text not rewritten; fixes in a committed file the builder reads).
 18. **A pack version names its inputs**: `openrussian@<export commit>+qinqin@<last commit of the tool>`, so a new
     review gives a new version while the export pin stays (R2b). Reason: reproducible pins, as `ja-glosses-openjlpt`.
+19. **Cyrillic faces (R12, #713, 2026-12-20): PT Sans for Russian study text, PT Serif for the reader's Serif and Kai
+    and for a true italic, Marck Script as the handwriting face**, as committed whole-file packs: the authors' TTF
+    (google/fonts at `7af0d90`) compressed to WOFF2 with nothing else changed (OFL-FAQ 2.2), the WOFF2 bytes pinned
+    too. Reason: of the OFL candidates only PT Sans and PT Serif place U+0301 over every vowel, capitals included
+    (HarfBuzz render test); Atkinson Hyperlegible Next has no Cyrillic; Golos Text misplaces the mark on ы; Marck
+    Script draws the Russian school cursive (т like *m*), which Bad Script does not.
+20. **Russian study text is never set in OpenDyslexic** (nor follows the hanzi font): OpenDyslexic has Cyrillic letters
+    but puts U+0301 beside or into о э ю я and О Э Ю. With OpenDyslexic chosen the interface uses it and Russian text
+    stays in PT Sans. Reason: a misplaced stress mark teaches a wrong stress (Ruling 5). Cost: no dyslexia face for
+    Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
+21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
+    marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
 
 ### R1 builder rulings (2026-12-20, #709)
 
