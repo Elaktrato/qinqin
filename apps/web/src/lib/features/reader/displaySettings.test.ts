@@ -16,7 +16,10 @@ describe('parseDisplay (contract)', () => {
 	expect(fixture.version).toBe(1);
 	for (const c of fixture.cases) {
 		it(c.name, () => {
-			expect(parseDisplay(c.settings as Record<string, unknown> | null, c.localFurigana)).toEqual(c.expect);
+			const language = 'language' in c ? String(c.language) : undefined;
+			expect(parseDisplay(c.settings as Record<string, unknown> | null, c.localFurigana, language)).toEqual(
+				c.expect
+			);
 		});
 	}
 	it('defaults match the fixture', () => {

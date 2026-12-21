@@ -66,6 +66,34 @@ function entry(overrides: Partial<Entry> = {}): Entry {
 	};
 }
 
+describe('buildVocabFaces: Russian stress (#719)', () => {
+	it('draws the stress in the word, never as a reading row', () => {
+		const faces = buildVocabFaces(
+			entry({ language: 'ru', written: 'книга', readings: [reading('stress', 'кни\u0301га')] }),
+			null,
+			'ru'
+		);
+		expect(faces.front.stressed).toBe('кни\u0301га');
+		expect(faces.back.stressed).toBe('кни\u0301га');
+		expect(faces.front.readings).toEqual([]);
+		expect(faces.back.readings).toEqual([]);
+		expect(faces.front.written).toBe('книга');
+	});
+
+	it('draws none for two stresses of one spelling', () => {
+		const faces = buildVocabFaces(
+			entry({
+				language: 'ru',
+				written: 'замок',
+				readings: [reading('stress', 'за\u0301мок'), reading('stress', 'замо\u0301к')]
+			}),
+			null,
+			'ru'
+		);
+		expect(faces.front.stressed).toBeNull();
+	});
+});
+
 describe('buildVocabFaces', () => {
 	it('blanks the written form in the sentence on both faces', () => {
 		const faces = buildVocabFaces(entry(), sentence('你好世界'), 'zh');
@@ -362,7 +390,7 @@ describe('buildVocabFaces for a character', () => {
 
 	it('shows the glyph alone on the front', () => {
 		const { front } = buildVocabFaces(kanji, sentence('学校'), 'ja');
-		expect(front).toEqual({ written: '学', readings: [], sentenceLines: [] });
+		expect(front).toEqual({ written: '学', stressed: null, readings: [], sentenceLines: [] });
 	});
 
 	it('puts every reading on the back, grouped by type, with the glosses', () => {

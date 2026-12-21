@@ -177,6 +177,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary (CC BY-SA). Administrators: a new pack type, **Word forms** (`lemma-forms`), appears under Server admin →
   Packs; without such a pack Russian is not looked up at all. The `ru-forms` pack becomes available once its zip is
   pinned (`make data`); a full index takes a few hundred megabytes of the database.
+- **Russian stress in the text (#719).** The Reader draws a stress mark over the stressed vowel of each Russian word
+  (кни́гами, пошла́); **Display → Stress marks** chooses Never, Always or Smart (no marks on words you know), and a
+  Russian workspace starts with Always. A word whose form can be stressed two ways (ру́ки / руки́, за́мок / замо́к) gets no
+  mark, and the lookup lists each with the forms it is. The lookup popup, a word's page, search results, cards and
+  example sentences show the word with its stress, and ё always. The marks are drawn, not written into the text:
+  copying Russian text gives it without them. Cards no longer offer the stressed word as a reading hint on reverse,
+  dictation and cloze cards (it was the answer), and sentence dictation ignores stress marks you type.
 - **Russian words and meanings, as data packs (#710).** A new `russian-packs` workflow builds three packs from
   OpenRussian's export (CC BY-SA 4.0): `ru-words`, about 58,700 Russian words with their stress, grammar (gender,
   animacy, aspect and partner) and declension and conjugation tables, and no meanings; and one meaning pack per

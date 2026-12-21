@@ -18,6 +18,8 @@ import {
 	type GlossView
 } from '#lib/workspace/dictionaryPrefs.ts';
 import { hiddenDictionaries } from '#lib/workspace/dictionaryVisibility.ts';
+import { isInWordReading } from '#lib/languages/profiles.ts';
+import { wordStress } from '#lib/languages/stress.ts';
 
 /**
  * The person's dictionaries as a card shows them (#503): their order and names, and the dictionaries left out — those
@@ -121,6 +123,12 @@ export interface VocabGlossGroup {
 
 export interface VocabFace {
 	written: string;
+	/**
+	 * The written form with its stress marks (Russian, #719: the one stressed spelling its stress readings give), drawn
+	 * in the word wherever the word shows; null when it has none.
+	 */
+	stressed: string | null;
+	/** The readings shown as rows; a reading written in the word (stress) is never one. */
 	readings: VocabReading[];
 	sentenceLines: string[];
 }
@@ -219,15 +227,19 @@ export function buildVocabFaces(
 ): VocabFaces {
 	void language;
 
-	const readings = entry.readings.map(({ type, value }): VocabReading => ({ type, value }));
+	const readings = entry.readings
+		.filter(({ type }) => !isInWordReading(type))
+		.map(({ type, value }): VocabReading => ({ type, value }));
+	const stressed = wordStress(entry.written, entry.readings);
 	if (entry.kind === 'character') {
 		// A character's readings (on/kun, several pinyin) would give the
 		// answer away and a blanked sentence would show half of it: the
 		// front is the glyph alone, the readings appear after the reveal.
 		return {
-			front: { written: entry.written, readings: [], sentenceLines: [] },
+			front: { written: entry.written, stressed, readings: [], sentenceLines: [] },
 			back: {
 				written: entry.written,
+				stressed,
 				readings: groupReadings(readings),
 				sentenceLines: [],
 				...groupGlosses(entry, pinned, dicts)
@@ -237,6 +249,7 @@ export function buildVocabFaces(
 
 	const front: VocabFace = {
 		written: entry.written,
+		stressed,
 		readings,
 		sentenceLines: sentenceLines(entry, sentence)
 	};

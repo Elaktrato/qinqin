@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "lemma/forms",
- "_doc": "Form index packs (README.md, \"Form index packs\"). limits: the numbers a reader of forms-tsv enforces. keys: the key a form is stored and looked up by (NFC, lower case, then the language's folding). labels: the words a form's grammemes are named by. parse: whole forms-tsv files (language ru) a reader accepts (rows: the lines read) or refuses (error: the whole file). index: one forms-tsv file of a live pack of language ru, a lexicon (written form, entry key when two words share it, parts of speech of its one sense, one gloss) and lookups: Lookup(language, text, offset) must give exactly these results in this order (the entry by its term and gloss, and the reasons).",
+ "_doc": "Form index packs (README.md, \"Form index packs\"). limits: the numbers a reader of forms-tsv enforces. keys: the key a form is stored and looked up by (NFC, lower case, then the language's folding). labels: the words a form's grammemes are named by. parse: whole forms-tsv files (language ru) a reader accepts (rows: the lines read) or refuses (error: the whole file). index: one forms-tsv file of a live pack of language ru, a lexicon (written form, entry key when two words share it, parts of speech of its one sense, one gloss) and lookups: Lookup(language, text, offset) must give exactly these results in this order (the entry by its term and gloss, the reasons, and `stressed`: the matched forms' stressed spellings, each with the reason of its forms; #719).",
  "language": "ru",
  "limits": {
   "maxFileBytes": 536870912,
@@ -287,7 +287,7 @@
    "error": true
   }
  ],
- "index": "книга\tкнига\tnoun\tNOUN,sing,nomn\tкни́га\nкниги\tкнига\tnoun\tNOUN,sing,gent\tкни́ги\nкниги\tкнига\tnoun\tNOUN,plur,nomn\tкни́ги\nкнигами\tкнига\tnoun\tNOUN,plur,ablt\tкни́гами\nпошла\tпойти\tverb\tVERB,perf,intr,femn,sing,past,indc\tпошла́\nпошёл\tпойти\tverb\tVERB,perf,intr,masc,sing,past,indc\nлучше\tхороший\tadjective\tCOMP,Qual\tлу́чше\nдетей\tребёнок\tnoun\tNOUN,plur,gent\tдете́й\nдетей\tребёнок\tnoun\tNOUN,plur,accs\tдете́й\nсталь\tсталь\tnoun\tNOUN,sing,nomn\nстали\tсталь\tnoun\tNOUN,sing,gent\nстали\tсталь\tnoun\tNOUN,sing,datv\nстали\tсталь\tnoun\tNOUN,sing,loct\nстали\tсталь\tnoun\tNOUN,plur,nomn\nстали\tсталь\tnoun\tNOUN,plur,accs\nстали\tстать\tverb\tVERB,perf,intr,plur,past,indc\tста́ли\nстать\tстать\tverb\tINFN,perf,intr\nстати\tстать\tnoun\tNOUN,sing,gent\tста́ти\nещё\tещё\tother\tADVB\nвсе\tвесь\tother\tADJF,plur,nomn\nвсё\tвесь\tother\tADJF,neut,sing,nomn\nвсё\tвсё\tother\tNPRO,neut,sing,nomn\nдома\tдом\tnoun\tNOUN,sing,gent\tдо́ма\nМосквы\tМосква\tnoun\tNOUN,Geox,sing,gent\tМосквы́\nлим\tкоаа\tother\tADVB\nлим\tкоаб\tother\tADVB\nлим\tкоав\tother\tADVB\nлим\tкоаг\tother\tADVB\nлим\tкоад\tother\tADVB\nлим\tкоае\tother\tADVB\nлим\tкоба\tother\tADVB\nлим\tкобб\tother\tADVB\nлим\tкобв\tother\tADVB\nлим\tкобг\tother\tADVB\nлим\tкобд\tother\tADVB\nлим\tкобе\tother\tADVB\nлим\tкова\tother\tADVB\nлим\tковб\tother\tADVB\nлим\tковв\tother\tADVB\nлим\tковг\tother\tADVB\nлим\tковд\tother\tADVB\nлим\tкове\tother\tADVB\n",
+ "index": "книга\tкнига\tnoun\tNOUN,sing,nomn\tкни́га\nкниги\tкнига\tnoun\tNOUN,sing,gent\tкни́ги\nкниги\tкнига\tnoun\tNOUN,plur,nomn\tкни́ги\nкнигами\tкнига\tnoun\tNOUN,plur,ablt\tкни́гами\nпошла\tпойти\tverb\tVERB,perf,intr,femn,sing,past,indc\tпошла́\nпошёл\tпойти\tverb\tVERB,perf,intr,masc,sing,past,indc\nлучше\tхороший\tadjective\tCOMP,Qual\tлу́чше\nдетей\tребёнок\tnoun\tNOUN,plur,gent\tдете́й\nдетей\tребёнок\tnoun\tNOUN,plur,accs\tдете́й\nсталь\tсталь\tnoun\tNOUN,sing,nomn\nстали\tсталь\tnoun\tNOUN,sing,gent\nстали\tсталь\tnoun\tNOUN,sing,datv\nстали\tсталь\tnoun\tNOUN,sing,loct\nстали\tсталь\tnoun\tNOUN,plur,nomn\nстали\tсталь\tnoun\tNOUN,plur,accs\nстали\tстать\tverb\tVERB,perf,intr,plur,past,indc\tста́ли\nстать\tстать\tverb\tINFN,perf,intr\nстати\tстать\tnoun\tNOUN,sing,gent\tста́ти\nещё\tещё\tother\tADVB\nвсе\tвесь\tother\tADJF,plur,nomn\nвсё\tвесь\tother\tADJF,neut,sing,nomn\nвсё\tвсё\tother\tNPRO,neut,sing,nomn\nдома\tдом\tnoun\tNOUN,sing,gent\tдо́ма\nМосквы\tМосква\tnoun\tNOUN,Geox,sing,gent\tМосквы́\nлим\tкоаа\tother\tADVB\nлим\tкоаб\tother\tADVB\nлим\tкоав\tother\tADVB\nлим\tкоаг\tother\tADVB\nлим\tкоад\tother\tADVB\nлим\tкоае\tother\tADVB\nлим\tкоба\tother\tADVB\nлим\tкобб\tother\tADVB\nлим\tкобв\tother\tADVB\nлим\tкобг\tother\tADVB\nлим\tкобд\tother\tADVB\nлим\tкобе\tother\tADVB\nлим\tкова\tother\tADVB\nлим\tковб\tother\tADVB\nлим\tковв\tother\tADVB\nлим\tковг\tother\tADVB\nлим\tковд\tother\tADVB\nлим\tкове\tother\tADVB\nруки\tрука\tnoun\tNOUN,sing,gent\tруки́\nруки\tрука\tnoun\tNOUN,plur,nomn\tру́ки\nруки\tрука\tnoun\tNOUN,plur,accs\tру́ки\n",
  "lexicon": [
   {
    "written": "книга",
@@ -498,6 +498,13 @@
     "other"
    ],
    "gloss": "lemma 18"
+  },
+  {
+   "written": "рука",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "hand, arm"
   }
  ],
  "lookups": [
@@ -511,6 +518,12 @@
      "gloss": "book",
      "reasons": [
       "instrumental plural"
+     ],
+     "stressed": [
+      {
+       "text": "кни́гами",
+       "reason": "instrumental plural"
+      }
      ]
     }
    ]
@@ -525,6 +538,12 @@
      "gloss": "to go",
      "reasons": [
       "past feminine singular"
+     ],
+     "stressed": [
+      {
+       "text": "пошла́",
+       "reason": "past feminine singular"
+      }
      ]
     }
    ]
@@ -539,6 +558,12 @@
      "gloss": "good",
      "reasons": [
       "comparative"
+     ],
+     "stressed": [
+      {
+       "text": "лу́чше",
+       "reason": "comparative"
+      }
      ]
     }
    ]
@@ -553,6 +578,36 @@
      "gloss": "child",
      "reasons": [
       "genitive plural / accusative plural"
+     ],
+     "stressed": [
+      {
+       "text": "дете́й",
+       "reason": "genitive plural / accusative plural"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a form whose stress differs by case lists each stressed spelling with its forms",
+   "text": "Руки",
+   "offset": 0,
+   "results": [
+    {
+     "term": "рука",
+     "gloss": "hand, arm",
+     "reasons": [
+      "genitive singular / nominative plural / accusative plural"
+     ],
+     "stressed": [
+      {
+       "text": "Руки́",
+       "reason": "genitive singular"
+      },
+      {
+       "text": "Ру́ки",
+       "reason": "nominative plural / accusative plural"
+      }
      ]
     }
    ]
@@ -567,13 +622,20 @@
      "gloss": "steel",
      "reasons": [
       "genitive singular / dative singular / prepositional singular / …"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "стать",
      "gloss": "to become",
      "reasons": [
       "past plural"
+     ],
+     "stressed": [
+      {
+       "text": "ста́ли",
+       "reason": "past plural"
+      }
      ]
     }
    ]
@@ -588,6 +650,12 @@
      "gloss": "build, stature",
      "reasons": [
       "genitive singular"
+     ],
+     "stressed": [
+      {
+       "text": "ста́ти",
+       "reason": "genitive singular"
+      }
      ]
     }
    ]
@@ -600,12 +668,14 @@
     {
      "term": "стать",
      "gloss": "build, stature",
-     "reasons": []
+     "reasons": [],
+     "stressed": []
     },
     {
      "term": "стать",
      "gloss": "to become",
-     "reasons": []
+     "reasons": [],
+     "stressed": []
     }
    ]
   },
@@ -619,13 +689,20 @@
      "gloss": "steel",
      "reasons": [
       "genitive singular / dative singular / prepositional singular / …"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "стать",
      "gloss": "to become",
      "reasons": [
       "past plural"
+     ],
+     "stressed": [
+      {
+       "text": "Ста́ли",
+       "reason": "past plural"
+      }
      ]
     }
    ]
@@ -638,7 +715,8 @@
     {
      "term": "ещё",
      "gloss": "still",
-     "reasons": []
+     "reasons": [],
+     "stressed": []
     }
    ]
   },
@@ -652,7 +730,8 @@
      "gloss": "to go",
      "reasons": [
       "past masculine singular"
-     ]
+     ],
+     "stressed": []
     }
    ]
   },
@@ -666,12 +745,14 @@
      "gloss": "all, whole",
      "reasons": [
       "nominative plural"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "всё",
      "gloss": "everything",
-     "reasons": []
+     "reasons": [],
+     "stressed": []
     }
    ]
   },
@@ -685,7 +766,8 @@
      "gloss": "book",
      "reasons": [
       "instrumental plural"
-     ]
+     ],
+     "stressed": []
     }
    ]
   },
@@ -699,6 +781,12 @@
      "gloss": "house",
      "reasons": [
       "genitive singular"
+     ],
+     "stressed": [
+      {
+       "text": "до́ма",
+       "reason": "genitive singular"
+      }
      ]
     }
    ]
@@ -713,6 +801,12 @@
      "gloss": "Moscow",
      "reasons": [
       "genitive singular"
+     ],
+     "stressed": [
+      {
+       "text": "Москвы́",
+       "reason": "genitive singular"
+      }
      ]
     }
    ]
@@ -727,112 +821,128 @@
      "gloss": "lemma 1",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коаб",
      "gloss": "lemma 2",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коав",
      "gloss": "lemma 3",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коаг",
      "gloss": "lemma 4",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коад",
      "gloss": "lemma 5",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коае",
      "gloss": "lemma 6",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "коба",
      "gloss": "lemma 7",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кобб",
      "gloss": "lemma 8",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кобв",
      "gloss": "lemma 9",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кобг",
      "gloss": "lemma 10",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кобд",
      "gloss": "lemma 11",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кобе",
      "gloss": "lemma 12",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "кова",
      "gloss": "lemma 13",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "ковб",
      "gloss": "lemma 14",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "ковв",
      "gloss": "lemma 15",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     },
     {
      "term": "ковг",
      "gloss": "lemma 16",
      "reasons": [
       "inflected form"
-     ]
+     ],
+     "stressed": []
     }
    ]
   },

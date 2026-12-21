@@ -373,6 +373,22 @@ button.link:disabled {
 	}
 }
 
+/* Russian stress (#719; plan rulings 8.4, 8.5): a combining acute generated after the stressed vowel, which the font
+   sets over it as if it were in the text. Generated content is never copied, selected, counted in the Reader's
+   offsets or found by search, so the text stays as written. A concealed mark (the Reader's smart mode, a known word)
+   is drawn only while every reading shows (R). */
+.stress-mark::after {
+	content: '\301';
+	content: '\301' / '';
+}
+.stress-mark.concealed::after {
+	content: none;
+}
+.show-all .stress-mark.concealed::after {
+	content: '\301';
+	content: '\301' / '';
+}
+
 /* Restyle base elements (#106): shared, token-only rules every page may rely on. */
 b,
 strong {

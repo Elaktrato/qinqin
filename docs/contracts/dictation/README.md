@@ -46,7 +46,11 @@ missed item is in the mistake notebook like every drill item.
    来ない こない, 来い こい, 来れば くれば, 来れない これない) and 良 (always よ: 良かった よかった). A match through a compound's stem (`stem`: 勉強 for
    勉強しています) carries the stem's reading; its kana form is that reading and the surface's kana after the stem
    (べんきょうしています), and none when that rest is not all kana. Any other reading type (pinyin, romaji, bopomofo) is no form. A word
-   counts with the code points of its normalised written form, whichever form was typed.
+   counts with the code points of its normalised written form, whichever form was typed. German (the profile folds
+   umlauts): the written form spelled with ae oe ue ss is a form too. Russian (the profile folds stress and yo, #719):
+   the written form without stress marks and with ё as е is a form, and the **answer** is read without the stress
+   marks a learner types (U+0301, U+0300) and with ё as е, as a whole and character by character for `extraTyped`
+   (a mark there stays in its run).
 4. **Alignment.** The words, in sentence order, are aligned with the normalised answer so that the most characters
    are heard; a typed character that belongs to no heard word is **extra**. Walking back from the end, a word is
    heard where one of its forms (in order: written, reading) ends at the current place and keeps the best total,
