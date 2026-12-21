@@ -1,5 +1,16 @@
 # Review record: German interface catalogue (de, #144)
 
+## Themen-Decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` „Themen-Deck“, `flashcards.theme.loadFailed` „Die Themen-Decks ließen sich
+nicht laden.“, `packs.type.decks` „Themen-Decks“, `packs.uninstall.decks`: the theme decks of deck packs under
+„Vorgefertigte Decks“ and their pack type in Server admin → Packs), read by two native-German reviewer agents (R1 a
+localiser, R2 an Austrian editor of UI texts for language-learning apps; `claude -p --effort high`, no tools) with the
+related starter-deck and pack strings. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `uninstall.decks` „Kopien, die Lernende schon angelegt haben, bleiben samt ihren Karten als eigene Decks
+  erhalten.“ for the draft „… bleiben ihre eigenen Decks mit ihren Karten.“ (two „ihre“, unclear whose decks); R2's
+  wording taken („schon“ kept, as the other uninstall texts say it).
+- OK from both: the other three keys.
+
 ## Russische Wortseite und Karten (2026-12-21, #721)
 27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
 line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the

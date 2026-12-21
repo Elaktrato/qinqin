@@ -501,11 +501,22 @@ one card) with none skipped.
 
 ## Follow-ups (outside this pack)
 
-- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) has no stress marks (до́брый ве́чер); стринги́ should be
-  стри́нги (`stress-overrides.tsv`; the adjudicator ranks the first as soon, neither blocking).
+- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) had no stress marks (до́брый ве́чер; fixed in
+  `stress-overrides.tsv` by the R17 deck review, #726); стринги́ should be стри́нги (`stress-overrides.tsv`; neither
+  blocking).
 - **Missing headwords:** наш, ваш, своё, во, со (#717, `ru-forms`); the teachers also missed дешёво.
 - **The есть card** covers "there is" and "to eat": the course should make sure learners meet the verb.
 - **B1 stays a frequency band** with a war and literary lean; the course (R16) should not draw its B1 words from it
   unfiltered.
 - **A level row cannot name its entry**: words of one written form are one card (R5a.4); a row that named its
   `ru-words` key would let за́мок and замо́к, or the noun and the verb стать, have levels of their own.
+
+# ru-decks: the theme decks' words and meanings (#726)
+
+The review of the Russian theme decks (`plugins/data/ru-decks/REVIEW.md`, four rounds: the two teachers, native German
+and English reviewers for the false friends, the adjudicator) changed three files of this tool: two stresses in
+`stress-overrides.tsv` (до́брый ве́чер, роди́тели; `levels-overrides.tsv` and the topic label of до́брый ве́чер follow its new
+key), and 205 lines of `gloss-overrides.tsv` (marked "R17 deck review"): the meanings the deck words show, above all
+the false friends' meanings, which repeated the look-alike (ко́нкурс "Konkurs", мармела́д "Marmelade", нове́лла "novel"),
+two unlabelled vulgar senses (пе́рец, класть, labelled and moved last as the owner's ruling says), and register and
+spelling fixes. The decks themselves come from `theme-decks.json` (`decks.go`).

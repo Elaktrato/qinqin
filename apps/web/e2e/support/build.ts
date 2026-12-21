@@ -29,6 +29,9 @@ export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
+/** Keyed Russian words and a deck pack of two theme decks only the theme decks specs install (#726). */
+export const fixtureRussianDecks = resolve(here, '..', 'fixtures', 'russian-decks');
+
 /**
  * Russian words in the shape of ru-words (grammar and tables, no meanings), their English and German meanings as one
  * meaning pack each and an English example: the Russian word page and cards specs (#721).

@@ -1,0 +1,10 @@
+{
+  "id": "e2e-ru-decks",
+  "name": "Russian theme decks (test)",
+  "version": "1",
+  "type": "decks",
+  "language": "ru",
+  "license": "CC BY 4.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "format": "decks-json"
+}

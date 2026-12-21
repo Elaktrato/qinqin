@@ -30,7 +30,7 @@ const RENDERERS: readonly string[] = [
 	'lib/features/flashcards/cards/ToneCard.svelte',
 	'lib/features/flashcards/cards/VocabCard.svelte',
 	'lib/features/flashcards/decks/DeckDetail.svelte',
-	'lib/features/flashcards/decks/StarterDeckDetail.svelte',
+	'lib/features/flashcards/decks/ReadyDeckBody.svelte',
 	'lib/features/flashcards/decks/SystemDeckDetail.svelte',
 	'lib/features/flashcards/shared/SharedDeckPreview.svelte',
 	'lib/features/courses/GrammarStep.svelte',

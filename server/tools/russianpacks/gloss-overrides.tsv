@@ -576,3 +576,213 @@ openrussian-en	перезвони́ть|verb	replace	ring up	call again	ring up 
 openrussian-en	сойти́|verb	remove	pass	-	misleading without "for" (third final check, blocking)
 openrussian-en	сойти́|verb	replace	be taken	pass for, be taken for (сойти за)	misleading without "for" (third final check, blocking)
 openrussian-de	пожа́ловать|verb	replace	willkommen sein	willkommen (in добро пожаловать)	the verb does not mean be welcome (third final check, blocking)
+# The R17 deck review (#726; REVIEW.md, "ru-decks"): the meanings shown on the cards of the Russian theme decks, the false
+# friends above all (a meaning that repeats the false friend is removed or replaced).
+openrussian-en	по-неме́цки|other	add	-	in German ; German	R17 deck review (#726): empty English card back (blocking)
+openrussian-en	по-англи́йски|other	replace	In English	in English	R17 deck review (#726): stray capital
+openrussian-en	до свида́ния|other	replace	bye (formal)	goodbye	R17 deck review (#726): "bye (formal)" is self-contradictory
+openrussian-en	вокза́л|noun	replace	station building	railway station; train station	R17 deck review (#726): the meaning a traveller needs
+openrussian-de	меню́|noun	first	Speisekarte	-	R17 deck review (#726): German Menü = set meal
+openrussian-en	ноль|noun	replace	nil	zero; nought; nil	R17 deck review (#726): "nil" alone is sports scores
+openrussian-en	муж|noun	replace	man	man (archaic)	R17 deck review (#726): archaic cannot be labelled; stops learners calling any man муж
+openrussian-en	жена́|noun	replace	woman	woman (archaic)	R17 deck review (#726): same; a woman is женщина
+openrussian-en	двою́родный|adjective	replace	first cousin	cousin (двоюродный брат = male cousin, двоюродная сестра = female cousin)	R17 deck review (#726): adjective; shows how it is used
+openrussian-de	двою́родный|adjective	replace	Verwandte über zwei Glieder	Cousin-, Cousinen- (двоюродный брат = Cousin, двоюродная сестра = Cousine)	R17 deck review (#726): clumsy and unclear
+openrussian-de	двою́родный|adjective	remove	(Cousin, Cousine, Großonkel, Großtante)	-	R17 deck review (#726): merged into the replacement
+openrussian-en	жени́ться|verb	replace	marry	marry (of a man)	R17 deck review (#726): women do not say "я женилась"
+openrussian-de	жени́ться|verb	replace	heiraten	heiraten (vom Mann)	R17 deck review (#726): same
+openrussian-en	пельме́нь|noun	remove	meat pockets	-	R17 deck review (#726): not English
+openrussian-de	пиро́г|noun	replace	Der Kuchen	Pirogge; gefüllter Kuchen (süß oder herzhaft); Pastete	R17 deck review (#726): most пироги are filled and savoury; stray article
+openrussian-de	фрукт|noun	first	Obst	-	R17 deck review (#726): фрукты = Obst
+openrussian-de	пече́нье|noun	first	Kekse	-	R17 deck review (#726): Gebäck is too broad
+openrussian-de	пе́рец|noun	label	Lümmel	umgangssprachlich	R17 deck review (#726): slang sense (a guy), unlabelled
+openrussian-de	пе́рец|noun	label	Pullermann (als Benennung des männlichen Gliedes)	vulgär	R17 deck review (#726): owner ruling; on a beginner food card (blocking)
+openrussian-en	блин|noun	label	darn!	colloquial	R17 deck review (#726): euphemistic interjection
+openrussian-de	блин|noun	label	Mist! (Ausruf)	umgangssprachlich	R17 deck review (#726): same
+openrussian-de	есть|verb	replace	fressen	fressen (von Tieren)	R17 deck review (#726): есть is neutral; bare "fressen" suggests a crude word
+openrussian-en	обе́д|noun	remove	dinner	-	R17 deck review (#726): US learners would map dinner → обед
+openrussian-en	у́жин|noun	replace	supper	dinner; supper	R17 deck review (#726): same
+openrussian-de	идти́|verb	replace	fahren	fahren (nur vom Fahrzeug selbst: der Bus fährt)	R17 deck review (#726): bare "fahren" undoes идти/ехать
+openrussian-de	ходи́ть|verb	replace	fahren	fahren (nur vom Fahrzeug selbst: der Bus fährt regelmäßig)	R17 deck review (#726): same, parallel to идти
+openrussian-en	води́ть|verb	first	to lead someone/something (by foot)	-	R17 deck review (#726): paired with вести (lead) in the motion deck
+openrussian-de	води́ть|verb	first	führen	-	R17 deck review (#726): same
+openrussian-de	уезжа́ть|verb	replace	wegfahren - fortfahren - abreisen	wegfahren; fortfahren; abreisen	R17 deck review (#726): broken separators
+openrussian-en	узнава́ть|verb	add	-	find out ; learn ; get to know	R17 deck review (#726): main beginner sense missing
+openrussian-de	слу́шать|verb	replace	* hören (nur im Sinne von "auch zuhören")	hören (im Sinne von zuhören)	R17 deck review (#726): stray asterisk on an aspect-deck card
+openrussian-de	послу́шать|verb	replace	* hören (nur im Sinne von "auch zuhören")	hören (im Sinne von zuhören)	R17 deck review (#726): same
+openrussian-de	изменя́ть|verb	replace	wechslen	wechseln	R17 deck review (#726): typo (level decks)
+openrussian-de	изменя́ть|verb	replace	abtrünig werden	abtrünnig werden	R17 deck review (#726): typo (level decks)
+openrussian-de	поменя́ть|verb	replace	auswechslen	auswechseln	R17 deck review (#726): typo (level decks)
+openrussian-en	конча́ть|verb	label	ejaculate	vulgar	R17 deck review (#726): owner ruling; shown in level decks
+openrussian-en	ко́нчить|verb	label	ejaculate	vulgar	R17 deck review (#726): same
+openrussian-de	конча́ть|verb	label	kommen (einen Orgasmus haben)	vulgär	R17 deck review (#726): same
+openrussian-de	ко́нчить|verb	label	kommen (einen Orgasmus haben)	vulgär	R17 deck review (#726): same
+openrussian-de	ко́нкурс|noun	remove	Konkurs	-	R17 deck review (#726): wrong, and it is the false friend itself (blocking)
+openrussian-de	арти́ст|noun	replace	Künstler	darstellender Künstler (Bühne, Film, Musik, Zirkus)	R17 deck review (#726): a painter is художник (blocking)
+openrussian-en	арти́ст|noun	replace	artist	performer (stage, screen, music, circus)	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-de	проспе́кт|noun	replace	breite langezogene Straße	breite, langgezogene Straße	R17 deck review (#726): typo
+openrussian-de	абитурие́нт|noun	remove	Studienanfänger	-	R17 deck review (#726): wrong: not yet admitted (blocking)
+openrussian-en	абитурие́нт|noun	replace	university entrant	university applicant	R17 deck review (#726): "entrant" reads as admitted
+openrussian-de	симпати́чный|adjective	first	hübsch	-	R17 deck review (#726): main current sense is looks (blocking)
+openrussian-de	аккура́тный|adjective	replace	akkurat. genau	sauber; gepflegt	R17 deck review (#726): typo; neat/tidy sense was missing
+openrussian-en	аккура́тный|adjective	replace	exact	neat; tidy	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-en	анекдо́т|noun	remove	anecdote	-	R17 deck review (#726): repeats the false friend as the first gloss (blocking)
+openrussian-de	бутербро́д|noun	replace	Schnitte	belegtes Brot; Schnitte	R17 deck review (#726): defuses Butterbrot
+openrussian-de	мармела́д|noun	remove	Marmelade	-	R17 deck review (#726): wrong; the textbook false friend (blocking)
+openrussian-de	мармела́д|noun	first	Geleefrüchte	-	R17 deck review (#726): real meaning first
+openrussian-en	мармела́д|noun	replace	fruit jelly	jelly sweets; fruit jellies (candy); gummies	R17 deck review (#726): US "jelly" = jam (blocking)
+openrussian-de	дека́да|noun	replace	Dekade	Zeitraum von zehn Tagen	R17 deck review (#726): German Dekade = Jahrzehnt (blocking)
+openrussian-de	брига́да|noun	replace	Brigade	Arbeitsgruppe; Trupp; Team; Brigade (militärisch)	R17 deck review (#726): bare Brigade repeats the false friend (blocking)
+openrussian-en	брига́да|noun	remove	brigade	-	R17 deck review (#726): military sense shown first
+openrussian-en	брига́да|noun	add	-	brigade (military)	R17 deck review (#726): keeps it as a secondary sense
+openrussian-de	аншла́г|noun	replace	Bekanntmachung	ausverkauftes Haus; volles Haus	R17 deck review (#726): wrong: that is German Anschlag (blocking)
+openrussian-de	ла́герь|noun	replace	Lager	Lager (Zeltlager, Ferienlager, Gefangenenlager); Camp	R17 deck review (#726): bare "Lager" reads as warehouse (blocking)
+openrussian-de	аспира́нт|noun	replace	Aspirant	Doktorand	R17 deck review (#726): repeats the false friend (blocking)
+openrussian-de	ши́на|noun	replace	Schiene	Schiene (medizinisch); Stromschiene	R17 deck review (#726): bare "Schiene" reads as rail (blocking)
+openrussian-de	интеллиге́нтный|adjective	replace	intelligent	kultiviert; mit guten Umgangsformen	R17 deck review (#726): wrong; intelligent = умный (blocking)
+openrussian-de	кабине́т|noun	remove	Zimmer	-	R17 deck review (#726): too vague to stand first
+openrussian-de	карье́р|noun	remove	Karriere (als schnellste Gangart des Pferdes)	-	R17 deck review (#726): every German reads it as career
+openrussian-de	карье́р|noun	add	-	Steinbruch ; Tagebau ; Kiesgrube	R17 deck review (#726): common modern meaning missing
+openrussian-de	карье́р|noun	first	Steinbruch	-	R17 deck review (#726): same
+openrussian-en	гастроно́м|noun	add	-	grocery store ; food shop	R17 deck review (#726): everyday meaning missing (blocking)
+openrussian-en	гастроно́м|noun	first	grocery store	-	R17 deck review (#726): "gourmet" first repeats the false friend
+openrussian-en	магази́н|noun	replace	magazine (of a gun)	magazine (of a gun, not a periodical)	R17 deck review (#726): the ff-en card otherwise confirms "magazine"
+openrussian-en	журна́л|noun	replace	diary	log (book)	R17 deck review (#726): a diary is дневник
+openrussian-en	анги́на|noun	replace	sore throat	tonsillitis; sore throat	R17 deck review (#726): the illness is tonsillitis, not angina
+openrussian-en	гимна́зия|noun	replace	gymnasia	grammar school; academic secondary school	R17 deck review (#726): "gymnasia" = gyms (blocking)
+openrussian-en	консервато́рия|noun	replace	conservatory	music conservatory	R17 deck review (#726): UK conservatory = glass room
+openrussian-en	нове́лла|noun	remove	novel	-	R17 deck review (#726): wrong; the false friend itself (blocking)
+openrussian-en	эффе́ктный|adjective	remove	effective	-	R17 deck review (#726): wrong; effective = эффективный (blocking)
+openrussian-en	стул|noun	replace	stool	stool (medical: bowel movement)	R17 deck review (#726): bare "stool" reads as furniture; medical sense kept (blocking)
+openrussian-en	бискви́т|noun	remove	biscuit	-	R17 deck review (#726): wrong; the false friend itself (blocking)
+openrussian-en	смо́кинг|noun	replace	dinner-jacket	tuxedo; dinner jacket	R17 deck review (#726): US learners know "tuxedo"
+openrussian-en	бато́н|noun	replace	bread stick	white loaf	R17 deck review (#726): a breadstick is grissini
+# The R17 deck review, round 2 (#726): the teachers again, and native German and English reviewers of the false
+# friends and of the German and English titles and notes.
+openrussian-de	класть|verb	label	total ignorieren	derb	R17 deck review round 2 (#726): BLOCKING: from "класть на …" (rude); a top-100 aspect card shows it unlabelled.
+openrussian-de	класть|verb	label	auf etwas pfeifen	derb	R17 deck review round 2 (#726): BLOCKING: same sense; every gloss of it needs the label.
+openrussian-de	класть|verb	label	kacken	vulgär	R17 deck review round 2 (#726): BLOCKING: owner ruling on vulgar meanings.
+openrussian-de	класть|verb	label	einen Haufen machen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	класть|verb	label	scheißen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	класть|verb	label	hinscheißen	vulgär	R17 deck review round 2 (#726): BLOCKING: same sense.
+openrussian-de	снима́ть|verb	label	jmd. anmachen	salopp	R17 deck review round 2 (#726): "снять девушку" is slang.
+openrussian-de	снима́ть|verb	label	anbändeln	salopp	R17 deck review round 2 (#726): Same sense.
+openrussian-de	поста́вить|verb	label	seinen Einstand geben	umgangssprachlich	R17 deck review round 2 (#726): "поставить (выпивку)" is colloquial.
+openrussian-de	поста́вить|verb	label	einen ausgeben	umgangssprachlich	R17 deck review round 2 (#726): Same sense.
+openrussian-de	фрукт|noun	label	Früchtchen	umgangssprachlich	R17 deck review round 2 (#726): "тот ещё фрукт" is colloquial.
+openrussian-de	звать|verb	add	-	heißen (меня зовут … = ich heiße …)	R17 deck review round 2 (#726): The most important use of звать is missing in DE; EN has it.
+openrussian-de	здра́вствуйте|other	remove	Guten Tag	-	R17 deck review round 2 (#726): Now part of the replacement below.
+openrussian-de	здра́вствуйте|other	replace	Hallo (formell)	Guten Tag (zu jemandem, den man siezt, oder zu mehreren)	R17 deck review round 2 (#726): "Hallo (formell)" contradicts itself.
+openrussian-en	здра́вствуйте|other	replace	hello	hello (polite: to someone you call вы, or to several people)	R17 deck review round 2 (#726): Gives the register contrast with привет "(informal)".
+openrussian-de	приве́т|noun	replace	hallo	hallo; hi (unter Freunden, zu jemandem, den man duzt)	R17 deck review round 2 (#726): The same contrast for DE.
+openrussian-de	ско́лько|other	remove	wieviel	-	R17 deck review round 2 (#726): Old spelling that duplicates "wie viel".
+openrussian-en	до́брый день|other	replace	good day	good afternoon; good day	R17 deck review round 2 (#726): "good day" alone is dated.
+openrussian-de	муж|noun	remove	Ehemann	-	R17 deck review round 2 (#726): Now part of the replacement below.
+openrussian-de	муж|noun	replace	Mann	Ehemann („mein Mann“)	R17 deck review round 2 (#726): A bare "Mann" first invites муж for "man" (мужчина).
+openrussian-de	жена́тый|adjective	replace	verheiratet	verheiratet (vom Mann)	R17 deck review round 2 (#726): The gender split is the point of the card.
+openrussian-de	за́мужем|adjective	replace	verheiratet(Frau)	verheiratet (von der Frau)	R17 deck review round 2 (#726): Adds the missing space and matches жена́тый.
+openrussian-en	свекро́вь|noun	replace	mother-in law	mother-in-law	R17 deck review round 2 (#726): Typo.
+openrussian-de	выходи́ть|verb	add	-	heiraten (von der Frau: выходить замуж)	R17 deck review round 2 (#726): The family note relies on this sense; DE lacks it.
+openrussian-de	вы́йти|verb	add	-	heiraten (von der Frau: выйти замуж)	R17 deck review round 2 (#726): Same reason.
+openrussian-en	выходи́ть|verb	replace	get married	get married (of a woman: выходить замуж)	R17 deck review round 2 (#726): Without замуж the verb never means "marry".
+openrussian-en	вы́йти|verb	replace	to marry (him)	marry (of a woman: выйти замуж)	R17 deck review round 2 (#726): Same reason.
+openrussian-de	пельме́нь|noun	replace	Pelmeni	Pelmeni (Teigtaschen mit Fleischfüllung)	R17 deck review round 2 (#726): The bare loanword teaches nothing.
+openrussian-en	пече́нье|noun	replace	cookie	cookie; biscuit (British English)	R17 deck review round 2 (#726): For British speakers; this also supports бискви́т in ff-en.
+openrussian-en	носи́ть|verb	replace	wear	carry (on foot, back and forth or habitually)	R17 deck review round 2 (#726): The motion deck needs "carry" first.
+openrussian-en	носи́ть|verb	replace	carry	wear (clothes)	R17 deck review round 2 (#726): Second half of the swap.
+openrussian-en	пойти́|verb	add	-	set off (on foot) ; start going	R17 deck review round 2 (#726): The ingressive meaning the motion deck teaches.
+openrussian-en	приходи́ть|verb	replace	arrive	come; arrive	R17 deck review round 2 (#726): Matches прийти́ so the pair looks like one verb.
+openrussian-en	поду́мать|verb	replace	think a little	think	R17 deck review round 2 (#726): The ordinary perfective of думать.
+openrussian-en	поду́мать|verb	replace	for a while	think it over; think for a while	R17 deck review round 2 (#726): The current text is a fragment.
+openrussian-de	отда́ть|verb	replace	abgeben	zurückgeben; abgeben	R17 deck review round 2 (#726): The main sense goes first (a `first` line on an added gloss would do nothing).
+openrussian-de	отдава́ть|verb	first	zurückgeben	-	R17 deck review round 2 (#726): The basic sense goes before "riechen; schmecken".
+openrussian-de	анекдо́т|noun	remove	Anekdote	-	R17 deck review round 2 (#726): The look-alike shown as if it were current.
+openrussian-en	анекдо́т|noun	replace	funny story	joke (short, with a punchline)	R17 deck review round 2 (#726): "joke" goes first; "funny story" sounds like "anecdote".
+openrussian-en	анекдо́т|noun	remove	joke	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-de	мармела́д|noun	replace	Fruchtgelee	Fruchtgummi	R17 deck review round 2 (#726): "Fruchtgelee" reads as a spread, close to the Marmelade trap.
+openrussian-de	проспе́кт|noun	replace	breite, langgezogene Straße	breite Hauptstraße	R17 deck review round 2 (#726): More natural German.
+openrussian-de	проспе́кт|noun	remove	Allee	-	R17 deck review round 2 (#726): Implies a tree-lined road.
+openrussian-de	проспе́кт|noun	remove	Promenade	-	R17 deck review round 2 (#726): Wrong: a walkway.
+openrussian-de	проспе́кт|noun	remove	Verlagsprospekt	-	R17 deck review round 2 (#726): Obscure.
+openrussian-de	проспе́кт|noun	replace	Werbeschrift	Broschüre	R17 deck review round 2 (#726): The everyday word.
+openrussian-en	проспе́кт|noun	remove	folder	-	R17 deck review round 2 (#726): Wrong in English (папка).
+openrussian-en	проспе́кт|noun	replace	booklet	brochure	R17 deck review round 2 (#726): The usual word.
+openrussian-de	фами́лия|noun	remove	Name	-	R17 deck review round 2 (#726): A bare "Name" suggests the first name (имя).
+openrussian-en	фами́лия|noun	replace	last name	surname; last name	R17 deck review round 2 (#726): British learners get their word first.
+openrussian-de	кран|noun	replace	Hahn (zum Ablassen von Flüssigkeiten etc.)	Wasserhahn; Hahn (an Leitungen)	R17 deck review round 2 (#726): Avoids jargon and the rooster reading.
+openrussian-en	кран|noun	replace	stop-cock	stopcock	R17 deck review round 2 (#726): Spelling.
+openrussian-de	кекс|noun	replace	Rosinenkuchen	Rührkuchen (oft mit Rosinen)	R17 deck review round 2 (#726): A кекс need not contain raisins.
+openrussian-de	кекс|noun	add	-	Muffin	R17 deck review round 2 (#726): Small кексы, a very common use.
+openrussian-en	кекс|noun	replace	fruit-cake	loaf cake (often with raisins)	R17 deck review round 2 (#726): "Fruitcake" is a different cake and US slang.
+openrussian-en	кекс|noun	add	-	cupcake ; muffin	R17 deck review round 2 (#726): Small кексы.
+openrussian-de	кабине́т|noun	replace	Fachkabinett	Büro	R17 deck review round 2 (#726): A GDR term few speakers know; Büro is the most frequent use.
+openrussian-de	кабине́т|noun	add	-	Sprechzimmer (beim Arzt) ; Behandlungszimmer	R17 deck review round 2 (#726): кабинет врача.
+openrussian-en	кабине́т|noun	replace	office	office; study	R17 deck review round 2 (#726): The domestic sense goes first.
+openrussian-en	кабине́т|noun	remove	suite	-	R17 deck review round 2 (#726): Misleading (hotel suite).
+openrussian-en	кабине́т|noun	replace	cabinet	cabinet (of ministers; not a cupboard)	R17 deck review round 2 (#726): The bare word repeats the trap.
+openrussian-en	кабине́т|noun	add	-	doctor's office ; consulting room ; classroom for a school subject	R17 deck review round 2 (#726): Common senses that are missing.
+openrussian-de	ба́нка|noun	replace	Dose	Glas (Einmachglas, Konservenglas)	R17 deck review round 2 (#726): The glass jar is the basic sense and now comes first.
+openrussian-de	ба́нка|noun	replace	Blechbüchse	Dose; Blechbüchse	R17 deck review round 2 (#726): Keeps "Dose".
+openrussian-de	ба́нка|noun	remove	Glasbehältnis (Konservenglas, Einmachglas etc.)	-	R17 deck review round 2 (#726): Now in the first gloss.
+openrussian-en	ба́нка|noun	remove	pot	-	R17 deck review round 2 (#726): Suggests кастрюля.
+openrussian-en	ба́нка|noun	replace	cupping-glass	cupping glass (medical)	R17 deck review round 2 (#726): Clarity and spelling.
+openrussian-de	карто́н|noun	replace	Pappe	Pappe (Material, keine Schachtel)	R17 deck review round 2 (#726): German "Karton" means a box (коробка).
+openrussian-en	карто́н|noun	replace	pasteboard	cardboard (the material, not a box)	R17 deck review round 2 (#726): Everyday word, and it guards against "carton".
+openrussian-en	карто́н|noun	remove	cardboard	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-de	блат|noun	add	-	Vitamin B (umgangssprachlich)	R17 deck review round 2 (#726): The exact German equivalent.
+openrussian-en	блат|noun	replace	protection	connections (string-pulling)	R17 deck review round 2 (#726): "protection" misleads.
+openrussian-en	блат|noun	remove	a friend at court	-	R17 deck review round 2 (#726): An archaic idiom.
+openrussian-de	те́рмин|noun	add	-	Fachbegriff	R17 deck review round 2 (#726): The common word.
+openrussian-en	те́рмин|noun	replace	term	term (a technical word, not a school term)	R17 deck review round 2 (#726): "term" is ambiguous.
+openrussian-de	анги́на|noun	replace	Angina	Mandelentzündung (nicht Angina pectoris)	R17 deck review round 2 (#726): A bare "Angina" reads as the heart condition.
+openrussian-de	анги́на|noun	remove	Mandelentzündung	-	R17 deck review round 2 (#726): Now in the replacement.
+openrussian-en	анги́на|noun	remove	quinsy	-	R17 deck review round 2 (#726): Archaic and medically a different thing.
+openrussian-en	анги́на|noun	add	-	strep throat	R17 deck review round 2 (#726): The everyday US equivalent.
+openrussian-de	эксперти́за|noun	replace	Expertise	Gutachten	R17 deck review round 2 (#726): "Expertise" now means Fachwissen.
+openrussian-en	эксперти́за|noun	replace	examination	expert examination; expert assessment	R17 deck review round 2 (#726): The bare word reads as a school exam.
+openrussian-de	сквер|noun	replace	Anlage	kleiner Park	R17 deck review round 2 (#726): "Anlage" is ambiguous.
+openrussian-en	сквер|noun	replace	public garden	small park; small public garden	R17 deck review round 2 (#726): Size is what defines a сквер.
+openrussian-de	репети́ция|noun	replace	Probe	Probe (Theater, Musik)	R17 deck review round 2 (#726): "Probe" also means a sample or test.
+openrussian-de	журна́л|noun	add	-	Klassenbuch ; Logbuch ; Register	R17 deck review round 2 (#726): Senses EN has and DE lacks.
+openrussian-en	журна́л|noun	replace	periodical	magazine (periodical)	R17 deck review round 2 (#726): "magazine" goes first; the classic магазин/журнал pair.
+openrussian-en	журна́л|noun	remove	magazine	-	R17 deck review round 2 (#726): Now in the first gloss.
+openrussian-en	журна́л|noun	replace	journal	journal (scholarly; not a diary)	R17 deck review round 2 (#726): A diary is дневник.
+openrussian-en	журна́л|noun	replace	log (book)	logbook	R17 deck review round 2 (#726): Spelling.
+openrussian-en	журна́л|noun	replace	register	register (e.g. class register: attendance and grade book)	R17 deck review round 2 (#726): Not a cash register.
+openrussian-de	аккура́тный|adjective	add	-	pünktlich	R17 deck review round 2 (#726): In EN, missing in DE.
+openrussian-de	патети́ческий|adjective	replace	pathetisch	leidenschaftlich; voller Pathos; feierlich	R17 deck review round 2 (#726): Colloquial "pathetisch" means erbärmlich, which is the trap itself.
+openrussian-en	патети́ческий|adjective	add	-	impassioned	R17 deck review round 2 (#726): The precise English word.
+openrussian-de	нове́лла|noun	add	-	Kurzgeschichte	R17 deck review round 2 (#726): A German "Novelle" is a narrower genre.
+openrussian-de	бато́н|noun	replace	Weißbrot	längliches Weißbrot	R17 deck review round 2 (#726): Shape is the defining feature.
+openrussian-de	бискви́т|noun	replace	Biskuit	Biskuitkuchen; Biskuitteig	R17 deck review round 2 (#726): Swiss "Biskuit" means a biscuit.
+openrussian-en	бискви́т|noun	replace	sponge-cake	sponge cake	R17 deck review round 2 (#726): Spelling.
+openrussian-de	арти́ст|noun	replace	darstellender Künstler (Bühne, Film, Musik, Zirkus)	Schauspieler; Künstler (Bühne, Film, Musik, Zirkus)	R17 deck review round 2 (#726): The actor sense goes first; avoids jargon.
+openrussian-de	арти́ст|noun	remove	Schauspieler	-	R17 deck review round 2 (#726): Now in the first gloss.
+openrussian-de	ко́нкурс|noun	add	-	Auswahlverfahren (z. B. für Studienplätze, Stellen)	R17 deck review round 2 (#726): A frequent sense that is missing.
+openrussian-de	аншла́г|noun	replace	Schlagzeile	Schlagzeile (Zeitungsjargon, selten)	R17 deck review round 2 (#726): A rare sense.
+openrussian-en	аншла́г|noun	replace	full house	full house; sold-out show	R17 deck review round 2 (#726): The natural phrase.
+openrussian-en	аншла́г|noun	replace	banner-headline	banner headline	R17 deck review round 2 (#726): Spelling.
+openrussian-en	акаде́мик|noun	replace	academician	academician (member of an Academy of Sciences)	R17 deck review round 2 (#726): Otherwise read as "academic".
+openrussian-en	луна́тик|noun	replace	sleep-walker	sleepwalker	R17 deck review round 2 (#726): Spelling.
+openrussian-en	гимна́зия|noun	replace	grammar school; academic secondary school	academic secondary school (UK: grammar school; US: college-prep high school)	R17 deck review round 2 (#726): In the US, "grammar school" means elementary school.
+openrussian-en	спекта́кль|noun	add	-	(theatre) production	R17 deck review round 2 (#726): The natural equivalent.
+openrussian-en	эффе́ктный|adjective	replace	spectacular	striking; impressive; spectacular	R17 deck review round 2 (#726): The main positive sense goes first.
+openrussian-en	стул|noun	replace	stool (medical: bowel movement)	stool (medical: feces; not a seat)	R17 deck review round 2 (#726): Rules out the seat reading.
+openrussian-en	интеллиге́нтный|adjective	replace	intellectual	refined; well-mannered	R17 deck review round 2 (#726): "intellectual" is too close to "intelligent".
+openrussian-en	гастроно́м|noun	remove	gastronome	-	R17 deck review round 2 (#726): Repeats the look-alike.
+openrussian-en	гастроно́м|noun	replace	gourmet	gourmet (dated)	R17 deck review round 2 (#726): A rare sense.
+openrussian-en	брига́да|noun	replace	subdivision	squad	R17 deck review round 2 (#726): An unnatural gloss (US: housing estate).
+openrussian-en	аспира́нт|noun	replace	postgraduate student	doctoral student; PhD student	R17 deck review round 2 (#726): "Postgraduate" also covers master's students.
+openrussian-en	ши́на|noun	replace	bus-bar	busbar (electrical)	R17 deck review round 2 (#726): Spelling and domain.
+openrussian-en	кли́макс|noun	add	-	menopause	R17 deck review round 2 (#726): The card has no EN meaning yet.
+# The R17 deck review, round 3 (#726): the adjudicator's final check.
+openrussian-en	говори́ть|verb	add	-	say ; tell	R17 deck review round 3 (#726): the aspect deck's model pair говорить — сказать; English learners must see "say" (blocking)
+openrussian-de	эффе́ктный|adjective	remove	wirkungsvoll	-	R17 deck review round 3 (#726): read as "wirksam", the эффективный trap of the ff-en card (blocking)
+openrussian-de	по-англи́йски|other	replace	in / auf Englisch	auf Englisch	R17 deck review round 3 (#726): tidier gloss
+openrussian-de	по-ру́сски|other	replace	auf russisch	auf Russisch	R17 deck review round 3 (#726): spelling
+openrussian-de	по-ру́сски|other	remove	in russisch	-	R17 deck review round 3 (#726): not idiomatic next to auf Russisch
+openrussian-de	реша́ть|verb	replace	einen Entschluß fassen	einen Entschluss fassen	R17 deck review round 3 (#726): current spelling
+openrussian-de	реши́ть|verb	replace	einen Entschluß fassen	einen Entschluss fassen	R17 deck review round 3 (#726): current spelling
+openrussian-en	звони́ть|verb	replace	call, phone	call; phone	R17 deck review round 3 (#726): separator
+openrussian-de	узнава́ть|verb	replace	etw. / jmd. kennenlernen	jmdn./etw. kennenlernen	R17 deck review round 3 (#726): tidier gloss
+openrussian-de	узна́ть|verb	replace	etw. / jmd. kennenlernen	jmdn./etw. kennenlernen	R17 deck review round 3 (#726): tidier gloss

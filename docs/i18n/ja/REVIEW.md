@@ -1,5 +1,12 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## テーマ別デッキ (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` 「テーマ別デッキ」, `flashcards.theme.loadFailed`, `packs.type.decks`,
+`packs.uninstall.decks`: the theme decks of deck packs under 「用意されたデッキ」 and their pack type in the admin's pack
+list), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher who edits UI texts for language-learning
+apps; `claude -p --effort high`, no tools) with the related starter-deck and pack strings. **Agent reviews only; no
+person has reviewed these strings.** OK from both as drafted.
+
 ## ロシア語の単語ページとカード (2026-12-21, #721)
 27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
 line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the

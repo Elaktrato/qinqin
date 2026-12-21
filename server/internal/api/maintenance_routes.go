@@ -311,6 +311,8 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/glyph-form-packs":                             mRead,
 	"GET /api/pitch-packs":                                  mRead,
 	"GET /api/frequency-packs/{id}/top":                     mRead,
+	"GET /api/deck-packs":                                   mRead,
+	"GET /api/deck-packs/{id}":                              mRead,
 	"GET /api/grammar":                                      mRead,
 	"GET /api/grammar/{pack}/{lesson}":                      mRead,
 	"GET /api/audio/entries/{id}":                           mRead,

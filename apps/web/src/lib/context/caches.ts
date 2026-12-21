@@ -14,6 +14,7 @@ import type { Course, CourseInfo } from '../api/courses';
 import type { ComponentIndex } from '../api/components';
 import type { StrokeShapes } from '../api/strokeShapes';
 import type { StarterEntry } from '../api/frequency';
+import type { DeckPackEntry } from '../api/deckPacks';
 import type { EntryBase, EntryBaseRow, Scheme } from '../api/types';
 import type { Slot } from '../audio/source';
 import type { JournalEntries } from '../features/journal/journalEntries.svelte';
@@ -134,6 +135,16 @@ export class AvatarCache {
 /** StarterCache: a per-session cache (record 0009). */
 export class StarterCache {
 	readonly cache = new Map<string, Promise<StarterEntry[]>>();
+
+	/** clear forgets everything (the session end). */
+	clear(): void {
+		this.cache.clear();
+	}
+}
+
+/** ThemeDeckCache: the session's loaded theme deck packs, their decks' words by pack id (record 0009). */
+export class ThemeDeckCache {
+	readonly cache = new Map<string, Promise<Map<string, DeckPackEntry[]>>>();
 
 	/** clear forgets everything (the session end). */
 	clear(): void {
@@ -270,6 +281,7 @@ export class SessionCaches {
 	/** Profile pictures (api/avatar.ts avatarObjectUrl). */
 	readonly avatars = new AvatarCache();
 	readonly starters = new StarterCache();
+	readonly themeDecks = new ThemeDeckCache();
 	readonly levelItems = new LevelItemsCache();
 	readonly journalEntries = new JournalEntriesCache();
 	readonly providerNames = new ProviderNamesCache();
@@ -312,6 +324,7 @@ export class SessionCaches {
 			this.clips,
 			this.avatars,
 			this.starters,
+			this.themeDecks,
 			this.levelItems,
 			this.journalEntries,
 			this.providerNames,
