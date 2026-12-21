@@ -642,8 +642,8 @@ never pinned.
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
-| **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
-| **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
+| **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`), the export's tags, user languages and reviews | R6 #720 (built, see below) |
+| **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 (built, see below) |
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian grammar in German** (`ru-grammar-de`) | project, German (`de`) | The same lessons explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
@@ -741,6 +741,36 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
   code; the real ones are only read by the workflow.
 
+**Built: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` (R6, #720)**
+
+`server/tools/tatoeba russian` builds both in the same workflow, after `ru-forms`.
+
+- **Input.** Tatoeba's per-language `rus`, `eng` and `deu` sentence files (`sentences_detailed` and, where Tatoeba has
+  them, `sentences_CC0`), the `rus-eng` and `rus-deu` links (else the whole links file), and the whole export's tags,
+  user languages and reviews (`users_sentences`), downloaded by the workflow on the day it builds, with each file's URL,
+  size and SHA-256 in the summary. Tatoeba refreshes the files at fixed addresses, so the release zip is what
+  `remote-packs.tsv` pins, as for OpenCorpora.
+- **Licence at pin time.** The workflow saves Tatoeba's downloads page and terms of use (`licence-tatoeba-*.txt` in the
+  report) and the build stops unless the downloads page states CC BY 2.0 FR; the lines that name a licence are quoted in
+  the summary, `report-ru.txt` and each pack's `ATTRIBUTION.md`. Each sentence keeps its owner (`by`, `tby`) and its
+  Tatoeba id, and `credits.tsv` lists them with each sentence's licence (CC0 1.0 where Tatoeba's CC0 list has the same
+  id, language and text). The packs are CC BY 2.0 FR (some sentences CC0 1.0); the filing under words derives from
+  `ru-forms` (CC BY-SA 4.0), as the zh and ja packs' readings derive from their dictionaries.
+- **What the build does.** The filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`): no orphans,
+  no sentence tagged unreliable or with a deny tag (Tatoeba's own `vulgar`, `offensive` …: an example is not the
+  dictionary, whose words and meanings stay), no negatively reviewed one, no near duplicate, 4 to 200 characters, a
+  translation of at most 200; then only sentences every word of which the form index knows (a name counts as known).
+  Each word is filed under the `ru-words` (or `ru-words-wiktionary`) entry of its lemma by the entry key; a word that
+  leads to several lemmas, a lemma with several entries of its part of speech (за́мок, замо́к) and a name are not filed.
+  At most five sentences a word, shortest first. `report-ru.txt` counts every step.
+- **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-ru.tsv`) are reviewed by agents
+  acting as native Russian teachers (`scripts/ru-sentence-review.mjs`, plan §4); the ones left out are in
+  `server/tools/tatoeba/skip-ru.tsv` with the reason, never edited in Tatoeba's text. `REVIEW-ru.md` records the rounds;
+  the first real round runs on the first workflow build, before the packs are pinned.
+- **Test data.** `server/tools/tatoeba/testdata/russian/` holds hand-made files in Tatoeba's export formats and in the
+  `ru-words` and `ru-forms` formats (written for the tests, not copied from Tatoeba, OpenRussian or OpenCorpora), and
+  a stand-in for the downloads page.
+
 **Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
 environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the
 `russian-packs` workflow or the owner's local session, which record what they read)
@@ -754,7 +784,7 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 | **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en`, the stress fill-in of `ru-words` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | read by the `russian-packs` workflow at each download (Wiktionary's licence page must name CC BY-SA) |
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` and the stress of `ru-words` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | read by the `russian-packs` workflow at each download (the same check) |
 | **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field; not needed by R4 so far (the plan's ruling R4.8) | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
-| **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) and the export's tags, user languages and reviews | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | read by the `russian-packs` workflow at each download (the downloads page must state CC BY 2.0 FR) |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
 | **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |
 | **Silero TTS** | **Not used** (no natural voice for Russian in this run, the plan's ruling 8.9) | `LICENSE` is CC BY-NC-SA 4.0 (non-commercial: not usable); the README, read at `e382298387332f2bf461fe6eadfde99104611b0c`, says all models are under it "except for the `base` cis-tts models, which are under MIT" (`LICENSE_CIS`). Those `v5_cis_base` models cover Russian and expect stress marks in the text; their training data's licence is not stated. A lead for the natural-voice follow-up, not a decision | https://github.com/snakers4/silero-models | 2026-12-20 |

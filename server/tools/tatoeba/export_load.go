@@ -2,6 +2,7 @@ package main
 
 import (
 	"fmt"
+	"io"
 	"sort"
 	"strconv"
 	"strings"
@@ -36,13 +37,32 @@ func (ex *export) skill(lang, user string) string { return ex.skills[lang+"\x00"
 
 // loadExport reads the pinned archives in dir: the sentences of langs,
 // their links to translations in transLang, those translations, and the
+// tags, user languages and reviews of all of them (readExport).
+func loadExport(dir string, pin Pin, langs []string, transLang string) (*export, error) {
+	open := func(name string) (io.ReadCloser, error) {
+		a, ok := pin.archive(name)
+		if !ok {
+			return nil, fmt.Errorf("pin names no %s archive", name)
+		}
+		return openMember(dir, a)
+	}
+	return readExport(open, langs, []string{transLang})
+}
+
+// readExport reads an export through open, which gives the rows of one
+// archive name (nameSentences, nameLinks …): the sentences of langs, their
+// links to translations in any of transLangs, those translations, and the
 // tags, user languages and reviews of all of them. Every sentence comes
 // from sentences_detailed, which Tatoeba states is CC BY 2.0 FR; one also
 // listed in sentences_CC0 with the same language and text is CC0 1.0.
-func loadExport(dir string, pin Pin, langs []string, transLang string) (*export, error) {
+func readExport(open func(name string) (io.ReadCloser, error), langs, transLangs []string) (*export, error) {
 	want := map[string]bool{}
 	for _, l := range langs {
 		want[l] = true
+	}
+	wantTrans := map[string]bool{}
+	for _, l := range transLangs {
+		wantTrans[l] = true
 	}
 	ex := &export{
 		sentences: map[int64]*sentence{},
@@ -52,11 +72,7 @@ func loadExport(dir string, pin Pin, langs []string, transLang string) (*export,
 		negative:  map[int64]bool{},
 	}
 	read := func(name string, cols int, fn func([]string) error) error {
-		a, ok := pin.archive(name)
-		if !ok {
-			return fmt.Errorf("pin names no %s archive", name)
-		}
-		rc, err := openMember(dir, a)
+		rc, err := open(name)
 		if err != nil {
 			return err
 		}
@@ -104,7 +120,7 @@ func loadExport(dir string, pin Pin, langs []string, transLang string) (*export,
 		sort.Slice(ex.links[id], func(i, j int) bool { return ex.links[id][i] < ex.links[id][j] })
 	}
 	// Pass 2: the linked translations.
-	if err := read(nameSentences, 6, sentenceRow(func(id int64, lang string) bool { return needed[id] && lang == transLang })); err != nil {
+	if err := read(nameSentences, 6, sentenceRow(func(id int64, lang string) bool { return needed[id] && wantTrans[lang] })); err != nil {
 		return nil, err
 	}
 	if err := read(nameCC0, 4, func(c []string) error {

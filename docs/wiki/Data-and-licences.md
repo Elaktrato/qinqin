@@ -216,16 +216,32 @@ lacks (#717):
 A teacher reads the first build's whole `stress-filled.tsv` before its packs are pinned, and later builds' changed
 lines (`server/tools/russianpacks/REVIEW.md`, round 4).
 
+The example sentences come from Tatoeba (#720), one pack per translation language: `ru-sentences-tatoeba-en` (English
+translations) and `ru-sentences-tatoeba-de` (German, `"glossLanguage": "de"`, so it comes only with German meanings).
+`server/tools/tatoeba russian` keeps Tatoeba's Russian sentences of 4 to 200 characters with a translation in the pack's
+language, with the filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`: no orphans, flagged,
+negatively reviewed, vulgar or offensive sentences, no near duplicates) and only sentences whose every word the form
+index knows. It files each sentence under the `ru-words` entries its words are forms of (through `ru-forms`, by the
+entry key), at most five a word, shortest first; a word that could be a form of several words (стали), of homographs
+(замок) or a name (Том) is not filed. The sentences the teacher review left out are in
+`server/tools/tatoeba/skip-ru.tsv` (`REVIEW-ru.md` beside it). The packs keep Tatoeba's CC BY 2.0 FR and show each
+sentence's owner.
+
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
 and stops unless they name CC BY-SA), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
 report and the pack's `ATTRIBUTION.md`), writes the build reports, the extracts' URLs and SHA-256 and
-the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `openrussian-en` and
-`enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
-folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv` and the licence texts as
-`russian-packs-report`, and the zips as `russian-packs-release`. Upload the zips to the
+downloads Tatoeba's Russian, English and German sentences, their links and the export's tags, user languages and reviews
+with Tatoeba's downloads page and terms of use (it stops unless the downloads page states CC BY 2.0 FR) and builds the
+two sentence packs, writes the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`,
+`ru-forms`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`, `de` for `openrussian-de`,
+`dewiktionary-ru-de` and `ru-sentences-tatoeba-de`) into its summary, and uploads the pack folders as `russian-packs`,
+the report with `gaps.tsv`, `stress-filled.tsv`, `report-ru.txt`, `review-ru.tsv` and the licence texts as
+`russian-packs-report`, and the zips as `russian-packs-release`. Before the sentence packs are pinned, the teacher
+review reads `review-ru.tsv` (also in the job log) and its removals go into `skip-ru.tsv`; the next run then builds
+the packs to pin (`server/tools/tatoeba/REVIEW-ru.md`). Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
 from `server/` (with a clone at the pinned commit):
 
@@ -235,6 +251,17 @@ go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50
 go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --version openrussian@50e210c --out /tmp/ru-packs \
   --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
+```
+
+and the sentence packs, from the files the workflow downloads:
+
+```sh
+go run ./tools/tatoeba russian --sentences rus_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 rus_sentences_CC0.tsv.bz2 --links rus-eng_links.tsv.bz2 \
+  --links rus-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/ru-packs/ru-forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/ru-packs --reports /tmp/ru-report
 ```
 
 Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
