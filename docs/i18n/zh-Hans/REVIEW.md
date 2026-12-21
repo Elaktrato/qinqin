@@ -1,5 +1,12 @@
 # Review record: Simplified Chinese interface catalogue (zh-Hans, #146)
 
+## Theme decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck`, `flashcards.theme.loadFailed`, `packs.type.decks`, `packs.uninstall.decks`),
+translated by the builder from the English with the catalogue's existing names (Ready-made decks, the starter-deck and
+uninstall strings). Read by one native-Chinese reviewer agent (a localiser; `claude -p --effort high`, no tools). **Agent review only; no
+person has reviewed these strings.** Applied: `packs.uninstall.decks` 「它的牌组…」, 「已复制出的副本」, 「卡片也会保留」; the other
+three OK.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`): the teachers' languages now 「中文、日语和俄语」, the dictionaries
 「CC-CEDICT、JMdict 和 OpenRussian」. Read by one native-Mandarin reviewer agent (a localiser; `claude -p --effort high`,

@@ -91,6 +91,9 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/glyph-form-packs", s.handleListGlyphFormPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/frequency-packs/{id}/top", s.handleFrequencyTop, accUser, nil, noTok, ownServer},
+		// Deck packs (#726): the ready-made theme decks; the list is public (credits), the words signed in.
+		{"GET /api/deck-packs", s.handleListDeckPacks, accPublic, nil, noTok, ownServer},
+		{"GET /api/deck-packs/{id}", s.handleDeckPack, accUser, nil, noTok, ownServer},
 		{"GET /api/grammar", s.handleListGrammar, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/grammar/{pack}/{lesson}", s.handleGrammarLesson, accUser, nil, tokReadGlobal, ownServer},
 		{"GET /api/audio/entries/{id}", s.handleAudioEntry, accUser, nil, tokReadAny, ownServer},

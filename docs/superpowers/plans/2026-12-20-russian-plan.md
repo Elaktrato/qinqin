@@ -777,6 +777,37 @@ free; R19, R20 last.
   `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
   words under CC BY-SA 4.0.
 
+### R17 builder rulings (2026-12-21, #726)
+
+- **R17.1 The theme decks are a new pack type, `decks`, not a levels pack** (ruling 8.7). A levels pack's scheme feeds
+  far more than level decks: the level badges of lookups, search, the word page and the card browser's filter, the
+  level check and the known-level settings, the study plan, the course fill and the derived character levels, and its
+  import keeps one membership per word and scheme (the lowest level), so идти́ could not be in both the motion and the
+  aspect deck. Keeping a scheme out of all of these would be a flag read in about ten places; a deck pack is one
+  registry table, two routes (`GET /api/deck-packs`, `GET /api/deck-packs/{id}`) and one section of Ready-made decks
+  (`docs/contracts/deck-packs/`, contract 244). Reason: no level badge that is not a level, and the smallest mechanism.
+- **R17.2 A deck's words are resolved when it is asked for**, by `ru-words` entry key, then by form and reading; nothing
+  is stored per word. Reason: the pack may be installed before or after its dictionary, a rebuilt `ru-words` shows at
+  once, and a stress homograph (за́мок, замо́к) is told apart only by its key.
+- **R17.3 A learner's copy is an ordinary deck** with the id `d-thm-<slug(packId)>-<fnv1a32(packId NUL deckId)>` and the
+  existing level source variant (`{type: "level", packId, level: <English title>}`, "Copied from ru-decks · Numbers").
+  Reason: no sync-row change for a label; level milestones key on `d-lvl-` ids, so a copy counts for none.
+- **R17.4 A deck may carry a short note** (English and German) on its page; cards carry none. Reason: a deck lists
+  dictionary forms (извини́ть for извини́те, ребёнок for де́ти) and the teachers asked for that to be said once; what
+  teaches a false friend is the meaning on the back.
+- **R17.5 The meanings the decks show are corrected in `gloss-overrides.tsv`, not in the pack** (205 lines in three
+  rounds), and two stresses in `stress-overrides.tsv` (до́брый ве́чер, роди́тели; the topic label and the level placement
+  of до́брый ве́чер follow the new key). Reason: §4 and ruling 778.1; the false friends' own meanings repeated the trap
+  (ко́нкурс "Konkurs", мармела́д "Marmelade", нове́лла "novel"), so the decks could not ship without them. The vulgar
+  senses of класть shown on an aspect card got their labels (owner ruling of 2026-12-21: labelled, never removed).
+- **R17.6 Titles and notes in English and German only**; other interface languages show the English ones, as the
+  course does (§9.3). Reason: the decks are for English- and German-speaking learners; a Japanese title would need its
+  own review.
+- **R17.7 The aspect deck is a reviewed frequency list**: the imperfective–perfective pairs `ru-words` records, ranked
+  by the subtitle-corpus rank of the pair's rarer verb, minus the reviewers' removals (subtitle artefacts such as
+  убива́ть — уби́ть, delimitatives and non-pairs, конча́ть — ко́нчить for its vulgar sense) plus their additions (закрыва́ть
+  — закры́ть, класть — положи́ть, учи́ть — вы́учить …), exactly 100 pairs. Its title says "common", not "most frequent".
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

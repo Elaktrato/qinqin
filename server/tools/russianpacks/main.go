@@ -54,6 +54,12 @@
 //
 //	go run ./tools/russianpacks levels --words <dir>/ru-words --openrussian-words <words-levels.csv> --version <version> --out <dir>
 //
+// decks (R17, #726; decks.go) writes the decks.json of ru-decks, the eight
+// theme decks, from the reviewed theme-decks.json; with --words it checks
+// that every deck word is a word of ru-words:
+//
+//	go run ./tools/russianpacks decks --out ../plugins/data/ru-decks/decks.json [--words <dir>/ru-words]
+//
 // build lists first, among words of one written form, the one
 // homograph-order.tsv names (the word a learner means: стать the verb), so
 // that rows naming only the form resolve to it (homographs.go).
@@ -97,8 +103,10 @@ func run(args []string, out io.Writer) error {
 		return runFrequency(rest, out)
 	case "levels":
 		return runLevels(rest, out)
+	case "decks":
+		return runDecks(rest, out)
 	default:
-		return fmt.Errorf("unknown command %q\n%s\n%s\n%s", cmd, usage, frequencyUsage, levelsUsage)
+		return fmt.Errorf("unknown command %q\n%s\n%s\n%s\n%s", cmd, usage, frequencyUsage, levelsUsage, decksUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)

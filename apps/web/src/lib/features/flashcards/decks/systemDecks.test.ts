@@ -18,7 +18,8 @@ describe('system deck ids contract', () => {
 		expect(fnv1a32('')).toBe('811c9dc5');
 	});
 
-	for (const c of fixture.cases as Case[]) {
+	// The theme cases (kind theme, #726) are read by themeDecks.test.ts.
+	for (const c of (fixture.cases as (Case | { kind: 'theme' })[]).filter((c): c is Case => c.kind === 'level')) {
 		it(`${c.kind} ${c.packId} / ${c.level}`, () => {
 			expect(c.kind).toBe('level');
 			expect(fnv1a32(`${c.packId}\u0000${c.level}`)).toBe(c.fnv1a32);

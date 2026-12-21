@@ -638,6 +638,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/deck-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/dictation/sentences",
 			"class": "read"
 		},

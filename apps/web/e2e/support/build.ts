@@ -27,6 +27,8 @@ export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
 export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
+/** Keyed Russian words and a deck pack of two theme decks only the theme decks specs install (#726). */
+export const fixtureRussianDecks = resolve(here, '..', 'fixtures', 'russian-decks');
 /** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */
 export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */

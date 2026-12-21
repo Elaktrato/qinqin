@@ -48,6 +48,7 @@ which the image downloads and checks when it is built):
 | Njemačka gramatika na hrvatskom (≈ A1–B2) (`de-grammar-hr`) | German grammar lessons ≈ A1 to B2 explained in Croatian, written for qinqin by an AI model; not reviewed by a native speaker | CC BY 4.0 |
 | Russian grammar (≈ A1–B1) (`ru-grammar`) | Russian grammar lessons ≈ A1 to B1 explained in English, with stress marks, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Russische Grammatik auf Deutsch (≈ A1–B1) (`ru-grammar-de`) | The same Russian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 
@@ -204,6 +205,12 @@ names, CC BY-SA 4.0):
   word is a `ru-words` word, matched by its stressed form. It gives a Russian workspace the A1–C2 level decks under
   Ready-made decks, and a course can fill from it. `levels-overrides.tsv` holds the teacher review's placements (basic
   words such as быть, кни́га, молоко́ moved down, rare ones up), from `REVIEW.md`.
+- `ru-decks` (project, `decks`, #726; committed in `plugins/data/ru-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false
+  friends for German and for English speakers), each word a `ru-words` key. `go run ./tools/russianpacks decks` writes
+  its `decks.json` from the reviewed `theme-decks.json`, and the `russian-packs` workflow checks every key against the
+  `ru-words` it builds. The meanings these words show were corrected in `gloss-overrides.tsv` (`REVIEW.md` of the pack).
+  Unlike `ru-levels`, the decks give words no level badge.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
   every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite

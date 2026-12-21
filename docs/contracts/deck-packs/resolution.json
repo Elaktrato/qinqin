@@ -1,0 +1,20 @@
+{
+ "version": 1,
+ "rule": "deck-packs/resolution",
+ "note": "The words of a deck as the server resolves them: words is the installed dictionary (written form, entry key, stressed reading); each case's entries resolve to want, the keys of the words in deck order. A key first; else the form and reading; unresolved and repeated words are left out.",
+ "words": [
+  {"written": "стать", "key": "стать|noun", "reading": "стать"},
+  {"written": "стать", "key": "стать|verb", "reading": "стать"},
+  {"written": "замок", "key": "за́мок|noun", "reading": "за́мок"},
+  {"written": "замок", "key": "замо́к|noun", "reading": "замо́к"},
+  {"written": "да", "key": "да|other", "reading": "да"}
+ ],
+ "cases": [
+  {"name": "the key picks the word", "entries": [{"key": "стать|verb", "form": "стать"}, {"key": "замо́к|noun", "form": "замок"}], "want": ["стать|verb", "замо́к|noun"]},
+  {"name": "no key: the form and reading", "entries": [{"form": "да", "reading": "да"}], "want": ["да|other"]},
+  {"name": "no key, a written form of two words: the first word of the form, as a level list's (a stress does not tell them apart; the key does)", "entries": [{"form": "замок", "reading": "замо́к"}], "want": ["за́мок|noun"]},
+  {"name": "an unknown key falls back to the form and reading", "entries": [{"key": "за́мок|other", "form": "замок", "reading": "за́мок"}], "want": ["за́мок|noun"]},
+  {"name": "an unknown word is left out", "entries": [{"form": "нет"}, {"form": "да"}], "want": ["да|other"]},
+  {"name": "a repeated word is left out", "entries": [{"form": "да"}, {"key": "да|other", "form": "да"}], "want": ["да|other"]}
+ ]
+}

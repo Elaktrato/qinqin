@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Theme decks: deck packs under Ready-made decks (contract 244)
+
+- **A new pack type `decks`** (format `decks-json`; `packages/pack-types.json` gains the row, after `lemma-forms`;
+  new `deck-packs/README.md` with `pack.json` and `resolution.json`; #726): ready-made decks of one language, each with
+  an id, titles and an optional note per interface language and its words by entry key, written form and reading.
+  Not a levels pack: its words get no level badge, join no character map and may be in several decks.
+- **Routes**: `GET /api/deck-packs[?language=]` (public: the packs with their credits and their decks' ids, titles,
+  notes and sizes) and `GET /api/deck-packs/{id}` (signed in: every deck's words, resolved by key, then by form and
+  reading, unknown and repeated words left out; each word the entry base fields plus `gloss`).
+- **A learner's copy** (`decks/system-deck-ids.json` gains cases of `kind` `theme`): `d-thm-<slug(packId)>-<fnv1a32(packId
+  NUL deckId)>`, named "<title> · <pack name>", with the level source variant `{type: "level", packId, level: <the deck's
+  English title>}`; the sync rows are unchanged.
+
 ## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
 
 - **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and

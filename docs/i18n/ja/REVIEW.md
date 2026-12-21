@@ -1,5 +1,12 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## テーマ別デッキ (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` 「テーマ別デッキ」, `flashcards.theme.loadFailed`, `packs.type.decks`,
+`packs.uninstall.decks`: the theme decks of deck packs under 「用意されたデッキ」 and their pack type in the admin's pack
+list), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher who edits UI texts for language-learning
+apps; `claude -p --effort high`, no tools) with the related starter-deck and pack strings. **Agent reviews only; no
+person has reviewed these strings.** OK from both as drafted.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
 languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese

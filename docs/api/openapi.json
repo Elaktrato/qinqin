@@ -4053,6 +4053,210 @@
 				],
 				"type": "object"
 			},
+			"DeckBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"entries": {
+						"items": {
+							"$ref": "#/components/schemas/DeckEntryBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"note",
+					"entries"
+				],
+				"type": "object"
+			},
+			"DeckEntryBody": {
+				"properties": {
+					"id": {
+						"type": "number"
+					},
+					"language": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"written": {
+						"type": "string"
+					},
+					"readings": {
+						"items": {
+							"$ref": "#/components/schemas/ModelReading"
+						},
+						"type": "array"
+					},
+					"attrs": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"radicalId": {
+						"type": [
+							"number",
+							"null"
+						]
+					},
+					"updatedAt": {
+						"type": "string"
+					},
+					"deletedAt": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"gloss": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"id",
+					"language",
+					"kind",
+					"written",
+					"readings",
+					"attrs",
+					"radicalId",
+					"updatedAt",
+					"deletedAt",
+					"gloss"
+				],
+				"type": "object"
+			},
+			"DeckPackBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"decks": {
+						"items": {
+							"$ref": "#/components/schemas/DeckPackDeckBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"decks"
+				],
+				"type": "object"
+			},
+			"DeckPackDeckBody": {
+				"properties": {
+					"id": {
+						"type": "string"
+					},
+					"title": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"note": {
+						"additionalProperties": {
+							"type": "string"
+						},
+						"type": "object"
+					},
+					"size": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"note",
+					"size"
+				],
+				"type": "object"
+			},
+			"DeckPackDecksBody": {
+				"properties": {
+					"packId": {
+						"type": "string"
+					},
+					"name": {
+						"type": "string"
+					},
+					"version": {
+						"type": "string"
+					},
+					"language": {
+						"type": "string"
+					},
+					"license": {
+						"type": "string"
+					},
+					"attribution": {
+						"type": "string"
+					},
+					"notice": {
+						"type": "string"
+					},
+					"decks": {
+						"items": {
+							"$ref": "#/components/schemas/DeckBody"
+						},
+						"type": "array"
+					}
+				},
+				"required": [
+					"packId",
+					"name",
+					"version",
+					"language",
+					"license",
+					"attribution",
+					"notice",
+					"decks"
+				],
+				"type": "object"
+			},
 			"DeckRef": {
 				"properties": {
 					"id": {
@@ -30907,6 +31111,102 @@
 				"x-qinqin-owner": "server"
 			}
 		},
+		"/api/deck-packs": {
+			"get": {
+				"description": "Serves GET /api/deck-packs?language=: the installed deck packs (#726) of the language, or of every language without one, by pack id, each with its credits and its decks' ids, titles, notes and word counts. Public, like the other pack lists: the Sources page credits them.",
+				"operationId": "get_api_deck_packs",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "language",
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"properties": {
+										"packs": {
+											"items": {
+												"$ref": "#/components/schemas/DeckPackBody"
+											},
+											"type": "array"
+										}
+									},
+									"required": [
+										"packs"
+									],
+									"type": "object"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [],
+				"summary": "The installed deck packs (#726) of the language, or of every language without one, by pack id, each…",
+				"tags": [
+					"deck-packs"
+				],
+				"x-qinqin-access": "public",
+				"x-qinqin-owner": "server"
+			}
+		},
+		"/api/deck-packs/{id}": {
+			"get": {
+				"description": "Serves GET /api/deck-packs/{id}: the deck pack with the manifest id `id` and every deck's words, resolved against the installed server dictionaries (deckpacks.Resolve: the entry key first, then the form and reading), in deck order; a word no dictionary has is left out. Signed in, like a frequency pack's starter decks.",
+				"operationId": "get_api_deck_packs_id",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/DeckPackDecksBody"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "The deck pack with the manifest id `id` and every deck's words, resolved against the installed…",
+				"tags": [
+					"deck-packs"
+				],
+				"x-qinqin-access": "user",
+				"x-qinqin-owner": "server"
+			}
+		},
 		"/api/dictation/sentences": {
 			"get": {
 				"description": "Serves GET /api/dictation/sentences?workspace=: the caller's own saved sentences of the workspace's language to dictate, one per text, newest first, as {sentences: [{id, entryIds, text, translation, source?}]}.",
@@ -47276,6 +47576,9 @@
 		},
 		{
 			"name": "csp-report"
+		},
+		{
+			"name": "deck-packs"
 		},
 		{
 			"name": "dictation"

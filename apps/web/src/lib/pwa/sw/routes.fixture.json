@@ -636,6 +636,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/deck-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/deck-packs/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/dictation/sentences",
 		"access": "user"
 	},

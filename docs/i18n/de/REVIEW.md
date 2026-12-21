@@ -1,5 +1,16 @@
 # Review record: German interface catalogue (de, #144)
 
+## Themen-Decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` „Themen-Deck“, `flashcards.theme.loadFailed` „Die Themen-Decks ließen sich
+nicht laden.“, `packs.type.decks` „Themen-Decks“, `packs.uninstall.decks`: the theme decks of deck packs under
+„Vorgefertigte Decks“ and their pack type in Server admin → Packs), read by two native-German reviewer agents (R1 a
+localiser, R2 an Austrian editor of UI texts for language-learning apps; `claude -p --effort high`, no tools) with the
+related starter-deck and pack strings. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `uninstall.decks` „Kopien, die Lernende schon angelegt haben, bleiben samt ihren Karten als eigene Decks
+  erhalten.“ for the draft „… bleiben ihre eigenen Decks mit ihren Karten.“ (two „ihre“, unclear whose decks); R2's
+  wording taken („schon“ kept, as the other uninstall texts say it).
+- OK from both: the other three keys.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
 languages now „Chinesisch, Japanisch und Russisch“, the dictionaries „CC-CEDICT, JMdict und OpenRussian“. Read by two

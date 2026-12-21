@@ -215,6 +215,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   acting as native Russian teachers moved 370 words: basic words OpenRussian placed high (быть, кни́га, молоко́, the
   months, numbers and colours) now sit at A1 or A2, and rare or military words moved up (not yet checked by a person).
   The `russian-packs` workflow builds it once the export is uploaded to the `data-2026-12-21` pre-release.
+- **Russian theme decks (#726).** Ready-made decks now has a third kind of deck besides the level and Top decks:
+  theme decks from a new kind of data pack. The bundled `ru-decks` pack gives a Russian workspace eight of them:
+  survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, and false friends for
+  German and for English speakers. Each deck shows its licence and a short note; adding one makes an ordinary deck that
+  says where it came from. Unlike level decks, theme decks give words no level badge. The lists, and the meanings their
+  words show (above all the false friends' meanings), were reviewed by AI agents acting as native Russian teachers
+  and, for the false friends, native German and English speakers, not yet by a person. Administrators: deck packs are a
+  new pack type (`decks`) in Server admin → Packs; the Russian decks need the `ru-words` and meaning packs, and the
+  meaning corrections reach a server with the next build of the Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

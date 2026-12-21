@@ -59,6 +59,12 @@ const (
 	// whose words suffix rules cannot lemmatise (Russian). It builds no data
 	// package: the server reads its rows per lookup.
 	TypeLemmaForms = "lemma-forms"
+	// TypeDecks is a deck pack (#726): ready-made word lists of one language
+	// (decks.json, docs/contracts/deck-packs/), shown under Ready-made decks.
+	// Unlike a levels pack its words get no level badge and may sit in
+	// several decks. It builds no data package: the server resolves a deck's
+	// words when it is asked for.
+	TypeDecks = "decks"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -146,6 +152,7 @@ var All = []Descriptor{
 	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
 	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
 	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
+	{Type: TypeDecks, Registry: "deck_packs", Languages: One, Uploadable: true, Format: FormatDecksJSON},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local
