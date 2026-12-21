@@ -641,7 +641,7 @@ never pinned.
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
-| **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
+| **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels, labelled "OpenRussian levels (not official ТРКИ levels)", with the teacher review's placements; gives the A1–C2 level decks | CC BY-SA 4.0 (OpenRussian) | OpenRussian database (the owner's export, a release asset; below) | R5b #718 (built, see below) |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`), the export's tags, user languages and reviews | R6 #720 (built, see below) |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 (built, see below) |
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
@@ -746,6 +746,29 @@ run builds (and `ru-words-wiktionary`, whose words count too) and FrequencyWords
   `server/tools/russianpacks/REVIEW.md`, "ru-frequency".
 - **Test data.** `server/tools/russianpacks/testdata/frequency/ru_list.txt` is a hand-made twenty-line list in the
   same format (no upstream text).
+
+**Built: `ru-levels` (R5b, #718)**
+
+`go run ./tools/russianpacks levels` builds it in the same `russian-packs` workflow, from the `ru-words` pack that run
+builds (and `ru-words-wiktionary`) and OpenRussian's levels and rank export (`words-levels.csv`, the asset of the
+`data-2026-12-21` pre-release; its URL, size and SHA-256 and its `LICENSE`'s in
+`server/tools/russianpacks/levels-pin.json`; the build refuses another file). Its name says what it is: **OpenRussian
+levels (not official ТРКИ levels)**. The pack keeps OpenRussian's CC BY-SA 4.0, ships its legal code as `LICENSE` and
+credits OpenRussian; its notice says the levels are not the official ТРКИ (TORFL) levels.
+
+- **What the build does.** Each export row with a level names a `ru-words` word by its stressed form, converted as the
+  words build converts it, or else by its written form when `ru-words` has one stressed form of it; a word named by
+  several rows takes the lowest level. Rows that name no word (25: мем, вай-фай, names such as Ко́стя) are left out
+  and listed in `REPORT-levels.md`. A level entry is the word's written and stressed form, so the server's level import
+  (unchanged) resolves it like a deck row: to the first word of the written form (`homograph-order.tsv`), at the lowest
+  level of its homographs.
+- **Teacher review.** OpenRussian's A1 has 83 words, and basic words sit high (быть and кни́га at B1, молоко́ at B2,
+  ёлка at C2). Agents acting as native Russian teachers (not yet a person) reviewed every A1–B1 word and the basic
+  words of B2–C2 and of no level; `server/tools/russianpacks/levels-overrides.tsv` (370 lines) moves, places or takes
+  out words (months, numbers, colours, family, home, food and city words to A1/A2; rare and military words up; four
+  non-lemmas out). The export is never edited. Review in `server/tools/russianpacks/REVIEW.md`, "ru-levels".
+- **Test data.** `server/tools/russianpacks/testdata/levels/` is a hand-made twenty-row export in the same format (no
+  upstream rows), its pin and a stand-in `LICENSE`.
 
 **Built: `ru-forms` (R3, #716)**
 

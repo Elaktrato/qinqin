@@ -205,6 +205,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
   the decks (names, мат and words that only borrowed another word's count are left out; not
   yet a person). The `russian-packs` workflow builds it with the other Russian packs.
+- **Russian level decks A1–C2 (#718).** A new pack, `ru-levels`, puts about 5,200 Russian words into levels A1 to C2:
+  OpenRussian's own levels, labelled "OpenRussian levels (not official ТРКИ levels)". With it installed, a Russian
+  workspace shows the six level decks under Ready-made decks and level badges on words (no app update needed). Agents
+  acting as native Russian teachers moved 370 words: basic words OpenRussian placed high (быть, кни́га, молоко́, the
+  months, numbers and colours) now sit at A1 or A2, and rare or military words moved up (not yet checked by a person).
+  The `russian-packs` workflow builds it once the export is uploaded to the `data-2026-12-21` pre-release.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

@@ -198,6 +198,12 @@ names, CC BY-SA 4.0):
   spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
   `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
   come from the teacher review in `REVIEW.md`.
+- `ru-levels` (language-only, `levels`, #718): **OpenRussian levels (not official ТРКИ levels)**, OpenRussian's own
+  A1–C2 word levels from its database, exported by the owner and kept as the asset `words-levels.csv` of the
+  `data-2026-12-21` pre-release (its URL, size and SHA-256 in `server/tools/russianpacks/levels-pin.json`). Each level
+  word is a `ru-words` word, matched by its stressed form. It gives a Russian workspace the A1–C2 level decks under
+  Ready-made decks, and a course can fill from it. `levels-overrides.tsv` holds the teacher review's placements (basic
+  words such as быть, кни́га, молоко́ moved down, rare ones up), from `REVIEW.md`.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
   every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
@@ -240,13 +246,14 @@ sentence's owner.
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
 and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
-SHA-256), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
+SHA-256) and OpenRussian's levels export (the pinned release asset; without it `ru-levels` is left out with a
+warning), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
-report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, then downloads Tatoeba's Russian, English and German
+report and the pack's `ATTRIBUTION.md`), `ru-frequency` and `ru-levels`, then downloads Tatoeba's Russian, English and German
 sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page and terms of use
 (it stops unless the downloads page states CC BY 2.0 FR) and builds the two sentence packs. It writes the build reports,
 the extracts' URLs and SHA-256 and the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`,
-`ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`,
+`ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`,
 `de` for `openrussian-de`, `dewiktionary-ru-de` and `ru-sentences-tatoeba-de`) into its summary, and uploads the pack
 folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv`, `report-ru.txt`, `review-ru.tsv` and the
 licence texts as `russian-packs-report`, and the zips as `russian-packs-release`. Before the sentence packs are pinned,
@@ -263,6 +270,9 @@ go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru
   --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
 go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
+curl -fLO https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv
+go run ./tools/russianpacks levels --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --openrussian-words words-levels.csv --version openrussian-levels@2026-12-21 --out /tmp/ru-packs
 ```
 
 and the sentence packs, from the files the workflow downloads:
