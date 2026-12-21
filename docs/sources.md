@@ -893,7 +893,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
 | **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
-| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
+| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 (built, see below) |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
@@ -949,6 +949,24 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
 - **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
   Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
+**Built: `pt-levels` (P5b, #743)**
+
+- **Input.** The `pt-frequency` pack (its ranks), the `pt-words` pack (its `variety` attrs) and the teachers'
+  placements, `server/tools/ptfrequency/levels-placements.tsv`; built by `go run ./tools/ptfrequency levels` in the
+  `portuguese-packs` workflow, right after `pt-frequency`.
+- **What the build does.** Four levels, named "≈ A1" to "≈ B2", in a pack named "Portuguese levels, estimated (not
+  official Camões levels)", whose notice says "not the official Camões / CAPLE levels". A1 and A2 are exactly the
+  words the teachers placed (about 500 and 770, theme by theme, from a frequency-ranked candidate list of the pinned
+  FrequencyWords list); B1 and B2 take their placed words and then the most frequent remaining taught words of
+  `pt-frequency`, up to 1,300 and 2,000 words. A word `pt-words` marks only as Brazilian (`BR`) or as a spelling from
+  before 1990 (`pre1990`), or one in `brazilian.tsv`, never gets a level: a placement naming one is refused and
+  reported in `REPORT-levels.md`. A `-` line keeps a word out of the level decks only; it stays in the dictionary.
+  The Camões, CAPLE, QuaREPE and *Português Fundamental* lists were not consulted or reproduced.
+- **Licence.** CC BY-SA 4.0: the frequency ranks are FrequencyWords' content (CC BY-SA 4.0); the placements are
+  written for qinqin (CC BY 4.0, compatible).
+- **Teacher review.** Placed and reviewed by agents acting as native European Portuguese teachers (two teachers and an
+  adjudicator, two rounds), not yet by a person (`server/tools/ptfrequency/REVIEW.md`, "pt-levels").
 
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
