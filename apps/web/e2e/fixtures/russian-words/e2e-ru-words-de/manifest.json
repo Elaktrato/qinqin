@@ -1,0 +1,11 @@
+{
+  "id": "e2e-ru-words-de",
+  "name": "Russian end-to-end test meanings (German)",
+  "version": "1",
+  "type": "dictionary",
+  "language": "ru",
+  "glossLanguage": "de",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "format": "glosses-json"
+}

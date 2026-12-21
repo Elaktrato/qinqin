@@ -39,7 +39,7 @@ type Profile struct {
 	Folding []string `json:"folding"`
 	// GenderAid is where a noun's gender comes from for the gender aids
 	// (colours, the articles drill, the article on a reverse card):
-	// GenderArticle (German), or "" for none.
+	// GenderArticle (German), GenderGrammar (Russian, #721), or "" for none.
 	GenderAid string `json:"genderAid"`
 	// WordCounts: the Reader reads whole words of the language (dictionary
 	// segmentation or a shipped lemmatizer table): word counts, the Words
@@ -92,6 +92,11 @@ func (p Profile) StressReading() bool { return slices.Contains(p.Readings, Readi
 // GenderArticle: a noun's gender is read from its article reading.
 const GenderArticle = "article"
 
+// GenderGrammar: a noun's gender is read from its entry's grammar attr
+// (docs/contracts/inflection/grammar.json, ru-words): gender colours and the
+// word page's and cards' gender name, no article (#721).
+const GenderGrammar = "grammar"
+
 // Folds reports whether the profile folds f.
 func (p Profile) Folds(f string) bool { return slices.Contains(p.Folding, f) }
 
@@ -125,7 +130,7 @@ var Profiles = []Profile{
 	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, Clitics: noClitics},
 	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, Clitics: noClitics},
 	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true, Clitics: noClitics},
-	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo}, Compounds: true, Clitics: noClitics},
+	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo}, GenderAid: GenderGrammar, Compounds: true, Clitics: noClitics},
 	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, Clitics: ptClitics},
 	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, Clitics: noClitics},
 }

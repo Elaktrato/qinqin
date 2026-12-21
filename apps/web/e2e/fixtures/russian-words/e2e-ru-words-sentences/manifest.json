@@ -1,0 +1,10 @@
+{
+  "id": "e2e-ru-words-sentences",
+  "name": "Russian end-to-end test sentences (English)",
+  "version": "1",
+  "type": "sentences",
+  "language": "ru",
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-written test data",
+  "format": "json"
+}

@@ -77,6 +77,18 @@
 		{ value: 'serif', label: t('reader.display.fontSerif') },
 		{ value: 'kai', label: t('reader.display.fontKai') }
 	]);
+	// A Russian book (#721, R7.4's follow-up): Cyrillic has a sans and a serif face (PT Sans, PT Serif) and no Kai, which
+	// draws its text in the serif (lib/fonts hanziStack); the app setting names the face it gives Cyrillic.
+	const CYRILLIC_FONTS: { value: ReaderFont; label: string }[] = $derived([
+		{
+			value: 'default',
+			label: t('reader.display.fontApp', {
+				font: t(app.theme.appearance.hanziFont === 'sans' ? APP_FONT_LABELS.sans : APP_FONT_LABELS.serif)
+			})
+		},
+		{ value: 'sans', label: t('reader.display.fontSans') },
+		{ value: 'serif', label: t('reader.display.fontSerif') }
+	]);
 </script>
 
 <!-- #362 part 2 (ReaderDisplay board): the reader's own settings in the library's parts — underline choices for the
@@ -167,13 +179,26 @@
 				bind:value={() => String(display.rubyScale), (v) => onchange({ rubyScale: Number(v) })}
 				options={RUBY_SCALES.map((scale, i) => ({ value: String(scale), label: SIZE_NAMES[i] }))}
 			/>
-
+		{/if}
+		{#if !stress || hasBookRuby}
 			<div class="font">
 				<SectionHeading text={t('reader.display.font')} level={3} />
 				<RadioList
 					label={t('reader.display.font')}
 					bind:value={() => display.font, (v) => onchange({ font: v as ReaderFont })}
 					options={FONTS}
+				/>
+			</div>
+		{:else}
+			<div class="font">
+				<SectionHeading text={t('reader.display.font')} level={3} />
+				<RadioList
+					label={t('reader.display.font')}
+					bind:value={
+						() => (display.font === 'kai' ? 'serif' : display.font),
+						(v) => onchange({ font: v as ReaderFont })
+					}
+					options={CYRILLIC_FONTS}
 				/>
 			</div>
 		{/if}
