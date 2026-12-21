@@ -31,6 +31,10 @@ export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-st
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
 /** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */
 export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
+/** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */
+export const fixturePortugueseReader = resolve(here, '..', 'fixtures', 'portuguese-reader');
+/** The repository's bundled packs (plugins/data): the Portuguese Reader spec installs the real clitic rules, pt-lemma. */
+export const bundledPacks = resolve(here, '..', '..', '..', '..', 'plugins', 'data');
 /** A one-word French pack: a language no drill applies to (the practice spec without a drill). */
 export const fixtureNoDrill = resolve(here, '..', 'fixtures', 'no-drill');
 

@@ -55,9 +55,10 @@ func autoInstallStrokes(ctx context.Context, sqlDB *sql.DB, roots []string, logf
 
 // autoInstallReadingFonts installs the bundled Latin reading font packs
 // (#234: Atkinson Hyperlegible, OpenDyslexic) and the Cyrillic font packs
-// (#713: PT Sans, PT Serif, Marck Script) at serve start, so an upgraded server
-// offers them without a re-seed. A font pack in the roots whose every face is
-// a Latin reading face (legible, dyslexic) or a Cyrillic face is imported
+// (#713: PT Sans, PT Serif, Marck Script) and the IPA font pack (#739) at serve
+// start, so an upgraded server offers them without a re-seed. A font pack in the
+// roots whose every face is a Latin reading face (legible, dyslexic), a Cyrillic
+// face or the IPA face is imported
 // when font_packs has no row of its id; an installed one is left alone (a
 // re-seed updates it) unless files of it are missing from the store, as after
 // a server backup is restored, when it is imported again to write them back;

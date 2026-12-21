@@ -112,8 +112,10 @@ func caseVariants(s string) []string {
 // offset to its end): every prefix of at least MinPartRunes code points and
 // the whole window, longest first, each in its case variants, each variant
 // followed by its deinflections. Bounds as buildProbes; the longest prefixes
-// come first so MaxProbes drops the short ones.
-func buildWordProbes(rules *lemma.Table, window []rune, limit int) ([]probe, int) {
+// come first so MaxProbes drops the short ones. With wholeOnly (a language
+// whose profile reads no compounds, Portuguese: only a whole match counts,
+// Parts) only the whole window is probed, so no work goes to prefixes.
+func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly bool) ([]probe, int) {
 	var probes []probe
 	work := 0
 	deinflectMax := min(MaxWindowWork, max(0, limit))
@@ -129,7 +131,7 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int) ([]probe, int
 		return true
 	}
 	for n := len(window); n >= 1; n-- {
-		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) {
+		if n < MinPartRunes && n != len(window) || joiner(window[n-1]) || wholeOnly && n != len(window) {
 			continue
 		}
 		for i, v := range caseVariants(string(window[:n])) {
@@ -139,7 +141,8 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int) ([]probe, int
 			if rules == nil || work >= deinflectMax {
 				continue
 			}
-			cs, spent := rules.DeinflectBudget(v, min(lemma.MaxWork, deinflectMax-work))
+			// A rule table writes the hyphen as "-": a non-breaking hyphen (U+2011) joins a word the same way.
+			cs, spent := rules.DeinflectBudget(strings.ReplaceAll(v, "\u2011", "-"), min(lemma.MaxWork, deinflectMax-work))
 			work += spent
 			for _, d := range cs {
 				if !add(probe{term: d.Form, form: d.Form, length: n, reasons: d.Reasons, class: d.Class, folded: i > 0}) {

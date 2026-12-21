@@ -16,6 +16,37 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   beside the English `gloss` (neither is shown or stored). A key or gloss over 100 bytes, or one key twice, is refused.
   The answers of `GET /api/starter-sets` and `GET /api/starter-sets/{id}` are unchanged; `starter-ru` is a new set.
 
+## Portuguese word forms and clitics (contract 243)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the rules' reasons name become part entries after the verb, in the
+  order they stand in the word. Ranking key **parts last** after matched length, parts in their probes' order; a part
+  alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the form index joins `others` through the new route
+  `GET /api/lemma-forms/others` (`{others, known}`: every other form of the answer's own word; forms of words among the
+  5,000 most frequent of a decontaminated frequency pack, none yet; whether the answer written as one word is a form);
+  the optional accents fôrma and dêmos work as -ámos, also before a hyphen (sentámo-nos); a new slip `hyphen` (the
+  answer with hyphens and spaces ignored: cor de rosa for cor-de-rosa); spellings with the hyphens the 1990 agreement
+  dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
+  contra-regra, pára-quedas).
+
+## The IPA face (contract 242)
+
+- **Font packs** (`fonts/README.md`, "The IPA face"; fixtures `faces-valid.json`, `faces-invalid.json`): a new face `ipa`
+  that takes only the script `Latn` (`bad-script` with any other); `GET /api/fonts` lists it after `hand`. A server
+  installs its bundled IPA pack (`noto-sans-ipa`) on its own, like the reading faces.
+- **IPA readings** (readings of type `ipa`, any language) are set in the installed `ipa`/`Latn` face, whatever the
+  Latin reading font; the web tags them `<language>-fonipa` (`pt-PT-fonipa`, `de-fonipa`), and so does an example's
+  IPA reading line in a grammar lesson (a transcription between slashes or brackets).
+
 ## Learning Cyrillic: the Italic mode (contract 241)
 
 - **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with

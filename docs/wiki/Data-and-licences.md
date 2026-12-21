@@ -306,6 +306,15 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
 - `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
   last with their label. Install `pt-words` first.
+- `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
+  feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms
+  ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
+  grammemes").
+
+With `pt-forms` and the bundled clitic rules (`pt-lemma`, CC BY 4.0, written for qinqin and installed with the server),
+the Reader, lookups, the browser add-on and segmentation lead a verb with its pronouns joined by hyphens to the verb
+and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
 `server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
@@ -314,9 +323,9 @@ edited by hand.
 **Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
-about the data in its summary (and stops when that text names no CC BY-SA licence), builds the three packs, writes the
-build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words` and `enwiktionary-pt-en`, `de`
-for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs, writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
+`pt-forms`, `de` for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
 teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
 the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
 Locally, from `server/`:
@@ -330,7 +339,8 @@ go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.j
 - `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
   FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
   `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
-  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
+  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
@@ -342,7 +352,7 @@ at the pinned commit and run, from `server/`:
 
 ```sh
 curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
-go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
 ```
 
 The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the

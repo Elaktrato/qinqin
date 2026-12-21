@@ -3,10 +3,12 @@ package lookup
 import (
 	"context"
 	"slices"
+	"strings"
 
 	"golang.org/x/text/unicode/norm"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/lemma"
 	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 )
@@ -30,13 +32,29 @@ import (
 // A probe's reasons name the matched forms (lemmaforms.Reason), none when one
 // of them is the lemma itself (ещё for еще). It is folded unless one of the
 // lemma's forms is the window as written (stress marks aside), and then only
-// those forms are named: все names весь's plural, not всё.
+// those forms are named: все names весь's plural, not всё. A lemma whose forms
+// are all parts (lemmaforms.PartTag: de and o of the contraction do) is a
+// part probe: it ranks after the word's own entries.
 func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget *Budget) []probe {
 	written := string(window)
 	plain := lang.StripStress(norm.NFC.String(written))
 	variants := caseVariants(written)
+	// The parts in the order the pack's file names them for this form (lho: lhe, then o), after the other lemmas.
+	lemmas = slices.Clone(lemmas)
+	slices.SortStableFunc(lemmas, func(a, b lemmaforms.Lemma) int {
+		pa, pb := lemmaforms.IsPart(a.Forms), lemmaforms.IsPart(b.Forms)
+		switch {
+		case pa != pb && pa:
+			return 1
+		case pa != pb:
+			return -1
+		case pa:
+			return a.Forms[0].Ord - b.Forms[0].Ord
+		}
+		return 0
+	})
 	for _, l := range lemmas {
-		if len(probes) >= MaxProbes || budget != nil && budget.left < ProbeCost {
+		if !spend(probes, budget) {
 			break
 		}
 		if slices.Contains(variants, l.Lemma) {
@@ -45,34 +63,162 @@ func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget
 		if budget != nil {
 			budget.left -= ProbeCost
 		}
-		forms := slices.DeleteFunc(slices.Clone(l.Forms), func(f lemmaforms.Form) bool { return f.Form != plain })
-		folded := len(forms) == 0
-		if folded {
-			forms = l.Forms
+		forms, folded := namedForms(l.Forms, plain)
+		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: len(window), reasons: formReasons(nil, forms, l.Lemma),
+			folded: folded, pos: l.POS, part: lemmaforms.IsPart(forms), stressed: stressedForms(written, forms)})
+	}
+	return probes
+}
+
+// spend reports whether one more index probe fits: fewer than MaxProbes
+// probes and ProbeCost of budget left (nil: unlimited).
+func spend(probes []probe, budget *Budget) bool {
+	return len(probes) < MaxProbes && (budget == nil || budget.left >= ProbeCost)
+}
+
+// namedForms are the forms of a lemma that are written as plain (stress marks
+// aside); all of them, folded, when none is.
+func namedForms(forms []lemmaforms.Form, plain string) ([]lemmaforms.Form, bool) {
+	named := slices.DeleteFunc(slices.Clone(forms), func(f lemmaforms.Form) bool { return f.Form != plain })
+	if len(named) == 0 {
+		return forms, true
+	}
+	return named, false
+}
+
+// formReasons is chain followed by the reason naming forms (lemmaforms.Reason),
+// or chain alone when one of them is lemma itself; nil for neither.
+func formReasons(chain []string, forms []lemmaforms.Form, lemma string) []string {
+	if slices.ContainsFunc(forms, func(f lemmaforms.Form) bool { return f.Form == lemma }) {
+		return chain
+	}
+	return append(slices.Clone(chain), lemmaforms.Reason(forms))
+}
+
+// hopProbes are the probes of the lemmas the index gives a deinflection via of
+// the whole window (#741: a rule table's candidate, chama for chama-se, darei
+// for dar-lhe-ei): one per (lemma, part of speech) the candidate's word class
+// admits, after the probes already there, with the rule chain and then the
+// form's reason (chamar: pronoun se, present 3rd person singular). A lemma that
+// is the candidate itself adds nothing (the candidate's own probe finds it),
+// nor does a part (a contraction's parts are not a verb's lemma). Bounds as
+// formProbes.
+func hopProbes(probes []probe, rules *lemma.Table, via probe, lemmas []lemmaforms.Lemma, length int, budget *Budget) []probe {
+	for _, l := range lemmas {
+		if !spend(probes, budget) {
+			break
 		}
-		var reasons []string
-		if !slices.ContainsFunc(forms, func(f lemmaforms.Form) bool { return f.Form == l.Lemma }) {
-			reasons = []string{lemmaforms.Reason(forms)}
+		if l.Lemma == via.form || lemmaforms.IsPart(l.Forms) || via.class != "" && (rules == nil || !rules.ClassMatches(via.class, []string{l.POS})) {
+			continue
 		}
-		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: len(window), reasons: reasons, folded: folded, pos: l.POS,
-			stressed: stressedForms(written, forms)})
+		if budget != nil {
+			budget.left -= ProbeCost
+		}
+		forms, folded := namedForms(l.Forms, via.form)
+		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: length, reasons: formReasons(via.reasons, forms, l.Lemma),
+			folded: via.folded || folded, pos: l.POS})
+	}
+	return probes
+}
+
+// hops are the window's deinflections of its full length (a rule's candidate
+// of the whole word, not an exact probe, a compound stem or a probe of the
+// index), whose keys the index is also asked for.
+func hops(window []rune, probes []probe) []probe {
+	var out []probe
+	for _, p := range probes {
+		if p.reasons != nil && p.length == len(window) && !p.compound && p.pos == "" && !p.part {
+			out = append(out, p)
+		}
+	}
+	return out
+}
+
+// indexKeys are the keys a window asks the index for: the window's own, then
+// its hops', each once.
+func indexKeys(code string, window []rune, probes []probe) []string {
+	keys := []string{lemmaforms.Key(code, string(window))}
+	for _, h := range hops(window, probes) {
+		if k := lemmaforms.Key(code, h.form); !slices.Contains(keys, k) {
+			keys = append(keys, k)
+		}
+	}
+	return keys
+}
+
+// indexProbes adds to the window's own probes those of the index: the
+// window's lemmas (formProbes), then each hop's (hopProbes).
+func indexProbes(l Lang, window []rune, probes []probe, byKey map[string][]lemmaforms.Lemma, budget *Budget) []probe {
+	own := hops(window, probes)
+	probes = formProbes(probes, window, byKey[lemmaforms.Key(l.Code, string(window))], budget)
+	for _, h := range own {
+		probes = hopProbes(probes, l.Rules, h, byKey[lemmaforms.Key(l.Code, h.form)], len(window), budget)
 	}
 	return probes
 }
 
 // withForms adds the form index probes of the window at offset of runes
-// (formProbes), when the language has a form index and the window is a
+// (indexProbes), when the language has a form index and the window is a
 // word; budget is the request's (nil: unlimited).
 func (s Service) withForms(ctx context.Context, l Lang, runes []rune, offset int, window []rune, probes []probe, budget *Budget) ([]probe, error) {
 	if !l.Forms || len(window) == 0 || !WordMode(l.Code, runes, offset) {
 		return probes, nil
 	}
-	key := lemmaforms.Key(l.Code, string(window))
-	got, err := s.formsOf(ctx, l, []string{key})
+	got, err := s.formsOf(ctx, l, indexKeys(l.Code, window, probes))
 	if err != nil {
 		return nil, err
 	}
-	return formProbes(probes, window, got[key], budget), nil
+	return indexProbes(l, window, probes, got, budget), nil
+}
+
+// cliticReason is the reason of a clitic pronoun's probe.
+const cliticReason = "attached pronoun"
+
+// cliticProbes add, in a language whose profile lists clitics (Portuguese,
+// #741), the pronouns the rules took off the whole word (chama-se,
+// dar-lhe-ei, dá-no-lo): the pronoun a rule's reason names (the first word of
+// the reason that the profile lists: "pronoun o (written lo)" names o,
+// "pronoun lhe (inside the verb)" lhe), for each candidate of the whole word
+// of a dictionary class (not an intermediate form), the longest chains
+// first, in the order the pronouns stand in the word (the rule applied first
+// took off the last), each once.
+// Each is a part probe of the whole word, held to the profile's part of
+// speech, with the reason "attached pronoun", after the probes already
+// there; bounds as formProbes.
+func cliticProbes(l Lang, window []rune, probes []probe, budget *Budget) []probe {
+	clitics := lang.ProfileOf(l.Code).Clitics
+	if len(clitics) == 0 || l.Rules == nil || !slices.ContainsFunc(window, joiner) {
+		return probes
+	}
+	// The deepest readings first: their chains hold every pronoun (dá-no-lo: dá, after dá-nos).
+	hs := hops(window, probes)
+	slices.SortStableFunc(hs, func(a, b probe) int { return len(b.reasons) - len(a.reasons) })
+	var pronouns []string
+	for _, h := range hs {
+		if c, ok := l.Rules.Classes[h.class]; !ok || !c.Any && len(c.Tags) == 0 && len(c.Prefixes) == 0 {
+			continue
+		}
+		for i := len(h.reasons) - 1; i >= 0; i-- {
+			for _, w := range strings.Fields(h.reasons[i]) {
+				if _, ok := clitics[w]; ok {
+					if !slices.Contains(pronouns, w) {
+						pronouns = append(pronouns, w)
+					}
+					break
+				}
+			}
+		}
+	}
+	for _, p := range pronouns {
+		if !spend(probes, budget) {
+			break
+		}
+		if budget != nil {
+			budget.left -= ProbeCost
+		}
+		probes = append(probes, probe{term: p, form: p, length: len(window), reasons: []string{cliticReason}, pos: clitics[p], part: true})
+	}
+	return probes
 }
 
 // formsOf is lemmaforms.ByKeys through the request cache.
