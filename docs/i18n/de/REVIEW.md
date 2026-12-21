@@ -1,5 +1,13 @@
 # Review record: German interface catalogue (de, #144)
 
+## Grammar topic „Aussprache“ (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort
+high`, no tools) with the Grammar list described, together with the German pack's first level name „Laute und
+Schreibung“ (pack data, not a catalogue key). **Agent reviews only; no person has reviewed these strings.** Both: OK as
+drafted („Schreibung“, not „Rechtschreibung“, which would suggest spelling rules). Not taken: R1's optional „Laute und
+Buchstaben“.
+
 ## Word forms packs (2026-12-20, #716)
 2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
 the warning before uninstalling one), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no

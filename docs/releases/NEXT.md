@@ -101,6 +101,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
+  (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
+  ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
+  the pretérito perfeito and imperfeito, the European meaning of tenho feito, polite requests with queria, por and
+  para, the conjuntivo with the futuro do conjuntivo, the personal infinitive, mo and lho, mesoclisis to recognise,
+  and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
+  sound matters. Twelve "Sounds and spelling" lessons come first (#738): how European Portuguese sounds and how each
+  sound is written (the weak vowels, nasal vowels and ão, s said as sh, lh and nh, the two r sounds), how to read the
+  IPA the app shows, each word with its IPA and the device voice, and a spelling exercise; the Grammar page's new
+  topic "Pronunciation" finds them. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI
+  and reviewed by AI agents acting as native European Portuguese teachers (and native German speakers for the
+  German), not yet by a person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
