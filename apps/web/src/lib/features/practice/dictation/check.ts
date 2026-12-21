@@ -4,6 +4,8 @@
 // missed. Punctuation, symbols, spaces, width and letter case never count. Pure.
 
 import { spelledOut } from '#lib/languages/typedSpelling.ts';
+import { folds } from '#lib/languages/profiles.ts';
+import { foldYo } from '#lib/languages/stress.ts';
 import type { SegmentMatch } from '#lib/api/types.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
 
@@ -62,6 +64,22 @@ function hiragana(text: string): string {
 /** normaliseDictationText: NFKC, lower case, katakana as hiragana, and only letters, digits and marks (no variation selectors). */
 export function normaliseDictationText(text: string): string {
 	return hiragana(text.normalize('NFKC').toLowerCase()).replace(NOT_SCORED, '');
+}
+
+/**
+ * typedKey: a normalised typed answer as the language's folding reads it (#719): in Russian without stress marks
+ * (U+0301, U+0300: never typed, ruling 8.10) and with ё as е; any other language unchanged. Per character as well as
+ * whole, so the extra characters can be shown as typed.
+ */
+function typedKey(text: string, language: string): string {
+	let out = text;
+	if (folds(language, 'stress'))
+		out = out
+			.normalize('NFD')
+			.replace(/[\u0300\u0301]/gu, '')
+			.normalize('NFC');
+	if (folds(language, 'yo')) out = foldYo(out);
+	return out;
 }
 
 interface Span {
@@ -218,7 +236,8 @@ function entryOf(m: SegmentMatch, saved: readonly number[]): number | null {
 /**
  * checkDictation aligns the typed answer with the sentence's words: the alignment that hears the most characters,
  * where a word is heard only when the answer holds it whole (its written form, its kana reading, or in German its
- * spelling with ae oe ue ss for ä ö ü ß) at that place, in sentence order. Typed characters outside any heard word are extra.
+ * spelling with ae oe ue ss for ä ö ü ß) at that place, in sentence order; in Russian the typed stress marks are
+ * ignored and е is ё (typedKey, #719). Typed characters outside any heard word are extra.
  */
 export function checkDictation(
 	text: string,
@@ -241,7 +260,7 @@ export function checkDictation(
 		if (spelled !== written) forms.push(spelled);
 		return [{ index, weight: Array.from(written).length, forms: forms.map((f) => Array.from(f)) }];
 	});
-	const typed = Array.from(normaliseDictationText(answer));
+	const typed = Array.from(typedKey(normaliseDictationText(answer), language));
 	const n = words.length;
 	const m = typed.length;
 	// best[i][j]: the most characters heard with the first i words and the first j typed characters.
@@ -290,7 +309,7 @@ export function checkDictation(
 			missedEntries.push(entry);
 		return { text: piece, heard: ok };
 	});
-	const extraTyped = typedRuns(answer, typed, used) ?? extra;
+	const extraTyped = typedRuns(answer, typed, used, language) ?? extra;
 	return { pieces, extra, extraTyped, heard, total, grade: gradeOf(heard, total, extra), missedEntries };
 }
 
@@ -300,14 +319,19 @@ export function checkDictation(
  * ends a run) joined by a space. Null when the answer does
  * not normalise character by character the way it does as a whole (a composed sequence): the caller shows `extra`.
  */
-function typedRuns(answer: string, typed: readonly string[], used: readonly boolean[]): string | null {
+function typedRuns(
+	answer: string,
+	typed: readonly string[],
+	used: readonly boolean[],
+	language: string
+): string | null {
 	const points = Array.from(answer.normalize('NFC'));
 	const runs: string[] = [];
 	let run = '';
 	let k = 0;
 	let whole = '';
 	for (const c of points) {
-		const piece = normaliseDictationText(c);
+		const piece = typedKey(normaliseDictationText(c), language);
 		whole += piece;
 		const n = Array.from(piece).length;
 		const extra = n > 0 && used.slice(k, k + n).some((u) => !u);

@@ -3,6 +3,7 @@
 // forgiving; unknown keys are kept on write so a newer client's fields
 // survive an older one saving.
 import { hanziScript, hanziStack, installedFaces, type InstalledFaces } from '#lib/fonts/hanzi.ts';
+import { hasInWordReadings } from '#lib/languages/profiles.ts';
 
 /** The reader's font setting; the stacks are the app-wide hanzi font's ($lib/fonts/hanzi, #97). */
 export type ReaderFont = 'default' | 'sans' | 'serif' | 'kai';
@@ -52,6 +53,14 @@ export const DEFAULT_DISPLAY: ReaderDisplay = {
 	saveSentences: false
 };
 
+/**
+ * defaultReadings: the readings mode of a workspace that has not chosen one: `always` where the reading is written in
+ * the word (Russian stress, plan ruling 8.4, #719), else `never`.
+ */
+export function defaultReadings(language: string | null | undefined): ReadingsMode {
+	return hasInWordReadings(language ?? '') ? 'always' : DEFAULT_DISPLAY.readings;
+}
+
 function threshold(value: unknown): number | null {
 	if (typeof value !== 'number' || !Number.isFinite(value)) return null;
 	return Math.min(THRESHOLD_MAX, Math.max(THRESHOLD_MIN, Math.round(value)));
@@ -72,15 +81,19 @@ function readerObject(settings: Record<string, unknown> | null): Record<string, 
 /**
  * parseDisplay reads the workspace settings. `localFurigana` is the legacy
  * per-browser Furigana toggle: it is the default of `bookRuby` until the
- * workspace has its own value.
+ * workspace has its own value. `language`, the workspace's, gives the default of `readings` (defaultReadings).
  */
-export function parseDisplay(settings: Record<string, unknown> | null, localFurigana: boolean | null): ReaderDisplay {
+export function parseDisplay(
+	settings: Record<string, unknown> | null,
+	localFurigana: boolean | null,
+	language?: string | null
+): ReaderDisplay {
 	const r = readerObject(settings);
 	return {
 		bookRuby: typeof r.bookRuby === 'boolean' ? r.bookRuby : (localFurigana ?? DEFAULT_DISPLAY.bookRuby),
 		readings: READINGS_MODES.includes(r.readings as ReadingsMode)
 			? (r.readings as ReadingsMode)
-			: DEFAULT_DISPLAY.readings,
+			: defaultReadings(language),
 		smartThreshold: threshold(r.smartThreshold) ?? DEFAULT_DISPLAY.smartThreshold,
 		rubyScale: scale(r.rubyScale) ?? DEFAULT_DISPLAY.rubyScale,
 		font: READER_FONTS.includes(r.font as ReaderFont) ? (r.font as ReaderFont) : DEFAULT_DISPLAY.font,

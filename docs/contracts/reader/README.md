@@ -1,7 +1,8 @@
 # Reader display (issues #78, #68)
 
 Rules every client implements identically. Fixtures: `{"version":1,"rule":"reader/<name>",...}`.
-Reader only: entry pages, flashcards and study cards always show readings.
+Reader only: entry pages, flashcards and study cards always show readings (Russian: the word with its stress marks,
+"Stress" below).
 
 ## Settings (`display-settings.json`)
 
@@ -14,7 +15,8 @@ updates are fine):
 ```
 
 Parsing is per field; an invalid or missing field takes its default: `bookRuby` boolean (default: the
-client's old local furigana pref, else true), `readings` `never|always|smart` (default `never`),
+client's old local furigana pref, else true), `readings` `never|always|smart` (default `never`; `always` in a
+language whose reading is written in the word, Russian stress: plan ruling 8.4, #719; a case's optional `language`),
 `smartThreshold` a number rounded and clamped to 10..100 (default 80), `rubyScale` snapped to the nearest
 of 0.45, 0.55, 0.65, 0.75 (default 0.55), `font` `default|sans|serif|kai` (default `default`), `highlightWords` boolean (default `false`), `saveSentences` boolean (default `false`, the automatic mode of
 "Saved sentences" below). A client

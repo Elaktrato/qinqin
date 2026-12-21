@@ -1,4 +1,5 @@
 <script lang="ts">
+	import StressedText from '#lib/components/StressedText.svelte';
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
@@ -124,7 +125,13 @@
 		{/if}
 	{:else}
 		<p class="fp-word" lang={studyLang(entry.language)}>
-			<GenderWord text={faces.front.written} gender={genderOf(entry.language, entry.readings)} />
+			{#if faces.front.stressed}<StressedText
+					text={faces.front.written}
+					stressed={faces.front.stressed}
+				/>{:else}<GenderWord
+					text={faces.front.written}
+					gender={genderOf(entry.language, entry.readings)}
+				/>{/if}
 		</p>
 	{/if}
 </FacePrompt>

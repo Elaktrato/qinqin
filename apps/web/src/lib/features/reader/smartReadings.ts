@@ -7,6 +7,7 @@ import type { SegmentMatch } from '#lib/api/types.ts';
 import { isKnownEntry, type KnownIndex } from '#lib/studycore/known.ts';
 import type { ReaderDisplay } from './displaySettings';
 import { alignFurigana, fold } from './furigana';
+import { stressedVowels } from '#lib/languages/stress.ts';
 import type { Run } from './paragraphText';
 
 /** One reading over paragraph code points [start, end). */
@@ -16,8 +17,11 @@ export interface Piece {
 	rt?: string;
 	/** Known: rendered but invisible until revealed. */
 	concealed: boolean;
-	/** The book's own ruby (a whole run) or a generated dictionary reading. */
-	source: 'book' | 'dict';
+	/**
+	 * The book's own ruby (a whole run), a generated dictionary reading, or a stress mark over one vowel (Russian,
+	 * #719: the match's `stress` reading, drawn in the word; no `rt`).
+	 */
+	source: 'book' | 'dict' | 'stress';
 }
 
 const HAN = /[\p{Script=Han}々〆]/u;
@@ -89,6 +93,13 @@ export function annotateParagraph(
 
 	if (display.readings !== 'never') {
 		for (const m of matches) {
+			if (m.reading?.type === 'stress') {
+				// Russian stress (#719; segment/stress.json): a mark over each stressed vowel of the match as written.
+				const concealed = knownMatch.get(m) === true;
+				for (const v of stressedVowels(m.surface, m.reading.value) ?? [])
+					pieces.push({ start: m.start + v, end: m.start + v + 1, concealed, source: 'stress' });
+				continue;
+			}
 			if (!m.reading || !HAN.test(m.surface)) continue;
 			if (bookSpans.some((b) => m.start < b.end && b.start < m.end)) continue;
 			const concealed = knownMatch.get(m) === true;
