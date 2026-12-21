@@ -674,6 +674,10 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
   `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+- **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
+  register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
+  about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file
+  changed says so in its notice and stays CC BY-SA 4.0, with the added glosses as an adaptation.
 - **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
   export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
 
@@ -805,6 +809,97 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
    index), and `LICENSING.md`'s "keeps its source's version" read for a pack with two sources.
 3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
    German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
+
+## Portuguese (European)
+
+European Portuguese (Portugal) as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-20-portuguese-plan.md` (its §3 is the survey this section records, §4 the rules). The
+variety taught is Portugal's, spelled by the 1990 agreement as Portugal applies it; Brazilian words, senses and spellings
+are labelled, never taught as the norm (owner, 2026-12-20). Every licence is read again from the source's own page when
+it is pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. Unclear-licence
+data is never bundled. The two rules of the Russian packs apply (owner decisions 2 and 3): **one language pair per
+dictionary pack** (pt→en or pt→de, sentence packs one translation language each) and **shared data in language-only
+packs** (`pt-*`: headword, part of speech, gender, IPA, tables, variety labels, forms, frequency, levels), which no
+meaning pack repeats. The meaning packs attach to their words by the `pt-words` entry key (`<word>|<part of
+speech>`, `|2` for a second homograph: sede "thirst" and sede "seat" are `sede|noun` and `sede|noun|2`), which holds no
+IPA.
+
+`node scripts/check-sources.mjs` holds the packs to this (rule m, `PORTUGUESE_PACKS`, rule l's checks for `"language":
+"pt"`): the docs may name them before they exist; once a pack with `"language": "pt"` is under `plugins/data` or pinned
+in `remote-packs.tsv`, it must be declared there with its kind, its manifest has no `glossLanguage` (language-only and
+English packs) or exactly `de` (German packs), its pin row says language `pt` and gloss `-` or `de`, its licence keeps
+the one below, and a local-only pack is never pinned.
+
+**Planned packs**
+
+| Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
+|---|---|---|---|---|---|
+| **Portuguese words** (`pt-words`) | language-only (`-`) | One entry per Portuguese word: the European (AO1990) headword, part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Portugal (reading type `ipa`), the attrs `variety` (PT, BR, pre1990) and `spelling` (another spelling's pt-PT headword) | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Portuguese/`) and German Wiktionary (`kaikki.org/dewiktionary/Portugiesisch/`) | P2 #736 (built, see below) |
+| **Wiktionary, English meanings** (`enwiktionary-pt-en`) | pt→en (`-`) | The English meanings of the `pt-words` words, Portugal's and common senses first, Brazil-only ones last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary | P2 #736 |
+| **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
+| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
+| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
+| **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
+| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
+| **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
+| **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
+| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start | CC BY 4.0 (qinqin contributors) | written for qinqin | P16 #749 |
+| **Portuguese theme decks** (`pt-decks`) | project | About eight word lists, *Portugal vs Brazil* among them | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | P17 #750 |
+| **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
+
+**Built: `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de` (P2, #736)**
+
+`server/tools/portuguesepacks` builds the three packs in the `portuguese-packs` workflow; they become remote packs once
+a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`docs/wiki/Data-and-licences.md`,
+"Portuguese").
+
+- **Input.** kaikki.org's wiktextract extracts of English Wiktionary's and German Wiktionary's Portuguese entries,
+  downloaded by the workflow, which writes each file's URL, size and SHA-256 and kaikki.org's own text about the data
+  (its licence statement) into the run's summary and stops when that text names no CC BY-SA licence; the build writes
+  the URL, size and SHA-256 into every pack's `ATTRIBUTION.md`. The packs keep CC BY-SA 4.0 (Wiktionary's text is CC
+  BY-SA 4.0 and GFDL; the CC BY-SA licence is used), ship its legal code as `LICENSE` and credit the Wiktionaries'
+  contributors and kaikki.org. wiktextract's code is MIT and is not shipped.
+- **What the build does.** English Wiktionary first, German Wiktionary adding the words it lacks and German meanings. It
+  keeps the IPA labelled Portugal ({{pt-IPA}}; the phonetic transcription when given, regional ones and Brazil's left
+  out), makes the European spelling the headword where English Wiktionary files a word under its Brazilian spelling
+  (*económico* for *econômico*, *facto* for *fato* "fact", *ténis*, *contacto*, *bebé*), gives other spellings an entry
+  with `variety` BR or pre1990 and `spelling` naming the headword and one line of meaning naming it ("Brazilian
+  spelling of económico", "former spelling of ação (before the 1990 spelling reform)", "obsolete spelling of
+  farmácia", and their German: the only text qinqin writes in these packs), labels a whole word Portugal-only or
+  Brazil-only when all its senses are, puts Brazil-only senses last with their label ("(Brazil) …", "(Brasilien,
+  abwertend) …"), and reads the gender, plural, feminine forms and the conjugation tables (ten tenses, both
+  imperatives, the gerund, the participle; Portugal's form where the tables give both, *falámos*, *aceite*). Nothing
+  else is rewritten; senses over 300 characters are left out, not cut. The counts are in each build's `REPORT.md`.
+- **Teacher review.** Fixes of variety labels and spelling links are read from
+  `server/tools/portuguesepacks/variety-overrides.tsv` (about a hundred lines: double spellings such as *setor/sector*
+  and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
+  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), the review in `REVIEW.md`
+  beside it; the extracts are never edited. Each build writes `review-sample.tsv` (every word with a variety or a
+  spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
+  real data.
+- **Test data.** `server/tools/portuguesepacks/testdata/` holds hand-written stand-ins for both extracts (about fifty
+  English and twenty-five German entries in wiktextract's schemas, written for the tests in Wiktionary's style, not
+  copied from it; CC BY 4.0, qinqin contributors).
+
+**Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
+Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
+owner's local session, which record what they read)
+
+| Source | Use | Licence (as read) | URL | Read |
+|---|---|---|---|---|
+| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `pt-words`, `enwiktionary-pt-en` (headwords, labels Brazil/Portugal per sense, alternative and pre-reform spellings, {{pt-IPA}} for Portugal, tables) | CC BY-SA 4.0 and GFDL (Wiktionary's text); wiktextract's code MIT; kaikki.org's own statement read at pin time | https://kaikki.org/dictionary/Portuguese/ | at pin time (workflow summary) |
+| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
+| **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
+| **FrequencyWords** at `525f9b5`, `content/2018/pt/pt_full.txt` (9,531,379 bytes) | **Used**: `pt-frequency` (OpenSubtitles 2018; the `pt` list is European, the plan's §3 checks) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
+| **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |
+| **MorphoBr** | **Rejected** (the plan's ruling 8.3): Apache 2.0 file, but derived from DELAF-PB (LGPLLR) and FreeLing's dictionary (AGPL); the chain is unclear | — | https://github.com/LR-POR/MorphoBr | 2026-12-20 |
+| **DELAF-PB / Unitex-PB**, **LABEL-LEX**, **CETEMPúblico / Linguateca**, **Dicionário Aberto**, **FreeDict** por-eng/por-deu, **Piper** pt_PT voices | Not used or not planned; licences to be read locally (the plan's Appendix A.4) | LGPLLR (DELAF-PB); the others not read | — | to be read locally |
+| **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
+| **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
 ## Pitch accent (#182)
 
