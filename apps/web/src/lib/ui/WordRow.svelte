@@ -128,6 +128,10 @@
 		font-weight: var(--weight-medium);
 		line-height: 1.15;
 	}
+	/* A Russian word in the Cyrillic face of the study text (lib/fonts/hanzi.css, #713), not the hanzi stack. */
+	.word:lang(ru) {
+		font-family: var(--font-cyrl, var(--font-ui));
+	}
 	/* The body takes the room the word leaves (a basis of 0): a long meaning, or a meaning with its label, never squeezes
 	   the word into breaking (кончать, #789); the meaning line is cut with an ellipsis instead. */
 	.body {
