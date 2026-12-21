@@ -220,7 +220,11 @@ project's other written content (`LICENSING.md`; issue #204 asked for CC0, the o
 there is no exception). Nothing in them is copied from another
 source: the charts are tables of facts about writing systems (modified Hepburn, Revised Romanization, a plain
 Cyrillic transliteration), the example words are common words with an English gloss, and the keyboard keys are
-layout facts (Korean 2-set, Russian ЙЦУКЕН). The Sources page lists them under the feature (`FeatureDef.sources`).
+layout facts (Korean 2-set, Russian ЙЦУКЕН and the phonetic ЯВЕРТЫ layout). The Sources page lists them under the
+feature (`FeatureDef.sources`). The Russian part (#711: stressed words with English and German glosses, hard and
+soft syllables, reading rules, italic-form notes) is likewise the project's own text, reviewed by agents acting as
+native Russian teachers, not yet by a person (`scripts/data/REVIEW.md`). The italic and handwritten letters are drawn
+with the Cyrillic font packs of #713 (PT Serif Italic, Marck Script; see "Cyrillic faces").
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
 

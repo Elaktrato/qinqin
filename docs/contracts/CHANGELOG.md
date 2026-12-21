@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Learning Cyrillic: the Italic mode (contract 241)
+
+- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
+  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
+  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+
 ## Rude meanings: German labels, slurs, slang in place, search ranks them last (contract 240)
 
 - **Sense display rule** (`senses/display.json` version 2, `senses/README.md` "Marks", #789): a new mark `slur`,

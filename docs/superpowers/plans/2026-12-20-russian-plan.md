@@ -451,6 +451,19 @@ free; R19, R20 last.
     Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
 21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
+22. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic and handwritten forms are their own practice mode,
+    **Italic** (event mode `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; half its
+    letters are drawn in PT Serif Italic (`cyrillicStack('serif')`, a true italic) and half in Marck Script
+    (`cyrillicStack('hand')`, no stress marks, ruling 21); the page asks for both faces only while it shows Cyrillic.
+    (b) The trainer's
+    content text is per language (`{"en", "de"}`): explanations follow the interface language (as course titles do),
+    a word's gloss follows the workspace's meaning language (the gloss language of its first dictionary in the
+    person's order, else the interface language). (c) The phonetic layout is R11's key order (R11.1: one setting
+    per workspace on this device), so the hint and the on-screen keyboard agree; a key is named only where
+    ЯВЕРТЫ-type layouts agree.
+    (d) Transliteration letter by letter with an acute on the stressed vowel; Ъ and Ь labelled `"` and `'`; the
+    hard/soft syllables write softness as ʲ. (e) Key hints name US keys, with a line for QWERTZ and JIS. Reasons:
+    calmer screens, one rule per thing, the reviewers' findings (`scripts/data/REVIEW.md`).
 
 ### R1 builder rulings (2026-12-20, #709)
 
