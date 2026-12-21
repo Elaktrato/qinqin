@@ -80,4 +80,4 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 
 ## Meaning corrections
 
-- gloss-overrides.tsv: 562 lines, 12 applied; finding nothing: 550 openrussian-de име́ть|verb remove bumsen; openrussian-de име́ть|verb remove ficken; openrussian-de име́ть|verb remove vögeln; openrussian-de краси́вый|adjective remove halskette; openrussian-de вы|other replace Sie (höfliches Du); openrussian-en у|other replace (possession); openrussian-de у|other add -; openrussian-en знать|verb remove aristocracy; openrussian-en знать|verb remove nobility; openrussian-en знать|verb remove the elite
+- gloss-overrides.tsv: 567 lines, 12 applied; finding nothing: 555 openrussian-de име́ть|verb label bumsen; openrussian-de име́ть|verb label vögeln; openrussian-de име́ть|verb label ficken; openrussian-de краси́вый|adjective remove halskette; openrussian-de вы|other replace Sie (höfliches Du); openrussian-en у|other replace (possession); openrussian-de у|other add -; openrussian-en знать|verb remove aristocracy; openrussian-en знать|verb remove nobility; openrussian-en знать|verb remove the elite

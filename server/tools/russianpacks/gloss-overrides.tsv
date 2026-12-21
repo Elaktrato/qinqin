@@ -1,12 +1,14 @@
 # Corrections to the Russian meaning packs (#778; REVIEW.md, "Meanings of the Top 2000"). The packs' text is never
 # edited by hand: the build applies these lines. Tab-separated: the pack (openrussian-en, openrussian-de,
-# enwiktionary-ru-en, dewiktionary-ru-de), the ru-words key, the action (remove, replace, add, first), the gloss as the
-# pack writes it (- for add), the new text (- for remove and first; glosses of an added sense separated by " ; "), the
-# reason.
+# enwiktionary-ru-en, dewiktionary-ru-de), the ru-words key, the action (remove, replace, add, first, label), the gloss
+# as the pack writes it (- for add), the new text (- for remove and first; glosses of an added sense separated by
+# " ; "; the register label for label), the reason. A vulgar, slang or derogatory meaning is never removed: label puts
+# the label in front of it and moves it after the neutral senses; it is never first (owner, 2026-12-21). Only a wrong
+# translation (a false friend, another word's gloss) is removed or replaced.
 # The three fixes the R5a review found first (#778), then the review of the Top 2000 meanings, in deck order.
-openrussian-de	име́ть|verb	remove	bumsen	-	vulgar, on a neutral word (to have)
-openrussian-de	име́ть|verb	remove	ficken	-	vulgar, on a neutral word (to have)
-openrussian-de	име́ть|verb	remove	vögeln	-	vulgar, on a neutral word (to have)
+openrussian-de	име́ть|verb	label	bumsen	salopp	a vulgar meaning of the word; bumsen is salopp (Duden): own sense, after haben, besitzen (owner, 2026-12-21)
+openrussian-de	име́ть|verb	label	vögeln	derb	a vulgar meaning of the word; vögeln is derb (Duden): own sense, after bumsen (owner, 2026-12-21)
+openrussian-de	име́ть|verb	label	ficken	vulgär	a vulgar meaning of the word; ficken is vulgär (Duden): own sense, last (owner, 2026-12-21)
 openrussian-de	краси́вый|adjective	remove	halskette	-	a necklace: not a meaning of the word
 openrussian-en	говори́ть|verb	replace	talk gapirish	talk	gapirish is Uzbek
 openrussian-de	вы|other	replace	Sie (höfliches Du)	Sie (höfliche Anrede)	Sie is the polite form, not a "polite Du"
@@ -98,7 +100,7 @@ openrussian-en	нельзя́|other	add	-	must not ; it is not allowed	core mean
 openrussian-en	по́лный|adjective	replace	is full of	full	adjective, not phrase
 openrussian-en	по́лный|adjective	add	-	complete ; plump	core meanings missing
 openrussian-en	си́ла|noun	add	-	strength ; force	core meaning missing
-openrussian-de	план|noun	remove	Cannabis (Marihuana etc.)	-	drug slang on neutral word
+openrussian-de	план|noun	label	Cannabis (Marihuana etc.)	Slang	a slang meaning of the word (drug slang): kept, labelled, last
 openrussian-en	господи́н|noun	replace	Monsieur	Mr.	French word; core meaning Mr.
 openrussian-en	господи́н|noun	remove	Signor	-	Italian word
 openrussian-en	господи́н|noun	remove	Herr	-	German word
@@ -117,7 +119,7 @@ openrussian-en	встреча́ться|verb	remove	rendez-vous	-	French word
 openrussian-en	прекрати́ть|verb	replace	make en end	make an end	typo
 openrussian-en	отли́чный|adjective	replace	awesome	excellent	slang register; neutral meaning
 openrussian-de	ми́лая|noun	remove	die Gnädige	-	wrong register and meaning
-openrussian-en	круто́й|adjective	remove	badass	-	vulgar slang on neutral word
+openrussian-en	круто́й|adjective	label	badass	slang	a slang meaning of the word: kept, labelled, last (owner, 2026-12-21)
 openrussian-en	здо́рово|other	remove	healthily	-	belongs to здоро́во
 openrussian-en	здо́рово|other	remove	soundly	-	belongs to здоро́во
 openrussian-en	здо́рово|other	remove	wholesomely	-	belongs to здоро́во
@@ -130,7 +132,7 @@ openrussian-en	чува́к|noun	add	-	dude ; guy	no English meaning at all (blo
 openrussian-en	вино́|noun	remove	liquor	-	wrong; вино = wine
 openrussian-en	вино́|noun	remove	spirits	-	wrong; вино = wine
 openrussian-en	согла́сный|adjective	replace	agreeable	in agreement (согласен = I agree)	false friend: agreeable = pleasant
-openrussian-en	душ|noun	remove	douche	-	false friend, vulgar in English (blocking)
+openrussian-en	душ|noun	remove	douche	-	a wrong translation: a false friend, душ is a shower (blocking)
 openrussian-de	разгова́ривать|verb	remove	zum Sprechen bringen	-	belongs to разговорить (blocking)
 openrussian-de	разгова́ривать|verb	remove	ins Gespräch einbeziehen	-	belongs to разговорить (blocking)
 openrussian-en	получи́ться|verb	remove	to come in	-	wrong meaning leading (blocking)
@@ -280,8 +282,10 @@ openrussian-en	изба́виться|verb	replace	get rid	get rid of	prepositio
 openrussian-de	ко́лледж|noun	replace	Oberstufe	Fachschule	Oberstufe means upper secondary school (blocking)
 openrussian-de	ко́лледж|noun	replace	Lerneinrichtung	College	vague gloss
 openrussian-en	ублю́док|noun	add	-	bastard ; scumbag	usual insult sense missing
-openrussian-de	ублю́док|noun	replace	Hurensohn	Bastard	Hurensohn is сукин сын
+openrussian-de	ублю́док|noun	add	-	Bastard	the usual rendering is missing; it also covers the literal sense (Mischling), so it stands first
 openrussian-de	ублю́док|noun	replace	Vollidiot	Mistkerl	wrong meaning: not "idiot"
+openrussian-de	ублю́док|noun	label	Mistkerl	derb	the insult rendering (Duden: derb abwertend): kept, labelled, after Bastard
+openrussian-de	ублю́док|noun	label	Hurensohn	vulgär	a stronger vulgar rendering (≈ сукин сын): kept, labelled, last
 openrussian-en	вероя́тно|other	replace	very likely	probably	core gloss is "probably"
 openrussian-de	позволь|other	replace	siehe позволить	erlaube (mir)	cross-reference, no meaning (blocking)
 openrussian-de	вое́нный|adjective	replace	Rustungs-	Rüstungs-	typo
@@ -291,8 +295,8 @@ openrussian-en	получа́ться|verb	add	-	work out ; succeed ; come out	c
 openrussian-en	чай|noun	remove	methinks	-	belongs to particle чай
 openrussian-en	чай|noun	remove	maybe	-	belongs to particle чай
 openrussian-de	дыша́ть|verb	remove	riechen (nur unpers.)	-	misleading
-openrussian-de	дыша́ть|verb	remove	schnüffeln	-	misleading slang
-openrussian-de	дыша́ть|verb	remove	sniffen	-	misleading slang
+openrussian-de	дыша́ть|verb	label	schnüffeln	Slang	a slang meaning of the word (to sniff glue): kept, labelled, last
+openrussian-de	дыша́ть|verb	label	sniffen	Slang	a slang meaning of the word (to sniff glue): kept, labelled, last
 openrussian-en	ка́чество|noun	remove	exchange	-	chess term, misleading
 openrussian-en	ве́село|other	replace	funny	it is fun	misleading: funny = смешно
 openrussian-de	бума́га|noun	add	-	Dokument ; Schriftstück	document sense missing
@@ -306,8 +310,8 @@ openrussian-en	зло|noun	remove	maliciously	-	adverb, wrong word class
 openrussian-en	роди́ться|verb	remove	thrive	-	dialectal sense, misleading
 openrussian-en	значе́ние|noun	add	-	importance ; significance	core meaning missing
 openrussian-en	большинство́|noun	add	-	majority ; most	core meaning "majority" missing
-openrussian-en	приду́рок|noun	remove	Douche	-	crude slang, register mismatch
-openrussian-en	приду́рок|noun	remove	Wanker	-	vulgar, stronger than the Russian
+openrussian-en	приду́рок|noun	label	Douche	vulgar	a vulgar rendering of the insult (Oxford: vulgar slang); Fool, Jerk are there, so kept, labelled, last (owner, 2026-12-21)
+openrussian-en	приду́рок|noun	label	Wanker	vulgar	a vulgar rendering of the insult (Oxford: vulgar slang); Fool, Jerk are there, so kept, labelled, last (owner, 2026-12-21)
 openrussian-en	покупа́ть|verb	remove	bathe	-	belongs to купать (blocking)
 openrussian-en	покупа́ть|verb	remove	bath	-	belongs to купать (blocking)
 openrussian-de	невероя́тно|other	first	unglaublich	-	core sense should lead
@@ -345,7 +349,7 @@ openrussian-en	госпожа́|noun	remove	Signora	-	Italian word
 openrussian-en	госпожа́|noun	remove	Signorina	-	Italian word
 openrussian-en	госпожа́|noun	remove	Frau	-	German word
 openrussian-en	госпожа́|noun	remove	Fraulein	-	German word, misspelt
-openrussian-en	де́тский|adjective	replace	childish	children's	core meaning missing, pejorative glosses lead (blocking)
+openrussian-en	де́тский|adjective	replace	childish	children's	core meaning missing, the evaluative glosses (childish, puerile) led (blocking)
 openrussian-en	де́тский|adjective	replace	puerile	childish	keeps childish after core
 openrussian-en	испо́ртить|verb	replace	mar ruin	ruin	missing separator
 openrussian-de	рома́н|noun	replace	Affäire	Affäre	typo
@@ -390,7 +394,7 @@ openrussian-en	ска́жем|other	add	-	let's say ; for example	no English mea
 openrussian-en	ю́ный|adjective	add	-	young	core meaning missing
 openrussian-en	умоля́ть|verb	remove	yalvarmak	-	Turkish word (blocking)
 openrussian-en	гей|noun	add	-	gay ; gay man	no English meaning (blocking)
-openrussian-de	гей|noun	remove	Homo	-	derogatory on a neutral word (blocking)
+openrussian-de	гей|noun	label	Homo	abwertend	a derogatory translation of a neutral word; Schwuler is there, so kept, labelled, last (blocking)
 openrussian-en	золото́й|adjective	remove	or	-	heraldic term, reads as conjunction
 openrussian-en	па́хнуть|verb	remove	puff	-	belongs to пахну́ть
 openrussian-en	за́втрак|noun	remove	lunch	-	misleading, means breakfast
@@ -440,7 +444,8 @@ openrussian-en	владе́лец|noun	replace	proprietor holder	proprietor	two 
 openrussian-en	метр|noun	remove	master	-	belongs to мэтр
 openrussian-en	метр|noun	replace	metre measure ruler	metre rule	garbled gloss
 openrussian-de	преде́л|noun	remove	Festigkeit	-	means strength; wrong (blocking)
-openrussian-en	пу́шка|noun	remove	lies	-	rare slang, misleading
+openrussian-en	пу́шка|noun	replace	lies	bluff (взять на пушку)	a wrong translation: "lies" alone is not a meaning of пушка; the sense lives only in the idiom брать/взять на пушку, to bluff
+openrussian-en	пу́шка|noun	label	bluff (взять на пушку)	colloquial	the idiom is прост. (Ozhegov): kept, labelled, last
 openrussian-de	симпати́чный|adjective	add	-	hübsch ; gutaussehend ; nett	false friend; core meaning missing
 openrussian-en	завести́|verb	add	-	start (an engine) ; wind up (a clock)	core meaning missing
 openrussian-en	завести́|verb	add	-	take (somewhere) ; lead (somewhere)	core meaning missing
@@ -498,7 +503,7 @@ openrussian-en	охра́нник|noun	remove	okhrannik	-	transliteration
 openrussian-en	назна́чить|verb	replace	fix / nominate set	set (a date or time)	garbled gloss
 openrussian-de	дружо́к|noun	remove	Trauzeuge	-	belongs to дружка (blocking)
 openrussian-de	вы́пивка|noun	add	-	Alkohol ; Drinks	core meaning missing
-openrussian-de	пёс|noun	remove	Köter	-	pejorative; пёс is not
+openrussian-de	пёс|noun	label	Köter	abwertend	a derogatory translation of a neutral word; Hund is there, so kept, labelled, last
 openrussian-en	край|noun	remove	krai	-	transliteration; "territory" stays
 openrussian-en	переспа́ть|verb	add	-	sleep with (someone)	main subtitle meaning missing
 # The final check of the corrected cards (#778).
@@ -528,7 +533,9 @@ openrussian-en	по́лный|adjective	add	-	plump ; stout (of a person)	"plump
 openrussian-en	пожа́ловать|verb	first	welcome (in добро пожаловать)	-	the archaic sense led (final check)
 openrussian-de	перезвони́ть|verb	first	zurückrufen	-	the main sense was last (final check)
 openrussian-de	зайти́|verb	replace	untergehen	untergehen (Sonne)	a bare untergehen reads as sinken (final check)
-openrussian-de	испо́ртить|verb	replace	verderben / verpfuschen / versauen	verderben / verpfuschen	versauen is vulgar on a neutral word (final check)
+openrussian-de	испо́ртить|verb	replace	verderben / verpfuschen / versauen	verderben / verpfuschen	versauen is a coarser register than the word: split off, kept, labelled (final check)
+openrussian-de	испо́ртить|verb	add	-	versauen	versauen split off the first gloss (final check)
+openrussian-de	испо́ртить|verb	label	versauen	salopp	a coarser translation of a neutral word; verderben is there, so kept, labelled, last
 openrussian-en	заткну́ться|verb	replace	To shut up	shut up (rude)	register and capital (final check)
 openrussian-de	ми́лый|adjective	replace	süss	süß	spelling (final check)
 openrussian-de	гру́бый|adjective	replace	rauh	rau	spelling (final check)

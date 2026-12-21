@@ -11,11 +11,12 @@ import (
 
 // The teacher review's corrections to the meaning packs (#778; REVIEW.md,
 // "Meanings of the Top 2000"): the export's and Wiktionary's text is never
-// edited, but a meaning that must not reach learners (a vulgar gloss on a
-// neutral word, a word in another language, a gloss of another word), a
-// missing core meaning or a rare sense in front is corrected here, per pack
-// and entry key, and the build applies the lines to the pack's lines before
-// it writes them.
+// edited, but a meaning that is wrong (a false friend, a word in another
+// language, a gloss of another word), a missing core meaning or a rare sense
+// in front is corrected here, per pack and entry key, and the build applies
+// the lines to the pack's lines before it writes them. A vulgar, slang or
+// derogatory meaning is never removed: it is labelled and put after the
+// neutral senses, and never comes first (owner, 2026-12-21).
 //
 //go:embed gloss-overrides.tsv
 var glossOverridesTSV string
@@ -26,7 +27,35 @@ const (
 	glossReplace = "replace" // put the new text in the gloss's place
 	glossAdd     = "add"     // add a sense of the new glosses (separated by " ; ") at the end
 	glossFirst   = "first"   // move the sense that holds the gloss to the front
+	glossLabel   = "label"   // write the label in front of the gloss and move it to a sense after the neutral ones
 )
+
+// A label is written in front of every gloss it labels, even when several
+// share a sense: the senses rule (docs/contracts/senses) marks each gloss by
+// its own parenthesised note, so an unlabelled gloss in a labelled sense would
+// count as an everyday one.
+
+// registerLabels are the labels a label line may write, by the pack's
+// language: the English and German Wiktionaries' register labels.
+var registerLabels = map[string][]string{
+	"en": {"vulgar", "slang", "derogatory", "offensive", "rude", "colloquial"},
+	"de": {"vulgär", "derb", "salopp", "abwertend", "umgangssprachlich", "Slang"},
+}
+
+// packLang is the language of a meaning pack's glosses.
+func packLang(pack string) string {
+	if pack == idMeaningDE || pack == idWiktDE {
+		return "de"
+	}
+	return "en"
+}
+
+// labelledSense: the sense starts with one of the language's register labels.
+func labelledSense(lang string, sense []string) bool {
+	return len(sense) > 0 && slices.ContainsFunc(registerLabels[lang], func(l string) bool {
+		return strings.HasPrefix(sense[0], "("+l+") ")
+	})
+}
 
 // glossOverride is one line: the pack, the entry key, the action, the
 // gloss it acts on and the new text.
@@ -36,15 +65,16 @@ type glossOverride struct {
 }
 
 type glossOverrides struct {
-	lines   []glossOverride
-	applied map[int]bool
+	lines      []glossOverride
+	applied    map[int]bool
+	labelFirst map[string]bool // pack and key of a line whose first sense is a labelled one
 }
 
 // readGlossOverrides reads the file: comment lines (#) and lines of pack id,
 // ru-words key, action, gloss (- for add), new text (- for remove and first)
 // and the reason, tab-separated.
 func readGlossOverrides(src string) (glossOverrides, error) {
-	g := glossOverrides{applied: map[int]bool{}}
+	g := glossOverrides{applied: map[int]bool{}, labelFirst: map[string]bool{}}
 	seen := map[string]bool{}
 	sc := bufio.NewScanner(strings.NewReader(src))
 	n := 0
@@ -71,12 +101,17 @@ func readGlossOverrides(src string) (glossOverrides, error) {
 			if o.gloss == "-" || o.value == "-" || o.value == "" {
 				return g, fmt.Errorf("gloss-overrides.tsv:%d: replace takes a gloss and its new text", n)
 			}
+		case glossLabel:
+			if o.gloss == "-" || !slices.Contains(registerLabels[packLang(o.pack)], o.value) {
+				return g, fmt.Errorf("gloss-overrides.tsv:%d: label takes a gloss and one of the labels %s",
+					n, strings.Join(registerLabels[packLang(o.pack)], ", "))
+			}
 		case glossAdd:
 			if o.gloss != "-" || len(splitAdded(o.value)) == 0 {
 				return g, fmt.Errorf("gloss-overrides.tsv:%d: add takes - as the gloss and the new glosses", n)
 			}
 		default:
-			return g, fmt.Errorf("gloss-overrides.tsv:%d: unknown action %q (remove, replace, add or first)", n, o.action)
+			return g, fmt.Errorf("gloss-overrides.tsv:%d: unknown action %q (remove, replace, add, first or label)", n, o.action)
 		}
 		id := strings.Join(c[:5], "\t")
 		if seen[id] {
@@ -122,6 +157,7 @@ func (g glossOverrides) run(pack string, lines []glossLine, known func(key strin
 		byKey[l.Key] = i
 	}
 	had := maps.Clone(byKey)
+	labelled := map[int]bool{}
 	for _, o := range g.lines {
 		if o.pack != pack {
 			continue
@@ -141,6 +177,19 @@ func (g glossOverrides) run(pack string, lines []glossLine, known func(key strin
 		}
 		if g.applyOne(o, &lines[i]) {
 			g.applied[o.line] = true
+			if o.action == glossLabel {
+				labelled[i] = true
+			}
+		}
+	}
+	// A labelled meaning comes after the neutral ones, and never first.
+	lang := packLang(pack)
+	for i := range labelled {
+		l := &lines[i]
+		l.Senses = append(slices.DeleteFunc(slices.Clone(l.Senses), func(s []string) bool { return labelledSense(lang, s) }),
+			slices.DeleteFunc(slices.Clone(l.Senses), func(s []string) bool { return !labelledSense(lang, s) })...)
+		if len(l.Senses) > 0 && labelledSense(lang, l.Senses[0]) {
+			g.labelFirst[pack+" "+l.Key] = true
 		}
 	}
 	return slices.DeleteFunc(lines, func(l glossLine) bool { return len(l.Senses) == 0 })
@@ -169,10 +218,32 @@ func (g glossOverrides) applyOne(o glossOverride, l *glossLine) bool {
 		case glossFirst:
 			moved := l.Senses[si]
 			l.Senses = slices.Insert(slices.Delete(l.Senses, si, si+1), 0, moved)
+		case glossLabel:
+			l.Senses[si] = slices.Delete(slices.Clone(sense), gi, gi+1)
+			if len(l.Senses[si]) == 0 {
+				l.Senses = slices.Delete(l.Senses, si, si+1)
+			}
+			prefix := "(" + o.value + ") "
+			for ti, t := range l.Senses {
+				if strings.HasPrefix(t[0], prefix) {
+					l.Senses[ti] = append(slices.Clone(t), prefix+o.gloss)
+					return true
+				}
+			}
+			l.Senses = append(l.Senses, []string{prefix + o.gloss})
 		}
 		return true
 	}
 	return false
+}
+
+// check fails the build when a labelled meaning would be a word's first.
+func (g glossOverrides) check() error {
+	if len(g.labelFirst) == 0 {
+		return nil
+	}
+	return fmt.Errorf("gloss-overrides.tsv: a labelled meaning would come first (it must follow a neutral one): %s",
+		strings.Join(slices.Sorted(maps.Keys(g.labelFirst)), "; "))
 }
 
 // count is how many lines the file applied to a pack.

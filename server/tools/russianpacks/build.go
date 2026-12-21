@@ -123,6 +123,9 @@ func build(c buildConfig, out io.Writer) error {
 			deLines = gov.addMissing(idMeaningDE, deLines, known)
 		}
 	}
+	if err := gov.check(); err != nil {
+		return err
+	}
 	report += "\n## Meaning corrections\n\n" + gov.report()
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {

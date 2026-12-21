@@ -80,3 +80,83 @@ func TestGlossOverrides(t *testing.T) {
 		t.Errorf("gloss-overrides.tsv: %v", err)
 	}
 }
+
+// A vulgar, slang or derogatory meaning stays, labelled in front and after
+// the neutral senses; it is never first (owner, 2026-12-21).
+func TestGlossOverrideLabels(t *testing.T) {
+	src := strings.Join([]string{
+		"openrussian-de\tиме́ть|verb\tlabel\tbumsen\tvulgär\ta vulgar meaning of the word",
+		"openrussian-de\tиме́ть|verb\tlabel\tficken\tvulgär\ta vulgar meaning of the word",
+		"openrussian-de\tгей|noun\tlabel\tHomo\tabwertend\tderogatory translation, the neutral one is there",
+		"openrussian-de\tиспо́ртить|verb\treplace\tverderben / versauen\tverderben\tsplit the register",
+		"openrussian-de\tиспо́ртить|verb\tadd\t-\tversauen\tsplit the register",
+		"openrussian-de\tиспо́ртить|verb\tlabel\tversauen\tsalopp\tsplit the register",
+		"openrussian-en\tкруто́й|adjective\tlabel\tbadass\tslang\ta slang meaning",
+	}, "\n")
+	g, err := readGlossOverrides(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	de := []glossLine{
+		{Key: "име́ть|verb", Senses: [][]string{{"bumsen", "haben"}, {"besitzen"}, {"ficken"}}},
+		{Key: "гей|noun", Senses: [][]string{{"Gay", "Schwuler", "Homo"}, {"hey"}}},
+		{Key: "испо́ртить|verb", Senses: [][]string{{"verderben / versauen"}, {"ruinieren"}}},
+	}
+	en := []glossLine{{Key: "круто́й|adjective", Senses: [][]string{{"steep"}, {"tough", "badass"}, {"cool"}}}}
+	de = g.apply(idMeaningDE, de)
+	en = g.apply(idMeaningEN, en)
+	got := map[string][][]string{}
+	for _, l := range append(de, en...) {
+		got[l.Key] = l.Senses
+	}
+	want := map[string][][]string{
+		"име́ть|verb":       {{"haben"}, {"besitzen"}, {"(vulgär) bumsen", "(vulgär) ficken"}},
+		"гей|noun":          {{"Gay", "Schwuler"}, {"hey"}, {"(abwertend) Homo"}},
+		"испо́ртить|verb":   {{"verderben"}, {"ruinieren"}, {"(salopp) versauen"}},
+		"круто́й|adjective": {{"steep"}, {"tough"}, {"cool"}, {"(slang) badass"}},
+	}
+	for k, w := range want {
+		if !slices.EqualFunc(got[k], w, slices.Equal) {
+			t.Errorf("%s = %v, want %v", k, got[k], w)
+		}
+	}
+	if err := g.check(); err != nil {
+		t.Errorf("check: %v", err)
+	}
+
+	// A labelled meaning with nothing neutral before it fails the build.
+	g, _ = readGlossOverrides("openrussian-de\tиме́ть|verb\tlabel\tficken\tvulgär\tr")
+	g.apply(idMeaningDE, []glossLine{{Key: "име́ть|verb", Senses: [][]string{{"ficken"}}}})
+	if err := g.check(); err == nil || !strings.Contains(err.Error(), "име́ть|verb") {
+		t.Errorf("a labelled meaning first: %v", err)
+	}
+
+	for _, bad := range []string{
+		"openrussian-de\tа|other\tlabel\tx\t-\tr",         // no label
+		"openrussian-de\tа|other\tlabel\tx\tvulgar\tr",    // an English label in a German pack
+		"openrussian-en\tа|other\tlabel\tx\tvulgär\tr",    // a German label in an English pack
+		"openrussian-en\tа|other\tlabel\t-\tvulgar\tr",    // no gloss
+		"openrussian-en\tа|other\tlabel\tx\tsehr böse\tr", // not a label
+	} {
+		if _, err := readGlossOverrides(bad); err == nil {
+			t.Errorf("read %q", bad)
+		}
+	}
+}
+
+// The committed file never removes or replaces a meaning because it is
+// vulgar, a slur or derogatory: such a meaning is labelled (owner, 2026-12-21).
+func TestGlossOverridesKeepVulgarMeanings(t *testing.T) {
+	for i, line := range strings.Split(glossOverridesTSV, "\n") {
+		c := strings.Split(line, "\t")
+		if strings.HasPrefix(line, "#") || len(c) != 6 || (c[2] != glossRemove && c[2] != glossReplace) {
+			continue
+		}
+		reason := strings.ToLower(c[5])
+		for _, w := range []string{"vulg", "obscen", "slur", "derog", "offens", "pejor"} {
+			if strings.Contains(reason, w) {
+				t.Errorf("gloss-overrides.tsv:%d %s %q because it is %q: label it instead", i+1, c[2], c[3], c[5])
+			}
+		}
+	}
+}
