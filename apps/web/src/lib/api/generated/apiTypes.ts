@@ -1132,6 +1132,7 @@ export interface ApiAnswers {
 	'GET /api/journal/watch-out/{pack}/{lesson}': WatchOutAnswer;
 	'GET /api/languages': LanguageInfo[];
 	'GET /api/legal/{kind}': BrandingPage;
+	'GET /api/lemma-forms/others': LemmaFormOthersBody;
 	'GET /api/lemma-packs': LemmaPackBody[];
 	'GET /api/library/books': Book[];
 	'DELETE /api/library/books/{id}': void;
@@ -4284,6 +4285,10 @@ export interface LastRequest {
 	dropped: number;
 	provider: string;
 	model: string;
+}
+
+export interface LemmaFormOthersBody {
+	others: string[];
 }
 
 export interface LemmaPackBody {

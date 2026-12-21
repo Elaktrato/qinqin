@@ -30,6 +30,11 @@
     {"written":"económico","key":"económico|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"[i.kuˈnɔ.mi.ku]"}],"attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"económicos\"],\"feminine\":[\"económica\"],\"femininePlural\":[\"económicas\"]}"}},
     {"written":"sede","key":"sede|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ˈse.ðɨ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"sedes\"]}"}},
     {"written":"sede","key":"sede|noun|2","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ˈsɛ.ðɨ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"sedes\"]}"}},
+    {"written":"de","key":"de|preposition","kind":"word","pos":["preposition"],"readings":[{"type":"ipa","value":"/dɨ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"o","key":"o|article","kind":"word","pos":["article"],"readings":[{"type":"ipa","value":"/u/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"o","key":"o|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/u/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"se","key":"se|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/sɨ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"lhe","key":"lhe|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/ʎɨ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"do","key":"do|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"[du]"}],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"de\",\"o\"]}"}},
     {"written":"guarda-chuva","key":"guarda-chuva|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ˌɡwaɾ.ðɐˈʃu.vɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"guarda-chuvas\"]}"}},
     {"written":"sector","key":"sector|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"setor","variety":"pre1990"}},
@@ -54,6 +59,7 @@
     {"written":"capital","key":"capital|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[kɐ.piˈtaɫ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"capitais\"]}"}},
     {"written":"farmácia","key":"farmácia|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[fɐɾˈma.sjɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"farmácias\"]}"}},
     {"written":"pharmacia","key":"pharmacia|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"farmácia","variety":"pre1990"}},
+    {"written":"meu","key":"meu|determiner","kind":"word","pos":["determiner"],"readings":[{"type":"ipa","value":"/ˈmew/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}}
   ]

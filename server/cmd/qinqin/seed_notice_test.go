@@ -44,6 +44,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
+		"pt-lemma":           {"CC BY 4.0", "pt-forms", "agents acting as native-speaker teachers", "not yet by a person"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},
 		"unidic-pitch":       {"[UniDic](https://clrd.ninjal.ac.jp/unidic/)", "BSD 3-clause", "2.1.2", "Tokyo accent"},
 		// The Latin reading fonts (#234): the authors' files unmodified, the RFN kept.

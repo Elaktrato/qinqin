@@ -1,0 +1,3634 @@
+{
+ "format": 2,
+ "language": "pt",
+ "version": "2026-12-21",
+ "maxDepth": 2,
+ "classes": {
+  "v": {
+   "tags": [
+    "verb"
+   ]
+  }
+ },
+ "hints": {},
+ "rules": [
+  {
+   "from": "-me",
+   "to": "",
+   "reason": "pronoun me",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-te",
+   "to": "",
+   "reason": "pronoun te",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-se",
+   "to": "",
+   "reason": "pronoun se",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-nos",
+   "to": "",
+   "reason": "pronoun nos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-vos",
+   "to": "",
+   "reason": "pronoun vos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lhe",
+   "to": "",
+   "reason": "pronoun lhe",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lhes",
+   "to": "",
+   "reason": "pronoun lhes",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-o",
+   "to": "",
+   "reason": "pronoun o",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-a",
+   "to": "",
+   "reason": "pronoun a",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-os",
+   "to": "",
+   "reason": "pronoun os",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-as",
+   "to": "",
+   "reason": "pronoun as",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-mo",
+   "to": "",
+   "reason": "pronoun mo",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-ma",
+   "to": "",
+   "reason": "pronoun ma",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-mos",
+   "to": "",
+   "reason": "pronoun mos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-mas",
+   "to": "",
+   "reason": "pronoun mas",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-to",
+   "to": "",
+   "reason": "pronoun to",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-ta",
+   "to": "",
+   "reason": "pronoun ta",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-tos",
+   "to": "",
+   "reason": "pronoun tos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-tas",
+   "to": "",
+   "reason": "pronoun tas",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lho",
+   "to": "",
+   "reason": "pronoun lho",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lha",
+   "to": "",
+   "reason": "pronoun lha",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lhos",
+   "to": "",
+   "reason": "pronoun lhos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-lhas",
+   "to": "",
+   "reason": "pronoun lhas",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-lo",
+   "to": "ar",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-lo",
+   "to": "az",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-lo",
+   "to": "ás",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-la",
+   "to": "ar",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-la",
+   "to": "az",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-la",
+   "to": "ás",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-los",
+   "to": "ar",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-los",
+   "to": "az",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-los",
+   "to": "ás",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-las",
+   "to": "ar",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-las",
+   "to": "az",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "á-las",
+   "to": "ás",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-lo",
+   "to": "as",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-lo",
+   "to": "az",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-la",
+   "to": "as",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-la",
+   "to": "az",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-los",
+   "to": "as",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-los",
+   "to": "az",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-las",
+   "to": "as",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "a-las",
+   "to": "az",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-lo",
+   "to": "er",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-lo",
+   "to": "ez",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-lo",
+   "to": "ês",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-la",
+   "to": "er",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-la",
+   "to": "ez",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-la",
+   "to": "ês",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-los",
+   "to": "er",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-los",
+   "to": "ez",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-los",
+   "to": "ês",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-las",
+   "to": "er",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-las",
+   "to": "ez",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ê-las",
+   "to": "ês",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-lo",
+   "to": "es",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-lo",
+   "to": "ez",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-la",
+   "to": "es",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-la",
+   "to": "ez",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-los",
+   "to": "es",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-los",
+   "to": "ez",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-las",
+   "to": "es",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "e-las",
+   "to": "ez",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-lo",
+   "to": "ir",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-lo",
+   "to": "iz",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-lo",
+   "to": "is",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-la",
+   "to": "ir",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-la",
+   "to": "iz",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-la",
+   "to": "is",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-los",
+   "to": "ir",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-los",
+   "to": "iz",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-los",
+   "to": "is",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-las",
+   "to": "ir",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-las",
+   "to": "iz",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "i-las",
+   "to": "is",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "í-lo",
+   "to": "ir",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "í-la",
+   "to": "ir",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "í-los",
+   "to": "ir",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "í-las",
+   "to": "ir",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-lo",
+   "to": "ôr",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-lo",
+   "to": "or",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-lo",
+   "to": "ôs",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-la",
+   "to": "ôr",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-la",
+   "to": "or",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-la",
+   "to": "ôs",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-los",
+   "to": "ôr",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-los",
+   "to": "or",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-los",
+   "to": "ôs",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-las",
+   "to": "ôr",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-las",
+   "to": "or",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ô-las",
+   "to": "ôs",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "o-lo",
+   "to": "os",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "o-la",
+   "to": "os",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "o-los",
+   "to": "os",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "o-las",
+   "to": "os",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-lo",
+   "to": "uz",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-lo",
+   "to": "us",
+   "reason": "pronoun o (lo)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-la",
+   "to": "uz",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-la",
+   "to": "us",
+   "reason": "pronoun a (la)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-los",
+   "to": "uz",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-los",
+   "to": "us",
+   "reason": "pronoun os (los)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-las",
+   "to": "uz",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "u-las",
+   "to": "us",
+   "reason": "pronoun as (las)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "m-no",
+   "to": "m",
+   "reason": "pronoun o (no)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "m-na",
+   "to": "m",
+   "reason": "pronoun a (na)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "m-nos",
+   "to": "m",
+   "reason": "pronoun os (nos)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "m-nas",
+   "to": "m",
+   "reason": "pronoun as (nas)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ão-no",
+   "to": "ão",
+   "reason": "pronoun o (no)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ão-na",
+   "to": "ão",
+   "reason": "pronoun a (na)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ão-nos",
+   "to": "ão",
+   "reason": "pronoun os (nos)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "ão-nas",
+   "to": "ão",
+   "reason": "pronoun as (nas)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "õe-no",
+   "to": "õe",
+   "reason": "pronoun o (no)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "õe-na",
+   "to": "õe",
+   "reason": "pronoun a (na)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "õe-nos",
+   "to": "õe",
+   "reason": "pronoun os (nos)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "õe-nas",
+   "to": "õe",
+   "reason": "pronoun as (nas)",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "mo-nos",
+   "to": "mos",
+   "reason": "pronoun nos",
+   "in": [
+    "v"
+   ],
+   "out": "v"
+  },
+  {
+   "from": "-me-ei",
+   "to": "ei",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-ás",
+   "to": "ás",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-á",
+   "to": "á",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-emos",
+   "to": "emos",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-eis",
+   "to": "eis",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-ão",
+   "to": "ão",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-ia",
+   "to": "ia",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-ias",
+   "to": "ias",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-íamos",
+   "to": "íamos",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-íeis",
+   "to": "íeis",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-me-iam",
+   "to": "iam",
+   "reason": "pronoun me, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-ei",
+   "to": "ei",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-ás",
+   "to": "ás",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-á",
+   "to": "á",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-emos",
+   "to": "emos",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-eis",
+   "to": "eis",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-ão",
+   "to": "ão",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-ia",
+   "to": "ia",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-ias",
+   "to": "ias",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-íamos",
+   "to": "íamos",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-íeis",
+   "to": "íeis",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-te-iam",
+   "to": "iam",
+   "reason": "pronoun te, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-ei",
+   "to": "ei",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-ás",
+   "to": "ás",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-á",
+   "to": "á",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-emos",
+   "to": "emos",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-eis",
+   "to": "eis",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-ão",
+   "to": "ão",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-ia",
+   "to": "ia",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-ias",
+   "to": "ias",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-íamos",
+   "to": "íamos",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-íeis",
+   "to": "íeis",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-se-iam",
+   "to": "iam",
+   "reason": "pronoun se, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-ei",
+   "to": "ei",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-ás",
+   "to": "ás",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-á",
+   "to": "á",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-emos",
+   "to": "emos",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-eis",
+   "to": "eis",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-ão",
+   "to": "ão",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-ia",
+   "to": "ia",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-ias",
+   "to": "ias",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-íamos",
+   "to": "íamos",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-íeis",
+   "to": "íeis",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-nos-iam",
+   "to": "iam",
+   "reason": "pronoun nos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-ei",
+   "to": "ei",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-ás",
+   "to": "ás",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-á",
+   "to": "á",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-emos",
+   "to": "emos",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-eis",
+   "to": "eis",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-ão",
+   "to": "ão",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-ia",
+   "to": "ia",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-ias",
+   "to": "ias",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-íamos",
+   "to": "íamos",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-íeis",
+   "to": "íeis",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-vos-iam",
+   "to": "iam",
+   "reason": "pronoun vos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-ei",
+   "to": "ei",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-ás",
+   "to": "ás",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-á",
+   "to": "á",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-emos",
+   "to": "emos",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-eis",
+   "to": "eis",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-ão",
+   "to": "ão",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-ia",
+   "to": "ia",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-ias",
+   "to": "ias",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-íamos",
+   "to": "íamos",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-íeis",
+   "to": "íeis",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhe-iam",
+   "to": "iam",
+   "reason": "pronoun lhe, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-ei",
+   "to": "ei",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-ás",
+   "to": "ás",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-á",
+   "to": "á",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-emos",
+   "to": "emos",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-eis",
+   "to": "eis",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-ão",
+   "to": "ão",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-ia",
+   "to": "ia",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-ias",
+   "to": "ias",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-íamos",
+   "to": "íamos",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-íeis",
+   "to": "íeis",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhes-iam",
+   "to": "iam",
+   "reason": "pronoun lhes, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-ei",
+   "to": "ei",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-ás",
+   "to": "ás",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-á",
+   "to": "á",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-emos",
+   "to": "emos",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-eis",
+   "to": "eis",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-ão",
+   "to": "ão",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-ia",
+   "to": "ia",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-ias",
+   "to": "ias",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-íamos",
+   "to": "íamos",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-íeis",
+   "to": "íeis",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mo-iam",
+   "to": "iam",
+   "reason": "pronoun mo, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-ei",
+   "to": "ei",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-ás",
+   "to": "ás",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-á",
+   "to": "á",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-emos",
+   "to": "emos",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-eis",
+   "to": "eis",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-ão",
+   "to": "ão",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-ia",
+   "to": "ia",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-ias",
+   "to": "ias",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-íamos",
+   "to": "íamos",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-íeis",
+   "to": "íeis",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ma-iam",
+   "to": "iam",
+   "reason": "pronoun ma, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-ei",
+   "to": "ei",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-ás",
+   "to": "ás",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-á",
+   "to": "á",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-emos",
+   "to": "emos",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-eis",
+   "to": "eis",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-ão",
+   "to": "ão",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-ia",
+   "to": "ia",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-ias",
+   "to": "ias",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-íamos",
+   "to": "íamos",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-íeis",
+   "to": "íeis",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mos-iam",
+   "to": "iam",
+   "reason": "pronoun mos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-ei",
+   "to": "ei",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-ás",
+   "to": "ás",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-á",
+   "to": "á",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-emos",
+   "to": "emos",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-eis",
+   "to": "eis",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-ão",
+   "to": "ão",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-ia",
+   "to": "ia",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-ias",
+   "to": "ias",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-íamos",
+   "to": "íamos",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-íeis",
+   "to": "íeis",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-mas-iam",
+   "to": "iam",
+   "reason": "pronoun mas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-ei",
+   "to": "ei",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-ás",
+   "to": "ás",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-á",
+   "to": "á",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-emos",
+   "to": "emos",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-eis",
+   "to": "eis",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-ão",
+   "to": "ão",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-ia",
+   "to": "ia",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-ias",
+   "to": "ias",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-íamos",
+   "to": "íamos",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-íeis",
+   "to": "íeis",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-to-iam",
+   "to": "iam",
+   "reason": "pronoun to, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-ei",
+   "to": "ei",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-ás",
+   "to": "ás",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-á",
+   "to": "á",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-emos",
+   "to": "emos",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-eis",
+   "to": "eis",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-ão",
+   "to": "ão",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-ia",
+   "to": "ia",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-ias",
+   "to": "ias",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-íamos",
+   "to": "íamos",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-íeis",
+   "to": "íeis",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-ta-iam",
+   "to": "iam",
+   "reason": "pronoun ta, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-ei",
+   "to": "ei",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-ás",
+   "to": "ás",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-á",
+   "to": "á",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-emos",
+   "to": "emos",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-eis",
+   "to": "eis",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-ão",
+   "to": "ão",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-ia",
+   "to": "ia",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-ias",
+   "to": "ias",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-íamos",
+   "to": "íamos",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-íeis",
+   "to": "íeis",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tos-iam",
+   "to": "iam",
+   "reason": "pronoun tos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-ei",
+   "to": "ei",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-ás",
+   "to": "ás",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-á",
+   "to": "á",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-emos",
+   "to": "emos",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-eis",
+   "to": "eis",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-ão",
+   "to": "ão",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-ia",
+   "to": "ia",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-ias",
+   "to": "ias",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-íamos",
+   "to": "íamos",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-íeis",
+   "to": "íeis",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-tas-iam",
+   "to": "iam",
+   "reason": "pronoun tas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-ei",
+   "to": "ei",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-ás",
+   "to": "ás",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-á",
+   "to": "á",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-emos",
+   "to": "emos",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-eis",
+   "to": "eis",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-ão",
+   "to": "ão",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-ia",
+   "to": "ia",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-ias",
+   "to": "ias",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-íamos",
+   "to": "íamos",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-íeis",
+   "to": "íeis",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lho-iam",
+   "to": "iam",
+   "reason": "pronoun lho, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-ei",
+   "to": "ei",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-ás",
+   "to": "ás",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-á",
+   "to": "á",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-emos",
+   "to": "emos",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-eis",
+   "to": "eis",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-ão",
+   "to": "ão",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-ia",
+   "to": "ia",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-ias",
+   "to": "ias",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-íamos",
+   "to": "íamos",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-íeis",
+   "to": "íeis",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lha-iam",
+   "to": "iam",
+   "reason": "pronoun lha, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-ei",
+   "to": "ei",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-ás",
+   "to": "ás",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-á",
+   "to": "á",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-emos",
+   "to": "emos",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-eis",
+   "to": "eis",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-ão",
+   "to": "ão",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-ia",
+   "to": "ia",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-ias",
+   "to": "ias",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-íamos",
+   "to": "íamos",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-íeis",
+   "to": "íeis",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhos-iam",
+   "to": "iam",
+   "reason": "pronoun lhos, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-ei",
+   "to": "ei",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-ás",
+   "to": "ás",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-á",
+   "to": "á",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-emos",
+   "to": "emos",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-eis",
+   "to": "eis",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-ão",
+   "to": "ão",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-ia",
+   "to": "ia",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-ias",
+   "to": "ias",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-íamos",
+   "to": "íamos",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-íeis",
+   "to": "íeis",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "-lhas-iam",
+   "to": "iam",
+   "reason": "pronoun lhas, mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-ei",
+   "to": "arei",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-ás",
+   "to": "arás",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-á",
+   "to": "ará",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-emos",
+   "to": "aremos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-eis",
+   "to": "areis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-ão",
+   "to": "arão",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-ia",
+   "to": "aria",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-ias",
+   "to": "arias",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-íamos",
+   "to": "aríamos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-íeis",
+   "to": "aríeis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-lo-iam",
+   "to": "ariam",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-ei",
+   "to": "arei",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-ás",
+   "to": "arás",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-á",
+   "to": "ará",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-emos",
+   "to": "aremos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-eis",
+   "to": "areis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-ão",
+   "to": "arão",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-ia",
+   "to": "aria",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-ias",
+   "to": "arias",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-íamos",
+   "to": "aríamos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-íeis",
+   "to": "aríeis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-la-iam",
+   "to": "ariam",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-ei",
+   "to": "arei",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-ás",
+   "to": "arás",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-á",
+   "to": "ará",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-emos",
+   "to": "aremos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-eis",
+   "to": "areis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-ão",
+   "to": "arão",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-ia",
+   "to": "aria",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-ias",
+   "to": "arias",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-íamos",
+   "to": "aríamos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-íeis",
+   "to": "aríeis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-los-iam",
+   "to": "ariam",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-ei",
+   "to": "arei",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-ás",
+   "to": "arás",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-á",
+   "to": "ará",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-emos",
+   "to": "aremos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-eis",
+   "to": "areis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-ão",
+   "to": "arão",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-ia",
+   "to": "aria",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-ias",
+   "to": "arias",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-íamos",
+   "to": "aríamos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-íeis",
+   "to": "aríeis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "á-las-iam",
+   "to": "ariam",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-ei",
+   "to": "erei",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-ás",
+   "to": "erás",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-á",
+   "to": "erá",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-emos",
+   "to": "eremos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-eis",
+   "to": "ereis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-ão",
+   "to": "erão",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-ia",
+   "to": "eria",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-ias",
+   "to": "erias",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-íamos",
+   "to": "eríamos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-íeis",
+   "to": "eríeis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-lo-iam",
+   "to": "eriam",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-ei",
+   "to": "erei",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-ás",
+   "to": "erás",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-á",
+   "to": "erá",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-emos",
+   "to": "eremos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-eis",
+   "to": "ereis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-ão",
+   "to": "erão",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-ia",
+   "to": "eria",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-ias",
+   "to": "erias",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-íamos",
+   "to": "eríamos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-íeis",
+   "to": "eríeis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-la-iam",
+   "to": "eriam",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-ei",
+   "to": "erei",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-ás",
+   "to": "erás",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-á",
+   "to": "erá",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-emos",
+   "to": "eremos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-eis",
+   "to": "ereis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-ão",
+   "to": "erão",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-ia",
+   "to": "eria",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-ias",
+   "to": "erias",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-íamos",
+   "to": "eríamos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-íeis",
+   "to": "eríeis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-los-iam",
+   "to": "eriam",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-ei",
+   "to": "erei",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-ás",
+   "to": "erás",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-á",
+   "to": "erá",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-emos",
+   "to": "eremos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-eis",
+   "to": "ereis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-ão",
+   "to": "erão",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-ia",
+   "to": "eria",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-ias",
+   "to": "erias",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-íamos",
+   "to": "eríamos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-íeis",
+   "to": "eríeis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ê-las-iam",
+   "to": "eriam",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-ei",
+   "to": "irei",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-ás",
+   "to": "irás",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-á",
+   "to": "irá",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-emos",
+   "to": "iremos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-eis",
+   "to": "ireis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-ão",
+   "to": "irão",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-ia",
+   "to": "iria",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-ias",
+   "to": "irias",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-íamos",
+   "to": "iríamos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-íeis",
+   "to": "iríeis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-lo-iam",
+   "to": "iriam",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-ei",
+   "to": "irei",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-ás",
+   "to": "irás",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-á",
+   "to": "irá",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-emos",
+   "to": "iremos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-eis",
+   "to": "ireis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-ão",
+   "to": "irão",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-ia",
+   "to": "iria",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-ias",
+   "to": "irias",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-íamos",
+   "to": "iríamos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-íeis",
+   "to": "iríeis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-la-iam",
+   "to": "iriam",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-ei",
+   "to": "irei",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-ás",
+   "to": "irás",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-á",
+   "to": "irá",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-emos",
+   "to": "iremos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-eis",
+   "to": "ireis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-ão",
+   "to": "irão",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-ia",
+   "to": "iria",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-ias",
+   "to": "irias",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-íamos",
+   "to": "iríamos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-íeis",
+   "to": "iríeis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-los-iam",
+   "to": "iriam",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-ei",
+   "to": "irei",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-ás",
+   "to": "irás",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-á",
+   "to": "irá",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-emos",
+   "to": "iremos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-eis",
+   "to": "ireis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-ão",
+   "to": "irão",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-ia",
+   "to": "iria",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-ias",
+   "to": "irias",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-íamos",
+   "to": "iríamos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-íeis",
+   "to": "iríeis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "i-las-iam",
+   "to": "iriam",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-ei",
+   "to": "irei",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-ás",
+   "to": "irás",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-á",
+   "to": "irá",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-emos",
+   "to": "iremos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-eis",
+   "to": "ireis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-ão",
+   "to": "irão",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-ia",
+   "to": "iria",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-ias",
+   "to": "irias",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-íamos",
+   "to": "iríamos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-íeis",
+   "to": "iríeis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-lo-iam",
+   "to": "iriam",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-ei",
+   "to": "irei",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-ás",
+   "to": "irás",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-á",
+   "to": "irá",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-emos",
+   "to": "iremos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-eis",
+   "to": "ireis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-ão",
+   "to": "irão",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-ia",
+   "to": "iria",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-ias",
+   "to": "irias",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-íamos",
+   "to": "iríamos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-íeis",
+   "to": "iríeis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-la-iam",
+   "to": "iriam",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-ei",
+   "to": "irei",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-ás",
+   "to": "irás",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-á",
+   "to": "irá",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-emos",
+   "to": "iremos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-eis",
+   "to": "ireis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-ão",
+   "to": "irão",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-ia",
+   "to": "iria",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-ias",
+   "to": "irias",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-íamos",
+   "to": "iríamos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-íeis",
+   "to": "iríeis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-los-iam",
+   "to": "iriam",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-ei",
+   "to": "irei",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-ás",
+   "to": "irás",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-á",
+   "to": "irá",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-emos",
+   "to": "iremos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-eis",
+   "to": "ireis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-ão",
+   "to": "irão",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-ia",
+   "to": "iria",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-ias",
+   "to": "irias",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-íamos",
+   "to": "iríamos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-íeis",
+   "to": "iríeis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "í-las-iam",
+   "to": "iriam",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-ei",
+   "to": "orei",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-ás",
+   "to": "orás",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-á",
+   "to": "orá",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-emos",
+   "to": "oremos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-eis",
+   "to": "oreis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-ão",
+   "to": "orão",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-ia",
+   "to": "oria",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-ias",
+   "to": "orias",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-íamos",
+   "to": "oríamos",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-íeis",
+   "to": "oríeis",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-lo-iam",
+   "to": "oriam",
+   "reason": "pronoun o (lo), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-ei",
+   "to": "orei",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-ás",
+   "to": "orás",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-á",
+   "to": "orá",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-emos",
+   "to": "oremos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-eis",
+   "to": "oreis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-ão",
+   "to": "orão",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-ia",
+   "to": "oria",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-ias",
+   "to": "orias",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-íamos",
+   "to": "oríamos",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-íeis",
+   "to": "oríeis",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-la-iam",
+   "to": "oriam",
+   "reason": "pronoun a (la), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-ei",
+   "to": "orei",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-ás",
+   "to": "orás",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-á",
+   "to": "orá",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-emos",
+   "to": "oremos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-eis",
+   "to": "oreis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-ão",
+   "to": "orão",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-ia",
+   "to": "oria",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-ias",
+   "to": "orias",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-íamos",
+   "to": "oríamos",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-íeis",
+   "to": "oríeis",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-los-iam",
+   "to": "oriam",
+   "reason": "pronoun os (los), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-ei",
+   "to": "orei",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-ás",
+   "to": "orás",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-á",
+   "to": "orá",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-emos",
+   "to": "oremos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-eis",
+   "to": "oreis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-ão",
+   "to": "orão",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-ia",
+   "to": "oria",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-ias",
+   "to": "orias",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-íamos",
+   "to": "oríamos",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-íeis",
+   "to": "oríeis",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  },
+  {
+   "from": "ô-las-iam",
+   "to": "oriam",
+   "reason": "pronoun as (las), mesoclisis",
+   "out": "v"
+  }
+ ]
+}

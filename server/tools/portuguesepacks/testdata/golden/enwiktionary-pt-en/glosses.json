@@ -30,6 +30,11 @@
     {"word":"económico","key":"económico|adjective","senses":[["economic"],["economical; thrifty"]]},
     {"word":"sede","key":"sede|noun","senses":[["thirst"],["(figuratively) craving; longing"]]},
     {"word":"sede","key":"sede|noun|2","senses":[["seat; headquarters"],["see (diocese)"]]},
+    {"word":"de","key":"de|preposition","senses":[["of; from"]]},
+    {"word":"o","key":"o|article","senses":[["the (masculine singular)"]]},
+    {"word":"o","key":"o|pronoun","senses":[["him; it (direct object)"]]},
+    {"word":"se","key":"se|pronoun","senses":[["oneself; himself; herself (reflexive pronoun)"]]},
+    {"word":"lhe","key":"lhe|pronoun","senses":[["to him; to her; to you (indirect object)"]]},
     {"word":"do","key":"do|contraction","senses":[["Contraction of de (“of, from”) + o (“the”): of the; from the"]]},
     {"word":"guarda-chuva","key":"guarda-chuva|noun","senses":[["umbrella"]]},
     {"word":"sector","key":"sector|noun","senses":[["former spelling of setor (before the 1990 spelling reform)"]]},
@@ -53,6 +58,7 @@
     {"word":"bom","key":"bom|adjective","senses":[["good"]]},
     {"word":"capital","key":"capital|noun","senses":[["capital (money or assets)"],["capital (city)"]]},
     {"word":"farmácia","key":"farmácia|noun","senses":[["pharmacy; chemist's"]]},
-    {"word":"pharmacia","key":"pharmacia|noun","senses":[["obsolete spelling of farmácia"]]}
+    {"word":"pharmacia","key":"pharmacia|noun","senses":[["obsolete spelling of farmácia"]]},
+    {"word":"meu","key":"meu|determiner","senses":[["my; mine"]]}
   ]
 }

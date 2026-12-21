@@ -269,6 +269,15 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
 - `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
   last with their label. Install `pt-words` first.
+- `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
+  feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms
+  ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
+  grammemes").
+
+With `pt-forms` and the bundled clitic rules (`pt-lemma`, CC BY 4.0, written for qinqin and installed with the server),
+the Reader, lookups, the browser add-on and segmentation lead a verb with its pronouns joined by hyphens to the verb
+and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
 `server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
@@ -277,9 +286,9 @@ edited by hand.
 **Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
-about the data in its summary (and stops when that text names no CC BY-SA licence), builds the three packs, writes the
-build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words` and `enwiktionary-pt-en`, `de`
-for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs, writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
+`pt-forms`, `de` for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
 teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
 the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
 Locally, from `server/`:

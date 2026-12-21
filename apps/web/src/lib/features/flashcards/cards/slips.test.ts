@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { olderSpellings, slipOthers, type SlipSearch } from './slips';
+import { olderSpellings, slipOthers, type SlipForms, type SlipSearch } from './slips';
 
 const words = [
 	{ id: 1, written: 'avó' },
@@ -51,6 +51,28 @@ describe('slipOthers (#735)', () => {
 		expect(await slipOthers('pt', 'fato', 3, failing)).toEqual(new Set());
 		// The curated pairs need no search.
 		expect(await slipOthers('pt', 'avó', 1, failing)).toEqual(new Set(['avô']));
+	});
+});
+
+describe('slipOthers with the form index (#741)', () => {
+	// GET /api/lemma-forms/others: the inflected forms that differ only in their marks and may block (frequent lemmas).
+	// (Not curated pairs: the server is the only source of these.)
+	const forms: SlipForms = async (_lang, q) => ({ dúvidas: ['duvidas'], fábricas: ['fabricas'] })[q] ?? [];
+
+	it('names an inflected form the server says is another word (duvidas of duvidar for dúvidas)', async () => {
+		expect(await slipOthers('pt', 'dúvidas', 60, search, forms)).toEqual(new Set(['duvidas']));
+		expect(await slipOthers('pt', 'fábricas', 61, search, forms)).toEqual(new Set(['fabricas']));
+	});
+
+	it('names nothing the server leaves out (numero of the rare numerar for número)', async () => {
+		expect(await slipOthers('pt', 'número', 62, search, forms)).toEqual(new Set());
+	});
+
+	it('leaves the forms out when the server cannot be asked, and asks nothing in another language', async () => {
+		const failing: SlipForms = () => Promise.reject(new TypeError('offline'));
+		expect(await slipOthers('pt', 'dúvidas', 60, search, failing)).toEqual(new Set());
+		const never: SlipForms = () => Promise.reject(new Error('asked'));
+		expect(await slipOthers('de', 'Praxis', 1, search, never)).toEqual(new Set());
 	});
 });
 

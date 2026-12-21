@@ -8,6 +8,7 @@
 // nothing is ever transliterated (moloko is not молоко).
 
 import { currentSpellings, stripDiacritics } from './diacritics';
+import { optionalAccent } from './minimalPairs';
 import { folds } from './profiles';
 import { foldYo, stripStress } from './stress';
 
@@ -44,8 +45,10 @@ export type Slip = 'marks' | 'older';
  * dictionary's words whose current spelling is the answer; lib/features/flashcards/cards/slips.ts reads them). Wrong
  * when the typed form is one of them (avô or avó for the other, e for é, facto for fato), or when it carries no marks
  * at all and the answer has such a partner (avo for avó says neither). Portugal writes the past tense's -ámos
- * (AO1990 leaves it optional): falamos for falámos is right with a correction, falámos for the present falamos wrong.
- * Null: not a slip (wrong, or another language).
+ * (AO1990 leaves it optional): falamos for falámos is right with a correction, falámos for the present falamos wrong;
+ * so do the other optional accents of minimalPairs.ts (forma for fôrma right, demos for dêmos right; #741). A spelling
+ * with the hyphens the agreement dropped is an older spelling (fim-de-semana for fim de semana, auto-estrada for
+ * autoestrada; the answer key has no spaces). Null: not a slip (wrong, or another language).
  */
 export function typedSlip(
 	typed: string,
@@ -58,12 +61,16 @@ export function typedSlip(
 	if ((!marks && !older) || typed === answer || typed === '') return null;
 	if (older && answer.endsWith('ámos') && typed === `${answer.slice(0, -4)}amos`) return 'marks';
 	if (older && answer.endsWith('amos') && typed === `${answer.slice(0, -4)}ámos`) return null;
+	const optional = marks ? optionalAccent(language ?? '', typed, answer) : null;
+	if (optional !== null) return optional === 'dropped' ? 'marks' : null;
 	if (others.has(typed)) return null;
 	const key = (s: string) => (marks ? stripDiacritics(s) : s);
 	const answerKey = key(answer);
 	// A partner that differs from the answer only in its marks: then a form without any says neither word.
 	const ambiguous = key(typed) === typed && [...others].some((o) => key(o) === answerKey);
 	if (marks && key(typed) === answerKey) return ambiguous ? null : 'marks';
-	if (currentSpellings(language, typed).some((s) => key(s) === answerKey)) return ambiguous ? null : 'older';
+	// An answer key has no spaces (normalizeAnswer): fim-de-semana's current spelling fim de semana is fimdesemana.
+	if (currentSpellings(language, typed).some((s) => key(s.replace(/\s+/gu, '')) === answerKey))
+		return ambiguous ? null : 'older';
 	return null;
 }

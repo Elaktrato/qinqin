@@ -61,7 +61,7 @@ func windowProbes(l Lang, runes []rune, offset int, budget *Budget, c *Cache, re
 	}
 	if !ok {
 		if words {
-			got.probes, got.work = buildWordProbes(l.Rules, window, limit)
+			got.probes, got.work = buildWordProbes(l.Rules, window, limit, !lang.ProfileOf(l.Code).Compounds)
 		} else {
 			got.probes, got.work = buildProbes(l.Rules, window, limit)
 		}
@@ -107,7 +107,10 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 		cur := best[e.ID]
 		if cur == nil {
 			order = append(order, e.ID)
-		} else if p.length < cur.probe.length || p.length == cur.probe.length && len(p.reasons) >= len(cur.probe.reasons) {
+		} else if p.length < cur.probe.length || p.length == cur.probe.length && (p.part && !cur.probe.part ||
+			p.part == cur.probe.part && len(p.reasons) >= len(cur.probe.reasons)) {
+			// The longer match wins, then a match as the word itself over one as
+			// a part of it, then the shorter chain.
 			return
 		}
 		best[e.ID] = &match{entry: e, probe: p, reading: reading}
@@ -164,6 +167,8 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	if err != nil {
 		return fmt.Errorf("lookup: prefetch: %w", err)
 	}
+	wins := make([][]rune, len(runes))
+	var hopKeys []string
 	for i := range runes {
 		// In word mode only words are prefetched: a compound's parts are
 		// read when a word matches nothing whole.
@@ -174,10 +179,28 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		if !ok {
 			continue
 		}
-		if key, ok := words[i]; ok {
+		wins[i], windows[i] = window, probes
+		if _, ok := words[i]; ok {
+			hopKeys = append(hopKeys, indexKeys(l.Code, window, probes)[1:]...)
+		}
+	}
+	// The keys of the words' deinflections (forms.go hops), in one more read.
+	if len(hopKeys) > 0 {
+		if _, err := s.formsOf(ctx, l, hopKeys); err != nil {
+			return fmt.Errorf("lookup: prefetch: %w", err)
+		}
+	}
+	for i, probes := range windows {
+		if probes == nil {
+			continue
+		}
+		if _, ok := words[i]; ok {
 			// Without a budget: Prefetch only reads ahead what the lookups
 			// may read (the lookups draw form probes on the request's).
-			probes = formProbes(probes, window, c.lemmaForms[key], nil)
+			probes = indexProbes(l, wins[i], probes, c.lemmaForms, nil)
+		}
+		if WordMode(l.Code, runes, i) {
+			probes = cliticProbes(l.Code, wins[i], probes, nil)
 		}
 		windows[i] = probes
 		fs, ps := probeKeys(l.Pack, hints, probes)

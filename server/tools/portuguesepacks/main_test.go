@@ -2,9 +2,11 @@ package main
 
 import (
 	"bytes"
+	"compress/gzip"
 	"context"
 	"encoding/json"
 	"flag"
+	"io"
 	"os"
 	"path/filepath"
 	"slices"
@@ -77,6 +79,10 @@ func TestGolden(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		// A gzip file is compared by its content (pt-forms' forms.tsv.gz: the golden forms.tsv).
+		if strings.HasSuffix(rel, ".gz") {
+			got, rel = gunzip(t, got), strings.TrimSuffix(rel, ".gz")
+		}
 		path := filepath.Join(golden, rel)
 		if *update {
 			if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
@@ -96,7 +102,7 @@ func TestGolden(t *testing.T) {
 			t.Errorf("%s differs from the golden file (run with -update after a deliberate change, and read the diff)", rel)
 		}
 	}
-	for _, id := range []string{idWords, idMeaningEN, idMeaningDE} {
+	for _, id := range []string{idWords, idMeaningEN, idMeaningDE, idForms} {
 		b, err := os.ReadFile(filepath.Join(out, id, "LICENSE"))
 		if err != nil || !strings.Contains(string(b), "Attribution-ShareAlike 4.0 International") {
 			t.Errorf("%s/LICENSE: %v", id, err)
@@ -476,4 +482,17 @@ func FuzzReadExtract(f *testing.F) {
 		_ = meanings(lx, "en", &meaningStats{})
 		_ = meanings(lx, "de", &meaningStats{})
 	})
+}
+
+func gunzip(t *testing.T, b []byte) []byte {
+	t.Helper()
+	zr, err := gzip.NewReader(bytes.NewReader(b))
+	if err != nil {
+		t.Fatal(err)
+	}
+	out, err := io.ReadAll(zr)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return out
 }

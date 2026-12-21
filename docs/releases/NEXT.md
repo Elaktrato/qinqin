@@ -67,6 +67,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (`dewiktionary-pt-de`), the senses used in Portugal first and Brazilian ones last with a label. A Portuguese verb's
   page shows its ten tenses, both imperatives (with *não*) and its gerund. They become installable once a maintainer
   publishes them in a data release.
+- **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
+  lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
+  verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
+  a contraction and its parts (*do*: *de* and *o*), and a verb with its pronouns joined by hyphens, as European
+  Portuguese writes them (*chama-se*, *fazê-lo*, *dão-no*, *dar-lhe-ei*): the verb first, then the pronoun. The clitic
+  rules (`pt-lemma`) come with the server. Typed answers on Portuguese cards count an inflected form of a common word
+  as another word (*pratica* for *prática* is wrong), accept *forma* for *fôrma* and *demos* for *dêmos* with a
+  correction, and take *fim-de-semana*, *hei-de*, *auto-estrada* as older spellings of *fim de semana*, *hei de*,
+  *autoestrada*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
+  instant; filled only by a Portuguese form index).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox

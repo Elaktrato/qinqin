@@ -5,6 +5,24 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese word forms and clitics (contract 242)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the profile lists become part entries after the verb. Ranking key
+  **parts last** after matched length; a part alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the inflected forms of the form index join `others` through the new
+  route `GET /api/lemma-forms/others` (lemmas among the 3,000 most frequent words of a frequency pack of the language);
+  the optional accents fôrma and dêmos work as -ámos; spellings with the hyphens the 1990 agreement dropped are older
+  spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada, contra-regra).
+
 ## Portuguese words: tables, grammar and variety attrs (contract 237)
 
 - **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,

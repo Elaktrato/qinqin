@@ -50,7 +50,46 @@ export interface LanguageProfile {
 	translation: boolean;
 	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
 	compounds: boolean;
+	/**
+	 * The object pronouns that lean on a verb with a hyphen (Portuguese, #741: chama-se, fazê-lo), each with the part of
+	 * speech of its dictionary entry; the server's lookup lists the pronoun after the verb. Empty elsewhere.
+	 */
+	clitics: Readonly<Record<string, string>>;
 }
+
+/** European Portuguese's object pronouns after a hyphen (#741): plain, -lo and -no forms, and two joined (mo, lho). */
+const PT_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	vos: 'pronoun',
+	lhe: 'pronoun',
+	lhes: 'pronoun',
+	o: 'pronoun',
+	a: 'pronoun',
+	os: 'pronoun',
+	as: 'pronoun',
+	lo: 'pronoun',
+	la: 'pronoun',
+	los: 'pronoun',
+	las: 'pronoun',
+	no: 'pronoun',
+	na: 'pronoun',
+	nas: 'pronoun',
+	mo: 'contraction',
+	ma: 'contraction',
+	mos: 'contraction',
+	mas: 'contraction',
+	to: 'contraction',
+	ta: 'contraction',
+	tos: 'contraction',
+	tas: 'contraction',
+	lho: 'contraction',
+	lha: 'contraction',
+	lhos: 'contraction',
+	lhas: 'contraction'
+};
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
 const PLAIN_KINDS: readonly StudyCardKind[] = [
@@ -94,7 +133,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ja',
@@ -113,7 +153,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'es',
@@ -132,7 +173,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'de',
@@ -151,7 +193,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: 'article',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ko',
@@ -170,7 +213,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ru',
@@ -189,7 +233,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'pt',
@@ -208,7 +253,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: false
+		compounds: false,
+		clitics: PT_CLITICS
 	},
 	{
 		code: '*',
@@ -227,7 +273,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	}
 ];
 

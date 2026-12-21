@@ -14,7 +14,7 @@
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
 	import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
-	import { cardSlipSearch, slipOthers } from './slips';
+	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -70,12 +70,15 @@
 	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
 	let others = $state<ReadonlySet<string>>(new Set());
 	const slipSearch = cardSlipSearch();
+	const slipForms = cardSlipForms();
 	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language, others }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
 
 	onMount(() => {
 		field?.focus();
-		void slipOthers(entry.language, entry.written, entry.id, slipSearch).then((found) => (others = found));
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch, slipForms).then(
+			(found) => (others = found)
+		);
 	});
 
 	/** Finishes the card with what was typed; the runner's Space/Enter calls it too. */

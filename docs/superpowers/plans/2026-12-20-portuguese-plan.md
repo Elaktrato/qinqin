@@ -560,6 +560,50 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
   Russian messages unchanged).
 
+### P3 builder rulings (2026-12-21, #741)
+
+- **P3.1 `pt-forms` is written by `portuguesepacks build`, in the same run as pt-words**, from pt-words' own tables
+  (conjugation, grammar, comparison), the parts of each contraction (the grammar's `parts`) and English Wiktionary's
+  pages of an inflected form, which P2 left out of pt-words for this item (*minha*: feminine singular of *meu*;
+  *casinha*: diminutive of *casa*). German Wiktionary's form pages are not read: a word only German Wiktionary has
+  already brings its tables. Reason: one build, one extract read, and the index holds exactly the words pt-words holds.
+- **P3.2 The grammemes are the project's** (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`,
+  `dimin`, `augm`, `CNTR`, beside the shared `pres`, `futr`, `impr`, persons, genders, numbers), **labelled in English**
+  ("present subjunctive 1st person plural"), as R3.4. Reason: one label vocabulary for every language; translating the
+  reasons is a follow-up for all of them.
+- **P3.3 The past participle's feminine and plural are written by the builder** from Wiktionary's masculine singular
+  (-o: -a, -os, -as; -e: -es). Reason: pt-words keeps only the masculine singular (P2.8), and the other three are
+  regular; a text says *falada*, *feitos*.
+- **P3.4 A contraction's parts are index rows marked `CNTR`**, the first part as the preposition, a later one as the
+  article when the word is one; a lookup lists them after the word's own entries (ranking key **parts last**) and never
+  alone. Reason: the plan's "contraction parts resolve too" without hiding the contraction (*pelo* is also a noun).
+- **P3.5 The clitic rules are a rule table of the existing format** (`pt-lemma`, 545 rules, each with a hyphen,
+  generated from `clitics.go`; a test keeps the committed file equal). No engine format change (the web and Android
+  engines read it as they are). Reason: every rule the plan names is a suffix rewrite; a hyphen in each rule means no
+  plain word is ever rewritten and a whole hyphenated entry (*guarda-chuva*) matches first, which is the plan's "after
+  the whole-word lookup fails".
+- **P3.6 A rule's candidate of the whole word is also looked up through the form index** (*chama* → *chamar*), held
+  to the rule's word class. This is language-neutral: any language with both a rule table and a form index gets it.
+- **P3.7 The pronoun's entry comes from a profile member `clitics`** (pronoun → part of speech of its Wiktionary entry:
+  *se* pronoun, *mo* contraction): each part after the first hyphen that it lists is shown after the verb with the
+  reason "clitic pronoun". *lo*, *no* show their own entries. Reason: which hyphen parts are pronouns (*lhe*) and which
+  are verb endings (*ei*) is language data, and the plan wants "the pronoun's entry" in the popup.
+- **P3.8 A Portuguese word is probed whole only** (its profile reads no compounds, so a prefix never matches). Reason:
+  the clitic table costs up to ≈ 1,200 work units a word; spent on every prefix it would exhaust a long text's budget.
+- **P3.9 Typed answers ask the server for inflected forms** (`GET /api/lemma-forms/others`): a form blocks a slip only
+  when its word is among the 3,000 most frequent of a frequency pack of the language (teacher review); none offline and
+  none without `pt-frequency`, where only the curated pairs block. Reason: the P1 teachers' condition ("numero, historia
+  must not; pratica, fabrica should").
+- **P3.10 fôrma and dêmos work as -ámos** (the accent AO1990 leaves optional, which Portugal writes): the bare form for
+  the accented one is right with a correction, the reverse wrong. A short list in `minimalPairs.ts`.
+- **P3.11 The hyphens AO1990 dropped are older spellings** (`lang.CurrentSpellings` and the web's `currentSpellings`):
+  compounds with a linking word, *haver* + *de*, a vowel-final prefix before another vowel, r or s, and *co*. A word
+  that keeps its hyphens needs them (*cor-de-rosa*). Search tries them only when the query finds nothing.
+- **P3.12 `wordCounts` stays off for Portuguese** until P19 (the plan lists "Reader word counts" there), as R3.9 left
+  Russian's to R19. P1.2 had named P3; the Reader now segments Portuguese, so P19 only switches the profile member.
+- **P3.13 Contract 242** (238–241 are claimed by the open #777, #794, #795 and #760); migration 143 (the fold of a form
+  index row).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings

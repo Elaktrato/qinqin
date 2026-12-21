@@ -1,6 +1,7 @@
 package lang
 
 import (
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -67,12 +68,26 @@ func FormFold(language, text string) string {
 // silent and is no longer written (acção is ação, óptimo ótimo, accionar
 // acionar). Each such letter is dropped or kept on its own: the spelling
 // with every one dropped first, then the others with more dropped before
-// fewer, never s itself, at most maxCurrentSpellings. Some are not words
-// (pacto gives pato), so a caller tries them only when s itself is not one.
+// fewer. Then the spelling without the hyphens the agreement dropped
+// (hyphenSpelling: fim-de-semana is fim de semana, auto-estrada autoestrada,
+// #741) and its own silent letters dropped. Never s itself, at most
+// maxCurrentSpellings. Some are not words (pacto gives pato, cor-de-rosa cor
+// de rosa), so a caller tries them only when s itself is not one.
 func CurrentSpellings(language, s string) []string {
 	if !ProfileOf(language).Folds(FoldAO1990) || s == "" {
 		return nil
 	}
+	out := silentSpellings(s, maxCurrentSpellings)
+	if joined := hyphenSpelling(s); joined != "" && joined != s && len(out) < maxCurrentSpellings {
+		out = append(out, joined)
+		out = append(out, silentSpellings(joined, maxCurrentSpellings-len(out))...)
+	}
+	return out
+}
+
+// silentSpellings is s with its silent c and p dropped (CurrentSpellings'
+// first rule), more dropped first, at most max.
+func silentSpellings(s string, max int) []string {
 	runes := []rune(s)
 	var silent []int // the indexes of the letters that may be dropped
 	for i := 1; i+1 < len(runes); i++ {
@@ -80,7 +95,7 @@ func CurrentSpellings(language, s string) []string {
 			silent = append(silent, i)
 		}
 	}
-	if len(silent) == 0 {
+	if len(silent) == 0 || max <= 0 {
 		return nil
 	}
 	// Every subset of the droppable letters but the empty one (s itself),
@@ -94,9 +109,9 @@ func CurrentSpellings(language, s string) []string {
 		picks = append(picks, pick{mask, bitCount(mask)})
 	}
 	var out []string
-	for dropped := n; dropped >= 1 && len(out) < maxCurrentSpellings; dropped-- {
+	for dropped := n; dropped >= 1 && len(out) < max; dropped-- {
 		for _, p := range picks {
-			if p.dropped != dropped || len(out) == maxCurrentSpellings {
+			if p.dropped != dropped || len(out) == max {
 				continue
 			}
 			var b strings.Builder
@@ -114,6 +129,54 @@ func CurrentSpellings(language, s string) []string {
 		}
 	}
 	return out
+}
+
+// The words that link the parts of a compound the 1990 agreement writes
+// without hyphens (fim de semana, dia a dia), the forms of haver before de
+// (hei de), and the prefixes ending in a vowel it joins to a word beginning
+// with r, s or another vowel (web: languages/diacritics.ts).
+var (
+	hyphenLinkers = []string{"de", "da", "do", "das", "dos", "a", "à", "ao", "aos", "e", "em", "no", "na", "com", "sem", "que"}
+	haverForms    = []string{"hei", "hás", "há", "havemos", "haveis", "hão"}
+	joinPrefixes  = []string{"ante", "anti", "arqui", "auto", "contra", "extra", "infra", "intra", "macro", "micro", "mini",
+		"multi", "neo", "pluri", "proto", "pseudo", "retro", "semi", "supra", "tele", "ultra", "agro", "aero", "eletro", "hidro",
+		"foto", "geo", "bio", "radio", "socio", "poli", "mono", "co"}
+)
+
+// hyphenSpelling is the spelling the 1990 agreement gives a word it no
+// longer hyphenates, "" for none: a compound with a linking word loses its
+// hyphens (fim-de-semana: fim de semana), haver and de too (hei-de: hei de);
+// a prefix ending in a vowel joins a word beginning with another vowel
+// (auto-estrada: autoestrada) or with r or s, doubled (contra-regra:
+// contrarregra), and co any word (co-autor: coautor). The same vowel, an h
+// or another prefix keeps it.
+func hyphenSpelling(s string) string {
+	parts := strings.Split(s, "-")
+	if len(parts) < 2 || slices.Contains(parts, "") {
+		return ""
+	}
+	lower := make([]string, len(parts))
+	for i, p := range parts {
+		lower[i] = strings.ToLower(p)
+	}
+	switch {
+	case len(parts) == 2 && lower[1] == "de" && slices.Contains(haverForms, lower[0]):
+		return strings.Join(parts, " ")
+	case len(parts) >= 3 && slices.ContainsFunc(lower[1:len(lower)-1], func(p string) bool { return slices.Contains(hyphenLinkers, p) }):
+		return strings.Join(parts, " ")
+	case len(parts) != 2 || !slices.Contains(joinPrefixes, lower[0]):
+		return ""
+	}
+	first, _ := utf8.DecodeRuneInString(StripDiacritics(lower[1]))
+	last, _ := utf8.DecodeLastRuneInString(lower[0])
+	second, _ := utf8.DecodeRuneInString(parts[1])
+	switch {
+	case first == 'r' || first == 's':
+		return parts[0] + string(second) + parts[1]
+	case strings.ContainsRune("aeiou", first) && (first != last || lower[0] == "co"):
+		return parts[0] + parts[1]
+	}
+	return ""
 }
 
 // silentConsonant reports whether cur, between prev and next, is a c or p

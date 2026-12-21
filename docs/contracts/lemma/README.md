@@ -28,9 +28,15 @@ Fixtures:
   reason chain, first entry).
 - `forms.json` — form index packs ("Form index packs" below): the limits, the key a form is stored and looked up by,
   the labels of grammemes, whole `forms-tsv` files a reader accepts or refuses, and lookups through one index.
+- `pt-forms.json` — European Portuguese (#741, "Portuguese grammemes" and "Portuguese clitics" below): the labels of
+  the Portuguese grammemes, `forms-tsv` files of language `pt`, lookups through a Portuguese index with the clitic rule
+  table `plugins/data/pt-lemma/rules.json` in effect, the forms that differ from a word only in their marks
+  (`others`), and the work and candidates of that table on clitic words (`budget`, run by the Go and the web engine).
 
 Go: `server/internal/lemma/contract_test.go`, `server/internal/lemma/budget_test.go`, `server/internal/segment/contract_lemma_test.go`,
-`server/internal/lemmaforms/contract_test.go`, `server/internal/lookup/forms_contract_test.go`.
+`server/internal/lemmaforms/contract_test.go`, `server/internal/lookup/forms_contract_test.go`; Portuguese:
+`server/internal/lemmaforms/pt_contract_test.go`, `server/internal/lookup/pt_contract_test.go`,
+`server/internal/lemma/pt_budget_test.go`; web: `apps/web/src/lib/offline/lemma.test.ts` (the `budget` cases).
 
 ## Table format (`format: 2`)
 
@@ -177,10 +183,15 @@ German is the first, with the `de-lemma` table). Han, kana and Hangul keep the p
   unmatched. A lookup answers the part under its offset; segmentation (`/api/segment`) gives each part as a token.
 - **Bounds**: as for any window above; the probes of a word are one window. Segmentation prefetches whole words
   only; a compound's parts are read when a word matches nothing whole.
+- **No compounds** (#735, #741): in a language whose profile reads no compounds (`languages/profiles.json`
+  `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
+  case, capitalised, each with its deinflections): no work goes to its prefixes.
 
 ## Ranking keys and the boundary rule
 
-Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **expression
+Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **parts last** (#741: an
+entry that is a part of the matched word, not its dictionary form — a contraction's part, a clitic pronoun — ranks after
+every same-length entry that is not, and is no result when no such entry matched: "Portuguese clitics"); **expression
 yields**; frequency; primary; **kana fit**; chain length; exact matches; dictionary order; entry score;
 headword. The two keys from this item, language-neutral and parameterised by `hints`:
 
@@ -345,6 +356,59 @@ spent the rest are dropped.
 `/api/lookup`, `/api/segment/at` and `/api/segment` serve a language with a live form index (as they serve one with a
 code pack or a rule table); the add-on's lookups are `/api/lookup`. A segmentation token's `lemma` is its first entry's
 lemma and its `reason` the reason above.
+
+### Portuguese grammemes (#741)
+
+`pt-forms` (`server/tools/portuguesepacks`, from pt-words' tables and English Wiktionary's pages of inflected forms)
+writes the form's part of speech first (`VERB`, `NOUN`, `ADJ`; none for a determiner's or a pronoun's form), then:
+tense `pres`, `pret` (preterite), `imperf` (imperfect), `plupf` (pluperfect), `futr`, `cond` (conditional); mood `subj`,
+`impr` and `neg` (the negative imperative: `neg,impr`); person and number as Russian (`1per` … `3per`, `sing`, `plur`);
+`masc`, `femn`; the kinds of form `PINF` (personal infinitive), `GER` (gerund), `PCP` (past participle, with its gender
+and number: the builder writes falada, falados, faladas from falado), `COMP`, `Supr`, `dimin` (diminutive), `augm`
+(augmentative), and `CNTR`, a **part of a contraction** (`do de preposition CNTR`, `do o article CNTR`: the lemma is a
+part of the form, not its dictionary form). Labels: `pres` present, `pret` preterite, `imperf` imperfect, `plupf`
+pluperfect, `futr` future, `cond` conditional, `subj` subjunctive, `neg` negative, `impr` imperative, `PINF` personal
+infinitive, `GER` gerund, `PCP` past participle, `dimin` diminutive, `augm` augmentative, `CNTR` part of a contraction,
+in the groups above (kind, tense, mood, …): "present subjunctive 1st person plural", "negative imperative 2nd person
+singular", "past participle feminine plural". A Portuguese form keeps its marks in the key (pôde and pode are two keys;
+the profile folds no stress and no ё).
+
+**Parts.** A lemma all of whose forms under a key carry `CNTR` is a *part* probe: it ranks after the word's own entries
+("parts last"), and only with one of them (do: the contraction do, then de and o).
+
+**Others** (typed answers, `cards/typed-answers.json`). In a language whose profile folds diacritics each row also
+keeps the form's fold (lower case without accents, tilde or cedilla: `lang.FormFold`, migration 143). `lemmaforms.Others`
+lists a word's forms that differ from it only in their marks (prática: pratica of praticar), never the word itself,
+each (form, lemma, part of speech) once, in pack and file order, at most 32. `GET /api/lemma-forms/others?lang=&q=`
+answers those whose lemma is among the **3,000** most frequent words of a frequency pack of the language (pratica of
+praticar is another word than prática; numero of numerar, historia of historiar are not): a typed answer counts them as
+other words.
+
+### Portuguese clitics (#741)
+
+The object pronouns of European Portuguese lean on the verb with hyphens: enclisis (chama-se, diz-me, comprei-o), the
+-lo/-la forms after a verb form that loses its r, s or z (amá-lo, fê-lo, pu-los), the -no/-na forms after a nasal (dão-no,
+fazem-na), the first person plural's s dropped before nos (amamo-nos) and mesoclisis (dar-lhe-ei, amá-lo-ia). The
+**rule table of the `pt-lemma` pack** (`plugins/data/pt-lemma/rules.json`, written by `go run ./tools/portuguesepacks
+clitic-rules` from `server/tools/portuguesepacks/clitics.go`; CC BY 4.0) takes such a word back to the verb form: one
+class `v` (tag `verb`), `maxDepth` 2 (two pronouns: dá-no-lo, deu-se-lhe), every rule's `from` holding a hyphen (a word
+without one is never rewritten, and a hyphenated entry such as guarda-chuva matches whole first). Its reasons name the
+pronoun: `pronoun se`, `pronoun o (lo)`, `pronoun lhe, mesoclisis`.
+
+- **Through the index.** In a language with a rule table and a live form index, a rule's candidate of the whole word
+  (chama, darei, fez) is also looked up by its key: each lemma the index gives it whose part of speech the candidate's
+  class admits is a probe of the whole word, with the rule chain and then the form's reason (chama-se → chamar [pronoun
+  se, present 3rd person singular / imperative 2nd person singular]; fê-lo → fazer [pronoun o (lo), preterite 3rd
+  person singular]); a lemma that is the candidate itself adds nothing (fazê-lo: fazer is found as written). Each probe
+  costs 16 units and counts against the 128 probes, like any index probe.
+- **The pronoun.** The profile's `clitics` (`languages/profiles.json`) list the pronouns with the part of speech of
+  their entries (se, lhe, lo, no: `pronoun`; mo, lho: `contraction`). When a rule read the whole word, each part after
+  its first hyphen that the profile lists (lhe of dar-lhe-ei, not the ending ei) is a part probe of the whole word,
+  held to that part of speech, with the reason `clitic pronoun`: the popup shows the verb, then the pronoun's entry.
+  A pronoun alone is no result (a word whose verb is unknown stays unmatched).
+- **Segmentation** gives the whole word as one token whose lemma is the verb's.
+- **Bound.** The table has 545 rules; a word of the fixture costs at most 1,156 units (amamo-nos) and gives at most 3
+  candidates (`pt-forms.json` `budget`).
 
 ## Android notes
 

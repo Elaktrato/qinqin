@@ -62,3 +62,31 @@ export function pairPartners(language: string, word: string): string[] {
 	const list = PAIRS[language.toLowerCase().split(/[-_]/)[0]] ?? [];
 	return list.filter((group) => group.includes(word)).flatMap((group) => group.filter((w) => w !== word));
 }
+
+/**
+ * Accents the 1990 agreement leaves optional where they tell two words apart (#741, the P1 teachers' conditions; Base
+ * IX): fôrma (a mould) and forma, dêmos (present subjunctive) and demos (preterite). Portugal writes them, so a typed
+ * answer works as -ámos does: the form without the accent for the one with it is right with a correction, the one with
+ * it for the one without is wrong. Each pair is [with the accent, without].
+ */
+const OPTIONAL_PT: readonly (readonly [string, string])[] = [
+	['fôrma', 'forma'],
+	['fôrmas', 'formas'],
+	['dêmos', 'demos']
+];
+
+const OPTIONAL: Readonly<Record<string, readonly (readonly [string, string])[]>> = { pt: OPTIONAL_PT };
+
+/**
+ * optionalAccent: how typed relates to answer (both lower case) through an optional accent of `language`: 'dropped'
+ * when typed is the answer without its optional accent (forma for fôrma), 'added' when typed is the answer with an
+ * accent the answer leaves out (fôrma for forma), null otherwise.
+ */
+export function optionalAccent(language: string, typed: string, answer: string): 'dropped' | 'added' | null {
+	const list = OPTIONAL[language.toLowerCase().split(/[-_]/)[0]] ?? [];
+	for (const [marked, plain] of list) {
+		if (answer === marked && typed === plain) return 'dropped';
+		if (answer === plain && typed === marked) return 'added';
+	}
+	return null;
+}

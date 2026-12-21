@@ -178,6 +178,10 @@ type probe struct {
 	// sense of this part of speech, or with no part of speech at all; ""
 	// any.
 	pos string
+	// part: the entry is a part of the word, not its dictionary form (a
+	// contraction's parts, a clitic pronoun; forms.go): it ranks after the
+	// word's own entries and is no result without one.
+	part bool
 }
 
 // compoundKey is a compound stem probe of one prefix length.
@@ -254,6 +258,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	if err != nil {
 		return nil, fmt.Errorf("lookup: %w", err)
 	}
+	probes = cliticProbes(l.Code, window, probes, l.Budget)
 	pack, hints := l.Pack, hintsOf(l.Rules)
 	forms, plains := probeKeys(pack, hints, probes)
 	byForm, err := s.byForm(ctx, l, forms)
@@ -297,6 +302,10 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	}
 	markYields(cands, expression)
 	sortCandidates(cands)
+	cands = dropLoneParts(cands)
+	if len(cands) == 0 {
+		return []Result{}, nil
+	}
 	cands = cands[:min(len(cands), MaxEntries)]
 
 	names, err := s.dictionaryNames(ctx, l.Cache, cands, matches)
@@ -449,6 +458,7 @@ func rankKeys(pack lang.Pack, hints lemma.Hints, language string, m *match) cand
 	}
 	c := candidate{
 		matchedLen: m.probe.length,
+		part:       m.probe.part,
 		chainLen:   len(m.probe.reasons),
 		folded:     m.probe.folded,
 		dictOrder:  math.MaxInt64,
