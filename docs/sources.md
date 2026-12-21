@@ -220,7 +220,11 @@ project's other written content (`LICENSING.md`; issue #204 asked for CC0, the o
 there is no exception). Nothing in them is copied from another
 source: the charts are tables of facts about writing systems (modified Hepburn, Revised Romanization, a plain
 Cyrillic transliteration), the example words are common words with an English gloss, and the keyboard keys are
-layout facts (Korean 2-set, Russian ЙЦУКЕН). The Sources page lists them under the feature (`FeatureDef.sources`).
+layout facts (Korean 2-set, Russian ЙЦУКЕН and the phonetic ЯВЕРТЫ layout). The Sources page lists them under the
+feature (`FeatureDef.sources`). The Russian part (#711: stressed words with English and German glosses, hard and
+soft syllables, reading rules, italic-form notes) is likewise the project's own text, reviewed by agents acting as
+native Russian teachers, not yet by a person (`scripts/data/REVIEW.md`). The italic and handwritten letters are drawn
+with the Cyrillic font packs of #713 (PT Serif Italic, Marck Script; see "Cyrillic faces").
 
 Licence checks done at the time of writing (2026-11-26), for sources that were looked at and **not bundled**:
 
@@ -295,12 +299,13 @@ teachers, not yet by a person** (two Chinese and two Japanese teachers and an ad
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json` and `ja.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
-are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT and JMdict words whose senses the agents read,
-all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT community) or
-JMdict (EDRDG) and OpenMoji, as each file's `attribution` gives it:
+are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
+agents read, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT
+community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors) and OpenMoji, as each file's
+`attribution` gives it:
 
 - Words of HSK 1–4 (the bundled `hsk-words` list, used only to choose which words to label; no levels are copied)
   and ≈ N5–N3 (the estimated JLPT word list of #219) were labelled by an agent from their CC-CEDICT or JMdict senses
@@ -311,6 +316,20 @@ JMdict (EDRDG) and OpenMoji, as each file's `attribution` gives it:
   project's table `scripts/topics/openmoji-topics.tsv` (basis `picture`, not teacher-reviewed). The concept → group
   table `scripts/topics/openmoji-groups.tsv` comes from OpenMoji 17.0.0 `openmoji.json` (CC BY-SA 4.0); the labels
   files hold no emoji ids and no dictionary glosses.
+- **Russian** (#723, read 2026-12-21): the words of A1–B1 of `ru-levels` (OpenRussian's levels with the reviewed
+  placements, #718; used only to choose the words) and the other `ru-levels` words that have an OpenMoji picture, 1,244
+  words, each keyed to its `ru-words` entry (`<stressed form>|<part of speech>`, the OpenRussian export at commit
+  `50e210c`, CC BY-SA 4.0) and labelled as a whole word (no sense rows: a Russian word's senses come from its meaning
+  pack, so a sense number would differ between an English and a German workspace). The agents read OpenRussian's English
+  and German meanings (`openrussian-en`, `openrussian-de`); the batches keep only the words and the answers. Russian has
+  no picture mapping yet (`scripts/images/*/map.tsv` has no `ru` rows), so the words with a picture were found by
+  running the picture matcher (`scripts/picture-match.mjs`) on the levelled words with their English meanings and
+  CLDR 49's Russian emoji names (`cldr-annotations-full/annotations/ru`, Unicode License v3, pinned in
+  `scripts/images/pins.json`, read only for this); the matched picture's OpenMoji group was shown to the agents as a
+  hint and every one of these words is teacher-reviewed (none has basis `picture`). Reviewers: `ru-labeller`, two
+  native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
+  `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
+  local `russianpacks` build (`--ru <dir>`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under

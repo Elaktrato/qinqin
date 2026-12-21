@@ -5212,6 +5212,7 @@ interface SearchHit {
 	updatedAt: string;
 	deletedAt: string | null;
 	source: string;
+	mark?: string;
 	glosses: SearchGloss[];
 	levels: LookupLevel[];
 }

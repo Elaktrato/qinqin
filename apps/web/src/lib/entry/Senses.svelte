@@ -36,7 +36,7 @@
 	}
 
 	// Every sense of the full entry, in the order of the sense display rule (#345, docs/contracts/senses): the
-	// slang, vulgar and derogatory ones last in their dictionary and marked. Dictionaries the current workspace
+	// vulgar and derogatory ones last in their dictionary and marked, slang in place and marked. Dictionaries the current workspace
 	// hides collapse behind a button.
 	// The person's names and order of the dictionaries (#397, per workspace): their names on the groups, their
 	// dictionaries first, the rest after; without an order of their own, the dictionaries in the interface language

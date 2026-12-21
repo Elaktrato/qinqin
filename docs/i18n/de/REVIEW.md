@@ -1,5 +1,21 @@
 # Review record: German interface catalogue (de, #144)
 
+## Chip „diskriminierend“ for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
+zeigen“ and before a search result's meaning), read by two native-German reviewer agents (R1, R2; `claude -p --effort
+high`, no tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: Duden's label
+for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
+abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
+must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
+
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
+languages now „Chinesisch, Japanisch und Russisch“, the dictionaries „CC-CEDICT, JMdict und OpenRussian“. Read by two
+native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of Russian and Japanese; `claude -p --effort
+high`, no tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both:
+OK as drafted (names uninflected after „von“).
+
 ## Betonungszeichen im Reader (2026-12-21, #719)
 3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
 panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
@@ -2011,3 +2027,31 @@ Applied:
   (`nav.progress`). Two more reviewer runs (R1, R2) read „{date}: die Woche unter Fortschritt ansehen“. Both: „unter
   Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
   without a look back); R2 had the draft OK.
+
+## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
+13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,
+`run.layout`, `run.layout.standard`, `run.layout.phonetic`, `run.keyVaries`, `letter.about`, `letter.italic`,
+`letter.phonetic`, `rules.title`, `rules.examples`), read by two reviewer agents (R1, R2, `claude -p --effort
+high`, no tools) with the screens described and the existing strings of the trainer. **Agent reviews only; no person
+has reviewed these strings.** Applied:
+- Both: `formsHint` „Kursiven Buchstaben sehen, aufrechte Form wählen“ (the telegraphic pattern of the other hints;
+  „gerade“ also reads as "just now").
+- Both: `cyrillicPhonetic` names the setting in quotes as macOS does, „Russisch – Phonetisch“, in two sentences;
+  R1 taken: „auf der Taste eines ähnlich klingenden lateinischen Buchstabens“ (a key has no sound).
+- Both: `keyVaries` „Je nach phonetischer Tastatur liegt dieser Buchstabe auf einer anderen Taste. Schau auf deiner
+  nach.“ (R1's two sentences; R2 had a dash).
+- `run.prompt.forms`: R1 OK; R2 found „… ist das in Kursivschrift?“ open to "what is this letter in italics?" and
+  proposed „steht hier kursiv“, which R1 had set aside as asking to pick the italic one. Taken in between: „Welcher
+  Buchstabe ist hier kursiv geschrieben?“.
+- OK from both: „Kursiv“, „Tastatur“, „Standard (ЙЦУКЕН)“, „Phonetisch (ЯВЕРТЫ)“, „Zu diesem Buchstaben“,
+  „Kursiv und handschriftlich“, „Auf einer phonetischen Tastatur“, „Leseregeln“, „Beispiele“.
+- Not applied: R2's „Auf der Standardtastatur“ for the old `letter.keyboard` row; the two rows stand together and the
+  second names the phonetic one, so the old key keeps its text in every language.
+
+## Cyrillic trainer: handwritten letters in the Italic mode (2026-12-20, #711, #713)
+`scripts.run.prompt.formsHand` (new) and `scripts.mode.formsHint` (changed: the mode also shows letters in
+handwriting), read by two reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews only.**
+Applied: R2's „Schreibschrift“, the German name of school cursive (the letter is set in a font, so „mit der Hand
+geschrieben“ is not quite true; R1 had „handgeschrieben“): „Welcher Buchstabe ist hier in Schreibschrift
+geschrieben?“, mirroring „… kursiv geschrieben?“, and the hint „Buchstaben kursiv oder in Schreibschrift sehen,
+aufrechte Form wählen“ with the same term.

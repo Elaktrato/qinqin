@@ -616,7 +616,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   the older spellings only when the query finds nothing.
 - **P3.12 `wordCounts` stays off for Portuguese** until P19 (the plan lists "Reader word counts" there), as R3.9 left
   Russian's to R19. P1.2 had named P3; the Reader now segments Portuguese, so P19 only switches the profile member.
-- **P3.13 Contract 242** (238 and 239 went to #777 and #794 when they merged; 240 and 241 are claimed by the open #795 and #760);
+- **P3.13 Contract 243** (renumbered at merge: 238 and 239 went to #777 and #794, 240 to #795, 241 to #760 and 242 to #798);
   migration 143 (the fold of a form index row).
 - **P3.14 `ptfrequency` takes P3's data, as P5a.1 asked**: `--forms <pt-forms>` adds the form index as one more source
   of forms (a contraction's parts excepted), and the interim clitic split of P5a.2 is replaced by pt-lemma's rules

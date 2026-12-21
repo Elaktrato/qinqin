@@ -36,6 +36,7 @@
 	import { cappedNote, resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
@@ -442,6 +443,7 @@
 			readingLang={reading?.lang}
 			gloss={gloss.text}
 			glossLang={gloss.lang}
+			glossLabel={hit.mark ? markLabel(hit.mark) : undefined}
 			tags={tagsOf(hit)}
 			ring={ringOf(hit)}
 			selected={selected === hit.id}
