@@ -185,7 +185,7 @@
 	"reader.display.showAll": "Show all readings",
 	"reader.display.small": "Small",
 	"reader.display.smart": "Smart (hide readings of words I know)",
-	"reader.display.smartStress": "Smart (hide marks on words I know)",
+	"reader.display.smartStress": "Smart (hide stress marks on words I know)",
 	"reader.display.stress": "Stress marks",
 	"reader.display.vertical": "Vertical (top to bottom)",
 	"reader.display.whatScore": "What is the score?",

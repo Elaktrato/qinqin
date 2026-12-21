@@ -191,7 +191,7 @@ describe('DisplayPanel in a Russian book (#719)', () => {
 		const { onchange } = mount({ readings: 'smart', smartThreshold: 70 }, { hasBookRuby: false, stress: true });
 		const choice = screen.getByRole('radiogroup', { name: 'Stress marks' });
 		expect(within(choice).getByRole('radio', { checked: true }).textContent).toBe(
-			'Smart (hide marks on words I know)'
+			'Smart (hide stress marks on words I know)'
 		);
 		expect(screen.getByText(/Hide the stress marks of words with a memory score of 70 or more\./)).toBeTruthy();
 		expect(screen.queryByRole('radiogroup', { name: 'Readings over words' })).toBeNull();

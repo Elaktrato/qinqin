@@ -1,5 +1,16 @@
 # Review record: German interface catalogue (de, #144)
 
+## Betonungszeichen im Reader (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-German reviewer agents (R1 a localiser from Munich, R2 a teacher of Russian at a Volkshochschule in
+Hamburg; `claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` „Automatisch (Betonungszeichen bekannter Wörter ausblenden)“ for the draft „… (Zeichen bekannter
+  Wörter ausblenden)“: „Zeichen“ alone reads as characters or punctuation. The English now says "stress marks" too.
+- OK from both: `stress` „Betonungszeichen“ (the textbook term) and `hideStress` „Betonungszeichen von Wörtern mit einem
+  Gedächtniswert ab {score} ausblenden.“ (as `hideReadings`).
+
 ## Grammar topic „Aussprache“ (2026-12-20, #738)
 1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
 Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort

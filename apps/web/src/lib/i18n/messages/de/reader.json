@@ -185,7 +185,7 @@
 	"reader.display.showAll": "Alle Lesungen zeigen",
 	"reader.display.small": "Klein",
 	"reader.display.smart": "Automatisch (Lesungen bekannter Wörter ausblenden)",
-	"reader.display.smartStress": "Automatisch (Zeichen bekannter Wörter ausblenden)",
+	"reader.display.smartStress": "Automatisch (Betonungszeichen bekannter Wörter ausblenden)",
 	"reader.display.stress": "Betonungszeichen",
 	"reader.display.vertical": "Senkrecht (von oben nach unten)",
 	"reader.display.whatScore": "Was ist der Gedächtniswert?",
