@@ -24,7 +24,7 @@
 	"sources.core.qinqinThemes": "qinqin Day 和 qinqin Night 主题的颜色内置在应用中，因此在服务器的主题列表到达之前以及离线时也能正常显示。全部内置主题的署名见“主题”部分。",
 	"sources.core.starterWords": "入门词是入门模式和课程最开始的词语：中文、日语和俄语各约 150 个配有图片的常用词。词语的选择、顺序以及与图片的搭配均专为 qinqin 制作，由扮演中文、日语和俄语母语教师的智能体审阅，尚未经过人工审阅。词典词条及其对应的图片保留各自的许可。",
 	"sources.core.title": "应用内置",
-	"sources.core.topicLabels": "话题标签将词语按主题（食物、家庭、旅行……）分类，供课程使用。它们专为 qinqin 编写：由智能体提出，并由扮演中文和日语母语教师的智能体审阅，尚未经过人工审阅；部分来自词语对应的 OpenMoji 图片所属的分组。以 CC BY-SA 4.0 共享：它们参考了 OpenMoji 的表情分组以及 CC-CEDICT 和 JMdict 的词语和义项。",
+	"sources.core.topicLabels": "话题标签将词语按主题（食物、家庭、旅行……）分类，供课程使用。它们专为 qinqin 编写：由智能体提出，并由扮演中文、日语和俄语母语教师的智能体审阅，尚未经过人工审阅；部分来自词语对应的 OpenMoji 图片所属的分组。以 CC BY-SA 4.0 共享：它们参考了 OpenMoji 的表情分组以及 CC-CEDICT、JMdict 和 OpenRussian 的词语和义项。",
 	"sources.core.tsFsrs": "安排记忆卡片的复习。",
 	"sources.core.uqr": "在你的浏览器中绘制设置两步验证所用的二维码。该二维码绝不会被发送到任何地方。",
 	"sources.credit.counters": "量词和助数词专项练习中的日语助数词表以及对中文量词的修正，专为 qinqin 编写，由扮演教师的智能体审阅，尚未经过人工审阅。中文量词来自 CC-CEDICT 的注释（CC BY-SA 4.0）。",

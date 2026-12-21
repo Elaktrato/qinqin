@@ -128,6 +128,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **Topics for Russian words** (#723). The server now knows the themes (food, family, travel …) of 1,244 Russian
+  words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
+  by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
+  Sources page credits OpenRussian for them.
 - **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
   (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
   ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
