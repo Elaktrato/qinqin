@@ -1,4 +1,4 @@
-import { testContext, type TestContext } from '#lib/testing/context.ts';
+import { updateWorkspaces, testContext, type TestContext } from '#lib/testing/context.ts';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, beforeEach } from 'vitest';
 import type { SenseGroup, SenseView } from '#lib/api/types.ts';
@@ -204,6 +204,25 @@ describe('Senses of a word without a meaning (#710)', () => {
 		render(Senses, { props: { senses: [], senseGroups: [wordOnly] }, context: ctx.context });
 		expect(screen.getByText('No meaning in English yet.')).toBeTruthy();
 		expect(screen.queryByRole('heading')).toBeNull();
+	});
+
+	it("names the workspace's meaning language: the first of its dictionaries of the word's language (#721)", () => {
+		// A Russian workspace whose meanings are German (Setup's meaning choice wrote the order), in an English interface.
+		const ws = {
+			id: 9,
+			language: 'ru',
+			name: '',
+			settings: { dictionaryOrder: [8, 7] },
+			updatedAt: 't'
+		};
+		updateWorkspaces(ctx.session.workspaces, () => ({ list: [ws], current: ws }));
+		ctx.session.dictionaries.set([
+			{ id: 7, language: 'ru' },
+			{ id: 8, language: 'ru', glossLanguage: 'de' },
+			{ id: 3, language: 'ja', glossLanguage: 'es' }
+		]);
+		render(Senses, { props: { senses: [], senseGroups: [wordOnly], language: 'ru' }, context: ctx.context });
+		expect(screen.getByText('No meaning in German yet.')).toBeTruthy();
 	});
 
 	it('shows nothing for an entry without senses, as before', () => {

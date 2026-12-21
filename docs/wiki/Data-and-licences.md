@@ -48,6 +48,7 @@ which the image downloads and checks when it is built):
 | Njemačka gramatika na hrvatskom (≈ A1–B2) (`de-grammar-hr`) | German grammar lessons ≈ A1 to B2 explained in Croatian, written for qinqin by an AI model; not reviewed by a native speaker | CC BY 4.0 |
 | Russian grammar (≈ A1–B1) (`ru-grammar`) | Russian grammar lessons ≈ A1 to B1 explained in English, with stress marks, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Russische Grammatik auf Deutsch (≈ A1–B1) (`ru-grammar-de`) | The same Russian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| Russian theme decks (`ru-decks`) | Eight ready-made Russian decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), chosen for qinqin from OpenRussian's words; their stress and meanings come from the installed dictionary packs; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | CC BY 4.0 |
 | European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
 | Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 
@@ -70,7 +71,7 @@ The dictionary files are redistributed **unmodified** (except the gloss packs `j
 - **Kanji alive example-word audio** (`kanjialive-audio`): 10,156 Japanese clips, CC BY 4.0, fetched and checksum-checked at build time ([AI providers and offline OCR](Admin-AI-and-OCR#audio-in-the-image)).
 
 - **Pictures for words** (`images-openmoji`, `images-mulberry`): [OpenMoji](https://openmoji.org) 17.0.0 black-outline emoji ("All emojis designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0") and [Mulberry Symbols](https://mulberrysymbols.org) 3.6.1 by Steve Lee (CC BY-SA 4.0), each its own pack with its own licence and credits; the word mappings use the Unicode CLDR emoji annotations (Unicode License v3) and English glosses. Built by `scripts/prepare-images-pack.mjs` from pinned releases; served by the server, never compiled into the binary or bundled in the web build, because share-alike reaches the pictures and their recoloured copies but not the MIT code (`docs/sources.md`, "Pictures").
-- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
+- **Starter words** (`server/internal/starter/sets/`): about 150 common, picturable words per language (146 Chinese, 145 Japanese, #275; 150 Russian, #724, each naming its `ru-words` entry by key, with an English and a German review gloss), chosen for this project and released under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0"; the dictionary data and pictures they point at keep their own licences). Reviewed by agents acting as native-speaker teachers, not yet by a person (the files say `humanReviewed: false`; notes in `REVIEW.md` beside them); credited on the Sources page.
 - **Graded readers** (`server/internal/library/sources/graded/texts/`, #231): 35 short texts (five a level, ≈ HSK 1–4 and ≈ N5–N3) embedded in the server and offered in the Reader's Sources page; written for this project under CC BY 4.0 (credit "qinqin contributors, CC BY 4.0") and reviewed by agents acting as native-speaker teachers, not yet by a person (`REVIEW.md` beside them). Format and level rule: `docs/contracts/graded/README.md`; sources: `docs/sources.md` "Graded readers".
 - **Topic labels** (`server/internal/topics/labels/`, #220): the themes of words (food, family, travel …) that courses fill their units by; written for this project and shared under CC BY-SA 4.0 (adapted in part from OpenMoji's groups, keyed to CC-CEDICT, JMdict and OpenRussian words; Chinese, Japanese and Russian). Suggested by an agent and reviewed by agents acting as native-speaker teachers (not yet by a person), or taken from the group of the word's OpenMoji picture. Format: `docs/contracts/topics/README.md`; sources: `docs/sources.md` "Topic labels".
 
@@ -204,6 +205,12 @@ names, CC BY-SA 4.0):
   word is a `ru-words` word, matched by its stressed form. It gives a Russian workspace the A1–C2 level decks under
   Ready-made decks, and a course can fill from it. `levels-overrides.tsv` holds the teacher review's placements (basic
   words such as быть, кни́га, молоко́ moved down, rare ones up), from `REVIEW.md`.
+- `ru-decks` (project, `decks`, #726; committed in `plugins/data/ru-decks`, CC BY 4.0): eight theme decks under
+  Ready-made decks (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false
+  friends for German and for English speakers), each word a `ru-words` key. `go run ./tools/russianpacks decks` writes
+  its `decks.json` from the reviewed `theme-decks.json`, and the `russian-packs` workflow checks every key against the
+  `ru-words` it builds. The meanings these words show were corrected in `gloss-overrides.tsv` (`REVIEW.md` of the pack).
+  Unlike `ru-levels`, the decks give words no level badge.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
   every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
@@ -306,6 +313,15 @@ builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (
 - `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
   last with their label. Install `pt-words` first.
+- `pt-forms` (language-only, type `lemma-forms`, #741): the form index that leads a conjugated verb, a plural, a
+  feminine, a diminutive to its word (*fui*: *ir* and *ser*; *minha*: *meu*) and a contraction to its parts (*do*: *de*,
+  *o*), from pt-words' tables and English Wiktionary's pages of inflected forms
+  ([lemma contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/lemma/README.md), "Portuguese
+  grammemes").
+
+With `pt-forms` and the bundled clitic rules (`pt-lemma`, CC BY 4.0, written for qinqin and installed with the server),
+the Reader, lookups, the browser add-on and segmentation lead a verb with its pronouns joined by hyphens to the verb
+and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
 `server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
@@ -314,9 +330,10 @@ edited by hand.
 **Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
 and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
-about the data in its summary (and stops when that text names no CC BY-SA licence), builds the three packs, writes the
-build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words` and `enwiktionary-pt-en`, `de`
-for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
+from them, `pt-frequency` and `pt-levels`, below), writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
+`pt-forms`, `de` for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
 teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
 the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
 Locally, from `server/`:
@@ -330,7 +347,8 @@ go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.j
 - `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
   FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
   `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
-  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
+  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
@@ -342,13 +360,31 @@ at the pinned commit and run, from `server/`:
 
 ```sh
 curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
-go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
 ```
 
 The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
 decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
 `/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
 [Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
+
+`server/tools/ptfrequency levels` (#743) builds `pt-levels` from `pt-frequency`:
+
+- `pt-levels` (language-only, CC BY-SA 4.0): **estimated** A1–B2 word levels of European Portuguese, "not the official
+  Camões / CAPLE levels", as four level decks "≈ A1" to "≈ B2" under Ready-made decks. A1 and A2 are the words agents
+  acting as native European Portuguese teachers placed by hand, theme by theme (`server/tools/ptfrequency/
+  levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
+  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level.
+
+The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
+`portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
+
+```sh
+go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
+```
+
+Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before
+pinning.
 
 ## Local-only packs
 

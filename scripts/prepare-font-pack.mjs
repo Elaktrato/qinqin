@@ -48,6 +48,12 @@
 //
 //   node scripts/prepare-font-pack.mjs --source atkinson-hyperlegible --out plugins/data/atkinson-hyperlegible
 //   node scripts/prepare-font-pack.mjs --source pt-sans --out plugins/data/pt-sans
+//
+// The IPA face of #739 (`subset`) is the one committed modified version: Noto Sans cut to the code points of
+// IPA transcriptions (IPA_RANGES) in a single slice, a variation axis fixed, and renamed `qinqin IPA` like the
+// CJK slices; its WOFF2 is pinned too:
+//
+//   node scripts/prepare-font-pack.mjs --source noto-sans-ipa --out plugins/data/noto-sans-ipa
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -260,14 +266,74 @@ Object.assign(SOURCES, {
 	}
 });
 
+/**
+ * The code points of IPA transcriptions (#739): Basic Latin and Latin-1 (the letters, ç ð æ ø, brackets and slashes),
+ * Latin Extended-A and -B (ŋ ħ œ, the click letters ǀ ǁ ǂ ǃ), IPA Extensions, Spacing Modifier Letters (ˈ ˌ ː ʰ ʲ ʷ),
+ * Combining Diacritical Marks (the tilde, ring, bridge, non-syllabic and every other diacritic), the Greek letters of
+ * the IPA (β θ χ), the Phonetic Extensions and their Supplement, the Combining Diacritical Marks Supplement, General
+ * Punctuation (‿ ‖), the superscripts and subscripts (ⁿ), the intonation arrows (↑ ↓ ↗ ↘), Latin Extended-C (ⱱ), the
+ * Modifier Tone Letters with Latin Extended-D (˥ ꜛ ꜜ) and Latin Extended-E. A face keeps the ones it has.
+ */
+export const IPA_RANGES = [
+	[0x20, 0x7e],
+	[0xa0, 0x24f],
+	[0x250, 0x2af],
+	[0x2b0, 0x2ff],
+	[0x300, 0x36f],
+	[0x3b2, 0x3b2],
+	[0x3b8, 0x3b8],
+	[0x3c7, 0x3c7],
+	[0x1d00, 0x1dbf],
+	[0x1dc0, 0x1dff],
+	[0x2000, 0x206f],
+	[0x2070, 0x209f],
+	[0x2191, 0x2191],
+	[0x2193, 0x2193],
+	[0x2197, 0x2198],
+	[0x2c60, 0x2c7f],
+	[0xa700, 0xa7ff],
+	[0xab30, 0xab6f]
+];
+
+/**
+ * The IPA face (#739): IPA readings (German, Portuguese, every language) are set in it, because the interface font
+ * (Figtree) and Atkinson Hyperlegible have no IPA letters. Noto Sans, from google/fonts at the commit the other faces
+ * use, fetched 2026-12-21, its OFL.txt read as SIL OFL 1.1: it has every IPA Extensions, Spacing Modifier and
+ * Combining Diacritical Marks code point and stacks the marks (scripts/fonts/ipa.test.mjs), like Charis SIL and
+ * Gentium Plus, which were measured too; it is a sans like the interface font. The variable font is subset to
+ * IPA_RANGES with its width axis fixed at normal (100) and the weight axis kept (233 KB of WOFF2 instead of 2 MB),
+ * and renamed `qinqin IPA` (`subset`): a Modified Version under the OFL (Ruling 3 of the fonts plan). The WOFF2 is
+ * pinned like the download, so a rebuild with another subsetter or encoder is refused.
+ */
+SOURCES['noto-sans-ipa'] = {
+	face: 'ipa',
+	script: 'Latn',
+	original: 'Noto Sans',
+	upstream: 'https://github.com/notofonts/latin-greek-cyrillic',
+	path: 'ofl/notosans',
+	authors: 'The Noto Project Authors',
+	ref: '7af0d90b4d53',
+	subset: { ranges: IPA_RANGES, axes: { wdth: 100 }, revision: 1 },
+	use: 'qinqin sets IPA readings (pronunciations) in it.',
+	fonts: [
+		ttf('notosans', 'NotoSans[wdth,wght].ttf', 'normal', 'bfb7bb691513f12e734dc346c03a03f784912432d7e3fa8e56efcf906fe86b3d', 2049096, '8aefd27be664450fe982d1ec594737b00ce3bac44c5f548dd194969cd25db0d9', 233128)
+	],
+	license: { url: `${GOOGLE_FONTS}/notosans/OFL.txt`, sha256: 'cee9892f9f0cc8fe882c9e9537ee6a89621d86ee7ceaf70b02e2b2b1c25c061a' }
+};
+
+/** subsetPoints: the code points of a font's cmap inside the [lo, hi] ranges, ascending. */
+export function subsetPoints(points, ranges) {
+	return points.filter((c) => ranges.some(([lo, hi]) => c >= lo && c <= hi)).sort((a, b) => a - b);
+}
+
 /** Names a slice may not carry outside its copyright and licence entries (Reserved Font Names, trademarks, originals). */
 export const FORBIDDEN_NAMES = ['Noto', 'Source', 'LXGW', '霞鹜', '霞鶩', '落霞孤鹜', '落霞孤鶩', 'Klee'];
-const FACE_NAMES = { sans: 'Sans', serif: 'Serif', kai: 'Kai' };
+const FACE_NAMES = { sans: 'Sans', serif: 'Serif', kai: 'Kai', ipa: 'IPA' };
 const SCRIPT_NAMES = { Hans: 'SC', Hant: 'TC', Jpan: 'JP' };
 
-/** familyName is the renamed family of a face: `qinqin Kai SC`. */
+/** familyName is the renamed family of a face: `qinqin Kai SC`; the IPA face (Latin script) is `qinqin IPA`. */
 export function familyName(face, script) {
-	return `qinqin ${FACE_NAMES[face]} ${SCRIPT_NAMES[script]}`;
+	return SCRIPT_NAMES[script] ? `qinqin ${FACE_NAMES[face]} ${SCRIPT_NAMES[script]}` : `qinqin ${FACE_NAMES[face]}`;
 }
 
 const sha256 = (buf) => createHash('sha256').update(buf).digest('hex');
@@ -477,6 +543,7 @@ export async function buildPack({ id, source, fonts, license, table, tools, out,
 	checkPin('OFL.txt', license, source.license);
 	if (!/SIL OPEN FONT LICENSE Version 1\.1/.test(license.toString('utf8'))) throw new Error('OFL.txt is not the SIL Open Font License 1.1');
 	if (source.whole) return buildWholePack({ id, source, fonts, license, tools, out, log });
+	if (source.subset) return buildSubsetPack({ id, source, fonts, license, tools, out, log });
 
 	const family = familyName(source.face, source.script);
 	rmSync(out, { recursive: true, force: true });
@@ -600,13 +667,84 @@ async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
 	return { manifest, faces, bytes };
 }
 
+/**
+ * buildSubsetPack writes a one-slice subset pack (the IPA face, #739): each font cut to the code points of
+ * `source.subset.ranges` it has, its variation axes in `subset.axes` fixed (the others kept), renamed after the face
+ * (a Modified Version: Ruling 3) and written as WOFF2, whose bytes must match the pin.
+ */
+async function buildSubsetPack({ id, source, fonts, license, tools, out, log }) {
+	const family = familyName(source.face, source.script);
+	rmSync(out, { recursive: true, force: true });
+	mkdirSync(join(out, 'slices'), { recursive: true });
+	const faces = [];
+	let bytes = 0;
+	let version = '';
+	for (const [i, ttf] of fonts.entries()) {
+		const pin = source.fonts[i];
+		const font = parseSfnt(ttf);
+		const names = readNames(font.tables.get('name'));
+		const preserve = [...new Set(names.map((r) => r.nameID))];
+		version ||= (names.find((r) => r.nameID === 5 && r.platformID === 3)?.value ?? '').match(/\d+(\.\d+)*/)?.[0] ?? '0';
+		const points = subsetPoints(readCmap(font.tables.get('cmap')), source.subset.ranges);
+		const subset = await tools.subsetFont(ttf, String.fromCodePoint(...points), {
+			targetFormat: 'truetype',
+			preserveNameIds: preserve,
+			...(source.subset.axes ? { variationAxes: source.subset.axes } : {})
+		});
+		const renamed = renameFont(subset, family);
+		const woff2 = Buffer.from(await tools.fontverter.convert(renamed, 'woff2'));
+		checkPin(`${pin.file} (WOFF2)`, woff2, pin.woff2);
+		const kept = parseSfnt(renamed).tables;
+		const sha = sha256(woff2);
+		writeFileSync(join(out, 'slices', `${sha}.woff2`), woff2);
+		faces.push({
+			face: source.face,
+			script: source.script,
+			original: source.original,
+			weight: weightOf(kept),
+			style: pin.style,
+			slices: [{ file: `slices/${sha}.woff2`, unicodeRange: unicodeRange(readCmap(kept.get('cmap'))) }]
+		});
+		bytes += woff2.length;
+		log(`${family} ${pin.file}: ${points.length} code points, ${woff2.length} bytes`);
+	}
+	const copyright = oflCopyright(license.toString('utf8'));
+	const fixed = source.subset.axes
+		? `, the ${Object.entries(source.subset.axes).map(([axis, value]) => `${axis} axis fixed at ${value}`).join(' and ')}`
+		: '';
+	const from = `[${source.upstream.replace('https://', '')}](${source.upstream}), as published in google/fonts ${source.path ?? ''} at commit ${source.ref}`;
+	const manifest = {
+		id,
+		name: `${family} (${source.original}, subset)`,
+		version: `${version}-q${source.subset.revision ?? 1}`,
+		type: 'font',
+		license: LICENSE,
+		attribution: `${source.original} by ${source.authors} (SIL OFL 1.1), ${source.upstream}; subset to the code points of IPA transcriptions${fixed} and renamed ${family} by qinqin. ${copyright}`,
+		notice: `${family} is a modified version (subset to the letters, modifiers and marks of IPA transcriptions${fixed}, renamed) of ${source.original} by ${source.authors}, ${from}, under the SIL Open Font License 1.1. As the licence asks of modified versions, the slice carries its own name; the original name is used here only to credit its authors. ${source.use ?? ''}`.trim(),
+		format: 'font-slices'
+	};
+	writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
+	writeFileSync(join(out, 'faces.json'), JSON.stringify({ version: 1, faces }, null, 1) + '\n');
+	writeFileSync(join(out, 'LICENSE'), license);
+	writeFileSync(
+		join(out, 'ATTRIBUTION.md'),
+		`# ${manifest.name}\n\n${family} is a modified version of **${source.original}** by ${source.authors} (${source.upstream}), ` +
+			`licensed under the SIL Open Font License, Version 1.1 (LICENSE, the original's OFL.txt byte for byte).\n\n${copyright}\n\n` +
+			`Modification: subset to the code points of IPA transcriptions${fixed} (scripts/prepare-font-pack.mjs, IPA_RANGES) ` +
+			`and renamed ${family}; the copyright and licence entries of the font are unchanged. Source: ` +
+			`${source.fonts.map((f) => f.url).join(', ')} (google/fonts at ${source.ref}).\n`
+	);
+	checkPackDir(out);
+	return { manifest, faces, bytes };
+}
+
 // --- command line --------------------------------------------------------------
 
 function usage(msg) {
 	if (msg) console.error(msg);
 	console.error(
 		'usage: node scripts/prepare-font-pack.mjs --source <' + Object.keys(SOURCES).join('|') + '> --out <dir>\n' +
-			'         [--face sans|serif|kai|legible|dyslexic|hand] [--script Hans|Hant|Jpan|Latn|Cyrl] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
+			'         [--face sans|serif|kai|legible|dyslexic|hand|ipa] [--script Hans|Hant|Jpan|Latn|Cyrl] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
 			'       node scripts/prepare-font-pack.mjs --slices [--check]'
 	);
 	process.exit(2);
@@ -652,7 +790,7 @@ async function main(argv) {
 		fonts.push(o.fonts[i] ? readFileSync(o.fonts[i]) : await fetchPinned(pin.url, pin, o.cache, pin.file));
 	}
 	const license = o.license ? readFileSync(o.license) : await fetchPinned(source.license.url, source.license, o.cache, `${o.source}-OFL.txt`);
-	const table = source.whole ? null : JSON.parse(readFileSync(SLICES_FILE, 'utf8'));
+	const table = source.whole || source.subset ? null : JSON.parse(readFileSync(SLICES_FILE, 'utf8'));
 	const res = await buildPack({ id: o.source, source, fonts, license, table, tools, out: o.out, log: (l) => console.error(l) });
 	const slices = res.faces.reduce((n, f) => n + f.slices.length, 0);
 	console.log(`${o.source}: ${res.faces.length} face(s), ${slices} slices, ${res.bytes} bytes of WOFF2 in ${o.out}`);

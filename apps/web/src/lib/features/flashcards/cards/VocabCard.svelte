@@ -19,6 +19,7 @@
 	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import AnswerAids from '../face/AnswerAids.svelte';
 	import FaceAnswer from '../face/FaceAnswer.svelte';
 	import FacePrompt from '../face/FacePrompt.svelte';
@@ -128,13 +129,12 @@
 		{/if}
 	{:else}
 		<p class="fp-word" lang={studyLang(entry.language)}>
-			{#if faces.front.stressed}<StressedText
-					text={faces.front.written}
-					stressed={faces.front.stressed}
-				/>{:else}<GenderWord
-					text={faces.front.written}
-					gender={genderOf(entry.language, entry.readings)}
-				/>{/if}
+			<GenderWord
+				text={faces.front.written}
+				stressed={faces.front.stressed}
+				gender={genderOf(entry.language, entry.readings, entry.attrs)}
+				language={entry.language}
+			/><CardGrammar language={entry.language} attrs={entry.attrs} />
 		</p>
 	{/if}
 </FacePrompt>

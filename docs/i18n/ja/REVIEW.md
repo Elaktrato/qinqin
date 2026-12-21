@@ -1,5 +1,36 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## テーマ別デッキ (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` 「テーマ別デッキ」, `flashcards.theme.loadFailed`, `packs.type.decks`,
+`packs.uninstall.decks`: the theme decks of deck packs under 「用意されたデッキ」 and their pack type in the admin's pack
+list), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher who edits UI texts for language-learning
+apps; `claude -p --effort high`, no tools) with the related starter-deck and pack strings. **Agent reviews only; no
+person has reviewed these strings.** OK from both as drafted.
+
+## ロシア語の単語ページとカード (2026-12-21, #721)
+27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
+line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
+changed `settings.aids.genderColorsNote` and `.caseColorsNote`, read by two native-Japanese reviewer agents (R1 a
+localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a university teacher of Russian in Kyoto;
+`claude -p --effort high`, no tools) in two rounds, the second after the Russian teachers' review changed the English.
+**Agent reviews only; no person has reviewed these strings.** Decided:
+- **The genitive of a Russian table is 生格（2格）** (`entry.inflection.case.genitiveRu`; the open point of #710 above):
+  both, and the German reviewers too: 生格 is the term of Japanese textbooks and dictionaries of Russian (a calque of
+  родительный), numbered 1格–6格 as 主・生・与・対・造・前置; 属格 is the German, classical and general-linguistics term. German
+  tables keep 属格（2格）.
+- Both, blocking: the card mark of a biaspectual verb 「不完・完」 for 「両」 (not a dictionary mark).
+- R1, blocking: common gender is not 通性 (Dutch and Swedish common gender); after the Russian teachers' review the
+  English became "masculine or feminine", so 「男性または女性」 (round 2: OK from both), card mark 「男・女」.
+- Both: `entry.inflection.hide` 「語形変化を閉じる」 (隠す reads as concealing); round 2, R1 preferred 隠す again to pair with
+  表示, R2 kept 閉じる: kept 閉じる (round 1's agreement).
+- Both: `compoundFuture` without the half-width spaces around the Russian 「…は<word>…</word>と不定形で表します：…」.
+- R2: `genderColorsNote` 「性ごとの色」 and explicit 下線 (表示 no longer four times); `caseColorsNote` 「属格・生格は紫」 and
+  「変化表」; 「造格は青紫」 for the new instrumental colour.
+- Round 2, R1, blocking: the past note 「男の人なら…、女の人なら…と言います。複数形は性の区別がなく、…の一つだけです。」 (男性/女性 right
+  after 主語の性 read as grammatical gender; 「複数形は一つだけ」 alone read as "one plural word").
+- OK from both: 男性, 女性, 中性, 活動体, 不活動体, 単数のみ, 複数のみ, 不変化, 不完了体, 完了体, 両体, 「完了体：」「不完了体：」 before the
+  partner, the card marks 男, 女, 中, 複, 不完, 完, 「語形変化を表示」.
+
 ## Chip 「差別語」 for a slur (2026-12-21, #789)
 1 key: `entry.senses.mark.slur` 「差別語」 (the chip of a meaning that insults a group: an ethnic, religious or
 homophobic slur; beside 「卑語」 and 「軽蔑的」, on cards, in the lookup popup, after the "more meanings" button and
@@ -1960,6 +1991,15 @@ high`, no tools) with the panel described. **Agent reviews only; no person has r
 - `strip.label` 「過去{total}日間のうち#日学習」 and `minutesOn` 「{count}分学習」 (matches 「今日{count}分学習」): OK from both.
 - Second round (the same day): the first round named the section 統計; its name is 進捗 (`nav.progress`). Two more
   reviewer runs (R1, R2) read 「{date}：その週の進捗を見る」: OK from both (進捗 is both the section and what it shows).
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: ロシア語 added to the languages with Starter words and to the teachers who
+reviewed them), read by two native-Japanese reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent
+reviews only; no person has reviewed this string.** Applied:
+- Both: 「中国語、日本語、ロシア語のそれぞれに、」 instead of 「…ロシア語それぞれ、」 (a particle after the list).
+- Both, not taken in this change: 「選定…は…作られ」 (選定 is 行う) and 「人による確認はまだです」 (→ まだ行われていません):
+  wording this change did not touch, kept for consistency with the other credits; both said it can wait for a separate
+  pass.
 
 ## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
 13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,

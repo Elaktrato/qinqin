@@ -16,6 +16,11 @@
 // delta round `followUpMs` later, and a round that changed rows tells the
 // listeners (docs/contracts/sync/, rounds and cursors).
 //
+// A stale mark (a write landed on the server, by a write of this tab that was skipped or failed, or by the Anki
+// import) is cleared only by a round that covers it: one that started at least `STUDY_SETTLE_MS` after the mark, so
+// its window is past the second of every row the write stamped. A round that does not cover it, a follow-up
+// included, keeps the mark and is followed by another round once it would, so the listeners hear the rows (#806).
+//
 // A plain class with its dependencies injected; data.ts creates the session's
 // instance and clears it at the session end (#173). #196 moves that instance
 // into the per-session app context.
@@ -43,6 +48,8 @@ import type { StudyRound } from './sync/pull';
 export const STUDY_FRESH_MS = 8_000;
 export const STUDY_FULL_ROUND_MS = 5 * 60_000;
 export const STUDY_FOLLOW_UP_MS = 1_250;
+/** How long after a moment a round must start to see every row the server wrote before that moment. */
+export const STUDY_SETTLE_MS = 1_000;
 
 export interface StudyCacheDeps {
 	/** One round of a workspace: from scratch, or a delta from `since`. */
@@ -88,6 +95,8 @@ interface Slot {
 	stale: boolean;
 	/** Bumped by every markStale: a round clears `stale` only when no mark came after it started. */
 	staleMarks: number;
+	/** When the last mark was set (the clock of `now`): a round clears it only when it started a second after. */
+	markedAt: number;
 	/** Whether the round in flight is a full one. */
 	inFlightFull: boolean;
 	/** Bumped by every change: the memoised view follows it. */
@@ -302,15 +311,18 @@ export class StudyCache {
 	}
 
 	/**
-	 * markStale: a write failed or the server skipped one (it holds newer rows):
-	 * the next use of the workspace (every workspace for null) reads a delta first.
+	 * markStale: a write failed or the server skipped one (it holds newer rows), or the server wrote rows for this
+	 * tab (the Anki import): the next use of the workspace (every workspace for null) reads a delta first, and the
+	 * rounds go on until one covers the mark (the header).
 	 */
 	markStale(workspaceId: number | null): void {
 		const targets = workspaceId === null ? [...this.#slots.values()] : [this.#slots.get(workspaceId)];
+		const now = this.#deps.now();
 		for (const slot of targets) {
 			if (slot === undefined) continue;
 			slot.stale = true;
 			slot.staleMarks++;
+			slot.markedAt = now;
 		}
 		this.#notify(workspaceId ?? 0);
 	}
@@ -342,6 +354,7 @@ export class StudyCache {
 				pages: 0,
 				stale: false,
 				staleMarks: 0,
+				markedAt: Number.NEGATIVE_INFINITY,
 				inFlightFull: false,
 				version: 0,
 				view: null,
@@ -377,6 +390,7 @@ export class StudyCache {
 		const epoch = this.#deps.epoch();
 		const current = (): boolean => generation === this.#generation && epoch === this.#deps.epoch();
 		const marks = slot.staleMarks;
+		const startedAt = this.#deps.now();
 		let full = kind === 'full';
 		if (full) slot.writtenDuringRound = new Set();
 		const run = (async (): Promise<StudyView> => {
@@ -410,7 +424,7 @@ export class StudyCache {
 			slot.restored = false;
 			slot.cursor = round.cursor;
 			slot.readAt = this.#deps.now();
-			if (slot.staleMarks === marks) slot.stale = false;
+			if (slot.staleMarks === marks && covers(startedAt, slot.markedAt)) slot.stale = false;
 			if (full) {
 				slot.fullAt = slot.readAt;
 				slot.pages = round.pages;
@@ -419,7 +433,8 @@ export class StudyCache {
 			const view = this.#viewOf(slot);
 			this.#deps.onRound?.(workspaceId, view, full);
 			if (changed && loaded) this.#notify(workspaceId);
-			if (followUp) this.#scheduleFollowUp(workspaceId, slot);
+			// A mark this round did not cover is followed up whatever started the round (#806).
+			if (followUp || slot.stale) this.#scheduleFollowUp(workspaceId, slot);
 			return view;
 		})();
 		slot.inFlight = run;
@@ -440,18 +455,30 @@ export class StudyCache {
 		if (setTimer === undefined || this.#listeners.size === 0) return;
 		if (slot.followUp !== undefined) this.#deps.clearTimer?.(slot.followUp);
 		const generation = this.#generation;
+		const base = this.#deps.followUpMs ?? STUDY_FOLLOW_UP_MS;
+		// While the slot is stale the next round starts late enough to cover the mark.
+		const ms = slot.stale ? Math.max(base, slot.markedAt + STUDY_SETTLE_MS - this.#deps.now()) : base;
 		slot.followUp = setTimer(() => {
 			slot.followUp = undefined;
 			if (generation !== this.#generation || slot.rows === null || slot.inFlight !== null) return;
-			// A follow-up is a delta that schedules no other; its failure is not anyone's error.
+			// A follow-up is a delta that schedules no other (unless the slot stays stale); its failure is not
+			// anyone's error: the mark stays and the next read waits for a round.
 			this.#round(workspaceId, slot, 'delta', false).catch(() => undefined);
-		}, this.#deps.followUpMs ?? STUDY_FOLLOW_UP_MS);
+		}, ms);
 	}
 }
 
 /** createStudyCache builds the cache (data.ts makes the session's one). */
 export function createStudyCache(deps: StudyCacheDeps): StudyCache {
 	return new StudyCache(deps);
+}
+
+/**
+ * covers: whether a round started at `startedAt` sees every row written before a mark set at `markedAt`. A clock that
+ * went back counts as covered, so a mark is never kept for good.
+ */
+function covers(startedAt: number, markedAt: number): boolean {
+	return startedAt - markedAt >= STUDY_SETTLE_MS || startedAt < markedAt;
 }
 
 /** keepLocalWrites puts back into a fresh full round the rows this tab wrote while it ran, when newer. */

@@ -1,5 +1,12 @@
 # Review record: Spanish interface catalogue (es)
 
+## Theme decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck`, `flashcards.theme.loadFailed`, `packs.type.decks`, `packs.uninstall.decks`),
+translated by the builder from the English with the catalogue's existing names (Ready-made decks, the starter-deck and
+uninstall strings). Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no tools). **Agent review only; no
+person has reviewed these strings.** Applied: `packs.uninstall.decks` «dejan de aparecer al instante en …», «ya hayan
+hecho», «mazos propios de cada estudiante» (clearer owner); the other three OK.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`): the teachers' languages now "chino, japonés y ruso", the dictionaries
 "CC-CEDICT, JMdict y OpenRussian". Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no

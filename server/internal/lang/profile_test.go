@@ -69,14 +69,18 @@ func TestProfilesFixture(t *testing.T) {
 }
 
 // The Russian profile (#709): stress is its reading, typed answers and
-// search fold stress marks and ё; German keeps its umlaut spelling, its
-// article gender aid and its whole-word reading.
+// search fold stress marks and ё, and its nouns' gender comes from the
+// grammar attr (#721); German keeps its umlaut spelling, its article gender
+// aid and its whole-word reading.
 func TestRussianAndGermanProfiles(t *testing.T) {
 	ru, de := ProfileOf("ru-RU"), ProfileOf("de")
 	if !reflect.DeepEqual(ru.Readings, []string{"stress"}) || !ru.Folds(FoldStress) || !ru.Folds(FoldYo) || ru.Folds(FoldUmlauts) {
 		t.Errorf("ru %+v", ru)
 	}
-	if ru.GenderAid != "" || ru.WordCounts || ru.Translation {
+	if ru.GenderAid != GenderGrammar {
+		t.Errorf("ru gender aid = %q, want %q", ru.GenderAid, GenderGrammar)
+	}
+	if ru.WordCounts || ru.Translation {
 		t.Errorf("ru has aids it has no data for yet: %+v", ru)
 	}
 	if !de.Folds(FoldUmlauts) || de.Folds(FoldYo) || de.GenderAid != GenderArticle || !de.WordCounts || !de.Translation {

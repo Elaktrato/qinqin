@@ -1,5 +1,36 @@
 # Review record: German interface catalogue (de, #144)
 
+## Themen-Decks (2026-12-21, #726)
+4 new keys (`flashcards.title.themeDeck` „Themen-Deck“, `flashcards.theme.loadFailed` „Die Themen-Decks ließen sich
+nicht laden.“, `packs.type.decks` „Themen-Decks“, `packs.uninstall.decks`: the theme decks of deck packs under
+„Vorgefertigte Decks“ and their pack type in Server admin → Packs), read by two native-German reviewer agents (R1 a
+localiser, R2 an Austrian editor of UI texts for language-learning apps; `claude -p --effort high`, no tools) with the
+related starter-deck and pack strings. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `uninstall.decks` „Kopien, die Lernende schon angelegt haben, bleiben samt ihren Karten als eigene Decks
+  erhalten.“ for the draft „… bleiben ihre eigenen Decks mit ihren Karten.“ (two „ihre“, unclear whose decks); R2's
+  wording taken („schon“ kept, as the other uninstall texts say it).
+- OK from both: the other three keys.
+
+## Russische Wortseite und Karten (2026-12-21, #721)
+27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
+line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
+changed `settings.aids.genderColorsNote` and `.caseColorsNote`, read by two native-German reviewer agents (R1 a
+localiser from Munich who knows German grammars of Russian, R2 a teacher of Russian at a Volkshochschule in Berlin;
+`claude -p --effort high`, no tools) in two rounds, the second after the Russian teachers' review changed the English
+(`server/tools/russianpacks/REVIEW.md`, round 5). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both, blocking: `entry.word.gender.common` „maskulin oder feminin“ for „zweigeschlechtlich“ (a biology word; the
+  teachers said the same).
+- Both: `entry.inflection.show` „Formen anzeigen“ (the usual pair with „ausblenden“); `genderColorsNote` a semicolon for
+  the comma splice before „ein deutsches Nomen“.
+- R2: the past note's „(ein Mann)“ draft was replaced by the teachers' wording „Ein Mann sagt …, eine Frau …; im Plural
+  gibt es nur eine Form: …“ (round 2: OK from both; the capital after the colon starts a sentence).
+- The teachers: `entry.word.indeclinable` „undeklinierbar“ (round 2: OK from both).
+- Round 2, R2: `caseColorsNote` „jede Zeile mit dem Namen ihres Kasus beschriftet“ (a row has no name of its own);
+  „blauviolett“ for the new instrumental colour, kept apart from the genitive's „lila“.
+- OK from both: maskulin, feminin, neutral, belebt, unbelebt, nur Singular, nur Plural, unvollendet, vollendet,
+  „unvollendet und vollendet“, the partner labels „vollendet:“ and „unvollendet:“, the card marks m, f, n, m/f, Pl., uv.,
+  v., uv./v., Genitiv for the Russian table, „Präteritum“ as in the table's caption.
+
 ## Chip „diskriminierend“ for a slur (2026-12-21, #789)
 1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
 homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
@@ -2027,6 +2058,15 @@ Applied:
   (`nav.progress`). Two more reviewer runs (R1, R2) read „{date}: die Woche unter Fortschritt ansehen“. Both: „unter
   Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
   without a look back); R2 had the draft OK.
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: Russian added to the languages with Starter words and to the teachers who
+reviewed them: „jeweils etwa 150 … für Chinesisch, Japanisch und Russisch“, „Lehrkräfte für Chinesisch, Japanisch und
+Russisch“), read by two native-German reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews
+only; no person has reviewed this string.** Applied:
+- The Russian additions: OK from both.
+- R2 only, not taken: „wurden für qinqin erstellt“ for „entstanden für qinqin“ (wording this change did not touch; R2
+  said keeping it is fine).
 
 ## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
 13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,

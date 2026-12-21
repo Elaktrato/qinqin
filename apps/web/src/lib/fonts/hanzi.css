@@ -20,6 +20,14 @@
 [lang|='ja'] {
 	--font-hanzi: var(--font-hanzi-jpan);
 }
+/* Russian study text in a place set in --font-hanzi (a card's word, .fp-word) takes the Cyrillic face too (#721): a
+   CJK face would draw Cyrillic full width, and the interface's stack would miss PT Sans and its stress marks. */
+[lang|='ru'] {
+	--font-hanzi: var(--font-cyrl, var(--font-ui));
+}
+[lang|='ru-Latn'] {
+	--font-hanzi: var(--font-ui);
+}
 
 body [lang] {
 	font-family: var(--font-ui);
@@ -40,6 +48,12 @@ body [lang|='ru'] {
 }
 body [lang|='ru-Latn'] {
 	font-family: var(--font-ui);
+}
+
+/* IPA readings (#739: lib/i18n/lang.ts readingLang tags them <language>-fonipa) in the IPA face, whatever the language
+   and the Latin reading font (lib/fonts/hanziVars.ts sets --font-ipa). After the Russian rule, so ru-fonipa is IPA. */
+body [lang*='-fonipa'] {
+	font-family: var(--font-ipa, var(--font-ui));
 }
 
 /* Latin letter and word spacing (#234, lib/theme/reading.ts). Every element takes the spacing of the nearest language

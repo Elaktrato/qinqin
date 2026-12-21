@@ -8,7 +8,7 @@
 	import { licenseUrl } from '#lib/sources/licenses.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { Tag } from '#lib/ui/index.ts';
-	import { entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
+	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
@@ -18,11 +18,14 @@
 	const session = useSession();
 	let {
 		senses,
-		senseGroups = []
+		senseGroups = [],
+		language = ''
 	}: {
 		senses: SenseView[];
 		/** The same senses with their part of speech, tags and xrefs. */
 		senseGroups?: SenseGroup[];
+		/** The word's language: "No meaning in … yet" names the workspace's meaning language for it (#721). */
+		language?: string;
 	} = $props();
 
 	let revealed = $state(false);
@@ -59,7 +62,14 @@
 	// A word whose senses carry no meaning (#710: a Russian word of the language-only ru-words, no meaning pack of the
 	// interface language installed) says so, never an empty section; an entry without senses shows nothing, as before.
 	const noMeaning = $derived(groups.length === 0 && page.hiddenCount === 0 && senseGroups.length > 0);
-	const meaningLanguage = $derived(languageName(getLanguage().split('-')[0] ?? 'en'));
+	// The workspace's meaning language for the word (its first dictionary of the word's language), else the interface's.
+	const meaningLanguage = $derived(
+		languageName(
+			(language === '' ? null : meaningLanguageOf(session.dictionaries.list, prefs, language)) ??
+				getLanguage().split('-')[0] ??
+				'en'
+		)
+	);
 
 	interface AttributionPart {
 		text: string;

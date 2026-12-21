@@ -130,6 +130,50 @@ English yet", ruling 8.15).
   kinds `ё`, `proper`, `two-marks`, `de`, `other-pos` or `mismatch` in full, and a random sample of 300 of the other
   changed lines (all of them if fewer), split by part of speech; one error in the sample means reading them all.
 
+## Round 5 (2026-12-21): the word page and cards (#721)
+
+What was reviewed: the line under a Russian headword (a noun's gender, animacy, singular or plural only, indeclinable;
+a verb's aspect and partners) in English and German, the folded Forms section, the notes under the Past table and on
+an imperfective verb's future with the Russian the app inserts from the word's own table, and the card marks (m, f, n;
+impf, pf). Same two teachers and adjudicator (round 1's), `claude -p --effort high`, no tools; the adjudicator saw the
+builder's hard facts (the partner lists are the export's, main pair first, with no flag for a delimitative verb; no
+flag for impersonal or motion verbs; the case colours of German shipped in #704). Labels are interface strings, also
+read by the German and Japanese reviewers (`docs/i18n/{de,ja}/REVIEW.md`). The decisions, in the code
+(`apps/web/src/lib/entry/inflection.ts`, `aspectPartners.ts`, `WordFacts.svelte`, `CardGrammar.svelte`) and in the
+plan's rulings R8.2–R8.6:
+
+- **Applied:**
+  - common gender (сирота́) is "masculine or feminine" (de "maskulin oder feminin"; the draft's "zweigeschlechtlich" is a
+    biology word: both teachers, blocking), uncoloured, card mark m/f;
+  - a plural-only noun (но́жницы) has no gender anywhere (the export's "f" is never shown) and the card mark pl (de Pl.);
+  - de "undeklinierbar" for "indeklinabel"; "Formen anzeigen";
+  - one aspect partner, and only a mutual pair: говори́ть shows сказа́ть, not поговори́ть (a delimitative verb, "talk for
+    a while"), and поговори́ть shows none (adjudicator: the first-partner rule alone would still show поговори́ть →
+    говори́ть; blocking);
+  - the past note: "The past tense agrees with the subject in gender and number: a man says я сказа́л, a woman я
+    сказа́ла; the plural has one form: мы сказа́ли." (the gloss "(a man)" could read as "I said a man"; the plural shows
+    the number), with the forms from the table, never built by rule (был/была́, нёс/несла́);
+  - the future note: "Imperfective verbs form the future with бу́ду, бу́дешь, бу́дет … and the infinitive: я бу́ду
+    говори́ть." (бу́ду conjugates);
+  - no note where it would be wrong (blocking, both teachers and the adjudicator): neither note for verbs said of no я
+    (хоте́ться, захоте́ться, случи́ться, случа́ться, произойти́, происходи́ть, света́ть, рассвета́ть, рассвести́,
+    смерка́ться, сме́ркнуться, нездоро́виться, тошни́ть, начина́ться, нача́ться, конча́ться, ко́нчиться, зака́нчиваться,
+    зако́нчиться, продолжа́ться, продо́лжиться, уда́ться, удава́ться, холода́ть, похолода́ть, пожени́ться); no past note
+    for verbs of one sex (жени́ться, роди́ть, рожа́ть, забереме́неть); no future note for быть (я бу́ду быть), мочь, хоте́ть
+    and the one-direction motion verbs (идти́, е́хать, бежа́ть, лете́ть, плыть, нести́, везти́, вести́, ползти́, брести́,
+    гнать, тащи́ть, кати́ть, лезть: я пойду́, not я бу́ду идти́, the draft's own example);
+  - the instrumental's colour is not green (neuter's), but blue-violet.
+- **Checked, no change:** a perfective verb's non-past table is captioned Future (Futur, 未来形); the stress follows the
+  writer's rule (never on ё or a one-vowel word); ко́фе is masculine.
+- **Not applied, and why:** a sense gloss beside each partner (teacher 2; no data for it); "usually я пойду́" in place of
+  the motion verbs' note (needs the pair data; follow-up); a separate case palette (teachers 1 and 2: nominative blue
+  and dative orange sit near masculine and feminine on one page): the four colours are German's since #704, so changing
+  them is the owner's call (follow-up); "not in person" in the past note (adjudicator: longer without an example).
+- **Blocking left: none.**
+- **Follow-ups (data):** an overrides column for aspect partners (the non-mutual pairs of frequent verbs are the
+  worklist), flags for impersonal and motion verbs in place of the lists in code, and dropping the gender of plural-only
+  nouns from the data.
+
 ## Vulgar, offensive and slang senses (#783, 2026-12-21)
 
 The owner's decision (2026-12-21): swear words, slurs and vulgar meanings stay in the dictionaries, labelled, and are
@@ -459,8 +503,9 @@ one card) with none skipped.
 
 ## Follow-ups (outside this pack)
 
-- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) has no stress marks (до́брый ве́чер); стринги́ should be
-  стри́нги (`stress-overrides.tsv`; the adjudicator ranks the first as soon, neither blocking).
+- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) had no stress marks (до́брый ве́чер; fixed in
+  `stress-overrides.tsv` by the R17 deck review, #726); стринги́ should be стри́нги (`stress-overrides.tsv`; neither
+  blocking).
 - **Missing headwords:** наш, ваш, своё, во, со (#717, `ru-forms`); the teachers also missed дешёво.
 - **The есть card** covers "there is" and "to eat": the course should make sure learners meet the verb.
 - **B1 stays a frequency band** with a war and literary lean; the course (R16) should not draw its B1 words from it
@@ -553,3 +598,36 @@ read by native-German reviewers. **Agent reviews only; no person has reviewed th
   gloss to a sense after the neutral ones, so a `salopp` or `derb` gloss comes after the neutral senses. The app's
   display (#789.2, `docs/contracts/senses`) keeps salopp and derb in place as register labels; it does not move
   them back, so these cards show them where this tool put them.
+
+# ru-decks: the theme decks' words and meanings (#726)
+
+The review of the Russian theme decks (`plugins/data/ru-decks/REVIEW.md`, four rounds: the two teachers, native German
+and English reviewers for the false friends, the adjudicator) changed three files of this tool: two stresses in
+`stress-overrides.tsv` (до́брый ве́чер, роди́тели; `levels-overrides.tsv` and the topic label of до́брый ве́чер follow its new
+key), and 205 lines of `gloss-overrides.tsv` (marked "R17 deck review"): the meanings the deck words show, above all
+the false friends' meanings, which repeated the look-alike (ко́нкурс "Konkurs", мармела́д "Marmelade", нове́лла "novel"),
+two unlabelled vulgar senses (пе́рец, класть, labelled and moved last as the owner's ruling says), and register and
+spelling fixes. The decks themselves come from `theme-decks.json` (`decks.go`).
+
+## Merge with #726 (2026-12-21)
+
+#799 (first meanings) and #726 (the theme decks) corrected 17 words independently; merged, their lines repeated or
+contradicted each other (до свида́ния twice, two replaces of one gloss on уезжа́ть and проспе́кт, журна́л's "magazine"
+removed by one and put first by the other). For each word all old lines were replaced by one set at the end of
+`gloss-overrides.tsv`, decided by the German adjudicator (12 German cards) and ru-adjudicator (5 English cards), who saw
+the export's card, each review's card and both reviews' lines (`claude -p --effort high`, no tools). Kept lines keep
+their reasons; changed ones end in "(#799 merge with #726)". **Agent decisions only.**
+
+- **Same change in both (one line kept):** меню́ "Speisekarte", фрукт "Obst" and "(umgangssprachlich) Früchtchen", до
+  свида́ния "goodbye", реши́ть's spelling.
+- **#726's version:** здра́вствуйте "Guten Tag (zu jemandem, den man siezt, oder zu mehreren)"; муж "Ehemann („mein
+  Mann“)"; проспе́кт "breite Hauptstraße; Boulevard; Avenue | Prospekt; Broschüre"; по-ру́сски drops "in russisch".
+- **#799's version:** пе́рец "(abwertend) Lümmel | (salopp) Schwanz (Penis)" (Pullermann is nursery language);
+  реши́ть "entscheiden" first; слу́шать "hören (Musik, Radio)"; уезжа́ть "wegfahren" (#726's single gloss kept
+  "fortfahren", continue); вокза́л "railway station; train station | station building"; до́брый день "good afternoon;
+  hello | good day"; ноль "zero; nought | nil" (#726's replaces put "a; b; c" on the front as one gloss).
+- **Both together:** кабине́т "Arbeitszimmer; Zimmer; Büro; Fachraum | Sprechzimmer (beim Arzt); Behandlungszimmer"
+  (Zimmer kept: "Zimmer 205"); пиро́г "Pirogge; gefüllter Kuchen (süß oder herzhaft); Pastete" as three glosses;
+  журна́л "magazine; periodical; journal (scholarly); logbook; register (e.g. class register)".
+- The file: 1,199 lines, all applied to the real export ("finding nothing: 0"); no labelled meaning first; no " ; "
+  inside a gloss. **Blocking left: none.**

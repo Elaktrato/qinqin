@@ -16,6 +16,17 @@ import (
 const good = `{"version":1,"id":"starter-xx","language":"xx","name":"N","license":"CC-BY-4.0","attribution":"A","humanReviewed":false,
 "words":[{"form":"a","gloss":"g","picture":{"pack":"images-openmoji","concept":"1F34E"}}]}`
 
+func TestParseReadsTheKeyAndTheGermanGloss(t *testing.T) {
+	raw := strings.Replace(good, `"gloss":"g"`, `"key":"ко́шка|noun","gloss":"cat","glossDe":"Katze"`, 1)
+	s, err := starter.Parse([]byte(raw))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if w := s.Words[0]; w.Key != "ко́шка|noun" || w.GlossDe != "Katze" {
+		t.Fatalf("parsed %+v", w)
+	}
+}
+
 func TestParseAcceptsAGoodSet(t *testing.T) {
 	s, err := starter.Parse([]byte(good))
 	if err != nil {
@@ -37,6 +48,8 @@ func TestParseRefuses(t *testing.T) {
 		"bad concept":    strings.Replace(good, `"1F34E"`, `"../x"`, 1),
 		"no pack":        strings.Replace(good, `"pack":"images-openmoji"`, `"pack":""`, 1),
 		"unknown member": strings.Replace(good, `"gloss":"g"`, `"gloss":"g","sense":1`, 1),
+		"long key":       strings.Replace(good, `"gloss":"g"`, `"gloss":"g","key":"`+strings.Repeat("k", 101)+`"`, 1),
+		"long glossDe":   strings.Replace(good, `"gloss":"g"`, `"gloss":"g","glossDe":"`+strings.Repeat("g", 101)+`"`, 1),
 		"not json":       "{",
 	}
 	for name, raw := range cases {
@@ -71,6 +84,13 @@ func (f fakeResolver) BestWordReadingID(_ context.Context, language, form, readi
 	return 0, lexicon.ErrNotFound
 }
 
+func (f fakeResolver) KeyedWordID(_ context.Context, language, key string) (int64, error) {
+	if id, ok := f["key|"+language+"|"+key]; ok {
+		return id, nil
+	}
+	return 0, lexicon.ErrNotFound
+}
+
 func (f fakeResolver) BestCharacterID(_ context.Context, language, form string) (int64, error) {
 	if id, ok := f["char|"+language+"|"+form]; ok {
 		return id, nil
@@ -98,6 +118,10 @@ func (failing) BestWordReadingID(context.Context, string, string, string) (int64
 	return 0, errors.New("boom")
 }
 
+func (failing) KeyedWordID(context.Context, string, string) (int64, error) {
+	return 0, errors.New("boom")
+}
+
 func (failing) BestCharacterID(context.Context, string, string) (int64, error) {
 	return 0, errors.New("boom")
 }
@@ -111,6 +135,23 @@ func TestResolveFallsBackToTheCharacterEntryOfOneHanzi(t *testing.T) {
 		t.Fatal(err)
 	}
 	if len(got) != 1 || got[0].EntryID != 20 || !got[0].Character {
+		t.Fatalf("resolved %+v", got)
+	}
+}
+
+// A word that names its entry key (a ru-words key, #724) takes that entry even where the form and reading would lead
+// to another one (the noun and the verb стать share both); a key no installed dictionary has falls back to the form.
+func TestResolveTakesTheKeyedEntryFirst(t *testing.T) {
+	s := starter.Set{ID: "s", Language: "ru", Words: []starter.Word{
+		{Form: "стать", Reading: "стать", Key: "стать|verb"},
+		{Form: "кошка", Reading: "ко́шка", Key: "ко́шка|noun"},
+	}}
+	r := fakeResolver{"ru|стать|стать": 30, "key|ru|стать|verb": 31, "ru|кошка|ко́шка": 40}
+	got, err := starter.Resolve(context.Background(), r, s)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(got) != 2 || got[0].EntryID != 31 || got[1].EntryID != 40 {
 		t.Fatalf("resolved %+v", got)
 	}
 }
@@ -130,8 +171,8 @@ func TestShippedSets(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(sets) < 2 {
-		t.Fatalf("%d sets, want one for ja and one for zh", len(sets))
+	if len(sets) < 3 {
+		t.Fatalf("%d sets, want one each for ja, ru and zh", len(sets))
 	}
 	languages := map[string]bool{}
 	for _, s := range sets {
@@ -147,7 +188,7 @@ func TestShippedSets(t *testing.T) {
 			t.Errorf("%s: the attribution does not say the set was reviewed by agents: %q", s.ID, s.Attribution)
 		}
 	}
-	for _, want := range []string{"ja", "zh"} {
+	for _, want := range []string{"ja", "ru", "zh"} {
 		if !languages[want] {
 			t.Errorf("no set for %s", want)
 		}

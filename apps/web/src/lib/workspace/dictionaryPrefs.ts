@@ -115,6 +115,24 @@ export function dictionaryPrefs(ws: Workspace | null | undefined, view?: GlossVi
 	return prefs;
 }
 
+/**
+ * meaningLanguageOf: the workspace's meaning language for a word of `language` (#721): the meaning language of the
+ * first of that language's installed dictionaries in the workspace's dictionary order (Setup's meaning choice writes
+ * that order; without one, the default order puts the interface language's first). Null when none is known.
+ */
+export function meaningLanguageOf(
+	dictionaries: readonly (GlossDictionary & { language: string })[],
+	prefs: Pick<DictionaryPrefs, 'order'>,
+	language: string
+): string | null {
+	const ofLanguage = dictionaries.filter((d) => sameLanguage(d.language, language));
+	const first = orderByDictionary(
+		ofLanguage.map((d) => ({ ...d, dictionaryId: d.id })),
+		prefs.order
+	)[0];
+	return first === undefined ? null : glossLanguageOf(first);
+}
+
 /** dictionaryLabel: one's own name for a dictionary, else the pack's. */
 export function dictionaryLabel(prefs: DictionaryPrefs, id: number, packName: string): string {
 	return prefs.names.get(id) ?? packName;

@@ -188,6 +188,14 @@ jobs:
             --version "$version" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
+      # The committed theme decks (ru-decks, #726) name ru-words keys: a build whose words lack one stops here, and a
+      # decks.json that differs from theme-decks.json fails too.
+      - name: Check ru-decks against ru-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/russianpacks decks --words "$RUNNER_TEMP/packs/ru-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/ru-decks/decks.json
       # OpenRussian's levels export is a release asset (owner, 2026-12-21), not in git. Until it is uploaded the other packs
       # still build: ru-levels is then left out, with a warning. A file that does not match the pin stops the build.
       - name: Download OpenRussian's levels export (the pinned release asset)

@@ -18,8 +18,11 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * agreement is taken as the current one: acção is ação).
  */
 export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
-/** Where a noun's gender comes from for the gender aids: `article` (German's article reading), or none. */
-export type GenderAid = 'article' | '';
+/**
+ * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
+ * `grammar` attr, Russian, #721), or none.
+ */
+export type GenderAid = 'article' | 'grammar' | '';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -50,7 +53,40 @@ export interface LanguageProfile {
 	translation: boolean;
 	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
 	compounds: boolean;
+	/**
+	 * The object pronouns a clitic rule can take off a verb joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo),
+	 * each with the part of speech of its dictionary entry; the server's lookup lists, after the verb, the pronoun each
+	 * rule's reason names. Empty elsewhere.
+	 */
+	clitics: Readonly<Record<string, string>>;
 }
+
+/** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
+const PT_CLITICS: Readonly<Record<string, string>> = {
+	me: 'pronoun',
+	te: 'pronoun',
+	se: 'pronoun',
+	nos: 'pronoun',
+	vos: 'pronoun',
+	lhe: 'pronoun',
+	lhes: 'pronoun',
+	o: 'pronoun',
+	a: 'pronoun',
+	os: 'pronoun',
+	as: 'pronoun',
+	mo: 'contraction',
+	ma: 'contraction',
+	mos: 'contraction',
+	mas: 'contraction',
+	to: 'contraction',
+	ta: 'contraction',
+	tos: 'contraction',
+	tas: 'contraction',
+	lho: 'contraction',
+	lha: 'contraction',
+	lhos: 'contraction',
+	lhas: 'contraction'
+};
 
 const ALL_PRACTICE: readonly PracticeMode[] = ['decks', 'levels', 'characterMap'];
 const PLAIN_KINDS: readonly StudyCardKind[] = [
@@ -94,7 +130,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ja',
@@ -113,7 +150,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'es',
@@ -132,7 +170,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'de',
@@ -151,7 +190,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: 'article',
 		wordCounts: true,
 		translation: true,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ko',
@@ -170,7 +210,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'ru',
@@ -186,10 +227,11 @@ export const PROFILES: readonly LanguageProfile[] = [
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['cyrillic'],
 		folding: ['stress', 'yo'],
-		genderAid: '',
+		genderAid: 'grammar',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	},
 	{
 		code: 'pt',
@@ -208,7 +250,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: false
+		compounds: false,
+		clitics: PT_CLITICS
 	},
 	{
 		code: '*',
@@ -227,7 +270,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		genderAid: '',
 		wordCounts: false,
 		translation: false,
-		compounds: true
+		compounds: true,
+		clitics: {}
 	}
 ];
 

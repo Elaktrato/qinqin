@@ -21,6 +21,7 @@
 import type { PushResult } from '#lib/sync/push.ts';
 import { skippedOf } from '#lib/sync/push.ts';
 import { t } from '#lib/i18n/index.ts';
+import { STUDY_SETTLE_MS } from './cache';
 import type { StudyState } from './data';
 import { isPermanentFailure } from './events';
 import type { RowItem } from './outbox';
@@ -31,7 +32,7 @@ import { identityOf, studyKey, type StudyRow } from './rows';
 export const REMERGES = 3;
 
 /** How long after a moment a pull must start to see every row the server wrote before that moment. */
-export const SETTLE_MS = 1_000;
+export const SETTLE_MS = STUDY_SETTLE_MS;
 
 /**
  * readDue: whether a decision needs a new pull (contract `reads`). `readAt` is when the workspace's last pull of this

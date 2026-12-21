@@ -1,11 +1,13 @@
 // Gender colours (#429): a German noun is drawn in the colour of its grammatical gender, der, die or das, read from
-// its dictionary's article line (`das Haus, die Häuser`; dewiktionary-hr's `article` reading). Colour is never the
-// only cue: each gender also has its own underline (solid, dashed, dotted) and its name for screen readers and as a
+// its dictionary's article line (`das Haus, die Häuser`; dewiktionary-hr's `article` reading); a Russian noun (#721)
+// in the same three colours, masculine, feminine and neuter, read from its entry's `grammar` attr (ru-words). Colour is
+// never the only cue: each gender also has its own underline (solid, dashed, dotted) and its name for screen readers and as a
 // tooltip. The colours start from the Okabe-Ito set, as the tone colours do, made readable on the theme's panel
 // (aids/tones.ts readableOn). Contract: docs/contracts/aids/README.md, "Gender colours".
 
 import { t } from '#lib/i18n/index.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
+import { wordGrammarOf, type WordGender } from '#lib/entry/wordGrammar.ts';
 import type { ThemeColors } from '#lib/theme/types.ts';
 import { readableOn } from './tones';
 
@@ -33,18 +35,45 @@ export function articlesOf(line: string): Article[] {
 		.filter((a): a is Article => (ARTICLES as readonly string[]).includes(a));
 }
 
+/** The colour slot of a gender a `grammar` attr names: masculine, feminine and neuter take der's, die's and das's. */
+const GRAMMAR_SLOT: Partial<Record<WordGender, Article>> = { m: 'der', f: 'die', n: 'das' };
+
 /**
- * genderOf: the one gender a noun is coloured by, or null (a language whose gender aid is not the article line, no
- * article line, or two genders: der/die See).
+ * genderOf: the one gender a noun is coloured by, or null. German (`article`): the article line's one article (none
+ * without the line, or with two genders: der/die See). Russian (`grammar`, #721): the gender of a noun's `grammar` attr
+ * (none for common gender, a plural-only noun, whose gender a learner never sees, or another part of speech).
  */
-export function genderOf(language: string, readings: readonly { type: string; value: string }[]): Article | null {
-	if (profileOf(language).genderAid !== 'article') return null;
+export function genderOf(
+	language: string,
+	readings: readonly { type: string; value: string }[],
+	attrs?: Readonly<Record<string, string>>
+): Article | null {
+	const aid = profileOf(language).genderAid;
+	if (aid === 'grammar') {
+		const grammar = wordGrammarOf(attrs);
+		if (grammar === null || grammar.pos !== 'noun' || grammar.number === 'plural-only') return null;
+		return grammar.gender === null ? null : (GRAMMAR_SLOT[grammar.gender] ?? null);
+	}
+	if (aid !== 'article') return null;
 	const articles = nounArticles(readings);
 	return articles.length === 1 ? articles[0] : null;
 }
 
-/** genderName: the gender's name in the interface language ("masculine (der)"), for screen readers and a tooltip. */
-export function genderName(article: Article): string {
+/**
+ * genderName: the gender's name in the interface language, for screen readers and a tooltip: German's with its article
+ * ("masculine (der)"), another language's plain ("masculine", #721).
+ */
+export function genderName(article: Article, language = 'de'): string {
+	if (profileOf(language).genderAid === 'grammar') {
+		switch (article) {
+			case 'der':
+				return t('entry.word.gender.masculine');
+			case 'die':
+				return t('entry.word.gender.feminine');
+			default:
+				return t('entry.word.gender.neuter');
+		}
+	}
 	switch (article) {
 		case 'der':
 			return t('study.aids.gender.masculine');
