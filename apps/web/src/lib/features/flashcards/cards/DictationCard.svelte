@@ -4,6 +4,7 @@
 	// word. Every play before the answer beyond the first one and the free replays counts as a hint. The answer
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { onMount } from 'svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -368,7 +369,9 @@
 				</p>
 			{/if}
 		{/if}
-		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} />
+		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">

@@ -352,6 +352,12 @@ spent the rest are dropped.
   it is the word, spelled another way. The chain length of an inflected match is 1.
 - **Ambiguous forms** list every lemma (стали: сталь, стать); the usual ranking orders them (frequency first, then
   the headword).
+- **Stressed forms** (#719): an inflected match carries `stressed`, the stressed spellings of the forms it named
+  (their fifth column, rows without one left out, and only those that spell the window as written, its case aside:
+  `languages/stress.json` apply), written in the window's case, one per distinct spelling in file order, each with
+  the reason of its forms (ру́ки "nominative plural / accusative plural", руки́ "genitive singular"). Absent when
+  none: an exact match's stress is its entry's reading. The segmenter's `reading` reads them (`segment/README.md`,
+  "Stress").
 
 `/api/lookup`, `/api/segment/at` and `/api/segment` serve a language with a live form index (as they serve one with a
 code pack or a rule table); the add-on's lookups are `/api/lookup`. A segmentation token's `lemma` is its first entry's

@@ -8323,6 +8323,12 @@
 							"$ref": "#/components/schemas/LookupLevel"
 						},
 						"type": "array"
+					},
+					"stressed": {
+						"items": {
+							"$ref": "#/components/schemas/LookupStressed"
+						},
+						"type": "array"
 					}
 				},
 				"required": [
@@ -8395,6 +8401,21 @@
 					"glosses",
 					"xrefs",
 					"glossLanguage"
+				],
+				"type": "object"
+			},
+			"LookupStressed": {
+				"properties": {
+					"text": {
+						"type": "string"
+					},
+					"reason": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"text",
+					"reason"
 				],
 				"type": "object"
 			},

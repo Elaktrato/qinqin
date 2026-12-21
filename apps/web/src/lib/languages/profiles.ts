@@ -292,9 +292,14 @@ export function writingSystemsOf(code: string): readonly string[] {
 
 /**
  * The reading types written in the word itself, not over it (plan ruling 8.4): Russian stress (молоко́). The Reader's
- * Display tab (ruby, its size, the Han fonts) is not theirs; Russian's own display comes with the stress reading (R7).
+ * ruby, its size and the Han fonts are not theirs; they are drawn in the word (#719, lib/components/StressedText).
  */
 const IN_WORD_READINGS: ReadonlySet<string> = new Set(['stress']);
+
+/** isInWordReading: a reading of this type is the word itself with marks (stress), never a row or ruby of its own. */
+export function isInWordReading(type: string): boolean {
+	return IN_WORD_READINGS.has(type.trim().toLowerCase());
+}
 
 /**
  * hasReadings: entries carry a reading system drawn over the text (pinyin, kana), so the reader's Display tab
@@ -302,6 +307,14 @@ const IN_WORD_READINGS: ReadonlySet<string> = new Set(['stress']);
  */
 export function hasReadings(code: string): boolean {
 	return profileOf(code).readings.some((r) => !IN_WORD_READINGS.has(r));
+}
+
+/**
+ * hasInWordReadings: entries carry a reading written in the word (Russian stress, #719): the Reader draws it in the
+ * text by its readings setting, and every screen shows the word with it.
+ */
+export function hasInWordReadings(code: string): boolean {
+	return profileOf(code).readings.some((r) => IN_WORD_READINGS.has(r));
 }
 
 /** folds: the language matches typed answers and search queries with `folding` (#709). */

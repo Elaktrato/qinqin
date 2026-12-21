@@ -3,6 +3,7 @@
 	// word, records it on the device and compares (SpeakPanel). The card is done when a take ends, or with "Grade
 	// without recording" (no microphone never blocks it); then the grade row shows and the meaning sits below the
 	// panel. Self-graded: the advice is never a grade. Recordings stay on the device (cards/README.md "Speaking").
+	import StressedText from '#lib/components/StressedText.svelte';
 	import SpeakPanel from '#lib/speaking/SpeakPanel.svelte';
 	import type { PitchAccentPattern } from '#lib/speaking/japanese.ts';
 	import type { Microphone, MicrophoneState } from '#lib/speaking/microphone.ts';
@@ -96,7 +97,9 @@
 
 <FacePrompt>
 	<section class="front" aria-label={t('flashcards.speaking.front')} data-testid="speaking-front">
-		<p class="fp-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fp-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} />
+		</p>
 		<HintShown {entry} />
 		<SpeakPanel
 			written={entry.written}

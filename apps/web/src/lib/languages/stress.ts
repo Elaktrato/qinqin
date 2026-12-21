@@ -81,3 +81,96 @@ export function foldYo(s: string): string {
 export function foldStressYo(s: string): string {
 	return foldYo(stripStress(s));
 }
+
+/**
+ * stressedVowels: the code-point indices in `text` (NFC) of the letters `stressed` marks with U+0301, when `stressed`
+ * spells `text` once its marks are stripped (letter by letter, case aside; ё and е differ) and `text` has no marks of
+ * its own; else null (docs/contracts/languages/stress.json, apply). A grave, or a composed ѐ, is secondary stress and
+ * gives none.
+ */
+export function stressedVowels(text: string, stressed: string): number[] | null {
+	const t = [...text.normalize('NFC')];
+	if (stripStress(text) !== t.join('')) return null;
+	const plain = [...stripStress(stressed)];
+	if (plain.length !== t.length) return null;
+	for (let i = 0; i < t.length; i++) if (t[i].toLowerCase() !== plain[i].toLowerCase()) return null;
+	const vowels: number[] = [];
+	let i = -1;
+	let cyrillic = false;
+	for (const c of stressed.normalize('NFC')) {
+		if ((c === ACUTE || c === GRAVE) && cyrillic) {
+			if (c === ACUTE && i >= 0 && vowels.at(-1) !== i) vowels.push(i);
+			continue;
+		}
+		i++;
+		if (!isMark(c)) cyrillic = CYRILLIC.test(c);
+	}
+	return i === plain.length - 1 ? vowels : null;
+}
+
+/** applyStress: `text` with the stress marks of `stressed` written in (stressedVowels), NFC; null when they differ. */
+export function applyStress(text: string, stressed: string): string | null {
+	const vowels = stressedVowels(text, stressed);
+	if (vowels === null) return null;
+	const marked = new Set(vowels);
+	return [...text.normalize('NFC')]
+		.map((c, i) => (marked.has(i) ? c + ACUTE : c))
+		.join('')
+		.normalize('NFC');
+}
+
+/** One piece of a text as StressedText draws it: plain letters, or one letter with a stress mark over it. */
+export interface StressPart {
+	text: string;
+	mark: boolean;
+}
+
+/**
+ * stressParts: `text` cut for drawing the marks of `stressed` over it (#719): each marked letter a part of its own;
+ * one plain part when `stressed` gives no mark that fits (stressedVowels). The parts join to `text` (NFC).
+ */
+export function stressParts(text: string, stressed: string | null | undefined): StressPart[] {
+	return stressPartsAt(text, (stressed ? stressedVowels(text, stressed) : null) ?? []);
+}
+
+/**
+ * stressPartsAt: `text` cut at the code-point indices `marks` (stressMarksOf, a sentence's marks shifted to a piece of
+ * it): each such letter a part of its own; an index outside the text, or not a letter, is left out.
+ */
+export function stressPartsAt(text: string, marks: readonly number[]): StressPart[] {
+	const points = [...text.normalize('NFC')];
+	const vowels = [...new Set(marks)]
+		.filter((v) => Number.isInteger(v) && v >= 0 && v < points.length && /^\p{L}$/u.test(points[v]))
+		.sort((a, b) => a - b);
+	if (vowels.length === 0) return [{ text: points.join(''), mark: false }];
+	const parts: StressPart[] = [];
+	let at = 0;
+	for (const v of vowels) {
+		if (v > at) parts.push({ text: points.slice(at, v).join(''), mark: false });
+		parts.push({ text: points[v], mark: true });
+		at = v + 1;
+	}
+	if (at < points.length) parts.push({ text: points.slice(at).join(''), mark: false });
+	return parts;
+}
+
+/**
+ * stressedSpellings: the distinct spellings of `written` with the marks of its stress readings (type `stress`, those
+ * that spell it), in their order. One spelling with a mark is the word's stress; several are variants or homographs
+ * (за́мок and замо́к in one entry), each shown, none drawn in the word.
+ */
+export function stressedSpellings(written: string, readings: readonly { type: string; value?: string }[]): string[] {
+	const out: string[] = [];
+	for (const r of readings) {
+		if (r.type !== 'stress' || !r.value) continue;
+		const s = applyStress(written, r.value);
+		if (s !== null && s !== stripStress(s) && !out.includes(s)) out.push(s);
+	}
+	return out;
+}
+
+/** wordStress: the one stressed spelling of `written` its stress readings give (stressedSpellings), else null. */
+export function wordStress(written: string, readings: readonly { type: string; value?: string }[]): string | null {
+	const all = stressedSpellings(written, readings);
+	return all.length === 1 ? all[0] : null;
+}

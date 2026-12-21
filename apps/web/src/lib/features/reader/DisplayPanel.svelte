@@ -26,6 +26,7 @@
 	let {
 		display,
 		hasBookRuby,
+		stress = false,
 		showAll,
 		onchange,
 		ontoggleAll,
@@ -37,6 +38,11 @@
 		display: ReaderDisplay;
 		/** The open book has ruby of its own. */
 		hasBookRuby: boolean;
+		/**
+		 * The book's language writes its reading in the word (Russian stress, #719): the readings choice is about stress
+		 * marks, and the ruby size and the Han fonts do not apply (unless the book has ruby of its own).
+		 */
+		stress?: boolean;
 		showAll: boolean;
 		onchange: (change: Partial<ReaderDisplay>) => void;
 		ontoggleAll: () => void;
@@ -51,11 +57,11 @@
 
 	const id = $props.id();
 
-	const MODES: { value: ReadingsMode; label: string }[] = [
+	const MODES: { value: ReadingsMode; label: string }[] = $derived([
 		{ value: 'never', label: t('reader.display.never') },
 		{ value: 'always', label: t('reader.display.always') },
-		{ value: 'smart', label: t('reader.display.smart') }
-	];
+		{ value: 'smart', label: stress ? t('reader.display.smartStress') : t('reader.display.smart') }
+	]);
 	const SIZE_NAMES = [
 		t('reader.display.small'),
 		t('reader.display.medium'),
@@ -102,7 +108,7 @@
 		{/if}
 
 		<InlineChoice
-			label={t('reader.display.readings')}
+			label={stress ? t('reader.display.stress') : t('reader.display.readings')}
 			bind:value={() => display.readings, (v) => onchange({ readings: v as ReadingsMode })}
 			options={MODES}
 		/>
@@ -142,7 +148,9 @@
 				/>
 				<p id="{id}-hint" class="hint">
 					{#if display.readings === 'smart'}
-						{t('reader.display.hideReadings', { score: display.smartThreshold })}
+						{stress
+							? t('reader.display.hideStress', { score: display.smartThreshold })
+							: t('reader.display.hideReadings', { score: display.smartThreshold })}
 					{/if}
 					{t('reader.display.markedKnown')}
 					<!-- The character map is a Stats page: no link while Stats is switched off (#295). -->
@@ -153,20 +161,22 @@
 			</div>
 		{/if}
 
-		<InlineChoice
-			label={t('reader.display.rubySize')}
-			bind:value={() => String(display.rubyScale), (v) => onchange({ rubyScale: Number(v) })}
-			options={RUBY_SCALES.map((scale, i) => ({ value: String(scale), label: SIZE_NAMES[i] }))}
-		/>
-
-		<div class="font">
-			<SectionHeading text={t('reader.display.font')} level={3} />
-			<RadioList
-				label={t('reader.display.font')}
-				bind:value={() => display.font, (v) => onchange({ font: v as ReaderFont })}
-				options={FONTS}
+		{#if !stress || hasBookRuby}
+			<InlineChoice
+				label={t('reader.display.rubySize')}
+				bind:value={() => String(display.rubyScale), (v) => onchange({ rubyScale: Number(v) })}
+				options={RUBY_SCALES.map((scale, i) => ({ value: String(scale), label: SIZE_NAMES[i] }))}
 			/>
-		</div>
+
+			<div class="font">
+				<SectionHeading text={t('reader.display.font')} level={3} />
+				<RadioList
+					label={t('reader.display.font')}
+					bind:value={() => display.font, (v) => onchange({ font: v as ReaderFont })}
+					options={FONTS}
+				/>
+			</div>
+		{/if}
 
 		{#if writing}
 			<div class="writing">

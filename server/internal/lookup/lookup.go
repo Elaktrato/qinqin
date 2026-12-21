@@ -138,6 +138,12 @@ type Result struct {
 	// Stem is the compound stem the entry matched (勉強 for 勉強した,
 	// lemma 勉強する); empty otherwise. Not part of the lookup wire format.
 	Stem string
+	// Stressed are the matched forms' stressed spellings when the form
+	// index gives them (#719): one per distinct spelling, in the index's
+	// order, written in the case of Matched, each with the reason of its
+	// forms (ру́ки nominative plural / accusative plural, руки́ genitive
+	// singular). Empty for an exact match: the entry's reading is its stress.
+	Stressed []StressedForm
 	// WeakReading is the kana fit key's weak match (see rank.go): matched
 	// through a reading not as written, or of a word usually written in
 	// kanji. Not part of the lookup wire format.
@@ -182,6 +188,14 @@ type probe struct {
 	// contraction's parts, a clitic pronoun; forms.go): it ranks after the
 	// word's own entries and is no result without one.
 	part bool
+	// stressed: a form index probe's stressed spellings (Result.Stressed).
+	stressed []StressedForm
+}
+
+// StressedForm is one stressed spelling of a matched form and the reason
+// naming the forms spelled so (lemmaforms.Reason).
+type StressedForm struct {
+	Text, Reason string
 }
 
 // compoundKey is a compound stem probe of one prefix length.
@@ -535,6 +549,7 @@ func result(language string, m *match, freqs []Frequency, names map[int64]string
 		Lemma:       m.probe.form,
 		ViaReading:  m.reading >= 0,
 		WeakReading: weakReading(m),
+		Stressed:    m.probe.stressed,
 	}
 	if m.probe.term != m.probe.form {
 		r.Stem = m.probe.term

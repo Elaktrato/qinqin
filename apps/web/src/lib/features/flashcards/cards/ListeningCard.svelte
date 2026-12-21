@@ -4,6 +4,7 @@
 	// reading, the meaning and the words that sound the same. Without any sound the card says so and offers Skip.
 	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
 	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
+	import StressedText from '#lib/components/StressedText.svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import ReadingText from '#lib/components/ReadingText.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -172,7 +173,9 @@
 
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
-		<p class="fa-word" lang={studyLang(entry.language)}>{faces.written}</p>
+		<p class="fa-word" lang={studyLang(entry.language)}>
+			<StressedText text={faces.written} stressed={faces.stressed} />
+		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
 			<div class="fa-readings">
