@@ -1,5 +1,14 @@
 # Review record: German interface catalogue (de, #144)
 
+## Chip „diskriminierend“ for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
+zeigen“ and before a search result's meaning), read by two native-German reviewer agents (R1, R2; `claude -p --effort
+high`, no tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: Duden's label
+for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
+abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
+must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
+
 ## Grammar topic „Aussprache“ (2026-12-20, #738)
 1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
 Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort

@@ -3,6 +3,9 @@
     {"written": "ещё", "kind": "word", "readings": [{"type": "stress", "value": "ещё"}], "glosses": ["still; yet"]},
     {"written": "молоко", "kind": "word", "readings": [{"type": "stress", "value": "молоко́"}], "glosses": ["milk"]},
     {"written": "книга", "kind": "word", "readings": [{"type": "stress", "value": "кни́га"}], "glosses": ["book"]},
-    {"written": "дом", "kind": "word", "readings": [{"type": "stress", "value": "дом"}], "glosses": ["house"]}
+    {"written": "дом", "kind": "word", "readings": [{"type": "stress", "value": "дом"}], "glosses": ["house"]},
+    {"written": "кончать", "key": "конча́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "конча́ть"}], "glosses": ["to finish, to end"]},
+    {"written": "кончать", "key": "конча́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "конча́ть"}], "glosses": ["(vulgar, slang) to come, to cum"]},
+    {"written": "приходить", "key": "приходи́ть|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "приходи́ть"}], "glosses": ["to come, to arrive"]}
   ]
 }

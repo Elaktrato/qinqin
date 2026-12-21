@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Rude meanings: German labels, slurs, slang in place, search ranks them last (contract 240)
+
+- **Sense display rule** (`senses/display.json` version 2, `senses/README.md` "Marks", #789): a new mark `slur`,
+  the strongest (`slur`, `vulg`, `derog`). Labels are read from the notes at a gloss's start or end only, by word, in
+  English and German (new member `labelWords`: slur, vulg and derog words, words that are no labels, qualifiers,
+  negations, diminutives, euphemisms): "(vulgär)", "(obscene)", "(ethnic slur)", "(abwertend)" now fold; "(sometimes
+  derog.)", "(non-derogatory)", "(pejorative, diminutive)" and a note in the middle of a gloss do not. A label decides
+  over the explicit words ("obscene" left them); a euphemism keeps them off. New member `glossMarks`: the label audit,
+  one gloss and the mark it gives per line.
+- **Slang is a normal meaning** (owner, 2026-12-21): a gloss noted "(slang)" stays in its unit, in place, unfolded;
+  a JMdict `sl`, `net-sl` or `m-sl` sense stays in place too, its unit marked `sl` (a chip), never folded, and it may
+  be a list's one gloss. Before, both were sensitive, folded and last. `sl` is no longer a sensitive mark. German
+  "derb" and "salopp" are register labels like it.
+- **The fold names what it hides**: a card's "Show n more meanings" and the popup's "Show more senses" add the
+  strongest mark of the folded units ("· vulgar").
+- **Search from a meaning** (`dictionary/search.json` version 2, new member `searchMeaning`; `offline/search.json`
+  version 2): `GET /api/search` and the device's search rank the gloss hits found only by rude meanings after the
+  others, with a new hit member `mark` (`slur`, `vulg` or `derog`) and, as `glosses`, the rude glosses that matched. A
+  case hit in `offline/search.json` may be `[entryId, source, mark]`.
+
 ## Russian word forms: form index packs and lemmas of inflected words (contract 234)
 
 - **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:

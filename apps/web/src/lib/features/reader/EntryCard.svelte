@@ -33,7 +33,7 @@
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
-	import { markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
+	import { foldedMark, markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
 	import RichInfo from '#lib/entry/RichInfo.svelte';
 	import EntryPitch from '#lib/aids/EntryPitch.svelte';
@@ -149,10 +149,12 @@
 	}
 	const senses = $derived(revealed ? allSenses : partition.shown);
 	// The top dictionary's senses first, at most three; the lower dictionaries in the person's order behind "more"
-	// (#503). Slang, vulgar and derogatory senses come last and never show before "more" (#345, docs/contracts/senses).
+	// (#503). Vulgar and derogatory senses come last and never show before "more" (#345, #789, docs/contracts/senses).
 	let steps = $state(0);
 	const visible = $derived(visibleCount(senses.length, firstVisible(senses), steps * SENSES_VISIBLE));
 	const more = $derived(senses.length - visible);
+	// "More" names the strongest mark of the folded senses it hides (#789: "Show 2 more senses · vulgar").
+	const hiddenMark = $derived(foldedMark(senses.slice(visible)));
 	const shown = $derived(senses.slice(0, visible));
 </script>
 
@@ -243,7 +245,7 @@
 		</ol>
 		{#if more > 0}
 			<button type="button" class="more" onclick={() => (steps += 1)}>
-				{moreLabel(more, 'sense')}
+				{moreLabel(more, 'sense')}{#if hiddenMark}{' · '}{markLabel(hiddenMark)}{/if}
 			</button>
 		{/if}
 		{#if partition.allHidden}
