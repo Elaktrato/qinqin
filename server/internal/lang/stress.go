@@ -88,7 +88,9 @@ func markWord(b *strings.Builder, word []rune) {
 func StripStress(s string) string {
 	var b strings.Builder
 	base := rune(-1)
-	for _, r := range norm.NFD.String(s) {
+	// Invalid UTF-8 first becomes U+FFFD: NFD leaves the text after an invalid byte as it is, so a letter there would
+	// keep its composed stress mark (Ѐ) until a second call.
+	for _, r := range norm.NFD.String(strings.ToValidUTF8(s, "\uFFFD")) {
 		if r == acute || r == grave {
 			if base >= 0 && unicode.Is(unicode.Cyrillic, base) {
 				continue
@@ -123,4 +125,68 @@ func FoldPlain(language, s string) string {
 		s = foldYo(s)
 	}
 	return s
+}
+
+// ApplyStress writes the stress marks of stressed into text, which spells
+// the same word or words without them (docs/contracts/languages/stress.json,
+// apply; #719): the letters must be equal rune by rune once stressed's marks
+// are stripped and both are lower-cased, so the case of text stays (Стали
+// takes ста́ли's mark as Ста́ли), but ё and е differ. Only U+0301 marks are
+// written (a grave, or a composed ѐ, is secondary stress). It reports false
+// when they do not spell the same, or text has stress marks of its own.
+func ApplyStress(text, stressed string) (string, bool) {
+	vowels, ok := StressedVowels(text, stressed)
+	if !ok {
+		return "", false
+	}
+	runes := []rune(norm.NFC.String(text))
+	var b strings.Builder
+	k := 0
+	for i, r := range runes {
+		b.WriteRune(r)
+		if k < len(vowels) && vowels[k] == i {
+			b.WriteRune(acute)
+			k++
+		}
+	}
+	return norm.NFC.String(b.String()), true
+}
+
+// StressedVowels is ApplyStress's answer as the code-point indices in text
+// (NFC) of the letters stressed marks, in order.
+func StressedVowels(text, stressed string) ([]int, bool) {
+	t := []rune(norm.NFC.String(text))
+	if StripStress(text) != string(t) {
+		return nil, false
+	}
+	plain := []rune(StripStress(stressed))
+	if len(plain) != len(t) {
+		return nil, false
+	}
+	for i := range t {
+		if unicode.ToLower(t[i]) != unicode.ToLower(plain[i]) {
+			return nil, false
+		}
+	}
+	vowels := []int{}
+	i := -1           // the index in plain of the last rune kept
+	cyrillic := false // whether the last letter (not a mark) is Cyrillic
+	for _, r := range norm.NFC.String(stressed) {
+		switch {
+		case (r == acute || r == grave) && cyrillic:
+			// a stress mark: StripStress drops it
+			if r == acute && i >= 0 && (len(vowels) == 0 || vowels[len(vowels)-1] != i) {
+				vowels = append(vowels, i)
+			}
+		default:
+			i++
+			if !unicode.Is(unicode.Mn, r) {
+				cyrillic = unicode.Is(unicode.Cyrillic, r)
+			}
+		}
+	}
+	if i != len(plain)-1 {
+		return nil, false
+	}
+	return vowels, true
 }

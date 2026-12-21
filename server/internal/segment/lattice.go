@@ -160,7 +160,7 @@ func (s Service) edgeOf(results []lookup.Result, surface string, offset int, r *
 	if f := slices.IndexFunc(own, func(res lookup.Result) bool { return r.isFunction(res) }); f >= 0 {
 		head = own[f]
 		own = append([]lookup.Result{head}, slices.Delete(slices.Clone(own), f, f+1)...)
-		m := s.matchOf(own, surface, offset)
+		m := s.matchOf("", own, surface, offset)
 		m.Function = true
 		if s.WithReadings {
 			if rd := r.FunctionReadings[head.Lemma]; rd != "" {
@@ -196,7 +196,7 @@ func (s Service) edgeOf(results []lookup.Result, surface string, offset int, r *
 			cost += r.Costs.Unlisted
 		}
 	}
-	m := s.matchOf(own, surface, offset)
+	m := s.matchOf("", own, surface, offset)
 	if s.WithReadings && (len(r.Readings) > 0 || len(r.FunctionReadings) > 0) {
 		if rd := r.readingOf(head); rd != nil {
 			m.Reading = rd
