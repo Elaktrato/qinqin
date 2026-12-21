@@ -325,7 +325,8 @@ language whose packs follow two rules from the start (owner, 2026-12-20):
 - **Shared data in language-only packs.** What every meaning language uses (the bare and stressed headword, part of
   speech, gender, animacy, aspect and partner, the inflection tables, the form index, frequency, levels) is in `ru-*`
   packs that carry no meanings: `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`. No
-  meaning pack repeats it; the meaning packs attach to these words by form and stressed reading.
+  meaning pack repeats it; the meaning packs attach to these words by form and stressed reading, and the sentence
+  packs file their sentences under them by the `ru-words` entry key.
 
 Manifests: every Russian pack states `"language": "ru"`. A language-only pack has no `glossLanguage`, and neither has
 an English one (English is the default); a German one states `"glossLanguage": "de"`. The licence keeps the source's:

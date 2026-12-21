@@ -1,0 +1,62 @@
+# Listed forms that count for another word than as written (P5a, #737; REVIEW.md): spellings the 1990 agreement
+# changed that lang.CurrentSpellings does not catch (dropped accents and hyphens; the silent c and p it does), old
+# Brazilian spellings of words Portugal writes otherwise, clipped forms and abbreviations, subtitle misspellings. One
+# line each: the form as FrequencyWords writes it, a tab, the pt-words key or headword it counts for (or a form of
+# one: doutora reaches doutor), a tab, the reason. Decided by the teacher review's adjudicator, round 1 (2026-12-20);
+# never pôde, pôr, vêm, cor-de-rosa, facto, contacto, secção, which are today's spellings.
+nao	não	missing tilde
+näo	não	encoding error
+pára	parar	AO1990 dropped accent
+vêem	ver	AO1990: veem
+dêem	dar	AO1990: deem
+lêem	ler	AO1990: leem
+crêem	crer	AO1990: creem
+vôo	voo	AO1990 dropped accent
+vôos	voo	AO1990 dropped accent
+enjôo	enjoo	AO1990 dropped accent
+abençôo	abençoar	AO1990 dropped accent
+pêlo	pelo	noun "hair"; AO1990 dropped accent
+pêlos	pelo	noun "hair"; AO1990 dropped accent
+pêra	pera	AO1990 dropped accent
+pêras	pera	AO1990 dropped accent
+pólo	polo	AO1990 dropped accent
+pólos	polo	AO1990 dropped accent
+jóia	joia	AO1990 dropped accent
+jóias	joia	AO1990 dropped accent
+bóia	boia	AO1990 dropped accent
+heróico	heroico	AO1990 dropped accent
+heróica	heroico	AO1990 dropped accent
+idéia	ideia	old Brazilian spelling
+idéias	ideia	old Brazilian spelling
+estréia	estreia	old Brazilian spelling
+platéia	plateia	old Brazilian spelling
+assembléia	assembleia	old Brazilian spelling
+européia	europeu	old Brazilian spelling (pt-PT europeia)
+geléia	geleia	old Brazilian spelling
+apóio	apoiar	old Brazilian spelling
+tranqüilo	tranquilo	trema abolished
+freqüência	frequência	trema abolished
+agüentar	aguentar	trema abolished
+agüento	aguentar	trema abolished
+cinqüenta	cinquenta	trema abolished
+conseqüência	consequência	trema abolished
+lingüiça	linguiça	trema abolished
+hei-de	haver	AO1990 dropped hyphen
+há-de	haver	AO1990 dropped hyphen
+hás-de	haver	AO1990 dropped hyphen
+hão-de	haver	AO1990 dropped hyphen
+fim-de-semana	fim de semana	AO1990 dropped hyphens
+casa-de-banho	casa de banho	AO1990 dropped hyphens
+dia-a-dia	dia a dia	AO1990 dropped hyphens
+auto-estrada	autoestrada	AO1990 welded
+pára-quedas	paraquedas	AO1990 welded, no accent
+pára-choques	para-choques	AO1990 dropped accent, hyphen stays
+sr.	senhor	standard abbreviation
+sra.	senhora	standard abbreviation
+dr.	doutor	standard abbreviation
+dra.	doutora	standard abbreviation; build falls back to doutor if needed
+pra	para	clipped para (pt-PT p'ra, Brazilian pra)
+pro	para	clipped "para o"
+tá	estar	clipped "está", everyday pt-PT speech
+tô	estar	clipped "estou" (pt-PT 'tou)
+registro	registo	Brazilian spelling of the same word

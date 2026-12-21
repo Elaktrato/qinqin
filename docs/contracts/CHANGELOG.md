@@ -27,6 +27,12 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
   contra-regra, pára-quedas).
 
+## Portuguese Top decks: words of a variety not taught stay out (contract 238)
+
+- **Starter decks** (`frequency/starter-variety.json`, new; `frequency/README.md`, "Variety"; #737): the Top 500/1000/2000
+  decks skip a word whose entry attr `variety` is `BR` (Brazilian only) or `pre1990` (a spelling from before the 1990
+  agreement), as an unresolved row; frequency ranks and the new-card order are unchanged.
+
 ## Portuguese words: tables, grammar and variety attrs (contract 237)
 
 - **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,

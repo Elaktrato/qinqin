@@ -46,6 +46,14 @@
 //
 //	go run ./tools/russianpacks frequency --words <dir>/ru-words --list ru_full.txt --version <version> --out <dir>
 //
+// levels (R5b, #718; levels.go) reads the ru-words pack build wrote and
+// OpenRussian's levels and rank export (the release asset levels-pin.json
+// pins, checked against its size and SHA-256) and writes ru-levels, the
+// A1–C2 level decks ("OpenRussian levels (not official ТРКИ levels)"), with
+// the teacher review's placements from levels-overrides.tsv:
+//
+//	go run ./tools/russianpacks levels --words <dir>/ru-words --openrussian-words <words-levels.csv> --version <version> --out <dir>
+//
 // build lists first, among words of one written form, the one
 // homograph-order.tsv names (the word a learner means: стать the verb), so
 // that rows naming only the form resolve to it (homographs.go).
@@ -87,8 +95,10 @@ func run(args []string, out io.Writer) error {
 		return runForms(rest, out)
 	case "frequency":
 		return runFrequency(rest, out)
+	case "levels":
+		return runLevels(rest, out)
 	default:
-		return fmt.Errorf("unknown command %q\n%s\n%s", cmd, usage, frequencyUsage)
+		return fmt.Errorf("unknown command %q\n%s\n%s\n%s", cmd, usage, frequencyUsage, levelsUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)
