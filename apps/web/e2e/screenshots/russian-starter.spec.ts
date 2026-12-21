@@ -1,11 +1,13 @@
 // Screenshot baselines of Starter mode in a Russian workspace (#724): the first Starter card of the Russian set, its
 // front at stage 1 (the picture and the word with its stress mark), in qinqin Day and Night at phone and desktop
 // width. Compared with e2e/screenshots/baselines/<theme>/ru-starter-card.<width>.png, on a server that also holds two
-// keyed words of the set and a small images pack for them (e2e/fixtures/russian-starter). Deterministic as
-// baselines.spec.ts (baseline.ts).
+// keyed words of the set and a small images pack for them (e2e/fixtures/russian-starter) and the committed Cyrillic
+// sans (pt-sans). Deterministic as baselines.spec.ts (baseline.ts).
 
+import { cpSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
-import { fixtureRussianStarter } from '../support/build';
+import { fixtureRussianStarter, repoRoot, scratchDir } from '../support/build';
 import { expect, seedRandom, type Learner } from '../support/fixtures';
 import { startServer, type RunningServer } from '../support/server';
 import { MAIN, NOW, SEED, WIDTHS, test as base, useTheme, type Theme, type Width } from './baseline';
@@ -13,10 +15,16 @@ import { MAIN, NOW, SEED, WIDTHS, test as base, useTheme, type Theme, type Width
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
+			// The committed Cyrillic sans (PT Sans, #713) beside the fixture packs, so the Russian word and its stress mark
+			// are drawn in the app's own face, never in a system font that differs between machines.
+			const packs = join(scratchDir('qinqin-e2e-russian-starter-'), 'packs');
+			mkdirSync(packs, { recursive: true });
+			cpSync(join(repoRoot, 'plugins/data/pt-sans'), join(packs, 'pt-sans'), { recursive: true });
+			cpSync(fixtureRussianStarter, packs, { recursive: true });
 			const server = await startServer(
 				workerInfo.project.outputDir,
 				`ru-starter-shots-w${workerInfo.workerIndex}`,
-				{ seed: fixtureRussianStarter }
+				{ seed: packs }
 			);
 			await use(server);
 			await server.stop();
