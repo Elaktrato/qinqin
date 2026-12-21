@@ -11,7 +11,9 @@ name: russian-packs
 # ru-words-wiktionary and OpenCorpora's dictionary, downloaded here with its downloads page (the licence statement as read
 # at pin time: OpenCorpora is joined only when it reads CC BY-SA 3.0, ruling R0.2 in docs/sources.md) and the CC BY-SA
 # 3.0 legal code for the pack's LICENSE; the dictionary's size, SHA-256 and revision go into the summary, the report and
-# the pack's ATTRIBUTION.md. It uploads the pack folders, the report and the release zips as workflow artifacts, with the report
+# the pack's ATTRIBUTION.md. And ru-frequency (#715: Hermit Dave's FrequencyWords list for Russian, downloaded at the commit
+# server/tools/russianpacks/frequency-pin.json names and checked against its size and SHA-256, its counts grouped by the
+# words and tables of ru-words and ru-words-wiktionary). It uploads the pack folders, the report and the release zips as workflow artifacts, with the report
 # and the pin lines in the job summary. Nothing is published or committed: a
 # maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull
 # request runs it when labelled `russian-packs`.
@@ -158,6 +160,26 @@ jobs:
             --opencorpora "$oc/dict.opcorpora.xml.bz2" --opencorpora-statement "$oc/statement.html" --by-sa-3 "$oc/by-sa-3.0.txt"
           mv "$RUNNER_TEMP/packs/REPORT-forms.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-forms.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Download FrequencyWords' Russian list at the pinned commit
+        run: |
+          set -euo pipefail
+          pin=server/tools/russianpacks/frequency-pin.json
+          url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$(jq -r .commit "$pin")/$(jq -r .path "$pin")"
+          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$RUNNER_TEMP/ru_full.txt" "$url"
+          printf -- '- %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$RUNNER_TEMP/ru_full.txt")" "$(sha256sum "$RUNNER_TEMP/ru_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Build ru-frequency
+        working-directory: server
+        run: |
+          set -euo pipefail
+          # The version names the list's commit and the tool's (stoplist's) last commit.
+          version="FrequencyWords@$(jq -r .commit tools/russianpacks/frequency-pin.json | cut -c1-7)+qinqin@$(git log -1 --format=%h -- tools/russianpacks)"
+          # ru-words-wiktionary's words (#717) count too, when the build wrote it.
+          words=(--words "$RUNNER_TEMP/packs/ru-words")
+          if [ -d "$RUNNER_TEMP/packs/ru-words-wiktionary" ]; then words+=(--words "$RUNNER_TEMP/packs/ru-words-wiktionary"); fi
+          go run ./tools/russianpacks frequency "${words[@]}" --list "$RUNNER_TEMP/ru_full.txt" \
+            --version "$version" --out "$RUNNER_TEMP/packs"
+          mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
@@ -165,7 +187,7 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in ru-words openrussian-en openrussian-de ru-words-wiktionary enwiktionary-ru-en dewiktionary-ru-de ru-forms; do
+          for id in ru-words openrussian-en openrussian-de ru-words-wiktionary enwiktionary-ru-en dewiktionary-ru-de ru-forms ru-frequency; do
             # A Wiktionary meaning pack with no line is not written.
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
