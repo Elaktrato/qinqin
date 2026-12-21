@@ -29,6 +29,9 @@ export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
 export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
+/** The words and levels the Russian course spec fills ru-course from (#725). */
+export const fixtureRussianCourse = resolve(here, '..', 'fixtures', 'russian-course');
+
 /** Keyed Russian words and a deck pack of two theme decks only the theme decks specs install (#726). */
 export const fixtureRussianDecks = resolve(here, '..', 'fixtures', 'russian-decks');
 

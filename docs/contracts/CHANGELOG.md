@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The Russian course: stressed texts, words left out, grammar in German (contract 247)
+
+- **Stressed texts and examples** (`courses/pack.json`, `courses/fill.json`, `courses/README.md` "The pack", #725): a
+  unit text may carry `titleReading` and `reading`, its title and body with stress marks (U+0301), in a language that
+  writes its stress in the word (Russian) only; stripping the marks gives the title and body back exactly. There, an
+  example's `reading` (and a sentence to build's) is its text with stress marks. The fill serves them with the text; a
+  client draws the marks over the text and shows no reading line or ruby for them.
+- **Words left out of the fill** (`skip`): written forms of level-list words that are no candidates (≈ B1 of
+  `ru-levels` is a frequency band); not unplaced, not counted.
+- **Grammar in another explanation language** (`grammarLanguages`: pack id → language → pack id): a grammar lesson of
+  such a pack carries `in` (`{language: {point, available}}`), the same lesson in each language's pack; a client shows
+  the one of its interface language when it is installed, else the lesson as named.
+
 ## Theme decks: deck packs under Ready-made decks (contract 246)
 
 - **A new pack type `decks`** (format `decks-json`; `packages/pack-types.json` gains the row, after `lemma-forms`;

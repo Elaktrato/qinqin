@@ -12,6 +12,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"qinqin/internal/lang"
 	"qinqin/internal/topics"
 )
 
@@ -39,6 +40,8 @@ const (
 	maxTiles       = 12
 	maxLineBytes   = 400
 	maxTaiwan      = 2000
+	maxSkip        = 2000
+	maxAlternates  = 8
 	defaultUnit    = 80
 	defaultSection = 75
 )
@@ -72,6 +75,12 @@ type Course struct {
 	// Taiwan gives a word's Taiwan reading where it differs from the dictionary's mainland one and the dictionary
 	// does not say it (a Chinese course only): dictionary key → pinyin, as "xīng qí".
 	Taiwan map[string]string `json:"taiwan,omitempty"`
+	// Skip names words of the level list the fill leaves out (a level that is a frequency band, #725): their written
+	// forms, as a level list names them.
+	Skip []string `json:"skip,omitempty"`
+	// GrammarLanguages names, per grammar pack the units' points name, the same lessons in another explanation
+	// language: pack id → language code → pack id (ru-grammar → de → ru-grammar-de, #725).
+	GrammarLanguages map[string]map[string]string `json:"grammarLanguages,omitempty"`
 }
 
 // Levels names where the words come from: the levels pack (Scheme, a pack id) and, when it is not installed, the
@@ -177,11 +186,15 @@ type BuildItem struct {
 // HasTest reports whether a unit test closes the unit.
 func (u Unit) HasTest() bool { return u.Test == nil || *u.Test }
 
-// Text is a unit's reading text, in the course's language, with optional translations.
+// Text is a unit's reading text, in the course's language, with optional translations. In a language that writes its
+// stress in the word (Russian), TitleReading and Reading are the title and the body with stress marks (U+0301), as a
+// grammar example's reading (#725).
 type Text struct {
-	Title       string `json:"title"`
-	Body        string `json:"body"`
-	Translation Title  `json:"translation,omitempty"`
+	Title        string `json:"title"`
+	TitleReading string `json:"titleReading,omitempty"`
+	Body         string `json:"body"`
+	Reading      string `json:"reading,omitempty"`
+	Translation  Title  `json:"translation,omitempty"`
 }
 
 // Parse decodes and checks a course.json. Every refusal names what is wrong ("course: …").
@@ -229,6 +242,12 @@ func (c *Course) check() error {
 	if err := c.checkTaiwan(); err != nil {
 		return err
 	}
+	if err := c.checkSkip(); err != nil {
+		return err
+	}
+	if err := c.checkGrammarLanguages(); err != nil {
+		return err
+	}
 	if len(c.Sections) == 0 {
 		return errors.New("no sections")
 	}
@@ -266,6 +285,9 @@ func (c *Course) check() error {
 				return fmt.Errorf("unit %s: %w", u.ID, err)
 			}
 			if err := u.checkReadings(c.Language); err != nil {
+				return fmt.Errorf("unit %s: %w", u.ID, err)
+			}
+			if err := u.checkStress(c.Language); err != nil {
 				return fmt.Errorf("unit %s: %w", u.ID, err)
 			}
 		}
@@ -578,6 +600,81 @@ func (c *Course) checkTaiwan() error {
 		}
 		if checkLine(v, false) != nil || bopomofoOf(v, c.Language) == "" {
 			return fmt.Errorf("taiwan: the reading %q of %s is not pinyin", v, k)
+		}
+	}
+	return nil
+}
+
+// checkStress: a stressed title or text is for a language that writes its stress in the word (the profile's stress
+// reading); there, a text's readings and every example's reading are the text with stress marks: stripping the marks
+// gives it back exactly (#725, as ru-grammar's examples, ruling R14.1).
+func (u Unit) checkStress(language string) error {
+	stress := lang.ProfileOf(language).StressReading()
+	if u.Text != nil && (u.Text.Reading != "" || u.Text.TitleReading != "") {
+		if !stress {
+			return fmt.Errorf("a stressed text is for a language that writes its stress in the word, not %s", language)
+		}
+		if u.Text.Reading != "" && (len(u.Text.Reading) > 2*maxTextBytes || lang.StripStress(u.Text.Reading) != u.Text.Body) {
+			return errors.New("the text's reading is not the body with stress marks")
+		}
+		if u.Text.TitleReading != "" && (len(u.Text.TitleReading) > 2*maxTitleBytes || lang.StripStress(u.Text.TitleReading) != u.Text.Title) {
+			return errors.New("the text's title reading is not the title with stress marks")
+		}
+	}
+	if !stress {
+		return nil
+	}
+	for _, n := range u.Notes {
+		for i, p := range n.Pages {
+			for j, e := range p.Examples {
+				if e.Reading != "" && lang.StripStress(e.Reading) != e.Text {
+					return fmt.Errorf("note %s, page %d, example %d: the reading %q is not the example with stress marks", n.ID, i+1, j+1, e.Reading)
+				}
+			}
+		}
+	}
+	for i, b := range u.Build {
+		if b.Reading != "" && lang.StripStress(b.Reading) != strings.Join(b.Tiles, " ") {
+			return fmt.Errorf("sentence %d to build: the reading %q is not the tiles with stress marks", i+1, b.Reading)
+		}
+	}
+	return nil
+}
+
+// checkSkip checks the words the fill leaves out: at most 2000 distinct written forms of at most 64 bytes, without
+// stress marks.
+func (c *Course) checkSkip() error {
+	if len(c.Skip) > maxSkip {
+		return fmt.Errorf("skip: %d words, at most %d", len(c.Skip), maxSkip)
+	}
+	seen := map[string]bool{}
+	for _, w := range c.Skip {
+		if w == "" || len(w) > maxIDBytes || !utf8.ValidString(w) || strings.TrimSpace(w) != w || lang.StripStress(w) != w {
+			return fmt.Errorf("skip: the word %q is empty, long, padded or has stress marks", w)
+		}
+		if seen[w] {
+			return fmt.Errorf("skip: the word %q twice", w)
+		}
+		seen[w] = true
+	}
+	return nil
+}
+
+// checkGrammarLanguages checks the grammar packs of other explanation languages: pack ids, language codes, at most 8
+// of each.
+func (c *Course) checkGrammarLanguages() error {
+	if len(c.GrammarLanguages) > maxAlternates {
+		return fmt.Errorf("grammarLanguages: %d packs, at most %d", len(c.GrammarLanguages), maxAlternates)
+	}
+	isPack := func(id string) bool { return id != "" && len(id) <= 128 && packIDPattern.MatchString(id) }
+	for p, by := range c.GrammarLanguages {
+		if !isPack(p) || len(by) == 0 || len(by) > maxAlternates {
+			return fmt.Errorf("grammarLanguages: %q is not a pack id with 1 to %d languages", p, maxAlternates)
+		}
+		for l, alt := range by {
+			if !titleLanguage.MatchString(l) || !isPack(alt) || alt == p {
+				return fmt.Errorf("grammarLanguages: %s: %q → %q is not a language code and another pack id", p, l, alt)
+			}
 		}
 	}
 	return nil

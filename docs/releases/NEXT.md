@@ -165,6 +165,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **A Russian course** (#725). A Russian workspace gets a course, `ru-course`, from the Cyrillic alphabet to about
+  B1, with titles, explanations and translations in English and German. It starts with "Before the words": the letters
+  in five groups (each with practice in the Cyrillic trainer), stress and unstressed vowels, reading rules, hard and
+  soft consonants and first phrases. Then come ≈ A1, ≈ A2 and ≈ B1, whose units the server fills from the installed
+  `ru-levels` list by theme, with the Russian grammar lessons (the German ones in a German interface, when
+  `ru-grammar-de` is installed) and, in ≈ A1 and ≈ A2, a short reading text with stress marks and its translation.
+  The course leaves out about twenty ≈ B1 words of war and literature. Written by AI and reviewed by AI agents acting
+  as native Russian teachers (and native German editors for the German), not yet by a person. Its units fill once
+  `ru-levels` is installed.
 - **Topics for Russian words** (#723). The server now knows the themes (food, family, travel …) of 1,244 Russian
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the

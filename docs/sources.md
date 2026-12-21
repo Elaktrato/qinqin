@@ -210,6 +210,20 @@ unverified facts marked unverified) must stay the same in both places.
   a course or a syllabus. The packs contain **no level-list words**: each server fills the units from its installed
   `hsk-words` or `jlpt-words` list, which keep their own licences (above). The content was **reviewed by agents
   acting as native-speaker teachers, not yet by a person** (`REVIEW.md`); errors are possible.
+- **Russian course (≈ A1–B1)** (`ru-course`, type `course`; bundled, #725): the course skeleton (a start section on
+  reading Cyrillic, stress, reading rules, hard and soft consonants and first phrases; sections ≈ A1–B1, units,
+  themes, the placement of the `ru-grammar` lessons, checkpoints), the start section's notes and checks and the
+  reading texts of ≈ A1–A2 with their stress marks and their English and German translations, **written for qinqin
+  by the project and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ru-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`).
+  The selection and order are qinqin's own, not taken from a textbook, a ТРКИ (TORFL) syllabus or a published list.
+  The pack contains **no level-list words** for its units: each server fills them from its installed `ru-levels`
+  (OpenRussian levels, CC BY-SA 4.0, above), the Russian topic labels and `ru-frequency`. Its `skip` list names a
+  few dozen common words, written forms only, that the fill leaves out of ≈ B1 (a frequency band leaning to war,
+  politics and literary words; R5b's follow-up); that is the project's choice, not a copy of the list. The grammar
+  points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
+  as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
+  person** (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
