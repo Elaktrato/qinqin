@@ -315,6 +315,31 @@ Locally, from `server/`:
 go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs
 ```
 
+`server/tools/ptfrequency` (#737) builds one more, from FrequencyWords:
+
+- `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
+  FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
+  `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
+  `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
+  spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
+  `server/tools/ptfrequency/` (`stoplist.tsv`, `spellings.tsv`, `brazilian.tsv`), with the teacher review in
+  `REVIEW.md` beside them; the list itself is never edited.
+
+**Building it** (maintainers), after `pt-words` is built (the `portuguese-packs` workflow, P2 #736): download the list
+at the pinned commit and run, from `server/`:
+
+```sh
+curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
+go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+```
+
+The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
+decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
+`/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
+[Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".

@@ -289,7 +289,7 @@ reachable and to be read again at every pin:
 | Packs | Licence | From |
 |---|---|---|
 | `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
-| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); the levels are a project estimate from the frequency list |
+| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words`; the levels are a project estimate from the frequency list |
 | `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
 | `pt-lemma`, `pt-grammar`, `pt-grammar-de`, `pt-course`, `pt-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
 | `commons-audio-pt` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
@@ -299,7 +299,8 @@ labels, forms, frequency, levels) is in language-only packs with no meanings. Th
 `server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
 SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
 Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
-compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned.
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` is
+built (#737) by `server/tools/ptfrequency` and becomes a remote pack once the maintainer pins it.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

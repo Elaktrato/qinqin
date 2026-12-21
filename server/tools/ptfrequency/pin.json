@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Portuguese list the pt-frequency pack is built from (P5a, #737). The list is European Portuguese (Portuguese plan §3: comboio 1,307 vs trem 7,140, autocarro 1,521 vs ônibus 11,732 on the 50k list; pt_br is the Brazilian one). Downloaded from raw.githubusercontent.com at this commit; go run ./tools/ptfrequency checks its size and SHA-256 before it builds. Read on 2026-12-20 from github.com: README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/pt/pt_full.txt",
+  "bytes": 9531379,
+  "sha256": "21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-20"
+}

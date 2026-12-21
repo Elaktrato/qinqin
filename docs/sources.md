@@ -869,7 +869,7 @@ the one below, and a local-only pack is never pinned.
 | **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
 | **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
 | **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
-| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
@@ -913,6 +913,20 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   English and twenty-five German entries in wiktextract's schemas, written for the tests in Wiktionary's style, not
   copied from it; CC BY 4.0, qinqin contributors).
 
+**Built: `pt-frequency` (P5a, #737)**
+
+- **Input.** FrequencyWords' `pt_full.txt` at the commit below, size and SHA-256 in `server/tools/ptfrequency/pin.json`
+  (the build refuses another file), and the `pt-words` pack (P2, #736) for the words and their tables.
+- **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
+  of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
+  acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
+  none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
+  `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
+  Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
 owner's local session, which record what they read)
@@ -922,7 +936,7 @@ owner's local session, which record what they read)
 | **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `pt-words`, `enwiktionary-pt-en` (headwords, labels Brazil/Portugal per sense, alternative and pre-reform spellings, {{pt-IPA}} for Portugal, tables) | CC BY-SA 4.0 and GFDL (Wiktionary's text); wiktextract's code MIT; kaikki.org's own statement read at pin time | https://kaikki.org/dictionary/Portuguese/ | at pin time (workflow summary) |
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
 | **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
-| **FrequencyWords** at `525f9b5`, `content/2018/pt/pt_full.txt` (9,531,379 bytes) | **Used**: `pt-frequency` (OpenSubtitles 2018; the `pt` list is European, the plan's §3 checks) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
 | **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
 | **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |

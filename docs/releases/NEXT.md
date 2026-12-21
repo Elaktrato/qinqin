@@ -67,6 +67,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (`dewiktionary-pt-de`), the senses used in Portugal first and Brazilian ones last with a label. A Portuguese verb's
   page shows its ten tenses, both imperatives (with *não*) and its gerund. They become installable once a maintainer
   publishes them in a data release.
+- **Portuguese Top 500/1000/2000 decks (#737).** Once the `pt-frequency` pack is installed, a Portuguese workspace
+  offers the Top 500, 1000 and 2000 decks like any other language, from a European Portuguese film-subtitle list:
+  each word counts with all its forms, old spellings (óptimo) count for today's (ótimo), and names, subtitle noise and
+  the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
+  spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
+  pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
