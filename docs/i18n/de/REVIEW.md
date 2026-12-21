@@ -1,5 +1,23 @@
 # Review record: German interface catalogue (de, #144)
 
+## Russische Übungen: Genus, Aspektpaare, Kasusendungen (2026-12-21, #722)
+23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of Üben;
+`activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
+native-German reviewer agents (R1 a localiser from Munich who knows German grammars of Russian, R2 a teacher of Russian
+at a Volkshochschule in Berlin; `claude -p --effort high`, no tools). **Agent reviews only; no person has reviewed these
+strings.** No blocking points. Applied:
+- Both: `askPerfective` / `askImperfective` „Welches Verb ist der vollendete / unvollendete Partner?“ (the draft's
+  „vollendete Aspektpartner“ doubled the word of the title).
+- R2: `aspectPairs.description` „…: zum unvollendeten Verb das vollendete oder umgekehrt.“ (R1's „das vollendete Verb
+  zu einem unvollendeten“ says the same; R2's is shorter).
+- Both: the credit „Lückensätze“ for „Satzrahmen“ (which German learners know as the verbal bracket), „wurden …
+  ausgewählt und verfasst“, „Von KI-Agenten in der Rolle von Lehrkräften mit Russisch als Muttersprache geprüft“ as in
+  the look-alike credit; R2: the drill's title „Genus der Nomen“ in the parenthesis. R2 asked whether „Übungen“ names
+  the section: the section is „Üben“; „Übungen“ here means the drills, as in the counters credit („Zählwort-Übungen“).
+- OK from both: Genus der Nomen, Aspektpaare, Kasusendungen, maskulin / feminin / neutral as „Maskulin“, „Feminin“,
+  „Neutral“ (the buttons), „Welches Genus hat dieses Nomen?“, „Genus wählen“, „Partner wählen“, „Form wählen“,
+  „Lücke“ (the gap's label for screen readers), and the activity counts.
+
 ## Russische Wortseite und Karten (2026-12-21, #721)
 27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
 line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the

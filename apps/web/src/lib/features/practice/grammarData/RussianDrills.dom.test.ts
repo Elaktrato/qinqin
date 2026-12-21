@@ -142,11 +142,11 @@ describe('the Russian grammar drills', () => {
 		await screen.findByRole('list', { name: 'Choose the form' });
 		const frame = screen.getByTestId('case-frame');
 		expect(screen.getByText('Genitive')).toBeTruthy();
-		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe('У меня нет ___.');
+		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe('Это для ___.');
 		await fireEvent.click(screen.getByRole('button', { name: 'книги' }));
 		await waitFor(() => expect(recorded).toHaveLength(1));
 		expect(recorded[0].type).toBe('drill.case-endings');
 		expect(recorded[0].payload).toEqual({ item: '1:genitive', mode: 'choose', grade: 3, given: 'кни́ги' });
-		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe('У меня нет книги.');
+		expect(frame.textContent?.replace(/\s+/gu, ' ').trim()).toBe('Это для книги.');
 	});
 });

@@ -1,6 +1,6 @@
 <script lang="ts">
 	// One question of the case-ending drill (#722): the Russian noun with its stress and meaning, the case's name and its
-	// sentence frame with a gap (У меня́ нет ___.), and the noun's singular forms to choose from, each drawn with its
+	// sentence frame with a gap (Э́то для ___.), and the noun's singular forms to choose from, each drawn with its
 	// stress. After the answer the sentence is shown whole, with the right form in the gap. The component stays mounted
 	// across items; a pick counts only for its own item.
 	import StressedText from '#lib/components/StressedText.svelte';

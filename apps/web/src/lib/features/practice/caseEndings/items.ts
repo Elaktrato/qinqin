@@ -1,11 +1,12 @@
 // The items of the case-ending drill (drill id `case-endings`, #722; docs/contracts/drills/README.md, "Grammar drills"):
 // for each noun of the learner's studied cards with a singular declension table (ru-words' `declension` attr), one item
 // per case after the nominative, `<entryId>:<case>`. A question shows the noun and the case's sentence frame from the
-// drill data with a gap (У меня́ нет ___.), and offers the noun's singular forms, each once (by their letters), in an
-// order fixed by the item. Every form the table gives for the case is right (руко́й and руко́ю). The frame of the
-// prepositional is о: a form in -у or -ю there is the locative (в шкафу́), never right after о, so it is left out; when
-// two forms are left (две́ри, двери́) the item is not asked. Indeclinable and plural-only nouns, nouns without the six
-// singular forms and the words the drill data leaves out are not asked.
+// drill data with a gap (Э́то для ___.), and offers the noun's singular forms, each once (by their letters), in an
+// order fixed by the item. One form is right: the case's first form, where for the genitive and the prepositional a
+// form in -у or -ю never counts (the partitive ча́ю, the locative в шкафу́: never right after для or о), and a
+// prepositional whose forms differ only in stress takes the dative's stress (о две́ри). Indeclinable and plural-only
+// nouns, nouns without the six singular forms or with a form of two syllables or more without a stress mark (a gap in
+// the data), and the words and cases the drill data leaves out are not asked.
 //
 // The items are spread so that the round's new items are not five cases of one noun: in the first pass each noun asks
 // its own case (the first noun the genitive, the next the dative, …), in the next pass each one case further on.
@@ -13,11 +14,11 @@
 import type { EntryBaseRow } from '#lib/api/types.ts';
 import { parseDeclension } from '#lib/entry/inflection.ts';
 import { wordGrammarOf } from '#lib/entry/wordGrammar.ts';
-import { stripStress } from '#lib/languages/stress.ts';
 import type { DrillItem } from '../types';
 import {
 	applyFrame,
 	FRAME_CASES,
+	plain,
 	skipped,
 	stableOrder,
 	type DrillData,
@@ -31,6 +32,7 @@ export const CASE_ENDINGS_DRILL = 'case-endings';
 export const ASKED_CASES: readonly FrameCase[] = FRAME_CASES;
 
 const TABLE_CASES = ['nominative', ...FRAME_CASES] as const;
+type TableCase = (typeof TABLE_CASES)[number];
 
 /** A question needs at least this many different forms to choose from. */
 const MIN_CHOICES = 3;
@@ -40,28 +42,29 @@ export interface CaseItemData {
 	stressed: string;
 	case: FrameCase;
 	gloss: string;
-	/** The right form shown (the case's first form), stressed. */
+	/** The right form, stressed. */
 	answer: string;
-	/** Every right form, stressed. */
-	rights: string[];
 	/** The forms to choose from, stressed, in the order shown. */
 	choices: string[];
-	/** The frame around the gap, for this noun (об before a vowel). */
+	/** The frame around the gap, for this noun (об, со where the answer needs it). */
 	frame: { before: string; after: string };
 }
 
-const plain = (s: string): string => stripStress(s).toLowerCase();
+/** A form in -у or -ю: the partitive (ча́ю) or the locative (в шкафу́) a genitive or prepositional cell may hold. */
+const IN_U = /[ую]$/u;
+const VOWEL = /[аеёиоуыэюя]/gu;
 
-/** The locative in -у or -ю (в лесу́, в углу́, во рту) that a prepositional cell may hold. */
-const LOCATIVE = /[ую]$/u;
+/** A form of two syllables or more with no stress mark and no ё: a gap in the data. */
+const unstressed = (form: string): boolean =>
+	(form.toLowerCase().match(VOWEL) ?? []).length >= 2 && !form.includes('\u0301') && !/[ёЁ]/u.test(form);
 
 /** The singular forms of a noun's table by case, or null without all six. */
-function singularForms(base: EntryBaseRow): Record<(typeof TABLE_CASES)[number], string[]> | null {
+function singularForms(base: EntryBaseRow): Record<TableCase, string[]> | null {
 	const table = parseDeclension(base.attrs.declension);
 	if (table === null) return null;
 	const col = table.numbers.indexOf('singular');
 	if (col < 0) return null;
-	const out = {} as Record<(typeof TABLE_CASES)[number], string[]>;
+	const out = {} as Record<TableCase, string[]>;
 	for (const c of TABLE_CASES) {
 		const forms = table.rows.find((r) => r.case === c)?.cells[col] ?? [];
 		if (forms.length === 0) return null;
@@ -70,28 +73,31 @@ function singularForms(base: EntryBaseRow): Record<(typeof TABLE_CASES)[number],
 	return out;
 }
 
-/** The right forms of a case: the prepositional without the locative; null when it cannot be told. */
-function rightForms(forms: string[], c: FrameCase): string[] | null {
-	if (c !== 'prepositional') return forms;
-	const left = forms.filter((f) => !LOCATIVE.test(plain(f)));
-	// Two forms left (две́ри, двери́: о две́ри, в двери́) cannot be told apart without the preposition.
-	return new Set(left).size === 1 ? left : null;
+/** The right form of a case, or null when the question is not asked. */
+function rightForm(forms: Record<TableCase, string[]>, c: FrameCase): string | null {
+	if (c !== 'genitive' && c !== 'prepositional') return forms[c][0];
+	const left = forms[c].filter((f) => !IN_U.test(plain(f)));
+	if (left.length === 0) return null;
+	if (c === 'genitive' || new Set(left).size === 1) return left[0];
+	// Forms that differ only in stress (две́ри, двери́: о две́ри, в двери́): the one stressed like the dative.
+	if (new Set(left.map(plain)).size > 1) return null;
+	return left.find((f) => f === forms.dative[0]) ?? null;
 }
 
 function nounItems(id: number, base: EntryBaseRow, data: DrillData): Map<FrameCase, DrillItem<CaseItemData>> {
 	const out = new Map<FrameCase, DrillItem<CaseItemData>>();
 	const g = wordGrammarOf(base.attrs);
 	if (g === null || g.pos !== 'noun' || g.indeclinable || g.number === 'plural-only') return out;
-	const stressed = stressOf(base);
-	if (skipped(data, stressed, base.written)) return out;
+	if (skipped(data, CASE_ENDINGS_DRILL, base.written)) return out;
 	const forms = singularForms(base);
-	if (forms === null) return out;
-	// One form per case as a choice: the first, the prepositional's first that is no locative.
-	const shown = TABLE_CASES.map((c) => (c === 'prepositional' ? (rightForms(forms[c], c) ?? forms[c]) : forms[c])[0]);
+	if (forms === null || TABLE_CASES.some((c) => forms[c].some(unstressed))) return out;
+	const stressed = stressOf(base);
+	const rights = new Map(ASKED_CASES.map((c) => [c, rightForm(forms, c)]));
+	// One form per case as a choice: the right one where there is one, else the first.
+	const shown = TABLE_CASES.map((c) => (c === 'nominative' ? null : rights.get(c)) ?? forms[c][0]);
 	for (const c of ASKED_CASES) {
-		const rights = rightForms(forms[c], c);
-		if (rights === null) continue;
-		const answer = rights[0];
+		const answer = rights.get(c);
+		if (answer === undefined || answer === null || skipped(data, CASE_ENDINGS_DRILL, base.written, c)) continue;
 		const seen = new Set([plain(answer)]);
 		const choices = [answer];
 		for (const f of shown) {
@@ -109,9 +115,8 @@ function nounItems(id: number, base: EntryBaseRow, data: DrillData): Map<FrameCa
 				case: c,
 				gloss: base.glosses?.[0] ?? '',
 				answer,
-				rights,
 				choices: stableOrder(choices, key),
-				frame: applyFrame(data, c, answer)
+				frame: applyFrame(data, c, answer, base.written)
 			}
 		});
 	}
@@ -141,7 +146,7 @@ export function caseItems(
 	return out;
 }
 
-/** isRight: the pick is one of the case's forms (by its letters: the choices are one per spelling). */
+/** isRight: the pick is the right form (by its letters: the choices are one per spelling). */
 export function isRight(data: CaseItemData, picked: string): boolean {
-	return data.rights.some((r) => plain(r) === plain(picked));
+	return plain(data.answer) === plain(picked);
 }

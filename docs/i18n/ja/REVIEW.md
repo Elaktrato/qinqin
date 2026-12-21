@@ -1,5 +1,23 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## ロシア語のドリル: 名詞の性・動詞の体のペア・格変化 (2026-12-21, #722)
+23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of 練習;
+`activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
+native-Japanese reviewer agents (R1 a localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a
+university teacher of Russian in Kyoto; `claude -p --effort high`, no tools). **Agent reviews only; no person has
+reviewed these strings.** Applied:
+- R1, blocking: the credit's grammar (the subject of 選定・作成した and the source of the words were unclear); merged
+  from both drafts: 「…で使う体のペアと穴埋め用の例文は、qinqinのために選定・作成したものです。単語とその変化形・意味は、
+  インストール済みの辞書によります。…」.
+- R2: 「動詞の体のペア」 for the title and the activity label and count (「体」 alone in a title can be read からだ),
+  matching 「名詞の性」.
+- Both: the descriptions of the aspect and gender drills split or reworded to one plain statement each
+  (「学習中のロシア語の動詞について、体のペアを答えます。不完了体には完了体を、完了体には不完了体を選びます。」,
+  「学習中のロシア語の名詞の性（男性・女性・中性）を答えます。」); R1: `caseEndings.description`
+  「学習中のロシア語の名詞を短い文に当てはめ、必要な格の形を選びます。」; both: `caseEndings.choicesLabel` 「変化形を選ぶ」.
+- OK from both: 名詞の性, 格変化, 男性・女性・中性, 完了体・不完了体, 「この名詞の性は？」, 「対になる完了体／不完了体の動詞は？」,
+  「性を選ぶ」, 「ペアの動詞を選ぶ」, 空欄, and the counts with `other` only.
+
 ## ロシア語の単語ページとカード (2026-12-21, #721)
 27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
 line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the

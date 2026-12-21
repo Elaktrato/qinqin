@@ -1,8 +1,10 @@
 // The data of the grammar drills (#722, Russian plan R9; docs/contracts/drills/README.md, "Grammar drills"): per study
-// language, the aspect pairs the `aspect-pairs` drill asks, the sentence frames of the `case-endings` drill (one per
-// case, `___` the gap), the form a frame's word takes before a vowel letter (о → об), and the words both noun drills
-// leave out. Written for the project (CC BY 4.0) and reviewed by agents acting as native teachers (REVIEW.md). A file
-// with a problem is never used: the drills then have no items.
+// language, the aspect pairs the `aspect-pairs` drill asks and the verbs kept out of its wrong choices, the sentence
+// frames of the `case-endings` drill (one per case, `___` the gap) with the form a preposition before the gap takes
+// (о → об, с → со), the words the noun drills leave out (in both, in one drill, or in one case) and the nouns a case
+// is asked of when only some are (the dative). Written for the
+// project (CC BY 4.0) and reviewed by agents acting as native teachers (REVIEW.md). A file with a problem is never
+// used: the drills then have no items.
 
 import { stripStress } from '#lib/languages/stress.ts';
 
@@ -13,31 +15,127 @@ export type FrameCase = (typeof FRAME_CASES)[number];
 /** The gap of a frame. */
 export const GAP = '___';
 
+/** The noun drills a skip list names. */
+export type NounDrill = 'genders' | 'case-endings';
+
+/** The words the noun drills leave out, by their letters without stress marks, lowercased. */
+export interface SkipLists {
+	/** Left out of both drills (numerals, adverbs and pronouns tagged as nouns, greetings). */
+	all: Set<string>;
+	genders: Set<string>;
+	/** Left out of every case question. */
+	'case-endings': Set<string>;
+	/** Left out of one case's questions. */
+	cases: Record<FrameCase, Set<string>>;
+}
+
+/** A preposition right before a frame's gap that takes another form before some words (о → об, с → со). */
+export interface PrepositionForm {
+	form: string;
+	/** The other form comes before an answer form, lowercased without stress marks, that this matches … */
+	before: RegExp;
+	/** … and for these nouns (dictionary forms, lowercased without stress marks: рот → со ртом). */
+	words: Set<string>;
+}
+
 export interface DrillData {
 	language: string;
-	/** Stressed or written forms of the words the gender and case drills leave out (numerals, adverbs tagged nouns). */
-	skip: string[];
+	skip: SkipLists;
+	/** The cases asked only of the nouns listed (the dative: Мы ра́ды ___ fits people, food, weather, events, gifts). */
+	askOnly: Partial<Record<FrameCase, Set<string>>>;
 	/** [imperfective, perfective], stressed; every verb once. */
 	aspectPairs: [string, string][];
+	/** Verbs (without stress marks) never offered as a wrong choice, and per asked verb those not offered for it. */
+	distractors: { never: Set<string>; notFor: Map<string, Set<string>> };
 	/** One sentence per case, stressed, with one gap. */
 	caseFrames: Record<FrameCase, string>;
-	/** The word right before the gap → its form before a word that begins with one of `vowels` (о → об). */
-	beforeVowel: Record<string, string>;
-	vowels: string;
+	/** The preposition right before the gap (without stress marks) → its other form. */
+	prepositions: Map<string, PrepositionForm>;
 }
 
 const MAX_TEXT = 200;
 const isText = (v: unknown): v is string => typeof v === 'string' && v.trim() !== '' && v.length <= MAX_TEXT;
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const isFrameCase = (v: unknown): v is FrameCase => FRAME_CASES.includes(v as FrameCase);
+
+/** plain: a word's letters without stress marks, lowercased (the key of every list). */
+export const plain = (s: string): string => stripStress(s).toLowerCase();
+
+/** A list of words as a set of plain keys, or null. */
+function wordSet(v: unknown): Set<string> | null {
+	return Array.isArray(v) && v.every(isText) ? new Set(v.map(plain)) : null;
+}
+
+function parseSkip(raw: unknown): SkipLists | null {
+	if (!isObject(raw) || !isObject(raw.cases)) return null;
+	const all = wordSet(raw.all);
+	const genders = wordSet(raw.genders);
+	const caseEndings = wordSet(raw['case-endings']);
+	if (all === null || genders === null || caseEndings === null) return null;
+	if (!Object.keys(raw.cases).every(isFrameCase)) return null;
+	const cases = {} as Record<FrameCase, Set<string>>;
+	for (const c of FRAME_CASES) {
+		const words = wordSet(raw.cases[c] ?? []);
+		if (words === null) return null;
+		cases[c] = words;
+	}
+	return { all, genders, 'case-endings': caseEndings, cases };
+}
+
+function parseAskOnly(raw: unknown): DrillData['askOnly'] | null {
+	if (!isObject(raw)) return null;
+	const out: DrillData['askOnly'] = {};
+	for (const [c, words] of Object.entries(raw)) {
+		const set = wordSet(words);
+		if (!isFrameCase(c) || set === null) return null;
+		out[c] = set;
+	}
+	return out;
+}
+
+function parseDistractors(raw: unknown): DrillData['distractors'] | null {
+	if (!isObject(raw) || !isObject(raw.notFor)) return null;
+	const never = wordSet(raw.never);
+	if (never === null) return null;
+	const notFor = new Map<string, Set<string>>();
+	for (const [verb, words] of Object.entries(raw.notFor)) {
+		const set = wordSet(words);
+		if (set === null) return null;
+		notFor.set(plain(verb), set);
+	}
+	return { never, notFor };
+}
+
+function parsePrepositions(raw: unknown): Map<string, PrepositionForm> | null {
+	if (!isObject(raw)) return null;
+	const out = new Map<string, PrepositionForm>();
+	for (const [word, v] of Object.entries(raw)) {
+		if (!isObject(v) || !isText(v.form) || !isText(v.before)) return null;
+		const words = wordSet(v.words);
+		if (words === null) return null;
+		let before: RegExp;
+		try {
+			before = new RegExp(v.before, 'u');
+		} catch {
+			return null;
+		}
+		out.set(plain(word), { form: v.form, before, words });
+	}
+	return out;
+}
 
 /** parseDrillData: a drill data file, or null when anything in it is wrong. */
 export function parseDrillData(raw: unknown): DrillData | null {
 	if (!isObject(raw) || raw.version !== 1 || raw.humanReviewed !== false) return null;
 	if (!isText(raw.language) || !isText(raw.license) || typeof raw.attribution !== 'string' || raw.attribution === '')
 		return null;
-	const { skip, aspectPairs, caseFrames, beforeVowel, vowels } = raw;
-	if (!Array.isArray(skip) || !skip.every(isText)) return null;
-	if (!Array.isArray(aspectPairs) || typeof vowels !== 'string') return null;
+	const { aspectPairs, caseFrames } = raw;
+	const skip = parseSkip(raw.skip);
+	const askOnly = parseAskOnly(raw.askOnly);
+	const distractors = parseDistractors(raw.distractors);
+	const prepositions = parsePrepositions(raw.prepositions);
+	if (skip === null || askOnly === null || distractors === null || prepositions === null) return null;
+	if (!Array.isArray(aspectPairs)) return null;
 	const seen = new Set<string>();
 	const pairs: [string, string][] = [];
 	for (const p of aspectPairs) {
@@ -55,39 +153,44 @@ export function parseDrillData(raw: unknown): DrillData | null {
 		if (!isText(f) || f.split(GAP).length !== 2) return null;
 		frames[c] = f;
 	}
-	if (!isObject(beforeVowel)) return null;
-	const before: Record<string, string> = {};
-	for (const [word, form] of Object.entries(beforeVowel)) {
-		if (!isText(form)) return null;
-		before[word] = form;
-	}
-	return {
-		language: raw.language,
-		skip: [...skip],
-		aspectPairs: pairs,
-		caseFrames: frames,
-		beforeVowel: before,
-		vowels
-	};
-}
-
-/** skipped: whether the data leaves out a word (by its stressed or its written form). */
-export function skipped(data: Pick<DrillData, 'skip'>, stressed: string, written: string): boolean {
-	return data.skip.includes(stressed) || data.skip.includes(written);
+	return { language: raw.language, skip, askOnly, aspectPairs: pairs, distractors, caseFrames: frames, prepositions };
 }
 
 /**
- * applyFrame: the case's frame around the gap for an answer `form` (stressed): the text before and after the gap,
- * the word right before the gap in its vowel form when `form` begins with a vowel letter (о окне́ → об окне́).
+ * skipped: whether a noun drill leaves out a word (its dictionary form, matched by its letters): for the case drill,
+ * in the case `c` (a case's skip list, or its allow-list without the word), or in every case when `c` is not given.
  */
-export function applyFrame(data: DrillData, c: FrameCase, form: string): { before: string; after: string } {
+export function skipped(
+	data: Pick<DrillData, 'skip' | 'askOnly'>,
+	drill: NounDrill,
+	written: string,
+	c?: FrameCase
+): boolean {
+	const key = plain(written);
+	const { skip } = data;
+	if (skip.all.has(key) || skip[drill].has(key)) return true;
+	if (drill !== 'case-endings' || c === undefined) return false;
+	const only = data.askOnly[c];
+	return skip.cases[c].has(key) || (only !== undefined && !only.has(key));
+}
+
+/**
+ * applyFrame: the case's frame around the gap for an answer `form` (stressed) of the noun `word`: the text before
+ * and after the gap, the preposition right before the gap in its other form where the data says (о окне́ → об окне́,
+ * с столо́м → со столо́м).
+ */
+export function applyFrame(
+	data: Pick<DrillData, 'caseFrames' | 'prepositions'>,
+	c: FrameCase,
+	form: string,
+	word: string
+): { before: string; after: string } {
 	const [head, after] = data.caseFrames[c].split(GAP);
-	const first = stripStress(form).charAt(0).toLowerCase();
 	const m = /(\S+)(\s+)$/u.exec(head);
-	if (m === null || first === '' || !data.vowels.includes(first)) return { before: head, after };
-	const vowelForm = data.beforeVowel[stripStress(m[1])];
-	if (vowelForm === undefined) return { before: head, after };
-	return { before: head.slice(0, m.index) + vowelForm + m[2], after };
+	const prep = m === null ? undefined : data.prepositions.get(plain(m[1]));
+	if (m === null || prep === undefined) return { before: head, after };
+	if (!prep.before.test(plain(form)) && !prep.words.has(plain(word))) return { before: head, after };
+	return { before: head.slice(0, m.index) + prep.form + m[2], after };
 }
 
 /** A small stable hash (FNV-1a) of a string. */

@@ -4,7 +4,7 @@ import ru from '../grammarData/ru.json';
 import { ruBase } from '../grammarData/testing/ruBase';
 import { genderItems, isRight } from './items';
 
-const data = { ...parseDrillData(ru)!, skip: ['пять'] };
+const data = parseDrillData(ru)!;
 
 describe('genderItems', () => {
 	const bases = new Map([
@@ -15,8 +15,15 @@ describe('genderItems', () => {
 		[5, ruBase(5, 'кафе́', { pos: 'noun', gender: 'n', indeclinable: true })],
 		[6, ruBase(6, 'пять', { pos: 'noun', gender: 'f' })],
 		[7, ruBase(7, 'сын', { pos: 'noun', animate: true })],
-		[8, ruBase(8, 'па́па', { pos: 'noun', gender: 'm', animate: true })]
+		[8, ruBase(8, 'па́па', { pos: 'noun', gender: 'm', animate: true })],
+		[10, ruBase(10, 'глава́', { pos: 'noun', gender: 'f', animate: true })],
+		[11, ruBase(11, 'приве́т', { pos: 'noun', gender: 'm', animate: false })],
+		[12, ruBase(12, 'раз', { pos: 'noun', gender: 'm', animate: false })]
 	]);
+
+	it('leaves out the words the drill data names for all drills or for this one, not those of the case drill', () => {
+		expect(genderItems([10, 11, 12], bases, data).map((i) => i.key)).toEqual(['12']);
+	});
 
 	it('keeps the nouns of one gender, in the order given, with their stress and first meaning', () => {
 		const items = genderItems([8, 2, 1, 3, 4, 5, 6, 7, 9], bases, data);

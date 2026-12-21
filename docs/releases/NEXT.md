@@ -214,6 +214,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and Portuguese too) is now folded until you press **Show forms**. Cards show a Russian word's gender or aspect as a
   small mark beside it (m, f, n, m/f, pl; impf, pf). "No meaning in … yet" names the workspace's meaning language. In a Russian
   book, the Reader's Display tab offers Font again: the app setting, Sans (PT Sans) or Serif (PT Serif).
+- **Russian drills (#722).** Practice has three drills for Russian, built from the words you study: **Noun gender**
+  (masculine, feminine or neuter), **Aspect pairs** (pick a verb's partner of the other aspect, говори́ть → сказа́ть,
+  from a list of 100 common pairs) and **Case endings** (put a noun into a short sentence such as Э́то для ___. by
+  choosing its form). Their pairs and sentences were reviewed by agents acting as native Russian teachers, not yet by a
+  person.
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the

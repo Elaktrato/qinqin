@@ -864,6 +864,45 @@ free; R19, R20 last.
   from higher levels (де́рево, пти́ца, ло́шадь, мо́ре) are listed as wanted in `REVIEW.md`. Alcohol (пи́во, вино́) is left
   out, as in the Chinese and Japanese sets; гуля́ть waits for a correction of its German meanings.
 
+### R9 builder rulings (2026-12-21, #722)
+
+- **R9.1 Three drills, `genders`, `aspect-pairs`, `case-endings`, shown by the profile.** `genders` applies where
+  `genderAid` is `grammar` (the article drill keeps `article`); the other two where the new profile member
+  `grammarDrills` lists them (Russian only; `languages/profiles.json`, Go `lang.Profile`). Items: the noun or verb's
+  entry id, and `<entryId>:<case>` for the case drill. Contract 246 (renumbered at merge). Reason: one id per skill,
+  so the notebook and the schedule keep them apart; a profile member instead of a language check in the web code.
+- **R9.2 Nouns and the singular only; no adjectives, no verbs of motion yet.** The case drill reads the noun's
+  `declension` attr; adjective tables and идти́/ходи́ть are follow-ups. Reason: the plan allows "later if time"; one
+  form per case in the singular keeps the buttons at three to six.
+- **R9.3 The 100 aspect pairs are the teacher-reviewed list of the `ru-decks` aspect deck (#726)**, copied into
+  `grammarData/ru.json` (project data, CC BY 4.0, `humanReviewed: false`). A verb matches a pair by its stressed
+  spelling and its aspect (пи́сать is not писа́ть; the perfective проводи́ть "see off" is not the listed one). Wrong
+  choices are drawn from the other pairs: same aspect as the answer, reflexive like the answer, never a dictionary
+  partner of the asked verb, never есть or проводи́ть, five look-alike guards (встать/стать, назва́ть/звать, стать for
+  начина́ть), and one with the same ending where there is one (вы́брать for брать). Reason: teacher review round 1
+  (adjudicated): the prefix contrast is what the drill trains; homographs without a gloss on the buttons are noise.
+- **R9.4 One frame per case, the same for every noun** (teacher review: five rounds, two teachers and an adjudicator,
+  `grammarData/REVIEW.md`): Э́то для ___. / Мы ра́ды ___. / Расскажи́ про ___. /
+  Что с ___? / Мы говори́м о ___., with о → об and с → со decided from the answer form and shown in the question.
+  Reason: round 1 found У меня́ нет, Я скуча́ю по, Я ви́жу and Я интересу́юсь odd for many nouns (по + dative reads as
+  a fixed phrase, Я ви́жу fails for abstract and time words); the adjudicator chose frames that fit almost every noun,
+  and per-(word, case) skips for the rest, over frame variants by animacy (calmer screen, less to review).
+- **R9.5 One right form per case question.** For the genitive and the prepositional a form in -у/-ю (partitive,
+  locative) never counts; a prepositional whose forms differ only in stress takes the dative's stress (о две́ри); a
+  noun with a form of two vowels or more without a stress mark or ё (a gap in the data, мороженом) is not asked.
+  Reason: round 1: variants such as но́су for the genitive are spelled like another case's button, so accepting them
+  made a "wrong" button right.
+- **R9.6 Skip lists with scopes, by the word's letters** (`all`, per drill, per case), **and an allow-list for the
+  dative** (`askOnly`: 99 A1–B1 nouns for people, animals, food and drink, weather and seasons, meals and events,
+  messages and gifts). Reason: numerals, adverbs and greetings tagged as nouns are wrong in both drills; глава́ (m and
+  f) only in the gender drill; Э́то для понеде́льника only in one case. Bare Мы ра́ды ___ fits few nouns, and a skip
+  list cannot foresee the nouns above B1 a learner studies (round 4: the B1 skip list leaked); a missing dative
+  question is better than a wrong sentence.
+- **R9.7 Starter goals**: the words goal gains `drill:genders` and `drill:aspect-pairs`, the reading goal
+  `drill:case-endings`. Reason: gender and aspect are word knowledge; cases are what reading needs.
+- **R9.8 No translation line under the frame.** Reason: adjudicated (round 1): the frames are A1–A2 and a line in
+  three reviewed languages is more screen and more to review.
+
 ### Owner rulings (2026-12-21): rude labels in the app (#789)
 
 - **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;

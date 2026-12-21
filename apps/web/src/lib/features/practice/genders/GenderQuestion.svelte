@@ -52,7 +52,6 @@
 	answered={done}
 	right={data.gender}
 	{picked}
-	columns={3}
 	onpick={pick}
 />
 
