@@ -114,9 +114,15 @@ func (ix *index) add(form string, i int) {
 // tableAttrs are the attrs of a pt-words entry that hold its forms (the
 // inflection contract, docs/contracts/inflection/, extended for
 // Portuguese by P2): every string in their JSON is a form, and a value
-// that is not JSON is one form. P2 (#736) names them; a name it adds goes
-// here.
+// that is not JSON is one form. As P2 (#736) built it, pt-words keeps the
+// verb tables in conjugation and a noun's or adjective's other forms in
+// its grammar attr (grammarForms).
 var tableAttrs = []string{"conjugation", "declension", "inflection", "comparison", "plural", "feminine"}
+
+// grammarForms are the members of pt-words' grammar attr that hold forms
+// (docs/contracts/inflection/grammar.json, v2, #736): its gender and a
+// contraction's parts are not forms of the word.
+var grammarForms = []string{"plural", "feminine", "femininePlural"}
 
 // dictLine is a line of pt-words' dictionary.json (format json, as
 // ru-words writes it): only the fields the count needs.
@@ -170,6 +176,15 @@ func (ix *index) addWords(dir string) error {
 				continue
 			}
 			eachString(t, func(s string) { ix.add(s, i) })
+		}
+		if v := l.Attrs["grammar"]; v != "" {
+			var g map[string]any
+			if err := json.Unmarshal([]byte(v), &g); err != nil {
+				return fmt.Errorf("%s: %s: grammar: %w", path, key, err)
+			}
+			for _, m := range grammarForms {
+				eachString(g[m], func(s string) { ix.add(s, i) })
+			}
 		}
 	}
 	if len(ix.words) == 0 {

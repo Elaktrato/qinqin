@@ -258,3 +258,30 @@ func TestCommittedFilesRead(t *testing.T) {
 		t.Errorf("pin.json should pin the 9,531,379-byte list: %v", err)
 	}
 }
+
+// pt-words (#736) keeps a noun's and an adjective's plural and feminine forms
+// in its grammar attr (docs/contracts/inflection/grammar.json); they count for
+// the word, its gender and a contraction's parts do not.
+func TestGrammarFormsCount(t *testing.T) {
+	dir := t.TempDir()
+	dict := `{"entries":[
+{"written":"alemão","key":"alemão|adjective","attrs":{"grammar":"{\"pos\":\"adjective\",\"plural\":[\"alemães\"],\"feminine\":[\"alemã\"],\"femininePlural\":[\"alemãs\"]}"}},
+{"written":"do","key":"do|contraction","attrs":{"grammar":"{\"pos\":\"contraction\",\"gender\":\"m\",\"parts\":[\"de\",\"o\"]}"}}]}`
+	if err := os.WriteFile(filepath.Join(dir, "dictionary.json"), []byte(dict), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	ix := newIndex()
+	if err := ix.addWords(dir); err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range []string{"alemães", "alemã", "alemãs"} {
+		if !slices.Equal(ix.forms[f], []int{0}) {
+			t.Errorf("%s: %v, want alemão", f, ix.forms[f])
+		}
+	}
+	for _, f := range []string{"de", "o", "m"} {
+		if len(ix.forms[f]) != 0 {
+			t.Errorf("%s counts for %v", f, ix.forms[f])
+		}
+	}
+}
