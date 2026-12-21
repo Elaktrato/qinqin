@@ -129,6 +129,8 @@ export interface SearchLevel {
 
 export interface SearchHit extends EntryBase {
 	source: string;
+	/** A gloss hit found only by rude meanings (#789): "slur", "vulg" or "derog"; it ranks after the other gloss hits. Absent otherwise. */
+	mark?: 'slur' | 'vulg' | 'derog';
 	glosses?: SearchGloss[];
 	levels?: SearchLevel[];
 }

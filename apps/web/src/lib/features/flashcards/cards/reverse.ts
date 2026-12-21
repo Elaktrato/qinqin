@@ -24,7 +24,7 @@ const MAX_GLOSSES = 3;
 
 /**
  * The first display unit's pos and glosses (the sense display rule,
- * docs/contracts/senses: never a folded slang or vulgar gloss; only the
+ * docs/contracts/senses: never a folded vulgar or derogatory gloss; only the
  * card's pinned reading's when it has one), from the first dictionary of the
  * person's order that the card shows (`dicts`, #503); without sense groups,
  * the flat senses' shown glosses.

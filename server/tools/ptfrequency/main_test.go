@@ -15,7 +15,7 @@ var update = flag.Bool("update", false, "rewrite testdata/golden")
 func testConfig(t *testing.T) config {
 	t.Helper()
 	return config{
-		words: "testdata/pt-words", list: "testdata/list.txt", listPin: "testdata/pin.json",
+		words: "testdata/pt-words", rules: "../../../plugins/data/pt-lemma/rules.json", list: "testdata/list.txt", listPin: "testdata/pin.json",
 		stoplist: "testdata/stoplist.tsv", spellings: "testdata/spellings.tsv", brazilian: "testdata/brazilian.tsv",
 		version: "test", out: t.TempDir(),
 	}
@@ -102,25 +102,31 @@ func TestFormsCountForTheirWords(t *testing.T) {
 	}
 }
 
+// The clitic split is pt-lemma's (#741): the verb forms its rules read, likelier first; nothing for a word the rules
+// do not read.
 func TestCliticHosts(t *testing.T) {
+	tb, err := readRules("../../../plugins/data/pt-lemma/rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
 	for form, want := range map[string][]string{
 		"deixa-me":        {"deixa"},
-		"fazê-lo":         {"fazê", "fazer", "fazês"},
-		"ajudá-la":        {"ajudá", "ajudar", "ajudaz", "ajudás"},
-		"fá-lo":           {"fá", "far", "faz", "fás"},
-		"pô-lo":           {"pô", "pôr", "por"},
-		"parti-lo":        {"parti", "partir", "partiz", "partis"},
-		"fazemo-lo":       {"fazemo", "fazemos"},
+		"fazê-lo":         {"fazer", "fazez", "fazês"},
+		"ajudá-la":        {"ajudar", "ajudaz", "ajudás"},
+		"fá-lo":           {"far", "faz", "fás"},
+		"pô-lo":           {"pôr", "por", "pôs"},
+		"parti-lo":        {"partir", "partiz", "partis"},
+		"fazemo-lo":       {"fazemos"},
 		"vemo-nos":        {"vemo", "vemos"},
 		"dar-lhe-ei":      {"darei"},
 		"far-se-ia":       {"faria"},
-		"dá-no-lo":        {"dá"},
+		"dá-no-lo":        {"dá-nos", "dá"},
 		"bem-vindo":       nil,
 		"guarda-me-chuva": nil,
 		"-me":             nil,
 		"me":              nil,
 	} {
-		if got := cliticHosts(form); !slices.Equal(got, want) {
+		if got := cliticHosts(tb, form); !slices.Equal(got, want) {
 			t.Errorf("cliticHosts(%q) = %q, want %q", form, got, want)
 		}
 	}
@@ -283,5 +289,41 @@ func TestGrammarFormsCount(t *testing.T) {
 		if len(ix.forms[f]) != 0 {
 			t.Errorf("%s counts for %v", f, ix.forms[f])
 		}
+	}
+}
+
+// pt-forms is one more source of forms (#741): a form counts for the words of its lemma and part of speech; a
+// contraction's parts take nothing.
+func TestFormsAreFormsOfTheirWords(t *testing.T) {
+	ix := newIndex()
+	if err := ix.addWords("testdata/pt-words"); err != nil {
+		t.Fatal(err)
+	}
+	dir := t.TempDir()
+	body := "casinha\tcasa\tnoun\tNOUN,dimin\ncolhi\tcolher\tverb\tVERB,pret,1per,sing\nnão\tque\tpronoun\tCNTR\n"
+	if err := os.WriteFile(filepath.Join(dir, "forms.tsv"), []byte(body), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := ix.addForms(dir); err != nil {
+		t.Fatal(err)
+	}
+	keys := func(form string) []string {
+		var out []string
+		for _, i := range ix.forms[formKey(form)] {
+			out = append(out, ix.words[i].key)
+		}
+		return out
+	}
+	if got := keys("casinha"); !slices.Equal(got, []string{"casa|noun"}) {
+		t.Errorf("casinha is a form of %v, want casa|noun", got)
+	}
+	if got := keys("colhi"); !slices.Equal(got, []string{"colher|verb"}) {
+		t.Errorf("colhi is a form of %v, want colher|verb only", got)
+	}
+	if got := keys("não"); !slices.Equal(got, []string{"não|adv"}) {
+		t.Errorf("não is a form of %v: a contraction's part adds nothing", got)
+	}
+	if err := ix.addForms(t.TempDir()); err == nil {
+		t.Error("a directory without forms.tsv must fail")
 	}
 }

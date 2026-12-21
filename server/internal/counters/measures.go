@@ -150,7 +150,7 @@ func parseItem(item string) (ChineseMeasure, bool) {
 // lexicon.GlossTiers (glossLanguage, then English, then the rest) whose
 // pick is unmarked (lexicon.UnmarkedGloss), so a reader's own language
 // answers before an English counted gloss, and a tier of only vulgar or
-// slang glosses does not beat a clean one; only when no tier has an
+// derogatory glosses does not beat a clean one; only when no tier has an
 // unmarked pick, the full rule (a marked gloss) over every sense, the
 // preferred language first.
 func ShownGloss(senses []lexicon.Sense, glossLanguage string) string {

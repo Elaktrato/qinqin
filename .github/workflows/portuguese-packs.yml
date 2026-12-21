@@ -2,10 +2,12 @@ name: portuguese-packs
 
 # Builds the European Portuguese packs with `go run ./tools/portuguesepacks build` (#736): pt-words (the language-only
 # words: headword, IPA of Portugal, grammar, conjugation tables, variety labels; no meanings), enwiktionary-pt-en and
-# dewiktionary-pt-de (one meaning pack per language pair), from kaikki.org's extracts of English and German Wiktionary;
-# then pt-frequency (#737, `go run ./tools/ptfrequency`: the frequency ranks of the pt-words words, from FrequencyWords'
-# pinned pt_full.txt) and pt-levels (#743, `go run ./tools/ptfrequency levels`: estimated A1–B2 levels, "not official
-# Camões levels", from pt-frequency and the teachers' placements in server/tools/ptfrequency/levels-placements.tsv).
+# dewiktionary-pt-de (one meaning pack per language pair), and pt-forms (#741: the form index of pt-words' tables and
+# English Wiktionary's pages of inflected forms), from kaikki.org's extracts of English and German Wiktionary; then
+# pt-frequency (#737, `go run ./tools/ptfrequency`: the frequency ranks of the pt-words words, from FrequencyWords'
+# pinned pt_full.txt, with pt-forms' forms) and pt-levels (#743, `go run ./tools/ptfrequency levels`: estimated A1–B2
+# levels, "not official Camões levels", from pt-frequency and the teachers' placements in
+# server/tools/ptfrequency/levels-placements.tsv).
 # It records each extract's URL, size and SHA-256 and kaikki.org's own text about the data (its licence statement,
 # read at pin time; the run stops when it names no CC BY-SA licence), uploads the pack folders, the report with the
 # teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines in the job
@@ -115,7 +117,7 @@ jobs:
           curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
           printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/pt_full.txt")" "$(sha256sum "$up/pt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           version="frequencywords@${commit:0:7}+$(jq -r .version "$RUNNER_TEMP/packs/pt-words/manifest.json")"
-          go run ./tools/ptfrequency --words "$RUNNER_TEMP/packs/pt-words" --list "$up/pt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
+          go run ./tools/ptfrequency --words "$RUNNER_TEMP/packs/pt-words" --forms "$RUNNER_TEMP/packs/pt-forms" --list "$up/pt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
           # The levels' version names the frequency build and the placements' last commit.
           go run ./tools/ptfrequency levels --words "$RUNNER_TEMP/packs/pt-words" --frequency "$RUNNER_TEMP/packs/pt-frequency" \
             --version "$version+levels@$(git log -1 --format=%h -- tools/ptfrequency/levels-placements.tsv)" --out "$RUNNER_TEMP/packs"
@@ -127,7 +129,7 @@ jobs:
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
-          ids="pt-words enwiktionary-pt-en dewiktionary-pt-de pt-frequency pt-levels"
+          ids="pt-words enwiktionary-pt-en dewiktionary-pt-de pt-forms pt-frequency pt-levels"
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

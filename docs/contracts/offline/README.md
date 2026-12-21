@@ -194,7 +194,9 @@ pack folds Russian stress marks and ё in the query and in a reading's plain for
 alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points, and in Portuguese
 the forms whose key the query's begins; by rank, then the shortest form); a plain-reading prefix (bopomofo excluded), each of the two led, for a Chinese query that gives tones, by the readings that have them (`matchTones` in
 `search/pinyinQuery.ts`, the port of `pinyin.MatchTones`); a bopomofo prefix of the query as typed, lower case; the
-glosses. Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
+glosses, where the words found only by vulgar or derogatory meanings come after the others, marked and showing the
+meaning they were found by (#789, `senses/README.md` "Search from a meaning"; a case's hit is then
+`[entryId, source, mark]`). Within a tier usually-kana entries with a priority come first, then priority, then entry id; an entry appears once, at its best tier. The gloss tier matches
 **whole-word prefixes** (owner ruling 4): the query must start a word of a gloss (`book` finds "bookstore",
 `ookstore` and `ink` find nothing), where the server matches any substring; the screen says offline results can
 differ. Scheme and level filters need the server and are not answered offline. The entry page is built from the same

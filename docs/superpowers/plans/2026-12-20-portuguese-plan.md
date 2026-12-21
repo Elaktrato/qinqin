@@ -563,6 +563,97 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
   Russian messages unchanged).
 
+### P3 builder rulings (2026-12-21, #741)
+
+- **P3.1 `pt-forms` is written by `portuguesepacks build`, in the same run as pt-words**, from pt-words' own tables
+  (conjugation, grammar, comparison), the parts of each contraction (the grammar's `parts`) and English Wiktionary's
+  pages of an inflected form, which P2 left out of pt-words for this item (*minha*: feminine singular of *meu*;
+  *casinha*: diminutive of *casa*). German Wiktionary's form pages are not read: a word only German Wiktionary has
+  already brings its tables. Reason: one build, one extract read, and the index holds exactly the words pt-words holds.
+- **P3.2 The grammemes are the project's** (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`,
+  `dimin`, `augm`, `CNTR`, beside the shared `pres`, `futr`, `impr`, persons, genders, numbers), **labelled in English**
+  ("present subjunctive 1st person plural"), as R3.4. Subject pronouns in the labels ("1st person singular (eu)") and
+  "absolute superlative" wait for the item that translates the labels (teacher review: later). Reason: one label
+  vocabulary for every language.
+- **P3.3 The past participle's feminine and plural are written by the builder** from Wiktionary's masculine singular
+  (-o: -a, -os, -as; -e: -es). Reason: pt-words keeps only the masculine singular (P2.8), and the other three are
+  regular; a text says *falada*, *feitos*.
+- **P3.4 A contraction's parts are index rows marked `CNTR`**: a part is the preposition only if it is one; when the
+  first part is a pronoun (*mo*, *lho*) every part is its pronoun; a later part is the article only after a preposition
+  (*do*: *de*, *o*; *num*: *em*, *um*); Wiktionary's *per* and *lo* of *pelo* are read as *por* and *o* (teacher
+  review). A lookup lists the parts after the word's own entries (ranking key **parts last**, parts in their order) and
+  never alone. Reason: the plan's "contraction parts resolve too" without hiding the contraction (*pelo* is also a noun).
+- **P3.5 The clitic rules are a rule table of the existing format** (`pt-lemma`, 672 rules, each with a hyphen,
+  generated from `clitics.go`; a test keeps the committed file equal). No engine format change (the web and Android
+  engines read it as they are). The table also leads the pre-1990 *hei-de*, *hás-de*, *há-de*, *heis-de*, *hão-de* to
+  *haver* (teacher review). Reason: every rule the plan names is a suffix rewrite; a hyphen in each rule means no plain
+  word is ever rewritten and a whole hyphenated entry (*guarda-chuva*) matches first, which is the plan's "after the
+  whole-word lookup fails".
+- **P3.6 A rule's candidate of the whole word is also looked up through the form index** (*chama* → *chamar*), held
+  to the rule's word class (a verb: never the noun *chama*). This is language-neutral: any language with both a rule
+  table and a form index gets it.
+- **P3.7 The pronouns shown are those the rules took off** (teacher review, blocking): each reason names its pronoun
+  ("pronoun o (written lo)"), the profile member `clitics` lists the pronouns with the part of speech of their entries,
+  and the pronouns follow the verb in the order they stand in the word (*dá-no-lo*: *dar*, *nos*, *o*); *lo*, *no* show
+  *o*. *dão-nos* keeps both readings (*nos* "us" first, *os* "them": the nasal rules have a word class of their own).
+  Reasons in plain words: "pronoun lhe (inside the verb)", "pronoun mo (me + o)", "attached pronoun" (teacher review).
+  Reflexive senses first (*chamar-se*) are P19's.
+- **P3.8 A Portuguese word is probed whole only** (its profile reads no compounds, so a prefix never matches). Reason:
+  the clitic table costs up to ≈ 1,400 work units a word; spent on every prefix it would exhaust a long text's budget.
+- **P3.9 Typed answers ask the server for inflected forms** (`GET /api/lemma-forms/others`): another form of the
+  answer's own word always counts as another word (*mantém* for *mantêm*); a form of another word only when that word
+  is among the 5,000 most frequent of a frequency pack whose lemma counts leave out every form that is another word's
+  form without its marks (`api.OthersFrequencyPacks`; none yet: P5a, #777, is asked for such counts, since subtitles
+  write *historia* for *história* and would rank *historiar* high). Until then the curated pairs (now with *crítica*,
+  *início*, *análise* … and the plurals *dúvidas*, *práticas* …) block. Reason: the P1 teachers' condition ("numero,
+  historia must not; pratica, fabrica should") and the adjudicator's.
+- **P3.10 fôrma and dêmos work as -ámos** (the accents AO1990 leaves optional, which Portugal writes), also on the verb
+  before a hyphen (*sentamo-nos* for *sentámo-nos*): the bare form for the accented one is right with a correction, the
+  reverse wrong. No other optional accent exists (Base IX).
+- **P3.11 Hyphens.** The hyphens AO1990 dropped are older spellings (`lang.CurrentSpellings`, web `currentSpellings`):
+  compounds with a linking word, the monosyllabic forms of *haver* + *de*, a vowel-final prefix before another vowel,
+  r or s, *co* (not before h), and a short list (*pára-quedas*, *manda-chuva*, *sócio-económico*). A typed answer that
+  is the answer with hyphens and spaces ignored is right with a correction (slip `hyphen`: *cor de rosa* for
+  *cor-de-rosa*), unless the answer written as one word is itself a word or a form (*pedia* for *pedi-a*). Search tries
+  the older spellings only when the query finds nothing.
+- **P3.12 `wordCounts` stays off for Portuguese** until P19 (the plan lists "Reader word counts" there), as R3.9 left
+  Russian's to R19. P1.2 had named P3; the Reader now segments Portuguese, so P19 only switches the profile member.
+- **P3.13 Contract 243** (renumbered at merge: 238 and 239 went to #777 and #794, 240 to #795, 241 to #760 and 242 to #798);
+  migration 143 (the fold of a form index row).
+- **P3.14 `ptfrequency` takes P3's data, as P5a.1 asked**: `--forms <pt-forms>` adds the form index as one more source
+  of forms (a contraction's parts excepted), and the interim clitic split of P5a.2 is replaced by pt-lemma's rules
+  (`--rules`, the bundled table by default), so a hyphenated form counts for the verb a learner is shown. The
+  decontaminated counts the teacher review asks for (a form that is another word written without its marks, historia,
+  counting for that word, not for historiar) are not built here: they change P5a's reviewed ranks and the Top decks,
+  and wait for their own change, with the review of the resulting pairs (until then `api.OthersFrequencyPacks` stays
+  empty and only the curated pairs block a form of another word).
+
+### P12 builder rulings (2026-12-21, #739)
+
+- **P12.1 Noto Sans is the IPA face**, subset and renamed `qinqin IPA` (pack `noto-sans-ipa`). All three candidates
+  (google/fonts at `7af0d90`, SIL OFL 1.1) pass the HarfBuzz measure for ɐ̃, ɨ, ʎ, ʁ, ˈ, ˌ and stacked marks; Noto Sans
+  is a sans beside the sans interface (Charis SIL and Gentium Plus are serif) and has every combining mark (they lack
+  U+0321–0322 and U+0340–0345 or –0341). Reason: the reading line sits beside Figtree in the entry header and on cards.
+- **P12.2 A subset, not the whole file**: the variable font cut to the code points of IPA transcriptions with the width
+  axis fixed and the weight axis kept, one slice of 233 KB (the whole font is 2 MB, and the R12 whole-file mode would
+  carry Greek, Cyrillic and Vietnamese for nothing). A subset is a modified version, so it is renamed (fonts plan
+  Ruling 3; "Noto" is also a Google trademark); `prepare-font-pack.mjs` gets a `subset` mode beside R12's
+  `compress`, its WOFF2 pinned the same way.
+- **P12.3 IPA readings are `<language>-fonipa`**, the BCP 47 variant for IPA (`pt-PT-fonipa`, `de-fonipa`), and
+  `hanzi.css` sets every such element in the IPA face. Reason: one rule reaches the entry header, cards, starter and
+  any later popup line through `readingLang`, the language stays the reading's (screen readers), and no component
+  needs a font of its own. A grammar example's reading line has no type; a transcription between slashes or brackets
+  is tagged IPA (P14.1), any other line keeps no `lang`.
+- **P12.4 IPA is set in the IPA face whatever the Latin reading font**, as Russian is in PT Sans (R12 ruling 20):
+  Atkinson Hyperlegible has no IPA letters, and OpenDyslexic lacks some (ɷ ɼ ɿ ʅ ʆ …) and the non-syllabic mark
+  U+032F of German ɐ̯ and ɪ̯.
+- **P12.5 The popup shows no IPA yet**: the lookup popup's reading line is pinyin (Chinese) or a character's readings
+  only, so German and Portuguese words show none there today; P8 adds it with its "Show IPA on cards" setting and gets
+  the face through `readingLang('ipa', …)`. The browser add-on's popup has no font packs (it is not the server's
+  origin); an IPA line there falls back to the interface stack.
+- **P12.6 Contract 242**: the face `ipa` in `faces.json` and `GET /api/fonts` is a contract change; 242 is the next
+  free number after the open PRs' 238–241 (renumbered at merge if one of them takes it).
+
 ### P5a builder rulings (2026-12-20, #737)
 
 - **P5a.1 `pt-frequency` is built by its own command, `server/tools/ptfrequency`, from the `pt-words` pack as built**

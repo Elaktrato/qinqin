@@ -333,6 +333,79 @@ describe('StudyCache: the same-second row (#193 acceptance)', () => {
 	});
 });
 
+describe('StudyCache: a stale mark is cleared only by a round that covers it (#806)', () => {
+	/**
+	 * The server wrote rows for this tab (the Anki import) at 10:00:01.500, in the second of the rounds that follow:
+	 * their window ends at 10:00:01, so none of them can see the rows. Such a round must neither clear the mark nor
+	 * end the rounds.
+	 */
+	function written(s: ReturnType<typeof setup>): void {
+		s.server.putTyped('decks', {
+			...deckRow({ id: 'anki', name: 'my words', createdAt: '2026-02-01T10:00:01.500Z' }),
+			...meta(new Date(s.clock.now).toISOString())
+		});
+		s.cache.markStale(WS);
+	}
+	const deckIds = (view: { data: { decks: { id: string }[] } } | null) => (view?.data.decks ?? []).map((d) => d.id);
+
+	it('a follow-up round in the second of the write keeps the mark, and a later round brings the rows', async () => {
+		const s = setup();
+		const changed: number[] = [];
+		s.cache.onChange((ws) => changed.push(ws));
+		await s.cache.view(WS); // 10:00:00.400; its follow-up is due at 10:00:01.650
+		await s.advance(1_100);
+		written(s); // 10:00:01.500
+		await s.advance(150); // the follow-up runs at 10:00:01.650: its window ends at 10:00:01
+		changed.length = 0;
+		// The deck list opens and reads (it waits for a stale slot).
+		await s.cache.view(WS, { current: true });
+		await s.advance(2_000);
+		expect(deckIds(s.cache.peek(WS))).toContain('anki');
+		expect(changed).toContain(WS);
+	});
+
+	it('a reader that joins a round started before the mark hears the round that covers it', async () => {
+		let gate: Promise<void> | null = null;
+		const s = setup({
+			pull: async (workspaceId, since) => {
+				const round = await pullStudyRound(
+					async (path) => (await s.server.fetch(path)).json(),
+					workspaceId,
+					since
+				);
+				if (gate !== null) await gate;
+				return round;
+			}
+		});
+		const changed: number[] = [];
+		s.cache.onChange((ws) => changed.push(ws));
+		await s.cache.view(WS);
+		let release: () => void = () => undefined;
+		gate = new Promise<void>((resolve) => (release = resolve));
+		await s.advance(1_250); // the follow-up starts and is held
+		written(s);
+		const joined = s.cache.view(WS, { current: true });
+		gate = null;
+		release();
+		await joined;
+		await settle();
+		await s.advance(2_000);
+		expect(deckIds(s.cache.peek(WS))).toContain('anki');
+		expect(changed).toContain(WS);
+	});
+
+	it('without a listener the mark stays until a round covers it: a later reader waits for one', async () => {
+		const s = setup();
+		await s.cache.view(WS);
+		await s.advance(1_100);
+		written(s);
+		await s.advance(100);
+		await s.cache.view(WS); // 10:00:01.600: still in the second of the write
+		await s.advance(1_400); // well inside the 8 s window
+		expect(deckIds(await s.cache.view(WS))).toContain('anki');
+	});
+});
+
 describe('StudyCache: the session end (#173)', () => {
 	it('clear drops every slot and timer; the next read is a full round', async () => {
 		const s = setup();

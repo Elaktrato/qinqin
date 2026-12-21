@@ -451,6 +451,19 @@ free; R19, R20 last.
     Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
 21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
+22. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic and handwritten forms are their own practice mode,
+    **Italic** (event mode `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; half its
+    letters are drawn in PT Serif Italic (`cyrillicStack('serif')`, a true italic) and half in Marck Script
+    (`cyrillicStack('hand')`, no stress marks, ruling 21); the page asks for both faces only while it shows Cyrillic.
+    (b) The trainer's
+    content text is per language (`{"en", "de"}`): explanations follow the interface language (as course titles do),
+    a word's gloss follows the workspace's meaning language (the gloss language of its first dictionary in the
+    person's order, else the interface language). (c) The phonetic layout is R11's key order (R11.1: one setting
+    per workspace on this device), so the hint and the on-screen keyboard agree; a key is named only where
+    ЯВЕРТЫ-type layouts agree.
+    (d) Transliteration letter by letter with an acute on the stressed vowel; Ъ and Ь labelled `"` and `'`; the
+    hard/soft syllables write softness as ʲ. (e) Key hints name US keys, with a line for QWERTZ and JIS. Reasons:
+    calmer screens, one rule per thing, the reviewers' findings (`scripts/data/REVIEW.md`).
 
 ### R1 builder rulings (2026-12-20, #709)
 
@@ -749,6 +762,89 @@ free; R19, R20 last.
   SHA-256 and row count and its `LICENSE`'s; while the asset is not uploaded the other packs still build and
   `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
   asset's upload is an owner step that must not block the other Russian packs.
+
+### R13 builder rulings (2026-12-21, #723)
+
+- **R13.1 Russian topic labels are whole words: no sense rows.** A word with two common meanings in different themes
+  gets both topics in `t`, the more common first. Reason: a Russian word's senses come from its meaning pack
+  (`openrussian-en` or `openrussian-de`, ruling 8.1), so a sense number would name another meaning in an English and a
+  German workspace; `topics-lib.mjs` `senseRows` drops sense entries for `ru`.
+- **R13.2 A label is keyed to the `ru-words` entry a level row resolves to** (the first of its written form, ruling
+  R5b.2), with the written form as `form` and the stressed form as `reading`; one label per entry, so a rare homograph's
+  row (пи́сать) is the same card as the common word's. Reason: the course fill reads labels by entry key
+  (`TopicsForKey`), and a label for the twin would add its topics to the common word. No contract change, so no
+  ContractVersion (the format is unchanged; the README names the Russian key).
+- **R13.3 "Words with a picture" are found by the picture matcher in the agent step, not by a Russian picture
+  mapping**: `topic-agents.mjs` runs `picture-match.mjs` on the `ru-levels` words with OpenRussian's English meanings
+  (a verb's with "to" in front, so it matches verb pictures only) and CLDR 49's Russian emoji names (pinned in
+  `scripts/images/pins.json`); the matched picture's OpenMoji group is a hint to the agents. All 190 such words beyond
+  B1 (B2–C2) are teacher-reviewed like the A1–B1 words; nothing has basis `picture` and the images packs' maps are
+  unchanged. Reason: Russian has no picture mapping (that is the images packs' own item, with its picture review), and
+  unreviewed picture labels would be weaker than teacher-reviewed ones at the same cost. Words with no level are left
+  out: the levels are the "words a learner meets" gate, as JMdict's priority marks are for Japanese.
+- **R13.4 The Russian inputs are read from a local `russianpacks` build** (`--ru <dir>`: `ru-words`, the two OpenRussian
+  meaning packs, `ru-levels`), since none is in git; the committed batches keep only the words and the answers, so
+  `build-topic-labels.mjs --check` needs no data. Coverage is reported by `topic-coverage.mjs --ru <dir>` (100 % of
+  A1–B1 in this build); CI checks that every batch word has a label.
+- **R13.5 The Sources page credit names OpenRussian** ("qinqin topic labels": attribution and the notice
+  `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
+  words under CC BY-SA 4.0.
+
+### R15 builder rulings (2026-12-21, #724)
+
+- **R15.1 Russian Starter stages are the picture letting go, not a script**: thresholds `[0, 2, 4]`, final stage 3:
+  stage 1 the picture and the stressed word (the `stress` reading) on the front, stage 2 the stressed word with the
+  picture as a hint, stage 3 the normal card; no romanisation stage (owner answer 9.2). The picture stays for two
+  counted successes, since it is the only aid that fades. Reason: Cyrillic is the only script; the trainer (R10)
+  teaches it. Contract 244 (`starter/stages.json`; renumbered at merge).
+- **R15.2 A set word names its `ru-words` key** (`key`, resolved first through `lexicon.Store.KeyedWord`, then the form
+  and reading). Reason: the stressed reading cannot choose between entries (R5a.4): writing resolves писать to пи́сать
+  ("to pee") as readily as to писа́ть, and бе́лый to the noun. The key is optional, so the zh/ja sets and the shared-deck
+  resolver are unchanged (`starter.KeyedResolver`, an optional interface).
+- **R15.3 The set carries a German review gloss** (`glossDe`) beside the English one; neither is shown. The card's back
+  and the word list show the installed meaning pack's meaning in the workspace's meaning language
+  (`lexicon.PreferredDisplayGloss` with the gloss preference), so no display gloss field was needed; the German gloss
+  states for the review (and German learners' reviewers) which sense the word and picture stand for, and is unique in
+  the set like the English one.
+- **R15.4 Pictures for Russian are hand-made map rows keyed by the `ru-words` key** in `scripts/images/<pack>/manual.tsv`
+  (88 OpenMoji, 62 Mulberry); `build-picture-map.mjs` keeps manual rows of a language it has no committed dictionary
+  for, and the Starter tests check them against a committed cut of the packs (`server/internal/starter/testdata/ru`,
+  rewritten by `TestWriteRussianFixture`). Reason: `ru-words` is a remote pack, and the matcher's English-gloss rules
+  were made for CC-CEDICT and JMdict; a Russian matcher is a follow-up with R13's topic labels.
+- **R15.5 The pool is the A1–A2 words of `ru-levels` only**: 150 picturable words fit in it; words the teachers wanted
+  from higher levels (де́рево, пти́ца, ло́шадь, мо́ре) are listed as wanted in `REVIEW.md`. Alcohol (пи́во, вино́) is left
+  out, as in the Chinese and Japanese sets; гуля́ть waits for a correction of its German meanings.
+
+### Owner rulings (2026-12-21): rude labels in the app (#789)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  common slang counts as a normal meaning, labelled but not folded and kept in place.** (#789 comments; also recorded
+  by #783/#784 for the packs.)
+- **#789.1 The app reads rude labels in English and German, from the notes at a gloss's start or end**
+  (`docs/contracts/senses`, `labelWords`, the label audit `glossMarks`): slur (… slur, homophobic, racist,
+  diskriminierend, rassistisch) > vulgar (vulgar, expletive, obscene, vulgär, obszön, ordinär) > derogatory (derog-,
+  pejorative, offensive, disparaging, contemptuous, insult, abwertend, beleidigend, abschätzig, verächtlich,
+  Schimpfwort). The Portuguese packs (#779) use the same Wiktionary labels; there is no Portuguese-only label.
+  Reason: the packs keep Wiktionary's labels as written (#783); the review below.
+- **#789.2 Register labels stay in place: slang, colloquial, salopp, derb, coarse, crude, rude.** The German
+  lexicographer agents put derb with vulgär; the adjudicator overruled them (derb is not vulgär on Duden's scale;
+  English Wiktionary labels the same Russian senses "colloquial", so folding derb would split English and German
+  learners). Reason: the owner's slang decision; one register per Russian meaning whatever the interface language.
+- **#789.3 A slur has its own, strongest mark and chip** ("slur", „diskriminierend“, 「差別語」). Reason: both Russian
+  teachers (blocking): "derogatory" put хохол beside мент.
+- **#789.4 Qualified, negated and diminutive labels do not fold** ("sometimes derog.", "non-derogatory", "pejorative,
+  diminutive"); a slur stays one when qualified; "usually", "now", "mildly" are no qualifiers. A label decides over
+  the explicit words; "obscene" left the explicit words. Reason: the teachers' review (blocking points on
+  домишко, баба, rapariga, непристойный), adjudicated.
+- **#789.5 The fold names what it hides** ("Show 1 more meaning · vulgar"). Reason: both Russian teachers' first
+  point (кончать "to finish" with a hidden vulgar sense).
+- **#789.6 Search from a meaning ranks words found only by a rude meaning last, tagged, showing that meaning**
+  (server and device). Reason: a row that shows "to finish" with a "vulgar" tag would mislabel the plain meaning.
+- **#789.7 A word shown without any meaning carries no label.** Nothing in a language-only pack says a word is a slur;
+  `ru-words-wiktionary` words always have their labelled meanings in `enwiktionary-ru-en` (one extract), and the Top
+  decks keep мат and slurs out (stoplist). Labels for such words, with мат word families in the stoplist, are a
+  follow-up (`docs/contracts/senses/REVIEW.md`). Reason: no data to label them with; no guessing.
+- **#789.8 Contract 240** (235–238 are taken by the open #759, #760, #779 and #777; 239 is kept for R7, #719).
 
 ## 9. Owner answers (2026-12-20)
 

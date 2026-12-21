@@ -299,15 +299,18 @@ func TestLevelsBadInputs(t *testing.T) {
 	}
 }
 
-// keptConsonants are words whose c or p the automatic pre-1990 rule could
-// drop but that Portugal writes today (ruling P1.5; the pt-frequency review:
-// facto, contacto, secção, pacto stay).
-var keptConsonants = []string{"facto", "contacto", "pacto", "secção"}
+// keptSpellings are words the automatic pre-1990 rule could change but that
+// Portugal writes today: a c or p it could drop (ruling P1.5; the pt-frequency
+// review: facto, contacto, secção, pacto stay), and, since #741 taught the rule
+// the hyphens the agreement dropped, a compound that keeps its hyphens
+// (cor-de-rosa, one of the agreement's named exceptions; languages/diacritics.json).
+var keptSpellings = []string{"facto", "contacto", "pacto", "secção", "cor-de-rosa"}
 
 // TestCommittedPlacements reads levels-placements.tsv: it places at least
 // 400 words at A1 and 500 at A2 (the teachers' full lists), and no line
 // places a word brazilian.tsv names, an older spelling spellings.tsv leads
-// to another word, or a word whose silent c or p the 1990 agreement dropped.
+// to another word, or a word whose silent c or p or whose hyphen the 1990
+// agreement dropped.
 func TestCommittedPlacements(t *testing.T) {
 	ps, err := readPlacements("levels-placements.tsv")
 	if err != nil {
@@ -333,8 +336,8 @@ func TestCommittedPlacements(t *testing.T) {
 		if _, ok := sp[strings.ToLower(p.word)]; ok {
 			t.Errorf("line %d places %s, an older spelling (spellings.tsv)", p.line, p.word)
 		}
-		if len(lang.CurrentSpellings("pt", strings.ToLower(p.word))) > 0 && !slices.Contains(keptConsonants, p.word) {
-			t.Errorf("line %d places %s, which may keep a c or p the 1990 agreement dropped (or add it to keptConsonants after review)", p.line, p.word)
+		if len(lang.CurrentSpellings("pt", strings.ToLower(p.word))) > 0 && !slices.Contains(keptSpellings, p.word) {
+			t.Errorf("line %d places %s, which may keep a c, p or hyphen the 1990 agreement dropped (or add it to keptSpellings after review)", p.line, p.word)
 		}
 	}
 	if by["A1"] < 400 || by["A2"] < 500 {

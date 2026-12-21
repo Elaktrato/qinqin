@@ -65,6 +65,8 @@ func TestTokensRefused(t *testing.T) {
 		"bad key stamp":      mod(func(t *pageToken) { t.Pos.Stamp = "2026-11-12 10:00" }),
 		"no collections":     mod(func(t *pageToken) { t.Filters.Collections = nil }),
 		"unsorted languages": mod(func(t *pageToken) { t.Languages = []string{"zh", "ja"} }),
+		"bad held":           mod(func(t *pageToken) { t.Held = "2026-11-12" }),
+		"held at until":      mod(func(t *pageToken) { t.Held = t.Until }),
 	}
 	for name, s := range pages {
 		if _, err := decodePage(s, 3, 2); !errors.Is(err, ErrPageInvalid) {

@@ -68,7 +68,7 @@ Choose **By level**, pick an installed scheme (HSK, JLPT, Jōyō grades, Kanji K
 - **The writing pad** grows with the screen: on a phone it takes the full width where the height allows, and shrinks just enough to keep the feedback line above the buttons at the bottom; on a computer it is a little larger than before. Turning the phone resizes it, also in the middle of a character. The scripts trainer's Write mode uses the same pad.
 - **Tone** swipes: up = 1; up-right or right = 2; down then back up = 3; down-right, down, down-left or left = 4; a tap = neutral (5). A character with several readings accepts any of them (行 can be háng or xíng).
 - **Tone sandhi** (#300): words are checked against the dictionary's tones, and the tone a syllable is spoken with is right too. In 不客气 the dictionary says bù kè qi, but 不 before a fourth tone is spoken bú, so both 4-4-neutral and 2-4-neutral are right; the same for 一 (一个 yí gè, 一起 yì qǐ; it stays yī alone, at the end, in 第一 and in numbers like 十一) and for third tones in a row (你好 ní hǎo, 展览馆 zhán lán guǎn). The answer shows both where they differ: **bù → bú** (with pinyin hidden, the tone numbers and contours). Settings → Reading aids → **Tones** has two switches per workspace: **Show tone sandhi** (on; off shows only the dictionary's tones) and **Grade spoken tones** (off; on, only the spoken tones are right, and the card says so).
-- **Meanings on a card** (#503) come from every dictionary at once, in the order you set in Settings → Dictionaries and packs, each under its name, with a Yomitan dictionary's formatting as in the Reader's lookup; the answer may scroll on a phone. Only slang, vulgar and derogatory meanings stay behind **Show n more meanings**. A dictionary switched off, or kept out of the reader and hover lookup, is left out (unless that would leave none), as set in the workspace the session studies. The reverse card's prompt and the writing card's meaning come from your first dictionary that has one.
+- **Meanings on a card** (#503) come from every dictionary at once, in the order you set in Settings → Dictionaries and packs, each under its name, with a Yomitan dictionary's formatting as in the Reader's lookup; the answer may scroll on a phone. Only vulgar and derogatory meanings stay behind **Show n more meanings**; slang keeps its place, labelled. A dictionary switched off, or kept out of the reader and hover lookup, is left out (unless that would leave none), as set in the workspace the session studies. The reverse card's prompt and the writing card's meaning come from your first dictionary that has one.
 
 ### Companion cards
 
@@ -143,20 +143,20 @@ Asking for a hint costs a little: the suggested grade goes down one step (Easy t
 
 ## Starter mode
 
-For people who are new to a language (Japanese and Chinese so far). You get a short set of common, picturable words, the **Starter words**, in your own decks, and each word starts as a picture with its pronunciation. The more you get to know **that word**, the more of the real script it shows. It is a display rule only: the cards, their history and their schedules are the same with Starter mode on or off.
+For people who are new to a language (Japanese, Chinese and Russian so far). You get a short set of common, picturable words, the **Starter words**, in your own decks, and each word starts as a picture with its pronunciation. The more you get to know **that word**, the more of the real script it shows. It is a display rule only: the cards, their history and their schedules are the same with Starter mode on or off.
 
-| Stage | Japanese front | Chinese front |
-|---|---|---|
-| 1 | picture and romaji | picture and pinyin |
-| 2 | picture and hiragana with romaji | picture and hanzi with pinyin |
-| 3 | picture and hiragana | hanzi with pinyin, picture as a hint |
-| 4 | hiragana, picture as a hint | hanzi, picture as a hint |
-| 5 | kanji with hiragana above (furigana), picture as a hint | the normal card |
-| 6 | the normal card | |
+| Stage | Japanese front | Chinese front | Russian front |
+|---|---|---|---|
+| 1 | picture and romaji | picture and pinyin | picture and the word with its stress mark (ко́шка) |
+| 2 | picture and hiragana with romaji | picture and hanzi with pinyin | the word with its stress mark, picture as a hint |
+| 3 | picture and hiragana | hanzi with pinyin, picture as a hint | the normal card |
+| 4 | hiragana, picture as a hint | hanzi, picture as a hint | |
+| 5 | kanji with hiragana above (furigana), picture as a hint | the normal card | |
+| 6 | the normal card | | |
 
 Loanwords show katakana where hiragana is used above. Words that are normally written in kana stop at stage 4, which is their normal card. "Picture as a hint" means the picture is hidden until you press **Hint** (or H), the same control and the same grading rule as every other hint. The meaning is always on the back, and the play button is on the front at every stage.
 
-A word moves up when you answer it **Good or Easy on a different day** (at least twelve hours after the last answer that counted): one step for the first answer, then at 2, 3, 5 and 7 such answers for Japanese (1, 2, 4 and 6 for Chinese). **Hard** keeps the word where it is, and **Again** drops it one stage. The first time a word reaches a new stage its card says what changed ("New: now with hiragana").
+A word moves up when you answer it **Good or Easy on a different day** (at least twelve hours after the last answer that counted): one step for the first answer, then at 2, 3, 5 and 7 such answers for Japanese (1, 2, 4 and 6 for Chinese). Russian has no second script to step through and no romanisation on cards, so its stages let go of the picture: it stays on the front until 2 such answers, and the word reaches its normal card at 4. **Hard** keeps the word where it is, and **Again** drops it one stage. The first time a word reaches a new stage its card says what changed ("New: now with hiragana").
 
 Turn it on in Settings → Study → More study options → **Starter mode**, or accept the offer on Home when a workspace has nothing in it yet. The same place adds the Starter words to your decks (deck "Starter words") and lets you apply the mode to **the Starter words only** or to **all your vocabulary cards**. Switch it off and every card shows normally; nothing is lost. The Starter words are about 150 everyday words per language with pictures (people, numbers, school, the body, food and drink, home, clothes, transport, places, colours, nature, animals and a few actions), in an order meant for the first weeks; the offer and Settings say how many there are. They were reviewed by agents acting as native-speaker teachers, not yet by a person.
 

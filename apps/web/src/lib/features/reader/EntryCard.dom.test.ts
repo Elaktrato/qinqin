@@ -30,6 +30,26 @@ const result = {
 
 afterEach(cleanup);
 
+describe('EntryCard folded senses (#789)', () => {
+	it('"Show more senses" names the strongest mark it hides', () => {
+		const rude = {
+			...result,
+			senses: [
+				sense(1, 'to finish, to end'),
+				sense(1, '(vulgar, slang) to come, to cum'),
+				sense(1, '(derogatory, ethnic slur) Russian (person)')
+			]
+		} as unknown as LookupResult;
+		render(EntryCard, { result: rude, lang: 'ru', textLang: 'ru' });
+		expect(screen.getByRole('button', { name: 'Show 2 more senses · slur' })).toBeTruthy();
+	});
+
+	it('names nothing when only plain senses are behind it', () => {
+		render(EntryCard, { result, lang: 'zh', textLang: 'zh' });
+		expect(screen.getByRole('button', { name: 'Show 1 more sense' })).toBeTruthy();
+	});
+});
+
 describe('EntryCard hidden dictionaries', () => {
 	it('hides senses of hidden dictionaries until revealed by button', async () => {
 		render(EntryCard, { result, lang: 'zh', textLang: 'zh', hidden: new Set([2]) });
@@ -162,12 +182,12 @@ describe('EntryCard folds slang and vulgar senses', () => {
 		]
 	} as unknown as LookupResult;
 
-	it('shows the everyday senses first and the slang one behind the button', async () => {
+	it('shows the everyday senses first and the vulgar one behind the button, which names it (#789)', async () => {
 		const { container } = render(EntryCard, { result: ji, lang: 'zh', textLang: 'zh' });
 		const items = () =>
 			[...container.querySelectorAll('ol.senses > li')].map((li) => li.textContent?.replace(/\s+/g, ' ').trim());
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]']);
-		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more sense · vulgar' }));
 		expect(items()).toEqual(['fowl; chicken', 'variant of 雞|鸡[ji1]', 'vulgar (slang) prostitute']);
 	});
 });
