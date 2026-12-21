@@ -625,6 +625,33 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   counting for that word, not for historiar) are not built here: they change P5a's reviewed ranks and the Top decks,
   and wait for their own change, with the review of the resulting pairs (until then `api.OthersFrequencyPacks` stays
   empty and only the curated pairs block a form of another word).
+
+### P12 builder rulings (2026-12-21, #739)
+
+- **P12.1 Noto Sans is the IPA face**, subset and renamed `qinqin IPA` (pack `noto-sans-ipa`). All three candidates
+  (google/fonts at `7af0d90`, SIL OFL 1.1) pass the HarfBuzz measure for ɐ̃, ɨ, ʎ, ʁ, ˈ, ˌ and stacked marks; Noto Sans
+  is a sans beside the sans interface (Charis SIL and Gentium Plus are serif) and has every combining mark (they lack
+  U+0321–0322 and U+0340–0345 or –0341). Reason: the reading line sits beside Figtree in the entry header and on cards.
+- **P12.2 A subset, not the whole file**: the variable font cut to the code points of IPA transcriptions with the width
+  axis fixed and the weight axis kept, one slice of 233 KB (the whole font is 2 MB, and the R12 whole-file mode would
+  carry Greek, Cyrillic and Vietnamese for nothing). A subset is a modified version, so it is renamed (fonts plan
+  Ruling 3; "Noto" is also a Google trademark); `prepare-font-pack.mjs` gets a `subset` mode beside R12's
+  `compress`, its WOFF2 pinned the same way.
+- **P12.3 IPA readings are `<language>-fonipa`**, the BCP 47 variant for IPA (`pt-PT-fonipa`, `de-fonipa`), and
+  `hanzi.css` sets every such element in the IPA face. Reason: one rule reaches the entry header, cards, starter and
+  any later popup line through `readingLang`, the language stays the reading's (screen readers), and no component
+  needs a font of its own. A grammar example's reading line has no type; a transcription between slashes or brackets
+  is tagged IPA (P14.1), any other line keeps no `lang`.
+- **P12.4 IPA is set in the IPA face whatever the Latin reading font**, as Russian is in PT Sans (R12 ruling 20):
+  Atkinson Hyperlegible has no IPA letters, and OpenDyslexic lacks some (ɷ ɼ ɿ ʅ ʆ …) and the non-syllabic mark
+  U+032F of German ɐ̯ and ɪ̯.
+- **P12.5 The popup shows no IPA yet**: the lookup popup's reading line is pinyin (Chinese) or a character's readings
+  only, so German and Portuguese words show none there today; P8 adds it with its "Show IPA on cards" setting and gets
+  the face through `readingLang('ipa', …)`. The browser add-on's popup has no font packs (it is not the server's
+  origin); an IPA line there falls back to the interface stack.
+- **P12.6 Contract 242**: the face `ipa` in `faces.json` and `GET /api/fonts` is a contract change; 242 is the next
+  free number after the open PRs' 238–241 (renumbered at merge if one of them takes it).
+
 ### P5a builder rulings (2026-12-20, #737)
 
 - **P5a.1 `pt-frequency` is built by its own command, `server/tools/ptfrequency`, from the `pt-words` pack as built**

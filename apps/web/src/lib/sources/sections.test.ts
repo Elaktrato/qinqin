@@ -509,6 +509,41 @@ describe('fontsSection', () => {
 		expect(s.modified).toHaveLength(1);
 		expect(s.latinPacks).toBe(false);
 	});
+	it('the IPA font pack (#739) is a modified version, not a Latin reading font, and of no one language', () => {
+		const ipa = {
+			...kai('100 900'),
+			packId: 'noto-sans-ipa',
+			face: 'ipa' as const,
+			script: 'Latn' as const,
+			original: 'Noto Sans'
+		};
+		const s = fontsSection(
+			{
+				faces: [...list.faces, ipa],
+				packs: [
+					...list.packs,
+					{
+						packId: 'noto-sans-ipa',
+						name: 'qinqin IPA (Noto Sans, subset)',
+						version: '2.015-q1',
+						license: 'OFL-1.1',
+						attribution: 'Noto Sans by The Noto Project Authors',
+						notice: ''
+					}
+				]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['qinqin IPA (Noto Sans, subset)', '']
+		]);
+		expect(s.modified).toEqual([
+			expect.stringContaining('Klee One'),
+			'qinqin IPA (Noto Sans, subset): a modified (subset, renamed) version of Noto Sans'
+		]);
+		expect(s.latinPacks).toBe(false);
+	});
 });
 
 describe('strokesSection', () => {

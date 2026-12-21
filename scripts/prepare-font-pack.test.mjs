@@ -23,7 +23,8 @@ import {
 	generateSliceTable,
 	loadTools,
 	planSlices,
-	renameFont
+	renameFont,
+	subsetPoints
 } from './prepare-font-pack.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
@@ -224,7 +225,15 @@ test('SOURCES: every face pinned to a commit or release, with hashes, in the enu
 	for (const [id, s] of Object.entries(SOURCES)) {
 		assert.match(id, /^[a-z0-9]+(-[a-z0-9]+)*$/);
 		const styled = (f) => ['normal', 'italic'].includes(f.style);
-		if (s.whole !== true) {
+		if (s.subset) {
+			// The IPA face (#739): a subset of the code points of IPA transcriptions, renamed, the WOFF2 pinned too.
+			assert.ok(s.face === 'ipa' && s.script === 'Latn' && s.whole !== true, id);
+			assert.ok(s.subset.ranges.every(([lo, hi]) => Number.isInteger(lo) && lo <= hi), id);
+			for (const f of s.fonts) {
+				assert.ok(f.file.endsWith('.ttf') && styled(f), `${id}: ${f.file}`);
+				assert.match(f.woff2?.sha256 ?? '', /^[0-9a-f]{64}$/, `${id}: ${f.file} has no pinned WOFF2`);
+			}
+		} else if (s.whole !== true) {
 			assert.ok(['sans', 'serif', 'kai'].includes(s.face) && ['Hans', 'Hant', 'Jpan'].includes(s.script), id);
 		} else if (s.compress === true) {
 			// The Cyrillic faces (#713): the authors' TTF files, compressed to WOFF2 with the WOFF2 file pinned too.
@@ -244,6 +253,12 @@ test('SOURCES: every face pinned to a commit or release, with hashes, in the enu
 		}
 		if (s.whole !== true) for (const w of FORBIDDEN_NAMES) assert.ok(!familyName(s.face, s.script).includes(w));
 	}
+	assert.deepEqual(
+		Object.entries(SOURCES).filter(([, s]) => s.subset).map(([id, s]) => [id, s.face, s.script, s.original, s.fonts.length]),
+		[['noto-sans-ipa', 'ipa', 'Latn', 'Noto Sans', 1]],
+		'the IPA face of #739'
+	);
+	assert.equal(familyName('ipa', 'Latn'), 'qinqin IPA');
 	assert.deepEqual(
 		Object.entries(SOURCES).filter(([, s]) => s.whole).map(([id, s]) => [id, s.face, s.script, s.fonts.map((f) => f.style).join(' ')]),
 		[
@@ -368,14 +383,14 @@ test('buildPack, whole-file source: the upstream WOFF2 files byte for byte, one 
 });
 
 test('the committed reading font packs are what the script builds from their pins', () => {
-	for (const [id, source] of Object.entries(SOURCES).filter(([, s]) => s.whole)) {
+	for (const [id, source] of Object.entries(SOURCES).filter(([, s]) => s.whole || s.subset)) {
 		const dir = join(root, 'plugins/data', id);
 		const { manifest, faces } = checkPackDir(dir);
 		assert.equal(manifest.id, id);
 		assert.equal(sha256(readFileSync(join(dir, 'LICENSE'))), source.license.sha256, `${id}: LICENSE is the pinned OFL.txt`);
 		assert.deepEqual(
 			faces.map((f) => f.slices.map((s) => s.sha)).flat().sort(),
-			source.fonts.map((f) => (source.compress ? f.woff2.sha256 : f.sha256)).sort(),
+			source.fonts.map((f) => (source.compress || source.subset ? f.woff2.sha256 : f.sha256)).sort(),
 			`${id}: the slices are the pinned upstream files (or their pinned WOFF2 compression)`
 		);
 		assert.ok(manifest.attribution.includes(oflCopyright(readFileSync(join(dir, 'LICENSE'), 'utf8'))), id);
@@ -501,3 +516,54 @@ test('buildPack: a valid, renamed pack whose slices cover the font exactly', nee
 	}
 });
 
+
+test('subsetPoints: the code points of a font inside the slice ranges, ascending', () => {
+	assert.deepEqual(subsetPoints([0x4e00, 0x41, 0x250, 0x2ff, 0x300, 0x370, 0x3b2], [[0x41, 0x41], [0x250, 0x36f], [0x3b2, 0x3b2]]), [
+		0x41, 0x250, 0x2ff, 0x300, 0x3b2
+	]);
+});
+
+test('buildPack, subset source (the IPA face, #739): one renamed slice of the ranges, its WOFF2 pinned', needTools, async () => {
+	const ipa = [0x250, 0x251, 0x26a, 0x28e, 0x2c8, 0x2cc, 0x2d0, 0x303, 0x330];
+	const font = makeFont({ points: [...TEST_POINTS, ...ipa].sort((a, b) => a - b), family: 'Noto Test Sans' });
+	const ranges = [[0x20, 0x7e], [0x250, 0x36f]];
+	const pin = (woff2) => ({ url: 'https://example.invalid/V.ttf', file: 'V.ttf', style: 'normal', sha256: sha256(font), bytes: font.length, woff2 });
+	const source = (woff2) =>
+		testSource(font, { face: 'ipa', script: 'Latn', original: 'Noto Test Sans', subset: { ranges }, fonts: [pin(woff2)] });
+	const out = mkdtempSync(join(tmpdir(), 'font-pack-'));
+	try {
+		// The WOFF2 the build writes is pinned: another one is refused, and the message names the bytes it got.
+		let got;
+		await assert.rejects(buildPack({ id: 'test-ipa', source: source({ sha256: 'f'.repeat(64) }), fonts: [font], license: OFL, tools, out }), (err) => {
+			got = /V\.ttf \(WOFF2\): sha256 ([0-9a-f]{64}) \((\d+) bytes\) does not match the pinned/.exec(err.message);
+			return got !== null;
+		});
+		const res = await buildPack({ id: 'test-ipa', source: source({ sha256: got[1], bytes: Number(got[2]) }), fonts: [font], license: OFL, tools, out });
+		const m = checkPackDir(out).manifest;
+		assert.deepEqual(m, res.manifest);
+		assert.equal(m.name, 'qinqin IPA (Noto Test Sans, subset)');
+		assert.equal(m.version, '1.000-q1');
+		assert.ok(m.attribution.includes(COPYRIGHT), 'the copyright notice is in the attribution (rule j)');
+		assert.match(m.notice, /modified version/);
+		assert.match(m.notice, /IPA/);
+		assert.match(readFileSync(join(out, 'ATTRIBUTION.md'), 'utf8'), /modified version of \*\*Noto Test Sans\*\*/);
+		assert.deepEqual(readFileSync(join(out, 'LICENSE')), OFL);
+		const faces = parseFaces(readFileSync(join(out, 'faces.json'), 'utf8'));
+		assert.deepEqual(faces.map((f) => [f.face, f.script, f.original, f.weight, f.style, f.slices.length]), [
+			['ipa', 'Latn', 'Noto Test Sans', '400', 'normal', 1]
+		]);
+		const ttf = Buffer.from(await tools.fontverter.convert(readFileSync(join(out, faces[0].slices[0].file)), 'truetype'));
+		const points = readCmap(parseSfnt(ttf).tables.get('cmap'));
+		assert.deepEqual(points, [...TEST_POINTS.filter((c) => c <= 0x7e), ...ipa], 'only the code points inside the ranges');
+		assert.equal(faces[0].slices[0].unicodeRange, unicodeRange(points));
+		const n = names(ttf);
+		assert.equal(n.get(1), 'qinqin IPA');
+		assert.equal(n.get(0), COPYRIGHT);
+		for (const [nid, value] of n) {
+			if ([0, 13, 14].includes(nid)) continue;
+			for (const w of FORBIDDEN_NAMES) assert.ok(!value.includes(w), `name ${nid} "${value}" contains ${w}`);
+		}
+	} finally {
+		rmSync(out, { recursive: true, force: true });
+	}
+});

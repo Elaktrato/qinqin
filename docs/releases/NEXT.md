@@ -41,6 +41,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
   Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
   stress mark beside some letters.
+- **An IPA font (#739).** Pronunciations in IPA (German, European Portuguese, every language whose dictionary gives
+  them) are set in a font that has every IPA letter and places the marks over and under them: the word's header, the
+  readings on cards, and the IPA lines of grammar examples. Until now they fell back to the device's font letter by
+  letter. The font pack (qinqin IPA, a subset of Noto Sans, SIL OFL 1.1, about 230 KB) is bundled and installed on the
+  next start, like the reading fonts; an administrator can uninstall it under Server admin → Packs. It is used whatever
+  font you chose for Latin text.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the

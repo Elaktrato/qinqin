@@ -1,0 +1,16 @@
+{
+	"entries": [
+		{
+			"written": "Feuer",
+			"kind": "word",
+			"readings": [{ "type": "ipa", "value": "[ˈfɔɪ̯ɐ]" }],
+			"glosses": ["fire"]
+		},
+		{
+			"written": "Mädchen",
+			"kind": "word",
+			"readings": [{ "type": "ipa", "value": "[ˈmɛːtçən]" }],
+			"glosses": ["girl"]
+		}
+	]
+}

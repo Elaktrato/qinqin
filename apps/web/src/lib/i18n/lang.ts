@@ -20,9 +20,15 @@ export function studyLang(language: string | undefined, opts: { variant?: Script
 	return tag;
 }
 
-/** The `lang` of a reading: pinyin and bopomofo name their script, romaji is Latin Japanese, kana is Japanese. */
+/**
+ * The `lang` of a reading: pinyin and bopomofo name their script, romaji is Latin Japanese, kana is Japanese; IPA is the
+ * language with the BCP 47 variant `fonipa` (`pt-PT-fonipa`, `de-fonipa`; `und-fonipa` without one), which hanzi.css
+ * sets in the IPA face (#739).
+ */
 export function readingLang(type: string, language: string): string | undefined {
 	switch (type.trim().toLowerCase()) {
+		case 'ipa':
+			return `${studyLang(language) ?? 'und'}-fonipa`;
 		case 'pinyin':
 			return 'zh-Latn-pinyin';
 		case 'bopomofo':
@@ -36,6 +42,18 @@ export function readingLang(type: string, language: string): string | undefined 
 		default:
 			return studyLang(language);
 	}
+}
+
+// A whole transcription between slashes (phonemic) or square brackets (phonetic), as a grammar example's reading writes
+// IPA (Portuguese plan P14.1).
+const TRANSCRIPTION = /^(\/[^/]+\/|\[[^\]]+\])$/;
+
+/**
+ * The `lang` of a grammar example's reading line, which has no type: an IPA transcription (between slashes or brackets)
+ * is IPA in the language (#739); any other reading (pinyin, stressed Russian) carries no `lang` of its own.
+ */
+export function exampleReadingLang(reading: string, language: string): string | undefined {
+	return TRANSCRIPTION.test(reading.trim()) ? readingLang('ipa', language) : undefined;
 }
 
 /** The `lang` of dictionary glosses: the pack's gloss language, English by default. */
