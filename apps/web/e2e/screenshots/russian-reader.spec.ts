@@ -3,11 +3,14 @@
 // panel with Stress marks, in qinqin Day and Night at phone and desktop width in English, and both in Day at phone
 // width with a German and a Japanese interface (the browser's language, which a fresh account follows). Compared with
 // e2e/screenshots/baselines/<theme>/ru-reader-<screen>[.<lang>].<width>.png, on a server that also holds the two small
-// Russian packs of the Russian Reader spec (e2e/fixtures/russian-reader). Deterministic as baselines.spec.ts.
+// Russian packs of the Russian Reader spec (e2e/fixtures/russian-reader) and the committed Cyrillic sans (pt-sans).
+// Deterministic as baselines.spec.ts.
 
+import { cpSync, mkdirSync } from 'node:fs';
+import { join } from 'node:path';
 import type { Page } from '@playwright/test';
 import { readLanguage } from '../../scripts/catalogue.mjs';
-import { fixtureRussianReader } from '../support/build';
+import { fixtureRussianReader, repoRoot, scratchDir } from '../support/build';
 import { expect, seedRandom, type Learner } from '../support/fixtures';
 import { pointAt, tapAt } from '../support/pointer';
 import { startServer, type RunningServer } from '../support/server';
@@ -17,10 +20,16 @@ import { MAIN, NOW, SEED, WIDTHS, test as base, useTheme, type Theme, type Width
 const test = base.extend<object, { server: RunningServer }>({
 	server: [
 		async ({}, use, workerInfo) => {
+			// The committed Cyrillic sans (PT Sans, #713) beside the fixture packs, so Russian text and its stress marks
+			// are drawn in the app's own face, never in a system font that differs between machines.
+			const packs = join(scratchDir('qinqin-e2e-russian-reader-'), 'packs');
+			mkdirSync(packs, { recursive: true });
+			cpSync(join(repoRoot, 'plugins/data/pt-sans'), join(packs, 'pt-sans'), { recursive: true });
+			cpSync(fixtureRussianReader, packs, { recursive: true });
 			const server = await startServer(
 				workerInfo.project.outputDir,
 				`russian-reader-shots-w${workerInfo.workerIndex}`,
-				{ seed: fixtureRussianReader }
+				{ seed: packs }
 			);
 			await use(server);
 			await server.stop();
