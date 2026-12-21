@@ -6,6 +6,9 @@
 
 import type { DrillDef } from './types';
 import { articlesDrill } from './articles/articlesDrill';
+import { aspectPairsDrill } from './aspectPairs/aspectPairsDrill';
+import { caseEndingsDrill } from './caseEndings/caseEndingsDrill';
+import { gendersDrill } from './genders/gendersDrill';
 import { devDrillIds } from './applies';
 import { hearPitchDrill } from './hearPitch/hearPitchDrill';
 import { hearTonesDrill } from './hearTones/hearTonesDrill';
@@ -29,7 +32,10 @@ export const DRILLS: readonly DrillDef[] = Object.freeze<DrillDef[]>([
 	sentenceDictationDrill, // dictation of saved sentences
 	hearTonesDrill, // contract 211
 	hearPitchDrill, // contract 211
-	articlesDrill // der, die or das (German)
+	articlesDrill, // der, die or das (German)
+	gendersDrill, // the gender of a Russian noun (#722)
+	aspectPairsDrill, // a Russian verb's aspect partner (#722)
+	caseEndingsDrill // a Russian noun's case in a short sentence (#722)
 ]);
 
 /** devDrills: the harness drills this device's developer flag names. */

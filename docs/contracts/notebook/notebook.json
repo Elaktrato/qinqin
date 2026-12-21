@@ -23,7 +23,10 @@
    "look-alikes": "characters",
    "hear-tones": "tones",
    "hear-pitch": "words",
-   "articles": "grammar"
+   "articles": "grammar",
+   "genders": "grammar",
+   "aspect-pairs": "grammar",
+   "case-endings": "grammar"
   },
   "defaultDrillGroup": "words"
  },
