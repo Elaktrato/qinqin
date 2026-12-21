@@ -49,4 +49,5 @@ hand notes for offensive glosses (негр, цыган, инвалид; Neger, Z
 chips for in-text register labels; prison slang (петух, опустить, мусор, обиженный); neutral equivalents for slang
 (бабки → деньги); coarse words out of production drills and Top 500; slang ranking and a rude-matches divider in
 search; labels copied across aspect pairs (кончать/кончить); an import check for unknown labels; a "most common use is
-vulgar" hint where only rare meanings show.
+vulgar" hint where only rare meanings show; `dewiktionary-ru-de` writes an English "slur" tag as „beleidigend“ (#783),
+which this rule reads as derogatory: „diskriminierend“ would give German learners the slur chip too.

@@ -40,10 +40,14 @@
 // different: their upstream publishes its own WOFF2 files, and the pack
 // carries them byte for byte, one file = one slice whose unicodeRange is the
 // font's cmap. Nothing is subset or renamed, so the pack distributes the
-// Original Version (OFL-FAQ 2.2) and keeps its name. These small packs are
-// committed under plugins/data:
+// Original Version (OFL-FAQ 2.2) and keeps its name. The Cyrillic faces of
+// #713 (`compress: true`) come as TTF only: each file is compressed to WOFF2,
+// losslessly and with nothing else changed (OFL-FAQ 2.2 again), and the WOFF2
+// bytes are pinned beside the download. These small packs are committed under
+// plugins/data:
 //
 //   node scripts/prepare-font-pack.mjs --source atkinson-hyperlegible --out plugins/data/atkinson-hyperlegible
+//   node scripts/prepare-font-pack.mjs --source pt-sans --out plugins/data/pt-sans
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -180,6 +184,79 @@ Object.assign(SOURCES, {
 			whole(OPENDYSLEXIC, 'compiled', 'OpenDyslexic-BoldItalic.woff2', 'italic', 'd055755690b99774a69e90600d1efc60b99ce05b3092155165609453b4b81c34', 117844)
 		],
 		license: { url: `${OPENDYSLEXIC}/OFL.txt`, sha256: 'caafcccfb70fc72458fcbda812ec8f0a06cb300cbabb87eabbb30b946124394b' }
+	}
+});
+
+/**
+ * The Cyrillic faces (#713), fetched 2026-12-20 from google/fonts at the
+ * commit the CJK faces use. Their authors publish TTF only, so the pack
+ * compresses each file to WOFF2 (`compress: true`): lossless, no other
+ * change, which OFL-FAQ 2.2 lets keep the name; the WOFF2 bytes are pinned
+ * as well, so a rebuild with another encoder is refused. Each OFL.txt was
+ * read as SIL OFL 1.1. PT Sans and PT Serif carry U+0301 over every vowel
+ * (scripts/fonts/cyrillic.test.mjs); Marck Script, the handwriting face of
+ * the script trainer (Russian school cursive: т like m, д like g), has no
+ * U+0301 and is shown without stress marks.
+ */
+const ttf = (dir, file, style, sha256, bytes, woff2, woff2Bytes) => ({
+	url: `${GOOGLE_FONTS}/${dir}/${encodeURIComponent(file)}`,
+	file,
+	style,
+	sha256,
+	bytes,
+	woff2: { sha256: woff2, bytes: woff2Bytes }
+});
+const RUSSIAN_TEXT = 'qinqin sets Russian study text in it.';
+Object.assign(SOURCES, {
+	'pt-sans': {
+		face: 'sans',
+		script: 'Cyrl',
+		original: 'PT Sans',
+		upstream: 'https://github.com/google/fonts',
+		path: 'ofl/ptsans',
+		authors: 'ParaType',
+		ref: '7af0d90b4d53',
+		whole: true,
+		compress: true,
+		use: RUSSIAN_TEXT,
+		fonts: [
+			ttf('ptsans', 'PT_Sans-Web-Regular.ttf', 'normal', '9cc831490532009bae2b3ce0d39c62adfc889060beb421593bfd9d2396d0f10a', 442960, 'db37965be7e2aa20ce4ca4d36903a340c5eb67ea9e09792c814b796c4e7ffda6', 132512),
+			ttf('ptsans', 'PT_Sans-Web-Italic.ttf', 'italic', '5a90fe2d0cd798700935240580bdcc12c0ffc9102c0c7163b3418e13bc21debd', 436452, '8a6ab1e847ff6c1a1c30f87d3f4cf2f3fe58085eed329089f27e6ab93a3cf6f6', 126516),
+			ttf('ptsans', 'PT_Sans-Web-Bold.ttf', 'normal', '3128bd5ecf01816e59a23d54c57a7a6b14615b07db53ff277c77376010265b05', 470240, 'faf2b5f7686ca4dadb5cde2694c90e3291bd52b9b63863049d6ad324c8ea5679', 137364),
+			ttf('ptsans', 'PT_Sans-Web-BoldItalic.ttf', 'italic', '81ac221cdd02bccfa679c74adb122478e9d092e65a722e31ca11469961483785', 375204, 'e92011b5779caad63cce700f113899b4061331a491d2b02ff085865bfe3c6f24', 103012)
+		],
+		license: { url: `${GOOGLE_FONTS}/ptsans/OFL.txt`, sha256: '2758cf7a872827f39661cf8cc24188113c030447aefb5ca7145993650076ca8c' }
+	},
+	'pt-serif': {
+		face: 'serif',
+		script: 'Cyrl',
+		original: 'PT Serif',
+		upstream: 'https://github.com/google/fonts',
+		path: 'ofl/ptserif',
+		authors: 'ParaType',
+		ref: '7af0d90b4d53',
+		whole: true,
+		compress: true,
+		use: RUSSIAN_TEXT,
+		fonts: [
+			ttf('ptserif', 'PT_Serif-Web-Regular.ttf', 'normal', 'a4951fade06ff8f09b7673aa81ffb65a8cd409e24d3289a6dc670bc4dda2557a', 359048, '939626bd511d442a405533009da39f7acb4e477637fb4481a2b2c58858a6c1e5', 102636),
+			ttf('ptserif', 'PT_Serif-Web-Italic.ttf', 'italic', 'f57e95ff9dc85691a3b2e193f2028db36f6663939a46c0fc4f286d618b80b7ce', 375356, '5f33a2807eb13c952fd8a9a132ab2e8d6578b721097f05c88295116d2353aa44', 109576)
+		],
+		license: { url: `${GOOGLE_FONTS}/ptserif/OFL.txt`, sha256: 'ddf311c28ddf5a5ad9747649837346b67bed9d356789c3072bb27dbce49e514d' }
+	},
+	'marck-script': {
+		face: 'hand',
+		script: 'Cyrl',
+		original: 'Marck Script',
+		upstream: 'https://github.com/google/fonts',
+		path: 'ofl/marckscript',
+		authors: 'Denis Masharov',
+		ref: '7af0d90b4d53',
+		whole: true,
+		compress: true,
+		use: 'qinqin shows handwritten Cyrillic letters in it when you learn the alphabet.',
+		fonts: [ttf('marckscript', 'MarckScript-Regular.ttf', 'normal', '504de8cc6f919163bc9afb67b9bc208d258230c5e8d00cb82ec52474f9fafc3b', 83664, '4eda09d7831cb610e8daa75dcb49589fc7aa632d4449439c4bb65a144b7078aa', 27280)],
+		license: { url: `${GOOGLE_FONTS}/marckscript/OFL.txt`, sha256: 'f22a2beea88d631a620b15683fd03e79f13ad3297ad97fa5e42283c0b1a3a038' }
 	}
 });
 
@@ -466,8 +543,14 @@ async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
 	const faces = [];
 	let bytes = 0;
 	let version = '';
-	for (const [i, woff2] of fonts.entries()) {
+	for (const [i, upstream] of fonts.entries()) {
 		const pin = source.fonts[i];
+		let woff2 = upstream;
+		if (source.compress) {
+			// Lossless WOFF2 of the authors' TTF; the result is pinned like the download.
+			woff2 = Buffer.from(await tools.fontverter.convert(upstream, 'woff2'));
+			checkPin(`${pin.file} (WOFF2)`, woff2, pin.woff2);
+		}
 		if (woff2.subarray(0, 4).toString('latin1') !== 'wOF2') throw new Error(`${pin.file}: not a WOFF2 file`);
 		const font = parseSfnt(Buffer.from(await tools.fontverter.convert(woff2, 'sfnt')));
 		const names = readNames(font.tables.get('name'));
@@ -484,9 +567,12 @@ async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
 			slices: [{ file: `slices/${sha}.woff2`, unicodeRange: range }]
 		});
 		bytes += woff2.length;
-		log(`${source.original} ${pin.file}: ${woff2.length} bytes, unchanged`);
+		log(`${source.original} ${pin.file}: ${woff2.length} bytes, ${source.compress ? 'compressed to WOFF2' : 'unchanged'}`);
 	}
 	const copyright = oflCopyright(license.toString('utf8'));
+	const files = source.compress
+		? 'TTF files compressed to WOFF2 (lossless, no subsetting, no renaming: OFL-FAQ 2.2)'
+		: 'WOFF2 files, unmodified (no subsetting, no renaming)';
 	const manifest = {
 		id,
 		name: source.original,
@@ -494,7 +580,7 @@ async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
 		type: 'font',
 		license: LICENSE,
 		attribution: `${source.original} by ${source.authors} (SIL OFL 1.1), ${source.upstream} at ${source.ref}. ${copyright}`,
-		notice: `${source.original} by ${source.authors}, under the SIL Open Font License 1.1: the authors' own WOFF2 files, unmodified (no subsetting, no renaming), from [${source.upstream.replace('https://', '')}](${source.upstream}) at commit ${source.ref}. qinqin offers it as a reading font for Latin text (Settings → Appearance).`,
+		notice: `${source.original} by ${source.authors}, under the SIL Open Font License 1.1: the authors' own ${files}, from [${source.upstream.replace('https://', '')}](${source.upstream})${source.path ? ` ${source.path}` : ''} at commit ${source.ref}. ${source.use ?? 'qinqin offers it as a reading font for Latin text (Settings → Appearance).'}`,
 		format: 'font-slices'
 	};
 	writeFileSync(join(out, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n');
@@ -504,7 +590,10 @@ async function buildWholePack({ id, source, fonts, license, tools, out, log }) {
 		join(out, 'ATTRIBUTION.md'),
 		`# ${source.original}\n\n**${source.original}** by ${source.authors} (${source.upstream}), licensed under the SIL Open ` +
 			`Font License, Version 1.1 (LICENSE, the original's OFL.txt byte for byte).\n\n${copyright}\n\n` +
-			`The slices are the upstream WOFF2 files byte for byte, one file per slice; nothing is subset or renamed. ` +
+			(source.compress
+				? `The slices are the upstream TTF files compressed to WOFF2 (lossless; no other change), one file per slice; ` +
+					`nothing is subset or renamed, so they keep their name (OFL-FAQ 2.2). `
+				: `The slices are the upstream WOFF2 files byte for byte, one file per slice; nothing is subset or renamed. `) +
 			`Source: ${source.fonts.map((f) => f.url).join(', ')} (${source.ref}).\n`
 	);
 	checkPackDir(out);
@@ -517,7 +606,7 @@ function usage(msg) {
 	if (msg) console.error(msg);
 	console.error(
 		'usage: node scripts/prepare-font-pack.mjs --source <' + Object.keys(SOURCES).join('|') + '> --out <dir>\n' +
-			'         [--face sans|serif|kai|legible|dyslexic] [--script Hans|Hant|Jpan|Latn] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
+			'         [--face sans|serif|kai|legible|dyslexic|hand] [--script Hans|Hant|Jpan|Latn|Cyrl] [--cache <dir>] [--font <file>]... [--license <file>]\n' +
 			'       node scripts/prepare-font-pack.mjs --slices [--check]'
 	);
 	process.exit(2);

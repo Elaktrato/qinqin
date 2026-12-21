@@ -1,0 +1,10 @@
+{
+  "id": "pt-serif",
+  "name": "PT Serif",
+  "version": "1.000",
+  "type": "font",
+  "license": "OFL-1.1",
+  "attribution": "PT Serif by ParaType (SIL OFL 1.1), https://github.com/google/fonts at 7af0d90b4d53. Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names \"PT Sans\", \"PT Serif\" and \"ParaType\".",
+  "notice": "PT Serif by ParaType, under the SIL Open Font License 1.1: the authors' own TTF files compressed to WOFF2 (lossless, no subsetting, no renaming: OFL-FAQ 2.2), from [github.com/google/fonts](https://github.com/google/fonts) ofl/ptserif at commit 7af0d90b4d53. qinqin sets Russian study text in it.",
+  "format": "font-slices"
+}
