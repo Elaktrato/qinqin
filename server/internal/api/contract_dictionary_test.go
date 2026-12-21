@@ -11,6 +11,7 @@ import (
 	"net/http"
 	"net/url"
 	"os"
+	"reflect"
 	"slices"
 	"strconv"
 	"testing"
@@ -165,6 +166,36 @@ func TestContractDictionarySearch(t *testing.T) {
 	f := contractFixture(t, "dictionary/search.json")
 	live := wantStatus(t, ts.URL, "GET", "/api/search?q=hao&lang=zh", readerToken(t, ts.URL), nil, 200)
 	liveShape(t, "search", live, fixtureAnswer(t, f, "search"))
+}
+
+// #789: a gloss hit found only by a rude meaning ranks after the others and
+// carries its mark.
+func TestContractDictionarySearchMeaning(t *testing.T) {
+	ts, sqlDB := newServer(t)
+	lang.Register(lang.Zh{})
+	lookupImport(t, sqlDB, pack.Manifest{
+		ID: "cedict-rude", Name: "CC-CEDICT test", Version: "1", Type: "dictionary", Language: "zh",
+		License: "CC BY-SA 4.0", Attribution: "MDBG", Format: "cedict",
+	}, "dictionary.txt", "高潮 高潮 [gao1 chao2] /high tide/climax/(vulgar) to come (have an orgasm)/\n來 来 [lai2] /to come/\n")
+	f := contractFixture(t, "dictionary/search.json")
+	live := wantStatus(t, ts.URL, "GET", "/api/search?q=come&lang=zh", readerToken(t, ts.URL), nil, 200)
+	want := fixtureAnswer(t, f, "searchMeaning")
+	liveShape(t, "searchMeaning", live, want)
+	type hit struct {
+		Written, Source, Mark string
+		Glosses               []struct{ Gloss string }
+	}
+	var got, wantHits []hit
+	raw, _ := json.Marshal(want)
+	if err := json.Unmarshal(raw, &wantHits); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal([]byte(live), &got); err != nil {
+		t.Fatal(err)
+	}
+	if !reflect.DeepEqual(got, wantHits) {
+		t.Errorf("hits %+v, want %+v", got, wantHits)
+	}
 }
 
 func TestContractDictionaryLookup(t *testing.T) {

@@ -12618,6 +12618,9 @@
 					"source": {
 						"type": "string"
 					},
+					"mark": {
+						"type": "string"
+					},
 					"glosses": {
 						"items": {
 							"$ref": "#/components/schemas/SearchGloss"

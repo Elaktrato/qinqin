@@ -12,6 +12,12 @@ hecho», «mazos propios de cada estudiante» (clearer owner); the other three O
 "CC-CEDICT, JMdict y OpenRussian". Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no
 tools) with the English before and after. **Agent review only; no person has reviewed this string.** OK as drafted.
 
+## Chip for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „discriminatorio“ (the chip of a meaning that insults a group: an ethnic, religious or homophobic
+slur, beside the vulgar and derogatory chips), drafted by the builder (an agent) after the reviewed German
+„diskriminierend“ and Japanese 「差別語」. **Not reviewed yet** (the run's reviews were for German and Japanese); a
+review of this language should read it.
+
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` were drafted by the builder (an agent) following this
 glossary and the existing `pwa.update.*` and `pwa.dictionaries.*` wording. **Not reviewed yet** (the run's reviews were

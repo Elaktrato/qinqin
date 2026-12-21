@@ -225,6 +225,7 @@
 	"entry.senses.hiddenShown": "Se muestra aunque sus diccionarios están ocultos en este espacio de trabajo",
 	"entry.senses.mark.derog": "despectivo",
 	"entry.senses.mark.sl": "argot",
+	"entry.senses.mark.slur": "discriminatorio",
 	"entry.senses.mark.vulg": "vulgar",
 	"entry.senses.noMeaning": "Aún no hay significado en {language}.",
 	"entry.senses.showHidden": "Mostrar acepciones de diccionarios ocultos ({count})",

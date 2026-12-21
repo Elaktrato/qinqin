@@ -10,6 +10,14 @@ related starter-deck and pack strings. **Agent reviews only; no person has revie
   erhalten.“ for the draft „… bleiben ihre eigenen Decks mit ihren Karten.“ (two „ihre“, unclear whose decks); R2's
   wording taken („schon“ kept, as the other uninstall texts say it).
 - OK from both: the other three keys.
+## Chip „diskriminierend“ for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
+zeigen“ and before a search result's meaning), read by two native-German reviewer agents (R1, R2; `claude -p --effort
+high`, no tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: Duden's label
+for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
+abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
+must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
 
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
