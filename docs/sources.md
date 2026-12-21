@@ -674,6 +674,10 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
   `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+- **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
+  register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
+  about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file
+  changed says so in its notice and stays CC BY-SA 4.0, with the added glosses as an adaptation.
 - **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
   export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
 
