@@ -17,5 +17,14 @@
    { "id": "ja-teacher-2", "kind": "agent", "stage": "review", "role": "A native Japanese speaker from Osaka who teaches at a Japanese-language school (日本語学校) and writes theme-based lesson plans for beginners and intermediate learners." },
    { "id": "ja-teacher-3", "kind": "agent", "stage": "adjudicate", "role": "A native Japanese speaker who leads the curriculum of a Japanese-language school; decides where the two teachers disagree and checks every sense entry the decision kept." }
   ]
+ },
+ "ru": {
+  "attribution": "Topic labels for Russian words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as native-speaker teachers of Russian, not yet by a person. Adapted from: OpenRussian (OpenRussian.org and its contributors, https://en.openrussian.org, CC BY-SA 4.0), whose words key the labels (the export https://github.com/Badestrand/russian-dictionary at commit 50e210c), whose English and German meanings the agents read and whose levels chose the words; OpenMoji 17.0.0 (OpenMoji – the open-source emoji and icon project, https://openmoji.org, CC BY-SA 4.0), whose emoji groups gave the agents a hint for words with a picture. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "reviewers": [
+   { "id": "ru-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of Russian as a foreign language (РКИ) who labels each word with topics from the list, using its OpenRussian meanings and the topic of its OpenMoji picture as a hint." },
+   { "id": "ru-teacher-1", "kind": "agent", "stage": "review", "role": "A native Russian speaker from Moscow who has taught Russian as a foreign language (РКИ) to adults for fifteen years, from the ТРКИ elementary to the first level (A1-B1), strict about stress, ё and natural register, and who builds theme-based units for learners at these levels." },
+   { "id": "ru-teacher-2", "kind": "agent", "stage": "review", "role": "A native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian to German- and English-speaking adults at levels A1-B1 and writes graded readers; checks the English and German meanings and false friends as well as the Russian." },
+   { "id": "ru-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Russian speaker who heads a department of Russian as a foreign language (РКИ) and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+  ]
  }
 }

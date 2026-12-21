@@ -1,5 +1,9 @@
 # Review record: Spanish interface catalogue (es)
 
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now "chino, japonés y ruso", the dictionaries
+"CC-CEDICT, JMdict y OpenRussian". Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no
+tools) with the English before and after. **Agent review only; no person has reviewed this string.** OK as drafted.
 
 ## The Android app's own update (#731, 2026-12-20)
 The 25 strings `banners.appUpdate.*` and `pwa.appUpdate.*` were drafted by the builder (an agent) following this
