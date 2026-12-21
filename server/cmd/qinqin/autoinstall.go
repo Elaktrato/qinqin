@@ -8,6 +8,7 @@ import (
 	"os"
 
 	"qinqin/internal/fonts"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lemmapack"
 	"qinqin/internal/pack"
 	"qinqin/internal/packs"
@@ -186,7 +187,8 @@ func syncBundledLemmaPack(ctx context.Context, sqlDB *sql.DB, p seedPack, logf f
 
 // loadLemmaTables brings the lemmatizer rule tables up at serve start: the
 // bundled packs are synced (syncBundledLemmaPacks), then the overlay of
-// every live lemma-rules pack is loaded (lemmapack.Reload). opts reach
+// every live lemma-rules pack is loaded (lemmapack.Reload), and the
+// languages with a form index pack are read (lemmaforms.Reload). opts reach
 // packs.Import: serve passes the package builder's hook, so a refreshed
 // table also gets a new package revision (the reconcile compares only the
 // manifest terms). Failures are logged; the built-in tables keep working.
@@ -196,5 +198,8 @@ func loadLemmaTables(ctx context.Context, sqlDB *sql.DB, roots []string, logf fu
 	}
 	if err := lemmapack.Reload(ctx, sqlDB); err != nil {
 		logf("lemma-rules: loading the installed rule tables: %v (the built-in tables apply)", err)
+	}
+	if err := lemmaforms.Reload(ctx, sqlDB); err != nil {
+		logf("lemma-forms: reading the languages with a form index: %v (retried by the watcher)", err)
 	}
 }

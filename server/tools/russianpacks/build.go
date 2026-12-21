@@ -81,6 +81,12 @@ func build(c buildConfig, out io.Writer) error {
 		wk.fillStress(words, ov)
 	}
 	lines := dictionary(words, &st)
+	first, err := readHomographOrder(homographOrderTSV)
+	if err != nil {
+		return err
+	}
+	var hs homographStats
+	lines = orderHomographs(lines, first, &hs)
 	var en, de meaningStats
 	enLines := meanings(words, "translations_en", &en)
 	deLines := meanings(words, "translations_de", &de)
@@ -92,7 +98,7 @@ func build(c buildConfig, out io.Writer) error {
 	}
 	enLines = gov.apply(idMeaningEN, enLines)
 	deLines = gov.apply(idMeaningDE, deLines)
-	report := buildReport(c, pin, rs, st, en, de)
+	report := strings.Replace(buildReport(c, pin, rs, st, en, de), "\n## "+idMeaningEN, homographReport(hs)+"\n## "+idMeaningEN, 1)
 	if wk != nil {
 		if err := wk.prepare(words, map[string][]glossLine{"en": enLines, "de": deLines}); err != nil {
 			return err

@@ -15,6 +15,7 @@ import (
 	"qinqin/internal/dict"
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/lookup"
 	"qinqin/internal/pack"
@@ -117,9 +118,12 @@ func importPack(t *testing.T, sqlDB *sql.DB, m pack.Manifest, file, content stri
 		t.Fatalf("LoadPack(%s): %v", m.ID, err)
 	}
 	ctx := context.Background()
-	if m.Type == pack.TypeFrequency {
+	switch m.Type {
+	case pack.TypeFrequency:
 		_, err = freq.Import(ctx, sqlDB, &p)
-	} else {
+	case pack.TypeLemmaForms:
+		_, err = lemmaforms.Import(ctx, sqlDB, p)
+	default:
 		_, err = dict.ImportLexicon(ctx, sqlDB, &p)
 	}
 	if err != nil {

@@ -1,0 +1,10 @@
+{
+  "note": "The pin of the frequency fixture (ru_list.txt).",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/ru/ru_full.txt",
+  "bytes": 282,
+  "sha256": "d5c04dc2e60ceabd8e0cbfa445868c4601fd1d1a47d59095fbd05fa2cadab48c",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-20"
+}

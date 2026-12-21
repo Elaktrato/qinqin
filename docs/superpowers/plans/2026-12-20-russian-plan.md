@@ -542,6 +542,70 @@ free; R19, R20 last.
 - **R4.8 Not done here:** correcting the export's parts of speech (ах, тут, уж filed as nouns): it changes keys and
   tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
   (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
+### R5a builder rulings (2026-12-20, #715)
+
+- **R5a.1 A form counts for the words established for it, not for every word it is a form of.** A word is established
+  for a form when its evidence (the counts of the forms that are its alone, or its and its homographs' alone; for a
+  word with no other form, its one form's count) is at least half the best candidate's, as `de-frequency` keeps the
+  established lemmas. Reason: with every word counted, уже made у́зкий, мой made мыть and the verbs' forms made the
+  nouns мочь, знать and стать Top 100 words; the teacher review (`server/tools/russianpacks/REVIEW.md`,
+  "ru-frequency") would have had to stoplist hundreds of words.
+- **R5a.2 `russianpacks frequency` reads the built `ru-words` pack** (and `ru-words-wiktionary`, a second `--words`,
+  since R4 #717: its words, such as words the export lacks, count too), not the export, and checks the list against
+  `frequency-pin.json` (commit, size, SHA-256). Its form index (`lemmaIndex` in `frequency.go`) takes one more source
+  when `ru-forms` (R3, #716) lands: its form → key lines added to the same index, with a `--forms` flag. Reason: one
+  input format for both, and the frequency step does not repeat R2's table reading.
+- **R5a.3 A row is the written form and the stressed form** (`term`, `reading`), one row per pair, with the larger
+  count of the words that share it (тут the noun and the adverb). Reason: the starter decks and lookups resolve rows by
+  form and reading; no contract change, so no ContractVersion.
+- **R5a.4 The word a deck shows for a written form is the one `ru-words` lists first**, and
+  `server/tools/russianpacks/homograph-order.tsv` (36 forms, the teacher review's) puts the common one first (the verb
+  стать, the adverb тут, замо́к "lock"). Reason: the server resolves a row to the first entry of its form and compares
+  a stressed reading without its marks, so the reading cannot choose; a row that named its entry key would, but that
+  is a server and contract change for a follow-up. The order is data the build reads, like the stress overrides, and
+  changes no word.
+- **R5a.5 `frequency-stoplist.tsv` has three kinds of line**: a `ru-words` key, a written form, and `list:` with a
+  listed form that counts for no word (чем, which the е/ё rule would move to чём; черт, нем: ё words written with е
+  that are also other words' forms). Reason: the review's decisions as data, with a reason per line; the report names
+  any line that matched nothing.
+- **R5a.6 Lower-case words win a form over capitalised ones** (вера is the noun, not the name Вера; москва counts for
+  Москва́ only because no lower-case word has the form). Reason: the list is lower case throughout.
+
+### R3 builder rulings (2026-12-20, #716)
+
+- **R3.1 The form index lives in SQLite, normalised** (migration 142): each (lemma, part of speech) and each grammeme
+  list of a pack once, and one `WITHOUT ROWID` row per form keyed by its folded form (lower case, stress stripped, ё
+  as е); a process keeps only the set of languages with a live pack in memory (reloaded after an import or uninstall,
+  and by a watcher, like the rule tables). Several packs of one language may be live and are read together. Reason:
+  OpenCorpora has about five million forms; normalised rows keep a full index to a few hundred megabytes.
+- **R3.2 Only the whole word is looked up through the index**, never a shorter prefix of it. Reason: a Russian word
+  the index does not know should stay unmatched, not be cut into forms of shorter words.
+- **R3.3 An index probe holds by part of speech**: an entry with a sense of the row's part of speech, or one whose
+  senses have none (a user dictionary). The index writes the dictionaries' vocabulary (`ru-words`: noun, verb,
+  adjective, other); OpenCorpora's pronoun-adjectives (Apro: мой, весь) are `other`, as OpenRussian files them.
+  Reason: стали must not open the noun стать.
+- **R3.4 One reason per lemma, in English grammar words** ("instrumental plural", "past feminine singular"), at most
+  three distinct forms and then "…"; none when a matched form is the lemma itself (еще for ещё). Reason: the popup
+  joins a chain of reasons with arrows, and the Japanese reasons are English too; translating them is a follow-up for
+  both languages.
+- **R3.5 Grammemes are OpenCorpora's names, of the form only**: the OpenRussian table cells are written in them
+  (`NOUN,ablt,plur`, `VERB,past,femn,sing`, `ADJS,femn,sing`, `COMP`), and a word's own grammemes (a noun's gender,
+  animacy, aspect) are left out, so the label names the form. Reason: one vocabulary for both sources.
+- **R3.6 No data package for form index packs in this item.** The Reader, lookups, the add-on and `/api/segment` read
+  the server; a device that reads offline finds Russian words only as written. Reason: a full index is far larger
+  than any package so far; an offline index (a trimmed one, or Android's own) is a follow-up.
+- **R3.7 The stressed form is a fifth, optional column, stored now and not shown yet.** Reason: R7 needs it to leave
+  a mark off a form whose stress differs between lemmas (ру́ки / руки́); adding it later would change the format.
+- **R3.8 OpenCorpora is pinned by what was read**: it publishes one refreshed file, so the workflow records its
+  revision, size and SHA-256 (summary, report, `ATTRIBUTION.md`) and the release zip is pinned as usual. The build
+  joins it only when the downloads page read at that time states CC BY-SA 3.0 (a link to the licence, or its name with
+  the version); otherwise `ru-forms` holds OpenRussian's forms alone and the report says so (R0.2). The CC BY-SA 3.0
+  legal code (Unported) for `LICENSE` is downloaded by the workflow, not committed: creativecommons.org is not
+  reachable from the cloud sessions, and a hand-copied legal code is not verbatim.
+- **R3.9 Russian is looked up and segmented only with a live form index** (`/api/lookup`, `/api/segment`,
+  `/api/segment/at`, as for a language with a rule table); the profile's `wordCounts` stays off until R19. Reason: a
+  Russian Reader without lemmas would show the inflected words as unknown.
+- **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
 
 ### #778 builder rulings (2026-12-20)
 

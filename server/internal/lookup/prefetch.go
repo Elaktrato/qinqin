@@ -8,6 +8,7 @@ import (
 
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 )
 
@@ -100,7 +101,7 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 	best := map[int64]*match{}
 	var order []int64
 	consider := func(e lexicon.Entry, p probe, reading int) {
-		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) {
+		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) || !posMatches(e, p.pos) {
 			return
 		}
 		cur := best[e.ID]
@@ -159,15 +160,24 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 	windows := make([][]probe, len(runes))
 	var forms, plains []string
 	seenForm, seenPlain := map[string]bool{}, map[string]bool{}
+	words, err := s.prefetchForms(ctx, l, runes, budget, c)
+	if err != nil {
+		return fmt.Errorf("lookup: prefetch: %w", err)
+	}
 	for i := range runes {
 		// In word mode only words are prefetched: a compound's parts are
 		// read when a word matches nothing whole.
 		if WordMode(l.Code, runes, i) && inWord(runes, i-1) {
 			continue
 		}
-		_, probes, ok := windowProbes(l, runes, i, budget, c, true)
+		window, probes, ok := windowProbes(l, runes, i, budget, c, true)
 		if !ok {
 			continue
+		}
+		if key, ok := words[i]; ok {
+			// Without a budget: Prefetch only reads ahead what the lookups
+			// may read (the lookups draw form probes on the request's).
+			probes = formProbes(probes, window, c.lemmaForms[key], nil)
 		}
 		windows[i] = probes
 		fs, ps := probeKeys(l.Pack, hints, probes)
@@ -245,6 +255,30 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 		return fmt.Errorf("lookup: prefetch: %w", err)
 	}
 	return nil
+}
+
+// prefetchForms reads into c the form index's lemmas of every word of runes
+// a lookup reads whole (the words Prefetch prefetches), in one batched read,
+// and returns their keys by offset; none without a form index. The budget
+// is only read: a spent one gives no word.
+func (s Service) prefetchForms(ctx context.Context, l Lang, runes []rune, budget *Budget, c *Cache) (map[int]string, error) {
+	if !l.Forms || budget != nil && budget.left <= 0 {
+		return nil, nil
+	}
+	words := map[int]string{}
+	var keys []string
+	for i := range runes {
+		if !WordMode(l.Code, runes, i) || inWord(runes, i-1) || !wordStart(l.Code, runes[i]) {
+			continue
+		}
+		_, end := WordSpan(runes, i)
+		words[i] = lemmaforms.Key(l.Code, string(runes[i:end]))
+		keys = append(keys, words[i])
+	}
+	if _, err := s.formsOf(ctx, l, keys); err != nil {
+		return nil, err
+	}
+	return words, nil
 }
 
 // inList is n bound-variable placeholders.

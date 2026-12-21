@@ -32,6 +32,24 @@
 //   - gaps.tsv (the frequent words still without a meaning in a pair) and
 //     stress-filled.tsv (every stress filled in).
 //
+// forms (forms.go, #716) reads the ru-words pack a build wrote and writes
+// ru-forms, the form index the Russian lemmatiser reads; with
+// --opencorpora, OpenCorpora's dictionary adds its forms when the licence
+// statement read at pin time is CC BY-SA 3.0 (opencorpora.go):
+//
+//	go run ./tools/russianpacks forms --words <dir>/ru-words --version <version> --out <dir>
+//	    [--opencorpora <dict.opcorpora.xml.zip> --opencorpora-statement <page> --by-sa-3 <legal code>]
+//
+// frequency (R5a, #715; frequency.go) reads the ru-words pack build wrote and
+// FrequencyWords' Russian list and writes ru-frequency, the ranks that give
+// the Top 500/1000/2000 decks:
+//
+//	go run ./tools/russianpacks frequency --words <dir>/ru-words --list ru_full.txt --version <version> --out <dir>
+//
+// build lists first, among words of one written form, the one
+// homograph-order.tsv names (the word a learner means: стать the verb), so
+// that rows naming only the form resolve to it (homographs.go).
+//
 // The teacher review's stress corrections are read from
 // stress-overrides.tsv (REVIEW.md); the export's text is never edited.
 // The russian-packs workflow clones the export and runs build
@@ -55,15 +73,22 @@ func main() {
 
 const usage = `usage (from server/):
   go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]
-      [--enwiktionary <jsonl[.gz]>] [--dewiktionary <jsonl[.gz]>]`
+      [--enwiktionary <jsonl[.gz]>] [--dewiktionary <jsonl[.gz]>]
+` + formsUsage
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
-	if cmd != "build" {
-		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
+	switch cmd {
+	case "build":
+	case "forms":
+		return runForms(rest, out)
+	case "frequency":
+		return runFrequency(rest, out)
+	default:
+		return fmt.Errorf("unknown command %q\n%s\n%s", cmd, usage, frequencyUsage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 	fs.SetOutput(out)
