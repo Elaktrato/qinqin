@@ -18,11 +18,13 @@ export interface DisplayController {
 export function createDisplayController(opts: {
 	settings: () => Record<string, unknown> | null;
 	localFurigana: () => boolean | null;
+	/** The workspace's language: the default of the readings mode (defaultReadings). */
+	language?: () => string;
 	save: (patch: Record<string, unknown>) => Promise<unknown>;
 	onError: (err: unknown) => void;
 	onChange?: (display: ReaderDisplay) => void;
 }): DisplayController {
-	let display = parseDisplay(opts.settings(), opts.localFurigana());
+	let display = parseDisplay(opts.settings(), opts.localFurigana(), opts.language?.());
 	let pending: Partial<ReaderDisplay> | null = null;
 	let timer: ReturnType<typeof setTimeout> | null = null;
 	// A save is in flight, or the last one failed: the reader's choice stands.
@@ -65,7 +67,7 @@ export function createDisplayController(opts: {
 		flush,
 		adopt() {
 			if (pending !== null || saving || unsaved) return;
-			set(parseDisplay(opts.settings(), opts.localFurigana()));
+			set(parseDisplay(opts.settings(), opts.localFurigana(), opts.language?.()));
 		},
 		destroy() {
 			if (timer !== null) clearTimeout(timer);

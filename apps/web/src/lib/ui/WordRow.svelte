@@ -7,11 +7,13 @@
 	//
 	// API: <WordRow word href? onclick? reading? readingLang? gloss? glossLang? tags? ring? lang? selected? id? tabindex? onkeydown? />
 	//   word         the written form; lang its language (zh-Hans, ja, …)
+	//   wordContent  draws the word instead of the plain text (a Russian word with its stress marks); `word` stays its text
 	//   glossLang    the language of the meaning (its dictionary's gloss language); absent: the page's
 	//   reading      the reading as shown (hidden romanisation is the caller's: pass nothing to hide it)
 	//   ring         { value, stage } from lib/entry/entryMastery (stage module); absent: no ring
 	//   selected     the row whose entry is open beside the list (aria-current)
 	//   onclick      also runs on a link row (the caller may cancel the navigation)
+	import type { Snippet } from 'svelte';
 	import type { Stage } from '#lib/stages/stages.ts';
 	import MasteryRing from './MasteryRing.svelte';
 	import TagList from './TagList.svelte';
@@ -19,6 +21,7 @@
 
 	let {
 		word,
+		wordContent,
 		href,
 		onclick,
 		reading,
@@ -35,6 +38,7 @@
 		...rest
 	}: {
 		word: string;
+		wordContent?: Snippet;
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
 		reading?: string;
@@ -55,7 +59,9 @@
 </script>
 
 {#snippet inner()}
-	<span class="word" {lang}>{word}</span>
+	<span class="word" {lang}>
+		{#if wordContent}{@render wordContent()}{:else}{word}{/if}
+	</span>
 	<span class="body">
 		{#if reading}<span class="reading" id="{uid}-r" lang={readingLang}>{reading}</span>{/if}
 		{#if gloss}<span class="gloss" id="{uid}-g" lang={glossLang}>{gloss}</span>{/if}
