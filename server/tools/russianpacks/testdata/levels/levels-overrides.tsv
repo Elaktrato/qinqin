@@ -1,0 +1,6 @@
+# Test placements (the format of ../../levels-overrides.tsv): stressed form, level (or -), reason.
+быть	A1	the test: a basic verb OpenRussian puts at B1
+молоко́	A1	the test: a basic noun at B2
+учи́тель	A2	the test: a word with no level is placed
+гла́вный	-	the test: taken out of the levels
+ко́фе	A1	the test: already A1, nothing changes

@@ -691,6 +691,27 @@ free; R19, R20 last.
   meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car"); in the OpenRussian
   meanings a slang label stays where the gloss stands (#778, круто́й "tough; (slang) badass").
 
+### R5b builder rulings (2026-12-21, #718)
+
+- **R5b.1 `ru-levels` is OpenRussian's levels with reviewed placements, named "OpenRussian levels (not official ТРКИ
+  levels)"**; the level names stay A1–C2 and the notice says they are not the ТРКИ (TORFL) levels. The teacher review
+  covered every A1–B1 word and the basic words OpenRussian puts at B2–C2 or at no level (`levels-overrides.tsv`, 370
+  lines in two rounds; `server/tools/russianpacks/REVIEW.md`, "ru-levels"); B2–C2 otherwise stay OpenRussian's
+  frequency bands. Reason: OpenRussian's A1 has 83 words and puts быть, кни́га, молоко́ and the months high; §4 (fixes
+  in a committed file the build reads, the source never edited).
+- **R5b.2 A level entry is a word's written and stressed form** (`{"form", "reading"}`, the format of the JLPT and HSK
+  packs), so the server's level import resolves it unchanged, like a deck row (R5a.4): to the first word of the written
+  form, at the lowest level of its homographs. No contract change and no ContractVersion. Reason: level decks with no
+  web or server change; a row naming its `ru-words` key is the same follow-up as R5a.4's.
+- **R5b.3 An export row names a word by its stressed form, converted as the words build converts it, or by its written
+  form when `ru-words` has one stressed form of it** (14 rows whose stress the review corrected); rows naming no word
+  (25) are left out and listed. A placement line names the stressed form, and a line naming no `ru-words` word stops
+  the build. Reason: a placement must never silently miss.
+- **R5b.4 The workflow downloads the export from the URL `levels-pin.json` pins and the build checks its size,
+  SHA-256 and row count and its `LICENSE`'s; while the asset is not uploaded the other packs still build and
+  `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
+  asset's upload is an owner step that must not block the other Russian packs.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and
