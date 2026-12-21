@@ -330,9 +330,13 @@ describe('the Cyrillic trainer (#711)', () => {
 		const { container } = render(ScriptsPage, { props: { rest: 'cyrillic/practice/forms' }, context: ctx.context });
 		const shown = await shownText(container);
 		const shownEl = container.querySelector<HTMLElement>('.shown')!;
-		expect(shownEl.classList.contains('italic') || shownEl.classList.contains('hand')).toBe(true);
-		expect(shownEl.style.fontFamily).toMatch(/PT Serif|Marck Script/);
-		expect(screen.getByText('Which letter is this in italics?')).toBeTruthy();
+		// Half the rounds draw the letter in the handwriting face (formQuestion): the prompt names the face shown.
+		const hand = shownEl.classList.contains('hand');
+		expect(hand || shownEl.classList.contains('italic')).toBe(true);
+		expect(shownEl.style.fontFamily).toMatch(hand ? /Marck Script/ : /PT Serif/);
+		expect(
+			screen.getByText(hand ? 'Which letter is this, handwritten?' : 'Which letter is this in italics?')
+		).toBeTruthy();
 		await fireEvent.click(screen.getByRole('button', { name: shown.trim() }));
 		expect(await screen.findByText('Correct.')).toBeTruthy();
 		expect(post.mock.calls[0][0][0]).toMatchObject({
