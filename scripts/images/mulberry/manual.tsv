@@ -1,1 +1,63 @@
 language	target	sense	concept	note
+ru	ма́ма|noun	0	mum_parent	#724 Starter: mum
+ru	па́па|noun	0	dad_parent	#724 Starter: dad
+ru	суп|noun	0	soup	#724 Starter: soup
+ru	дочь|noun	0	daughter	#724 Starter: daughter
+ru	ноль|noun	0	Zero	#724 Starter: zero
+ru	оди́н|other	0	one	#724 Starter: one
+ru	два|other	0	two	#724 Starter: two
+ru	три|other	0	three	#724 Starter: three
+ru	четы́ре|other	0	four	#724 Starter: four
+ru	пять|noun	0	five	#724 Starter: five
+ru	молоко́|noun	0	milk_bottle	#724 Starter: milk
+ru	чай|noun	0	teapot	#724 Starter: tea
+ru	брат|noun	0	brother	#724 Starter: brother
+ru	стол|noun	0	table	#724 Starter: table
+ru	холоди́льник|noun	0	fridge	#724 Starter: fridge
+ru	голова́|noun	0	head	#724 Starter: head
+ru	шесть|other	0	six	#724 Starter: six
+ru	семь|other	0	seven	#724 Starter: seven
+ru	во́семь|other	0	eight	#724 Starter: eight
+ru	де́вять|other	0	nine	#724 Starter: nine
+ru	де́сять|other	0	ten	#724 Starter: ten
+ru	сестра́|noun	0	sister	#724 Starter: sister
+ru	брю́ки|noun	0	trousers	#724 Starter: trousers
+ru	ку́ртка|noun	0	jacket	#724 Starter: jacket
+ru	ша́пка|noun	0	bobble_hat	#724 Starter: winter hat
+ru	руба́шка|noun	0	shirt	#724 Starter: shirt
+ru	магази́н|noun	0	shop	#724 Starter: shop
+ru	врач|noun	0	doctor_1a	#724 Starter: doctor
+ru	ночь|noun	0	night	#724 Starter: night
+ru	кра́сный|adjective	0	red	#724 Starter: red
+ru	бе́лый|adjective	0	white	#724 Starter: white
+ru	чёрный|adjective	0	black	#724 Starter: black
+ru	зелёный|adjective	0	green	#724 Starter: green
+ru	пить|verb	0	drink_to	#724 Starter: to drink
+ru	ба́бушка|noun	0	grandmother	#724 Starter: grandmother
+ru	колбаса́|noun	0	salami_sausage	#724 Starter: sausage
+ru	стака́н|noun	0	glass_drinking	#724 Starter: glass
+ru	таре́лка|noun	0	plate_lipped	#724 Starter: plate
+ru	ви́лка|noun	0	fork	#724 Starter: fork
+ru	де́душка|noun	0	grandfather	#724 Starter: grandfather
+ru	шкаф|noun	0	wardrobe	#724 Starter: wardrobe
+ru	де́ньги|noun	0	money	#724 Starter: money
+ru	па́спорт|noun	0	personal_passport	#724 Starter: passport
+ru	кафе́|noun	0	cafe	#724 Starter: café
+ru	жена́|noun	0	wife	#724 Starter: wife
+ru	зима́|noun	0	winter	#724 Starter: winter
+ru	ле́то|noun	0	summer	#724 Starter: summer
+ru	жёлтый|adjective	0	yellow	#724 Starter: yellow
+ru	си́ний|adjective	0	blue_dark	#724 Starter: blue
+ru	ро́зовый|adjective	0	pink	#724 Starter: pink
+ru	кори́чневый|adjective	0	brown	#724 Starter: brown
+ru	рабо́тать|verb	0	work_to	#724 Starter: to work
+ru	сын|noun	0	son	#724 Starter: son
+ru	гото́вить|verb	0	cook_to	#724 Starter: to cook
+ru	ю́бка|noun	0	skirt	#724 Starter: skirt
+ru	са́хар|noun	0	sugar_white	#724 Starter: sugar
+ru	у́тро|noun	0	morning	#724 Starter: morning
+ru	весна́|noun	0	spring	#724 Starter: spring
+ru	о́сень|noun	0	autumn	#724 Starter: autumn
+ru	муж|noun	0	husband	#724 Starter: husband
+ru	слу́шать|verb	0	hear_to	#724 Starter: to listen
+ru	ко́фе|noun	0	coffee	#724 Starter: coffee

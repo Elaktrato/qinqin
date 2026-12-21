@@ -5,6 +5,17 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian Starter mode: stages, keyed set words and German review glosses (contract 244)
+
+- **Starter stages for Russian** (`starter/stages.json`, #724): the profile `ru` with thresholds `[0, 2, 4]` and final
+  stage 3: the stressed word (the entry's `stress` reading) with the picture on the front, then with the picture as a
+  hint, then the normal card; no romanisation stage. `starterProfile` gives `ru` for a Russian workspace, so the
+  Starter offer, the Settings section and the Starter deck `d-starter-ru` appear there. Five Russian histories.
+- **Set words name their entry key** (`starter/set.json`): a word may carry `key` (the dictionary's entry key, a
+  ru-words key such as `ко́шка|noun`), resolved first, then the form and reading; and `glossDe`, a German review gloss
+  beside the English `gloss` (neither is shown or stored). A key or gloss over 100 bytes, or one key twice, is refused.
+  The answers of `GET /api/starter-sets` and `GET /api/starter-sets/{id}` are unchanged; `starter-ru` is a new set.
+
 ## Portuguese word forms and clitics (contract 243)
 
 - **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)

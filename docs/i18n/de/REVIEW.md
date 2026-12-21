@@ -2028,6 +2028,15 @@ Applied:
   Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
   without a look back); R2 had the draft OK.
 
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: Russian added to the languages with Starter words and to the teachers who
+reviewed them: „jeweils etwa 150 … für Chinesisch, Japanisch und Russisch“, „Lehrkräfte für Chinesisch, Japanisch und
+Russisch“), read by two native-German reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews
+only; no person has reviewed this string.** Applied:
+- The Russian additions: OK from both.
+- R2 only, not taken: „wurden für qinqin erstellt“ for „entstanden für qinqin“ (wording this change did not touch; R2
+  said keeping it is fine).
+
 ## Cyrillic trainer: italic mode, phonetic layout, reading rules (2026-12-20, #711)
 13 new keys in `scripts.*` (`mode.forms`, `mode.formsHint`, `run.prompt.forms`, `keyboard.cyrillicPhonetic`,
 `run.layout`, `run.layout.standard`, `run.layout.phonetic`, `run.keyVaries`, `letter.about`, `letter.italic`,
