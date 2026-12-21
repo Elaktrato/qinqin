@@ -3,8 +3,9 @@
 # enwiktionary-ru-en, dewiktionary-ru-de), the ru-words key, the action (remove, replace, add, first, label), the gloss
 # as the pack writes it (- for add), the new text (- for remove and first; glosses of an added sense separated by
 # " ; "; the register label for label), the reason. A vulgar, slang or derogatory meaning is never removed: label puts
-# the label in front of it and moves it after the neutral senses; it is never first (owner, 2026-12-21). Only a wrong
-# translation (a false friend, another word's gloss) is removed or replaced.
+# the label in front of it and, unless it is slang or colloquial (a normal meaning), moves it after the neutral senses;
+# a vulgar or derogatory one is never first (owner, 2026-12-21). Only a wrong translation (a false friend, another
+# word's gloss) is removed or replaced.
 # The three fixes the R5a review found first (#778), then the review of the Top 2000 meanings, in deck order.
 openrussian-de	име́ть|verb	label	bumsen	salopp	a vulgar meaning of the word; bumsen is salopp (Duden): own sense, after haben, besitzen (owner, 2026-12-21)
 openrussian-de	име́ть|verb	label	vögeln	derb	a vulgar meaning of the word; vögeln is derb (Duden): own sense, after bumsen (owner, 2026-12-21)
@@ -100,7 +101,7 @@ openrussian-en	нельзя́|other	add	-	must not ; it is not allowed	core mean
 openrussian-en	по́лный|adjective	replace	is full of	full	adjective, not phrase
 openrussian-en	по́лный|adjective	add	-	complete ; plump	core meanings missing
 openrussian-en	си́ла|noun	add	-	strength ; force	core meaning missing
-openrussian-de	план|noun	label	Cannabis (Marihuana etc.)	Slang	a slang meaning of the word (drug slang): kept, labelled, last
+openrussian-de	план|noun	label	Cannabis (Marihuana etc.)	Slang	a slang meaning of the word (drug slang): labelled, in its place (owner, 2026-12-21)
 openrussian-en	господи́н|noun	replace	Monsieur	Mr.	French word; core meaning Mr.
 openrussian-en	господи́н|noun	remove	Signor	-	Italian word
 openrussian-en	господи́н|noun	remove	Herr	-	German word
@@ -119,7 +120,7 @@ openrussian-en	встреча́ться|verb	remove	rendez-vous	-	French word
 openrussian-en	прекрати́ть|verb	replace	make en end	make an end	typo
 openrussian-en	отли́чный|adjective	replace	awesome	excellent	slang register; neutral meaning
 openrussian-de	ми́лая|noun	remove	die Gnädige	-	wrong register and meaning
-openrussian-en	круто́й|adjective	label	badass	slang	a slang meaning of the word: kept, labelled, last (owner, 2026-12-21)
+openrussian-en	круто́й|adjective	label	badass	slang	a slang meaning of the word: labelled, in its place (common slang is a normal meaning, owner, 2026-12-21)
 openrussian-en	здо́рово|other	remove	healthily	-	belongs to здоро́во
 openrussian-en	здо́рово|other	remove	soundly	-	belongs to здоро́во
 openrussian-en	здо́рово|other	remove	wholesomely	-	belongs to здоро́во
@@ -295,8 +296,8 @@ openrussian-en	получа́ться|verb	add	-	work out ; succeed ; come out	c
 openrussian-en	чай|noun	remove	methinks	-	belongs to particle чай
 openrussian-en	чай|noun	remove	maybe	-	belongs to particle чай
 openrussian-de	дыша́ть|verb	remove	riechen (nur unpers.)	-	misleading
-openrussian-de	дыша́ть|verb	label	schnüffeln	Slang	a slang meaning of the word (to sniff glue): kept, labelled, last
-openrussian-de	дыша́ть|verb	label	sniffen	Slang	a slang meaning of the word (to sniff glue): kept, labelled, last
+openrussian-de	дыша́ть|verb	label	schnüffeln	Slang	a slang meaning of the word (to sniff glue): labelled, in its place (owner, 2026-12-21)
+openrussian-de	дыша́ть|verb	label	sniffen	Slang	a slang meaning of the word (to sniff glue): labelled, in its place (owner, 2026-12-21)
 openrussian-en	ка́чество|noun	remove	exchange	-	chess term, misleading
 openrussian-en	ве́село|other	replace	funny	it is fun	misleading: funny = смешно
 openrussian-de	бума́га|noun	add	-	Dokument ; Schriftstück	document sense missing
@@ -445,7 +446,7 @@ openrussian-en	метр|noun	remove	master	-	belongs to мэтр
 openrussian-en	метр|noun	replace	metre measure ruler	metre rule	garbled gloss
 openrussian-de	преде́л|noun	remove	Festigkeit	-	means strength; wrong (blocking)
 openrussian-en	пу́шка|noun	replace	lies	bluff (взять на пушку)	a wrong translation: "lies" alone is not a meaning of пушка; the sense lives only in the idiom брать/взять на пушку, to bluff
-openrussian-en	пу́шка|noun	label	bluff (взять на пушку)	colloquial	the idiom is прост. (Ozhegov): kept, labelled, last
+openrussian-en	пу́шка|noun	label	bluff (взять на пушку)	colloquial	the idiom is прост. (Ozhegov): labelled, in its place (owner, 2026-12-21)
 openrussian-de	симпати́чный|adjective	add	-	hübsch ; gutaussehend ; nett	false friend; core meaning missing
 openrussian-en	завести́|verb	add	-	start (an engine) ; wind up (a clock)	core meaning missing
 openrussian-en	завести́|verb	add	-	take (somewhere) ; lead (somewhere)	core meaning missing

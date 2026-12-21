@@ -113,7 +113,7 @@ func TestGlossOverrideLabels(t *testing.T) {
 		"име́ть|verb":       {{"haben"}, {"besitzen"}, {"(vulgär) bumsen", "(vulgär) ficken"}},
 		"гей|noun":          {{"Gay", "Schwuler"}, {"hey"}, {"(abwertend) Homo"}},
 		"испо́ртить|verb":   {{"verderben"}, {"ruinieren"}, {"(salopp) versauen"}},
-		"круто́й|adjective": {{"steep"}, {"tough"}, {"cool"}, {"(slang) badass"}},
+		"круто́й|adjective": {{"steep"}, {"tough", "(slang) badass"}, {"cool"}}, // slang keeps its place
 	}
 	for k, w := range want {
 		if !slices.EqualFunc(got[k], w, slices.Equal) {
@@ -122,6 +122,13 @@ func TestGlossOverrideLabels(t *testing.T) {
 	}
 	if err := g.check(); err != nil {
 		t.Errorf("check: %v", err)
+	}
+
+	// Common slang is a normal meaning (owner, 2026-12-21): labelled where it stands, even first.
+	g, _ = readGlossOverrides("openrussian-en\tчува́к|noun\tlabel\tdude\tslang\tr")
+	got1 := g.apply(idMeaningEN, []glossLine{{Key: "чува́к|noun", Senses: [][]string{{"dude", "guy"}}}})
+	if !slices.EqualFunc(got1[0].Senses, [][]string{{"(slang) dude", "guy"}}, slices.Equal) || g.check() != nil {
+		t.Errorf("slang first: %v, %v", got1[0].Senses, g.check())
 	}
 
 	// A labelled meaning with nothing neutral before it fails the build.

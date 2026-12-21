@@ -217,7 +217,8 @@ adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
 - **Kept and labelled** (the cards as built from the real export):
   - име́ть (de): haben; besitzen | (salopp) bumsen | (derb) vögeln | (vulgär) ficken. Both teachers split the three
     verbs by their Duden register, mildest first; the builder's single "vulgär" sense was not kept.
-  - круто́й (en): … | cool | (slang) badass. план (de): … | (Slang) Cannabis (Marihuana etc.). дыша́ть (de): … | (Slang)
+  - круто́й (en): steep; … | tough; (slang) badass | cool (slang keeps its place, see below). план (de): … | (Slang)
+    Cannabis (Marihuana etc.). дыша́ть (de): … | (Slang)
     schnüffeln; (Slang) sniffen (Duden: Jargon; to sniff glue). T2's "schnüffeln (Klebstoff, Lösungsmittel)" not taken
     (sniffen beside it makes the sense clear).
   - приду́рок (en): Fool | Jerk | (vulgar) Douche; (vulgar) Wanker. The builder had Douche as slang; T2 and the adjudicator:
@@ -228,7 +229,7 @@ adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
     Mistkerl (from the round-1 replace of Vollidiot) is labelled, so no coarse gloss leads unlabelled (T2, adjudicator).
 - **Wrong translations, still removed or replaced:** душ (en) "douche" (a false friend: душ is a shower; the reason no
   longer calls it vulgar); пу́шка (en) "lies" becomes "bluff (взять на пушку)", labelled colloquial (both teachers: the
-  sense lives only in the idiom, прост. in Ozhegov). де́тский (en) keeps its replacements; only the reason is reworded
+  sense lives only in the idiom, прост. in Ozhegov; in its place since the second ruling: gun; cannon; (colloquial) bluff). де́тский (en) keeps its replacements; only the reason is reworded
   (childish is an evaluative meaning, not a vulgar one).
 - **Not changed:** the slang glosses of neutral words that are not vulgar or derogatory (стра́нный "rum", отли́чный
   "awesome", интерне́т "interwebs", мно́жество "tons of") stay replaced or removed as in round 1.
@@ -240,4 +241,11 @@ adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
   ones (vulgär, derb, salopp, abwertend) are shown as text after the neutral senses but are not yet marks of the rule,
   as with the German Wiktionary's labels (R4). Making them marks is a contract change for a later issue.
 - **Blocking left: none.**
-
+- **Second owner ruling (2026-12-21): common slang is a normal meaning.** Only vulgar, obscene, derogatory, offensive
+  and slur meanings are labelled and last. The labels slang, colloquial, Slang and umgangssprachlich are now written
+  where the gloss stands and move nothing (`inPlaceLabels`; `TestGlossOverrideLabels` covers a slang gloss that stays
+  first). Changed cards: круто́й (en) "tough; (slang) badass" in its sense; пу́шка (en) "gun; cannon; (colloquial) bluff
+  (взять на пушку)". план and дыша́ть (de) read as before (their slang sense was already the export's last). No label
+  changed, so the teachers' decisions stand; the change is the position only, by the owner's rule. On screen, the
+  senses rule still marks a gloss noted "(slang)" as `sl` and folds it with the sensitive units (only colloquial is not a
+  mark); showing slang unfolded is a contract change for a later issue.

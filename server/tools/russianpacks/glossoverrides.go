@@ -27,7 +27,7 @@ const (
 	glossReplace = "replace" // put the new text in the gloss's place
 	glossAdd     = "add"     // add a sense of the new glosses (separated by " ; ") at the end
 	glossFirst   = "first"   // move the sense that holds the gloss to the front
-	glossLabel   = "label"   // write the label in front of the gloss and move it to a sense after the neutral ones
+	glossLabel   = "label"   // write the label in front of the gloss; unless it is slang, move it to a sense after the neutral ones
 )
 
 // A label is written in front of every gloss it labels, even when several
@@ -50,10 +50,17 @@ func packLang(pack string) string {
 	return "en"
 }
 
-// labelledSense: the sense starts with one of the language's register labels.
+// inPlaceLabels are the labels of common slang and colloquial speech: a normal
+// meaning (owner, 2026-12-21), so the label is written where the gloss stands
+// and the gloss is not moved. Every other label (vulgar, obscene, derogatory,
+// offensive) moves its gloss after the neutral senses, never first.
+var inPlaceLabels = []string{"slang", "colloquial", "Slang", "umgangssprachlich"}
+
+// labelledSense: the sense starts with one of the language's labels that go
+// last.
 func labelledSense(lang string, sense []string) bool {
 	return len(sense) > 0 && slices.ContainsFunc(registerLabels[lang], func(l string) bool {
-		return strings.HasPrefix(sense[0], "("+l+") ")
+		return !slices.Contains(inPlaceLabels, l) && strings.HasPrefix(sense[0], "("+l+") ")
 	})
 }
 
@@ -219,6 +226,12 @@ func (g glossOverrides) applyOne(o glossOverride, l *glossLine) bool {
 			moved := l.Senses[si]
 			l.Senses = slices.Insert(slices.Delete(l.Senses, si, si+1), 0, moved)
 		case glossLabel:
+			if slices.Contains(inPlaceLabels, o.value) {
+				s := slices.Clone(sense)
+				s[gi] = "(" + o.value + ") " + o.gloss
+				l.Senses[si] = s
+				return true
+			}
 			l.Senses[si] = slices.Delete(slices.Clone(sense), gi, gi+1)
 			if len(l.Senses[si]) == 0 {
 				l.Senses = slices.Delete(l.Senses, si, si+1)

@@ -555,8 +555,9 @@ free; R19, R20 last.
   what learners meet first is reviewed; the rest stays the export's.
 - **778.3 (2026-12-21) A vulgar, slang or derogatory meaning is labelled, not removed.** The action `label` writes a
   register label from a fixed list (en: vulgar, slang, derogatory, offensive, rude, colloquial; de: vulgär, derb,
-  salopp, abwertend, umgangssprachlich, Slang) in front of each gloss and moves it to a sense after the neutral ones; the
-  build fails if a labelled sense would come first, and a test refuses a remove or replace line whose reason is
+  salopp, abwertend, umgangssprachlich, Slang) in front of each gloss and moves it to a sense after the neutral ones,
+  except slang and colloquial labels (slang, colloquial, Slang, umgangssprachlich), which stay where the gloss stands; the
+  build fails if a vulgar or derogatory labelled sense would come first, and a test refuses a remove or replace line whose reason is
   vulgarity, a slur or derogation. A wrong translation (душ "douche", a false friend) is still removed or replaced; a
   coarse word translating a neutral one (гей "Homo") is kept, labelled, last, as the neutral one is there. Reason: the
   owner's ruling below; teacher review round 4 (`REVIEW.md`).
@@ -566,6 +567,8 @@ free; R19, R20 last.
 - **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
   stoplists only steer decks.** A frequency stoplist keeps a word out of the Top decks only; the dictionary and its
   meaning packs keep it. Applied in #778 (ruling 778.3).
+- **2026-12-21 (owner): common slang counts as a normal meaning.** Only vulgar, obscene, derogatory, offensive and slur
+  meanings are labelled and last; a slang meaning keeps its label and its place. Applied in #778 (ruling 778.3).
 
 ## 9. Owner answers (2026-12-20)
 
