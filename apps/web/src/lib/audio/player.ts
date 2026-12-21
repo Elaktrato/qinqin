@@ -40,20 +40,60 @@ export interface Player {
 }
 
 /**
+ * The region whose voice a language prefers when none is asked for: mainland Chinese, Japanese of Japan, and the
+ * Portuguese taught, Portugal's (#735, Portuguese plan ruling 8.9: most devices list a Brazilian voice first).
+ */
+const PREFERRED_REGION: Readonly<Record<string, string>> = { zh: 'cn', ja: 'jp', pt: 'pt' };
+/** The languages whose taught variety is a region's: another region's voice speaks the other variety (pt: Brazil). */
+const TAUGHT_REGION: Readonly<Record<string, string>> = { pt: 'pt' };
+
+/** The region subtag of a language tag (zh-Hant-TW: tw), lower case; undefined when it names none. */
+function regionOf(tag: string): string | undefined {
+	return tag
+		.toLowerCase()
+		.split(/[-_]/)
+		.slice(1)
+		.find((p) => /^([a-z]{2}|\d{3})$/.test(p));
+}
+
+/**
  * deviceVoiceFor picks the voice for a language code ("zh", "ja") or a language with a region ("zh-TW", #568): any
- * voice whose language starts with the code, preferring one of the region asked for (zh-TW, zh-Hant-TW), then zh-CN
- * and ja-JP; null when the device has none.
+ * voice whose language starts with the code, preferring one of the region asked for (zh-TW, zh-Hant-TW), then zh-CN,
+ * ja-JP and pt-PT; null when the device has none.
  */
 export function deviceVoiceFor(lang: string, voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | null {
-	const parts = lang.toLowerCase().split(/[-_]/);
-	const code = parts[0];
-	const region = parts.slice(1).find((p) => /^([a-z]{2}|\d{3})$/.test(p));
+	const code = lang.toLowerCase().split(/[-_]/)[0];
+	const region = regionOf(lang);
 	const tags = (v: SpeechSynthesisVoice) => v.lang.toLowerCase().split(/[-_]/);
 	const matching = voices.filter((v) => tags(v)[0] === code);
-	const preferred = code === 'zh' ? 'cn' : code === 'ja' ? 'jp' : '';
+	const preferred = PREFERRED_REGION[code] ?? '';
 	const inRegion = (r: string | undefined) => (v: SpeechSynthesisVoice) =>
 		r !== undefined && r !== '' && tags(v).slice(1).includes(r);
 	return matching.find(inRegion(region)) ?? matching.find(inRegion(preferred)) ?? matching[0] ?? null;
+}
+
+/** taughtRegion: the region whose variety `lang` teaches (pt: Portugal), undefined for a language that names none. */
+export function taughtRegion(lang: string): string | undefined {
+	return TAUGHT_REGION[lang.toLowerCase().split(/[-_]/)[0]];
+}
+
+/**
+ * otherVariantTag: whether a voice of language tag `tag` speaks another variety than the one taught in `lang` (a
+ * Brazilian voice for Portuguese, #735); false when the tag names no region or the language teaches no region's.
+ */
+export function otherVariantTag(lang: string, tag: string): boolean {
+	const taught = taughtRegion(lang);
+	const region = regionOf(tag);
+	return taught !== undefined && region !== undefined && region !== taught;
+}
+
+/**
+ * otherVariantVoice: whether the device voice that would speak `lang` is of another variety than the one taught (only
+ * a Brazilian voice for Portuguese: Settings → Audio says so, plan ruling 8.9; it still speaks).
+ */
+export function otherVariantVoice(lang: string, voices: SpeechSynthesisVoice[]): boolean {
+	const voice = deviceVoiceFor(lang, voices);
+	return voice !== null && otherVariantTag(lang, voice.lang);
 }
 
 /**

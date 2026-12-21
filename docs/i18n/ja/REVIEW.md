@@ -1,5 +1,29 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms`: both: not 語形 (vague: word shape, word formation) but a heading tied to the 活用形 of the
+  warnings; R1's 活用形 taken over R2's 活用形一覧 (shorter, beside 原形化ルール).
+- `uninstall.lemmaForms`: R2's first sentence (～の認識がすぐに止まります, as the sibling warning); both: まったく (Russian
+  lookups stop entirely); R1: the repeated その言語の dropped; R2: 手段 for 仕組み.
+
+## Portuguese voice hint and older spelling (2026-12-20, #735)
+2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
+Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
+by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the
+screens described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `voiceBrazilianOnly` 「この端末には欧州ポルトガル語の音声がないため、ブラジル・ポルトガル語の音声で読み上げます。」
+  (「欧州ポルトガル語」 is the usual name; 「ブラジルの音声」 did not say of which language). The English now says "a
+  Brazilian Portuguese voice" too.
+- `olderSpelling` 「旧表記」 (R1) for the draft 「旧綴り」, which both found unusual. Not taken: R2's 「旧正書法」, longer and
+  more technical for a short note after a middle dot.
+- Round 2: the new line above Gutenberg's list, `reader.sources.olderSpellingNote` 「これらの本の多くは1911年・1945年・
+  1990年の正書法改革より前の表記で書かれており、ブラジル・ポルトガル語の本も含まれます。」 (added after the Portuguese
+  teachers' review): OK from both reviewers.
+
 ## ロシア語の変化表と意味のない語 (2026-12-20, #710)
 Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
 `.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two

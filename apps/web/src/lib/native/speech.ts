@@ -19,7 +19,8 @@ export const SPEECH_RATE = 0.9;
 export type VoiceState = 'ok' | 'missing' | 'unknown';
 
 const speech = (): SpeechPlugin | null => plugin<SpeechPlugin>('QinqinSpeech');
-const known = new Map<string, VoiceState>();
+/** Per language: what the engine answered, and the locale it speaks it with (pt-BR when it has no pt-PT voice, #735). */
+const known = new Map<string, { state: VoiceState; tag?: string }>();
 const key = (lang: string): string => lang.trim().toLowerCase().replace('_', '-');
 
 /** resetSpeechCache forgets what was learned (tests, and a return from the voice settings). */
@@ -27,21 +28,26 @@ export function resetSpeechCache(): void {
 	known.clear();
 }
 
+/** voiceTag: the locale the engine speaks a language with, as it answered probeVoice (undefined: not known). */
+export function voiceTag(lang: string): string | undefined {
+	return known.get(key(lang))?.tag;
+}
+
 /** voiceState is what is known about a language's voice, without asking. 'unknown' outside the shell. */
 export function voiceState(lang: string): VoiceState {
-	return known.get(key(lang)) ?? 'unknown';
+	return known.get(key(lang))?.state ?? 'unknown';
 }
 
 /** probeVoice asks the engine (once per language; a failed ask is not remembered). */
 export async function probeVoice(lang: string): Promise<VoiceState> {
 	const s = speech();
 	if (s === null) return 'unknown';
-	const have = known.get(key(lang));
+	const have = known.get(key(lang))?.state;
 	if (have !== undefined) return have;
 	try {
 		const r = await s.isAvailable({ lang });
 		const state: VoiceState = r.available ? 'ok' : 'missing';
-		known.set(key(lang), state);
+		known.set(key(lang), r.available && typeof r.tag === 'string' ? { state, tag: r.tag } : { state });
 		return state;
 	} catch {
 		return 'unknown';
@@ -69,7 +75,7 @@ export function nativeSpeech(): NativeSpeech | null {
 			try {
 				return (await s.speak({ text, lang, rate: SPEECH_RATE * rate })).spoken;
 			} catch {
-				known.set(key(lang), 'missing');
+				known.set(key(lang), { state: 'missing' });
 				return false;
 			}
 		},

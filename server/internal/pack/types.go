@@ -53,6 +53,12 @@ const (
 	// data package, and the server fetches it from a pinned recipe; it is
 	// never uploaded.
 	TypeSpeech = "speech"
+	// TypeLemmaForms is a form index pack (#716): every inflected form of a
+	// language with its lemma, part of speech and grammemes
+	// (docs/contracts/lemma/README.md, "Form index packs"), for languages
+	// whose words suffix rules cannot lemmatise (Russian). It builds no data
+	// package: the server reads its rows per lookup.
+	TypeLemmaForms = "lemma-forms"
 )
 
 // LexiconPackage is the data package type built from the dictionaries: one
@@ -139,6 +145,7 @@ var All = []Descriptor{
 	{Type: TypePitch, Registry: "pitch_packs", Languages: One, Uploadable: true, Package: "pitch", Format: FormatPitchTSV},
 	{Type: TypeSpeech, Registry: "speech_packs", Languages: One, Uploadable: false, Format: FormatKokoroONNX},
 	{Type: TypeGlyphForms, Registry: "glyph_form_packs", Languages: None, Uploadable: true, Format: FormatGlyphFormsSVG},
+	{Type: TypeLemmaForms, Registry: "lemma_form_packs", Languages: One, Uploadable: true, Format: FormatFormsTSV},
 }
 
 // NotLocal is the condition, after a WHERE, that leaves the type's local

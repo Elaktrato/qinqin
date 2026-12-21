@@ -268,6 +268,10 @@ frequency, levels) is in language-only packs with no meanings (`plugins/data/REA
 packs, like every other, are served by the running server and never compiled into the binary, the web build or the
 APK.
 
+The first three are built (#710) by `server/tools/russianpacks` in the `russian-packs` workflow from the export pinned
+at commit 50e210c (every file's SHA-256 checked); each ships the CC BY-SA 4.0 legal code as `LICENSE` and an
+`ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. They are remote packs once their zips are pinned.
+
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 
 The oracle bone, bronze, seal and clerical script drawings (#312) come from the Ancient Chinese characters project on

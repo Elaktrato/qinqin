@@ -5,6 +5,7 @@
 import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { answerKey } from '#lib/exercises/cloze.ts';
+import { typedSlip } from '#lib/languages/typedSpelling.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { nounArticles } from '#lib/aids/genders.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
@@ -66,16 +67,20 @@ export function acceptedReverseAnswers(
 }
 
 /**
- * Nothing typed: no suggestion (self-grade). Accepted: Good. Not accepted:
- * Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
+ * Nothing typed: no suggestion (self-grade). Accepted, or in Portuguese an accepted answer with a slip of its marks or
+ * spelled as before 1990 (typedSlip; `others`: the dictionary's other words such a slip could hit, slips.ts): Good.
+ * Not accepted: Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
  */
 export function suggestReverseGrade(result: {
 	typed: string;
 	accepted: ReadonlySet<string>;
 	language?: string | null;
+	others?: ReadonlySet<string>;
 }): ReviewGrade | null {
 	const typed = answerKey(result.typed, result.language);
 	if (typed === '') return null;
-	if (!result.accepted.has(typed)) return 1;
-	return 3;
+	if (result.accepted.has(typed)) return 3;
+	for (const answer of result.accepted)
+		if (typedSlip(typed, answer, result.language, result.others) !== null) return 3;
+	return 1;
 }

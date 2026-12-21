@@ -1,0 +1,6 @@
+Creative Commons Legal Code
+
+Attribution-ShareAlike 3.0 Unported
+
+(A stand-in for the tests: the russian-packs workflow passes the legal code it downloads from
+https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt.)

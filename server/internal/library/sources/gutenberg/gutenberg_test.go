@@ -489,3 +489,23 @@ func TestGutenbergRussianWorks(t *testing.T) {
 		t.Fatalf("Search(anna karenina) = %+v, %v; an English work is not listed", rs, err)
 	}
 }
+
+// TestGutenbergPortugueseWorks (#735): the catalog's Portuguese works are
+// listed for a Portuguese workspace, by search and browse.
+func TestGutenbergPortugueseWorks(t *testing.T) {
+	f := newFixtureWith(t, header, append(slices.Clone(defaultRows),
+		[]string{"3333", "Text", "2002-08-01", "Os Lusíadas", "pt", "Camões, Luís de, 1524?-1580", "", "", ""},
+		[]string{"55752", "Text", "2017-10-15", "Dom Casmurro", "en", "Machado de Assis, 1839-1908", "", "", ""}))
+	ctx := context.Background()
+	rs, err := f.ad.Search(ctx, "lusíadas", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "3333" || rs[0].Language != "pt" {
+		t.Fatalf("Search(lusíadas) = %+v, %v", rs, err)
+	}
+	rs, err = f.ad.Browse(ctx, "pt", "s", 10)
+	if err != nil || len(rs) != 1 || rs[0].SourceID != "3333" {
+		t.Fatalf("Browse(pt) = %+v, %v", rs, err)
+	}
+	if rs, err := f.ad.Search(ctx, "dom casmurro", 10); err != nil || len(rs) != 0 {
+		t.Fatalf("Search(dom casmurro) = %+v, %v; an English work is not listed", rs, err)
+	}
+}

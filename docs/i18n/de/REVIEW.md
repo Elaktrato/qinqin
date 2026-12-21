@@ -1,5 +1,30 @@
 # Review record: German interface catalogue (de, #144)
 
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms` „Wortformen“: OK from both.
+- `uninstall.lemmaForms`: both: „der Sprache des Pakets“ for „seiner Sprache“ (the sentence never names the pack) and
+  „funktioniert das Nachschlagen dann gar nicht mehr“ for „schlagen sie ihre Wörter gar nicht mehr nach“ (circular,
+  and „ihre“ is ambiguous). R2's „des Pakets“ taken over R1's „dieses Pakets“; „bleiben erhalten“ kept (R2; the pitch
+  and glyph-forms warnings say it; R1 preferred „bleiben“ as in the lemmaRules warning).
+
+## Portuguese voice hint and older spelling (2026-12-20, #735)
+2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
+Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
+by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the screens
+described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `voiceBrazilianOnly` „…, daher wird eine brasilianische Stimme verwendet.“ („spricht eine brasilianische
+  Stimme“ read as incomplete); „gibt es keine Stimme“ kept (R2), as the neighbouring hint. The English now says "a
+  Brazilian Portuguese voice is used" too.
+- `olderSpelling` „Ältere Rechtschreibung“ kept (R2). Not taken: R1's „Alte Rechtschreibung“: in German it names the
+  German spelling before 1996, which would mislead here.
+- Round 2: the new line above Gutenberg's list, `reader.sources.olderSpellingNote` (added after the Portuguese teachers'
+  review), read by the same two reviewers: both „in brasilianischem Portugiesisch verfasst“ for „auf brasilianischem
+  Portugiesisch“; R2's „verwenden die Rechtschreibung aus der Zeit vor den Reformen …; einige …“ taken.
+
 ## Bildschirmtastatur (2026-12-20, #712)
 5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
 on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),

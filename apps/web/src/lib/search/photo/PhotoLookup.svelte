@@ -61,13 +61,19 @@
 	/** Why the capabilities could not be read (the server out of reach, say); asked again once the app is back online. */
 	let capsError = $state<{ offline: boolean; text: string } | null>(null);
 	const online = $derived(app.offline.online);
+	// The request in flight. Going offline does not cancel it (#765): an answer already on its way is kept, so a page
+	// that learnt what the server reads just as the connection went still offers the read, and the read says it needs
+	// the server. A newer request (back online) or leaving the page does.
+	let capsRequest: AbortController | null = null;
 	$effect(() => {
 		const ws = workspaceId;
 		if (!online) {
 			if (caps === null) capsError = { offline: true, text: t('search.photo.offlineText') };
 			return;
 		}
+		capsRequest?.abort();
 		const abort = new AbortController();
+		capsRequest = abort;
 		getReadingCapabilities(ws, abort.signal).then(
 			(found) => {
 				if (abort.signal.aborted) return;
@@ -79,7 +85,6 @@
 				if (!abort.signal.aborted && caps === null) capsError = readError(err);
 			}
 		);
-		return () => abort.abort();
 	});
 
 	const engineOptions = [
@@ -183,6 +188,7 @@
 	}
 
 	onDestroy(() => {
+		capsRequest?.abort();
 		readSeq++;
 		setUrl(null, photoUrl);
 		setUrl(null, readUrl);
