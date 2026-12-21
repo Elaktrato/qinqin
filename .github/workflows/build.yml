@@ -119,11 +119,12 @@ jobs:
       # The font pack script's build test needs its subsetter (a build-time
       # tool of the script only) and opencc-js from the web install above;
       # without them the first script test run skips it. The Cyrillic render
-      # test (#713) shapes the committed faces with the same tools' HarfBuzz.
+      # test (#713) and the IPA one (#739) shape the committed faces with the
+      # same tools' HarfBuzz.
       - name: Font pack script
         run: |
           npm --prefix scripts/fonts ci
-          node --test scripts/prepare-font-pack.test.mjs scripts/fonts/cyrillic.test.mjs
+          node --test scripts/prepare-font-pack.test.mjs scripts/fonts/cyrillic.test.mjs scripts/fonts/ipa.test.mjs
       - name: Build web
         working-directory: apps/web
         run: npm run build

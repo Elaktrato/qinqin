@@ -15,7 +15,7 @@ import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 import type { HintKind, HintMode } from '#lib/features/flashcards/face/hints.ts';
 import type { ReviewEvent, ReviewGrade } from '#lib/studycore/types.ts';
 
-export type StarterProfile = 'ja' | 'zh';
+export type StarterProfile = 'ja' | 'zh' | 'ru';
 
 /** The workspace-settings key (docs/contracts/settings/workspace-settings.json). */
 export const STARTER_SETTINGS_KEY = 'starter';
@@ -26,13 +26,16 @@ export const MIN_GAP_MINUTES = 720;
 /** Points a word needs to enter stage s: thresholds[s - 1]. */
 export const STARTER_THRESHOLDS: Readonly<Record<StarterProfile, readonly number[]>> = {
 	ja: [0, 1, 2, 3, 5, 7],
-	zh: [0, 1, 2, 4, 6]
+	zh: [0, 1, 2, 4, 6],
+	// Russian (#724): no script to step through, only the picture to let go of: the stressed word with the picture
+	// for two counted successes, then with the picture as a hint, then the normal card.
+	ru: [0, 2, 4]
 };
 
 /** The language profile that has stages, or null (other languages get Starter mode when #199 defines theirs). */
 export function starterProfile(language: string | undefined): StarterProfile | null {
 	const base = (language ?? '').trim().toLowerCase().split('-')[0];
-	return base === 'ja' || base === 'zh' ? base : null;
+	return base === 'ja' || base === 'zh' || base === 'ru' ? base : null;
 }
 
 /** What the rule needs to know about the word itself: Japanese words usually written in kana stop at stage 4. */
@@ -120,7 +123,7 @@ export interface StageSpec {
 	stage: number;
 	/** The picture: always on the front, a hint behind the Hint control, or as the normal card has it (settings). */
 	picture: 'shown' | 'hint' | 'normal';
-	/** The large text: romanisation (Japanese romaji), the reading (kana, pinyin) or the written word. */
+	/** The large text: romanisation (Japanese romaji), the reading (kana, pinyin, Russian stress) or the written word. */
 	main: 'romanisation' | 'reading' | 'written';
 	/** The small text beside or above the main one. */
 	annotation: 'none' | 'romanisation' | 'reading';
@@ -187,6 +190,21 @@ const ZH_STAGES: readonly StageSpec[] = [
 	{ stage: 5, picture: 'normal', main: 'written', annotation: 'none', forced: {} }
 ];
 
+// Russian (#724): the reading is the stressed word (ко́шка); no romanisation on cards (Russian plan, owner answer 9.2).
+const RU_STAGES: readonly StageSpec[] = [
+	{
+		stage: 1,
+		picture: 'shown',
+		main: 'reading',
+		annotation: 'none',
+		forced: { picture: 'always', reading: 'never' }
+	},
+	{ stage: 2, picture: 'hint', main: 'reading', annotation: 'none', forced: { picture: 'hint', reading: 'never' } },
+	{ stage: 3, picture: 'normal', main: 'written', annotation: 'none', forced: {} }
+];
+
+const STAGES: Readonly<Record<StarterProfile, readonly StageSpec[]>> = { ja: JA_STAGES, zh: ZH_STAGES, ru: RU_STAGES };
+
 const KANA_NORMAL: StageSpec = { stage: 4, picture: 'normal', main: 'reading', annotation: 'none', forced: {} };
 
 /** stageSpec: the row of a stage (a stage past the word's final one is its final one). */
@@ -194,7 +212,7 @@ export function stageSpec(profile: StarterProfile, stage: number, word: StarterW
 	const final = finalStage(profile, word);
 	const s = Math.min(Math.max(1, Math.floor(stage)), final);
 	if (profile === 'ja' && word.usuallyKana && s === final) return KANA_NORMAL;
-	return (profile === 'ja' ? JA_STAGES : ZH_STAGES)[s - 1];
+	return STAGES[profile][s - 1];
 }
 
 /** Whether the stage is the word's normal card: no Starter front, the card as it always was. */
@@ -254,6 +272,8 @@ function slotFor(
 	// else to the characters.
 	if (what === 'romanisation' && shows('romaji')) return readingOf(entry, 'romaji') ?? written;
 	if (profile === 'ja') return readingOf(entry, 'kana') ?? written;
+	// Russian: the stressed word, written with U+0301 (ru-words' `stress` reading).
+	if (profile === 'ru') return readingOf(entry, 'stress') ?? written;
 	const type = ['pinyin', 'bopomofo'].find((t) => shows(t));
 	return (type === undefined ? null : readingOf(entry, type)) ?? written;
 }
@@ -312,6 +332,7 @@ export function stageNote(
 		if (!shows('romaji') && (note === 'kana' || note === 'katakana' || note === 'noRomaji')) return null;
 		return note;
 	}
+	if (profile === 'ru') return (['pictureHint', 'normal'] as const)[s - 2] ?? null;
 	note = (['hanzi', 'pictureHint', 'noPinyin', 'normal'] as const)[s - 2] ?? null;
 	// Hidden pinyin (#284): no pinyin was shown to take away; with no reading standing in the characters came first.
 	if (note === 'noPinyin' && !shows('pinyin')) return null;

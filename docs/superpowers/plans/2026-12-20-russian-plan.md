@@ -451,6 +451,19 @@ free; R19, R20 last.
     Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
 21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
     marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
+22. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic and handwritten forms are their own practice mode,
+    **Italic** (event mode `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; half its
+    letters are drawn in PT Serif Italic (`cyrillicStack('serif')`, a true italic) and half in Marck Script
+    (`cyrillicStack('hand')`, no stress marks, ruling 21); the page asks for both faces only while it shows Cyrillic.
+    (b) The trainer's
+    content text is per language (`{"en", "de"}`): explanations follow the interface language (as course titles do),
+    a word's gloss follows the workspace's meaning language (the gloss language of its first dictionary in the
+    person's order, else the interface language). (c) The phonetic layout is R11's key order (R11.1: one setting
+    per workspace on this device), so the hint and the on-screen keyboard agree; a key is named only where
+    ЯВЕРТЫ-type layouts agree.
+    (d) Transliteration letter by letter with an acute on the stressed vowel; Ъ and Ь labelled `"` and `'`; the
+    hard/soft syllables write softness as ʲ. (e) Key hints name US keys, with a line for QWERTZ and JIS. Reasons:
+    calmer screens, one rule per thing, the reviewers' findings (`scripts/data/REVIEW.md`).
 
 ### R1 builder rulings (2026-12-20, #709)
 
@@ -750,6 +763,55 @@ free; R19, R20 last.
   `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
   asset's upload is an owner step that must not block the other Russian packs.
 
+### R8 builder rulings (2026-12-21, #721)
+
+- **R8.1 Russian's gender aid is the profile's `genderAid` `grammar`**: a noun's gender is the `gender` of its
+  entry's `grammar` attr (ru-words), drawn in der's, die's and das's colours and underlines and named "masculine",
+  "feminine", "neuter" without an article. A common-gender noun, a plural-only noun (its gender is never seen: но́жницы)
+  and other parts of speech get no colour. The `articles` drill and the reverse card's article stay `article`'s.
+  Contract 245 (renumbered at merge: 240–244 went to #795, #760, #798, #803 and #805). Reason: plan §4, profile fields, not code
+  comparisons; R1.1 left the member for this item.
+- **R8.2 The line under the headword** names a noun's gender (in its colour, the name always written; a common-gender
+  noun "masculine or feminine", a plural-only one no gender), animacy, singular or plural only and indeclinable, and a
+  verb's aspect with its partner (`entry/WordFacts.svelte`); an adjective has none. **One partner, and only a mutual
+  pair** (the teachers' review): the first of the data's partners, linked to its entry, when a search of its written
+  form finds one verb (or one of its stress) whose own list names this verb first. говори́ть shows сказа́ть; поговори́ть
+  (first partner говори́ть, whose pair is сказа́ть) shows none; a partner that cannot be checked is not shown. No server
+  field. Reason: the export lists delimitative по-/про- verbs as partners (говори́ть: сказа́ть, поговорить), and a false
+  pair teaches a wrong future; missing information is better than false. Follow-up: an overrides column for partners in
+  `russianpacks`, worked from the non-mutual pairs of frequent verbs.
+- **R8.3 The Forms section is folded for every language**, opened by a quiet "Show forms" at the end of its heading,
+  not remembered. Reason: the plan's "folded by default"; calmer, and one rule for German, Portuguese and Russian.
+- **R8.4 Table forms draw their stress** (`StressedText`, R7.1), the conjugation's pronouns too (она́), so a copied form
+  is plain. **The notes** (R2's teacher review, round 3; wording and lists from this item's review) use the word's own
+  forms from its tables, never built by rule: under a past by gender, "a man says я сказа́л, a woman я сказа́ла; the
+  plural has one form: мы сказа́ли"; under an imperfective verb with a present, the future with бу́ду, бу́дешь, бу́дет …
+  and the infinitive (я бу́ду говори́ть). No note where it would be wrong (lists in `inflection.ts`, reviewed): neither
+  for verbs said of no я (хоте́ться, случи́ться, нача́ться, уда́ться, пожени́ться …), no past note for verbs of one sex
+  (жени́ться, роди́ть, рожа́ть, забереме́неть), no future note for быть, мочь, хоте́ть and the one-direction motion verbs
+  (идти́, е́хать, бежа́ть, лете́ть, плыть, нести́, везти́, вести́, ползти́, брести́, гнать, тащи́ть, кати́ть, лезть: я
+  пойду́, not я бу́ду идти́). A biaspectual verb gets no future note. The Russian in them is data in code, as the
+  pronouns, not in the catalogue. Reason: the data has no flag for impersonal or motion verbs.
+- **R8.5 Six case colours**: the instrumental from Dark2 blue-violet `#7570b3`, the prepositional from tab10 brown
+  `#8c564b` (Okabe-Ito has no hue left; of the candidates that are no gender's hue, these were furthest in CIELAB from
+  the other cases, the gender hues and the text on qinqin's five themes; green, the first choice, was refused by the
+  adjudicator as neuter's); the short-form row has none. Not changed: German's four (#704). The teachers noted that
+  nominative blue and dative orange sit near masculine and feminine on the same page; changing them changes German, so
+  it is left to the owner (follow-up).
+- **R8.6 Card marks**: vocab cards show the mark (m, f, n, m/f for common gender, pl for a plural-only noun; impf, pf,
+  impf/pf) beside the word on the front; reverse, listening,
+  dictation and speaking cards with the word in the answer (the speaking card's front). Full names are the tooltip and
+  the screen-reader text. Reason: compact, and a reverse card must not give the gender before the answer.
+- **R8.7 "No meaning in … yet" names the workspace's meaning language**: the meaning language of the first of the
+  word's language's dictionaries in the workspace's order (Setup's meaning choice writes it), else the interface
+  language. Meanings of other languages still show after it (ruling 8.15). The Reader popup keeps the interface
+  language (a follow-up). Reason: a German-meaning workspace in an English interface should say German.
+- **R8.8 The Japanese genitive of a Russian table is 生格（2格）**, its own key (`entry.inflection.case.genitiveRu`):
+  the ja reviewers' choice (both: the term of Japanese textbooks of Russian, numbered as 主・生・与・対・造・前置;
+  docs/i18n/ja/REVIEW.md); German tables keep 属格（2格）. en and de read Genitive, Genitiv as before.
+- **R8.9 R7.4's follow-up is in**: a Russian book's Display tab offers Font with App setting (its Cyrillic face, Sans or
+  Serif), Sans and Serif (no Kai: Cyrillic has none; a stored Kai shows as Serif, which it draws). No new strings.
+
 ### R13 builder rulings (2026-12-21, #723)
 
 - **R13.1 Russian topic labels are whole words: no sense rows.** A word with two common meanings in different themes
@@ -785,7 +847,7 @@ free; R19, R20 last.
   import keeps one membership per word and scheme (the lowest level), so идти́ could not be in both the motion and the
   aspect deck. Keeping a scheme out of all of these would be a flag read in about ten places; a deck pack is one
   registry table, two routes (`GET /api/deck-packs`, `GET /api/deck-packs/{id}`) and one section of Ready-made decks
-  (`docs/contracts/deck-packs/`, contract 244). Reason: no level badge that is not a level, and the smallest mechanism.
+  (`docs/contracts/deck-packs/`, contract 246, migration 144; renumbered at merge). Reason: no level badge that is not a level, and the smallest mechanism.
 - **R17.2 A deck's words are resolved when it is asked for**, by `ru-words` entry key, then by form and reading; nothing
   is stored per word. Reason: the pack may be installed before or after its dictionary, a rebuilt `ru-words` shows at
   once, and a stress homograph (за́мок, замо́к) is told apart only by its key.
@@ -807,6 +869,32 @@ free; R19, R20 last.
   by the subtitle-corpus rank of the pair's rarer verb, minus the reviewers' removals (subtitle artefacts such as
   убива́ть — уби́ть, delimitatives and non-pairs, конча́ть — ко́нчить for its vulgar sense) plus their additions (закрыва́ть
   — закры́ть, класть — положи́ть, учи́ть — вы́учить …), exactly 100 pairs. Its title says "common", not "most frequent".
+
+### R15 builder rulings (2026-12-21, #724)
+
+- **R15.1 Russian Starter stages are the picture letting go, not a script**: thresholds `[0, 2, 4]`, final stage 3:
+  stage 1 the picture and the stressed word (the `stress` reading) on the front, stage 2 the stressed word with the
+  picture as a hint, stage 3 the normal card; no romanisation stage (owner answer 9.2). The picture stays for two
+  counted successes, since it is the only aid that fades. Reason: Cyrillic is the only script; the trainer (R10)
+  teaches it. Contract 244 (`starter/stages.json`; renumbered at merge).
+- **R15.2 A set word names its `ru-words` key** (`key`, resolved first through `lexicon.Store.KeyedWord`, then the form
+  and reading). Reason: the stressed reading cannot choose between entries (R5a.4): writing resolves писать to пи́сать
+  ("to pee") as readily as to писа́ть, and бе́лый to the noun. The key is optional, so the zh/ja sets and the shared-deck
+  resolver are unchanged (`starter.KeyedResolver`, an optional interface).
+- **R15.3 The set carries a German review gloss** (`glossDe`) beside the English one; neither is shown. The card's back
+  and the word list show the installed meaning pack's meaning in the workspace's meaning language
+  (`lexicon.PreferredDisplayGloss` with the gloss preference), so no display gloss field was needed; the German gloss
+  states for the review (and German learners' reviewers) which sense the word and picture stand for, and is unique in
+  the set like the English one.
+- **R15.4 Pictures for Russian are hand-made map rows keyed by the `ru-words` key** in `scripts/images/<pack>/manual.tsv`
+  (88 OpenMoji, 62 Mulberry); `build-picture-map.mjs` keeps manual rows of a language it has no committed dictionary
+  for, and the Starter tests check them against a committed cut of the packs (`server/internal/starter/testdata/ru`,
+  rewritten by `TestWriteRussianFixture`). Reason: `ru-words` is a remote pack, and the matcher's English-gloss rules
+  were made for CC-CEDICT and JMdict; a Russian matcher is a follow-up with R13's topic labels.
+- **R15.5 The pool is the A1–A2 words of `ru-levels` only**: 150 picturable words fit in it; words the teachers wanted
+  from higher levels (де́рево, пти́ца, ло́шадь, мо́ре) are listed as wanted in `REVIEW.md`. Alcohol (пи́во, вино́) is left
+  out, as in the Chinese and Japanese sets; гуля́ть waits for a correction of its German meanings.
+
 ### Owner rulings (2026-12-21): rude labels in the app (#789)
 
 - **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;

@@ -66,6 +66,7 @@
 	import EntryNotes from './EntryNotes.svelte';
 	import EntryRadical from './EntryRadical.svelte';
 	import EntryInflection from './EntryInflection.svelte';
+	import WordFacts from './WordFacts.svelte';
 	import EntryRelated from './EntryRelated.svelte';
 	import EntryGrammar from './EntryGrammar.svelte';
 	import { GRAMMAR_ID, featureEnabled } from '#lib/features/index.ts';
@@ -384,13 +385,12 @@
 						tabindex="-1"
 						lang={studyLang(entry.language)}
 					>
-						{#if hasInWordReadings(entry.language)}<StressedText
-								text={entry.written}
-								stressed={stressSpellings.length === 1 ? stressSpellings[0] : null}
-							/>{:else}<GenderWord
-								text={entry.written}
-								gender={genderOf(entry.language, entry.readings)}
-							/>{/if}
+						<GenderWord
+							text={entry.written}
+							stressed={stressSpellings.length === 1 ? stressSpellings[0] : null}
+							gender={genderOf(entry.language, entry.readings, entry.attrs)}
+							language={entry.language}
+						/>
 					</svelte:element>
 					{#each entry.variants as variant (variant.id)}
 						<a class="variant" href={`/entry/${variant.id}`} lang={studyLang(entry.language)}>
@@ -415,6 +415,11 @@
 							/>{/each}
 					</p>
 				{/if}
+				<WordFacts
+					language={entry.language}
+					attrs={entry.attrs}
+					word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
+				/>
 				<div class="reads">
 					<Readings
 						readings={rowReadings}
@@ -484,8 +489,16 @@
 		{:else}
 			<div class="columns">
 				<div class="main">
-					{#key entry.id}<Senses senses={entry.senses} senseGroups={entry.senseGroups} />{/key}
-					<EntryInflection attrs={entry.attrs} language={entry.language} />
+					{#key entry.id}<Senses
+							senses={entry.senses}
+							senseGroups={entry.senseGroups}
+							language={entry.language}
+						/>{/key}
+					<EntryInflection
+						attrs={entry.attrs}
+						language={entry.language}
+						word={stressSpellings.length === 1 ? stressSpellings[0] : entry.written}
+					/>
 					<EntryExamples {entry} {sentenceActions} {providerNames} />
 					{#key entry.id}<EntryCorrections {entry} />{/key}
 					{#key entry.id}<CharacterOrigin

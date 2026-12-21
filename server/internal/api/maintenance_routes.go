@@ -271,6 +271,7 @@ var maintenanceClasses = map[string]maintClass{
 	"GET /api/search":                                              mRead,
 	"GET /api/search/own":                                          mRead,
 	"GET /api/segment/at":                                          mRead,
+	"GET /api/lemma-forms/others":                                  mRead,
 	"POST /api/segment":                                            mRead, // segments a text for reading
 	"GET /api/lookup":                                              mRead,
 	"GET /api/sync/pull":                                           mRead,

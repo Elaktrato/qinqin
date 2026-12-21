@@ -906,6 +906,10 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/lemma-forms/others",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/lemma-packs",
 			"class": "read"
 		},

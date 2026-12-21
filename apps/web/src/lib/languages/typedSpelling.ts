@@ -8,6 +8,7 @@
 // nothing is ever transliterated (moloko is not молоко).
 
 import { currentSpellings, stripDiacritics } from './diacritics';
+import { optionalAccent } from './minimalPairs';
 import { folds } from './profiles';
 import { foldYo, stripStress } from './stress';
 
@@ -31,21 +32,53 @@ export function spelledOut(text: string, language: string | null | undefined): s
 	return out;
 }
 
-/** How a typed answer that is right with a correction differs: in its marks (cafe for café), or spelled as before 1990. */
-export type Slip = 'marks' | 'older';
+/**
+ * How a typed answer that is right with a correction differs: in its marks (cafe for café), spelled as before 1990, or
+ * in its hyphens and spaces (cor de rosa for cor-de-rosa, #741).
+ */
+export type Slip = 'marks' | 'older' | 'hyphen';
+
+/**
+ * optionalSlip: how typed relates to answer through an accent the 1990 agreement leaves optional, compared on the verb
+ * part before the first hyphen when the rest is the same (sentamo-nos for sentámo-nos, #741): 'marks' for the form
+ * without it typed for the one with it (falamos for falámos, forma for fôrma, demos for dêmos), 'wrong' for the
+ * reverse, null when no optional accent is involved.
+ */
+function optionalSlip(language: string, typed: string, answer: string): 'marks' | 'wrong' | null {
+	const at = (s: string) => (s.includes('-') ? s.indexOf('-') : s.length);
+	const [t, a] = [typed.slice(0, at(typed)), answer.slice(0, at(answer))];
+	if (typed.slice(t.length) !== answer.slice(a.length)) return null;
+	// -ámos, and -ámo before a pronoun that took its s (sentámo-nos).
+	for (const [past, present] of a.length < answer.length
+		? [
+				['ámos', 'amos'],
+				['ámo', 'amo']
+			]
+		: [['ámos', 'amos']]) {
+		const n = past.length;
+		if (a.endsWith(past) && t === `${a.slice(0, -n)}${present}`) return 'marks';
+		if (a.endsWith(present) && t === `${a.slice(0, -n)}${past}`) return 'wrong';
+	}
+	const optional = optionalAccent(language, t, a);
+	if (optional !== null) return optional === 'dropped' ? 'marks' : 'wrong';
+	return null;
+}
 
 /**
  * typedSlip: whether a typed answer that is not the answer is right with a correction, in a language whose profile
  * folds diacritics or ao1990 (Portuguese, #735; Portuguese plan ruling 8.6). Both are answer keys (normalised, lower
- * case). `marks`: it differs from the answer only in accents, tilde or cedilla (cafe for café, Brazilian econômico for
- * económico, bebê for bebé). `older`: a current spelling of it as one from before the 1990 agreement is the answer,
- * its marks aside (acção for ação). `others` holds the answer keys of the other words such a slip could hit (the
- * dictionary's words that differ from the answer only in their marks, the curated pairs of minimalPairs.ts, and the
- * dictionary's words whose current spelling is the answer; lib/features/flashcards/cards/slips.ts reads them). Wrong
- * when the typed form is one of them (avô or avó for the other, e for é, facto for fato), or when it carries no marks
- * at all and the answer has such a partner (avo for avó says neither). Portugal writes the past tense's -ámos
- * (AO1990 leaves it optional): falamos for falámos is right with a correction, falámos for the present falamos wrong.
- * Null: not a slip (wrong, or another language).
+ * case, no spaces). `marks`: it differs from the answer only in accents, tilde or cedilla (cafe for café, Brazilian
+ * econômico for económico, bebê for bebé). `older`: a current spelling of it as one from before the 1990 agreement is
+ * the answer, its marks aside (acção for ação, fim-de-semana for fim de semana). `hyphen`: it is the answer with its
+ * hyphens and spaces ignored (cor de rosa for cor-de-rosa, chamase for chama-se; #741). `others` holds the answer keys
+ * of the other words such a slip could hit (the dictionary's words that differ from the answer only in their marks,
+ * the curated pairs of minimalPairs.ts, the dictionary's words whose current spelling is the answer, the form index's
+ * forms and the answer written as one word when that is a word; lib/features/flashcards/cards/slips.ts reads them).
+ * Wrong when the typed form is one of them (avô or avó for the other, e for é, facto for fato, pedia for pedi-a), or
+ * when it carries no marks at all and the answer has such a partner (avo for avó says neither). Portugal writes the
+ * past tense's -ámos (AO1990 leaves it optional): falamos for falámos is right with a correction, falámos for the
+ * present falamos wrong; so do the other optional accents of minimalPairs.ts (forma for fôrma, demos for dêmos), also
+ * before a hyphen (sentamo-nos for sentámo-nos; #741). Null: not a slip (wrong, or another language).
  */
 export function typedSlip(
 	typed: string,
@@ -56,14 +89,18 @@ export function typedSlip(
 	const marks = folds(language, 'diacritics');
 	const older = folds(language, 'ao1990');
 	if ((!marks && !older) || typed === answer || typed === '') return null;
-	if (older && answer.endsWith('ámos') && typed === `${answer.slice(0, -4)}amos`) return 'marks';
-	if (older && answer.endsWith('amos') && typed === `${answer.slice(0, -4)}ámos`) return null;
+	const optional = older ? optionalSlip(language ?? '', typed, answer) : null;
+	if (optional !== null) return optional === 'marks' ? 'marks' : null;
 	if (others.has(typed)) return null;
 	const key = (s: string) => (marks ? stripDiacritics(s) : s);
 	const answerKey = key(answer);
 	// A partner that differs from the answer only in its marks: then a form without any says neither word.
 	const ambiguous = key(typed) === typed && [...others].some((o) => key(o) === answerKey);
 	if (marks && key(typed) === answerKey) return ambiguous ? null : 'marks';
-	if (currentSpellings(language, typed).some((s) => key(s) === answerKey)) return ambiguous ? null : 'older';
+	// An answer key has no spaces (normalizeAnswer): fim-de-semana's current spelling fim de semana is fimdesemana.
+	if (currentSpellings(language, typed).some((s) => key(s.replace(/\s+/gu, '')) === answerKey))
+		return ambiguous ? null : 'older';
+	// The hyphens: the typed key and the answer's without them (the keys have no spaces).
+	if (typed.replaceAll('-', '') === answer.replaceAll('-', '')) return 'hyphen';
 	return null;
 }

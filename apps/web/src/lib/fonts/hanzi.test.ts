@@ -6,6 +6,7 @@ import {
 	hanziScript,
 	hanziStack,
 	installedFaces,
+	ipaStack,
 	packFamily,
 	studyScript,
 	type HanziFace
@@ -138,5 +139,19 @@ describe('the Cyrillic faces (#713)', () => {
 		expect(hanziStack('sans', 'ru', installed)).toBe(cyrillicStack('sans', installed));
 		expect(hanziStack('serif', 'ru', installed)).toBe(cyrillicStack('serif', installed));
 		expect(hanziStack('kai', 'ru', installed)).toBe(cyrillicStack('serif', installed));
+	});
+});
+
+describe('ipaStack (#739)', () => {
+	const none = installedFaces([]);
+	it('without the pack: a device copy of Noto Sans or an IPA face of SIL, then the system sans', () => {
+		expect(parts(ipaStack(none))[0]).toBe('"Noto Sans"');
+		expect(ipaStack(none)).toMatch(/"Charis SIL"/);
+		expect(parts(ipaStack(none)).at(-1)).toBe('sans-serif');
+		expect(ipaStack(none)).not.toMatch(/qq-/);
+	});
+	it('the installed IPA face comes first', () => {
+		expect(ipaStack(installedFaces([{ face: 'ipa', script: 'Latn' }]))).toBe(`"qq-ipa-Latn", ${ipaStack(none)}`);
+		expect(ipaStack(installedFaces([{ face: 'legible', script: 'Latn' }]))).toBe(ipaStack(none));
 	});
 });

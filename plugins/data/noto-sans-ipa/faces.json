@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "faces": [
+  {
+   "face": "ipa",
+   "script": "Latn",
+   "original": "Noto Sans",
+   "weight": "100 900",
+   "style": "normal",
+   "slices": [
+    {
+     "file": "slices/8aefd27be664450fe982d1ec594737b00ce3bac44c5f548dd194969cd25db0d9.woff2",
+     "unicodeRange": "U+20-7E,U+A0-36F,U+3B2,U+3B8,U+3C7,U+1D00-1DF9,U+1DFB-1DFF,U+2000-2064,U+2066-2071,U+2074-208E,U+2090-209C,U+2C60-2C7F,U+A700-A7CA,U+A7D0-A7D1,U+A7D3,U+A7D5-A7D9,U+A7F2-A7FF,U+AB30-AB6B"
+    }
+   ]
+  }
+ ]
+}

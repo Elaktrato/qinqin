@@ -237,3 +237,36 @@ describe('the watch-out line from your own journal corrections (#375)', () => {
 		expect(screen.queryByRole('alert')).toBeNull();
 	});
 });
+
+describe('an IPA reading line (#739)', () => {
+	it('carries the language with fonipa, so it is set in the IPA face; other readings carry no lang', async () => {
+		const base = (await vi.mocked(loadDisplayLesson).getMockImplementation()!('basics', 'l1'))!;
+		const example = (id: string, text: string, reading: string) => ({
+			...base.lesson.examples[0],
+			id,
+			text,
+			focus: '',
+			reading,
+			diagram: []
+		});
+		vi.mocked(loadDisplayLesson).mockResolvedValue({
+			...base,
+			textLang: 'pt-PT',
+			view: { ...base.view, pack: { ...base.view.pack, language: 'pt' } },
+			lesson: {
+				...base.lesson,
+				examples: [
+					example('e1', 'As crianças têm fome.', '/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/'),
+					example('e2', 'Olá.', 'olá')
+				]
+			}
+		} as never);
+		render(LessonView, { props: { pack: 'pt-grammar', lessonId: 'l1' }, context: ctx.context });
+		await screen.findByText('As crianças têm fome.');
+		const lines = [...document.querySelectorAll('p.reading')];
+		expect(lines.map((p) => [p.textContent?.trim(), p.getAttribute('lang')])).toEqual([
+			['/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/', 'pt-PT-fonipa'],
+			['olá', null]
+		]);
+	});
+});

@@ -1,0 +1,10 @@
+{
+  "id": "e2e-images-ru",
+  "name": "End-to-end test pictures (Russian)",
+  "version": "1",
+  "type": "images",
+  "languages": ["ru"],
+  "license": "CC0-1.0",
+  "attribution": "Qinqin project — hand-drawn test pictures",
+  "format": "images-svg"
+}

@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
 	cardStarterReviews,
+	isNormalStage,
 	stageNote,
 	readStarterSettings,
 	starterForcedHints,
 	starterFront,
 	starterPatch,
 	starterProfile,
+	starterSetDeckId,
 	usuallyKanaOf
 } from './starter';
 import type { ReviewEvent } from '#lib/studycore/types.ts';
@@ -38,10 +40,12 @@ describe('cardStarterReviews', () => {
 });
 
 describe('starterProfile', () => {
-	it('knows the two languages with stages', () => {
+	it('knows the languages with stages', () => {
 		expect(starterProfile('ja')).toBe('ja');
 		expect(starterProfile('zh')).toBe('zh');
 		expect(starterProfile('zh-hant')).toBe('zh');
+		expect(starterProfile('ru')).toBe('ru');
+		expect(starterProfile('de')).toBeNull();
 		expect(starterProfile('es')).toBeNull();
 	});
 });
@@ -156,6 +160,42 @@ describe('starterFront', () => {
 			annotation: 'píngguǒ',
 			annotationLang: 'zh-Latn-pinyin'
 		});
+	});
+});
+
+describe('Russian Starter fronts (#724)', () => {
+	const ru = { language: 'ru', written: 'кошка', readings: [{ type: 'stress', value: 'ко́шка' }] };
+	const word = { usuallyKana: false };
+	it('stages 1 and 2 show the stressed word, no romanisation and nothing above or below it', () => {
+		for (const stage of [1, 2]) {
+			expect(starterFront('ru', stage, word, ru)).toEqual({
+				main: 'ко́шка',
+				mainLang: 'ru',
+				annotation: null,
+				annotationLang: null,
+				placement: null
+			});
+		}
+	});
+	it('a word without a stress reading shows its written form', () => {
+		expect(starterFront('ru', 1, word, { language: 'ru', written: 'дом', readings: [] })).toMatchObject({
+			main: 'дом'
+		});
+	});
+	it('the third stage is the normal card', () => {
+		expect(starterFront('ru', 3, word, ru)).toBeNull();
+		expect(isNormalStage('ru', 3, word)).toBe(true);
+	});
+	it('the picture is on the front, then a hint', () => {
+		expect(starterForcedHints('ru', 1, word)).toEqual({ picture: 'always', reading: 'never' });
+		expect(starterForcedHints('ru', 2, word)).toEqual({ picture: 'hint', reading: 'never' });
+		expect(starterForcedHints('ru', 3, word)).toEqual({});
+	});
+	it('names what a Russian stage changes', () => {
+		expect([1, 2, 3].map((s) => stageNote('ru', s, word))).toEqual([null, 'pictureHint', 'normal']);
+	});
+	it('the Starter deck of a Russian workspace', () => {
+		expect(starterSetDeckId('ru')).toBe('d-starter-ru');
 	});
 });
 

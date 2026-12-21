@@ -5,6 +5,8 @@
 // server/tools/portuguesepacks write. Whatever does not parse is no table; unknown members, cases, slots and non-string
 // forms are skipped, so a newer pack never breaks an older app.
 
+import { stripStress } from '#lib/languages/stress.ts';
+
 /** The declension rows: the German four cases, the Russian six, and a Russian adjective's short form. */
 export const CASES = [
 	'nominative',
@@ -228,4 +230,95 @@ const IMPERATIVE_PRONOUNS: Readonly<Record<string, Readonly<Partial<Record<Perso
 export function imperativePronounsOf(language: string): Readonly<Partial<Record<Person, string>>> {
 	const primary = language.toLowerCase().split('-')[0] ?? '';
 	return { ...pronounsOf(language), ...IMPERATIVE_PRONOUNS[primary] };
+}
+
+/**
+ * The notes under a Russian verb's tables (#721; R2's teacher review, round 3, and this item's, R8.4): the examples
+ * are the word's own forms from its tables, never built by rule. Data in the studied language, as the pronouns.
+ */
+interface VerbNotes {
+	/** The first person singular and plural pronouns the past note puts before the forms. */
+	me: string;
+	we: string;
+	/** The compound future's auxiliary through its persons (бу́ду, бу́дешь, бу́дет …), and its я form. */
+	aux: string;
+	auxMe: string;
+	/** Verbs said of no я (impersonal, third person or a plural subject only): neither note (teacher review, list A). */
+	noPerson: ReadonlySet<string>;
+	/** Verbs whose meaning fixes the speaker's sex (жени́ться, роди́ть): no past note (list B). */
+	oneSex: ReadonlySet<string>;
+	/** Imperfective verbs whose future is not бу́ду + infinitive in use (быть, мочь, one-direction motion): no future note. */
+	noCompoundFuture: ReadonlySet<string>;
+}
+
+const VERB_NOTES: Readonly<Record<string, VerbNotes>> = {
+	ru: {
+		me: 'я',
+		we: 'мы',
+		aux: 'бу́ду, бу́дешь, бу́дет …',
+		auxMe: 'бу́ду',
+		noPerson: new Set(
+			(
+				'хотеться захотеться случиться случаться произойти происходить светать рассветать рассвести ' +
+				'смеркаться смеркнуться нездоровиться тошнить начинаться начаться кончаться кончиться ' +
+				'заканчиваться закончиться продолжаться продолжиться удаться удаваться холодать похолодать пожениться'
+			).split(' ')
+		),
+		oneSex: new Set(['жениться', 'родить', 'рожать', 'забеременеть']),
+		noCompoundFuture: new Set(
+			(
+				'быть мочь хотеть идти ехать бежать лететь плыть нести везти вести ползти брести гнать тащить катить ' +
+				'лезть'
+			).split(' ')
+		)
+	}
+};
+
+function notesOf(language: string): VerbNotes | undefined {
+	return VERB_NOTES[language.toLowerCase().split('-')[0] ?? ''];
+}
+
+/** The written form of a headword for the lists: no stress marks, lower case. */
+function listed(word: string): string {
+	return stripStress(word).toLowerCase().trim();
+}
+
+/**
+ * pastAgreementOf: the examples of the past's agreement (я сказа́л, я сказа́ла, мы сказа́ли), or null: no past by gender,
+ * a language without notes, or a verb said of no я or of one sex only.
+ */
+export function pastAgreementOf(
+	tables: Inflection,
+	language: string,
+	word = ''
+): { masculine: string; feminine: string; plural: string } | null {
+	const notes = notesOf(language);
+	const rows = tables.conjugation?.tenses.find((x) => x.tense === 'past')?.rows ?? [];
+	const m = rows.find((r) => r.person === 'masculine')?.forms[0];
+	const f = rows.find((r) => r.person === 'feminine')?.forms[0];
+	const pl = rows.find((r) => r.person === 'plural')?.forms[0];
+	if (notes === undefined || m === undefined || f === undefined || pl === undefined) return null;
+	const w = listed(word);
+	if (notes.noPerson.has(w) || notes.oneSex.has(w)) return null;
+	return { masculine: `${notes.me} ${m}`, feminine: `${notes.me} ${f}`, plural: `${notes.we} ${pl}` };
+}
+
+/**
+ * compoundFutureOf: the auxiliary through its persons and an example (я бу́ду говори́ть) for an imperfective verb whose
+ * tables give a present, or null: another aspect, no present, no headword, a language without notes, or a verb whose
+ * future is not made so in use (я бу́ду идти́ for пойду́) or that is said of no я. The tables hold only simple forms
+ * (R4.8), so the page says how such a verb's future is made.
+ */
+export function compoundFutureOf(
+	tables: Inflection,
+	grammar: { aspect: string | null } | null,
+	language: string,
+	word: string
+): { aux: string; example: string } | null {
+	const notes = notesOf(language);
+	const hasPresent = tables.conjugation?.tenses.some((x) => x.tense === 'present') ?? false;
+	const w = listed(word);
+	if (notes === undefined || grammar?.aspect !== 'imperfective' || !hasPresent || w === '') return null;
+	if (notes.noCompoundFuture.has(w) || notes.noPerson.has(w)) return null;
+	return { aux: notes.aux, example: `${notes.me} ${notes.auxMe} ${word.trim()}` };
 }

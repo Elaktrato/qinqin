@@ -11,18 +11,19 @@ export const MAX_FACES_BYTES = 4 << 20;
 export const MAX_FACES = 16;
 export const MAX_SLICES = 1500;
 export const MAX_SLICE_BYTES = 2 << 20;
-export const FACES = ['sans', 'serif', 'kai', 'legible', 'dyslexic', 'hand'];
+export const FACES = ['sans', 'serif', 'kai', 'legible', 'dyslexic', 'hand', 'ipa'];
 export const SCRIPTS = ['Hans', 'Hant', 'Jpan', 'Latn', 'Cyrl'];
 /** The Latin reading faces (#234): only with script Latn, which no other face takes. */
 export const LATIN_FACES = ['legible', 'dyslexic'];
 const CJK = ['Hans', 'Hant', 'Jpan'];
 
 /**
- * scriptFits: whether `face` takes `script` — the Latin reading faces only Latn; sans and serif a CJK script or Cyrl
- * (#713); kai only a CJK script; hand (the Cyrillic handwriting face of the script trainer) only Cyrl.
+ * scriptFits: whether `face` takes `script` — the Latin reading faces and ipa (the face of IPA readings, #739) only
+ * Latn; sans and serif a CJK script or Cyrl (#713); kai only a CJK script; hand (the Cyrillic handwriting face of the
+ * script trainer) only Cyrl.
  */
 export function scriptFits(face, script) {
-	if (LATIN_FACES.includes(face)) return script === 'Latn';
+	if (LATIN_FACES.includes(face) || face === 'ipa') return script === 'Latn';
 	if (face === 'sans' || face === 'serif') return CJK.includes(script) || script === 'Cyrl';
 	if (face === 'kai') return CJK.includes(script);
 	return face === 'hand' && script === 'Cyrl';

@@ -16,6 +16,9 @@
 // --report writes review-<pack>-<lang>.tsv: the words the matcher did not
 // accept (ambiguous, weak, over the cap) with their candidates, for a human.
 //
+// Manual rows of a language the matcher does not run for (Russian, #724) are kept as they are: they name the
+// entry key of a dictionary that is not committed (ru-words), and the Starter set tests check them.
+//
 // Rules: Chinese uses every CC-CEDICT word (Mulberry: only HSK 3.0 words); Japanese only JMdict words with a
 // priority marking (the words a learner meets), because JMdict holds 200,000
 // entries and most of the rest is vocabulary no picture is wanted for. A
@@ -131,11 +134,13 @@ async function main() {
 	}
 	for (const [pack, concepts] of [['openmoji', omConcepts], ['mulberry', mbConcepts]]) {
 		const manual = readManual(pack);
-		const missing = manual.filter((m) => !words[m.language]?.has(m.target));
+		// A language without a committed dictionary (Russian: ru-words is a remote pack, #724) has only manual rows,
+		// keyed by its dictionary's entry key; the Starter set test resolves them against its own fixture.
+		const missing = manual.filter((m) => LANGS.includes(m.language) && !words[m.language]?.has(m.target));
 		if (missing.length) die(`manual.tsv of ${pack}: not in the dictionary: ${missing.map((m) => m.language + ':' + m.target).join(', ')}`);
 		const rows = sortRows(applyManual(applyRemovals(out[pack], readRemoved(pack)), manual, new Set(concepts.map((c) => c.id))));
 		writeFileSync(join(root, 'scripts/images', pack, 'map.tsv'), formatTsv(MAP_HEADER, rows));
-		const perLang = Object.fromEntries(LANGS.map((l) => [l, rows.filter((r) => r.language === l).length]));
+		const perLang = Object.fromEntries([...new Set(rows.map((r) => r.language))].map((l) => [l, rows.filter((r) => r.language === l).length]));
 		console.log(`${pack}: ${rows.length} map rows`, perLang, `${new Set(rows.map((r) => r.concept)).size} pictures`);
 	}
 }

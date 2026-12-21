@@ -185,6 +185,9 @@ type lexicon struct {
 	lemmas []*lemma
 	byWord map[string][]*lemma
 	st     wordStats
+	// formPages are English Wiktionary's pages of an inflected form (minha: feminine singular of meu; casinha:
+	// diminutive of casa), which make no entry: pt-forms indexes them (#741).
+	formPages []formPage
 }
 
 func newLexicon() *lexicon {
@@ -202,6 +205,7 @@ func (lx *lexicon) push(l *lemma) {
 func (lx *lexicon) addEnglish(e kEntry) {
 	if isFormPage(e) {
 		lx.st.formPages++
+		lx.formPages = append(lx.formPages, newFormPage(e))
 		return
 	}
 	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: e.EtymologyNumber, entry: e}
