@@ -8,7 +8,9 @@ minimums.
   labelled `api.openrussian.org`), https://app.togetherdb.com/db/fwoedz5fvtwvq03v/openrussian_public/words, the
   database openrussian.org's "Dictionary data" page links.
 - **Exported:** 2026-12-21, by the owner's local session.
-- **Pin:** `../levels-pin.json` (size and SHA-256 of both files).
+- **Where the CSV is:** not in git (owner, 2026-12-21). It is the asset `words-levels.csv` of the `data-2026-12-21`
+  pre-release, https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv. Download it into this folder (it is gitignored) and check it against the pin before building.
+- **Pin:** `../levels-pin.json` (URL, size and SHA-256 of the CSV; size and SHA-256 of `LICENSE`, which stays in git).
 - **Licence:** CC BY-SA 4.0. `LICENSE` is its legal code. Credit: OpenRussian.org (https://openrussian.org), CC BY-SA.
 
 ## Licence statements (read 2026-12-21)

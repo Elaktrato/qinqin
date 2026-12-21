@@ -10,7 +10,10 @@
   "files": {
     "openrussian-levels/words-levels.csv": {
       "bytes": 4921364,
-      "sha256": "5ac61b7673c5a8deef2767dd4671a87aeb8df52d3eb0a700ac4d852dee9412eb"
+      "sha256": "5ac61b7673c5a8deef2767dd4671a87aeb8df52d3eb0a700ac4d852dee9412eb",
+      "url": "https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-21/words-levels.csv",
+      "release": "data-2026-12-21",
+      "note": "Not in git (owner, 2026-12-21): a release asset on the data-2026-12-21 pre-release. Download it to openrussian-levels/words-levels.csv and check its size and SHA-256 against this pin before building ru-levels."
     },
     "openrussian-levels/LICENSE": {
       "bytes": 20138,
