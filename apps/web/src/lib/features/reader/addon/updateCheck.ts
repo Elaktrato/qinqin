@@ -95,11 +95,13 @@ export class UpdateChecker {
 		// The request counts before it is sent: a crash or a closed browser mid-request still waits a day.
 		await store.set({ [UPDATE_STATUS]: { ...status, checkedAt: at } satisfies UpdateStatus });
 		const latest = await this.#ask();
+		// No answer: the time stored above is the whole of it, so nothing is written again. A second write would be a
+		// read and then a write, and a status stored between the two would be lost (#785).
+		if (latest === null) return 'failed';
 		// A status written while the request was under way (another start's check) is newer: it stays.
 		const current = readUpdateStatus((await store.get(UPDATE_STATUS))[UPDATE_STATUS]);
-		if (current.checkedAt === at)
-			await store.set({ [UPDATE_STATUS]: { checkedAt: at, latest: latest ?? status.latest } });
-		return latest === null ? 'failed' : 'checked';
+		if (current.checkedAt === at) await store.set({ [UPDATE_STATUS]: { checkedAt: at, latest } });
+		return 'checked';
 	}
 
 	/** The newest release's version, or null when there is no usable answer. */

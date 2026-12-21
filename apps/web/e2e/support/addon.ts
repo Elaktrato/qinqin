@@ -13,9 +13,11 @@ export const ADDON_ID = 'keaehilnhkohflebpfgbkgehngcoecpg';
 export const RELEASES_LATEST = 'https://api.github.com/repos/Elaktrato/qinqin/releases/latest';
 /**
  * No test reaches GitHub: the add-on's background asks for the newest release as it starts (#754), and the host
- * resolves to nothing here. A route (BrowserContext.route) still answers it, before any name is looked up.
+ * resolves to nothing here. A route (BrowserContext.route) still answers it, before any name is looked up. No proxy
+ * either: through one (a proxy from the environment, which Chromium on Linux takes up) the proxy looks the name up,
+ * not Chromium, and the request went out (#785). The add-on's tests reach only their own local server.
  */
-const NO_GITHUB = '--host-resolver-rules=MAP api.github.com ~NOTFOUND';
+const NO_GITHUB = ['--host-resolver-rules=MAP api.github.com ~NOTFOUND', '--no-proxy-server'];
 /** The font flags of the suite's launch options (playwright.config.ts): text drawn the same as in every other shot. */
 const FONT_FLAGS = ['--font-render-hinting=none', '--disable-lcd-text', '--force-color-profile=srgb'];
 
@@ -44,7 +46,7 @@ export async function launchAddon(
 		viewport: opts.viewport ?? { width: 1200, height: 800 },
 		deviceScaleFactor: 1,
 		colorScheme: opts.colorScheme ?? 'light',
-		args: [`--disable-extensions-except=${unpacked}`, `--load-extension=${unpacked}`, NO_GITHUB, ...FONT_FLAGS],
+		args: [`--disable-extensions-except=${unpacked}`, `--load-extension=${unpacked}`, ...NO_GITHUB, ...FONT_FLAGS],
 		...(process.env.QINQIN_E2E_CHROMIUM ? { executablePath: process.env.QINQIN_E2E_CHROMIUM } : {})
 	});
 }
@@ -58,8 +60,9 @@ export async function setLocal(page: Page, items: Record<string, unknown>): Prom
 }
 
 /**
- * startCheckDone waits until the background stored its start check (#754; GitHub is not reached, so it stores the
- * time only), so a test's own `updateStatus` is not overwritten by it afterwards.
+ * startCheckDone waits until the background stored its start check (#754): the time, written before the request.
+ * GitHub is not reached, and a request without an answer writes nothing after it (#785), so a test's own
+ * `updateStatus` is not overwritten afterwards.
  */
 export async function startCheckDone(page: Page): Promise<void> {
 	await expect
