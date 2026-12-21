@@ -17,19 +17,25 @@ func FuzzScan(f *testing.F) {
 		"из-за\tиз-за\tother\tPREP\n",
 		"книги\tкнига\tnoun\n",
 		"кни́ги\tкнига\tnoun\tNOUN\n",
+		"chama\tchamar\tverb\tVERB,pres,3per,sing\n",
+		"do\tde\tpreposition\tCNTR\n",
+		"pôde\tpoder\tverb\tVERB,pret,3per,sing\n",
 		"\n",
 		"",
 	} {
 		f.Add(s)
 	}
 	f.Fuzz(func(t *testing.T, s string) {
-		_, _ = lemmaforms.Scan("ru", bytes.NewReader([]byte(s)), func(r lemmaforms.Row) error {
-			if r.Form == "" || r.Lemma == "" || len([]rune(r.Form)) > lemmaforms.MaxFormRunes || len(r.Tags) > lemmaforms.MaxTags {
-				t.Fatalf("Scan passed on %+v", r)
-			}
-			_ = lemmaforms.Key("ru", r.Form)
-			_ = lemmaforms.FormLabel(r.Tags)
-			return nil
-		})
+		// Russian (stress folded) and Portuguese (#741: marks kept, a fold for typed answers).
+		for _, language := range []string{"ru", "pt"} {
+			_, _ = lemmaforms.Scan(language, bytes.NewReader([]byte(s)), func(r lemmaforms.Row) error {
+				if r.Form == "" || r.Lemma == "" || len([]rune(r.Form)) > lemmaforms.MaxFormRunes || len(r.Tags) > lemmaforms.MaxTags {
+					t.Fatalf("Scan passed on %+v", r)
+				}
+				_ = lemmaforms.Key(language, r.Form)
+				_ = lemmaforms.FormLabel(r.Tags)
+				return nil
+			})
+		}
 	})
 }

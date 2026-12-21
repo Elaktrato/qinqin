@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -94,14 +94,14 @@ and say if you changed it. The same credit line is used on the Sources page.
 ### The script charts and the Starter word lists: CC BY 4.0
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
-`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`
-and `starter-ja.json`, #214) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
+`starter-ja.json` and `starter-ru.json`, #214, #724) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -266,7 +266,7 @@ reachable and to be read again at every pin:
 | `ru-frequency`, `ru-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); OpenRussian's levels (not official ТРКИ levels), with the placements of a teacher review (agents, not yet a person) |
 | OpenRussian levels (not official ТРКИ levels): `words-levels.csv`, a release asset of `data-2026-12-21` (pinned in `server/tools/russianpacks/levels-pin.json`; licence and README in `server/tools/russianpacks/openrussian-levels/`) | CC BY-SA 4.0 | OpenRussian's database (`openrussian_public`, table `words`: id, forms, rank, level), exported 2026-12-21; openrussian.org states CC BY-SA, the version is from `github.com/Badestrand/russian-dictionary` (its `README.md` and the folder's `README.md`); the input of `ru-levels` |
 | `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
-| `ru-grammar`, `ru-grammar-de`, `ru-course`, `ru-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+| `ru-grammar`, `ru-grammar-de`, `ru-course`, `ru-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person; `ru-decks` is a choice of `ru-words` entries by key, its false friends also reviewed by agents acting as native German and English speakers) |
 | `commons-audio-ru` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
 
 Every dictionary pack holds one language pair (ru→en or ru→de); the shared data (stress, grammar tags, tables, forms,
@@ -304,8 +304,9 @@ labels, forms, frequency, levels) is in language-only packs with no meanings. Th
 `server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
 SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
 Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
-compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` is
-built (#737) by `server/tools/ptfrequency` and becomes a remote pack once the maintainer pins it.
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` (#737)
+and `pt-levels` (#743, estimated levels from `pt-frequency` and the teachers' placements) are built by
+`server/tools/ptfrequency` and become remote packs once the maintainer pins them.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

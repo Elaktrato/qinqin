@@ -5,6 +5,7 @@
 	// The play controls sit in one row (`.listen-controls`, CardListening board): Slower before the answer (#134); after
 	// it, Say it opens the recorder to shadow the word (#136: free practice, nothing kept, nothing counted).
 	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import ReadingText from '#lib/components/ReadingText.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -174,7 +175,10 @@
 {#if revealed}
 	<FaceAnswer pitch={pitchOf}>
 		<p class="fa-word" lang={studyLang(entry.language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} />
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
 		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}

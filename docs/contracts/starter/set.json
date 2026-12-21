@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "starter/set",
- "note": "The Starter set file format (#214): which files a server accepts. Go: server/internal/starter/contract_test.go (Parse). `valid` false means Parse refuses the file.",
+ "note": "The Starter set file format (#214): which files a server accepts. Go: server/internal/starter/contract_test.go (Parse). `valid` false means Parse refuses the file. A word may name the dictionary entry it means by its key (`key`, such as the ru-words key `ко́шка|noun`; the server resolves it first, then the form and reading) and carry a German review gloss (`glossDe`) beside the English `gloss`; neither gloss is shown (contract 243).",
  "cases": [
   {
    "name": "a minimal set",
@@ -12,6 +12,26 @@
    "name": "a word with a reading and a mapping target",
    "valid": true,
    "set": { "version": 1, "id": "starter-ja", "language": "ja", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": true, "words": [{ "form": "月", "reading": "つき", "gloss": "moon", "picture": { "pack": "images-openmoji", "concept": "1F319" } }, { "form": "バナナ", "gloss": "banana", "picture": { "pack": "images-openmoji", "concept": "1F34C", "target": "j:1099420" } }] }
+  },
+  {
+   "name": "a word with an entry key and a German gloss (contract 243)",
+   "valid": true,
+   "set": { "version": 1, "id": "starter-ru", "language": "ru", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "кошка", "reading": "ко́шка", "key": "ко́шка|noun", "gloss": "cat", "glossDe": "Katze", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }] }
+  },
+  {
+   "name": "a key longer than 100 bytes is refused",
+   "valid": false,
+   "set": { "version": 1, "id": "starter-ru", "language": "ru", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "кошка", "reading": "ко́шка", "key": "ккккккккккккккккккккккккккккккккккккккккккккккккккк", "gloss": "cat", "glossDe": "Katze", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }] }
+  },
+  {
+   "name": "a German gloss longer than 100 bytes is refused",
+   "valid": false,
+   "set": { "version": 1, "id": "starter-ru", "language": "ru", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "кошка", "reading": "ко́шка", "key": "ко́шка|noun", "gloss": "cat", "glossDe": "äääääääääääääääääääääääääääääääääääääääääääääääääää", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }] }
+  },
+  {
+   "name": "the same key twice is refused",
+   "valid": false,
+   "set": { "version": 1, "id": "starter-ru", "language": "ru", "name": "N", "license": "CC-BY-4.0", "attribution": "A", "humanReviewed": false, "words": [{ "form": "кошка", "reading": "ко́шка", "key": "ко́шка|noun", "gloss": "cat", "glossDe": "Katze", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }, { "form": "кот", "reading": "кот", "key": "ко́шка|noun", "gloss": "cat", "glossDe": "Katze", "picture": { "pack": "images-openmoji", "concept": "1F408", "target": "ко́шка|noun" } }] }
   },
   {
    "name": "version 2 is refused",

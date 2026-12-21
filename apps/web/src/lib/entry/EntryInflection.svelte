@@ -4,25 +4,51 @@
 	// adjective's gender and plural columns with its short form as the last row), a verb's conjugation (one small table
 	// per tense with the study language's pronouns, then the imperative, a Portuguese verb's negative imperative and
 	// gerund, the past participle and the perfect's auxiliary) and an adjective's comparison. Nothing renders when the attrs hold no table. With the Case colours aid
-	// on (#429), each German case row is drawn in its case's colour; the row's name is the other cue.
+	// on (#429), each case row (German's four, Russian's six, #721) is drawn in its case's colour; the row's name is the
+	// other cue. The tables are folded under their heading until the person opens them (#721: the word page shows the
+	// word first). A Russian form's stress is drawn over its vowel (StressedText, plan ruling R7.1), so a copied form is
+	// plain; a past by gender gets a note that it agrees with the subject, an imperfective verb one on its compound
+	// future (бу́ду + infinitive, which the tables do not hold), both with the word's own forms (R2's teacher review).
 	import { useVisualAids } from '#lib/aids/useAids.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
+	import { stripStress } from '#lib/languages/stress.ts';
+	import Button from '#lib/ui/Button.svelte';
+	import Msg from '#lib/ui/Msg.svelte';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { wordGrammarOf } from './wordGrammar';
 	import {
 		hasInflection,
 		imperativePronounsOf,
 		inflectionOf,
 		pronounsOf,
+		pastAgreementOf,
+		compoundFutureOf,
 		type Case,
 		type GrammaticalNumber,
 		type PersonForms,
 		type Tense
 	} from './inflection';
 
-	let { attrs, language }: { attrs: Readonly<Record<string, string>>; language: string } = $props();
+	let {
+		attrs,
+		language,
+		word = ''
+	}: {
+		attrs: Readonly<Record<string, string>>;
+		language: string;
+		/** The headword as the entry gives it (a Russian verb's stressed infinitive), for the compound future's note. */
+		word?: string;
+	} = $props();
 
+	const id = $props.id();
+	let open = $state(false);
 	const tables = $derived(inflectionOf(attrs));
+	const stressed = $derived(hasInWordReadings(language));
+	const past = $derived(pastAgreementOf(tables, language, word));
+	const future = $derived(compoundFutureOf(tables, wordGrammarOf(attrs), language, word));
 	const lang = $derived(studyLang(language));
 	const pronouns = $derived(pronounsOf(language));
 	const imperativePronouns = $derived(imperativePronounsOf(language));
@@ -33,7 +59,8 @@
 	// Literal keys (the catalogue lint): one label per case, number and tense.
 	const CASE_LABEL: Record<Case, () => string> = {
 		nominative: () => t('entry.inflection.case.nominative'),
-		genitive: () => t('entry.inflection.case.genitive'),
+		// Japanese grammars of Russian name the genitive their own way (the ja reviewers chose, #721).
+		genitive: () => (russian ? t('entry.inflection.case.genitiveRu') : t('entry.inflection.case.genitive')),
 		dative: () => t('entry.inflection.case.dative'),
 		accusative: () => t('entry.inflection.case.accusative'),
 		instrumental: () => t('entry.inflection.case.instrumental'),
@@ -64,6 +91,7 @@
 	};
 	const primary = $derived(language.toLowerCase().split('-')[0]);
 	const german = $derived(primary === 'de');
+	const russian = $derived(primary === 'ru');
 	// Portuguese labels name the tense as Portugal's grammar does (#736): its present, future and imperative have labels
 	// of their own, so German and Russian tables keep theirs.
 	const portuguese = $derived(primary === 'pt');
@@ -76,11 +104,18 @@
 	};
 </script>
 
+{#snippet form(text: string)}{#if stressed}<StressedText
+			text={stripStress(text)}
+			stressed={text}
+		/>{:else}{text}{/if}{/snippet}
+
 {#snippet forms(list: readonly string[])}
-	{#each list as form, i (i)}{#if i > 0}<span class="sep" aria-hidden="true">{' / '}</span>{/if}<span {lang}>
-			{form}
+	{#each list as one, i (i)}{#if i > 0}<span class="sep" aria-hidden="true">{' / '}</span>{/if}<span {lang}>
+			{@render form(one)}
 		</span>{/each}
 {/snippet}
+
+{#snippet studied(text: string)}<span {lang}>{@render form(text)}</span>{/snippet}
 
 {#snippet imperative(rows: readonly PersonForms[])}
 	{#each rows as row, i (row.person)}{#if i > 0}<span class="sep" aria-hidden="true">
@@ -91,88 +126,134 @@
 			</span>{/if}{/each}
 {/snippet}
 
+{#snippet toggle()}<Button
+		variant="plain"
+		aria-expanded={open}
+		aria-controls="{id}-tables"
+		onclick={() => (open = !open)}
+	>
+		{open ? t('entry.inflection.hide') : t('entry.inflection.show')}
+	</Button>{/snippet}
+
 {#if hasInflection(tables)}
 	<section class="section inflection" aria-labelledby="inflection-heading">
-		<SectionHeading id="inflection-heading" text={t('entry.inflection.heading')} />
-		{#if tables.declension}
-			{@const d = tables.declension}
-			<table class="grid">
-				<caption>{t('entry.inflection.declension')}</caption>
-				<thead>
-					<tr>
-						<th scope="col">{t('entry.inflection.case')}</th>
-						{#each d.numbers as n (n)}<th scope="col">{NUMBER_LABEL[n]()}</th>{/each}
-					</tr>
-				</thead>
-				<tbody>
-					{#each d.rows as row (row.case)}
-						<tr style:color={caseColor(row.case)} data-case={row.case}>
-							<th scope="row" class="case">{CASE_LABEL[row.case]()}</th>
-							{#each row.cells as cell, i (i)}<td>{@render forms(cell)}</td>{/each}
-						</tr>
-					{/each}
-				</tbody>
-			</table>
-		{/if}
-		{#if tables.conjugation}
-			{@const c = tables.conjugation}
-			<h3 class="sub">{t('entry.inflection.conjugation')}</h3>
-			{#if c.tenses.length > 0}
-				<div class="tenses">
-					{#each c.tenses as tense (tense.tense)}
-						<table class="grid">
-							<caption>{tenseLabel(tense.tense)}</caption>
-							<tbody>
-								{#each tense.rows as row (row.person)}
-									<tr>
-										<th scope="row" {lang}>{pronouns[row.person] ?? ''}</th>
-										<td>{@render forms(row.forms)}</td>
-									</tr>
-								{/each}
-							</tbody>
-						</table>
-					{/each}
-				</div>
-			{/if}
-			{#if c.imperative.length + c.negativeImperative.length + c.gerund.length + c.participle.length + c.auxiliary.length > 0}
-				<dl class="facts">
-					{#if c.imperative.length > 0}
-						<dt>{portuguese ? t('entry.inflection.imperativePt') : t('entry.inflection.imperative')}</dt>
-						<dd>{@render imperative(c.imperative)}</dd>
-					{/if}
-					{#if c.negativeImperative.length > 0}
-						<dt>{t('entry.inflection.negativeImperative')}</dt>
-						<dd>{@render imperative(c.negativeImperative)}</dd>
-					{/if}
-					{#if c.gerund.length > 0}
-						<dt>{t('entry.inflection.gerund')}</dt>
-						<dd>{@render forms(c.gerund)}</dd>
-					{/if}
-					{#if c.participle.length > 0}
-						<dt>{portuguese ? t('entry.inflection.participlePt') : t('entry.inflection.participle')}</dt>
-						<dd>{@render forms(c.participle)}</dd>
-					{/if}
-					{#if c.auxiliary.length > 0}
-						<dt>{t('entry.inflection.auxiliary')}</dt>
-						<dd>{@render forms(c.auxiliary)}</dd>
-					{/if}
-				</dl>
-			{/if}
-		{/if}
-		{#if tables.comparison}
-			{@const m = tables.comparison}
-			<h3 class="sub">{t('entry.inflection.comparison')}</h3>
-			<dl class="facts">
-				{#if m.comparative.length > 0}
-					<dt>{t('entry.inflection.comparative')}</dt>
-					<dd>{@render forms(m.comparative)}</dd>
+		<SectionHeading id="inflection-heading" text={t('entry.inflection.heading')} actions={toggle} />
+		<div id="{id}-tables" hidden={!open}>
+			{#if open}
+				{#if tables.declension}
+					{@const d = tables.declension}
+					<table class="grid">
+						<caption>{t('entry.inflection.declension')}</caption>
+						<thead>
+							<tr>
+								<th scope="col">{t('entry.inflection.case')}</th>
+								{#each d.numbers as n (n)}<th scope="col">{NUMBER_LABEL[n]()}</th>{/each}
+							</tr>
+						</thead>
+						<tbody>
+							{#each d.rows as row (row.case)}
+								<tr style:color={caseColor(row.case)} data-case={row.case}>
+									<th scope="row" class="case">{CASE_LABEL[row.case]()}</th>
+									{#each row.cells as cell, i (i)}<td>{@render forms(cell)}</td>{/each}
+								</tr>
+							{/each}
+						</tbody>
+					</table>
 				{/if}
-				{#if m.superlative.length > 0}
-					<dt>{t('entry.inflection.superlative')}</dt>
-					<dd>{@render forms(m.superlative)}</dd>
+				{#if tables.conjugation}
+					{@const c = tables.conjugation}
+					<h3 class="sub">{t('entry.inflection.conjugation')}</h3>
+					{#if c.tenses.length > 0}
+						<div class="tenses">
+							{#each c.tenses as tense (tense.tense)}
+								<div class="tense">
+									<table class="grid">
+										<caption>{tenseLabel(tense.tense)}</caption>
+										<tbody>
+											{#each tense.rows as row (row.person)}
+												<tr>
+													<th scope="row" {lang}>
+														{#if stressed}<StressedText
+																text={stripStress(pronouns[row.person] ?? '')}
+																stressed={pronouns[row.person] ?? ''}
+															/>{:else}{pronouns[row.person] ?? ''}{/if}
+													</th>
+													<td>{@render forms(row.forms)}</td>
+												</tr>
+											{/each}
+										</tbody>
+									</table>
+									{#if tense.tense === 'past' && past}
+										<p class="note" data-testid="past-note">
+											<Msg
+												key="entry.inflection.pastAgreement"
+												args={{
+													masculine: past.masculine,
+													feminine: past.feminine,
+													plural: past.plural
+												}}
+												word={studied}
+											/>
+										</p>
+									{/if}
+								</div>
+							{/each}
+						</div>
+					{/if}
+					{#if future}
+						<p class="note" data-testid="future-note">
+							<Msg
+								key="entry.inflection.compoundFuture"
+								args={{ aux: future.aux, example: future.example }}
+								word={studied}
+							/>
+						</p>
+					{/if}
+					{#if c.imperative.length + c.negativeImperative.length + c.gerund.length + c.participle.length + c.auxiliary.length > 0}
+						<dl class="facts">
+							{#if c.imperative.length > 0}
+								<dt>
+									{portuguese ? t('entry.inflection.imperativePt') : t('entry.inflection.imperative')}
+								</dt>
+								<dd>{@render imperative(c.imperative)}</dd>
+							{/if}
+							{#if c.negativeImperative.length > 0}
+								<dt>{t('entry.inflection.negativeImperative')}</dt>
+								<dd>{@render imperative(c.negativeImperative)}</dd>
+							{/if}
+							{#if c.gerund.length > 0}
+								<dt>{t('entry.inflection.gerund')}</dt>
+								<dd>{@render forms(c.gerund)}</dd>
+							{/if}
+							{#if c.participle.length > 0}
+								<dt>
+									{portuguese ? t('entry.inflection.participlePt') : t('entry.inflection.participle')}
+								</dt>
+								<dd>{@render forms(c.participle)}</dd>
+							{/if}
+							{#if c.auxiliary.length > 0}
+								<dt>{t('entry.inflection.auxiliary')}</dt>
+								<dd>{@render forms(c.auxiliary)}</dd>
+							{/if}
+						</dl>
+					{/if}
 				{/if}
-			</dl>
-		{/if}
+				{#if tables.comparison}
+					{@const m = tables.comparison}
+					<h3 class="sub">{t('entry.inflection.comparison')}</h3>
+					<dl class="facts">
+						{#if m.comparative.length > 0}
+							<dt>{t('entry.inflection.comparative')}</dt>
+							<dd>{@render forms(m.comparative)}</dd>
+						{/if}
+						{#if m.superlative.length > 0}
+							<dt>{t('entry.inflection.superlative')}</dt>
+							<dd>{@render forms(m.superlative)}</dd>
+						{/if}
+					</dl>
+				{/if}
+			{/if}
+		</div>
 	</section>
 {/if}
 
@@ -230,6 +311,12 @@
 	.sep,
 	.who {
 		color: var(--readable-muted);
+	}
+	.note {
+		max-width: 22rem;
+		margin: 0 0 var(--space-3);
+		color: var(--readable-muted);
+		font-size: var(--font-size-s);
 	}
 	@media (forced-colors: active) {
 		/* The system picks the text colour; the row's case name stays the cue. */

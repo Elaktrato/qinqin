@@ -51,6 +51,27 @@
    "level": "x",
    "fnv1a32": "f0bd604d",
    "id": "d-lvl-p-q-f0bd604d"
+  },
+  {
+   "kind": "theme",
+   "packId": "ru-decks",
+   "deck": "numbers",
+   "fnv1a32": "8b9fba0d",
+   "id": "d-thm-ru-decks-8b9fba0d"
+  },
+  {
+   "kind": "theme",
+   "packId": "ru-decks",
+   "deck": "ff-de",
+   "fnv1a32": "5b0ac297",
+   "id": "d-thm-ru-decks-5b0ac297"
+  },
+  {
+   "kind": "theme",
+   "packId": "My Pack_2",
+   "deck": "Ünï",
+   "fnv1a32": "71cc27e0",
+   "id": "d-thm-my-pack-2-71cc27e0"
   }
  ]
 }

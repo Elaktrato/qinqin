@@ -638,6 +638,14 @@
 			"class": "read"
 		},
 		{
+			"pattern": "GET /api/deck-packs",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/deck-packs/{id}",
+			"class": "read"
+		},
+		{
 			"pattern": "GET /api/dictation/sentences",
 			"class": "read"
 		},
@@ -895,6 +903,10 @@
 		},
 		{
 			"pattern": "GET /api/legal/{kind}",
+			"class": "read"
+		},
+		{
+			"pattern": "GET /api/lemma-forms/others",
 			"class": "read"
 		},
 		{

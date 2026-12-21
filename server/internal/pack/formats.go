@@ -64,6 +64,9 @@ const (
 	// lemma, part of speech, grammemes and an optional stressed form per line
 	// (docs/contracts/lemma/README.md, "Form index packs").
 	FormatFormsTSV = "forms-tsv"
+	// FormatDecksJSON is a deck pack: decks.json, the decks of one language
+	// with their titles and words (docs/contracts/deck-packs/).
+	FormatDecksJSON = "decks-json"
 )
 
 // Formats is every valid manifest format, in the order the validation
@@ -71,5 +74,5 @@ const (
 var Formats = []string{
 	FormatJSON, FormatCedict, FormatUnihan, FormatJMdict, FormatKanjidic2, FormatYomitan, FormatGlossesJSON,
 	FormatYomitanFreq, FormatFreqCSV,
-	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV,
+	FormatAudioIndex, FormatComponentsTSV, FormatStrokesJSONLGz, FormatThemesJSON, FormatFontSlices, FormatRulesJSON, FormatImagesSVG, FormatCourseJSON, FormatOriginsJSONL, FormatGlyphFormsSVG, FormatPitchTSV, FormatKokoroONNX, FormatFormsTSV, FormatDecksJSON,
 }

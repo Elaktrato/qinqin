@@ -92,6 +92,24 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
+  level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
+  levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
+  next most frequent words. They are an estimate, not the official Camões / CAPLE lists. Maintainers: the
+  `portuguese-packs` workflow now also builds `pt-frequency` and `pt-levels`.
+
+- **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
+  lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
+  verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
+  a contraction and its parts (*do*: *de* and *o*), and a verb with its pronouns joined by hyphens, as European
+  Portuguese writes them (*chama-se*, *fazê-lo*, *dão-no*, *dar-lhe-ei*): the verb first, then the pronoun. The clitic
+  rules (`pt-lemma`) come with the server. Typed answers on Portuguese cards count another form of the same word as
+  another word (*mantém* for *mantêm* is wrong), and more pairs whose accent makes another word (*crítica*/*critica*,
+  *início*/*inicio*); they accept *forma* for *fôrma*, *demos* for *dêmos* and *sentamo-nos* for *sentámo-nos* with a
+  correction, a missing or extra hyphen or space (*cor de rosa* for *cor-de-rosa*, unless that makes another word), and
+  take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
+  *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
+  instant; filled only by a Portuguese form index).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -101,6 +119,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
+  words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
+  places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
+  (ко́шка) first, then the stressed word with the picture as a hint, then the normal card; the back shows the meaning of
+  your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
+  by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -189,6 +214,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
   interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
   six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian word pages and cards (#721).** A Russian word's page names its grammar under the headword: a noun's
+  gender (in its colour with **Gender colours** on, masculine blue, feminine orange, neuter green), whether it is
+  animate, singular or plural only or indeclinable; a verb's aspect, with its aspect partner as a link (говори́ть →
+  сказа́ть) where the dictionary pairs the two both ways. Its declension or conjugation tables show the stress on every form, the six case rows in their colours
+  with **Case colours** on (instrumental blue-violet and prepositional brown are new), a note under the past on its
+  gender agreement and, for an imperfective verb, one on the future with бу́ду. The Forms section of every word page (German
+  and Portuguese too) is now folded until you press **Show forms**. Cards show a Russian word's gender or aspect as a
+  small mark beside it (m, f, n, m/f, pl; impf, pf). "No meaning in … yet" names the workspace's meaning language. In a Russian
+  book, the Reader's Display tab offers Font again: the app setting, Sans (PT Sans) or Serif (PT Serif).
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the
@@ -243,6 +277,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   acting as native Russian teachers moved 370 words: basic words OpenRussian placed high (быть, кни́га, молоко́, the
   months, numbers and colours) now sit at A1 or A2, and rare or military words moved up (not yet checked by a person).
   The `russian-packs` workflow builds it once the export is uploaded to the `data-2026-12-21` pre-release.
+- **Russian theme decks (#726).** Ready-made decks now has a third kind of deck besides the level and Top decks:
+  theme decks from a new kind of data pack. The bundled `ru-decks` pack gives a Russian workspace eight of them:
+  survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, and false friends for
+  German and for English speakers. Each deck shows its licence and a short note; adding one makes an ordinary deck that
+  says where it came from. Unlike level decks, theme decks give words no level badge. The lists, and the meanings their
+  words show (above all the false friends' meanings), were reviewed by AI agents acting as native Russian teachers
+  and, for the false friends, native German and English speakers, not yet by a person. Administrators: deck packs are a
+  new pack type (`decks`) in Server admin → Packs; the Russian decks need the `ru-words` and meaning packs, and the
+  meaning corrections reach a server with the next build of the Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -516,6 +559,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
   the server can read, the page threw that answer away and kept **Read the text** off until the device was back
   online. It now keeps it: the read is offered, and says it needs the server.
+- **Imported decks show on the deck list at once (#806).** A deck imported from Anki could stay missing from the deck
+  list until the page was reloaded, when the app's own refresh ran in the same second as the import. The app now keeps
+  refreshing until it has read past the moment of the import.
+
 - **A large Anki import or restore shows up everywhere at once (#806).** An import or a restore that wrote for more
   than 30 seconds could commit cards, decks and reviews after an open tab or device had already synced past them,
   so that tab did not show them until its next full sync (within about 5 minutes, or on a reload or sign-in).

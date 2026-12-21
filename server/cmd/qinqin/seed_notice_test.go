@@ -32,6 +32,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"de-grammar-hr":   {"CC BY 4.0", "AI model", "not been reviewed by a native speaker", "estimates"},
 		"ru-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "ТРКИ"},
 		"ru-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "ru-grammar"},
+		"ru-decks":        {"CC BY 4.0", "OpenRussian", "agents acting as native-speaker teachers", "native German and English speakers", "not yet by a person"},
 		"pt-grammar":      {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "not yet by a person", "estimates", "Portugal", "Brazilian", "Camões"},
 		"pt-grammar-de":   {"CC BY 4.0", "AI model", "agents acting as native-speaker teachers", "native German speakers", "not yet by a person", "estimates", "Portugal", "pt-grammar"},
 		"ja-sentences-openjlpt": {"[OpenJLPT](https://github.com/evanclan/OpenJLPT)", "[Tatoeba](https://tatoeba.org)", "CC BY 2.0 FR", "CC BY-SA 4.0",
@@ -45,6 +46,7 @@ func TestCommittedPackNotices(t *testing.T) {
 		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
+		"pt-lemma":           {"CC BY 4.0", "pt-forms", "agents acting as native-speaker teachers", "not yet by a person"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},
 		"unidic-pitch":       {"[UniDic](https://clrd.ninjal.ac.jp/unidic/)", "BSD 3-clause", "2.1.2", "Tokyo accent"},
 		// The Latin reading fonts (#234): the authors' files unmodified, the RFN kept.

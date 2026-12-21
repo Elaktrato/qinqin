@@ -636,6 +636,14 @@
 		"access": "user"
 	},
 	{
+		"pattern": "GET /api/deck-packs",
+		"access": "public"
+	},
+	{
+		"pattern": "GET /api/deck-packs/{id}",
+		"access": "user"
+	},
+	{
 		"pattern": "GET /api/dictation/sentences",
 		"access": "user"
 	},
@@ -894,6 +902,10 @@
 	{
 		"pattern": "GET /api/legal/{kind}",
 		"access": "public"
+	},
+	{
+		"pattern": "GET /api/lemma-forms/others",
+		"access": "user"
 	},
 	{
 		"pattern": "GET /api/lemma-packs",

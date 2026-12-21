@@ -91,6 +91,12 @@ func build(c buildConfig, out io.Writer) error {
 	}); err != nil {
 		return err
 	}
+	formsReport, err := writeForms(filepath.Join(c.out, idForms), c.version, lines, lx.formPages, inputs)
+	if err != nil {
+		return err
+	}
+	report += formsReport
+	fmt.Fprint(out, formsReport)
 	for _, p := range []struct {
 		id, gloss, language, wikt string
 		lines                     []glossLine

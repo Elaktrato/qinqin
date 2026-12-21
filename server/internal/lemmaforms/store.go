@@ -14,6 +14,7 @@ import (
 	"strings"
 
 	"qinqin/internal/dbx"
+	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -21,9 +22,9 @@ import (
 // the rows lemma_form_lemmas, lemma_form_tags and lemma_forms (migration
 // 142).
 
-// insertBatch is the form rows per INSERT: 6 columns each stays under
+// insertBatch is the form rows per INSERT: 7 columns each stays under
 // SQLite's 999-variable default limit.
-const insertBatch = 150
+const insertBatch = 140
 
 // ErrNotFound reports an uninstall of an unknown or already uninstalled
 // form index pack.
@@ -163,7 +164,7 @@ func insertRows(ctx context.Context, tx *dbx.Tx, p pack.Pack, language string) e
 		if len(batch) == 0 {
 			return nil
 		}
-		q := "INSERT OR IGNORE INTO lemma_forms (key, lemma_id, tags_id, form, stressed, ord) VALUES " + pack.Tuples(len(batch)/6, 6)
+		q := "INSERT OR IGNORE INTO lemma_forms (key, lemma_id, tags_id, form, stressed, ord, fold) VALUES " + pack.Tuples(len(batch)/7, 7)
 		_, err := tx.ExecContext(ctx, q, batch...)
 		batch = batch[:0]
 		return err
@@ -184,8 +185,9 @@ func insertRows(ctx context.Context, tx *dbx.Tx, p pack.Pack, language string) e
 		if r.Form != key {
 			form = r.Form
 		}
-		batch = append(batch, key, lid, tid, form, r.Stressed, line)
-		if len(batch) == 6*insertBatch {
+		// The fold (migration 143): only in a language that folds diacritics.
+		batch = append(batch, key, lid, tid, form, r.Stressed, line, lang.FormFold(language, r.Form))
+		if len(batch) == 7*insertBatch {
 			return flush()
 		}
 		return nil
@@ -265,6 +267,8 @@ type Form struct {
 	// none.
 	Stressed string
 	Tags     []string
+	// Ord is the form's line in its pack's file.
+	Ord int
 }
 
 // Lemma is one lemma a key matched, with the forms of it under that key.
@@ -291,7 +295,7 @@ func ByKeys(ctx context.Context, q dbx.Querier, language string, keys []string) 
 		}
 		args = append(args, strings.ToLower(language))
 		rows, err := q.QueryContext(ctx, `
-			SELECT f.key, f.form, f.stressed, l.lemma, l.pos, t.tags FROM lemma_forms f
+			SELECT f.key, f.form, f.stressed, l.lemma, l.pos, t.tags, f.ord FROM lemma_forms f
 			CROSS JOIN lemma_form_lemmas l ON l.id = f.lemma_id
 			JOIN lemma_form_packs p ON p.pack_id = l.pack_id
 			JOIN lemma_form_tags t ON t.id = f.tags_id
@@ -302,14 +306,15 @@ func ByKeys(ctx context.Context, q dbx.Querier, language string, keys []string) 
 		}
 		for rows.Next() {
 			var key, form, stressed, lemma, pos, tags string
-			if err := rows.Scan(&key, &form, &stressed, &lemma, &pos, &tags); err != nil {
+			var ord int
+			if err := rows.Scan(&key, &form, &stressed, &lemma, &pos, &tags, &ord); err != nil {
 				rows.Close()
 				return nil, fmt.Errorf("lemmaforms: by keys: %w", err)
 			}
 			if form == "" {
 				form = key
 			}
-			f := Form{Form: form, Stressed: stressed}
+			f := Form{Form: form, Stressed: stressed, Ord: ord}
 			if tags != "" {
 				f.Tags = strings.Split(tags, ",")
 			}
@@ -344,4 +349,65 @@ func containsLemma(ls []Lemma, lemma, pos string) bool {
 		}
 	}
 	return false
+}
+
+// MaxOthers bounds Others' answer.
+const MaxOthers = 32
+
+// Other is a form of the index that differs from a word only in its marks.
+type Other struct {
+	Form  string `json:"form"`
+	Lemma string `json:"lemma"`
+	POS   string `json:"pos"`
+	// Tags are the form's grammemes, in the file's order.
+	Tags []string `json:"tags"`
+}
+
+// Others returns the forms of the live packs of language that differ from
+// word only in their accents, tilde or cedilla (lang.FormFold: pode for pôde,
+// pratica for prática), never word itself, each (form, lemma, part of speech,
+// grammemes) once, in pack id order and then file order, at most MaxOthers. None in a
+// language whose profile does not fold diacritics (its rows have no fold).
+// The typed-answer check asks it (#741, cards/typed-answers.json).
+func Others(ctx context.Context, q dbx.Querier, language, word string) ([]Other, error) {
+	fold := lang.FormFold(language, word)
+	if fold == "" {
+		return []Other{}, nil
+	}
+	self := Key(language, word)
+	rows, err := q.QueryContext(ctx, `
+		SELECT f.key, f.form, l.lemma, l.pos, t.tags FROM lemma_forms f
+		CROSS JOIN lemma_form_lemmas l ON l.id = f.lemma_id
+		JOIN lemma_form_packs p ON p.pack_id = l.pack_id
+		JOIN lemma_form_tags t ON t.id = f.tags_id
+		WHERE f.fold = ? AND f.fold != '' AND p.language = ? AND p.deleted_at IS NULL
+		ORDER BY l.pack_id, f.ord`, fold, strings.ToLower(language))
+	if err != nil {
+		return nil, fmt.Errorf("lemmaforms: others: %w", err)
+	}
+	defer rows.Close()
+	out := []Other{}
+	seen := map[string]bool{}
+	for rows.Next() {
+		var key, form, lemma, pos, tags string
+		if err := rows.Scan(&key, &form, &lemma, &pos, &tags); err != nil {
+			return nil, fmt.Errorf("lemmaforms: others: %w", err)
+		}
+		if form == "" {
+			form = key
+		}
+		o := Other{Form: form, Lemma: lemma, POS: pos, Tags: []string{}}
+		if tags != "" {
+			o.Tags = strings.Split(tags, ",")
+		}
+		id := form + "\t" + lemma + "\t" + pos + "\t" + tags
+		if key == self || seen[id] {
+			continue
+		}
+		seen[id] = true
+		if out = append(out, o); len(out) == MaxOthers {
+			break
+		}
+	}
+	return out, rows.Err()
 }

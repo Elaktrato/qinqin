@@ -142,7 +142,7 @@
   {"key":"де́сять|other","form":"десять","reading":"де́сять","topics":["numbers"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
   {"key":"до свида́ния|other","form":"до свидания","reading":"до свида́ния","topics":["greetings"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
   {"key":"до́брое у́тро|other","form":"доброе утро","reading":"до́брое у́тро","topics":["greetings"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
-  {"key":"добрый вечер|other","form":"добрый вечер","reading":"добрый вечер","topics":["greetings"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
+  {"key":"до́брый ве́чер|other","form":"добрый вечер","reading":"до́брый ве́чер","topics":["greetings"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
   {"key":"до́брый день|other","form":"добрый день","reading":"до́брый день","topics":["greetings"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
   {"key":"до́ма|other","form":"дома","reading":"до́ма","topics":["home","position"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},
   {"key":"его́|other","form":"его","reading":"его́","topics":["function"],"confidence":0.95,"basis":"agent","review":"confirmed","by":["ru-teacher-1","ru-teacher-2"]},

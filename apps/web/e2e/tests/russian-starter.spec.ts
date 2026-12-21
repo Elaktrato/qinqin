@@ -1,0 +1,49 @@
+// Flow: Starter mode in a Russian workspace (#724). This spec's server holds two keyed words of the Russian Starter
+// set and a small images pack that maps them (fixtures/russian-starter; no other spec sees them). Settings → Study
+// adds the Starter words (only the ones the installed dictionary has) and turns the mode on; a new word's front is its
+// picture and the word with its stress mark, no romanisation; the answer shows the meaning.
+
+import { test as base, expect } from '../support/fixtures';
+import { fixtureRussianStarter } from '../support/build';
+import { PHONE, expectNoSidewaysScroll } from '../support/layout';
+import { startServer, type RunningServer } from '../support/server';
+
+const test = base.extend<object, { server: RunningServer }>({
+	server: [
+		async ({}, use, workerInfo) => {
+			const server = await startServer(workerInfo.project.outputDir, `ru-starter-w${workerInfo.workerIndex}`, {
+				seed: fixtureRussianStarter
+			});
+			await use(server);
+			await server.stop();
+		},
+		{ scope: 'worker', timeout: 60_000 }
+	]
+});
+
+test.use({ viewport: PHONE, hasTouch: true, isMobile: true });
+
+test('a Russian Starter word shows its picture and its stress, then its meaning', async ({ page, learner }) => {
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.ru);
+	await page.goto('/settings?tab=studymore');
+	const add = page.getByTestId('starter-add');
+	await expect(add.getByTestId('starter-set-note')).toHaveText(
+		/^150 everyday words with pictures\. Reviewed by agents acting as native-speaker teachers, not yet by a person\.$/
+	);
+	await add.getByRole('button', { name: 'Add the Starter words to my decks' }).click();
+	await expect(add.getByRole('status')).toContainText('Added 2 Starter words. Starter mode is on.');
+
+	await add.getByRole('link', { name: 'Open my copy' }).click();
+	await page.getByRole('button', { name: 'Study this deck' }).click();
+	await expect(page).toHaveURL(/\/study\/session$/);
+	const front = page.getByTestId('starter-front');
+	await expect(front).toHaveText(/^(ко\u0301шка|молоко\u0301)$/);
+	await expect(front).toHaveAttribute('data-placement', 'none');
+	await expect(page.getByTestId('entry-picture')).toBeVisible();
+	await expectNoSidewaysScroll(page, 'a Russian Starter card');
+
+	const word = (await front.textContent()) ?? '';
+	const meaning = { 'ко\u0301шка': 'cat', 'молоко\u0301': 'milk' }[word.trim()] ?? '?';
+	await page.getByRole('button', { name: 'Show answer' }).click();
+	await expect(page.getByRole('region', { name: 'Answer' })).toContainText(meaning);
+});

@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The Russian course: stressed texts, words left out, grammar in German (contract 243)
+## The Russian course: stressed texts, words left out, grammar in German (contract 247)
 
 - **Stressed texts and examples** (`courses/pack.json`, `courses/fill.json`, `courses/README.md` "The pack", #725): a
   unit text may carry `titleReading` and `reading`, its title and body with stress marks (U+0301), in a language that
@@ -17,6 +17,65 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Grammar in another explanation language** (`grammarLanguages`: pack id → language → pack id): a grammar lesson of
   such a pack carries `in` (`{language: {point, available}}`), the same lesson in each language's pack; a client shows
   the one of its interface language when it is installed, else the lesson as named.
+
+## Theme decks: deck packs under Ready-made decks (contract 246)
+
+- **A new pack type `decks`** (format `decks-json`; `packages/pack-types.json` gains the row, after `lemma-forms`;
+  new `deck-packs/README.md` with `pack.json` and `resolution.json`; #726): ready-made decks of one language, each with
+  an id, titles and an optional note per interface language and its words by entry key, written form and reading.
+  Not a levels pack: its words get no level badge, join no character map and may be in several decks.
+- **Routes**: `GET /api/deck-packs[?language=]` (public: the packs with their credits and their decks' ids, titles,
+  notes and sizes) and `GET /api/deck-packs/{id}` (signed in: every deck's words, resolved by key, then by form and
+  reading, unknown and repeated words left out; each word the entry base fields plus `gloss`).
+- **A learner's copy** (`decks/system-deck-ids.json` gains cases of `kind` `theme`): `d-thm-<slug(packId)>-<fnv1a32(packId
+  NUL deckId)>`, named "<title> · <pack name>", with the level source variant `{type: "level", packId, level: <the deck's
+  English title>}`; the sync rows are unchanged.
+
+## Russian word page and cards: gender from the grammar attr, six case colours (contract 245)
+
+- **Gender aid from the grammar attr** (`languages/profiles.json`, `languages/README.md`, #721): `genderAid` gains
+  `grammar`, Russian's: a noun's gender is the `gender` of its entry's `grammar` attr (`inflection/grammar.json`), not
+  an article reading; a common-gender or plural-only noun, or another part of speech, has none. Before, Russian had no
+  gender aid. The `articles` drill and the reverse card's article stay German's (`article`).
+- **Gender colours for Russian** (`aids/README.md`, "Gender colours"): a Russian noun's masculine, feminine and neuter
+  take der's, die's and das's colour and underline, named "masculine", "feminine", "neuter" (no article), on the
+  word page's headword and the line under it, and on a card's word and its short mark.
+- **Case colours for six cases** (`aids/README.md`, "Case colours"): the instrumental (from Dark2 blue-violet
+  `#7570b3`) and the prepositional (from tab10 brown `#8c564b`) have colours, so a Russian table's six case rows are coloured;
+  the short-form row has none.
+
+## Russian Starter mode: stages, keyed set words and German review glosses (contract 244)
+
+- **Starter stages for Russian** (`starter/stages.json`, #724): the profile `ru` with thresholds `[0, 2, 4]` and final
+  stage 3: the stressed word (the entry's `stress` reading) with the picture on the front, then with the picture as a
+  hint, then the normal card; no romanisation stage. `starterProfile` gives `ru` for a Russian workspace, so the
+  Starter offer, the Settings section and the Starter deck `d-starter-ru` appear there. Five Russian histories.
+- **Set words name their entry key** (`starter/set.json`): a word may carry `key` (the dictionary's entry key, a
+  ru-words key such as `ко́шка|noun`), resolved first, then the form and reading; and `glossDe`, a German review gloss
+  beside the English `gloss` (neither is shown or stored). A key or gloss over 100 bytes, or one key twice, is refused.
+  The answers of `GET /api/starter-sets` and `GET /api/starter-sets/{id}` are unchanged; `starter-ru` is a new set.
+
+## Portuguese word forms and clitics (contract 243)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the rules' reasons name become part entries after the verb, in the
+  order they stand in the word. Ranking key **parts last** after matched length, parts in their probes' order; a part
+  alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the form index joins `others` through the new route
+  `GET /api/lemma-forms/others` (`{others, known}`: every other form of the answer's own word; forms of words among the
+  5,000 most frequent of a decontaminated frequency pack, none yet; whether the answer written as one word is a form);
+  the optional accents fôrma and dêmos work as -ámos, also before a hyphen (sentámo-nos); a new slip `hyphen` (the
+  answer with hyphens and spaces ignored: cor de rosa for cor-de-rosa); spellings with the hyphens the 1990 agreement
+  dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
+  contra-regra, pára-quedas).
 
 ## The IPA face (contract 242)
 

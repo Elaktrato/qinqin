@@ -269,18 +269,20 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json` and `starter-ja.json` (embedded in
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json` and `starter-ru.json` (embedded in
 the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
-images pack. The **project wrote them**: the choice and order of words, the
+images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
+gloss beside the English one; its 150 words come from the A1–A2 words of `ru-levels`, and the card shows the meaning
+of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese) and 145 (Japanese) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese) and 150 (Russian, #724) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+and its picture (for Russian also the stress and both glosses, and two German reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
@@ -680,7 +682,7 @@ never pinned.
 | **Russian grammar** (`ru-grammar`) | project, English | Grammar lessons ≈ A1–B1 explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian grammar in German** (`ru-grammar-de`) | project, German (`de`) | The same lessons explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | R14 #714 |
 | **Russian course** (`ru-course`) | project | The course ≈ A1–B1 with its Cyrillic start section; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin | R16 #725 |
-| **Russian theme decks** (`ru-decks`) | project | About eight project-chosen word lists of OpenRussian words (only if they can stay out of level badges, the plan's ruling 8.7) | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | R17 #726 |
+| **Russian theme decks** (`ru-decks`) | project | Eight project-chosen decks of `ru-words` entries by key (survival words, numbers, family, food and drink, verbs of motion, 100 common aspect pairs, false friends for German and for English speakers), a `decks` pack (`plugins/data/ru-decks`, built from `server/tools/russianpacks/theme-decks.json`; not a levels pack, ruling R17.1); their stress and meanings are shown from `ru-words` and the meaning packs, whose glosses for these words the review corrected in `gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German and English speakers, not yet by a person | R17 #726 |
 | **Lingua Libre recordings** (`commons-audio-ru`) | local-only | Word recordings for `ru-words`, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | R18 #727 |
 
 The project-written content outside packs (the Cyrillic trainer data and the Russian Starter set) is CC BY 4.0 under
@@ -923,10 +925,10 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese words** (`pt-words`) | language-only (`-`) | One entry per Portuguese word: the European (AO1990) headword, part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Portugal (reading type `ipa`), the attrs `variety` (PT, BR, pre1990) and `spelling` (another spelling's pt-PT headword) | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Portuguese/`) and German Wiktionary (`kaikki.org/dewiktionary/Portugiesisch/`) | P2 #736 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-pt-en`) | pt→en (`-`) | The English meanings of the `pt-words` words, Portugal's and common senses first, Brazil-only ones last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary | P2 #736 |
 | **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
-| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
-| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
+| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes): the conjugation and declension tables of `pt-words` (both Wiktionaries), English Wiktionary's pages of inflected forms and diminutives, the parts of each contraction; the past participle's feminine and plural written by the builder | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 (built by `portuguesepacks build`, see below) |
+| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 (bundled: `plugins/data/pt-lemma`; reviewed by agents acting as native European Portuguese teachers, `REVIEW.md`) |
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
-| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
+| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 (built, see below) |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
 | **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
@@ -976,12 +978,44 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
 - **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
   of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
   acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
-  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) as the `pt-lemma` clitic rules read it, and with `--forms` every form of
+  the `pt-forms` index counts too (P3, #741). Names, subtitle noise and the
   strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
   none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
   `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
 - **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
   Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
+**Built: `pt-forms` (P3, #741), and the bundled `pt-lemma`**
+
+- **`pt-forms`** is written by the same `portuguesepacks build`, from what pt-words holds and the same extract: every
+  form of pt-words' conjugation, grammar and comparison tables with its lemma, part of speech and the project's
+  grammemes (`docs/contracts/lemma/README.md`, "Portuguese grammemes"), the feminine and plural of each past participle
+  (written by the builder from the masculine singular: *falado* gives *falada*, *falados*, *faladas*), the parts of each
+  contraction (*do*: *de* + *o*, from the grammar's `parts`), and English Wiktionary's pages of an inflected form, which
+  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). CC BY-SA 4.0 like
+  its sources; the counts are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
+- **`pt-lemma`** (`plugins/data/pt-lemma`, bundled, CC BY 4.0, "qinqin contributors") is the clitic rule table qinqin
+  writes (`server/tools/portuguesepacks/clitics.go`): no third-party text. Reviewed by agents acting as native European
+  Portuguese teachers (`plugins/data/pt-lemma/REVIEW.md`), not yet by a person.
+
+**Built: `pt-levels` (P5b, #743)**
+
+- **Input.** The `pt-frequency` pack (its ranks), the `pt-words` pack (its `variety` attrs) and the teachers'
+  placements, `server/tools/ptfrequency/levels-placements.tsv`; built by `go run ./tools/ptfrequency levels` in the
+  `portuguese-packs` workflow, right after `pt-frequency`.
+- **What the build does.** Four levels, named "≈ A1" to "≈ B2", in a pack named "Portuguese levels, estimated (not
+  official Camões levels)", whose notice says "not the official Camões / CAPLE levels". A1 and A2 are exactly the
+  words the teachers placed (about 500 and 770, theme by theme, from a frequency-ranked candidate list of the pinned
+  FrequencyWords list); B1 and B2 take their placed words and then the most frequent remaining taught words of
+  `pt-frequency`, up to 1,300 and 2,000 words. A word `pt-words` marks only as Brazilian (`BR`) or as a spelling from
+  before 1990 (`pre1990`), or one in `brazilian.tsv`, never gets a level: a placement naming one is refused and
+  reported in `REPORT-levels.md`. A `-` line keeps a word out of the level decks only; it stays in the dictionary.
+  The Camões, CAPLE, QuaREPE and *Português Fundamental* lists were not consulted or reproduced.
+- **Licence.** CC BY-SA 4.0: the frequency ranks are FrequencyWords' content (CC BY-SA 4.0); the placements are
+  written for qinqin (CC BY 4.0, compatible).
+- **Teacher review.** Placed and reviewed by agents acting as native European Portuguese teachers (two teachers and an
+  adjudicator, two rounds), not yet by a person (`server/tools/ptfrequency/REVIEW.md`, "pt-levels").
 
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
@@ -2185,8 +2219,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 967 (1.7 MB of SVG) | 3,165 (zh 1,935, ja 1,230) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 707 (4.6 MB of SVG, in colour) | 2,315 (zh 514, ja 1,801) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 975 (1.7 MB of SVG) | 3,253 (zh 1,935, ja 1,230, ru 88) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,377 (zh 514, ja 1,801, ru 62) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2202,7 +2236,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 130 KB and 98 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 135 KB and 93 KB) is derived data: the Unicode CLDR
   emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
@@ -2212,10 +2246,13 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows; 106 in all now), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
+  **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
+  (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
+  teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
-  described under "Starter sets" (146 and 145 words, reviewed by agents, not yet by a person; every Starter word's
+  described under "Starter sets" (146, 145 and 150 words, reviewed by agents, not yet by a person; every Starter word's
   picture was looked at, and the doubtful rows it found are listed in `server/internal/starter/sets/REVIEW.md`).
 - **Not bundled:** ARASAAC (CC BY-NC-SA, non-commercial); Wikimedia Commons pictures via Wikidata (per-file
   licences, later); OpenMoji's colour set (a later per-user choice).

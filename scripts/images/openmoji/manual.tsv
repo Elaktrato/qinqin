@@ -105,3 +105,91 @@ ja	j:1407810	1	1F90F	#274 review: 多少 -> pinching hand
 ja	j:1443000	2	1F4A1	#274 review: 電気 -> light bulb
 ja	j:1570120	1	1F90F	#274 review: 稍 -> pinching hand
 ja	j:1594930	1	1F90F	#274 review: 少々 -> pinching hand
+ru	дом|noun	0	1F3E0	#724 Starter: house
+ru	ко́шка|noun	0	1F408	#724 Starter: cat
+ru	вода́|noun	0	1F4A7	#724 Starter: water
+ru	соба́ка|noun	0	1F415	#724 Starter: dog
+ru	такси́|noun	0	1F695	#724 Starter: taxi
+ru	нос|noun	0	1F443	#724 Starter: nose
+ru	метро́|noun	0	24C2	#724 Starter: metro
+ru	сок|noun	0	1F9C3	#724 Starter: juice
+ru	кино́|noun	0	1F3A6	#724 Starter: cinema
+ru	банк|noun	0	1F3E6	#724 Starter: bank
+ru	рот|noun	0	1F444	#724 Starter: mouth
+ru	хлеб|noun	0	1F35E	#724 Starter: bread
+ru	сыр|noun	0	1F9C0	#724 Starter: cheese
+ru	я́блоко|noun	0	1F34E	#724 Starter: apple
+ru	ры́ба|noun	0	1F41F	#724 Starter: fish
+ru	яйцо́|noun	0	1F95A	#724 Starter: egg
+ru	ку́рица|noun	0	1F414	#724 Starter: chicken
+ru	мя́со|noun	0	1F969	#724 Starter: meat
+ru	рис|noun	0	1F35A	#724 Starter: rice
+ru	дверь|noun	0	1F6AA	#724 Starter: door
+ru	окно́|noun	0	1FA9F	#724 Starter: window
+ru	крова́ть|noun	0	1F6CF	#724 Starter: bed
+ru	туале́т|noun	0	1F6BD	#724 Starter: toilet
+ru	глаз|noun	0	1F441	#724 Starter: eye
+ru	рука́|noun	0	270B	#724 Starter: hand
+ru	нога́|noun	0	1F9B5	#724 Starter: leg
+ru	мужчи́на|noun	0	1F468	#724 Starter: man
+ru	пла́тье|noun	0	1F457	#724 Starter: dress
+ru	носо́к|noun	0	1F9E6	#724 Starter: sock
+ru	боти́нок|noun	0	1F97E	#724 Starter: boot
+ru	авто́бус|noun	0	1F68C	#724 Starter: bus
+ru	остано́вка|noun	0	1F68F	#724 Starter: bus stop
+ru	трамва́й|noun	0	1F68A	#724 Starter: tram
+ru	маши́на|noun	0	1F697	#724 Starter: car
+ru	же́нщина|noun	0	1F469	#724 Starter: woman
+ru	больни́ца|noun	0	1F3E5	#724 Starter: hospital
+ru	со́лнце|noun	0	2600	#724 Starter: sun
+ru	снег|noun	0	2744	#724 Starter: snow
+ru	цвето́к|noun	0	1F33C	#724 Starter: flower
+ru	спать|verb	0	1F634	#724 Starter: to sleep
+ru	шко́ла|noun	0	1F3EB	#724 Starter: school
+ru	учи́тель|noun	0	1F9D1-200D-1F3EB	#724 Starter: teacher
+ru	кни́га|noun	0	1F4D6	#724 Starter: book
+ru	ру́чка|noun	0	1F58A	#724 Starter: pen
+ru	карто́шка|noun	0	1F954	#724 Starter: potatoes
+ru	помидо́р|noun	0	1F345	#724 Starter: tomato
+ru	сала́т|noun	0	1F957	#724 Starter: salad
+ru	ма́сло|noun	0	1F9C8	#724 Starter: butter
+ru	соль|noun	0	1F9C2	#724 Starter: salt
+ru	моро́женое|noun	0	1F368	#724 Starter: ice cream
+ru	ло́жка|noun	0	1F944	#724 Starter: spoon
+ru	тетра́дь|noun	0	1F4D3	#724 Starter: exercise book
+ru	ребёнок|noun	0	1F9D2	#724 Starter: child
+ru	го́род|noun	0	1F3D9	#724 Starter: city
+ru	дива́н|noun	0	1F6CB	#724 Starter: sofa
+ru	ва́нная|noun	0	1F6C1	#724 Starter: bathroom
+ru	телефо́н|noun	0	1F4F1	#724 Starter: telephone
+ru	су́мка|noun	0	1F45C	#724 Starter: bag
+ru	ключ|noun	0	1F511	#724 Starter: key
+ru	биле́т|noun	0	1F3AB	#724 Starter: ticket
+ru	по́езд|noun	0	1F684	#724 Starter: train
+ru	гости́ница|noun	0	1F3E8	#724 Starter: hotel
+ru	самолёт|noun	0	2708	#724 Starter: plane
+ru	телеви́зор|noun	0	1F4FA	#724 Starter: television
+ru	велосипе́д|noun	0	1F6B2	#724 Starter: bicycle
+ru	у́хо|noun	0	1F442	#724 Starter: ear
+ru	лицо́|noun	0	1F642	#724 Starter: face
+ru	писа́ть|verb	0	270D	#724 Starter: to write
+ru	пальто́|noun	0	1F9E5	#724 Starter: coat
+ru	шарф|noun	0	1F9E3	#724 Starter: scarf
+ru	стул|noun	0	1FA91	#724 Starter: chair
+ru	теа́тр|noun	0	1F3AD	#724 Starter: theatre
+ru	дождь|noun	0	1F327	#724 Starter: rain
+ru	вокза́л|noun	0	1F689	#724 Starter: railway station
+ru	музе́й|noun	0	1F3DB	#724 Starter: museum
+ru	ма́льчик|noun	0	1F466	#724 Starter: boy
+ru	звони́ть|verb	0	1F4DE	#724 Starter: to phone
+ru	му́зыка|noun	0	1F3B5	#724 Starter: music
+ru	пода́рок|noun	0	1F381	#724 Starter: gift
+ru	компью́тер|noun	0	1F4BB	#724 Starter: computer
+ru	газе́та|noun	0	1F4F0	#724 Starter: newspaper
+ru	письмо́|noun	0	2709	#724 Starter: letter
+ru	каранда́ш|noun	0	270F	#724 Starter: pencil
+ru	по́чта|noun	0	1F3E4	#724 Starter: post office
+ru	де́вочка|noun	0	1F467	#724 Starter: little girl
+ru	пра́здник|noun	0	1F389	#724 Starter: celebration
+ru	семья́|noun	0	1F46A	#724 Starter: family
+ru	студе́нт|noun	0	1F9D1-200D-1F393	#724 Starter: university student

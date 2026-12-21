@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articlesOf, genderColors, genderOf, nounArticles, splitArticleLine } from './genders';
+import { articlesOf, genderColors, genderName, genderOf, nounArticles, splitArticleLine } from './genders';
 import { MIN_TEXT, ratio } from '#lib/theme/contrast.ts';
 
 describe('nounArticles', () => {
@@ -22,6 +22,33 @@ describe('genderOf', () => {
 		expect(genderOf('de', [{ type: 'article', value: 'der/die See' }])).toBeNull();
 		expect(genderOf('de', [])).toBeNull();
 		expect(genderOf('es', haus)).toBeNull();
+	});
+});
+
+describe('genderOf, Russian (#721)', () => {
+	const noun = (grammar: object) => ({ grammar: JSON.stringify({ pos: 'noun', ...grammar }) });
+	it('is the gender of a Russian noun from its grammar attr, drawn in der, die and das', () => {
+		expect(genderOf('ru', [], noun({ gender: 'm', animate: true }))).toBe('der');
+		expect(genderOf('ru-RU', [], noun({ gender: 'f' }))).toBe('die');
+		expect(genderOf('ru', [], noun({ gender: 'n', number: 'singular-only' }))).toBe('das');
+	});
+	it('is none for a common-gender, plural-only or genderless noun, another part of speech or no grammar', () => {
+		expect(genderOf('ru', [], noun({ gender: 'common' }))).toBeNull();
+		expect(genderOf('ru', [], noun({ gender: 'f', number: 'plural-only' }))).toBeNull();
+		expect(genderOf('ru', [], noun({}))).toBeNull();
+		expect(genderOf('ru', [], { grammar: JSON.stringify({ pos: 'adjective', gender: 'm' }) })).toBeNull();
+		expect(genderOf('ru', [], {})).toBeNull();
+		expect(genderOf('ru', [{ type: 'article', value: 'das Haus' }])).toBeNull();
+	});
+	it('reads no grammar attr for German, whose gender is its article', () => {
+		expect(genderOf('de', [], noun({ gender: 'm' }))).toBeNull();
+	});
+	it('names a Russian gender without a German article', () => {
+		expect(genderName('der', 'ru')).toBe('masculine');
+		expect(genderName('die', 'ru')).toBe('feminine');
+		expect(genderName('das', 'ru')).toBe('neuter');
+		expect(genderName('der', 'de')).toBe('masculine (der)');
+		expect(genderName('der')).toBe('masculine (der)');
 	});
 });
 
