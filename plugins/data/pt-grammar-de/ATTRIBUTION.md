@@ -1,12 +1,12 @@
-# European Portuguese grammar explained in German (≈ A1–A2)
+# European Portuguese grammar explained in German (≈ A1–B1)
 
 Grammar lessons for the Portuguese of Portugal, with the explanations, the summaries and the translations of the
-example sentences in German, for German speakers who learn European Portuguese. 63 lessons in two levels (≈ A1, A2),
-each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed, the
+example sentences in German, for German speakers who learn European Portuguese. 91 lessons in three levels (≈ A1, A2,
+B1), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed, the
 word-order exercises. They are the lessons of `pt-grammar` (explained in English), lesson for lesson, written again
 for German speakers, with the same Portuguese examples except where this pack's own review changed one: the
 explanations compare Portuguese with German (gender, sein for ser and estar, du and Sie, the German Perfekt) and name
-the traps German speakers fall into. One explanation language per pack. ≈ B1 follows.
+the traps German speakers fall into. One explanation language per pack.
 
 ## Authorship and licence
 
@@ -24,7 +24,7 @@ the traps German speakers fall into. One explanation language per pack. ≈ B1 f
 ## Levels
 
 As in `pt-grammar`: the choice of grammar points per level and their order are qinqin's own, the levels are estimates
-("≈ A1", "≈ A2"), and no Camões or QuaREPE list was used.
+("≈ A1" to "≈ B1"), and no Camões or QuaREPE list was used.
 
 ## How it is built
 

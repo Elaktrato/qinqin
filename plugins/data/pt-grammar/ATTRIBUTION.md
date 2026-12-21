@@ -1,10 +1,10 @@
-# European Portuguese grammar explained in English (≈ A1–A2)
+# European Portuguese grammar explained in English (≈ A1–B1)
 
 Grammar lessons for the Portuguese of Portugal, with the explanations, the summaries and the translations of the
-example sentences in English, for English speakers who learn European Portuguese. 63 lessons in two levels (≈ A1,
-A2), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed,
+example sentences in English, for English speakers who learn European Portuguese. 91 lessons in three levels (≈ A1,
+A2, B1), each with 4–8 example sentences that also make the fill-the-gap exercises and, where the word order is fixed,
 the word-order exercises. This file records what the pack is, how it was made and the conventions it follows. The same
-lessons explained in German are the pack `pt-grammar-de`. ≈ B1 follows.
+lessons explained in German are the pack `pt-grammar-de`.
 
 ## Authorship and licence
 
@@ -23,7 +23,7 @@ lessons explained in German are the pack `pt-grammar-de`. ≈ B1 follows.
 
 The CEFR (Common European Framework of Reference for Languages) describes what a learner can do at each level; it
 publishes no grammar list, and the Camões and QuaREPE lists are copyrighted and were not used. The choice of grammar
-points per level and their order are qinqin's own; the levels are estimates ("≈ A1", "≈ A2"). No Portuguese levels
+points per level and their order are qinqin's own; the levels are estimates ("≈ A1" to "≈ B1"). No Portuguese levels
 pack gives them a badge.
 
 ## How it is built
