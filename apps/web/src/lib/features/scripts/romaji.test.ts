@@ -19,7 +19,7 @@ describe('the kana trainer with romaji hidden', () => {
 
 	it('offers no mode that answers by choosing a romaji', () => {
 		expect([...ROMAJI_ANSWER_MODES]).toEqual(['recognise', 'read']);
-		expect(practiceModes(MODES, true)).toEqual(['recall', 'type', 'write']);
+		expect(practiceModes(MODES, true)).toEqual(['recall', 'type', 'write', 'forms']);
 		expect(practiceModes(MODES, false)).toEqual([...MODES]);
 	});
 });

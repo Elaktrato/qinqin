@@ -28,6 +28,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
+  words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
+  (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
+  end of a word, and an **Italic** mode for the letters whose italic or handwritten form looks different (т looks like
+  m, и like u), drawn in PT Serif Italic and the school cursive Marck Script.
+  Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
+  as native Russian teachers, not yet by a person (#711).
 - **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
   device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
   Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
@@ -43,6 +50,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ([Android](https://github.com/Elaktrato/qinqin/wiki/Android#app-updates)). The notice comes with this release's web
   app: phones update themselves from the next release on. For the owner: releases that should not reach phones are
   published as pre-releases, and both APK files must be attached under their usual names.
+- **Rude meanings last, slang in place (#789).** Vulgar, derogatory and slur meanings are recognised in German as well
+  as English ("vulgär", "abwertend", "diskriminierend", "(ethnic slur)" …): they come last, marked, folded on cards;
+  slurs get their own, stronger tag ("slur"). The "Show more meanings" button now says what it hides ("· vulgar").
+  Slang and colloquial meanings, and German "salopp" and "derb", now count as normal meanings: they keep their place
+  and their label. A qualified label ("sometimes derogatory") no longer folds a meaning. Searching by a meaning lists
+  the words found only by a rude meaning after all the others, tagged, with the meaning they were found by.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -497,6 +510,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
   the server can read, the page threw that answer away and kept **Read the text** off until the device was back
   online. It now keeps it: the read is offered, and says it needs the server.
+- **A large Anki import or restore shows up everywhere at once (#806).** An import or a restore that wrote for more
+  than 30 seconds could commit cards, decks and reviews after an open tab or device had already synced past them,
+  so that tab did not show them until its next full sync (within about 5 minutes, or on a reload or sign-in).
+  Nothing was lost on the server. Syncs that run while such a write is in progress now wait for it. If imported or
+  restored cards seem missing on a device, reload the page or sign out and in again: that syncs everything anew.
 
 ## Security
 

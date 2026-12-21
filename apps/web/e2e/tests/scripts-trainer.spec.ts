@@ -2,6 +2,7 @@
 // `script` events on the server, and the progress shows in the chart after a reload.
 
 import { expect, test } from '../support/fixtures';
+import { russianWorkspace } from '../support/russian';
 
 interface ScriptEvent {
 	type: string;
@@ -57,4 +58,30 @@ test('a Chinese workspace practises bopomofo on the Scripts page', async ({ page
 	await expect(page.getByRole('heading', { name: 'Scripts' })).toBeVisible();
 	await expect(page.getByRole('button', { name: 'ㄅ, b, Not studied' })).toBeVisible();
 	await expect(page.getByRole('link', { name: 'Katakana' })).toHaveCount(0);
+});
+
+test('a Russian workspace practises italic Cyrillic letters and reads the reading rules (#711)', async ({
+	page,
+	admin,
+	learner
+}) => {
+	const ws = { id: await russianWorkspace(admin, learner) };
+	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), ws.id);
+	await page.goto('/scripts');
+	await expect(page.getByRole('heading', { name: 'Reading rules' })).toBeVisible();
+	await page.getByRole('button', { name: /^Stress/ }).click();
+	await expect(page.getByRole('dialog', { name: 'Stress' }).getByText('молоко\u0301', { exact: true })).toBeVisible();
+	await page.keyboard.press('Escape');
+
+	await page.getByRole('link', { name: /^Italic/ }).click();
+	await expect(page).toHaveURL(/\/scripts\/cyrillic\/practice\/forms$/);
+	const letter = ((await page.locator('.shown.italic, .shown.hand').textContent()) ?? '').trim();
+	await page.getByRole('button', { name: letter, exact: true }).click();
+	await expect(page.getByText('Correct.')).toBeVisible();
+	await expect
+		.poll(async () => {
+			const events = await learner.api.events(ws.id);
+			return events.filter((e) => e.type === 'script').map((e) => e.payload as ScriptEvent['payload']);
+		})
+		.toEqual([{ system: 'cyrillic', item: `cyrillic:italic:${letter}`, mode: 'forms', ok: true }]);
 });
