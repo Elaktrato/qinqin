@@ -39,6 +39,20 @@ func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget
 	written := string(window)
 	plain := lang.StripStress(norm.NFC.String(written))
 	variants := caseVariants(written)
+	// The parts in the order the pack's file names them for this form (lho: lhe, then o), after the other lemmas.
+	lemmas = slices.Clone(lemmas)
+	slices.SortStableFunc(lemmas, func(a, b lemmaforms.Lemma) int {
+		pa, pb := lemmaforms.IsPart(a.Forms), lemmaforms.IsPart(b.Forms)
+		switch {
+		case pa != pb && pa:
+			return 1
+		case pa != pb:
+			return -1
+		case pa:
+			return a.Forms[0].Ord - b.Forms[0].Ord
+		}
+		return 0
+	})
 	for _, l := range lemmas {
 		if !spend(probes, budget) {
 			break
@@ -158,35 +172,51 @@ func (s Service) withForms(ctx context.Context, l Lang, runes []rune, offset int
 }
 
 // cliticReason is the reason of a clitic pronoun's probe.
-const cliticReason = "clitic pronoun"
+const cliticReason = "attached pronoun"
 
 // cliticProbes add, in a language whose profile lists clitics (Portuguese,
-// #741), the pronouns of a hyphenated word that a rule read as a verb with
-// its pronouns (chama-se, dar-lhe-ei, dá-no-lo): each part after the first
-// hyphen that the profile lists (se; lhe, not the ending ei) is a part probe
-// of the whole word, held to the profile's part of speech, with the reason
-// "clitic pronoun", after the probes already there. Only when a probe of the
-// whole word came through a rule; bounds as formProbes.
-func cliticProbes(code string, window []rune, probes []probe, budget *Budget) []probe {
-	clitics := lang.ProfileOf(code).Clitics
-	if len(clitics) == 0 || !slices.ContainsFunc(window, joiner) || len(hops(window, probes)) == 0 {
+// #741), the pronouns the rules took off the whole word (chama-se,
+// dar-lhe-ei, dá-no-lo): the pronoun a rule's reason names (the first word of
+// the reason that the profile lists: "pronoun o (written lo)" names o,
+// "pronoun lhe (inside the verb)" lhe), for each candidate of the whole word
+// of a dictionary class (not an intermediate form), the longest chains
+// first, in the order the pronouns stand in the word (the rule applied first
+// took off the last), each once.
+// Each is a part probe of the whole word, held to the profile's part of
+// speech, with the reason "attached pronoun", after the probes already
+// there; bounds as formProbes.
+func cliticProbes(l Lang, window []rune, probes []probe, budget *Budget) []probe {
+	clitics := lang.ProfileOf(l.Code).Clitics
+	if len(clitics) == 0 || l.Rules == nil || !slices.ContainsFunc(window, joiner) {
 		return probes
 	}
-	var seen []string
-	for _, part := range strings.FieldsFunc(string(window), joiner)[1:] {
-		part = strings.ToLower(part)
-		pos, ok := clitics[part]
-		if !ok || slices.Contains(seen, part) {
+	// The deepest readings first: their chains hold every pronoun (dá-no-lo: dá, after dá-nos).
+	hs := hops(window, probes)
+	slices.SortStableFunc(hs, func(a, b probe) int { return len(b.reasons) - len(a.reasons) })
+	var pronouns []string
+	for _, h := range hs {
+		if c, ok := l.Rules.Classes[h.class]; !ok || !c.Any && len(c.Tags) == 0 && len(c.Prefixes) == 0 {
 			continue
 		}
-		seen = append(seen, part)
+		for i := len(h.reasons) - 1; i >= 0; i-- {
+			for _, w := range strings.Fields(h.reasons[i]) {
+				if _, ok := clitics[w]; ok {
+					if !slices.Contains(pronouns, w) {
+						pronouns = append(pronouns, w)
+					}
+					break
+				}
+			}
+		}
+	}
+	for _, p := range pronouns {
 		if !spend(probes, budget) {
 			break
 		}
 		if budget != nil {
 			budget.left -= ProbeCost
 		}
-		probes = append(probes, probe{term: part, form: part, length: len(window), reasons: []string{cliticReason}, pos: pos, part: true})
+		probes = append(probes, probe{term: p, form: p, length: len(window), reasons: []string{cliticReason}, pos: clitics[p], part: true})
 	}
 	return probes
 }

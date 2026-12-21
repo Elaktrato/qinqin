@@ -366,7 +366,10 @@ tense `pres`, `pret` (preterite), `imperf` (imperfect), `plupf` (pluperfect), `f
 `masc`, `femn`; the kinds of form `PINF` (personal infinitive), `GER` (gerund), `PCP` (past participle, with its gender
 and number: the builder writes falada, falados, faladas from falado), `COMP`, `Supr`, `dimin` (diminutive), `augm`
 (augmentative), and `CNTR`, a **part of a contraction** (`do de preposition CNTR`, `do o article CNTR`: the lemma is a
-part of the form, not its dictionary form). Labels: `pres` present, `pret` preterite, `imperf` imperfect, `plupf`
+part of the form, not its dictionary form). The builder reads a part as the preposition only if it is one; when the
+first part is a pronoun (mo: me + o; lho: lhe + o) every part is its pronoun; a later part is the article (o of do, um
+of num) only after a preposition, else its pronoun or determiner (ele of dele); Wiktionary's per and lo of pelo (per +
+lo) are read as por and o. Labels: `pres` present, `pret` preterite, `imperf` imperfect, `plupf`
 pluperfect, `futr` future, `cond` conditional, `subj` subjunctive, `neg` negative, `impr` imperative, `PINF` personal
 infinitive, `GER` gerund, `PCP` past participle, `dimin` diminutive, `augm` augmentative, `CNTR` part of a contraction,
 in the groups above (kind, tense, mood, …): "present subjunctive 1st person plural", "negative imperative 2nd person
@@ -380,34 +383,47 @@ the profile folds no stress and no ё).
 keeps the form's fold (lower case without accents, tilde or cedilla: `lang.FormFold`, migration 143). `lemmaforms.Others`
 lists a word's forms that differ from it only in their marks (prática: pratica of praticar), never the word itself,
 each (form, lemma, part of speech) once, in pack and file order, at most 32. `GET /api/lemma-forms/others?lang=&q=`
-answers those whose lemma is among the **3,000** most frequent words of a frequency pack of the language (pratica of
-praticar is another word than prática; numero of numerar, historia of historiar are not): a typed answer counts them as
-other words.
+answers, as other words a typed answer could hit, every other form of q's own word (mantém for mantêm) and the forms
+of a word among the **5,000** most frequent of a frequency pack whose lemma counts leave out the forms that are another
+word's form without its marks (historia counted for história, not for historiar: a *decontaminated* pack, listed in
+`api.OthersFrequencyPacks`; none yet), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
+without its hyphen).
 
 ### Portuguese clitics (#741)
 
 The object pronouns of European Portuguese lean on the verb with hyphens: enclisis (chama-se, diz-me, comprei-o), the
--lo/-la forms after a verb form that loses its r, s or z (amá-lo, fê-lo, pu-los), the -no/-na forms after a nasal (dão-no,
-fazem-na), the first person plural's s dropped before nos (amamo-nos) and mesoclisis (dar-lhe-ei, amá-lo-ia). The
-**rule table of the `pt-lemma` pack** (`plugins/data/pt-lemma/rules.json`, written by `go run ./tools/portuguesepacks
-clitic-rules` from `server/tools/portuguesepacks/clitics.go`; CC BY 4.0) takes such a word back to the verb form: one
-class `v` (tag `verb`), `maxDepth` 2 (two pronouns: dá-no-lo, deu-se-lhe), every rule's `from` holding a hyphen (a word
-without one is never rewritten, and a hyphenated entry such as guarda-chuva matches whole first). Its reasons name the
-pronoun: `pronoun se`, `pronoun o (lo)`, `pronoun lhe, mesoclisis`.
+-lo/-la forms after a verb form that loses its r, s or z (amá-lo, fê-lo, pu-los; -ns and -ões lose their s: tem-lo,
+põe-lo), the -no/-na forms after a nasal (dão-no, fazem-na), the first person plural's s dropped before nos (amamo-nos)
+and mesoclisis (dar-lhe-ei, amá-lo-ia, with two pronouns dir-se-lhe-ia, dar-no-lo-á). The **rule table of the
+`pt-lemma` pack** (`plugins/data/pt-lemma/rules.json`, written by `go run ./tools/portuguesepacks clitic-rules` from
+`server/tools/portuguesepacks/clitics.go`; CC BY 4.0) takes such a word back to the verb form, and leads the pre-1990
+hei-de, hás-de, há-de, heis-de, hão-de to the form of haver (reason "haver de (older spelling)"). Classes: `v` (tag
+`verb`); `vn`, the same tag, for o, a, os, as written after a nasal, so that dão-nos keeps both readings (nos "us" and
+os "them"; the engine keeps one candidate per form and class); `m`, an intermediate future or conditional with one of
+two inner pronouns taken off, read only by the mesoclisis rules. `maxDepth` 2. Every rule's `from` holds a hyphen (a word
+without one is never rewritten, and a hyphenated entry such as guarda-chuva matches whole first).
+
+**Reasons** name the pronoun first, then how it is written and where: `pronoun se`, `pronoun mo (me + o)`, `pronoun lho
+(lhe/lhes + o)`, `pronoun o (written lo)`, `pronoun o (written no)`, `pronoun lhe (inside the verb)`, `pronoun o (written
+lo, inside the verb)`.
 
 - **Through the index.** In a language with a rule table and a live form index, a rule's candidate of the whole word
   (chama, darei, fez) is also looked up by its key: each lemma the index gives it whose part of speech the candidate's
   class admits is a probe of the whole word, with the rule chain and then the form's reason (chama-se → chamar [pronoun
-  se, present 3rd person singular / imperative 2nd person singular]; fê-lo → fazer [pronoun o (lo), preterite 3rd
-  person singular]); a lemma that is the candidate itself adds nothing (fazê-lo: fazer is found as written). Each probe
-  costs 16 units and counts against the 128 probes, like any index probe.
-- **The pronoun.** The profile's `clitics` (`languages/profiles.json`) list the pronouns with the part of speech of
-  their entries (se, lhe, lo, no: `pronoun`; mo, lho: `contraction`). When a rule read the whole word, each part after
-  its first hyphen that the profile lists (lhe of dar-lhe-ei, not the ending ei) is a part probe of the whole word,
-  held to that part of speech, with the reason `clitic pronoun`: the popup shows the verb, then the pronoun's entry.
-  A pronoun alone is no result (a word whose verb is unknown stays unmatched).
+  se, present 3rd person singular / imperative 2nd person singular]; fê-lo → fazer [pronoun o (written lo), preterite
+  3rd person singular]); a lemma that is the candidate itself adds nothing (fazê-lo: fazer is found as written). Each
+  probe costs 16 units and counts against the 128 probes, like any index probe.
+- **The pronouns.** The profile's `clitics` (`languages/profiles.json`) list the pronouns a rule can name, with the part
+  of speech of their entries (se, lhe, o, nos: `pronoun`; mo, lho: `contraction`). A rule's reason names the first of
+  its words that the profile lists (`pronoun o (written lo)` names o). For every candidate of the whole word of a
+  dictionary class (not `m`), the longest chains first, each pronoun its rules named becomes a **part** probe of the
+  whole word, in the order the pronouns stand in the word (the rule applied first took off the last: dá-no-lo gives nos,
+  then o), each once, held to that part of speech, with the reason `attached pronoun`: the popup shows the verb, then
+  the pronouns. A pronoun alone is no result (a word whose verb is unknown stays unmatched).
+- **Parts in order.** Part entries rank after the word's own and among themselves in the order of their probes (de
+  before o for do; nos before o for dá-no-lo).
 - **Segmentation** gives the whole word as one token whose lemma is the verb's.
-- **Bound.** The table has 545 rules; a word of the fixture costs at most 1,156 units (amamo-nos) and gives at most 3
+- **Bound.** The table has 672 rules; a word of the fixture costs at most 1,408 units (amamo-nos) and gives at most 3
   candidates (`pt-forms.json` `budget`).
 
 ## Android notes

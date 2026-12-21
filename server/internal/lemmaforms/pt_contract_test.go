@@ -5,7 +5,7 @@ import (
 	"context"
 	"encoding/json"
 	"os"
-	"slices"
+	"reflect"
 	"strings"
 	"testing"
 
@@ -104,7 +104,7 @@ func TestContractPortugueseOthers(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		if !slices.Equal(got, c.Others) {
+		if !reflect.DeepEqual(got, c.Others) {
 			t.Errorf("Others(pt, %q) = %+v, want %+v", c.Q, got, c.Others)
 		}
 	}

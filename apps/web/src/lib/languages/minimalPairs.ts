@@ -2,7 +2,8 @@
 // tilde or cedilla, where the marks make another word, chosen and reviewed by agents acting as native European
 // Portuguese teachers (docs/contracts/languages/REVIEW.md). A typed answer must keep the marks that tell these apart
 // (typedSpelling.ts typedSlip), even when the dictionary lists only one of them as a headword: most of these are
-// inflected forms (está, têm, pôde, dê) that the dictionary's headwords do not show until the form index (plan P3).
+// inflected forms (está, têm, pôde, dê) that the dictionary's headwords do not show; the form index (plan P3, #741)
+// adds forms of frequent words, and these stay for a device offline or a server without a frequency pack.
 // Spellings from before 1990 (pára, pêlo) are left out: today they are the same word. The project's own selection,
 // CC BY 4.0.
 
@@ -49,7 +50,24 @@ const PT: readonly (readonly string[])[] = [
 	['saia', 'saía'],
 	['sai', 'saí'],
 	['la', 'lá'],
-	['ate', 'até']
+	['ate', 'até'],
+	// #741 (teacher review): the plurals of pairs above, and verb forms that collide with common nouns.
+	['duvidas', 'dúvidas'],
+	['praticas', 'práticas'],
+	['fabricas', 'fábricas'],
+	['publicas', 'públicas'],
+	['secretarias', 'secretárias'],
+	['inicio', 'início'],
+	['anuncio', 'anúncio'],
+	['negocio', 'negócio'],
+	['critica', 'crítica'],
+	['analise', 'análise'],
+	['copia', 'cópia'],
+	['pronuncia', 'pronúncia'],
+	['calculo', 'cálculo'],
+	['habito', 'hábito'],
+	['sabia', 'sábia'],
+	['formula', 'fórmula']
 ];
 
 const PAIRS: Readonly<Record<string, readonly (readonly string[])[]>> = { pt: PT };

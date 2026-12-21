@@ -10,7 +10,7 @@
   homographs told apart by IPA (sede [e]/[ɛ], colher verb/noun), a Brazilian homograph that is a spelling (fato "fact"
   and fato "suit"), European spellings filed under the Brazilian one (facto, económico, ténis, contacto, bebé), double
   spellings with two full pages (sector, setor), pre-reform spellings (acção, óptimo) and an obsolete one (pharmacia), a
-  contraction (do) with its parts (de, o: article and pronoun), the pronouns se and lhe (#741: the clitics a lookup
+  contractions with their parts (do: de, o, an article and a pronoun; pelo: Wiktionary's per + lo; mo: me + o), the pronouns se and lhe (#741: the clitics a lookup
   names), a hyphenated noun (guarda-chuva), form pages (pães, falámos, falaste of a verb with a table; minha and
   meus of the determiner meu, the diminutive casinha: pt-forms indexes them), a letter, another language and an
   unreadable line.

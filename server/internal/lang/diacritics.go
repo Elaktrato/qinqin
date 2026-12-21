@@ -137,20 +137,37 @@ func silentSpellings(s string, max int) []string {
 // with r, s or another vowel (web: languages/diacritics.ts).
 var (
 	hyphenLinkers = []string{"de", "da", "do", "das", "dos", "a", "à", "ao", "aos", "e", "em", "no", "na", "com", "sem", "que"}
-	haverForms    = []string{"hei", "hás", "há", "havemos", "haveis", "hão"}
+	haverForms    = []string{"hei", "hás", "há", "heis", "hão"}
 	joinPrefixes  = []string{"ante", "anti", "arqui", "auto", "contra", "extra", "infra", "intra", "macro", "micro", "mini",
 		"multi", "neo", "pluri", "proto", "pseudo", "retro", "semi", "supra", "tele", "ultra", "agro", "aero", "eletro", "hidro",
 		"foto", "geo", "bio", "radio", "socio", "poli", "mono", "co"}
 )
 
+// hyphenWords are older spellings the rules of hyphenSpelling do not give
+// (teacher review): pára- compounds, manda-chuva, sócio-económico.
+var hyphenWords = map[string]string{
+	"pára-quedas": "paraquedas", "pára-quedista": "paraquedista", "pára-choques": "para-choques",
+	"pára-brisas": "para-brisas", "pára-raios": "para-raios", "pára-lamas": "para-lamas",
+	"manda-chuva": "mandachuva", "sócio-económico": "socioeconómico",
+}
+
 // hyphenSpelling is the spelling the 1990 agreement gives a word it no
-// longer hyphenates, "" for none: a compound with a linking word loses its
+// longer hyphenates, "" for none: one of hyphenWords (pára-quedas:
+// paraquedas, its first letter's case kept); a compound with a linking word loses its
 // hyphens (fim-de-semana: fim de semana), haver and de too (hei-de: hei de);
 // a prefix ending in a vowel joins a word beginning with another vowel
 // (auto-estrada: autoestrada) or with r or s, doubled (contra-regra:
-// contrarregra), and co any word (co-autor: coautor). The same vowel, an h
-// or another prefix keeps it.
+// contrarregra), and co any word but one beginning with h (co-autor:
+// coautor, co-herdeiro). The same vowel, an h or another prefix keeps it.
 func hyphenSpelling(s string) string {
+	if to, ok := hyphenWords[strings.ToLower(s)]; ok {
+		if first, _ := utf8.DecodeRuneInString(s); unicode.IsUpper(first) {
+			r := []rune(to)
+			r[0] = unicode.ToUpper(r[0])
+			return string(r)
+		}
+		return to
+	}
 	parts := strings.Split(s, "-")
 	if len(parts) < 2 || slices.Contains(parts, "") {
 		return ""

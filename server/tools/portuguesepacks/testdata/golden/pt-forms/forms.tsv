@@ -609,6 +609,10 @@ melhor	bom	adjective	ADJ,COMP
 boníssimo	bom	adjective	ADJ,Supr
 capitais	capital	noun	NOUN,plur
 farmácias	farmácia	noun	NOUN,plur
+pelo	por	preposition	CNTR
+pelo	o	article	CNTR
+mo	me	pronoun	CNTR
+mo	o	pronoun	CNTR
 bicas	bica	noun	NOUN,plur
 saudades	saudade	noun	NOUN,plur
 minha	meu	determiner	femn,sing

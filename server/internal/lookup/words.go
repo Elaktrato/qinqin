@@ -141,7 +141,8 @@ func buildWordProbes(rules *lemma.Table, window []rune, limit int, wholeOnly boo
 			if rules == nil || work >= deinflectMax {
 				continue
 			}
-			cs, spent := rules.DeinflectBudget(v, min(lemma.MaxWork, deinflectMax-work))
+			// A rule table writes the hyphen as "-": a non-breaking hyphen (U+2011) joins a word the same way.
+			cs, spent := rules.DeinflectBudget(strings.ReplaceAll(v, "\u2011", "-"), min(lemma.MaxWork, deinflectMax-work))
 			work += spent
 			for _, d := range cs {
 				if !add(probe{term: d.Form, form: d.Form, length: n, reasons: d.Reasons, class: d.Class, folded: i > 0}) {

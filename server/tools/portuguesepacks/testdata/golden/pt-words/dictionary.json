@@ -60,6 +60,10 @@
     {"written":"farmácia","key":"farmácia|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[fɐɾˈma.sjɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"farmácias\"]}"}},
     {"written":"pharmacia","key":"pharmacia|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"farmácia","variety":"pre1990"}},
     {"written":"meu","key":"meu|determiner","kind":"word","pos":["determiner"],"readings":[{"type":"ipa","value":"/ˈmew/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"pelo","key":"pelo|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"/ˈpe.lu/"}],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"per\",\"lo\"]}"}},
+    {"written":"por","key":"por|preposition","kind":"word","pos":["preposition"],"readings":[{"type":"ipa","value":"/puɾ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
+    {"written":"mo","key":"mo|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"/mu/"}],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"me\",\"o\"]}"}},
+    {"written":"me","key":"me|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/mɨ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}}
   ]

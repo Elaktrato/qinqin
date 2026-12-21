@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"os"
+	"strings"
 
 	lemmarules "qinqin/internal/lemma"
 )
@@ -38,11 +39,12 @@ var (
 	noForms = [][2]string{{"no", "o"}, {"na", "a"}, {"nos", "os"}, {"nas", "as"}}
 )
 
-// loEndings: the last vowel a verb form keeps before -lo, and the endings it may have lost. An infinitive loses
-// its r and an a, e, o gains an accent (amar: amá-lo, vender: vendê-lo, pôr: pô-lo, partir: parti-lo, possuir:
+// loEndings: the last vowel (or nasal) a verb form keeps before -lo, and the endings it may have lost. An infinitive
+// loses its r and an a, e, o gains an accent (amar: amá-lo, vender: vendê-lo, pôr: pô-lo, partir: parti-lo, possuir:
 // possuí-lo); a form in -s or -z loses the consonant, and a, e gain an accent only where the form had one or the
 // form is a monosyllable (fazes: faze-lo, faz: fá-lo, dás: dá-lo, fez: fê-lo, fiz: fi-lo, pus: pu-lo, produz:
-// produ-lo, amamos: amamo-lo, pões: põe-lo).
+// produ-lo, amamos: amamo-lo, és: é-lo); -ns and -ões lose their s (tens: tem-lo, manténs: mantém-lo, pões: põe-lo;
+// teacher review).
 var loEndings = []struct {
 	vowel string
 	lost  []string
@@ -50,12 +52,15 @@ var loEndings = []struct {
 	{"á", []string{"ar", "az", "ás"}},
 	{"a", []string{"as", "az"}},
 	{"ê", []string{"er", "ez", "ês"}},
+	{"é", []string{"és"}},
 	{"e", []string{"es", "ez"}},
 	{"i", []string{"ir", "iz", "is"}},
 	{"í", []string{"ir"}},
 	{"ô", []string{"ôr", "or", "ôs"}},
 	{"o", []string{"os"}},
 	{"u", []string{"uz", "us"}},
+	{"m", []string{"ns"}},
+	{"õe", []string{"ões"}},
 }
 
 // nasalEndings are the endings of a verb form after which o, a, os, as are written no, na, nos, nas.
@@ -68,49 +73,112 @@ var futureEndings = []string{"ei", "ás", "á", "emos", "eis", "ão", "ia", "ias
 // amarei, fá-lo-ia: faria, di-lo-ei: direi, pô-lo-ei: porei, possuí-lo-ei: possuirei).
 var loInfinitives = [][2]string{{"á", "ar"}, {"ê", "er"}, {"i", "ir"}, {"í", "ir"}, {"ô", "or"}}
 
-// cliticClass is the table's one class: the verb a clitic leans on (pt-words' part of speech verb).
-const cliticClass = "v"
+// innerMesoclitics are the pronouns that may stand first of two inside a future or conditional (dir-se-lhe-ia,
+// dar-no-lo-á, dar-vo-lo-ei; teacher review).
+var innerMesoclitics = []string{"me", "te", "nos", "vos", "lhe", "lhes"}
+
+// haverDe are the forms of haver that were written with a hyphen before de until 1990 (hei-de, hás-de, há-de,
+// heis-de, hão-de; AO1990 Base XVII; havemos de was never hyphenated), by the ending the rule reads.
+var haverDe = []string{"ei", "eis", "ás", "á", "ão"}
+
+// contracted names the two pronouns of a contracted pair (mo: me + o; lho: lhe or lhes + o).
+var contracted = map[string]string{
+	"mo": "me + o", "ma": "me + a", "mos": "me + os", "mas": "me + as",
+	"to": "te + o", "ta": "te + a", "tos": "te + os", "tas": "te + as",
+	"lho": "lhe/lhes + o", "lha": "lhe/lhes + a", "lhos": "lhe/lhes + os", "lhas": "lhe/lhes + as",
+}
+
+// The table's classes: v, a verb form (pt-words' part of speech verb); vn, the same reached by o, a, os, as written
+// after a nasal (a class of its own, so dão-nos is read both with nos, "us", and with os, "them": the engine keeps one
+// candidate per form and class); m, the future or conditional with one of two inner pronouns taken off (dir-se-ia of
+// dir-se-lhe-ia), which only the mesoclisis rules read.
+const (
+	cliticClass = "v"
+	nasalClass  = "vn"
+	mesoClass   = "m"
+)
+
+// pronounReason is a rule's reason: the pronoun first (the lookup shows its entry: lemma/README.md "Portuguese
+// clitics"), then how it is written and where (teacher review: "pronoun o (written lo)", "pronoun lhe (inside the
+// verb)", "pronoun lho (lhe/lhes + o, inside the verb)").
+func pronounReason(pronoun, written string, inside bool) string {
+	var notes []string
+	if parts, ok := contracted[pronoun]; ok {
+		notes = append(notes, parts)
+	}
+	if written != "" && written != pronoun {
+		notes = append(notes, "written "+written)
+	}
+	if inside {
+		notes = append(notes, "inside the verb")
+	}
+	if len(notes) == 0 {
+		return "pronoun " + pronoun
+	}
+	return "pronoun " + pronoun + " (" + strings.Join(notes, ", ") + ")"
+}
 
 // cliticTable builds the table: plain enclitics, then the -lo and -no forms, then the dropped s before nos, then
-// mesoclisis; maxDepth 2 lets two enclitics stack (deu-se-lhe, dá-no-lo).
+// mesoclisis, then haver de; maxDepth 2 lets two pronouns stack (deu-se-lhe, dá-no-lo, dir-se-lhe-ia, dar-no-lo-á).
 func cliticTable() lemmarules.Table {
 	var rules []lemmarules.Rule
-	enc := func(from, to, reason string) {
-		rules = append(rules, lemmarules.Rule{From: from, To: to, Reason: reason, In: []string{cliticClass}, Out: cliticClass})
+	verbs := []string{cliticClass, nasalClass}
+	enc := func(from, to, reason, out string) {
+		rules = append(rules, lemmarules.Rule{From: from, To: to, Reason: reason, In: verbs, Out: out})
 	}
 	for _, p := range enclitics {
-		enc("-"+p, "", "pronoun "+p)
+		enc("-"+p, "", pronounReason(p, "", false), cliticClass)
 	}
 	for _, e := range loEndings {
 		for _, l := range loForms {
 			for _, lost := range e.lost {
-				enc(e.vowel+"-"+l[0], lost, fmt.Sprintf("pronoun %s (%s)", l[1], l[0]))
+				enc(e.vowel+"-"+l[0], lost, pronounReason(l[1], l[0], false), cliticClass)
+				if e.vowel == "é" {
+					// és is the whole verb form: é-lo has nothing before é.
+					rules[len(rules)-1].Match = lemmarules.MatchSuffixOrWhole
+				}
 			}
 		}
 	}
 	for _, n := range nasalEndings {
 		for _, l := range noForms {
-			enc(n+"-"+l[0], n, fmt.Sprintf("pronoun %s (%s)", l[1], l[0]))
+			enc(n+"-"+l[0], n, pronounReason(l[1], l[0], false), nasalClass)
 		}
 	}
 	// The first person plural drops its s before nos (amamos: amamo-nos, sentemos: sentemo-nos).
-	enc("mo-nos", "mos", "pronoun nos")
+	enc("mo-nos", "mos", pronounReason("nos", "", false), cliticClass)
+	meso := []string{mesoClass}
 	for _, p := range mesoclitics {
 		for _, end := range futureEndings {
-			rules = append(rules, lemmarules.Rule{From: "-" + p + "-" + end, To: end, Reason: "pronoun " + p + ", mesoclisis", Out: cliticClass})
+			rules = append(rules, lemmarules.Rule{From: "-" + p + "-" + end, To: end, Reason: pronounReason(p, "", true), In: meso, Out: cliticClass})
 		}
 	}
 	for _, inf := range loInfinitives {
 		for _, l := range loForms {
 			for _, end := range futureEndings {
 				rules = append(rules, lemmarules.Rule{From: inf[0] + "-" + l[0] + "-" + end, To: inf[1] + end,
-					Reason: fmt.Sprintf("pronoun %s (%s), mesoclisis", l[1], l[0]), Out: cliticClass})
+					Reason: pronounReason(l[1], l[0], true), In: meso, Out: cliticClass})
 			}
 		}
 	}
+	// Two pronouns inside the verb: the second comes off first, leaving a mesoclisis of one (dir-se-lhe-ia:
+	// dir-se-ia; dar-no-lo-á: dar-nos-á, nos written no before lo).
+	for _, p := range innerMesoclitics {
+		for _, end := range futureEndings {
+			rules = append(rules, lemmarules.Rule{From: "-" + p + "-" + end, To: "-" + end, Reason: pronounReason(p, "", true), Out: mesoClass})
+		}
+	}
+	for _, l := range loForms {
+		for _, end := range futureEndings {
+			rules = append(rules, lemmarules.Rule{From: "o-" + l[0] + "-" + end, To: "os-" + end, Reason: pronounReason(l[1], l[0], true), Out: mesoClass})
+		}
+	}
+	for _, end := range haverDe {
+		rules = append(rules, lemmarules.Rule{From: end + "-de", To: end, Reason: "haver de (older spelling)", Out: cliticClass})
+	}
 	return lemmarules.Table{
 		Format: lemmarules.Format, Language: "pt", Version: cliticVersion, MaxDepth: 2,
-		Classes: map[string]lemmarules.Class{cliticClass: {Tags: []string{"verb"}}},
+		Classes: map[string]lemmarules.Class{cliticClass: {Tags: []string{"verb"}}, nasalClass: {Tags: []string{"verb"}}, mesoClass: {}},
 		Rules:   rules,
 	}
 }

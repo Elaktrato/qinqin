@@ -51,13 +51,14 @@ export interface LanguageProfile {
 	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
 	compounds: boolean;
 	/**
-	 * The object pronouns that lean on a verb with a hyphen (Portuguese, #741: chama-se, fazê-lo), each with the part of
-	 * speech of its dictionary entry; the server's lookup lists the pronoun after the verb. Empty elsewhere.
+	 * The object pronouns a clitic rule can take off a verb joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo),
+	 * each with the part of speech of its dictionary entry; the server's lookup lists, after the verb, the pronoun each
+	 * rule's reason names. Empty elsewhere.
 	 */
 	clitics: Readonly<Record<string, string>>;
 }
 
-/** European Portuguese's object pronouns after a hyphen (#741): plain, -lo and -no forms, and two joined (mo, lho). */
+/** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
 	me: 'pronoun',
 	te: 'pronoun',
@@ -70,13 +71,6 @@ const PT_CLITICS: Readonly<Record<string, string>> = {
 	a: 'pronoun',
 	os: 'pronoun',
 	as: 'pronoun',
-	lo: 'pronoun',
-	la: 'pronoun',
-	los: 'pronoun',
-	las: 'pronoun',
-	no: 'pronoun',
-	na: 'pronoun',
-	nas: 'pronoun',
 	mo: 'contraction',
 	ma: 'contraction',
 	mos: 'contraction',

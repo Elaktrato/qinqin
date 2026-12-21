@@ -7124,7 +7124,7 @@ Answer 200: [BrandingPage](API-Types#brandingpage)
 
 ### GET /api/lemma-forms/others
 
-Serves GET /api/lemma-forms/others?lang=&q= (#741, docs/contracts/cards/typed-answers.json): the inflected forms of the language's form index that differ from q only in their accents, tilde or cedilla and may count as another word in a typed answer — those whose lemma is among the OthersBlockRank most frequent words of a frequency pack of the language — as {"others": [form, ...]}, each once, in the index's order. Empty for a language whose profile does not fold diacritics, without a form index, or without a frequency pack of the language. lang and q are required (400), q at most 64 code points (413).
+Serves GET /api/lemma-forms/others?lang=&q= (#741, docs/contracts/cards/typed-answers.json): the forms of the language's form index that differ from q only in their accents, tilde or cedilla and count as another word in a typed answer — every other form of q's own word (mantém for mantêm), and a form of another word when that word is among the OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks (pratica of praticar for prática; not numero of the rare numerar for número) — as {"others": [form, ...], "known": bool}, each once, in the index's order; known says whether q itself is a form of the index. Empty for a language whose profile does not fold diacritics or without a form index. lang and q are required (400), q at most 64 code points (413).
 
 Who: Signed-in user · Token: — · Owner: server
 

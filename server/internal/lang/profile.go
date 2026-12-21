@@ -52,10 +52,11 @@ type Profile struct {
 	// False for Portuguese (#735), whose hyphenated words and clitics are
 	// read otherwise (Portuguese plan P3).
 	Compounds bool `json:"compounds"`
-	// Clitics are the object pronouns that lean on a verb with a hyphen
-	// (Portuguese, #741: chama-se, fazê-lo, dar-lhe-ei), each with the part of
-	// speech of its dictionary entry: a lookup of such a word lists the
-	// pronoun's entry after the verb's (lookup "clitics"). Empty elsewhere.
+	// Clitics are the object pronouns a clitic rule can take off a verb
+	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
+	// dar-lhe-ei), each with the part of speech of its dictionary entry: a
+	// lookup of such a word lists, after the verb, the pronoun each rule's
+	// reason names (lookup cliticProbes). Empty elsewhere.
 	Clitics map[string]string `json:"clitics"`
 }
 
@@ -100,10 +101,10 @@ var (
 	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"}
 	noFolding   = []string{}
 	noClitics   = map[string]string{}
-	// ptClitics are European Portuguese's object pronouns after a hyphen:
-	// the plain ones and their -lo and -no forms (pronouns), and two of
-	// them joined (mo, lho: contractions in the dictionary).
-	ptClitics = map[string]string{"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "lo": "pronoun", "la": "pronoun", "los": "pronoun", "las": "pronoun", "no": "pronoun", "na": "pronoun", "nas": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"}
+	// ptClitics are the European Portuguese object pronouns a clitic rule
+	// names (o for -lo and -no too), and two of them joined (mo, lho:
+	// contractions in the dictionary).
+	ptClitics = map[string]string{"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"}
 )
 
 // Profiles are the profiles in the fixture's order; the fallback is last.

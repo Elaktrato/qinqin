@@ -4289,6 +4289,7 @@ export interface LastRequest {
 
 export interface LemmaFormOthersBody {
 	others: string[];
+	known: boolean;
 }
 
 export interface LemmaPackBody {

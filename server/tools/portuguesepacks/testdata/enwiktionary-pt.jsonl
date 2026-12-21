@@ -67,3 +67,7 @@
 {"word": "meus", "lang": "Portuguese", "lang_code": "pt", "pos": "det", "senses": [{"glosses": ["masculine plural of meu"], "form_of": [{"word": "meu"}], "tags": ["form-of", "masculine", "plural"]}]}
 {"word": "casinha", "lang": "Portuguese", "lang_code": "pt", "pos": "noun", "senses": [{"glosses": ["diminutive of casa"], "form_of": [{"word": "casa"}], "tags": ["diminutive", "form-of"]}]}
 {"word": "falaste", "lang": "Portuguese", "lang_code": "pt", "pos": "verb", "senses": [{"glosses": ["second-person singular preterite indicative of falar"], "form_of": [{"word": "falar"}], "tags": ["form-of", "indicative", "preterite", "second-person", "singular"]}]}
+{"word": "pelo", "lang": "Portuguese", "lang_code": "pt", "pos": "contraction", "sounds": [{"ipa": "/ˈpe.lu/", "tags": ["Portugal"]}], "senses": [{"glosses": ["by the; through the"], "raw_glosses": ["Contraction of per (obsolete form of por) + lo (“the”): by the; through the"]}]}
+{"word": "por", "lang": "Portuguese", "lang_code": "pt", "pos": "prep", "sounds": [{"ipa": "/puɾ/", "tags": ["Portugal"]}], "senses": [{"glosses": ["by; through; for"]}]}
+{"word": "mo", "lang": "Portuguese", "lang_code": "pt", "pos": "contraction", "sounds": [{"ipa": "/mu/", "tags": ["Portugal"]}], "senses": [{"glosses": ["it to me"], "raw_glosses": ["Contraction of me + o: it to me"]}]}
+{"word": "me", "lang": "Portuguese", "lang_code": "pt", "pos": "pron", "sounds": [{"ipa": "/mɨ/", "tags": ["Portugal"]}], "senses": [{"glosses": ["me; to me"]}]}

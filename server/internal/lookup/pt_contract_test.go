@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"qinqin/internal/dbtest"
+	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
 	"qinqin/internal/lookup"
 	"qinqin/internal/pack"
@@ -163,7 +164,7 @@ func TestPortugueseProbesTheWholeWordOnly(t *testing.T) {
 
 // FuzzPortugueseWordProbes: no word makes the probes of a Portuguese word
 // with the clitic rules panic or pass the window's bounds; a clitic pronoun
-// is one of the profile's, a part of the whole word.
+// is one of the profile's, a part probe of the whole word.
 func FuzzPortugueseWordProbes(f *testing.F) {
 	for _, s := range []string{"chama-se", "dar-lhe-ei", "dá-no-lo", "amá-los-íamos", "--se", "a-a-a-a", "Xyzzy-se", "guarda-chuva", ""} {
 		f.Add(s)
@@ -188,7 +189,7 @@ func FuzzPortugueseWordProbes(f *testing.F) {
 			t.Fatalf("%q: %d probes, %d units", window, len(ps), work)
 		}
 		for _, p := range ps {
-			if p.Part && (p.Length != end-start || !slices.Contains(strings.Split(strings.ToLower(window), "-"), p.Term)) {
+			if _, ok := lang.ProfileOf("pt").Clitics[p.Term]; p.Part && (p.Length != end-start || !ok) {
 				t.Fatalf("%q: part %+v", window, p)
 			}
 		}

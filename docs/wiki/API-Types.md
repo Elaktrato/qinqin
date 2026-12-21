@@ -3221,6 +3221,7 @@ interface LastRequest {
 ```ts
 interface LemmaFormOthersBody {
 	others: string[];
+	known: boolean;
 }
 ```
 

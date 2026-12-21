@@ -2,15 +2,20 @@
 
 The rule table the lemmatizer uses for European Portuguese: suffix rewrites that take the object pronouns off a verb
 they are joined to by hyphens, so lookups, the browser add-on and the API's segmentation find the verb (#741). Format:
-`docs/contracts/lemma/README.md` (format 2, "Portuguese clitics"). The table has one word class (`v`, the dictionaries'
-part of speech `verb`) and chains at most two rewrites (dá-no-lo → dá-nos → dá). It reads:
+`docs/contracts/lemma/README.md` (format 2, "Portuguese clitics"). The table's word classes are the verb (`v`, the
+dictionaries' part of speech `verb`), the same reached by o, a, os, as written after a nasal (`vn`, so dão-nos keeps
+both readings) and an intermediate future or conditional (`m`); it chains at most two rewrites (dá-no-lo → dá-nos →
+dá). Each reason names the pronoun first ("pronoun o (written lo)", "pronoun lhe (inside the verb)", "pronoun mo (me +
+o)"), which the lookup shows after the verb. It reads:
 
 - enclisis: chama-se → chama, diz-me → diz, comprei-o → comprei, dá-mo → dá;
 - o, a, os, as after a verb form that loses its r, s or z: amá-lo → amar, vendê-la → vender, pô-lo → pôr, fê-lo → fez,
-  fá-lo → faz, pu-los → pus, amamo-lo → amamos;
+  fá-lo → faz, pu-los → pus, amamo-lo → amamos, é-lo → és, tem-lo → tens, põe-lo → pões;
 - o, a, os, as after a nasal: dão-no → dão, fazem-na → fazem, põe-nas → põe;
 - the first person plural's s before nos: amamo-nos → amamos;
-- mesoclisis: dar-lhe-ei → darei, dir-se-ia → diria, amá-lo-ia → amaria, fá-lo-ei → farei.
+- mesoclisis: dar-lhe-ei → darei, dir-se-ia → diria, amá-lo-ia → amaria, fá-lo-ei → farei, and with two pronouns
+  dir-se-lhe-ia → dir-se-ia → diria, dar-no-lo-á → dar-nos-á → dará;
+- haver de as written before 1990: hei-de → hei, hás-de, há-de, heis-de, hão-de.
 
 Every rule needs a hyphen, so a word without one is never touched. The rules do not lead a verb form to its infinitive:
 the Portuguese word forms (`pt-forms`, the form index) do (chama → chamar, darei → dar). The pronoun's own entry is found

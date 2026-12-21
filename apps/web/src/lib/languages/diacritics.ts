@@ -86,7 +86,7 @@ const LINKERS = new Set([
 	'que'
 ]);
 /** The forms of haver before de (hei de: AO1990 drops the hyphen of hei-de). */
-const HAVER = new Set(['hei', 'hás', 'há', 'havemos', 'haveis', 'hão']);
+const HAVER = new Set(['hei', 'hás', 'há', 'heis', 'hão']);
 /** The prefixes ending in a vowel that the agreement joins to a word beginning with r, s or another vowel. */
 const PREFIXES = new Set([
 	'ante',
@@ -124,13 +124,32 @@ const PREFIXES = new Set([
 	'co'
 ]);
 
+/** Older spellings the rules of hyphenSpelling do not give (teacher review): pára- compounds, manda-chuva, sócio-económico. */
+const HYPHEN_WORDS: Readonly<Record<string, string>> = {
+	'pára-quedas': 'paraquedas',
+	'pára-quedista': 'paraquedista',
+	'pára-choques': 'para-choques',
+	'pára-brisas': 'para-brisas',
+	'pára-raios': 'para-raios',
+	'pára-lamas': 'para-lamas',
+	'manda-chuva': 'mandachuva',
+	'sócio-económico': 'socioeconómico'
+};
+
 /**
- * hyphenSpelling: the spelling the 1990 agreement gives a word it no longer hyphenates, '' for none: a compound with a
+ * hyphenSpelling: the spelling the 1990 agreement gives a word it no longer hyphenates, '' for none: one of HYPHEN_WORDS
+ * (pára-quedas: paraquedas, its first letter's case kept); a compound with a
  * linking word loses its hyphens (fim-de-semana: fim de semana), haver and de too (hei-de: hei de); a prefix ending in
  * a vowel joins a word beginning with another vowel (auto-estrada: autoestrada) or with r or s, doubled (contra-regra:
- * contrarregra), and co any word (co-autor: coautor). The same vowel, an h or another prefix keeps it.
+ * contrarregra), and co any word but one beginning with h (co-autor: coautor; co-herdeiro). The same vowel, an h or
+ * another prefix keeps it.
  */
 function hyphenSpelling(s: string): string {
+	const fixed = HYPHEN_WORDS[goLower(s)];
+	if (fixed !== undefined) {
+		const first = [...s][0] ?? '';
+		return first !== goLower(first) ? first.toUpperCase() + [...fixed].slice(1).join('') : fixed;
+	}
 	const parts = s.split('-');
 	if (parts.length < 2 || parts.some((p) => p === '')) return '';
 	const lower = parts.map(goLower);

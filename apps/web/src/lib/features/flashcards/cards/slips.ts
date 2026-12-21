@@ -23,8 +23,11 @@ export type SlipSearch = (
 	q: string
 ) => Promise<{ id: number; written: string; attrs?: Record<string, string> }[]>;
 
-/** The server's inflected forms that may count as another word (GET /api/lemma-forms/others). */
-export type SlipForms = (lang: string, q: string) => Promise<string[]>;
+/**
+ * The server's form index for a typed answer (GET /api/lemma-forms/others): the forms that count as another word, and
+ * whether q itself is a form.
+ */
+export type SlipForms = (lang: string, q: string) => Promise<{ others: string[]; known: boolean }>;
 
 /** The most older spellings of an answer asked for. */
 const MAX_OLDER = 6;
@@ -61,15 +64,23 @@ export async function slipOthers(
 	answer: string,
 	entryId: number,
 	search: SlipSearch,
-	forms: SlipForms = async () => []
+	forms: SlipForms = async () => ({ others: [], known: false })
 ): Promise<Set<string>> {
 	const out = new Set<string>();
 	if (!folds(language, 'diacritics') && !folds(language, 'ao1990')) return out;
 	const key = (s: string) => formFold(language, s) || s.toLowerCase();
+	const answerSpelling = goLower(answer);
 	const ask = async (q: string, hits: (written: string) => boolean) => {
 		try {
 			for (const h of await search(language, q)) {
-				if (h.id === entryId || SPELLING_VARIETIES.has(h.attrs?.variety ?? '') || !hits(h.written)) continue;
+				// A Brazilian or older spelling of the answer itself is the same word; of another word, another word.
+				const variant = SPELLING_VARIETIES.has(h.attrs?.variety ?? '');
+				if (
+					h.id === entryId ||
+					(variant && goLower(h.attrs?.spelling ?? answer) === answerSpelling) ||
+					!hits(h.written)
+				)
+					continue;
 				out.add(answerKey(h.written, language));
 			}
 		} catch {
@@ -81,13 +92,26 @@ export async function slipOthers(
 	const own = key(answer);
 	const inflected = async () => {
 		try {
-			for (const f of await forms(language, answer)) out.add(answerKey(f, language));
+			for (const f of (await forms(language, answer)).others) out.add(answerKey(f, language));
 		} catch {
 			// No answer (offline): the forms stay unknown.
 		}
 	};
+	// The answer written as one word, when it has a hyphen or a space (pedi-a: pedia), is another word when the
+	// dictionary or the form index knows it: then the slip of the hyphens is not accepted.
+	const joined = answer.replace(/[-\s]+/gu, '');
+	const asOneWord = async () => {
+		if (joined === answer || joined === '') return;
+		try {
+			if ((await forms(language, joined)).known) out.add(answerKey(joined, language));
+		} catch {
+			// No answer: this part stays unknown.
+		}
+		await ask(joined, (written) => goLower(written) === goLower(joined));
+	};
 	await Promise.all([
 		inflected(),
+		asOneWord(),
 		ask(own, (written) => key(written) === own),
 		...olderSpellings(language, answer).map((older) => ask(older, (written) => key(written) === key(older)))
 	]);

@@ -21,10 +21,18 @@
     {"written": "eu", "kind": "word", "pos": ["pronoun"], "glosses": ["I"]},
     {"written": "dar", "kind": "word", "pos": ["verb"], "glosses": ["to give"]},
     {"written": "lhe", "kind": "word", "pos": ["pronoun"], "glosses": ["to him, to her"]},
-    {"written": "o", "kind": "word", "pos": ["article"], "glosses": ["the (masculine)"]},
+    {"written": "o", "kind": "word", "pos": ["article"], "glosses": ["the (masculine)"], "key": "o|article"},
     {"written": "livro", "kind": "word", "pos": ["noun"], "glosses": ["book"]},
     {"written": "do", "kind": "word", "pos": ["contraction"], "glosses": ["of the, from the"]},
     {"written": "de", "kind": "word", "pos": ["preposition"], "glosses": ["of, from"]},
-    {"written": "pai", "kind": "word", "pos": ["noun"], "glosses": ["father"]}
+    {"written": "pai", "kind": "word", "pos": ["noun"], "glosses": ["father"]},
+    {"written": "o", "key": "o|pronoun", "kind": "word", "pos": ["pronoun"], "glosses": ["him, it"]},
+    {"written": "chama", "kind": "word", "pos": ["noun"], "glosses": ["flame"]},
+    {"written": "avô", "kind": "word", "pos": ["noun"], "glosses": ["grandfather"]},
+    {"written": "amanhã", "kind": "word", "pos": ["adverb"], "glosses": ["tomorrow"]},
+    {"written": "porque", "kind": "word", "pos": ["conjunction"], "glosses": ["because"]},
+    {"written": "ela", "kind": "word", "pos": ["pronoun"], "glosses": ["she"]},
+    {"written": "querer", "kind": "word", "pos": ["verb"], "glosses": ["to want"]},
+    {"written": "ler", "kind": "word", "pos": ["verb"], "glosses": ["to read"]}
   ]
 }

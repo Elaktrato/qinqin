@@ -58,50 +58,67 @@ func TestCliticRules(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, c := range []struct{ surface, form, reason string }{
-		{"chama-se", "chama", "pronoun se"},
-		{"diz-me", "diz", "pronoun me"},
-		{"comprei-o", "comprei", "pronoun o"},
-		{"dá-mo", "dá", "pronoun mo"},
-		{"amá-lo", "amar", "pronoun o (lo)"},
-		{"vendê-la", "vender", "pronoun a (la)"},
-		{"parti-los", "partir", "pronoun os (los)"},
-		{"possuí-lo", "possuir", "pronoun o (lo)"},
-		{"pô-lo", "pôr", "pronoun o (lo)"},
-		{"compô-lo", "compor", "pronoun o (lo)"},
-		{"fê-lo", "fez", "pronoun o (lo)"},
-		{"fá-lo", "faz", "pronoun o (lo)"},
-		{"fi-lo", "fiz", "pronoun o (lo)"},
-		{"pu-los", "pus", "pronoun os (los)"},
-		{"vê-lo", "vês", "pronoun o (lo)"},
-		{"amamo-lo", "amamos", "pronoun o (lo)"},
-		{"dão-no", "dão", "pronoun o (no)"},
-		{"fazem-na", "fazem", "pronoun a (na)"},
-		{"põe-nas", "põe", "pronoun as (nas)"},
-		{"põe-nos", "põe", "pronoun nos"}, // nos is also "us": the plain pronoun comes first
-		{"amamo-nos", "amamos", "pronoun nos"},
-		{"vamo-nos", "vamos", "pronoun nos"},
-		{"dar-lhe-ei", "darei", "pronoun lhe, mesoclisis"},
-		{"dir-se-ia", "diria", "pronoun se, mesoclisis"},
-		{"dar-mo-ás", "darás", "pronoun mo, mesoclisis"},
-		{"amá-lo-ia", "amaria", "pronoun o (lo), mesoclisis"},
-		{"fá-lo-ei", "farei", "pronoun o (lo), mesoclisis"},
-		{"di-lo-emos", "diremos", "pronoun o (lo), mesoclisis"},
-		{"pô-la-íamos", "poríamos", "pronoun a (la), mesoclisis"},
+	for _, c := range []struct {
+		surface, form string
+		reasons       []string
+	}{
+		{"chama-se", "chama", []string{"pronoun se"}},
+		{"diz-me", "diz", []string{"pronoun me"}},
+		{"comprei-o", "comprei", []string{"pronoun o"}},
+		{"dá-mo", "dá", []string{"pronoun mo (me + o)"}},
+		{"dá-lho", "dá", []string{"pronoun lho (lhe/lhes + o)"}},
+		{"amá-lo", "amar", []string{"pronoun o (written lo)"}},
+		{"vendê-la", "vender", []string{"pronoun a (written la)"}},
+		{"parti-los", "partir", []string{"pronoun os (written los)"}},
+		{"possuí-lo", "possuir", []string{"pronoun o (written lo)"}},
+		{"pô-lo", "pôr", []string{"pronoun o (written lo)"}},
+		{"compô-lo", "compor", []string{"pronoun o (written lo)"}},
+		{"fê-lo", "fez", []string{"pronoun o (written lo)"}},
+		{"fá-lo", "faz", []string{"pronoun o (written lo)"}},
+		{"fi-lo", "fiz", []string{"pronoun o (written lo)"}},
+		{"pu-los", "pus", []string{"pronoun os (written los)"}},
+		{"vê-lo", "vês", []string{"pronoun o (written lo)"}},
+		{"amamo-lo", "amamos", []string{"pronoun o (written lo)"}},
+		{"é-lo", "és", []string{"pronoun o (written lo)"}},
+		{"tem-lo", "tens", []string{"pronoun o (written lo)"}},
+		{"mantém-lo", "manténs", []string{"pronoun o (written lo)"}},
+		{"põe-lo", "pões", []string{"pronoun o (written lo)"}},
+		{"dão-no", "dão", []string{"pronoun o (written no)"}},
+		{"fazem-na", "fazem", []string{"pronoun a (written na)"}},
+		{"põe-nas", "põe", []string{"pronoun as (written nas)"}},
+		// nos after a nasal: "us" and "them", both kept (the second in a class of its own).
+		{"põe-nos", "põe", []string{"pronoun nos"}},
+		{"põe-nos", "põe", []string{"pronoun os (written nos)"}},
+		{"amamo-nos", "amamos", []string{"pronoun nos"}},
+		{"vamo-nos", "vamos", []string{"pronoun nos"}},
+		{"deu-se-lhe", "deu", []string{"pronoun lhe", "pronoun se"}},
+		{"dá-no-lo", "dá", []string{"pronoun o (written lo)", "pronoun nos"}},
+		{"dar-lhe-ei", "darei", []string{"pronoun lhe (inside the verb)"}},
+		{"dir-se-ia", "diria", []string{"pronoun se (inside the verb)"}},
+		{"dar-mo-ás", "darás", []string{"pronoun mo (me + o, inside the verb)"}},
+		{"amá-lo-ia", "amaria", []string{"pronoun o (written lo, inside the verb)"}},
+		{"fá-lo-ei", "farei", []string{"pronoun o (written lo, inside the verb)"}},
+		{"di-lo-emos", "diremos", []string{"pronoun o (written lo, inside the verb)"}},
+		{"pô-la-íamos", "poríamos", []string{"pronoun a (written la, inside the verb)"}},
+		{"dir-se-lhe-ia", "diria", []string{"pronoun lhe (inside the verb)", "pronoun se (inside the verb)"}},
+		{"dar-no-lo-á", "dará", []string{"pronoun o (written lo, inside the verb)", "pronoun nos (inside the verb)"}},
+		{"dar-vo-lo-ei", "darei", []string{"pronoun o (written lo, inside the verb)", "pronoun vos (inside the verb)"}},
+		{"hei-de", "hei", []string{"haver de (older spelling)"}},
+		{"hão-de", "hão", []string{"haver de (older spelling)"}},
 	} {
 		var got []string
 		found := false
 		for _, d := range tb.Deinflect(c.surface) {
-			got = append(got, d.Form)
-			if d.Form == c.form && slices.Equal(d.Reasons, []string{c.reason}) && d.Class == cliticClass {
+			got = append(got, d.Form+" "+strings.Join(d.Reasons, " › "))
+			if d.Form == c.form && slices.Equal(d.Reasons, c.reasons) && (d.Class == cliticClass || d.Class == nasalClass) {
 				found = true
 			}
 		}
 		if !found {
-			t.Errorf("Deinflect(%q) = %v, want %s (%s)", c.surface, got, c.form, c.reason)
+			t.Errorf("Deinflect(%q) = %q, want %s %q", c.surface, got, c.form, c.reasons)
 		}
 	}
-	for _, s := range []string{"casa", "guarda-chuva", "pequeno-almoço", "fim-de-semana", "hei-de"} {
+	for _, s := range []string{"casa", "guarda-chuva", "pequeno-almoço", "fim-de-semana", "havemos-de"} {
 		if got := tb.Deinflect(s); len(got) > 0 {
 			t.Errorf("Deinflect(%q) = %+v, want nothing", s, got)
 		}
@@ -149,9 +166,9 @@ func TestFormsInstallAndLookup(t *testing.T) {
 		want   []string // term: reasons
 	}{
 		{"Eu fui lá.", 3, []string{"ir: preterite 1st person singular", "ser: preterite 1st person singular"}},
-		{"Fala-se português.", 0, []string{"falar: pronoun se; present 3rd person singular / imperative 2nd person singular", "se: clitic pronoun"}},
-		{"Eu dar-lhe-ei isto.", 3, []string{"dar: pronoun lhe, mesoclisis; future 1st person singular", "lhe: clitic pronoun"}},
-		{"Ele pô-lo ali.", 4, []string{"pôr: pronoun o (lo)"}}, // the sample has no entry lo
+		{"Fala-se português.", 0, []string{"falar: pronoun se; present 3rd person singular / imperative 2nd person singular", "se: attached pronoun"}},
+		{"Eu dar-lhe-ei isto.", 3, []string{"dar: pronoun lhe (inside the verb); future 1st person singular", "lhe: attached pronoun"}},
+		{"Ele pô-lo ali.", 4, []string{"pôr: pronoun o (written lo)", "o: attached pronoun"}},
 		{"a casa do Rui", 7, []string{"do: ", "de: part of a contraction", "o: part of a contraction"}},
 		{"os pães", 4, []string{"pão: plural"}},
 		{"sede", 0, []string{"sede: ", "sede: ", "ser: imperative 2nd person plural"}},

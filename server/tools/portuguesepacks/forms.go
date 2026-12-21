@@ -66,6 +66,10 @@ var personTags = map[string][]string{
 // aquele: a determiner or a pronoun).
 var contractionPartPOS = []string{"preposition", "article", "pronoun", "determiner", "adverb"}
 
+// contractionPartSpelling are the parts Wiktionary's contraction line may name in a form the dictionary does not list
+// (pelo: per + lo, the old preposition and the article's form after it): the word the part is (teacher review).
+var contractionPartSpelling = map[string]string{"per": "por", "lo": "o", "la": "a", "los": "os", "las": "as"}
+
 // formRow is one line of forms.tsv.
 type formRow struct {
 	form, lemma, pos string
@@ -343,19 +347,29 @@ func formsFile(lines []dictLine, pages []formPage, st *formsStats) []byte {
 				continue
 			}
 			st.contractions++
-			for i, part := range g.Parts {
-				ps := partPOS[part]
-				// The first part of a contraction is a preposition when the word is one (de of do, em of no).
-				if i == 0 && slices.Contains(ps, "preposition") {
-					ps = []string{"preposition"}
+			parts := slices.Clone(g.Parts)
+			for k, part := range parts {
+				if to, ok := contractionPartSpelling[part]; ok {
+					parts[k] = to
 				}
-				// A later part is the article when the word is one (o of do, a of à), else not a preposition (ele of dele,
-				// aquele of daquele).
+			}
+			// The parts as the teacher review reads them: a part is the preposition only if it is one; when the first
+			// part is a pronoun (mo: me + o; lho: lhe + o) every part is its pronoun; a later part is the article (o of
+			// do, um of num) only after a preposition, else its pronoun or determiner (ele of dele, aquele of daquele).
+			first := partPOS[parts[0]]
+			afterPrep := slices.Contains(first, "preposition")
+			pronouns := !afterPrep && slices.Contains(first, "pronoun")
+			for i, part := range parts {
+				ps := partPOS[part]
 				switch {
-				case i > 0 && slices.Contains(ps, "article"):
+				case pronouns && slices.Contains(ps, "pronoun"):
+					ps = []string{"pronoun"}
+				case i == 0 && afterPrep:
+					ps = []string{"preposition"}
+				case i > 0 && afterPrep && slices.Contains(ps, "article"):
 					ps = []string{"article"}
-				case i > 0 && len(ps) > 1:
-					ps = slices.DeleteFunc(slices.Clone(ps), func(p string) bool { return p == "preposition" || p == "adverb" })
+				case i > 0:
+					ps = slices.DeleteFunc(slices.Clone(ps), func(p string) bool { return p == "preposition" || p == "adverb" || p == "article" })
 				}
 				if len(ps) == 0 || !formWordOK(part) {
 					st.unknownParts++

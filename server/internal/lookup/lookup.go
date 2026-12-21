@@ -220,6 +220,8 @@ type match struct {
 	entry   lexicon.Entry
 	probe   probe
 	reading int // index of the reading that matched, -1 for a form match
+	// order is the probe's index among the window's probes: parts keep it.
+	order int
 }
 
 // Lookup returns the entries matching text at the code-point offset,
@@ -258,7 +260,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 	if err != nil {
 		return nil, fmt.Errorf("lookup: %w", err)
 	}
-	probes = cliticProbes(l.Code, window, probes, l.Budget)
+	probes = cliticProbes(l, window, probes, l.Budget)
 	pack, hints := l.Pack, hintsOf(l.Rules)
 	forms, plains := probeKeys(pack, hints, probes)
 	byForm, err := s.byForm(ctx, l, forms)
@@ -459,6 +461,7 @@ func rankKeys(pack lang.Pack, hints lemma.Hints, language string, m *match) cand
 	c := candidate{
 		matchedLen: m.probe.length,
 		part:       m.probe.part,
+		partOrder:  m.order,
 		chainLen:   len(m.probe.reasons),
 		folded:     m.probe.folded,
 		dictOrder:  math.MaxInt64,

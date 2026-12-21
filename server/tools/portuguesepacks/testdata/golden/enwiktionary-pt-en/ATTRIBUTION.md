@@ -4,6 +4,6 @@ The English meanings of Portuguese words from [English Wiktionary](https://en.wi
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (67853 bytes, sha256 a7609205a86d287fc28a8011ef1fde4beaed32758b609d2556bbd536d8c2db67)
-- 51 words with 72 senses, and 9 other spellings with the line naming their headword
+- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (68694 bytes, sha256 3d31943081a2eca253b19aa79aec0e6b8a9cd2c034a1fd9e136216135c10f9ed)
+- 55 words with 76 senses, and 9 other spellings with the line naming their headword
 - Built by server/tools/portuguesepacks (docs/wiki/Data-and-licences.md).

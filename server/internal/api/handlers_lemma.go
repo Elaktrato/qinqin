@@ -45,27 +45,42 @@ func (s *dictAPI) handleListLemmaPacks(w http.ResponseWriter, r *http.Request) {
 // word or a short phrase.
 const maxOthersRunes = 64
 
-// OthersBlockRank is how frequent a lemma must be for its inflected forms to
+// OthersBlockRank is how frequent a word must be for its inflected forms to
 // count as another word in a typed answer (#741; Portuguese plan P3, teacher
-// review): among the OthersBlockRank most frequent words of a frequency pack
-// of the language. pratica (praticar) is another word than prática; numero
-// (numerar) and historia (historiar) are not, for número and história.
-const OthersBlockRank = 3000
+// review): among the OthersBlockRank most frequent words of a decontaminated
+// frequency pack of the language (OthersFrequencyPacks).
+const OthersBlockRank = 5000
+
+// OthersFrequencyPacks are the frequency packs, by pack id, whose ranks the
+// typed-answer check may read (teacher review, Portuguese plan P3.9): packs
+// whose lemma counts leave out every form that is another word's form
+// without its marks (historia is história written without its accent, not a
+// form of historiar to count). A pack whose counts include them would rank
+// historiar among frequent words and fail historia for história. None yet:
+// pt-frequency (P5a, #777) adds its id once it counts so.
+var OthersFrequencyPacks = map[string]bool{}
 
 // lemmaFormOthersBody is the answer of GET /api/lemma-forms/others.
 type lemmaFormOthersBody struct {
+	// Others are the forms that count as another word.
 	Others []string `json:"others"`
+	// Known: q itself is a form of the index (pedia, the one word pedi-a
+	// typed without its hyphen could be).
+	Known bool `json:"known"`
 }
 
 // handleLemmaFormOthers serves GET /api/lemma-forms/others?lang=&q= (#741,
-// docs/contracts/cards/typed-answers.json): the inflected forms of the
-// language's form index that differ from q only in their accents, tilde or
-// cedilla and may count as another word in a typed answer — those whose
-// lemma is among the OthersBlockRank most frequent words of a frequency pack
-// of the language — as {"others": [form, ...]}, each once, in the index's
-// order. Empty for a language whose profile does not fold diacritics, without
-// a form index, or without a frequency pack of the language. lang and q are
-// required (400), q at most 64 code points (413).
+// docs/contracts/cards/typed-answers.json): the forms of the language's form
+// index that differ from q only in their accents, tilde or cedilla and count
+// as another word in a typed answer — every other form of q's own word
+// (mantém for mantêm; not the same form spelled with other marks, lêem for
+// leem), and a form of another word when that word is among the
+// OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks
+// (pratica of praticar for prática; not numero of the rare numerar for
+// número) — as {"others": [form, ...], "known": bool}, each once, in the
+// index's order; known says whether q itself is a form of the index. Empty
+// for a language whose profile does not fold diacritics or without a form
+// index. lang and q are required (400), q at most 64 code points (413).
 func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) {
 	params := r.URL.Query()
 	language, q := params.Get("lang"), params.Get("q")
@@ -78,12 +93,19 @@ func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	ctx := r.Context()
+	out := lemmaFormOthersBody{Others: []string{}}
+	key := lemmaforms.Key(language, q)
+	own, err := lemmaforms.ByKeys(ctx, s.db, language, []string{key})
+	if err != nil {
+		writeInternal(w, r, err)
+		return
+	}
+	out.Known = len(own[key]) > 0
 	forms, err := lemmaforms.Others(ctx, s.db, language, q)
 	if err != nil {
 		writeInternal(w, r, err)
 		return
 	}
-	out := lemmaFormOthersBody{Others: []string{}}
 	if len(forms) == 0 {
 		writeJSON(w, http.StatusOK, out)
 		return
@@ -94,7 +116,15 @@ func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	for _, f := range forms {
-		if rank, ok := ranks[f.Lemma]; ok && rank <= OthersBlockRank && !slices.Contains(out.Others, f.Form) {
+		// Another form of q's own word, not a spelling of the same form (lêem and leem, both ler's present 3rd
+		// person plural: the older spelling of the same form; teacher review).
+		ownWord := slices.ContainsFunc(own[key], func(l lemmaforms.Lemma) bool {
+			return l.Lemma == f.Lemma && l.POS == f.POS && !slices.ContainsFunc(l.Forms, func(o lemmaforms.Form) bool {
+				return slices.Equal(o.Tags, f.Tags)
+			})
+		})
+		rank, ranked := ranks[f.Lemma]
+		if (ownWord || ranked && rank <= OthersBlockRank) && !slices.Contains(out.Others, f.Form) {
 			out.Others = append(out.Others, f.Form)
 		}
 	}
@@ -102,19 +132,23 @@ func (s *dictAPI) handleLemmaFormOthers(w http.ResponseWriter, r *http.Request) 
 }
 
 // lemmaRanks is each lemma's best rank among the frequency packs of language
-// (by primary subtag) the caller may see; a lemma without one is absent.
+// (by primary subtag) in OthersFrequencyPacks that the caller may see; a
+// lemma without one is absent.
 func lemmaRanks(ctx context.Context, store freq.Store, language string, forms []lemmaforms.Other) (map[string]int, error) {
+	ranks := map[string]int{}
+	if len(OthersFrequencyPacks) == 0 {
+		return ranks, nil
+	}
 	packs, err := store.Packs(ctx)
 	if err != nil {
 		return nil, err
 	}
 	ofLanguage := map[int64]bool{}
 	for _, p := range packs {
-		if lang.ProfileOf(p.Language).Code == lang.ProfileOf(language).Code && lang.ProfileOf(language).Code != "*" {
+		if OthersFrequencyPacks[p.PackID] && lang.ProfileOf(p.Language).Code == lang.ProfileOf(language).Code && lang.ProfileOf(language).Code != "*" {
 			ofLanguage[p.ID] = true
 		}
 	}
-	ranks := map[string]int{}
 	if len(ofLanguage) == 0 {
 		return ranks, nil
 	}

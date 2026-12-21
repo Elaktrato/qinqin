@@ -100,7 +100,7 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 	rules, hints := l.Rules, hintsOf(l.Rules)
 	best := map[int64]*match{}
 	var order []int64
-	consider := func(e lexicon.Entry, p probe, reading int) {
+	consider := func(e lexicon.Entry, p probe, reading, at int) {
 		if len(kinds) > 0 && !slices.Contains(kinds, e.Kind) || !hasClass(rules, e, p.class) || !posMatches(e, p.pos) {
 			return
 		}
@@ -113,18 +113,18 @@ func pick(l Lang, probes []probe, byForm, byReading map[string][]lexicon.Entry, 
 			// a part of it, then the shorter chain.
 			return
 		}
-		best[e.ID] = &match{entry: e, probe: p, reading: reading}
+		best[e.ID] = &match{entry: e, probe: p, reading: reading, order: at}
 	}
-	for _, p := range probes {
+	for at, p := range probes {
 		for _, e := range byForm[p.term] {
-			consider(e, p, -1)
+			consider(e, p, -1, at)
 		}
 		pl, ok := readingPlain(l.Pack, hints, p.term)
 		if !ok {
 			continue
 		}
 		for _, e := range byReading[pl] {
-			consider(e, p, slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Plain == pl }))
+			consider(e, p, slices.IndexFunc(e.Readings, func(r lexicon.Reading) bool { return r.Plain == pl }), at)
 		}
 	}
 	return order, best
@@ -200,7 +200,7 @@ func (s Service) Prefetch(ctx context.Context, l Lang, text string) error {
 			probes = indexProbes(l, wins[i], probes, c.lemmaForms, nil)
 		}
 		if WordMode(l.Code, runes, i) {
-			probes = cliticProbes(l.Code, wins[i], probes, nil)
+			probes = cliticProbes(l, wins[i], probes, nil)
 		}
 		windows[i] = probes
 		fs, ps := probeKeys(l.Pack, hints, probes)

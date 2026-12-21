@@ -7,6 +7,7 @@ import (
 	"slices"
 	"testing"
 
+	"qinqin/internal/api"
 	"qinqin/internal/lemma"
 	"qinqin/internal/lemmaforms"
 	"qinqin/internal/pack"
@@ -38,7 +39,9 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 	 {"written": "numerar", "kind": "word", "pos": ["verb"], "glosses": ["to number"]}]}`)
 	lookupImport(t, sqlDB, pack.Manifest{ID: "pt-forms", Name: "Forms", Version: "1", Type: lemmaforms.Type, Language: "pt",
 		License: "CC BY-SA 4.0", Attribution: "test", Format: lemmaforms.Format}, lemmaforms.File,
-		"chama\tchamar\tverb\tVERB,pres,3per,sing\npratica\tpraticar\tverb\tVERB,pres,3per,sing\nnumero\tnumerar\tverb\tVERB,pres,1per,sing\n")
+		"chama\tchamar\tverb\tVERB,pres,3per,sing\npratica\tpraticar\tverb\tVERB,pres,3per,sing\nnumero\tnumerar\tverb\tVERB,pres,1per,sing\n"+
+			"mantém\tmanter\tverb\tVERB,pres,3per,sing\nmantêm\tmanter\tverb\tVERB,pres,3per,plur\npedia\tpedir\tverb\tVERB,imperf,1per,sing\n"+
+			"leem\tler\tverb\tVERB,pres,3per,plur\nlêem\tler\tverb\tVERB,pres,3per,plur\n")
 	tok := readerToken(t, ts.URL)
 
 	resp := doJSON(t, http.MethodGet, ts.URL, "/api/lookup?"+url.Values{"lang": {"pt"}, "text": {"Ele chama-se Rui."}, "offset": {"6"}}.Encode(), tok, nil)
@@ -64,7 +67,7 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 		t.Errorf("segment = %+v, want chama-se (chamar)", seg.Matches)
 	}
 
-	others := func(q string) []string {
+	others := func(q string) ([]string, bool) {
 		t.Helper()
 		resp := doJSON(t, http.MethodGet, ts.URL, "/api/lemma-forms/others?"+url.Values{"lang": {"pt"}, "q": {q}}.Encode(), tok, nil)
 		if resp.StatusCode != http.StatusOK {
@@ -72,24 +75,44 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 		}
 		var body struct {
 			Others []string `json:"others"`
+			Known  bool     `json:"known"`
 		}
 		decodeJSON(t, resp, &body)
-		return body.Others
+		return body.Others, body.Known
 	}
-	// Without a frequency pack of the language no inflected form counts.
-	if got := others("prática"); len(got) != 0 {
+	// Another form of the answer's own word always counts; a form of another word does not without a frequency pack.
+	if got, _ := others("mantêm"); !slices.Equal(got, []string{"mantém"}) {
+		t.Errorf("others(mantêm) = %v, want [mantém] (the same word)", got)
+	}
+	// The same form spelled with other marks (lêem, before 1990, for leem) is no other word.
+	if got, _ := others("leem"); len(got) != 0 {
+		t.Errorf("others(leem) = %v, want none (lêem is the same form)", got)
+	}
+	if got, _ := others("prática"); len(got) != 0 {
 		t.Errorf("others(prática) without frequencies = %v, want none", got)
+	}
+	if _, known := others("pedia"); !known {
+		t.Error("pedia is a form of the index: known")
+	}
+	if _, known := others("chamase"); known {
+		t.Error("chamase is no form: not known")
 	}
 	lookupImport(t, sqlDB, pack.Manifest{ID: "pt-freq", Name: "Frequency", Version: "1", Type: "frequency", Language: "pt",
 		License: "CC BY-SA 4.0", Attribution: "test", Format: "freq-csv"}, "freq.csv",
 		"term,reading,rank\npraticar,,1800\nnumerar,,9000\n")
-	if got := others("prática"); !slices.Equal(got, []string{"pratica"}) {
+	// A pack not known to leave out the forms of other words without their marks is not read.
+	if got, _ := others("prática"); len(got) != 0 {
+		t.Errorf("others(prática) with a pack not marked decontaminated = %v, want none", got)
+	}
+	api.OthersFrequencyPacks["pt-freq"] = true
+	t.Cleanup(func() { delete(api.OthersFrequencyPacks, "pt-freq") })
+	if got, _ := others("prática"); !slices.Equal(got, []string{"pratica"}) {
 		t.Errorf("others(prática) = %v, want [pratica] (praticar is frequent)", got)
 	}
-	if got := others("número"); len(got) != 0 {
+	if got, _ := others("número"); len(got) != 0 {
 		t.Errorf("others(número) = %v, want none (numerar is rare)", got)
 	}
-	if got := others("Rui"); len(got) != 0 {
+	if got, _ := others("Rui"); len(got) != 0 {
 		t.Errorf("others(Rui) = %v", got)
 	}
 	for _, c := range []struct {

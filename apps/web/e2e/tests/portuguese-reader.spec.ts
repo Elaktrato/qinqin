@@ -35,53 +35,62 @@ const test = base.extend<object, { server: RunningServer }>({
 });
 
 const first = 'Ontem fui à praia com os meus amigos.';
-const second = 'A minha irmã chama-se como a avó, e eu dar-lhe-ei o livro do pai.';
+const second = 'A minha irmã chama-se como a avó.';
+const third = 'Amanhã dar-lhe-ei o livro do pai, porque ela quer lê-lo.';
 
 test('each word of a Portuguese paragraph in the Reader opens its lemma', async ({ page, learner }) => {
-	const bookId = await addBook(learner, 'pt', 'Livros', [first, second]);
+	const bookId = await addBook(learner, 'pt', 'Livros', [first, second, third]);
 	await page.goto(`/reader/book/${bookId}/0`);
 	const one = page.getByText(first);
 	const two = page.getByText(second);
+	const three = page.getByText(third);
 	await expect(one).toBeVisible();
 
-	// [text pointed at, the paragraph, the word matched, the first headword, the texts the popup shows]
-	const words: [string, typeof one, string, string, string[]][] = [
-		['Ontem', one, 'Ontem', 'ontem', ['yesterday']],
-		['fui', one, 'fui', 'ir', ['to go', 'to be', 'preterite 1st person singular']],
-		[' à ', one, 'à', 'à', ['to the, at the (feminine)', 'to, at', 'the (feminine)', 'part of a contraction']],
-		['praia', one, 'praia', 'praia', ['beach']],
-		[' com ', one, 'com', 'com', ['with']],
-		[' os ', one, 'os', 'os', ['the (masculine plural)']],
-		['meus', one, 'meus', 'meu', ['my', 'masculine plural']],
-		['amigos', one, 'amigos', 'amigo', ['friend', 'plural']],
-		['A ', two, 'A', 'a', ['the (feminine)']],
-		['minha', two, 'minha', 'meu', ['my', 'feminine singular']],
-		['irmã', two, 'irmã', 'irmã', ['sister']],
+	// [text pointed at, the paragraph, the word matched, the first headword, the texts the popup shows, and must not]
+	const words: [string, typeof one, string, string, string[], string[]][] = [
+		['Ontem', one, 'Ontem', 'ontem', ['yesterday'], []],
+		['fui', one, 'fui', 'ir', ['to go', 'to be', 'preterite 1st person singular'], []],
+		[' à ', one, 'à', 'à', ['to the, at the (feminine)', 'to, at', 'the (feminine)', 'part of a contraction'], []],
+		['praia', one, 'praia', 'praia', ['beach'], []],
+		[' com ', one, 'com', 'com', ['with'], []],
+		[' os ', one, 'os', 'os', ['the (masculine plural)'], []],
+		['meus', one, 'meus', 'meu', ['my', 'masculine plural'], []],
+		['amigos', one, 'amigos', 'amigo', ['friend', 'plural'], []],
+		['A ', two, 'A', 'a', ['the (feminine)'], []],
+		['minha', two, 'minha', 'meu', ['my', 'feminine singular'], []],
+		['irmã', two, 'irmã', 'irmã', ['sister'], []],
+		// The verb and the pronoun, never the noun chama (flame).
 		[
 			'chama-se',
 			two,
 			'chama-se',
 			'chamar',
-			['to call', 'pronoun se', 'oneself, himself, herself', 'clitic pronoun']
+			['to call', 'pronoun se', 'oneself, himself, herself', 'attached pronoun'],
+			['flame']
 		],
-		['como', two, 'como', 'como', ['like, as; how', 'to eat']],
-		[' a ', two, 'a', 'a', ['to, at']],
-		['avó', two, 'avó', 'avó', ['grandmother']],
-		[' e ', two, 'e', 'e', ['and']],
-		[' eu ', two, 'eu', 'eu', ['I']],
-		['dar-lhe-ei', two, 'dar-lhe-ei', 'dar', ['to give', 'future 1st person singular', 'to him, to her']],
-		[' o ', two, 'o', 'o', ['the (masculine)']],
-		['livro', two, 'livro', 'livro', ['book']],
-		[' do ', two, 'do', 'do', ['of the, from the', 'of, from']],
-		['pai', two, 'pai', 'pai', ['father']]
+		['como', two, 'como', 'como', ['like, as; how', 'to eat'], []],
+		[' a ', two, 'a', 'a', ['to, at'], []],
+		['avó', two, 'avó', 'avó', ['grandmother'], ['grandfather']],
+		['Amanhã', three, 'Amanhã', 'amanhã', ['tomorrow'], []],
+		['dar-lhe-ei', three, 'dar-lhe-ei', 'dar', ['to give', 'future 1st person singular', 'to him, to her'], []],
+		[' o ', three, 'o', 'o', ['the (masculine)'], []],
+		['livro', three, 'livro', 'livro', ['book'], []],
+		[' do ', three, 'do', 'do', ['of the, from the', 'of, from', 'the (masculine)'], []],
+		['pai', three, 'pai', 'pai', ['father'], []],
+		['porque', three, 'porque', 'porque', ['because'], []],
+		['ela', three, 'ela', 'ela', ['she'], []],
+		['quer', three, 'quer', 'querer', ['to want', 'present 3rd person singular'], []],
+		// The pointer on lê (the centre of lê-lo is its hyphen, which opens nothing).
+		['lê', three, 'lê-lo', 'ler', ['to read', 'pronoun o (written lo)', 'him, it'], []]
 	];
-	for (const [text, paragraph, matched, headword, shown] of words) {
+	for (const [text, paragraph, matched, headword, shown, hidden] of words) {
 		await pointAt(page, paragraph, text);
 		// The popup is named after the text matched (the whole hyphenated word); its first entry is the lemma's.
 		const popup = page.getByRole('dialog', { name: `Dictionary: ${matched}` });
 		await expect(popup, `${text} → ${headword}`).toBeVisible();
 		await expect(popup.getByRole('link', { name: `Open the entry for ${headword}` }).first()).toBeVisible();
 		for (const s of shown) await expect(popup, `${text}: ${s}`).toContainText(s);
+		for (const s of hidden) await expect(popup, `${text}: not ${s}`).not.toContainText(s);
 		await page.keyboard.press('Escape');
 		await expect(popup).toBeHidden();
 	}

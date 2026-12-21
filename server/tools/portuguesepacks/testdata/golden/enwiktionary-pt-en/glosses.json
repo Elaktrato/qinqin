@@ -59,6 +59,10 @@
     {"word":"capital","key":"capital|noun","senses":[["capital (money or assets)"],["capital (city)"]]},
     {"word":"farmácia","key":"farmácia|noun","senses":[["pharmacy; chemist's"]]},
     {"word":"pharmacia","key":"pharmacia|noun","senses":[["obsolete spelling of farmácia"]]},
-    {"word":"meu","key":"meu|determiner","senses":[["my; mine"]]}
+    {"word":"meu","key":"meu|determiner","senses":[["my; mine"]]},
+    {"word":"pelo","key":"pelo|contraction","senses":[["Contraction of per (obsolete form of por) + lo (“the”): by the; through the"]]},
+    {"word":"por","key":"por|preposition","senses":[["by; through; for"]]},
+    {"word":"mo","key":"mo|contraction","senses":[["Contraction of me + o: it to me"]]},
+    {"word":"me","key":"me|pronoun","senses":[["me; to me"]]}
   ]
 }

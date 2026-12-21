@@ -267,6 +267,8 @@ type Form struct {
 	// none.
 	Stressed string
 	Tags     []string
+	// Ord is the form's line in its pack's file.
+	Ord int
 }
 
 // Lemma is one lemma a key matched, with the forms of it under that key.
@@ -293,7 +295,7 @@ func ByKeys(ctx context.Context, q dbx.Querier, language string, keys []string) 
 		}
 		args = append(args, strings.ToLower(language))
 		rows, err := q.QueryContext(ctx, `
-			SELECT f.key, f.form, f.stressed, l.lemma, l.pos, t.tags FROM lemma_forms f
+			SELECT f.key, f.form, f.stressed, l.lemma, l.pos, t.tags, f.ord FROM lemma_forms f
 			CROSS JOIN lemma_form_lemmas l ON l.id = f.lemma_id
 			JOIN lemma_form_packs p ON p.pack_id = l.pack_id
 			JOIN lemma_form_tags t ON t.id = f.tags_id
@@ -304,14 +306,15 @@ func ByKeys(ctx context.Context, q dbx.Querier, language string, keys []string) 
 		}
 		for rows.Next() {
 			var key, form, stressed, lemma, pos, tags string
-			if err := rows.Scan(&key, &form, &stressed, &lemma, &pos, &tags); err != nil {
+			var ord int
+			if err := rows.Scan(&key, &form, &stressed, &lemma, &pos, &tags, &ord); err != nil {
 				rows.Close()
 				return nil, fmt.Errorf("lemmaforms: by keys: %w", err)
 			}
 			if form == "" {
 				form = key
 			}
-			f := Form{Form: form, Stressed: stressed}
+			f := Form{Form: form, Stressed: stressed, Ord: ord}
 			if tags != "" {
 				f.Tags = strings.Split(tags, ",")
 			}
@@ -356,12 +359,14 @@ type Other struct {
 	Form  string `json:"form"`
 	Lemma string `json:"lemma"`
 	POS   string `json:"pos"`
+	// Tags are the form's grammemes, in the file's order.
+	Tags []string `json:"tags"`
 }
 
 // Others returns the forms of the live packs of language that differ from
 // word only in their accents, tilde or cedilla (lang.FormFold: pode for pôde,
-// pratica for prática), never word itself, each (form, lemma, part of speech)
-// once, in pack id order and then file order, at most MaxOthers. None in a
+// pratica for prática), never word itself, each (form, lemma, part of speech,
+// grammemes) once, in pack id order and then file order, at most MaxOthers. None in a
 // language whose profile does not fold diacritics (its rows have no fold).
 // The typed-answer check asks it (#741, cards/typed-answers.json).
 func Others(ctx context.Context, q dbx.Querier, language, word string) ([]Other, error) {
@@ -371,9 +376,10 @@ func Others(ctx context.Context, q dbx.Querier, language, word string) ([]Other,
 	}
 	self := Key(language, word)
 	rows, err := q.QueryContext(ctx, `
-		SELECT f.key, f.form, l.lemma, l.pos FROM lemma_forms f
+		SELECT f.key, f.form, l.lemma, l.pos, t.tags FROM lemma_forms f
 		CROSS JOIN lemma_form_lemmas l ON l.id = f.lemma_id
 		JOIN lemma_form_packs p ON p.pack_id = l.pack_id
+		JOIN lemma_form_tags t ON t.id = f.tags_id
 		WHERE f.fold = ? AND f.fold != '' AND p.language = ? AND p.deleted_at IS NULL
 		ORDER BY l.pack_id, f.ord`, fold, strings.ToLower(language))
 	if err != nil {
@@ -381,20 +387,24 @@ func Others(ctx context.Context, q dbx.Querier, language, word string) ([]Other,
 	}
 	defer rows.Close()
 	out := []Other{}
-	seen := map[Other]bool{}
+	seen := map[string]bool{}
 	for rows.Next() {
-		var key, form, lemma, pos string
-		if err := rows.Scan(&key, &form, &lemma, &pos); err != nil {
+		var key, form, lemma, pos, tags string
+		if err := rows.Scan(&key, &form, &lemma, &pos, &tags); err != nil {
 			return nil, fmt.Errorf("lemmaforms: others: %w", err)
 		}
 		if form == "" {
 			form = key
 		}
-		o := Other{Form: form, Lemma: lemma, POS: pos}
-		if key == self || seen[o] {
+		o := Other{Form: form, Lemma: lemma, POS: pos, Tags: []string{}}
+		if tags != "" {
+			o.Tags = strings.Split(tags, ",")
+		}
+		id := form + "\t" + lemma + "\t" + pos + "\t" + tags
+		if key == self || seen[id] {
 			continue
 		}
-		seen[o] = true
+		seen[id] = true
 		if out = append(out, o); len(out) == MaxOthers {
 			break
 		}

@@ -55,7 +55,7 @@ type WordProbe struct {
 func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe, int) {
 	l := Lang{Code: language, Rules: rules}
 	ps, work := buildWordProbes(l.Rules, []rune(window), MaxWindowWork+MaxCompoundWork, !lang.ProfileOf(language).Compounds)
-	ps = cliticProbes(language, []rune(window), ps, nil)
+	ps = cliticProbes(l, []rune(window), ps, nil)
 	out := make([]WordProbe, len(ps))
 	for i, p := range ps {
 		out[i] = WordProbe{Term: p.term, Length: p.length, Reasons: p.reasons, Part: p.part, Folded: p.folded}
