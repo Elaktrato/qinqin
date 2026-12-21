@@ -27,11 +27,13 @@ describe('starter contract: the rule constants', () => {
 		expect(finalStage('zh', { usuallyKana: false })).toBe(fixture.finalStage.zh.normal);
 		// usually-kana is a Japanese notion
 		expect(finalStage('zh', { usuallyKana: true })).toBe(fixture.finalStage.zh.normal);
+		expect(finalStage('ru', { usuallyKana: false })).toBe(fixture.finalStage.ru.normal);
+		expect(finalStage('ru', { usuallyKana: true })).toBe(fixture.finalStage.ru.normal);
 	});
 });
 
 describe('starter contract: what each stage shows', () => {
-	for (const profile of ['ja', 'zh'] as StarterProfile[]) {
+	for (const profile of ['ja', 'zh', 'ru'] as StarterProfile[]) {
 		for (const row of fixture.stages[profile]) {
 			it(`${profile} stage ${row.stage}`, () => {
 				const spec = stageSpec(profile, row.stage, { usuallyKana: false });

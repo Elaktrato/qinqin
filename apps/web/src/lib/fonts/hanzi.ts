@@ -87,6 +87,17 @@ export function cyrillicStack(face: CyrillicFace, installed: InstalledFaces): st
 	return installed.has(`${face}-Cyrl`) ? `"${packFamily(face, 'Cyrl')}", ${system}` : system;
 }
 
+/**
+ * The IPA face (#739, pack noto-sans-ipa): IPA readings in every language. Without the pack, a device copy of its
+ * original (Noto Sans) or of an IPA face of SIL's, then the system sans fonts.
+ */
+const IPA_SYSTEM = '"Noto Sans", "Charis SIL", "Gentium Plus", "Doulos SIL", "Segoe UI", "Lucida Grande", sans-serif';
+
+/** ipaStack: the CSS font-family of IPA readings, the installed IPA face first. */
+export function ipaStack(installed: InstalledFaces): string {
+	return installed.has('ipa-Latn') ? `"${packFamily('ipa', 'Latn')}", ${IPA_SYSTEM}` : IPA_SYSTEM;
+}
+
 const SYSTEM: Record<HanziFace, Record<HanziScript, string>> = {
 	sans: {
 		Hans: '"PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif',

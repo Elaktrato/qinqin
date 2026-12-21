@@ -41,6 +41,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
   Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
   stress mark beside some letters.
+- **An IPA font (#739).** Pronunciations in IPA (German, European Portuguese, every language whose dictionary gives
+  them) are set in a font that has every IPA letter and places the marks over and under them: the word's header, the
+  readings on cards, and the IPA lines of grammar examples. Until now they fell back to the device's font letter by
+  letter. The font pack (qinqin IPA, a subset of Noto Sans, SIL OFL 1.1, about 230 KB) is bundled and installed on the
+  next start, like the reading fonts; an administrator can uninstall it under Server admin → Packs. It is used whatever
+  font you chose for Latin text.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
@@ -86,6 +92,18 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
+  lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
+  verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
+  a contraction and its parts (*do*: *de* and *o*), and a verb with its pronouns joined by hyphens, as European
+  Portuguese writes them (*chama-se*, *fazê-lo*, *dão-no*, *dar-lhe-ei*): the verb first, then the pronoun. The clitic
+  rules (`pt-lemma`) come with the server. Typed answers on Portuguese cards count another form of the same word as
+  another word (*mantém* for *mantêm* is wrong), and more pairs whose accent makes another word (*crítica*/*critica*,
+  *início*/*inicio*); they accept *forma* for *fôrma*, *demos* for *dêmos* and *sentamo-nos* for *sentámo-nos* with a
+  correction, a missing or extra hyphen or space (*cor de rosa* for *cor-de-rosa*, unless that makes another word), and
+  take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
+  *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
+  instant; filled only by a Portuguese form index).
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
@@ -95,6 +113,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
+  words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
+  places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
+  (ко́шка) first, then the stressed word with the picture as a hint, then the normal card; the back shows the meaning of
+  your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
+  by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without

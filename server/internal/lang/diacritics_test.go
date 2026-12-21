@@ -117,7 +117,8 @@ func TestTypedAnswersPortugueseFolding(t *testing.T) {
 		typed, answer := strings.ToLower(c.Typed), strings.ToLower(c.Answer)
 		older := false
 		for _, s := range CurrentSpellings(c.Lang, typed) {
-			older = older || key(s) == key(answer)
+			// An answer key has no spaces (web normalizeAnswer): fim de semana is fimdesemana.
+			older = older || strings.ReplaceAll(key(s), " ", "") == strings.ReplaceAll(key(answer), " ", "")
 		}
 		hit, partner := false, false
 		for _, o := range c.Others {
@@ -126,14 +127,25 @@ func TestTypedAnswersPortugueseFolding(t *testing.T) {
 		}
 		bare := StripDiacritics(typed) == typed
 		blocked := hit || (bare && partner)
-		amos := strings.HasSuffix(answer, "ámos") && typed == strings.TrimSuffix(answer, "ámos")+"amos"
+		// The accents AO1990 leaves optional (-ámos, also -ámo- before a pronoun; fôrma, dêmos: web
+		// minimalPairs.ts optionalAccent).
+		amos := strings.HasSuffix(answer, "ámos") && typed == strings.TrimSuffix(answer, "ámos")+"amos" ||
+			strings.Contains(answer, "ámo-") && typed == strings.Replace(answer, "ámo-", "amo-", 1) ||
+			optionalAccents[answer] == typed
+		reverse := strings.HasSuffix(answer, "amos") && typed == strings.TrimSuffix(answer, "amos")+"ámos" ||
+			strings.Contains(answer, "amo-") && typed == strings.Replace(answer, "amo-", "ámo-", 1) ||
+			optionalAccents[typed] == answer
+		// The hyphens and spaces ignored (slip hyphen).
+		joined := func(s string) string { return strings.NewReplacer("-", "", " ", "").Replace(s) }
+		hyphen := joined(typed) == joined(answer)
 		switch {
 		case c.Slip == "marks" && !amos && (key(typed) != key(answer) || blocked):
 			t.Errorf("%q for %q: a slip of marks needs the same key and must not hit another word", c.Typed, c.Answer)
 		case c.Slip == "older" && (!older || blocked):
 			t.Errorf("%q for %q: an older spelling needs a current spelling with the answer's key", c.Typed, c.Answer)
-		case !c.Right && (key(typed) == key(answer) || older) && !blocked &&
-			!(strings.HasSuffix(answer, "amos") && typed == strings.TrimSuffix(answer, "amos")+"ámos"):
+		case c.Slip == "hyphen" && (!hyphen || hit):
+			t.Errorf("%q for %q: a hyphen slip is the answer with hyphens and spaces ignored, and no other word", c.Typed, c.Answer)
+		case !c.Right && (key(typed) == key(answer) || older || hyphen) && !blocked && !hit && !reverse:
 			t.Errorf("%q for %q is wrong though it folds to the answer: others must name the word it hits", c.Typed, c.Answer)
 		}
 	}
@@ -141,3 +153,7 @@ func TestTypedAnswersPortugueseFolding(t *testing.T) {
 		t.Fatal("no Portuguese cases")
 	}
 }
+
+// optionalAccents are the accents the 1990 agreement leaves optional where they tell two words apart, by the form
+// with the accent (web: apps/web/src/lib/languages/minimalPairs.ts, OPTIONAL_PT).
+var optionalAccents = map[string]string{"fôrma": "forma", "fôrmas": "formas", "dêmos": "demos"}

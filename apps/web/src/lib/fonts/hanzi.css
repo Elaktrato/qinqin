@@ -50,6 +50,12 @@ body [lang|='ru-Latn'] {
 	font-family: var(--font-ui);
 }
 
+/* IPA readings (#739: lib/i18n/lang.ts readingLang tags them <language>-fonipa) in the IPA face, whatever the language
+   and the Latin reading font (lib/fonts/hanziVars.ts sets --font-ipa). After the Russian rule, so ru-fonipa is IPA. */
+body [lang*='-fonipa'] {
+	font-family: var(--font-ipa, var(--font-ui));
+}
+
 /* Latin letter and word spacing (#234, lib/theme/reading.ts). Every element takes the spacing of the nearest language
    around it, carried as a custom property, so `em` stays relative to each element's own size: on for Latin text, off
    inside Chinese and Japanese study text (spaced-out hanzi read as separate words), on again in its romanisations and

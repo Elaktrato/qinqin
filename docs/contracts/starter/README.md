@@ -36,12 +36,13 @@ time order (a stable sort on the time; a review with an unreadable time or a gra
 |---|---|---|
 | `ja` | 0, 1, 2, 3, 5, 7 | 6; **4** for a word usually written in kana (JMdict `uk` on the first sense) |
 | `zh` | 0, 1, 2, 4, 6 | 5 |
+| `ru` | 0, 2, 4 | 3 |
 
 `justAdvanced` is true when the stage after the card's last review is higher than the stage before it: the card shows
 a one-time "New: now with hiragana" note (derived, nothing stored: the next review clears it).
 
-The profile of a language is `ja` or `zh` (a language tag's first subtag); a language without one has no Starter mode
-until its language profile (#199) defines stages.
+The profile of a language is `ja`, `zh` or `ru` (a language tag's first subtag); a language without one has no Starter
+mode until its language profile (#199) defines stages.
 
 ## What the front shows
 
@@ -53,7 +54,10 @@ behind the one Hint control (same button, key and grade rule as every hint, #215
 it is `hint`, so a reading setting of `always` cannot show pinyin there. The meaning is on the back at every
 stage. Japanese: 1 picture + romaji, 2 picture + kana with romaji, 3 picture + kana, 4 kana (picture a hint),
 5 the word with furigana (picture a hint), 6 the normal card. Chinese: 1 picture + pinyin, 2 picture + hanzi with
-pinyin, 3 hanzi with pinyin (picture a hint), 4 hanzi (picture a hint), 5 the normal card.
+pinyin, 3 hanzi with pinyin (picture a hint), 4 hanzi (picture a hint), 5 the normal card. Russian (#724): 1 picture +
+the stressed word, 2 the stressed word (picture a hint), 3 the normal card. Cyrillic is the only script, so the stages
+let go of the picture; the stressed word is the entry's `stress` reading (ко́шка), and there is no romanisation stage (no
+romanisation on cards, the Russian plan's owner answer 9.2). The picture stays on the front for two counted successes.
 
 - **Kana are shown as the dictionary stores them.** A loanword's reading is katakana (コーヒー) and stays katakana: the
   "hiragana" stages show the entry's first `kana` reading, never a conversion.
@@ -73,12 +77,15 @@ workspace. See `settings/workspace-settings.json`.
 ## The Starter set
 
 A shipped file per language (`set.json` is the format): `{version: 1, id, language, name, license, attribution,
-humanReviewed, words: [{form, reading?, gloss, picture: {pack, concept, target?}}]}` in learning order, at most 300
-words. A word names an entry the way a level or frequency list does (a written form and an optional reading); the
-server resolves it with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
+humanReviewed, words: [{form, reading?, key?, gloss, glossDe?, picture: {pack, concept, target?}}]}` in learning order, at
+most 300 words. `gloss` (English) and `glossDe` (German, contract 243) are review notes, never shown or stored. A word
+names an entry the way a level or frequency list does (a written form and an optional reading), and may also name it by
+its dictionary key (`key`, contract 243: a ru-words key such as `ко́шка|noun`, which tells the noun and the verb стать
+apart): the server takes the live word entry with that key first; without a key, or when no installed dictionary has
+it, it resolves the form and reading with the starter-deck rule (a kana row takes the kana-only word first), falls back to the
 **character entry** of a single hanzi (CC-CEDICT's one-character lines are character entries), leaves out a word no
 installed dictionary has and an entry an earlier word already took. `picture` is the picture the word is expected to
-have in an images pack (`target` is the mapping's target when it is not the form, a Japanese `j:<ent_seq>` key); a Go
+have in an images pack (`target` is the mapping's target when it is not the form: a Japanese `j:<ent_seq>` key, or a ru-words key); a Go
 test checks every promise against the committed mapping in `scripts/images/<pack>/map.tsv`. `humanReviewed: false`
 says no person has read the set yet; a shipped set with `false` names its review in `attribution` (the shipped ones:
 "reviewed by agents acting as native-speaker teachers, not yet by a person", #275, checked by `TestShippedSets`), and the

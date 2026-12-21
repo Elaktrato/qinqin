@@ -1,0 +1,10 @@
+{
+	"id": "e2e-ipa-pt",
+	"name": "Portuguese end-to-end test dictionary with IPA",
+	"version": "1",
+	"type": "dictionary",
+	"language": "pt",
+	"license": "CC0-1.0",
+	"attribution": "Qinqin project — hand-written test data",
+	"format": "json"
+}

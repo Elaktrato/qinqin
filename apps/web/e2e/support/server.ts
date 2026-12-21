@@ -44,14 +44,15 @@ async function waitHealthy(url: string, proc: ChildProcess, logFile: string, dea
 }
 
 /**
- * startServer serves a copy of the template. `seed` names a directory of more packs the copy gets before it starts
- * (a spec whose server must hold a pack the others must not see, such as the images pack of the offline pictures).
+ * startServer serves a copy of the template. `seed` names a directory of more packs (or several) the copy gets before
+ * it starts (a spec whose server must hold a pack the others must not see, such as the images pack of the offline
+ * pictures).
  * `template` is another template to copy instead of the suite's (the README gallery's, without the fixture packs).
  */
 export async function startServer(
 	logDir: string,
 	name: string,
-	opts: { seed?: string; localhost?: boolean; env?: Record<string, string>; template?: string } = {}
+	opts: { seed?: string | string[]; localhost?: boolean; env?: Record<string, string>; template?: string } = {}
 ): Promise<RunningServer> {
 	const bin = process.env.QINQIN_E2E_BIN;
 	const template = opts.template ?? process.env.QINQIN_E2E_TEMPLATE;
@@ -65,8 +66,8 @@ export async function startServer(
 	const offsite = join(root, 'offsite');
 	mkdirSync(offsite, { recursive: true });
 	cpSync(template, dataDir, { recursive: true });
-	if (opts.seed !== undefined)
-		execFileSync(bin, ['seed', '--data', dataDir, '--packs', opts.seed], { env: serverEnv(packs), stdio: 'pipe' });
+	for (const seed of opts.seed === undefined ? [] : [opts.seed].flat())
+		execFileSync(bin, ['seed', '--data', dataDir, '--packs', seed], { env: serverEnv(packs), stdio: 'pipe' });
 	mkdirSync(logDir, { recursive: true });
 	const logFile = join(logDir, `server-${name}.log`);
 	const log = createWriteStream(logFile);

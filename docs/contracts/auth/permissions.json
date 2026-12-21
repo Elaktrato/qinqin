@@ -1429,6 +1429,12 @@
 			"owner": "server"
 		},
 		{
+			"pattern": "GET /api/lemma-forms/others",
+			"access": "user",
+			"token": null,
+			"owner": "server"
+		},
+		{
 			"pattern": "GET /api/lemma-packs",
 			"access": "public",
 			"token": {

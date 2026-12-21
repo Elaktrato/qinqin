@@ -27,7 +27,7 @@
 	import type { CardAudio } from '#lib/audio/cue.ts';
 	import type { CardResult, FlowItem } from '../session/cardFlow';
 	import { buildVocabFaces, cardDictionaries } from './cardView';
-	import { cardSlipSearch, slipOthers } from './slips';
+	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import { existingApp } from '#lib/context/context.ts';
 	import { buildReverseFront } from './reverse';
 	import CardGlosses from './CardGlosses.svelte';
@@ -144,9 +144,12 @@
 	// Portuguese (#735): the dictionary's words a slip of the marks or an older spelling would hit (slips.ts).
 	let others = $state<ReadonlySet<string>>(new Set());
 	const slipSearch = cardSlipSearch();
+	const slipForms = cardSlipForms();
 
 	onMount(() => {
-		void slipOthers(entry.language, entry.written, entry.id, slipSearch).then((found) => (others = found));
+		void slipOthers(entry.language, entry.written, entry.id, slipSearch, slipForms).then(
+			(found) => (others = found)
+		);
 		if (sound !== 'none') field?.focus();
 		// A card that leaves while its field has focus leaves no timer or resize listener behind.
 		return () => releaseView?.();
