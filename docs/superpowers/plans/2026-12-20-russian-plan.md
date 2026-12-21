@@ -777,6 +777,37 @@ free; R19, R20 last.
   `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
   words under CC BY-SA 4.0.
 
+### Owner rulings (2026-12-21): rude labels in the app (#789)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  common slang counts as a normal meaning, labelled but not folded and kept in place.** (#789 comments; also recorded
+  by #783/#784 for the packs.)
+- **#789.1 The app reads rude labels in English and German, from the notes at a gloss's start or end**
+  (`docs/contracts/senses`, `labelWords`, the label audit `glossMarks`): slur (… slur, homophobic, racist,
+  diskriminierend, rassistisch) > vulgar (vulgar, expletive, obscene, vulgär, obszön, ordinär) > derogatory (derog-,
+  pejorative, offensive, disparaging, contemptuous, insult, abwertend, beleidigend, abschätzig, verächtlich,
+  Schimpfwort). The Portuguese packs (#779) use the same Wiktionary labels; there is no Portuguese-only label.
+  Reason: the packs keep Wiktionary's labels as written (#783); the review below.
+- **#789.2 Register labels stay in place: slang, colloquial, salopp, derb, coarse, crude, rude.** The German
+  lexicographer agents put derb with vulgär; the adjudicator overruled them (derb is not vulgär on Duden's scale;
+  English Wiktionary labels the same Russian senses "colloquial", so folding derb would split English and German
+  learners). Reason: the owner's slang decision; one register per Russian meaning whatever the interface language.
+- **#789.3 A slur has its own, strongest mark and chip** ("slur", „diskriminierend“, 「差別語」). Reason: both Russian
+  teachers (blocking): "derogatory" put хохол beside мент.
+- **#789.4 Qualified, negated and diminutive labels do not fold** ("sometimes derog.", "non-derogatory", "pejorative,
+  diminutive"); a slur stays one when qualified; "usually", "now", "mildly" are no qualifiers. A label decides over
+  the explicit words; "obscene" left the explicit words. Reason: the teachers' review (blocking points on
+  домишко, баба, rapariga, непристойный), adjudicated.
+- **#789.5 The fold names what it hides** ("Show 1 more meaning · vulgar"). Reason: both Russian teachers' first
+  point (кончать "to finish" with a hidden vulgar sense).
+- **#789.6 Search from a meaning ranks words found only by a rude meaning last, tagged, showing that meaning**
+  (server and device). Reason: a row that shows "to finish" with a "vulgar" tag would mislabel the plain meaning.
+- **#789.7 A word shown without any meaning carries no label.** Nothing in a language-only pack says a word is a slur;
+  `ru-words-wiktionary` words always have their labelled meanings in `enwiktionary-ru-en` (one extract), and the Top
+  decks keep мат and slurs out (stoplist). Labels for such words, with мат word families in the stoplist, are a
+  follow-up (`docs/contracts/senses/REVIEW.md`). Reason: no data to label them with; no guessing.
+- **#789.8 Contract 240** (235–238 are taken by the open #759, #760, #779 and #777; 239 is kept for R7, #719).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

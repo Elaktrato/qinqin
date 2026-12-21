@@ -1,5 +1,6 @@
-// The glosses of a card's answer (#503): every dictionary open, in the order given, under its name; only slang,
-// vulgar and derogatory meanings behind "Show n more meanings"; structured content rendered like the popup's.
+// The glosses of a card's answer (#503): every dictionary open, in the order given, under its name; only vulgar,
+// derogatory and slur meanings behind "Show n more meanings", which names the strongest (#789); structured content
+// rendered like the popup's.
 import { cleanup, fireEvent, render, screen } from '@testing-library/svelte';
 import { afterEach, describe, expect, it } from 'vitest';
 import CardGlosses from './CardGlosses.svelte';
@@ -35,8 +36,24 @@ describe('CardGlosses (#503)', () => {
 			folded: [{ dictionaryName: 'CC-CEDICT', glosses: [{ text: '(slang) prostitute', mark: 'vulg' }] }]
 		});
 		expect(screen.queryByText('(slang) prostitute')).toBeNull();
-		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more meaning' }));
+		await fireEvent.click(screen.getByRole('button', { name: 'Show 1 more meaning · vulgar' }));
 		expect(screen.getByText('(slang) prostitute')).toBeTruthy();
+	});
+
+	it('the fold says what it hides: the strongest mark of the folded meanings (#789)', () => {
+		render(CardGlosses, {
+			glosses: [{ dictionaryName: 'Wiktionary', glosses: [plain('to finish, to end')] }],
+			folded: [
+				{
+					dictionaryName: 'Wiktionary',
+					glosses: [
+						{ text: '(derogatory) loser', mark: 'derog' },
+						{ text: '(vulgar, slang) to come, to cum', mark: 'vulg' }
+					]
+				}
+			]
+		});
+		expect(screen.getByRole('button', { name: 'Show 2 more meanings · vulgar' })).toBeTruthy();
 	});
 
 	it('renders a gloss with structured content like the popup', () => {

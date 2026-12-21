@@ -1,5 +1,13 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Chip 「差別語」 for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` 「差別語」 (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside 「卑語」 and 「軽蔑的」, on cards, in the lookup popup, after the "more meanings" button and
+before a search result's meaning), read by two native-Japanese reviewer agents (R1, R2; `claude -p --effort high`, no
+tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: the standard term for a
+word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
+(any insult) and 蔑称 (names only) set aside.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
 languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese
