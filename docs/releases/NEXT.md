@@ -162,6 +162,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
   that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
   zips are pinned (`make data`).
+  Swear words, slurs and vulgar meanings are kept, labelled in front ("(vulgar)", "(vulgär)") and after a word's other
+  meanings; slang meanings are labelled and keep their place (#783).
 - **Top 500, 1000 and 2000 for Russian (#715).** A new pack, `ru-frequency`, ranks Russian words by how often they
   occur in film and TV subtitles (Hermit Dave's FrequencyWords list, CC BY-SA 4.0), each form counted for its
   dictionary word through `ru-words`' tables. With it installed, a Russian workspace offers the same Top 500, 1000 and

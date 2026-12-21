@@ -701,13 +701,17 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   the same from German Wiktionary for `openrussian-de`. A meaning the export already gives a word in that language is
   never repeated, a word whose stress is known takes only the lemma of the same stress (за́мок and замо́к apart), a
   word Wiktionary gives several stresses for gets none, and each sense is Wiktionary's gloss as written (German
-  Wiktionary's labels quoted in front of it). Left out: German senses that describe rather than translate (more than
-  four words), and "diminutive of …" senses of a lemma that has others.
+  Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive and derogatory senses are kept, after the
+  others, and slang senses in Wiktionary's order (common slang is a normal meaning), each with a label in front:
+  Wiktionary's own, or the word of its tag where its label does not name it ("(vulgar)", German "(vulgär)",
+  "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
+  out: German senses that describe rather than translate (more than four words), and "diminutive of …" senses of a
+  lemma that has others.
 - **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks
   (атла́с next to а́тлас), with their stress, part of speech, gender, animacy, aspect and partner, declension,
   conjugation and comparison in the `ru-words` shapes; no names, no inflected forms, no spelling the teacher review
-  removed, no lemma whose every sense is labelled obsolete, archaic, dialectal, vulgar, offensive or slang, no
-  participles. The build stops if one would repeat an export word.
+  removed, no lemma whose every sense is labelled obsolete, archaic or dialectal (swear words, slurs and slang stay,
+  #783), no participles. The build stops if one would repeat an export word.
 - **`gaps.tsv`**: the words among the first 2,000 of each export file (the export lists each part of speech most
   frequent first) still without a meaning in a pair, with their meanings in the other language, and the lines the
   next review reads (surnames, mismatches, other parts of speech, homographs, alternative forms, German descriptions,
