@@ -87,7 +87,8 @@ type Manifest struct {
 	Type      string   `json:"type"`
 	Language  string   `json:"language"`
 	Languages []string `json:"languages,omitempty"`
-	// GlossLanguage is the language of a dictionary's meanings ("" = en).
+	// GlossLanguage is the language of a dictionary's meanings or of a
+	// sentences pack's translations ("" = en).
 	GlossLanguage string `json:"glossLanguage,omitempty"`
 	License       string `json:"license"`
 	Attribution   string `json:"attribution"`
@@ -199,19 +200,21 @@ func (m Manifest) Gloss() string {
 }
 
 // validateGlossLanguage checks the optional glossLanguage: dictionary packs
-// only, a valid language code, and other than en only for a format that
+// (the language of their meanings) and sentences packs (the language of
+// their translations, #720: one language pair per pack) only, a valid
+// language code, and for a dictionary other than en only in a format that
 // honours it (glossFormats).
 func (m Manifest) validateGlossLanguage() error {
 	if strings.TrimSpace(m.GlossLanguage) == "" {
 		return nil
 	}
-	if m.Type != TypeDictionary {
-		return fmt.Errorf("manifest: glossLanguage is for %s packs only; a %s pack states none", TypeDictionary, m.Type)
+	if m.Type != TypeDictionary && m.Type != TypeSentences {
+		return fmt.Errorf("manifest: glossLanguage is for %s and %s packs only; a %s pack states none", TypeDictionary, TypeSentences, m.Type)
 	}
 	if !validLanguage(m.GlossLanguage) {
 		return fmt.Errorf("manifest: glossLanguage %q must be a code like es or pt-br", m.GlossLanguage)
 	}
-	if m.Gloss() != DefaultGlossLanguage && !slices.Contains(glossFormats, m.Format) {
+	if m.Type == TypeDictionary && m.Gloss() != DefaultGlossLanguage && !slices.Contains(glossFormats, m.Format) {
 		return fmt.Errorf("manifest: glossLanguage %q is for the %s formats only; a %s dictionary's meanings are English (a Yomitan file names its own, index.json targetLanguage)",
 			m.GlossLanguage, orList(glossFormats), m.Format)
 	}

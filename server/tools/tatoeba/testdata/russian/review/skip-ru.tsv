@@ -1,0 +1,9 @@
+# Sentences of ru-sentences-tatoeba-en and ru-sentences-tatoeba-de left out after the teacher review (#720,
+# REVIEW-ru.md): <Tatoeba id>\t<the ru-words entry key it is filed under, or * for every word>\t<en, de or * for both
+# packs>\t<why>. Written by scripts/ru-sentence-review.mjs apply from the review of the sentences shown for the most
+# frequent words (review-ru.tsv of a russian-packs run); a line may also be added by hand, with its reason. The report
+# lists the lines that matched no sentence.
+9000037	*	*	the Russian sentence: Stuttering repetition 'Я, я' is unnatural and not a model sentence
+9000005	*	*	the Russian sentence: Bare 'читаю том' without saying which volume is unnatural, and a learner may confuse it with the name Том
+9000036	он|other	*	as an example of он: Его here is the possessive 'his', not a case form of the pronoun он 'he'; misleading example
+9000030	и|other	*	as an example of и: Standalone 'И Том читает' reads as 'Tom is reading too' (и = also), so the 'And Tom is reading' gloss makes it a misleading example of и
