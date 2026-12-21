@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang } from '#lib/i18n/lang.ts';
 	import PopupStackView from '#lib/features/reader/PopupStackView.svelte';
 	import { LookupController } from '#lib/features/reader/useLookup.svelte.ts';
 	import { recordLookup } from '#lib/lookups/sink.ts';
@@ -194,7 +195,10 @@
 									</span>{example.text.slice(at + example.focus.length)}{:else}{example.text}{/if}
 							</span>
 						</p>
-						{#if showReadings && roman.text(example.reading, language)}<p class="reading">
+						{#if showReadings && roman.text(example.reading, language)}<p
+								class="reading"
+								lang={exampleReadingLang(example.reading, language)}
+							>
 								{example.reading}
 							</p>{/if}
 						<p class="translation">{example.translation}</p>

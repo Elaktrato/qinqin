@@ -205,12 +205,12 @@
 	// preview) sets one stack per script on :root, an installed pack face
 	// first; only that face's slices are registered, with the Cyrillic sans
 	// of Russian study text (#713; a browser fetches its file only for a page
-	// that shows Russian).
+	// that shows Russian) and the IPA face of IPA readings (#739, likewise).
 	const hanziFont = $derived((app.theme.preview ?? app.theme.appearance).hanziFont);
 	const latinFont = $derived((app.theme.preview ?? app.theme.appearance).latinFont);
 	$effect(() => {
 		applyHanziVars(hanziVars(hanziFont, app.fonts.installed), document.documentElement);
-		app.fonts.need('app', [hanziFont, 'sans-Cyrl', ...(latinFont === 'default' ? [] : [latinFont])]);
+		app.fonts.need('app', [hanziFont, 'sans-Cyrl', 'ipa-Latn', ...(latinFont === 'default' ? [] : [latinFont])]);
 	});
 
 	// The reading settings (#234): sizes, spacing and the Latin face on :root,

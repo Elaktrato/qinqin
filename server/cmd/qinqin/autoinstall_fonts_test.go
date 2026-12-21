@@ -63,6 +63,7 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	writeFontPack(t, root, "test-kai", "kai", "Hans")
 	writeFontPack(t, root, "test-sans-sc", "sans", "Hans")
 	writeFontPack(t, root, "test-hand", "hand", "Cyrl")
+	writeFontPack(t, root, "test-ipa", "ipa", "Latn")
 	missing := filepath.Join(t.TempDir(), "absent")
 	store := filepath.Join(data, "fonts")
 
@@ -70,10 +71,10 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{missing, root}, rec.logf); err != nil {
 		t.Fatalf("auto-install: %v", err)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand,test-legible" {
-		t.Fatalf("installed %q, want the two Latin packs and the Cyrillic one only", got)
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand,test-ipa,test-legible" {
+		t.Fatalf("installed %q, want the two Latin packs, the Cyrillic one and the IPA one only", got)
 	}
-	if len(rec.lines) != 3 || !strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
+	if len(rec.lines) != 4 || !strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
 		t.Fatalf("log %q, want one line per pack", rec.lines)
 	}
 
@@ -94,10 +95,10 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil {
 		t.Fatalf("start after a restore: %v", err)
 	}
-	if len(rec.lines) != 3 || !strings.Contains(strings.Join(rec.lines, "\n"), "wrote back") {
+	if len(rec.lines) != 4 || !strings.Contains(strings.Join(rec.lines, "\n"), "wrote back") {
 		t.Fatalf("log %q, want one write-back line per pack", rec.lines)
 	}
-	for _, id := range []string{"test-legible", "test-dyslexic", "test-hand"} {
+	for _, id := range []string{"test-legible", "test-dyslexic", "test-hand", "test-ipa"} {
 		if n, err := fonts.MissingFiles(ctx, sqlDB, id, store); err != nil || n != 0 {
 			t.Fatalf("%s still misses %d file(s): %v", id, n, err)
 		}
@@ -117,15 +118,16 @@ func TestAutoInstallReadingFonts(t *testing.T) {
 	if n, err := fonts.MissingFiles(ctx, sqlDB, "test-legible", store); err != nil || n != 0 {
 		t.Fatalf("an uninstalled pack misses %d file(s): %v", n, err)
 	}
-	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 2 || strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
+	if err := autoInstallReadingFonts(ctx, sqlDB, store, []string{root}, rec.logf); err != nil || len(rec.lines) != 3 || strings.Contains(strings.Join(rec.lines, "\n"), "test-legible") {
 		t.Fatalf("after uninstall: %v %q, want only the installed packs written back", err, rec.lines)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand" {
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "test-dyslexic,test-hand,test-ipa" {
 		t.Fatalf("installed %q after the uninstall", got)
 	}
 }
 
-// The committed packs (plugins/data) are the Latin reading faces and the Cyrillic faces (#713), and install as such.
+// The committed packs (plugins/data) are the Latin reading faces, the Cyrillic faces (#713) and the IPA face (#739), and
+// install as such.
 func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 	ctx := context.Background()
 	sqlDB, _ := openTestDB(t)
@@ -133,7 +135,7 @@ func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 	if err := autoInstallReadingFonts(ctx, sqlDB, filepath.Join(t.TempDir(), "fonts"), []string{committedPacks}, rec.logf); err != nil {
 		t.Fatal(err)
 	}
-	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "atkinson-hyperlegible,marck-script,opendyslexic,pt-sans,pt-serif" {
+	if got := strings.Join(installedFontPacks(t, ctx, sqlDB), ","); got != "atkinson-hyperlegible,marck-script,opendyslexic,pt-sans,pt-serif,noto-sans-ipa" {
 		t.Fatalf("installed %q", got)
 	}
 	faces, err := fonts.Faces(ctx, sqlDB)
@@ -150,7 +152,8 @@ func TestAutoInstallReadingFontsCommitted(t *testing.T) {
 		"atkinson-hyperlegible legible/Latn 400 italic,atkinson-hyperlegible legible/Latn 700 italic," +
 		"opendyslexic dyslexic/Latn 400 normal,opendyslexic dyslexic/Latn 800 normal," +
 		"opendyslexic dyslexic/Latn 400 italic,opendyslexic dyslexic/Latn 800 italic," +
-		"marck-script hand/Cyrl 400 normal"
+		"marck-script hand/Cyrl 400 normal," +
+		"noto-sans-ipa ipa/Latn 100 900 normal"
 	if got := strings.Join(keys, ","); got != want {
 		t.Fatalf("faces\n%s\nwant\n%s", got, want)
 	}

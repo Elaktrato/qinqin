@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## The Russian course: stressed texts, words left out, grammar in German (contract 242)
+## The Russian course: stressed texts, words left out, grammar in German (contract 243)
 
 - **Stressed texts and examples** (`courses/pack.json`, `courses/fill.json`, `courses/README.md` "The pack", #725): a
   unit text may carry `titleReading` and `reading`, its title and body with stress marks (U+0301), in a language that
@@ -17,6 +17,15 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **Grammar in another explanation language** (`grammarLanguages`: pack id → language → pack id): a grammar lesson of
   such a pack carries `in` (`{language: {point, available}}`), the same lesson in each language's pack; a client shows
   the one of its interface language when it is installed, else the lesson as named.
+
+## The IPA face (contract 242)
+
+- **Font packs** (`fonts/README.md`, "The IPA face"; fixtures `faces-valid.json`, `faces-invalid.json`): a new face `ipa`
+  that takes only the script `Latn` (`bad-script` with any other); `GET /api/fonts` lists it after `hand`. A server
+  installs its bundled IPA pack (`noto-sans-ipa`) on its own, like the reading faces.
+- **IPA readings** (readings of type `ipa`, any language) are set in the installed `ipa`/`Latn` face, whatever the
+  Latin reading font; the web tags them `<language>-fonipa` (`pt-PT-fonipa`, `de-fonipa`), and so does an example's
+  IPA reading line in a grammar lesson (a transcription between slashes or brackets).
 
 ## Learning Cyrillic: the Italic mode (contract 241)
 

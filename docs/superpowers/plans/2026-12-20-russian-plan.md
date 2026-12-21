@@ -852,8 +852,8 @@ free; R19, R20 last.
 - **R16.7 Unit order and grammar placement follow the teacher review** (REVIEW.md): ≈ A2 counts before dates and time
   expressions, pronoun cases first; ≈ B1 starts with the plural cases and goes polite бы → е́сли бы → что́бы. A unit
   that gets overflow words is titled for what it holds (a2-nature "Animals, numbers and more").
-- **R16.8 Contract 242 for now** (develop is at 241; the orchestrator renumbers at merge, after #798, #803, #805, #813
-  and #816, which hold 242–246).
+- **R16.8 Contract 243 for now** (develop is at 242; the orchestrator renumbers at merge, after #803, #805, #813
+  and #816, which hold 243–246).
 
 ## 9. Owner answers (2026-12-20)
 
