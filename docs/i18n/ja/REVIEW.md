@@ -24,6 +24,13 @@ localiser from Tokyo who knows the terms of Japanese textbooks of Russian, R2 a 
 - OK from both: 男性, 女性, 中性, 活動体, 不活動体, 単数のみ, 複数のみ, 不変化, 不完了体, 完了体, 両体, 「完了体：」「不完了体：」 before the
   partner, the card marks 男, 女, 中, 複, 不完, 完, 「語形変化を表示」.
 
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese
+reviewer agents (R1 a localiser, R2 a teacher of foreign languages to Japanese adults; `claude -p --effort high`, no
+tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both: OK as
+drafted (three items with 、, not と, so 「単語と語義」 keeps the only と).
+
 ## リーダーのアクセント記号 (2026-12-21, #719)
 3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
 panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
