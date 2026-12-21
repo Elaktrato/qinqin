@@ -225,6 +225,7 @@
 	"entry.senses.hiddenShown": "所属词典在此工作区中已隐藏，但仍显示",
 	"entry.senses.mark.derog": "贬义",
 	"entry.senses.mark.sl": "俚语",
+	"entry.senses.mark.slur": "歧视用语",
 	"entry.senses.mark.vulg": "粗俗",
 	"entry.senses.noMeaning": "暂无{language}释义。",
 	"entry.senses.showHidden": "显示来自隐藏词典的 {count} 条",

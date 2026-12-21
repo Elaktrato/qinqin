@@ -2,7 +2,7 @@
 // readings, and an example sentence with the word blanked; the back is
 // the same content plus glosses grouped by dictionary, every dictionary
 // open in the person's order (#503), in the order of the sense display rule
-// (docs/contracts/senses: slang, vulgar and derogatory glosses last, folded
+// (docs/contracts/senses: vulgar and derogatory glosses last, folded
 // behind "more"). Building this separately from the page keeps the reveal
 // rules testable.
 
@@ -103,7 +103,7 @@ export interface VocabReading {
 	value: string;
 }
 
-/** One gloss on a card; mark: the slang, vulgar or derogatory mark of a sensitive gloss, else null. */
+/** One gloss on a card; mark: the vulgar or derogatory mark of a sensitive gloss, slang on a slang sense's, else null. */
 export interface VocabGloss {
 	text: string;
 	mark: SenseMark | null;
@@ -136,7 +136,7 @@ export interface VocabFace {
 export interface VocabBackFace extends VocabFace {
 	/** The glosses shown at once: every dictionary, in the person's order (#503). */
 	glosses: VocabGlossGroup[];
-	/** The folded slang, vulgar and derogatory ones, behind "Show n more meanings" (empty for most words). */
+	/** The folded vulgar and derogatory ones, behind "Show n more meanings" (empty for most words). */
 	folded: VocabGlossGroup[];
 }
 

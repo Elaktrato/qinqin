@@ -50,6 +50,9 @@ Round order (fixed): `workspaces`, `features`, `rows`, `cards`, `decks`, `deckSe
 - `more` is false exactly when no row of the round remains (the server looks ahead), so only a round
   without rows ends on an empty page. Then `next` is null and `cursor` is set: `until − 30 s`, so a row
   stamped before a slow commit comes next round (rows of the last 30 s may arrive twice: upsert by key).
+  A write that can run longer than that (an Anki import, a restore; `server/internal/writehold`, #806) holds its
+  start while it runs: a round that begins meanwhile sets its cursor 30 s before the start of the caller's oldest
+  such write instead, so those rows come next round too (and more rows arrive twice). The wire does not change.
 - A row rewritten during a round gets a stamp `>= until`: it is not shipped twice in one round and comes in
   the next one. A client that reads only from-scratch rounds and drops the cursor (the web study read) can
   therefore miss a row edited while its multi-page round runs, if the row's old stamp sorted onto a page not

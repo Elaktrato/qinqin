@@ -92,11 +92,15 @@ type searchGloss struct {
 }
 
 // searchHit is one element of GET /api/search: the entry's base fields,
-// why it matched ("written", "gloss", or a reading type), the first gloss
-// of each dictionary and the lowest level per scheme.
+// why it matched ("written", "gloss", or a reading type), the rude mark of a
+// meaning match, the first gloss of each dictionary and the lowest level per
+// scheme.
 type searchHit struct {
 	model.EntryBase
-	Source  string        `json:"source"`
+	Source string `json:"source"`
+	// Mark is "slur", "vulg" or "derog" on a gloss hit found only by rude meanings
+	// (#789: it ranks after the other gloss hits); absent otherwise.
+	Mark    string        `json:"mark,omitempty"`
 	Glosses []searchGloss `json:"glosses"`
 	Levels  []lookupLevel `json:"levels"`
 }

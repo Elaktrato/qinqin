@@ -1,14 +1,99 @@
 {
-  "version": 1,
+  "version": 2,
   "rule": "senses/display",
-  "explicitWords": ["fuck", "fucking", "fucked", "fucker", "cunt", "dick", "penis", "vagina", "testicles", "prostitute", "prostitutes", "prostitution", "whore", "whores", "slut", "sluts", "porn", "porno", "pornographic", "pornography", "lewd", "obscene", "masturbate", "masturbation"],
+  "explicitWords": ["fuck", "fucking", "fucked", "fucker", "cunt", "dick", "penis", "vagina", "testicles", "prostitute", "prostitutes", "prostitution", "whore", "whores", "slut", "sluts", "porn", "porno", "pornographic", "pornography", "lewd", "masturbate", "masturbation"],
   "vulgarCharacters": ["肏", "屄", "屌"],
+  "labelWords": {
+    "slur": ["slur", "ethnophaulism", "homophob", "racist", "diskriminierend", "rassistisch"],
+    "vulg": ["vulgar", "expletive", "obscen", "vulgär", "obszön", "ordinär"],
+    "derog": ["derog", "pejorativ", "offensive", "disparag", "contemptu", "insult", "abwertend", "beleidigend", "abschätzig", "verächtlich", "schimpfwort"],
+    "notLabels": ["vulgaris", "vulgare"],
+    "qualifiers": ["sometimes", "often", "can", "originally", "formerly", "occasionally", "manchmal", "oft", "teilweise", "ursprünglich", "mitunter"],
+    "negations": ["not", "non", "nicht", "kein", "keine"],
+    "diminutives": ["diminutive", "augmentative", "diminutiv", "augmentativ", "verkleinerungsform", "vergrößerungsform"],
+    "euphemisms": ["euphemis", "verhüllend"]
+  },
   "minorPrefixes": ["surname ", "japanese surname", "abbr. for", "abbr. of", "short for", "short name for", "variant of", "old variant of", "(old) variant of", "archaic variant of", "(archaic) variant of", "(old) contracted variant of", "euphemistic variant of", "erhua variant of", "see ", "also written", "used in", "(archaic)", "(old)", "(classical)", "old name for"],
   "minorTags": ["arch", "obs", "rare", "dated", "surname"],
+  "glossMarks": [
+    {"gloss": "(slang) threesome", "mark": null},
+    {"gloss": "(Internet slang) thank you (loanword)", "mark": null},
+    {"gloss": "(derog.) to be a good-for-nothing", "mark": "derog"},
+    {"gloss": "(Tw) (vulgar) what the hell?", "mark": "vulg"},
+    {"gloss": "(euphemism) to die; to pass away", "mark": null},
+    {"gloss": "fig. people from all trades (often derog.)", "mark": null},
+    {"gloss": "foreground in politics etc (sometimes derog.)", "mark": null},
+    {"gloss": "(idiom) (pejorative) as detestable as each other", "mark": "derog"},
+    {"gloss": "to worm one's way into being friends with sb (usually derogatory)", "mark": "derog"},
+    {"gloss": "to put forward plans and ideas (also derogatory)", "mark": "derog"},
+    {"gloss": "remarried lady (contemptuous term)", "mark": "derog"},
+    {"gloss": "public intellectual (sometimes used derogatorily)", "mark": null},
+    {"gloss": "turtle's egg (highly offensive when directed at sb)", "mark": "derog"},
+    {"gloss": "(mild insult) fool; idiot", "mark": "derog"},
+    {"gloss": "(vulgar, offensive) a person's repulsive appearance", "mark": "vulg"},
+    {"gloss": "(expletive) fucking", "mark": "vulg"},
+    {"gloss": "(rude) get out!; go away!; fuck off!", "mark": "vulg"},
+    {"gloss": "(taboo curse) damn it!", "mark": null},
+    {"gloss": "to avoid sth (as taboo)", "mark": null},
+    {"gloss": "(neologism) to fuck (euphemistic variant of 幹|干[gan4])", "mark": null},
+    {"gloss": "(Tw) (non-derogatory) to change considerably", "mark": null},
+    {"gloss": "(often used disparagingly) feel-good motivational story or quote", "mark": null},
+    {"gloss": "addict (esp. a heavy smoker or drug addict, often jocular or disparaging)", "mark": null},
+    {"gloss": "teacher (usually humorous, self-deprecating or derogatory)", "mark": "derog"},
+    {"gloss": "member of the same party or organization; (derog.) confederate; accomplice", "mark": null},
+    {"gloss": "not alone but in pairs (idiom, usually derog.); not a unique occurrence", "mark": null},
+    {"gloss": "notebook computer (diminutive)", "mark": null},
+    {"gloss": "chard (Beta vulgaris)", "mark": null},
+    {"gloss": "fennel (Foeniculum vulgare)", "mark": null},
+    {"gloss": "penis", "mark": "vulg"},
+    {"gloss": "prostitute", "mark": "vulg"},
+    {"gloss": "variant of 肏[cao4]", "mark": "vulg"},
+    {"gloss": "(vulgar, slang) to come, to cum", "mark": "vulg"},
+    {"gloss": "(vulgar, obscene) dick, cock, prick", "mark": "vulg"},
+    {"gloss": "(derogatory, ethnic slur) Russian (person), Muscovite", "mark": "slur"},
+    {"gloss": "(Brazil, derogatory) prostitute", "mark": "derog"},
+    {"gloss": "(Portugal) girl; young woman", "mark": null},
+    {"gloss": "(slang) money, dough", "mark": null},
+    {"gloss": "(vulgär) Arsch, Hintern", "mark": "vulg"},
+    {"gloss": "(umgangssprachlich, vulgär) kommen (einen Orgasmus haben)", "mark": "vulg"},
+    {"gloss": "(Brasilien, abwertend) Prostituierte", "mark": "derog"},
+    {"gloss": "(umgangssprachlich) Kohle", "mark": null},
+    {"gloss": "(salopp) schlafen", "mark": null},
+    {"gloss": "(salopp, abwertend) Polizist", "mark": "derog"},
+    {"gloss": "(derb) verrecken", "mark": null},
+    {"gloss": "(derb, vulgär) Maul", "mark": "vulg"},
+    {"gloss": "Hintern, (derb) Arsch", "mark": null},
+    {"gloss": "(coarse) to gobble, to scoff", "mark": null},
+    {"gloss": "(crude) to fuck", "mark": "vulg"},
+    {"gloss": "(pejorative, diminutive) little house", "mark": null},
+    {"gloss": "diminutive of дом (pejorative)", "mark": null},
+    {"gloss": "(diminutive, vulgar) little prick", "mark": "vulg"},
+    {"gloss": "(sometimes offensive) Gypsy", "mark": null},
+    {"gloss": "(sometimes a slur) gay man", "mark": "slur"},
+    {"gloss": "(not derogatory) woman", "mark": null},
+    {"gloss": "(nicht abwertend) Frau", "mark": null},
+    {"gloss": "(now offensive) Jew", "mark": "derog"},
+    {"gloss": "(mildly vulgar) damn!", "mark": "vulg"},
+    {"gloss": "(often humorous, derogatory) bookworm", "mark": "derog"},
+    {"gloss": "(homophobic slur) faggot", "mark": "slur"},
+    {"gloss": "(diskriminierend) Schwarzer", "mark": "slur"},
+    {"gloss": "(beleidigend) Penner", "mark": "derog"},
+    {"gloss": "(Schimpfwort) Mistkerl", "mark": "derog"},
+    {"gloss": "(ordinär) Weib", "mark": "vulg"},
+    {"gloss": "vulgar, coarse", "mark": null},
+    {"gloss": "obscene, indecent", "mark": null},
+    {"gloss": "insulting, offensive", "mark": null},
+    {"gloss": "(verhüllend) entschlafen", "mark": null},
+    {"gloss": "whore", "tags": ["derog"], "mark": "derog"},
+    {"gloss": "crude joke", "tags": ["vulg"], "mark": "vulg"},
+    {"gloss": "lol", "tags": ["net-sl"], "mark": null},
+    {"gloss": "to do it (have sex)", "tags": ["euph"], "mark": null},
+    {"gloss": "penis", "tags": ["euph"], "mark": null}
+  ],
   "cases": [
     {
-      "name": "鸡: the slang gloss of the everyday line folds, the variant line comes before it",
-      "note": "CC-CEDICT 雞 鸡 [ji1] and 鷄 鸡 [ji1]: one sense per line; the marked gloss leaves its line as a unit of its own, last and folded. \"(slang)\" marks it sl, the explicit word \"prostitute\" vulg; the strongest wins.",
+      "name": "鸡: the vulgar gloss of the everyday line folds, the variant line comes before it",
+      "note": "CC-CEDICT 雞 鸡 [ji1] and 鷄 鸡 [ji1]: one sense per line; the marked gloss leaves its line as a unit of its own, last and folded. \"(slang)\" alone would leave it in place; the explicit word \"prostitute\" marks it vulg.",
       "senses": [
         {"tags": [], "glosses": ["fowl", "chicken", "CL:隻|只[zhi1]", "(slang) prostitute"]},
         {"tags": [], "glosses": ["variant of 雞|鸡[ji1]"]}
@@ -21,7 +106,7 @@
       "gloss": "fowl"
     },
     {
-      "name": "鸭子: (slang) male prostitute folds",
+      "name": "鸭子: (slang) male prostitute folds: the explicit word, not the slang label",
       "senses": [
         {"tags": [], "glosses": ["duck (CL:隻|只[zhi1])", "(slang) male prostitute"]}
       ],
@@ -59,13 +144,13 @@
       "gloss": "grass"
     },
     {
-      "name": "干 gàn: the marked glosses leave together, the strongest mark wins, the unmarked rest keeps its order",
+      "name": "干 gàn: the vulgar gloss leaves, the slang gloss keeps its place with its label",
       "senses": [
         {"tags": [], "glosses": ["tree trunk", "main part of sth", "to manage", "to work", "to do", "capable", "cadre", "to kill (slang)", "to fuck (vulgar)", "(coll.) pissed off", "annoyed"]}
       ],
       "units": [
-        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["tree trunk", "main part of sth", "to manage", "to work", "to do", "capable", "cadre", "(coll.) pissed off", "annoyed"]},
-        {"sense": 0, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["to kill (slang)", "to fuck (vulgar)"]}
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["tree trunk", "main part of sth", "to manage", "to work", "to do", "capable", "cadre", "to kill (slang)", "(coll.) pissed off", "annoyed"]},
+        {"sense": 0, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["to fuck (vulgar)"]}
       ],
       "gloss": "tree trunk"
     },
@@ -82,24 +167,23 @@
       "gloss": "bird"
     },
     {
-      "name": "沙发: Internet slang is slang",
+      "name": "沙发: an Internet slang gloss keeps its place (owner, 2026-12-21: common slang is a normal meaning)",
       "senses": [
         {"tags": [], "glosses": ["(loanword) sofa (CL:條|条[tiao2],張|张[zhang1])", "(Internet slang) first reply to a forum post"]}
       ],
       "units": [
-        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["(loanword) sofa (CL:條|条[tiao2],張|张[zhang1])"]},
-        {"sense": 0, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(Internet slang) first reply to a forum post"]}
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["(loanword) sofa (CL:條|条[tiao2],張|张[zhang1])", "(Internet slang) first reply to a forum post"]}
       ],
       "gloss": "(loanword) sofa (CL:條|条[tiao2],張|张[zhang1])"
     },
     {
-      "name": "前台: a derog. note inside a longer note counts",
+      "name": "前台: a qualified label (\"sometimes derog.\") is no rude label; the gloss keeps its place with it (#789)",
+      "note": "The teachers' review and its adjudication (#789): \"sometimes\", \"often\", \"originally\" … before a vulgar or derogatory label word in its item of the note make it none; before #789 this gloss folded.",
       "senses": [
         {"tags": [], "glosses": ["stage", "proscenium", "foreground in politics etc (sometimes derog.)", "front desk", "reception desk", "(computing) front-end", "foreground"]}
       ],
       "units": [
-        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["stage", "proscenium", "front desk", "reception desk", "(computing) front-end", "foreground"]},
-        {"sense": 0, "class": "sensitive", "mark": "derog", "folded": true, "glosses": ["foreground in politics etc (sometimes derog.)"]}
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["stage", "proscenium", "foreground in politics etc (sometimes derog.)", "front desk", "reception desk", "(computing) front-end", "foreground"]}
       ],
       "gloss": "stage"
     },
@@ -164,7 +248,7 @@
       "gloss": "dog (Canis (lupus) familiaris)"
     },
     {
-      "name": "猫: a JMdict sl sense folds",
+      "name": "猫: a JMdict sl sense keeps its place, marked sl, unfolded",
       "senses": [
         {"tags": [], "glosses": ["cat (esp. the domestic cat, Felis catus)", "feline"]},
         {"tags": [], "glosses": ["shamisen"]},
@@ -173,23 +257,23 @@
       "units": [
         {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["cat (esp. the domestic cat, Felis catus)", "feline"]},
         {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["shamisen"]},
-        {"sense": 2, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["bottom (submissive partner of a homosexual relationship)"]}
+        {"sense": 2, "class": "everyday", "mark": "sl", "folded": false, "glosses": ["bottom (submissive partner of a homosexual relationship)"]}
       ],
       "gloss": "cat (esp. the domestic cat, Felis catus)"
     },
     {
-      "name": "JMdict vulg, net-sl and m-sl tags; vulg is stronger than sl",
+      "name": "JMdict net-sl and m-sl tags mark sl in place; a vulg tag folds the sense whatever its sl tag",
       "senses": [
         {"tags": ["net-sl"], "glosses": ["lol"]},
         {"tags": [], "glosses": ["laughter"]},
         {"tags": ["m-sl", "vulg"], "glosses": ["crude joke"]}
       ],
       "units": [
+        {"sense": 0, "class": "everyday", "mark": "sl", "folded": false, "glosses": ["lol"]},
         {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["laughter"]},
-        {"sense": 0, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["lol"]},
         {"sense": 2, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["crude joke"]}
       ],
-      "gloss": "laughter"
+      "gloss": "lol"
     },
     {
       "name": "外人: sens (a term some find impolite) is not a mark; the arch sense is minor",
@@ -207,11 +291,11 @@
     {
       "name": "marks are found whatever the case",
       "senses": [
-        {"tags": [], "glosses": ["Yellow", "PORNOGRAPHIC film", "(Slang) idiot"]}
+        {"tags": [], "glosses": ["Yellow", "PORNOGRAPHIC film", "(Slang) idiot", "(VULGÄR) Idiot"]}
       ],
       "units": [
-        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["Yellow"]},
-        {"sense": 0, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["PORNOGRAPHIC film", "(Slang) idiot"]}
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["Yellow", "(Slang) idiot"]},
+        {"sense": 0, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["PORNOGRAPHIC film", "(VULGÄR) Idiot"]}
       ],
       "gloss": "Yellow"
     },
@@ -470,18 +554,16 @@
       "gloss": "to meet"
     },
     {
-      "name": "a short sense's marked gloss is sensitive; a short unit sorts with the everyday ones, minor after, sensitive last (#373, #503)",
+      "name": "a short sense's slang gloss stays in its unit; a short unit sorts with the everyday ones, minor after (#373, #503)",
       "senses": [
         {"tags": ["arch"], "glosses": ["old meaning"]},
         {"tags": [], "glosses": ["first", "(slang) second"]},
         {"tags": ["short"], "glosses": ["cool", "(slang) awesome"]}
       ],
       "units": [
-        {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["first"]},
-        {"sense": 2, "class": "short", "mark": null, "folded": false, "glosses": ["cool"]},
-        {"sense": 0, "class": "minor", "mark": null, "folded": false, "glosses": ["old meaning"]},
-        {"sense": 1, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) second"]},
-        {"sense": 2, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) awesome"]}
+        {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["first", "(slang) second"]},
+        {"sense": 2, "class": "short", "mark": null, "folded": false, "glosses": ["cool", "(slang) awesome"]},
+        {"sense": 0, "class": "minor", "mark": null, "folded": false, "glosses": ["old meaning"]}
       ],
       "gloss": "cool"
     },
@@ -537,10 +619,9 @@
         {"dictionaryId": 2, "tags": [], "glosses": ["c"]}
       ],
       "units": [
-        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["a"]},
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["a", "(slang) a2"]},
         {"sense": 3, "class": "everyday", "mark": null, "folded": false, "glosses": ["c"]},
         {"sense": 2, "class": "everyday", "mark": null, "folded": false, "glosses": ["b2"]},
-        {"sense": 0, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) a2"]},
         {"sense": 1, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(vulgar) b"]}
       ],
       "gloss": "a"
@@ -562,13 +643,111 @@
       "name": "a short sense with only marked glosses gives no short unit: the usual rule (#373)",
       "senses": [
         {"tags": [], "glosses": ["water"]},
-        {"tags": ["short"], "glosses": ["(slang) booze"]}
+        {"tags": ["short"], "glosses": ["(vulgar) piss"]}
       ],
       "units": [
         {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["water"]},
-        {"sense": 1, "class": "sensitive", "mark": "sl", "folded": true, "glosses": ["(slang) booze"]}
+        {"sense": 1, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(vulgar) piss"]}
       ],
       "gloss": "water"
+    },
+    {
+      "name": "кончать (enwiktionary-ru-en): an English Wiktionary label naming vulgar and slang folds as vulgar",
+      "note": "#783: the meaning packs keep Wiktionary's label in front of a coarse sense and put that sense last.",
+      "senses": [
+        {"tags": ["reading:конча́ть"], "glosses": ["to finish, to end"]},
+        {"tags": ["reading:конча́ть"], "glosses": ["(vulgar, slang) to come, to cum"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["to finish, to end"]},
+        {"sense": 1, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(vulgar, slang) to come, to cum"]}
+      ],
+      "gloss": "to finish, to end"
+    },
+    {
+      "name": "кончать (dewiktionary-ru-de): a German label vulgär folds",
+      "senses": [
+        {"tags": [], "glosses": ["beenden, aufhören"]},
+        {"tags": [], "glosses": ["(vulgär) kommen (einen Orgasmus haben)"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["beenden, aufhören"]},
+        {"sense": 1, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(vulgär) kommen (einen Orgasmus haben)"]}
+      ],
+      "gloss": "beenden, aufhören"
+    },
+    {
+      "name": "German labels: obszön is vulgar; abwertend, pejorativ, beleidigend, abschätzig, verächtlich and Schimpfwort derogatory; umgangssprachlich, salopp, derb and Slang stay in place",
+      "note": "Duden's register scale: gehoben, (neutral), umgangssprachlich, salopp, derb, vulgär. salopp and derb are register labels, not rude ones (the adjudicated review, #789: derb is coarse, as English Wiktionary's \"colloquial\" for the same Russian senses: жрать, сдохнуть); beside a rude label the gloss folds (\"(salopp, abwertend)\").",
+      "senses": [
+        {"tags": [], "glosses": ["(umgangssprachlich) Kohle", "(Slang) Knete", "(salopp) Moneten", "(derb) Fresse"]},
+        {"tags": [], "glosses": ["(salopp, abwertend) Bulle"]},
+        {"tags": [], "glosses": ["Mann", "(pejorativ) Kerl", "(beleidigend) Penner", "(abschätzig) Typ", "(verächtlich) Pack", "(Schimpfwort) Mistkerl"]},
+        {"tags": [], "glosses": ["(umgangssprachlich, obszön) Schwanz"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["(umgangssprachlich) Kohle", "(Slang) Knete", "(salopp) Moneten", "(derb) Fresse"]},
+        {"sense": 2, "class": "everyday", "mark": null, "folded": false, "glosses": ["Mann"]},
+        {"sense": 1, "class": "sensitive", "mark": "derog", "folded": true, "glosses": ["(salopp, abwertend) Bulle"]},
+        {"sense": 2, "class": "sensitive", "mark": "derog", "folded": true, "glosses": ["(pejorativ) Kerl", "(beleidigend) Penner", "(abschätzig) Typ", "(verächtlich) Pack", "(Schimpfwort) Mistkerl"]},
+        {"sense": 3, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(umgangssprachlich, obszön) Schwanz"]}
+      ],
+      "gloss": "(umgangssprachlich) Kohle"
+    },
+    {
+      "name": "obscene and slur alone (a slur is marked slur, the strongest); a label word counts only at the start of a word of the note",
+      "note": "\"(obscene)\" and \"(ethnic slur)\" on their own are marked; \"(inoffensive)\" is not: a label word counts only where a word of the note starts with it.",
+      "senses": [
+        {"tags": [], "glosses": ["(obscene) to screw"]},
+        {"tags": [], "glosses": ["(ethnic slur) Russian (person)"]},
+        {"tags": [], "glosses": ["(inoffensive) mild"]}
+      ],
+      "units": [
+        {"sense": 2, "class": "everyday", "mark": null, "folded": false, "glosses": ["(inoffensive) mild"]},
+        {"sense": 0, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(obscene) to screw"]},
+        {"sense": 1, "class": "sensitive", "mark": "slur", "folded": true, "glosses": ["(ethnic slur) Russian (person)"]}
+      ],
+      "gloss": "(inoffensive) mild"
+    },
+    {
+      "name": "москаль: a word whose only meaning is a slur shows it, marked slur, unfolded",
+      "senses": [
+        {"tags": ["reading:моска́ль"], "glosses": []},
+        {"tags": ["reading:моска́ль"], "glosses": ["(derogatory, ethnic slur) Russian (person), Muscovite"]}
+      ],
+      "units": [
+        {"sense": 1, "class": "sensitive", "mark": "slur", "folded": false, "glosses": ["(derogatory, ethnic slur) Russian (person), Muscovite"]}
+      ],
+      "gloss": "(derogatory, ethnic slur) Russian (person), Muscovite"
+    },
+    {
+      "name": "rapariga (pt): the Portuguese packs' labels, English and German, beside a country label",
+      "note": "#779: enwiktionary-pt-en and dewiktionary-pt-de keep Wiktionary's labels as written (\"(Brazil, derogatory)\", \"(Brasilien, abwertend)\"). A label decides over the explicit words (#789), so the English sense is derog like the German one, not vulg by \"prostitute\".",
+      "senses": [
+        {"dictionaryId": 1, "tags": [], "glosses": ["(Portugal) girl; young woman"]},
+        {"dictionaryId": 1, "tags": [], "glosses": ["(Brazil, derogatory) prostitute"]},
+        {"dictionaryId": 2, "tags": [], "glosses": ["Mädchen"]},
+        {"dictionaryId": 2, "tags": [], "glosses": ["(Brasilien, abwertend) Prostituierte"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["(Portugal) girl; young woman"]},
+        {"sense": 2, "class": "everyday", "mark": null, "folded": false, "glosses": ["Mädchen"]},
+        {"sense": 1, "class": "sensitive", "mark": "derog", "folded": true, "glosses": ["(Brazil, derogatory) prostitute"]},
+        {"sense": 3, "class": "sensitive", "mark": "derog", "folded": true, "glosses": ["(Brasilien, abwertend) Prostituierte"]}
+      ],
+      "gloss": "(Portugal) girl; young woman"
+    },
+    {
+      "name": "бабки: a slang sense keeps its place and can be the one gloss (owner, 2026-12-21)",
+      "senses": [
+        {"tags": [], "glosses": ["(slang) money, dough"]},
+        {"tags": [], "glosses": ["grandmothers"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["(slang) money, dough"]},
+        {"sense": 1, "class": "everyday", "mark": null, "folded": false, "glosses": ["grandmothers"]}
+      ],
+      "gloss": "(slang) money, dough"
     },
     {
       "name": "no senses",
