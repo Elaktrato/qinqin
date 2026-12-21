@@ -87,6 +87,7 @@ func (s *dictAPI) routes() []route {
 		{"GET /api/frequency-packs", s.handleListFrequencyPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/component-packs", s.handleListComponentPacks, accPublic, nil, tokReadGlobal, ownServer},
 		{"GET /api/lemma-packs", s.handleListLemmaPacks, accPublic, nil, tokReadGlobal, ownServer},
+		{"GET /api/lemma-forms/others", s.handleLemmaFormOthers, accUser, nil, noTok, ownServer},
 		{"GET /api/origin-packs", s.handleListOriginPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/glyph-form-packs", s.handleListGlyphFormPacks, accPublic, nil, noTok, ownServer},
 		{"GET /api/pitch-packs", s.handleListPitchPacks, accPublic, nil, noTok, ownServer},

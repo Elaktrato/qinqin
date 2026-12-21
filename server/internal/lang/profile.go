@@ -52,6 +52,12 @@ type Profile struct {
 	// False for Portuguese (#735), whose hyphenated words and clitics are
 	// read otherwise (Portuguese plan P3).
 	Compounds bool `json:"compounds"`
+	// Clitics are the object pronouns a clitic rule can take off a verb
+	// joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo,
+	// dar-lhe-ei), each with the part of speech of its dictionary entry: a
+	// lookup of such a word lists, after the verb, the pronoun each rule's
+	// reason names (lookup cliticProbes). Empty elsewhere.
+	Clitics map[string]string `json:"clitics"`
 }
 
 // The foldings of a profile (#709, docs/contracts/languages/stress.json).
@@ -103,20 +109,25 @@ var (
 	allPractice = []string{"decks", "levels", "characterMap"}
 	plainKinds  = []string{"vocab", "sentence", "reverse", "cloze", "read", "listening", "dictation", "speaking"}
 	noFolding   = []string{}
+	noClitics   = map[string]string{}
+	// ptClitics are the European Portuguese object pronouns a clitic rule
+	// names (o for -lo and -no too), and two of them joined (mo, lho:
+	// contractions in the dictionary).
+	ptClitics = map[string]string{"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"}
 )
 
 // Profiles are the profiles in the fixture's order; the fallback is last.
 var Profiles = []Profile{
 	{Code: "zh", Script: ScriptHan, Readings: []string{"pinyin"}, Romanisations: []string{"pinyin", "bopomofo"}, Segmentation: "dictionary", Tones: true, Strokes: true, Variants: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true},
+		CardKinds: []string{"vocab", "sentence", "writing", "tone", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"bopomofo"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, Clitics: noClitics},
 	{Code: "ja", Script: ScriptHan, Readings: []string{"kana"}, Romanisations: []string{"romaji"}, Segmentation: "dictionary", Kana: true,
-		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true},
-	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true},
-	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true},
-	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true},
-	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo}, Compounds: true},
-	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}},
-	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true},
+		CardKinds: []string{"vocab", "sentence", "writing", "reverse", "cloze", "read", "listening", "dictation", "speaking"}, PracticeModes: allPractice, WritingSystems: []string{"hiragana", "katakana"}, Folding: noFolding, WordCounts: true, Translation: true, Compounds: true, Clitics: noClitics},
+	{Code: "es", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, Clitics: noClitics},
+	{Code: "de", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldUmlauts}, GenderAid: GenderArticle, WordCounts: true, Translation: true, Compounds: true, Clitics: noClitics},
+	{Code: "ko", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"hangul"}, Folding: noFolding, Compounds: true, Clitics: noClitics},
+	{Code: "ru", Script: ScriptOther, Readings: []string{ReadingStress}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{"cyrillic"}, Folding: []string{FoldStress, FoldYo}, Compounds: true, Clitics: noClitics},
+	{Code: "pt", Script: ScriptLatin, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: []string{FoldDiacritics, FoldAO1990}, Clitics: ptClitics},
+	{Code: "*", Script: ScriptOther, Readings: []string{}, Romanisations: []string{}, Segmentation: "spaces", CardKinds: plainKinds, PracticeModes: []string{"decks", "levels"}, WritingSystems: []string{}, Folding: noFolding, Compounds: true, Clitics: noClitics},
 }
 
 // ProfileOf resolves a code by its primary subtag, case-insensitive

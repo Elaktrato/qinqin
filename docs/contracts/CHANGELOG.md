@@ -5,6 +5,28 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese word forms and clitics (contract 243)
+
+- **Portuguese form index** (`lemma/README.md`, "Portuguese grammemes", #741): the pack `pt-forms` (type `lemma-forms`)
+  with the project's grammemes (`pret`, `imperf`, `plupf`, `cond`, `subj`, `neg`, `PINF`, `GER`, `PCP`, `dimin`, `augm`,
+  `CNTR`) and their labels; `CNTR` marks a contraction's part (do: de, o), which a lookup lists after the word's own
+  entries. New fixture `lemma/pt-forms.json`.
+- **Portuguese clitics** (`lemma/README.md`, "Portuguese clitics"): the bundled rule table `pt-lemma`
+  (`plugins/data/pt-lemma/rules.json`); a rule's candidate of the whole word is also looked up through the form index
+  (chama-se → chama → chamar), and the pronouns the rules' reasons name become part entries after the verb, in the
+  order they stand in the word. Ranking key **parts last** after matched length, parts in their probes' order; a part
+  alone is no result.
+- **Profiles** (`languages/profiles.json`): a new member `clitics` (pronoun → part of speech of its entry; Portuguese
+  only, `{}` elsewhere). A language whose profile reads no compounds probes only the whole word ("Alphabetic
+  languages").
+- **Typed answers** (`cards/typed-answers.json`): the form index joins `others` through the new route
+  `GET /api/lemma-forms/others` (`{others, known}`: every other form of the answer's own word; forms of words among the
+  5,000 most frequent of a decontaminated frequency pack, none yet; whether the answer written as one word is a form);
+  the optional accents fôrma and dêmos work as -ámos, also before a hyphen (sentámo-nos); a new slip `hyphen` (the
+  answer with hyphens and spaces ignored: cor de rosa for cor-de-rosa); spellings with the hyphens the 1990 agreement
+  dropped are older spellings (`languages/diacritics.json` `currentSpellings`: fim-de-semana, hei-de, auto-estrada,
+  contra-regra, pára-quedas).
+
 ## The IPA face (contract 242)
 
 - **Font packs** (`fonts/README.md`, "The IPA face"; fixtures `faces-valid.json`, `faces-invalid.json`): a new face `ipa`

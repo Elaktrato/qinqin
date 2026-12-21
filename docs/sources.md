@@ -909,8 +909,8 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese words** (`pt-words`) | language-only (`-`) | One entry per Portuguese word: the European (AO1990) headword, part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Portugal (reading type `ipa`), the attrs `variety` (PT, BR, pre1990) and `spelling` (another spelling's pt-PT headword) | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Portuguese/`) and German Wiktionary (`kaikki.org/dewiktionary/Portugiesisch/`) | P2 #736 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-pt-en`) | pt→en (`-`) | The English meanings of the `pt-words` words, Portugal's and common senses first, Brazil-only ones last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary | P2 #736 |
 | **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
-| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
-| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
+| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes): the conjugation and declension tables of `pt-words` (both Wiktionaries), English Wiktionary's pages of inflected forms and diminutives, the parts of each contraction; the past participle's feminine and plural written by the builder | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 (built by `portuguesepacks build`, see below) |
+| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 (bundled: `plugins/data/pt-lemma`; reviewed by agents acting as native European Portuguese teachers, `REVIEW.md`) |
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
 | **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
@@ -962,12 +962,26 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
 - **What the build does.** It adds each listed form's count to every `pt-words` word it is a form of (headword or a form
   of its tables); a spelling from before the 1990 agreement counts for today's word (`lang.CurrentSpellings`: óptimo,
   acção; and `spellings.tsv` for the dropped accents and hyphens: pára, vêem, hei-de); a verb with clitic pronouns counts
-  for the verb (deixa-me, fazê-lo, dar-lhe-ei) until `pt-forms`/`pt-lemma` (P3) exist. Names, subtitle noise and the
+  for the verb (deixa-me, fazê-lo, dar-lhe-ei) as the `pt-lemma` clitic rules read it, and with `--forms` every form of
+  the `pt-forms` index counts too (P3, #741). Names, subtitle noise and the
   strongest obscenities take no count (`stoplist.tsv`), and Brazilian-only words the dictionary does not yet mark take
   none either (`brazilian.tsv`); words `pt-words` marks Brazilian keep their rank, and the Top decks skip them (contract
   `frequency/starter-variety.json`). The list is never edited; the counts are in each build's `REPORT-frequency.md`.
 - **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
   Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
+
+**Built: `pt-forms` (P3, #741), and the bundled `pt-lemma`**
+
+- **`pt-forms`** is written by the same `portuguesepacks build`, from what pt-words holds and the same extract: every
+  form of pt-words' conjugation, grammar and comparison tables with its lemma, part of speech and the project's
+  grammemes (`docs/contracts/lemma/README.md`, "Portuguese grammemes"), the feminine and plural of each past participle
+  (written by the builder from the masculine singular: *falado* gives *falada*, *falados*, *faladas*), the parts of each
+  contraction (*do*: *de* + *o*, from the grammar's `parts`), and English Wiktionary's pages of an inflected form, which
+  make no entry of pt-words (*minha*: feminine singular of *meu*; *casinha*: diminutive of *casa*). CC BY-SA 4.0 like
+  its sources; the counts are in `REPORT.md` ("pt-forms"). It is a remote pack once pinned.
+- **`pt-lemma`** (`plugins/data/pt-lemma`, bundled, CC BY 4.0, "qinqin contributors") is the clitic rule table qinqin
+  writes (`server/tools/portuguesepacks/clitics.go`): no third-party text. Reviewed by agents acting as native European
+  Portuguese teachers (`plugins/data/pt-lemma/REVIEW.md`), not yet by a person.
 
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the

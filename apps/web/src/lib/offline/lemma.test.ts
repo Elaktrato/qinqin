@@ -4,6 +4,8 @@ import budget from '../../../../../docs/contracts/lemma/budget.json';
 import deinflect from '../../../../../docs/contracts/lemma/deinflect.json';
 import parse from '../../../../../docs/contracts/lemma/parse.json';
 import jaRules from '../../../../../docs/contracts/lemma/ja.rules.json?raw';
+import ptForms from '../../../../../docs/contracts/lemma/pt-forms.json';
+import ptRules from '../../../../../plugins/data/pt-lemma/rules.json?raw';
 import { LemmaTable, MAX_WORK, Work, inScript } from './lemma';
 
 describe('docs/contracts/lemma/parse.json (LemmaTable.parse = lemma.Parse)', () => {
@@ -49,6 +51,17 @@ describe('docs/contracts/lemma/budget.json (deinflectBudget = lemma.DeinflectBud
 				c.surface,
 				c.budget || MAX_WORK
 			);
+			expect({ work, forms: candidates.map((x) => x.form) }).toEqual({ work: c.work, forms: c.forms });
+		});
+	}
+});
+
+describe('docs/contracts/lemma/pt-forms.json budget (the pt-lemma clitic rules, #741)', () => {
+	// A device that keeps the pt-lemma package runs the same table: the same candidates for the same work.
+	const table = LemmaTable.parse(ptRules);
+	for (const c of ptForms.budget as { surface: string; work: number; forms: string[] }[]) {
+		it(c.surface, () => {
+			const { candidates, work } = table.deinflectBudget(c.surface, MAX_WORK);
 			expect({ work, forms: candidates.map((x) => x.form) }).toEqual({ work: c.work, forms: c.forms });
 		});
 	}

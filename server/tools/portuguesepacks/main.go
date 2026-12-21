@@ -12,9 +12,19 @@
 //     homograph), with the IPA of Portugal (reading type ipa), the attrs grammar (gender, plural and feminine forms),
 //     conjugation and comparison (docs/contracts/inflection/), and variety (PT, BR, pre1990) and spelling (the pt-PT
 //     headword of another spelling): the headword is the European spelling (AO1990 as Portugal applies it);
+//
 //   - enwiktionary-pt-en and dewiktionary-pt-de: one meaning pack per language pair (format glosses-json), keyed to
 //     pt-words, the senses of Portugal and of both countries first, Brazil-only ones last and labelled;
+//
+//   - pt-forms (#741): the form index (format forms-tsv) of pt-words' tables: every conjugated, plural and feminine
+//     form with its lemma and grammemes, and the parts of each contraction;
+//
 //   - REPORT.md: the counts; review-sample.tsv: the teacher review's sample.
+//
+//     go run ./tools/portuguesepacks clitic-rules [--out ../plugins/data/pt-lemma/rules.json]
+//
+// clitic-rules writes the clitic rule table of the pt-lemma pack (#741, clitics.go): the rules that lead chama-se,
+// fazê-lo and dar-lhe-ei back to their verb form.
 //
 // The teacher review's fixes are read from variety-overrides.tsv (REVIEW.md); the extracts are never edited. The
 // upstream servers are not reachable from every sandbox: the portuguese-packs workflow downloads the extracts, records
@@ -37,14 +47,28 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N]`
+  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N]
+  go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
-	if cmd != "build" {
+	switch cmd {
+	case "build":
+	case "clitic-rules":
+		fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
+		fs.SetOutput(out)
+		path := fs.String("out", "../plugins/data/pt-lemma/rules.json", "the rule table to write")
+		if err := fs.Parse(rest); err != nil {
+			return err
+		}
+		if fs.NArg() > 0 {
+			return fmt.Errorf("clitic-rules takes no arguments, only flags\n%s", usage)
+		}
+		return writeCliticRules(*path)
+	default:
 		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
 	}
 	fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
