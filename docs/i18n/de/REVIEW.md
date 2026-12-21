@@ -7,6 +7,17 @@ native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of R
 high`, no tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both:
 OK as drafted (names uninflected after „von“).
 
+## Betonungszeichen im Reader (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-German reviewer agents (R1 a localiser from Munich, R2 a teacher of Russian at a Volkshochschule in
+Hamburg; `claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` „Automatisch (Betonungszeichen bekannter Wörter ausblenden)“ for the draft „… (Zeichen bekannter
+  Wörter ausblenden)“: „Zeichen“ alone reads as characters or punctuation. The English now says "stress marks" too.
+- OK from both: `stress` „Betonungszeichen“ (the textbook term) and `hideStress` „Betonungszeichen von Wörtern mit einem
+  Gedächtniswert ab {score} ausblenden.“ (as `hideReadings`).
+
 ## Portuguese conjugation tables and the German meaning pack's lines (2026-12-20, #736)
 14 keys (`entry.inflection.*`: the captions of a Portuguese verb's tables, `tense.presentPt`, `tense.preterite`,
 `tense.imperfect`, `tense.pluperfect`, `tense.futurePt`, `tense.conditional`, `tense.presentSubjunctive`,

@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "dictation/check",
- "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check; saved (optional, default none) is the item's entryIds. language (optional, default none) is the workspace language: in German a word is also heard typed with ae oe ue ss for ä ö ü ß.",
+ "note": "Checking a sentence dictation (README.md): matches are POST /api/segment matches with code-point offsets; expect is the check; saved (optional, default none) is the item's entryIds. language (optional, default none) is the workspace language: in German a word is also heard typed with ae oe ue ss for ä ö ü ß. In Russian (#719; the profile folds stress and yo) stress marks a learner types (U+0301, U+0300) are ignored, and е is heard for ё.",
  "hardShare": 0.8,
  "cases": [
   {
@@ -2386,6 +2386,212 @@
     "grade": 1,
     "missedEntries": [
      2
+    ]
+   }
+  },
+  {
+   "name": "Russian: stress marks typed are ignored, and е is heard for ё",
+   "language": "ru",
+   "text": "Я читаю книгу о ёжике.",
+   "matches": [
+    {
+     "surface": "Я",
+     "start": 0,
+     "end": 1,
+     "lemma": "я",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "читаю",
+     "start": 2,
+     "end": 7,
+     "lemma": "читать",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "книгу",
+     "start": 8,
+     "end": 13,
+     "lemma": "книга",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "о",
+     "start": 14,
+     "end": 15,
+     "lemma": "о",
+     "reason": "",
+     "entries": [
+      {
+       "id": 4,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "ёжике",
+     "start": 16,
+     "end": 21,
+     "lemma": "ёжик",
+     "reason": "",
+     "entries": [
+      {
+       "id": 5,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "я чита́ю кни́гу о́ ежике",
+   "expect": {
+    "pieces": [
+     {
+      "text": "Я",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "читаю",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "книгу",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "о",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "ёжике",
+      "heard": true
+     },
+     {
+      "text": ".",
+      "heard": null
+     }
+    ],
+    "extra": "",
+    "extraTyped": "",
+    "heard": 17,
+    "total": 17,
+    "grade": 3,
+    "missedEntries": []
+   }
+  },
+  {
+   "name": "Russian: a word typed wrong is missed, its stress mark kept in what is shown as extra",
+   "language": "ru",
+   "text": "Я читаю книгу.",
+   "matches": [
+    {
+     "surface": "Я",
+     "start": 0,
+     "end": 1,
+     "lemma": "я",
+     "reason": "",
+     "entries": [
+      {
+       "id": 1,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "читаю",
+     "start": 2,
+     "end": 7,
+     "lemma": "читать",
+     "reason": "",
+     "entries": [
+      {
+       "id": 2,
+       "kind": "word"
+      }
+     ]
+    },
+    {
+     "surface": "книгу",
+     "start": 8,
+     "end": 13,
+     "lemma": "книга",
+     "reason": "",
+     "entries": [
+      {
+       "id": 3,
+       "kind": "word"
+      }
+     ]
+    }
+   ],
+   "answer": "я чита́ю кни́ги",
+   "expect": {
+    "pieces": [
+     {
+      "text": "Я",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "читаю",
+      "heard": true
+     },
+     {
+      "text": " ",
+      "heard": null
+     },
+     {
+      "text": "книгу",
+      "heard": false
+     },
+     {
+      "text": ".",
+      "heard": null
+     }
+    ],
+    "extra": "книги",
+    "extraTyped": "кни́ги",
+    "heard": 6,
+    "total": 11,
+    "grade": 1,
+    "missedEntries": [
+     3
     ]
    }
   }

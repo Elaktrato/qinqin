@@ -5,6 +5,8 @@ import { parseSenseRich, richGlossesFor, type RichInfo, type RichNode } from '#l
 import { formatNumber } from '#lib/i18n/format.ts';
 import type { LookupResult } from '#lib/api/types.ts';
 import { formatReading } from '#lib/languages/format.ts';
+import { hasInWordReadings } from '#lib/languages/profiles.ts';
+import { stressedSpellings, stressedVowels } from '#lib/languages/stress.ts';
 import { MARK_TAGS, scopeLabelKey, unitsOf } from '#lib/entry/entrySenses.ts';
 import { TAG_ANTONYM, TAG_READING, TAG_SHORT, type SenseMark } from '#lib/entry/senseDisplay.ts';
 import { SENSES_VISIBLE } from './showMore';
@@ -44,6 +46,33 @@ export function readingLine(r: LookupResult, lang: string, shows: (type: string)
 		byType.set(reading.type, [...(byType.get(reading.type) ?? []), reading.value]);
 	}
 	return [...byType].map(([type, values]) => formatReading(type, values.join(', '))).join(' · ');
+}
+
+/** What the popup shows of a Russian entry's stress (#719). */
+export interface PopupStress {
+	/** The headword's one stressed spelling, drawn in the word; null when it has none or several. */
+	head: string | null;
+	/** Several stressed spellings of the headword (variants, homographs in one entry): each shown, none drawn. */
+	spellings: string[];
+	/** An inflected match's stressed spellings, each with the forms it is (the lookup's `stressed`). */
+	forms: { text: string; reason: string }[];
+}
+
+/**
+ * popupStress: the stress of a result in a language whose reading is written in the word (Russian stress, #719);
+ * null in any other. A stressed form that does not spell the matched text is left out.
+ */
+export function popupStress(
+	r: Pick<LookupResult, 'term' | 'readings' | 'matched' | 'stressed'>,
+	lang: string
+): PopupStress | null {
+	if (!hasInWordReadings(lang)) return null;
+	const all = stressedSpellings(r.term, r.readings);
+	return {
+		head: all.length === 1 ? all[0] : null,
+		spellings: all.length > 1 ? all : [],
+		forms: (r.stressed ?? []).filter((f) => stressedVowels(r.matched, f.text) !== null)
+	};
 }
 
 // SEARCH_ONLY is JMdict's sK flag: a form kept for searching, never shown.

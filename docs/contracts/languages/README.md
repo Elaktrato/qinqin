@@ -10,7 +10,7 @@ without a profile gets the fallback (`code: "*"`).
 | Member | Meaning | Decides |
 | --- | --- | --- |
 | `script` | `han`, `latin` or `other` | web `usesHan`: the parts search and radical filter, the weekly characters learned, the han milestones; server: the character breakdown of a word (`entryCharacters`) and the journal's script check |
-| `readings` | the reading systems an entry carries (`pinyin`, `kana`; Russian `stress`, the stressed form written in the word, #709) | web `hasReadings` (the readings drawn over the text, not `stress`): the reader's Display tab (readings, ruby, fonts); the dictation card's sound readings; server: homophones, the AI examples' reading |
+| `readings` | the reading systems an entry carries (`pinyin`, `kana`; Russian `stress`, the stressed form written in the word, #709) | web `hasReadings` (the readings drawn over the text, not `stress`): the reader's ruby size and Han fonts; `hasInWordReadings` (`stress`, #719): the word drawn with its marks on every screen, the Reader's stress marks (readings default `always`), never a reading row or hint; the dictation card's sound readings; server: homophones, the AI examples' reading |
 | `segmentation` | `dictionary` (words found by lookup, no spaces) or `spaces` | the reader's word counts and Words tab, the word salad's tokens |
 | `tones` | tone practice exists | tone eligibility |
 | `strokes` | the stroke player has data | the entry page's stroke player |
@@ -43,7 +43,7 @@ kinds `vocab`, `sentence`, `reverse`, `cloze`, decks and levels. The Spanish dem
 | File | Rule | Decoded by |
 | --- | --- | --- |
 | `profiles.json` | the profiles and how a code resolves | `server/internal/lang/profile_test.go`, `apps/web/src/lib/languages/profiles.test.ts` |
-| `stress.json` | Russian stress marks (#709): `mark` (a source's apostrophe as U+0301, never on ё or a word of one vowel, two marks kept), `strip` (U+0301 and U+0300 on Cyrillic letters), `fold` (no marks, ё as е) | `server/internal/lang/stress_test.go`, `apps/web/src/lib/languages/stress.test.ts` |
+| `stress.json` | Russian stress marks (#709): `mark` (a source's apostrophe as U+0301, never on ё or a word of one vowel, two marks kept), `strip` (U+0301 and U+0300 on Cyrillic letters), `fold` (no marks, ё as е), `apply` (#719: a stressed spelling's marks written into the text as written, its case kept, ё and е apart; the code points marked) | `server/internal/lang/stress_test.go`, `apps/web/src/lib/languages/stress.test.ts` |
 | `diacritics.json` | Portuguese folding (#735): `strip` (acute, grave, circumflex, tilde, diaeresis and cedilla off a Latin letter), `formFold` (a written form's search key, empty outside a language that folds diacritics), `currentSpellings` (the current spellings of a spelling from before 1990: a silent c or p after a vowel and before c, ç or t dropped) | `server/internal/lang/diacritics_test.go`, `apps/web/src/lib/languages/diacritics.test.ts` |
 | `REVIEW.md` | the teacher review of the Portuguese matching rules (#735): what was applied, and what waits for which item | — |
 | `api.json` | `GET /api/languages`: every known language with `installed` and `kind` (#419) | `server/internal/api/contract_dictionary_test.go` (a live server), `apps/web/src/lib/api/languages.contract.test.ts` |
