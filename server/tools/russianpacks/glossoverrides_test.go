@@ -45,7 +45,7 @@ func TestGlossOverrides(t *testing.T) {
 		"согла́сный|adjective": {{"agree", "willing"}, {"consonantal"}},
 		"её|other":             {{"genitive of she"}, {"her", "hers"}},
 		"чува́к|noun":          {{"dude", "guy"}},
-		"име́ть|verb":          {{"haben"}}, // the emptied sense goes
+		"име́ть|verb":          {{"haben"}},       // the emptied sense goes
 		"нога́|noun":           {{"Bein", "Fuß"}}, // first puts the gloss first in its sense too
 	}
 	for k, w := range want {
