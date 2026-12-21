@@ -2109,6 +2109,40 @@ it draws the Russian school cursive (т like *m*, д like *g*, и like *u*, capi
 Cyrillic; Golos Text puts the mark between the two parts of ы; Bad Script draws т in print form
 and puts the mark beside the letter; Caveat misplaces it on capitals.
 
+## IPA font
+
+One face for IPA readings (the pronunciations of German, European Portuguese and every other
+language whose dictionary gives IPA; #739) comes as a **committed** font pack of type `font`
+under `plugins/data`, installed like the reading fonts (a fresh server seeds it; `qinqin serve`
+installs it when its id has no row yet). The interface font (Figtree) and Atkinson Hyperlegible
+have no IPA letters, and OpenDyslexic lacks some of them and the non-syllabic mark U+032F, so
+IPA readings are set in this face whatever the reading font. Unlike the reading fonts it is a
+**modified version**: the variable Noto Sans is subset to the code points of IPA transcriptions
+(`IPA_RANGES` in `scripts/prepare-font-pack.mjs`: Basic Latin, Latin-1, Latin Extended-A to -E,
+IPA Extensions, Spacing Modifier Letters, the combining diacritics and their supplement, the
+Phonetic Extensions, β θ χ, superscripts and the tone letters), its width axis fixed at normal
+(the weight axis kept, 100–900), and renamed `qinqin IPA`, as the OFL asks of a modified version
+(the plan's Ruling 3 for the hanzi packs; the original's copyright and licence entries kept).
+The script pins the SHA-256 and size of the TTF, of the WOFF2 it writes and of the `OFL.txt`
+(`node scripts/prepare-font-pack.mjs --source noto-sans-ipa --out plugins/data/noto-sans-ipa`);
+a test checks that the committed slice and `LICENSE` are the pinned files. The `OFL.txt` was read
+on 2026-12-21: the SIL Open Font License 1.1 text, with the copyright notice quoted below (rule j).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **qinqin IPA** (`noto-sans-ipa`) | IPA, Latin: one variable slice, weights 100–900 (Noto Sans version 2.015, 1,543 code points, 233,128 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/notosans/NotoSans[wdth,wght].ttf` at `7af0d90b4d53` (built from [notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic) `c4a321e123e4`) | SIL OFL 1.1, no Reserved Font Name (renamed all the same: the pack is a modified version, and "Noto" is a Google trademark); "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)" |
+
+Checked with HarfBuzz (`scripts/fonts/ipa.test.mjs`, from the committed WOFF2, regular and
+bold): every code point of IPA Extensions, Spacing Modifier Letters and Combining Diacritical
+Marks; ˈ high and ˌ low; the tilde over ɐ ɨ w j ʎ ə, the marks under ɐ̯ ɪ̯ n̩ l̩, two marks
+stacked above (ɐ̃́, ɛ̃̀) and one below with one above (ɐ̰̃, ʊ̯̃), each over its letter
+without touching it. Charis SIL 6.101 and Gentium Plus 6.101 (google/fonts at the same commit,
+SIL OFL 1.1 with the Reserved Font Names "Charis"/"Gentium" and "SIL") pass the same measure
+but are serif faces beside a sans interface and lack a few combining marks (Charis SIL
+U+0321–0322 and U+0340–0345, Gentium Plus U+0321–0322 and U+0340–0341); Noto Sans has them
+all and was chosen. Without the pack, a copy of Noto Sans, Charis SIL, Gentium
+Plus or Doulos SIL on the device is used, then the system sans font.
+
 ## Level packs
 
 A levels pack is a directory with a `manifest.json` (`"type": "levels"`, `language`,

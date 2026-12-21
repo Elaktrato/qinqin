@@ -1,0 +1,10 @@
+{
+  "id": "noto-sans-ipa",
+  "name": "qinqin IPA (Noto Sans, subset)",
+  "version": "2.015-q1",
+  "type": "font",
+  "license": "OFL-1.1",
+  "attribution": "Noto Sans by The Noto Project Authors (SIL OFL 1.1), https://github.com/notofonts/latin-greek-cyrillic; subset to the code points of IPA transcriptions, the wdth axis fixed at 100 and renamed qinqin IPA by qinqin. Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
+  "notice": "qinqin IPA is a modified version (subset to the letters, modifiers and marks of IPA transcriptions, the wdth axis fixed at 100, renamed) of Noto Sans by The Noto Project Authors, [github.com/notofonts/latin-greek-cyrillic](https://github.com/notofonts/latin-greek-cyrillic), as published in google/fonts ofl/notosans at commit 7af0d90b4d53, under the SIL Open Font License 1.1. As the licence asks of modified versions, the slice carries its own name; the original name is used here only to credit its authors. qinqin sets IPA readings (pronunciations) in it.",
+  "format": "font-slices"
+}
