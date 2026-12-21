@@ -26,7 +26,7 @@ example of this word, such as the name Том filed under том "volume": left 
 
 `review-ru.tsv`, which every build writes: every sentence either pack shows for the `reviewWords` (1,500) most frequent
 words. "Frequent" is how many of the filtered Tatoeba sentences are filed under the word (Tatoeba's own frequency);
-`ru-frequency` (R5a) can replace it once it is in `develop`. The plan's acceptance names the Starter words and the
+`ru-frequency` (R5a, merged since) can replace it in a later change. The plan's acceptance names the Starter words and the
 ≈ A1–A2 course words; neither exists yet, and they are among the most frequent words.
 
 ## Round 0 (2026-12-21): the fixture

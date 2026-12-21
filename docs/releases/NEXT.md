@@ -164,6 +164,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
   that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
   zips are pinned (`make data`).
+- **Top 500, 1000 and 2000 for Russian (#715).** A new pack, `ru-frequency`, ranks Russian words by how often they
+  occur in film and TV subtitles (Hermit Dave's FrequencyWords list, CC BY-SA 4.0), each form counted for its
+  dictionary word through `ru-words`' tables. With it installed, a Russian workspace offers the same Top 500, 1000 and
+  2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
+  the decks (names, мат and words that only borrowed another word's count are left out; not
+  yet a person). The `russian-packs` workflow builds it with the other Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
