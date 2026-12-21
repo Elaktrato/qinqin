@@ -1,5 +1,6 @@
 <script lang="ts">
 	import StressedText from '#lib/components/StressedText.svelte';
+	import { useSentenceStress } from '#lib/languages/useSentenceStress.svelte.ts';
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import { genderOf } from '#lib/aids/genders.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
@@ -70,6 +71,8 @@
 			cardSession?.dictionaries.view
 		)
 	);
+	// A Russian example's stress (#719), from the server's segmentation once it answers.
+	const sentenceStress = useSentenceStress();
 	const faces = $derived(buildVocabFaces(entry, shownSentence, entry.language, item.card?.reading, prefs));
 
 	// The prompt is the word alone; its readings and example sentence belong
@@ -176,7 +179,9 @@
 			</div>
 		{/if}
 		{#each faces.back.sentenceLines as line, lineIndex (lineIndex)}
-			<p class="sentence">{line}</p>
+			<p class="sentence">
+				<StressedText text={line} marks={sentenceStress.marks(entry.language, line)} />
+			</p>
 		{/each}
 		{#if faces.back.sentenceLines.length > 0}<AiTag ai={shownSentence?.ai} />{/if}
 		{#if faces.back.sentenceLines.length > 0 && shownSentence?.source}<SentenceSource

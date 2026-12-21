@@ -185,7 +185,7 @@
 			{#if stress && stress.forms.length > 0}<span class="inflected">
 					{#each stress.forms as form, i (i)}{#if i > 0}{' · '}{/if}<span lang={textLang}>
 							<StressedText text={result.matched} stressed={form.text} />
-						</span>{#if form.reason}{' '}<span class="reason" lang="en">{form.reason}</span>{/if}{/each}
+						</span>{#if form.reason}{' '}<span class="reason">{form.reason}</span>{/if}{/each}
 				</span>{/if}
 			{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
 		</span>

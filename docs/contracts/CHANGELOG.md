@@ -5,6 +5,26 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
+
+- **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and
+  `GET /api/segment/at` with readings give a Russian match the reading `{type: "stress", value}`, the match's own
+  surface with its stress marks, when every entry of the match that gives a stressed spelling agrees (an inflected
+  form's from the form index's fifth column, the word itself from its stress reading); none when they differ (ру́ки /
+  руки́, за́мок / замо́к), when none does, or when the one spelling has no mark. Before, a Russian match read its
+  lemma's stress.
+- **Stressed forms in a lookup** (`lemma/forms.json` lookups gain `stressed`): `GET /api/lookup` gives an inflected
+  match `stressed: [{text, reason}]`, its stressed spellings in the case of the matched text, each with the reason of
+  its forms; absent when the index gives none.
+- **Writing marks into a text** (`languages/stress.json` gains `apply`): a stressed spelling's marks written into the
+  text as written (case kept, ё and е apart).
+- **Reader readings default** (`reader/display-settings.json`, cases with `language`): a workspace whose language
+  writes its reading in the word (Russian) defaults to `always`; any other still `never`.
+- **Hints** (`cards/hints.json` entries): a reading written in the word (stress) is never a reading or romanisation
+  hint.
+- **Sentence dictation** (`dictation/check.json`, Russian cases): the stress marks a learner types are ignored, and е
+  is heard for ё.
+
 ## Russian word forms: form index packs and lemmas of inflected words (contract 234)
 
 - **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:

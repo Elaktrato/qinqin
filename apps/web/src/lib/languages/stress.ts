@@ -130,9 +130,19 @@ export interface StressPart {
  * one plain part when `stressed` gives no mark that fits (stressedVowels). The parts join to `text` (NFC).
  */
 export function stressParts(text: string, stressed: string | null | undefined): StressPart[] {
+	return stressPartsAt(text, (stressed ? stressedVowels(text, stressed) : null) ?? []);
+}
+
+/**
+ * stressPartsAt: `text` cut at the code-point indices `marks` (stressMarksOf, a sentence's marks shifted to a piece of
+ * it): each such letter a part of its own; an index outside the text, or not a letter, is left out.
+ */
+export function stressPartsAt(text: string, marks: readonly number[]): StressPart[] {
 	const points = [...text.normalize('NFC')];
-	const vowels = stressed ? stressedVowels(text, stressed) : null;
-	if (vowels === null || vowels.length === 0) return [{ text: points.join(''), mark: false }];
+	const vowels = [...new Set(marks)]
+		.filter((v) => Number.isInteger(v) && v >= 0 && v < points.length && /^\p{L}$/u.test(points[v]))
+		.sort((a, b) => a - b);
+	if (vowels.length === 0) return [{ text: points.join(''), mark: false }];
 	const parts: StressPart[] = [];
 	let at = 0;
 	for (const v of vowels) {

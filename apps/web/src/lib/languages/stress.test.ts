@@ -7,6 +7,7 @@ import {
 	stressedSpellings,
 	stressedVowels,
 	stressParts,
+	stressPartsAt,
 	stripStress,
 	wordStress
 } from './stress';
@@ -72,5 +73,17 @@ describe('stressedSpellings and wordStress (#719)', () => {
 		expect(wordStress('дом', r('дом'))).toBeNull();
 		expect(wordStress('еще', r('ещё'))).toBeNull();
 		expect(stressedSpellings('книга', r('кни\u0301ги'))).toEqual([]);
+	});
+});
+
+describe('stressPartsAt (#719)', () => {
+	it('cuts at the given letters, leaving out what is not a letter of the text', () => {
+		expect(stressPartsAt('Она пошла', [8, 2, 3, 40, -1])).toEqual([
+			{ text: 'Он', mark: false },
+			{ text: 'а', mark: true },
+			{ text: ' пошл', mark: false },
+			{ text: 'а', mark: true }
+		]);
+		expect(stressPartsAt('дом', [])).toEqual([{ text: 'дом', mark: false }]);
 	});
 });
