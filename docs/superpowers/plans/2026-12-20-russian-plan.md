@@ -546,13 +546,26 @@ free; R19, R20 last.
 ### #778 builder rulings (2026-12-20)
 
 - **778.1 Meaning corrections are lines of `server/tools/russianpacks/gloss-overrides.tsv`, applied by the build**.
-  The actions are remove, replace, add and first, per pack and `ru-words` key, for the four Russian meaning packs. Lines
+  The actions are remove, replace, add, first and label (since 2026-12-21), per pack and `ru-words` key, for the four Russian meaning packs. Lines
   for the export's packs apply before the Wiktionary fill-in, so a word left with no meaning can still take
   Wiktionary's. An added sense for a word with no line in a pack applies only where no Wiktionary pack gives that word
   a meaning. A corrected pack's notice says so. Reason: §4, third-party text is not rewritten by hand, and fixes go in
   a committed file the builder reads, as `stress-overrides.tsv` does.
 - **778.2 The review covered the cards of the Top 2000** in both languages, not all 46,000 words. Reason: ruling 8.11,
   what learners meet first is reviewed; the rest stays the export's.
+- **778.3 (2026-12-21) A vulgar, slang or derogatory meaning is labelled, not removed.** The action `label` writes a
+  register label from a fixed list (en: vulgar, slang, derogatory, offensive, rude, colloquial; de: vulgär, derb,
+  salopp, abwertend, umgangssprachlich, Slang) in front of each gloss and moves it to a sense after the neutral ones; the
+  build fails if a labelled sense would come first, and a test refuses a remove or replace line whose reason is
+  vulgarity, a slur or derogation. A wrong translation (душ "douche", a false friend) is still removed or replaced; a
+  coarse word translating a neutral one (гей "Homo") is kept, labelled, last, as the neutral one is there. Reason: the
+  owner's ruling below; teacher review round 4 (`REVIEW.md`).
+
+### Owner ruling (2026-12-21)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  stoplists only steer decks.** A frequency stoplist keeps a word out of the Top decks only; the dictionary and its
+  meaning packs keep it. Applied in #778 (ruling 778.3).
 
 ## 9. Owner answers (2026-12-20)
 

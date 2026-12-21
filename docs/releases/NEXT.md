@@ -132,8 +132,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   packs become available once their zips are pinned (`make data`).
 - **Corrected Russian meanings (#778).** Agents acting as native Russian teachers read the English and German
   meanings of the 2,000 most frequent Russian words, but no person has reviewed them yet. The `openrussian-en` and
-  `openrussian-de` packs now leave out vulgar or wrong glosses, for example a vulgar German meaning on име́ть "to
-  have". They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
+  `openrussian-de` packs now leave out wrong glosses (a necklace on краси́вый, Uzbek on говори́ть), and vulgar, slang
+  or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
+  …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
   live in a file the build reads; OpenRussian's text is not edited.
 - **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
   Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
