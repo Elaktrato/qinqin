@@ -24,7 +24,8 @@ import com.getcapacitor.BridgeWebViewClient;
  * start the service worker sometimes misses the first navigation and Chromium answers it from the network with
  * net::ERR_EMPTY_RESPONSE, while the second try is served by the worker. The WebView is hidden until then, so
  * Chrome's error page does not flash. If the retry fails too, the first-run screen shows the error. Each retry logs
- * one line, tag qinqin-shell, "offline retry" (no address), which the emulator driver counts (shellRetries).
+ * one line, tag qinqin-shell, "offline retry" with the error code and Chromium's name for it (no address): the
+ * emulator driver counts them (shellRetries) and judges a cold start on the page the retry brings (e2e/firstPage.mjs).
  */
 class ShellWebViewClient extends BridgeWebViewClient {
     static final String LOG_TAG = "qinqin-shell";
@@ -61,9 +62,12 @@ class ShellWebViewClient extends BridgeWebViewClient {
                 retried = true;
                 view.setVisibility(View.INVISIBLE);
                 String url = request.getUrl().toString();
+                // Chromium's name of the failure ("net::ERR_SOCKET_NOT_CONNECTED"): it tells a load the service worker
+                // never saw from one it failed. No address.
+                CharSequence description = error.getDescription();
                 handler.postDelayed(() -> {
                     if (started || activity.isFinishing() || activity.isDestroyed()) return;
-                    Log.i(LOG_TAG, "offline retry (error " + code + ")");
+                    Log.i(LOG_TAG, "offline retry (error " + code + ", " + description + ")");
                     view.loadUrl(url);
                 }, LoadFailure.RETRY_DELAY_MS);
                 break;
