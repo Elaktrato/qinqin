@@ -5,6 +5,12 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Learning Cyrillic: the Italic mode (contract 241)
+
+- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
+  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
+  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
+
 ## Portuguese words: tables, grammar and variety attrs (contract 237)
 
 - **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,
@@ -21,12 +27,6 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   another spelling (`econômico` → `económico`); the typed-answer check (contract 233) reads `variety`.
 - **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
   keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
-
-## Learning Cyrillic: the Italic mode (contract 236)
-
-- **`script` events** (`events/payloads.json`, #711): the mode `forms` (a Cyrillic letter in italics, answered with
-  its upright form), item `cyrillic:italic:<letter>`; Read also answers hard/soft syllables, item
-  `cyrillic:syllable:<syllable>`. A client that does not know a mode ignores the event, as before.
 
 ## Cyrillic faces (contract 235)
 
