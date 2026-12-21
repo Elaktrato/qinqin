@@ -657,15 +657,36 @@ free; R19, R20 last.
 - **R7.9 Interface strings in en, de and ja** (three keys, reviewed); es, hr and zh-Hans fall back to English key by key
   until their translators take them.
 
+### #778 builder rulings (2026-12-20)
+
+- **778.1 Meaning corrections are lines of `server/tools/russianpacks/gloss-overrides.tsv`, applied by the build**.
+  The actions are remove, replace, add, first and label (since 2026-12-21), per pack and `ru-words` key, for the four Russian meaning packs. Lines
+  for the export's packs apply before the Wiktionary fill-in, so a word left with no meaning can still take
+  Wiktionary's. An added sense for a word with no line in a pack applies only where no Wiktionary pack gives that word
+  a meaning. A corrected pack's notice says so. Reason: §4, third-party text is not rewritten by hand, and fixes go in
+  a committed file the builder reads, as `stress-overrides.tsv` does.
+- **778.2 The review covered the cards of the Top 2000** in both languages, not all 46,000 words. Reason: ruling 8.11,
+  what learners meet first is reviewed; the rest stays the export's.
+- **778.3 (2026-12-21) A vulgar, slang or derogatory meaning is labelled, not removed.** The action `label` writes a
+  register label from a fixed list (en: vulgar, slang, derogatory, offensive, rude, colloquial; de: vulgär, derb,
+  salopp, abwertend, umgangssprachlich, Slang) in front of each gloss and moves it to a sense after the neutral ones,
+  except slang and colloquial labels (slang, colloquial, Slang, umgangssprachlich), which stay where the gloss stands; the
+  build fails if a vulgar or derogatory labelled sense would come first, and a test refuses a remove or replace line whose reason is
+  vulgarity, a slur or derogation. A wrong translation (душ "douche", a false friend) is still removed or replaced; a
+  coarse word translating a neutral one (гей "Homo") is kept, labelled, last, as the neutral one is there. Reason: the
+  owner's ruling below; teacher review round 4 (`REVIEW.md`).
+
 ### Owner rulings (2026-12-21)
 
 - **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
   stoplists only steer decks.** (#783) The Wiktionary fill-in keeps vulgar, obscene, offensive, derogatory and slang
   lemmas and senses with their label in front, the coarse ones after the others; only lemmas whose every sense is obsolete,
   archaic or dialectal stay out (D17 as amended, `server/tools/russianpacks/REVIEW.md`, "Vulgar, offensive and slang
-  senses"). OpenRussian's path drops none; `ru-frequency`'s stoplist keeps words out of the Top decks only.
+  senses"). OpenRussian's path drops none; `ru-frequency`'s stoplist keeps words out of the Top decks only. The
+  OpenRussian meanings' corrections label such meanings instead of removing them (#778, ruling 778.3).
 - **2026-12-21 (owner): common slang counts as a normal meaning; only vulgar, obscene, derogatory, offensive and slur
-  meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car").
+  meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car"); in the OpenRussian
+  meanings a slang label stays where the gloss stands (#778, круто́й "tough; (slang) badass").
 
 ## 9. Owner answers (2026-12-20)
 
