@@ -489,19 +489,23 @@ func (wk *wikt) homographs(w word, spelled map[string]int) ([]string, string) {
 	return forms, reason
 }
 
-// mergeSenses joins the senses of lemmas, in order, each once, at most 32.
+// mergeSenses joins the senses of lemmas, in order, each once, at most 32:
+// first every lemma's unlabelled senses, then the vulgar, offensive and slang
+// ones (D17), so none comes first when another lemma has a plain meaning.
 func (wk *wikt) mergeSenses(ls []*wLemma, st *wiktMeaningStats) [][]string {
 	var out [][]string
-	for _, l := range ls {
-		for _, s := range l.senses {
-			if containsSense(out, s) {
-				continue
+	for _, rough := range []bool{false, true} {
+		for _, l := range ls {
+			for i, s := range l.senses {
+				if (i < len(l.coarse) && l.coarse[i]) != rough || containsSense(out, s) {
+					continue
+				}
+				if len(out) == maxSenses {
+					st.cut++
+					continue
+				}
+				out = append(out, s)
 			}
-			if len(out) == maxSenses {
-				st.cut++
-				continue
-			}
-			out = append(out, s)
 		}
 	}
 	st.senses += len(out)

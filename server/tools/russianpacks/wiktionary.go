@@ -88,8 +88,9 @@ type wLemma struct {
 	surname bool   // a name glossed as a surname (review round 4, D3)
 	stress  string // the stressed head (U+0301), or the word when none is given
 	variant bool   // two unlabelled canonical stresses joined into one form (D8)
-	marked1 bool   // every sense carries a label such as obsolete or vulgar (D17)
+	marked1 bool   // every sense is obsolete, archaic or dialectal (D17)
 	dimOnly bool   // its only senses are "diminutive of …" (D14)
+	coarse  []bool // per sense: labelled vulgar, offensive or slang (D17); those come last
 	g       grammar
 	tables  map[string]string
 	senses  [][]string
@@ -116,6 +117,7 @@ type extractStats struct {
 	otherPosNames                            []string
 	names, stressed, grammar, tables, senses int
 	glossesLong, definitions, diminutives    int
+	coarse                                   int // senses labelled vulgar, offensive or slang (kept, D17)
 	byPos                                    map[string]int
 	stressSrc                                stressStats
 }
@@ -207,7 +209,8 @@ func (x *extract) add(e kEntry) {
 	forms, alts, defs := 0, 0, 0
 	altTarget := ""
 	var senses, dims [][]string
-	labelled := map[*[][]string]int{}
+	dead := map[*[][]string]int{}
+	coarse := map[*[][]string][]bool{}
 	for _, s := range e.Senses {
 		switch {
 		case len(s.FormOf) > 0 || slices.Contains(s.Tags, "form-of"):
@@ -224,6 +227,13 @@ func (x *extract) add(e kEntry) {
 		if g == "" {
 			continue
 		}
+		rough, add := coarseLabels(s, x.edition)
+		if x.edition == "en" && len(add) > 0 {
+			// English Wiktionary's raw gloss carries its labels; a coarse
+			// tag its label does not name goes in front, in a bracket of
+			// its own (D17).
+			g = "(" + strings.Join(add, ", ") + ") " + g
+		}
 		if x.edition == "de" {
 			if germanDefinition(g) {
 				defs++
@@ -232,8 +242,8 @@ func (x *extract) add(e kEntry) {
 			}
 			// German Wiktionary keeps its labels apart from the gloss: quoted
 			// in front of it, word for word (D13).
-			if len(s.RawTags) > 0 {
-				g = "(" + strings.Join(s.RawTags, ", ") + ") " + g
+			if labels := append(slices.Clone(s.RawTags), add...); len(labels) > 0 {
+				g = "(" + strings.Join(labels, ", ") + ") " + g
 			}
 		}
 		if utf8.RuneCountInString(g) > maxGlossRunes || strings.ContainsFunc(g, unicode.IsControl) {
@@ -246,14 +256,16 @@ func (x *extract) add(e kEntry) {
 		}
 		if len(*list) < maxSenses && !slices.ContainsFunc(*list, func(o []string) bool { return o[0] == g }) {
 			*list = append(*list, []string{g})
+			coarse[list] = append(coarse[list], rough)
 			if slices.ContainsFunc(s.Tags, func(t string) bool { return slices.Contains(markedSense, t) }) {
-				labelled[list]++
+				dead[list]++
 			}
 		}
 	}
 	dimOnly := false
 	if len(senses) == 0 && len(dims) > 0 {
 		senses, dimOnly = dims, true
+		coarse[&senses] = coarse[&dims]
 	} else {
 		x.st.diminutives += len(dims)
 	}
@@ -274,8 +286,9 @@ func (x *extract) add(e kEntry) {
 		}
 		return
 	}
-	l := &wLemma{edition: x.edition, word: word, pos: pos, name: e.Pos == "name", senses: senses, dimOnly: dimOnly}
-	l.marked1 = !dimOnly && labelled[&senses] == len(senses)
+	senses, rough := coarseLast(senses, coarse[&senses])
+	l := &wLemma{edition: x.edition, word: word, pos: pos, name: e.Pos == "name", senses: senses, coarse: rough, dimOnly: dimOnly}
+	l.marked1 = !dimOnly && dead[&senses] == len(senses)
 	if l.name {
 		for _, s := range senses {
 			if g := strings.ToLower(s[0]); strings.Contains(g, "surname") || strings.Contains(g, "nachname") || strings.Contains(g, "familienname") {
@@ -290,6 +303,11 @@ func (x *extract) add(e kEntry) {
 	x.byFold[k] = append(x.byFold[k], l)
 	x.st.byPos[pos]++
 	x.st.senses += len(senses)
+	for _, c := range rough {
+		if c && !l.marked1 {
+			x.st.coarse++
+		}
+	}
 	if l.name {
 		x.st.names++
 	}
@@ -304,9 +322,117 @@ func (x *extract) add(e kEntry) {
 	}
 }
 
-// markedSense are the labels that make a sense one a learner should not meet
-// unwarned (D17): a lemma whose every sense carries one is not added.
-var markedSense = []string{"obsolete", "archaic", "dialectal", "vulgar", "offensive", "slang"}
+// markedSense are the labels of a sense no longer in use (D17): a lemma
+// whose every sense carries one is not added.
+var markedSense = []string{"obsolete", "archaic", "dialectal"}
+
+// coarseSense are the tags of a vulgar, offensive or slang sense (swear
+// words, slurs, vulgar meanings), in the order their labels are written.
+// Such senses stay in the dictionaries, labelled, after a lemma's unlabelled
+// senses, so none is a word's first meaning when it has another (owner,
+// 2026-12-21, #783; REVIEW.md, "Vulgar, offensive and slang senses").
+var coarseSense = []string{"vulgar", "obscene", "derogatory", "pejorative", "offensive", "slur", "slang"}
+
+// coarseLabel is how a coarse tag is labelled: the words of a label that
+// already name it (English: in the leading bracket of English Wiktionary's
+// raw gloss, where a slur label names offensive; German: German
+// Wiktionary's own labels, where vulgär does not name obscene, мат being
+// stronger), and the German word put in front when none does.
+type coarseLabel struct {
+	en, de []string
+	deWord string
+}
+
+var coarseTags = map[string]coarseLabel{
+	"vulgar":     {[]string{"vulgar"}, []string{"vulgär", "derb", "obszön"}, "vulgär"},
+	"obscene":    {[]string{"obscene"}, []string{"obszön"}, "obszön"},
+	"derogatory": {[]string{"derogatory", "pejorative"}, []string{"abwertend", "pejorativ"}, "abwertend"},
+	"pejorative": {[]string{"derogatory", "pejorative"}, []string{"abwertend", "pejorativ"}, "abwertend"},
+	"offensive":  {[]string{"offensive", "slur"}, []string{"beleidigend"}, "beleidigend"},
+	"slur":       {[]string{"slur"}, []string{"beleidigend"}, "beleidigend"},
+	"slang":      {[]string{"slang"}, []string{"slang"}, "Slang"},
+}
+
+// coarseLabels says whether a sense is coarse (a coarse tag, or a label that
+// names one) and which labels go in front of its gloss: the coarse tags its
+// own label does not name, as English words (English Wiktionary) or German
+// ones (German Wiktionary), each once, in coarseSense's order (German:
+// vulgär, obszön, abwertend, beleidigend, Slang).
+func coarseLabels(s kSense, edition string) (bool, []string) {
+	var label []string // the sense's own label words, lower case
+	if edition == "de" {
+		for _, r := range s.RawTags {
+			label = append(label, strings.ToLower(strings.TrimSpace(r)))
+		}
+	} else if l := rawLabel(s); l != "" {
+		label = strings.FieldsFunc(strings.ToLower(l), func(r rune) bool { return !unicode.IsLetter(r) })
+	}
+	named := func(words []string) bool {
+		return slices.ContainsFunc(words, func(w string) bool { return slices.Contains(label, w) })
+	}
+	rough := false
+	var add []string
+	for _, t := range coarseSense {
+		c := coarseTags[t]
+		words, word := c.en, t
+		if edition == "de" {
+			words, word = c.de, c.deWord
+		}
+		if named(words) {
+			rough = true
+			continue
+		}
+		if !slices.Contains(s.Tags, t) {
+			continue
+		}
+		rough = true
+		// Each word once; in English a tag of the same kind as one already
+		// added is named by it (derogatory, pejorative).
+		if !slices.Contains(add, word) && (edition == "de" || !slices.ContainsFunc(words, func(w string) bool { return slices.Contains(add, w) })) {
+			add = append(add, word)
+		}
+	}
+	return rough, add
+}
+
+// rawLabel is the leading bracket English Wiktionary's raw gloss puts in
+// front of the gloss ("vulgar" of "(vulgar) ass" for "ass"), or "".
+func rawLabel(s kSense) string {
+	n := len(s.RawGlosses)
+	if n == 0 || len(s.Glosses) == 0 {
+		return ""
+	}
+	raw := strings.Join(strings.Fields(s.RawGlosses[n-1]), " ")
+	if !strings.HasPrefix(raw, "(") || raw == strings.Join(strings.Fields(s.Glosses[len(s.Glosses)-1]), " ") {
+		return ""
+	}
+	if i := strings.Index(raw, ")"); i > 0 {
+		return raw[1:i]
+	}
+	return ""
+}
+
+// coarseLast moves the coarse senses after the others, each group in
+// Wiktionary's order; it returns the senses and, per sense, whether it is
+// coarse.
+func coarseLast(senses [][]string, coarse []bool) ([][]string, []bool) {
+	var plain, rough [][]string
+	for i, s := range senses {
+		if i < len(coarse) && coarse[i] {
+			rough = append(rough, s)
+		} else {
+			plain = append(plain, s)
+		}
+	}
+	flags := make([]bool, 0, len(senses))
+	for range plain {
+		flags = append(flags, false)
+	}
+	for range rough {
+		flags = append(flags, true)
+	}
+	return append(plain, rough...), flags
+}
 
 // isDiminutive: a sense that only points to another word ("diminutive of
 // табли́ца: …"); it comes last, and goes when the lemma has others (D14).

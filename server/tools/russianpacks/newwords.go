@@ -51,8 +51,9 @@ func isNew(l *wLemma, exports []exportWord) (isNew, homograph bool) {
 }
 
 // addNewWords makes ru-words-wiktionary: the new lemmas (isNew) that are
-// no names, were not removed by the teacher review and have a sense without
-// a label such as obsolete or vulgar (D17), one entry per stressed form and
+// no names, were not removed by the teacher review and have a sense that is
+// not obsolete, archaic or dialectal (D17; vulgar, offensive and slang words
+// stay, owner 2026-12-21), one entry per stressed form and
 // part of speech over both extracts (English first). A new lemma without a
 // stress mark joins the one stressed form its spelling and part of speech
 // have; when Wiktionary gives several, it is left out. A noun needs its

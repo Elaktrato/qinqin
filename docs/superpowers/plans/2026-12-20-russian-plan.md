@@ -579,6 +579,14 @@ free; R19, R20 last.
   Russian Reader without lemmas would show the inflected words as unknown.
 - **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
 
+### Owner rulings (2026-12-21)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  stoplists only steer decks.** (#783) The Wiktionary fill-in keeps vulgar, obscene, offensive, derogatory and slang
+  lemmas and senses with their label in front, after the unlabelled senses; only lemmas whose every sense is obsolete,
+  archaic or dialectal stay out (D17 as amended, `server/tools/russianpacks/REVIEW.md`, "Vulgar, offensive and slang
+  senses"). OpenRussian's path drops none; `ru-frequency`'s stoplist keeps words out of the Top decks only.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

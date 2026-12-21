@@ -30,6 +30,11 @@
 {"word": "замок", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "за́мок", "tags": ["canonical", "inanimate", "masculine"]}], "senses": [{"glosses": ["castle"]}]}
 {"word": "замок", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "замо́к", "tags": ["canonical", "inanimate", "masculine"]}], "senses": [{"glosses": ["lock"]}]}
 {"word": "MP3-плеер", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "MP3-пле́ер", "tags": ["canonical"]}], "senses": [{"glosses": ["MP3 player"]}]}
+{"word": "жопа", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "жо́па", "tags": ["canonical", "inanimate", "feminine"]}], "senses": [{"glosses": ["ass, arse, butt"], "tags": ["vulgar"], "raw_glosses": ["(vulgar) ass, arse, butt"]}]}
+{"word": "кончать", "lang": "Russian", "lang_code": "ru", "pos": "verb", "forms": [{"form": "конча́ть", "tags": ["canonical", "imperfective"]}, {"form": "ко́нчить", "tags": ["perfective"]}], "senses": [{"glosses": ["to come, to cum"], "tags": ["slang", "vulgar"]}, {"glosses": ["to finish, to end"]}]}
+{"word": "москаль", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "моска́ль", "tags": ["canonical", "animate", "masculine"]}], "senses": [{"glosses": ["Russian (person), Muscovite"], "tags": ["derogatory", "ethnic", "offensive", "slur"], "raw_glosses": ["(derogatory, ethnic slur) Russian (person), Muscovite"]}]}
+{"word": "хуй", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "хуй", "tags": ["canonical", "inanimate", "masculine"]}], "senses": [{"glosses": ["dick, cock, prick"], "tags": ["obscene", "vulgar"], "raw_glosses": ["(vulgar, obscene) dick, cock, prick"]}]}
+{"word": "басурман", "lang": "Russian", "lang_code": "ru", "pos": "noun", "forms": [{"form": "басурма́н", "tags": ["canonical", "animate", "masculine"]}], "senses": [{"glosses": ["infidel, heathen"], "tags": ["obsolete", "offensive"], "raw_glosses": ["(obsolete, offensive) infidel, heathen"]}]}
 {"word": "суффикс", "lang": "Russian", "lang_code": "ru", "pos": "suffix", "forms": [], "senses": [{"glosses": ["a suffix entry"]}]}
 {"word": "привіт", "lang": "Ukrainian", "lang_code": "uk", "pos": "intj", "forms": [], "senses": [{"glosses": ["hello"]}]}
 {"word": "broken", "lang_code": 
