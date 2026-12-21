@@ -1,6 +1,6 @@
 # European Portuguese grammar explained in English: review notes (#740)
 
-`humanReviewed: false`. The 91 lessons of ≈ A1–B1 were written for qinqin by an AI model and **reviewed by agents
+`humanReviewed: false`. The 91 lessons of ≈ A1–B1 and the 12 sounds-and-spelling lessons were written for qinqin by an AI model and **reviewed by agents
 acting as native-speaker teachers of European Portuguese, not yet by a person**; the manifest's attribution and notice
 say so. The owner reviews and corrects them later, in use. Licence: CC BY 4.0 (`LICENSE`).
 
@@ -563,6 +563,72 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
 - r4 `b1-comparison-2` (example b1-comparison-2-2, two mais tiles, teacher-2 #7): There is no content change to make. The two tiles are the same string, so an app that checks text accepts either order. Tile handling is an app question, passed on to the developers.
 - r6 `b1-comparison-2` (summary and body[0], spelling flag 'time', adjudicator): False positive. 'time' is the English word in 'change over time' and 'over time', not Portuguese time or fato. Both teachers agree.
 
+## Sounds and spelling (#738)
+
+The 12 lessons of the first level (tagged `pronunciation`) were made the same way, after ≈ B1: a syllabus of the
+sounds of European Portuguese and how they are written (the plan's P10), a draft with a guide for these lessons (every
+example a word or short phrase with its IPA; the gap asks for the spelling and its wrong answers are spellings a
+learner who writes what they hear would produce, never a pre-1990 or Brazilian spelling), the same two teachers and the adjudicator in rounds until no blocking point was left (the teachers checked every IPA
+transcription and every description of a sound), and a cross-check with the German pack (one IPA fix taken from it:
+`sounds-weak-a-7`, muito /ˈmũj̃tu/ with the nasal glide, re-checked in one more round). IPA readings were brought to
+one Unicode form (NFC) in both packs.
+
+| Lessons | Rounds | Points per round: applied (blocking) / rejected |
+|---|---|---|
+| sounds-ipa, sounds-stress, sounds-weak-a, sounds-weak-e | 4 | r1: 35 (7) / 1; r2: 20 (7) / 0; r3: 21 (0) / 0; r4: 11 (0) / 1 |
+| sounds-weak-o, sounds-open-closed, sounds-nasal, sounds-nasal-diphthongs | 5 | r1: 15 (5) / 2; r2: 17 (1) / 2; r3: 17 (3) / 3; r4: 8 (1) / 3; r5: 6 (0) / 2 |
+| sounds-s-z-x, sounds-lh-nh-ch, sounds-l-r, sounds-diphthongs | 4 | r1: 36 (7) / 0; r2: 15 (1) / 0; r3: 11 (1) / 0; r4: 11 (0) / 0 |
+
+In all: 223 points applied (33 of them blocking), 14 rejected. The last round of every row had no blocking point.
+
+Blocking corrections (applied):
+
+- r1 `sounds-ipa` (body[1]): Weak o as /u/ appears in almost every reading but was never explained, so learners cannot decode the IPA. Merged with teacher-2 #1: /u/, /i/, /j/, /w/ and closed /e/, /o/ are now explained.
+- r1 `sounds-stress` (pattern[0]): Ends in a vowel contradicted the -i/-u rule and could not explain the accent on ténis. Endings are now listed explicitly, including -ens.
+- r1 `sounds-stress` (pattern[1], body[1]): -is/-us and -im/-um were missing. The pattern was shortened to stay under 120 characters, and body[1] now says why ténis needs its accent.
+- r1 `sounds-weak-e` (pattern[1], body[1]): Lisbon ex- before a consonant is /ɐjʃ/, not a short vowel plus sh. The pattern now covers initial e before s only, and explicar is described correctly.
+- r1 `sounds-ipa` (pattern[0], body[1]): Weak o was added to pattern[0]. Closed e and o are explained in body[1] only, because the pattern line would exceed 120 characters.
+- r1 `sounds-stress` (pattern[0], body[0]): Same as teacher-1 #4 and #6.
+- r2 `sounds-stress` (body[1], pattern[1]): 'A nasal vowel or diphthong such as' contradicts -am, -em and -ens in body[0]. The endings are now listed explicitly with their plurals, and aviões was added as an example.
+- r2 `sounds-stress` (body[1]): The rule as stated is false for também and parabéns, both very frequent words. The fix uses teacher-2 #3's wording, which also gives parabéns.
+- r2 `sounds-stress` (pattern[2], body[1]): The body sentence was added as proposed. The proposed pattern line ran to about 140 characters, so it was rewritten to 115 with '(not -ém: também)'.
+- r2 `sounds-stress` (body[2]): As a general rule it is false for falar, papel and avião. It is now limited to the esta/está pair.
+- r2 `sounds-weak-e` (body[0]): Roses has no i. The sound is the second e of roses.
+- r2 `sounds-weak-e` (pattern[1], body[1]): Initial em- and en- before a consonant are nasal (entrar, embora). The pattern line is shortened to fit 120 characters and says '+ consonant' so that enorme is not covered. The ex- rule stays in the body only, since there is no …
+- r1 `sounds-nasal` (summary, pattern[0], pattern[1], body[0]): Correct: final -am and -em are diphthongs, so the rule as written is false. Summary shortened to two sentences. Body sentence merged with teacher-2 #5, which also covers final ã. Pattern lines use teacher-2's wording.
+- r1 `sounds-nasal` (body[2] last sentence): The rule over-generalises: it would give cása and cãpo. Replaced by teacher-2 #6, which limits it to a stressed final a. Upgraded to blocking because it teaches a false spelling rule.
+- r1 `sounds-nasal` (pattern[0], pattern[1]): Same issue as teacher-1 #1. Teacher-2's wording is used; both lines are under 120 characters.
+- r1 `sounds-nasal` (body[0]): Added the warning about final -am/-em and the rule that a final nasal a is written ã (not irmam).
+- r1 `sounds-nasal` (body[2]): The old rule was false: cása, cãpo. Changed 'never ã' to 'normally', because derived forms such as irmãzinha have ã before a consonant.
+- r2 `sounds-open-closed` (summary, pattern[0], body[1]): Correct: before a final m or ns (também, parabéns, têm) the accent marks only stress and the vowel is /ɐ̃j̃/. Merged with teacher-2 #4. The pointer now names the nasal-diphthong lesson, because the very next lesson is …
+- r3 `sounds-nasal` (body[1], first sentences): Learners already say velar /ŋ/ before /k/ in cinco, so that is not their error. The real error is a full m/n at the word end or before s, v. A short nasal transition before stops is normal in Lisbon. 'add a clear n' changed to …
+- r3 `sounds-open-closed` (body[1], exception sentence): In têm the circumflex marks the plural, not the stress. The sentence contradicted the nasal-diphthongs lesson. Lightly reworded.
+- r3 `sounds-nasal` (body[1]): Same error as teacher-1 #1. Fixed with teacher-1's fuller rewrite, which also covers the normal nasal transition before stops.
+- r4 `sounds-nasal-diphthongs` (sounds-nasal-diphthongs-5 reading): In European Portuguese a final s is voiced to /ʒ/ before a voiced consonant. This matches the course's own os amigos /uz‿.../. I checked the other readings and none has the same problem.
+- r1 `sounds-l-r` (pattern[1], body[1]): The rule contradicted pattern[2] and did not cover porta. Merged with teacher-2 #7 and #8. The pattern was shortened to 116 characters.
+- r1 `sounds-diphthongs` (example 2 translation, body[0]): pouco means little, not much. 'A little' is um pouco.
+- r1 `sounds-diphthongs` (pattern[1], body[1], example 5 reading): The glide is nasal: /ˈmũj̃tu/. This also matches em /ɐ̃j̃/ elsewhere in the course.
+- r1 `sounds-l-r` (body[1]): European final r is always pronounced, often with a faint vowel after it, and the body now labels r-dropping as Brazilian. The falá distractor stays because it is now explained as wrong for Portugal.
+- r2 `sounds-diphthongs` (pattern[1], pattern[2], body[1]): The oi/ói rule was false for joia, heroico and the beginner word dezoito /dɨˈzɔjtu/. The proposed pattern[1] would be 138 characters, so pattern[1] is unchanged and the exceptions were added to the ói entry in pattern[2]. In …
+- r3 `sounds-s-z-x` (pattern[0], body[0]): Correct: s that closes a syllable after a consonant is /ʃ/ (constante /kõʃˈtɐ̃tɨ/), so 'after a consonant' alone was false. The proposed pattern line was 128 characters, so I shortened it to 119 ('s at word start, ...'). In …
+
+Not applied, and why:
+
+- r1 `all` (general, teacher-1 #18): In sounds-weak-a-5 the distractor a gives a valid phrase, a porta, in a non-contrast example (see teacher-2 #13).
+- r4 `sounds-ipa` (body[0] spelling check: Janeiro, adjudicator): False positive, as both teachers say. Rio de Janeiro is a place name and keeps its capital J. Only month names are lower case.
+- r1 `sounds-weak-o` (body[1] spelling flag 'time', adjudicator): False positive: 'time' is the English word in 'most of the time', not Portuguese. Both teachers agree.
+- r1 `sounds-nasal` (body[0] spelling flag 'time', adjudicator): False positive: 'time' is part of the English gloss 'tempo (weather, time)'.
+- r2 `sounds-weak-o` (spelling check body[1] 'time', adjudicator): False positive: this is the English word in 'most of the time'. Both teachers agree.
+- r2 `sounds-nasal` (spelling check body[0] 'time', adjudicator): False positive: this is the English gloss in 'tempo (weather, time)'.
+- r3 `sounds-weak-o` (spelling check body[1]: time, adjudicator): False positive: English 'most of the time'.
+- r3 `sounds-open-closed` (spelling check body[1]: gênero, adjudicator): False positive: explicitly labelled Brazilian, next to the European género.
+- r3 `sounds-nasal` (spelling check body[0]: time, adjudicator): False positive: English gloss of tempo.
+- r4 `sounds-weak-o` (body[1] spelling flag 'time', adjudicator): False positive: this is the English word in 'most of the time'.
+- r4 `sounds-nasal` (body[0] spelling flag 'time', adjudicator): False positive: this is the English gloss 'weather, time'.
+- r4 `sounds-open-closed` (body[1] spelling flag 'gênero', adjudicator): The form is explicitly labelled Brazilian, next to the European género.
+- r5 `sounds-nasal-diphthongs` (body[1], teacher-1 #5): Not needed: teacher-1 #2 now explains /ʒ/ before l in an earlier lesson and names as explicitly.
+- r5 `sounds-weak-o, sounds-open-closed, sounds-nasal` (spelling-check flags (time, gênero), adjudicator): False positives, no change: 'time' is the English word, and gênero is explicitly labelled Brazilian next to the European género.
+
 ## Follow-ups
 
 - A human native teacher's review (`humanReviewed` stays false until then).
@@ -571,4 +637,4 @@ Each line: the round, the lesson, where, and the adjudicator's reason.
   a Brazilian voice reads them with Brazilian sounds, and Settings → Audio says so.
 - A per-workspace choice of the explanation language, so a learner sees only `pt-grammar` or only `pt-grammar-de`
   (today the Grammar page lists both packs, each under its own name).
-- The sounds-and-spelling lessons (P10, #738) follow in their own PR.
+- Lingua Libre recordings for the sounds lessons' words come with P18 (#751).

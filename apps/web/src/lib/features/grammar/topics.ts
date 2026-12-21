@@ -1,5 +1,6 @@
 // The labels of the grammar topic tags (#373): OpenJLPT's controlled vocabulary (its schema/grammar.schema.json),
-// as the Grammar list's topic filter and a lesson page show them. A tag without a label shows its id.
+// and qinqin's own pronunciation (#738), as the Grammar list's topic filter and a lesson page show them. A tag
+// without a label shows its id.
 import { labelRecord } from '#lib/i18n/index.ts';
 
 const LABELS: Readonly<Record<string, string>> = labelRecord({
@@ -72,7 +73,9 @@ const LABELS: Readonly<Record<string, string>> = labelRecord({
 	quantity: 'grammar.tag.quantity',
 	exclamation: 'grammar.tag.exclamation',
 	recollection: 'grammar.tag.recollection',
-	wish: 'grammar.tag.wish'
+	wish: 'grammar.tag.wish',
+	// The Portuguese sounds-and-spelling lessons (#738).
+	pronunciation: 'grammar.tag.pronunciation'
 });
 
 /** topicLabel: the label of a topic tag, or its id with spaces for one qinqin has no label for. */

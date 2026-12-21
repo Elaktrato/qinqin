@@ -7,6 +7,23 @@ points per level are qinqin’s own, and the levels are estimates. Explanations,
 and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker
 teachers, not yet by a person (REVIEW.md).
 
+## Laute und Schreibung
+
+| # | Grammar point (qinqin’s selection) | Lesson(s) |
+|---|-------------------------------|-----------|
+| 1 | Reading the IPA in this app | sounds-ipa |
+| 2 | Where the stress falls, and the written accents | sounds-stress |
+| 3 | Stressed and weak a: /a/ and /ɐ/ | sounds-weak-a |
+| 4 | The weak e: /ɨ/ or nothing | sounds-weak-e |
+| 5 | Unstressed o: /u/ | sounds-weak-o |
+| 6 | Open and closed e and o | sounds-open-closed |
+| 7 | Nasal vowels | sounds-nasal |
+| 8 | Nasal diphthongs: ão, ãe, õe, -em, -am | sounds-nasal-diphthongs |
+| 9 | The letters s, z and x | sounds-s-z-x |
+| 10 | lh, nh, ch, j and g | sounds-lh-nh-ch |
+| 11 | The l and the two r sounds | sounds-l-r |
+| 12 | Oral diphthongs: ei, ou, ai, oi, eu | sounds-diphthongs |
+
 ## Stufe A1 · Erste Sätze
 
 | # | Grammar point (qinqin’s selection) | Lesson(s) |

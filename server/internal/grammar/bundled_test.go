@@ -2,6 +2,7 @@ package grammar_test
 
 import (
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"unicode"
@@ -474,10 +475,11 @@ func TestBundledRussianGrammarPacks(t *testing.T) {
 	}
 }
 
-// TestBundledPortugueseGrammarPacks checks the committed European Portuguese packs (#740): pt-grammar (explained in
-// English) and pt-grammar-de (explained in German) have the same levels without a badge and the same lessons in the
-// same order, neither naming the other as sameAs; a reading, where an example has one, is IPA between slashes; every
-// focus is a whole-word gap that occurs once; both import, and the Grammar list of Portuguese shows the two packs.
+// TestBundledPortugueseGrammarPacks checks the committed European Portuguese packs (#740, #738): pt-grammar (explained
+// in English) and pt-grammar-de (explained in German) have the same levels without a badge (the first, sounds, holds
+// the sounds-and-spelling lessons, tagged pronunciation, every example with its IPA) and the same lessons in the same
+// order, neither naming the other as sameAs; a reading, where an example has one, is IPA between slashes; every focus
+// is a whole-word gap that occurs once; both import, and the Grammar list of Portuguese shows the two packs.
 func TestBundledPortugueseGrammarPacks(t *testing.T) {
 	read := func(id string) grammar.Data {
 		dir := filepath.Join("..", "..", "..", "plugins", "data", id)
@@ -503,8 +505,28 @@ func TestBundledPortugueseGrammarPacks(t *testing.T) {
 				t.Errorf("level %s: scheme levels %+v, want none (no Portuguese levels pack)", l.ID, l.SchemeLevels)
 			}
 		}
-		if strings.Join(levels, ",") != "a1,a2,b1" {
-			t.Fatalf("levels = %v, want a1,a2,b1", levels)
+		if strings.Join(levels, ",") != "sounds,a1,a2,b1" {
+			t.Fatalf("levels = %v, want sounds,a1,a2,b1", levels)
+		}
+		// The sounds-and-spelling lessons (#738): tagged pronunciation, and every example has its IPA.
+		sounds := 0
+		for _, l := range data.Lessons {
+			tagged := slices.Contains(l.Tags, "pronunciation")
+			if tagged != (l.Level == "sounds") {
+				t.Errorf("%s (level %s): tags %v", l.ID, l.Level, l.Tags)
+			}
+			if l.Level != "sounds" {
+				continue
+			}
+			sounds++
+			for _, e := range l.Examples {
+				if e.Reading == "" {
+					t.Errorf("%s: a sounds example without IPA", e.ID)
+				}
+			}
+		}
+		if sounds < 10 {
+			t.Errorf("%d sounds lessons, want about 12", sounds)
 		}
 		if len(data.Lessons) < 80 || len(data.Lessons) > 130 {
 			t.Fatalf("lessons = %d, want 80..130", len(data.Lessons))
