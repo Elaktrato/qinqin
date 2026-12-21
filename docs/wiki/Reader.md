@@ -131,18 +131,19 @@ Next to **Add to deck** every popup entry has an **I know this** toggle (a check
 
 ## Display settings
 
-The **Display** tab of the side rail holds the reading display (for Chinese and Japanese books, and books with ruby). The settings are saved per workspace, so they follow you across devices. For Chinese books it also holds the **Script** choice (original, simplified or traditional), kept in this browser.
+The **Display** tab of the side rail holds the reading display (for Chinese, Japanese and Russian books, and books with ruby). The settings are saved per workspace, so they follow you across devices. For Chinese books it also holds the **Script** choice (original, simplified or traditional), kept in this browser.
 
 - **Book ruby** (only for books that have ruby): the reading marks printed in the book.
 - **Readings over words**: Never (default), Always or Smart. Chinese words get pinyin; Japanese words with kanji get furigana over the kanji only. A reading is left out when the app cannot align it with certainty; it never guesses. Your own edited readings are used. With pinyin (or bopomofo, or romaji) hidden in Settings → Reading aids → **Romanisation**, no reading of that kind is drawn, the book's own ruby included, and the lookup popup and phone sheet leave it out too; furigana keeps this setting.
 - **Smart** hides the reading of a word you know: its flashcard has a memory score at or above a threshold (10 to 100, default 80). A hidden reading is only transparent, so screen readers still read it and the text does not move. Hover a word, tap it (4 seconds), press **R** outside text fields, or use **Show all readings** to reveal them.
+- **Stress marks** (Russian books, in place of Readings over words): Never, Always (the default of a Russian workspace) or Smart (no marks on words you know, as above). A mark is drawn over the stressed vowel of each word whose stress the dictionaries and the form index agree on (кни́гами, пошла́, ста́ли); a word that can be stressed two ways (ру́ки or руки́, за́мок or замо́к) gets none, and its lookup lists each stressed form with the forms it is. ё is a letter and always shows. The marks are drawn, not part of the text: selecting or copying gives the text as written, and no mark is drawn inside your own highlights. Ruby size and Font do not apply to Russian.
 - **Ruby size** (Small, Medium, Large, Extra large) and **Font**: **App setting** follows the hanzi and kanji font of Settings → Appearance and layout (its current name in brackets); Sans, Serif or Kai override it for the reader. A face comes from an installed font pack (only the pieces the page's characters need are downloaded) or else your device's fonts.
 - **Mark words by how well I know them** (word highlighting, off by default): a **new** word (no flashcard) gets a thin solid underline in the theme's accent, a word you are **learning** (it has a flashcard below the threshold) a thin dotted underline; words you know stay plain. The underline style, not only the colour, tells the two apart (also in Windows high-contrast mode), and the text colour never changes. Nothing is drawn inside your own highlights. The threshold slider shows with Smart or with highlighting on: a word counts as known from that memory score, or when you marked it with **I know this**. Only the first dictionary entry of a word counts, the one whose reading is shown.
 
 - **Save new sentences of words in study** (off by default): see [Saving more sentences of a word](#saving-more-sentences-of-a-word).
 - **Writing direction** (Japanese books only): **Horizontal** or **Vertical (top to bottom)**, remembered per book. See [Vertical text](#vertical-text-縦書き).
 
-These apply in the Reader only; entry pages and flashcards always show readings.
+These apply in the Reader only; entry pages and flashcards always show readings. A Russian word is shown with its stress on its page, in the lookup popup, in search results, on cards and in example sentences (the marks of a sentence come from the server, so a card studied offline shows its sentence without them).
 
 ## Words tab and coverage
 

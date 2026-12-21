@@ -30,6 +30,36 @@
   ],
   "maxPerWord": 5,
   "sampleSize": 200,
+  "russian": {
+    "notes": [
+      "The Russian packs (#720), built by `go run ./tools/tatoeba russian` in the russian-packs workflow from Tatoeba's per-language files, lemmatised through ru-forms and filed under the ru-words entries by their keys.",
+      "One pack per translation language (the one-pair rule, docs/sources.md R0.3); the shared rules above (tags, reviews, orphans, maxPerWord) apply. Sentences are filed shortest first, at most 200 characters.",
+      "A word the form index leads to several lemmas, a lemma with several ru-words entries of its part of speech (за́мок, замо́к) and a name (Том) are not filed; the counts are in report-ru.txt.",
+      "skip-ru.tsv beside this file holds the sentences the teacher review left out (REVIEW-ru.md)."
+    ],
+    "tatoeba": "rus",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {
+        "packId": "ru-sentences-tatoeba-en",
+        "name": "Tatoeba Russian sentences with English translations",
+        "translation": "eng"
+      },
+      {
+        "packId": "ru-sentences-tatoeba-de",
+        "name": "Tatoeba Russian sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ]
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

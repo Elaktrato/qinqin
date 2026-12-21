@@ -36,6 +36,7 @@
 	import { cappedNote, resultsAnnouncement, rowStep, tabLabel, toneChoices } from '#lib/search/searchPageText.ts';
 	import { dictionaryView, fetchQuery, hitTags, queryShape, type DictionaryTab } from '#lib/search/dictionaryView.ts';
 	import { rowGloss } from '#lib/search/rowText.ts';
+	import { markLabel } from '#lib/entry/entrySenses.ts';
 	import { onMount, tick } from 'svelte';
 	import { listLanguages } from '#lib/api/languages.ts';
 	import { dictionaryHint } from '#lib/languages/coverage.ts';
@@ -45,6 +46,9 @@
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { formatNumber } from '#lib/i18n/format.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { hasInWordReadings, isInWordReading } from '#lib/languages/profiles.ts';
+	import { wordStress } from '#lib/languages/stress.ts';
+	import StressedText from '#lib/components/StressedText.svelte';
 	import { partsHref } from '#lib/radicals/url.ts';
 	import { loadStudyHistory } from '#lib/studycore/data.ts';
 	import { activeWeights } from '#lib/studycore/readModel.ts';
@@ -400,8 +404,9 @@
 		};
 	});
 
+	// Russian (#719): the stress is drawn in the word (stressOf), never a reading beside it.
 	function readingOf(hit: SearchHit): { value: string; lang?: string } | null {
-		const r = roman.shown(hit.readings)[0];
+		const r = roman.shown(hit.readings).filter((x) => !isInWordReading(x.type))[0];
 		return r ? { value: r.value, lang: readingLang(r.type, hit.language) } : null;
 	}
 	function tagsOf(hit: SearchHit) {
@@ -425,16 +430,20 @@
 
 {#snippet row(hit: SearchHit)}
 	{@const reading = readingOf(hit)}
+	{@const stressed = hasInWordReadings(hit.language ?? '') ? wordStress(hit.written, hit.readings ?? []) : null}
+	{#snippet stressedWord()}<StressedText text={hit.written} {stressed} />{/snippet}
 	{@const gloss = rowGloss(hit, hidden, glossOrder, session.dictionaries)}
 	<li>
 		<WordRow
 			word={hit.written}
+			wordContent={stressed === null ? undefined : stressedWord}
 			lang={studyLang(hit.language)}
 			href={searchHref(activeQuery, filters, hit.id, urlTone)}
 			reading={reading?.value}
 			readingLang={reading?.lang}
 			gloss={gloss.text}
 			glossLang={gloss.lang}
+			glossLabel={hit.mark ? markLabel(hit.mark) : undefined}
 			tags={tagsOf(hit)}
 			ring={ringOf(hit)}
 			selected={selected === hit.id}

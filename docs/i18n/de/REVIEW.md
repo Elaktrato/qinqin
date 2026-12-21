@@ -1,5 +1,32 @@
 # Review record: German interface catalogue (de, #144)
 
+## Chip „diskriminierend“ for a slur (2026-12-21, #789)
+1 key: `entry.senses.mark.slur` „diskriminierend“ (the chip of a meaning that insults a group: an ethnic, religious or
+homophobic slur; beside „vulgär“ and „abwertend“, on cards, in the lookup popup, after „{n} weitere Bedeutungen
+zeigen“ and before a search result's meaning), read by two native-German reviewer agents (R1, R2; `claude -p --effort
+high`, no tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: Duden's label
+for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
+abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
+must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
+
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
+languages now „Chinesisch, Japanisch und Russisch“, the dictionaries „CC-CEDICT, JMdict und OpenRussian“. Read by two
+native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of Russian and Japanese; `claude -p --effort
+high`, no tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both:
+OK as drafted (names uninflected after „von“).
+
+## Betonungszeichen im Reader (2026-12-21, #719)
+3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
+panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read
+by two native-German reviewer agents (R1 a localiser from Munich, R2 a teacher of Russian at a Volkshochschule in
+Hamburg; `claude -p --effort high`, no tools) with the panel and its Chinese and Japanese siblings described. **Agent
+reviews only; no person has reviewed these strings.** Applied:
+- Both: `smartStress` „Automatisch (Betonungszeichen bekannter Wörter ausblenden)“ for the draft „… (Zeichen bekannter
+  Wörter ausblenden)“: „Zeichen“ alone reads as characters or punctuation. The English now says "stress marks" too.
+- OK from both: `stress` „Betonungszeichen“ (the textbook term) and `hideStress` „Betonungszeichen von Wörtern mit einem
+  Gedächtniswert ab {score} ausblenden.“ (as `hideReadings`).
+
 ## Portuguese conjugation tables and the German meaning pack's lines (2026-12-20, #736)
 14 keys (`entry.inflection.*`: the captions of a Portuguese verb's tables, `tense.presentPt`, `tense.preterite`,
 `tense.imperfect`, `tense.pluperfect`, `tense.futurePt`, `tense.conditional`, `tense.presentSubjunctive`,

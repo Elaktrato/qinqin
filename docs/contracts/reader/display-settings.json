@@ -30,6 +30,14 @@
   { "name": "highlightWords true is kept", "settings": { "reader": { "highlightWords": true } }, "localFurigana": null,
     "expect": { "bookRuby": true, "readings": "never", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": true, "saveSentences": false } },
   { "name": "highlightWords that is not a boolean falls back to false", "settings": { "reader": { "highlightWords": "yes" } }, "localFurigana": null,
+    "expect": { "bookRuby": true, "readings": "never", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } },
+  { "name": "a Russian workspace without the setting draws stress (always)", "language": "ru", "settings": null, "localFurigana": null,
+    "expect": { "bookRuby": true, "readings": "always", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } },
+  { "name": "a Russian code with a region is Russian", "language": "ru-RU", "settings": { "reader": { "readings": "sometimes" } }, "localFurigana": null,
+    "expect": { "bookRuby": true, "readings": "always", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } },
+  { "name": "a Russian workspace keeps its own choice", "language": "ru", "settings": { "reader": { "readings": "never" } }, "localFurigana": null,
+    "expect": { "bookRuby": true, "readings": "never", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } },
+  { "name": "a Chinese or Japanese workspace without the setting stays never", "language": "ja", "settings": null, "localFurigana": null,
     "expect": { "bookRuby": true, "readings": "never", "smartThreshold": 80, "rubyScale": 0.55, "font": "default", "highlightWords": false, "saveSentences": false } }
  ],
  "fontStacks": {

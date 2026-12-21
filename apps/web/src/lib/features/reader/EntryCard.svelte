@@ -27,16 +27,18 @@
 		moreLabel,
 		otherForms,
 		parseXref,
+		popupStress,
 		readingLine,
 		rubyReading,
 		senseChips,
 		shownSenses
 	} from './entryDisplay';
 	import { SENSES_VISIBLE, visibleCount } from './showMore';
-	import { markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
+	import { foldedMark, markLabel, senseGlossLanguage } from '#lib/entry/entrySenses.ts';
 	import RichGloss from '#lib/entry/RichGloss.svelte';
 	import RichInfo from '#lib/entry/RichInfo.svelte';
 	import EntryPitch from '#lib/aids/EntryPitch.svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
 
 	// One dictionary entry of a lookup popup. Text that Shift+hover can look
 	// up (cross-reference headwords, glosses with Han or kana, rich ones of a
@@ -74,6 +76,8 @@
 	} = $props();
 
 	const ruby = $derived(rubyReading(result, lang));
+	// Russian (#719): the headword with its stress, an inflected form's stressed spellings with their forms.
+	const stress = $derived(popupStress(result, lang));
 	// Hidden romanisation (#284): the popup and the phone sheet show no hidden reading.
 	const roman = useRomanisation();
 	const reading = $derived(readingLine(result, lang, roman.shows));
@@ -134,7 +138,10 @@
 			off();
 		};
 	});
-	const tags = $derived(popupTags(result, known.decks));
+	// A form named with its stress (below the word) is not named again as a tag.
+	const tags = $derived(
+		popupTags(stress && stress.forms.length > 0 ? { ...result, reasons: [] } : result, known.decks)
+	);
 	const allSenses = $derived(shownSenses(own));
 	const partition = $derived(partitionSenses(allSenses, hidden));
 	let revealed = $state(false);
@@ -149,10 +156,12 @@
 	}
 	const senses = $derived(revealed ? allSenses : partition.shown);
 	// The top dictionary's senses first, at most three; the lower dictionaries in the person's order behind "more"
-	// (#503). Slang, vulgar and derogatory senses come last and never show before "more" (#345, docs/contracts/senses).
+	// (#503). Vulgar and derogatory senses come last and never show before "more" (#345, #789, docs/contracts/senses).
 	let steps = $state(0);
 	const visible = $derived(visibleCount(senses.length, firstVisible(senses), steps * SENSES_VISIBLE));
 	const more = $derived(senses.length - visible);
+	// "More" names the strongest mark of the folded senses it hides (#789: "Show 2 more senses · vulgar").
+	const hiddenMark = $derived(foldedMark(senses.slice(visible)));
 	const shown = $derived(senses.slice(0, visible));
 </script>
 
@@ -163,12 +172,23 @@
 	<header>
 		<span class="word">
 			<span class="term" lang={textLang}>
-				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else}<GenderWord
+				{#if ruby}<ruby>{result.term}<rt>{ruby}</rt></ruby>{:else if stress}<StressedText
 						text={result.term}
-						gender={genderOf(lang, result.readings)}
-					/>{/if}
+						stressed={stress.head}
+					/>{:else}<GenderWord text={result.term} gender={genderOf(lang, result.readings)} />{/if}
 			</span>
 			{#if reading}<span class="reading accent" lang={textLang}>{reading}</span>{/if}
+			{#if stress && stress.spellings.length > 0}<span class="reading accent" lang={textLang}>
+					{#each stress.spellings as spelling, i (i)}{#if i > 0}{' · '}{/if}<StressedText
+							text={result.term}
+							stressed={spelling}
+						/>{/each}
+				</span>{/if}
+			{#if stress && stress.forms.length > 0}<span class="inflected">
+					{#each stress.forms as form, i (i)}{#if i > 0}{' · '}{/if}<span lang={textLang}>
+							<StressedText text={result.matched} stressed={form.text} />
+						</span>{#if form.reason}{' '}<span class="reason">{form.reason}</span>{/if}{/each}
+				</span>{/if}
 			{#if forms.length > 0}<span class="forms" lang={textLang}>{joinForms(forms, lang)}</span>{/if}
 		</span>
 		{#if known.mastery}
@@ -243,7 +263,7 @@
 		</ol>
 		{#if more > 0}
 			<button type="button" class="more" onclick={() => (steps += 1)}>
-				{moreLabel(more, 'sense')}
+				{moreLabel(more, 'sense')}{#if hiddenMark}{' · '}{markLabel(hiddenMark)}{/if}
 			</button>
 		{/if}
 		{#if partition.allHidden}
@@ -325,8 +345,14 @@
 	}
 
 	.forms,
-	.source {
+	.source,
+	.reason {
 		color: var(--readable-muted);
+	}
+
+	/* An inflected Russian form with its stress (#719): the form in the study text, the forms it is muted. */
+	.inflected {
+		font-size: var(--font-size-m);
 	}
 
 	.pos {

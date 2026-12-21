@@ -286,6 +286,8 @@ export class SessionCaches {
 	readonly held = new HeldValues();
 	/** The installed and filled courses (features/courses/courseData.ts, #222). */
 	readonly courses = new CourseCache();
+	/** The stress marks of Russian sentences (languages/sentenceStress.ts, #719). */
+	readonly sentenceStress = new Map<string, Promise<number[]>>();
 
 	/** clear empties every cache (the session end; the clips' object URLs are revoked). */
 	clear(): void {
@@ -294,6 +296,7 @@ export class SessionCaches {
 		this.hearPitchWords.clear();
 		this.hearPitchEntries.clear();
 		this.journalSent.clear();
+		this.sentenceStress.clear();
 		this.timelines.clear();
 		this.weekPasses.clear();
 		this.reached.clear();

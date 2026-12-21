@@ -19,7 +19,7 @@ const (
 	stepControl     = "control characters in the text"
 	stepLength      = "length out of bounds"
 	stepDenyWord    = "deny word"
-	stepTranslation = "no usable English translation"
+	stepTranslation = "no usable translation"
 	stepDuplicate   = "near duplicate"
 	stepCoverage    = "dictionary coverage below minimum"
 	stepNoWord      = "no word that links"
@@ -128,7 +128,8 @@ func filterLanguage(ex *export, rules Rules, lr LangRules) ([]*candidate, int, *
 	return out, len(ids), drops
 }
 
-// bestTranslation picks the sentence's English translation: linked
+// bestTranslation picks the sentence's translation in the rules'
+// translation language: linked
 // directly, passing the orphan, tag, review and length rules; a native
 // owner first, then the lowest id.
 func bestTranslation(ex *export, rules Rules, id int64, dropTags, denyTags map[string]bool) *sentence {

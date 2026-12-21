@@ -111,7 +111,7 @@ type starterEntryBody struct {
 }
 
 // firstGloss is the one gloss a list shows for e (the sense display rule,
-// docs/contracts/senses: never a folded slang or vulgar line while any
+// docs/contracts/senses: never a folded vulgar or derogatory line while any
 // dictionary has a clean one), from the dictionaries glossed in
 // glossLanguage first, then English, then the rest, the first of them with
 // a clean gloss answering (lexicon.PreferredDisplayGloss); "" without one.

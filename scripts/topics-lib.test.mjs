@@ -16,9 +16,12 @@ import {
 	parseJsonLines,
 	pictureTopics,
 	readAnswers,
+	ruTargets,
+	senseRows,
 	toneless,
 	topicIds,
 	topicsFor,
+	topicsForKey,
 	zhTargets
 } from './topics-lib.mjs';
 
@@ -256,4 +259,71 @@ test('buildLabels: the sense check keeps only the sense rows it names and says w
 	assert.match(rows[0].note, /sense check: sense 1 dropped/);
 	const kept = buildLabels('zh', [{ ...batch, d: [{ i: 2, keep: [1] }] }], new Map(), IDS2, { attribution: 'A', reviewers: [] });
 	assert.deepEqual(kept.labels.filter((l) => l.form === '行').map((l) => l.sense ?? 0), [0, 1]);
+});
+
+// Russian (#723): ru-words entries in dictionary order (the server resolves a level row to the first entry of its
+// written form), the OpenRussian meanings per language, and ru-levels rows.
+const RU_WORDS = [
+	{ written: 'писать', key: 'писа́ть|verb', pos: ['verb'], readings: [{ type: 'stress', value: 'писа́ть' }] },
+	{ written: 'писать', key: 'пи́сать|verb', pos: ['verb'], readings: [{ type: 'stress', value: 'пи́сать' }] },
+	{ written: 'чай', key: 'чай|noun', pos: ['noun'], readings: [{ type: 'stress', value: 'чай' }] },
+	{ written: 'яблоко', key: 'я́блоко|noun', pos: ['noun'], readings: [{ type: 'stress', value: 'я́блоко' }] },
+	{ written: 'собака', key: 'соба́ка|noun', pos: ['noun'], readings: [{ type: 'stress', value: 'соба́ка' }] },
+	{ written: 'ёж', key: 'ёж|noun', pos: ['noun'], readings: [{ type: 'stress', value: 'ёж' }] }
+];
+const RU_GLOSSES = {
+	en: new Map([['писа́ть|verb', [['to write']]], ['чай|noun', [['tea']]], ['соба́ка|noun', [['dog']]], ['ёж|noun', [['hedgehog']]]]),
+	de: new Map([['писа́ть|verb', [['schreiben']]], ['я́блоко|noun', [['Apfel']]], ['чай|noun', [['Tee']]]])
+};
+const RU_LEVELS = { unit: 'word', levels: [
+	{ name: 'A1', entries: [{ form: 'чай', reading: 'чай' }] },
+	{ name: 'A2', entries: [{ form: 'писать', reading: 'писа́ть' }, { form: 'нет-такого', reading: 'нет-тако́го' }] },
+	{ name: 'B1', entries: [{ form: 'писать', reading: 'пи́сать' }, { form: 'яблоко', reading: 'я́блоко' }] },
+	{ name: 'B2', entries: [{ form: 'собака', reading: 'соба́ка' }, { form: 'ёж', reading: 'ёж' }] }
+] };
+
+test('ruTargets: A1-B1 rows resolved to the first ru-words entry of their form, once per entry, then the other levels\' words with a picture', () => {
+	const picture = new Map([['соба́ка|noun', [{ sense: 1, topics: ['animals'] }]], ['чай|noun', [{ sense: 1, topics: ['drink'] }]]]);
+	const t = ruTargets(RU_LEVELS, RU_WORDS, RU_GLOSSES, picture, ['A1', 'A2', 'B1']);
+	assert.deepEqual(t.map((w) => [w.key, w.form, w.reading]), [
+		['чай|noun', 'чай', 'чай'],
+		['писа́ть|verb', 'писать', 'писа́ть'],
+		['я́блоко|noun', 'яблоко', 'я́блоко'],
+		['соба́ка|noun', 'собака', 'соба́ка']
+	], 'the twin пи́сать is the same card as писа́ть; ёж (B2) has no picture; a row naming no word is left out');
+	assert.deepEqual(t[0], { key: 'чай|noun', form: 'чай', reading: 'чай', pos: 'noun', senses: [{ n: 1, glosses: ['tea'] }], de: [{ n: 1, glosses: ['Tee'] }], picture: ['drink'] });
+	assert.deepEqual(t[2].senses, [], 'no English meaning: the German ones are still shown');
+	assert.deepEqual(t[2].de, [{ n: 1, glosses: ['Apfel'] }]);
+});
+
+test('senseRows: Russian labels are whole words (its senses differ by meaning pack)', () => {
+	assert.equal(senseRows('zh'), true);
+	assert.equal(senseRows('ja'), true);
+	assert.equal(senseRows('ru'), false);
+});
+
+test('readAnswers drops sense entries when the language has no sense rows; buildLabels writes no sense row for Russian', () => {
+	const a = readAnswers([{ i: 1, t: ['work'], s: { 2: ['animals'] } }], IDS, { senses: false });
+	assert.deepEqual(a.get(1), { t: ['work'] });
+	const batch = {
+		language: 'ru',
+		batch: 1,
+		reviewers: { suggest: 'ru-labeller', a: 'ru-teacher-1', b: 'ru-teacher-2', c: 'ru-adjudicator' },
+		items: [{ i: 1, key: 'чай|noun', form: 'чай', reading: 'чай' }],
+		suggest: [{ i: 1, t: ['drink'], s: { 1: ['food'] } }],
+		a: [{ i: 1, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }]
+	};
+	const file = buildLabels('ru', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [
+		{ key: 'чай|noun', form: 'чай', reading: 'чай', topics: ['drink'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['ru-teacher-1', 'ru-teacher-2'] }
+	]);
+});
+
+test('topicsForKey and coverage by key: a level row counts through the entry it resolves to', () => {
+	const file = { labels: [{ key: 'писа́ть|verb', form: 'писать', reading: 'писа́ть', topics: ['communication'] }] };
+	assert.deepEqual(topicsForKey(file, 'писа́ть|verb'), ['communication']);
+	const keyOf = (e) => RU_WORDS.find((w) => w.written === e.form)?.key ?? '';
+	const levels = { levels: [{ name: 'B1', entries: [{ form: 'писать', reading: 'пи́сать' }, { form: 'яблоко', reading: 'я́блоко' }] }] };
+	assert.deepEqual(coverage(levels, file, keyOf), [{ level: 'B1', words: 2, labelled: 1, share: 0.5, missing: ['яблоко'] }]);
 });

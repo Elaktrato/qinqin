@@ -54,7 +54,8 @@ func formProbes(probes []probe, window []rune, lemmas []lemmaforms.Lemma, budget
 		if !slices.ContainsFunc(forms, func(f lemmaforms.Form) bool { return f.Form == l.Lemma }) {
 			reasons = []string{lemmaforms.Reason(forms)}
 		}
-		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: len(window), reasons: reasons, folded: folded, pos: l.POS})
+		probes = append(probes, probe{term: l.Lemma, form: l.Lemma, length: len(window), reasons: reasons, folded: folded, pos: l.POS,
+			stressed: stressedForms(written, forms)})
 	}
 	return probes
 }
@@ -119,4 +120,34 @@ func posMatches(e lexicon.Entry, pos string) bool {
 		tagged = tagged || len(s.POS) > 0
 	}
 	return !tagged
+}
+
+// stressedForms are the stressed spellings of forms that spell the window
+// as written (its case aside), written in its case: one per distinct
+// spelling in the forms' order, each with the reason of its forms; forms
+// the index gives no stress for, or that spell another word (ещё for еще),
+// add none. Nil when none does.
+func stressedForms(written string, forms []lemmaforms.Form) []StressedForm {
+	var texts []string
+	var groups [][]lemmaforms.Form
+	for _, f := range forms {
+		if f.Stressed == "" {
+			continue
+		}
+		text, ok := lang.ApplyStress(written, f.Stressed)
+		if !ok {
+			continue
+		}
+		if i := slices.Index(texts, text); i >= 0 {
+			groups[i] = append(groups[i], f)
+			continue
+		}
+		texts = append(texts, text)
+		groups = append(groups, []lemmaforms.Form{f})
+	}
+	var out []StressedForm
+	for i, text := range texts {
+		out = append(out, StressedForm{Text: text, Reason: lemmaforms.Reason(groups[i])})
+	}
+	return out
 }

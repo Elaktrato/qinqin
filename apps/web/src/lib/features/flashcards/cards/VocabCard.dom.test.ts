@@ -187,7 +187,7 @@ describe('VocabCard and an AI example (#186)', () => {
 	});
 });
 
-// #345: 鸡's slang gloss is folded behind "Show 1 more meaning" on the back, marked once shown.
+// #345: 鸡's vulgar gloss is folded behind "Show 1 more meaning · vulgar" on the back, marked once shown (#789).
 describe('VocabCard folds slang and vulgar glosses', () => {
 	const ji = kanji({
 		language: 'zh',
@@ -209,15 +209,15 @@ describe('VocabCard folds slang and vulgar glosses', () => {
 		]
 	});
 
-	it('shows the everyday glosses and hides the slang one behind a button', async () => {
+	it('shows the everyday glosses and hides the vulgar one behind a button that names it (#789)', async () => {
 		renderCard({ item, entry: ji, revealed: true, onDone: vi.fn() });
 		expect(screen.getByText('fowl')).toBeTruthy();
 		expect(screen.queryByText('(slang) prostitute')).toBeNull();
-		const more = screen.getByRole('button', { name: 'Show 1 more meaning' });
+		const more = screen.getByRole('button', { name: 'Show 1 more meaning · vulgar' });
 		more.click();
 		await vi.waitFor(() => expect(screen.getByText('(slang) prostitute')).toBeTruthy());
 		expect(screen.getByText('vulgar')).toBeTruthy();
-		expect(screen.queryByRole('button', { name: 'Show 1 more meaning' })).toBeNull();
+		expect(screen.queryByRole('button', { name: /^Show 1 more meaning/ })).toBeNull();
 		expect(document.activeElement?.textContent).toContain('(slang) prostitute');
 	});
 });

@@ -12,6 +12,7 @@
 	import { formatPosition } from './position';
 	import { verticalSupported } from './vertical';
 	import { bookHref } from './route';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
 	import type { BookReader } from './bookReader.svelte';
 
 	let { reader, id, chapter, tab }: { reader: BookReader; id: number; chapter: number; tab: RailTab } = $props();
@@ -29,6 +30,7 @@
 	<DisplayPanel
 		display={reader.display.settings}
 		hasBookRuby={reader.hasRuby}
+		stress={hasInWordReadings(reader.book?.language ?? '')}
 		showAll={reader.showAll}
 		onchange={reader.display.change}
 		ontoggleAll={() => reader.reveal.toggleAll()}

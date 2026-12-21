@@ -5,26 +5,32 @@
 	// shows, the word first, then the reading, meaning, tags and ring (#369: the visible text is the name, WCAG 2.5.3, so
 	// a voice user can say the meaning too).
 	//
-	// API: <WordRow word href? onclick? reading? readingLang? gloss? glossLang? tags? ring? lang? selected? id? tabindex? onkeydown? />
+	// API: <WordRow word href? onclick? reading? readingLang? gloss? glossLang? glossLabel? tags? ring? lang? selected? id? tabindex? onkeydown? />
 	//   word         the written form; lang its language (zh-Hans, ja, …)
+	//   wordContent  draws the word instead of the plain text (a Russian word with its stress marks); `word` stays its text
 	//   glossLang    the language of the meaning (its dictionary's gloss language); absent: the page's
+	//   glossLabel   a tag before the meaning, in the interface language (a rude meaning's mark, "vulgar"; #789)
 	//   reading      the reading as shown (hidden romanisation is the caller's: pass nothing to hide it)
 	//   ring         { value, stage } from lib/entry/entryMastery (stage module); absent: no ring
 	//   selected     the row whose entry is open beside the list (aria-current)
 	//   onclick      also runs on a link row (the caller may cancel the navigation)
+	import type { Snippet } from 'svelte';
 	import type { Stage } from '#lib/stages/stages.ts';
 	import MasteryRing from './MasteryRing.svelte';
+	import Tag from './Tag.svelte';
 	import TagList from './TagList.svelte';
 	import type { TagItem } from './tags';
 
 	let {
 		word,
+		wordContent,
 		href,
 		onclick,
 		reading,
 		readingLang,
 		gloss,
 		glossLang,
+		glossLabel,
 		tags = [],
 		ring,
 		lang,
@@ -35,12 +41,14 @@
 		...rest
 	}: {
 		word: string;
+		wordContent?: Snippet;
 		href?: string;
 		onclick?: (e: MouseEvent) => void;
 		reading?: string;
 		readingLang?: string;
 		gloss?: string;
 		glossLang?: string;
+		glossLabel?: string;
 		tags?: TagItem[];
 		ring?: { value: number; stage: Stage };
 		lang?: string;
@@ -55,10 +63,16 @@
 </script>
 
 {#snippet inner()}
-	<span class="word" {lang}>{word}</span>
+	<span class="word" {lang}>
+		{#if wordContent}{@render wordContent()}{:else}{word}{/if}
+	</span>
 	<span class="body">
 		{#if reading}<span class="reading" id="{uid}-r" lang={readingLang}>{reading}</span>{/if}
-		{#if gloss}<span class="gloss" id="{uid}-g" lang={glossLang}>{gloss}</span>{/if}
+		{#if gloss}<span class="gloss" id="{uid}-g">
+				{#if glossLabel}<span class="label"><Tag>{glossLabel}</Tag></span>{' '}{/if}<span lang={glossLang}>
+					{gloss}
+				</span>
+			</span>{/if}
 		{#if tags.length > 0}<span class="tags" id="{uid}-t"><TagList {tags} /></span>{/if}
 	</span>
 	{#if ring}<span class="ring" id="{uid}-m"><MasteryRing value={ring.value} stage={ring.stage} size="s" /></span>{/if}
@@ -120,8 +134,14 @@
 		font-weight: var(--weight-medium);
 		line-height: 1.15;
 	}
+	/* A Russian word in the Cyrillic face of the study text (lib/fonts/hanzi.css, #713), not the hanzi stack. */
+	.word:lang(ru) {
+		font-family: var(--font-cyrl, var(--font-ui));
+	}
+	/* The body takes the room the word leaves (a basis of 0): a long meaning, or a meaning with its label, never squeezes
+	   the word into breaking (кончать, #789); the meaning line is cut with an ellipsis instead. */
 	.body {
-		flex: 1 1 auto;
+		flex: 1 1 0;
 		min-width: 0;
 		display: flex;
 		flex-direction: column;
@@ -141,6 +161,9 @@
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
+	}
+	.label {
+		margin-inline-end: var(--space-1);
 	}
 	.tags {
 		margin-top: calc(var(--space-1) - 1px);

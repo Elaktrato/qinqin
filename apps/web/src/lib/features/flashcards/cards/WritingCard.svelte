@@ -114,7 +114,7 @@
 		done ? written : mode === 'type' ? t('flashcards.writing.wordLabelTyped') : t('flashcards.writing.wordLabel')
 	);
 	const masked = $derived(maskWritten(written, chars, done ? chars.length : position));
-	// The prompt's meaning: shown glosses only, never a folded slang or vulgar one (docs/contracts/senses), in the
+	// The prompt's meaning: shown glosses only, never a folded vulgar or derogatory one (docs/contracts/senses), in the
 	// dictionary order of the card's own workspace, its hidden dictionaries left out (#503).
 	const dicts = $derived(
 		cardDictionaries(session.workspaces.list, workspaceId, session.workspaces.current, session.dictionaries.view)

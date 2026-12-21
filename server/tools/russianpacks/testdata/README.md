@@ -39,3 +39,10 @@ not), and `by-sa-3.0.txt` for the legal code. `golden-forms/` is what `forms` wr
 человек, лет for год, еще and идет written with е for ё, a homograph form замок, a name, junk and two malformed
 lines), `pin.json` (its size and SHA-256) and `stoplist.tsv`. `golden-frequency/` is what `frequency` writes for it
 from the sample's `ru-words` (rewritten by `-run FrequencyGolden -update`).
+
+`levels/` is the levels command's fixture (#718): `openrussian-levels/words-levels.csv`, a hand-made twenty-row file in
+the format of OpenRussian's levels and rank export (`id,bare,accented,rank,level`; no upstream rows) whose words are
+the sample's (a stress that differs from `ru-words`' (ма́ркер), the homographs за́мок and замо́к at different levels,
+the noun and the verb стать, a word `ru-words` lacks (мем), rows without a level), a stand-in `LICENSE`, `levels-pin.json`
+(their sizes and SHA-256) and `levels-overrides.tsv`. `golden-levels/` is what `levels` writes for it from the sample's
+`ru-words` (rewritten by `-run LevelsGolden -update`).

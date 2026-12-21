@@ -6,7 +6,8 @@
 import type { Entry } from '#lib/api/types.ts';
 import { t } from '#lib/i18n/index.ts';
 import { partitionSenses } from '#lib/workspace/dictionaryVisibility.ts';
-import { displaySenses, type SenseLike, type SenseMark, type SenseUnit } from './senseDisplay';
+import { strongerRude, type RudeMark } from './glossLabels';
+import { displaySenses, rudeMark, type SenseLike, type SenseMark, type SenseUnit } from './senseDisplay';
 
 /** One sense of an entry with the dictionary that gives it (the answer's SenseGroup). */
 export interface EntrySense {
@@ -124,9 +125,11 @@ export function dictionaryGroups<T extends EntrySense>(units: readonly UnitOf<T>
 	return [...byId.values()].sort((a, b) => a.first - b.first).map((e) => e.group);
 }
 
-/** markLabel: the chip of a sensitive unit ("vulgar", "derogatory", "slang"). */
+/** markLabel: the chip of a marked unit ("slur", "vulgar", "derogatory"; "slang" on a slang sense in place). */
 export function markLabel(mark: SenseMark): string {
 	switch (mark) {
+		case 'slur':
+			return t('entry.senses.mark.slur');
 		case 'vulg':
 			return t('entry.senses.mark.vulg');
 		case 'derog':
@@ -134,6 +137,16 @@ export function markLabel(mark: SenseMark): string {
 		case 'sl':
 			return t('entry.senses.mark.sl');
 	}
+}
+
+/**
+ * foldedMark: the strongest rude mark of the folded meanings among `units` (#789: the fold says what it hides, "Show 1
+ * more meaning · vulgar"); null when none of them is folded and rude.
+ */
+export function foldedMark(units: readonly { folded: boolean; mark: SenseMark | null }[]): RudeMark | null {
+	let out: RudeMark | null = null;
+	for (const u of units) if (u.folded && rudeMark(u.mark)) out = strongerRude(out, u.mark);
+	return out;
 }
 
 /** MARK_TAGS: JMdict tags a mark chip already says; their raw chips are left out. */
