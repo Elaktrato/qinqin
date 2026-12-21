@@ -9,6 +9,7 @@
     {"written": "день", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "день"}], "glosses": ["day"]},
     {"written": "сталь", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "сталь"}], "glosses": ["steel"]},
     {"written": "стать", "key": "стать|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "стать"}], "glosses": ["to become"]},
-    {"written": "хороший", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "хоро́ший"}], "glosses": ["good"]}
+    {"written": "хороший", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "хоро́ший"}], "glosses": ["good"]},
+    {"written": "рука", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "рука́"}], "glosses": ["hand, arm"]}
   ]
 }
