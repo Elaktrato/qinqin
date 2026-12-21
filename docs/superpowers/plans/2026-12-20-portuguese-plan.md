@@ -425,6 +425,56 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
     mostly Brazilian; a wrong-variant example teaches the wrong norm.
 12. **Bulk third-party text is reviewed where project content uses it** (as Russian 8.11).
 
+### P14 builder rulings (2026-12-20, #740)
+
+- **P14.1 IPA in grammar examples is the optional `reading`**: only where the sound teaches something about the point
+  (à and a, falámos and falamos, têm and tem, -ões and -ães, a linked s), the whole sentence in a broad transcription
+  of Lisbon European Portuguese between slashes, as Wiktionary's phonemic line for Portugal writes words; the builder
+  accepts only that transcription's symbols (`checkIpa`: no spelling letters, capitals, punctuation or ã). Prose quotes
+  sounds between slashes too, because the build forbids square brackets in prose. Reason: the lesson page shows a
+  reading as its own line under the text (with Show/Hide readings), so it never replaces the text, and an IPA line
+  under every example would be noise (ruling 8.1).
+- **P14.2 Portuguese keeps the word-order exercise**: every example states `noOrder`, true when the same words in
+  another order also make a correct sentence or the sentence has fewer than four words; the teachers check each
+  `false`. Reason: unlike Russian (R14.2), Portuguese word order is mostly fixed, and the exercise practises clitic
+  placement (Não me lembro / Lembro-me).
+- **P14.3 `pt-grammar` and `pt-grammar-de` do not name each other as `sameAs`** (as R14.3): the builder only refuses
+  a German lesson the English pack lacks.
+- **P14.4 Tenses and moods by their Portuguese names as used in Portugal** (pretérito perfeito, pretérito imperfeito,
+  pretérito perfeito composto, condicional, conjuntivo), with the English or German term the first time in a lesson;
+  other terms in the explanation language. Reason: the plan's "Portuguese grammar terms as used in Portugal", and the
+  names learners meet in Portuguese materials.
+- **P14.5 Brazilian forms only in the explanation, labelled**; never in an example sentence. A Brazilian form is a
+  wrong choice in an exercise only where it is clearly wrong in European Portuguese in that gap (Me chamo at the start
+  of a sentence), never the gerund (heard in southern Portugal). Reason: §4, ruling 8.7.
+- **P14.6 Key words are dictionary forms** (the infinitive, the masculine singular); lessons that list vocabulary or a
+  whole class of words (pronouns, numbers, question words, days, articles) name none. Reason: R14.5's rule.
+- **P14.7 ≈ A1–A2 first, ≈ B1 in a second PR, the P10 sounds-and-spelling lessons in a third.** Reason: as R14.6.
+- **P14.8 The packs do not need anything of the Portuguese profile (P1, #735)** beyond the language code: they import
+  and list for language `pt`, and the device voice that plays the examples prefers pt-PT through P1's
+  `deviceVoiceFor`. The Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA
+  reading line draws in a fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs
+  before R0.
+- **P14.9 The cross-check between the two packs ends with an adjudicated pass**: its decisions are applied without a
+  further teacher round when they change only wrong choices or `noOrder` (no prose, no sentence), and a Brazilian or
+  southern gerund that a review brought back as a wrong choice is replaced by hand (P14.5). Reason: the teacher rounds
+  of one pack and the cross-check otherwise trade the same choice back and forth (`b1-futuro-conjuntivo-8`).
+
+### P10 builder rulings (2026-12-20, #738)
+
+- **P10.1 The sounds-and-spelling lessons are the first level of `pt-grammar` and `pt-grammar-de`**, `sounds`
+  ("Sounds and spelling", "Laute und Schreibung"), before ≈ A1, each lesson tagged `pronunciation`; the builder
+  requires the tag and an IPA reading on every example there and refuses the tag in another level. Reason: P16's
+  start section opens them by lesson id, and the Grammar page lists them first and finds them by the topic filter.
+- **P10.2 A sounds example is a word or a short phrase whose gap asks for the spelling**: the wrong answers are
+  spellings a learner who writes what they hear would produce (fexta, filio, mao), never a valid variant (no pre-1990
+  or Brazilian spellings); the IPA shows after the answer and the voice button plays the word. Reason: the grammar
+  exercise shows the translation and hides the reading until the answer, so it practises sound to spelling.
+- **P10.3 The topic `pronunciation` is labelled in the interface** (`grammar.tag.pronunciation`, en/de/ja reviewed;
+  es, hr and zh-Hans fall back to English). Reason: an unlabelled tag shows its id.
+- **P10.4 The voice is P1's**: the examples play through `deviceVoiceFor`, which prefers a pt-PT voice (P1, merged);
+  Lingua Libre recordings come with P18. Nothing of the voice changes here.
+
 ### P1 builder rulings (2026-12-20, #735)
 
 - **P1.1 The foldings are named `diacritics` and `ao1990`** (the plan's `diacritics-checked` is `diacritics`; its
