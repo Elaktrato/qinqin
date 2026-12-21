@@ -1,5 +1,10 @@
 # Review record: Croatian interface catalogue (hr)
 
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now "kineskog, japanskog i ruskog", the dictionaries
+"iz CC-CEDICT-a, JMdicta i OpenRussiana". Read by one native-Croatian reviewer agent (a localiser; `claude -p --effort
+high`, no tools) with the English before and after. **Agent review only; no person has reviewed this string.** OK as
+drafted (OpenRussiana takes -a with no hyphen, as JMdicta).
 
 ## Chip for a slur (2026-12-21, #789)
 1 key: `entry.senses.mark.slur` „diskriminirajuće“ (the chip of a meaning that insults a group: an ethnic, religious or homophobic

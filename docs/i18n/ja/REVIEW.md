@@ -8,6 +8,13 @@ tools). **Agent reviews only; no person has reviewed this string.** OK from both
 word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
 (any insult) and 蔑称 (names only) set aside.
 
+## Topic labels credit names Russian (2026-12-21, #723)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語」, the dictionaries 「CC-CEDICT、JMdict、OpenRussian」. Read by two native-Japanese
+reviewer agents (R1 a localiser, R2 a teacher of foreign languages to Japanese adults; `claude -p --effort high`, no
+tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both: OK as
+drafted (three items with 、, not と, so 「単語と語義」 keeps the only と).
+
 ## リーダーのアクセント記号 (2026-12-21, #719)
 3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
 panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read

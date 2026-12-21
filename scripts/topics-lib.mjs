@@ -1,5 +1,5 @@
 // The topic-label generator's pure parts (#220): the topic list, the OpenMoji
-// group -> topic table, the word lists the agents label (HSK 1-4, ≈ N5-N3),
+// group -> topic table, the word lists the agents label (HSK 1-4, ≈ N5-N3, Russian A1-B1),
 // the agents' answers, the review decision, the labels file and the coverage
 // report. No I/O here, so scripts/topics-lib.test.mjs can test it on small
 // fixtures; scripts/build-topic-labels.mjs and scripts/topic-coverage.mjs add
@@ -172,6 +172,52 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
 	return out;
 }
 
+/**
+ * Whether a language's labels may have sense rows. Russian labels are whole words (#723): a Russian word's senses come
+ * from its meaning pack (openrussian-en or openrussian-de, ruling 8.1), so a sense number would name another meaning in
+ * an English and a German workspace.
+ */
+export function senseRows(language) {
+	return language !== 'ru';
+}
+
+const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
+const numbered = (senses) => cut((senses ?? []).map((glosses, i) => ({ n: i + 1, glosses })));
+
+/**
+ * The Russian words to label (#723): the rows of the levels named (≈ A1-B1 of ru-levels), then the rows of the other
+ * levels whose word has a picture, in list order. A row is the first ru-words entry of its written form, as the server
+ * resolves a level row (ruling R5b.2), and each entry is one target: a rare homograph's row (пи́сать) is the same card
+ * as the common word's. Rows naming no word are left out. `glosses` is {en, de}: ru-words key -> senses (lists of
+ * glosses), the OpenRussian meanings the agents read.
+ */
+export function ruTargets(levels, words, glosses, picture, levelNames) {
+	const first = new Map();
+	for (const w of words) if (!first.has(w.written)) first.set(w.written, w);
+	const out = [];
+	const seen = new Set();
+	const add = (e) => {
+		const w = first.get(e.form);
+		if (!w || seen.has(w.key)) return;
+		seen.add(w.key);
+		out.push({
+			key: w.key,
+			form: w.written,
+			reading: stressOf(w),
+			pos: (w.pos ?? []).join(', '),
+			senses: numbered(glosses.en.get(w.key)),
+			de: numbered(glosses.de.get(w.key)),
+			picture: pictureHint(picture.get(w.key))
+		});
+	};
+	for (const level of levels.levels) if (levelNames.includes(level.name)) for (const e of entriesOf(level)) add(e);
+	for (const level of levels.levels) {
+		if (levelNames.includes(level.name)) continue;
+		for (const e of entriesOf(level)) if (pictureHint(picture.get(first.get(e.form)?.key)).length) add(e);
+	}
+	return out;
+}
+
 // ---- agent answers
 
 /** One JSON object per line; code fences, prose and broken lines are skipped. */
@@ -199,7 +245,7 @@ const cleanTopics = (list, ids) => {
  * Agent answers -> item number -> {ok: true} (a confirmation) or {t, s?, n?}: the topics of the word, of the senses
  * that differ, and the agent's note. Unknown topic ids are dropped; an answer left without a topic is no answer.
  */
-export function readAnswers(lines, ids) {
+export function readAnswers(lines, ids, { senses = true } = {}) {
 	const out = new Map();
 	for (const a of lines) {
 		if (!Number.isInteger(a.i)) continue;
@@ -211,7 +257,7 @@ export function readAnswers(lines, ids) {
 		if (!t.length) continue;
 		const answer = { t };
 		const s = {};
-		for (const [k, v] of Object.entries(a.s ?? {})) {
+		for (const [k, v] of Object.entries(senses ? (a.s ?? {}) : {})) {
 			const topics = cleanTopics(v, ids);
 			if (/^[1-9]\d?$/.test(k) && topics.length) s[k] = topics;
 		}
@@ -259,10 +305,11 @@ export function buildLabels(language, batches, picture, ids, meta) {
 	const labels = [];
 	const covered = new Set();
 	for (const batch of [...batches].sort((x, y) => x.batch - y.batch)) {
-		const suggest = readAnswers(batch.suggest ?? [], ids);
-		const a = readAnswers(batch.a ?? [], ids);
-		const b = readAnswers(batch.b ?? [], ids);
-		const c = readAnswers(batch.c ?? [], ids);
+		const opt = { senses: senseRows(language) };
+		const suggest = readAnswers(batch.suggest ?? [], ids, opt);
+		const a = readAnswers(batch.a ?? [], ids, opt);
+		const b = readAnswers(batch.b ?? [], ids, opt);
+		const c = readAnswers(batch.c ?? [], ids, opt);
 		const senseCheck = new Map((batch.d ?? []).filter((x) => Number.isInteger(x.i) && Array.isArray(x.keep)).map((x) => [x.i, x.keep.map(Number)]));
 		const r = batch.reviewers;
 		for (const item of batch.items) {
@@ -334,11 +381,24 @@ export function topicsFor(file, { form, reading }) {
 	return out;
 }
 
-/** Per level: how many listed words have a topic, the share, and the forms without one. */
-export function coverage(levels, file) {
+/** The topics of a dictionary entry by its key, as the course fill reads them: the word row first, then sense rows. */
+export function topicsForKey(file, key) {
+	const rows = file.labels.filter((l) => l.key === key).sort((x, y) => (x.sense ?? 0) - (y.sense ?? 0));
+	const out = [];
+	for (const r of rows) for (const t of r.topics) if (!out.includes(t)) out.push(t);
+	return out;
+}
+
+/**
+ * Per level: how many listed words have a topic, the share, and the forms without one. With `keyOf` (a listed word ->
+ * the key of the entry it resolves to), a word counts through its entry's labels (Russian, where a homograph's row
+ * resolves to the common word's entry).
+ */
+export function coverage(levels, file, keyOf) {
+	const has = (e) => (keyOf ? topicsForKey(file, keyOf(e)) : topicsFor(file, e)).length > 0;
 	return levels.levels.map((level) => {
 		const entries = entriesOf(level);
-		const missing = entries.filter((e) => topicsFor(file, e).length === 0).map((e) => e.form);
+		const missing = entries.filter((e) => !has(e)).map((e) => e.form);
 		const words = entries.length;
 		const labelled = words - missing.length;
 		return { level: level.name, words, labelled, share: words ? labelled / words : 0, missing };

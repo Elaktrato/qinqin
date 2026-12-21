@@ -750,6 +750,33 @@ free; R19, R20 last.
   `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
   asset's upload is an owner step that must not block the other Russian packs.
 
+### R13 builder rulings (2026-12-21, #723)
+
+- **R13.1 Russian topic labels are whole words: no sense rows.** A word with two common meanings in different themes
+  gets both topics in `t`, the more common first. Reason: a Russian word's senses come from its meaning pack
+  (`openrussian-en` or `openrussian-de`, ruling 8.1), so a sense number would name another meaning in an English and a
+  German workspace; `topics-lib.mjs` `senseRows` drops sense entries for `ru`.
+- **R13.2 A label is keyed to the `ru-words` entry a level row resolves to** (the first of its written form, ruling
+  R5b.2), with the written form as `form` and the stressed form as `reading`; one label per entry, so a rare homograph's
+  row (пи́сать) is the same card as the common word's. Reason: the course fill reads labels by entry key
+  (`TopicsForKey`), and a label for the twin would add its topics to the common word. No contract change, so no
+  ContractVersion (the format is unchanged; the README names the Russian key).
+- **R13.3 "Words with a picture" are found by the picture matcher in the agent step, not by a Russian picture
+  mapping**: `topic-agents.mjs` runs `picture-match.mjs` on the `ru-levels` words with OpenRussian's English meanings
+  (a verb's with "to" in front, so it matches verb pictures only) and CLDR 49's Russian emoji names (pinned in
+  `scripts/images/pins.json`); the matched picture's OpenMoji group is a hint to the agents. All 190 such words beyond
+  B1 (B2–C2) are teacher-reviewed like the A1–B1 words; nothing has basis `picture` and the images packs' maps are
+  unchanged. Reason: Russian has no picture mapping (that is the images packs' own item, with its picture review), and
+  unreviewed picture labels would be weaker than teacher-reviewed ones at the same cost. Words with no level are left
+  out: the levels are the "words a learner meets" gate, as JMdict's priority marks are for Japanese.
+- **R13.4 The Russian inputs are read from a local `russianpacks` build** (`--ru <dir>`: `ru-words`, the two OpenRussian
+  meaning packs, `ru-levels`), since none is in git; the committed batches keep only the words and the answers, so
+  `build-topic-labels.mjs --check` needs no data. Coverage is reported by `topic-coverage.mjs --ru <dir>` (100 % of
+  A1–B1 in this build); CI checks that every batch word has a label.
+- **R13.5 The Sources page credit names OpenRussian** ("qinqin topic labels": attribution and the notice
+  `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
+  words under CC BY-SA 4.0.
+
 ### Owner rulings (2026-12-21): rude labels in the app (#789)
 
 - **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
