@@ -9,11 +9,8 @@ import (
 	"slices"
 	"strings"
 
-	"bufio"
-	"bytes"
-	"compress/gzip"
-
 	"qinqin/internal/lemma"
+	"qinqin/tools/internal/packkit"
 )
 
 type buildConfig struct {
@@ -22,31 +19,8 @@ type buildConfig struct {
 	gapLimit, perWord                                                    int
 }
 
-// openMaybeGzip opens a plain or gzip file (by its magic bytes).
-func openMaybeGzip(path string) (io.ReadCloser, error) {
-	f, err := os.Open(path)
-	if err != nil {
-		return nil, err
-	}
-	br := bufio.NewReaderSize(f, 1<<16)
-	if magic, _ := br.Peek(2); bytes.Equal(magic, []byte{0x1f, 0x8b}) {
-		zr, err := gzip.NewReader(br)
-		if err != nil {
-			f.Close()
-			return nil, fmt.Errorf("%s: %w", path, err)
-		}
-		return readCloser{zr, f}, nil
-	}
-	return readCloser{br, f}, nil
-}
-
-// readCloser reads from Reader and closes the underlying file.
-type readCloser struct {
-	io.Reader
-	f *os.File
-}
-
-func (r readCloser) Close() error { return r.f.Close() }
+// openMaybeGzip opens a plain or gzip file (packkit.Open).
+func openMaybeGzip(path string) (io.ReadCloser, error) { return packkit.Open(path) }
 
 func build(c buildConfig, out io.Writer) error {
 	rules, err := loadRules(c.rules)

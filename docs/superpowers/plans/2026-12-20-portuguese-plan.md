@@ -519,6 +519,47 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P1.10 No Portuguese voice at all**: Settings → Audio in the Android app says no Portuguese voice is installed (as
   for Chinese and Japanese); the device voice stays silent and its play buttons do not appear (as for any language).
 
+### P2 builder rulings (2026-12-20, #736)
+
+- **P2.1 One shared kit, `server/tools/internal/packkit`** (§4 "Shared tooling"): reading a kaikki.org extract (plain or
+  gzip, line by line), cleaning its text, and writing a pack (manifest, one entry per line, the CC BY-SA 4.0 legal
+  code). germanpacks reads its extract through it (its sample builds byte for byte as before); portuguesepacks reads
+  both editions with one entry type. russianpacks is left as it is: R4 (#774, merged while this was built) gave it its
+  own kaikki reader (`russianpacks/wiktionary.go`); moving that onto packkit is a follow-up. Reason: one reader, no
+  copies, and no conflict with parallel work.
+- **P2.2 Key `<word>|<part of speech>`, `|2`, `|3` for further homographs**, words of Portugal and of both countries
+  first, then Brazilian words, then other spellings (fato "suit" `fato|noun`, the Brazilian spelling of facto
+  `fato|noun|2`; teacher review). No IPA in the key (R2's rule: it can be missing or change).
+- **P2.3 The European spelling is the headword.** Where English Wiktionary files a word under its Brazilian spelling
+  (económico: "European Portuguese standard spelling of econômico"), the European page becomes the entry with the
+  senses, its own forms (never the Brazilian page's) and the IPA of Portugal; the Brazilian page an entry with `variety`
+  BR and `spelling`. Brazil labels on the moved senses are dropped: they named the spelling (facto "fact").
+- **P2.4 Other spellings are entries of their own** (`variety` BR or pre1990, `spelling` naming the headword), with one
+  line of meaning qinqin writes in each pack's language ("Brazilian spelling of X", "former spelling of X (before the
+  1990 spelling reform)", "obsolete spelling of X", "alternative form of X", and German; teacher review). Reason: P1's
+  search and typed answers find them as entries and treat BR and pre1990 as the same word; one line sends the learner
+  to the headword. Double spellings with two full pages are joined by `variety-overrides.tsv` (setor/sector,
+  caráter/carácter: AO1990 admits both, Portugal writes setor; the older form is `pre1990`; teacher review).
+- **P2.5 Variety labels of senses are text** at the start of the gloss, in the pack's language ("(Brazil) …",
+  "(Brasilien, abwertend) …"), as English Wiktionary's raw glosses write them; Brazil-only senses go last. No
+  `glosses-json` format change. Reason: one pair per pack, the label readable today; P8 can style a leading label. A
+  whole word is PT or BR only when all its senses carry that label.
+- **P2.6 IPA of Portugal only**: Wiktionary's transcriptions labelled Portugal, the phonetic one when given, regional
+  ones and Brazil's left out, at most three; none for words only German Wiktionary has (its IPA names no country).
+- **P2.7 German Wiktionary joins by form and part of speech**, among homographs by IPA (allophones folded: ð d, β b, ɣ
+  ɡ, ɫ l); a German page of another spelling gives its meanings to the headword, without the label that named the
+  spelling; a word English Wiktionary lacks becomes an entry (its gender and plural from German Wiktionary).
+- **P2.8 Tables** (`docs/contracts/inflection/README.md`): ten tenses with the persons the source gives (an impersonal
+  verb keeps chove, choveu; teacher review), both imperatives, the gerund, the masculine singular participle(s);
+  Portugal's form only where the source gives both (falámos, aceite); grammar with gender `m`, `f`, `common` (none when
+  it changes with the meaning), `uniform` adjectives, plural and feminine forms, a contraction's parts. Contract 237.
+- **P2.9 The 300-word teacher review of real data waits for the first build** (kaikki.org does not answer the cloud):
+  the build writes `review-sample.tsv`, the workflow uploads it; the rules, the overrides and the test sample were
+  reviewed now (`server/tools/portuguesepacks/REVIEW.md`).
+- **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
+  `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
+  Russian messages unchanged).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings
