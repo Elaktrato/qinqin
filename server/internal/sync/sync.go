@@ -56,7 +56,9 @@ type Overlay struct {
 // timeout), so a row can commit after a pull while carrying an earlier
 // stamp; with the cursor at "now" the next pull would skip it. The
 // margin exceeds any such delay, and the redelivery it causes is
-// harmless: clients upsert by key.
+// harmless: clients upsert by key. A writer that can run longer (an Anki
+// import, a restore) holds its start in writehold, and a round that begins
+// meanwhile lags its cursor from that start instead (#806).
 const cursorMargin = 30 * time.Second
 
 // PushBody is a client's offline work: study events, keyed rows and typed
