@@ -119,6 +119,9 @@ func (wk *wikt) write(c buildConfig) error {
 			lines = lines[:maxWiktLines]
 		}
 		m := wiktMeaningManifest(p.wikt, p.gloss, c.version)
+		if wk.reviewed[p.wikt] {
+			m.Notice = reviewedNotice(m.Notice)
+		}
 		data, err := entriesFile(lines)
 		if err != nil {
 			return err

@@ -261,3 +261,127 @@ Both teachers checked the 50 words that entered the Top 2000: кэ́трин (a 
 - Short-form headwords (до́лжен, ну́жен, гото́в, согла́сен) and plural cards (лю́ди, де́ти) are display questions.
 - The server compares a deck row's stressed reading without its marks, so a deck holds one word per written form; a
   row that named its entry (the `ru-words` key) would lift that limit.
+
+# Meanings of the Top 2000 (#778)
+
+The English and German meanings (`openrussian-en`, `openrussian-de`) of the 2,000 words the Russian Top 2000 deck
+shows (`ru-frequency`, #715), read as a learner's card. The corrections are data the build reads,
+`gloss-overrides.tsv`: per pack and `ru-words` key, **remove** a gloss (a sense left empty goes), **replace** a gloss,
+**add** a sense, move the sense holding a gloss **first**, or **label** a gloss (a register label in front, in a sense
+after the neutral ones; never first). The export's text is never edited. An added meaning for a
+word with none in a language is used only where the Wiktionary pack of that language (#717) gives none. A pack the file
+corrected says so in its notice. **Reviewed by agents acting as native-speaker teachers, not yet by a person.**
+
+## Round 1 (2026-12-20): every card of the Top 2000
+
+The deck was split into four lists of 500. Each word had its English and German senses as the export splits them. Both
+teachers proposed lines in the file's format: ru-teacher-1 about 420, ru-teacher-2 about 440. The adjudicator decided
+each quarter. It rejected lines that quoted a gloss the list does not have and lines that change a correct but
+imperfect gloss ("supper" for у́жин, никогда́ "ever"), and merged the rest. The result is 497 lines. The counts
+below are for the final file, after all three rounds.
+
+- **The three blocking fixes from #715.** For име́ть (de), bumsen, ficken and vögeln no longer lead the card: since round
+  4 they are kept, labelled and after haben, besitzen (they were removed until the owner's ruling of 2026-12-21). For
+  краси́вый (de), halskette is removed. For говори́ть (en), "talk gapirish" becomes "talk".
+- **Removed (270).** These are glosses of another word:
+  - знать the verb had "nobility";
+  - смочь had "power";
+  - сказа́ть had "speak, talk".
+
+  Other removals are archaic or technical senses in front of the core one, words in another language, and vulgar or
+  misleading glosses on neutral words.
+- **Replaced (134).** These are typos and broken splits. Examples: "genetive" becomes "genitive", "Diensbote" becomes
+  "Dienstbote", and "└ seinen / ihren┘ Lauf nehmen" becomes "seinen Lauf nehmen". Some replacements give the right
+  sense: куда́ "wherever" becomes "where (to)", and е́хать "drive" becomes "go (by transport)".
+- **Added (134).** These are core meanings a learner needs that the export lacks:
+  - the possessive of его́ and её ("his, its", "sein, seine");
+  - всё "everything";
+  - бу́дет, себе́ and чува́к, which had no English meaning;
+  - у меня есть, "I have".
+- **Moved first (24).** The core sense now leads, for example стать "become".
+
+## Round 2 (2026-12-20): the corrected cards
+
+The adjudicator read the 336 corrected cards as they now look. Seven points blocked:
+- чём (de) had "das";
+- смочь (de) had "dürfen";
+- гей (de) had the interjection "hey, hei, hü";
+- челове́к (de) had the archaic servant sense;
+- по (en) had "hit or punch somewhere";
+- тот (en) had a bare "the right";
+- стра́нный (en) had "queer".
+
+Some non-blocking points were also applied:
+- the senses of согла́сный and по́лный are split;
+- the formal welcome sense of пожа́ловать comes first;
+- the register marks for заткну́ться are added;
+- the Swiss and pre-1996 spellings (süss, rauh) are corrected;
+- тебя́, его́, её and нас now say "accusative/genitive".
+
+A second reading of seven cards found these:
+- по (de) still had "-halber" and "ugs.: für";
+- перезвони́ть had its church-bell senses;
+- сойти́ (de) had its first sense jumbled;
+- заткну́ться (de) understated how rude it is;
+- пожа́ловать (de) had the historical rank senses;
+- равно́ (de) lacked "egal";
+- зайти́ (en) lacked "set (of the sun)".
+
+A third reading found three glosses still misleading: перезвони́ть "ring up", сойти́ "pass, be taken" without "for",
+and пожа́ловать (de) "willkommen sein". They were applied as the adjudicator worded them. After round 3, 562 lines
+were applied, and every line found its gloss in the real export (567 after round 4).
+
+- **Blocking left: none.**
+- **Not done here.** The meanings of words with no meaning in the export come from Wiktionary (#717). Those were not
+  seen, because kaikki.org is not reachable from the cloud. They are read with `gaps.tsv` before the packs are pinned
+  (round 4, D29). The file can correct them too: its pack column takes `enwiktionary-ru-en` and `dewiktionary-ru-de`.
+
+## Round 4 (2026-12-21): vulgar, slang and derogatory meanings stay, labelled
+
+The owner ruled (2026-12-21, Russian plan §8): swear words, slurs and vulgar meanings stay in the dictionaries,
+labelled and never first; stoplists only steer the decks. The file gained the action `label` (a register label from a
+fixed list in front of the gloss, the gloss moved to a sense after the neutral ones; the build fails if a labelled
+sense would come first; `TestGlossOverrideLabels`), and a test that no remove or replace line gives vulgarity, a slur
+or derogation as its reason (`TestGlossOverridesKeepVulgarMeanings`). Every line that removed such a meaning was
+reread (the grep for vulg, obscen, slur, derog, offens, and the slang and pejorative lines): 12 words. The builder
+sorted each into a real vulgar or slang meaning of the Russian word (kept, labelled), a wrong translation (still
+removed or replaced) or a coarse translation of a neutral word (kept, labelled, last, as the neutral one is there).
+Two native-Russian teacher agents (ru-teacher-1, of German-speaking adults; ru-teacher-2, of English-speaking adults;
+`claude -p --effort high`, no tools) read the changed lines with the export's text and the resulting cards, and an
+adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
+
+- **Kept and labelled** (the cards as built from the real export):
+  - име́ть (de): haben; besitzen | (salopp) bumsen | (derb) vögeln | (vulgär) ficken. Both teachers split the three
+    verbs by their Duden register, mildest first; the builder's single "vulgär" sense was not kept.
+  - круто́й (en): steep; … | tough; (slang) badass | cool (slang keeps its place, see below). план (de): … | (Slang)
+    Cannabis (Marihuana etc.). дыша́ть (de): … | (Slang)
+    schnüffeln; (Slang) sniffen (Duden: Jargon; to sniff glue). T2's "schnüffeln (Klebstoff, Lösungsmittel)" not taken
+    (sniffen beside it makes the sense clear).
+  - приду́рок (en): Fool | Jerk | (vulgar) Douche; (vulgar) Wanker. The builder had Douche as slang; T2 and the adjudicator:
+    vulgar in the insult sense (Oxford, Merriam-Webster).
+  - гей (de): Gay; Schwuler | (abwertend) Homo. пёс (de): Hund | (abwertend) Köter. испо́ртить (de): verderben /
+    verpfuschen | … | (salopp) versauen (split off the first gloss).
+  - ублю́док (de): Bastard | (derb) Mistkerl | (vulgär) Hurensohn. Bastard is added (it was a replace of Hurensohn);
+    Mistkerl (from the round-1 replace of Vollidiot) is labelled, so no coarse gloss leads unlabelled (T2, adjudicator).
+- **Wrong translations, still removed or replaced:** душ (en) "douche" (a false friend: душ is a shower; the reason no
+  longer calls it vulgar); пу́шка (en) "lies" becomes "bluff (взять на пушку)", labelled colloquial (both teachers: the
+  sense lives only in the idiom, прост. in Ozhegov; in its place since the second ruling: gun; cannon; (colloquial) bluff). де́тский (en) keeps its replacements; only the reason is reworded
+  (childish is an evaluative meaning, not a vulgar one).
+- **Not changed:** the slang glosses of neutral words that are not vulgar or derogatory (стра́нный "rum", отли́чный
+  "awesome", интерне́т "interwebs", мно́жество "tons of") stay replaced or removed as in round 1.
+- **Flagged for a later check, not decided here:** испо́ртить (en) "mar ruin" → "ruin" drops "mar" (probably "mar ;
+  ruin"); whether the English "bastard" on ублю́док needs a label.
+- **How it shows.** The label is written in front of every gloss of a labelled sense: the senses rule
+  (`docs/contracts/senses`) marks a gloss by its own note, so "(vulgar) Douche; Wanker" would have shown Wanker as an
+  everyday meaning. English labels (vulgar, slang, derogatory, offensive) are marked and folded by that rule; the German
+  ones (vulgär, derb, salopp, abwertend) are shown as text after the neutral senses but are not yet marks of the rule,
+  as with the German Wiktionary's labels (R4). Making them marks is a contract change for a later issue.
+- **Blocking left: none.**
+- **Second owner ruling (2026-12-21): common slang is a normal meaning.** Only vulgar, obscene, derogatory, offensive
+  and slur meanings are labelled and last. The labels slang, colloquial, Slang and umgangssprachlich are now written
+  where the gloss stands and move nothing (`inPlaceLabels`; `TestGlossOverrideLabels` covers a slang gloss that stays
+  first). Changed cards: круто́й (en) "tough; (slang) badass" in its sense; пу́шка (en) "gun; cannon; (colloquial) bluff
+  (взять на пушку)". план and дыша́ть (de) read as before (their slang sense was already the export's last). No label
+  changed, so the teachers' decisions stand; the change is the position only, by the owner's rule. On screen, the
+  senses rule still marks a gloss noted "(slang)" as `sl` and folds it with the sensitive units (only colloquial is not a
+  mark); showing slang unfolded is a contract change for a later issue.

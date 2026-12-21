@@ -32,3 +32,7 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 
 - words with meanings: 56 (79 senses, 128 glosses); words without: 1
 - glosses left out: over 20 in a sense or senses over 32: 0; over 300 characters or with a control character: 0
+
+## Meaning corrections
+
+- gloss-overrides.tsv: 567 lines, 13 applied; finding nothing: 554 openrussian-de име́ть|verb label bumsen; openrussian-de име́ть|verb label vögeln; openrussian-de име́ть|verb label ficken; openrussian-de краси́вый|adjective remove halskette; openrussian-de вы|other replace Sie (höfliches Du); openrussian-en у|other replace (possession); openrussian-de у|other add -; openrussian-en знать|verb remove aristocracy; openrussian-en знать|verb remove nobility; openrussian-en знать|verb remove the elite
