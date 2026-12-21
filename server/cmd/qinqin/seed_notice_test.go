@@ -42,6 +42,7 @@ func TestCommittedPackNotices(t *testing.T) {
 			"not official levels"},
 		"zh-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
 		"ja-course":          {"CC BY 4.0", "no level-list words", "not official levels", "reviewed by agents"},
+		"ru-course":          {"CC BY 4.0", "no level-list words", "ru-levels", "not the official ТРКИ", "agents acting as native-speaker teachers", "not yet by a person"},
 		"ja-lemma":           {"CC BY 4.0", "built into the server", "data package"},
 		"de-lemma":           {"CC BY 4.0", "Irregular forms"},
 		"kanjivg-components": {"[KanjiVG](https://kanjivg.tagaini.net)", "CC BY-SA 3.0", "d95a976", "same licence"},

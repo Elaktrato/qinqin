@@ -777,6 +777,39 @@ free; R19, R20 last.
   `sources.core.topicLabels` in every catalogue, read by reviewer agents). Reason: the labels are keyed to OpenRussian's
   words under CC BY-SA 4.0.
 
+### R16 builder rulings (2026-12-21, #725)
+
+- **R16.1 A Russian text or example carries its stress as a reading.** A unit text may give `titleReading` and
+  `reading` (its title and body with U+0301), an example's `reading` is its text with marks, and the parser checks that
+  stripping the marks gives the text back exactly, in a language whose profile has a stress reading only. The client
+  draws them with `StressedText` and shows no reading line or ruby for a reading written in the word. Reason: R14.1's
+  rule for the grammar examples; the stress is reviewed with the text, and running-text stress from the server leaves
+  ambiguous forms unmarked (ruling 8.5), which a course text written for learners need not.
+- **R16.2 ≈ B1 is filtered by a `skip` list in the course, not in `ru-levels`.** The course names the written forms of
+  the level words its fill leaves out (22 after the teacher review: military, literary and bookish words, a register
+  problem such as ку́шать, and variants such as об, ко, чтоб); they are no candidates, not unplaced. The teachers kept
+  война́, а́рмия, власть, па́ртия, сове́тский, бог and уби́ть, which B1 learners meet in news and conversation. Reason:
+  R5b's follow-up; the level decks keep OpenRussian's B1, only the course chooses.
+- **R16.3 The grammar lessons in German come through `grammarLanguages`.** The course names `ru-grammar` per point and
+  maps it to `ru-grammar-de`; a filled grammar lesson carries `in` (the German point and whether it is installed), and
+  the player opens the one of the interface language. Tests keep the English gap items. Reason: owner answer §9.3
+  (German first-class) without a per-workspace explanation-language setting, which R14.3 leaves for later.
+- **R16.4 One course with English and German titles, notes, checks and translations**, CC BY 4.0 like the other
+  courses: its `skip` list names a few common words, not a copy of the level list. `TestBundledCourses` checks that
+  every title, note, check and translation has both languages.
+- **R16.5 The four-new-word check counts an unknown word of a space-separated language as one new word** (a name such
+  as А́нна or Макс), not one per letter; zh and ja are unchanged. The check ran on a local build without OpenCorpora,
+  where pronoun forms (меня́, мне, тебе́) are words of their own and count as new: stricter than the real packs.
+  Multi-word level entries (до свида́ния, до́брое у́тро) are not matched in running text, so texts do not rely on them.
+- **R16.6 The letter units open the Cyrillic trainer's overview** (a script lesson with `scripts: ["cyrillic"]`, no
+  characters): the course groups the letters for teaching (familiar, false friends, new shapes, new sounds, я ё ю and
+  the signs) and the trainer keeps its own groups and progress. No sentence-building lessons in Russian (free word
+  order, R14.2). Reason: no new trainer route in the course item; R10 (#760) owns the trainer.
+- **R16.7 Unit order and grammar placement follow the teacher review** (REVIEW.md): ≈ A2 counts before dates and time
+  expressions, pronoun cases first; ≈ B1 starts with the plural cases and goes polite бы → е́сли бы → что́бы. A unit
+  that gets overflow words is titled for what it holds (a2-nature "Animals, numbers and more").
+- **R16.8 Contract 244** (240–243 are claimed by #795, #760, #798/#803 and #805).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

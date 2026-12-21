@@ -24,15 +24,15 @@ import (
 	"qinqin/internal/topics"
 )
 
-// fillFormat changes whenever the filled course gains or changes a member (contract 178: Taiwan readings, a word's
-// bopomofo).
-const fillFormat = "fill:178"
+// fillFormat changes whenever the filled course gains or changes a member (contract 244: stressed texts, a grammar
+// lesson's languages; 178: Taiwan readings, a word's bopomofo).
+const fillFormat = "fill:244"
 
 // maxEstimateWords caps the frequency rows a level estimate resolves (the last cut-off, at most this many).
 const maxEstimateWords = 20000
 
 // readingTypes are the reading types a course word shows, best first.
-var readingTypes = []string{"pinyin", "kana"}
+var readingTypes = []string{"pinyin", "kana", "stress"}
 
 // gathered is what Fill reads from the installed packs.
 type gathered struct {

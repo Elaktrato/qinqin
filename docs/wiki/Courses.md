@@ -1,14 +1,14 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, plus a start section), units with a theme, and small lessons of a few minutes
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, plus a start section), units with a theme, and small lessons of a few minutes
 each. The course of your workspace's language is the one the server has installed; a server with more than one
 course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
 for your language says so.
 
 ## The bundled courses
 
-qinqin ships two courses, installed with the other bundled packs (`zh-course`, `ja-course`):
+qinqin ships three courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -21,9 +21,17 @@ qinqin ships two courses, installed with the other bundled packs (`zh-course`, `
   whether to keep showing romaji), the first kanji with on and kun readings and stroke order, days, dates and time,
   counters and first sentences (42 kanji); then ≈ N5 (14 units),
   ≈ N4 (20) and ≈ N3 (36). The words come from the estimated JLPT word list.
+- **Russian (≈ A1–B1):** a start section "Before the words": the Cyrillic letters in five groups (familiar letters,
+  false friends, new shapes, new sounds, я ё ю and the signs ь ъ), each with practice in the Cyrillic trainer
+  (Scripts), then hard and soft consonants, stress and unstressed vowels, reading rules and first phrases; then ≈ A1
+  (9 units), ≈ A2 (16) and ≈ B1 (15). The words come from `ru-levels` (OpenRussian's levels, not the official ТРКИ
+  levels) once your server has it; the course leaves out about twenty ≈ B1 words of war and literature. Titles,
+  explanations and translations are in English and in German (your interface language), and a German interface opens
+  the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
+  stressed vowel; ordinary Russian text does not.
 
-Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2 and
-≈ N5–N4 each end with a short reading text written for the course, with a translation; it uses the words you have met
+Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
+≈ N5–N4 and ≈ A1–A2 each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
 were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →

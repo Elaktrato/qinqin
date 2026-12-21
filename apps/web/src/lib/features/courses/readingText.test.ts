@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SegmentMatch } from '#lib/api/types.ts';
-import { reachedEntries, readingParts, unreachedEntries } from './readingText';
+import { stressedVowels } from '#lib/languages/stress.ts';
+import { partMarks, reachedEntries, readingParts, unreachedEntries } from './readingText';
 import { testCourse } from './testing/course';
 
 const m = (surface: string, start: number, id: number, reading?: { type: string; value: string }): SegmentMatch => ({
@@ -56,6 +57,25 @@ describe('the reading lesson text (#222, Ruling 23)', () => {
 		expect(unreachedEntries(parts)).toEqual([
 			{ entryId: 102, text: '谢谢', reading: { type: 'pinyin', value: 'x' } }
 		]);
+	});
+});
+
+describe('the stress marks of a Russian text (#725)', () => {
+	it('partMarks cuts the marks of the whole text to its parts, counted from each part', () => {
+		const body = 'Привет! Это мама.';
+		const marks = stressedVowels(body, 'Приве\u0301т! Э\u0301то ма\u0301ма.')!;
+		expect(marks).toEqual([4, 8, 13]);
+		const parts = readingParts(
+			body,
+			[m('Привет', 0, 1, { type: 'stress', value: 'Приве\u0301т' }), m('мама', 12, 3)],
+			new Set([3])
+		);
+		expect(parts.map((p) => p.text)).toEqual(['Привет', '! Это ', 'мама', '.']);
+		expect(partMarks(parts, marks)).toEqual([[4], [2], [1], []]);
+	});
+
+	it('a text without a stressed reading has no marks', () => {
+		expect(partMarks([{ text: 'да', entryId: null, reading: null }], [])).toEqual([[]]);
 	});
 });
 

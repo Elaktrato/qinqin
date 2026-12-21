@@ -212,7 +212,7 @@ COPY --from=build /out/licenses /usr/share/licenses/qinqin-go
 # approximate JLPT kanji level list, the KanjiVG component index
 # (kanjivg-components, CC BY-SA 3.0, about 190 KB), the UniDic pitch accents
 # (unidic-pitch, BSD 3-clause, about 1.4 MB), the Chinese and
-# Japanese grammar packs zh-grammar and ja-grammar, the German grammar in Croatian de-grammar-hr, the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Chinese and Japanese courses zh-course and ja-course,
+# Japanese grammar packs zh-grammar and ja-grammar, the German grammar in Croatian de-grammar-hr, the Russian grammar ru-grammar (English) and ru-grammar-de (German), the European Portuguese grammar pt-grammar (English) and pt-grammar-de (German), the Chinese, Japanese and Russian courses zh-course, ja-course and ru-course,
 # the Latin reading fonts atkinson-hyperlegible and opendyslexic (about 540 KB) and the Cyrillic fonts pt-sans,
 # pt-serif and marck-script (about 740 KB, #713; serve installs all five when absent),
 # and the demo pack es-demo), so a fresh stack installs them

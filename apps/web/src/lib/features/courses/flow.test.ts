@@ -171,6 +171,25 @@ describe('lesson flows (#222)', () => {
 		]);
 	});
 
+	it('a grammar lesson is shown from the pack of the interface language when the course names one and it is installed (#725)', () => {
+		const lesson = {
+			id: 'grammar-a1-eto',
+			kind: 'grammar' as const,
+			point: 'ru-grammar:a1-eto',
+			available: true,
+			in: { de: { point: 'ru-grammar-de:a1-eto', available: true } }
+		};
+		const step = (uiLanguage: string, l: typeof lesson = lesson) =>
+			buildLessonFlow({ ...base, uiLanguage, unit: 'hello', lesson: l })!.steps;
+		expect(step('de')).toEqual([{ kind: 'grammar', point: 'ru-grammar-de:a1-eto', available: true }]);
+		expect(step('en')).toEqual([{ kind: 'grammar', point: 'ru-grammar:a1-eto', available: true }]);
+		expect(step('ja')).toEqual([{ kind: 'grammar', point: 'ru-grammar:a1-eto', available: true }]);
+		// The German pack not installed: the English lesson.
+		expect(step('de', { ...lesson, in: { de: { point: 'ru-grammar-de:a1-eto', available: false } } })).toEqual([
+			{ kind: 'grammar', point: 'ru-grammar:a1-eto', available: true }
+		]);
+	});
+
 	it('an unknown unit is null', () => {
 		expect(buildLessonFlow({ ...base, unit: 'nope', lesson: { id: 'reading', kind: 'reading' } })).toBeNull();
 	});

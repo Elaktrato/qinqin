@@ -68,3 +68,17 @@ export function reachedEntries(
 		for (const u of s.units) for (const w of u.words) if (keys.has(w.key)) ids.add(w.entryId);
 	return ids;
 }
+
+/**
+ * partMarks: the stress marks of a text (code-point indices of the whole text, #725) cut to its parts: for each part,
+ * the marks that fall in it, counted from the part's start.
+ */
+export function partMarks(parts: readonly ReadingPart[], marks: readonly number[]): number[][] {
+	let at = 0;
+	return parts.map((p) => {
+		const len = [...p.text].length;
+		const own = marks.filter((m) => m >= at && m < at + len).map((m) => m - at);
+		at += len;
+		return own;
+	});
+}

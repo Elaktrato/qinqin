@@ -86,12 +86,23 @@ export type CourseLesson =
 	  }
 	| { id: string; kind: 'build'; items: CourseBuildItem[] }
 	| { id: string; kind: 'script'; characters: string[]; scripts: string[] }
-	| { id: string; kind: 'grammar'; point: string; available: boolean }
+	| {
+			id: string;
+			kind: 'grammar';
+			point: string;
+			available: boolean;
+			/** The same lesson in other explanation languages (the course's grammarLanguages), by language code. */
+			in?: Record<string, { point: string; available: boolean }>;
+	  }
 	| { id: string; kind: 'practice' | 'listening' | 'speaking' | 'reading' };
 
 export interface CourseText {
 	title: string;
+	/** The title with stress marks (U+0301), in a language that writes its stress in the word (#725). */
+	titleReading?: string;
 	body: string;
+	/** The body with stress marks, as `titleReading`. */
+	reading?: string;
 	translation?: CourseTitle;
 }
 
@@ -198,9 +209,24 @@ function decodeLesson(v: unknown): CourseLesson | null {
 		case 'script':
 			need(isStrs(v.characters) && isStrs(v.scripts));
 			return { id: v.id, kind: 'script', characters: [...v.characters], scripts: [...v.scripts] };
-		case 'grammar':
-			need(isStr(v.point) && typeof v.available === 'boolean');
-			return { id: v.id, kind: 'grammar', point: v.point, available: v.available };
+		case 'grammar': {
+			need(isStr(v.point) && typeof v.available === 'boolean' && (v.in === undefined || isObj(v.in)));
+			const lesson: Extract<CourseLesson, { kind: 'grammar' }> = {
+				id: v.id,
+				kind: 'grammar',
+				point: v.point,
+				available: v.available
+			};
+			if (v.in !== undefined) {
+				const by: Record<string, { point: string; available: boolean }> = {};
+				for (const [language, alt] of Object.entries(v.in as Record<string, unknown>)) {
+					need(isObj(alt) && isStr(alt.point) && typeof alt.available === 'boolean');
+					by[language] = { point: alt.point, available: alt.available };
+				}
+				lesson.in = by;
+			}
+			return lesson;
+		}
 		case 'note': {
 			need(isTitle(v.title) && Array.isArray(v.pages) && Array.isArray(v.checks));
 			// A choice this client does not know: the note without it.
@@ -282,8 +308,17 @@ function decodeBuild(v: unknown): CourseBuildItem {
 
 function decodeText(v: unknown): CourseText | null {
 	if (v === null) return null;
-	need(isObj(v) && isStr(v.title) && isStr(v.body) && (v.translation === undefined || isTitle(v.translation)));
+	need(
+		isObj(v) &&
+			isStr(v.title) &&
+			isStr(v.body) &&
+			(v.translation === undefined || isTitle(v.translation)) &&
+			(v.reading === undefined || isStr(v.reading)) &&
+			(v.titleReading === undefined || isStr(v.titleReading))
+	);
 	const t: CourseText = { title: v.title, body: v.body };
+	if (v.titleReading !== undefined) t.titleReading = v.titleReading as string;
+	if (v.reading !== undefined) t.reading = v.reading as string;
 	if (v.translation !== undefined) t.translation = { ...(v.translation as CourseTitle) };
 	return t;
 }
