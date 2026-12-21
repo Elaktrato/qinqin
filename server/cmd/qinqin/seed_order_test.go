@@ -16,12 +16,12 @@ import (
 // seedOrder is the seed order the owner pinned for #192: dictionaries first
 // (the other packs refer to their entries), then frequency, levels,
 // sentences, grammar, audio, components, strokes, lemma-rules, theme,
-// font and images (appended last by #216, so no other type moved), then course (appended by #221), origins (appended by #230), pitch (appended by #182), speech (appended by the natural voice) and glyph-forms (appended by #312); within a type, path order. It is written out here on purpose, not
+// font and images (appended last by #216, so no other type moved), then course (appended by #221), origins (appended by #230), pitch (appended by #182), speech (appended by the natural voice), glyph-forms (appended by #312) and lemma-forms (appended by #716); within a type, path order. It is written out here on purpose, not
 // read from the pack-type table: a change of the table's order must fail
 // this test.
 var seedOrder = []string{
 	"dictionary", "frequency", "levels", "sentences", "grammar", "audio",
-	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins", "pitch", "speech", "glyph-forms",
+	"components", "strokes", "lemma-rules", "theme", "font", "images", "course", "origins", "pitch", "speech", "glyph-forms", "lemma-forms",
 }
 
 // writeOrderPack writes a pack directory root/dir from its files.
@@ -82,6 +82,10 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"forms.tsv": "char\tscript\tfile\tof\tauthor\tlicense\tpage\trevised\n" +
 			"日\toracle\tforms/65e5-oracle.svg\t日\tSomeone\tPublic domain\thttps://commons.wikimedia.org/wiki/File:%E6%97%A5-oracle.svg\t2024-05-01T12:00:00Z\n",
 		"forms/65e5-oracle.svg": `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><path d="M0 0L5 5"/></svg>`,
+	})
+	writeOrderPack(t, root, "0-lemma-forms", map[string]string{
+		"manifest.json": manifest("order-lemma-forms", "lemma-forms", "ru", "forms-tsv"),
+		"forms.tsv":     "книги\tкнига\tnoun\tNOUN,plur,nomn\n",
 	})
 	writeOrderPack(t, root, "0-pitch", map[string]string{
 		"manifest.json": manifest("order-pitch", "pitch", "ja", "pitch-tsv"),
@@ -172,6 +176,7 @@ func TestSeedOrderIsPinned(t *testing.T) {
 		"order-pitch pitch",
 		"order-speech speech",
 		"order-glyph-forms glyph-forms",
+		"order-lemma-forms lemma-forms",
 	}
 	if !slices.Equal(got, want) {
 		t.Errorf("seed order\n%s\nwant\n%s\nfull output:\n%s", strings.Join(got, "\n"), strings.Join(want, "\n"), out.String())
