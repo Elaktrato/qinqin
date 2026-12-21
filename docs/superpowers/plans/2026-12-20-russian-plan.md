@@ -648,6 +648,16 @@ free; R19, R20 last.
 - **R6.11 No stress on the sentences.** Reason: a stress mark on running text would be a guess where a form has two
   (ruling 8.5); the Reader's display is R7's.
 
+### Owner rulings (2026-12-21)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  stoplists only steer decks.** (#783) The Wiktionary fill-in keeps vulgar, obscene, offensive, derogatory and slang
+  lemmas and senses with their label in front, the coarse ones after the others; only lemmas whose every sense is obsolete,
+  archaic or dialectal stay out (D17 as amended, `server/tools/russianpacks/REVIEW.md`, "Vulgar, offensive and slang
+  senses"). OpenRussian's path drops none; `ru-frequency`'s stoplist keeps words out of the Top decks only.
+- **2026-12-21 (owner): common slang counts as a normal meaning; only vulgar, obscene, derogatory, offensive and slur
+  meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car").
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

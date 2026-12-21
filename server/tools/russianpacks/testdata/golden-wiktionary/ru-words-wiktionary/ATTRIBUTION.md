@@ -4,7 +4,7 @@ Russian words that ru-words lacks, with their stress, part of speech, gender, an
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: Wiktionary contributors (English Wiktionary, https://en.wiktionary.org, and German Wiktionary, https://de.wiktionary.org), extracted by kaikki.org (https://kaikki.org, wiktextract)
-- Input: enwiktionary-Russian.jsonl, kaikki.org's extract of English Wiktionary (https://kaikki.org/dictionary/Russian/; 16571 bytes, sha256 b9de53bef8f5207327a6276063d92883c69fdbe3eddbb155e15d3bda6ca38544)
-- Input: dewiktionary-Russisch.jsonl, kaikki.org's extract of German Wiktionary (https://kaikki.org/dewiktionary/Russisch/; 4090 bytes, sha256 2819468a31f08d5af760031414be11a80ef2d6a3985fe0eb0b1a91c9c33dca94)
-- 10 words
+- Input: enwiktionary-Russian.jsonl, kaikki.org's extract of English Wiktionary (https://kaikki.org/dictionary/Russian/; 18119 bytes, sha256 6629306aae33e57768bcafeb102b1d0ee9df1008ce28b1c2e8277b690cccf12b)
+- Input: dewiktionary-Russisch.jsonl, kaikki.org's extract of German Wiktionary (https://kaikki.org/dewiktionary/Russisch/; 4825 bytes, sha256 f5930c173bcae3ad9f90f48113926234eaee3d8873ccaf04f25422613c6b9f85)
+- 14 words
 - Built by server/tools/russianpacks (docs/wiki/Data-and-licences.md).
