@@ -12,7 +12,7 @@ import type { Book, Chapter } from '#lib/api/types.ts';
 import type { AppContext } from '#lib/context/app.svelte.ts';
 import type { Session } from '#lib/context/session.svelte.ts';
 import { useShortcutScope, type ShortcutStore } from '#lib/shortcuts/store.svelte.ts';
-import { profileOf, hasReadings } from '#lib/languages/profiles.ts';
+import { profileOf, hasInWordReadings, hasReadings } from '#lib/languages/profiles.ts';
 import { segmentWithReadings } from '#lib/api/segment.ts';
 import { onStudyChange } from '#lib/studycore/data.ts';
 import { EMPTY_KNOWN_INDEX, type KnownIndex } from '#lib/studycore/known.ts';
@@ -241,7 +241,9 @@ export class BookReader {
 
 	// Display holds the readings, ruby and font settings: books of a language
 	// with readings (its profile), or any book with ruby of its own.
-	readonly hasDisplay = $derived.by(() => hasReadings(this.book?.language ?? '') || this.hasRuby);
+	readonly hasDisplay = $derived.by(
+		() => hasReadings(this.book?.language ?? '') || hasInWordReadings(this.book?.language ?? '') || this.hasRuby
+	);
 	readonly railTabs = $derived.by(() => [
 		{ id: 'contents' as const, label: t('reader.rail.contents'), icon: 'contents' as const },
 		{
@@ -545,6 +547,9 @@ export class BookReader {
 	}
 
 	settingsOf = (wsId: number) => this.session.workspaces.list.find((w) => w.id === wsId)?.settings ?? null;
+	/** The workspace's language (the default of its readings mode), else the book's. */
+	settingsLanguageOf = (wsId: number): string =>
+		this.session.workspaces.list.find((w) => w.id === wsId)?.language ?? this.book?.language ?? '';
 
 	retryIndex = (): void => {
 		this.indexState = 'loading';

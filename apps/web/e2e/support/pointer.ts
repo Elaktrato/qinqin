@@ -8,18 +8,32 @@ export async function boxOf(
 	container: Locator,
 	text: string
 ): Promise<{ x: number; y: number; width: number; height: number }> {
+	// The text may run over several text nodes (a word cut around a Russian stress mark, #719): it is found in their
+	// joined text and the range spans the nodes it covers.
 	const box = await container.evaluate((el, needle) => {
 		const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+		const nodes: { node: Text; start: number }[] = [];
+		let joined = '';
 		for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-			const at = (node as Text).data.indexOf(needle);
-			if (at < 0) continue;
-			const range = document.createRange();
-			range.setStart(node, at);
-			range.setEnd(node, at + needle.length);
-			const r = range.getBoundingClientRect();
-			return { x: r.x, y: r.y, width: r.width, height: r.height };
+			nodes.push({ node: node as Text, start: joined.length });
+			joined += (node as Text).data;
 		}
-		return null;
+		const at = joined.indexOf(needle);
+		if (at < 0) return null;
+		const end = at + needle.length;
+		// The node holding `offset` (an end offset: the node it ends in, not the next one it starts).
+		const place = (offset: number, last: boolean) => {
+			let i = 0;
+			while (i + 1 < nodes.length && (last ? nodes[i + 1].start < offset : nodes[i + 1].start <= offset)) i++;
+			return { node: nodes[i].node, offset: offset - nodes[i].start };
+		};
+		const from = place(at, false);
+		const to = place(end, true);
+		const range = document.createRange();
+		range.setStart(from.node, from.offset);
+		range.setEnd(to.node, to.offset);
+		const r = range.getBoundingClientRect();
+		return { x: r.x, y: r.y, width: r.width, height: r.height };
 	}, text);
 	if (box === null) throw new Error(`${text} is not in the text`);
 	return box;

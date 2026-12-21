@@ -660,6 +660,44 @@ free; R19, R20 last.
 - **R6.11 No stress on the sentences.** Reason: a stress mark on running text would be a guess where a form has two
   (ruling 8.5); the Reader's display is R7's.
 
+### R7 builder rulings (2026-12-21, #719)
+
+- **R7.1 Marks are drawn, never written.** A stressed vowel is wrapped in a `.stress-mark` span whose `::after` is a
+  combining acute (`content: '\301' / ''`), which the font sets over the vowel as if it were in the text (checked in
+  Chrome for Testing 160 against an encoded mark: the same rendering). Copying, selecting, the Reader's offsets, search
+  and screen readers (empty alt text) get the text as written. One component draws it everywhere
+  (`lib/components/StressedText`). Reason: ruling 8.4 (stress never in copied text) without a second copy of the text.
+- **R7.2 Running text takes its stress from the server.** A segment match's reading in a stress language is its own
+  surface with marks, when every entry of the match that gives a stressed spelling agrees (an inflected form's from
+  the form index's fifth column, the word itself from its stress reading); index rows without a stressed form give no
+  evidence; ambiguity or no evidence gives none (ruling 8.5). The lookup answer carries an inflected match's stressed
+  spellings with their forms (`stressed`), which the popup lists. Contract 239 (235–238 are claimed by #759, #760,
+  #779 and #777). Reason: the stressed form of an inflected word is in the index (R3.7), not in the lemma's reading.
+- **R7.3 `always` is a default, not a write.** A workspace whose language writes its reading in the word and has no
+  stored `reader.readings` reads `always` (`defaultReadings`, from the profile); a stored choice wins. Reason: no server
+  write at workspace creation, and a Russian workspace made before R7 never had a Display tab to choose in.
+- **R7.4 The Russian Display tab** shows Stress marks (Never, Always, Smart), the known-from score, Mark words and
+  Saved sentences; not Ruby size or the Han fonts (unless the book has ruby). Concealed marks (Smart) show with Show all
+  readings (R), not on hover (one letter is too small a target). The Font choice stays hidden in a Russian book too:
+  its labels name the Han fonts (App setting names the hanzi font; Kai), and a stored `font` still reaches Russian text
+  through #713's Cyrillic stacks (contract 235); a Font choice with Russian labels is a follow-up. A mark is drawn only clear of a highlight, which is
+  never cut. Word states and the Words panel stay Chinese and Japanese (R19): the Reader loads Russian matches for the
+  marks only.
+- **R7.5 Everywhere else stress always shows**, as readings do on entry pages and cards (`reader/README.md`): the popup,
+  the word page, search results and card faces draw the word's one stressed spelling; several in one entry (variant
+  stress) are listed, none drawn; a stress reading is never a reading row.
+- **R7.6 The R1.7 gap is closed for every card**: a reading written in the word is never a reading or romanisation hint
+  (`hintsForEntry`, `cards/hints.json`), and a one-vowel word whose stress reading spells it keeps its written-form hint.
+  The keyboard shots' reverse card loses its Hint button: the stress was its only hint, and the answer.
+- **R7.7 Sentences** on the word page and on vocab and sentence cards take their marks from the sentence's own stressed
+  reading, else from `POST /api/segment` (cached per session, at most 400); offline none. The Read card (a lookup
+  paragraph like the Reader's) and the grammar lessons (whose examples already show their stressed reading, R14.1) are
+  unchanged. Sentence dictation ignores typed U+0301 and U+0300 and takes е for ё (`dictation/check.json`).
+- **R7.8 Exports unchanged**: Written, Text and sentences carry no marks; the stress stays the entry's reading in the
+  Reading column or field, as every language's reading, which the learner's own Anki template shows or not.
+- **R7.9 Interface strings in en, de and ja** (three keys, reviewed); es, hr and zh-Hans fall back to English key by key
+  until their translators take them.
+
 ### #778 builder rulings (2026-12-20)
 
 - **778.1 Meaning corrections are lines of `server/tools/russianpacks/gloss-overrides.tsv`, applied by the build**.
