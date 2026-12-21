@@ -258,7 +258,7 @@ reachable and to be read again at every pin:
 | `ru-words`, `openrussian-en`, `openrussian-de` | CC BY-SA 4.0 | OpenRussian's dictionary data (`LICENSE` of `github.com/Badestrand/russian-dictionary`) |
 | `ru-forms` | CC BY-SA 4.0 | OpenRussian, and OpenCorpora's dictionary (CC BY-SA 3.0, adapted under 4.0 as its section 4(b) allows; credited with its own licence) |
 | `ru-words-wiktionary`, `enwiktionary-ru-en`, `dewiktionary-ru-de` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
-| `ru-frequency`, `ru-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); OpenRussian's levels, or an estimate from the frequency list |
+| `ru-frequency`, `ru-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); OpenRussian's levels (not official ТРКИ levels), with the placements of a teacher review (agents, not yet a person) |
 | OpenRussian levels (not official ТРКИ levels): `words-levels.csv`, a release asset of `data-2026-12-21` (pinned in `server/tools/russianpacks/levels-pin.json`; licence and README in `server/tools/russianpacks/openrussian-levels/`) | CC BY-SA 4.0 | OpenRussian's database (`openrussian_public`, table `words`: id, forms, rank, level), exported 2026-12-21; openrussian.org states CC BY-SA, the version is from `github.com/Badestrand/russian-dictionary` (its `README.md` and the folder's `README.md`); the input of `ru-levels` |
 | `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
 | `ru-grammar`, `ru-grammar-de`, `ru-course`, `ru-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |

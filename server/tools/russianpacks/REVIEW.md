@@ -385,3 +385,83 @@ adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
   changed, so the teachers' decisions stand; the change is the position only, by the owner's rule. On screen, the
   senses rule still marks a gloss noted "(slang)" as `sl` and folds it with the sensitive units (only colloquial is not a
   mark); showing slang unfolded is a contract change for a later issue.
+
+# ru-levels: placement review of the level decks (#718)
+
+`ru-levels` is **OpenRussian levels (not official ТРКИ levels)**: OpenRussian's own A1–C2 word levels from its
+database (the owner's export, pinned in `levels-pin.json`), matched to the `ru-words` words by their stressed form
+(`levels.go`). A Russian workspace's level decks A1–C2 and the course's level fill come from it. OpenRussian's levels
+are not edited; the review's decisions are lines of `levels-overrides.tsv` (a stressed form, its level or `-`, the
+reason), which the build reads and lists in `REPORT-levels.md`. Same reviewers as above (`claude -p --effort high`, no
+tools; plan §4), each told to act as a native Russian teacher of beginners; the material was the levels as built from
+the real export and the real `ru-words`. **Reviewed by agents acting as native-speaker teachers of Russian, not yet by
+a person** (`humanReviewed` would be `false`; the pack's notice says so).
+
+## What the export gives
+
+- 5,321 words with a level: A1 83, A2 231, B1 506, B2 1,001, C1 1,502, C2 1,998. 5,296 match a `ru-words` word (5,282
+  by the stressed form, 14 by the written form where the review corrected a stress); 25 match none (мем, вай-фай,
+  попко́рн, names such as Ко́стя and Во́лга, fragments such as военно, северо) and are left out.
+- A1 and A2 are a hand-made beginner list; B1 and above are mostly frequency bands (B2 holds 813 words of rank under
+  1,500), so basic words sit high: быть and кни́га at B1, молоко́ at B2, ёлка at C2, the months at C1–C2, and B1 leans
+  to war and literary words (солда́т, генера́л, а́рмия, бой).
+
+## Round 1 (2026-12-21): A1–B1, and basic words at B2–C2 or at no level
+
+Both teachers had every A1, A2 and B1 word with its part of speech and OpenRussian's rank, every B2–C2 word with its
+rank, and the frequent dictionary words with no level (дверь, арбу́з, пикни́к, кла́ссно, дава́й, ничего́, их). They were
+asked to correct clear misplacements only, not to re-level the list or reach the official ТРКИ word counts. Teacher 1
+proposed 228 lines, teacher 2 233; they agreed on 214 words, differed on 23, and 111 were one teacher's alone.
+
+- **Applied (adjudicator, 342 lines):** to A1: быть, де́лать, знать, звать (for "меня зовут"), мой, твой, их, э́тот,
+  в, на, как, the numbers 1–10, приве́т, пока́, до́брое у́тро, до́брый день, добрый вечер, ру́сский, язы́к, и́мя,
+  кни́га, хлеб, молоко́, магази́н, прия́тно, Москва́, до́ма; to A2 as whole sets: the months (октя́брь down from A1 with
+  them, next to the weekdays), the seasons, у́тро and ве́чер, 11–19, the tens and hundreds to пятьсо́т, ты́сяча, ноль,
+  the ordinals 2–10, the colours with цвет, family (дочь, ба́бушка, де́душка, мужчи́на, ма́льчик, де́вочка), personal data,
+  home and furniture, school and classroom, city and transport, food, meals and tableware, clothes, holidays, everyday
+  verbs (писа́ть, слу́шать, ходи́ть, е́здить, покупа́ть, помога́ть, звони́ть, учи́ться, изуча́ть, гуля́ть, отдыха́ть …) and
+  evaluation words (интере́сно, отли́чно, непло́хо, тепло́, бли́зко, до́рого); to B1: further home, food, travel, hobby
+  and work words, ёлка, берёза, the compass points юг and се́вер, арбу́з, пикни́к,
+  кла́ссно; up: спа́ржа and шторм to B2, недалёкий (mostly "narrow-minded") to B2, ма́лый to B2, ничто́ to B1, сей, кой,
+  таки́ and ро́та to C1, ге́теро and стринги́ to C2; out of the levels: зову́т, чём and ж (forms, not lemmas), не́сколькие.
+- **Not applied (adjudicator):** ку́шать up to B1 (round 1; changed in round 2), прости́те to A1 (changed in round 2),
+  чтоб to B2 and лейтена́нт alone to B2 (single steps; the military ranks stay together), Герма́ния and неме́цкий to A2
+  (learners' home countries vary; англи́йский and ру́сский carry the pattern), a line for the unlevelled дверь (the same
+  card as дверь at A2). Where the teachers differed the adjudicator kept sets together (all colours, tableware,
+  transport and frequency adverbs at A2; hobby verbs at B1).
+- **The teachers' homograph worry, answered by the builder:** the card of a written form is its first `ru-words` word,
+  and for every pair named the common word is first (`homograph-order.tsv`): писа́ть, лека́рство, выходи́ть,
+  просыпа́ться, помо́чь, пора́, пода́ть, у́жин. The rare twin keeps OpenRussian's level, which the server never shows
+  (`REPORT-levels.md` lists these five forms).
+- **Blocking left: none.**
+
+## Round 2 (2026-12-21): the A1 and A2 decks after round 1, and the words still without a level
+
+Both teachers read the A1 (116 words) and A2 (409) decks as built after round 1 and placed the dictionary words still
+without a level that round 1 had asked for. The adjudicator decided 31 lines (two replaced round-1 lines: ноль and
+тепло́ now A1). The builder's prompt for the adjudicator lost the round's short brief through a quoting error; it had
+the teachers' answers, the decks and the builder's facts, and decided every point.
+
+- **Applied:** его́ and её to A1 with он, она́, их, мой, твой; апте́ка, кафе́, ноль, тепло́, the question words когда́,
+  како́й, почему́, отку́да, the conjunctions а and но, пло́хо (with хорошо́), рабо́тать (with рабо́та) and прости́те to
+  A1; четы́реста and шестьсо́т–девятьсо́т (completing the hundreds), ва́нная, шарф, помидо́р, ви́лка, моро́женое, весь and
+  всё (with все) to A2; восто́к and за́пад to B1 with юг and се́вер; ку́шать up to B1 (register-marked; есть is A1).
+- **Not applied:** the family words to A1 (A1 is the survival layer; the family set is whole at A2), all compass points
+  to A2, the aspect pairs (купи́ть, помо́чь at A1 for survival chunks; покупа́ть, помога́ть at A2), сказа́ть and куда́
+  to A1.
+- **Blocking left: none.**
+
+Result (`REPORT-levels.md` of the real build): 370 lines (28 words placed that had no level, 4 taken out); A1 131,
+A2 408, B1 518, B2 915, C1 1,394, C2 1,910 words, which the server's import resolves to 5,230 entries (homographs are
+one card) with none skipped.
+
+## Follow-ups (outside this pack)
+
+- **Dictionary data (`ru-words`):** "добрый вечер" (now A1) has no stress marks (до́брый ве́чер); стринги́ should be
+  стри́нги (`stress-overrides.tsv`; the adjudicator ranks the first as soon, neither blocking).
+- **Missing headwords:** наш, ваш, своё, во, со (#717, `ru-forms`); the teachers also missed дешёво.
+- **The есть card** covers "there is" and "to eat": the course should make sure learners meet the verb.
+- **B1 stays a frequency band** with a war and literary lean; the course (R16) should not draw its B1 words from it
+  unfiltered.
+- **A level row cannot name its entry**: words of one written form are one card (R5a.4); a row that named its
+  `ru-words` key would let за́мок and замо́к, or the noun and the verb стать, have levels of their own.

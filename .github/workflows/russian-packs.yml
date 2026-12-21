@@ -13,7 +13,10 @@ name: russian-packs
 # 3.0 legal code for the pack's LICENSE; the dictionary's size, SHA-256 and revision go into the summary, the report and
 # the pack's ATTRIBUTION.md. And ru-frequency (#715: Hermit Dave's FrequencyWords list for Russian, downloaded at the commit
 # server/tools/russianpacks/frequency-pin.json names and checked against its size and SHA-256, its counts grouped by the
-# words and tables of ru-words and ru-words-wiktionary). It uploads the pack folders, the report and the release zips as workflow artifacts, with the report
+# words and tables of ru-words and ru-words-wiktionary). And ru-levels (#718: OpenRussian's A1–C2 levels, "not official
+# ТРКИ levels", downloaded from the release asset server/tools/russianpacks/levels-pin.json names and checked against its
+# size and SHA-256, placed by the teacher review's levels-overrides.tsv; skipped with a warning while the asset is not
+# uploaded). It uploads the pack folders, the report and the release zips as workflow artifacts, with the report
 # and the pin lines in the job summary. Nothing is published or committed: a
 # maintainer uploads the zips to the data release and commits the pins (docs/wiki/Data-and-licences.md). A pull
 # request runs it when labelled `russian-packs`.
@@ -180,6 +183,34 @@ jobs:
             --version "$version" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" >> "$GITHUB_STEP_SUMMARY"
+      # OpenRussian's levels export is a release asset (owner, 2026-12-21), not in git. Until it is uploaded the other packs
+      # still build: ru-levels is then left out, with a warning. A file that does not match the pin stops the build.
+      - name: Download OpenRussian's levels export (the pinned release asset)
+        id: levels
+        run: |
+          set -euo pipefail
+          pin=server/tools/russianpacks/levels-pin.json
+          url="$(jq -r '.files["openrussian-levels/words-levels.csv"].url' "$pin")"
+          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$RUNNER_TEMP/words-levels.csv" "$url"; then
+            printf -- '- %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$RUNNER_TEMP/words-levels.csv")" "$(sha256sum "$RUNNER_TEMP/words-levels.csv" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::warning::ru-levels not built: $url could not be downloaded (upload words-levels.csv to its pre-release first)"
+            printf -- '- **ru-levels not built**: %s could not be downloaded\n' "$url" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Build ru-levels
+        if: steps.levels.outputs.ok == 'true'
+        working-directory: server
+        run: |
+          set -euo pipefail
+          # The version names the export's date and the tool's (placements') last commit.
+          version="openrussian-levels@$(jq -r .exportDate tools/russianpacks/levels-pin.json)+qinqin@$(git log -1 --format=%h -- tools/russianpacks)"
+          words=(--words "$RUNNER_TEMP/packs/ru-words")
+          if [ -d "$RUNNER_TEMP/packs/ru-words-wiktionary" ]; then words+=(--words "$RUNNER_TEMP/packs/ru-words-wiktionary"); fi
+          go run ./tools/russianpacks levels "${words[@]}" --openrussian-words "$RUNNER_TEMP/words-levels.csv" \
+            --version "$version" --out "$RUNNER_TEMP/packs"
+          mv "$RUNNER_TEMP/packs/REPORT-levels.md" "$RUNNER_TEMP/report/"
+          cat "$RUNNER_TEMP/report/REPORT-levels.md" >> "$GITHUB_STEP_SUMMARY"
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
@@ -187,8 +218,8 @@ jobs:
           set -euo pipefail
           release="data-$(date -u +%F)"
           ids=""
-          for id in ru-words openrussian-en openrussian-de ru-words-wiktionary enwiktionary-ru-en dewiktionary-ru-de ru-forms ru-frequency; do
-            # A Wiktionary meaning pack with no line is not written.
+          for id in ru-words openrussian-en openrussian-de ru-words-wiktionary enwiktionary-ru-en dewiktionary-ru-de ru-forms ru-frequency ru-levels; do
+            # A Wiktionary meaning pack with no line, and ru-levels without its export, are not written.
             if [ -d "$RUNNER_TEMP/packs/$id" ]; then ids="$ids $id"; fi
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

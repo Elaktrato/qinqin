@@ -1,0 +1,19 @@
+{
+  "note": "The pin of the levels fixture (openrussian-levels/words-levels.csv, hand-made).",
+  "source": "https://app.togetherdb.com/db/fwoedz5fvtwvq03v/openrussian_public/words",
+  "licenceStatement": "https://openrussian.org/dictionary-data",
+  "exportDate": "2026-12-21",
+  "licence": "CC BY-SA 4.0",
+  "rows": 20,
+  "files": {
+    "openrussian-levels/words-levels.csv": {
+      "bytes": 741,
+      "sha256": "4ca9b3d78b72e460ae477cb1b461eea42d0d41a1a745f31c4264f36adf6000a8",
+      "url": "https://example.invalid/words-levels.csv"
+    },
+    "openrussian-levels/LICENSE": {
+      "bytes": 89,
+      "sha256": "e83a6266204381b46cdd08cebfcedabed11429c176e6ed0e91c44b1892fbe549"
+    }
+  }
+}
