@@ -30,6 +30,11 @@
 // spellings (server/internal/freq/top.go, docs/contracts/frequency/
 // starter-variety.json). It writes pt-frequency and REPORT-frequency.md
 // (the counts and the Top 500 as the decks will show it) into <dir>.
+//
+// Its levels command (P5b, #743, levels.go) builds pt-levels from pt-words,
+// pt-frequency and the teachers' placements (levels-placements.tsv):
+//
+//	go run ./tools/ptfrequency levels --words <dir>/pt-words --frequency <dir>/pt-frequency --version <version> --out <dir>
 package main
 
 import (
@@ -48,7 +53,8 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/ptfrequency --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]`
+  go run ./tools/ptfrequency --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]
+  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
 
 type config struct {
 	words, forms, rules, list, listPin, stoplist, spellings, brazilian, version, out string
@@ -57,6 +63,9 @@ type config struct {
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
+	}
+	if args[0] == "levels" {
+		return runLevels(args[1:], out)
 	}
 	fs := flag.NewFlagSet("ptfrequency", flag.ContinueOnError)
 	fs.SetOutput(out)
