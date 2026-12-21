@@ -11,6 +11,22 @@ reviews only; no person has reviewed these strings.** Applied:
 - OK from both: `stress` „Betonungszeichen“ (the textbook term) and `hideStress` „Betonungszeichen von Wörtern mit einem
   Gedächtniswert ab {score} ausblenden.“ (as `hideReadings`).
 
+## Portuguese conjugation tables and the German meaning pack's lines (2026-12-20, #736)
+14 keys (`entry.inflection.*`: the captions of a Portuguese verb's tables, `tense.presentPt`, `tense.preterite`,
+`tense.imperfect`, `tense.pluperfect`, `tense.futurePt`, `tense.conditional`, `tense.presentSubjunctive`,
+`tense.imperfectSubjunctive`, `tense.futureSubjunctive`, `tense.personalInfinitive`, and the labels `imperativePt`,
+`negativeImperative`, `gerund`, `participlePt`), and the German lines `dewiktionary-pt-de` writes for other spellings
+(„brasilianische Schreibweise von X“, „alte Schreibweise von X (vor der Rechtschreibreform von 1990)“, „veraltete
+Schreibweise von X“, „Nebenform von X“) and its labels („(Brasilien) …“, „(Brasilien, abwertend) …“), read by two
+native-German reviewer agents (R1 a localiser, R2 a Volkshochschule teacher of Spanish and Portuguese; `claude -p
+--effort high`, no tools), after the European Portuguese teachers had fixed the Portuguese terms
+(`server/tools/portuguesepacks/REVIEW.md`). **Agent reviews only; no person has reviewed these strings.** Both: every
+string OK as drafted („Perfekt“ for the pretérito perfeito simples is what German grammars of Portuguese say, the
+bracket keeps it apart from the composto; „Partizip Perfekt“ rather than „Partizip II“ for a Romance verb; „Verneinter
+Imperativ“). Not taken: R1's optional „vor dem Rechtschreibabkommen von 1990“: the teachers chose „Rechtschreibreform“
+(German learners know the word), and R2 found it right. Both asked that a long caption wrap before the bracket, which it
+does (captions wrap; only row headers do not).
+
 ## Grammar topic „Aussprache“ (2026-12-20, #738)
 1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
 Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort

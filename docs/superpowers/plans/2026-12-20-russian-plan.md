@@ -619,6 +619,47 @@ free; R19, R20 last.
   Russian Reader without lemmas would show the inflected words as unknown.
 - **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
 
+### R6 builder rulings (2026-12-21, #720)
+
+- **R6.1 The sentence packs are a `russian` command of `server/tools/tatoeba`**, not of `russianpacks`: it reuses that
+  tool's export reader, `rules.json` (a new `russian` section) and filter, and reads the files the `russian-packs`
+  workflow downloads on the day (Tatoeba's per-language `rus`, `eng`, `deu` sentences and the pair links, the whole
+  export's tags, user languages and reviews). The zh and ja packs' pinned build is unchanged. The version is
+  `tatoeba@<download day>+qinqin@<tool commit>`; the release zip is the pin, as for OpenCorpora (R3.8).
+- **R6.2 A sentence group names its entry key**: `sentences.json` groups take an optional `key`, which the importer
+  resolves first (then form and reading, then form), as a `glosses-json` line does. Reason: the noun and the verb
+  стать share form and stress, so a reading cannot tell them apart. No ContractVersion: the pack format is read only by
+  the server and no answer changes (as #373's group `reading`, which took none).
+- **R6.3 A sentences pack may state `glossLanguage`** (the language of its translations); the manifest refused it for
+  any type but `dictionary`. Ruling R0.3 needs it for `ru-sentences-tatoeba-de`; the server stores nothing of it, and
+  `datapacks` writes it into the pin row (gloss `de`), so the German pack comes only with German meanings.
+- **R6.4 Only a word that leads to one entry is filed.** Rows whose form keeps the word's ё or е as written win over
+  folded ones (всё → всё, все → весь); of several lemmas, the one written as the word wins (мой is the pronoun, not
+  мыть's imperative; это, not этот); still several (стали: сталь, стать) is not filed, nor a lemma with no `ru-words`
+  entry of its part of speech (an OpenCorpora lemma) or with several (за́мок, замо́к). Reason: ruling 8.5 applied to
+  filing; a missing example costs nothing, a wrong one teaches a wrong word.
+- **R6.5 Names are not filed under the common word they spell.** Inside a sentence a capital marks a name; the first
+  word is a name when its form is written with a capital in at least half (`nameShare`) of at least three
+  (`nameMinCount`) occurrences inside sentences (Том читает: Tatoeba's Tom). A name is filed only under a proper noun
+  of the dictionary (Москве → Москва). Reason: Tatoeba's many Том sentences would otherwise fill том "volume".
+- **R6.6 Every word of a kept sentence must be known to the form index** (`minCoverage` 1; a name counts as known).
+  Reason: it drops Latin words, typos and unknown names (Мэри) at once; the rule is tunable in `rules.json`.
+- **R6.7 Shortest first, then a native owner, then the lower id.** Reason: the plan's "shortest first"; the zh and ja
+  packs rank native owners first and keep that.
+- **R6.8 The skip list** (`server/tools/tatoeba/skip-ru.tsv`) names a sentence id, the entry key or `*`, the pack
+  (`en`, `de`) or `*`, and the reason; a line that matches nothing is reported, not fatal. Reason: Tatoeba deletes
+  sentences, and a rebuild should not stop for that.
+- **R6.9 The review covers the sentences shown for the 1,500 most frequent words** (Tatoeba's own frequency: how many
+  filtered sentences are filed under a word; `ru-frequency` can replace it), with `scripts/ru-sentence-review.mjs`. The
+  real round runs on the first workflow build, before the packs are pinned (`server/tools/tatoeba/REVIEW-ru.md`); in
+  this PR it ran on the fixture. Reason: Tatoeba is not reachable from the cloud sessions. The Starter set and the
+  course words the plan names do not exist yet and are among the most frequent words.
+- **R6.10 Tatoeba's own `vulgar`, `offensive`, `insult`, `profanity`, `sexual` and `slur` tags keep a sentence out of the
+  examples** (the shared `denyTags`). Reason: the owner's rule that swear words and vulgar meanings stay in the
+  dictionary is about the dictionary; an example is a choice the project makes.
+- **R6.11 No stress on the sentences.** Reason: a stress mark on running text would be a guess where a form has two
+  (ruling 8.5); the Reader's display is R7's.
+
 ### R7 builder rulings (2026-12-21, #719)
 
 - **R7.1 Marks are drawn, never written.** A stressed vowel is wrapped in a `.stress-mark` span whose `::after` is a

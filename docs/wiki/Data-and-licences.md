@@ -225,17 +225,33 @@ lacks (#717):
 A teacher reads the first build's whole `stress-filled.tsv` before its packs are pinned, and later builds' changed
 lines (`server/tools/russianpacks/REVIEW.md`, round 4).
 
+The example sentences come from Tatoeba (#720), one pack per translation language: `ru-sentences-tatoeba-en` (English
+translations) and `ru-sentences-tatoeba-de` (German, `"glossLanguage": "de"`, so it comes only with German meanings).
+`server/tools/tatoeba russian` keeps Tatoeba's Russian sentences of 4 to 200 characters with a translation in the pack's
+language, with the filter of the Chinese and Japanese packs (`server/tools/tatoeba/rules.json`: no orphans, flagged,
+negatively reviewed, vulgar or offensive sentences, no near duplicates) and only sentences whose every word the form
+index knows. It files each sentence under the `ru-words` entries its words are forms of (through `ru-forms`, by the
+entry key), at most five a word, shortest first; a word that could be a form of several words (стали), of homographs
+(замок) or a name (Том) is not filed. The sentences the teacher review left out are in
+`server/tools/tatoeba/skip-ru.tsv` (`REVIEW-ru.md` beside it). The packs keep Tatoeba's CC BY 2.0 FR and show each
+sentence's owner.
+
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
 and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
 SHA-256), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
-report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, writes the build reports, the extracts' URLs and SHA-256 and
-the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`,
-`openrussian-en` and `enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
-folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv` and the licence texts as
-`russian-packs-report`, and the zips as `russian-packs-release`. Upload the zips to the
+report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, then downloads Tatoeba's Russian, English and German
+sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page and terms of use
+(it stops unless the downloads page states CC BY 2.0 FR) and builds the two sentence packs. It writes the build reports,
+the extracts' URLs and SHA-256 and the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`,
+`ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `openrussian-en`, `enwiktionary-ru-en` and `ru-sentences-tatoeba-en`,
+`de` for `openrussian-de`, `dewiktionary-ru-de` and `ru-sentences-tatoeba-de`) into its summary, and uploads the pack
+folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv`, `report-ru.txt`, `review-ru.tsv` and the
+licence texts as `russian-packs-report`, and the zips as `russian-packs-release`. Before the sentence packs are pinned,
+the teacher review reads `review-ru.tsv` (also in the job log) and its removals go into `skip-ru.tsv`; the next run then
+builds the packs to pin (`server/tools/tatoeba/REVIEW-ru.md`). Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
 from `server/` (with a clone at the pinned commit):
 
@@ -249,10 +265,80 @@ go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tm
   --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
 ```
 
+and the sentence packs, from the files the workflow downloads:
+
+```sh
+go run ./tools/tatoeba russian --sentences rus_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 rus_sentences_CC0.tsv.bz2 --links rus-eng_links.tsv.bz2 \
+  --links rus-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/ru-packs/ru-forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/ru-packs --reports /tmp/ru-report
+```
+
 Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
 `ru-words` only); without the three `--opencorpora` flags `forms` writes the word packs' forms alone. Read
 `REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
 OpenCorpora was left out.
+
+## Portuguese
+
+European Portuguese (Portugal) is a study language with English or German meanings (#732), with the same rules as
+Russian: one language pair per dictionary pack, the shared data in a language-only pack. `server/tools/portuguesepacks`
+builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `pt-words` (language-only, no meanings): every word with its European (AO1990) headword, the IPA of Portugal as its
+  reading (type `ipa`), its part of speech and grammar (gender, plural and feminine forms) and its conjugation tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
+  the attrs `variety` (`PT` Portugal only, `BR` Brazil only, `pre1990` a spelling from before the 1990 agreement) and
+  `spelling` (the pt-PT headword of a Brazilian or older spelling: *econômico* and *acção* lead to *económico* and
+  *ação*).
+- `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
+  last with their label. Install `pt-words` first.
+
+The teacher review's fixes of variety labels and spelling links are in
+`server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
+edited by hand.
+
+**Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
+hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
+and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the three packs, writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words` and `enwiktionary-pt-en`, `de`
+for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
+the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
+Locally, from `server/`:
+
+```sh
+go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs
+```
+
+`server/tools/ptfrequency` (#737) builds one more, from FrequencyWords:
+
+- `pt-frequency` (language-only, CC BY-SA 4.0): the frequency ranks of the `pt-words` words, from Hermit Dave's
+  FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
+  `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
+  before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb. It gives a
+  Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
+  `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
+  spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
+  `server/tools/ptfrequency/` (`stoplist.tsv`, `spellings.tsv`, `brazilian.tsv`), with the teacher review in
+  `REVIEW.md` beside them; the list itself is never edited.
+
+**Building it** (maintainers), after `pt-words` is built (the `portuguese-packs` workflow, P2 #736): download the list
+at the pinned commit and run, from `server/`:
+
+```sh
+curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
+go run ./tools/ptfrequency --words <packs>/pt-words --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+```
+
+The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
+decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines that matched nothing), copy
+`/tmp/pt-freq/pt-frequency` to `plugins/data/pt-frequency` and publish it as in
+[Refreshing a remote pack](#refreshing-a-remote-pack) (`datapacks pack` pins it with language `pt` and gloss `-`).
 
 ## Local-only packs
 
@@ -365,7 +451,7 @@ The Sources page is public because the CTI Legal Notice asks that the source be 
 - **Core**: material built into the app itself, shared by several features, is listed once in `apps/web/src/lib/sources/coreCredits.ts`. A licence text that ships with the app goes into `apps/web/static/` and is named in the credit's `licenseTexts`.
 - **Natural voice** (`/sources#sources-speech`): the speech packs the server speaks with (from `GET /api/speech`, for a signed-in visitor) and the models, front ends and engine behind them, listed in `speechCredits` in `apps/web/src/lib/sources/coreCredits.ts`. A test keeps that list and the "Speech packs" section of `docs/sources.md` naming the same credits.
 
-**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` declares it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
+**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian and Portuguese pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` and `PORTUGUESE_PACKS` declare it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
 
 ## Related
 

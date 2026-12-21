@@ -367,6 +367,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 ## 6. Owner checks (before release)
 
 - The pins and release zips of every `pt-*` pack (upload, `data-release`, `remote-packs.tsv`).
+- `pt-frequency`'s report: the Top 500 as the decks take it reviewed (P5a.6, `server/tools/ptfrequency/REVIEW.md`).
 - Real European Portuguese text in the Reader (a Público or RTP article): lemmas of inflected forms, clitics
   (*disse-lhe*, *dar-lhe-ei*), contractions, ambiguous forms, Brazil labels where they belong and nowhere else.
 - A Portuguese deck through a study session: typed answers with and without accents, a minimal pair, a
@@ -518,6 +519,76 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   letters that differ); "older spelling" / "accents" labels come with the Portuguese card work.
 - **P1.10 No Portuguese voice at all**: Settings → Audio in the Android app says no Portuguese voice is installed (as
   for Chinese and Japanese); the device voice stays silent and its play buttons do not appear (as for any language).
+
+### P2 builder rulings (2026-12-20, #736)
+
+- **P2.1 One shared kit, `server/tools/internal/packkit`** (§4 "Shared tooling"): reading a kaikki.org extract (plain or
+  gzip, line by line), cleaning its text, and writing a pack (manifest, one entry per line, the CC BY-SA 4.0 legal
+  code). germanpacks reads its extract through it (its sample builds byte for byte as before); portuguesepacks reads
+  both editions with one entry type. russianpacks is left as it is: R4 (#774, merged while this was built) gave it its
+  own kaikki reader (`russianpacks/wiktionary.go`); moving that onto packkit is a follow-up. Reason: one reader, no
+  copies, and no conflict with parallel work.
+- **P2.2 Key `<word>|<part of speech>`, `|2`, `|3` for further homographs**, words of Portugal and of both countries
+  first, then Brazilian words, then other spellings (fato "suit" `fato|noun`, the Brazilian spelling of facto
+  `fato|noun|2`; teacher review). No IPA in the key (R2's rule: it can be missing or change).
+- **P2.3 The European spelling is the headword.** Where English Wiktionary files a word under its Brazilian spelling
+  (económico: "European Portuguese standard spelling of econômico"), the European page becomes the entry with the
+  senses, its own forms (never the Brazilian page's) and the IPA of Portugal; the Brazilian page an entry with `variety`
+  BR and `spelling`. Brazil labels on the moved senses are dropped: they named the spelling (facto "fact").
+- **P2.4 Other spellings are entries of their own** (`variety` BR or pre1990, `spelling` naming the headword), with one
+  line of meaning qinqin writes in each pack's language ("Brazilian spelling of X", "former spelling of X (before the
+  1990 spelling reform)", "obsolete spelling of X", "alternative form of X", and German; teacher review). Reason: P1's
+  search and typed answers find them as entries and treat BR and pre1990 as the same word; one line sends the learner
+  to the headword. Double spellings with two full pages are joined by `variety-overrides.tsv` (setor/sector,
+  caráter/carácter: AO1990 admits both, Portugal writes setor; the older form is `pre1990`; teacher review).
+- **P2.5 Variety labels of senses are text** at the start of the gloss, in the pack's language ("(Brazil) …",
+  "(Brasilien, abwertend) …"), as English Wiktionary's raw glosses write them; Brazil-only senses go last. No
+  `glosses-json` format change. Reason: one pair per pack, the label readable today; P8 can style a leading label. A
+  whole word is PT or BR only when all its senses carry that label.
+- **P2.6 IPA of Portugal only**: Wiktionary's transcriptions labelled Portugal, the phonetic one when given, regional
+  ones and Brazil's left out, at most three; none for words only German Wiktionary has (its IPA names no country).
+- **P2.7 German Wiktionary joins by form and part of speech**, among homographs by IPA (allophones folded: ð d, β b, ɣ
+  ɡ, ɫ l); a German page of another spelling gives its meanings to the headword, without the label that named the
+  spelling; a word English Wiktionary lacks becomes an entry (its gender and plural from German Wiktionary).
+- **P2.8 Tables** (`docs/contracts/inflection/README.md`): ten tenses with the persons the source gives (an impersonal
+  verb keeps chove, choveu; teacher review), both imperatives, the gerund, the masculine singular participle(s);
+  Portugal's form only where the source gives both (falámos, aceite); grammar with gender `m`, `f`, `common` (none when
+  it changes with the meaning), `uniform` adjectives, plural and feminine forms, a contraction's parts. Contract 237.
+- **P2.9 The 300-word teacher review of real data waits for the first build** (kaikki.org does not answer the cloud):
+  the build writes `review-sample.tsv`, the workflow uploads it; the rules, the overrides and the test sample were
+  reviewed now (`server/tools/portuguesepacks/REVIEW.md`).
+- **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
+  `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
+  Russian messages unchanged).
+
+### P5a builder rulings (2026-12-20, #737)
+
+- **P5a.1 `pt-frequency` is built by its own command, `server/tools/ptfrequency`, from the `pt-words` pack as built**
+  (its `dictionary.json`), not inside `portuguesepacks`. Reason: P2 (#736) is built in parallel; the count needs only
+  P2's output (headwords, the tables' attrs, `variety`), as R5a's `russianpacks frequency` reads `ru-words`. The hook:
+  `tableAttrs` (frequency.go) lists the attrs read as forms (conjugation, declension, inflection, comparison, plural,
+  feminine); P2 adds a name it uses there, and the `portuguese-packs` workflow runs the command after its build. P3 adds
+  `pt-forms` as one more form source (`addForms`) and its clitic rules replace `cliticHosts`.
+- **P5a.2 A small clitic split until P3**: a hyphenated form that is no word counts for its verb (deixa-me, fazê-lo →
+  fazer, vemo-nos → vemos, dar-lhe-ei → darei). Reason: a quarter of the list's lines (2% of its running words) are such
+  forms; without it deixar, dar, ver lose a share of their counts.
+- **P5a.3 Older spellings**: P1's `lang.CurrentSpellings` (the silent c and p) only when the form is no word or only a
+  `pre1990` entry (ruling P1.5: facto, pacto never move); `spellings.tsv` (teacher-reviewed) for what that rule cannot
+  see: dropped accents and hyphens, old Brazilian spellings, clipped forms, abbreviations.
+- **P5a.4 Brazilian words keep their rank and never enter a Top deck.** `freq.Store.Top` skips an entry whose `variety`
+  attr is `BR` or `pre1990`, for any language (contract 238, `frequency/starter-variety.json`); ranks and the new-card
+  order are unchanged. A teacher-listed Brazilian-only word (`brazilian.tsv`) that `pt-words` does not mark takes no
+  count, so a missing label cannot promote it. Reason: "labelled, never promoted" (ruling 8.7) holds even before P2's
+  variety overrides are complete.
+- **P5a.5 One row per headword, empty reading.** Words written alike (colher the verb and the noun) share a row. Reason:
+  the IPA reading is machine-made with variants and would not separate homographs reliably; the Top decks resolve a
+  row to one entry anyway.
+- **P5a.6 The teacher review saw the 1,200 most frequent forms, not the lemma Top 500**, since `pt-words` cannot be
+  built in the cloud (kaikki.org is not reachable). The build's report prints the Top 500 as the decks take it; its
+  review (round 2) is an owner check before the pack is pinned (§6).
+- **P5a.7 One rule m, one Portuguese section** (integration, 2026-12-21): P2 (#736) and this item each added rule m
+  (`PORTUGUESE_PACKS`) and a Portuguese section to `docs/sources.md` and `LICENSING.md`; they are folded into P2's
+  (its table of every planned pack, `onePairProblems`), with `pt-frequency`'s build and source details added there.
 
 ## 9. Owner answers (2026-12-20)
 

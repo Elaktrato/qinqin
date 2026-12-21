@@ -1,0 +1,67 @@
+Tatoeba Russian sentences (#720), downloaded 2026-12-21, version tatoeba@2026-12-21+qinqin@fixture
+rules SHA-256 fe9a8834d9944acef3ac2b6fed1f6a9495d2208270cee624f1e3ede1c36bafee, max 5 per word, 4 to 200 characters
+words: ru-words fixture; form index: ru-forms fixture (67 rows read)
+licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
+
+ru-sentences-tatoeba-en (translations: eng)
+  sentences read (rus): 37, past the text filters: 31
+  dropped:
+    orphan (no owner): 1
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 1
+    negative review: 1
+    control characters in the text: 0
+    length out of bounds: 1
+    deny word: 0
+    no usable translation: 1
+    near duplicate: 0
+    words the form index does not know: 2
+    no word that files: 0
+    skip list (teacher review): 1
+  bundled: 28 sentences under 27 words (61 sentence rows after import)
+
+ru-sentences-tatoeba-de (translations: deu)
+  sentences read (rus): 37, past the text filters: 30
+  dropped:
+    orphan (no owner): 1
+    owner not native (nativeOnly): 0
+    unreliable tag: 1
+    deny tag: 1
+    negative review: 1
+    control characters in the text: 0
+    length out of bounds: 1
+    deny word: 0
+    no usable translation: 2
+    near duplicate: 0
+    words the form index does not know: 2
+    no word that files: 0
+    skip list (teacher review): 1
+  bundled: 27 sentences under 26 words (58 sentence rows after import)
+
+filing (each word of the sentences past the text filters):
+  filed under one word: 80 (86.0%)
+  names (not filed): 6 (6.5%)
+  forms of several words (not filed): 2 (2.2%)
+  lemmas with several entries of their part of speech (not filed): 1 (1.1%)
+  lemmas without a ru-words entry (not filed): 2 (2.2%)
+  skipWords (not filed): 0 (0.0%)
+  not in the form index: 2 (2.2%)
+
+most frequent ambiguous words:
+  мою: мой (other), мыть (verb) (1)
+  стали: стать (verb), сталь (noun) (1)
+
+most frequent homograph lemmas:
+  за́мок|noun замо́к|noun (1)
+
+most frequent lemmas without a ru-words entry:
+  видеть (verb) (1)
+  дача (noun) (1)
+
+most frequent words the index does not know:
+  iphone (1)
+  мэри (1)
+
+skip list: 3 lines, 2 matched a sentence
+  line 4 matched nothing (sentence 9000099 gone, filtered out or no longer filed under *)

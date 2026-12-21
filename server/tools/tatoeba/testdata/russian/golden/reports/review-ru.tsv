@@ -1,0 +1,63 @@
+rank	key	word	id	text	en	de
+1	я|other	я	9000024	Я пью.	I'm drinking.	Ich trinke.
+1	я|other	я	9000033	Я читаю.	I'm reading.	Ich lese.
+1	я|other	я	9000037	Я, я пью.	Me, I drink.	Ich, ich trinke.
+1	я|other	я	9000025	Я пью воду.	I'm drinking water.	Ich trinke Wasser.
+1	я|other	я	9000026	Я был дома.	I was at home.	Ich war zu Hause.
+2	пить|verb	пить	9000024	Я пью.	I'm drinking.	Ich trinke.
+2	пить|verb	пить	9000037	Я, я пью.	Me, I drink.	Ich, ich trinke.
+2	пить|verb	пить	9000025	Я пью воду.	I'm drinking water.	Ich trinke Wasser.
+2	пить|verb	пить	9000035	Он пьёт воду.	He's drinking water.	Er trinkt Wasser.
+2	пить|verb	пить	9000036	Его кот пьёт.	His cat is drinking.	Sein Kater trinkt.
+3	чита́ть|verb	читать	9000033	Я читаю.	I'm reading.	Ich lese.
+3	чита́ть|verb	читать	9000011	Все читают.	Everyone is reading.	Alle lesen.
+3	чита́ть|verb	читать	9000005	Я читаю том.	I'm reading a volume.	Ich lese einen Band.
+3	чита́ть|verb	читать	9000030	И Том читает.	And Tom is reading.	Und Tom liest.
+3	чита́ть|verb	читать	9000001	Я читаю книгу.	I'm reading a book.	Ich lese ein Buch.
+4	вода́|noun	вода	9000025	Я пью воду.	I'm drinking water.	Ich trinke Wasser.
+4	вода́|noun	вода	9000035	Он пьёт воду.	He's drinking water.	Er trinkt Wasser.
+4	вода́|noun	вода	9000007	Мой кот пьёт воду.	My cat is drinking water.	Mein Kater trinkt Wasser.
+4	вода́|noun	вода	9000013	Мама ещё пьёт воду.	Mum is still drinking water.	Mama trinkt noch Wasser.
+5	кот|noun	кот	9000008	Я мою кота.	I'm washing the cat.	Ich wasche den Kater.
+5	кот|noun	кот	9000034	Я люблю кота.	I love the cat.	Ich liebe den Kater.
+5	кот|noun	кот	9000036	Его кот пьёт.	His cat is drinking.	Sein Kater trinkt.
+5	кот|noun	кот	9000007	Мой кот пьёт воду.	My cat is drinking water.	Mein Kater trinkt Wasser.
+6	ста́рый|adjective	старый	9000009	Замок старый.	The castle is old.	Das Schloss ist alt.
+6	ста́рый|adjective	старый	9000032	Москва старая.	Moscow is old.	Moskau ist alt.
+6	ста́рый|adjective	старый	9000006	Мы стали старше.	We have grown older.	Wir sind älter geworden.
+6	ста́рый|adjective	старый	9000002	Он читает старую книгу.	He's reading an old book.	Er liest ein altes Buch.
+7	быть|verb	быть	9000026	Я был дома.	I was at home.	Ich war zu Hause.
+7	быть|verb	быть	9000015	Мы были на даче.	We were at the dacha.	Wir waren auf der Datscha.
+7	быть|verb	быть	9000003	Мы были в Москве.	We were in Moscow.	
+8	кни́га|noun	книга	9000001	Я читаю книгу.	I'm reading a book.	Ich lese ein Buch.
+8	кни́га|noun	книга	9000004	Том читает книгу.	Tom is reading a book.	Tom liest ein Buch.
+8	кни́га|noun	книга	9000002	Он читает старую книгу.	He's reading an old book.	Er liest ein altes Buch.
+9	ма́ма|noun	мама	9000013	Мама ещё пьёт воду.	Mum is still drinking water.	Mama trinkt noch Wasser.
+9	ма́ма|noun	мама	9000027	Я люблю маму.		Ich liebe meine Mutter.
+10	мы|other	мы	9000006	Мы стали старше.	We have grown older.	Wir sind älter geworden.
+10	мы|other	мы	9000015	Мы были на даче.	We were at the dacha.	Wir waren auf der Datscha.
+10	мы|other	мы	9000003	Мы были в Москве.	We were in Moscow.	
+11	он|other	он	9000035	Он пьёт воду.	He's drinking water.	Er trinkt Wasser.
+11	он|other	он	9000036	Его кот пьёт.	His cat is drinking.	Sein Kater trinkt.
+11	он|other	он	9000002	Он читает старую книгу.	He's reading an old book.	Er liest ein altes Buch.
+12	э́то|other	это	9000029	Это Том.	This is Tom.	Das ist Tom.
+12	э́то|other	это	9000031	Это не Том.	That isn't Tom.	Das ist nicht Tom.
+12	э́то|other	это	9000012	Это мой дом.	This is my house.	Das ist mein Haus.
+13	Москва́|noun	Москва	9000032	Москва старая.	Moscow is old.	Moskau ist alt.
+13	Москва́|noun	Москва	9000003	Мы были в Москве.	We were in Moscow.	
+14	ещё|other	ещё	9000013	Мама ещё пьёт воду.	Mum is still drinking water.	Mama trinkt noch Wasser.
+15	люби́ть|verb	любить	9000027	Я люблю маму.	I love my mother.	Ich liebe meine Mutter.
+15	люби́ть|verb	любить	9000034	Я люблю кота.	I love the cat.	Ich liebe den Kater.
+16	мой|other	мой	9000012	Это мой дом.	This is my house.	Das ist mein Haus.
+16	мой|other	мой	9000007	Мой кот пьёт воду.	My cat is drinking water.	Mein Kater trinkt Wasser.
+17	в|other	в	9000003	Мы были в Москве.	We were in Moscow.	
+18	весь|other	весь	9000011	Все читают.	Everyone is reading.	Alle lesen.
+19	всё|other	всё	9000010	Всё хорошо.	Everything is fine.	Alles ist gut.
+20	вчера́|other	вчера	9000028	Я видел Тома вчера.	I saw Tom yesterday.	Ich habe Tom gestern gesehen.
+21	до́ма|other	дома	9000026	Я был дома.	I was at home.	Ich war zu Hause.
+22	дом|noun	дом	9000012	Это мой дом.	This is my house.	Das ist mein Haus.
+23	и|other	и	9000030	И Том читает.	And Tom is reading.	Und Tom liest.
+24	на|other	на	9000015	Мы были на даче.	We were at the dacha.	Wir waren auf der Datscha.
+25	не|other	не	9000031	Это не Том.	That isn't Tom.	Das ist nicht Tom.
+26	том|noun	том	9000005	Я читаю том.	I'm reading a volume.	Ich lese einen Band.
+27	хорошо́|other	хорошо	9000010	Всё хорошо.	Everything is fine.	Alles ist gut.

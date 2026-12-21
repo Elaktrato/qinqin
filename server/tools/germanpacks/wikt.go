@@ -1,18 +1,15 @@
 package main
 
 import (
-	"bufio"
-	"errors"
-	"fmt"
+	"encoding/json"
 	"io"
 	"regexp"
 	"slices"
 	"strconv"
 	"strings"
 	"unicode"
-	"unicode/utf8"
 
-	"encoding/json"
+	"qinqin/tools/internal/packkit"
 )
 
 // wEntry is the part of one entry of a kaikki.org extract of the German
@@ -53,34 +50,19 @@ type wForm struct {
 	Article string   `json:"article"`
 }
 
-// maxLine is the longest extract line read; a longer line stops the run.
-const maxLine = 64 << 20
-
-// eachEntry calls fn for every entry of a JSONL extract; a line that does
-// not decode is counted and skipped, blank lines are skipped.
+// eachEntry calls fn for every entry of a JSONL extract (read by packkit.EachLine); a line that does not decode is
+// counted and skipped, blank lines are skipped.
 func eachEntry(r io.Reader, fn func(wEntry)) (lines, bad int, err error) {
-	sc := bufio.NewScanner(r)
-	sc.Buffer(make([]byte, 0, 1<<20), maxLine)
-	for sc.Scan() {
-		lines++
-		b := sc.Bytes()
-		if len(b) == 0 {
-			continue
-		}
+	lines, err = packkit.EachLine(r, func(b []byte, _ int) error {
 		var e wEntry
 		if json.Unmarshal(b, &e) != nil {
 			bad++
-			continue
+			return nil
 		}
 		fn(e)
-	}
-	if err := sc.Err(); err != nil {
-		if errors.Is(err, bufio.ErrTooLong) {
-			return lines, bad, fmt.Errorf("line %d is longer than %d bytes", lines+1, maxLine)
-		}
-		return lines, bad, err
-	}
-	return lines, bad, nil
+		return nil
+	})
+	return lines, bad, err
 }
 
 // skippedPos are the parts of speech that never become entries: letters,
@@ -400,8 +382,6 @@ func singleWord(s string) bool {
 	return true
 }
 
-var spaceRun = regexp.MustCompile(`\s+`)
-
 // germanNotes are German labels the extract sometimes leaves inside a
 // translation ("čovjek kein Plural"): they are cut out.
 var germanNotes = regexp.MustCompile(`(?i)\b(kein Plural|nur Plural|nur Singular|Plural|Singular|umgangssprachlich|ugs\.|veraltet|selten|regional|österreichisch|schweizerisch)(\b|$)`)
@@ -411,19 +391,5 @@ func cleanTranslation(s string) string {
 	return cleanText(germanNotes.ReplaceAllString(cleanText(s), ""))
 }
 
-// cleanText drops control and bidi characters and collapses white space.
-func cleanText(s string) string {
-	if !utf8.ValidString(s) {
-		s = strings.ToValidUTF8(s, "")
-	}
-	s = strings.Map(func(r rune) rune {
-		if (r >= 0x202A && r <= 0x202E) || (r >= 0x2066 && r <= 0x2069) || r == 0x200B {
-			return -1
-		}
-		if unicode.IsControl(r) && !unicode.IsSpace(r) {
-			return -1
-		}
-		return r
-	}, s)
-	return strings.TrimSpace(spaceRun.ReplaceAllString(s, " "))
-}
+// cleanText drops control and bidi characters and collapses white space (packkit.CleanText).
+func cleanText(s string) string { return packkit.CleanText(s) }
