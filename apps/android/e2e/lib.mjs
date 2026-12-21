@@ -146,6 +146,8 @@ export class Cdp {
 		this.prefix = '';
 		/** The relaunch count when this page was attached: a relaunch after it means the page is gone (#352). */
 		this.attachedAt = relaunches.count;
+		/** The shell's first-page retries when this page was attached: a later one belongs to a relaunch after it (#771). */
+		this.retriesAt = shellRetries.count;
 		liveCdps.add(this);
 		ws.addEventListener('message', (ev) => {
 			const msg = JSON.parse(ev.data);
