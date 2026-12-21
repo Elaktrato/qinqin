@@ -30,7 +30,7 @@ describe('dictionary search.json', () => {
 	});
 
 	it('every member of a hit is declared or named unread', () => {
-		for (const hit of [...fx.search.answer, ...fx.searchMeaning.answer] as SearchHit[]) {
+		for (const hit of [...fx.search.answer, ...fx.searchMeaning.answer]) {
 			expect(keys(hit)).toEqual(
 				members<SearchHit>(
 					{
