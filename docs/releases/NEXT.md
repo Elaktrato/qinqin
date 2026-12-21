@@ -101,6 +101,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
+  (English) and `pt-grammar-de` (German), teach the same 63 grammar points of the Portuguese of Portugal from ≈ A1 to
+  ≈ A2 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
+  the pretérito perfeito and imperfeito, the European meaning of tenho feito, polite requests with queria, por and
+  para, and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
+  sound matters. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI and reviewed by AI
+  agents acting as native European Portuguese teachers (and native German speakers for the German), not yet by a
+  person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name; ≈ B1 follows.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
