@@ -36,7 +36,9 @@ checked against the modern orthoepic norm, with ё, letter case and two-mark com
 - **Follow-ups:** show only the main stress of a two-mark compound at A1–A2 (the display item, #719); the export's
   parts of speech (тут, уж as nouns, как as an adjective, лёжа as a noun) and variant labels (мгнове́ние before
   мгнове́нье) go to the Wiktionary fill-in (#717) or a later overrides column; ту́т ("mulberry") and у́ж ("grass snake")
-  are real nouns whose frequency belongs to the adverb and the particle (the frequency item, #715).
+  are real nouns whose frequency belongs to the adverb and the particle (the frequency item, #715; done there: the
+  counting gives a form only to the words established for it, and `homograph-order.tsv` lists тут and уж the adverb
+  and particle first, so the decks show them, see "ru-frequency" below).
 - **Blocking, then resolved in round 2:** all 10 sampled words without stress were faulty, so the adjudicator asked
   for the frequent part of that group to get the same pass before the pack reaches learners.
 
@@ -102,7 +104,9 @@ English yet", ruling 8.15).
     has others, kept and listed (`diminutive-only`) when they are all it has; D15 a word of unknown stress that the
     Wiktionaries give several stresses for gets no meaning from them (`homographs` when one Wiktionary has separate
     lemmas, `stress-conflict` when the two disagree).
-  - D17 lemmas whose every sense is obsolete, archaic, dialectal, vulgar, offensive or slang are not added; D18 the
+  - D17 lemmas whose every sense is obsolete, archaic or dialectal are not added (amended 2026-12-21 by the owner,
+    #783: vulgar, offensive and slang lemmas and senses stay, labelled, the coarse ones after the others; see "Vulgar,
+    offensive and slang senses" below); D18 the
     build stops if a new word would repeat an export word; D19 (the teachers disagreed; teacher 2's view decided)
     homographs the export lacks are added as their own words (атла́с next to а́тлас), listed as `homograph-added`; D20
     every new noun has its animacy (from Wiktionary's tags or its own table), else it is left out; D22 a defective verb
@@ -125,3 +129,259 @@ English yet", ruling 8.15).
   Corrections go into `stress-overrides.tsv` and the build is run again. For later builds: every changed line of the
   kinds `ё`, `proper`, `two-marks`, `de`, `other-pos` or `mismatch` in full, and a random sample of 300 of the other
   changed lines (all of them if fewer), split by part of speech; one error in the sample means reading them all.
+
+## Vulgar, offensive and slang senses (#783, 2026-12-21)
+
+The owner's decision (2026-12-21): swear words, slurs and vulgar meanings stay in the dictionaries, labelled, and are
+never a word's first meaning when it has another; frequency stoplists may still keep them out of the decks. Before it,
+D17 left out a new Wiktionary lemma whose every sense was vulgar, offensive or slang. Now:
+
+- A sense tagged vulgar, obscene, derogatory, pejorative, offensive or slur (or whose own label names one, or, in
+  German Wiktionary, labelled vulgär, derb, obszön, abwertend, pejorativ or beleidigend) is kept and comes after the
+  lemma's other senses, each group in Wiktionary's order, also across the lemmas merged into one word. A slang sense
+  is kept and labelled but stays in Wiktionary's order: common slang counts as a normal meaning (owner, 2026-12-21,
+  after teacher 2's question; бабки "money", та́чка "car" are not pushed down). Only a lemma whose every sense is
+  obsolete, archaic or dialectal stays out (басурма́н, obsolete and offensive, among them).
+- The label in front: Wiktionary's own as written, and, for a coarse tag its label does not name, the tag's word in a
+  bracket of its own, in the order vulgar, obscene, derogatory, pejorative, offensive, slur, slang ("(vulgar)
+  (colloquial) to come"; derogatory and pejorative are one kind, and a slur label names offensive, one way only).
+  German Wiktionary: its own labels first, then the German word of each tag whose kind they do not name, each once, in
+  the order vulgär, obszön, abwertend, beleidigend, Slang (vulgar → vulgär, obscene → obszön, derogatory and
+  pejorative → abwertend, offensive and slur → beleidigend, slang → Slang; vulgär, derb and obszön name vulgar,
+  only obszön names obscene).
+- OpenRussian (`build.go`, `words.go`) drops no word or meaning for being vulgar: its export has no such labels (three
+  in the whole export, at the end of a sense), and сука, жопа, блядь, хуй, кончить keep every meaning in its order. The
+  frequency stoplist of `ru-frequency` (#775) only steers the Top decks; it removes nothing from a dictionary pack.
+
+Fixture: жо́па, конча́ть (a vulgar sense listed first by Wiktionary, without a label), моска́ль (a slur), хуй (vulgar and
+obscene) and басурма́н in the English extract, жопа, кончать and хуй in the German one; unit tests over the sense reader
+and the merge.
+
+- **Teachers (round 1):** both found the stress, gender, animacy and aspect of the fixture right (жо́па f inan., конча́ть
+  / ко́нчить, моска́ль m anim., хуй m inan.) and the ordering right. Teacher 1 (blocking): a coarse tag disappeared when
+  Wiktionary's text already had another label ("(colloquial) to come"). Both: slur → "abwertend" undersells a slur;
+  byte-wise sorting would put "Slang" first; test the de-duplication and the merge. Teacher 2: obscene → "obszön", to
+  keep мат apart from coarse words in German as English does; whether slang should also move down is the owner's.
+- **Adjudicator (round 1):** applied: a coarse tag always shows (blocking); slur → beleidigend; obscene → obszön; a
+  fixed German order; tests for the merge, the de-duplication and an obscene word in both packs. Not applied: moving
+  slang (issue #783 named it; the owner then decided otherwise, below); an easier English label for A1–A2 learners
+  (Wiktionary's words; an in-app legend is a follow-up); telling мат from merely coarse words, and usage notes (моска́ль is not москви́ч; «я ко́нчил» alone), which
+  need project text the packs have no field for.
+- **Adjudicator (round 2):** every decision applied; the builder's "a slur label names offensive" accepted one way
+  only (tested: "(slur) (offensive) a"); vulgär no longer names obscene ("(vulgär, obszön)", tested). **Blocking
+  left: none.**
+- **Owner (2026-12-21), on teacher 2's question:** common slang counts as a normal meaning; only vulgar, obscene,
+  derogatory, offensive and slur meanings go last. Slang keeps its label ("(slang)", "Slang") and Wiktionary's order
+  (tested: "(slang) money" before "grandmothers", "(Slang) Geld" before "Großmütter").
+- **Follow-ups (not this tool):** the app's sense display rule (`lexicon.glossMark`, `docs/contracts/senses`) knows
+  English marks only, so the German labels (vulgär, obszön, derb, abwertend, beleidigend) and "(obscene)" or "(slur)"
+  alone are not folded on cards or kept from a one-gloss pick; search from a meaning to a Russian word should rank
+  coarse senses below plain ones and show the label (the adjudicator: a release gate for the rebuilt packs); screens
+  that show a ru-words-wiktionary word without its meanings; obsolete, archaic and dialectal senses after current
+  ones; a per-sense coarse flag in the packs rather than a label in the text.
+
+# ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
+
+`ru-frequency` ranks the `ru-words` words by FrequencyWords' Russian subtitle counts (`frequency.go`); a Russian
+workspace's Top 500/1000/2000 decks are its first rows, resolved to `ru-words` entries by the server
+(`server/internal/freq/top.go`). The review covered what those decks show: the words, which word of a homograph a card
+shows, and the е/ё rule. Its decisions are data the build reads: `frequency-stoplist.tsv` (words that take no count,
+listed forms that count for nothing) and `homograph-order.tsv` (the word a learner means first among words of one
+written form; the `ru-words` build lists it first). The list and the dictionary's text are never edited. Same reviewers
+as above (`claude -p --effort high`, no tools); the material was the deck as the server resolves it, built from the real
+list and the real `ru-words`. **Reviewed by agents acting as native-speaker teachers of Russian, not yet by a person.**
+
+## What the counting does, and why
+
+- A listed form counts for every word whose headword or table form it is, **if that word is established for it**: its
+  evidence (the counts of the forms that are its alone, or its and its homographs' alone; a word with no other form,
+  such as an adverb, takes its one form's count) is at least half the best candidate's. Without it, frequent forms
+  made rare words frequent: уже made у́зкий (у́же) a Top 100 word, мой gave мыть its imperative's count, рад went to
+  ра́достный, правила to пра́вить, and the nouns мочь, знать, стать (might, nobility, build) took the verbs' counts.
+- A form written with е that is no known form counts for its ё spelling when exactly one is known (еще → ещё, идет →
+  идёт); a known е form never moves (все stays весь and все, apart from всё). The review found one wrong move, чем →
+  чём, and five е forms that are other words' forms but almost always mean the ё word (черт, черта, черту, нем, моем,
+  берет): they count for nothing now.
+- Words of one written form are separate entries (ruling 8.14); the server resolves a deck row to the first of them,
+  comparing a stressed reading without its marks (`lexicon.Store.BestWordReadingID`). So only one word of a written
+  form can be in a deck, and the export often lists the rarer one first (its nouns come first: мочь, знать, тут,
+  стать, уж; 79 forms have two words of one stress alone). `homograph-order.tsv` names the word to list first for the 36 forms where it matters in the Top 3000.
+
+## Round 1 (2026-12-20): the Top 500, the homograph order and the е/ё moves
+
+Both teachers had the Top 500 with its meanings, positions 501–700, 59 homograph forms, the 120 most frequent е → ё
+moves and the 40 most frequent forms that count for no word.
+
+- **Applied (adjudicator):** entry stoplist for words that borrowed another word's count (наши́ть: на́шей; нико́й;
+  двух; ж; ра́да; ви́на; сей: "до сих пор"), dubbing forms of address (ми́стер, сэр, мисс, ми́ссис, мсьё), names (боб,
+  джин, ник), су́ка, every мат entry of the dictionary and педера́ст; listed-form stoplist for чем, черт, черта, черту,
+  нем, берет and моем; the homograph order for 35 forms (the verb for мочь, знать, стать, помо́чь …; тут, уж, пе́ред,
+  есть "there is"; ага́; the adjective for пра́вый, голубо́й, ру́сский …; the noun for полице́йский, заключённый,
+  пожа́рный, веду́щий, но́венький; виде́ние; замо́к, "lock", before за́мок).
+- **Found while checking:** рад had lost its count to ра́достный (OpenRussian lists рад as its short form); a word's
+  headword is now its own evidence when no other candidate has that headword, so рад is at 280 and ра́достный left the
+  Top 2000.
+- **Not applied:** все (a useful card beside весь), чува́к, ко, об, the pronoun-form cards (мне, меня́, его́ …, бу́дет,
+  зову́т: A1 chunks until `ru-forms`, #716, leads them to their words), до́лжный (the count is right; showing до́лжен is
+  a follow-up), coarse words learners need to recognise (дерьмо́, заткну́ться, сво́лочь, чёрт).
+- **Missing core words, not blocking:** наш, ваш and чем are not in `ru-words` (#717); лю́ди and де́ти count for
+  челове́к and ребёнок; the others the teachers named are lower in the subtitle ranks (звать 749, язы́к 894, де́сять
+  970), which a frequency deck does not change by hand.
+
+## Round 2 (2026-12-20): the Top 1000 and Top 2000
+
+- **No point in the Top 500.** In positions 501–2000, applied: entry stoplist for 11 names (Пи́тер, ге́нри, джейн,
+  дон, бен, люк, док, билль, джей, ала́н, ди́на), ле́ди, мада́м, месье́, ФБР, су́кин, су́чка, шлю́ха, the fillers and
+  letters (б, м, эм, э, мм, ммм, ок, не́т-не́т, де, кое), headwords that are another word's forms (лично́й, две́ри,
+  ко́шки, друго́е, пе́рвое, но́вое, готово, начала, постарайтесь) and words that borrowed a count (ком: кому; пра́вить:
+  правила; стен; се́мью: семью́; посто́й: "постой!"; ме́на: "мен"; ма́ркий: Marco; ввиду́: "имею ввиду"; побра́ть); the
+  homograph order прокля́тый before про́клятый.
+- **Counting fix:** forms shared only by homographs (правилам for пра́вило and прави́ло) are now their evidence;
+  пра́вило entered the decks at 636.
+- **Not applied:** ублю́док and other general insults stay; ба́нка, ма́йка (inflated, but useful words); каково́й,
+  таково́й, согла́сный (the short-form follow-up).
+
+## Round 3 (2026-12-20): the new entrants
+
+Both teachers checked the 50 words that entered the Top 2000: кэ́трин (a name), лорд (a dubbing form of address) and
+при́нятый (its count is приня́ть's short forms при́нят, при́нято) are stoplisted; the three words that then entered
+(неви́нный, определи́ть, переспа́ть) were checked by ru-teacher-1: no point. **Blocking left: none.**
+
+## Follow-ups (outside this pack)
+
+- **Meaning fixes before the decks reach learners** (blocking for publishing, the adjudicator): име́ть's German
+  meanings include vulgar ones, краси́вый has "halskette", говори́ть "gapirish". Not blocking: чува́к has no English
+  meaning; свой (de) only "seine"; его́, её lack "his, her"; чём carries чем's "than"; дружо́к's "Trauzeuge" belongs to
+  дру́жка; переспа́ть, согла́сный and пра́вило lead with rare senses; охра́нник has "okhrannik". The meaning packs are
+  OpenRussian's (`openrussian-en`, `openrussian-de`), whose build has no meaning override yet.
+- наш, ваш, чем, a noun учёный: missing from `ru-words` (#717). вина́ (guilt) and нача́ло cannot rank while all their
+  frequent forms are also вино́'s and нача́ть's.
+- Pronoun forms, бу́дет and оди́н's forms (одна, одного): `ru-forms` (#716) leads them to their words; the frequency
+  build then reads it (`lemmaIndex`, `frequency.go`).
+- Short-form headwords (до́лжен, ну́жен, гото́в, согла́сен) and plural cards (лю́ди, де́ти) are display questions.
+- The server compares a deck row's stressed reading without its marks, so a deck holds one word per written form; a
+  row that named its entry (the `ru-words` key) would lift that limit.
+
+# Meanings of the Top 2000 (#778)
+
+The English and German meanings (`openrussian-en`, `openrussian-de`) of the 2,000 words the Russian Top 2000 deck
+shows (`ru-frequency`, #715), read as a learner's card. The corrections are data the build reads,
+`gloss-overrides.tsv`: per pack and `ru-words` key, **remove** a gloss (a sense left empty goes), **replace** a gloss,
+**add** a sense, move the sense holding a gloss **first**, or **label** a gloss (a register label in front, in a sense
+after the neutral ones; never first). The export's text is never edited. An added meaning for a
+word with none in a language is used only where the Wiktionary pack of that language (#717) gives none. A pack the file
+corrected says so in its notice. **Reviewed by agents acting as native-speaker teachers, not yet by a person.**
+
+## Round 1 (2026-12-20): every card of the Top 2000
+
+The deck was split into four lists of 500. Each word had its English and German senses as the export splits them. Both
+teachers proposed lines in the file's format: ru-teacher-1 about 420, ru-teacher-2 about 440. The adjudicator decided
+each quarter. It rejected lines that quoted a gloss the list does not have and lines that change a correct but
+imperfect gloss ("supper" for у́жин, никогда́ "ever"), and merged the rest. The result is 497 lines. The counts
+below are for the final file, after all three rounds.
+
+- **The three blocking fixes from #715.** For име́ть (de), bumsen, ficken and vögeln no longer lead the card: since round
+  4 they are kept, labelled and after haben, besitzen (they were removed until the owner's ruling of 2026-12-21). For
+  краси́вый (de), halskette is removed. For говори́ть (en), "talk gapirish" becomes "talk".
+- **Removed (270).** These are glosses of another word:
+  - знать the verb had "nobility";
+  - смочь had "power";
+  - сказа́ть had "speak, talk".
+
+  Other removals are archaic or technical senses in front of the core one, words in another language, and vulgar or
+  misleading glosses on neutral words.
+- **Replaced (134).** These are typos and broken splits. Examples: "genetive" becomes "genitive", "Diensbote" becomes
+  "Dienstbote", and "└ seinen / ihren┘ Lauf nehmen" becomes "seinen Lauf nehmen". Some replacements give the right
+  sense: куда́ "wherever" becomes "where (to)", and е́хать "drive" becomes "go (by transport)".
+- **Added (134).** These are core meanings a learner needs that the export lacks:
+  - the possessive of его́ and её ("his, its", "sein, seine");
+  - всё "everything";
+  - бу́дет, себе́ and чува́к, which had no English meaning;
+  - у меня есть, "I have".
+- **Moved first (24).** The core sense now leads, for example стать "become".
+
+## Round 2 (2026-12-20): the corrected cards
+
+The adjudicator read the 336 corrected cards as they now look. Seven points blocked:
+- чём (de) had "das";
+- смочь (de) had "dürfen";
+- гей (de) had the interjection "hey, hei, hü";
+- челове́к (de) had the archaic servant sense;
+- по (en) had "hit or punch somewhere";
+- тот (en) had a bare "the right";
+- стра́нный (en) had "queer".
+
+Some non-blocking points were also applied:
+- the senses of согла́сный and по́лный are split;
+- the formal welcome sense of пожа́ловать comes first;
+- the register marks for заткну́ться are added;
+- the Swiss and pre-1996 spellings (süss, rauh) are corrected;
+- тебя́, его́, её and нас now say "accusative/genitive".
+
+A second reading of seven cards found these:
+- по (de) still had "-halber" and "ugs.: für";
+- перезвони́ть had its church-bell senses;
+- сойти́ (de) had its first sense jumbled;
+- заткну́ться (de) understated how rude it is;
+- пожа́ловать (de) had the historical rank senses;
+- равно́ (de) lacked "egal";
+- зайти́ (en) lacked "set (of the sun)".
+
+A third reading found three glosses still misleading: перезвони́ть "ring up", сойти́ "pass, be taken" without "for",
+and пожа́ловать (de) "willkommen sein". They were applied as the adjudicator worded them. After round 3, 562 lines
+were applied, and every line found its gloss in the real export (567 after round 4).
+
+- **Blocking left: none.**
+- **Not done here.** The meanings of words with no meaning in the export come from Wiktionary (#717). Those were not
+  seen, because kaikki.org is not reachable from the cloud. They are read with `gaps.tsv` before the packs are pinned
+  (round 4, D29). The file can correct them too: its pack column takes `enwiktionary-ru-en` and `dewiktionary-ru-de`.
+
+## Round 4 (2026-12-21): vulgar, slang and derogatory meanings stay, labelled
+
+The owner ruled (2026-12-21, Russian plan §8): swear words, slurs and vulgar meanings stay in the dictionaries,
+labelled and never first; stoplists only steer the decks. The file gained the action `label` (a register label from a
+fixed list in front of the gloss, the gloss moved to a sense after the neutral ones; the build fails if a labelled
+sense would come first; `TestGlossOverrideLabels`), and a test that no remove or replace line gives vulgarity, a slur
+or derogation as its reason (`TestGlossOverridesKeepVulgarMeanings`). Every line that removed such a meaning was
+reread (the grep for vulg, obscen, slur, derog, offens, and the slang and pejorative lines): 12 words. The builder
+sorted each into a real vulgar or slang meaning of the Russian word (kept, labelled), a wrong translation (still
+removed or replaced) or a coarse translation of a neutral word (kept, labelled, last, as the neutral one is there).
+Two native-Russian teacher agents (ru-teacher-1, of German-speaking adults; ru-teacher-2, of English-speaking adults;
+`claude -p --effort high`, no tools) read the changed lines with the export's text and the resulting cards, and an
+adjudicator decided. **Agent reviews only; no person has reviewed these lines.**
+
+- **Kept and labelled** (the cards as built from the real export):
+  - име́ть (de): haben; besitzen | (salopp) bumsen | (derb) vögeln | (vulgär) ficken. Both teachers split the three
+    verbs by their Duden register, mildest first; the builder's single "vulgär" sense was not kept.
+  - круто́й (en): steep; … | tough; (slang) badass | cool (slang keeps its place, see below). план (de): … | (Slang)
+    Cannabis (Marihuana etc.). дыша́ть (de): … | (Slang)
+    schnüffeln; (Slang) sniffen (Duden: Jargon; to sniff glue). T2's "schnüffeln (Klebstoff, Lösungsmittel)" not taken
+    (sniffen beside it makes the sense clear).
+  - приду́рок (en): Fool | Jerk | (vulgar) Douche; (vulgar) Wanker. The builder had Douche as slang; T2 and the adjudicator:
+    vulgar in the insult sense (Oxford, Merriam-Webster).
+  - гей (de): Gay; Schwuler | (abwertend) Homo. пёс (de): Hund | (abwertend) Köter. испо́ртить (de): verderben /
+    verpfuschen | … | (salopp) versauen (split off the first gloss).
+  - ублю́док (de): Bastard | (derb) Mistkerl | (vulgär) Hurensohn. Bastard is added (it was a replace of Hurensohn);
+    Mistkerl (from the round-1 replace of Vollidiot) is labelled, so no coarse gloss leads unlabelled (T2, adjudicator).
+- **Wrong translations, still removed or replaced:** душ (en) "douche" (a false friend: душ is a shower; the reason no
+  longer calls it vulgar); пу́шка (en) "lies" becomes "bluff (взять на пушку)", labelled colloquial (both teachers: the
+  sense lives only in the idiom, прост. in Ozhegov; in its place since the second ruling: gun; cannon; (colloquial) bluff). де́тский (en) keeps its replacements; only the reason is reworded
+  (childish is an evaluative meaning, not a vulgar one).
+- **Not changed:** the slang glosses of neutral words that are not vulgar or derogatory (стра́нный "rum", отли́чный
+  "awesome", интерне́т "interwebs", мно́жество "tons of") stay replaced or removed as in round 1.
+- **Flagged for a later check, not decided here:** испо́ртить (en) "mar ruin" → "ruin" drops "mar" (probably "mar ;
+  ruin"); whether the English "bastard" on ублю́док needs a label.
+- **How it shows.** The label is written in front of every gloss of a labelled sense: the senses rule
+  (`docs/contracts/senses`) marks a gloss by its own note, so "(vulgar) Douche; Wanker" would have shown Wanker as an
+  everyday meaning. English labels (vulgar, slang, derogatory, offensive) are marked and folded by that rule; the German
+  ones (vulgär, derb, salopp, abwertend) are shown as text after the neutral senses but are not yet marks of the rule,
+  as with the German Wiktionary's labels (R4). Making them marks is a contract change for a later issue.
+- **Blocking left: none.**
+- **Second owner ruling (2026-12-21): common slang is a normal meaning.** Only vulgar, obscene, derogatory, offensive
+  and slur meanings are labelled and last. The labels slang, colloquial, Slang and umgangssprachlich are now written
+  where the gloss stands and move nothing (`inPlaceLabels`; `TestGlossOverrideLabels` covers a slang gloss that stays
+  first). Changed cards: круто́й (en) "tough; (slang) badass" in its sense; пу́шка (en) "gun; cannon; (colloquial) bluff
+  (взять на пушку)". план and дыша́ть (de) read as before (their slang sense was already the export's last). No label
+  changed, so the teachers' decisions stand; the change is the position only, by the owner's rule. On screen, the
+  senses rule still marks a gloss noted "(slang)" as `sl` and folds it with the sensitive units (only colloquial is not a
+  mark); showing slang unfolded is a contract change for a later issue.

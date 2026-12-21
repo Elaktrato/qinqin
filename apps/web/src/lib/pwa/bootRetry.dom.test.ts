@@ -9,7 +9,26 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 // A file of its own since #326 (no inline scripts); app.html loads it in <head>.
 const script: string | undefined = readFileSync(resolve(__dirname, '../../../static/boot/retry.js'), 'utf8');
 
-type Listener = (event: { reason: unknown }) => void;
+/** The part of a PromiseRejectionEvent the script uses. */
+interface RejectionEvent {
+	reason: unknown;
+	readonly defaultPrevented: boolean;
+	preventDefault(): void;
+}
+
+type Listener = (event: RejectionEvent) => void;
+
+/** An unhandled rejection as the browser dispatches it (cancelable: preventDefault marks it handled). */
+function rejection(reason: unknown): RejectionEvent {
+	let prevented = false;
+	return {
+		reason,
+		get defaultPrevented() {
+			return prevented;
+		},
+		preventDefault: () => void (prevented = true)
+	};
+}
 
 function memory(): Storage {
 	const m = new Map<string, string>();
@@ -60,7 +79,12 @@ function boot(opts: { storage?: Storage; started?: boolean; now?: () => number }
 		storage,
 		win,
 		attributes,
-		reject: (reason: unknown) => listener?.({ reason }),
+		/** Fires an unhandled rejection; returns its event (defaultPrevented: the script took it as handled). */
+		reject: (reason: unknown) => {
+			const event = rejection(reason);
+			listener?.(event);
+			return event;
+		},
 		listening: () => listener !== null
 	};
 }
@@ -174,5 +198,45 @@ describe('the boot retry (static/boot/retry.js)', () => {
 		b.reject(chrome);
 		expect(b.reload).toHaveBeenCalledTimes(1);
 		expect(JSON.parse(storage.getItem('qinqin.bootRetry')!).n).toBe(1);
+	});
+
+	// #786, PR #779's emulator run: a failed root layout import at start ("Failed to fetch dynamically imported module …
+	// nodes/0.js"), the page reloaded and every later step passed, yet the check for uncaught page errors failed on
+	// it. A rejection the script answers with the reload is handled; leaving it unhandled made the browser report a
+	// failure the app had dealt with as an uncaught error (Chromium's "Uncaught (in promise)", DevTools'
+	// Runtime.exceptionThrown).
+	it('a failed start it reloads is handled: the browser does not report it as uncaught', () => {
+		const b = boot();
+		const event = b.reject(
+			new TypeError('Failed to fetch dynamically imported module: http://x/_app/immutable/nodes/0.D0.js')
+		);
+		expect(b.reload).toHaveBeenCalledTimes(1);
+		expect(event.defaultPrevented).toBe(true);
+	});
+
+	it('the same failed start seen again while the page reloads is handled too', () => {
+		const b = boot();
+		expect(b.win.qqBootRetry!(chrome)).toBe(true);
+		expect(b.reject(chrome).defaultPrevented).toBe(true);
+		expect(b.reload).toHaveBeenCalledTimes(1);
+	});
+
+	it('a rejection it does not answer with a reload stays uncaught (reported as before)', () => {
+		// Another error.
+		expect(boot().reject(new Error('Network down')).defaultPrevented).toBe(false);
+		// The app has started: the router's business.
+		expect(boot({ started: true }).reject(chrome).defaultPrevented).toBe(false);
+		// The count is spent: no reload, so nothing handled it.
+		const storage = memory();
+		for (let i = 0; i < 2; i++) boot({ storage }).reject(chrome);
+		const spent = boot({ storage });
+		expect(spent.reject(chrome).defaultPrevented).toBe(false);
+		expect(spent.reload).not.toHaveBeenCalled();
+		// Storage blocked: no count, no reload.
+		const blocked = memory();
+		blocked.setItem = () => {
+			throw new Error('denied');
+		};
+		expect(boot({ storage: blocked }).reject(chrome).defaultPrevented).toBe(false);
 	});
 });

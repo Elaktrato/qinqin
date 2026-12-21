@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -154,6 +154,15 @@ pitch accents, the KanjiVG components and the historical character forms, #421) 
 `data-*` release of qinqin, pinned by size and SHA-256 in `plugins/data/remote-packs.tsv`, and carries its
 `manifest.json`, `LICENSE` and `ATTRIBUTION.md` inside the zip, as the packs in git do. `make data` and the image build download them; their licences are the ones
 below and in `docs/sources.md`, unchanged by where they are stored.
+
+### The bundled font packs: SIL OFL 1.1, unmodified
+
+The reading fonts in `plugins/data` (Atkinson Hyperlegible and OpenDyslexic for Latin text, #234; PT Sans, PT Serif
+and Marck Script for Cyrillic text, #713) are under the SIL Open Font License 1.1, whose text each pack carries as
+`LICENSE` (the upstream `OFL.txt` byte for byte). They are not modified versions: the Latin packs hold their authors'
+WOFF2 files byte for byte, the Cyrillic packs their authors' TTF files compressed to WOFF2 with nothing else changed
+(OFL-FAQ 2.2), so they keep their names, Reserved Font Names included. The copyright notices and pinned commits are in
+`docs/sources.md` ("Reading fonts (Latin)", "Cyrillic fonts").
 
 ### The JLPT level packs (`jlpt-kanji`, `jlpt-words`): CC BY-SA 4.0, crediting Waller and OpenJLPT
 
@@ -238,16 +247,6 @@ The gloss packs give a dictionary's meanings in a language other than English (`
 Like every BY-SA pack they are served by the running server and never compiled into the binary, the web build or the
 APK. See `docs/sources.md`, "Dictionaries in other meaning languages (gloss packs)".
 
-### Portuguese data (#732): CC BY-SA 4.0
-
-The first Portuguese pack, `pt-frequency` (#737), is built by `server/tools/ptfrequency` and becomes a remote pack once
-the maintainer pins it; nothing Portuguese is bundled in the binary, the web build or the APK. The plan's P0 (#734)
-adds the other packs here.
-
-| Packs | Licence | From |
-|---|---|---|
-| `pt-frequency` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words` (Wiktionary, CC BY-SA 4.0) |
-
 ### Russian data (planned, #705): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
 
 Nothing Russian is bundled yet; the packs are planned in `docs/superpowers/plans/2026-12-20-russian-plan.md` and
@@ -272,6 +271,28 @@ APK.
 The first three are built (#710) by `server/tools/russianpacks` in the `russian-packs` workflow from the export pinned
 at commit 50e210c (every file's SHA-256 checked); each ships the CC BY-SA 4.0 legal code as `LICENSE` and an
 `ATTRIBUTION.md` crediting OpenRussian.org and naming the commit. They are remote packs once their zips are pinned.
+
+### Portuguese data (#732): CC BY-SA 4.0, Tatoeba's CC BY 2.0 FR, and CC BY 4.0 for what qinqin writes
+
+European Portuguese packs are planned in `docs/superpowers/plans/2026-12-20-portuguese-plan.md` and recorded, with every
+source, in `docs/sources.md`, "Portuguese (European)". Their licences, as read on 2026-12-20 where the source is
+reachable and to be read again at every pin:
+
+| Packs | Licence | From |
+|---|---|---|
+| `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de`, `pt-forms` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
+| `pt-frequency`, `pt-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018; README: "CC-by-sa-4.0 for content", read 2026-12-20), grouped by `pt-words`; the levels are a project estimate from the frequency list |
+| `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` | CC BY 2.0 FR (some sentences CC0 1.0); the filing CC BY-SA 4.0 | Tatoeba |
+| `pt-lemma`, `pt-grammar`, `pt-grammar-de`, `pt-course`, `pt-decks` | CC BY 4.0, "qinqin contributors, CC BY 4.0" | written for qinqin (reviewed by agents acting as native-speaker teachers, not yet by a person) |
+| `commons-audio-pt` | per file | Lingua Libre on Wikimedia Commons; local-only, never in git or a release |
+
+Every dictionary pack holds one language pair (pt→en or pt→de); the shared data (headword, gender, IPA, tables, variety
+labels, forms, frequency, levels) is in language-only packs with no meanings. The first three are built (#736) by
+`server/tools/portuguesepacks` in the `portuguese-packs` workflow from kaikki.org's extracts (each file's URL, size and
+SHA-256 in the packs' `ATTRIBUTION.md`); each ships the CC BY-SA 4.0 legal code as `LICENSE` and credits the
+Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served by the running server and never
+compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` is
+built (#737) by `server/tools/ptfrequency` and becomes a remote pack once the maintainer pins it.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

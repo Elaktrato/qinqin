@@ -1,7 +1,8 @@
-// The grammar of a Russian dictionary entry (docs/contracts/inflection/grammar.json): the entry attr `grammar`, a JSON
-// object server/tools/russianpacks writes (part of speech, gender, animacy, indeclinable, singular or plural only,
-// aspect and partners). Whatever does not parse is no grammar; an unknown value reads null, so a newer pack never breaks
-// an older app.
+// The grammar of a Russian or Portuguese dictionary entry (docs/contracts/inflection/grammar.json): the entry attr
+// `grammar`, a JSON object server/tools/russianpacks writes (part of speech, gender, animacy, indeclinable, singular or
+// plural only, aspect and partners) and server/tools/portuguesepacks writes (#736: part of speech, gender, uniform, the
+// plural, feminine and feminine plural forms, a contraction's parts). Whatever does not parse is no grammar; an unknown
+// value reads null, so a newer pack never breaks an older app.
 
 export const POS = ['noun', 'verb', 'adjective', 'other'] as const;
 export type WordPos = (typeof POS)[number];
@@ -23,6 +24,14 @@ export interface WordGrammar {
 	aspectPartners: string[];
 	/** A noun's partner of the other gender (учитель, учительница), stressed. */
 	genderPartners: string[];
+	/** A Portuguese adjective with one form for both genders (feliz). */
+	uniform: boolean;
+	/** Portuguese: the plural, the feminine and the feminine plural forms (alemães, alemã, alemãs). */
+	plural: string[];
+	feminine: string[];
+	femininePlural: string[];
+	/** A Portuguese contraction's parts (do: de, o). */
+	parts: string[];
 }
 
 function oneOf<T extends string>(v: unknown, allowed: readonly T[]): T | null {
@@ -53,6 +62,11 @@ export function wordGrammarOf(attrs: Readonly<Record<string, string>> | undefine
 		number: oneOf(g.number, NUMBER_ONLY),
 		aspect: oneOf(g.aspect, ASPECTS),
 		aspectPartners: strings(g.aspectPartners),
-		genderPartners: strings(g.genderPartners)
+		genderPartners: strings(g.genderPartners),
+		uniform: g.uniform === true,
+		plural: strings(g.plural),
+		feminine: strings(g.feminine),
+		femininePlural: strings(g.femininePlural),
+		parts: strings(g.parts)
 	};
 }

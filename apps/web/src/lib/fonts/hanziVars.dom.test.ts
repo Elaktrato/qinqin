@@ -4,7 +4,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { hanziStack, installedFaces } from './hanzi';
+import { cyrillicStack, hanziStack, installedFaces } from './hanzi';
 import { applyHanziVars, hanziVars } from './hanziVars';
 
 const css = readFileSync(join(__dirname, 'hanzi.css'), 'utf8');
@@ -27,9 +27,17 @@ describe('hanziVars', () => {
 		expect(hanziVars('kai', installed)).toEqual({
 			'--font-hanzi-hans': hanziStack('kai', 'zh-Hans', installed),
 			'--font-hanzi-hant': hanziStack('kai', 'zh-Hant', installed),
-			'--font-hanzi-jpan': hanziStack('kai', 'ja', installed)
+			'--font-hanzi-jpan': hanziStack('kai', 'ja', installed),
+			'--font-cyrl': cyrillicStack('sans', installed)
 		});
 		expect(hanziVars('kai', installed)['--font-hanzi-hant']).toMatch(/^"qq-kai-Hant", /);
+	});
+
+	it('Russian study text (#713) is in the Cyrillic sans whatever the hanzi choice: the hanzi font is a CJK setting', () => {
+		const installed = installedFaces([{ face: 'sans', script: 'Cyrl' }]);
+		for (const face of ['sans', 'serif', 'kai'] as const) {
+			expect(hanziVars(face, installed)['--font-cyrl']).toMatch(/^"qq-sans-Cyrl", "PT Sans", /);
+		}
 	});
 
 	it('applyHanziVars sets them on the root', () => {
@@ -49,6 +57,14 @@ describe('hanzi.css: study text by its lang', () => {
 		expect(rule("[lang|='ja']")).toBe('--font-hanzi: var(--font-hanzi-jpan);');
 		// Later rules win at equal specificity: Hant after the zh default.
 		expect(css.indexOf("[lang|='zh-Hant']")).toBeGreaterThan(css.indexOf("[lang|='zh'] {"));
+	});
+
+	it('Russian study text (#713) is set in --font-cyrl, the interface font until it is set; ru-Latn stays in the interface font', () => {
+		expect(rule("body [lang|='ru']")).toBe('font-family: var(--font-cyrl, var(--font-ui));');
+		expect(rule("body [lang|='ru-Latn']")).toBe('font-family: var(--font-ui);');
+		const flat = css.replace(/\s+/g, ' ');
+		expect(flat.indexOf("body [lang|='ru'] {")).toBeGreaterThan(flat.indexOf('body [lang] {'));
+		expect(flat.indexOf("body [lang|='ru-Latn'] {")).toBeGreaterThan(flat.indexOf("body [lang|='ru'] {"));
 	});
 
 	it('elements in body with a hanzi lang are set in it; romanisations and other languages in the interface font', () => {
@@ -74,10 +90,11 @@ describe('hanzi.css: study text by its lang', () => {
 	it('the cascade in the DOM: a study lang element gets its script stack', () => {
 		const style = document.createElement('style');
 		// Computed values substitute var() (as browsers do), so the stacks hanzi.ts sets are stood in for by names.
-		style.textContent = `:root { --font-ui: ui-stack; --font-hanzi-hans: hans-stack; --font-hanzi-hant: hant-stack; --font-hanzi-jpan: jpan-stack; }\n${css}`;
+		style.textContent = `:root { --font-ui: ui-stack; --font-hanzi-hans: hans-stack; --font-hanzi-hant: hant-stack; --font-hanzi-jpan: jpan-stack; --font-cyrl: cyrl-stack; }\n${css}`;
 		document.head.append(style);
-		document.body.innerHTML = `<p lang="zh-Hant">漢字</p><p lang="zh-TW">漢字</p><p lang="ja">漢字</p><p lang="zh-Latn-pinyin">hàn</p>`;
-		const [hant, tw, ja, pinyin] = [...document.body.querySelectorAll('p')].map((p) => getComputedStyle(p));
+		document.body.innerHTML = `<p lang="zh-Hant">漢字</p><p lang="zh-TW">漢字</p><p lang="ja">漢字</p><p lang="zh-Latn-pinyin">hàn</p><p lang="ru">приве́т</p>`;
+		const [hant, tw, ja, pinyin, ru] = [...document.body.querySelectorAll('p')].map((p) => getComputedStyle(p));
+		expect(ru.getPropertyValue('font-family')).toBe('cyrl-stack');
 		expect(hant.getPropertyValue('--font-hanzi').trim()).toBe('hant-stack');
 		expect(hant.getPropertyValue('font-family')).toBe('hant-stack');
 		expect(tw.getPropertyValue('--font-hanzi').trim()).toBe('hant-stack');

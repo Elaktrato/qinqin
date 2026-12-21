@@ -11,6 +11,33 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   decks skip a word whose entry attr `variety` is `BR` (Brazilian only) or `pre1990` (a spelling from before the 1990
   agreement), as an unresolved row; frequency ranks and the new-card order are unchanged.
 
+## Portuguese words: tables, grammar and variety attrs (contract 237)
+
+- **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,
+  `imperfect`, `pluperfect`, `conditional`, `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive` and
+  `personal-infinitive` beside `present` and `future`; the imperative's persons `3s` and `1p` and `3p`; the members
+  `negative-imperative` (persons, forms as the source writes them: `não fales`) and `gerund` (a list); a Portuguese tense
+  may have fewer than six persons (chover: `3s`, `3p`). The web reader
+  gives every conjugation the members `negativeImperative` and `gerund` (empty for German and Russian).
+- **Grammar for Portuguese** (`inflection/grammar.json` version 2): the members `uniform` (an adjective with one form
+  for both genders), `plural`, `feminine`, `femininePlural` and `parts` (a contraction's: do is de + o); gender
+  `common` is also a Portuguese noun of both genders (o/a estudante). The reader gives every grammar the new members
+  (false or empty for Russian).
+- **Entry attrs `variety` and `spelling`** (`inflection/README.md`): `PT`, `BR` or `pre1990`, and the pt-PT headword of
+  another spelling (`econômico` → `económico`); the typed-answer check (contract 233) reads `variety`.
+- **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
+  keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
+
+## Cyrillic faces (contract 235)
+
+- **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces
+  `sans` and `serif`, and a new face `hand` (Cyrillic handwriting) that takes only `Cyrl`; `kai` and the Latin reading
+  faces refuse it (`bad-script`). `GET /api/fonts` lists `hand` after `dyslexic` and `Cyrl` after `Latn`. A server
+  installs its bundled Cyrillic packs on its own, like the Latin reading faces.
+- **Russian study text** (`fonts/README.md`, "Cyrillic faces"): set in the Cyrillic sans, whatever the hanzi and Latin
+  font choices; the reader's `serif` and `kai` take the Cyrillic serif (`reader/display-settings.json`
+  `fontStacks.langs` adds `ru`).
+
 ## Russian word forms: form index packs and lemmas of inflected words (contract 234)
 
 - **Form index packs** (`lemma/README.md`, "Form index packs", #716): a new pack type `lemma-forms` (format `forms-tsv`:

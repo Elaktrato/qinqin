@@ -34,6 +34,40 @@ test('a failed first import of the app reloads the page instead of leaving it bl
 	expect(retry, 'the start that worked ended the count of failed starts').toBeNull();
 });
 
+// #786, PR #779's emulator run: the root layout (nodes/0) failed to load at start, the boot retry reloaded the page and every
+// later step passed, but the check for uncaught page errors failed on "Failed to fetch dynamically imported module:
+// …/nodes/0.js". SvelteKit's start imports the root layout outside its own error handling, so the failure reaches the
+// boot retry as an unhandled rejection; the retry reloads, and a rejection it answers that way is handled, not an
+// uncaught error of the page.
+test.describe('a failed root layout import at start', () => {
+	test.use({ serviceWorkers: 'block' });
+
+	test('reloads the page and is not reported as an uncaught page error', async ({ page }) => {
+		let loads = 0;
+		page.on('request', (request) => {
+			if (request.isNavigationRequest() && request.frame() === page.mainFrame()) loads++;
+		});
+		const pageErrors: string[] = [];
+		page.on('pageerror', (error) => pageErrors.push(error.message));
+		// Every request for the root layout during the first document load fails as a dropped connection would (its
+		// modulepreload and the import), the reload gets it.
+		const failedInLoad: number[] = [];
+		await page.route(/\/_app\/immutable\/nodes\/0\.[^/]+\.js$/, (route) => {
+			if (loads <= 1) {
+				failedInLoad.push(loads);
+				return route.abort('failed');
+			}
+			return route.continue();
+		});
+		await page.goto('/');
+		await expect(page.getByRole('region', { name: 'Your streak' })).toBeVisible({ timeout: 20_000 });
+		expect(failedInLoad.length, 'the root layout failed in the first load').toBeGreaterThan(0);
+		expect(new Set(failedInLoad), 'the root layout failed only in the first load').toEqual(new Set([1]));
+		expect(loads, 'the page loaded twice: the first load and the one reload').toBe(2);
+		expect(pageErrors, 'no uncaught page error for the failed start the reload answered').toEqual([]);
+	});
+});
+
 // #444: in chromium-ja the phone-width spec once found `/sources` with an <h1> and <html lang="en"> for 10 s. The
 // interface language is set by the root layout's load, after it imported the catalogue; a start whose catalogue import
 // fails shows SvelteKit's error page (an <h1> with the status) under app.html's lang="en". Two ways it stayed there:

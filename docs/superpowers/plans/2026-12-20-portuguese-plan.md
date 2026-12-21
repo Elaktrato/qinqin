@@ -426,6 +426,56 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
     mostly Brazilian; a wrong-variant example teaches the wrong norm.
 12. **Bulk third-party text is reviewed where project content uses it** (as Russian 8.11).
 
+### P14 builder rulings (2026-12-20, #740)
+
+- **P14.1 IPA in grammar examples is the optional `reading`**: only where the sound teaches something about the point
+  (à and a, falámos and falamos, têm and tem, -ões and -ães, a linked s), the whole sentence in a broad transcription
+  of Lisbon European Portuguese between slashes, as Wiktionary's phonemic line for Portugal writes words; the builder
+  accepts only that transcription's symbols (`checkIpa`: no spelling letters, capitals, punctuation or ã). Prose quotes
+  sounds between slashes too, because the build forbids square brackets in prose. Reason: the lesson page shows a
+  reading as its own line under the text (with Show/Hide readings), so it never replaces the text, and an IPA line
+  under every example would be noise (ruling 8.1).
+- **P14.2 Portuguese keeps the word-order exercise**: every example states `noOrder`, true when the same words in
+  another order also make a correct sentence or the sentence has fewer than four words; the teachers check each
+  `false`. Reason: unlike Russian (R14.2), Portuguese word order is mostly fixed, and the exercise practises clitic
+  placement (Não me lembro / Lembro-me).
+- **P14.3 `pt-grammar` and `pt-grammar-de` do not name each other as `sameAs`** (as R14.3): the builder only refuses
+  a German lesson the English pack lacks.
+- **P14.4 Tenses and moods by their Portuguese names as used in Portugal** (pretérito perfeito, pretérito imperfeito,
+  pretérito perfeito composto, condicional, conjuntivo), with the English or German term the first time in a lesson;
+  other terms in the explanation language. Reason: the plan's "Portuguese grammar terms as used in Portugal", and the
+  names learners meet in Portuguese materials.
+- **P14.5 Brazilian forms only in the explanation, labelled**; never in an example sentence. A Brazilian form is a
+  wrong choice in an exercise only where it is clearly wrong in European Portuguese in that gap (Me chamo at the start
+  of a sentence), never the gerund (heard in southern Portugal). Reason: §4, ruling 8.7.
+- **P14.6 Key words are dictionary forms** (the infinitive, the masculine singular); lessons that list vocabulary or a
+  whole class of words (pronouns, numbers, question words, days, articles) name none. Reason: R14.5's rule.
+- **P14.7 ≈ A1–A2 first, ≈ B1 in a second PR, the P10 sounds-and-spelling lessons in a third.** Reason: as R14.6.
+- **P14.8 The packs do not need anything of the Portuguese profile (P1, #735)** beyond the language code: they import
+  and list for language `pt`, and the device voice that plays the examples prefers pt-PT through P1's
+  `deviceVoiceFor`. The Setup offer lists a language only once a dictionary of it is bundled (P2/P3), and an IPA
+  reading line draws in a fallback font until the IPA face (P12, #739) is in. Reason: as the Russian grammar packs
+  before R0.
+- **P14.9 The cross-check between the two packs ends with an adjudicated pass**: its decisions are applied without a
+  further teacher round when they change only wrong choices or `noOrder` (no prose, no sentence), and a Brazilian or
+  southern gerund that a review brought back as a wrong choice is replaced by hand (P14.5). Reason: the teacher rounds
+  of one pack and the cross-check otherwise trade the same choice back and forth (`b1-futuro-conjuntivo-8`).
+
+### P10 builder rulings (2026-12-20, #738)
+
+- **P10.1 The sounds-and-spelling lessons are the first level of `pt-grammar` and `pt-grammar-de`**, `sounds`
+  ("Sounds and spelling", "Laute und Schreibung"), before ≈ A1, each lesson tagged `pronunciation`; the builder
+  requires the tag and an IPA reading on every example there and refuses the tag in another level. Reason: P16's
+  start section opens them by lesson id, and the Grammar page lists them first and finds them by the topic filter.
+- **P10.2 A sounds example is a word or a short phrase whose gap asks for the spelling**: the wrong answers are
+  spellings a learner who writes what they hear would produce (fexta, filio, mao), never a valid variant (no pre-1990
+  or Brazilian spellings); the IPA shows after the answer and the voice button plays the word. Reason: the grammar
+  exercise shows the translation and hides the reading until the answer, so it practises sound to spelling.
+- **P10.3 The topic `pronunciation` is labelled in the interface** (`grammar.tag.pronunciation`, en/de/ja reviewed;
+  es, hr and zh-Hans fall back to English). Reason: an unlabelled tag shows its id.
+- **P10.4 The voice is P1's**: the examples play through `deviceVoiceFor`, which prefers a pt-PT voice (P1, merged);
+  Lingua Libre recordings come with P18. Nothing of the voice changes here.
+
 ### P1 builder rulings (2026-12-20, #735)
 
 - **P1.1 The foldings are named `diacritics` and `ao1990`** (the plan's `diacritics-checked` is `diacritics`; its
@@ -470,6 +520,47 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P1.10 No Portuguese voice at all**: Settings → Audio in the Android app says no Portuguese voice is installed (as
   for Chinese and Japanese); the device voice stays silent and its play buttons do not appear (as for any language).
 
+### P2 builder rulings (2026-12-20, #736)
+
+- **P2.1 One shared kit, `server/tools/internal/packkit`** (§4 "Shared tooling"): reading a kaikki.org extract (plain or
+  gzip, line by line), cleaning its text, and writing a pack (manifest, one entry per line, the CC BY-SA 4.0 legal
+  code). germanpacks reads its extract through it (its sample builds byte for byte as before); portuguesepacks reads
+  both editions with one entry type. russianpacks is left as it is: R4 (#774, merged while this was built) gave it its
+  own kaikki reader (`russianpacks/wiktionary.go`); moving that onto packkit is a follow-up. Reason: one reader, no
+  copies, and no conflict with parallel work.
+- **P2.2 Key `<word>|<part of speech>`, `|2`, `|3` for further homographs**, words of Portugal and of both countries
+  first, then Brazilian words, then other spellings (fato "suit" `fato|noun`, the Brazilian spelling of facto
+  `fato|noun|2`; teacher review). No IPA in the key (R2's rule: it can be missing or change).
+- **P2.3 The European spelling is the headword.** Where English Wiktionary files a word under its Brazilian spelling
+  (económico: "European Portuguese standard spelling of econômico"), the European page becomes the entry with the
+  senses, its own forms (never the Brazilian page's) and the IPA of Portugal; the Brazilian page an entry with `variety`
+  BR and `spelling`. Brazil labels on the moved senses are dropped: they named the spelling (facto "fact").
+- **P2.4 Other spellings are entries of their own** (`variety` BR or pre1990, `spelling` naming the headword), with one
+  line of meaning qinqin writes in each pack's language ("Brazilian spelling of X", "former spelling of X (before the
+  1990 spelling reform)", "obsolete spelling of X", "alternative form of X", and German; teacher review). Reason: P1's
+  search and typed answers find them as entries and treat BR and pre1990 as the same word; one line sends the learner
+  to the headword. Double spellings with two full pages are joined by `variety-overrides.tsv` (setor/sector,
+  caráter/carácter: AO1990 admits both, Portugal writes setor; the older form is `pre1990`; teacher review).
+- **P2.5 Variety labels of senses are text** at the start of the gloss, in the pack's language ("(Brazil) …",
+  "(Brasilien, abwertend) …"), as English Wiktionary's raw glosses write them; Brazil-only senses go last. No
+  `glosses-json` format change. Reason: one pair per pack, the label readable today; P8 can style a leading label. A
+  whole word is PT or BR only when all its senses carry that label.
+- **P2.6 IPA of Portugal only**: Wiktionary's transcriptions labelled Portugal, the phonetic one when given, regional
+  ones and Brazil's left out, at most three; none for words only German Wiktionary has (its IPA names no country).
+- **P2.7 German Wiktionary joins by form and part of speech**, among homographs by IPA (allophones folded: ð d, β b, ɣ
+  ɡ, ɫ l); a German page of another spelling gives its meanings to the headword, without the label that named the
+  spelling; a word English Wiktionary lacks becomes an entry (its gender and plural from German Wiktionary).
+- **P2.8 Tables** (`docs/contracts/inflection/README.md`): ten tenses with the persons the source gives (an impersonal
+  verb keeps chove, choveu; teacher review), both imperatives, the gerund, the masculine singular participle(s);
+  Portugal's form only where the source gives both (falámos, aceite); grammar with gender `m`, `f`, `common` (none when
+  it changes with the meaning), `uniform` adjectives, plural and feminine forms, a contraction's parts. Contract 237.
+- **P2.9 The 300-word teacher review of real data waits for the first build** (kaikki.org does not answer the cloud):
+  the build writes `review-sample.tsv`, the workflow uploads it; the rules, the overrides and the test sample were
+  reviewed now (`server/tools/portuguesepacks/REVIEW.md`).
+- **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
+  `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
+  Russian messages unchanged).
+
 ### P5a builder rulings (2026-12-20, #737)
 
 - **P5a.1 `pt-frequency` is built by its own command, `server/tools/ptfrequency`, from the `pt-words` pack as built**
@@ -495,6 +586,9 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5a.6 The teacher review saw the 1,200 most frequent forms, not the lemma Top 500**, since `pt-words` cannot be
   built in the cloud (kaikki.org is not reachable). The build's report prints the Top 500 as the decks take it; its
   review (round 2) is an owner check before the pack is pinned (§6).
+- **P5a.7 One rule m, one Portuguese section** (integration, 2026-12-21): P2 (#736) and this item each added rule m
+  (`PORTUGUESE_PACKS`) and a Portuguese section to `docs/sources.md` and `LICENSING.md`; they are folded into P2's
+  (its table of every planned pack, `onePairProblems`), with `pt-frequency`'s build and source details added there.
 
 ## 9. Owner answers (2026-12-20)
 

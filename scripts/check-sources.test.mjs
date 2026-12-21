@@ -11,8 +11,8 @@ import {
 	FETCHED_PACKS,
 	GENERATED_PACKS,
 	LOCAL_ONLY_PACKS,
-	RUSSIAN_PACKS,
 	PORTUGUESE_PACKS,
+	RUSSIAN_PACKS,
 	checkSources,
 	docPackIds,
 	noticeProblems
@@ -848,20 +848,32 @@ test('rule l: a local-only Russian pack is never pinned as a remote pack', () =>
 	assert.match(checkSources(root).join('\n'), /commons-audio-ru: a local-only pack is never pinned/);
 });
 
-// ---- Rule m: the Portuguese packs (#732, #737) ----
+// ---- Rule m: the Portuguese packs (#732, #736, #737) ----
 
 const ptManifest = (id, extra = {}) => ({
 	id,
 	language: 'pt',
 	license: 'CC BY-SA 4.0',
-	attribution: 'FrequencyWords',
+	attribution: 'Wiktionary contributors',
 	...extra
 });
 
-test('rule m: the real docs/sources.md names every declared Portuguese pack in its Portuguese section, with its licence', () => {
+test('rule m: the planned Portuguese packs declare a kind, one meaning language and a licence', () => {
+	for (const [id, p] of Object.entries(PORTUGUESE_PACKS)) {
+		assert.ok(['language', 'meanings', 'sentences', 'project', 'local'].includes(p.kind), `${id}: kind ${p.kind}`);
+		assert.ok(['en', 'de'].includes(p.gloss), `${id}: gloss ${p.gloss}`);
+		if (p.kind === 'language') assert.equal(p.gloss, 'en', `${id}: a language-only pack has no meaning language`);
+	}
+	assert.equal(PORTUGUESE_PACKS['enwiktionary-pt-en'].gloss, 'en');
+	assert.equal(PORTUGUESE_PACKS['dewiktionary-pt-de'].gloss, 'de');
+	assert.equal(PORTUGUESE_PACKS['pt-words'].kind, 'language');
+	assert.deepEqual(checkSources(repo(okPacks(), ruDoc(Object.keys(PORTUGUESE_PACKS)))), []);
+});
+
+test('rule m: the real docs/sources.md names every planned Portuguese pack in its Portuguese section, with its licence', () => {
 	const doc = readFileSync(join(dirname(script), '../docs/sources.md'), 'utf8');
-	const start = doc.search(/^## Portuguese/m);
-	assert.ok(start >= 0, 'docs/sources.md has a "## Portuguese" section');
+	const start = doc.search(/^## Portuguese \(European\)/m);
+	assert.ok(start >= 0, 'docs/sources.md has a "## Portuguese (European)" section');
 	const rest = doc.slice(start + 3);
 	const next = rest.search(/^## /m);
 	const section = next < 0 ? rest : rest.slice(0, next);
@@ -870,6 +882,26 @@ test('rule m: the real docs/sources.md names every declared Portuguese pack in i
 		assert.ok(row, `the Portuguese section has a table row for ${id}`);
 		assert.ok(row.includes(p.licence), `the row of ${id} states its licence ${p.licence}`);
 	}
+});
+
+test('rule m: Portuguese packs follow their kind under plugins/data and in remote-packs.tsv', () => {
+	const p = okPacks();
+	p['plugins/data/pt-words'] = ptManifest('pt-words');
+	p['plugins/data/enwiktionary-pt-en'] = ptManifest('enwiktionary-pt-en', { glossLanguage: 'de' });
+	p['plugins/data/dewiktionary-pt-de'] = ptManifest('dewiktionary-pt-de', { glossLanguage: 'de' });
+	p['plugins/data/pt-other'] = ptManifest('pt-other');
+	const root = repo(p, ruDoc(['pt-words', 'enwiktionary-pt-en', 'dewiktionary-pt-de', 'pt-other']));
+	const row = (id, lang, gloss) => [id, '1', '1', 'x', 'y', lang, gloss].join('\t');
+	writeFileSync(
+		join(root, 'plugins/data/remote-packs.tsv'),
+		'# id\n' + [row('pt-words', 'pt', '-'), row('dewiktionary-pt-de', 'pt', '-')].join('\n') + '\n'
+	);
+	const out = checkSources(root).join('\n');
+	assert.match(out, /enwiktionary-pt-en: one language pair per pack: "glossLanguage" must be absent \(English\)/);
+	assert.match(out, /pt-other: a Portuguese pack .* not in PORTUGUESE_PACKS/);
+	assert.match(out, /remote-packs\.tsv: dewiktionary-pt-de: gloss must be "de", got "-"/);
+	assert.doesNotMatch(out, /pt-words/);
+	assert.doesNotMatch(out, /manifest\.json: dewiktionary-pt-de/);
 });
 
 test('rule m: a Portuguese pack follows its kind; an undeclared one, a meaning language or a lost licence is reported', () => {

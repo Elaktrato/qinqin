@@ -1,7 +1,7 @@
 {
- "version": 2,
+ "version": 3,
  "rule": "inflection/tables",
- "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go) for German and server/tools/russianpacks (tables.go) for Russian. The cases with a German word are the attrs germanpacks writes for its test sample (Go: tools/germanpacks tables_test.go); the cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
+ "note": "The inflection tables of a dictionary entry, kept as entry attrs (declension, conjugation, comparison), each a JSON object written by server/tools/germanpacks (tables.go) for German and server/tools/russianpacks (tables.go) for Russian and server/tools/portuguesepacks (tables.go) for European Portuguese. The cases with a German word are the attrs germanpacks writes for its test sample (Go: tools/germanpacks tables_test.go); the cases with a key are the attrs russianpacks writes for its sample, the ru-words entry of that key (Go: tools/russianpacks tables_test.go); the cases with a ptKey are the attrs portuguesepacks writes for its sample, the pt-words entry of that key (Go: tools/portuguesepacks tables_test.go); every case's expect is what the web reads from the attrs (lib/entry/inflection.ts). null: no table.",
  "cases": [
   {
    "name": "a noun's declension (both dative forms, in order)",
@@ -133,6 +133,8 @@
        ]
       }
      ],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [
       "gegangen"
      ],
@@ -178,6 +180,8 @@
       }
      ],
      "imperative": [],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [
       "gemacht"
      ],
@@ -542,6 +546,8 @@
        ]
       }
      ],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [],
      "auxiliary": []
     },
@@ -644,6 +650,8 @@
        ]
       }
      ],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [],
      "auxiliary": []
     },
@@ -764,6 +772,8 @@
       }
      ],
      "imperative": [],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [],
      "auxiliary": []
     },
@@ -822,6 +832,8 @@
       }
      ],
      "imperative": [],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [
       "gewesen"
      ],
@@ -909,10 +921,1272 @@
       }
      ],
      "imperative": [],
+     "negativeImperative": [],
+     "gerund": [],
      "participle": [],
      "auxiliary": []
     },
     "comparison": null
+   }
+  },
+  {
+   "name": "a Portuguese verb's ten tenses, its imperatives (the negative with não), gerund and participle",
+   "word": "ser",
+   "ptKey": "ser|verb",
+   "attrs": {
+    "conjugation": "{\"conditional\":{\"1p\":[\"seríamos\"],\"1s\":[\"seria\"],\"2p\":[\"seríeis\"],\"2s\":[\"serias\"],\"3p\":[\"seriam\"],\"3s\":[\"seria\"]},\"future\":{\"1p\":[\"seremos\"],\"1s\":[\"serei\"],\"2p\":[\"sereis\"],\"2s\":[\"serás\"],\"3p\":[\"serão\"],\"3s\":[\"será\"]},\"future-subjunctive\":{\"1p\":[\"formos\"],\"1s\":[\"for\"],\"2p\":[\"fordes\"],\"2s\":[\"fores\"],\"3p\":[\"forem\"],\"3s\":[\"for\"]},\"gerund\":[\"sendo\"],\"imperative\":{\"1p\":[\"sejamos\"],\"2p\":[\"sede\"],\"2s\":[\"sê\"],\"3p\":[\"sejam\"],\"3s\":[\"seja\"]},\"imperfect\":{\"1p\":[\"éramos\"],\"1s\":[\"era\"],\"2p\":[\"éreis\"],\"2s\":[\"eras\"],\"3p\":[\"eram\"],\"3s\":[\"era\"]},\"imperfect-subjunctive\":{\"1p\":[\"fôssemos\"],\"1s\":[\"fosse\"],\"2p\":[\"fôsseis\"],\"2s\":[\"fosses\"],\"3p\":[\"fossem\"],\"3s\":[\"fosse\"]},\"negative-imperative\":{\"1p\":[\"não sejamos\"],\"2p\":[\"não sejais\"],\"2s\":[\"não sejas\"],\"3p\":[\"não sejam\"],\"3s\":[\"não seja\"]},\"participle\":[\"sido\"],\"personal-infinitive\":{\"1p\":[\"sermos\"],\"1s\":[\"ser\"],\"2p\":[\"serdes\"],\"2s\":[\"seres\"],\"3p\":[\"serem\"],\"3s\":[\"ser\"]},\"pluperfect\":{\"1p\":[\"fôramos\"],\"1s\":[\"fora\"],\"2p\":[\"fôreis\"],\"2s\":[\"foras\"],\"3p\":[\"foram\"],\"3s\":[\"fora\"]},\"present\":{\"1p\":[\"somos\"],\"1s\":[\"sou\"],\"2p\":[\"sois\"],\"2s\":[\"és\"],\"3p\":[\"são\"],\"3s\":[\"é\"]},\"present-subjunctive\":{\"1p\":[\"sejamos\"],\"1s\":[\"seja\"],\"2p\":[\"sejais\"],\"2s\":[\"sejas\"],\"3p\":[\"sejam\"],\"3s\":[\"seja\"]},\"preterite\":{\"1p\":[\"fomos\"],\"1s\":[\"fui\"],\"2p\":[\"fostes\"],\"2s\":[\"foste\"],\"3p\":[\"foram\"],\"3s\":[\"foi\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "sou"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "és"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "é"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "somos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "sois"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "são"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "preterite",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "fui"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "foste"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "foi"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "fomos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "fostes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "foram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "era"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "eras"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "era"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "éramos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "éreis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "eram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "pluperfect",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "fora"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "foras"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "fora"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "fôramos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "fôreis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "foram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "serei"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "serás"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "será"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "seremos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "sereis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "serão"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "conditional",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "seria"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "serias"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "seria"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "seríamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "seríeis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "seriam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "present-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "seja"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "sejas"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "seja"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "sejamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "sejais"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "sejam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "fosse"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "fosses"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "fosse"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "fôssemos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "fôsseis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "fossem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "for"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "fores"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "for"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "formos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "fordes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "forem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "personal-infinitive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "ser"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "seres"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "ser"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "sermos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "serdes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "serem"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "sê"
+       ]
+      },
+      {
+       "person": "3s",
+       "forms": [
+        "seja"
+       ]
+      },
+      {
+       "person": "1p",
+       "forms": [
+        "sejamos"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "sede"
+       ]
+      },
+      {
+       "person": "3p",
+       "forms": [
+        "sejam"
+       ]
+      }
+     ],
+     "negativeImperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "não sejas"
+       ]
+      },
+      {
+       "person": "3s",
+       "forms": [
+        "não seja"
+       ]
+      },
+      {
+       "person": "1p",
+       "forms": [
+        "não sejamos"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "não sejais"
+       ]
+      },
+      {
+       "person": "3p",
+       "forms": [
+        "não sejam"
+       ]
+      }
+     ],
+     "gerund": [
+      "sendo"
+     ],
+     "participle": [
+      "sido"
+     ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "a Portuguese preterite: Portugal's falámos, not Brazil's falamos",
+   "word": "falar",
+   "ptKey": "falar|verb",
+   "attrs": {
+    "conjugation": "{\"conditional\":{\"1p\":[\"falaríamos\"],\"1s\":[\"falaria\"],\"2p\":[\"falaríeis\"],\"2s\":[\"falarias\"],\"3p\":[\"falariam\"],\"3s\":[\"falaria\"]},\"future\":{\"1p\":[\"falaremos\"],\"1s\":[\"falarei\"],\"2p\":[\"falareis\"],\"2s\":[\"falarás\"],\"3p\":[\"falarão\"],\"3s\":[\"falará\"]},\"future-subjunctive\":{\"1p\":[\"falarmos\"],\"1s\":[\"falar\"],\"2p\":[\"falardes\"],\"2s\":[\"falares\"],\"3p\":[\"falarem\"],\"3s\":[\"falar\"]},\"gerund\":[\"falando\"],\"imperative\":{\"1p\":[\"falemos\"],\"2p\":[\"falai\"],\"2s\":[\"fala\"],\"3p\":[\"falem\"],\"3s\":[\"fale\"]},\"imperfect\":{\"1p\":[\"falávamos\"],\"1s\":[\"falava\"],\"2p\":[\"faláveis\"],\"2s\":[\"falavas\"],\"3p\":[\"falavam\"],\"3s\":[\"falava\"]},\"imperfect-subjunctive\":{\"1p\":[\"falássemos\"],\"1s\":[\"falasse\"],\"2p\":[\"falásseis\"],\"2s\":[\"falasses\"],\"3p\":[\"falassem\"],\"3s\":[\"falasse\"]},\"negative-imperative\":{\"1p\":[\"não falemos\"],\"2p\":[\"não faleis\"],\"2s\":[\"não fales\"],\"3p\":[\"não falem\"],\"3s\":[\"não fale\"]},\"participle\":[\"falado\"],\"personal-infinitive\":{\"1p\":[\"falarmos\"],\"1s\":[\"falar\"],\"2p\":[\"falardes\"],\"2s\":[\"falares\"],\"3p\":[\"falarem\"],\"3s\":[\"falar\"]},\"pluperfect\":{\"1p\":[\"faláramos\"],\"1s\":[\"falara\"],\"2p\":[\"faláreis\"],\"2s\":[\"falaras\"],\"3p\":[\"falaram\"],\"3s\":[\"falara\"]},\"present\":{\"1p\":[\"falamos\"],\"1s\":[\"falo\"],\"2p\":[\"falais\"],\"2s\":[\"falas\"],\"3p\":[\"falam\"],\"3s\":[\"fala\"]},\"present-subjunctive\":{\"1p\":[\"falemos\"],\"1s\":[\"fale\"],\"2p\":[\"faleis\"],\"2s\":[\"fales\"],\"3p\":[\"falem\"],\"3s\":[\"fale\"]},\"preterite\":{\"1p\":[\"falámos\"],\"1s\":[\"falei\"],\"2p\":[\"falastes\"],\"2s\":[\"falaste\"],\"3p\":[\"falaram\"],\"3s\":[\"falou\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falo"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falas"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "fala"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falais"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "preterite",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falei"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falaste"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falou"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falámos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falastes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falaram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falava"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falavas"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falava"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falávamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "faláveis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falavam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "pluperfect",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falara"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falaras"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falara"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "faláramos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "faláreis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falaram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falarei"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falarás"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falará"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falaremos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falareis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falarão"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "conditional",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falaria"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falarias"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falaria"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falaríamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falaríeis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falariam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "present-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "fale"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "fales"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "fale"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falemos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "faleis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falasse"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falasses"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falasse"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falássemos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falásseis"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falassem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future-subjunctive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falar"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falares"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falar"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falarmos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falardes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falarem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "personal-infinitive",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "falar"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "falares"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "falar"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "falarmos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "falardes"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "falarem"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "fala"
+       ]
+      },
+      {
+       "person": "3s",
+       "forms": [
+        "fale"
+       ]
+      },
+      {
+       "person": "1p",
+       "forms": [
+        "falemos"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "falai"
+       ]
+      },
+      {
+       "person": "3p",
+       "forms": [
+        "falem"
+       ]
+      }
+     ],
+     "negativeImperative": [
+      {
+       "person": "2s",
+       "forms": [
+        "não fales"
+       ]
+      },
+      {
+       "person": "3s",
+       "forms": [
+        "não fale"
+       ]
+      },
+      {
+       "person": "1p",
+       "forms": [
+        "não falemos"
+       ]
+      },
+      {
+       "person": "2p",
+       "forms": [
+        "não faleis"
+       ]
+      },
+      {
+       "person": "3p",
+       "forms": [
+        "não falem"
+       ]
+      }
+     ],
+     "gerund": [
+      "falando"
+     ],
+     "participle": [
+      "falado"
+     ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "an impersonal Portuguese verb keeps its third persons, the other cells empty",
+   "word": "chover",
+   "ptKey": "chover|verb",
+   "attrs": {
+    "conjugation": "{\"conditional\":{\"3p\":[\"choveriam\"],\"3s\":[\"choveria\"]},\"future\":{\"3p\":[\"choverão\"],\"3s\":[\"choverá\"]},\"future-subjunctive\":{\"3p\":[\"choverem\"],\"3s\":[\"chover\"]},\"gerund\":[\"chovendo\"],\"imperfect\":{\"3p\":[\"choviam\"],\"3s\":[\"chovia\"]},\"imperfect-subjunctive\":{\"3p\":[\"chovessem\"],\"3s\":[\"chovesse\"]},\"participle\":[\"chovido\"],\"personal-infinitive\":{\"3p\":[\"choverem\"],\"3s\":[\"chover\"]},\"present\":{\"3p\":[\"chovem\"],\"3s\":[\"chove\"]},\"present-subjunctive\":{\"3p\":[\"chovam\"],\"3s\":[\"chova\"]},\"preterite\":{\"3p\":[\"choveram\"],\"3s\":[\"choveu\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chove"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "chovem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "preterite",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "choveu"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choveram"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chovia"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choviam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "choverá"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choverão"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "conditional",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "choveria"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choveriam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "present-subjunctive",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chova"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "chovam"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "imperfect-subjunctive",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chovesse"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "chovessem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "future-subjunctive",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chover"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choverem"
+         ]
+        }
+       ]
+      },
+      {
+       "tense": "personal-infinitive",
+       "rows": [
+        {
+         "person": "3s",
+         "forms": [
+          "chover"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "choverem"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "negativeImperative": [],
+     "gerund": [
+      "chovendo"
+     ],
+     "participle": [
+      "chovido"
+     ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "Portugal's past participle aceite first, beside aceitado; Brazil's aceito left out",
+   "word": "aceitar",
+   "ptKey": "aceitar|verb",
+   "attrs": {
+    "conjugation": "{\"gerund\":[\"aceitando\"],\"participle\":[\"aceite\",\"aceitado\"],\"present\":{\"1p\":[\"aceitamos\"],\"1s\":[\"aceito\"],\"2p\":[\"aceitais\"],\"2s\":[\"aceitas\"],\"3p\":[\"aceitam\"],\"3s\":[\"aceita\"]}}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": {
+     "tenses": [
+      {
+       "tense": "present",
+       "rows": [
+        {
+         "person": "1s",
+         "forms": [
+          "aceito"
+         ]
+        },
+        {
+         "person": "2s",
+         "forms": [
+          "aceitas"
+         ]
+        },
+        {
+         "person": "3s",
+         "forms": [
+          "aceita"
+         ]
+        },
+        {
+         "person": "1p",
+         "forms": [
+          "aceitamos"
+         ]
+        },
+        {
+         "person": "2p",
+         "forms": [
+          "aceitais"
+         ]
+        },
+        {
+         "person": "3p",
+         "forms": [
+          "aceitam"
+         ]
+        }
+       ]
+      }
+     ],
+     "imperative": [],
+     "negativeImperative": [],
+     "gerund": [
+      "aceitando"
+     ],
+     "participle": [
+      "aceite",
+      "aceitado"
+     ],
+     "auxiliary": []
+    },
+    "comparison": null
+   }
+  },
+  {
+   "name": "a Portuguese adjective's comparison",
+   "word": "bom",
+   "ptKey": "bom|adjective",
+   "attrs": {
+    "comparison": "{\"comparative\":[\"melhor\"],\"superlative\":[\"ótimo\",\"boníssimo\"]}"
+   },
+   "expect": {
+    "declension": null,
+    "conjugation": null,
+    "comparison": {
+     "comparative": [
+      "melhor"
+     ],
+     "superlative": [
+      "ótimo",
+      "boníssimo"
+     ]
+    }
    }
   }
  ]

@@ -28,6 +28,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 
 ## Changed
 
+- **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
+  device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
+  Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
+  are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
+  Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
+  stress mark beside some letters.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
@@ -53,6 +59,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   offers Portuguese, with German meanings as an extra choice, once Portuguese dictionaries are bundled (they follow in
   later changes). Server admins: the first start adds a search key to every written form (migration 141; Portuguese
   forms only get one, so it is quick).
+- **Portuguese words and meanings from Wiktionary (#736).** Three packs for a Portuguese workspace, built by the new
+  `portuguese-packs` workflow from English and German Wiktionary: `pt-words` (every word in its European spelling,
+  with the pronunciation of Portugal in IPA, its gender, plural and feminine forms and its conjugation tables; Brazilian
+  words, Brazilian spellings and spellings from before 1990 are marked, and the latter lead to the European word:
+  *econômico* to *económico*, *acção* to *ação*), and the meanings in English (`enwiktionary-pt-en`) or German
+  (`dewiktionary-pt-de`), the senses used in Portugal first and Brazilian ones last with a label. A Portuguese verb's
+  page shows its ten tenses, both imperatives (with *não*) and its gerund. They become installable once a maintainer
+  publishes them in a data release.
 - **Portuguese Top 500/1000/2000 decks (#737).** Once the `pt-frequency` pack is installed, a Portuguese workspace
   offers the Top 500, 1000 and 2000 decks like any other language, from a European Portuguese film-subtitle list:
   each word counts with all its forms, old spellings (óptimo) count for today's (ótimo), and names, subtitle noise and
@@ -107,6 +121,19 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
   AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
   Sources page says so.
+- **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
+  (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
+  ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
+  the pretérito perfeito and imperfeito, the European meaning of tenho feito, polite requests with queria, por and
+  para, the conjuntivo with the futuro do conjuntivo, the personal infinitive, mo and lho, mesoclisis to recognise,
+  and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
+  sound matters. Twelve "Sounds and spelling" lessons come first (#738): how European Portuguese sounds and how each
+  sound is written (the weak vowels, nasal vowels and ão, s said as sh, lh and nh, the two r sounds), how to read the
+  IPA the app shows, each word with its IPA and the device voice, and a spelling exercise; the Grammar page's new
+  topic "Pronunciation" finds them. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI
+  and reviewed by AI agents acting as native European Portuguese teachers (and native German speakers for the
+  German), not yet by a person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
@@ -143,12 +170,26 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   language, `openrussian-en` and `openrussian-de`, which add English or German meanings to those words. Agents acting
   as native Russian teachers checked the stress of the most frequent words (not yet a person). Administrators: the
   packs become available once their zips are pinned (`make data`).
+- **Corrected Russian meanings (#778).** Agents acting as native Russian teachers read the English and German
+  meanings of the 2,000 most frequent Russian words, but no person has reviewed them yet. The `openrussian-en` and
+  `openrussian-de` packs now leave out wrong glosses (a necklace on краси́вый, Uzbek on говори́ть), and vulgar, slang
+  or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
+  …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
+  live in a file the build reads; OpenRussian's text is not edited.
 - **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
   Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
   stress where it gives one; `ru-words-wiktionary` adds the words OpenRussian lacks, with their stress, grammar and
   tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
   that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
   zips are pinned (`make data`).
+  Swear words, slurs and vulgar meanings are kept, labelled in front ("(vulgar)", "(vulgär)") and after a word's other
+  meanings; slang meanings are labelled and keep their place (#783).
+- **Top 500, 1000 and 2000 for Russian (#715).** A new pack, `ru-frequency`, ranks Russian words by how often they
+  occur in film and TV subtitles (Hermit Dave's FrequencyWords list, CC BY-SA 4.0), each form counted for its
+  dictionary word through `ru-words`' tables. With it installed, a Russian workspace offers the same Top 500, 1000 and
+  2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
+  the decks (names, мат and words that only borrowed another word's count are left out; not
+  yet a person). The `russian-packs` workflow builds it with the other Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

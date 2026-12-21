@@ -157,6 +157,20 @@ unverified facts marked unverified) must stay the same in both places.
   Every lesson was **reviewed by agents acting as native Russian teachers** (and the German pack also by agents
   acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors are
   possible.
+- **European Portuguese grammar (≈ A1–B1)** (`pt-grammar`, type `grammar`; bundled) and **Portugiesische Grammatik
+  auf Deutsch (Portugal, ≈ A1–B1)** (`pt-grammar-de`, type `grammar`; bundled; #740, #738): 12 sounds-and-spelling
+  lessons (tagged `pronunciation`: the sounds of European Portuguese, how they are written and the IPA symbols the app
+  uses) and the same 91 grammar points of the Portuguese of Portugal in three levels (≈ A1, A2, B1), explained in English and in German (one explanation language per
+  pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA transcription of
+  European Portuguese where the sound teaches something, **written for qinqin by an AI model (Claude, Anthropic) and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/pt-grammar` and `plugins/data/pt-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and
+  `REVIEW.md`). The Portuguese is European, in the spelling of the 1990 agreement as Portugal applies it; Brazilian
+  forms appear only in the explanations, labelled. The CEFR publishes no grammar list and the Camões and QuaREPE lists
+  are copyrighted and were not used: the choice and order of points are qinqin's own and the levels are estimates.
+  Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
+  agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
+  are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -626,7 +640,7 @@ never pinned.
 | **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
-| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
+| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
@@ -660,6 +674,10 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
   `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+- **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
+  register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
+  about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file
+  changed says so in its notice and stays CC BY-SA 4.0, with the added glosses as an adaptation.
 - **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
   export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
 
@@ -687,13 +705,17 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   the same from German Wiktionary for `openrussian-de`. A meaning the export already gives a word in that language is
   never repeated, a word whose stress is known takes only the lemma of the same stress (за́мок and замо́к apart), a
   word Wiktionary gives several stresses for gets none, and each sense is Wiktionary's gloss as written (German
-  Wiktionary's labels quoted in front of it). Left out: German senses that describe rather than translate (more than
-  four words), and "diminutive of …" senses of a lemma that has others.
+  Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive and derogatory senses are kept, after the
+  others, and slang senses in Wiktionary's order (common slang is a normal meaning), each with a label in front:
+  Wiktionary's own, or the word of its tag where its label does not name it ("(vulgar)", German "(vulgär)",
+  "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
+  out: German senses that describe rather than translate (more than four words), and "diminutive of …" senses of a
+  lemma that has others.
 - **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks
   (атла́с next to а́тлас), with their stress, part of speech, gender, animacy, aspect and partner, declension,
   conjugation and comparison in the `ru-words` shapes; no names, no inflected forms, no spelling the teacher review
-  removed, no lemma whose every sense is labelled obsolete, archaic, dialectal, vulgar, offensive or slang, no
-  participles. The build stops if one would repeat an export word.
+  removed, no lemma whose every sense is labelled obsolete, archaic or dialectal (swear words, slurs and slang stay,
+  #783), no participles. The build stops if one would repeat an export word.
 - **`gaps.tsv`**: the words among the first 2,000 of each export file (the export lists each part of speech most
   frequent first) still without a meaning in a pair, with their meanings in the other language, and the lines the
   next review reads (surnames, mismatches, other parts of speech, homographs, alternative forms, German descriptions,
@@ -702,6 +724,28 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   (written for the tests, not copied from Wiktionary).
 - **Teacher review.** The rules and their output on the test data were reviewed by agents acting as native Russian
   teachers (`server/tools/russianpacks/REVIEW.md`, round 4).
+**Built: `ru-frequency` (R5a, #715)**
+
+`go run ./tools/russianpacks frequency` builds it in the same `russian-packs` workflow, from the `ru-words` pack that
+run builds (and `ru-words-wiktionary`, whose words count too) and FrequencyWords' `content/2018/ru/ru_full.txt` at commit `525f9b5` (its size and SHA-256 in
+`server/tools/russianpacks/frequency-pin.json`; the build refuses another file). The pack keeps the list's CC BY-SA
+4.0, ships its legal code as `LICENSE` and credits Hermit Dave's FrequencyWords (OpenSubtitles 2018) and OpenRussian.
+
+- **What the build does.** Each listed form's count goes to the `ru-words` words it is a form of (headwords and every
+  table form, without stress marks, ё kept). A form of several words counts for those with at least half the best
+  one's evidence (the counts of the forms that are theirs alone) and for words with no other form (adverbs,
+  particles), so уже is the adverb and not у́же of у́зкий. A form written with е that is no known form counts for its
+  ё spelling when exactly one is known (еще → ещё); a known е form never moves (все stays apart from всё). Lower-case
+  words win over capitalised ones (вера is the noun). Rows are the written and stressed form with the summed count, so
+  the starter decks resolve them to `ru-words` entries; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** Agents acting as native Russian teachers reviewed the Top 500 and the Top 2000 (not yet a
+  person): `server/tools/russianpacks/frequency-stoplist.tsv` keeps names, dubbing forms of address, мат and slurs, and
+  words that only borrowed another word's count out of the ranks, and makes some е-spelled forms count for nothing
+  (чем, черт); `homograph-order.tsv` makes `ru-words` list the word a learner means first among words of one written
+  form, which is the one a deck row or a level row resolves to (the verb стать, the adverb тут). Review in
+  `server/tools/russianpacks/REVIEW.md`, "ru-frequency".
+- **Test data.** `server/tools/russianpacks/testdata/frequency/ru_list.txt` is a hand-made twenty-line list in the
+  same format (no upstream text).
 
 **Built: `ru-forms` (R3, #716)**
 
@@ -766,24 +810,80 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 3. **Sentence packs follow the one-pair rule too.** `ru-sentences-tatoeba-de` states `"glossLanguage": "de"` (the
    German translations are its meaning language), unlike `de-sentences-tatoeba-hr`, which predates the rule.
 
-## Portuguese (European, #732)
+## Portuguese (European)
 
-The packs that make European Portuguese a study language (`docs/superpowers/plans/2026-12-20-portuguese-plan.md`). The
-plan's P0 (#734) records every source of its §3 here; this section starts with the first pack built. Unclear-licence
-data is never bundled. The same two rules as for Russian apply: one language pair per meaning pack, and shared data
-(frequency among it) in `pt-*` packs that carry no meanings.
+European Portuguese (Portugal) as a study language with English and German meanings: the plan is
+`docs/superpowers/plans/2026-12-20-portuguese-plan.md` (its §3 is the survey this section records, §4 the rules). The
+variety taught is Portugal's, spelled by the 1990 agreement as Portugal applies it; Brazilian words, senses and spellings
+are labelled, never taught as the norm (owner, 2026-12-20). Every licence is read again from the source's own page when
+it is pinned, and the pin, the pack's `LICENSE`, `ATTRIBUTION.md` and manifest notice say what it read. Unclear-licence
+data is never bundled. The two rules of the Russian packs apply (owner decisions 2 and 3): **one language pair per
+dictionary pack** (pt→en or pt→de, sentence packs one translation language each) and **shared data in language-only
+packs** (`pt-*`: headword, part of speech, gender, IPA, tables, variety labels, forms, frequency, levels), which no
+meaning pack repeats. The meaning packs attach to their words by the `pt-words` entry key (`<word>|<part of
+speech>`, `|2` for a second homograph: sede "thirst" and sede "seat" are `sede|noun` and `sede|noun|2`), which holds no
+IPA.
 
-`node scripts/check-sources.mjs` holds the Portuguese packs to rule m (`PORTUGUESE_PACKS`), as rule l does the Russian
-ones: once a pack with `"language": "pt"` is under `plugins/data` or pinned in `remote-packs.tsv`, it is declared there
-with its kind, has no `glossLanguage` when it is language-only, pins gloss `-`, and keeps its licence.
+`node scripts/check-sources.mjs` holds the packs to this (rule m, `PORTUGUESE_PACKS`, rule l's checks for `"language":
+"pt"`): the docs may name them before they exist; once a pack with `"language": "pt"` is under `plugins/data` or pinned
+in `remote-packs.tsv`, it must be declared there with its kind, its manifest has no `glossLanguage` (language-only and
+English packs) or exactly `de` (German packs), its pin row says language `pt` and gloss `-` or `de`, its licence keeps
+the one below, and a local-only pack is never pinned.
 
-**Packs**
+**Planned packs**
 
 | Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
 |---|---|---|---|---|---|
-| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of `pt-words` headwords (each listed form's count added to every word it is a form of; pre-1990 spellings to today's word, verbs with clitics to the verb); gives the Top 500/1000/2000 decks, which skip words marked Brazilian or pre-1990 | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 |
+| **Portuguese words** (`pt-words`) | language-only (`-`) | One entry per Portuguese word: the European (AO1990) headword, part of speech, gender, plural and feminine forms, conjugation tables, the IPA of Portugal (reading type `ipa`), the attrs `variety` (PT, BR, pre1990) and `spelling` (another spelling's pt-PT headword) | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English Wiktionary (`kaikki.org/dictionary/Portuguese/`) and German Wiktionary (`kaikki.org/dewiktionary/Portugiesisch/`) | P2 #736 (built, see below) |
+| **Wiktionary, English meanings** (`enwiktionary-pt-en`) | pt→en (`-`) | The English meanings of the `pt-words` words, Portugal's and common senses first, Brazil-only ones last and labelled | CC BY-SA 4.0 (English Wiktionary contributors) | kaikki.org, English Wiktionary | P2 #736 |
+| **Wiktionary, German meanings** (`dewiktionary-pt-de`) | pt→de (`de`) | The German meanings of the `pt-words` words, the same way; later the inverted translation tables of German entries (P4) | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org, German Wiktionary | P2 #736, P4 #742 |
+| **Portuguese word forms** (`pt-forms`) | language-only (`-`) | The form index (form → lemma, grammemes) from both Wiktionaries' tables | CC BY-SA 4.0 (Wiktionary contributors) | same | P3 #741 |
+| **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 |
+| **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
+| **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 |
+| **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
+| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
+| **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
+| **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
+| **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start | CC BY 4.0 (qinqin contributors) | written for qinqin | P16 #749 |
+| **Portuguese theme decks** (`pt-decks`) | project | About eight word lists, *Portugal vs Brazil* among them | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | P17 #750 |
+| **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 
-**Built by `server/tools/ptfrequency` (P5a, #737)**
+**Built: `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de` (P2, #736)**
+
+`server/tools/portuguesepacks` builds the three packs in the `portuguese-packs` workflow; they become remote packs once
+a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`docs/wiki/Data-and-licences.md`,
+"Portuguese").
+
+- **Input.** kaikki.org's wiktextract extracts of English Wiktionary's and German Wiktionary's Portuguese entries,
+  downloaded by the workflow, which writes each file's URL, size and SHA-256 and kaikki.org's own text about the data
+  (its licence statement) into the run's summary and stops when that text names no CC BY-SA licence; the build writes
+  the URL, size and SHA-256 into every pack's `ATTRIBUTION.md`. The packs keep CC BY-SA 4.0 (Wiktionary's text is CC
+  BY-SA 4.0 and GFDL; the CC BY-SA licence is used), ship its legal code as `LICENSE` and credit the Wiktionaries'
+  contributors and kaikki.org. wiktextract's code is MIT and is not shipped.
+- **What the build does.** English Wiktionary first, German Wiktionary adding the words it lacks and German meanings. It
+  keeps the IPA labelled Portugal ({{pt-IPA}}; the phonetic transcription when given, regional ones and Brazil's left
+  out), makes the European spelling the headword where English Wiktionary files a word under its Brazilian spelling
+  (*económico* for *econômico*, *facto* for *fato* "fact", *ténis*, *contacto*, *bebé*), gives other spellings an entry
+  with `variety` BR or pre1990 and `spelling` naming the headword and one line of meaning naming it ("Brazilian
+  spelling of económico", "former spelling of ação (before the 1990 spelling reform)", "obsolete spelling of
+  farmácia", and their German: the only text qinqin writes in these packs), labels a whole word Portugal-only or
+  Brazil-only when all its senses are, puts Brazil-only senses last with their label ("(Brazil) …", "(Brasilien,
+  abwertend) …"), and reads the gender, plural, feminine forms and the conjugation tables (ten tenses, both
+  imperatives, the gerund, the participle; Portugal's form where the tables give both, *falámos*, *aceite*). Nothing
+  else is rewritten; senses over 300 characters are left out, not cut. The counts are in each build's `REPORT.md`.
+- **Teacher review.** Fixes of variety labels and spelling links are read from
+  `server/tools/portuguesepacks/variety-overrides.tsv` (about a hundred lines: double spellings such as *setor/sector*
+  and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
+  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), the review in `REVIEW.md`
+  beside it; the extracts are never edited. Each build writes `review-sample.tsv` (every word with a variety or a
+  spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
+  real data.
+- **Test data.** `server/tools/portuguesepacks/testdata/` holds hand-written stand-ins for both extracts (about fifty
+  English and twenty-five German entries in wiktextract's schemas, written for the tests in Wiktionary's style, not
+  copied from it; CC BY 4.0, qinqin contributors).
+
+**Built: `pt-frequency` (P5a, #737)**
 
 - **Input.** FrequencyWords' `pt_full.txt` at the commit below, size and SHA-256 in `server/tools/ptfrequency/pin.json`
   (the build refuses another file), and the `pt-words` pack (P2, #736) for the words and their tables.
@@ -797,11 +897,23 @@ with its kind, has no `glossLanguage` when it is language-only, pins gloss `-`, 
 - **Teacher review.** The stoplist, the spellings and the Brazilian list were reviewed by agents acting as native European
   Portuguese teachers, not yet by a person (`server/tools/ptfrequency/REVIEW.md`).
 
-**Sources**
+**Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
+Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
+owner's local session, which record what they read)
 
 | Source | Use | Licence (as read) | URL | Read |
 |---|---|---|---|---|
+| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `pt-words`, `enwiktionary-pt-en` (headwords, labels Brazil/Portugal per sense, alternative and pre-reform spellings, {{pt-IPA}} for Portugal, tables) | CC BY-SA 4.0 and GFDL (Wiktionary's text); wiktextract's code MIT; kaikki.org's own statement read at pin time | https://kaikki.org/dictionary/Portuguese/ | at pin time (workflow summary) |
+| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
+| **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
 | **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
+| **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
+| **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |
+| **MorphoBr** | **Rejected** (the plan's ruling 8.3): Apache 2.0 file, but derived from DELAF-PB (LGPLLR) and FreeLing's dictionary (AGPL); the chain is unclear | — | https://github.com/LR-POR/MorphoBr | 2026-12-20 |
+| **DELAF-PB / Unitex-PB**, **LABEL-LEX**, **CETEMPúblico / Linguateca**, **Dicionário Aberto**, **FreeDict** por-eng/por-deu, **Piper** pt_PT voices | Not used or not planned; licences to be read locally (the plan's Appendix A.4) | LGPLLR (DELAF-PB); the others not read | — | to be read locally |
+| **Camões I.P. / QuaREPE / Português Fundamental** level lists | **Rejected**: copyrighted reference works, nothing reproduced; level labels never claim to be official | — | — | — |
+| **Priberam, Infopédia, Michaelis, Aulete, Houaiss, VOP/MorDebe, dict.cc, PONS, Linguee, machine translation** | **Rejected**: proprietary or no data licence | — | — | — |
 
 ## Pitch accent (#182)
 
@@ -1894,6 +2006,36 @@ The fonts' own name tables say "Copyright 2020 Braille Institute of America, Inc
 licence entry); the packs keep them unchanged. Without an installed pack the setting falls
 back to a copy of the face on the device, then Verdana (Legible) or Comic Sans MS (Dyslexic),
 then Figtree.
+
+## Cyrillic fonts
+
+Three faces for Cyrillic text (#713) come as **committed** font packs of type `font` under
+`plugins/data`, installed like the Latin reading fonts (a fresh server seeds them; `qinqin
+serve` installs one whose id has no row yet). Russian study text is set in PT Sans; the reader's
+own Serif and Kai choices use PT Serif; the script trainer shows italic letters in PT Serif's
+and PT Sans's true italics and handwritten letters in Marck Script. The interface stays in Figtree.
+Their authors publish TTF files only (google/fonts holds them at the pinned commit), so each pack
+carries the TTF files **compressed to WOFF2**, losslessly and with nothing else changed (no
+subsetting, no renaming), which OFL-FAQ 2.2 lets keep the font's name; the script pins the
+SHA-256 and size of each TTF, of each WOFF2 it writes and of each `OFL.txt` (`node
+scripts/prepare-font-pack.mjs --source <id> --out plugins/data/<id>`). Each `OFL.txt` was read on
+2026-12-20: the SIL Open Font License 1.1 text, with the copyright notice quoted below (rule j).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **PT Sans** (`pt-sans`) | Sans, Cyrillic: Regular, Italic, Bold, Bold Italic (version 2.003, 499,404 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptsans/PT_Sans-Web-*.ttf` at `7af0d90b4d53` (built from [googlefonts/ptsans](https://github.com/googlefonts/ptsans) `bcb93f7b9b2c`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans" and "ParaType" (kept: the files are not modified versions); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType"." |
+| **PT Serif** (`pt-serif`) | Serif, Cyrillic: Regular, Italic (version 1.000, 212,212 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptserif/PT_Serif-Web-{Regular,Italic}.ttf` at `7af0d90b4d53` (built from [googlefonts/ptserif](https://github.com/googlefonts/ptserif) `54cfef3107a5`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans", "PT Serif" and "ParaType" (kept, as above); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans", "PT Serif" and "ParaType"." |
+| **Marck Script** (`marck-script`) | Handwriting, Cyrillic: Regular (version 1.002, 27,280 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/marckscript/MarckScript-Regular.ttf` at `7af0d90b4d53` (built from [googlefonts/marckscript](https://github.com/googlefonts/marckscript) `f4e66d73d1cc`; designed by Denis Masharov) | SIL OFL 1.1 with the Reserved Font Name "Marck Script" (kept, as above); "Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel, with Reserved Font Name "Marck Script"." |
+
+Checked with HarfBuzz (`scripts/fonts/cyrillic.test.mjs`): all three cover the Russian alphabet;
+PT Sans and PT Serif, in every style, draw the stress mark U+0301 over each vowel, capitals
+included. OpenDyslexic (whose Latin pack has Cyrillic letters) puts it beside or into some
+letters, so Russian study text is never set in OpenDyslexic; Marck Script has no U+0301, so the
+trainer shows it without stress marks. Marck Script was chosen as the handwriting face because
+it draws the Russian school cursive (т like *m*, д like *g*, и like *u*, capital Т like a cursive
+*M*). Not bundled, and why: Atkinson Hyperlegible and Atkinson Hyperlegible Next 2.001 have no
+Cyrillic; Golos Text puts the mark between the two parts of ы; Bad Script draws т in print form
+and puts the mark beside the letter; Caveat misplaces it on capitals.
 
 ## Level packs
 
