@@ -90,7 +90,7 @@ type wLemma struct {
 	variant bool   // two unlabelled canonical stresses joined into one form (D8)
 	marked1 bool   // every sense is obsolete, archaic or dialectal (D17)
 	dimOnly bool   // its only senses are "diminutive of …" (D14)
-	coarse  []bool // per sense: labelled vulgar, offensive or slang (D17); those come last
+	coarse  []bool // per sense: vulgar, obscene, derogatory or offensive (D17); those come last
 	g       grammar
 	tables  map[string]string
 	senses  [][]string
@@ -117,7 +117,7 @@ type extractStats struct {
 	otherPosNames                            []string
 	names, stressed, grammar, tables, senses int
 	glossesLong, definitions, diminutives    int
-	coarse                                   int // senses labelled vulgar, offensive or slang (kept, D17)
+	coarse                                   int // vulgar, obscene, derogatory or offensive senses (kept, D17)
 	byPos                                    map[string]int
 	stressSrc                                stressStats
 }
@@ -326,11 +326,13 @@ func (x *extract) add(e kEntry) {
 // whose every sense carries one is not added.
 var markedSense = []string{"obsolete", "archaic", "dialectal"}
 
-// coarseSense are the tags of a vulgar, offensive or slang sense (swear
-// words, slurs, vulgar meanings), in the order their labels are written.
-// Such senses stay in the dictionaries, labelled, after a lemma's unlabelled
-// senses, so none is a word's first meaning when it has another (owner,
-// 2026-12-21, #783; REVIEW.md, "Vulgar, offensive and slang senses").
+// coarseSense are the tags labelled in front of a gloss, in the order their
+// labels are written. All but slang mark a coarse sense (swear words, slurs,
+// vulgar meanings): it stays in the dictionaries, labelled, after a lemma's
+// other senses, so none is a word's first meaning when it has another
+// (owner, 2026-12-21, #783). Common slang counts as a normal meaning (owner,
+// 2026-12-21): labelled, in Wiktionary's order. REVIEW.md, "Vulgar,
+// offensive and slang senses".
 var coarseSense = []string{"vulgar", "obscene", "derogatory", "pejorative", "offensive", "slur", "slang"}
 
 // coarseLabel is how a coarse tag is labelled: the words of a label that
@@ -353,11 +355,11 @@ var coarseTags = map[string]coarseLabel{
 	"slang":      {[]string{"slang"}, []string{"slang"}, "Slang"},
 }
 
-// coarseLabels says whether a sense is coarse (a coarse tag, or a label that
-// names one) and which labels go in front of its gloss: the coarse tags its
-// own label does not name, as English words (English Wiktionary) or German
-// ones (German Wiktionary), each once, in coarseSense's order (German:
-// vulgär, obszön, abwertend, beleidigend, Slang).
+// coarseLabels says whether a sense is coarse (a coarse tag other than slang,
+// or a label that names one) and which labels go in front of its gloss: the
+// tags of coarseSense its own label does not name, as English words (English
+// Wiktionary) or German ones (German Wiktionary), each once, in coarseSense's
+// order (German: vulgär, obszön, abwertend, beleidigend, Slang).
 func coarseLabels(s kSense, edition string) (bool, []string) {
 	var label []string // the sense's own label words, lower case
 	if edition == "de" {
@@ -379,13 +381,13 @@ func coarseLabels(s kSense, edition string) (bool, []string) {
 			words, word = c.de, c.deWord
 		}
 		if named(words) {
-			rough = true
+			rough = rough || t != "slang"
 			continue
 		}
 		if !slices.Contains(s.Tags, t) {
 			continue
 		}
-		rough = true
+		rough = rough || t != "slang"
 		// Each word once; in English a tag of the same kind as one already
 		// added is named by it (derogatory, pejorative).
 		if !slices.Contains(add, word) && (edition == "de" || !slices.ContainsFunc(words, func(w string) bool { return slices.Contains(add, w) })) {

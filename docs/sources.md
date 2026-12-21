@@ -687,9 +687,10 @@ German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-pack
   the same from German Wiktionary for `openrussian-de`. A meaning the export already gives a word in that language is
   never repeated, a word whose stress is known takes only the lemma of the same stress (за́мок and замо́к apart), a
   word Wiktionary gives several stresses for gets none, and each sense is Wiktionary's gloss as written (German
-  Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive, derogatory and slang senses are kept, after
-  the others, with a label in front: Wiktionary's own, or the word of its tag where its label does not name it
-  ("(vulgar)", German "(vulgär)", "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
+  Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive and derogatory senses are kept, after the
+  others, and slang senses in Wiktionary's order (common slang is a normal meaning), each with a label in front:
+  Wiktionary's own, or the word of its tag where its label does not name it ("(vulgar)", German "(vulgär)",
+  "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
   out: German senses that describe rather than translate (more than four words), and "diminutive of …" senses of a
   lemma that has others.
 - **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks

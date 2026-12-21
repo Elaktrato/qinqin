@@ -83,7 +83,7 @@ func wiktMeaningManifest(id, gloss, version string) manifest {
 		Notice: "The " + language + " meanings " + from + " gives Russian words that have none in openrussian-" + gloss + ", via " +
 			"[kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](" + bySA4URI + "). They attach to the words of ru-words " +
 			"and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten. " +
-			"Vulgar, offensive and slang senses come after the others, labelled in front with Wiktionary's own label or the word of its tag.",
+			"Vulgar, obscene, derogatory and offensive senses come after the others; they and slang senses are labelled in front with Wiktionary's own label or the word of its tag.",
 	}
 	if gloss != "en" {
 		m.GlossLanguage = gloss
@@ -157,7 +157,7 @@ func (wk *wikt) report() string {
 			len(x.lemmas), strings.Join(byPos, ", "), s.names, s.senses, s.glossesLong)
 		fmt.Fprintf(&b, "- with a stressed head (a mark or ё): %d; with gender or aspect: %d; with tables: %d\n", s.stressed, s.grammar, s.tables)
 		fmt.Fprintf(&b, "- senses left out: German descriptions rather than translations %d, \"diminutive of\" senses of a lemma with others %d\n", s.definitions, s.diminutives)
-		fmt.Fprintf(&b, "- senses labelled vulgar, offensive or slang (kept, after the unlabelled ones): %d\n\n", s.coarse)
+		fmt.Fprintf(&b, "- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): %d\n\n", s.coarse)
 	}
 	f := wk.fill
 	b.WriteString("### ru-words: stress filled in\n\n")

@@ -1,6 +1,6 @@
 # Wiktionary Russian–English
 
-The English meanings [English Wiktionary](https://en.wiktionary.org) gives Russian words that have none in openrussian-en, via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of ru-words and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten. Vulgar, offensive and slang senses come after the others, labelled in front with Wiktionary's own label or the word of its tag.
+The English meanings [English Wiktionary](https://en.wiktionary.org) gives Russian words that have none in openrussian-en, via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of ru-words and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten. Vulgar, obscene, derogatory and offensive senses come after the others; they and slang senses are labelled in front with Wiktionary's own label or the word of its tag.
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), extracted by kaikki.org (https://kaikki.org, wiktextract)

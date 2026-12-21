@@ -42,7 +42,7 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 - lemmas: 33 (noun 21, verb 5, adjective 2, other 5; names 4), 38 senses; glosses over 300 characters or with a control character left out: 0
 - with a stressed head (a mark or ё): 31; with gender or aspect: 26; with tables: 5
 - senses left out: German descriptions rather than translations 0, "diminutive of" senses of a lemma with others 1
-- senses labelled vulgar, offensive or slang (kept, after the unlabelled ones): 4
+- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 4
 
 ### German Wiktionary
 
@@ -52,7 +52,7 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 - lemmas: 12 (noun 7, verb 3, adjective 1, other 1; names 1), 14 senses; glosses over 300 characters or with a control character left out: 0
 - with a stressed head (a mark or ё): 7; with gender or aspect: 6; with tables: 2
 - senses left out: German descriptions rather than translations 1, "diminutive of" senses of a lemma with others 0
-- senses labelled vulgar, offensive or slang (kept, after the unlabelled ones): 3
+- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 3
 
 ### ru-words: stress filled in
 

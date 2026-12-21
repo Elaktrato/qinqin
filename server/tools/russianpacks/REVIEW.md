@@ -103,7 +103,7 @@ English yet", ruling 8.15).
     Wiktionaries give several stresses for gets no meaning from them (`homographs` when one Wiktionary has separate
     lemmas, `stress-conflict` when the two disagree).
   - D17 lemmas whose every sense is obsolete, archaic or dialectal are not added (amended 2026-12-21 by the owner,
-    #783: vulgar, offensive and slang lemmas and senses stay, labelled, after the unlabelled senses; see "Vulgar,
+    #783: vulgar, offensive and slang lemmas and senses stay, labelled, the coarse ones after the others; see "Vulgar,
     offensive and slang senses" below); D18 the
     build stops if a new word would repeat an export word; D19 (the teachers disagreed; teacher 2's view decided)
     homographs the export lacks are added as their own words (атла́с next to а́тлас), listed as `homograph-added`; D20
@@ -134,10 +134,12 @@ The owner's decision (2026-12-21): swear words, slurs and vulgar meanings stay i
 never a word's first meaning when it has another; frequency stoplists may still keep them out of the decks. Before it,
 D17 left out a new Wiktionary lemma whose every sense was vulgar, offensive or slang. Now:
 
-- A sense tagged vulgar, obscene, derogatory, pejorative, offensive, slur or slang (or whose own label names one, or, in
-  German Wiktionary, labelled vulgär, derb, obszön, abwertend, pejorativ, beleidigend or Slang) is kept and comes after
-  the lemma's other senses, each group in Wiktionary's order, also across the lemmas merged into one word. Only a
-  lemma whose every sense is obsolete, archaic or dialectal stays out (басурма́н, obsolete and offensive, among them).
+- A sense tagged vulgar, obscene, derogatory, pejorative, offensive or slur (or whose own label names one, or, in
+  German Wiktionary, labelled vulgär, derb, obszön, abwertend, pejorativ or beleidigend) is kept and comes after the
+  lemma's other senses, each group in Wiktionary's order, also across the lemmas merged into one word. A slang sense
+  is kept and labelled but stays in Wiktionary's order: common slang counts as a normal meaning (owner, 2026-12-21,
+  after teacher 2's question; бабки "money", та́чка "car" are not pushed down). Only a lemma whose every sense is
+  obsolete, archaic or dialectal stays out (басурма́н, obsolete and offensive, among them).
 - The label in front: Wiktionary's own as written, and, for a coarse tag its label does not name, the tag's word in a
   bracket of its own, in the order vulgar, obscene, derogatory, pejorative, offensive, slur, slang ("(vulgar)
   (colloquial) to come"; derogatory and pejorative are one kind, and a slur label names offensive, one way only).
@@ -160,12 +162,15 @@ and the merge.
   keep мат apart from coarse words in German as English does; whether slang should also move down is the owner's.
 - **Adjudicator (round 1):** applied: a coarse tag always shows (blocking); slur → beleidigend; obscene → obszön; a
   fixed German order; tests for the merge, the de-duplication and an obscene word in both packs. Not applied: moving
-  slang (issue #783 names it); an easier English label for A1–A2 learners (Wiktionary's words; an in-app legend is a
+  slang (issue #783 named it; the owner then decided otherwise, below); an easier English label for A1–A2 learners (Wiktionary's words; an in-app legend is a
   follow-up); telling мат from merely coarse words, and usage notes (моска́ль is not москви́ч; «я ко́нчил» alone), which
   need project text the packs have no field for.
 - **Adjudicator (round 2):** every decision applied; the builder's "a slur label names offensive" accepted one way
   only (tested: "(slur) (offensive) a"); vulgär no longer names obscene ("(vulgär, obszön)", tested). **Blocking
   left: none.**
+- **Owner (2026-12-21), on teacher 2's question:** common slang counts as a normal meaning; only vulgar, obscene,
+  derogatory, offensive and slur meanings go last. Slang keeps its label ("(slang)", "Slang") and Wiktionary's order
+  (tested: "(slang) money" before "grandmothers", "(Slang) Geld" before "Großmütter").
 - **Follow-ups (not this tool):** the app's sense display rule (`lexicon.glossMark`, `docs/contracts/senses`) knows
   English marks only, so the German labels (vulgär, obszön, derb, abwertend, beleidigend) and "(obscene)" or "(slur)"
   alone are not folded on cards or kept from a one-gloss pick; search from a meaning to a Russian word should rank

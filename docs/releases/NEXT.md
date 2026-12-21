@@ -143,8 +143,8 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
   that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
   zips are pinned (`make data`).
-  Swear words, slurs and vulgar or slang meanings are kept, labelled in front ("(vulgar)", "(vulgär)") and after a
-  word's other meanings (#783).
+  Swear words, slurs and vulgar meanings are kept, labelled in front ("(vulgar)", "(vulgär)") and after a word's other
+  meanings; slang meanings are labelled and keep their place (#783).
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.

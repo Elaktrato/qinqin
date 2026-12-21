@@ -376,7 +376,7 @@ func TestWiktionaryExtracts(t *testing.T) {
 	}
 	for _, want := range []string{
 		"- lines: 40 (not JSON: 1); entries of another language: 1",
-		"- senses labelled vulgar, offensive or slang (kept, after the unlabelled ones): 4",
+		"- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 4",
 		"- left out: inflected forms 1, alternative forms and entries without a meaning 2, other parts of speech 1 (suffix), not Russian letters 1",
 		"- left out: names 2, removed by the teacher review 1, every sense obsolete, archaic or dialectal 2, nouns without animacy 0",
 	} {
@@ -439,9 +439,14 @@ func TestCoarseSenses(t *testing.T) {
 		{"every sense obsolete", "en", entry(sense("a", []string{"obsolete"}), sense("b", []string{"archaic"})), true, []string{"a", "b"}},
 		{"obsolete and dialectal and vulgar", "en", entry(sense("a", []string{"obsolete", "vulgar"}), sense("b", []string{"dialectal"})), true, []string{"b", "(vulgar) a"}},
 		{"every sense vulgar", "en", entry(sense("a", []string{"vulgar"}), sense("b", []string{"offensive"})), false, []string{"(vulgar) a", "(offensive) b"}},
-		{"slang and obsolete", "en", entry(sense("a", []string{"slang"}), sense("b", []string{"obsolete"})), false, []string{"b", "(slang) a"}},
+		// Common slang counts as a normal meaning (owner, 2026-12-21): labelled, in Wiktionary's order.
+		{"slang and obsolete", "en", entry(sense("a", []string{"slang"}), sense("b", []string{"obsolete"})), false, []string{"(slang) a", "b"}},
 		{"slang first", "en", entry(sense("a", []string{"slang"}), sense("b", nil), sense("c", []string{"derogatory"}), sense("d", []string{"colloquial"})), false,
-			[]string{"b", "d", "(slang) a", "(derogatory) c"}},
+			[]string{"(slang) a", "b", "d", "(derogatory) c"}},
+		{"English slang label", "en", entry(kSense{Glosses: []string{"money"}, RawGlosses: []string{"(slang) money"}}, sense("grandmothers", nil)), false,
+			[]string{"(slang) money", "grandmothers"}},
+		{"German slang", "de", entry(sense("Auto", []string{"slang"}), sense("Schubkarre", nil)), false, []string{"(Slang) Auto", "Schubkarre"}},
+		{"German Slang label", "de", entry(sense("Geld", nil, "Slang"), sense("Großmütter", nil)), false, []string{"(Slang) Geld", "Großmütter"}},
 		{"English label in the raw gloss", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(vulgar slang) a"}, Tags: []string{"slang", "vulgar"}}), false, []string{"(vulgar slang) a"}},
 		{"German raw tag only", "de", entry(sense("a", nil, "vulgär"), sense("b", nil)), false, []string{"b", "(vulgär) a"}},
 		{"German raw tag derb", "de", entry(sense("a", nil, "derb"), sense("b", nil, "umgangssprachlich")), false, []string{"(umgangssprachlich) b", "(derb) a"}},
@@ -483,10 +488,10 @@ func TestCoarseSenses(t *testing.T) {
 	// Two lemmas of one word: every plain sense comes before every coarse one.
 	wk := &wikt{}
 	rough := &wLemma{senses: [][]string{{"(vulgar) a"}, {"b"}}, coarse: []bool{true, false}}
-	plain := &wLemma{senses: [][]string{{"c"}, {"(slang) d"}}, coarse: []bool{false, true}}
+	plain := &wLemma{senses: [][]string{{"c"}, {"(offensive) d"}}, coarse: []bool{false, true}}
 	var st wiktMeaningStats
 	got := wk.mergeSenses([]*wLemma{rough, plain}, &st)
-	if want := [][]string{{"b"}, {"c"}, {"(vulgar) a"}, {"(slang) d"}}; !slices.EqualFunc(got, want, slices.Equal) || st.senses != 4 {
+	if want := [][]string{{"b"}, {"c"}, {"(vulgar) a"}, {"(offensive) d"}}; !slices.EqualFunc(got, want, slices.Equal) || st.senses != 4 {
 		t.Errorf("merged senses = %v (%d), want %v", got, st.senses, want)
 	}
 }
