@@ -750,6 +750,55 @@ free; R19, R20 last.
   `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
   asset's upload is an owner step that must not block the other Russian packs.
 
+### R8 builder rulings (2026-12-21, #721)
+
+- **R8.1 Russian's gender aid is the profile's `genderAid` `grammar`**: a noun's gender is the `gender` of its
+  entry's `grammar` attr (ru-words), drawn in der's, die's and das's colours and underlines and named "masculine",
+  "feminine", "neuter" without an article. A common-gender noun, a plural-only noun (its gender is never seen: но́жницы)
+  and other parts of speech get no colour. The `articles` drill and the reverse card's article stay `article`'s.
+  Contract 244 (240–243 are claimed by #795, #760, #798 and #741). Reason: plan §4, profile fields, not code
+  comparisons; R1.1 left the member for this item.
+- **R8.2 The line under the headword** names a noun's gender (in its colour, the name always written; a common-gender
+  noun "masculine or feminine", a plural-only one no gender), animacy, singular or plural only and indeclinable, and a
+  verb's aspect with its partner (`entry/WordFacts.svelte`); an adjective has none. **One partner, and only a mutual
+  pair** (the teachers' review): the first of the data's partners, linked to its entry, when a search of its written
+  form finds one verb (or one of its stress) whose own list names this verb first. говори́ть shows сказа́ть; поговори́ть
+  (first partner говори́ть, whose pair is сказа́ть) shows none; a partner that cannot be checked is not shown. No server
+  field. Reason: the export lists delimitative по-/про- verbs as partners (говори́ть: сказа́ть, поговорить), and a false
+  pair teaches a wrong future; missing information is better than false. Follow-up: an overrides column for partners in
+  `russianpacks`, worked from the non-mutual pairs of frequent verbs.
+- **R8.3 The Forms section is folded for every language**, opened by a quiet "Show forms" at the end of its heading,
+  not remembered. Reason: the plan's "folded by default"; calmer, and one rule for German, Portuguese and Russian.
+- **R8.4 Table forms draw their stress** (`StressedText`, R7.1), the conjugation's pronouns too (она́), so a copied form
+  is plain. **The notes** (R2's teacher review, round 3; wording and lists from this item's review) use the word's own
+  forms from its tables, never built by rule: under a past by gender, "a man says я сказа́л, a woman я сказа́ла; the
+  plural has one form: мы сказа́ли"; under an imperfective verb with a present, the future with бу́ду, бу́дешь, бу́дет …
+  and the infinitive (я бу́ду говори́ть). No note where it would be wrong (lists in `inflection.ts`, reviewed): neither
+  for verbs said of no я (хоте́ться, случи́ться, нача́ться, уда́ться, пожени́ться …), no past note for verbs of one sex
+  (жени́ться, роди́ть, рожа́ть, забереме́неть), no future note for быть, мочь, хоте́ть and the one-direction motion verbs
+  (идти́, е́хать, бежа́ть, лете́ть, плыть, нести́, везти́, вести́, ползти́, брести́, гнать, тащи́ть, кати́ть, лезть: я
+  пойду́, not я бу́ду идти́). A biaspectual verb gets no future note. The Russian in them is data in code, as the
+  pronouns, not in the catalogue. Reason: the data has no flag for impersonal or motion verbs.
+- **R8.5 Six case colours**: the instrumental from Dark2 blue-violet `#7570b3`, the prepositional from tab10 brown
+  `#8c564b` (Okabe-Ito has no hue left; of the candidates that are no gender's hue, these were furthest in CIELAB from
+  the other cases, the gender hues and the text on qinqin's five themes; green, the first choice, was refused by the
+  adjudicator as neuter's); the short-form row has none. Not changed: German's four (#704). The teachers noted that
+  nominative blue and dative orange sit near masculine and feminine on the same page; changing them changes German, so
+  it is left to the owner (follow-up).
+- **R8.6 Card marks**: vocab cards show the mark (m, f, n, m/f for common gender, pl for a plural-only noun; impf, pf,
+  impf/pf) beside the word on the front; reverse, listening,
+  dictation and speaking cards with the word in the answer (the speaking card's front). Full names are the tooltip and
+  the screen-reader text. Reason: compact, and a reverse card must not give the gender before the answer.
+- **R8.7 "No meaning in … yet" names the workspace's meaning language**: the meaning language of the first of the
+  word's language's dictionaries in the workspace's order (Setup's meaning choice writes it), else the interface
+  language. Meanings of other languages still show after it (ruling 8.15). The Reader popup keeps the interface
+  language (a follow-up). Reason: a German-meaning workspace in an English interface should say German.
+- **R8.8 The Japanese genitive of a Russian table is 生格（2格）**, its own key (`entry.inflection.case.genitiveRu`):
+  the ja reviewers' choice (both: the term of Japanese textbooks of Russian, numbered as 主・生・与・対・造・前置;
+  docs/i18n/ja/REVIEW.md); German tables keep 属格（2格）. en and de read Genitive, Genitiv as before.
+- **R8.9 R7.4's follow-up is in**: a Russian book's Display tab offers Font with App setting (its Cyrillic face, Sans or
+  Serif), Sans and Serif (no Kai: Cyrillic has none; a stored Kai shows as Serif, which it draws). No new strings.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

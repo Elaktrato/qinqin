@@ -18,8 +18,11 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * agreement is taken as the current one: acção is ação).
  */
 export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
-/** Where a noun's gender comes from for the gender aids: `article` (German's article reading), or none. */
-export type GenderAid = 'article' | '';
+/**
+ * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
+ * `grammar` attr, Russian, #721), or none.
+ */
+export type GenderAid = 'article' | 'grammar' | '';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -186,7 +189,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['cyrillic'],
 		folding: ['stress', 'yo'],
-		genderAid: '',
+		genderAid: 'grammar',
 		wordCounts: false,
 		translation: false,
 		compounds: true

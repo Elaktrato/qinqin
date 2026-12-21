@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Russian word page and cards: gender from the grammar attr, six case colours (contract 244)
+
+- **Gender aid from the grammar attr** (`languages/profiles.json`, `languages/README.md`, #721): `genderAid` gains
+  `grammar`, Russian's: a noun's gender is the `gender` of its entry's `grammar` attr (`inflection/grammar.json`), not
+  an article reading; a common-gender or plural-only noun, or another part of speech, has none. Before, Russian had no
+  gender aid. The `articles` drill and the reverse card's article stay German's (`article`).
+- **Gender colours for Russian** (`aids/README.md`, "Gender colours"): a Russian noun's masculine, feminine and neuter
+  take der's, die's and das's colour and underline, named "masculine", "feminine", "neuter" (no article), on the
+  word page's headword and the line under it, and on a card's word and its short mark.
+- **Case colours for six cases** (`aids/README.md`, "Case colours"): the instrumental (from Dark2 blue-violet
+  `#7570b3`) and the prepositional (from tab10 brown `#8c564b`) have colours, so a Russian table's six case rows are coloured;
+  the short-form row has none.
+
 ## Russian stress as the reading: in the Reader, the popup, the word page and cards (contract 239)
 
 - **Stress of running text** (new `segment/stress.json`, `segment/README.md` "Stress", #719): `POST /api/segment` and

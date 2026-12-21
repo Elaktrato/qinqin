@@ -1,29 +1,33 @@
-// Case colours (#429): the rows of a German noun's declension table are drawn in the colour of their case. Colour is
-// never the only cue: every row starts with the case's name. The colours start from the Okabe-Ito set, as the tone
-// and gender colours do, made readable on the theme's panel (aids/tones.ts readableOn); they avoid the three gender
-// hues. Contract: docs/contracts/aids/README.md, "Case colours".
+// Case colours (#429): the rows of a German or Russian (#721) declension table are drawn in the colour of their case.
+// Colour is never the only cue: every row starts with the case's name. German's four colours start from the Okabe-Ito
+// set, as the tone and gender colours do; Russian's instrumental and prepositional, which that set has no hue left
+// for, from Dark2's blue-violet and tab10's brown (of the candidates that are no gender's hue, the two furthest from the
+// other cases, the gender hues and the text on qinqin's themes; R8.5). All are made readable on the theme's panel (aids/tones.ts readableOn); they avoid
+// the three gender hues. Contract: docs/contracts/aids/README.md, "Case colours".
 
 import type { ThemeColors } from '#lib/theme/types.ts';
 import type { Case } from '#lib/entry/inflection.ts';
 import { readableOn } from './tones';
 
-/** The cases with a colour: German's four (the Russian instrumental, prepositional and short-form rows have none yet). */
-export type ColouredCase = Extract<Case, 'nominative' | 'genitive' | 'dative' | 'accusative'>;
+/** The cases with a colour: the six (German has the first four); a Russian adjective's short-form row has none. */
+export type ColouredCase = Exclude<Case, 'short'>;
 
-/** The starting hues: nominative sky blue, genitive reddish purple, dative orange, accusative yellow. */
+/**
+ * The starting hues: nominative sky blue, genitive reddish purple, dative orange, accusative yellow, instrumental
+ * blue-violet, prepositional brown.
+ */
 export const CASE_SPECTRUM: Readonly<Record<ColouredCase, string>> = {
 	nominative: '#56b4e9',
 	genitive: '#cc79a7',
 	dative: '#e69f00',
-	accusative: '#f0e442'
+	accusative: '#f0e442',
+	instrumental: '#7570b3',
+	prepositional: '#8c564b'
 };
 
-/** caseColors: the four case colours made readable on a theme's panel. */
+/** caseColors: the six case colours made readable on a theme's panel. */
 export function caseColors(colors: Pick<ThemeColors, 'panel' | 'text'>): Record<ColouredCase, string> {
-	return {
-		nominative: readableOn(CASE_SPECTRUM.nominative, colors),
-		genitive: readableOn(CASE_SPECTRUM.genitive, colors),
-		dative: readableOn(CASE_SPECTRUM.dative, colors),
-		accusative: readableOn(CASE_SPECTRUM.accusative, colors)
-	};
+	const out = {} as Record<ColouredCase, string>;
+	for (const c of Object.keys(CASE_SPECTRUM) as ColouredCase[]) out[c] = readableOn(CASE_SPECTRUM[c], colors);
+	return out;
 }

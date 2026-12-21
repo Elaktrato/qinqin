@@ -1,5 +1,25 @@
 # Review record: German interface catalogue (de, #144)
 
+## Russische Wortseite und Karten (2026-12-21, #721)
+27 keys (`entry.inflection.show`, `.hide`, `.case.genitiveRu`, `.pastAgreement`, `.compoundFuture`; `entry.word.*`: the
+line under a Russian headword; `flashcards.card.gender.*`, `.pluralOnly`, `.aspect.*`: the marks on cards) and the
+changed `settings.aids.genderColorsNote` and `.caseColorsNote`, read by two native-German reviewer agents (R1 a
+localiser from Munich who knows German grammars of Russian, R2 a teacher of Russian at a Volkshochschule in Berlin;
+`claude -p --effort high`, no tools) in two rounds, the second after the Russian teachers' review changed the English
+(`server/tools/russianpacks/REVIEW.md`, round 5). **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both, blocking: `entry.word.gender.common` „maskulin oder feminin“ for „zweigeschlechtlich“ (a biology word; the
+  teachers said the same).
+- Both: `entry.inflection.show` „Formen anzeigen“ (the usual pair with „ausblenden“); `genderColorsNote` a semicolon for
+  the comma splice before „ein deutsches Nomen“.
+- R2: the past note's „(ein Mann)“ draft was replaced by the teachers' wording „Ein Mann sagt …, eine Frau …; im Plural
+  gibt es nur eine Form: …“ (round 2: OK from both; the capital after the colon starts a sentence).
+- The teachers: `entry.word.indeclinable` „undeklinierbar“ (round 2: OK from both).
+- Round 2, R2: `caseColorsNote` „jede Zeile mit dem Namen ihres Kasus beschriftet“ (a row has no name of its own);
+  „blauviolett“ for the new instrumental colour, kept apart from the genitive's „lila“.
+- OK from both: maskulin, feminin, neutral, belebt, unbelebt, nur Singular, nur Plural, unvollendet, vollendet,
+  „unvollendet und vollendet“, the partner labels „vollendet:“ and „unvollendet:“, the card marks m, f, n, m/f, Pl., uv.,
+  v., uv./v., Genitiv for the Russian table, „Präteritum“ as in the table's caption.
+
 ## Betonungszeichen im Reader (2026-12-21, #719)
 3 new keys (`reader.display.stress`, `reader.display.smartStress`, `reader.display.hideStress`: the Reader's Display
 panel in a Russian book, where the readings choice draws stress marks in the text instead of readings over it), read

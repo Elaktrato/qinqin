@@ -93,13 +93,20 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
 - **Japanese inflected forms**: looking up an inflected or contracted form finds the dictionary form and shows the inflection chain: 食べちゃった, 飲んでしまいました and 開けておいてください find 食べる, 飲む and 開ける. A word normally written in kanji is ranked below a common kana word when only its kana reading matched (しよう finds する before 使用), and a dictionary phrase that is just a verb's inflection (すれば) comes after the verb.
 - **Japanese headwords**: a word whose main meaning the dictionary marks as usually written in kana is shown in kana (こと, する, これ, わかる) in search results, on the entry page, in decks, on cards and in the Reader popup; its other spellings are listed on the entry page ("Also written: 事"), and searching for a kanji spelling shows that spelling. A spelling the dictionary keeps only for searching is never shown as the headword (の, not 乃). A card added before this rule keeps the form it was added with in the card browser until you add it again.
 - **Characters** show readings, radicals, variants and stroke counts. Chinese character entries add animated stroke order. A radical entry lists the characters classified under it. A word entry lists its Han characters in order with each character's reading, gloss, radical, stroke count and level, linked to the character entry; a Chinese word lets you pick which character the stroke player shows.
-- **Forms** (German) shows a word's inflection tables under its meanings, where the German dictionary has them: a
+- **Grammar line** (Russian): under the headword, a noun's gender (in its colour with **Gender colours** on), whether
+  it is animate, singular or plural only, or indeclinable; a verb's aspect, imperfective or perfective, with its
+  aspect partner as a link to its page, where the dictionary pairs the two both ways.
+- **Forms** (German, Russian, Portuguese) shows a word's inflection tables under its meanings, folded until you press
+  **Show forms**. For German, where the German dictionary has them: a
   noun's declension (nominative, genitive, dative and accusative, singular and plural, each with its article), a
   verb's conjugation (present, Präteritum, Perfekt and Konjunktiv II with ich … sie/Sie, where German Wiktionary has
   the full table; otherwise the present for ich, du and er/sie/es), its imperative, past participle and whether the
   perfect takes haben or sein, and an adjective's comparative and superlative. The tables come with the German
-  dictionary packs; a server gets them when it updates those packs. With **Case colours** on
-  ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
+  dictionary packs; a server gets them when it updates those packs. For Russian (`ru-words`): six cases (a noun's
+  singular and plural, an adjective's three genders, plural and short forms), a verb's present or future by person and
+  past by gender, its imperative, and an adjective's comparison, every form with its stress; a note under the past says
+  it agrees with the subject (я сказа́л, я сказа́ла), and an imperfective verb's page says its future is бу́ду with the
+  infinitive. With **Case colours** on ([visual aids](Settings-tour#reading-aids)) each case row has its own colour.
 - **Related** lists the dictionaries' cross-references to other words, linked to search.
 - **Grammar** lists the grammar lessons that name the word among their key words, each a link to the lesson (while Grammar is switched on). Once you pass one, the word gets no new Build the sentence or Fill the gap card of its own ([Grammar lessons](Grammar-lessons#review)).
 - **Word map** (a [visual aid](Settings-tour#reading-aids), on by default, signed in): the word in the middle and a branch for each kind of word around it: **Words with the same character** (for each character of the word, the words that contain it, words of your installed level lists first, each with its reading and meaning), **Related** (the dictionaries' cross-references), **Opposites** (JMdict's antonyms and CC-CEDICT's "opposite:" notes) and **Looks like** (the look-alike characters of the [look-alike drill](Practice-and-drills)). Each branch has its own line (solid, dashed, dotted, double) beside its name; every word is a link. **Show as text** lists the map line by line. Readings follow your romanisation settings. JMdict's opposites appear after the dictionary is imported again (`qinqin seed`). There are no synonyms: no openly licensed synonym list is bundled.

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import { studyLang } from '#lib/i18n/lang.ts';
@@ -171,7 +172,10 @@
 			</p>
 		{/if}
 		<p class="fa-word" lang={studyLang(language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} />
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
 		</p>
 		<AnswerAids {entry} />
 		{#if roman.shown(faces.readings).length > 0 || audio}

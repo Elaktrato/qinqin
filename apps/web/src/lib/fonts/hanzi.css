@@ -20,6 +20,14 @@
 [lang|='ja'] {
 	--font-hanzi: var(--font-hanzi-jpan);
 }
+/* Russian study text in a place set in --font-hanzi (a card's word, .fp-word) takes the Cyrillic face too (#721): a
+   CJK face would draw Cyrillic full width, and the interface's stack would miss PT Sans and its stress marks. */
+[lang|='ru'] {
+	--font-hanzi: var(--font-cyrl, var(--font-ui));
+}
+[lang|='ru-Latn'] {
+	--font-hanzi: var(--font-ui);
+}
 
 body [lang] {
 	font-family: var(--font-ui);
