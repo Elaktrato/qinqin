@@ -201,6 +201,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   or derogatory meanings are labelled and come after the neutral ones (име́ть: haben, besitzen, then "(salopp) bumsen"
   …), never first. They also fix typos and add missing core meanings such as его́ "his" and всё "everything". The corrections
   live in a file the build reads; OpenRussian's text is not edited.
+- **Better first meanings on Russian cards (#799).** Agents acting as native Russian teachers, and for the German
+  native German reviewers, checked the first meaning of every card of the Top 2000 and the A1–B1 levels in English and
+  German (not yet a person): нога́ now leads with "Bein", гуля́ть with "go for a walk", муж with "Ehemann", па́спорт
+  with "Pass"; stray articles and garbage are gone from the first meaning. Glosses that are themselves offensive
+  (German „Neger“ on негр) stay, labelled „diskriminierend“ or "offensive" and after the neutral word („Schwarzer“).
+  German Wiktionary meanings tagged as a slur are now labelled „diskriminierend“ instead of „beleidigend“, so they get
+  the slur tag. Administrators: the packs change once their zips are pinned again (`make data`).
 - **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
   Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
   stress where it gives one; `ru-words-wiktionary` adds the words OpenRussian lacks, with their stress, grammar and

@@ -468,20 +468,59 @@ one card) with none skipped.
 - **A level row cannot name its entry**: words of one written form are one card (R5a.4); a row that named its
   `ru-words` key would let за́мок and замо́к, or the noun and the verb стать, have levels of their own.
 
-# First meanings (#799, work in progress)
+# First meanings (#799)
 
 The first meaning of every card of the Top 2000 and the A1–B1 levels (2,236 words), in English and German, built
 locally from the pinned export (50e210c) and the levels asset `data-2026-12-21/words-levels.csv` (size and SHA-256
-match `levels-pin.json`). Sole question: is the first meaning shown right for a learner? **Agent reviews only; no
-person has reviewed these lines.**
+match `levels-pin.json`). Sole question: is the first meaning shown right for a learner? The German cards were then
+read by native-German reviewers. **Agent reviews only; no person has reviewed these lines.**
 
 - **Round 1 (2026-12-21):** ru-teacher-1 and ru-teacher-2 (`claude -p --effort high`, no tools) read five lists of
   about 450 cards and the issue's special items (гуля́ть, стул, the starter-set review's first meanings, испо́ртить,
   ублю́док, the hand notes on негр, цыга́н and their families, кавка́зец, чернота́, инвали́д); ru-adjudicator decided
-  368 lines (200 first, 74 replace, 42 add, 44 label, 8 remove), appended to `gloss-overrides.tsv`. All 935 lines of
-  the file find their gloss in the real export.
+  368 lines (200 first, 74 replace, 42 add, 44 label, 8 remove), appended to `gloss-overrides.tsv`. They changed 138
+  English and 140 German cards.
 - **Not applied:** испо́ртить (en) "mar" (the adjudicator: "spoil, corrupt, ruin" is a right first meaning; a sense
   "mar" alone would read as a separate meaning); дива́н, ма́льчик, телефо́н, ро́зовый, нос (later senses only).
-- **Round 2 (German reviewers, pending):** de-reviewer-1 and de-reviewer-2 read the 140 changed German cards (26 and
-  32 points: Duden registers for гуля́ть, дерьмо́, пе́рец; чернота́ "Schwarze" is the neutral German word; articles and
-  pre-1996 spellings left in sense 1). The adjudicator's round-2 decision is not yet applied.
+- **Round 2 (2026-12-21), the 140 changed German cards:** two native-German reviewers (de-reviewer-1, a lexicographer
+  who worked on Duden's Universalwörterbuch; de-reviewer-2, a Volkshochschule teacher of Russian to German adults;
+  `claude -p --effort high`, no tools) read each card before and after round 1, with round 1's lines (25 and 34
+  points, 3 and 3 blocking). The adjudicator (a native-German lexicographer fluent in Russian, so the Russian-side
+  questions were his too) decided every point. With round 3's fixes, 18 round-1 lines are edited, 3 deleted and 49 added (their
+  reasons end in `(#799 round 2)` or `(#799 round 3)`). Applied:
+  - Labels by Duden's scale: гуля́ть "sich einen hinter die Binde kippen" umgangssprachlich and in its drinking sense
+    (salopp had moved it among the sexual senses), "es (mit jemandem) treiben" umgangssprachlich, bumsen salopp (as on
+    име́ть, #778); дерьмо́ "(derb) Scheiße", then the four insults for a person together as abwertend (register
+    labels alone would have put Scheiße in one sense with Dreckskerl); шля́па "(salopp) Schlappschwanz";
+    негритя́нка "(diskriminierend) Farbige" (Duden: often felt as discriminating); umgangssprachlich on blaumachen,
+    Schlafmütze, veräppeln, link "shady", boah, Kumpel, Freundchen, Promenadenmischung; "(salopp) Saufabend",
+    "(abwertend) Lümmel".
+  - Wrong or invented German: пе́рец "(vulgär) Pullermann (als Benennung des männlichen Gliedes)" becomes
+    "(salopp) Schwanz (Penis)" (Pullermann is nursery language, never vulgär); гуля́ть "(mit jemandem) auf die Bude
+    gehen" (not a German idiom) becomes "fremdgehen", "mit jemandem gehen" (to date) is added, "Aufstand haben (von
+    Kranken)" becomes "wieder auf den Beinen sein"; ублю́док leads with "Mischling (bei Tieren)", not the jokey
+    Promenadenmischung; дружо́к "kleiner Freund" (a euphemism for penis) becomes "Freund (Koseform)", first.
+  - чернота́ (people): its slur means people from the Caucasus and Central Asia, not Black people, so "Schwarze",
+    "Farbige" and "Neger" are removed as a wrong referent (as for кавка́зец in round 1; labelling "Schwarze" also taught
+    that the neutral German word is a slur); the Russian slur keeps a German one, "(diskriminierend) Kanaken (für
+    Menschen aus dem Kaukasus und Zentralasien)", after Schwärze. негритя́нка loses "Afrikanerin" (африка́нка).
+  - Clearer fronts: предста́вить "sich etwas vorstellen; jemanden vorstellen" (bare "sich vorstellen" reads as
+    представиться); созда́ть "schaffen (schuf, geschaffen)"; взя́ться "sich an etwas machen" first; заключённый
+    "Häftling" first; ну́жный "nötig"; уезжа́ть "wegfahren" and худо́й "dünn" as one gloss each (a replace does not split
+    on " ; "); пиро́г adds "Pirogge; Pastete", сыно́к "mein Junge (Anrede)"; молоде́ц "Gut gemacht!".
+  - Articles and spelling left in the first sense: Vorgesetzter, Insasse, Häftling, älteste, jüngste, untere,
+    ehemalige, schlimmste, Sekret, siebente, dritte (bare, like the other ordinals); Anlass, Entschluss, misshandeln,
+    "in Russisch", Ausschluss; "Voraussetzungen (Fähigkeiten, Anlagen)" without the English "specs".
+- **Not applied:** the grammar notes left in later senses of его́, их, мне, меня́, ему́ (#778's adjudicator kept them
+  on purpose; the first sense is now a translation); "erschaffen" first on созда́ть (elevated); a label on дерьмо́'s
+  front "Dreck" (a front gloss is never labelled).
+- **Rounds 3 and 4 (the adjudicator, re-reading the 35 cards round 2 changed, then the six his round-3 lines changed):**
+  round 3 found two blocking faults of round 2's own lines (" ; " inside a replaced gloss on уезжа́ть and худо́й;
+  дерьмо́'s mixed sense) and three minor ones (es treiben, "für" in чернота́'s note, Lümmel); all applied. Round 4:
+  **blocking left: none.**
+- All 981 lines of the file find their gloss in the real export ("981 applied; finding nothing: 0"), and no
+  labelled meaning comes first.
+- **How the labels order in this tool.** Here every label but slang, colloquial, Slang and umgangssprachlich moves its
+  gloss to a sense after the neutral ones, so a `salopp` or `derb` gloss comes after the neutral senses. The app's
+  display (#789.2, `docs/contracts/senses`) keeps salopp and derb in place as register labels; it does not move
+  them back, so these cards show them where this tool put them.

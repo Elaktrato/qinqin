@@ -808,6 +808,21 @@ free; R19, R20 last.
   follow-up (`docs/contracts/senses/REVIEW.md`). Reason: no data to label them with; no guessing.
 - **#789.8 Contract 240** (235–238 are taken by the open #759, #760, #779 and #777; 239 is kept for R7, #719).
 
+### #799 builder rulings (2026-12-21)
+
+- **#799.1 A `first` line moves its gloss to the front of its sense, not only the sense to the front** of the word
+  (`gloss-overrides.tsv`). Reason: a card shows the first gloss of the first sense, so moving the sense alone left
+  нога́ (de) as "Fuß; Bein" and the line's gloss second; test seen red first (`TestGlossOverrides`).
+- **#799.2 Hand notes on glosses that are themselves offensive are `label` lines with the labels slur (en),
+  diskriminierend and beleidigend (de)**, read by the senses rule as its slur and derogatory marks (#789.1, #789.3);
+  like the other coarse labels they move the gloss after the neutral senses, and the neutral word (en "Black person",
+  de „Schwarzer“) comes first. The gloss itself stays (owner, 2026-12-21: slurs stay, labelled, never first). Reason:
+  no new field and no contract change; the app already folds and tags these labels.
+- **#799.3 `dewiktionary-ru-de` writes an English Wiktionary "slur" tag as „diskriminierend“, not „beleidigend“.**
+  diskriminierend names beleidigend's kind, one way only (as a slur label names offensive in English), so a sense
+  labelled both shows „diskriminierend“ once. Reason: the senses rule reads „beleidigend“ as derogatory and
+  „diskriminierend“ as a slur (#789.3); German learners now get the slur chip as English learners do.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and
