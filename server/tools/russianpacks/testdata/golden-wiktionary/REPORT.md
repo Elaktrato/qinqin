@@ -21,6 +21,7 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 - stress corrections from the teacher review: 1
 - tables: 24 declensions, 13 conjugations, 4 comparisons
 - forms left out: rare (*) 6, not Russian letters 8 (_устар._застона'ю, _устар._, _устар._, _устар._, _устар._, _устар._, _устари', _устари'те); columns or tenses left out for an empty cell: 0
+- homograph-order.tsv: 36 words listed, 2 moved before the other words of their form, 0 already first; naming no word: 34 мочь|verb, знать|verb, помо́чь|verb, тут|other, пра́вый|adjective, пе́ред|other, уж|other, больно́й|adjective, бе́лый|adjective, просто́й|adjective; a form named twice: 
 
 ## openrussian-en
 
@@ -36,21 +37,23 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 
 ### English Wiktionary
 
-- Input: enwiktionary-Russian.jsonl, kaikki.org's extract of English Wiktionary (https://kaikki.org/dictionary/Russian/; 16571 bytes, sha256 b9de53bef8f5207327a6276063d92883c69fdbe3eddbb155e15d3bda6ca38544)
-- lines: 35 (not JSON: 1); entries of another language: 1
+- Input: enwiktionary-Russian.jsonl, kaikki.org's extract of English Wiktionary (https://kaikki.org/dictionary/Russian/; 18119 bytes, sha256 6629306aae33e57768bcafeb102b1d0ee9df1008ce28b1c2e8277b690cccf12b)
+- lines: 40 (not JSON: 1); entries of another language: 1
 - left out: inflected forms 1, alternative forms and entries without a meaning 2, other parts of speech 1 (suffix), not Russian letters 1
-- lemmas: 28 (noun 17, verb 4, adjective 2, other 5; names 4), 32 senses; glosses over 300 characters or with a control character left out: 0
-- with a stressed head (a mark or ё): 27; with gender or aspect: 21; with tables: 5
+- lemmas: 33 (noun 21, verb 5, adjective 2, other 5; names 4), 38 senses; glosses over 300 characters or with a control character left out: 0
+- with a stressed head (a mark or ё): 31; with gender or aspect: 26; with tables: 5
 - senses left out: German descriptions rather than translations 0, "diminutive of" senses of a lemma with others 1
+- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 4
 
 ### German Wiktionary
 
-- Input: dewiktionary-Russisch.jsonl, kaikki.org's extract of German Wiktionary (https://kaikki.org/dewiktionary/Russisch/; 4090 bytes, sha256 2819468a31f08d5af760031414be11a80ef2d6a3985fe0eb0b1a91c9c33dca94)
-- lines: 11 (not JSON: 0); entries of another language: 0
+- Input: dewiktionary-Russisch.jsonl, kaikki.org's extract of German Wiktionary (https://kaikki.org/dewiktionary/Russisch/; 4825 bytes, sha256 f5930c173bcae3ad9f90f48113926234eaee3d8873ccaf04f25422613c6b9f85)
+- lines: 14 (not JSON: 0); entries of another language: 0
 - left out: inflected forms 1, alternative forms and entries without a meaning 1, other parts of speech 0 (), not Russian letters 0
-- lemmas: 9 (noun 5, verb 2, adjective 1, other 1; names 1), 10 senses; glosses over 300 characters or with a control character left out: 0
-- with a stressed head (a mark or ё): 6; with gender or aspect: 4; with tables: 2
+- lemmas: 12 (noun 7, verb 3, adjective 1, other 1; names 1), 14 senses; glosses over 300 characters or with a control character left out: 0
+- with a stressed head (a mark or ё): 7; with gender or aspect: 6; with tables: 2
 - senses left out: German descriptions rather than translations 1, "diminutive of" senses of a lemma with others 0
+- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 3
 
 ### ru-words: stress filled in
 
@@ -61,17 +64,17 @@ OpenRussian export https://github.com/Badestrand/russian-dictionary at 50e210c (
 
 ### ru-words-wiktionary
 
-- words: 10 (homographs of export words: 1; only from German Wiktionary: 1)
-- left out: names 2, removed by the teacher review 1, every sense labelled (obsolete, vulgar …) 1, nouns without animacy 0, the export's words 22, unmarked where Wiktionary gives several stresses 0, longer than 100 characters 0
+- words: 14 (homographs of export words: 1; only from German Wiktionary: 1)
+- left out: names 2, removed by the teacher review 1, every sense obsolete, archaic or dialectal 2, nouns without animacy 0, the export's words 22, unmarked where Wiktionary gives several stresses 0, longer than 100 characters 0
 
 ### enwiktionary-ru-en
 
-- ru-words words without a meaning in openrussian-en that gain one: 7; ru-words-wiktionary words: 9; senses: 18
+- ru-words words without a meaning in openrussian-en that gain one: 7; ru-words-wiktionary words: 13; senses: 23
 - left out: words whose spelling has several stresses in Wiktionary 2; senses past 32 0
 
 ### dewiktionary-ru-de
 
-- ru-words words without a meaning in openrussian-de that gain one: 1; ru-words-wiktionary words: 2; senses: 4
+- ru-words words without a meaning in openrussian-de that gain one: 1; ru-words-wiktionary words: 5; senses: 8
 - left out: words whose spelling has several stresses in Wiktionary 0; senses past 32 0
 
 ### gaps.tsv

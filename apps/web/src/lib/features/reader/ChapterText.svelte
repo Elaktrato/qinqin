@@ -2,7 +2,7 @@
 	import { isImeKey } from '#lib/ui/ime.ts';
 	import { onDestroy } from 'svelte';
 	import { planParagraph, type PlanSeg } from './chapterPlan';
-	import { DEFAULT_DISPLAY, fontStack, type ReaderDisplay } from './displaySettings';
+	import { DEFAULT_DISPLAY, fontStack, readerFaces, type ReaderDisplay } from './displaySettings';
 	import type { Highlight } from './highlights';
 	import { highlightMark } from './highlightUi';
 	import type { Run } from './paragraphText';
@@ -101,7 +101,7 @@
 	const stack = $derived(fontStack(display.font, lang, app.fonts.installed));
 	// A concrete reader font needs its pack face registered (#97); default is the app's.
 	$effect(() => {
-		app.fonts.need('reader', display.font === 'default' ? [] : [display.font]);
+		app.fonts.need('reader', readerFaces(display.font, lang));
 		return () => app.fonts.need('reader', []);
 	});
 

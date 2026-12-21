@@ -22,7 +22,9 @@ of 0.45, 0.55, 0.65, 0.75 (default 0.55), `font` `default|sans|serif|kai` (defau
 "Saved sentences" below). A client
 writing the object keeps every key it does not know. `default` means the app-wide hanzi font (the `appearance` row's
 `hanziFont`, docs/contracts/themes/README.md); `sans`, `serif` and `kai` override it in the reader. Each face is an
-installed font pack's (docs/contracts/fonts/README.md, "Choosing a face") or else the platform's system fonts.
+installed font pack's (docs/contracts/fonts/README.md, "Choosing a face") or else the platform's system fonts. In a
+Russian book (#713) `default` is the Cyrillic sans of Russian study text, `sans` the same, and `serif` and `kai` the
+Cyrillic serif (docs/contracts/fonts/README.md, "Cyrillic faces"); the fixture's `fontStacks.langs` holds `ru`.
 
 ## Generated readings
 

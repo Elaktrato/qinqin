@@ -1,8 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import settingsFixture from '../../../../../../docs/contracts/settings/workspace-settings.json';
 import fixture from '../../../../../../docs/contracts/reader/display-settings.json';
-import { hanziStack, installedFaces } from '#lib/fonts/hanzi.ts';
-import { DEFAULT_DISPLAY, displayPatch, fontStack, parseDisplay, READER_FONTS, RUBY_SCALES } from './displaySettings';
+import { cyrillicStack, hanziStack, installedFaces } from '#lib/fonts/hanzi.ts';
+import {
+	DEFAULT_DISPLAY,
+	displayPatch,
+	fontStack,
+	parseDisplay,
+	READER_FONTS,
+	readerFaces,
+	RUBY_SCALES
+} from './displaySettings';
 
 describe('parseDisplay (contract)', () => {
 	expect(fixture.version).toBe(1);
@@ -42,7 +50,8 @@ describe('displayPatch', () => {
 
 describe('fontStack', () => {
 	// var(--font-hanzi): the app-wide hanzi font (#97); inherit: the app's own stack
-	const generic = ['serif', 'sans-serif', 'system-ui', 'inherit', 'var(--font-hanzi)'];
+	// var(--font-cyrl): Russian study text's stack (#713)
+	const generic = ['serif', 'sans-serif', 'system-ui', 'inherit', 'var(--font-hanzi)', 'var(--font-cyrl)'];
 	for (const lang of fixture.fontStacks.langs) {
 		for (const font of fixture.fontStacks.fonts) {
 			it(`${lang} ${font}`, () => {
@@ -61,6 +70,26 @@ describe('fontStack', () => {
 		expect(fontStack('default', 'ko')).toBe('inherit');
 		expect(fontStack('kai', 'ja')).toBe(hanziStack('kai', 'ja', installedFaces([])));
 		expect(fontStack('serif', 'zh-Hant')).toBe(hanziStack('serif', 'zh-Hant', installedFaces([])));
+	});
+	it('Russian (#713): default is the app-wide Cyrillic stack; Sans the Cyrillic sans, Serif and Kai the Cyrillic serif', () => {
+		const none = installedFaces([]);
+		expect(fontStack('default', 'ru')).toBe('var(--font-cyrl)');
+		expect(fontStack('default', 'ru-RU')).toBe('var(--font-cyrl)');
+		expect(fontStack('sans', 'ru')).toBe(cyrillicStack('sans', none));
+		expect(fontStack('serif', 'ru')).toBe(cyrillicStack('serif', none));
+		expect(fontStack('kai', 'ru')).toBe(cyrillicStack('serif', none));
+		expect(fontStack('kai', 'ru', installedFaces([{ face: 'serif', script: 'Cyrl' }]))).toMatch(
+			/^"qq-serif-Cyrl", /
+		);
+	});
+	it('readerFaces: the pack faces a reader font needs registered; Russian names the Cyrillic face it maps to', () => {
+		expect(readerFaces('default', 'zh')).toEqual([]);
+		expect(readerFaces('default', 'ru')).toEqual([]);
+		expect(readerFaces('kai', 'zh-Hant')).toEqual(['kai']);
+		expect(readerFaces('serif', 'ja')).toEqual(['serif']);
+		expect(readerFaces('sans', 'ru')).toEqual(['sans-Cyrl']);
+		expect(readerFaces('serif', 'ru')).toEqual(['serif-Cyrl']);
+		expect(readerFaces('kai', 'ru')).toEqual(['serif-Cyrl']);
 	});
 	it('an installed pack face comes first', () => {
 		expect(fontStack('kai', 'zh-Hans', installedFaces([{ face: 'kai', script: 'Hans' }]))).toMatch(

@@ -46,6 +46,19 @@
 руки	рука	noun	NOUN,accs,plur	ру́ки
 руками	рука	noun	NOUN,ablt,plur	рука́ми
 руках	рука	noun	NOUN,loct,plur	рука́х
+стать	стать	verb	INFN
+стану	стать	verb	VERB,futr,1per,sing	ста́ну
+станешь	стать	verb	VERB,futr,2per,sing	ста́нешь
+станет	стать	verb	VERB,futr,3per,sing	ста́нет
+станем	стать	verb	VERB,futr,1per,plur	ста́нем
+станете	стать	verb	VERB,futr,2per,plur	ста́нете
+станут	стать	verb	VERB,futr,3per,plur	ста́нут
+стал	стать	verb	VERB,past,masc,sing
+стала	стать	verb	VERB,past,femn,sing	ста́ла
+стало	стать	verb	VERB,past,neut,sing	ста́ло
+стали	стать	verb	VERB,past,plur	ста́ли
+стань	стать	verb	VERB,impr,sing
+станьте	стать	verb	VERB,impr,plur	ста́ньте
 стать	стать	noun	NOUN,nomn,sing
 стати	стать	noun	NOUN,gent,sing	ста́ти
 стати	стать	noun	NOUN,datv,sing	ста́ти
@@ -141,18 +154,6 @@
 маркерах	маркер	noun	NOUN,loct,plur	ма́ркерах
 маркерах	маркер	noun	NOUN,loct,plur	маркера́х
 конференц-зал	конференц-зал	noun	NOUN	конфере́нц-за́л
-замок	замок	noun	NOUN,nomn,sing	за́мок
-замка	замок	noun	NOUN,gent,sing	за́мка
-замку	замок	noun	NOUN,datv,sing	за́мку
-замок	замок	noun	NOUN,accs,sing	за́мок
-замком	замок	noun	NOUN,ablt,sing	за́мком
-замке	замок	noun	NOUN,loct,sing	за́мке
-замки	замок	noun	NOUN,nomn,plur	за́мки
-замков	замок	noun	NOUN,gent,plur	за́мков
-замкам	замок	noun	NOUN,datv,plur	за́мкам
-замки	замок	noun	NOUN,accs,plur	за́мки
-замками	замок	noun	NOUN,ablt,plur	за́мками
-замках	замок	noun	NOUN,loct,plur	за́мках
 замок	замок	noun	NOUN,nomn,sing	замо́к
 замка	замок	noun	NOUN,gent,sing	замка́
 замку	замок	noun	NOUN,datv,sing	замку́
@@ -165,6 +166,18 @@
 замки	замок	noun	NOUN,accs,plur	замки́
 замками	замок	noun	NOUN,ablt,plur	замка́ми
 замках	замок	noun	NOUN,loct,plur	замка́х
+замок	замок	noun	NOUN,nomn,sing	за́мок
+замка	замок	noun	NOUN,gent,sing	за́мка
+замку	замок	noun	NOUN,datv,sing	за́мку
+замок	замок	noun	NOUN,accs,sing	за́мок
+замком	замок	noun	NOUN,ablt,sing	за́мком
+замке	замок	noun	NOUN,loct,sing	за́мке
+замки	замок	noun	NOUN,nomn,plur	за́мки
+замков	замок	noun	NOUN,gent,plur	за́мков
+замкам	замок	noun	NOUN,datv,plur	за́мкам
+замки	замок	noun	NOUN,accs,plur	за́мки
+замками	замок	noun	NOUN,ablt,plur	за́мками
+замках	замок	noun	NOUN,loct,plur	за́мках
 маркёр	маркёр	noun	NOUN,nomn,sing
 маркёра	маркёр	noun	NOUN,gent,sing
 маркёру	маркёр	noun	NOUN,datv,sing
@@ -357,19 +370,6 @@
 застонали	застонать	verb	VERB,past,plur	застона́ли
 застону	застонать	verb	VERB,impr,sing
 застону	застонать	verb	VERB,impr,plur
-стать	стать	verb	INFN
-стану	стать	verb	VERB,futr,1per,sing	ста́ну
-станешь	стать	verb	VERB,futr,2per,sing	ста́нешь
-станет	стать	verb	VERB,futr,3per,sing	ста́нет
-станем	стать	verb	VERB,futr,1per,plur	ста́нем
-станете	стать	verb	VERB,futr,2per,plur	ста́нете
-станут	стать	verb	VERB,futr,3per,plur	ста́нут
-стал	стать	verb	VERB,past,masc,sing
-стала	стать	verb	VERB,past,femn,sing	ста́ла
-стало	стать	verb	VERB,past,neut,sing	ста́ло
-стали	стать	verb	VERB,past,plur	ста́ли
-стань	стать	verb	VERB,impr,sing
-станьте	стать	verb	VERB,impr,plur	ста́ньте
 поднакопить	поднакопить	verb	INFN	поднакопи́ть
 поднакоплю	поднакопить	verb	VERB,futr,1per,sing	поднакоплю́
 поднакопишь	поднакопить	verb	VERB,futr,2per,sing	поднако́пишь
@@ -651,6 +651,9 @@
 победи	победить	verb	VERB,impr,sing	победи́
 победите	победить	verb	VERB,impr,plur	победи́те
 вчера	вчера	other		вчера́
+жопа	жопа	noun	NOUN	жо́па
+кончать	кончать	verb	INFN	конча́ть
+москаль	москаль	noun	NOUN	моска́ль
 сосулька	сосулька	noun	NOUN,nomn,sing	сосу́лька
 сосульки	сосулька	noun	NOUN,gent,sing	сосу́льки
 сосульке	сосулька	noun	NOUN,datv,sing	сосу́льке
@@ -663,6 +666,7 @@
 сосульки	сосулька	noun	NOUN,accs,plur	сосу́льки
 сосульками	сосулька	noun	NOUN,ablt,plur	сосу́льками
 сосульках	сосулька	noun	NOUN,loct,plur	сосу́льках
+хуй	хуй	noun	NOUN
 ёж	ёж	noun	NOUN,sing,nomn
 ежа	ёж	noun	NOUN,sing,gent
 ежами	ёж	noun	NOUN,plur,ablt
