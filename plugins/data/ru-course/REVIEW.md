@@ -39,9 +39,16 @@ false. The owner checks the first units in use (plan §6). Licence: CC BY 4.0 (`
 | 1 | 92 points, 0 rejected | 41, 12 rejected | 59, 3 | 27, 0 | 35 |
 | 2 | 52, 1 | 28, 4 | 26, 7 | 21, 5 | 13 |
 | 3 | 31, 0 | 25, 2 | 22, 2 | 10, 1 | 3 |
+| 4 | 7, 1 | 13, 4 | 22, 6 | 7, 2 | 3 |
+| 5 | 5, 1 | 1, 0 | 1, 0 | 0, 0 | 2 |
+| 6 | 3, 1 | – | 1, 0 | – | 0 |
 
 ("Points" counts every decision: each teacher's and German reviewer's point, many of them the same point, and the
-adjudicator's own.)
+adjudicator's own. From round 4 on, the count is of the adjudicator's decisions, follow-ups for other packs included.)
+Round 4 was run again on 2026-12-21 by the builder who took the course over (the first run's output was lost with its
+container), with the same personas, the whole course rendered as the learner sees it and the decisions of rounds 1–3
+given as settled. Round 6 reviewed only the sections changed in round 5; ≈ A1 and ≈ B1 had no point left in round 5.
+The review inputs and outputs are kept beside the builder's worktree (`review-817/`), not in git.
 
 ### Round 1
 
@@ -94,6 +101,38 @@ adjudicator's own.)
   a2-clothes.
 - **≈ B1.** Final `skip` list.
 
+### Round 4
+
+- **Start.** Пока́! also to a group of friends (EN and DE); the note "A few reading exceptions" (it is about
+  pronunciation, not spelling); German wording: „deshalb spricht man жена́ wie жына́“, „Bei einem weichen Konsonanten
+  hebst du die Zungenmitte …“, „Beim Abschied sagst du Пока́! nur zu Leuten, die du duzt“, „man erwartet darauf eine
+  echte Antwort; zur Begrüßung von Fremden passt es nicht“.
+- **≈ A1.** "where's the toilet / the chemist's around here?" (not the calque "where is … here"); „Soll ich?“ for
+  Хо́чешь? after an offer of help; „Können wir bitte die Rechnung haben?“ keeps the question of Мо́жно …?; a1-possessives
+  moved from a1-what-i-do to a1-town, so that no grammar lesson comes before the words it uses.
+- **≈ A2 (3 blocking).** си́ний is the ordinary blue, not dark blue (dark blue is тёмно-си́ний): the note "Two blues"
+  and its example си́няя ку́ртка (a blue jacket) corrected. The text title Выходны́е (not glossed in a title) is now
+  Суббо́та и воскресе́нье. Grammar order: a2-gen-plural before a2-quantity; a2-pronoun-cases moved to a2-calendar, the
+  first unit after all cases; a2-idti-hodit moved to a2-transport, where идти́ and ходи́ть are taught, beside
+  a2-ehat-ezdit. The a2-nature note is "Saying the numbers (review)"; „Die russische Zahl ist also immer um eins höher
+  als die deutsche“; „nicht viel laufen“.
+- **Rejected:** «я ещё ме́дленно говорю́» (a manner adverb before the verb is neutral); „Gehen Sie dorthin“ (dort/dorthin
+  mirrors там/туда́); «пишу́ но́вые слова́ в тетра́дь» (acceptable, and it keeps the unit's писа́ть); «Как пройти́ в
+  музе́й?» as a title (a set phrase, clear from the text); на́шей (OpenRussian's наше́й is wrong).
+
+### Round 5
+
+- **Start (2 blocking).** "ж, ш and ц are always hard, so жена́ is said жына́" made hardness alone produce ы (learners
+  would say шысть): now a stressed е after them sounds like э and an е before the stress like ы (EN and DE); „(auch zu
+  mehreren Freunden)“; „wobei das erste а schwächer klingt als das zweite“.
+- **≈ A2.** „Zahlen und Datumsangaben“. ≈ A1 and ≈ B1: no points.
+
+### Round 6
+
+- **Start and ≈ A2** (the sections changed in round 5): no blocking point. The ж/ш/ц sentence names е ("After them, a
+  stressed е sounds like э …"; „Nach ihnen klingt ein betontes е wie э …“); the German боле́ть note gives its German
+  example in brackets.
+
 ## The ≈ B1 `skip` list
 
 ≈ B1 of `ru-levels` is OpenRussian's frequency band (R5b's follow-up: it leans to war and literary words). The course
@@ -136,5 +175,10 @@ Kept after discussion (the teachers wanted them taught: news and everyday words)
   line in `stress-overrides.tsv` with the matching `levels-overrides.tsv` and topic-label keys (R5b's follow-up).
 - **`ru-levels`:** core words at ≈ B1 (тот, свой, сам, тут, дать, взять, жизнь, мо́ре) and до́лжный as the headword of
   до́лжен.
-- **`ru-grammar`:** the titles of b1-cause-concession (из-за), b1-nekogo (only не́кого named), b1-reported (a
-  present-tense original shows the rule better).
+- **`ru-levels`** (round 4): рубль in a1-likes (its text needs рубле́й in a1-numbers), банкома́т in a1-days, the
+  off-topic words of a2-nature (каранда́ш, уче́бник, тетра́дь, эскала́тор, Петербу́рг, креди́тная ка́рта), a2-free-time
+  (напра́во, сле́ва, спра́ва, недалеко́) and a2-health (поли́ция, хотя́, почти́), ча́сто in a2-work (needed earlier).
+- **`ru-grammar`:** the titles of b1-cause-concession (из-за), b1-nekogo (only не́кого named; round 4 proposes „Niemand,
+  nichts, keine Zeit + Infinitiv“ and "No one, nothing, no time + infinitive"), b1-reported (a present-tense original
+  shows the rule better), b1-esli („verwendet“ for „nimmt“), b1-carry („transportieren“ for „fahren“), a2-dative-to
+  („wem? zu wem?“), a2-imperative and a2-aspect-future (no article, like the other titles).

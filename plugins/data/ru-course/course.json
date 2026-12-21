@@ -559,8 +559,8 @@
        "pages": [
         {
          "body": {
-          "en": "ж is like the s in pleasure, but said with the tongue pulled back, ш is sh, also with the tongue pulled back, щ is a long soft sh, ч is ch as in cheese, ц is ts as in cats. ж, ш and ц are always hard: е after them does not soften them, so жена́ is said жына́.\n\nы has no English match: say ee, then pull your tongue back. It never starts an ordinary Russian word: мы (we), вы (you), сыр (cheese).",
-          "de": "ж ist das stimmhafte sch wie in Garage, aber mit zurückgezogener Zunge, ш ist ein hartes sch, ebenfalls mit zurückgezogener Zunge, щ ist ein langes, weiches sch, ч ist tsch wie in Matsch, aber weicher, ц ist z wie in Zeit. ж, ш und ц sind immer hart: е danach macht sie nicht weich, жена́ spricht man жына́.\n\nы hat im Deutschen keine Entsprechung: Sag i und zieh die Zunge zurück. Ein gewöhnliches russisches Wort beginnt nie mit ы: мы (wir), вы (ihr, Sie), сыр (Käse)."
+          "en": "ж is like the s in pleasure, but said with the tongue pulled back, ш is sh, also with the tongue pulled back, щ is a long soft sh, ч is ch as in cheese, ц is ts as in cats. ж, ш and ц are always hard: е after them does not soften them. After them, a stressed е sounds like э and an е before the stress like ы: жена́ is said жына́.\n\nы has no English match: say ee, then pull your tongue back. It never starts an ordinary Russian word: мы (we), вы (you), сыр (cheese).",
+          "de": "ж ist das stimmhafte sch wie in Garage, aber mit zurückgezogener Zunge, ш ist ein hartes sch, ebenfalls mit zurückgezogener Zunge, щ ist ein langes, weiches sch, ч ist tsch wie in Matsch, aber weicher, ц ist z wie in Zeit. ж, ш und ц sind immer hart: е danach macht sie nicht weich. Nach ihnen klingt ein betontes е wie э, ein е vor der Betonung wie ы: жена́ spricht man wie жына́.\n\nы hat im Deutschen keine Entsprechung: Sag i und zieh die Zunge zurück. Ein gewöhnliches russisches Wort beginnt nie mit ы: мы (wir), вы (ihr, Sie), сыр (Käse)."
          },
          "examples": [
           {
@@ -900,7 +900,7 @@
         {
          "body": {
           "en": "Most Russian consonants come in pairs: hard and soft. A soft consonant is said with the middle of the tongue raised, as if a short y were about to follow. Most consonants are soft before я, ё, ю, е, и and ь and hard elsewhere; a few are always hard or always soft (more on this next).\n\nHard or soft can change the word: брат (brother) and брать (to take), у́гол (corner) and у́голь (coal).",
-          "de": "Die meisten russischen Konsonanten gibt es paarweise: hart und weich. Einen weichen Konsonanten spricht man mit zum harten Gaumen angehobener Zungenmitte, als folgte gleich ein kurzes j. Die meisten Konsonanten sind vor я, ё, ю, е, и und ь weich und sonst hart; einige sind immer hart oder immer weich (mehr dazu gleich).\n\nOb ein Konsonant hart oder weich ist, kann Wörter unterscheiden: брат (Bruder) und брать (nehmen), у́гол (Ecke) und у́голь (Kohle)."
+          "de": "Die meisten russischen Konsonanten gibt es paarweise: hart und weich. Bei einem weichen Konsonanten hebst du die Zungenmitte zum harten Gaumen, als folgte gleich ein kurzes j. Die meisten Konsonanten sind vor я, ё, ю, е, и und ь weich und sonst hart; einige sind immer hart oder immer weich (mehr dazu gleich).\n\nOb ein Konsonant hart oder weich ist, kann Wörter unterscheiden: брат (Bruder) und брать (nehmen), у́гол (Ecke) und у́голь (Kohle)."
          },
          "examples": [
           {
@@ -1167,7 +1167,7 @@
         {
          "body": {
           "en": "Only the stressed vowel is said fully; и, у and ы keep their sound, only shorter. Right before the stress, an unstressed о sounds like a short а: вода́ is said вада́, молоко́ is said малако́. This is the most important reading rule of Russian. In the other unstressed places (two or more syllables before the stress, and after it), о and а are even weaker, like the a in about: the first а of малако́, the end of мя́со. хорошо́ shows both: it is said харашо́, with the first а weaker than the second. At the start of a word, though, they sound like a short а: огуре́ц (cucumber) is said агуре́ц.\n\nBefore the stress, unstressed е and я sound close to a short и: сестра́ (sister) is said систра́, язы́к (language) йизы́к. At the end of a word, unstressed я is as weak as the a in about: the end of тётя.",
-          "de": "Nur der betonte Vokal wird voll gesprochen; и, у und ы behalten ihren Klang und werden nur kürzer. Direkt vor der Betonung klingt ein unbetontes о wie ein kurzes а: вода́ spricht man вада́, молоко́ spricht man малако́. Das ist die wichtigste Leseregel des Russischen. An den übrigen unbetonten Stellen (zwei oder mehr Silben vor der Betonung und nach ihr) klingen о und а noch schwächer, etwa wie das e in bitte: das erste а in малако́, das Ende von мя́со. хорошо́ zeigt beides: Man spricht es харашо́, das erste а schwächer als das zweite. Am Wortanfang klingen sie dagegen wie ein kurzes а: огуре́ц (Gurke) spricht man агуре́ц.\n\nVor der Betonung klingen unbetontes е und я fast wie ein kurzes и: сестра́ (Schwester) spricht man систра́, язы́к (Sprache) йизы́к. Am Wortende ist ein unbetontes я ebenso schwach wie das e in bitte: das Ende von тётя."
+          "de": "Nur der betonte Vokal wird voll gesprochen; и, у und ы behalten ihren Klang und werden nur kürzer. Direkt vor der Betonung klingt ein unbetontes о wie ein kurzes а: вода́ spricht man вада́, молоко́ spricht man малако́. Das ist die wichtigste Leseregel des Russischen. An den übrigen unbetonten Stellen (zwei oder mehr Silben vor der Betonung und nach ihr) klingen о und а noch schwächer, etwa wie das e in bitte: das erste а in малако́, das Ende von мя́со. хорошо́ zeigt beides: Man spricht es харашо́, wobei das erste а schwächer klingt als das zweite. Am Wortanfang klingen sie dagegen wie ein kurzes а: огуре́ц (Gurke) spricht man агуре́ц.\n\nVor der Betonung klingen unbetontes е und я fast wie ein kurzes и: сестра́ (Schwester) spricht man систра́, язы́к (Sprache) йизы́к. Am Wortende ist ein unbetontes я ebenso schwach wie das e in bitte: das Ende von тётя."
          },
          "examples": [
           {
@@ -1348,7 +1348,7 @@
       {
        "id": "exceptions",
        "title": {
-        "en": "A few spellings to know",
+        "en": "A few reading exceptions",
         "de": "Ausnahmen beim Lesen"
        },
        "pages": [
@@ -1471,8 +1471,8 @@
        "pages": [
         {
          "body": {
-          "en": "Russian has two words for you. ты is for family, friends and children; вы is for everyone else, and for more than one person. The greeting follows it: Приве́т! to someone you call ты (and to a group of friends), Здра́вствуйте! to someone you call вы. Goodbye: Пока́! only to someone you call ты; До свида́ния! is neutral and works with everyone. до has no stress of its own: До свида́ния is said да свида́ния.",
-          "de": "Wie das Deutsche unterscheidet das Russische zwischen vertrauter und höflicher Anrede. ты entspricht dem „du“ (für Familie, Freunde und Kinder). вы entspricht dem „Sie“ und außerdem dem „ihr“, wenn du mehrere Personen ansprichst. Danach richtet sich auch der Gruß: Приве́т! sagst du zu allen, die du duzt (auch zu mehreren Freunden), Здра́вствуйте! zu allen, die du siezt. Beim Abschied: Пока́! nur zu allen, die du duzt; До свида́ния! ist neutral und passt immer. до ist unbetont: До свида́ния spricht man да свида́ния."
+          "en": "Russian has two words for you. ты is for family, friends and children; вы is for everyone else, and for more than one person. The greeting follows it: Приве́т! to someone you call ты (and to a group of friends), Здра́вствуйте! to someone you call вы. Goodbye: Пока́! only to people you call ты (also to a group of friends); До свида́ния! is neutral and works with everyone. до has no stress of its own: До свида́ния is said да свида́ния.",
+          "de": "Wie das Deutsche unterscheidet das Russische zwischen vertrauter und höflicher Anrede. ты entspricht dem „du“ (für Familie, Freunde und Kinder). вы entspricht dem „Sie“ und außerdem dem „ihr“, wenn du mehrere Personen ansprichst. Danach richtet sich auch der Gruß: Приве́т! sagst du zu allen, die du duzt (auch zu mehreren Freunden), Здра́вствуйте! zu allen, die du siezt. Beim Abschied sagst du Пока́! nur zu Leuten, die du duzt (auch zu mehreren Freunden); До свида́ния! ist neutral und passt immer. до ist unbetont: До свида́ния spricht man да свида́ния."
          },
          "examples": [
           {
@@ -1587,7 +1587,7 @@
         {
          "body": {
           "en": "These few phrases go a long way. Меня́ зову́т … (literally: they call me …) is how you say your name. Пожа́луйста (please): the й is not said, пажа́луста; in quick speech often пажа́лста. Как дела́? is for people you know, and it expects a real answer; it is not a greeting for strangers.",
-          "de": "Mit diesen wenigen Wendungen kommst du schon weit. Mit Меня́ зову́т … (wörtlich: man nennt mich …) sagst du, wie du heißt. Пожа́луйста (bitte): Das й spricht man nicht, пажа́луста; schnell gesprochen oft пажа́лста. Как дела́? fragst du Bekannte, und du bekommst eine echte Antwort; als Gruß zu Fremden passt es nicht."
+          "de": "Mit diesen wenigen Wendungen kommst du schon weit. Mit Меня́ зову́т … (wörtlich: man nennt mich …) sagst du, wie du heißt. Пожа́луйста (bitte): Das й spricht man nicht, пажа́луста; schnell gesprochen oft пажа́лста. Как дела́? fragst du Bekannte, und man erwartet darauf eine echte Antwort; zur Begrüßung von Fremden passt es nicht."
          },
          "examples": [
           {
@@ -1808,7 +1808,7 @@
       "body": "— Вы живёте здесь, в Москве?\n— Да, мы живём здесь. А вы откуда?\n— Я не из Москвы, я из Петербурга. Извините, где здесь туалет?\n— Там.\n— Спасибо!",
       "reading": "— Вы живёте здесь, в Москве́?\n— Да, мы живём здесь. А вы отку́да?\n— Я не из Москвы́, я из Петербу́рга. Извини́те, где здесь туале́т?\n— Там.\n— Спаси́бо!",
       "translation": {
-       "en": "“Do you live here, in Moscow?”\n“Yes, we live here. And where are you from?”\n“I'm not from Moscow, I'm from St Petersburg. Excuse me, where is the toilet here?”\n“Over there.”\n“Thank you!”",
+       "en": "“Do you live here, in Moscow?”\n“Yes, we live here. And where are you from?”\n“I'm not from Moscow, I'm from St Petersburg. Excuse me, where's the toilet around here?”\n“Over there.”\n“Thank you!”",
        "de": "„Wohnen Sie hier in Moskau?“\n„Ja, wir wohnen hier. Und woher kommen Sie?“\n„Ich komme nicht aus Moskau, sondern aus Sankt Petersburg. Entschuldigung, wo ist hier die Toilette?“\n„Da drüben.“\n„Danke!“"
       }
      }
@@ -1825,7 +1825,6 @@
       "thinking"
      ],
      "grammar": [
-      "ru-grammar:a1-possessives",
       "ru-grammar:a1-modal",
       "ru-grammar:a1-conjunctions"
      ],
@@ -1836,7 +1835,7 @@
       "reading": "— Что ты де́лаешь?\n— Я рабо́таю.\n— А где ты рабо́таешь?\n— До́ма. А ты?\n— Я сейча́с не рабо́таю. Могу́ помо́чь. Хо́чешь?\n— Да, спаси́бо!",
       "translation": {
        "en": "“What are you doing?”\n“I'm working.”\n“And where do you work?”\n“At home. And you?”\n“I'm not working right now. I can help. Do you want me to?”\n“Yes, thank you!”",
-       "de": "„Was machst du?“\n„Ich arbeite.“\n„Und wo arbeitest du?“\n„Zu Hause. Und du?“\n„Ich arbeite gerade nicht. Ich kann dir helfen. Willst du?“\n„Ja, danke!“"
+       "de": "„Was machst du?“\n„Ich arbeite.“\n„Und wo arbeitest du?“\n„Zu Hause. Und du?“\n„Ich arbeite gerade nicht. Ich kann dir helfen. Soll ich?“\n„Ja, danke!“"
       }
      }
     },
@@ -1891,7 +1890,7 @@
       "reading": "— Что бу́дете: чай и́ли ко́фе?\n— Ко́фе с молоко́м, пожа́луйста.\n— А вы?\n— Мне чай, пожа́луйста.\n— Пожа́луйста.\n— Спаси́бо! Вку́сно!\n— Мо́жно счёт?",
       "translation": {
        "en": "“What will you have: tea or coffee?”\n“Coffee with milk, please.”\n“And you?”\n“Tea for me, please.”\n“Here you are.”\n“Thank you! Delicious!”\n“Can we have the bill?”",
-       "de": "„Was darf es sein: Tee oder Kaffee?“\n„Kaffee mit Milch, bitte.“\n„Und Sie?“\n„Für mich einen Tee, bitte.“\n„Bitte schön.“\n„Danke! Lecker!“\n„Die Rechnung, bitte!“"
+       "de": "„Was darf es sein: Tee oder Kaffee?“\n„Kaffee mit Milch, bitte.“\n„Und Sie?“\n„Für mich einen Tee, bitte.“\n„Bitte schön.“\n„Danke! Lecker!“\n„Können wir bitte die Rechnung haben?“"
       }
      }
     },
@@ -1907,6 +1906,7 @@
       "travel"
      ],
      "grammar": [
+      "ru-grammar:a1-possessives",
       "ru-grammar:a1-acc-direction",
       "ru-grammar:a1-here-there",
       "ru-grammar:a1-adjectives"
@@ -1917,7 +1917,7 @@
       "body": "— Извините, где здесь аптека?\n— Аптека? Там, у гостиницы.\n— А супермаркет здесь есть?\n— Есть, тоже у гостиницы.\n— Спасибо! А такси?\n— Такси только там. Идите туда.",
       "reading": "— Извини́те, где здесь апте́ка?\n— Апте́ка? Там, у гости́ницы.\n— А суперма́ркет здесь есть?\n— Есть, то́же у гости́ницы.\n— Спаси́бо! А такси́?\n— Такси́ то́лько там. Иди́те туда́.",
       "translation": {
-       "en": "“Excuse me, where is the chemist's here?”\n“The chemist's? Over there, by the hotel.”\n“And is there a supermarket here?”\n“Yes, also by the hotel.”\n“Thank you! And taxis?”\n“Taxis are only over there. Go that way.”",
+       "en": "“Excuse me, where's the chemist's around here?”\n“The chemist's? Over there, by the hotel.”\n“And is there a supermarket here?”\n“Yes, also by the hotel.”\n“Thank you! And taxis?”\n“Taxis are only over there. Go that way.”",
        "de": "„Entschuldigung, wo ist hier die Apotheke?“\n„Die Apotheke? Dort, beim Hotel.“\n„Und gibt es hier einen Supermarkt?“\n„Ja, auch beim Hotel.“\n„Danke! Und Taxis?“\n„Taxis gibt es nur dort. Gehen Sie dorthin.“"
       }
      }
@@ -2045,7 +2045,7 @@
         {
          "body": {
           "en": "Russian counts the ground floor as the first floor (пе́рвый эта́ж): на тре́тьем этаже́ is on the second floor in British English and on the third floor in American English.",
-          "de": "Im Russischen zählt das Erdgeschoss schon als erster Stock (пе́рвый эта́ж). Die Zahl ist also immer um eins höher: на тре́тьем этаже́ bedeutet „im zweiten Stock“."
+          "de": "Im Russischen zählt das Erdgeschoss schon als erster Stock (пе́рвый эта́ж). Die russische Zahl ist also immer um eins höher als die deutsche: на тре́тьем этаже́ bedeutet „im zweiten Stock“."
          },
          "examples": [
           {
@@ -2107,8 +2107,8 @@
       "money"
      ],
      "grammar": [
-      "ru-grammar:a2-quantity",
-      "ru-grammar:a2-gen-plural"
+      "ru-grammar:a2-gen-plural",
+      "ru-grammar:a2-quantity"
      ],
      "text": {
       "title": "Сколько стоит?",
@@ -2201,6 +2201,7 @@
      ],
      "grammar": [
       "ru-grammar:a2-time-expr",
+      "ru-grammar:a2-pronoun-cases",
       "ru-grammar:a2-dative-feel",
       "ru-grammar:a2-adj-cases"
      ],
@@ -2219,7 +2220,7 @@
      "id": "a2-big-numbers",
      "title": {
       "en": "Numbers and dates",
-      "de": "Zahlen und Datum"
+      "de": "Zahlen und Datumsangaben"
      },
      "topics": [
       "numbers",
@@ -2249,8 +2250,7 @@
       "food"
      ],
      "grammar": [
-      "ru-grammar:a2-gen-prepositions",
-      "ru-grammar:a2-pronoun-cases"
+      "ru-grammar:a2-gen-prepositions"
      ],
      "text": {
       "title": "Что на ужин?",
@@ -2322,16 +2322,16 @@
        "pages": [
         {
          "body": {
-          "en": "Russian has two words for blue: си́ний is dark blue, голубо́й is light blue, the colour of the sky. For Russians they are two different colours, like red and pink.",
-          "de": "Im Russischen gibt es zwei Wörter für Blau: си́ний ist dunkelblau, голубо́й ist hellblau, wie der Himmel. Für Russen sind das zwei verschiedene Farben, wie Rot und Rosa."
+          "en": "Russian has two words for blue: си́ний is blue, a full, strong blue; голубо́й is light blue, the colour of the sky. For Russians they are two different colours, like red and pink.",
+          "de": "Im Russischen gibt es zwei Wörter für Blau: си́ний ist ein kräftiges, sattes Blau, голубо́й ist hellblau, wie der Himmel. Für Russen sind das zwei verschiedene Farben, wie Rot und Rosa."
          },
          "examples": [
           {
            "text": "синяя куртка",
            "reading": "си́няя ку́ртка",
            "translation": {
-            "en": "a dark blue jacket",
-            "de": "eine dunkelblaue Jacke"
+            "en": "a blue jacket",
+            "de": "eine blaue Jacke"
            }
           },
           {
@@ -2359,7 +2359,6 @@
       "position"
      ],
      "grammar": [
-      "ru-grammar:a2-idti-hodit",
       "ru-grammar:a2-po",
       "ru-grammar:a2-instr-place"
      ],
@@ -2386,6 +2385,7 @@
       "movement"
      ],
      "grammar": [
+      "ru-grammar:a2-idti-hodit",
       "ru-grammar:a2-ehat-ezdit",
       "ru-grammar:a2-motion-prefixes"
      ],
@@ -2420,7 +2420,7 @@
       "reading": "— Что у вас боли́т?\n— Голова́ и нога́.\n— Покажи́те, пожа́луйста, но́гу. Так… Ничего́ стра́шного. Рабо́тать мо́жно, но мно́го ходи́ть нельзя́.\n— Спаси́бо!",
       "translation": {
        "en": "“Where does it hurt?”\n“My head and my leg.”\n“Show me your leg, please. Right… It's nothing serious. You can work, but you mustn't walk a lot.”\n“Thank you!”",
-       "de": "„Was tut Ihnen weh?“\n„Der Kopf und das Bein.“\n„Zeigen Sie mir bitte das Bein. So … Das ist nichts Schlimmes. Sie dürfen arbeiten, aber nicht viel zu Fuß gehen.“\n„Danke!“"
+       "de": "„Was tut Ihnen weh?“\n„Der Kopf und das Bein.“\n„Zeigen Sie mir bitte das Bein. So … Das ist nichts Schlimmes. Sie dürfen arbeiten, aber nicht viel laufen.“\n„Danke!“"
       }
      },
      "notes": [
@@ -2434,7 +2434,7 @@
         {
          "body": {
           "en": "Two verbs look the same. The first, боле́ть (я боле́ю, он боле́ет), means “to be ill”. The second, боле́ть (боли́т, боля́т), means “to hurt”; it is used only in the third person, with the thing that hurts as the subject: У меня́ боли́т голова́.",
-          "de": "Zwei Verben sehen gleich aus. Das erste, боле́ть (я боле́ю, он боле́ет), heißt „krank sein“. Das zweite, боле́ть (боли́т, боля́т), heißt „wehtun“. Es steht nur in der 3. Person, und das Subjekt ist der Körperteil, der wehtut – wie im Deutschen: У меня́ боли́т голова́. – Mir tut der Kopf weh."
+          "de": "Zwei Verben sehen gleich aus. Das erste, боле́ть (я боле́ю, он боле́ет), heißt „krank sein“. Das zweite, боле́ть (боли́т, боля́т), heißt „wehtun“. Es steht nur in der 3. Person, und das Subjekt ist der Körperteil, der wehtut – wie im Deutschen: У меня́ боли́т голова́ („Mir tut der Kopf weh“)."
          },
          "examples": [
           {
@@ -2537,8 +2537,8 @@
       "ru-grammar:a2-superlative"
      ],
      "text": {
-      "title": "Выходные",
-      "titleReading": "Выходны́е",
+      "title": "Суббота и воскресенье",
+      "titleReading": "Суббо́та и воскресе́нье",
       "body": "В субботу мы с другом ходили в кино. Это был самый интересный фильм в этом году! В воскресенье я гулял в парке и слушал музыку. А вечером мы играли в футбол. Футбол — мой любимый вид спорта.",
       "reading": "В суббо́ту мы с дру́гом ходи́ли в кино́. Э́то был са́мый интере́сный фильм в э́том году́! В воскресе́нье я гуля́л в па́рке и слу́шал му́зыку. А ве́чером мы игра́ли в футбо́л. Футбо́л — мой люби́мый вид спо́рта.",
       "translation": {
@@ -2576,14 +2576,14 @@
       {
        "id": "teens",
        "title": {
-        "en": "Numbers 13–19 and hundreds",
-        "de": "Zahlen 13–19 und Hunderter"
+        "en": "Saying the numbers (review)",
+        "de": "Zahlen aussprechen (Wiederholung)"
        },
        "pages": [
         {
          "body": {
-          "en": "In the numbers from оди́ннадцать to девятна́дцать the д is not pronounced: трина́дцать is said трина́цать, четы́рнадцать is said четы́рнацать. In два́дцать and три́дцать, дц sounds like a long ц: три́дцать is said три́ццать. The hundreds from пятьсо́т to девятьсо́т are stressed on the last syllable: шестьсо́т, семьсо́т, восемьсо́т; compare две́сти, три́ста, четы́реста.",
-          "de": "In den Zahlen von оди́ннадцать bis девятна́дцать wird das д nicht ausgesprochen: трина́дцать klingt wie трина́цать, четы́рнадцать wie четы́рнацать. In два́дцать und три́дцать klingt дц wie ein langes ц: три́дцать klingt wie три́ццать. Die Hunderter von пятьсо́т bis девятьсо́т werden auf der letzten Silbe betont: шестьсо́т, семьсо́т, восемьсо́т. Vergleiche dagegen две́сти, три́ста, четы́реста."
+          "en": "As a reminder: in the numbers from оди́ннадцать to девятна́дцать the д is not pronounced: трина́дцать is said трина́цать, четы́рнадцать is said четы́рнацать. In два́дцать and три́дцать, дц sounds like a long ц: три́дцать is said три́ццать. The hundreds from пятьсо́т to девятьсо́т are stressed on the last syllable: шестьсо́т, семьсо́т, восемьсо́т; compare две́сти, три́ста, четы́реста.",
+          "de": "Zur Wiederholung: In den Zahlen von оди́ннадцать bis девятна́дцать wird das д nicht ausgesprochen: трина́дцать klingt wie трина́цать, четы́рнадцать wie четы́рнацать. In два́дцать und три́дцать klingt дц wie ein langes ц: три́дцать klingt wie три́ццать. Die Hunderter von пятьсо́т bis девятьсо́т werden auf der letzten Silbe betont: шестьсо́т, семьсо́т, восемьсо́т. Vergleiche dagegen две́сти, три́ста, четы́реста."
          },
          "examples": [
           {
