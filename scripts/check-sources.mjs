@@ -77,6 +77,7 @@ export const PROJECT_PACKS = [
 	'ja-lemma',
 	'zh-course',
 	'ja-course',
+	'ru-course',
 	'qinqin',
 	'qinqin-extras'
 ];

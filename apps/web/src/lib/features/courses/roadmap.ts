@@ -162,8 +162,12 @@ export function roadmap(course: Course, state: CourseState, language = 'en'): Ro
 		return {
 			id: s.id,
 			title,
-			// A section named after its level ("≈ N5") says it once, not "≈ N5 · ≈ N5".
-			levelName: s.levelName !== null && s.levelName.trim() !== title.trim() ? s.levelName : null,
+			// A section named after its level ("≈ N5") says it once, not "≈ N5 · ≈ N5"; so does one named after an
+			// estimate of it ("≈ A1" for the level A1, #725).
+			levelName:
+				s.levelName !== null && ![title.trim(), title.trim().replace(/^≈\s*/u, '')].includes(s.levelName.trim())
+					? s.levelName
+					: null,
 			status: ss.status,
 			examPassed: ss.examPassed,
 			exam:

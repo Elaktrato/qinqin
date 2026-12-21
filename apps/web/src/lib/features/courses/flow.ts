@@ -202,6 +202,20 @@ function infos(keys: readonly string[], info: ReadonlyMap<string, WordInfo>): Wo
 }
 
 /**
+ * grammarIn: the grammar lesson to show in the interface language `ui` (#725): the same lesson of that language's pack
+ * when the course names one (`in`) and it is installed, else the lesson as the course names it.
+ */
+export function grammarIn(
+	lesson: { point: string; available: boolean; in?: Readonly<Record<string, { point: string; available: boolean }>> },
+	ui: string
+): { point: string; available: boolean } {
+	const alt = lesson.in?.[ui] ?? lesson.in?.[ui.split('-')[0]];
+	return alt?.available
+		? { point: alt.point, available: true }
+		: { point: lesson.point, available: lesson.available };
+}
+
+/**
  * buildLessonFlow: the steps of one lesson of a unit; null for a unit the course does not have. No steps: nothing to
  * practise (a practice, listening or speaking lesson without words, a listening lesson without a voice).
  */
@@ -237,7 +251,7 @@ export function buildLessonFlow(input: FlowInput & { unit: string; lesson: FlowL
 			return { ...none, steps };
 		}
 		case 'grammar':
-			return { ...none, steps: [{ kind: 'grammar', point: lesson.point, available: lesson.available }] };
+			return { ...none, steps: [{ kind: 'grammar', ...grammarIn(lesson, input.uiLanguage ?? 'en') }] };
 		case 'note': {
 			// The pages, the set-up choice, then the quick checks (in the learner's script; `say` is only spoken, as
 			// written); a check to hear needs a voice.

@@ -1,0 +1,11 @@
+{
+  "entries": [
+    {"written": "я", "kind": "word", "readings": [{"type": "stress", "value": "я"}], "glosses": ["I"]},
+    {"written": "не", "kind": "word", "readings": [{"type": "stress", "value": "не"}], "glosses": ["not"]},
+    {"written": "привет", "kind": "word", "readings": [{"type": "stress", "value": "приве́т"}], "glosses": ["hi"]},
+    {"written": "спасибо", "kind": "word", "readings": [{"type": "stress", "value": "спаси́бо"}], "glosses": ["thank you"]},
+    {"written": "здравствуйте", "kind": "word", "readings": [{"type": "stress", "value": "здра́вствуйте"}], "glosses": ["hello"]},
+    {"written": "пока", "kind": "word", "readings": [{"type": "stress", "value": "пока́"}], "glosses": ["bye"]},
+    {"written": "извините", "kind": "word", "readings": [{"type": "stress", "value": "извини́те"}], "glosses": ["excuse me"]}
+  ]
+}

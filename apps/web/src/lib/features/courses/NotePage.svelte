@@ -1,10 +1,12 @@
 <script lang="ts">
 	// A page of a note lesson (explanations of the start section): the note's title, the page's text in the interface
 	// language (paragraphs split by a blank line) and its examples in the course's language, each with its reading
-	// (through the learner's romanisation setting), its bopomofo, its translation and a button to hear it. The course's
+	// (through the learner's romanisation setting; Russian stress drawn in the word, #725), its bopomofo, its translation and a button to hear it. The course's
 	// Chinese is shown in the learner's script unless the page compares the scripts (`asWritten`). A note's last page
 	// says when its checks to hear are left out for want of a voice, and where to get one (#570).
 	import PlayButton from '#lib/components/PlayButton.svelte';
+	import StressedText from '#lib/components/StressedText.svelte';
+	import { hasInWordReadings } from '#lib/languages/profiles.ts';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
 	import { readingLang, studyLang } from '#lib/i18n/lang.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
@@ -39,6 +41,9 @@
 	const shown = (text: string) => (page.asWritten ? text : convert(text));
 	// A Taiwan learner sees each line's Taiwan reading and hears a Taiwan voice (#567, #568).
 	const taiwan = $derived(taiwanFirst(language, scriptVariant(convert), roman.prefs));
+	// A language that writes its reading in the word (Russian stress, #725): the example's reading is its text with
+	// stress marks, drawn over the text rather than as a line of its own.
+	const inWord = $derived(hasInWordReadings(language));
 	// The body in the learner's script unless the page compares the scripts (Japanese text stays as written).
 	const paragraphs = $derived(
 		uiText(page.body, ui, shown)
@@ -55,11 +60,13 @@
 	{#if page.examples.length > 0}
 		<ul class="examples">
 			{#each page.examples as e, i (i)}
-				{@const reading = roman.text(pinyinOf(e, taiwan), language)}
+				{@const reading = inWord ? '' : roman.text(pinyinOf(e, taiwan), language)}
 				{@const bopomofo = roman.text(e.bopomofo, language)}
 				<li>
 					<div class="line">
-						<span class="text" {lang}>{shown(e.text)}</span>
+						<span class="text" {lang}>
+							{#if inWord}<StressedText text={e.text} stressed={e.reading} />{:else}{shown(e.text)}{/if}
+						</span>
 						<PlayButton
 							clips={[]}
 							speakText={e.text}
