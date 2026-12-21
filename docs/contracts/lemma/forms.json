@@ -1,0 +1,846 @@
+{
+ "version": 1,
+ "rule": "lemma/forms",
+ "_doc": "Form index packs (README.md, \"Form index packs\"). limits: the numbers a reader of forms-tsv enforces. keys: the key a form is stored and looked up by (NFC, lower case, then the language's folding). labels: the words a form's grammemes are named by. parse: whole forms-tsv files (language ru) a reader accepts (rows: the lines read) or refuses (error: the whole file). index: one forms-tsv file of a live pack of language ru, a lexicon (written form, entry key when two words share it, parts of speech of its one sense, one gloss) and lookups: Lookup(language, text, offset) must give exactly these results in this order (the entry by its term and gloss, and the reasons).",
+ "language": "ru",
+ "limits": {
+  "maxFileBytes": 536870912,
+  "maxLineBytes": 1024,
+  "maxRows": 8000000,
+  "maxLemmas": 1000000,
+  "maxTagSets": 4096,
+  "maxFormRunes": 48,
+  "maxStressedRunes": 96,
+  "maxPosRunes": 32,
+  "maxTags": 16,
+  "maxTagRunes": 16,
+  "maxLemmasPerKey": 16,
+  "maxReasonLabels": 3
+ },
+ "keys": [
+  {
+   "language": "ru",
+   "text": "Ещё",
+   "key": "еще"
+  },
+  {
+   "language": "ru",
+   "text": "молоко́",
+   "key": "молоко"
+  },
+  {
+   "language": "ru",
+   "text": "СТАЛИ",
+   "key": "стали"
+  },
+  {
+   "language": "ru",
+   "text": "ёж",
+   "key": "еж"
+  },
+  {
+   "language": "de",
+   "text": "Häuser",
+   "key": "häuser"
+  }
+ ],
+ "labels": [
+  {
+   "tags": [
+    "NOUN",
+    "inan",
+    "plur",
+    "ablt"
+   ],
+   "label": "instrumental plural"
+  },
+  {
+   "tags": [
+    "VERB",
+    "perf",
+    "intr",
+    "femn",
+    "sing",
+    "past",
+    "indc"
+   ],
+   "label": "past feminine singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "impf",
+    "tran",
+    "sing",
+    "3per",
+    "pres",
+    "indc"
+   ],
+   "label": "present 3rd person singular"
+  },
+  {
+   "tags": [
+    "VERB",
+    "plur",
+    "impr",
+    "excl"
+   ],
+   "label": "imperative plural"
+  },
+  {
+   "tags": [
+    "ADJF",
+    "Qual",
+    "masc",
+    "sing",
+    "gent"
+   ],
+   "label": "genitive masculine singular"
+  },
+  {
+   "tags": [
+    "ADJS",
+    "femn",
+    "sing"
+   ],
+   "label": "short form feminine singular"
+  },
+  {
+   "tags": [
+    "PRTF",
+    "perf",
+    "past",
+    "pssv",
+    "femn",
+    "sing",
+    "nomn"
+   ],
+   "label": "participle past passive nominative feminine singular"
+  },
+  {
+   "tags": [
+    "GRND",
+    "perf",
+    "past"
+   ],
+   "label": "adverbial participle past"
+  },
+  {
+   "tags": [
+    "COMP",
+    "Qual"
+   ],
+   "label": "comparative"
+  },
+  {
+   "tags": [
+    "INFN",
+    "perf"
+   ],
+   "label": "infinitive"
+  },
+  {
+   "tags": [
+    "ADVB"
+   ],
+   "label": "inflected form"
+  },
+  {
+   "tags": [],
+   "label": "inflected form"
+  }
+ ],
+ "parse": [
+  {
+   "name": "four fields",
+   "file": "книги\tкнига\tnoun\tNOUN,sing,gent\n",
+   "rows": 1
+  },
+  {
+   "name": "five fields: the stressed form",
+   "file": "книги\tкнига\tnoun\tNOUN,sing,gent\tкни́ги\n",
+   "rows": 1
+  },
+  {
+   "name": "no grammemes",
+   "file": "ещё\tещё\tother\t\n",
+   "rows": 1
+  },
+  {
+   "name": "an empty file",
+   "file": "",
+   "rows": 0
+  },
+  {
+   "name": "a hyphenated word",
+   "file": "из-за\tиз-за\tother\tPREP\n",
+   "rows": 1
+  },
+  {
+   "name": "three fields",
+   "file": "книги\tкнига\tnoun\n",
+   "error": true
+  },
+  {
+   "name": "six fields",
+   "file": "книги\tкнига\tnoun\tNOUN\tкни́ги\tx\n",
+   "error": true
+  },
+  {
+   "name": "no newline at the end",
+   "file": "книги\tкнига\tnoun\tNOUN",
+   "error": true
+  },
+  {
+   "name": "a carriage return",
+   "file": "книги\tкнига\tnoun\tNOUN\r\n",
+   "error": true
+  },
+  {
+   "name": "an empty line",
+   "file": "книги\tкнига\tnoun\tNOUN\n\n",
+   "error": true
+  },
+  {
+   "name": "an empty form",
+   "file": "\tкнига\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a space in a form",
+   "file": "по дому\tдом\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a hyphen at the start",
+   "file": "-то\tто\tother\tPRCL\n",
+   "error": true
+  },
+  {
+   "name": "a stress mark in the form",
+   "file": "кни́ги\tкнига\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a stress mark in the lemma",
+   "file": "книги\tкни́га\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a stressed form that is another word",
+   "file": "книги\tкнига\tnoun\tNOUN\tкни́га\n",
+   "error": true
+  },
+  {
+   "name": "an empty stressed form",
+   "file": "книги\tкнига\tnoun\tNOUN\t\n",
+   "error": true
+  },
+  {
+   "name": "a form not in NFC",
+   "file": "ёж\tёж\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a part of speech in capitals",
+   "file": "книги\tкнига\tNOUN\tsing\n",
+   "error": true
+  },
+  {
+   "name": "an empty part of speech",
+   "file": "книги\tкнига\t\tsing\n",
+   "error": true
+  },
+  {
+   "name": "a grammeme twice",
+   "file": "книги\tкнига\tnoun\tsing,sing\n",
+   "error": true
+  },
+  {
+   "name": "an empty grammeme",
+   "file": "книги\tкнига\tnoun\tsing,,gent\n",
+   "error": true
+  },
+  {
+   "name": "a grammeme with another character",
+   "file": "книги\tкнига\tnoun\tsing gent\n",
+   "error": true
+  },
+  {
+   "name": "seventeen grammemes",
+   "file": "книги\tкнига\tnoun\tg0,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,g11,g12,g13,g14,g15,g16\n",
+   "error": true
+  },
+  {
+   "name": "a grammeme of seventeen characters",
+   "file": "книги\tкнига\tnoun\taaaaaaaaaaaaaaaaa\n",
+   "error": true
+  },
+  {
+   "name": "a form of 49 code points",
+   "file": "ааааааааааааааааааааааааааааааааааааааааааааааааа\tкнига\tnoun\tNOUN\n",
+   "error": true
+  },
+  {
+   "name": "a line over 1,024 bytes",
+   "file": "аааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааааа\tа\tnoun\tNOUN\n",
+   "error": true
+  }
+ ],
+ "index": "книга\tкнига\tnoun\tNOUN,sing,nomn\tкни́га\nкниги\tкнига\tnoun\tNOUN,sing,gent\tкни́ги\nкниги\tкнига\tnoun\tNOUN,plur,nomn\tкни́ги\nкнигами\tкнига\tnoun\tNOUN,plur,ablt\tкни́гами\nпошла\tпойти\tverb\tVERB,perf,intr,femn,sing,past,indc\tпошла́\nпошёл\tпойти\tverb\tVERB,perf,intr,masc,sing,past,indc\nлучше\tхороший\tadjective\tCOMP,Qual\tлу́чше\nдетей\tребёнок\tnoun\tNOUN,plur,gent\tдете́й\nдетей\tребёнок\tnoun\tNOUN,plur,accs\tдете́й\nсталь\tсталь\tnoun\tNOUN,sing,nomn\nстали\tсталь\tnoun\tNOUN,sing,gent\nстали\tсталь\tnoun\tNOUN,sing,datv\nстали\tсталь\tnoun\tNOUN,sing,loct\nстали\tсталь\tnoun\tNOUN,plur,nomn\nстали\tсталь\tnoun\tNOUN,plur,accs\nстали\tстать\tverb\tVERB,perf,intr,plur,past,indc\tста́ли\nстать\tстать\tverb\tINFN,perf,intr\nстати\tстать\tnoun\tNOUN,sing,gent\tста́ти\nещё\tещё\tother\tADVB\nвсе\tвесь\tother\tADJF,plur,nomn\nвсё\tвесь\tother\tADJF,neut,sing,nomn\nвсё\tвсё\tother\tNPRO,neut,sing,nomn\nдома\tдом\tnoun\tNOUN,sing,gent\tдо́ма\nМосквы\tМосква\tnoun\tNOUN,Geox,sing,gent\tМосквы́\nлим\tкоаа\tother\tADVB\nлим\tкоаб\tother\tADVB\nлим\tкоав\tother\tADVB\nлим\tкоаг\tother\tADVB\nлим\tкоад\tother\tADVB\nлим\tкоае\tother\tADVB\nлим\tкоба\tother\tADVB\nлим\tкобб\tother\tADVB\nлим\tкобв\tother\tADVB\nлим\tкобг\tother\tADVB\nлим\tкобд\tother\tADVB\nлим\tкобе\tother\tADVB\nлим\tкова\tother\tADVB\nлим\tковб\tother\tADVB\nлим\tковв\tother\tADVB\nлим\tковг\tother\tADVB\nлим\tковд\tother\tADVB\nлим\tкове\tother\tADVB\n",
+ "lexicon": [
+  {
+   "written": "книга",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "book"
+  },
+  {
+   "written": "пойти",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to go"
+  },
+  {
+   "written": "хороший",
+   "pos": [
+    "adjective"
+   ],
+   "gloss": "good"
+  },
+  {
+   "written": "ребёнок",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "child"
+  },
+  {
+   "written": "сталь",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "steel"
+  },
+  {
+   "written": "стать",
+   "key": "стать|noun",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "build, stature"
+  },
+  {
+   "written": "стать",
+   "key": "стать|verb",
+   "pos": [
+    "verb"
+   ],
+   "gloss": "to become"
+  },
+  {
+   "written": "ещё",
+   "pos": [
+    "other"
+   ],
+   "gloss": "still"
+  },
+  {
+   "written": "весь",
+   "pos": [
+    "other"
+   ],
+   "gloss": "all, whole"
+  },
+  {
+   "written": "всё",
+   "pos": [
+    "other"
+   ],
+   "gloss": "everything"
+  },
+  {
+   "written": "дом",
+   "pos": [],
+   "gloss": "house"
+  },
+  {
+   "written": "Москва",
+   "pos": [
+    "noun"
+   ],
+   "gloss": "Moscow"
+  },
+  {
+   "written": "коаа",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 1"
+  },
+  {
+   "written": "коаб",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 2"
+  },
+  {
+   "written": "коав",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 3"
+  },
+  {
+   "written": "коаг",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 4"
+  },
+  {
+   "written": "коад",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 5"
+  },
+  {
+   "written": "коае",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 6"
+  },
+  {
+   "written": "коба",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 7"
+  },
+  {
+   "written": "кобб",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 8"
+  },
+  {
+   "written": "кобв",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 9"
+  },
+  {
+   "written": "кобг",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 10"
+  },
+  {
+   "written": "кобд",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 11"
+  },
+  {
+   "written": "кобе",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 12"
+  },
+  {
+   "written": "кова",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 13"
+  },
+  {
+   "written": "ковб",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 14"
+  },
+  {
+   "written": "ковв",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 15"
+  },
+  {
+   "written": "ковг",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 16"
+  },
+  {
+   "written": "ковд",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 17"
+  },
+  {
+   "written": "кове",
+   "pos": [
+    "other"
+   ],
+   "gloss": "lemma 18"
+  }
+ ],
+ "lookups": [
+  {
+   "name": "an inflected noun leads to its lemma, the form named",
+   "text": "с книгами",
+   "offset": 2,
+   "results": [
+    {
+     "term": "книга",
+     "gloss": "book",
+     "reasons": [
+      "instrumental plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a suppletive past (пошла: пойти)",
+   "text": "она пошла домой",
+   "offset": 6,
+   "results": [
+    {
+     "term": "пойти",
+     "gloss": "to go",
+     "reasons": [
+      "past feminine singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a comparative leads to its adjective",
+   "text": "лучше",
+   "offset": 0,
+   "results": [
+    {
+     "term": "хороший",
+     "gloss": "good",
+     "reasons": [
+      "comparative"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a form of two cases names both",
+   "text": "детей",
+   "offset": 3,
+   "results": [
+    {
+     "term": "ребёнок",
+     "gloss": "child",
+     "reasons": [
+      "genitive plural / accusative plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an ambiguous form lists every lemma; the part of speech keeps out the noun стать",
+   "text": "стали",
+   "offset": 0,
+   "results": [
+    {
+     "term": "сталь",
+     "gloss": "steel",
+     "reasons": [
+      "genitive singular / dative singular / prepositional singular / …"
+     ]
+    },
+    {
+     "term": "стать",
+     "gloss": "to become",
+     "reasons": [
+      "past plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the noun стать is found by its own form",
+   "text": "стати",
+   "offset": 0,
+   "results": [
+    {
+     "term": "стать",
+     "gloss": "build, stature",
+     "reasons": [
+      "genitive singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the word itself is an exact match; the index adds nothing for it",
+   "text": "стать",
+   "offset": 0,
+   "results": [
+    {
+     "term": "стать",
+     "gloss": "build, stature",
+     "reasons": []
+    },
+    {
+     "term": "стать",
+     "gloss": "to become",
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "name": "a capital at the start of a sentence: the forms rank as folded, both lemmas listed",
+   "text": "Стали",
+   "offset": 0,
+   "results": [
+    {
+     "term": "сталь",
+     "gloss": "steel",
+     "reasons": [
+      "genitive singular / dative singular / prepositional singular / …"
+     ]
+    },
+    {
+     "term": "стать",
+     "gloss": "to become",
+     "reasons": [
+      "past plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "е written for ё: the lemma, no reason",
+   "text": "еще",
+   "offset": 0,
+   "results": [
+    {
+     "term": "ещё",
+     "gloss": "still",
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "name": "е written for ё in an inflected form",
+   "text": "пошел",
+   "offset": 0,
+   "results": [
+    {
+     "term": "пойти",
+     "gloss": "to go",
+     "reasons": [
+      "past masculine singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "the form as written ranks before one matched through ё; only the written form is named",
+   "text": "все",
+   "offset": 0,
+   "results": [
+    {
+     "term": "весь",
+     "gloss": "all, whole",
+     "reasons": [
+      "nominative plural"
+     ]
+    },
+    {
+     "term": "всё",
+     "gloss": "everything",
+     "reasons": []
+    }
+   ]
+  },
+  {
+   "name": "stress marks in the text are ignored",
+   "text": "кни́гами",
+   "offset": 0,
+   "results": [
+    {
+     "term": "книга",
+     "gloss": "book",
+     "reasons": [
+      "instrumental plural"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "an entry without parts of speech matches any",
+   "text": "у дома",
+   "offset": 2,
+   "results": [
+    {
+     "term": "дом",
+     "gloss": "house",
+     "reasons": [
+      "genitive singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a lemma written with a capital",
+   "text": "из Москвы",
+   "offset": 3,
+   "results": [
+    {
+     "term": "Москва",
+     "gloss": "Moscow",
+     "reasons": [
+      "genitive singular"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "at most sixteen lemmas of one key",
+   "text": "лим",
+   "offset": 0,
+   "results": [
+    {
+     "term": "коаа",
+     "gloss": "lemma 1",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коаб",
+     "gloss": "lemma 2",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коав",
+     "gloss": "lemma 3",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коаг",
+     "gloss": "lemma 4",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коад",
+     "gloss": "lemma 5",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коае",
+     "gloss": "lemma 6",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "коба",
+     "gloss": "lemma 7",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кобб",
+     "gloss": "lemma 8",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кобв",
+     "gloss": "lemma 9",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кобг",
+     "gloss": "lemma 10",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кобд",
+     "gloss": "lemma 11",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кобе",
+     "gloss": "lemma 12",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "кова",
+     "gloss": "lemma 13",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "ковб",
+     "gloss": "lemma 14",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "ковв",
+     "gloss": "lemma 15",
+     "reasons": [
+      "inflected form"
+     ]
+    },
+    {
+     "term": "ковг",
+     "gloss": "lemma 16",
+     "reasons": [
+      "inflected form"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "a word the index does not know stays unmatched",
+   "text": "книгой",
+   "offset": 0,
+   "results": []
+  }
+ ]
+}

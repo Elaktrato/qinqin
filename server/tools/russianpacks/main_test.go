@@ -53,49 +53,7 @@ func readEntries[T any](t *testing.T, path string) []T {
 // LICENSE files are the CC BY-SA 4.0 text, checked apart).
 func TestGolden(t *testing.T) {
 	out, _ := buildSample(t, sampleOverrides)
-	golden := "testdata/golden"
-	var files []string
-	err := filepath.WalkDir(out, func(path string, d os.DirEntry, err error) error {
-		if err != nil || d.IsDir() || d.Name() == "LICENSE" {
-			return err
-		}
-		rel, _ := filepath.Rel(out, path)
-		files = append(files, rel)
-		return nil
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	slices.Sort(files)
-	if *update {
-		if err := os.RemoveAll(golden); err != nil {
-			t.Fatal(err)
-		}
-	}
-	for _, rel := range files {
-		got, err := os.ReadFile(filepath.Join(out, rel))
-		if err != nil {
-			t.Fatal(err)
-		}
-		path := filepath.Join(golden, rel)
-		if *update {
-			if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
-				t.Fatal(err)
-			}
-			if err := os.WriteFile(path, got, 0o644); err != nil {
-				t.Fatal(err)
-			}
-			continue
-		}
-		want, err := os.ReadFile(path)
-		if err != nil {
-			t.Errorf("%s: %v (run with -update after a deliberate change)", rel, err)
-			continue
-		}
-		if !bytes.Equal(got, want) {
-			t.Errorf("%s differs from the golden file (run with -update after a deliberate change, and read the diff)", rel)
-		}
-	}
+	compareGolden(t, out, "testdata/golden")
 	for _, id := range []string{idWords, idMeaningEN, idMeaningDE} {
 		b, err := os.ReadFile(filepath.Join(out, id, "LICENSE"))
 		if err != nil || !strings.Contains(string(b), "Attribution-ShareAlike 4.0 International") {
@@ -149,7 +107,7 @@ func TestWords(t *testing.T) {
 	}
 	for _, want := range []string{
 		"left out, not Russian letters: 1 (Kалькутта)",
-		"a second line with a key already taken: 2",
+		"a second line with a key already taken: 3",
 		"rare (*)",
 		"lines with more fields than the header (joined into the last): 1",
 	} {
@@ -252,5 +210,53 @@ func TestTemplateMatchesGermanpacks(t *testing.T) {
 	b, _ := os.ReadFile("../germanpacks/templates/CC-BY-SA-4.0.txt")
 	if len(a) == 0 || !bytes.Equal(a, b) {
 		t.Error("templates/CC-BY-SA-4.0.txt differs from germanpacks' copy")
+	}
+}
+
+// compareGolden compares the build in out with the golden directory, file
+// for file but the LICENSE files (-update rewrites it).
+func compareGolden(t *testing.T, out, golden string) {
+	t.Helper()
+	var files []string
+	err := filepath.WalkDir(out, func(path string, d os.DirEntry, err error) error {
+		if err != nil || d.IsDir() || d.Name() == "LICENSE" {
+			return err
+		}
+		rel, _ := filepath.Rel(out, path)
+		files = append(files, rel)
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	slices.Sort(files)
+	if *update {
+		if err := os.RemoveAll(golden); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for _, rel := range files {
+		got, err := os.ReadFile(filepath.Join(out, rel))
+		if err != nil {
+			t.Fatal(err)
+		}
+		path := filepath.Join(golden, rel)
+		if *update {
+			if err := os.MkdirAll(filepath.Dir(path), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.WriteFile(path, got, 0o644); err != nil {
+				t.Fatal(err)
+			}
+			continue
+		}
+		want, err := os.ReadFile(path)
+		if err != nil {
+			t.Errorf("%s: %v (run with -update after a deliberate change)", rel, err)
+			continue
+		}
+		if !bytes.Equal(got, want) {
+			t.Errorf("%s differs from the golden file (run with -update after a deliberate change, and read the diff)", rel)
+		}
 	}
 }

@@ -510,6 +510,75 @@ free; R19, R20 last.
   (`readScreenKeyboard(storage, id).order` from `lib/languages/screenKeyboard.ts`, the same `standard`/`phonetic`
   values) once both are in; the component is `ScreenKeyboard` in `lib/ui` and its domain wrapper `AnswerKeyboard`.
 
+### R4 builder rulings (2026-12-20, #717)
+
+- **R4.1 The export's unmarked words take Wiktionary's stress inside `ru-words`**, not in a pack of their own: the
+  `build` command takes `--enwiktionary` and `--dewiktionary`, and a word of several vowels with no mark or ё takes the
+  stress every Wiktionary that has lemmas of its spelling and part of speech gives alike (one stressed form; several
+  or a disagreement leave it unmarked), with the lemma's ё and capital, so its key changes with it. `ru-words` credits
+  Wiktionary when it does, and `stress-filled.tsv` lists every fill. Reason: an entry and its key belong to one pack; a
+  second entry in `ru-words-wiktionary` would show the word twice; `ru-words` is not pinned yet, so no key moves under a
+  learner.
+- **R4.2 One version for the six packs**: `openrussian@<export commit>+kaikki@<download date>+qinqin@<tool commit>`.
+  Reason: `ru-words` (and the keys `openrussian-en`/`-de` use) now depend on the extracts as well.
+- **R4.3 The rules are the teacher review's** (`server/tools/russianpacks/REVIEW.md`, round 4, decisions D1–D29):
+  surnames never fill or add; a name gives its capital only when no common word has that spelling; labelled variant
+  stresses give way; German senses that describe rather than translate, and "diminutive of" senses of a lemma with
+  others, are left out; a word with several Wiktionary stresses gets no meaning; homographs the export lacks are added
+  as their own words; every new noun has its animacy; the build stops if a new word repeats an export word.
+- **R4.4 Before the six packs are pinned, a teacher reads the whole first `stress-filled.tsv`** (D29) and the review
+  lines of `gaps.tsv`; corrections go into `stress-overrides.tsv`. Reason: the rules were reviewed on hand-made data
+  (kaikki.org is not reachable from the cloud); the first real build is where a rule's mistake would show.
+- **R4.5 No form lines, so no project-written Russian.** Inflected-form pages are left out (the form index, R3 #716,
+  leads forms to lemmas); the packs carry only Wiktionary's own text and the project's choice of it. Reason: plan R4's
+  "form-line gloss" review is then not needed.
+- **R4.6 The #558 dump reader is not built** (ruling 8.3's fallback): both extracts carry every field the build reads
+  (English canonical forms and German hyphenation for the stress, tags, table forms, senses), and `REPORT.md` counts per
+  extract the heads with a stress, with grammar and with tables, so a missing field shows in the first build. Reason:
+  no code for a case that may not come.
+- **R4.7 `gaps.tsv` takes "frequent" from the export's order** (each file lists its words most frequent first): the
+  first 2,000 of each. R5a's `ru-frequency` can replace it. AI-written meanings for the gaps stay out of scope (§7)
+  unless the owner agrees.
+- **R4.8 Not done here:** correcting the export's parts of speech (ах, тут, уж filed as nouns): it changes keys and
+  tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
+  (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
+
+### R3 builder rulings (2026-12-20, #716)
+
+- **R3.1 The form index lives in SQLite, normalised** (migration 142): each (lemma, part of speech) and each grammeme
+  list of a pack once, and one `WITHOUT ROWID` row per form keyed by its folded form (lower case, stress stripped, ё
+  as е); a process keeps only the set of languages with a live pack in memory (reloaded after an import or uninstall,
+  and by a watcher, like the rule tables). Several packs of one language may be live and are read together. Reason:
+  OpenCorpora has about five million forms; normalised rows keep a full index to a few hundred megabytes.
+- **R3.2 Only the whole word is looked up through the index**, never a shorter prefix of it. Reason: a Russian word
+  the index does not know should stay unmatched, not be cut into forms of shorter words.
+- **R3.3 An index probe holds by part of speech**: an entry with a sense of the row's part of speech, or one whose
+  senses have none (a user dictionary). The index writes the dictionaries' vocabulary (`ru-words`: noun, verb,
+  adjective, other); OpenCorpora's pronoun-adjectives (Apro: мой, весь) are `other`, as OpenRussian files them.
+  Reason: стали must not open the noun стать.
+- **R3.4 One reason per lemma, in English grammar words** ("instrumental plural", "past feminine singular"), at most
+  three distinct forms and then "…"; none when a matched form is the lemma itself (еще for ещё). Reason: the popup
+  joins a chain of reasons with arrows, and the Japanese reasons are English too; translating them is a follow-up for
+  both languages.
+- **R3.5 Grammemes are OpenCorpora's names, of the form only**: the OpenRussian table cells are written in them
+  (`NOUN,ablt,plur`, `VERB,past,femn,sing`, `ADJS,femn,sing`, `COMP`), and a word's own grammemes (a noun's gender,
+  animacy, aspect) are left out, so the label names the form. Reason: one vocabulary for both sources.
+- **R3.6 No data package for form index packs in this item.** The Reader, lookups, the add-on and `/api/segment` read
+  the server; a device that reads offline finds Russian words only as written. Reason: a full index is far larger
+  than any package so far; an offline index (a trimmed one, or Android's own) is a follow-up.
+- **R3.7 The stressed form is a fifth, optional column, stored now and not shown yet.** Reason: R7 needs it to leave
+  a mark off a form whose stress differs between lemmas (ру́ки / руки́); adding it later would change the format.
+- **R3.8 OpenCorpora is pinned by what was read**: it publishes one refreshed file, so the workflow records its
+  revision, size and SHA-256 (summary, report, `ATTRIBUTION.md`) and the release zip is pinned as usual. The build
+  joins it only when the downloads page read at that time states CC BY-SA 3.0 (a link to the licence, or its name with
+  the version); otherwise `ru-forms` holds OpenRussian's forms alone and the report says so (R0.2). The CC BY-SA 3.0
+  legal code (Unported) for `LICENSE` is downloaded by the workflow, not committed: creativecommons.org is not
+  reachable from the cloud sessions, and a hand-copied legal code is not verbatim.
+- **R3.9 Russian is looked up and segmented only with a live form index** (`/api/lookup`, `/api/segment`,
+  `/api/segment/at`, as for a language with a rule table); the profile's `wordCounts` stays off until R19. Reason: a
+  Russian Reader without lemmas would show the inflected words as unknown.
+- **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and

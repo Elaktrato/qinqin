@@ -3,6 +3,7 @@
 //
 //	go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir>
 //	    [--pin tools/russianpacks/pin.json] [--overrides tools/russianpacks/stress-overrides.tsv]
+//	    [--enwiktionary <kaikki.org Russian JSONL>] [--dewiktionary <kaikki.org Russisch JSONL>]
 //
 // build reads OpenRussian's published export (a clone of
 // github.com/Badestrand/russian-dictionary at the commit pin.json names;
@@ -19,6 +20,25 @@
 //     (format glosses-json), the export's English and German meanings,
 //     keyed to the ru-words entries;
 //   - REPORT.md: the counts.
+//
+// With the kaikki.org extracts of English and German Wiktionary (#717,
+// wiktionary.go, fill.go), build also fills in the stress of the export's
+// words that have none, and writes:
+//
+//   - ru-words-wiktionary: a language-only pack of the words ru-words
+//     lacks, with their stress, grammar and tables;
+//   - enwiktionary-ru-en and dewiktionary-ru-de: Wiktionary's meanings for
+//     the words with none in the pair (never one the export already gives);
+//   - gaps.tsv (the frequent words still without a meaning in a pair) and
+//     stress-filled.tsv (every stress filled in).
+//
+// forms (forms.go, #716) reads the ru-words pack a build wrote and writes
+// ru-forms, the form index the Russian lemmatiser reads; with
+// --opencorpora, OpenCorpora's dictionary adds its forms when the licence
+// statement read at pin time is CC BY-SA 3.0 (opencorpora.go):
+//
+//	go run ./tools/russianpacks forms --words <dir>/ru-words --version <version> --out <dir>
+//	    [--opencorpora <dict.opcorpora.xml.zip> --opencorpora-statement <page> --by-sa-3 <legal code>]
 //
 // The teacher review's stress corrections are read from
 // stress-overrides.tsv (REVIEW.md); the export's text is never edited.
@@ -42,13 +62,18 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]`
+  go run ./tools/russianpacks build --openrussian <clone> --version <version> --out <dir> [--pin <pin.json>] [--overrides <tsv>]
+      [--enwiktionary <jsonl[.gz]>] [--dewiktionary <jsonl[.gz]>]
+` + formsUsage
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
 		return errors.New(usage)
 	}
 	cmd, rest := args[0], args[1:]
+	if cmd == "forms" {
+		return runForms(rest, out)
+	}
 	if cmd != "build" {
 		return fmt.Errorf("unknown command %q\n%s", cmd, usage)
 	}
@@ -60,6 +85,8 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.out, "out", "", "the directory to write")
 	fs.StringVar(&c.pin, "pin", "tools/russianpacks/pin.json", "the pin of the export (its commit and file hashes)")
 	fs.StringVar(&c.overrides, "overrides", "tools/russianpacks/stress-overrides.tsv", "the teacher review's stress corrections")
+	fs.StringVar(&c.enWiktionary, "enwiktionary", "", "kaikki.org's extract of English Wiktionary's Russian entries (JSONL, gzipped or not)")
+	fs.StringVar(&c.deWiktionary, "dewiktionary", "", "kaikki.org's extract of German Wiktionary's Russian entries (JSONL, gzipped or not)")
 	if err := fs.Parse(rest); err != nil {
 		return err
 	}
