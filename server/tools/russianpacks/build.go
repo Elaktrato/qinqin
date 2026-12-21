@@ -81,18 +81,58 @@ func build(c buildConfig, out io.Writer) error {
 		wk.fillStress(words, ov)
 	}
 	lines := dictionary(words, &st)
+	first, err := readHomographOrder(homographOrderTSV)
+	if err != nil {
+		return err
+	}
+	var hs homographStats
+	lines = orderHomographs(lines, first, &hs)
 	var en, de meaningStats
 	enLines := meanings(words, "translations_en", &en)
 	deLines := meanings(words, "translations_de", &de)
 	src := source{commit: pin.Commit, exportDate: pin.ExportDate}
 
-	report := buildReport(c, pin, rs, st, en, de)
+	gov, err := readGlossOverrides(glossOverridesTSV)
+	if err != nil {
+		return err
+	}
+	enLines = gov.apply(idMeaningEN, enLines)
+	deLines = gov.apply(idMeaningDE, deLines)
+	report := strings.Replace(buildReport(c, pin, rs, st, en, de), "\n## "+idMeaningEN, homographReport(hs)+"\n## "+idMeaningEN, 1)
 	if wk != nil {
 		if err := wk.prepare(words, map[string][]glossLine{"en": enLines, "de": deLines}); err != nil {
 			return err
 		}
 		report += wk.report()
+		wk.reviewed = map[string]bool{}
+		for _, p := range pairs {
+			wk.lines[p.gloss] = gov.apply(p.wikt, wk.lines[p.gloss])
+			wk.reviewed[p.wikt] = gov.count(p.wikt) > 0
+		}
 	}
+	// The review's meanings for words with none: only where no Wiktionary pack gives one.
+	keys := map[string]bool{}
+	for _, l := range lines {
+		keys[l.Key] = true
+	}
+	for _, p := range pairs {
+		fromWikt := map[string]bool{}
+		if wk != nil {
+			for _, l := range wk.lines[p.gloss] {
+				fromWikt[l.Key] = true
+			}
+		}
+		known := func(k string) bool { return keys[k] && !fromWikt[k] }
+		if p.gloss == "en" {
+			enLines = gov.addMissing(idMeaningEN, enLines, known)
+		} else {
+			deLines = gov.addMissing(idMeaningDE, deLines, known)
+		}
+	}
+	if err := gov.check(); err != nil {
+		return err
+	}
+	report += "\n## Meaning corrections\n\n" + gov.report()
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err
@@ -124,6 +164,9 @@ func build(c buildConfig, out io.Writer) error {
 		{idMeaningDE, "de", "German", deLines, de},
 	} {
 		m := meaningManifest(p.id, p.gloss, p.language, c.version, src)
+		if gov.count(p.id) > 0 {
+			m.Notice = reviewedNotice(m.Notice)
+		}
 		data, err := entriesFile(p.lines)
 		if err != nil {
 			return err

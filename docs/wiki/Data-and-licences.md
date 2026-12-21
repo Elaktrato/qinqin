@@ -190,6 +190,14 @@ names, CC BY-SA 4.0):
   ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
 - `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
   (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+- `ru-frequency` (language-only, #715): Hermit Dave's FrequencyWords list for Russian (OpenSubtitles 2018, CC BY-SA
+  4.0, at the commit `server/tools/russianpacks/frequency-pin.json` names), each listed form's count added to the
+  `ru-words` and `ru-words-wiktionary` words it is a form of (their headwords and table forms). It gives a Russian workspace the Top
+  500/1000/2000 starter decks. A form of several words counts for the established ones (by the counts of the forms
+  that are theirs alone), and a form written with е for ё counts for its ё word only when that is its one known ё
+  spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
+  `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
+  come from the teacher review in `REVIEW.md`.
 - `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
   to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
   every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
@@ -197,7 +205,8 @@ names, CC BY-SA 4.0):
   adjective) when its downloads page reads CC BY-SA 3.0 at pin time. The pack is CC BY-SA 4.0 and carries both legal
   codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
 
-The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
+The meaning corrections of the teacher review (#778) are in `server/tools/russianpacks/gloss-overrides.tsv`: lines that
+remove, replace, add or label a gloss or a sense (a vulgar, slang or derogatory meaning is labelled and never first), or move a sense first, per pack and word. The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
 `REVIEW.md` beside it; the export's text is never edited by hand.
 
 Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export
@@ -219,11 +228,12 @@ lines (`server/tools/russianpacks/REVIEW.md`, round 4).
 **Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
 once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
 against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
-and stops unless they name CC BY-SA), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
+and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
+SHA-256), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
 and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
-report and the pack's `ATTRIBUTION.md`), writes the build reports, the extracts' URLs and SHA-256 and
-the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `openrussian-en` and
-`enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
+report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, writes the build reports, the extracts' URLs and SHA-256 and
+the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`,
+`openrussian-en` and `enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
 folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv` and the licence texts as
 `russian-packs-report`, and the zips as `russian-packs-release`. Upload the zips to the
 `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
@@ -235,6 +245,8 @@ go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50
 go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
   --version openrussian@50e210c --out /tmp/ru-packs \
   --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
+go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
 ```
 
 Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes

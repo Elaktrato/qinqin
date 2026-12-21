@@ -2,6 +2,9 @@
   "entries": [
     {"word":"теплопрозрачность","reading":"теплопрозра́чность","key":"теплопрозра́чность|noun","senses":[["Wärmedurchlässigkeit"]]},
     {"word":"пылесос","reading":"пылесо́с","key":"пылесо́с|noun","senses":[["Staubsauger"],["(umgangssprachlich, scherzhaft) Vielfraß"]]},
-    {"word":"сосулька","reading":"сосу́лька","key":"сосу́лька|noun","senses":[["Eiszapfen"]]}
+    {"word":"жопа","reading":"жо́па","key":"жо́па|noun","senses":[["(vulgär) Arsch, Hintern"]]},
+    {"word":"кончать","reading":"конча́ть","key":"конча́ть|verb","senses":[["beenden, aufhören"],["(vulgär) kommen (einen Orgasmus haben)"]]},
+    {"word":"сосулька","reading":"сосу́лька","key":"сосу́лька|noun","senses":[["Eiszapfen"]]},
+    {"word":"хуй","reading":"хуй","key":"хуй|noun","senses":[["(vulgär, obszön) Schwanz"]]}
   ]
 }

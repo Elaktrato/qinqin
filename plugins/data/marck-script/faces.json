@@ -1,0 +1,18 @@
+{
+ "version": 1,
+ "faces": [
+  {
+   "face": "hand",
+   "script": "Cyrl",
+   "original": "Marck Script",
+   "weight": "400",
+   "style": "normal",
+   "slices": [
+    {
+     "file": "slices/4eda09d7831cb610e8daa75dcb49589fc7aa632d4449439c4bb65a144b7078aa.woff2",
+     "unicodeRange": "U+0,U+D,U+20-7E,U+A1-A3,U+A5-A9,U+AB,U+AE-B1,U+B4-B5,U+B7-B8,U+BB,U+BF-131,U+133-149,U+14C-17E,U+192,U+1FC-1FF,U+218-219,U+2C6-2C7,U+2D8-2DD,U+401-40C,U+40E-44F,U+451-45C,U+45E-45F,U+490-491,U+1E80-1E85,U+1EF2-1EF3,U+2013-2014,U+2018-201A,U+201C-201E,U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+20AC,U+2116,U+2248,U+2264-2265"
+    }
+   ]
+  }
+ ]
+}
