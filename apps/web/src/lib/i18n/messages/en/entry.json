@@ -239,6 +239,7 @@
 	"entry.senses.hiddenShown": "Shown although its dictionaries are hidden in this workspace",
 	"entry.senses.mark.derog": "derogatory",
 	"entry.senses.mark.sl": "slang",
+	"entry.senses.mark.slur": "slur",
 	"entry.senses.mark.vulg": "vulgar",
 	"entry.senses.noMeaning": "No meaning in {language} yet.",
 	"entry.senses.showHidden": "Show {count} from hidden dictionaries",

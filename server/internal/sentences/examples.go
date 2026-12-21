@@ -107,7 +107,7 @@ func RequestFor(e lexicon.Entry, existing []model.Sentence, level string, exact 
 			}
 		}
 	}
-	// The glosses in display order, folded slang and vulgar lines left out
+	// The glosses in display order, folded vulgar and derogatory lines left out
 	// (docs/contracts/senses, "Server lists").
 	for _, u := range lexicon.DisplaySenses(lexicon.PreferGlossLanguage(e.Senses, glossLanguage), "") {
 		for _, g := range u.Glosses {

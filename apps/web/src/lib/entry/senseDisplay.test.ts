@@ -1,12 +1,21 @@
 import { describe, expect, it } from 'vitest';
 import fixture from '../../../../../docs/contracts/senses/display.json';
 import {
+	DEROGATORY_LABEL_WORDS,
+	DIMINUTIVE_WORDS,
+	EUPHEMISM_WORDS,
 	EXPLICIT_WORDS,
 	MINOR_PREFIXES,
 	MINOR_TAGS,
+	NEGATION_WORDS,
+	NOT_LABEL_WORDS,
+	QUALIFIER_WORDS,
+	SLUR_LABEL_WORDS,
 	VULGAR_CHARACTERS,
+	VULGAR_LABEL_WORDS,
 	displayGloss,
 	displaySenses,
+	glossRudeMark,
 	type SenseUnit
 } from './senseDisplay';
 
@@ -16,9 +25,24 @@ describe('displaySenses (senses/display.json)', () => {
 		expect(fixture.cases.length).toBeGreaterThanOrEqual(15);
 		expect([...EXPLICIT_WORDS]).toEqual(fixture.explicitWords);
 		expect([...VULGAR_CHARACTERS]).toEqual(fixture.vulgarCharacters);
+		expect([...SLUR_LABEL_WORDS]).toEqual(fixture.labelWords.slur);
+		expect([...VULGAR_LABEL_WORDS]).toEqual(fixture.labelWords.vulg);
+		expect([...DEROGATORY_LABEL_WORDS]).toEqual(fixture.labelWords.derog);
+		expect([...NOT_LABEL_WORDS]).toEqual(fixture.labelWords.notLabels);
+		expect([...QUALIFIER_WORDS]).toEqual(fixture.labelWords.qualifiers);
+		expect([...NEGATION_WORDS]).toEqual(fixture.labelWords.negations);
+		expect([...DIMINUTIVE_WORDS]).toEqual(fixture.labelWords.diminutives);
+		expect([...EUPHEMISM_WORDS]).toEqual(fixture.labelWords.euphemisms);
 		expect([...MINOR_PREFIXES]).toEqual(fixture.minorPrefixes);
 		expect([...MINOR_TAGS]).toEqual(fixture.minorTags);
 	});
+
+	it.each(fixture.glossMarks as { gloss: string; tags?: string[]; mark: string | null }[])(
+		'the label audit: $gloss',
+		(c) => {
+			expect(glossRudeMark({ tags: c.tags, glosses: [c.gloss] }, c.gloss)).toBe(c.mark);
+		}
+	);
 
 	it.each(fixture.cases)('$name', (c) => {
 		const pinned = 'pinned' in c ? (c.pinned as string) : undefined;
