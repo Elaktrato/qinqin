@@ -135,13 +135,11 @@ export function cardSlipSearch(): SlipSearch {
  */
 export function cardSlipForms(): SlipForms {
 	const session = existingApp()?.session;
-	if (session === undefined || session === null) return async () => [];
+	if (session === undefined || session === null) return async () => ({ others: [], known: false });
 	return async (lang, q) => {
 		const params = new URLSearchParams({ lang, q });
-		return (
-			await api<{ others: string[] }, 'GET /api/lemma-forms/others'>(
-				`/api/lemma-forms/others?${params.toString()}`
-			)
-		).others;
+		return api<{ others: string[]; known: boolean }, 'GET /api/lemma-forms/others'>(
+			`/api/lemma-forms/others?${params.toString()}`
+		);
 	};
 }
