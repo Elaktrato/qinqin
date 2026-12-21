@@ -251,18 +251,20 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json` and `starter-ja.json` (embedded in
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json` and `starter-ru.json` (embedded in
 the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
-images pack. The **project wrote them**: the choice and order of words, the
+images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
+gloss beside the English one; its 150 words come from the A1–A2 words of `ru-levels`, and the card shows the meaning
+of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese) and 145 (Japanese) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese) and 150 (Russian, #724) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+and its picture (for Russian also the stress and both glosses, and two German reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
@@ -2118,8 +2120,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 967 (1.7 MB of SVG) | 3,165 (zh 1,935, ja 1,230) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 707 (4.6 MB of SVG, in colour) | 2,315 (zh 514, ja 1,801) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 975 (1.7 MB of SVG) | 3,253 (zh 1,935, ja 1,230, ru 88) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,377 (zh 514, ja 1,801, ru 62) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2135,7 +2137,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 130 KB and 98 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 135 KB and 93 KB) is derived data: the Unicode CLDR
   emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
@@ -2145,10 +2147,13 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   agents (#274, `scripts/images/review/`, not yet by a person): 262 removed (`scripts/images/<pack>/removed.tsv`), 14
   changed to another OpenMoji picture (manual rows; 106 in all now), 256 kept. For Chinese, Mulberry covers only words of the HSK 3.0 word list (a
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
+  **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
+  (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
+  teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data).
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are
-  described under "Starter sets" (146 and 145 words, reviewed by agents, not yet by a person; every Starter word's
+  described under "Starter sets" (146, 145 and 150 words, reviewed by agents, not yet by a person; every Starter word's
   picture was looked at, and the doubtful rows it found are listed in `server/internal/starter/sets/REVIEW.md`).
 - **Not bundled:** ARASAAC (CC BY-NC-SA, non-commercial); Wikimedia Commons pictures via Wikidata (per-file
   licences, later); OpenMoji's colour set (a later per-user choice).

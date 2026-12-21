@@ -2000,3 +2000,12 @@ Applied:
   (`nav.progress`). Two more reviewer runs (R1, R2) read „{date}: die Woche unter Fortschritt ansehen“. Both: „unter
   Fortschritt“ („im Fortschritt“ reads as "in progress"). R1 taken: „zugehörige Woche“ (ties the week to the date
   without a look back); R2 had the draft OK.
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: Russian added to the languages with Starter words and to the teachers who
+reviewed them: „jeweils etwa 150 … für Chinesisch, Japanisch und Russisch“, „Lehrkräfte für Chinesisch, Japanisch und
+Russisch“), read by two native-German reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent reviews
+only; no person has reviewed this string.** Applied:
+- The Russian additions: OK from both.
+- R2 only, not taken: „wurden für qinqin erstellt“ for „entstanden für qinqin“ (wording this change did not touch; R2
+  said keeping it is fine).

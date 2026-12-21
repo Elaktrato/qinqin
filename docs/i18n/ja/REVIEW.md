@@ -1933,3 +1933,12 @@ high`, no tools) with the panel described. **Agent reviews only; no person has r
 - `strip.label` 「過去{total}日間のうち#日学習」 and `minutesOn` 「{count}分学習」 (matches 「今日{count}分学習」): OK from both.
 - Second round (the same day): the first round named the section 統計; its name is 進捗 (`nav.progress`). Two more
   reviewer runs (R1, R2) read 「{date}：その週の進捗を見る」: OK from both (進捗 is both the section and what it shows).
+
+## Sources: Russian in the Starter words credit (2026-12-21, #724)
+1 key changed (`sources.core.starterWords`: ロシア語 added to the languages with Starter words and to the teachers who
+reviewed them), read by two native-Japanese reviewer agents (R1, R2, `claude -p --effort high`, no tools). **Agent
+reviews only; no person has reviewed this string.** Applied:
+- Both: 「中国語、日本語、ロシア語のそれぞれに、」 instead of 「…ロシア語それぞれ、」 (a particle after the list).
+- Both, not taken in this change: 「選定…は…作られ」 (選定 is 行う) and 「人による確認はまだです」 (→ まだ行われていません):
+  wording this change did not touch, kept for consistency with the other credits; both said it can wait for a separate
+  pass.

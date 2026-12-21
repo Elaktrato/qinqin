@@ -82,6 +82,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
+  words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
+  places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
+  (ко́шка) first, then the stressed word with the picture as a hint, then the normal card; the back shows the meaning of
+  your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
+  by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without

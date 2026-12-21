@@ -1800,6 +1800,68 @@ ja	j:2858813	1	back	75	gloss	裏面
 ja	j:2859936	1	why	75	gloss	何故
 ja	j:2860960	1	cereal	75	gloss	シリアル
 ja	j:2869620	3	smooth	75	gloss	気持ちがいい
+ru	ба́бушка|noun	0	grandmother	100	manual	#724 Starter: grandmother
+ru	бе́лый|adjective	0	white	100	manual	#724 Starter: white
+ru	брат|noun	0	brother	100	manual	#724 Starter: brother
+ru	брю́ки|noun	0	trousers	100	manual	#724 Starter: trousers
+ru	весна́|noun	0	spring	100	manual	#724 Starter: spring
+ru	ви́лка|noun	0	fork	100	manual	#724 Starter: fork
+ru	во́семь|other	0	eight	100	manual	#724 Starter: eight
+ru	врач|noun	0	doctor_1a	100	manual	#724 Starter: doctor
+ru	голова́|noun	0	head	100	manual	#724 Starter: head
+ru	гото́вить|verb	0	cook_to	100	manual	#724 Starter: to cook
+ru	два|other	0	two	100	manual	#724 Starter: two
+ru	де́вять|other	0	nine	100	manual	#724 Starter: nine
+ru	де́душка|noun	0	grandfather	100	manual	#724 Starter: grandfather
+ru	де́ньги|noun	0	money	100	manual	#724 Starter: money
+ru	де́сять|other	0	ten	100	manual	#724 Starter: ten
+ru	дочь|noun	0	daughter	100	manual	#724 Starter: daughter
+ru	жёлтый|adjective	0	yellow	100	manual	#724 Starter: yellow
+ru	жена́|noun	0	wife	100	manual	#724 Starter: wife
+ru	зелёный|adjective	0	green	100	manual	#724 Starter: green
+ru	зима́|noun	0	winter	100	manual	#724 Starter: winter
+ru	кафе́|noun	0	cafe	100	manual	#724 Starter: café
+ru	колбаса́|noun	0	salami_sausage	100	manual	#724 Starter: sausage
+ru	кори́чневый|adjective	0	brown	100	manual	#724 Starter: brown
+ru	ко́фе|noun	0	coffee	100	manual	#724 Starter: coffee
+ru	кра́сный|adjective	0	red	100	manual	#724 Starter: red
+ru	ку́ртка|noun	0	jacket	100	manual	#724 Starter: jacket
+ru	ле́то|noun	0	summer	100	manual	#724 Starter: summer
+ru	магази́н|noun	0	shop	100	manual	#724 Starter: shop
+ru	ма́ма|noun	0	mum_parent	100	manual	#724 Starter: mum
+ru	молоко́|noun	0	milk_bottle	100	manual	#724 Starter: milk
+ru	муж|noun	0	husband	100	manual	#724 Starter: husband
+ru	ноль|noun	0	Zero	100	manual	#724 Starter: zero
+ru	ночь|noun	0	night	100	manual	#724 Starter: night
+ru	оди́н|other	0	one	100	manual	#724 Starter: one
+ru	о́сень|noun	0	autumn	100	manual	#724 Starter: autumn
+ru	па́па|noun	0	dad_parent	100	manual	#724 Starter: dad
+ru	па́спорт|noun	0	personal_passport	100	manual	#724 Starter: passport
+ru	пить|verb	0	drink_to	100	manual	#724 Starter: to drink
+ru	пять|noun	0	five	100	manual	#724 Starter: five
+ru	рабо́тать|verb	0	work_to	100	manual	#724 Starter: to work
+ru	ро́зовый|adjective	0	pink	100	manual	#724 Starter: pink
+ru	руба́шка|noun	0	shirt	100	manual	#724 Starter: shirt
+ru	са́хар|noun	0	sugar_white	100	manual	#724 Starter: sugar
+ru	семь|other	0	seven	100	manual	#724 Starter: seven
+ru	сестра́|noun	0	sister	100	manual	#724 Starter: sister
+ru	си́ний|adjective	0	blue_dark	100	manual	#724 Starter: blue
+ru	слу́шать|verb	0	hear_to	100	manual	#724 Starter: to listen
+ru	стака́н|noun	0	glass_drinking	100	manual	#724 Starter: glass
+ru	стол|noun	0	table	100	manual	#724 Starter: table
+ru	суп|noun	0	soup	100	manual	#724 Starter: soup
+ru	сын|noun	0	son	100	manual	#724 Starter: son
+ru	таре́лка|noun	0	plate_lipped	100	manual	#724 Starter: plate
+ru	три|other	0	three	100	manual	#724 Starter: three
+ru	у́тро|noun	0	morning	100	manual	#724 Starter: morning
+ru	холоди́льник|noun	0	fridge	100	manual	#724 Starter: fridge
+ru	чай|noun	0	teapot	100	manual	#724 Starter: tea
+ru	чёрный|adjective	0	black	100	manual	#724 Starter: black
+ru	четы́ре|other	0	four	100	manual	#724 Starter: four
+ru	ша́пка|noun	0	bobble_hat	100	manual	#724 Starter: winter hat
+ru	шесть|other	0	six	100	manual	#724 Starter: six
+ru	шкаф|noun	0	wardrobe	100	manual	#724 Starter: wardrobe
+ru	ю́бка|noun	0	skirt	100	manual	#724 Starter: skirt
 zh	一	1	one	75	gloss	yi1
 zh	一样	1	same	75	gloss	yi1 yang4
 zh	一直	1	straight	75	gloss	yi1 zhi2

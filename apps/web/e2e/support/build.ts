@@ -25,6 +25,8 @@ export const fixtureConjugation = resolve(here, '..', 'fixtures', 'conjugation')
 export const fixtureCounters = resolve(here, '..', 'fixtures', 'counters');
 /** Two small Russian packs, one meaning language each (English, German): the Russian workspace spec (#709). */
 export const fixtureRussian = resolve(here, '..', 'fixtures', 'russian');
+/** Two keyed Russian words of the Starter set and a small images pack for them: the Russian Starter specs (#724). */
+export const fixtureRussianStarter = resolve(here, '..', 'fixtures', 'russian-starter');
 /** Russian words and a form index (lemma-forms) only the Russian Reader spec installs (#716). */
 export const fixtureRussianReader = resolve(here, '..', 'fixtures', 'russian-reader');
 /** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */

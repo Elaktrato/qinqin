@@ -712,6 +712,31 @@ free; R19, R20 last.
   `ru-levels` is left out with a warning.** Reason: the owner keeps the 4.9 MB CSV out of git (2026-12-21), and the
   asset's upload is an owner step that must not block the other Russian packs.
 
+### R15 builder rulings (2026-12-21, #724)
+
+- **R15.1 Russian Starter stages are the picture letting go, not a script**: thresholds `[0, 2, 4]`, final stage 3:
+  stage 1 the picture and the stressed word (the `stress` reading) on the front, stage 2 the stressed word with the
+  picture as a hint, stage 3 the normal card; no romanisation stage (owner answer 9.2). The picture stays for two
+  counted successes, since it is the only aid that fades. Reason: Cyrillic is the only script; the trainer (R10)
+  teaches it. Contract 243 (`starter/stages.json`).
+- **R15.2 A set word names its `ru-words` key** (`key`, resolved first through `lexicon.Store.KeyedWord`, then the form
+  and reading). Reason: the stressed reading cannot choose between entries (R5a.4): writing resolves писать to пи́сать
+  ("to pee") as readily as to писа́ть, and бе́лый to the noun. The key is optional, so the zh/ja sets and the shared-deck
+  resolver are unchanged (`starter.KeyedResolver`, an optional interface).
+- **R15.3 The set carries a German review gloss** (`glossDe`) beside the English one; neither is shown. The card's back
+  and the word list show the installed meaning pack's meaning in the workspace's meaning language
+  (`lexicon.PreferredDisplayGloss` with the gloss preference), so no display gloss field was needed; the German gloss
+  states for the review (and German learners' reviewers) which sense the word and picture stand for, and is unique in
+  the set like the English one.
+- **R15.4 Pictures for Russian are hand-made map rows keyed by the `ru-words` key** in `scripts/images/<pack>/manual.tsv`
+  (88 OpenMoji, 62 Mulberry); `build-picture-map.mjs` keeps manual rows of a language it has no committed dictionary
+  for, and the Starter tests check them against a committed cut of the packs (`server/internal/starter/testdata/ru`,
+  rewritten by `TestWriteRussianFixture`). Reason: `ru-words` is a remote pack, and the matcher's English-gloss rules
+  were made for CC-CEDICT and JMdict; a Russian matcher is a follow-up with R13's topic labels.
+- **R15.5 The pool is the A1–A2 words of `ru-levels` only**: 150 picturable words fit in it; words the teachers wanted
+  from higher levels (де́рево, пти́ца, ло́шадь, мо́ре) are listed as wanted in `REVIEW.md`. Alcohol (пи́во, вино́) is left
+  out, as in the Chinese and Japanese sets; гуля́ть waits for a correction of its German meanings.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Levels source:** OpenRussian's levels. The owner's local session exports `words` with `rank` and `level` and
