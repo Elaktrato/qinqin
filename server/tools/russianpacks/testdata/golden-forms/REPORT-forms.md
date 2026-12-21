@@ -7,7 +7,7 @@
 
 ## From ru-words-wiktionary openrussian@50e210c+kaikki@2026-12-20
 
-- words: 10; form rows: 92 (of them the word itself, where no table cell gives it: 6)
+- words: 14; form rows: 96 (of them the word itself, where no table cell gives it: 10)
 
 ## OpenCorpora
 
@@ -19,4 +19,4 @@
 
 ## ru-forms
 
-- 677 lines, 67 lemmas, 74 grammeme lists
+- 681 lines, 71 lemmas, 74 grammeme lists

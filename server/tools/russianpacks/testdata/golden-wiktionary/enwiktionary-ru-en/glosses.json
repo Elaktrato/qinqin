@@ -15,6 +15,10 @@
     {"word":"столик","reading":"сто́лик","key":"сто́лик|noun","senses":[["diminutive of стол: small table, little table"]]},
     {"word":"атлас","reading":"атла́с","key":"атла́с|noun","senses":[["satin"]]},
     {"word":"победить","reading":"победи́ть","key":"победи́ть|verb","senses":[["to win, to defeat, to conquer"]]},
-    {"word":"вчера","reading":"вчера́","key":"вчера́|other","senses":[["yesterday"]]}
+    {"word":"вчера","reading":"вчера́","key":"вчера́|other","senses":[["yesterday"]]},
+    {"word":"жопа","reading":"жо́па","key":"жо́па|noun","senses":[["(vulgar) ass, arse, butt"]]},
+    {"word":"кончать","reading":"конча́ть","key":"конча́ть|verb","senses":[["to finish, to end"],["(vulgar, slang) to come, to cum"]]},
+    {"word":"москаль","reading":"моска́ль","key":"моска́ль|noun","senses":[["(derogatory, ethnic slur) Russian (person), Muscovite"]]},
+    {"word":"хуй","reading":"хуй","key":"хуй|noun","senses":[["(vulgar, obscene) dick, cock, prick"]]}
   ]
 }

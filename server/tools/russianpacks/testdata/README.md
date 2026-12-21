@@ -19,7 +19,9 @@ as English Wiktionary's Russian entries (canonical forms with the stress, tags, 
 `dewiktionary-Russisch.jsonl` as German Wiktionary's (hyphenation with the stress, `sense_index`). They were written for
 the tests, not copied from Wiktionary, and cover a variant stress, names, ё and a capital the export lacks, an
 alternative-form page, an inflected-form page, a homograph pair, a removed word, a Latin letter, another language, a
-line that is not JSON, and the two editions disagreeing (German Wiktionary's сыскной is wrong on purpose).
+line that is not JSON, and the two editions disagreeing (German Wiktionary's сыскной is wrong on purpose). For #783
+they also have vulgar, obscene and slur entries (жопа, хуй, москаль), a word whose vulgar sense comes first and has no
+label (кончать) and one whose senses are obsolete and offensive (басурман).
 
 `golden/` is what `build` writes for it, and `golden-wiktionary/` what it writes with both extracts
 (`go test ./tools/russianpacks -run Golden -update` rewrites them after a deliberate change; read the diff).

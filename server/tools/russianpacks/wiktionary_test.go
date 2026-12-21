@@ -127,9 +127,10 @@ func TestWiktionaryMeanings(t *testing.T) {
 			"Кишинёв|noun", "ах|noun", "безнадёжно|other", "вмеша́ться|verb", "вчера́|other", "дождли́вый|adjective",
 			"заве́дующая|noun", "ло́вко|other", "пропылесо́сить|verb", "проща́ние|noun",
 			"пылесо́с|noun", "табли́чка|noun", "тво́ро́г|noun", "сто́лик|noun", "атла́с|noun", "победи́ть|verb",
+			"жо́па|noun", "конча́ть|verb", "моска́ль|noun", "хуй|noun",
 		}},
 		// вчера́: German Wiktionary's sense is a description, not a translation (left out).
-		{idMeaningDE, idWiktDE, []string{"пылесо́с|noun", "сосу́лька|noun", "теплопрозра́чность|noun"}},
+		{idMeaningDE, idWiktDE, []string{"пылесо́с|noun", "сосу́лька|noun", "теплопрозра́чность|noun", "жо́па|noun", "конча́ть|verb", "хуй|noun"}},
 	} {
 		have := map[string]bool{}
 		for _, l := range readEntries[glossLine](t, filepath.Join(out, p.openRussian, "glosses.json")) {
@@ -171,6 +172,27 @@ func TestWiktionaryMeanings(t *testing.T) {
 	if got := senses["ах|noun"]; !slices.EqualFunc(got, [][]string{{"ah!, oh!"}}, slices.Equal) {
 		t.Errorf("ах (the export's noun, Wiktionary's interjection) = %v", got)
 	}
+	// Vulgar, offensive and slang senses stay, labelled, after the unlabelled ones (owner, 2026-12-21; D17): English
+	// Wiktionary's raw gloss carries its label; a sense whose gloss shows none gets the tag's word in front.
+	for k, want := range map[string][][]string{
+		"жо́па|noun":    {{"(vulgar) ass, arse, butt"}},
+		"конча́ть|verb": {{"to finish, to end"}, {"(vulgar, slang) to come, to cum"}},
+		"моска́ль|noun": {{"(derogatory, ethnic slur) Russian (person), Muscovite"}},
+		"хуй|noun":      {{"(vulgar, obscene) dick, cock, prick"}},
+	} {
+		if got := senses[k]; !slices.EqualFunc(got, want, slices.Equal) {
+			t.Errorf("%s (en) = %v, want %v", k, got, want)
+		}
+	}
+	for k, want := range map[string][][]string{
+		"жо́па|noun":    {{"(vulgär) Arsch, Hintern"}},
+		"конча́ть|verb": {{"beenden, aufhören"}, {"(vulgär) kommen (einen Orgasmus haben)"}},
+		"хуй|noun":      {{"(vulgär, obszön) Schwanz"}},
+	} {
+		if got := de[k]; !slices.EqualFunc(got, want, slices.Equal) {
+			t.Errorf("%s (de) = %v, want %v", k, got, want)
+		}
+	}
 	for id, gloss := range map[string]string{idWiktEN: "", idWiktDE: "de"} {
 		var m struct{ GlossLanguage, Format, Language, License string }
 		b, _ := os.ReadFile(filepath.Join(out, id, "manifest.json"))
@@ -187,10 +209,11 @@ func TestWiktionaryWords(t *testing.T) {
 	lines := readEntries[dictLine](t, filepath.Join(out, idWordsWikt, "dictionary.json"))
 	got := keysOf(lines, func(l dictLine) string { return l.Key })
 	// атла́с (satin) is a homograph of the export's а́тлас; тво́ро́г keeps its two unlabelled stresses; столик is a
-	// diminutive; победить is defective; ланита (every sense obsolete), Москва (a name), перебо́рот (removed by the
-	// review), молока (a form) and the export's own spellings are left out.
+	// diminutive; победить is defective; жопа (vulgar), хуй (obscene), москаль (a slur) and кончать (a vulgar sense besides a plain
+	// one) stay (owner, 2026-12-21); ланита (every sense obsolete), басурман (obsolete and offensive), Москва (a
+	// name), перебо́рот (removed by the review), молока (a form) and the export's own spellings are left out.
 	want := []string{"вчера́|other", "дождли́вый|adjective", "пропылесо́сить|verb", "проща́ние|noun", "пылесо́с|noun", "сосу́лька|noun",
-		"тво́ро́г|noun", "сто́лик|noun", "атла́с|noun", "победи́ть|verb"}
+		"тво́ро́г|noun", "сто́лик|noun", "атла́с|noun", "победи́ть|verb", "жо́па|noun", "конча́ть|verb", "моска́ль|noun", "хуй|noun"}
 	slices.Sort(want)
 	if !slices.Equal(got, want) {
 		t.Fatalf("ru-words-wiktionary keys = %v, want %v", got, want)
@@ -352,9 +375,10 @@ func TestWiktionaryExtracts(t *testing.T) {
 		}
 	}
 	for _, want := range []string{
-		"- lines: 35 (not JSON: 1); entries of another language: 1",
+		"- lines: 40 (not JSON: 1); entries of another language: 1",
+		"- senses labelled vulgar, obscene, derogatory or offensive (kept, after the others): 4",
 		"- left out: inflected forms 1, alternative forms and entries without a meaning 2, other parts of speech 1 (suffix), not Russian letters 1",
-		"- left out: names 2, removed by the teacher review 1, every sense labelled (obsolete, vulgar …) 1, nouns without animacy 0",
+		"- left out: names 2, removed by the teacher review 1, every sense obsolete, archaic or dialectal 2, nouns without animacy 0",
 	} {
 		if !strings.Contains(plainReport, want) {
 			t.Errorf("REPORT.md lacks %q:\n%s", want, plainReport)
@@ -393,5 +417,81 @@ func TestRepeatsExport(t *testing.T) {
 	}
 	if fresh, _ := isNew(&wLemma{stress: "замо́к"}, exports); fresh {
 		t.Error("замо́к next to an unmarked замок is new")
+	}
+}
+
+// D17 as the owner decided it (2026-12-21): only obsolete, archaic and
+// dialectal senses can keep a lemma out; vulgar, offensive and slang senses
+// stay with their label, after the unlabelled ones.
+func TestCoarseSenses(t *testing.T) {
+	sense := func(g string, tags []string, raw ...string) kSense {
+		return kSense{Glosses: []string{g}, Tags: tags, RawTags: raw}
+	}
+	entry := func(senses ...kSense) kEntry {
+		return kEntry{LangCode: "ru", Pos: "noun", Word: "слово", Senses: senses}
+	}
+	for _, c := range []struct {
+		name, edition string
+		e             kEntry
+		marked1       bool
+		senses        []string
+	}{
+		{"every sense obsolete", "en", entry(sense("a", []string{"obsolete"}), sense("b", []string{"archaic"})), true, []string{"a", "b"}},
+		{"obsolete and dialectal and vulgar", "en", entry(sense("a", []string{"obsolete", "vulgar"}), sense("b", []string{"dialectal"})), true, []string{"b", "(vulgar) a"}},
+		{"every sense vulgar", "en", entry(sense("a", []string{"vulgar"}), sense("b", []string{"offensive"})), false, []string{"(vulgar) a", "(offensive) b"}},
+		// Common slang counts as a normal meaning (owner, 2026-12-21): labelled, in Wiktionary's order.
+		{"slang and obsolete", "en", entry(sense("a", []string{"slang"}), sense("b", []string{"obsolete"})), false, []string{"(slang) a", "b"}},
+		{"slang first", "en", entry(sense("a", []string{"slang"}), sense("b", nil), sense("c", []string{"derogatory"}), sense("d", []string{"colloquial"})), false,
+			[]string{"(slang) a", "b", "d", "(derogatory) c"}},
+		{"English slang label", "en", entry(kSense{Glosses: []string{"money"}, RawGlosses: []string{"(slang) money"}}, sense("grandmothers", nil)), false,
+			[]string{"(slang) money", "grandmothers"}},
+		{"German slang", "de", entry(sense("Auto", []string{"slang"}), sense("Schubkarre", nil)), false, []string{"(Slang) Auto", "Schubkarre"}},
+		{"German Slang label", "de", entry(sense("Geld", nil, "Slang"), sense("Großmütter", nil)), false, []string{"(Slang) Geld", "Großmütter"}},
+		{"English label in the raw gloss", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(vulgar slang) a"}, Tags: []string{"slang", "vulgar"}}), false, []string{"(vulgar slang) a"}},
+		{"German raw tag only", "de", entry(sense("a", nil, "vulgär"), sense("b", nil)), false, []string{"b", "(vulgär) a"}},
+		{"German raw tag derb", "de", entry(sense("a", nil, "derb"), sense("b", nil, "umgangssprachlich")), false, []string{"(umgangssprachlich) b", "(derb) a"}},
+		{"German tag without its raw tag", "de", entry(sense("a", []string{"offensive", "derogatory"}), sense("b", nil)), false, []string{"b", "(abwertend, beleidigend) a"}},
+		{"German raw tag beside the tag", "de", entry(sense("a", []string{"vulgar"}, "übertragen", "vulgär")), false, []string{"(übertragen, vulgär) a"}},
+		// The review (#783, adjudicator round 1): a coarse tag always shows, also beside another label; each label once, in a fixed order.
+		{"English label naming another thing", "en", entry(kSense{Glosses: []string{"to come"}, RawGlosses: []string{"(colloquial) to come"}, Tags: []string{"colloquial", "vulgar"}}, sense("to end", nil)), false,
+			[]string{"to end", "(vulgar) (colloquial) to come"}},
+		{"English label of a slur", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(derogatory, ethnic slur) a"}, Tags: []string{"derogatory", "ethnic", "offensive", "slur"}}), false,
+			[]string{"(derogatory, ethnic slur) a"}},
+		{"English label without its tag", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(vulgar) a"}}, sense("b", nil)), false, []string{"b", "(vulgar) a"}},
+		{"English derogatory and pejorative", "en", entry(sense("a", []string{"pejorative", "derogatory"})), false, []string{"(derogatory) a"}},
+		{"German colloquial and a vulgar tag", "de", entry(sense("a", []string{"vulgar"}, "umgangssprachlich")), false, []string{"(umgangssprachlich, vulgär) a"}},
+		{"German abwertend and a vulgar tag", "de", entry(sense("a", []string{"vulgar", "derogatory"}, "abwertend")), false, []string{"(abwertend, vulgär) a"}},
+		{"German slur", "de", entry(sense("a", []string{"slur"})), false, []string{"(beleidigend) a"}},
+		{"German slang, slur and derogatory", "de", entry(sense("a", []string{"slang", "slur", "derogatory", "offensive"})), false, []string{"(abwertend, beleidigend, Slang) a"}},
+		{"German vulgar and obscene", "de", entry(sense("a", []string{"obscene", "vulgar"})), false, []string{"(vulgär, obszön) a"}},
+		// Adjudicator round 2: one way only; an offensive label does not name a slur, vulgär does not name obscene.
+		{"English offensive label of a slur", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(offensive) a"}, Tags: []string{"offensive", "slur"}}), false, []string{"(slur) (offensive) a"}},
+		{"English slur inside the label", "en", entry(kSense{Glosses: []string{"a"}, RawGlosses: []string{"(homophobic slur) a"}, Tags: []string{"offensive", "slur"}}), false, []string{"(homophobic slur) a"}},
+		{"German vulgär and an obscene tag", "de", entry(sense("a", []string{"obscene", "vulgar"}, "vulgär")), false, []string{"(vulgär, obszön) a"}},
+	} {
+		x := &extract{edition: c.edition, byFold: map[string][]*wLemma{}, alts: map[string]string{}, definitions: map[string]bool{}}
+		x.st.byPos = map[string]int{}
+		x.add(c.e)
+		if len(x.lemmas) != 1 {
+			t.Errorf("%s: %d lemmas", c.name, len(x.lemmas))
+			continue
+		}
+		l := x.lemmas[0]
+		var got []string
+		for _, s := range l.senses {
+			got = append(got, s[0])
+		}
+		if l.marked1 != c.marked1 || !slices.Equal(got, c.senses) {
+			t.Errorf("%s: marked1 %v, senses %q; want %v, %q", c.name, l.marked1, got, c.marked1, c.senses)
+		}
+	}
+	// Two lemmas of one word: every plain sense comes before every coarse one.
+	wk := &wikt{}
+	rough := &wLemma{senses: [][]string{{"(vulgar) a"}, {"b"}}, coarse: []bool{true, false}}
+	plain := &wLemma{senses: [][]string{{"c"}, {"(offensive) d"}}, coarse: []bool{false, true}}
+	var st wiktMeaningStats
+	got := wk.mergeSenses([]*wLemma{rough, plain}, &st)
+	if want := [][]string{{"b"}, {"c"}, {"(vulgar) a"}, {"(offensive) d"}}; !slices.EqualFunc(got, want, slices.Equal) || st.senses != 4 {
+		t.Errorf("merged senses = %v (%d), want %v", got, st.senses, want)
 	}
 }

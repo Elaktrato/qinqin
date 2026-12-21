@@ -651,6 +651,9 @@
 победи	победить	verb	VERB,impr,sing	победи́
 победите	победить	verb	VERB,impr,plur	победи́те
 вчера	вчера	other		вчера́
+жопа	жопа	noun	NOUN	жо́па
+кончать	кончать	verb	INFN	конча́ть
+москаль	москаль	noun	NOUN	моска́ль
 сосулька	сосулька	noun	NOUN,nomn,sing	сосу́лька
 сосульки	сосулька	noun	NOUN,gent,sing	сосу́льки
 сосульке	сосулька	noun	NOUN,datv,sing	сосу́льке
@@ -663,6 +666,7 @@
 сосульки	сосулька	noun	NOUN,accs,plur	сосу́льки
 сосульками	сосулька	noun	NOUN,ablt,plur	сосу́льками
 сосульках	сосулька	noun	NOUN,loct,plur	сосу́льках
+хуй	хуй	noun	NOUN
 ёж	ёж	noun	NOUN,sing,nomn
 ежа	ёж	noun	NOUN,sing,gent
 ежами	ёж	noun	NOUN,plur,ablt

@@ -9,3 +9,6 @@
 {"word": "вчера", "lang": "Russisch", "lang_code": "ru", "pos": "adv", "forms": [], "senses": [{"glosses": ["am Tag vor dem heutigen Tag"], "sense_index": "1"}], "hyphenation": "вче·ра"}
 {"word": "ах", "lang": "Russisch", "lang_code": "ru", "pos": "intj", "forms": [], "senses": [{"glosses": ["ach"], "sense_index": "1"}]}
 {"word": "Москва", "lang": "Russisch", "lang_code": "ru", "pos": "name", "forms": [], "senses": [{"glosses": ["Hauptstadt Russlands"], "sense_index": "1"}]}
+{"word": "жопа", "lang": "Russisch", "lang_code": "ru", "pos": "noun", "tags": ["feminine"], "forms": [], "senses": [{"glosses": ["Arsch, Hintern"], "raw_tags": ["vulgär"], "tags": ["vulgar"], "sense_index": "1"}], "hyphenation": "жо·па"}
+{"word": "кончать", "lang": "Russisch", "lang_code": "ru", "pos": "verb", "forms": [], "senses": [{"glosses": ["kommen (einen Orgasmus haben)"], "tags": ["vulgar"], "sense_index": "1"}, {"glosses": ["beenden, aufhören"], "sense_index": "2"}], "hyphenation": "кон·ча́ть"}
+{"word": "хуй", "lang": "Russisch", "lang_code": "ru", "pos": "noun", "tags": ["masculine"], "forms": [], "senses": [{"glosses": ["Schwanz"], "tags": ["vulgar", "obscene"], "sense_index": "1"}]}
