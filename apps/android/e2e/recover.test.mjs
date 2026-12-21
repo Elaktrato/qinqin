@@ -21,7 +21,7 @@ describe('RelaunchCounter', () => {
 				'12-09 09:37:15.490 D/Capacitor( 4675): App destroyed',
 				'12-09 09:37:15.491 I/qinqin-shell( 4675): something else',
 				'12-09 09:37:15.492 I/other( 4675): offline retry (error -1)',
-				'12-09 09:37:16.000 I/qinqin-shell(12345): offline retry (error -6)',
+				'12-09 09:37:16.000 I/qinqin-shell(12345): offline retry (error -6, net::ERR_SOCKET_NOT_CONNECTED)',
 				''
 			].join('\n')
 		);
