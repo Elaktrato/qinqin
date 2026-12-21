@@ -4,6 +4,7 @@
 	import { languageLabel } from '#lib/languages/index.ts';
 	import Logo from '#lib/frame/Logo.svelte';
 	import { Button, InlineChoice, SearchField, SwitchRow } from '#lib/ui/index.ts';
+	import AddonUpdateNotice from './AddonUpdateNotice.svelte';
 	import { hintOf, serverHost, type NotSetUpReason } from './popup';
 	import type { PopupModel } from './popupModel.svelte';
 
@@ -60,6 +61,8 @@
 				</span>{/if}
 		</span>
 	</header>
+
+	<AddonUpdateNotice model={model.update} />
 
 	{#if view.kind === 'checking'}
 		<p class="muted" role="status">{t('reader.addon.popup.checking')}</p>

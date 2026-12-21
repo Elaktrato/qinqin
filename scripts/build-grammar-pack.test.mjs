@@ -1,11 +1,25 @@
-// Tests of the grammar pack builder (zh-grammar, ja-grammar and de-grammar-hr), on a two-row fixture level (not the
-// real seven levels): node --test scripts/build-grammar-pack.test.mjs
+// Tests of the grammar pack builder (zh-grammar, ja-grammar, de-grammar-hr, the Russian and the Portuguese packs), on
+// a two-row fixture level (not the real seven levels): node --test scripts/build-grammar-pack.test.mjs
 import assert from 'node:assert/strict';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { DE_LEVELS, JA_LEVELS, LEVELS, PACKS, PackError, buildGrammarPack, wholeWords } from './build-grammar-pack.mjs';
+import {
+	DE_LEVELS,
+	JA_LEVELS,
+	LEVELS,
+	PACKS,
+	PackError,
+	PT_DE_LEVELS,
+	PT_LEVELS,
+	RU_DE_LEVELS,
+	RU_LEVELS,
+	buildGrammarPack,
+	checkIpa,
+	checkStress,
+	wholeWords
+} from './build-grammar-pack.mjs';
 
 const FIXTURE_LEVELS = [{ id: 'x', name: 'X', schemeLevel: 'HSK 1', rows: 2 }];
 
@@ -372,4 +386,267 @@ test('wholeWords: letters next to the focus or at its edges fail', () => {
 	assert.equal(wholeWords('Ich bin müde.', 'müde.'), false);
 	assert.equal(wholeWords('Ich lerne heute, und du?', 'lerne heute'), true);
 	assert.equal(wholeWords('Straße', 'Straße'), true);
+});
+
+// ruFragment is a valid Russian fragment: plain text, the stressed sentence as the reading (U+0301 after the
+// stressed vowel), whole-word gaps and no word-order exercise (Russian word order is free).
+const ruExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Я живу в Москве.' : 'Это моя книга.',
+	reading: contrast ? 'Я живу́ в Москве́.' : 'Э́то моя́ кни́га.',
+	translation: 'translation',
+	focus: contrast ? 'в Москве' : 'книга',
+	distractors: contrast ? ['в Москва', 'в Москву'] : ['книгу', 'книги'],
+	noOrder: true,
+	contrast,
+	kinds: ['similar', 'clearly-wrong']
+});
+const ruFragment = (mutate = (e) => e, lessonMutate = (l) => l) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: lessonMutate({
+				...lesson('l1'),
+				examples: [ruExample('l1-1'), ruExample('l1-2'), ruExample('l1-3'), ruExample('l1-4', true)].map(mutate)
+			})
+		}
+	]
+});
+
+async function ruBuild(frag, pack = PACKS.ru, extra = {}) {
+	const dir = mkdtempSync(join(tmpdir(), 'grammar-'));
+	try {
+		writeFileSync(join(dir, 'x.json'), JSON.stringify(frag, null, 2));
+		try {
+			await buildGrammarPack({ authoredDir: dir, outDir: dir, levels: FIXTURE_LEVELS, pack, ...extra });
+			return { error: '', lessons: JSON.parse(readFileSync(join(dir, 'lessons.json'), 'utf8')) };
+		} catch (err) {
+			return { error: err.message, lessons: null };
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('RU_LEVELS and RU_DE_LEVELS share their ids, and the Russian packs have no level badge', async () => {
+	assert.deepEqual(
+		RU_LEVELS.map((l) => l.id),
+		RU_DE_LEVELS.map((l) => l.id)
+	);
+	assert.equal(RU_LEVELS[0].id, 'a1');
+	assert.equal(PACKS.ru.dir, 'ru-grammar');
+	assert.equal(PACKS['ru-de'].dir, 'ru-grammar-de');
+	const { error, lessons } = await ruBuild(ruFragment());
+	assert.equal(error, '');
+	assert.deepEqual(lessons.levels[0].schemeLevels, []);
+	assert.equal(lessons.lessons[0].examples[0].reading, 'Э́то моя́ кни́га.');
+	assert.equal('sameAs' in lessons.lessons[0], false);
+});
+
+for (const [name, mutate, message] of [
+	['a reading that is not the text with stress marks', (e) => ({ ...e, reading: 'Это моя книга!' }), /reading: without its stress marks it is not the text/],
+	['a word of two vowels without a stress mark', (e) => ({ ...e, reading: 'Это моя́ кни́га.' }), /"Это" has no stress mark/],
+	['a stress mark on a word with ё', (e) => ({ ...e, text: 'Это её книга.', reading: 'Э́то её́ кни́га.' }), /"её́" has ё and a stress mark/],
+	['a stress mark on a one-vowel word', (e) => ({ ...e, text: 'Это мой дом.', reading: 'Э́то мо́й дом.', focus: 'мой', distractors: ['моя', 'моё'] }), /"мо́й" has one vowel and a stress mark/],
+	['a stress mark after a consonant', (e) => ({ ...e, reading: 'Э́то моя́ кн́ига.' }), /"кн́ига" has a stress mark that is not on a vowel/],
+	['three stress marks in one word', (e) => ({ ...e, text: 'Это молоко.', reading: 'Э́то мо́ло́ко́.', focus: 'молоко', distractors: ['молока', 'молоку'] }), /"мо́ло́ко́" has 3 stress marks/],
+	['an example without noOrder', ({ noOrder, ...e }) => e, /noOrder: Russian word order is free, want true/],
+	['a stress mark in a distractor', (e) => ({ ...e, distractors: ['кни́гу', 'книги'] }), /distractors\[0\]: no stress marks/]
+]) {
+	test(`the ru pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(ruFragment(mutate));
+		assert.match(error, message);
+	});
+}
+
+test('the ru pack accepts an unstressed из-за, a hyphenated word with one mark and a stress mark in a key word is refused', async () => {
+	const ok = await ruBuild(
+		ruFragment((e) =>
+			e.contrast ? e : { ...e, text: 'Из-за дождя мы дома.', reading: 'Из-за дождя́ мы до́ма.', focus: 'дома', distractors: ['домой', 'дом'] }
+		)
+	);
+	assert.equal(ok.error, '');
+	const hyphen = await ruBuild(
+		ruFragment((e) => (e.contrast ? e : { ...e, text: 'Кто-нибудь знает?', reading: 'Кто́-нибудь зна́ет?', focus: 'знает', distractors: ['знаю', 'знаешь'] }))
+	);
+	assert.equal(hyphen.error, '');
+	const words = await ruBuild(ruFragment(undefined, (l) => ({ ...l, words: ['кни́га'] })));
+	assert.match(words.error, /words\[0\]: no stress marks/);
+});
+
+test('checkStress names each problem of a reading', () => {
+	assert.equal(checkStress('Это моя книга.', 'Э́то моя́ кни́га.'), '');
+	assert.equal(checkStress('Где ты?', 'Где ты?'), '');
+	assert.match(checkStress('Это творог.', 'Э́то творо́́г.'), /not on a vowel/);
+	assert.equal(checkStress('Он идёт домой.', 'Он идёт домо́й.'), '');
+	// обо and передо lean on the next word and carry no mark.
+	assert.equal(checkStress('Он думает обо мне, а она стоит передо мной.', 'Он ду́мает обо мне, а она́ стои́т передо мной.'), '');
+	// Two marks are a variant stress (тво́ро́г), allowed.
+	assert.equal(checkStress('Это творог.', 'Э́то тво́ро́г.'), '');
+});
+
+test('the ru-de pack teaches only lessons of ru-grammar, without naming them as sameAs', async () => {
+	const { error, lessons } = await ruBuild(ruFragment(), PACKS['ru-de'], { twinLessons: new Set(['l1']) });
+	assert.equal(error, '');
+	assert.equal('sameAs' in lessons.lessons[0], false);
+	const missing = await ruBuild(ruFragment(), PACKS['ru-de'], { twinLessons: new Set(['other']) });
+	assert.match(missing.error, /l1: ru-grammar has no lesson "l1"/);
+	const unchecked = await ruBuild(ruFragment(), PACKS['ru-de']);
+	assert.match(unchecked.error, /ru-grammar-de: the lessons of ru-grammar are needed/);
+});
+
+// The European Portuguese packs (#740): pt-grammar (English) and pt-grammar-de (German).
+const ptExample = (id, contrast = false) => ({
+	id,
+	text: contrast ? 'Não me chamo Ana.' : 'Chamo-me Ana.',
+	translation: contrast ? 'My name is not Ana.' : 'My name is Ana.',
+	focus: contrast ? 'me chamo' : 'Chamo-me',
+	distractors: contrast ? ['chamo-me', 'chamo me'] : ['Me chamo', 'Chamo'],
+	noOrder: false,
+	contrast,
+	kinds: ['similar', 'clearly-wrong']
+});
+const ptFragment = (mutate = (e) => e) => ({
+	level: { id: 'x' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: {
+				...lesson('l1'),
+				examples: [ptExample('l1-1'), ptExample('l1-2'), ptExample('l1-3'), ptExample('l1-4', true)].map(mutate)
+			}
+		}
+	]
+});
+
+test('PT_LEVELS and PT_DE_LEVELS share their ids, the Portuguese packs have no level badge, and a reading is optional', async () => {
+	assert.deepEqual(
+		PT_LEVELS.map((l) => l.id),
+		PT_DE_LEVELS.map((l) => l.id)
+	);
+	assert.equal(PT_LEVELS[0].id, 'sounds');
+	assert.deepEqual(
+		PT_LEVELS.map((l) => l.id),
+		['sounds', 'a1', 'a2', 'b1']
+	);
+	assert.equal(PACKS.pt.dir, 'pt-grammar');
+	assert.equal(PACKS['pt-de'].dir, 'pt-grammar-de');
+	const { error, lessons } = await ruBuild(
+		ptFragment((e) => (e.id === 'l1-1' ? { ...e, reading: '/ˈʃɐmu mɨ ˈɐnɐ/' } : e)),
+		PACKS.pt
+	);
+	assert.equal(error, '');
+	assert.deepEqual(lessons.levels[0].schemeLevels, []);
+	assert.equal(lessons.lessons[0].examples[0].reading, '/ˈʃɐmu mɨ ˈɐnɐ/');
+	assert.equal('reading' in lessons.lessons[0].examples[1], false);
+	assert.equal(lessons.lessons[0].examples[0].noOrder, false);
+	assert.equal('sameAs' in lessons.lessons[0], false);
+});
+
+for (const [name, mutate, message] of [
+	['an IPA reading without slashes', (e) => ({ ...e, reading: 'ˈʃɐmu mɨ ˈɐnɐ' }), /reading: .*between slashes/],
+	['a reading in spelling, not IPA', (e) => ({ ...e, reading: '/chamo-me Ana/' }), /reading: "c" is not a symbol of the Portuguese IPA/],
+	['a capital letter in an IPA reading', (e) => ({ ...e, reading: '/ˈʃɐmu mɨ ˈAnɐ/' }), /reading: "A" is not a symbol/],
+	['an example that does not say whether another word order is correct', ({ noOrder, ...e }) => e, /noOrder: say whether/],
+	['a one-letter gap inside other words', (e) => (e.contrast ? e : { ...e, text: 'O Pedro e a Ana.', focus: 'e', distractors: ['é', 'a'] }), /focus: "e" occurs/]
+]) {
+	test(`the pt pack rejects ${name}`, async () => {
+		const { error } = await ruBuild(ptFragment(mutate), PACKS.pt);
+		assert.match(error, message);
+	});
+}
+
+test('checkIpa accepts nasal vowels, glides, linking and secondary stress', () => {
+	assert.equal(checkIpa('/ɐ̃ ˈmɐ̃w̃/'), '');
+	assert.equal(checkIpa('/uz‿ɐˈmiɡuʃ/'), '');
+	assert.equal(checkIpa('/ˌɐ̃tiˈɡu/'), '');
+	assert.equal(checkIpa('/ˈpɐ̃j̃ʃ/'), '');
+	assert.equal(checkIpa('/ˈpõj̃ʃ/'), '');
+	assert.match(checkIpa('/ˈpão/'), /"ã" is not a symbol/);
+});
+
+test('the pt-de pack teaches only lessons of pt-grammar, without naming them as sameAs', async () => {
+	const { error, lessons } = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['l1']) });
+	assert.equal(error, '');
+	assert.equal('sameAs' in lessons.lessons[0], false);
+	const missing = await ruBuild(ptFragment(), PACKS['pt-de'], { twinLessons: new Set(['other']) });
+	assert.match(missing.error, /l1: pt-grammar has no lesson "l1"/);
+});
+
+// The sounds-and-spelling lessons (#738): the Portuguese packs' first level, each lesson tagged pronunciation and
+// every example with its IPA.
+const soundsFragment = (mutateLesson = (l) => l) => ({
+	level: { id: 'sounds' },
+	rows: [
+		{
+			row: 1,
+			label: 'label one',
+			lesson: mutateLesson({
+				...lesson('s1'),
+				level: 'sounds',
+				tags: ['pronunciation'],
+				examples: ['s1-1', 's1-2', 's1-3', 's1-4'].map((id, i) => ({
+					id,
+					text: 'o pão',
+					reading: '/u ˈpɐ̃w̃/',
+					translation: 'the bread',
+					focus: 'pão',
+					distractors: ['pao', 'pam'],
+					noOrder: true,
+					contrast: i === 3,
+					kinds: ['similar', 'clearly-wrong']
+				}))
+			})
+		}
+	]
+});
+async function soundsBuild(frag, pack = PACKS.pt) {
+	const dir = mkdtempSync(join(tmpdir(), 'grammar-'));
+	try {
+		writeFileSync(join(dir, 'sounds.json'), JSON.stringify(frag, null, 2));
+		const levels = [{ id: 'sounds', name: 'Sounds', schemeLevel: '', rows: 1 }];
+		try {
+			await buildGrammarPack({ authoredDir: dir, outDir: dir, levels, pack, twinLessons: new Set(['s1']) });
+			return { error: '', lessons: JSON.parse(readFileSync(join(dir, 'lessons.json'), 'utf8')) };
+		} catch (err) {
+			return { error: err.message, lessons: null };
+		}
+	} finally {
+		rmSync(dir, { recursive: true, force: true });
+	}
+}
+
+test('a sounds lesson keeps its pronunciation tag and its IPA in lessons.json', async () => {
+	const { error, lessons } = await soundsBuild(soundsFragment());
+	assert.equal(error, '');
+	assert.deepEqual(lessons.lessons[0].tags, ['pronunciation']);
+	assert.equal(lessons.lessons[0].examples[0].reading, '/u ˈpɐ̃w̃/');
+	const de = await soundsBuild(soundsFragment(), PACKS['pt-de']);
+	assert.equal(de.error, '');
+});
+
+for (const [name, mutate, message] of [
+	['a sounds lesson without the pronunciation tag', ({ tags, ...l }) => l, /tags: a lesson of level "sounds" is tagged pronunciation/],
+	['a sounds example without IPA', (l) => ({ ...l, examples: l.examples.map(({ reading, ...e }, i) => (i === 0 ? e : { ...e, reading })) }), /examples\[0\]\.reading: is required/],
+	['a tag that is not a lowercase id', (l) => ({ ...l, tags: ['pronunciation', 'Sounds'] }), /tags\[1\]: "Sounds" is not a tag/],
+	['a tag listed twice', (l) => ({ ...l, tags: ['pronunciation', 'pronunciation'] }), /tags\[1\]: "pronunciation" is listed twice/]
+]) {
+	test(`the pt pack rejects ${name}`, async () => {
+		const { error } = await soundsBuild(soundsFragment(mutate));
+		assert.match(error, message);
+	});
+}
+
+test('a pronunciation lesson outside the sounds level is refused', async () => {
+	const { error } = await ruBuild(
+		{
+			...ptFragment(),
+			rows: ptFragment().rows.map((r) => ({ ...r, lesson: { ...r.lesson, tags: ['pronunciation'] } }))
+		},
+		PACKS.pt
+	);
+	assert.match(error, /tags: a pronunciation lesson belongs to level "sounds"/);
 });

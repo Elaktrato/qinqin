@@ -50,7 +50,7 @@ func TestManifestGlossLanguage(t *testing.T) {
 		t.Errorf("sentences pack with glossLanguage: Validate = %v, want a glossLanguage error", err)
 	}
 	// Only the formats that honour it take another language than en.
-	for format, ok := range map[string]bool{"jmdict": true, "cedict": true, "json": true, "kanjidic2": false, "unihan": false, "yomitan": false} {
+	for format, ok := range map[string]bool{"jmdict": true, "cedict": true, "json": true, "glosses-json": true, "kanjidic2": false, "unihan": false, "yomitan": false} {
 		for _, gloss := range []string{"de", "en"} {
 			m := fixtureManifest
 			m.Format, m.GlossLanguage = format, gloss

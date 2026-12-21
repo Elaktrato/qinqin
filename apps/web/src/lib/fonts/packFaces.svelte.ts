@@ -49,7 +49,7 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 		for (const list of needs.values()) for (const f of list) need.add(f);
 		const out = new Map<string, Wanted>();
 		for (const f of faces) {
-			if (!need.has(f.face)) continue;
+			if (!need.has(f.face) && !need.has(`${f.face}-${f.script}`)) continue;
 			const family = packFamily(f.face, f.script);
 			for (const s of f.slices ?? []) {
 				if (typeof s?.url !== 'string' || !SLICE_URL.test(s.url)) continue;
@@ -107,7 +107,10 @@ export function createPackFaces(overrides: Partial<PackFacesDeps> = {}) {
 			}
 			sync();
 		},
-		/** need: the faces `owner` (the app's choices, the reader) wants registered now: hanzi faces and the Latin reading faces. */
+		/**
+		 * need: the faces `owner` (the app's choices, the reader) wants registered now: a face in every script (`sans`), or
+		 * in one (`sans-Cyrl`, the Cyrillic faces of #713, which must not register the CJK slices of the same face).
+		 */
 		need(owner: string, list: readonly string[]): void {
 			needs.set(owner, new Set(list));
 			sync();

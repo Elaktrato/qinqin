@@ -414,7 +414,44 @@ free; R19, R20 last.
     if OpenCorpora's statement at pin time is not BY-SA, it ships OpenRussian's forms alone. Sentence packs follow
     the one-pair rule (`ru-sentences-tatoeba-de` states `de`). Details and reasons: `docs/sources.md`, "Russian",
     Rulings R0.1–R0.3.
-13. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic forms are their own practice mode, **Italic** (event mode
+13. **A language-only word holds one sense without glosses** (R2a, 2026-12-20). A `json` line with `pos` and no
+    `glosses` gives a sense with the part of speech and no meanings. Reason: every "is this word installed" check
+    (lookups, search, the language list, homophones) already reads live senses, so the word is found with no meaning
+    pack, stays when a meaning pack is uninstalled and goes with its own pack; no new table or migration. The views
+    skip a sense without glosses.
+14. **Entries are keyed, and meaning packs attach by key** (R2a). `dictionary.json` and `glosses.json` lines may
+    give the entry key; `ru-words` keys a word `<stressed form>|<part of speech>`, so за́мок and замо́к, and the noun
+    and the verb стать, are separate entries with their own tables, and the key stays put whatever order the export
+    lists its words in. Reason: form + reading cannot tell a noun from a verb of the same stress.
+15. **"No meaning in <language> yet" only when no sense has a meaning** (R2a). A word with meanings only in another
+    language shows them as before (Japanese and Chinese words with no Spanish meaning keep their English). Reason:
+    never an empty card, and no new note on screens that work today; a per-workspace meaning language is R1's.
+16. **The Russian past is captioned "Past"** (de: Präteritum, ja: 過去形), the German one keeps "Simple past
+    (Präteritum)"; Russian pronouns head the rows (он/она́/оно́/они́ for the past). Reason: the German caption names a
+    German tense; teacher review (R2b `REVIEW.md`, round 3).
+17. **ru-words from the 2020 export, with the teacher review's fixes in an overrides file** (R2b, 2026-12-20). The
+    build converts the stress with R1's shared module (`lang.MarkStress`; a hyphenated compound is one word, R1.5,
+    so конфере́нц-за́л keeps both marks), leaves out forms the export marks
+    rare (`*`) or that are not Russian letters (notes such as `_устар._`, Latin look-alikes), and reads the review's
+    219 stress, ё and letter-case corrections and 102 removals (surnames, fragments, inflected forms, organisation
+    names) from `server/tools/russianpacks/stress-overrides.tsv`. The review covered a 300-word sample and the 314
+    frequent words without stress; about 2,900 rarer unstressed words stay unmarked, counted in `REPORT.md`, for R4.
+    Reason: §4 (third-party text not rewritten; fixes in a committed file the builder reads).
+18. **A pack version names its inputs**: `openrussian@<export commit>+qinqin@<last commit of the tool>`, so a new
+    review gives a new version while the export pin stays (R2b). Reason: reproducible pins, as `ja-glosses-openjlpt`.
+19. **Cyrillic faces (R12, #713, 2026-12-20): PT Sans for Russian study text, PT Serif for the reader's Serif and Kai
+    and for a true italic, Marck Script as the handwriting face**, as committed whole-file packs: the authors' TTF
+    (google/fonts at `7af0d90`) compressed to WOFF2 with nothing else changed (OFL-FAQ 2.2), the WOFF2 bytes pinned
+    too. Reason: of the OFL candidates only PT Sans and PT Serif place U+0301 over every vowel, capitals included
+    (HarfBuzz render test); Atkinson Hyperlegible Next has no Cyrillic; Golos Text misplaces the mark on ы; Marck
+    Script draws the Russian school cursive (т like *m*), which Bad Script does not.
+20. **Russian study text is never set in OpenDyslexic** (nor follows the hanzi font): OpenDyslexic has Cyrillic letters
+    but puts U+0301 beside or into о э ю я and О Э Ю. With OpenDyslexic chosen the interface uses it and Russian text
+    stays in PT Sans. Reason: a misplaced stress mark teaches a wrong stress (Ruling 5). Cost: no dyslexia face for
+    Russian; an OpenDyslexic update that places the mark makes the render test fail, so the choice is revisited.
+21. **The handwriting face carries no stress marks**: Marck Script has no U+0301, so the trainer (R10) strips the
+    marks from text it shows in it. Reason: the mark would come from another font, at the wrong height.
+22. **Learning Cyrillic (R10 #711, 2026-12-20).** (a) Italic forms are their own practice mode, **Italic** (event mode
     `forms`, items `cyrillic:italic:<letter>`), so letter progress stays the letters'; the italic letter is drawn with
     `--font-cyrillic-italic` (#713 sets it) and a serif italic until then (Cyrillic serif italics draw т as m; sans
     italics are often only slanted); no handwriting face is pinned, so the mode shows italics. (b) The trainer's
@@ -448,6 +485,27 @@ free; R19, R20 last.
   dictation or cloze card would show the stressed word, which is the answer. Hints of in-word readings need the
   same rule as a kana word's (`dictationHintEntry`) when stress lands on cards.
 
+### R14 builder rulings (2026-12-20, #714)
+
+- **R14.1 Stress in grammar examples is the `reading`**: the `text` stays plain (gaps and answers compare plain text),
+  the `reading` is the text with U+0301, and the builder checks that stripping the marks gives back the exact text;
+  the prose (titles, explanations) carries the marks in the word. Reason: a client can draw the reading in place of
+  the text, and no exercise compares a stressed answer.
+- **R14.2 No word-order exercise for Russian**: every example sets `noOrder`. Reason: free word order would reject
+  correct sentences.
+- **R14.3 `ru-grammar` and `ru-grammar-de` do not name each other as `sameAs`**; the builder only refuses a German
+  lesson the English pack lacks. Reason: the Grammar page shows a lesson whose `sameAs` names a row of the same level
+  only inside that row and does not draw those nested rows, so the German pack would vanish. Both packs are listed
+  under their own names; a per-workspace explanation-language choice is a separate follow-up.
+- **R14.4 Leaning prepositions may stay unmarked**: из-за, из-под and обо, надо, подо, передо, изо, ото (обо мне,
+  передо мной). A marked из-за́ (R1.5) passes as well. Reason: they lean on the next word; the review first wrote
+  around them.
+- **R14.5 Russian key words are dictionary forms**: lessons that list vocabulary name none, and быть and есть
+  (also "to eat") name no lesson; the zh/ja rule that a gap contains the key word does not apply. Reason: a gap holds
+  an inflected form (свою for свой).
+- **R14.6 ≈ A1–A2 first (#762), ≈ B1 in a second PR.** Reason: about 60 points in two languages with teacher review
+  rounds fill one PR.
+
 ### R11 builder rulings (2026-12-20, #712)
 
 - **R11.1 The keyboard's setting is kept per workspace on this device** (localStorage `qinqin.screenKeyboard.<id>`:
@@ -475,6 +533,113 @@ free; R19, R20 last.
 - **R11.7 For R10 (#711):** the Type mode's layout hint can follow this keyboard's order
   (`readScreenKeyboard(storage, id).order` from `lib/languages/screenKeyboard.ts`, the same `standard`/`phonetic`
   values) once both are in; the component is `ScreenKeyboard` in `lib/ui` and its domain wrapper `AnswerKeyboard`.
+
+### R4 builder rulings (2026-12-20, #717)
+
+- **R4.1 The export's unmarked words take Wiktionary's stress inside `ru-words`**, not in a pack of their own: the
+  `build` command takes `--enwiktionary` and `--dewiktionary`, and a word of several vowels with no mark or ё takes the
+  stress every Wiktionary that has lemmas of its spelling and part of speech gives alike (one stressed form; several
+  or a disagreement leave it unmarked), with the lemma's ё and capital, so its key changes with it. `ru-words` credits
+  Wiktionary when it does, and `stress-filled.tsv` lists every fill. Reason: an entry and its key belong to one pack; a
+  second entry in `ru-words-wiktionary` would show the word twice; `ru-words` is not pinned yet, so no key moves under a
+  learner.
+- **R4.2 One version for the six packs**: `openrussian@<export commit>+kaikki@<download date>+qinqin@<tool commit>`.
+  Reason: `ru-words` (and the keys `openrussian-en`/`-de` use) now depend on the extracts as well.
+- **R4.3 The rules are the teacher review's** (`server/tools/russianpacks/REVIEW.md`, round 4, decisions D1–D29):
+  surnames never fill or add; a name gives its capital only when no common word has that spelling; labelled variant
+  stresses give way; German senses that describe rather than translate, and "diminutive of" senses of a lemma with
+  others, are left out; a word with several Wiktionary stresses gets no meaning; homographs the export lacks are added
+  as their own words; every new noun has its animacy; the build stops if a new word repeats an export word.
+- **R4.4 Before the six packs are pinned, a teacher reads the whole first `stress-filled.tsv`** (D29) and the review
+  lines of `gaps.tsv`; corrections go into `stress-overrides.tsv`. Reason: the rules were reviewed on hand-made data
+  (kaikki.org is not reachable from the cloud); the first real build is where a rule's mistake would show.
+- **R4.5 No form lines, so no project-written Russian.** Inflected-form pages are left out (the form index, R3 #716,
+  leads forms to lemmas); the packs carry only Wiktionary's own text and the project's choice of it. Reason: plan R4's
+  "form-line gloss" review is then not needed.
+- **R4.6 The #558 dump reader is not built** (ruling 8.3's fallback): both extracts carry every field the build reads
+  (English canonical forms and German hyphenation for the stress, tags, table forms, senses), and `REPORT.md` counts per
+  extract the heads with a stress, with grammar and with tables, so a missing field shows in the first build. Reason:
+  no code for a case that may not come.
+- **R4.7 `gaps.tsv` takes "frequent" from the export's order** (each file lists its words most frequent first): the
+  first 2,000 of each. R5a's `ru-frequency` can replace it. AI-written meanings for the gaps stay out of scope (§7)
+  unless the owner agrees.
+- **R4.8 Not done here:** correcting the export's parts of speech (ах, тут, уж filed as nouns): it changes keys and
+  tables; such words are listed as `other-pos` for an overrides column later. Participles and the analytic forms
+  (бу́ду + infinitive, бо́лее …) are not tabled, as in `ru-words`.
+### R5a builder rulings (2026-12-20, #715)
+
+- **R5a.1 A form counts for the words established for it, not for every word it is a form of.** A word is established
+  for a form when its evidence (the counts of the forms that are its alone, or its and its homographs' alone; for a
+  word with no other form, its one form's count) is at least half the best candidate's, as `de-frequency` keeps the
+  established lemmas. Reason: with every word counted, уже made у́зкий, мой made мыть and the verbs' forms made the
+  nouns мочь, знать and стать Top 100 words; the teacher review (`server/tools/russianpacks/REVIEW.md`,
+  "ru-frequency") would have had to stoplist hundreds of words.
+- **R5a.2 `russianpacks frequency` reads the built `ru-words` pack** (and `ru-words-wiktionary`, a second `--words`,
+  since R4 #717: its words, such as words the export lacks, count too), not the export, and checks the list against
+  `frequency-pin.json` (commit, size, SHA-256). Its form index (`lemmaIndex` in `frequency.go`) takes one more source
+  when `ru-forms` (R3, #716) lands: its form → key lines added to the same index, with a `--forms` flag. Reason: one
+  input format for both, and the frequency step does not repeat R2's table reading.
+- **R5a.3 A row is the written form and the stressed form** (`term`, `reading`), one row per pair, with the larger
+  count of the words that share it (тут the noun and the adverb). Reason: the starter decks and lookups resolve rows by
+  form and reading; no contract change, so no ContractVersion.
+- **R5a.4 The word a deck shows for a written form is the one `ru-words` lists first**, and
+  `server/tools/russianpacks/homograph-order.tsv` (36 forms, the teacher review's) puts the common one first (the verb
+  стать, the adverb тут, замо́к "lock"). Reason: the server resolves a row to the first entry of its form and compares
+  a stressed reading without its marks, so the reading cannot choose; a row that named its entry key would, but that
+  is a server and contract change for a follow-up. The order is data the build reads, like the stress overrides, and
+  changes no word.
+- **R5a.5 `frequency-stoplist.tsv` has three kinds of line**: a `ru-words` key, a written form, and `list:` with a
+  listed form that counts for no word (чем, which the е/ё rule would move to чём; черт, нем: ё words written with е
+  that are also other words' forms). Reason: the review's decisions as data, with a reason per line; the report names
+  any line that matched nothing.
+- **R5a.6 Lower-case words win a form over capitalised ones** (вера is the noun, not the name Вера; москва counts for
+  Москва́ only because no lower-case word has the form). Reason: the list is lower case throughout.
+
+### R3 builder rulings (2026-12-20, #716)
+
+- **R3.1 The form index lives in SQLite, normalised** (migration 142): each (lemma, part of speech) and each grammeme
+  list of a pack once, and one `WITHOUT ROWID` row per form keyed by its folded form (lower case, stress stripped, ё
+  as е); a process keeps only the set of languages with a live pack in memory (reloaded after an import or uninstall,
+  and by a watcher, like the rule tables). Several packs of one language may be live and are read together. Reason:
+  OpenCorpora has about five million forms; normalised rows keep a full index to a few hundred megabytes.
+- **R3.2 Only the whole word is looked up through the index**, never a shorter prefix of it. Reason: a Russian word
+  the index does not know should stay unmatched, not be cut into forms of shorter words.
+- **R3.3 An index probe holds by part of speech**: an entry with a sense of the row's part of speech, or one whose
+  senses have none (a user dictionary). The index writes the dictionaries' vocabulary (`ru-words`: noun, verb,
+  adjective, other); OpenCorpora's pronoun-adjectives (Apro: мой, весь) are `other`, as OpenRussian files them.
+  Reason: стали must not open the noun стать.
+- **R3.4 One reason per lemma, in English grammar words** ("instrumental plural", "past feminine singular"), at most
+  three distinct forms and then "…"; none when a matched form is the lemma itself (еще for ещё). Reason: the popup
+  joins a chain of reasons with arrows, and the Japanese reasons are English too; translating them is a follow-up for
+  both languages.
+- **R3.5 Grammemes are OpenCorpora's names, of the form only**: the OpenRussian table cells are written in them
+  (`NOUN,ablt,plur`, `VERB,past,femn,sing`, `ADJS,femn,sing`, `COMP`), and a word's own grammemes (a noun's gender,
+  animacy, aspect) are left out, so the label names the form. Reason: one vocabulary for both sources.
+- **R3.6 No data package for form index packs in this item.** The Reader, lookups, the add-on and `/api/segment` read
+  the server; a device that reads offline finds Russian words only as written. Reason: a full index is far larger
+  than any package so far; an offline index (a trimmed one, or Android's own) is a follow-up.
+- **R3.7 The stressed form is a fifth, optional column, stored now and not shown yet.** Reason: R7 needs it to leave
+  a mark off a form whose stress differs between lemmas (ру́ки / руки́); adding it later would change the format.
+- **R3.8 OpenCorpora is pinned by what was read**: it publishes one refreshed file, so the workflow records its
+  revision, size and SHA-256 (summary, report, `ATTRIBUTION.md`) and the release zip is pinned as usual. The build
+  joins it only when the downloads page read at that time states CC BY-SA 3.0 (a link to the licence, or its name with
+  the version); otherwise `ru-forms` holds OpenRussian's forms alone and the report says so (R0.2). The CC BY-SA 3.0
+  legal code (Unported) for `LICENSE` is downloaded by the workflow, not committed: creativecommons.org is not
+  reachable from the cloud sessions, and a hand-copied legal code is not verbatim.
+- **R3.9 Russian is looked up and segmented only with a live form index** (`/api/lookup`, `/api/segment`,
+  `/api/segment/at`, as for a language with a rule table); the profile's `wordCounts` stays off until R19. Reason: a
+  Russian Reader without lemmas would show the inflected words as unknown.
+- **R3.10 Contract 234** (231 and 232 are taken by the open #759 and #760, 233 by Portuguese, #735).
+
+### Owner rulings (2026-12-21)
+
+- **2026-12-21 (owner): vulgar words, slurs and vulgar meanings stay in the dictionaries, labelled and never first;
+  stoplists only steer decks.** (#783) The Wiktionary fill-in keeps vulgar, obscene, offensive, derogatory and slang
+  lemmas and senses with their label in front, the coarse ones after the others; only lemmas whose every sense is obsolete,
+  archaic or dialectal stay out (D17 as amended, `server/tools/russianpacks/REVIEW.md`, "Vulgar, offensive and slang
+  senses"). OpenRussian's path drops none; `ru-frequency`'s stoplist keeps words out of the Top decks only.
+- **2026-12-21 (owner): common slang counts as a normal meaning; only vulgar, obscene, derogatory, offensive and slur
+  meanings go last.** (#783) Slang senses keep their label and Wiktionary's order (бабки "money", та́чка "car").
 
 ## 9. Owner answers (2026-12-20)
 

@@ -6,12 +6,16 @@
 //
 // Usage:
 //
-//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de] [--check] [--complete]
+//   node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete]
 //       [--authored <dir>] [--out <dir>]
 //
 // --pack picks the pack (default zh: plugins/data/zh-grammar; ja:
 // plugins/data/ja-grammar; de: plugins/data/de-grammar-hr, German explained
-// in Croatian). Defaults: --authored <pack dir>/authored and
+// in Croatian; ru: plugins/data/ru-grammar, Russian explained in English;
+// ru-de: plugins/data/ru-grammar-de, Russian explained in German, the same
+// lessons as ru-grammar, built first; pt: plugins/data/pt-grammar, European
+// Portuguese explained in English; pt-de: plugins/data/pt-grammar-de, the same
+// lessons explained in German, built after pt-grammar). Defaults: --authored <pack dir>/authored and
 // --out <pack dir>. --check validates and writes nothing; --complete
 // additionally requires every level's fragment, every row 1..level.rows to
 // appear at least once, and the pack's total lesson range.
@@ -65,6 +69,36 @@ export const DE_LEVELS = [
 	{ id: 'b2', name: 'Razina B2 · Nijanse i stil', schemeLevel: 'B2', rows: 21 }
 ];
 
+// The Russian packs' levels (#714): the same ids in both explanation languages, as both packs teach the same
+// lessons. Like the German CEFR levels they are estimates, and no
+// Russian levels pack gives them a badge yet (scheme null).
+export const RU_LEVELS = [
+	{ id: 'a1', name: 'Level A1 · First steps', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Level A2 · Everyday Russian', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 30 }
+];
+export const RU_DE_LEVELS = [
+	{ id: 'a1', name: 'Stufe A1 · Erste Schritte', schemeLevel: 'A1', rows: 31 },
+	{ id: 'a2', name: 'Stufe A2 · Russisch im Alltag', schemeLevel: 'A2', rows: 30 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 30 }
+];
+
+// The European Portuguese packs' levels (#740): the same ids in both explanation languages; estimates, without a
+// badge (no Portuguese levels pack names them). The first, sounds (#738), holds the sounds-and-spelling lessons that
+// open the course.
+export const PT_LEVELS = [
+	{ id: 'sounds', name: 'Sounds and spelling', schemeLevel: '', rows: 12 },
+	{ id: 'a1', name: 'Level A1 · First sentences', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Level A2 · Everyday Portuguese', schemeLevel: 'A2', rows: 31 },
+	{ id: 'b1', name: 'Level B1 · Connected speech', schemeLevel: 'B1', rows: 28 }
+];
+export const PT_DE_LEVELS = [
+	{ id: 'sounds', name: 'Laute und Schreibung', schemeLevel: '', rows: 12 },
+	{ id: 'a1', name: 'Stufe A1 · Erste Sätze', schemeLevel: 'A1', rows: 32 },
+	{ id: 'a2', name: 'Stufe A2 · Portugiesisch im Alltag', schemeLevel: 'A2', rows: 31 },
+	{ id: 'b1', name: 'Stufe B1 · Zusammenhängend sprechen', schemeLevel: 'B1', rows: 28 }
+];
+
 const ZH_SOURCE =
 	'Topic coverage follows the grammar outline (语法大纲) of the 《HSK 考试大纲》 / Syllabus for the\n' +
 	'Chinese Proficiency Test, CLEC/CTI, 2025-11 (effective 2026-07). The outline is used as a topic\n' +
@@ -84,12 +118,47 @@ const DE_SOURCE =
 	'translations and exercises were written by an AI model (Claude, Anthropic) and checked by AI reviewers;\n' +
 	'no native speaker or teacher has reviewed them yet.';
 
+const RU_SOURCE_TAIL =
+	'The CEFR (Common European Framework of Reference) describes what a learner can do, not which grammar to\n' +
+	'teach, and no ТРКИ (TORFL) text is reproduced: the selection and order of grammar points per level are\n' +
+	'qinqin\u2019s own, and the levels are estimates. Explanations, examples, stress marks, translations and\n' +
+	'exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker\n' +
+	'teachers, not yet by a person (REVIEW.md).';
+const RU_SOURCE = 'Russian grammar explained in English. ' + RU_SOURCE_TAIL;
+const RU_DE_SOURCE = 'Russian grammar explained in German, for German speakers. ' + RU_SOURCE_TAIL;
+
+const PT_SOURCE_TAIL =
+	'The variety taught is European Portuguese (Portugal), in the spelling of the 1990 agreement as Portugal applies\n' +
+	'it; Brazilian forms are named as Brazilian, never taught as the norm. The CEFR describes what a learner can do,\n' +
+	'not which grammar to teach, and no Camões or QuaREPE text is reproduced: the selection and order of grammar\n' +
+	'points per level are qinqin\u2019s own, and the levels are estimates. Explanations, examples, IPA, translations\n' +
+	'and exercises were written by an AI model (Claude, Anthropic) and reviewed by agents acting as native-speaker\n' +
+	'teachers, not yet by a person (REVIEW.md).';
+const PT_SOURCE = 'European Portuguese grammar explained in English. ' + PT_SOURCE_TAIL;
+const PT_DE_SOURCE = 'European Portuguese grammar explained in German, for German speakers. ' + PT_SOURCE_TAIL;
+
 // PACKS describes each grammar pack the script builds: its directory, its
 // levels, the level scheme its badges use (null: no badge), its COVERAGE.md
 // heading and source paragraph, the lesson range --complete requires,
 // whether examples carry a reading (readings) and whether a focus must be
 // whole words (latin: a space-separated script, where a focus cut out of a
-// word would make a cloze that gives the answer away).
+// word would make a cloze that gives the answer away). The Russian packs
+// add: stress (the reading is the text with a stress mark, U+0301, after the
+// stressed vowel of every word of two or more vowels, checked by
+// checkStress, and no stress mark in a focus, distractor or key word),
+// freeOrder (every example sets noOrder: Russian word order is free, so a
+// word-order exercise would reject correct sentences) and twin (the pack
+// that teaches the same lessons in another explanation language: every
+// lesson id must be one of its lessons). The Portuguese packs add: ipa (a
+// reading is optional and, when given, is the pt-PT pronunciation in IPA
+// between slashes, checked by checkIpa) and statedOrder (every example states
+// noOrder, true when the sentence has a second correct word order, so the
+// review decides each word-order exercise) and soundsLevel (#738: the level
+// of the pronunciation lessons; each is tagged pronunciation and every example
+// has its IPA, and no lesson of another level carries that tag). Any pack's
+// lesson may carry topic tags (the contract's lowercase ids). The twins do not name each other
+// as sameAs: the Grammar page shows a lesson whose sameAs names a row of
+// the same level only inside that row, which would hide the German pack.
 export const PACKS = {
 	zh: {
 		dir: 'zh-grammar',
@@ -126,9 +195,131 @@ export const PACKS = {
 		maxLessons: 200,
 		readings: false,
 		latin: true
+	},
+	ru: {
+		dir: 'ru-grammar',
+		levels: RU_LEVELS,
+		scheme: null,
+		heading: '# Russian grammar — coverage',
+		source: RU_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 85,
+		maxLessons: 130,
+		readings: true,
+		latin: true,
+		stress: true,
+		freeOrder: true
+	},
+	'ru-de': {
+		dir: 'ru-grammar-de',
+		levels: RU_DE_LEVELS,
+		scheme: null,
+		heading: '# Russian grammar explained in German — coverage',
+		source: RU_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 85,
+		maxLessons: 130,
+		readings: true,
+		latin: true,
+		stress: true,
+		freeOrder: true,
+		twin: 'ru-grammar'
+	},
+	pt: {
+		dir: 'pt-grammar',
+		levels: PT_LEVELS,
+		scheme: null,
+		heading: '# European Portuguese grammar — coverage',
+		source: PT_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds'
+	},
+	'pt-de': {
+		dir: 'pt-grammar-de',
+		levels: PT_DE_LEVELS,
+		scheme: null,
+		heading: '# European Portuguese grammar explained in German — coverage',
+		source: PT_DE_SOURCE,
+		rowColumn: 'Grammar point (qinqin\u2019s selection)',
+		minLessons: 80,
+		maxLessons: 130,
+		readings: false,
+		ipa: true,
+		latin: true,
+		statedOrder: true,
+		soundsLevel: 'sounds',
+		twin: 'pt-grammar'
 	}
 };
+
+// The IPA of the Portuguese packs (#740): a broad transcription of European Portuguese (Lisbon), as the
+// dictionary's phonemic line writes it, between slashes. Its symbols are the letters below, the combining tilde
+// (U+0303) of the nasal vowels and glides, the stress marks ˈ and ˌ, the linking mark ‿, the length mark ː, the
+// syllable dot and spaces between words, compared in NFD (õ is o and the tilde); a letter of the spelling (c, ç, h)
+// and ã (European Portuguese writes the nasal a ɐ̃) are refused.
+const PT_IPA = new Set([...'aɐeɛɨiɔouəjwbdfɡklʎmnɲpɾʁrsʃtvzʒɫβðɣ\u0303ˈˌ‿ː. ']);
+
+// checkIpa returns '' when reading is a Portuguese IPA transcription by the rule above, else the first problem.
+export function checkIpa(reading) {
+	if (!/^\/[^/]+\/$/.test(reading)) return 'want the IPA between slashes, like /ˈʃɐmu mɨ ˈɐnɐ/';
+	const chars = Array.from(reading.slice(1, -1).normalize('NFD'));
+	for (const [i, ch] of chars.entries()) {
+		// The nasal a of European Portuguese is ɐ̃; an ã is the spelling's letter.
+		const bad = !PT_IPA.has(ch) ? ch : ch === '\u0303' && chars[i - 1] === 'a' ? 'ã' : '';
+		if (bad) return `${JSON.stringify(bad)} is not a symbol of the Portuguese IPA (spelling letters, capitals and punctuation are refused)`;
+	}
+	return '';
+}
+
+// The stress rule of the Russian packs (a local copy of the rule of R1's stress module, #709): a stress mark is
+// U+0301 right after a vowel; a word with ё or with one vowel has none; any other word of Cyrillic letters has one
+// (two for a word with two accepted stresses, тво́ро́г), except the unstressed prepositions below: the compound
+// из-за and из-под, and the forms with an added о (обо мне, надо мной, передо мной), which
+// lean on the next word. Unmarked на́до (must) passes too; the teacher review checks it.
+const STRESS = '\u0301';
+const RU_VOWELS = new Set([...'аеёиоуыэюяАЕЁИОУЫЭЮЯ']);
+const RU_UNSTRESSED = new Set(['из-за', 'из-под', 'обо', 'ото', 'изо', 'подо', 'надо', 'передо']);
+const RU_WORD = /[\p{L}\u0301]+(?:-[\p{L}\u0301]+)*/gu;
+const CYRILLIC = /\p{Script=Cyrillic}/u;
+
+// checkStress returns '' when reading is text with stress marks by the rule above, else the first problem.
+export function checkStress(text, reading) {
+	if (reading.replaceAll(STRESS, '') !== text) return 'without its stress marks it is not the text';
+	for (const [word] of reading.matchAll(RU_WORD)) {
+		if (!CYRILLIC.test(word)) continue;
+		const chars = Array.from(word);
+		let vowels = 0;
+		let marks = 0;
+		for (let i = 0; i < chars.length; i++) {
+			if (RU_VOWELS.has(chars[i])) vowels++;
+			if (chars[i] !== STRESS) continue;
+			marks++;
+			if (i === 0 || !RU_VOWELS.has(chars[i - 1])) return `${JSON.stringify(word)} has a stress mark that is not on a vowel`;
+		}
+		if (marks === 0) {
+			if (vowels >= 2 && !/[ёЁ]/.test(word) && !RU_UNSTRESSED.has(word.toLowerCase())) {
+				return `${JSON.stringify(word)} has no stress mark`;
+			}
+			continue;
+		}
+		if (/[ёЁ]/.test(word)) return `${JSON.stringify(word)} has ё and a stress mark`;
+		if (vowels === 1) return `${JSON.stringify(word)} has one vowel and a stress mark`;
+		if (marks > 2) return `${JSON.stringify(word)} has ${marks} stress marks, want 1 (2 for a variant stress)`;
+	}
+	return '';
+}
 const ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// A topic tag (docs/contracts/grammar: the server's tagPattern and limits).
+const TAG = /^[a-z]+(-[a-z]+)*$/;
+const MAX_TAGS = 10;
+const MAX_TAG = 40;
+const PRONUNCIATION = 'pronunciation';
 const KINDS = new Set(['similar', 'clearly-wrong']);
 const HTML_OR_MARKDOWN = /[<>[\]*`]/;
 
@@ -211,10 +402,21 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 		if (exampleIds.has(ex.id)) fail(`${ep}.id: ${JSON.stringify(ex.id)} is used twice`);
 		exampleIds.add(ex.id);
 		checkText(`${ep}.text`, ex.text, true, 500);
+		// A sounds lesson (#738) teaches by its IPA, so every example has one.
+		const sounds = pack.soundsLevel !== undefined && levelId === pack.soundsLevel;
 		if (pack.readings) checkText(`${ep}.reading`, ex.reading, true, 500);
-		else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		else if (pack.ipa && (ex.reading !== undefined || sounds)) {
+			checkText(`${ep}.reading`, ex.reading, true, 500);
+			const problem = checkIpa(ex.reading);
+			if (problem) fail(`${ep}.reading: ${problem}`);
+		} else if (ex.reading !== undefined) fail(`${ep}.reading: this pack has no readings (leave the member out)`);
+		if (pack.stress && typeof ex.text === 'string') {
+			const problem = checkStress(ex.text, ex.reading);
+			if (problem) fail(`${ep}.reading: ${problem}`);
+		}
 		checkText(`${ep}.translation`, ex.translation, true, 500);
 		checkText(`${ep}.focus`, ex.focus, true, 500);
+		if (pack.stress && typeof ex.focus === 'string' && ex.focus.includes(STRESS)) fail(`${ep}.focus: no stress marks`);
 		if (typeof ex.focus === 'string' && typeof ex.text === 'string' && count(ex.text, ex.focus) !== 1) {
 			fail(`${ep}.focus: ${JSON.stringify(ex.focus)} occurs ${count(ex.text, ex.focus)} times in text, want 1`);
 		}
@@ -231,18 +433,53 @@ function validateLesson(path, lesson, levelId, lessonIds, exampleIds, pack = PAC
 			if (typeof d !== 'string' || d.trim() === '') fail(`${dp}: must not be empty`);
 			if (d === ex.focus) fail(`${dp}: ${JSON.stringify(d)} equals focus`);
 			if (seen.has(d)) fail(`${dp}: ${JSON.stringify(d)} is listed twice`);
+			if (pack.stress && d.includes(STRESS)) fail(`${dp}: no stress marks (the gap is filled with plain text)`);
 			seen.add(d);
 		});
 		if (typeof ex.contrast !== 'boolean') fail(`${ep}.contrast: must be a boolean`);
 		if (ex.contrast) contrasts++;
 		if (ex.noOrder !== undefined && typeof ex.noOrder !== 'boolean') fail(`${ep}.noOrder: must be a boolean`);
+		if (pack.freeOrder && ex.noOrder !== true) fail(`${ep}.noOrder: Russian word order is free, want true`);
+		if (pack.statedOrder && typeof ex.noOrder !== 'boolean') {
+			fail(`${ep}.noOrder: say whether the sentence has a second correct word order (true) or not (false)`);
+		}
 		if (!Array.isArray(ex.kinds) || !ex.kinds.includes('clearly-wrong')) {
 			fail(`${ep}.kinds: must include "clearly-wrong"`);
 		}
 		for (const kind of ex.kinds) if (!KINDS.has(kind)) fail(`${ep}.kinds: ${JSON.stringify(kind)} is not a valid kind`);
 	});
 	if (contrasts < 1 || contrasts > 2) fail(`${path}.lesson: ${contrasts} contrast examples, want 1 to 2`);
+	if (lesson.tags !== undefined) validateTags(`${path}.lesson.tags`, lesson.tags);
+	if (pack.soundsLevel !== undefined) {
+		const tagged = Array.isArray(lesson.tags) && lesson.tags.includes(PRONUNCIATION);
+		if (levelId === pack.soundsLevel && !tagged) {
+			fail(`${path}.lesson.tags: a lesson of level "${pack.soundsLevel}" is tagged ${PRONUNCIATION}`);
+		}
+		if (levelId !== pack.soundsLevel && tagged) {
+			fail(`${path}.lesson.tags: a ${PRONUNCIATION} lesson belongs to level "${pack.soundsLevel}"`);
+		}
+	}
 	if (lesson.words !== undefined) validateWords(`${path}.lesson.words`, lesson.words);
+	if (pack.stress && Array.isArray(lesson.words)) {
+		lesson.words.forEach((w, j) => {
+			if (w.includes(STRESS)) fail(`${path}.lesson.words[${j}]: no stress marks (a key word is written as the dictionary writes it)`);
+		});
+	}
+}
+
+// validateTags checks a lesson's optional topic tags: 1 to MAX_TAGS distinct lowercase ids.
+function validateTags(path, tags) {
+	if (!Array.isArray(tags) || tags.length < 1 || tags.length > MAX_TAGS) {
+		fail(`${path}: want 1 to ${MAX_TAGS} tags (leave the member out for none)`);
+	}
+	const seen = new Set();
+	tags.forEach((tag, j) => {
+		if (typeof tag !== 'string' || !TAG.test(tag) || tag.length > MAX_TAG) {
+			fail(`${path}[${j}]: ${JSON.stringify(tag)} is not a tag (lowercase words joined by hyphens, at most ${MAX_TAG} characters)`);
+		}
+		if (seen.has(tag)) fail(`${path}[${j}]: ${JSON.stringify(tag)} is listed twice`);
+		seen.add(tag);
+	});
 }
 
 // The key words of a lesson (docs/contracts/grammar/README.md, "Key words"; the server's limits).
@@ -361,6 +598,7 @@ export function renderLessons(levels, lessons, pack = PACKS.zh) {
 			pattern: lesson.pattern,
 			body: lesson.body,
 			examples: lesson.examples.map(({ contrast, kinds, ...example }) => example),
+			...(lesson.tags === undefined ? {} : { tags: lesson.tags }),
 			...(lesson.words === undefined ? {} : { words: lesson.words })
 		}))
 	};
@@ -401,8 +639,20 @@ function json(value) {
 // them against the schema and the pack's content rules, and — unless
 // check — writes lessons.json and COVERAGE.md. It returns the covered row
 // count and the lesson count.
-export async function buildGrammarPack({ authoredDir, outDir, levels, pack = PACKS.zh, check = false, complete = false }) {
+//
+// For a pack with a twin, twinLessons is the set of lesson ids of the twin (main reads them from its
+// lessons.json): every lesson must be one of them.
+export async function buildGrammarPack({
+	authoredDir,
+	outDir,
+	levels,
+	pack = PACKS.zh,
+	check = false,
+	complete = false,
+	twinLessons
+}) {
 	levels ??= pack.levels;
+	if (pack.twin && !twinLessons) fail(`${pack.dir}: the lessons of ${pack.twin} are needed (build it first)`);
 	const lessons = [];
 	const lessonIds = new Set();
 	const exampleIds = new Set();
@@ -442,6 +692,11 @@ export async function buildGrammarPack({ authoredDir, outDir, levels, pack = PAC
 	}
 
 	if (lessons.length === 0) fail('no lessons authored (write at least one authored fragment)');
+	if (pack.twin) {
+		for (const { lesson } of lessons) {
+			if (!twinLessons.has(lesson.id)) fail(`${lesson.id}: ${pack.twin} has no lesson ${JSON.stringify(lesson.id)}`);
+		}
+	}
 	applyDiagrams(await readDiagrams(authoredDir), lessons);
 
 	if (complete) {
@@ -477,18 +732,25 @@ async function main(argv) {
 	};
 	const packName = flag('--pack') || 'zh';
 	const pack = PACKS[packName];
-	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (zh, ja, de)`);
+	if (!pack) fail(`--pack: ${JSON.stringify(packName)} is not a pack (${Object.keys(PACKS).join(', ')})`);
 	const authored = flag('--authored');
 	const out = flag('--out');
 	const check = args.includes('--check');
 	const complete = args.includes('--complete');
 	if (args.some((a) => a !== '--check' && a !== '--complete')) {
-		fail('usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de] [--check] [--complete] [--authored <dir>] [--out <dir>]');
+		fail(
+			'usage: node scripts/build-grammar-pack.mjs [--pack zh|ja|de|ru|ru-de|pt|pt-de] [--check] [--complete] [--authored <dir>] [--out <dir>]'
+		);
 	}
 	const root = fileURLToPath(new URL('..', import.meta.url));
 	const authoredDir = authored ? resolve(authored) : join(root, 'plugins', 'data', pack.dir, 'authored');
 	const outDir = out ? resolve(out) : join(root, 'plugins', 'data', pack.dir);
-	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete });
+	let twinLessons;
+	if (pack.twin) {
+		const twin = JSON.parse(await readFile(join(root, 'plugins', 'data', pack.twin, 'lessons.json'), 'utf8'));
+		twinLessons = new Set(twin.lessons.map((l) => l.id));
+	}
+	const result = await buildGrammarPack({ authoredDir, outDir, pack, check, complete, twinLessons });
 	console.log(`${result.rows} rows, ${result.lessons} lessons`);
 	if (!check) console.log(`wrote ${join(outDir, 'lessons.json')} and ${join(outDir, 'COVERAGE.md')}`);
 }

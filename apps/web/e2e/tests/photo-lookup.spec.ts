@@ -116,11 +116,13 @@ test('a vertical Japanese sign is read inside the box drawn around it', async ({
 
 test('without the server, the page says that reading a photo needs it', async ({ page, learner, context }) => {
 	await page.addInitScript((id) => localStorage.setItem('qinqin.workspace', String(id)), learner.workspaces.zh);
-	// The connection goes once the page knows what the server can read: the read itself is what fails.
+	// The connection goes once the page knows what the server can read: the read itself is what fails. The answer is
+	// waited for in full, its body too (#765): a response's headers come first, and a body still on its way when the
+	// connection goes is lost.
 	const known = page.waitForResponse((r) => /\/api\/recognize\?workspace=/.test(r.url()) && r.ok());
 	await page.goto('/search/photo');
 	await expect(page.getByRole('heading', { level: 1, name: msg('search.photo.title') })).toBeVisible();
-	await known;
+	expect(await (await known).finished()).toBeNull();
 	await context.setOffline(true);
 	await expect(page.getByText(msg('search.photo.offlineTitle'))).toBeVisible();
 

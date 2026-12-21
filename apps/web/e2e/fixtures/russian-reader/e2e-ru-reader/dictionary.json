@@ -1,0 +1,14 @@
+{
+  "entries": [
+    {"written": "она", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "она́"}], "glosses": ["she"]},
+    {"written": "пойти", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "пойти́"}], "glosses": ["to go, to set off"]},
+    {"written": "с", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "с"}], "glosses": ["with"]},
+    {"written": "ребёнок", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "ребёнок"}], "glosses": ["child"]},
+    {"written": "за", "kind": "word", "pos": ["other"], "readings": [{"type": "stress", "value": "за"}], "glosses": ["for (to fetch)"]},
+    {"written": "книга", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "кни́га"}], "glosses": ["book"]},
+    {"written": "день", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "день"}], "glosses": ["day"]},
+    {"written": "сталь", "kind": "word", "pos": ["noun"], "readings": [{"type": "stress", "value": "сталь"}], "glosses": ["steel"]},
+    {"written": "стать", "key": "стать|verb", "kind": "word", "pos": ["verb"], "readings": [{"type": "stress", "value": "стать"}], "glosses": ["to become"]},
+    {"written": "хороший", "kind": "word", "pos": ["adjective"], "readings": [{"type": "stress", "value": "хоро́ший"}], "glosses": ["good"]}
+  ]
+}

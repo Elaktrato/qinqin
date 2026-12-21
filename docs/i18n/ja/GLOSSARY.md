@@ -563,3 +563,14 @@ Settled by the #731 adjudication (2026-12-20) from two agent reviews.
 | Allow (button) / Later | 許可 / あとで | |
 | "Install unknown apps" (Android's setting) | 不明なアプリのインストール | Android's own name, when a string names it |
 | progress | {percent}% | no space before % |
+
+## Browser add-on updates (#754)
+
+| English | Japanese | Note |
+|---|---|---|
+| Version X is available. | バージョンXが公開されています。 | not 利用できます: the add-on's release is downloaded by hand; Android's "ready" (#731, バージョンXが利用可能です) is installable at once |
+| Release page | リリースページ | |
+| Later (hides it until the next version) | あとで | as "Not now" |
+| Check for add-on updates | 拡張機能のアップデートを確認 | as Android's アプリのアップデートを確認 |
+| the browser's Extensions page | ブラウザの「拡張機能」ページ | |
+| this add-on's folder | この拡張機能のフォルダー | 「この」: not the browser's own folder |

@@ -19,9 +19,27 @@ export function dimPixels(data: Uint8ClampedArray): void {
 	}
 }
 
-/** The part of `action` the background uses. */
+/** The part of `action` the background uses. The badge is optional: a browser without one shows no dot. */
 export interface ToolbarAction {
 	setIcon(details: { path?: string; imageData?: Record<number, ImageData> }): Promise<void>;
+	setBadgeText?(details: { text: string }): Promise<void>;
+	setBadgeBackgroundColor?(details: { color: string }): Promise<void>;
+}
+
+/** The update notice's dot on the toolbar button (#754): one character, on qinqin Day's default accent (azure). */
+export const BADGE_DOT = '•';
+export const BADGE_COLOR = '#0077b3';
+
+/** paintBadge shows the dot while "Version X is available" shows, and clears it otherwise; false without a badge. */
+export async function paintBadge(action: ToolbarAction, notice: boolean): Promise<boolean> {
+	if (!action.setBadgeText) return false;
+	try {
+		if (notice) await action.setBadgeBackgroundColor?.({ color: BADGE_COLOR });
+		await action.setBadgeText({ text: notice ? BADGE_DOT : '' });
+		return true;
+	} catch {
+		return false;
+	}
 }
 
 /** paintToolbar shows the switch on the button; false when the dimmed copy could not be drawn (the icon stays). */

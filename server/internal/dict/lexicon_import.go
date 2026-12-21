@@ -652,7 +652,7 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 		for _, sense := range le.Senses {
 			// An identical line says nothing new: one sense, not two.
 			if !slices.ContainsFunc(m.Senses, func(have lexicon.Sense) bool {
-				return slices.Equal(have.Glosses, sense.Glosses)
+				return slices.Equal(have.Glosses, sense.Glosses) && slices.Equal(have.POS, sense.POS)
 			}) {
 				m.Senses = append(m.Senses, sense)
 			}
@@ -662,16 +662,24 @@ func jsonLexiconEntries(es []entry, language string) []*lexicon.Entry {
 }
 
 // jsonLexiconEntry builds the lexicon entry of one dictionary.json
-// line: Key = written, Kind as the pack gives it, its attrs, the written form then
-// its traditional twin (flag "trad") as forms, the readings as given
-// with Plain and derived readings through the language pack, and one
-// sense of the glosses when there are any, tagged with the line's own
-// readings (lexicon.TagReading).
+// line: Key = the line's key, else written, Kind as the pack gives it, its
+// attrs, the written form then its traditional twin (flag "trad") as forms,
+// the readings as given with Plain and derived readings through the language
+// pack, and one sense of the glosses and part of speech when there are any,
+// tagged with the line's own readings (lexicon.TagReading). A line with a
+// part of speech and no glosses gives a sense without glosses: the word of a
+// language-only dictionary (#710, ru-words), which holds the entry while
+// other packs give its meanings (the meaning views skip a sense without
+// glosses).
 func jsonLexiconEntry(e entry, language string) *lexicon.Entry {
+	key := e.Key
+	if key == "" {
+		key = e.Written
+	}
 	le := &lexicon.Entry{
 		Language: language,
 		Kind:     e.Kind,
-		Key:      e.Written,
+		Key:      key,
 		Forms:    []lexicon.Form{{Text: e.Written}},
 		Readings: lexiconReadings(lang.For(language), e.Readings, false),
 		Attrs:    maps.Clone(e.Attrs),
@@ -682,14 +690,14 @@ func jsonLexiconEntry(e entry, language string) *lexicon.Entry {
 	for _, trad := range e.Forms {
 		le.Forms = append(le.Forms, lexicon.Form{Text: trad, Flags: []string{"trad"}})
 	}
-	if len(e.Glosses) > 0 {
+	if len(e.Glosses) > 0 || len(e.POS) > 0 {
 		// The line's own readings as reading tags (docs/contracts/senses), as
 		// for a CC-CEDICT line; none for a line without readings.
 		var tags []string
 		for _, r := range e.Readings {
 			tags = append(tags, lexicon.TagReading+r.Value)
 		}
-		le.Senses = []lexicon.Sense{{Glosses: e.Glosses, Tags: tags}}
+		le.Senses = []lexicon.Sense{{POS: e.POS, Glosses: e.Glosses, Tags: tags}}
 	}
 	return le
 }

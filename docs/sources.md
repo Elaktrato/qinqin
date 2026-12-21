@@ -146,6 +146,31 @@ unverified facts marked unverified) must stay the same in both places.
   publishes no grammar list; the choice and order of points per level are qinqin's own, nothing is taken from a
   textbook or a published list, and the levels are estimates. A second AI pass checked every lesson; it **has not
   been reviewed by a native speaker or a teacher**; errors are possible.
+- **Russian grammar (≈ A1–B1)** (`ru-grammar`, type `grammar`; bundled) and **Russische Grammatik auf Deutsch
+  (≈ A1–B1)** (`ru-grammar-de`, type `grammar`; bundled; #714): the same 91 Russian grammar points in three levels
+  (≈ A1, A2, B1), explained in English and in German (one explanation language per pack), each taught with 4–8 example
+  sentences with stress marks, translations and exercise answers, **written for qinqin by an AI model (Claude,
+  Anthropic) and released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0",
+  https://github.com/Elaktrato/qinqin; `plugins/data/ru-grammar` and `plugins/data/ru-grammar-de`, each with
+  `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The CEFR publishes no grammar list and the ТРКИ (TORFL) minimums are
+  copyrighted books that were not used: the choice and order of points are qinqin's own and the levels are estimates.
+  Every lesson was **reviewed by agents acting as native Russian teachers** (and the German pack also by agents
+  acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors are
+  possible.
+- **European Portuguese grammar (≈ A1–B1)** (`pt-grammar`, type `grammar`; bundled) and **Portugiesische Grammatik
+  auf Deutsch (Portugal, ≈ A1–B1)** (`pt-grammar-de`, type `grammar`; bundled; #740, #738): 12 sounds-and-spelling
+  lessons (tagged `pronunciation`: the sounds of European Portuguese, how they are written and the IPA symbols the app
+  uses) and the same 91 grammar points of the Portuguese of Portugal in three levels (≈ A1, A2, B1), explained in English and in German (one explanation language per
+  pack), each taught with 4–8 example sentences, translations and exercise answers, and a broad IPA transcription of
+  European Portuguese where the sound teaches something, **written for qinqin by an AI model (Claude, Anthropic) and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/pt-grammar` and `plugins/data/pt-grammar-de`, each with `LICENSE`, `ATTRIBUTION.md` and
+  `REVIEW.md`). The Portuguese is European, in the spelling of the 1990 agreement as Portugal applies it; Brazilian
+  forms appear only in the explanations, labelled. The CEFR publishes no grammar list and the Camões and QuaREPE lists
+  are copyrighted and were not used: the choice and order of points are qinqin's own and the levels are estimates.
+  Every lesson was **reviewed by agents acting as native European Portuguese teachers** (and the German pack also by
+  agents acting as native German speakers) in rounds until no blocking point was left; **not yet by a person**; errors
+  are possible.
 - **Japanese grammar points (OpenJLPT)** (`ja-grammar-openjlpt`, type `grammar`; bundled): the 526 grammar points of
   [OpenJLPT](https://github.com/evanclan/OpenJLPT) (N5 81, N4 98, N3 101, N2 123, N1 123), release 0.3.0, commit
   `0d1d3410bec90bd4098a7c72de820543cb4f707c`, `data/json/grammar/n5.json` … `n1.json` (SHA-256 pinned in
@@ -599,7 +624,8 @@ Two rules shape the packs (owner, 2026-12-20; `plugins/data/README.md`, "Russian
   and nothing else; sentence packs likewise carry the translations of one language each.
 - **Shared data in language-only packs.** The stressed headword, part of speech, gender, animacy, aspect and partner,
   the inflection tables, the form index, frequency and levels are in `ru-*` packs that carry no meanings; no meaning
-  pack repeats them. The meaning packs attach to their words by form and stressed reading.
+  pack repeats them. The meaning packs attach to their words by the `ru-words` entry key (`<stressed form>|<part of
+  speech>`), so homographs (за́мок, замо́к) and a noun and a verb of one stress (стать) each get their own meanings.
 
 `node scripts/check-sources.mjs` holds the packs to this (rule l, `RUSSIAN_PACKS`): the docs may name them before they
 exist; once a pack with `"language": "ru"` is under `plugins/data` or pinned in `remote-packs.tsv`, it must be declared
@@ -611,14 +637,14 @@ never pinned.
 
 | Pack | Kind (pin gloss) | Provides | License | Upstream | Item |
 |---|---|---|---|---|---|
-| **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 |
+| **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 (built, see below) |
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
-| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 |
-| **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extract of English Wiktionary, `kaikki.org/dictionary/Russian/` | R4 #717 |
-| **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 |
-| **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 |
-| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 |
+| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 (built, see below) |
+| **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
+| **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
+| **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
+| **Russian word frequency (subtitles)** (`ru-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (each listed form's count added to every word it is a form of); gives the Top 500/1000/2000 decks | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/ru/ru_full.txt` | R5a #715 (built, see below) |
 | **Russian levels** (`ru-levels`) | language-only (`-`) | Words by level: OpenRussian's A1–C2 levels (labelled "OpenRussian levels, not official ТРКИ"), or, if their licence is unclear, a project estimate from `ru-frequency` (labelled "estimated") | CC BY-SA 4.0 (OpenRussian, or derived from `ru-frequency`) | OpenRussian database (owner's export, Appendix A.2 of the plan) | R5b #718 |
 | **Tatoeba sentences, English** (`ru-sentences-tatoeba-en`) | sentences, en (`-`) | Russian sentences with an English translation, filed under lemmas through `ru-forms` | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`rus`, `eng`, `rus-eng_links`) | R6 #720 |
 | **Tatoeba sentences, German** (`ru-sentences-tatoeba-de`) | sentences, de (`de`) | Russian sentences with a German translation, filed the same way | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`rus`, `deu`, `rus-deu_links`) | R6 #720 |
@@ -632,6 +658,119 @@ The project-written content outside packs (the Cyrillic trainer data and the Rus
 rule i, as "Writing-system trainer data" and "Starter sets" describe. The Cyrillic reading faces are font packs (#713,
 "Reading fonts"), under rule j.
 
+**Built: `ru-words`, `openrussian-en`, `openrussian-de` (R2, #710)**
+
+`server/tools/russianpacks` builds the three packs in the `russian-packs` workflow; they become remote packs once a
+maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`docs/wiki/Data-and-licences.md`,
+"Russian").
+
+- **Input.** The export's four CSVs (58,825 lines) at commit `50e210c`, with every file's SHA-256 in
+  `server/tools/russianpacks/pin.json`; the build refuses a file that differs and a `LICENSE` that does not read
+  "Attribution-ShareAlike 4.0 International". The packs keep CC BY-SA 4.0, ship its legal code as `LICENSE` and credit
+  OpenRussian.org with the commit in `ATTRIBUTION.md`.
+- **What the build does.** It converts the export's stress notation (an apostrophe after the stressed vowel) to
+  U+0301 (never on ё or on a word of one vowel; a hyphenated compound is one word and keeps two marks), puts ё back
+  where the bare and accented columns disagree only in е/ё, leaves out forms the export marks as rare (`*`) or that
+  are not Russian letters (notes such as `_устар._`, Latin look-alike letters) and words whose headword is not Russian
+  letters, and splits the meanings into senses on `;` and glosses on `,` outside brackets. Nothing else is changed;
+  the counts are in each build's `REPORT.md`.
+- **Teacher review.** A sample of 300 headwords and the 314 frequent words the export gives no stress for were checked
+  by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
+  102 removals (surnames, fragments, inflected forms, organisation names) are read from
+  `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+- **Test data.** `server/tools/russianpacks/testdata/openrussian/` is an excerpt of about forty lines of the same
+  export (CC BY-SA 4.0, its LICENSE beside it), the tool's test sample.
+
+**Built: `ru-words-wiktionary`, `enwiktionary-ru-en`, `dewiktionary-ru-de`, and the stress fill-in of `ru-words` (R4, #717)**
+
+The same tool and workflow, given kaikki.org's extracts of English Wiktionary (`kaikki.org/dictionary/Russian/`) and
+German Wiktionary (`kaikki.org/dewiktionary/Russisch/`), which the `russian-packs` workflow downloads.
+
+- **Licence at download time.** The workflow reads English Wiktionary's `Wiktionary:Copyrights` and German Wiktionary's
+  `Wiktionary:Lizenzbestimmungen` pages when it downloads the extracts and stops unless they name CC BY-SA; it writes
+  the lines that name the licence, kaikki.org's page text, each extract's URL, size, SHA-256 and the date into the job
+  summary and the report artifact (`licence-*.txt`). The packs are CC BY-SA 4.0 (Wiktionary's text is CC BY-SA 4.0 and
+  GFDL; qinqin uses CC BY-SA 4.0, as for `wiktionary-pitch` and `dewiktionary-hr`), ship its legal code as `LICENSE`
+  and name the extracts with their SHA-256 in `ATTRIBUTION.md`.
+- **Stress for the export's unmarked words.** An export word of several vowels without a stress mark or ё (about
+  2,900) takes the stress Wiktionary's lemma entries of its spelling and part of speech give, when every Wiktionary
+  that has such lemmas gives the same one; when they disagree or one gives several, the word stays unmarked. It takes
+  the lemma's ё and capital (кишинев → Кишинёв); a place name only when no Wiktionary has a common word of that
+  spelling, surnames never. Inflected-form and "alternative form" pages are never used, and the teacher review's
+  corrections are never replaced. `ru-words` then credits Wiktionary in its manifest and `ATTRIBUTION.md`; every word
+  filled in is listed in the build's `stress-filled.tsv` with the kind of fill and the meanings, and a teacher reads it
+  before the packs are pinned (`server/tools/russianpacks/REVIEW.md`, round 4).
+- **Meanings for words without one in the pair.** `enwiktionary-ru-en` gives English Wiktionary's senses to the
+  `ru-words` words `openrussian-en` has no meaning for, and to the `ru-words-wiktionary` words; `dewiktionary-ru-de`
+  the same from German Wiktionary for `openrussian-de`. A meaning the export already gives a word in that language is
+  never repeated, a word whose stress is known takes only the lemma of the same stress (за́мок and замо́к apart), a
+  word Wiktionary gives several stresses for gets none, and each sense is Wiktionary's gloss as written (German
+  Wiktionary's labels quoted in front of it). Vulgar, obscene, offensive and derogatory senses are kept, after the
+  others, and slang senses in Wiktionary's order (common slang is a normal meaning), each with a label in front:
+  Wiktionary's own, or the word of its tag where its label does not name it ("(vulgar)", German "(vulgär)",
+  "(obszön)", "(abwertend)", "(beleidigend)", "(Slang)"; owner, 2026-12-21, #783). Left
+  out: German senses that describe rather than translate (more than four words), and "diminutive of …" senses of a
+  lemma that has others.
+- **`ru-words-wiktionary`.** The lemmas whose spelling no `ru-words` word has, and the homographs the export lacks
+  (атла́с next to а́тлас), with their stress, part of speech, gender, animacy, aspect and partner, declension,
+  conjugation and comparison in the `ru-words` shapes; no names, no inflected forms, no spelling the teacher review
+  removed, no lemma whose every sense is labelled obsolete, archaic or dialectal (swear words, slurs and slang stay,
+  #783), no participles. The build stops if one would repeat an export word.
+- **`gaps.tsv`**: the words among the first 2,000 of each export file (the export lists each part of speech most
+  frequent first) still without a meaning in a pair, with their meanings in the other language, and the lines the
+  next review reads (surnames, mismatches, other parts of speech, homographs, alternative forms, German descriptions,
+  diminutive-only words, added homographs).
+- **Test data.** `server/tools/russianpacks/testdata/kaikki/` holds hand-made lines in the two extracts' formats
+  (written for the tests, not copied from Wiktionary).
+- **Teacher review.** The rules and their output on the test data were reviewed by agents acting as native Russian
+  teachers (`server/tools/russianpacks/REVIEW.md`, round 4).
+**Built: `ru-frequency` (R5a, #715)**
+
+`go run ./tools/russianpacks frequency` builds it in the same `russian-packs` workflow, from the `ru-words` pack that
+run builds (and `ru-words-wiktionary`, whose words count too) and FrequencyWords' `content/2018/ru/ru_full.txt` at commit `525f9b5` (its size and SHA-256 in
+`server/tools/russianpacks/frequency-pin.json`; the build refuses another file). The pack keeps the list's CC BY-SA
+4.0, ships its legal code as `LICENSE` and credits Hermit Dave's FrequencyWords (OpenSubtitles 2018) and OpenRussian.
+
+- **What the build does.** Each listed form's count goes to the `ru-words` words it is a form of (headwords and every
+  table form, without stress marks, ё kept). A form of several words counts for those with at least half the best
+  one's evidence (the counts of the forms that are theirs alone) and for words with no other form (adverbs,
+  particles), so уже is the adverb and not у́же of у́зкий. A form written with е that is no known form counts for its
+  ё spelling when exactly one is known (еще → ещё); a known е form never moves (все stays apart from всё). Lower-case
+  words win over capitalised ones (вера is the noun). Rows are the written and stressed form with the summed count, so
+  the starter decks resolve them to `ru-words` entries; the counts are in each build's `REPORT-frequency.md`.
+- **Teacher review.** Agents acting as native Russian teachers reviewed the Top 500 and the Top 2000 (not yet a
+  person): `server/tools/russianpacks/frequency-stoplist.tsv` keeps names, dubbing forms of address, мат and slurs, and
+  words that only borrowed another word's count out of the ranks, and makes some е-spelled forms count for nothing
+  (чем, черт); `homograph-order.tsv` makes `ru-words` list the word a learner means first among words of one written
+  form, which is the one a deck row or a level row resolves to (the verb стать, the adverb тут). Review in
+  `server/tools/russianpacks/REVIEW.md`, "ru-frequency".
+- **Test data.** `server/tools/russianpacks/testdata/frequency/ru_list.txt` is a hand-made twenty-line list in the
+  same format (no upstream text).
+
+**Built: `ru-forms` (R3, #716)**
+
+`server/tools/russianpacks forms` builds the form index in the same workflow, after `ru-words` and `ru-words-wiktionary`.
+
+- **Input.** The `ru-words` and `ru-words-wiktionary` packs the build just wrote (every table cell: a form, its stress and its place in the
+  table, written as OpenCorpora's grammemes, and the word itself where no cell gives it), and OpenCorpora's
+  `dict.opcorpora.xml.bz2` from `https://opencorpora.org/files/export/dict/`, downloaded by the workflow with the
+  downloads page and the CC BY-SA 3.0 legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). OpenCorpora
+  refreshes the file at one address, so a build pins what it read by the dictionary's revision, size and SHA-256 (in
+  the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`); the release zip is what `remote-packs.tsv` pins.
+- **Licence at pin time.** The build quotes the downloads page's statement in the report and the pack's credits and
+  joins OpenCorpora only when it reads CC BY-SA 3.0 (a link to the licence or its name with the version); otherwise
+  the pack holds the word packs' forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
+  4.0, its `LICENSE` holds both legal codes and its credit names OpenCorpora with CC BY-SA 3.0.
+- **What the build does.** OpenCorpora's linked lemmas are joined as pymorphy2 joins them (a verb's finite forms,
+  participles and gerunds under its infinitive; an adjective's short forms, comparatives and superlatives under its
+  full form); a root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
+  with dots) and a form the word packs give already (form, lemma and part of speech) are left out; proper names get
+  their capital back; a pronoun-adjective (мой, весь) is filed as `other`, as OpenRussian files it. Nothing else is
+  changed; the counts are in `REPORT-forms.md`.
+- **Test data.** `server/tools/russianpacks/testdata/opencorpora/` is a hand-made file in OpenCorpora's XML format
+  (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
+  code; the real ones are only read by the workflow.
+
 **Sources** (plan §3; "Read" is the date a licence statement was read, from the source's own file where this
 environment reaches it; the other hosts answer 403 to the cloud sessions and are read at pin time by the
 `russian-packs` workflow or the owner's local session, which record what they read)
@@ -642,9 +781,9 @@ environment reaches it; the other hosts answer 403 to the cloud sessions and are
 | **OpenRussian live database** (TogetherDB `russian3`, linked from that README) | **Used if its licence reads the same**: rank and A1–C2 levels for `ru-levels` (not in the GitHub export) | To be read at export time by the owner (the README's licence covers "the dictionary data"; the database page and openrussian.org's terms are not reachable from the cloud) | https://app.togetherdb.com/db/o9puugtgtauo1ih5/russian3/words | to be read at pin time |
 | **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/ru/ru_full.txt` (28,999,417 bytes, blob `30ab2d6397e9df9dcf8cf16b9e82355cd9a039bd`) | **Used**: `ru-frequency` (OpenSubtitles 2018) | README: "MIT License for code. CC-by-sa-4.0 for content." (`LICENSE` is the MIT text, for the code) | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
 | **OpenCorpora** dictionary (`dict.opcorpora.xml`) | **Used**: `ru-forms` (≈400k lemmas, ≈5M forms with grammemes) | CC BY-SA 3.0 as the project states it (owner, 2026-12-20, #706); which 3.0 (Unported or a port) to be read on the downloads page at pin time. The engine's GitHub repository is GPL-2.0 (`LICENSE`, read 2026-12-20); that covers its code, not the dictionary | https://opencorpora.org/?page=downloads | to be read at pin time |
-| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | to be read at pin time |
-| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | to be read at pin time |
-| **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
+| **English Wiktionary** via kaikki.org (wiktextract JSONL) | **Used**: `ru-words-wiktionary`, `enwiktionary-ru-en`, the stress fill-in of `ru-words` | CC BY-SA 4.0 and GFDL (Wiktionary's text, as for `wiktionary-pitch`); wiktextract's code is MIT (its README, read 2026-12-20); kaikki.org's own statement to be read at pin time | https://kaikki.org/dictionary/Russian/ | read by the `russian-packs` workflow at each download (Wiktionary's licence page must name CC BY-SA) |
+| **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-ru-de` (German meanings), fill-ins for `ru-words-wiktionary` and the stress of `ru-words` | CC BY-SA 4.0 (German Wiktionary contributors, as recorded for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Russisch/ | read by the `russian-packs` workflow at each download (the same check) |
+| **Wikimedia dumps** (the #558 reader) | Fallback only, if kaikki.org lacks a field; not needed by R4 so far (the plan's ruling R4.8) | CC BY-SA 4.0 / GFDL | https://dumps.wikimedia.org/enwiktionary/ | to be read at pin time |
 | **Tatoeba** per-language exports (`rus`, `eng`, `deu` and the links) | **Used**: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` | CC BY 2.0 FR, some sentences CC0 1.0 (as recorded in "Example sentences (Tatoeba)", read 2026-11-25) | https://tatoeba.org/en/downloads | to be read at pin time |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-ru` | Per file; only files whose licence fits are kept | https://lingualibre.org | per file, at build time |
 | **FreeDict** deu-rus / rus-deu | **Not used** (not planned on, owner decision 3) | Not read: freedict.org answers 403 to the cloud, and the hand-maintained source repository (`github.com/freedict/fd-dictionaries`, read at `5bdceeac8d0dba3298c1bebe734f60d54dad30f7`, 2026-07-05) has no deu-rus or rus-deu (only jpn-rus); the plan's Appendix A.4 reads the release's TEI header locally | https://freedict.org/downloads/ | to be read locally |
@@ -1762,6 +1901,36 @@ The fonts' own name tables say "Copyright 2020 Braille Institute of America, Inc
 licence entry); the packs keep them unchanged. Without an installed pack the setting falls
 back to a copy of the face on the device, then Verdana (Legible) or Comic Sans MS (Dyslexic),
 then Figtree.
+
+## Cyrillic fonts
+
+Three faces for Cyrillic text (#713) come as **committed** font packs of type `font` under
+`plugins/data`, installed like the Latin reading fonts (a fresh server seeds them; `qinqin
+serve` installs one whose id has no row yet). Russian study text is set in PT Sans; the reader's
+own Serif and Kai choices use PT Serif; the script trainer shows italic letters in PT Serif's
+and PT Sans's true italics and handwritten letters in Marck Script. The interface stays in Figtree.
+Their authors publish TTF files only (google/fonts holds them at the pinned commit), so each pack
+carries the TTF files **compressed to WOFF2**, losslessly and with nothing else changed (no
+subsetting, no renaming), which OFL-FAQ 2.2 lets keep the font's name; the script pins the
+SHA-256 and size of each TTF, of each WOFF2 it writes and of each `OFL.txt` (`node
+scripts/prepare-font-pack.mjs --source <id> --out plugins/data/<id>`). Each `OFL.txt` was read on
+2026-12-20: the SIL Open Font License 1.1 text, with the copyright notice quoted below (rule j).
+
+| Pack | Face | Original | Licence and copyright notice |
+|---|---|---|---|
+| **PT Sans** (`pt-sans`) | Sans, Cyrillic: Regular, Italic, Bold, Bold Italic (version 2.003, 499,404 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptsans/PT_Sans-Web-*.ttf` at `7af0d90b4d53` (built from [googlefonts/ptsans](https://github.com/googlefonts/ptsans) `bcb93f7b9b2c`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans" and "ParaType" (kept: the files are not modified versions); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans" and "ParaType"." |
+| **PT Serif** (`pt-serif`) | Serif, Cyrillic: Regular, Italic (version 1.000, 212,212 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/ptserif/PT_Serif-Web-{Regular,Italic}.ttf` at `7af0d90b4d53` (built from [googlefonts/ptserif](https://github.com/googlefonts/ptserif) `54cfef3107a5`) | SIL OFL 1.1 with the Reserved Font Names "PT Sans", "PT Serif" and "ParaType" (kept, as above); "Copyright (c) 2010, ParaType Ltd. (http://www.paratype.com/public), with Reserved Font Names "PT Sans", "PT Serif" and "ParaType"." |
+| **Marck Script** (`marck-script`) | Handwriting, Cyrillic: Regular (version 1.002, 27,280 bytes of WOFF2) | [google/fonts](https://github.com/google/fonts) `ofl/marckscript/MarckScript-Regular.ttf` at `7af0d90b4d53` (built from [googlefonts/marckscript](https://github.com/googlefonts/marckscript) `f4e66d73d1cc`; designed by Denis Masharov) | SIL OFL 1.1 with the Reserved Font Name "Marck Script" (kept, as above); "Copyright (c) 2011, Denis Masharov <denis.masharov@gmail.com> & Marck Fogel, with Reserved Font Name "Marck Script"." |
+
+Checked with HarfBuzz (`scripts/fonts/cyrillic.test.mjs`): all three cover the Russian alphabet;
+PT Sans and PT Serif, in every style, draw the stress mark U+0301 over each vowel, capitals
+included. OpenDyslexic (whose Latin pack has Cyrillic letters) puts it beside or into some
+letters, so Russian study text is never set in OpenDyslexic; Marck Script has no U+0301, so the
+trainer shows it without stress marks. Marck Script was chosen as the handwriting face because
+it draws the Russian school cursive (т like *m*, д like *g*, и like *u*, capital Т like a cursive
+*M*). Not bundled, and why: Atkinson Hyperlegible and Atkinson Hyperlegible Next 2.001 have no
+Cyrillic; Golos Text puts the mark between the two parts of ы; Bad Script draws т in print form
+and puts the mark beside the letter; Caveat misplaces it on capitals.
 
 ## Level packs
 

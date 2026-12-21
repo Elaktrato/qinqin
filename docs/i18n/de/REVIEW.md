@@ -1,5 +1,38 @@
 # Review record: German interface catalogue (de, #144)
 
+## Grammar topic „Aussprache“ (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` „Aussprache“ (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort
+high`, no tools) with the Grammar list described, together with the German pack's first level name „Laute und
+Schreibung“ (pack data, not a catalogue key). **Agent reviews only; no person has reviewed these strings.** Both: OK as
+drafted („Schreibung“, not „Rechtschreibung“, which would suggest spelling rules). Not taken: R1's optional „Laute und
+Buchstaben“.
+
+## Word forms packs (2026-12-20, #716)
+2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
+the warning before uninstalling one), read by two native-German teacher agents (R1, R2, `claude -p --effort high`, no
+tools) with the list and the sibling strings (`lemmaRules`) described. **Agent reviews only; no person has reviewed
+these strings.** Applied:
+- `type.lemmaForms` „Wortformen“: OK from both.
+- `uninstall.lemmaForms`: both: „der Sprache des Pakets“ for „seiner Sprache“ (the sentence never names the pack) and
+  „funktioniert das Nachschlagen dann gar nicht mehr“ for „schlagen sie ihre Wörter gar nicht mehr nach“ (circular,
+  and „ihre“ is ambiguous). R2's „des Pakets“ taken over R1's „dieses Pakets“; „bleiben erhalten“ kept (R2; the pitch
+  and glyph-forms warnings say it; R1 preferred „bleiben“ as in the lemmaRules warning).
+
+## Portuguese voice hint and older spelling (2026-12-20, #735)
+2 keys: `settings.audio.voiceBrazilianOnly` (Settings → Audio of a Portuguese workspace when the device has only a
+Brazilian Portuguese voice) and `reader.sources.olderSpelling` (the note on Project Gutenberg's Portuguese books), read
+by two native-German reviewer agents (R1 a localiser, R2 a teacher; `claude -p --effort high`, no tools) with the screens
+described. **Agent reviews only; no person has reviewed these strings.** Applied:
+- Both: `voiceBrazilianOnly` „…, daher wird eine brasilianische Stimme verwendet.“ („spricht eine brasilianische
+  Stimme“ read as incomplete); „gibt es keine Stimme“ kept (R2), as the neighbouring hint. The English now says "a
+  Brazilian Portuguese voice is used" too.
+- `olderSpelling` „Ältere Rechtschreibung“ kept (R2). Not taken: R1's „Alte Rechtschreibung“: in German it names the
+  German spelling before 1996, which would mislead here.
+- Round 2: the new line above Gutenberg's list, `reader.sources.olderSpellingNote` (added after the Portuguese teachers'
+  review), read by the same two reviewers: both „in brasilianischem Portugiesisch verfasst“ for „auf brasilianischem
+  Portugiesisch“; R2's „verwenden die Rechtschreibung aus der Zeit vor den Reformen …; einige …“ taken.
+
 ## Bildschirmtastatur (2026-12-20, #712)
 5 keys (`common.keyboard.*`: the keyboard button at the end of an answer or search field in a Russian workspace, the
 on-screen keyboard's name for screen readers, its „Phonetisch“ key, and the names of its space bar and backspace key),
@@ -26,6 +59,26 @@ nach Updates ist ausgeschaltet.“ in `pwa.appUpdate.off` („Prüfung“ is the
 `pwa.appUpdate.readySub`. Not taken: „Version {version} ist da“ (reviewer 2; „verfügbar“ matches `pwa.update.available`).
 The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The downloaded file" as well.
 
+## Browser add-on updates (2026-12-20, #754)
+
+The 7 new keys of the add-on's update notice and its switch (`reader.addon.update.*`), read by two native-German
+teacher agents (R1, R2; `claude -p`, no tools) with the screens described and the glossary, then the revised strings
+again by both. **Agent reviews only; no person has reviewed these strings.** Applied:
+
+- Both, round 1: `steps` names the file and says „in den Ordner … ersetze dabei die alten Dateien“ („über den Ordner
+  entpacken“ is a calque; „sie“ pointed back to the version) and the page by its name in Chrome and Edge, „Erweiterungen“
+  in „…“. Both found the English unclear ("Unzip it" had no file): the English now says "Download the Chromium zip,
+  unzip it into the add-on's folder over the old files, then reload …". Round 2 (both, optional): „Lade das Add-on
+  danach …“ so the two sentences do not both open with the same „Lade“.
+- Both: `privacy` „dabei“ ties the IP address to the check; round 2: „welchen Browser du nutzt“ (not „deinen
+  Browser“), and „sonst nichts über dich“, because an IP address counts as personal data (DSGVO). Both also found the
+  English too absolute ("nothing else is sent": the browser sends its usual headers): the English now says GitHub sees
+  "your IP address and which browser you use, nothing else about you or what you read".
+- Not applied: R1's „Ausblenden“ for `later` (the owner chose "Later", as the Android app's notice; „Später“ is its
+  translation, R2 OK) and „Download-Seite“ for `page` (R2: „Release-Seite“ is fine for people who run a server, and it
+  names what GitHub shows).
+- Glossary: a section „Browser add-on updates (#754)“.
+
 ## Terms settled by the owner (2026-12-16, v0.14 follow-ups)
 - **„API-Schlüssel“, not „KI-Schlüssel“:** every „KI-Schlüssel“ of the catalogue (14 strings, among them
   `account.data.downloadHint`, `admin.aiServer.intro`, `entry.examples.noKey`, `groups.permissions.key.aiOwnKey.hint`,
@@ -35,6 +88,18 @@ The English of `pwa.appUpdate.error.apk`, `.certificate`, `.sha` now says "The d
   preview and audit lines (`admin.inactivity.*`, `admin.audit.action.inactive*`) and the mails `mail.inactiveDisableOn`
   and `mail.inactiveDisabled` now say „gesperrt“ like the user list, its filter and the sign-in error („entsperren“
   for the way back). Not reviewed by a person.
+
+## Russische Tabellen und Wörter ohne Bedeutung (2026-12-20, #710)
+Nine new strings (`entry.inflection.case.instrumental`, `.case.prepositional`, `.case.short`, `.gender.masculine`,
+`.gender.feminine`, `.gender.neuter`, `.tense.future`, `.tense.pastPlain`, `entry.senses.noMeaning`), read by two
+native-German reviewer agents (`claude -p --effort high`, no tools; a teacher and UI editor from Hamburg, a translator
+who teaches Russian at a Volkshochschule in Vienna). **Agent reviews only; no person has reviewed these strings.**
+Applied: `entry.inflection.tense.pastPlain` „Präteritum“ instead of „Vergangenheit“ (both: the Latin terms of the other
+captions, the term German grammars of Russian use; in Austrian school grammar „Vergangenheit“ is the Perfekt);
+`entry.senses.noMeaning` „Noch keine Bedeutung auf {language} vorhanden.“ (a verb, so the note does not read cut off;
+the language name is always the primary one, „Deutsch“, never „Österreichisches Deutsch“). Kept: „Instrumental“,
+„Präpositiv“ (more common in textbooks than „Präpositional“ or „Lokativ“), „Kurzform“, „Maskulinum“, „Femininum“,
+„Neutrum“, „Futur“. The Russian teacher agents of #710 read the labels too and agreed.
 
 ## Sweep of the whole catalogue (2026-12-15, v0.14)
 Every German string was read again by native-German teacher agents (`general-purpose` subagents, no person): the 362

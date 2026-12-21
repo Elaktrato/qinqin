@@ -46,6 +46,10 @@ which the image downloads and checks when it is built):
 | Chinese grammar (HSK-aligned) (`zh-grammar`) | Grammar lessons ≈ HSK 1 to 7–9, written for qinqin; the HSK 3.0 syllabus grammar outline is used as a topic index only, no syllabus text is reproduced | CC BY 4.0 (the lessons) |
 | Japanese grammar (≈ JLPT levels) (`ja-grammar`) | Grammar lessons ≈ N5 to N1, written for qinqin; the choice and order of points are qinqin's own | CC BY 4.0 |
 | Njemačka gramatika na hrvatskom (≈ A1–B2) (`de-grammar-hr`) | German grammar lessons ≈ A1 to B2 explained in Croatian, written for qinqin by an AI model; not reviewed by a native speaker | CC BY 4.0 |
+| Russian grammar (≈ A1–B1) (`ru-grammar`) | Russian grammar lessons ≈ A1 to B1 explained in English, with stress marks, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Russische Grammatik auf Deutsch (≈ A1–B1) (`ru-grammar-de`) | The same Russian grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
+| European Portuguese grammar (≈ A1–B1) (`pt-grammar`) | Grammar lessons for the Portuguese of Portugal ≈ A1 to B1 explained in English, with IPA where the sound matters, written for qinqin by an AI model; reviewed by agents acting as native-speaker teachers, not yet by a person | CC BY 4.0 |
+| Portugiesische Grammatik auf Deutsch (Portugal, ≈ A1–B1) (`pt-grammar-de`) | The same European Portuguese grammar points explained in German, for German speakers; reviewed by agents acting as native-speaker teachers and native German speakers, not yet by a person | CC BY 4.0 |
 
 UniDic's licence lets you use the accent data under the BSD 3-clause licence. NINJAL's download page also asks anyone who uses its dictionaries **for profit** to contact its Corpus Development Centre first; this is a request on their page, not a licence term. If you run a qinqin server commercially, read [UniDic's page](https://clrd.ninjal.ac.jp/unidic/) and contact them; if you only run it for yourself, a family, a class or a club, nothing more is needed.
 
@@ -172,6 +176,82 @@ go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses tools/germanpacks/ai
 ```
 
 `ai-glosses.jsonl.gz` holds one `{"word": "machen", "senses": [["raditi", "činiti"], ["praviti"]]}` per line, the senses in the order of the German meanings `gaps.tsv` lists.
+
+## Russian
+
+Russian is a study language with English or German meanings (#705). Every dictionary pack covers one language pair, and
+what every pair shares lives in a language-only pack that no meaning pack repeats. `server/tools/russianpacks` builds,
+from OpenRussian's published export (`github.com/Badestrand/russian-dictionary` at the commit `server/tools/russianpacks/pin.json`
+names, CC BY-SA 4.0):
+
+- `ru-words` (language-only, no meanings): every word with its stressed form as its reading (`молоко́`, U+0301 after
+  the stressed vowel; ё never marked), its part of speech and grammar (gender, animacy, aspect and partner, singular
+  or plural only, indeclinable) and its declension, conjugation and comparison tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)).
+- `openrussian-en` and `openrussian-de`: the export's English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `ru-words` entries. Install `ru-words` first (`qinqin seed` orders them).
+- `ru-frequency` (language-only, #715): Hermit Dave's FrequencyWords list for Russian (OpenSubtitles 2018, CC BY-SA
+  4.0, at the commit `server/tools/russianpacks/frequency-pin.json` names), each listed form's count added to the
+  `ru-words` and `ru-words-wiktionary` words it is a form of (their headwords and table forms). It gives a Russian workspace the Top
+  500/1000/2000 starter decks. A form of several words counts for the established ones (by the counts of the forms
+  that are theirs alone), and a form written with е for ё counts for its ё word only when that is its one known ё
+  spelling. `frequency-stoplist.tsv` keeps names, мат and words that only borrowed another word's count out, and
+  `homograph-order.tsv` says which word of one written form a deck card shows (стать the verb, not the noun); both
+  come from the teacher review in `REVIEW.md`.
+- `ru-forms` (language-only, `lemma-forms`, #716): the form index the Reader, lookups, the add-on and segmentation read
+  to lead an inflected word to its lemma (книгами → книга, пошла → пойти, лучше → хороший; стали → сталь and стать):
+  every form of the `ru-words` and `ru-words-wiktionary` tables, and OpenCorpora's dictionary (`dict.opcorpora.xml`, CC BY-SA 3.0: its finite
+  verb forms, participles and gerunds filed under the infinitive, its short forms and comparatives under the
+  adjective) when its downloads page reads CC BY-SA 3.0 at pin time. The pack is CC BY-SA 4.0 and carries both legal
+  codes (`docs/sources.md`, "Russian", ruling R0.2). Without it Russian is not looked up at all.
+
+The stress corrections of the teacher review are in `server/tools/russianpacks/stress-overrides.tsv`, with the review in
+`REVIEW.md` beside it; the export's text is never edited by hand.
+
+Given kaikki.org's extracts of English and German Wiktionary (CC BY-SA 4.0), the same build fills in what the export
+lacks (#717):
+
+- the stress of the export's words that have none, where Wiktionary's lemmas of that spelling give one stress (English
+  first; left unmarked when the two Wiktionaries disagree); every word filled in is listed in `stress-filled.tsv`, and
+  `ru-words` then credits Wiktionary;
+- `ru-words-wiktionary` (language-only): the Wiktionary words `ru-words` lacks, homographs included (атла́с next to
+  а́тлас), with their stress, grammar and tables (no names, no inflected forms);
+- `enwiktionary-ru-en` and `dewiktionary-ru-de`: Wiktionary's meanings for the words with none in that language in the
+  export, one pack per language pair, never repeating a meaning the export gives;
+- `gaps.tsv`: the frequent words (the first 2,000 of each export file) still without a meaning in a language, and
+  the lines the next teacher review reads.
+
+A teacher reads the first build's whole `stress-filled.tsv` before its packs are pinned, and later builds' changed
+lines (`server/tools/russianpacks/REVIEW.md`, round 4).
+
+**Building them** (maintainers): label a pull request `russian-packs` (or run the `russian-packs` workflow by hand
+once it is on the default branch). It clones the export at the pinned commit (the build checks every file's SHA-256
+against the pin and the licence text), downloads the two Wiktionary extracts (it reads both Wiktionaries' licence pages
+and stops unless they name CC BY-SA) and the FrequencyWords list at its pinned commit (checked against its size and
+SHA-256), builds the six packs, downloads OpenCorpora's dictionary with its downloads page and the CC BY-SA 3.0 legal code
+and builds `ru-forms` (the dictionary's size, SHA-256 and revision and the licence statement go into the summary, the
+report and the pack's `ATTRIBUTION.md`) and `ru-frequency`, writes the build reports, the extracts' URLs and SHA-256 and
+the `remote-packs.tsv` lines (language `ru`; gloss `-` for `ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`,
+`openrussian-en` and `enwiktionary-ru-en`, `de` for `openrussian-de` and `dewiktionary-ru-de`) into its summary, and uploads the pack
+folders as `russian-packs`, the report with `gaps.tsv`, `stress-filled.tsv` and the licence texts as
+`russian-packs-report`, and the zips as `russian-packs-release`. Upload the zips to the
+`data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack). Locally,
+from `server/` (with a clone at the pinned commit):
+
+```sh
+go run ./tools/russianpacks build --openrussian <clone> --version openrussian@50e210c --out /tmp/ru-packs \
+  --enwiktionary kaikki.org-dictionary-Russian.jsonl --dewiktionary kaikki.org-dictionary-Russisch.jsonl
+go run ./tools/russianpacks forms --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --version openrussian@50e210c --out /tmp/ru-packs \
+  --opencorpora dict.opcorpora.xml.bz2 --opencorpora-statement downloads.html --by-sa-3 by-sa-3.0-legalcode.txt
+go run ./tools/russianpacks frequency --words /tmp/ru-packs/ru-words --words /tmp/ru-packs/ru-words-wiktionary \
+  --list ru_full.txt --version FrequencyWords@525f9b5 --out /tmp/ru-packs
+```
+
+Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian packs alone (then `forms` takes
+`ru-words` only); without the three `--opencorpora` flags `forms` writes the word packs' forms alone. Read
+`REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
+OpenCorpora was left out.
 
 ## Local-only packs
 

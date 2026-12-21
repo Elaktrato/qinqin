@@ -10,6 +10,7 @@ import (
 	"qinqin/internal/corrections"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/overlay"
 	"qinqin/internal/segment"
@@ -19,9 +20,9 @@ import (
 // /api/lookup serve language: a language with a code pack (zh, ja), or one
 // with a lemmatizer rule table in effect — an installed lemma-rules pack
 // gives a data-only language segmentation and lookups with no code change
-// (#176).
+// (#176) — or with a live form index pack (lemma-forms, #716: Russian).
 func segmentable(language string) bool {
-	return lang.Registered(language) || lemma.For(language) != nil
+	return lang.Registered(language) || lemma.For(language) != nil || lemmaforms.Live(language)
 }
 
 // handleSegmentAt serves GET /api/segment/at?lang=&text=&offset= with the

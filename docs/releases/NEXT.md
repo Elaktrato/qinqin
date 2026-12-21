@@ -34,6 +34,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   end of a word, and an **Italic** mode for the letters whose italic form looks different (т looks like m, и like u).
   Type can hint at a phonetic keyboard (ЯВЕРТЫ) instead of ЙЦУКЕН. The Russian content was reviewed by agents acting
   as native Russian teachers, not yet by a person (#711).
+- **Cyrillic fonts (#713).** Russian text is set in PT Sans (the reader's Serif and Kai in PT Serif) instead of the
+  device's font, with the stress marks over the right letter; the interface stays in Figtree. The three font packs (PT
+  Sans, PT Serif and the handwriting face Marck Script for learning the alphabet, all SIL OFL 1.1, about 740 KB together)
+  are bundled and installed on the next start, like the Latin reading fonts; an administrator can uninstall them under
+  Server admin → Packs. With OpenDyslexic chosen for Latin text, Russian text stays in PT Sans: OpenDyslexic draws the
+  stress mark beside some letters.
 - **The Android app updates itself (#731).** Once a day, while it is open and online, the app asks GitHub whether a
   newer release exists; if so, one small notice says "Version X is ready", with the start of the release notes,
   **Update** and **Later**. Update downloads the release's APK, checks its checksum and that it is signed with the
@@ -48,6 +54,26 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
   word with its ё. Setup offers Russian, with German meanings as an extra choice, once Russian dictionaries are
   bundled (they follow in later changes).
+- **European Portuguese groundwork (#735).** A Portuguese workspace shows the flag of Portugal, and its study text is
+  marked as European Portuguese (`pt-PT`), so the device voice prefers a voice of Portugal; when the device has only a
+  Brazilian voice, that one speaks and Settings → Audio says so. Search in Portuguese ignores accents, the tilde and
+  the cedilla (`cafe` finds café, `acao` ação) and finds a spelling from before the 1990 agreement as today's (`acção`
+  finds ação), on the server and in the offline dictionary. Typed answers on cards take a slip of the accents or an
+  older spelling as right and show the correct spelling, but where the accent makes another word (avô/avó, e/é,
+  a/à, tem/têm) it has to be typed. The Reader lists Project Gutenberg's Portuguese books, marked "Older spelling"
+  (some of them are Brazilian Portuguese, the list says). Setup
+  offers Portuguese, with German meanings as an extra choice, once Portuguese dictionaries are bundled (they follow in
+  later changes). Server admins: the first start adds a search key to every written form (migration 141; Portuguese
+  forms only get one, so it is quick).
+- **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
+  signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
+  stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
+  updates it itself. In Chrome and Edge the add-on asks GitHub once a day for the newest release and shows "Version X
+  is available." with a dot on its button, on the toolbar panel and the options page, with the release page and
+  **Later**; **Check for add-on updates** on the options page turns it off (nothing is sent then). GitHub sees the
+  browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
+  addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
+  signing"); a release published without them keeps its unsigned zip.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -79,6 +105,27 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   II and more), each with example sentences, Croatian translations and the fill-the-gap and word-order exercises. A
   server that installs German gets it with the other German packs. Written by AI and checked by AI reviewers acting
   as Croatian-speaking German teachers, not yet by a human native speaker or teacher; the Sources page says so.
+- **Russian grammar, explained in English and in German** (#714). Two new grammar packs, `ru-grammar` (English) and
+  `ru-grammar-de` (German), teach the same 91 Russian grammar points from ≈ A1 to ≈ B1 (gender, the six cases one by
+  one, the present and past, aspect, verbs of motion, short adjectives, comparatives, numbers with nouns, чтобы and
+  бы, reported speech, participles and verbal adverbs to recognise, and more),
+  each with example sentences marked for stress, translations and fill-the-gap exercises. A server that installs
+  Russian gets both, and the Grammar page lists each under its own name. Written by AI and reviewed by
+  AI agents acting as native Russian teachers (and native German speakers for the German), not yet by a person; the
+  Sources page says so.
+- **European Portuguese grammar, explained in English and in German** (#740). Two new grammar packs, `pt-grammar`
+  (English) and `pt-grammar-de` (German), teach the same 91 grammar points of the Portuguese of Portugal from ≈ A1 to
+  ≈ B1 (articles and their contractions, ser, estar and ficar, tu and o senhor, estar a, where the object pronoun goes,
+  the pretérito perfeito and imperfeito, the European meaning of tenho feito, polite requests with queria, por and
+  para, the conjuntivo with the futuro do conjuntivo, the personal infinitive, mo and lho, mesoclisis to recognise,
+  and more), each with example sentences, translations, fill-the-gap and word-order exercises, and IPA where the
+  sound matters. Twelve "Sounds and spelling" lessons come first (#738): how European Portuguese sounds and how each
+  sound is written (the weak vowels, nasal vowels and ão, s said as sh, lh and nh, the two r sounds), how to read the
+  IPA the app shows, each word with its IPA and the device voice, and a spelling exercise; the Grammar page's new
+  topic "Pronunciation" finds them. Brazilian forms are named as Brazilian, never taught as the norm. Written by AI
+  and reviewed by AI agents acting as native European Portuguese teachers (and native German speakers for the
+  German), not yet by a person; the Sources page says so. A server that installs Portuguese gets both, and the Grammar page lists each under
+  its own name.
 - **German search and typing without ä, ö, ü, ß.** Search ignores capitals in German (and the other languages written
   with an alphabet): `haus` finds Haus, and from two letters it also finds the words you begin (`hau` finds Haus and
   Haut, the shortest first). In German, ae, oe, ue and ss stand for ä, ö, ü and ß, in search (`Strasse` finds Straße)
@@ -97,6 +144,38 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   updated German dictionary packs.
 - **Practice for German.** German workspaces now get the Practice area with sentence dictation and translation
   exercises (AI-reviewed, with your AI key), which were offered for Chinese and Japanese only.
+- **Words without meanings, and meanings one language at a time (#710).** A dictionary pack can now hold a
+  language's words with their stress, grammar and tables and no meanings, and a meaning pack can add a word's senses
+  in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
+  interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
+  six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian in the Reader and lookups, with every inflected form (#716).** Pointing at a Russian word in the Reader,
+  in the browser add-on or in a lookup now finds its dictionary form: книгами finds книга, пошла пойти, лучше хороший,
+  and a form that belongs to two words (стали: сталь, стать) lists both; the popup names the form ("instrumental
+  plural"). It needs the new `ru-forms` pack, a form index built from OpenRussian's tables and OpenCorpora's
+  dictionary (CC BY-SA). Administrators: a new pack type, **Word forms** (`lemma-forms`), appears under Server admin →
+  Packs; without such a pack Russian is not looked up at all. The `ru-forms` pack becomes available once its zip is
+  pinned (`make data`); a full index takes a few hundred megabytes of the database.
+- **Russian words and meanings, as data packs (#710).** A new `russian-packs` workflow builds three packs from
+  OpenRussian's export (CC BY-SA 4.0): `ru-words`, about 58,700 Russian words with their stress, grammar (gender,
+  animacy, aspect and partner) and declension and conjugation tables, and no meanings; and one meaning pack per
+  language, `openrussian-en` and `openrussian-de`, which add English or German meanings to those words. Agents acting
+  as native Russian teachers checked the stress of the most frequent words (not yet a person). Administrators: the
+  packs become available once their zips are pinned (`make data`).
+- **Russian words from Wiktionary fill the gaps (#717).** The `russian-packs` workflow also reads English and German
+  Wiktionary (via kaikki.org, CC BY-SA 4.0): the rarer OpenRussian words that had no stress mark get Wiktionary's
+  stress where it gives one; `ru-words-wiktionary` adds the words OpenRussian lacks, with their stress, grammar and
+  tables; and `enwiktionary-ru-en` and `dewiktionary-ru-de` give English or German meanings to words that had none in
+  that language (about 12,700 words had no English meaning). Administrators: the packs become available once their
+  zips are pinned (`make data`).
+  Swear words, slurs and vulgar meanings are kept, labelled in front ("(vulgar)", "(vulgär)") and after a word's other
+  meanings; slang meanings are labelled and keep their place (#783).
+- **Top 500, 1000 and 2000 for Russian (#715).** A new pack, `ru-frequency`, ranks Russian words by how often they
+  occur in film and TV subtitles (Hermit Dave's FrequencyWords list, CC BY-SA 4.0), each form counted for its
+  dictionary word through `ru-words`' tables. With it installed, a Russian workspace offers the same Top 500, 1000 and
+  2000 decks as Chinese, Japanese and German (no app update needed). Agents acting as native Russian teachers checked
+  the decks (names, мат and words that only borrowed another word's count are left out; not
+  yet a person). The `russian-packs` workflow builds it with the other Russian packs.
 - **Settings → Appearance and Easier reading save each change as you make it** (no **Save** or **Discard changes**
   any more). On a phone the Save button sat far below the themes, so going back right after picking a theme quietly
   returned to the old one.
@@ -367,6 +446,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   CI fails on a route without a description.
 - **Reader sources only in your language.** Browse graded readers and public-domain texts shows only the sources
   that hold texts in the workspace language, so Aozora Bunko appears in Japanese workspaces only.
+- **Look up from a photo when the connection drops (#765).** If the connection went just as the page learnt what
+  the server can read, the page threw that answer away and kept **Read the text** off until the device was back
+  online. It now keeps it: the read is offered, and says it needs the server.
 
 ## Security
 

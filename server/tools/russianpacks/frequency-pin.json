@@ -1,0 +1,10 @@
+{
+  "note": "FrequencyWords' Russian list the ru-frequency pack is built from (R5a, #715). The russian-packs workflow downloads it from raw.githubusercontent.com at this commit; go run ./tools/russianpacks frequency checks its size and SHA-256 before it builds. Read on 2026-12-20 from github.com (R0, #708; docs/sources.md, Russian): README.md says \"MIT License for code. CC-by-sa-4.0 for content.\"; the list is content (OpenSubtitles 2018). Git blob 30ab2d6397e9df9dcf8cf16b9e82355cd9a039bd.",
+  "repository": "https://github.com/hermitdave/FrequencyWords",
+  "commit": "525f9b560de45753a5ea01069454e72e9aa541c6",
+  "path": "content/2018/ru/ru_full.txt",
+  "bytes": 28999417,
+  "sha256": "32dfd94138aea2667ec455dcc8512029e39bd4b8ea70b09410d569b69d511a30",
+  "licence": "CC BY-SA 4.0",
+  "licenceRead": "2026-12-20"
+}
