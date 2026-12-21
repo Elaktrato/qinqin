@@ -1,0 +1,2217 @@
+{
+  "level": {
+    "id": "a2"
+  },
+  "rows": [
+    {
+      "row": 1,
+      "label": "Object pronouns: o, a, os, as",
+      "lesson": {
+        "id": "a2-direct-pronouns",
+        "level": "a2",
+        "title": "Object pronouns: o, a, os, as (and lo, no)",
+        "summary": "Direct object pronouns replace the person or thing a verb acts on: me, te, o, a, nos, vos, os, as. In a plain statement they go after the verb with a hyphen, and o, a, os, as can change to lo, la, los, las or no, na, nos, nas after some verb endings.",
+        "pattern": [
+          "me, te, o / a, nos, vos, os / as",
+          "verb + hyphen + pronoun: Conheço-o. Vejo-as amanhã.",
+          "comprar + o = comprá-lo; comemos + o = comemo-lo; compram + o = compram-no"
+        ],
+        "body": [
+          "The direct object is the person or thing the verb acts on: in Vejo a Ana (I see Ana), a Ana is the direct object. To avoid repeating it, you use a pronoun: Vejo-a (I see her). The forms are me (me), te (you, with tu), o (him, it, or you for o senhor and você), a (her, it, or you for a senhora and você), nos (us), vos (you, plural: in Portugal the everyday object form for vocês: Vejo-vos amanhã, I'll see you tomorrow; the Brazilian form is Vejo vocês), os (them, masculine or mixed, or you for os senhores and, more formally, vocês) and as (them, feminine, or you for as senhoras and, more formally, vocês). For things, o and a both mean it and follow the gender of the noun: o livro becomes o, a mala becomes a. In a plain statement the pronoun goes after the verb, joined with a hyphen: Conheço-o (I know him), Vejo-as amanhã (I'll see them tomorrow).",
+          "The pronouns o, a, os, as change their shape after some endings. When the verb ends in -r, -s or -z, that letter drops and the pronoun becomes lo, la, los, las: comprar + o gives comprá-lo (Vou comprá-lo, I'm going to buy it). The accent follows one rule: if the verb now ends in a stressed a, e or o, write it with an accent, acute on a and circumflex on e and o: comprá-lo, vendê-lo, fazê-lo, pô-lo, and also short forms like faz → fá-lo, traz → trá-lo, fez → fê-lo. A final stressed i takes no accent: abri-lo, pedi-lo, diz → di-lo, fiz → fi-lo. Only -air and -uir verbs, where the i follows another vowel, write í: construí-lo, traí-lo. An unstressed ending takes no accent either: comemos + o = comemo-lo, compras + o = compra-lo (from tu compras; comprá-lo comes from the infinitive comprar). When the verb ends in a nasal sound (-am, -em, -ão, -õe), the pronoun becomes no, na, nos, nas: Compram-no (they buy it), Dão-na (they give it). Careful: this no, na, nos, nas is only o, a, os, as in another shape, so Compram-nos can mean they buy them as well as they buy us; the context tells you which. Me, te, nos and vos never change, but before nos a verb in -mos loses its -s: Vemo-nos amanhã (See you tomorrow), not Vemos-nos.",
+          "Two mistakes are very common. The first is keeping the -r and writing comprar-o: once o follows -r, -s or -z, it is always lo, and the verb loses its last letter, so Vou comprá-lo. The second is using ele or ela as an object, the way English uses him and her. In Brazil, people often say Eu vi ele in everyday speech, but in Portugal this is simply wrong: you say Conheço-a (I know her), never Conheço ela."
+        ],
+        "examples": [
+          {
+            "id": "a2-direct-pronouns-1",
+            "text": "O Tiago espera-te à porta.",
+            "translation": "Tiago will be waiting for you at the door.",
+            "focus": "espera-te",
+            "distractors": [
+              "espera-tu",
+              "espera-ti",
+              "espera-lhe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-direct-pronouns-2",
+            "text": "As tuas amigas? Vejo-as amanhã.",
+            "translation": "Your friends? I'm seeing them tomorrow.",
+            "focus": "Vejo-as",
+            "distractors": [
+              "Vejo-os",
+              "Vejo-a",
+              "Vejo-lhes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-direct-pronouns-3",
+            "text": "Este bolo parece ótimo. Vou comprá-lo.",
+            "translation": "This cake looks great. I'm going to buy it.",
+            "focus": "comprá-lo",
+            "distractors": [
+              "comprar-o",
+              "comprá-o",
+              "comprar-lo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-direct-pronouns-4",
+            "text": "O peixe? Comemo-lo ao jantar.",
+            "translation": "The fish? We're having it for dinner.",
+            "focus": "Comemo-lo",
+            "distractors": [
+              "Comemos-o",
+              "Comemos-lo",
+              "Comemo-la"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-direct-pronouns-5",
+            "text": "O jornal? Os meus pais compram-no todos os dias.",
+            "translation": "The newspaper? My parents buy it every day.",
+            "focus": "compram-no",
+            "distractors": [
+              "compram-o",
+              "compram-lo",
+              "compram-na"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-direct-pronouns-6",
+            "text": "A Inês? Eu conheço-a da escola.",
+            "translation": "Inês? I know her from school.",
+            "focus": "conheço-a",
+            "distractors": [
+              "conheço ela",
+              "conheço-o",
+              "conheço-la"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 2,
+      "label": "Indirect objects: lhe, lhes",
+      "lesson": {
+        "id": "a2-indirect-pronouns",
+        "level": "a2",
+        "title": "Indirect objects: lhe, lhes (to him, to her, to you)",
+        "summary": "Indirect object pronouns say to whom or for whom something is done: me, te, lhe, nos, vos, lhes. Lhe means to him, to her or to you (o senhor, a senhora, você), and in a plain statement it goes after the verb with a hyphen.",
+        "pattern": [
+          "me, te, lhe, nos, vos, lhes",
+          "Dou o livro à Ana. → Dou-lhe o livro. (I give her the book.)",
+          "dar, dizer, perguntar, mostrar, escrever, telefonar + a alguém"
+        ],
+        "body": [
+          "The indirect object is the person who receives something or to whom something is said: in Dou o livro à Ana (I give the book to Ana), à Ana is the indirect object. As a pronoun it becomes lhe: Dou-lhe o livro (I give her the book). The forms are me (to me), te (to you, with tu), lhe (to him, to her, to you), nos (to us), vos (to you, plural: in Portugal the everyday form for vocês: Mostro-vos a casa, I'll show you the house) and lhes (to them, or to you when speaking to os senhores / as senhoras). Lhe and lhes have no gender, and lhe is also the polite you: O senhor está perdido? Eu mostro-lhe o caminho (Are you lost? I'll show you the way). Like the direct pronouns, they go after the verb with a hyphen in a plain statement.",
+          "Many everyday verbs take a person with a: dar (give), dizer (say, tell), perguntar (ask), mostrar (show), escrever (write) and telefonar (phone). Telefonar is a trap for English speakers: you call someone, but in Portuguese it is telefonar a alguém (or ligar a alguém, the everyday synonym), so the pronoun is lhe: Telefono-lhe amanhã (I'll call her tomorrow). Lhe and lhes never change the verb: the -r and the -s stay, as in Vou dar-lhe o livro (I'm going to give him the book) and Telefonamos-lhes (we phone them), unlike comprá-lo and comemo-lo. Because lhe can mean him, her or you, you can add a ele, a ela or ao senhor for clarity or emphasis: Dou-lhe o livro a ele, não a ela.",
+          "The verb gostar needs the preposition de before the person or thing you like, so it takes neither a direct pronoun (o, a) nor lhe (as Spanish le gusta might suggest). You say Gosto dele (I like him) and Gosto dela (I like her), where dele and dela are de + ele and de + ela. Gosto-o, Gosto-lhe and Gosto ele are all wrong. Remember too that lhe is only for verbs that take a person with a. Verbs like ajudar, ver, conhecer and convidar take a direct object, so even for o senhor or a senhora you use o or a: Posso ajudá-lo? / Posso ajudá-la? (Can I help you?), not Posso ajudar-lhe?"
+        ],
+        "examples": [
+          {
+            "id": "a2-indirect-pronouns-7",
+            "text": "A Sofia está em Paris. Escrevo-lhe uma carta.",
+            "translation": "Sofia is in Paris. I'll write her a letter.",
+            "focus": "Escrevo-lhe",
+            "distractors": [
+              "Escrevo-a",
+              "Escrevo-la",
+              "Escrevo-lhes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-pronouns-2",
+            "text": "O senhor está perdido? Eu mostro-lhe o caminho.",
+            "translation": "Are you lost? I'll show you the way.",
+            "focus": "mostro-lhe",
+            "distractors": [
+              "mostro-o",
+              "mostro-lhes",
+              "mostro-te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-pronouns-3",
+            "text": "Os avós? Telefonamos-lhes ao domingo.",
+            "translation": "Our grandparents? We phone them on Sundays.",
+            "focus": "Telefonamos-lhes",
+            "distractors": [
+              "Telefonamo-lhes",
+              "Telefonamos-os",
+              "Telefonamos-lhe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-pronouns-4",
+            "text": "A minha mãe? Telefono-lhe amanhã.",
+            "translation": "My mum? I'll call her tomorrow.",
+            "focus": "Telefono-lhe",
+            "distractors": [
+              "Telefono-a",
+              "Telefono-la",
+              "Telefono-lhes"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-pronouns-5",
+            "text": "Dou-lhe o livro a ele, não a ela.",
+            "translation": "I'm giving the book to him, not to her.",
+            "focus": "a ele",
+            "distractors": [
+              "lhe",
+              "ele",
+              "a lhe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-indirect-pronouns-6",
+            "text": "O Rui é simpático. Gosto muito dele.",
+            "translation": "Rui is nice. I like him a lot.",
+            "focus": "dele",
+            "distractors": [
+              "lhe",
+              "o",
+              "ele"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 3,
+      "label": "Before or after the verb: where the pronoun goes",
+      "lesson": {
+        "id": "a2-clitic-placement",
+        "level": "a2",
+        "title": "Before or after the verb: where the pronoun goes",
+        "summary": "In European Portuguese an object pronoun normally goes after the verb with a hyphen (Chamo-me Rui). Some words pull it in front of the verb: não and other negatives, question words, adverbs like já and também, and que, quando, se (if), porque.",
+        "pattern": [
+          "Plain statement: Chamo-me Rui. O João conhece-me. Two verbs: Quero ver-te / Quero-te ver.",
+          "Negatives and question words: não, nunca, nada, ninguém, quem, onde, como + pronoun + verb",
+          "Also: já, também, ainda, sempre, só, alguém, todos, tudo, que, quando, se (if), porque + pronoun + verb"
+        ],
+        "body": [
+          "The basic rule in Portugal is simple: in an ordinary statement, the pronoun goes after the verb and is joined to it with a hyphen. This holds whether or not there is an ordinary subject (a name, a noun, eu, tu, ele and so on) before the verb: Chamo-me Beatriz, O João conhece-me (João knows me), Eu dou-te o livro. Only a few subjects, such as alguém, todos and tudo, behave differently (see below). The same happens in yes or no questions: Ajudas-me? (Will you help me?).",
+          "Some words, however, pull the pronoun in front of the verb, with no hyphen. These are negative words (não, nunca, ninguém, nada: Não o conheço, I don't know him), question words (quem, onde, como, quando, o que: Quem te ajuda?, Who helps you?), some adverbs placed before the verb (já, também, ainda, sempre, só: Já te digo, I'll tell you in a minute; Também me lembro, I remember too), subjects like alguém, todos and tudo (Alguém me ajuda?, Can someone help me?; Todos o conhecem, Everyone knows him) and words that start a second clause (que, quando, se meaning if, porque: Acho que se chama Rui, I think his name is Rui). The pronoun then sits right before the verb. In the last example the trigger is que; the se before chama is the pronoun of chamar-se.",
+          "With two verbs, such as querer, poder or ir followed by an infinitive, you have a choice: the pronoun can hang on the infinitive or on the first verb. Quero ver-te and Quero-te ver both mean I want to see you. If a word like não comes first, it pulls the pronoun before the first verb, or the pronoun stays on the infinitive: Não te quero ver or Não quero ver-te. Note the hyphen: Quero-te ver. Quero te ver, with the pronoun loose between the two verbs, is the Brazilian pattern.",
+          "English speakers often forget that não moves the pronoun and say Não conheço-o; the correct form is Não o conheço. When the pronoun moves before the verb, it is always plain o, a, os, as: Vou comprá-lo, but Não o compro and Não o vou comprar. Another trap comes from Brazilian Portuguese, where the pronoun goes before the verb almost everywhere: in Brazil, people say Me chamo Ana or Ele me conhece. In Portugal a sentence never starts with an object pronoun, and a plain statement keeps it after the verb, so you say Chamo-me Beatriz and Ele conhece-me, with the hyphen."
+        ],
+        "examples": [
+          {
+            "id": "a2-clitic-placement-1",
+            "text": "Chamo-me Beatriz e sou de Braga.",
+            "translation": "My name is Beatriz and I'm from Braga.",
+            "focus": "Chamo-me",
+            "distractors": [
+              "Me chamo",
+              "Chamo-se",
+              "Chamo-mim"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-2",
+            "text": "O Pedro? Não o conheço.",
+            "translation": "Pedro? I don't know him.",
+            "focus": "o conheço",
+            "distractors": [
+              "conheço-o",
+              "conheço o",
+              "lhe conheço"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-8",
+            "text": "Quem te ensina português?",
+            "translation": "Who teaches you Portuguese?",
+            "focus": "te ensina",
+            "distractors": [
+              "ensina-te",
+              "ti ensina",
+              "te ensinas"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-4",
+            "text": "Já te digo.",
+            "translation": "I'll tell you in a minute.",
+            "focus": "te digo",
+            "distractors": [
+              "digo-te",
+              "tu digo",
+              "ti digo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-5",
+            "text": "Acho que se chama Rui.",
+            "translation": "I think his name is Rui.",
+            "focus": "se chama",
+            "distractors": [
+              "chama-se",
+              "chama-me",
+              "se chamo"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-6",
+            "text": "Ninguém me telefona ao domingo.",
+            "translation": "Nobody calls me on Sundays.",
+            "focus": "me telefona",
+            "distractors": [
+              "telefona-me",
+              "mim telefona",
+              "me telefonas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-clitic-placement-7",
+            "text": "Sofia, não te quero ver triste.",
+            "translation": "Sofia, I don't want to see you sad.",
+            "focus": "te quero",
+            "distractors": [
+              "quero-te",
+              "ti quero",
+              "lhe quero"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 4,
+      "label": "Pronouns after prepositions: mim, ti, comigo",
+      "lesson": {
+        "id": "a2-prepositional-pronouns",
+        "level": "a2",
+        "title": "Pronouns after prepositions: mim, ti, comigo, connosco",
+        "summary": "After a preposition, eu and tu become mim and ti, and polite you (o senhor, a senhora) is si; the other persons keep their subject forms (para ele, para nós). With com: comigo, contigo, consigo, connosco, convosco, but com ele, com ela, com eles, com elas.",
+        "pattern": [
+          "para mim, para ti, para si (polite you), para ele / ela, para nós, para vocês, para eles / elas",
+          "com: comigo, contigo, connosco, convosco, consigo (polite you; himself / herself), com ele / ela / eles / elas",
+          "de + ele = dele, em + ela = nela"
+        ],
+        "body": [
+          "After a preposition such as para (for), de (of, from, about), sem (without), a (to) or por (by, for), the pronouns for I and you (tu) have special forms: mim and ti. Isto é para ti (This is for you), Gosto muito de ti (I like you a lot), Não saio sem ti (I'm not going out without you). For polite you (o senhor, a senhora, você), Portugal uses si: Isto é para si (This is for you). Para você is normal in Brazil; in Portugal it is also heard, but it can sound blunt, so polite speech prefers para si. You can also repeat o senhor or a senhora: para o senhor. All the other persons keep the same form as the subject: para ele, sem ela, a nós (note the accent: after a preposition it is nós, not nos, the object pronoun of Ela vê-nos, She sees us), para vocês, por eles. One exception: after menos and exceto (except) you use eu and tu: Foram todos menos eu (Everyone went except me). Remember that de and em join with ele, ela, eles, elas: dele, dela, nele, nela.",
+          "The preposition com (with) joins with some pronouns into one word: comigo (with me), contigo (with you, tu), connosco (with us), convosco (with you, plural; com vocês is also common in everyday speech in Portugal). Connosco is spelled with a double n in Portugal; in Brazil, the spelling is conosco. Consigo has two uses: it means with you when you speak to o senhor, a senhora or você (Posso ir consigo? Can I go with you?), and it also means with himself, with herself or with themselves (O Rui traz o livro consigo, Rui brings the book with him). For him, her and them as other people, you simply say com ele, com ela, com eles, com elas. Don't confuse this consigo with the verb form consigo (I manage, I can) from conseguir: Não consigo abrir a porta (I can't open the door).",
+          "English speakers often say para me, copying English for me, or use the subject form and say para eu. After a preposition, I is mim: Este presente é para mim? (Is this present for me?), not para me or para eu. (Para eu is correct only when eu is the subject of a following infinitive: Dá-me o livro para eu ler, Give me the book so I can read it. You'll meet this later.) And with com, I is always comigo (and you is contigo): Vens comigo? (Are you coming with me?), never com mim or com eu."
+        ],
+        "examples": [
+          {
+            "id": "a2-prepositional-pronouns-1",
+            "text": "Este presente é para mim?",
+            "translation": "Is this present for me?",
+            "focus": "mim",
+            "distractors": [
+              "eu",
+              "me",
+              "migo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-2",
+            "text": "Vens ao cinema comigo?",
+            "translation": "Are you coming to the cinema with me?",
+            "focus": "comigo",
+            "distractors": [
+              "com mim",
+              "com eu",
+              "contigo"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-3",
+            "text": "A Rita vai ao Porto connosco.",
+            "translation": "Rita is going to Porto with us.",
+            "focus": "connosco",
+            "distractors": [
+              "com nos",
+              "com nós",
+              "connós"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-4",
+            "text": "Gosto muito de ti.",
+            "translation": "I like you a lot.",
+            "focus": "ti",
+            "distractors": [
+              "tu",
+              "te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-5",
+            "text": "Não vou sem ela.",
+            "translation": "I'm not going without her.",
+            "focus": "ela",
+            "distractors": [
+              "lhe",
+              "a",
+              "la"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-6",
+            "text": "Senhor Costa, posso ir consigo?",
+            "translation": "Mr Costa, can I go with you?",
+            "focus": "consigo",
+            "distractors": [
+              "com si",
+              "com se",
+              "comigo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-prepositional-pronouns-7",
+            "text": "Dona Teresa, este café é para si.",
+            "translation": "Dona Teresa, this coffee is for you.",
+            "focus": "si",
+            "distractors": [
+              "se",
+              "lhe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 5,
+      "label": "Past tense: pretérito perfeito, regular verbs",
+      "lesson": {
+        "id": "a2-perfeito-regular",
+        "level": "a2",
+        "title": "Pretérito perfeito: falei, comi, parti",
+        "summary": "The pretérito perfeito (the simple past) says what happened and is over: Ontem comi peixe (Yesterday I ate fish). Regular verbs use one set of endings for -ar verbs and one each for -er and -ir verbs.",
+        "pattern": [
+          "falar: falei, falaste, falou, falámos, falaram",
+          "comer: comi, comeste, comeu, comemos, comeram",
+          "partir: parti, partiste, partiu, partimos, partiram"
+        ],
+        "body": [
+          "The pretérito perfeito (the simple past) is the tense for things that happened and are finished. To form it, drop -ar, -er or -ir from the infinitive and add the endings. Falar: falei, falaste, falou, falámos, falaram. Comer: comi, comeste, comeu, comemos, comeram. Partir: parti, partiste, partiu, partimos, partiram. Ele, ela, o senhor, a senhora and você all take the third-person form (falou, comeu, partiu), and eles, elas and vocês take falaram, comeram, partiram. The eu form is always stressed on the last syllable: falei, comi, parti.",
+          "All verbs ending in -car, -gar and -çar change their spelling in the eu form, so that the consonant keeps its sound before -ei: chegar becomes cheguei and pagar becomes paguei (g → gu), ficar becomes fiquei and tocar becomes toquei (c → qu), and começar becomes comecei and almoçar becomes almocei (ç → c). All the other persons are regular: chegaste, ficou, pagámos, começaram. Use the pretérito perfeito with time words such as ontem (yesterday), ontem à noite (last night), no sábado (on Saturday), na semana passada (last week) and em 2019. It usually matches the English simple past (I spoke, I ate). It also covers many English sentences with have when you mean one finished action: Já almocei (I have already had lunch). Do not translate I have eaten as tenho comido: that form means something else, which you will meet later.",
+          "Watch the nós form of -ar verbs. In European Portuguese, falamos without an accent is the presente (the present tense), said with a closed a: /fɐˈlɐmuʃ/ (we speak). Falámos with an accent is the pretérito perfeito, said with an open a: /fɐˈlamuʃ/ (we spoke). So Ontem nós falámos com o professor is written with the accent: this is the norm in Portugal, and examiners expect it. In Brazil, falamos is said the same way in both tenses, so it is written without an accent in both (the 1990 agreement makes this accent optional; Portugal keeps it, and without it the word reads as the present). For -er and -ir verbs there is no such difference: comemos and partimos are the same in the presente and the pretérito perfeito, and words like ontem show which one is meant."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfeito-regular-1",
+            "text": "Eu falei com a Rita ontem à noite.",
+            "translation": "I spoke to Rita last night.",
+            "focus": "falei",
+            "distractors": [
+              "falou",
+              "falaste",
+              "falo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-regular-2",
+            "text": "Ontem o João comeu peixe ao almoço.",
+            "translation": "Yesterday João had fish for lunch.",
+            "focus": "comeu",
+            "distractors": [
+              "comi",
+              "comeram",
+              "comeste"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-regular-3",
+            "text": "Os meus amigos partiram para o Porto no sábado.",
+            "translation": "My friends left for Porto on Saturday.",
+            "focus": "partiram",
+            "distractors": [
+              "partiu",
+              "partimos",
+              "parti"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-regular-4",
+            "text": "Ontem eu cheguei a casa muito tarde.",
+            "translation": "I got home very late yesterday.",
+            "focus": "cheguei",
+            "distractors": [
+              "chegei",
+              "chegou",
+              "chego"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-regular-5",
+            "text": "Tu compraste os bilhetes para o comboio?",
+            "translation": "Did you buy the train tickets?",
+            "focus": "compraste",
+            "distractors": [
+              "comprou",
+              "comprei",
+              "compraram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-regular-6",
+            "text": "Ontem nós falámos com o professor.",
+            "reading": "/ˈõtɐ̃j̃ ˈnɔʃ fɐˈlamuʃ kõ u pɾufɨˈsoɾ/",
+            "translation": "Yesterday we spoke to the teacher.",
+            "focus": "falámos",
+            "distractors": [
+              "falamos",
+              "falaram",
+              "falei"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 6,
+      "label": "Past tense: irregular pretérito perfeito",
+      "lesson": {
+        "id": "a2-perfeito-irregular",
+        "level": "a2",
+        "title": "Irregular pretérito perfeito: fui, tive, fiz, disse",
+        "summary": "Many everyday verbs have an irregular pretérito perfeito: fui, tive, estive, fiz, disse, vim, vi. Ser and ir share the same forms, so fui means both I was and I went.",
+        "pattern": [
+          "ser and ir: fui, foste, foi, fomos, foram",
+          "ter: tive, tiveste, teve, tivemos, tiveram; estar: estive, estiveste, esteve",
+          "fazer: fiz, fez; dizer: disse; poder: pude, pôde; vir: vim, veio, vieram; ver: vi, viu, viram"
+        ],
+        "body": [
+          "Many of the most common verbs are irregular in the pretérito perfeito (the simple past), so it pays to learn them as a list. Ser (to be) and ir (to go) have exactly the same forms: fui, foste, foi, fomos, foram. Fui ao Porto means I went to Porto, and Fui professor means I was a teacher; the rest of the sentence tells you which verb it is. Most other irregular verbs have a special stem. Unlike falei or comi, the eu form is stressed on the stem, not on the ending (tive /ˈtivɨ/, pude /ˈpudɨ/), and the ele form often has a different vowel: tive, ele teve (ter); estive, ele esteve (estar); fiz, ele fez (fazer); pude, ele pôde (poder); pus, ele pôs (pôr); vim, ele veio (vir).",
+          "In some verbs the eu and ele forms are the same: disse (dizer), quis (querer), soube (saber), trouxe (trazer). Trouxe sounds /ˈtɾosɨ/, with an s sound. The other persons add -este, -emos and -eram to the stem: tiveste, tivemos, tiveram; fizeste, fizemos, fizeram; disseste, dissemos, disseram. In Portugal the e of these endings is open: fizeram /fiˈzɛɾɐ̃w̃/, tiveste /tiˈvɛʃtɨ/, unlike regular comeram /kuˈmeɾɐ̃w̃/. Vir follows the same rule: vim, vieste, veio, viemos, vieram. Do not mix it up with ver, which is short: vi, viste, viu, vimos, viram. So vieram means they came, and viram means they saw. Dar has dei in the eu form and -er endings in the rest: deste, deu, demos, deram. Houve (there was, there were) is the past of há. English speakers often build regular forms by mistake (fazi, dizeu, trazeu): these do not exist. Also keep estive and fui apart for places: Estive no Porto (I was in Porto, I spent time there), but Fui ao Porto (I went to Porto).",
+          "Poder has a pair that looks almost the same. Pôde, with a circumflex, is the pretérito perfeito: ele pôde /ˈpodɨ/ (he could, he was able to, on that occasion). Pode, without the accent, is the presente (the present tense): ele pode /ˈpɔdɨ/ (he can). The accent marks the closed o of the past. In Ontem o Pedro não pôde vir à festa, the word ontem asks for the past, so you write pôde; pode would mean he can, and pude is the eu form (I could)."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfeito-irregular-1",
+            "text": "No sábado, a Rita foi ao cinema.",
+            "translation": "On Saturday, Rita went to the cinema.",
+            "focus": "foi",
+            "distractors": [
+              "fui",
+              "foram",
+              "foste"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-2",
+            "text": "Ontem eu fiz o jantar para os meus pais.",
+            "translation": "Yesterday I made dinner for my parents.",
+            "focus": "fiz",
+            "distractors": [
+              "fez",
+              "fazi",
+              "faço"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-3",
+            "text": "O João não disse nada.",
+            "translation": "João didn't say anything.",
+            "focus": "disse",
+            "distractors": [
+              "dizeu",
+              "dissemos",
+              "disseram"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-4",
+            "text": "Nós estivemos em Coimbra no fim de semana passado.",
+            "translation": "We were in Coimbra last weekend.",
+            "focus": "estivemos",
+            "distractors": [
+              "esteve",
+              "estiveram",
+              "estamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-5",
+            "text": "Os meus tios vieram de Braga de comboio.",
+            "translation": "My aunt and uncle came from Braga by train.",
+            "focus": "vieram",
+            "distractors": [
+              "veio",
+              "viemos",
+              "viram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-6",
+            "text": "A Inês trouxe um bolo de chocolate.",
+            "reading": "/ɐ iˈneʃ ˈtɾosɨ ũ ˈbolu dɨ ʃukuˈlatɨ/",
+            "translation": "Inês brought a chocolate cake.",
+            "focus": "trouxe",
+            "distractors": [
+              "trazeu",
+              "trouxeram",
+              "trouxemos"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-irregular-7",
+            "text": "Ontem o Pedro não pôde vir à festa.",
+            "reading": "/ˈõtɐ̃j̃ u ˈpedɾu ˈnɐ̃w̃ ˈpodɨ ˈviɾ a ˈfɛʃtɐ/",
+            "translation": "Pedro couldn't come to the party yesterday.",
+            "focus": "pôde",
+            "distractors": [
+              "pode",
+              "pude",
+              "podeu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 7,
+      "label": "Past tense: pretérito imperfeito",
+      "lesson": {
+        "id": "a2-imperfeito",
+        "level": "a2",
+        "title": "Pretérito imperfeito: falava, comia, era",
+        "summary": "The pretérito imperfeito (the imperfect) describes the past: habits (what you used to do), people and places, age and the time of day, and what was going on. Quando era criança, ia à praia todos os dias (When I was a child, I used to go to the beach every day).",
+        "pattern": [
+          "-ar: falava, falavas, falava, falávamos, falavam",
+          "-er and -ir: comia, comias, comia, comíamos, comiam",
+          "irregular: ser era, ter tinha, pôr punha, vir vinha"
+        ],
+        "body": [
+          "The pretérito imperfeito (the imperfect) is the easiest past tense to form. For -ar verbs, drop -ar and add -ava: falava, falavas, falava, falávamos, falavam. For -er and -ir verbs, drop -er or -ir and add -ia: comia, comias, comia, comíamos, comiam; partia, partias, partia, partíamos, partiam. The nós form has an accent: falávamos, comíamos. The eu and ele forms are the same (eu falava, ele falava), so add the subject when it is not clear. Ir is regular here: ia, ias, ia, íamos, iam. Only four verbs are irregular, together with verbs built on them (manter → mantinha): ser (era, eras, era, éramos, eram), ter (tinha, tinhas, tinha, tínhamos, tinham), pôr (punha, punhas, punha, púnhamos, punham) and vir (vinha, vinhas, vinha, vínhamos, vinham).",
+          "Use the pretérito imperfeito to describe the past rather than to tell what happened. It is the tense for habits: Quando era pequena, ia à praia todos os dias (When I was little, I used to go to the beach every day; a man says pequeno). It describes people, places and the weather: A casa era grande (The house was big), Estava frio (It was cold). It gives age and the time of day: Tinha dez anos (I was ten), Eram cinco horas (It was five o'clock). And with estar a + infinitive it says what was going on: Estava a ler (I was reading). English sentences with used to or was ...-ing nearly always become the pretérito imperfeito. In Brazil (and in some regional speech in southern Portugal and the Azores), people say estava lendo; standard European Portuguese uses estava a ler.",
+          "For the time, ser agrees with the hour, just as in the present. Eram cinco horas (It was five o'clock) is plural, because there are five hours; only times built on uma (one), meio-dia or meia-noite are singular: Era uma hora, Era uma e meia, Era meio-dia, Era meia-noite. So in Eram cinco horas quando o Rui chegou, era would be wrong. Notice also how the two past tenses share the work: the time is background and takes the pretérito imperfeito (eram), while what happened takes the pretérito perfeito (chegou)."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperfeito-1",
+            "text": "Quando era pequena, a Sofia brincava na rua todos os dias.",
+            "translation": "When she was little, Sofia played in the street every day.",
+            "focus": "brincava",
+            "distractors": [
+              "brincavam",
+              "brinca",
+              "brincávamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-2",
+            "text": "Antigamente nós morávamos no Porto.",
+            "translation": "We used to live in Porto.",
+            "focus": "morávamos",
+            "distractors": [
+              "moravamos",
+              "moramos",
+              "moravam"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-3",
+            "text": "A casa dos meus avós era muito grande.",
+            "translation": "My grandparents' house was very big.",
+            "focus": "era",
+            "distractors": [
+              "eram",
+              "éramos",
+              "eras"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-4",
+            "text": "Em 2015, o Tiago tinha vinte anos.",
+            "translation": "In 2015, Tiago was twenty.",
+            "focus": "tinha",
+            "distractors": [
+              "tinham",
+              "tenha",
+              "tem"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-5",
+            "text": "O Miguel estava a ler quando a Ana ligou.",
+            "translation": "Miguel was reading when Ana called.",
+            "focus": "estava a ler",
+            "distractors": [
+              "está a ler",
+              "estavam a ler",
+              "era a ler"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-6",
+            "text": "Os meus pais vinham sempre a Lisboa no verão.",
+            "translation": "My parents always used to come to Lisbon in the summer.",
+            "focus": "vinham",
+            "distractors": [
+              "vinha",
+              "vínhamos",
+              "vinhas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperfeito-7",
+            "text": "Eram cinco horas quando o Rui chegou.",
+            "translation": "It was five o'clock when Rui arrived.",
+            "focus": "Eram",
+            "distractors": [
+              "Era",
+              "Foram",
+              "Estavam"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 8,
+      "label": "Perfeito or imperfeito?",
+      "lesson": {
+        "id": "a2-perfeito-imperfeito",
+        "level": "a2",
+        "title": "Perfeito or imperfeito? Events and background",
+        "summary": "Use the pretérito perfeito for a finished event: Ontem jantei fora (Yesterday I ate out). Use the pretérito imperfeito for the background, such as habits, descriptions and what was going on: Estava a ler quando o telefone tocou (I was reading when the phone rang).",
+        "pattern": [
+          "event (perfeito): Ontem fui ao cinema.",
+          "habit (imperfeito): Antigamente ia ao cinema todos os sábados.",
+          "background + event: Estava a ler quando o telefone tocou."
+        ],
+        "body": [
+          "When you tell a story in the past, you need both tenses. The pretérito perfeito (the simple past) gives the events: things that happened and are finished, and that move the story on. The pretérito imperfeito (the imperfect) paints the background: what things were like, what people used to do, and what was going on when something happened. Estava a ler quando o telefone tocou (I was reading when the phone rang): estava a ler is the background, tocou is the event that cuts into it. Ontem jantei fora (Yesterday I ate out) is one event; Antigamente jantava fora todos os sábados (I used to eat out every Saturday) is a habit.",
+          "Some time words lean one way. Ontem (yesterday), no ano passado (last year), em 2019, uma vez (once) and de repente (suddenly) usually go with the pretérito perfeito. Antigamente (in the old days), todos os dias (every day), sempre (always), normalmente (usually) and quando era pequeno (when I was little) usually go with the pretérito imperfeito. They help, but the meaning decides: Ontem estava cansado (I was tired yesterday) describes a state, so it normally takes the pretérito imperfeito, but Sempre vivi em Lisboa (I have always lived in Lisbon) sums up the whole period up to now as one block, so it takes the pretérito perfeito, even though you still live there. The English simple past hides the difference. I lived in Porto can be Morava no Porto (background: that was my life then) or Morei três anos no Porto (a finished period, seen as a whole). English used to and was ...-ing nearly always point to the pretérito imperfeito.",
+          "A few verbs change their meaning with the tense. Conheci a Ana em 2020 means I met Ana in 2020: the first meeting is an event. Conhecia a Ana means I knew Ana: that is a state, something already true. So in Eu conheci a Ana numa festa em 2020 you need conheci, and in Quando cheguei a Lisboa, eu já conhecia a Ana you need conhecia, because you knew her before you arrived. Saber works the same way: Soube a notícia ontem (I found out the news yesterday), but Já sabia (I already knew)."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfeito-imperfeito-1",
+            "text": "O Pedro estava a ler quando o telefone tocou.",
+            "translation": "Pedro was reading when the phone rang.",
+            "focus": "estava a ler",
+            "distractors": [
+              "esteve a ler",
+              "está a ler",
+              "estiveram a ler"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-imperfeito-2",
+            "text": "Ontem a Inês jantou num restaurante italiano e depois foi ao cinema.",
+            "translation": "Yesterday Inês had dinner at an Italian restaurant and then went to the cinema.",
+            "focus": "jantou",
+            "distractors": [
+              "jantava",
+              "janta",
+              "jantei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-imperfeito-3",
+            "text": "Antigamente, o meu avô ia sempre a pé para o trabalho.",
+            "translation": "My grandfather always used to walk to work.",
+            "focus": "ia",
+            "distractors": [
+              "vai",
+              "iam",
+              "fui"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-imperfeito-4",
+            "text": "De repente, começou a chover.",
+            "translation": "Suddenly it started to rain.",
+            "focus": "começou",
+            "distractors": [
+              "começava",
+              "comecei",
+              "começaram"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-imperfeito-5",
+            "text": "Eu conheci a Ana numa festa em 2020.",
+            "translation": "I met Ana at a party in 2020.",
+            "focus": "conheci",
+            "distractors": [
+              "conhecia",
+              "conheço",
+              "conheceu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-imperfeito-6",
+            "text": "Quando cheguei a Lisboa, eu já conhecia a Ana.",
+            "translation": "When I arrived in Lisbon, I already knew Ana.",
+            "focus": "conhecia",
+            "distractors": [
+              "conheci",
+              "conheço",
+              "conheceu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 9,
+      "label": "Tenho feito: the pretérito perfeito composto",
+      "lesson": {
+        "id": "a2-perfeito-composto",
+        "level": "a2",
+        "title": "Tenho feito: the pretérito perfeito composto (what has been happening lately)",
+        "summary": "Ter in the presente plus a past participle (tenho trabalhado) tells you what has been happening again and again, or going on, from the past up to now. It is not the English present perfect: for one finished event you use the pretérito perfeito simples (comi, estive).",
+        "pattern": [
+          "ter (presente) + past participle: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado",
+          "the participle never changes: a Rita tem estudado, os meus pais têm viajado",
+          "ultimamente, nos últimos dias, esta semana, este mês + tenho ...ado / ...ido"
+        ],
+        "body": [
+          "You make the pretérito perfeito composto (the compound perfect) with ter in the presente (the present tense) and the past participle of the verb: tenho trabalhado, tens dormido, tem chovido, temos saído, têm estudado. Only ter changes for the person. The participle always ends in -o and never changes, whoever the subject is: a Rita tem estudado, os meus pais têm viajado. In Portugal tem and têm sound different: tem /ˈtɐ̃j̃/, têm /ˈtɐ̃j̃ɐ̃j̃/ (the nasal sound is said twice). Regular participles end in -ado for -ar verbs (trabalhado) and -ido for -er and -ir verbs (comido). When a vowel sound comes just before -ido, the i takes an accent, so that it is said as a separate, stressed syllable: sair → saído (sa-í-do), cair → caído, construir → construído. In seguido there is no accent, because the u of gu is not pronounced. Some common verbs have irregular participles, such as feito (done, from fazer) and visto (seen, from ver): tenho feito, tenho visto. The next lesson lists them.",
+          "In European Portuguese this tense describes something that has been happening again and again, or has been going on, from some point in the past up to now, and is probably still going on: Tenho trabalhado muito (I've been working a lot). Tem chovido todos os dias (It has been raining every day). In English you often translate it with have been ...ing. That is why it goes so well with time words that reach up to the present: ultimamente (lately), nos últimos dias (in the last few days), esta semana (this week), este mês (this month). Use it for a habit or a situation of the recent period, never for one single event.",
+          "The trap for English speakers is the English present perfect. When you mean one finished action, or an experience in your life, Portuguese uses the simple pretérito perfeito, even with already, ever or never: Já comeste? Sim, já comi. (Have you eaten? Yes, I have.) Nunca estive em Paris. (I have never been to Paris.) Já tenho comido or nunca tenho estado em Paris are wrong here: tenho comido means I have been eating (lately), as in Tenho comido muita fruta. So ask yourself: one event, or something repeated up to now? Only the second takes tenho + participle. One more trap: to say how long something has lasted up to now, Portuguese uses the presente with há, not tenho + participle: Moro em Lisboa há dois anos (I have lived in Lisbon for two years)."
+        ],
+        "examples": [
+          {
+            "id": "a2-perfeito-composto-1",
+            "text": "Tenho trabalhado muito ultimamente.",
+            "translation": "I've been working a lot lately.",
+            "focus": "trabalhado",
+            "distractors": [
+              "trabalhada",
+              "trabalhar",
+              "trabalhando"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-2",
+            "text": "Tem chovido muito este mês.",
+            "translation": "It has been raining a lot this month.",
+            "focus": "Tem chovido",
+            "distractors": [
+              "Tem chovida",
+              "Têm chovido",
+              "Tenho chovido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-3",
+            "text": "A Rita tem estudado todas as noites.",
+            "translation": "Rita has been studying every night.",
+            "focus": "tem estudado",
+            "distractors": [
+              "têm estudado",
+              "tenho estudado",
+              "tem estudada"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-4",
+            "text": "Nos últimos dias, temos saído pouco.",
+            "translation": "We haven't been going out much in the last few days.",
+            "focus": "temos saído",
+            "distractors": [
+              "temos saídos",
+              "temos sair",
+              "temos saindo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-5",
+            "text": "Os meus pais têm viajado muito.",
+            "reading": "/uʒ ˈmewʃ ˈpajʃ ˈtɐ̃j̃ɐ̃j̃ viɐˈʒadu ˈmũj̃tu/",
+            "translation": "My parents have been travelling a lot.",
+            "focus": "têm viajado",
+            "distractors": [
+              "tem viajado",
+              "têm viajados",
+              "temos viajado"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-6",
+            "text": "Já comeste? Sim, já comi.",
+            "translation": "Have you eaten? Yes, I have.",
+            "focus": "comi",
+            "distractors": [
+              "tenho comido",
+              "comeu"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-perfeito-composto-7",
+            "text": "Eu nunca estive em Paris.",
+            "translation": "I have never been to Paris.",
+            "focus": "estive",
+            "distractors": [
+              "tenho estado",
+              "esteve",
+              "estiveste"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 10,
+      "label": "Past participles",
+      "lesson": {
+        "id": "a2-participles",
+        "level": "a2",
+        "title": "Past participles: falado, comido, feito, aberto",
+        "summary": "The past participle is the -ado or -ido form of a verb (falado, comido); some common verbs have irregular ones (feito, visto, aberto). After estar it describes a result and agrees with the noun; right after ter it never changes.",
+        "pattern": [
+          "-ar → -ado (falado), -er and -ir → -ido (comido, partido)",
+          "irregular: feito, dito, escrito, visto, posto, aberto, vindo, ganho, gasto, pago",
+          "estar + participle agrees: a porta está aberta; right after ter, no change: a Inês tem escrito muitas cartas"
+        ],
+        "body": [
+          "The past participle is the form of the verb that means done, eaten, opened. Regular verbs are easy: -ar verbs take -ado (falar → falado, fechar → fechado), -er and -ir verbs take -ido (comer → comido, partir → partido). A small group of common verbs have an irregular participle, and it is best to learn them as words: fazer → feito (done, made), dizer → dito (said), escrever → escrito (written), ver → visto (seen), pôr → posto (put, set), abrir → aberto (opened, open), vir → vindo (come), ganhar → ganho (won, earned), gastar → gasto (spent), pagar → pago (paid). Careful with vindo: for vir, the participle and the gerund are the same word, vindo. After ter it is the participle: Tenho vindo cá muitas vezes (I've been coming here a lot).",
+          "With estar, the participle describes a state, the result of an action: A porta está aberta (The door is open). As janelas estão fechadas (The windows are closed). A cama está feita (The bed is made). Here the participle works like an adjective, so it agrees with the noun in gender and number: aberto, aberta, abertos, abertas; pago, paga, pagos, pagas. With ter, in the pretérito perfeito composto (the compound perfect) from the last lesson, the participle never changes: tenho feito, temos visto, têm gasto. In Portugal ganho, gasto and pago are the usual forms after ter as well.",
+          "English speakers often mix up the two patterns. After estar, make the participle agree: as cartas estão escritas, never as cartas estão escrito. Right after ter, keep the -o form even when the object is feminine or plural: A Inês tem escrito muitas cartas (Inês has been writing a lot of letters), never tem escritas. You will also hear ter with the noun before the participle, as in Já tenho as malas feitas (My bags are already packed, literally I already have the bags made). That is a different construction: it describes a result you have, so the participle agrees with the noun, as after estar. Also watch the irregular verbs: learners often say fazido or escrevido, but only feito and escrito exist."
+        ],
+        "examples": [
+          {
+            "id": "a2-participles-1",
+            "text": "A porta está aberta.",
+            "translation": "The door is open.",
+            "focus": "aberta",
+            "distractors": [
+              "aberto",
+              "abrida",
+              "abertas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-2",
+            "text": "As janelas estão fechadas.",
+            "translation": "The windows are closed.",
+            "focus": "fechadas",
+            "distractors": [
+              "fechado",
+              "fechada",
+              "fechados"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-3",
+            "text": "A cama está feita.",
+            "translation": "The bed is made.",
+            "focus": "feita",
+            "distractors": [
+              "fazido",
+              "feito",
+              "feitas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-4",
+            "text": "Os bilhetes estão pagos.",
+            "translation": "The tickets are paid for.",
+            "focus": "pagos",
+            "distractors": [
+              "pago",
+              "pagados",
+              "pagas"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-5",
+            "text": "Tenho visto o Pedro no café.",
+            "translation": "I keep seeing Pedro at the café.",
+            "focus": "visto",
+            "distractors": [
+              "vido",
+              "vista"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-6",
+            "text": "Eles têm gasto muito dinheiro.",
+            "translation": "They've been spending a lot of money.",
+            "focus": "gasto",
+            "distractors": [
+              "gastos",
+              "gastido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-participles-7",
+            "text": "A Inês tem escrito muitas cartas.",
+            "translation": "Inês has been writing a lot of letters.",
+            "focus": "escrito",
+            "distractors": [
+              "escritas",
+              "escrevido"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 11,
+      "label": "Já, ainda, ainda não, já não",
+      "lesson": {
+        "id": "a2-ja-ainda",
+        "level": "a2",
+        "title": "Já, ainda, ainda não, já não: already, still, not yet, no longer",
+        "summary": "Já means already (in questions ever or yet; in Já vou, right away) and ainda means still; ainda não means not yet and já não means no longer. They usually go before the verb and also work as short answers: Já. Ainda não.",
+        "pattern": [
+          "já + verb = already (in questions: ever, yet); ainda + verb = still",
+          "ainda não + verb = not yet; já não + verb = no longer",
+          "Já comeste? Já. / Ainda não. — Esse filme? Já o vi."
+        ],
+        "body": [
+          "Já and ainda are two small words you will hear all the time. Já means already: Já almocei (I've already had lunch). In questions with the pretérito perfeito (the simple past) it means ever or yet: Já estiveste no Porto? (Have you ever been to Porto?) Já jantaste? (Have you had dinner yet?) Ainda means still: Ainda moro em Braga (I still live in Braga). Both usually go before the verb.",
+          "Add não and you get two different ideas. Ainda não means not yet, something you expect to happen later: Ainda não jantei (I haven't had dinner yet). Já não means no longer, something that was true and stopped: Já não moro em Lisboa (I don't live in Lisbon any more). These words also make the shortest answers: Já jantaste? Já. or Ainda não. Ainda vives em Faro? Ainda vivo. or Já não. And when someone calls you, Já vou! means Coming! (right away).",
+          "Two things trip up English speakers. First, not yet and no longer: ainda não looks forward (it hasn't happened, but it will), já não looks back (it used to be true and it stopped): O Pedro fumava, mas já não fuma (Pedro used to smoke, but he doesn't any more). When they stand together, the order is ainda não and já não, with não second: não ainda and não já are wrong here. (Ainda can also come after the verb, as in Não jantei ainda, but in Portugal ainda não jantei is the usual order.) You may also hear Não fumo mais for I don't smoke any more: that is mostly Brazilian. In Portugal, say Já não fumo. Second, the object pronoun. In a plain statement the pronoun goes after the verb (Vi-o ontem), but já pulls it in front of the verb: Esse filme? Já o vi. (That film? I've already seen it.) Já vi-o is a typical mistake. Ainda does the same, with or without não, and so does já não: Ainda me lembro dele (I still remember him). Ainda não o vi (I haven't seen it yet). Já não a vejo (I don't see her any more)."
+        ],
+        "examples": [
+          {
+            "id": "a2-ja-ainda-1",
+            "text": "Já jantaste? Ainda não, vou jantar agora.",
+            "translation": "Have you had dinner yet? Not yet, I'm going to have it now.",
+            "focus": "Ainda não",
+            "distractors": [
+              "Já não",
+              "Não ainda",
+              "Já"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ja-ainda-2",
+            "text": "O Pedro fumava, mas já não fuma.",
+            "translation": "Pedro used to smoke, but he doesn't any more.",
+            "focus": "já não",
+            "distractors": [
+              "ainda não",
+              "não já"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ja-ainda-3",
+            "text": "A minha avó tem noventa anos, mas ainda trabalha.",
+            "translation": "My grandmother is ninety, but she still works.",
+            "focus": "ainda",
+            "distractors": [
+              "ainda não",
+              "não ainda"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ja-ainda-4",
+            "text": "Ainda vives em Faro? Já não, agora moro em Lisboa.",
+            "translation": "Do you still live in Faro? Not any more, I live in Lisbon now.",
+            "focus": "Já não",
+            "distractors": [
+              "Ainda não",
+              "Ainda"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ja-ainda-5",
+            "text": "— O jantar está pronto, Rui! — Já vou!",
+            "translation": "'Dinner's ready, Rui!' 'Coming!'",
+            "focus": "Já vou",
+            "distractors": [
+              "Ainda vou",
+              "Não já vou"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-ja-ainda-6",
+            "text": "Esse filme? Já o vi.",
+            "translation": "That film? I've already seen it.",
+            "focus": "o vi",
+            "distractors": [
+              "vi-o",
+              "a vi"
+            ],
+            "noOrder": false,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "já",
+          "ainda"
+        ]
+      }
+    },
+    {
+      "row": 12,
+      "label": "The future: futuro simples",
+      "lesson": {
+        "id": "a2-futuro",
+        "level": "a2",
+        "title": "The future: futuro simples (falarei, farei, estará)",
+        "summary": "The futuro simples adds -ei, -ás, -á, -emos, -ão to the infinitive (falarei, falará). You find it in writing, news and forecasts, and in guesses about the present (Onde estará o Rui?); in conversation, ir + infinitive is more usual.",
+        "pattern": [
+          "infinitive + -ei, -ás, -á, -emos, -ão: falarei, falarás, falará, falaremos, falarão",
+          "irregular: fazer → farei, dizer → direi, trazer → trarei",
+          "Onde estará o Rui? = I wonder where Rui is"
+        ],
+        "body": [
+          "The futuro simples (the simple future) is one of the easiest tenses to form: take the whole infinitive and add -ei, -ás, -á, -emos, -ão. The endings are the same for -ar, -er and -ir verbs: falarei, comerás, partirá, abriremos, ficarão. Only fazer, dizer and trazer (and verbs built on them, like desfazer → desfarei) change their stem: fazer → farei, dizer → direi, trazer → trarei. All the others, even ser, ter and ir, are regular: serei, terá, iremos. Pôr just drops its accent: porei, porá. The stress falls on the ending, so falarão /fɐlɐˈɾɐ̃w̃/ (they will speak) sounds different from the past falaram /fɐˈlaɾɐ̃w̃/ (they spoke).",
+          "In everyday conversation, people in Portugal rarely use this tense for plans: they say Vou jantar fora (I'm going to eat out) with ir + infinitive, or simply use the presente (Amanhã trabalho). You meet the futuro simples in writing, in the news, in announcements and in formal speech: Amanhã choverá no norte (It will rain in the north tomorrow). O comboio partirá às dez (The train will leave at ten). With object pronouns, formal writing puts the pronoun in the middle of the verb (dir-lhe-ei, I will tell him, her or you); after não and other words that pull the pronoun forward, it goes before the verb: não lhe direi. You only need to recognise this for now; in speech you would say vou dizer-lhe or vou-lhe dizer.",
+          "In conversation the futuro simples has another very common job: guessing or wondering about the present. Onde estará o Rui agora? does not mean where will Rui be, but I wonder where Rui is now. In the same way, Que horas serão? means I wonder what time it is. So when you hear the future in a question about this moment, think of I wonder, not of will. You will also hear Será que…? all the time for the same idea: Será que o Rui está em casa? (I wonder if Rui is at home.)"
+        ],
+        "examples": [
+          {
+            "id": "a2-futuro-1",
+            "text": "Amanhã choverá no norte do país.",
+            "translation": "Tomorrow it will rain in the north of the country.",
+            "focus": "choverá",
+            "distractors": [
+              "choverão",
+              "choverei",
+              "chovará"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-2",
+            "text": "O comboio para o Porto partirá às dez.",
+            "translation": "The train to Porto will leave at ten.",
+            "focus": "partirá",
+            "distractors": [
+              "partirão",
+              "partirei",
+              "partará"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-3",
+            "text": "O ministro fará uma visita ao Porto.",
+            "translation": "The minister will visit Porto.",
+            "focus": "fará",
+            "distractors": [
+              "fazerá",
+              "farão",
+              "farei"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-8",
+            "text": "O festival trará muitos turistas a Lisboa.",
+            "translation": "The festival will bring a lot of tourists to Lisbon.",
+            "focus": "trará",
+            "distractors": [
+              "trazerá",
+              "trarão",
+              "trarei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-5",
+            "text": "Os alunos falarão com o diretor.",
+            "reading": "/uz‿ɐˈlunuʃ fɐlɐˈɾɐ̃w̃ kõ u diɾɛˈtoɾ/",
+            "translation": "The students will talk to the headteacher.",
+            "focus": "falarão",
+            "distractors": [
+              "falarem",
+              "falará",
+              "falarei"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-6",
+            "text": "Onde estará o Rui agora?",
+            "translation": "I wonder where Rui is now.",
+            "focus": "estará",
+            "distractors": [
+              "estarão",
+              "estarei",
+              "estarás"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-futuro-7",
+            "text": "Que horas serão?",
+            "translation": "I wonder what time it is.",
+            "focus": "serão",
+            "distractors": [
+              "seremos",
+              "serei"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 13,
+      "label": "Polite requests: queria, podia, gostava",
+      "lesson": {
+        "id": "a2-polite-requests",
+        "level": "a2",
+        "title": "Polite requests: queria, podia, gostava",
+        "summary": "To ask for something politely in Portugal, you use the pretérito imperfeito of querer, poder and gostar: Queria um café, Podia ajudar-me?, Gostava de reservar uma mesa. Add por favor or se faz favor, and say Faz favor to call a waiter.",
+        "pattern": [
+          "Queria + noun or infinitive: Queria um café, por favor.",
+          "Podia + infinitive: Podia ajudar-me?",
+          "Gostava de + infinitive: Gostava de reservar uma mesa."
+        ],
+        "body": [
+          "In a café or a shop in Portugal, people usually say Queria (I'd like) rather than Quero (I want). Queria is the pretérito imperfeito (the imperfect) of querer. Here it does not talk about the past. It makes the request softer, like 'I'd like' or 'could you' in English. Poder and gostar work the same way: Podia ajudar-me? (Could you help me?), Gostava de reservar uma mesa (I'd like to book a table). The form is the same for eu and for o senhor, a senhora or você: queria, podia, gostava. With tu you add -s: Podias abrir a porta? (Could you open the door?). Quero is not wrong, but in a request it can sound abrupt.",
+          "Queria takes a noun or an infinitive (Queria um galão, a milky coffee in a tall glass; Queria pagar). Podia takes an infinitive. Gostava de takes an infinitive (Gostava de reservar uma mesa). To ask for a thing, use Queria, or Queríamos when you order for two or more people: Queríamos uma mesa perto da janela, se faz favor. Add por favor or se faz favor (both mean 'please'), usually at the end but also at the start: Por favor, queria a conta. The presente of poder is also polite and very common: Pode ajudar-me? In a café you will also hear Era um galão, se faz favor, with era, the imperfeito of ser. To call a waiter or catch someone's attention at a counter, say Faz favor! To start talking to a stranger, begin with Desculpe (Excuse me): Desculpe, sabe onde é a farmácia? You will also hear the condicional (the conditional): gostaria, poderia. It is correct and polite, but in Portugal it sounds more formal or written, and it is much more common in Brazil. In everyday European Portuguese, queria, podia and gostava are the normal choice.",
+          "These are real imperfeito forms, so they can also have their normal past meaning. Quando era pequena, a Rita queria ser médica means 'When she was little, Rita wanted to be a doctor.' Here queria tells you what someone wanted over a period in the past. It is not a polite request. Gostava works the same way: Quando era pequeno, o Rui gostava de futebol means 'When he was little, Rui liked football.' The context tells you which meaning it has. A past time phrase such as quando era pequena or ontem points to the past. A request to the person in front of you, often with por favor, is the polite use."
+        ],
+        "examples": [
+          {
+            "id": "a2-polite-requests-1",
+            "text": "Queria um café, por favor.",
+            "translation": "I'd like an espresso, please.",
+            "focus": "Queria",
+            "distractors": [
+              "Querer",
+              "Quis",
+              "Querendo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-polite-requests-2",
+            "text": "Podia ajudar-me, se faz favor?",
+            "translation": "Could you help me, please?",
+            "focus": "Podia",
+            "distractors": [
+              "Poder",
+              "Pude",
+              "Podido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-polite-requests-3",
+            "text": "Gostava de reservar uma mesa para quatro.",
+            "translation": "I'd like to book a table for four.",
+            "focus": "Gostava de",
+            "distractors": [
+              "Gostava a",
+              "Gostava em",
+              "Gostar de"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-polite-requests-4",
+            "text": "Faz favor, podia trazer a conta?",
+            "translation": "Excuse me, could you bring the bill?",
+            "focus": "podia",
+            "distractors": [
+              "poder",
+              "pude",
+              "podido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-polite-requests-5",
+            "text": "Rita, podias emprestar-me o teu livro?",
+            "translation": "Rita, could you lend me your book?",
+            "focus": "podias",
+            "distractors": [
+              "podia",
+              "poder",
+              "podido"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-polite-requests-6",
+            "text": "Quando era pequena, a Rita queria ser médica.",
+            "translation": "When she was little, Rita wanted to be a doctor.",
+            "focus": "queria",
+            "distractors": [
+              "quer",
+              "querer",
+              "queres"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ],
+        "words": [
+          "querer",
+          "poder",
+          "gostar"
+        ]
+      }
+    },
+    {
+      "row": 14,
+      "label": "The conditional: faria, diria",
+      "lesson": {
+        "id": "a2-condicional",
+        "level": "a2",
+        "title": "The conditional: falaria, faria, diria",
+        "summary": "The condicional is the 'would' form: infinitive + -ia (falaria, comeria), and faria, diria and traria are irregular. Use it for imagined situations, for advice and for the future seen from the past (Disse que viria).",
+        "pattern": [
+          "infinitive + -ia: falaria, comeria, partiria",
+          "eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam",
+          "fazer → faria, dizer → diria, trazer → traria"
+        ],
+        "body": [
+          "The condicional (the conditional) is the 'would' form: falaria (I'd speak, he'd speak). Take the whole infinitive and add -ia, -ias, -ia, -íamos, -iam: eu falaria, tu falarias, ele falaria, nós falaríamos, eles falariam. The same goes for comeria and partiria. The stress falls on the i of the ending: falaria /fɐlɐˈɾiɐ/. Only three common verbs are irregular. As in the futuro (the future), they lose the -ze- of the infinitive: fazer → faria, dizer → diria, trazer → traria (compare farei, direi, trarei). Pôr follows the rule too, but drops its accent: poria, porias, poríamos. Eu and ele have the same form, so add the subject or a name when the meaning is not clear.",
+          "You use it for things that are imagined, not real. It says what you would do (No lugar dela, eu faria o mesmo) or what would happen in other conditions (Com mais tempo, a Sofia aprenderia alemão). In a full 'if' sentence, the condicional stays in the main part, but the se part needs another form, the conjuntivo (the subjunctive), which you will learn later: Se eu tivesse tempo, aprenderia alemão. For now, use phrases such as com mais tempo, no teu lugar or no lugar dela. The condicional also gives advice: Eu, no teu lugar, falaria com ele (If I were you, I'd talk to him). With diria que, it also softens an opinion: Eu diria que o Pedro tem razão (I'd say Pedro is right). It can express the future seen from the past, often after disse que, pensava que or sabia que: O Tiago disse que viria à festa (Tiago said he would come to the party). It also makes a request very polite and formal: Gostaria de falar com o diretor.",
+          "With an object pronoun, never put the pronoun at the end of the condicional: not falaria-lhe or diria-lhe. If nothing in front of the verb pulls the pronoun forward, careful writing puts it inside the verb, between the infinitive (or the short form far-, dir-, trar-) and the ending: falar-lhe-ia, dir-lhe-ia (I'd talk to him, I'd tell him). This sounds very formal, so in speech people use the imperfeito instead, as the next paragraph explains: Eu falava-lhe. After não, after que, and after words such as também, já or nunca, the pronoun goes in front: Eu não lhe diria nada. O Tiago disse que me telefonaria.",
+          "In everyday speech in Portugal, the pretérito imperfeito (the imperfect) very often replaces the condicional: Eu, no teu lugar, ia ao médico (If I were you, I'd go to the doctor), Ela disse que vinha. Both are correct. The condicional sounds more careful and is the usual choice in writing. Watch out for the other English 'would'. In 'As a child, I would play football every day', would describes a past habit, and Portuguese uses only the imperfeito for that: Em criança, o Rui jogava à bola todos os dias. Jogaria would mean an imagined game, so it is wrong here."
+        ],
+        "examples": [
+          {
+            "id": "a2-condicional-1",
+            "text": "Eu, no teu lugar, falaria com ele.",
+            "reading": "/ˈew nu ˈtew luˈɡaɾ fɐlɐˈɾiɐ kõ ˈelɨ/",
+            "translation": "If I were you, I'd talk to him.",
+            "focus": "falaria",
+            "distractors": [
+              "falarias",
+              "falaste",
+              "falar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-2",
+            "text": "No lugar dela, eu faria o mesmo.",
+            "translation": "If I were her, I'd do the same.",
+            "focus": "faria",
+            "distractors": [
+              "fazeria",
+              "farias",
+              "faríamos"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-3",
+            "text": "Com mais tempo, a Sofia aprenderia alemão.",
+            "translation": "With more time, Sofia would learn German.",
+            "focus": "aprenderia",
+            "distractors": [
+              "aprenderiam",
+              "aprender",
+              "aprenderias"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-4",
+            "text": "O Tiago disse que viria à festa.",
+            "translation": "Tiago said he would come to the party.",
+            "focus": "viria",
+            "distractors": [
+              "vieria",
+              "vir",
+              "vindo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-5",
+            "text": "A Inês disse que traria o bolo.",
+            "translation": "Inês said she would bring the cake.",
+            "focus": "traria",
+            "distractors": [
+              "trazeria",
+              "trazer",
+              "trazendo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-6",
+            "text": "Eu diria que o Pedro tem razão.",
+            "translation": "I'd say Pedro is right.",
+            "focus": "diria",
+            "distractors": [
+              "dizeria",
+              "diriam",
+              "dirias"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-7",
+            "text": "Eu, no teu lugar, ia ao médico.",
+            "translation": "If I were you, I'd go to the doctor.",
+            "focus": "ia",
+            "distractors": [
+              "vais",
+              "foste",
+              "ir"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-condicional-8",
+            "text": "Em criança, o Rui jogava à bola todos os dias.",
+            "translation": "As a child, Rui played football every day.",
+            "focus": "jogava",
+            "distractors": [
+              "jogaria",
+              "joga",
+              "jogar"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 15,
+      "label": "Commands with tu",
+      "lesson": {
+        "id": "a2-imperative-tu",
+        "level": "a2",
+        "title": "Commands with tu: fala, come, abre",
+        "summary": "To tell someone you call tu to do something, use the ele form of the presente, with pronouns after a hyphen: Fala!, Abre!, Senta-te! Negative commands use another form, with the pronoun in front: Não fales, Não te sentes.",
+        "pattern": [
+          "fala, come, abre = the ele form of the presente",
+          "faz, diz, traz, vai, vem, tem, põe, dá, vê; but ser → sê",
+          "Fala! but Não fales! Senta-te! but Não te sentes!"
+        ],
+        "body": [
+          "To tell a friend, a child or anyone you call tu to do something, you use the imperativo (the imperative). The affirmative tu form is the same as the ele form of the presente (the present): falar → fala, comer → come, abrir → abre. Fala mais devagar! means 'Speak more slowly!'. The situation and your tone show that it is a command and not a statement. Most irregular verbs also just use their ele form: faz, diz, traz, vai, vem, tem, põe, dá, vê. The one real exception is ser, whose command is sê (be): Sê simpático!",
+          "Object pronouns and reflexive pronouns go after the command and are joined to it with a hyphen, as in plain statements: Diz-me (Tell me), Dá-me isso (Give me that), Ajuda-me (Help me), Senta-te (Sit down), Levanta-te (Get up). With o, a, os and as, the pronoun changes after some forms. After z, the z drops and o becomes lo: faz + o → fá-lo, diz + o → di-lo, traz + o → trá-lo. After a nasal sound, o becomes no: põe + o → põe-no. After an oral vowel nothing changes: Compra-o, Abre-a, Dá-o. In Portugal an affirmative command never starts with the pronoun: Me diz and Te senta are Brazilian. The reflexive pronoun for tu is te, so you say Senta-te and never Senta-se, which means 'he or she sits down' (or 'you sit down', said as a statement to o senhor or você). A bare command can sound bossy. Add por favor, or ask with podes or podias instead: Podes fechar a porta?",
+          "Negative commands do not use the ele form. After não you need another form, the conjuntivo (the subjunctive), which you will study later. For now, learn the pattern: -ar verbs end in -es, and -er and -ir verbs end in -as. So you say fala but não fales, come but não comas, abre but não abras. The form comes from the eu form of the presente: faço → não faças, digo → não digas, ponho → não ponhas, venho → não venhas, tenho → não tenhas. Some verbs change their spelling to keep the sound: ficar → não fiques, pagar → não pagues, chegar → não chegues, começar → não comeces. A few you just learn: não vás, não sejas, não estejas, não dês. After não, the pronoun also moves in front of the verb: Levanta-te! but Não te levantes! For example: Não te preocupes, eu ajudo-te (Don't worry, I'll help you). Não fala tão alto is heard in casual Brazilian Portuguese, but in Portugal it does not work as a command. To a friend you say Não fales tão alto."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-tu-1",
+            "text": "Fala mais devagar, por favor.",
+            "translation": "Speak more slowly, please.",
+            "focus": "Fala",
+            "distractors": [
+              "Falo",
+              "Falei",
+              "Falaste"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-2",
+            "text": "Rita, abre a janela, por favor.",
+            "translation": "Rita, open the window, please.",
+            "focus": "abre",
+            "distractors": [
+              "abriu",
+              "abrir",
+              "abriste"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-3",
+            "text": "Diz-me o teu número de telemóvel.",
+            "translation": "Tell me your mobile number.",
+            "focus": "Diz-me",
+            "distractors": [
+              "Me diz",
+              "Diz-te",
+              "Dizer-me"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-4",
+            "text": "Pedro, senta-te aqui ao pé da tua irmã.",
+            "translation": "Pedro, sit here next to your sister.",
+            "focus": "senta-te",
+            "distractors": [
+              "te senta",
+              "senta-se",
+              "sentar-te"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-5",
+            "text": "Põe o casaco, está frio lá fora.",
+            "translation": "Put your coat on, it's cold outside.",
+            "focus": "Põe",
+            "distractors": [
+              "Pôr",
+              "Ponhe",
+              "Pondo"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-6",
+            "text": "Tiago, sê simpático com a tua irmã.",
+            "translation": "Tiago, be nice to your sister.",
+            "focus": "sê",
+            "distractors": [
+              "sejas",
+              "ser",
+              "sês"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-7",
+            "text": "Não fales tão alto, o bebé está a dormir.",
+            "translation": "Don't talk so loudly, the baby's sleeping.",
+            "focus": "fales",
+            "distractors": [
+              "fala",
+              "falares",
+              "falando"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-tu-8",
+            "text": "Não te preocupes, eu ajudo-te.",
+            "translation": "Don't worry, I'll help you.",
+            "focus": "te preocupes",
+            "distractors": [
+              "preocupa-te",
+              "preocupes-te",
+              "te preocupar"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "row": 16,
+      "label": "Commands for o senhor, você and vocês",
+      "lesson": {
+        "id": "a2-imperative-polite",
+        "level": "a2",
+        "title": "Commands for o senhor, você and vocês: fale, coma, abra",
+        "summary": "For o senhor, a senhora, você and vocês, commands swap the vowel (fale, coma, abra; falem, comam, abram), and many come from the eu form: faço → faça. Pronouns go after the verb (Sente-se), but before it after não (Não se preocupe).",
+        "pattern": [
+          "fale, coma, abra (o senhor, a senhora, você); falem, comam, abram (vocês)",
+          "faço → faça, digo → diga, venho → venha, tenho → tenha, ponho → ponha",
+          "vá, seja, esteja, dê; Sente-se! but Não se preocupe!"
+        ],
+        "body": [
+          "When you speak to someone as o senhor, a senhora or você, or to several people as vocês, commands have their own forms: fale, coma, abra for one person and falem, comam, abram for more than one. The trick is to swap the vowel: -ar verbs take e, and -er and -ir verbs take a. Most forms come from the eu form of the presente (the present): falo → fale, faço → faça, digo → diga, trago → traga, venho → venha, tenho → tenha, ponho → ponha, vejo → veja. Some verbs change their spelling to keep the sound: ficar → fique, pagar → pague, chegar → chegue, começar → comece. You just have to learn a few: ir → vá (vão), ser → seja, estar → esteja, dar → dê (deem). These are forms of the conjuntivo (the subjunctive), which you will meet later. Here they work as the imperativo (the imperative).",
+          "Use them in shops, at the doctor's, when giving directions and in instructions. In Portugal vocês is the normal plural you, for friends and strangers alike: Meninos, abram os livros. In formal situations, for example in shops and offices, you will also hear os senhores or as senhoras, with the same verb form: Os senhores façam favor de entrar. With one person, people in Portugal usually leave você out and just use the verb form, or say o senhor or a senhora. Saying você to a stranger can sound rude. Pronouns go after the verb with a hyphen: Sente-se (Sit down), Diga-me (Tell me). After não they go before the verb: Não se preocupe (Don't worry), Não me diga! (You don't say!). Unlike tu, the verb form does not change with não: Fale! and Não fale! You will hear Faça favor everywhere. It means 'Please, go ahead' or 'Here you are', and Faça favor de entrar means 'Please come in'. Faça favor is what a waiter or shop assistant often says to you. Don't confuse it with Faz favor or Se faz favor, which you say to call a waiter or add to a request to mean 'please'. Here faz is the presente for você (se faz favor is literally 'if you do the favour'), not a tu command, so it is a fixed polite phrase you can use with anyone. You will also hear Diga! (Yes, how can I help?) at a counter or when someone answers the phone.",
+          "English speakers often keep the vowel of the infinitive. Fala mais devagar is fine for a friend, but as a command to a stranger you need fale. (To ask rather than tell, use poder: Pode falar mais devagar, por favor?) Desculpe is itself this form, so the two match: Desculpe, fale mais devagar, por favor. In the same way, the polite 'Sit down' is Sente-se and not Senta-se. Senta-se is the presente: 'he or she sits down', or 'you sit down' as a statement, not a command. Careful: sente-se is also the presente of sentir-se (to feel): Ele sente-se cansado (He feels tired). The context tells you which one it is. Remember: -ar verbs take e, and -er and -ir verbs take a."
+        ],
+        "examples": [
+          {
+            "id": "a2-imperative-polite-1",
+            "text": "Desculpe, fale mais devagar, por favor.",
+            "translation": "Excuse me, please speak more slowly.",
+            "focus": "fale",
+            "distractors": [
+              "fala",
+              "falas",
+              "falou"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-2",
+            "text": "Meninos, abram os livros na página dez.",
+            "translation": "Children, open your books at page ten.",
+            "focus": "abram",
+            "distractors": [
+              "abriu",
+              "abre",
+              "abras"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-3",
+            "text": "Diga-me o seu nome, por favor.",
+            "translation": "Tell me your name, please.",
+            "focus": "Diga-me",
+            "distractors": [
+              "Me diga",
+              "Digas-me",
+              "Diga-se"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-4",
+            "text": "Vá sempre em frente e vire à esquerda.",
+            "translation": "Go straight on and turn left.",
+            "focus": "Vá",
+            "distractors": [
+              "Vais",
+              "Vás",
+              "Ir"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-5",
+            "text": "Não se preocupe, está tudo bem.",
+            "translation": "Don't worry, everything's fine.",
+            "focus": "se preocupe",
+            "distractors": [
+              "preocupe-se",
+              "preocupa-se",
+              "lhe preocupe"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-6",
+            "text": "Faça favor de entrar.",
+            "translation": "Please come in.",
+            "focus": "Faça",
+            "distractors": [
+              "Fazer",
+              "Fiz",
+              "Faço"
+            ],
+            "noOrder": false,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-7",
+            "text": "Esteja à vontade, a casa é sua.",
+            "translation": "Make yourself at home.",
+            "focus": "Esteja",
+            "distractors": [
+              "Esteje",
+              "Seja",
+              "Estar"
+            ],
+            "noOrder": true,
+            "contrast": false,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          },
+          {
+            "id": "a2-imperative-polite-8",
+            "text": "Sente-se, por favor, o médico já vem.",
+            "translation": "Please sit down, the doctor will be with you in a moment.",
+            "focus": "Sente-se",
+            "distractors": [
+              "Senta-se",
+              "Se sente",
+              "Sente-te"
+            ],
+            "noOrder": true,
+            "contrast": true,
+            "kinds": [
+              "similar",
+              "clearly-wrong"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

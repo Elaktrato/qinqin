@@ -1,5 +1,12 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## Grammar topic 「発音」 (2026-12-20, #738)
+1 key: `grammar.tag.pronunciation` 「発音」 (the topic chip and filter of the sounds-and-spelling lessons of the
+Portuguese grammar packs), read by two native-Japanese reviewer agents (R1 a localiser, R2 a teacher; `claude -p
+--effort high`, no tools) with the Grammar list described. **Agent reviews only; no person has reviewed this string.**
+Both: OK as drafted, as short as the neighbouring tags. Not taken: 「発音・綴り」 (R1) and 「発音・つづり」 (R2), both
+offered only as optional, longer than the other tags.
+
 ## Word forms packs (2026-12-20, #716)
 2 new keys (`packs.type.lemmaForms`, the heading of the new pack type in Server admin → Packs; `packs.uninstall.lemmaForms`,
 the warning before uninstalling one), read by two native-Japanese teacher agents (R1, R2, `claude -p --effort high`, no
