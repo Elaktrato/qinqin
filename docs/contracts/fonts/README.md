@@ -1,7 +1,8 @@
 # Fonts: font packs, `faces.json`, `GET /api/fonts`, `GET /fonts/{file}`
 
 Hanzi and kanji faces (Sans, Serif, Kai) arrive as installable **font packs** (#97), and so do the two Latin
-reading faces (Legible, Dyslexic; #234, below) and the Cyrillic faces (Sans, Serif, Hand; #713, below). A font pack holds one or more
+reading faces (Legible, Dyslexic; #234, below), the Cyrillic faces (Sans, Serif, Hand; #713, below) and the IPA face (#739,
+below). A font pack holds one or more
 faces cut into WOFF2 **slices** by Unicode range when the pack is prepared (`scripts/prepare-font-pack.mjs`); the
 server stores the slices as content-addressed files and serves them unchanged, so a page downloads only the slices
 whose characters it shows. Until a pack is installed every choice maps to the system font stacks. Design:
@@ -36,8 +37,8 @@ seed`; a face sliced for the web is a few MB, well inside the upload limits (128
 | --- | --- |
 | `version` | `1` |
 | `faces` | 1–16 faces |
-| `face` | `sans`, `serif` or `kai` (hanzi and kanji), `legible` or `dyslexic` (the Latin reading faces, #234), `hand` (the Cyrillic handwriting face, #713) |
-| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) for `sans`, `serif` and `kai`; `Cyrl` (`ru` → `Cyrl`) for `sans`, `serif` and `hand`, and `hand` takes only `Cyrl`; `Latn` for `legible` and `dyslexic`, and only for them |
+| `face` | `sans`, `serif` or `kai` (hanzi and kanji), `legible` or `dyslexic` (the Latin reading faces, #234), `hand` (the Cyrillic handwriting face, #713), `ipa` (the face of IPA readings, #739) |
+| `script` | `Hans`, `Hant` or `Jpan` (ISO 15924; the web maps `zh`/`zh-Hans`/`zh-CN` → `Hans`, `zh-Hant`/`zh-TW`/`zh-HK` → `Hant`, `ja` → `Jpan`) for `sans`, `serif` and `kai`; `Cyrl` (`ru` → `Cyrl`) for `sans`, `serif` and `hand`, and `hand` takes only `Cyrl`; `Latn` for `legible`, `dyslexic` and `ipa`, and only for them |
 | `original` | the face the slices were cut from, as its authors name it (credited on the Sources page); 1–128 code points, no control character, no leading or trailing white space |
 | `weight` | a CSS weight `N` or range `N M`, integers 1–1000, `N <= M`, no leading zero |
 | `style` | `normal` or `italic` |
@@ -53,7 +54,7 @@ order: the file (`too-large`, `bad-json`, `not-an-object`, `duplicate-member`, `
 in the order `version`, `faces`; `bad-version`; `no-faces`, `too-many-faces`), then face by face in file order: an
 object (`not-an-object`), `duplicate-member`, `unknown-member`, `missing-member` in the order `face`, `script`,
 `original`, `weight`, `style`, `slices`; `bad-face`, `bad-script` (also a face with a script it does not take: a Latin face with
-any script but `Latn`, `kai` with `Cyrl`, `hand` with any script but `Cyrl`, `sans` or `serif` with `Latn`), `bad-original`, `bad-weight`, `bad-style`,
+any script but `Latn`, `ipa` with any script but `Latn`, `kai` with `Cyrl`, `hand` with any script but `Cyrl`, `sans` or `serif` with `Latn`), `bad-original`, `bad-weight`, `bad-style`,
 `duplicate-face` (an earlier face of the same key with an overlapping weight); `no-slices`, `too-many-slices` (the
 running total passes 1,500); then slice by slice: `not-an-object`, `duplicate-member`, `unknown-member`,
 `missing-member` (`file`, `unicodeRange`), `bad-file`, `duplicate-file`, `bad-range`, `overlapping-range` (a code
@@ -89,7 +90,7 @@ Signed in (any session; a read token of any workspace). Fonts are instance-wide:
                "attribution": "…", "notice": "…" } ] }
 ```
 
-- `faces` ordered by `face` (`sans`, `serif`, `kai`, `legible`, `dyslexic`, `hand`), `script` (`Hans`, `Hant`,
+- `faces` ordered by `face` (`sans`, `serif`, `kai`, `legible`, `dyslexic`, `hand`, `ipa`), `script` (`Hans`, `Hant`,
   `Jpan`, `Latn`, `Cyrl`), `style`, the lower bound of
   `weight`, then `packId`; slices in `faces.json` order. `packs` (the credits the Sources page shows) by name, then
   id. Both are `[]` when no font pack is installed.
@@ -162,6 +163,28 @@ set in either (`scripts/fonts/cyrillic.test.mjs` shapes every committed face wit
 - **The script trainer** may show the italics of `sans` and `serif`, and `hand` with the stress marks removed.
 - A client registers only the Cyrillic faces it shows (the web's need list takes `sans-Cyrl`, `serif-Cyrl`,
   `hand-Cyrl`, so the CJK slices of the same face stay unregistered).
+
+## The IPA face (#739)
+
+Readings of type `ipa` (the pronunciation of German, European Portuguese and any language whose dictionary gives IPA)
+are set in a face of their own, `ipa`/`Latn`: the interface font (Figtree) and Atkinson Hyperlegible have no IPA
+letters, and OpenDyslexic lacks some of them and the non-syllabic mark U+032F. The committed pack `noto-sans-ipa`
+(`plugins/data`; licence and copyright notice in `docs/sources.md`, "IPA font") is installed like the reading faces: a
+fresh server seeds it, and `qinqin serve` installs it when `font_packs` has no row of its id. It is a **modified
+version**, unlike them: the variable Noto Sans subset to the code points of IPA transcriptions (`IPA_RANGES` in
+`scripts/prepare-font-pack.mjs`), its width axis fixed at normal and its weight axis kept (`weight` `100 900`), and
+renamed `qinqin IPA`; one slice of about 230 KB. `scripts/fonts/ipa.test.mjs` shapes it with HarfBuzz: every code
+point of IPA Extensions, Spacing Modifier Letters and Combining Diacritical Marks, ˈ high and ˌ low, and diacritics
+over or under their letter, stacked (ɐ̃́, ɐ̰̃, ʊ̯̃), at the regular and the bold weight.
+
+- **IPA readings** are set in `qq-ipa-Latn`, then a device copy of Noto Sans, Charis SIL, Gentium Plus or Doulos SIL,
+  then the system sans fonts, whatever `appearance.latinFont` says (the web: `--font-ipa`, `lib/fonts/hanzi.ts`
+  `ipaStack`). The web marks them with the BCP 47 variant `fonipa` on the reading's language (`readingLang('ipa',
+  'pt')` is `pt-PT-fonipa`, German `de-fonipa`), and `hanzi.css` sets every `[lang*='-fonipa']` element in the face:
+  the entry header's readings, the readings on cards and in the starter set, and a grammar example's IPA reading line
+  (a transcription between slashes or brackets); a lookup popup's IPA line, when it shows one, gets it the same way.
+- A client registers the face once (the web's need list takes `ipa-Latn`); a browser fetches its file only for a page
+  that shows IPA.
 
 ## Android
 

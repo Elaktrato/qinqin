@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/i18n/index.ts';
+	import { exampleReadingLang } from '#lib/i18n/lang.ts';
 	import { tick } from 'svelte';
 	import { segmentBatch } from '#lib/api/segment.ts';
 	import { loadTokens } from '#lib/exercises/wordSalad.ts';
@@ -254,7 +255,12 @@
 		{#if answered}
 			<section class="reveal" aria-label={t('grammar.practice.sentence')}>
 				<p class="sentence" lang={textLang}>{current.example.text}</p>
-				{#if roman.text(current.example.reading, language)}<p class="reading">{current.example.reading}</p>{/if}
+				{#if roman.text(current.example.reading, language)}<p
+						class="reading"
+						lang={exampleReadingLang(current.example.reading, language)}
+					>
+						{current.example.reading}
+					</p>{/if}
 			</section>
 			<div class="dock">
 				<Button variant="primary" wide bind:element={nextButton} onclick={() => void advance()}>

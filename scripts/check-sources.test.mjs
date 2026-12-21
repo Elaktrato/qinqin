@@ -289,10 +289,12 @@ test('the fetched strokes pack the docs name is accepted', () => {
 
 test('the fetched font packs are exactly the sources of prepare-font-pack.mjs, and the docs may name them', async () => {
 	const { SOURCES } = await import('./prepare-font-pack.mjs');
-	// Whole-file sources (the Latin reading faces, #234) are committed under plugins/data instead.
-	const fetched = Object.keys(SOURCES).filter((id) => !SOURCES[id].whole);
+	// Whole-file sources (the Latin reading faces, #234; the Cyrillic faces, #713) and the one-slice IPA subset (#739)
+	// are committed under plugins/data instead.
+	const committed = (id) => SOURCES[id].whole || SOURCES[id].subset;
+	const fetched = Object.keys(SOURCES).filter((id) => !committed(id));
 	for (const id of fetched) assert.ok(FETCHED_PACKS.includes(id), `${id} is not in FETCHED_PACKS`);
-	for (const id of Object.keys(SOURCES).filter((id) => SOURCES[id].whole))
+	for (const id of Object.keys(SOURCES).filter(committed))
 		assert.ok(!FETCHED_PACKS.includes(id), `${id} is committed`);
 	const doc =
 		DOC + '| Pack | Provides |\n|---|---|\n' + fetched.map((id) => `| **F** (\`${id}\`) | x |`).join('\n') + '\n';

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { glossLang, readingLang, studyLang, wordReadingLang } from './lang';
+import { exampleReadingLang, glossLang, readingLang, studyLang, wordReadingLang } from './lang';
 
 // The one source of a `lang` attribute on study text (spec "lang and dir attributes"): the workspace (or book or
 // pack) language, with the script the text is shown in; interface text never carries its own `lang`.
@@ -39,8 +39,24 @@ describe('readingLang', () => {
 		['kun', 'ja', 'ja'],
 		['romaji', 'ja', 'ja-Latn'],
 		['Pinyin', 'zh-Hant', 'zh-Latn-pinyin'],
-		['other', 'ko', 'ko']
+		['other', 'ko', 'ko'],
+		// IPA (#739): the reading's language with the BCP 47 variant fonipa, which sets it in the IPA face.
+		['ipa', 'pt', 'pt-PT-fonipa'],
+		['ipa', 'de', 'de-fonipa'],
+		['IPA', 'ru', 'ru-fonipa'],
+		['ipa', '', 'und-fonipa']
 	])('%s of %s → %s', (type, language, want) => expect(readingLang(type, language)).toBe(want));
+});
+
+describe('exampleReadingLang', () => {
+	it('an IPA transcription between slashes or brackets is IPA in the language (#739); other readings carry none', () => {
+		expect(exampleReadingLang('/ɐʃ kɾiˈɐ̃sɐʃ ˈtɐ̃j̃ɐ̃j̃ ˈfɔmɨ/', 'pt')).toBe('pt-PT-fonipa');
+		expect(exampleReadingLang('[ˈhaʊ̯s]', 'de')).toBe('de-fonipa');
+		expect(exampleReadingLang('Где А́нна? — Она́ до́ма.', 'ru')).toBeUndefined();
+		expect(exampleReadingLang('Wǒ zài xuéxiào.', 'zh')).toBeUndefined();
+		expect(exampleReadingLang('/half', 'pt')).toBeUndefined();
+		expect(exampleReadingLang('', 'pt')).toBeUndefined();
+	});
 });
 
 describe('wordReadingLang', () => {
