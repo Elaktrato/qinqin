@@ -205,6 +205,15 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   in one language to them. A word whose dictionaries give it no meaning now says "No meaning in English yet" (in the
   interface language) instead of showing an empty card. A word's page shows Russian declension and conjugation tables:
   six cases, an adjective's genders and short forms, a perfective verb's future and the past by gender.
+- **Russian word pages and cards (#721).** A Russian word's page names its grammar under the headword: a noun's
+  gender (in its colour with **Gender colours** on, masculine blue, feminine orange, neuter green), whether it is
+  animate, singular or plural only or indeclinable; a verb's aspect, with its aspect partner as a link (говори́ть →
+  сказа́ть) where the dictionary pairs the two both ways. Its declension or conjugation tables show the stress on every form, the six case rows in their colours
+  with **Case colours** on (instrumental blue-violet and prepositional brown are new), a note under the past on its
+  gender agreement and, for an imperfective verb, one on the future with бу́ду. The Forms section of every word page (German
+  and Portuguese too) is now folded until you press **Show forms**. Cards show a Russian word's gender or aspect as a
+  small mark beside it (m, f, n, m/f, pl; impf, pf). "No meaning in … yet" names the workspace's meaning language. In a Russian
+  book, the Reader's Display tab offers Font again: the app setting, Sans (PT Sans) or Serif (PT Serif).
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the

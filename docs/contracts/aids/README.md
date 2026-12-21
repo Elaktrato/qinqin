@@ -205,11 +205,21 @@ the headword of a word's page, the front of a vocab card, the reader popup's ter
 wherever readings are shown (`ToneText` with type `article`). The der/die/das drill colours its question's noun only after the answer. Web:
 `apps/web/src/lib/aids/genders.ts`, `GenderWord.svelte`.
 
+Russian (`ru`, #721; the profile's `genderAid` `grammar`): a noun whose entry's `grammar` attr (`inflection/grammar.json`)
+names `m`, `f` or `n` takes der's, die's or das's colour and underline; its name is "masculine", "feminine" or "neuter"
+(no article). A common-gender noun (`common`, named "masculine or feminine", marked m/f on a card), a plural-only noun
+(it has no gender: named and marked "plural only", pl) and any other part of speech are plain. Where: the headword of a word's page and the gender's name in the line under it (`entry/WordFacts.svelte`,
+where the name is always written), and on a card the word and its short mark (m, f, n; `CardGrammar.svelte`) on the front
+of a vocab card and with the answer of the reverse, listening, dictation and speaking cards.
+
 ## Case colours (#429)
 
-The switch `caseColors` (default on). Each row of a German noun's declension table on the word page
-(`inflection/`) is drawn in its case's colour: nominative from Okabe-Ito sky blue `#56b4e9`, genitive from reddish
-purple `#cc79a7`, dative from orange `#e69f00`, accusative from yellow `#f0e442`, each made readable on the panel
-(`readableOn`, as above; four different colours on a light and a dark theme). The gender hues are not used. Colour is
+The switch `caseColors` (default on). Each row of a German noun's or a Russian noun's or adjective's (#721) declension
+table on the word page (`inflection/`) is drawn in its case's colour: nominative from Okabe-Ito sky blue `#56b4e9`,
+genitive from reddish purple `#cc79a7`, dative from orange `#e69f00`, accusative from yellow `#f0e442`, and Russian's
+instrumental from Dark2 blue-violet `#7570b3` and prepositional from tab10 brown `#8c564b` (Okabe-Ito has no hue left:
+of the candidates that are no gender's hue, these two are furthest, in CIELAB, from the other cases, the gender hues
+and the text on qinqin's five themes), each made readable on the panel (`readableOn`, as above; six different colours on a light and a dark theme). A
+Russian adjective's short-form row has no colour. The gender hues are not used. Colour is
 never the only cue: every row starts with the case's name (a row header); in forced colours the system's text colour
 is used. Web: `apps/web/src/lib/aids/cases.ts`, `lib/entry/EntryInflection.svelte`.

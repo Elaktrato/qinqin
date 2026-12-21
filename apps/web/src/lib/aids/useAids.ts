@@ -22,7 +22,7 @@ export interface VisualAidsView {
 	readonly roleStyle: string;
 	/** The colours of der, die and das for the painted theme (#429); null outside an app. */
 	readonly genderColors: Record<Article, string> | null;
-	/** The colours of the four German cases for the painted theme (#429); null outside an app. */
+	/** The colours of the six cases for the painted theme (#429, #721); null outside an app. */
 	readonly caseColors: Readonly<Partial<Record<Case, string>>> | null;
 	/** The session's picture cache, or null without a session. */
 	readonly pictures: PictureCache | null;

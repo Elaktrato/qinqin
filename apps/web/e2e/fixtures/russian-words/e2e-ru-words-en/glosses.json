@@ -1,0 +1,10 @@
+{
+  "entries": [
+    {"word":"книга","reading":"кни́га","key":"кни́га|noun","senses":[["book"]]},
+    {"word":"учитель","reading":"учи́тель","key":"учи́тель|noun","senses":[["teacher"]]},
+    {"word":"молоко","reading":"молоко́","key":"молоко́|noun","senses":[["milk"]]},
+    {"word":"говорить","reading":"говори́ть","key":"говори́ть|verb","senses":[["to speak","to talk"],["to say"]]},
+    {"word":"сказать","reading":"сказа́ть","key":"сказа́ть|verb","senses":[["to say","to tell"]]},
+    {"word":"хороший","reading":"хоро́ший","key":"хоро́ший|adjective","senses":[["good","nice"]]}
+  ]
+}

@@ -5,6 +5,7 @@
 	// marks the typed characters against the closest written form. Without any sound the card says so and offers Skip
 	// (the listening card's rule); there is then nothing to transcribe, so no field.
 	import StressedText from '#lib/components/StressedText.svelte';
+	import CardGrammar from './CardGrammar.svelte';
 	import { onMount } from 'svelte';
 	import ReadingTable from '#lib/features/flashcards/cards/ReadingTable.svelte';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -370,7 +371,10 @@
 			{/if}
 		{/if}
 		<p class="fa-word" lang={studyLang(entry.language)}>
-			<StressedText text={faces.written} stressed={faces.stressed} />
+			<StressedText text={faces.written} stressed={faces.stressed} /><CardGrammar
+				language={entry.language}
+				attrs={entry.attrs}
+			/>
 		</p>
 		<AnswerAids {entry} />
 		{#if hasReadings || (audio && sound !== 'none')}
