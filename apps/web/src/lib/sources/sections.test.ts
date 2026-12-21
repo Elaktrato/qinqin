@@ -477,6 +477,38 @@ describe('fontsSection', () => {
 		expect(s.modified).toHaveLength(1);
 		expect(s.latinPacks).toBe(true);
 	});
+	it('a Cyrillic font pack (#713) is not a modified version and is not a Latin reading font; its language is Russian', () => {
+		const ptSans = {
+			...kai('400'),
+			packId: 'pt-sans',
+			face: 'sans' as const,
+			script: 'Cyrl' as const,
+			original: 'PT Sans'
+		};
+		const s = fontsSection(
+			{
+				faces: [...list.faces, ptSans, { ...ptSans, style: 'italic' }],
+				packs: [
+					...list.packs,
+					{
+						packId: 'pt-sans',
+						name: 'PT Sans',
+						version: '2.003',
+						license: 'OFL-1.1',
+						attribution: 'ParaType',
+						notice: ''
+					}
+				]
+			},
+			''
+		);
+		expect(s.table.rows.map((r) => [r.name, r.language])).toEqual([
+			['qinqin Kai JP (Klee One, subset)', 'ja'],
+			['PT Sans', 'ru']
+		]);
+		expect(s.modified).toHaveLength(1);
+		expect(s.latinPacks).toBe(false);
+	});
 });
 
 describe('strokesSection', () => {
