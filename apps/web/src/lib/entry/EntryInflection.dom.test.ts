@@ -74,6 +74,45 @@ describe('EntryInflection', () => {
 		expect(screen.queryByRole('table', { name: 'Simple past (Präteritum)' })).toBeNull();
 	});
 
+	it('draws a Portuguese verb: its tenses in order, both imperatives, the gerund and the participle (#736)', () => {
+		const ctx = testContext();
+		render(EntryInflection, { props: { attrs: attrsOf('ser'), language: 'pt' }, context: ctx.context });
+		const captions = screen.getAllByRole('table').map((t) => t.querySelector('caption')?.textContent?.trim());
+		expect(captions).toEqual([
+			'Present (presente)',
+			'Preterite (pretérito perfeito simples)',
+			'Imperfect (pretérito imperfeito)',
+			'Pluperfect (pretérito mais-que-perfeito simples)',
+			'Future (futuro)',
+			'Conditional (condicional)',
+			'Present subjunctive (presente do conjuntivo)',
+			'Imperfect subjunctive (pretérito imperfeito do conjuntivo)',
+			'Future subjunctive (futuro do conjuntivo)',
+			'Personal infinitive (infinitivo pessoal)'
+		]);
+		const present = screen.getByRole('table', { name: 'Present (presente)' });
+		expect(within(present).getByRole('rowheader', { name: 'vós' })).toBeTruthy();
+		expect(within(present).getByText('és').getAttribute('lang')).toBe('pt-PT');
+		const text = (document.body.textContent ?? '').replace(/\s+/g, ' ');
+		expect(text).toContain(
+			'Imperative (imperativo) sê (tu) · seja (você) · sejamos (nós) · sede (vós) · sejam (vocês)'
+		);
+		expect(text).toContain('Negative imperative (imperativo negativo) não sejas (tu) · não seja (você)');
+		expect(text).toContain('Gerund (gerúndio) sendo');
+		expect(text).toContain('Past participle (particípio passado) sido');
+		expect(text).not.toContain('Partizip');
+	});
+
+	it('draws an impersonal Portuguese verb with its third persons only (#736)', () => {
+		const ctx = testContext();
+		render(EntryInflection, { props: { attrs: attrsOf('chover'), language: 'pt' }, context: ctx.context });
+		const present = screen.getByRole('table', { name: 'Present (presente)' });
+		const rows = within(present).getAllByRole('row');
+		const cells = (r: HTMLElement): string =>
+			[...r.querySelectorAll('th, td')].map((c) => (c.textContent ?? '').replace(/\s+/g, ' ').trim()).join(' | ');
+		expect(rows.map(cells)).toEqual(['ele/ela/você | chove', 'eles/elas/vocês | chovem']);
+	});
+
 	it('draws nothing without a table', () => {
 		const ctx = testContext();
 		render(EntryInflection, { props: { attrs: { strokes: '5' }, language: 'de' }, context: ctx.context });

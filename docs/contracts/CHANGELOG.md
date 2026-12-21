@@ -5,6 +5,23 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese words: tables, grammar and variety attrs (contract 237)
+
+- **Inflection tables for Portuguese** (`inflection/tables.json` version 3, #736): the tenses `preterite`,
+  `imperfect`, `pluperfect`, `conditional`, `present-subjunctive`, `imperfect-subjunctive`, `future-subjunctive` and
+  `personal-infinitive` beside `present` and `future`; the imperative's persons `3s` and `1p` and `3p`; the members
+  `negative-imperative` (persons, forms as the source writes them: `não fales`) and `gerund` (a list); a Portuguese tense
+  may have fewer than six persons (chover: `3s`, `3p`). The web reader
+  gives every conjugation the members `negativeImperative` and `gerund` (empty for German and Russian).
+- **Grammar for Portuguese** (`inflection/grammar.json` version 2): the members `uniform` (an adjective with one form
+  for both genders), `plural`, `feminine`, `femininePlural` and `parts` (a contraction's: do is de + o); gender
+  `common` is also a Portuguese noun of both genders (o/a estudante). The reader gives every grammar the new members
+  (false or empty for Russian).
+- **Entry attrs `variety` and `spelling`** (`inflection/README.md`): `PT`, `BR` or `pre1990`, and the pt-PT headword of
+  another spelling (`econômico` → `económico`); the typed-answer check (contract 233) reads `variety`.
+- **New packs** `pt-words` (language-only), `enwiktionary-pt-en`, `dewiktionary-pt-de` (`glosses-json`, one pair each),
+  keyed `<word>|<part of speech>` (`|2` for a second homograph); `docs/sources.md`, "Portuguese (European)".
+
 ## Cyrillic faces (contract 235)
 
 - **Font packs** (`fonts/README.md`, fixtures `faces-valid.json`, `faces-invalid.json`): the script `Cyrl` for the faces

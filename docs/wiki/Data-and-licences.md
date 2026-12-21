@@ -281,6 +281,40 @@ Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian pa
 `REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
 OpenCorpora was left out.
 
+## Portuguese
+
+European Portuguese (Portugal) is a study language with English or German meanings (#732), with the same rules as
+Russian: one language pair per dictionary pack, the shared data in a language-only pack. `server/tools/portuguesepacks`
+builds, from kaikki.org's extracts of English Wiktionary and German Wiktionary (CC BY-SA 4.0):
+
+- `pt-words` (language-only, no meanings): every word with its European (AO1990) headword, the IPA of Portugal as its
+  reading (type `ipa`), its part of speech and grammar (gender, plural and feminine forms) and its conjugation tables
+  ([inflection contract](https://github.com/Elaktrato/qinqin/blob/develop/docs/contracts/inflection/README.md)), and
+  the attrs `variety` (`PT` Portugal only, `BR` Brazil only, `pre1990` a spelling from before the 1990 agreement) and
+  `spelling` (the pt-PT headword of a Brazilian or older spelling: *econômico* and *acção* lead to *económico* and
+  *ação*).
+- `enwiktionary-pt-en` and `dewiktionary-pt-de`: the English and German meanings, one pack per language pair
+  (`glosses-json` with `senses`), keyed to the `pt-words` entries; Portugal's and common senses first, Brazil-only ones
+  last with their label. Install `pt-words` first.
+
+The teacher review's fixes of variety labels and spelling links are in
+`server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
+edited by hand.
+
+**Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
+hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
+and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
+about the data in its summary (and stops when that text names no CC BY-SA licence), builds the three packs, writes the
+build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words` and `enwiktionary-pt-en`, `de`
+for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
+the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
+Locally, from `server/`:
+
+```sh
+go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs
+```
+
 ## Local-only packs
 
 Data with an unclear or restrictive licence is never committed or bundled. Put it in the gitignored `plugins/data-local/` folder; `qinqin seed` imports it after the bundled packs. A pack is a folder with a `manifest.json` (`license` and `attribution` are required) plus its data file ([Data pack format](Data-pack-format)). Details: `plugins/data/README.md` and `docs/sources.md`, "Local-only data".
@@ -392,7 +426,7 @@ The Sources page is public because the CTI Legal Notice asks that the source be 
 - **Core**: material built into the app itself, shared by several features, is listed once in `apps/web/src/lib/sources/coreCredits.ts`. A licence text that ships with the app goes into `apps/web/static/` and is named in the credit's `licenseTexts`.
 - **Natural voice** (`/sources#sources-speech`): the speech packs the server speaks with (from `GET /api/speech`, for a signed-in visitor) and the models, front ends and engine behind them, listed in `speechCredits` in `apps/web/src/lib/sources/coreCredits.ts`. A test keeps that list and the "Speech packs" section of `docs/sources.md` naming the same credits.
 
-**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` declares it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
+**Adding a credit:** for a pack, set `license` and `attribution` (and a `notice` if one line is not enough) in its `manifest.json` and add a row to `docs/sources.md`; for a feature, add an entry to its definition's `sources`; for the app itself, add it to `coreCredits.ts`. `node scripts/check-sources.mjs` keeps packs and docs honest (every pack has a non-empty `license` and `attribution`, every bundled pack is named in `docs/sources.md`, every pack the docs name exists, every `notice` is valid, and each Russian and Portuguese pack keeps one language pair or no meanings at all, as `RUSSIAN_PACKS` and `PORTUGUESE_PACKS` declare it); CI runs it with the scripts' tests (`node --test scripts/*.test.mjs`).
 
 ## Related
 
