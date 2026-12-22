@@ -135,11 +135,11 @@ admit it), *ao invés de* (correct European Portuguese; a regex cannot tell the 
 
 - The new check tags are a `dropTags` list in the Portuguese section, added to the shared one for the Portuguese packs
   only. The shared list is also the Russian packs', whose fixture uses *@translation check*; the Russian review decides
-  whether the Russian packs take the real names too. The shared list is unchanged.
+  whether the Russian packs take the real names too (#837). The shared list is unchanged.
 - The *precisar* phrase is applied without its last group `(?:[ .,;:!?…]|$)`: every phrase is already bounded by a
   non-letter, and with the group the phrase matched only at a clause's end (*Eu preciso estudar mais.* did not match).
 
-**Follow-ups** (filed as an issue; the build is run again before the packs are pinned):
+**Follow-ups** (#837; the build is run again before the packs are pinned):
 
 - Names: one rule in `variety.go` so that capitalised names pt-words does not know (*Van Buren*, *Antonio*, *Oscar
   Wilde*, *Bahia*) are never dictionary or pre-1990 markers; then this round's name entries leave `neverMarkers`.
