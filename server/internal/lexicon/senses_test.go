@@ -12,8 +12,11 @@ import (
 
 // senseDisplayFixture is docs/contracts/senses/display.json.
 type senseDisplayFixture struct {
-	Rule             string   `json:"rule"`
-	ExplicitWords    []string `json:"explicitWords"`
+	Rule          string `json:"rule"`
+	ExplicitWords map[string]struct {
+		Always []string `json:"always"`
+		Topic  []string `json:"topic"`
+	} `json:"explicitWords"`
 	VulgarCharacters []string `json:"vulgarCharacters"`
 	LabelWords       struct {
 		Slur        []string `json:"slur"`
@@ -26,9 +29,10 @@ type senseDisplayFixture struct {
 		Euphemisms  []string `json:"euphemisms"`
 	} `json:"labelWords"`
 	GlossMarks []struct {
-		Gloss string   `json:"gloss"`
-		Tags  []string `json:"tags"`
-		Mark  *string  `json:"mark"`
+		Gloss         string   `json:"gloss"`
+		Tags          []string `json:"tags"`
+		GlossLanguage string   `json:"glossLanguage"`
+		Mark          *string  `json:"mark"`
 	} `json:"glossMarks"`
 	MinorPrefixes []string `json:"minorPrefixes"`
 	MinorTags     []string `json:"minorTags"`
@@ -36,9 +40,10 @@ type senseDisplayFixture struct {
 		Name   string `json:"name"`
 		Pinned string `json:"pinned"`
 		Senses []struct {
-			DictionaryID int64    `json:"dictionaryId"`
-			Tags         []string `json:"tags"`
-			Glosses      []string `json:"glosses"`
+			DictionaryID  int64    `json:"dictionaryId"`
+			GlossLanguage string   `json:"glossLanguage"`
+			Tags          []string `json:"tags"`
+			Glosses       []string `json:"glosses"`
 		} `json:"senses"`
 		Units []struct {
 			Sense   int      `json:"sense"`
@@ -72,7 +77,7 @@ func TestDisplaySensesFixture(t *testing.T) {
 	for _, c := range fx.Cases {
 		senses := make([]lexicon.Sense, len(c.Senses))
 		for i, s := range c.Senses {
-			senses[i] = lexicon.Sense{DictionaryID: s.DictionaryID, Tags: s.Tags, Glosses: s.Glosses}
+			senses[i] = lexicon.Sense{DictionaryID: s.DictionaryID, GlossLanguage: s.GlossLanguage, Tags: s.Tags, Glosses: s.Glosses}
 		}
 		got := lexicon.DisplaySenses(senses, c.Pinned)
 		want := make([]lexicon.SenseUnit, len(c.Units))
@@ -94,8 +99,14 @@ func TestDisplaySensesFixture(t *testing.T) {
 // The fixture's lists are the implementation's lists.
 func TestDisplaySensesLists(t *testing.T) {
 	fx := readSenseDisplayFixture(t)
-	if !slices.Equal(fx.ExplicitWords, lexicon.ExplicitWords) {
-		t.Errorf("explicit words: fixture %v, code %v", fx.ExplicitWords, lexicon.ExplicitWords)
+	if len(fx.ExplicitWords) != len(lexicon.ExplicitWords) {
+		t.Errorf("explicit words: fixture languages %v, code %v", fx.ExplicitWords, lexicon.ExplicitWords)
+	}
+	for lang, l := range fx.ExplicitWords {
+		code := lexicon.ExplicitWords[lang]
+		if !slices.Equal(l.Always, code.Always) || !slices.Equal(l.Topic, code.Topic) {
+			t.Errorf("explicit words %s: fixture %v, code %+v", lang, l, code)
+		}
 	}
 	if !slices.Equal(fx.VulgarCharacters, lexicon.VulgarCharacters) {
 		t.Errorf("vulgar characters: fixture %v, code %v", fx.VulgarCharacters, lexicon.VulgarCharacters)
@@ -137,8 +148,8 @@ func TestGlossMarksFixture(t *testing.T) {
 		if c.Mark != nil {
 			want = *c.Mark
 		}
-		if got := lexicon.GlossRudeMark(lexicon.Sense{Tags: c.Tags, Glosses: []string{c.Gloss}}, c.Gloss); got != want {
-			t.Errorf("%q %v: mark %q, want %q", c.Gloss, c.Tags, got, want)
+		if got := lexicon.GlossRudeMark(lexicon.Sense{Tags: c.Tags, GlossLanguage: c.GlossLanguage, Glosses: []string{c.Gloss}}, c.Gloss); got != want {
+			t.Errorf("%q %v %s: mark %q, want %q", c.Gloss, c.Tags, c.GlossLanguage, got, want)
 		}
 	}
 }

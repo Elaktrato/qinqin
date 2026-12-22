@@ -1,7 +1,7 @@
 {
   "entries": [
     {"word":"ser","key":"ser|verb","senses":[["sein"]]},
-    {"word":"ir","key":"ir|verb","senses":[["gehen"],["fahren"]]},
+    {"word":"ir","key":"ir|verb","senses":[["gehen (test)"],["fahren"]]},
     {"word":"pôr","key":"pôr|verb","senses":[["setzen, stellen, legen"]]},
     {"word":"dar","key":"dar|verb","senses":[["geben"]]},
     {"word":"haver","key":"haver|verb","senses":[["sich ereignen"]]},

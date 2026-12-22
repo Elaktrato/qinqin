@@ -2,15 +2,63 @@ package main
 
 import (
 	"bufio"
+	_ "embed"
 	"fmt"
 	"io"
 	"regexp"
+	"slices"
 	"strings"
 	"time"
 	"unicode/utf8"
 )
 
 const handedictURL = "https://handedict.zydeo.net/"
+
+// handedictLabelsTSV labels the glosses that leave a vulgar word unmarked
+// (#799): traditional, simplified, pinyin, gloss, label.
+//
+//go:embed handedict-labels.tsv
+var handedictLabelsTSV string
+
+// glossLabel is one line of handedict-labels.tsv.
+type glossLabel struct {
+	entry, gloss, label string // entry: "trad simp [pinyin]"
+}
+
+// parseGlossLabels reads handedict-labels.tsv.
+func parseGlossLabels(tsv string) ([]glossLabel, error) {
+	var out []glossLabel
+	for i, line := range strings.Split(tsv, "\n") {
+		if strings.TrimSpace(line) == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		f := strings.Split(line, "\t")
+		if len(f) != 5 || slices.Contains(f, "") {
+			return nil, fmt.Errorf("handedict-labels.tsv line %d: want traditional, simplified, pinyin, gloss and label", i+1)
+		}
+		out = append(out, glossLabel{entry: f[0] + " " + f[1] + " [" + f[2] + "]", gloss: f[3], label: f[4]})
+	}
+	return out, nil
+}
+
+// applyLabels appends each label of labels whose entry line is m's (a
+// cedictLine match) to its gloss, and marks it used.
+func applyLabels(m []string, labels []glossLabel, used []bool) string {
+	entry := m[1] + " " + m[2] + " [" + m[3] + "]"
+	glosses := strings.Split(m[4], "/")
+	for i, l := range labels {
+		if l.entry != entry {
+			continue
+		}
+		for j, g := range glosses {
+			if g == l.gloss {
+				glosses[j] = g + " (" + l.label + ")"
+				used[i] = true
+			}
+		}
+	}
+	return entry + " /" + strings.Join(glosses, "/") + "/"
+}
 
 // cedictLine is the entry line the cedict importer accepts
 // (server/internal/dict/cedict.go): traditional simplified [pinyin]
@@ -125,6 +173,8 @@ func textLicence(name, version, juris string) ccLicence {
 // handedictStats counts what normaliseHanDeDict kept and dropped.
 type handedictStats struct {
 	lines, kept, rewritten     int
+	labelled                   int      // handedict-labels.tsv lines applied
+	unlabelled                 []string // its lines that found no gloss, for the report
 	notEntry, noGloss, notUTF8 int
 	dropped                    []string // the first dropped lines, for the report
 	header                     []string // the comment lines before the first entry
@@ -138,8 +188,9 @@ const maxReported = 20
 // made single spaces; blank lines are left out, comment lines kept. A line
 // the importer would reject (not an entry line, no gloss) or that is not
 // UTF-8 is dropped and counted.
-func normaliseHanDeDict(r io.Reader, w io.Writer) (handedictStats, error) {
+func normaliseHanDeDict(r io.Reader, w io.Writer, labels []glossLabel) (handedictStats, error) {
 	var st handedictStats
+	used := make([]bool, len(labels))
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 1<<16), 1<<20)
 	inHeader := true
@@ -192,6 +243,9 @@ func normaliseHanDeDict(r io.Reader, w io.Writer) (handedictStats, error) {
 			drop(line, &st.noGloss)
 			continue
 		}
+		if len(labels) > 0 {
+			out = applyLabels(cedictLine.FindStringSubmatch(out), labels, used)
+		}
 		if _, err := fmt.Fprintln(w, out); err != nil {
 			return st, err
 		}
@@ -202,6 +256,13 @@ func normaliseHanDeDict(r io.Reader, w io.Writer) (handedictStats, error) {
 	}
 	if st.kept == 0 {
 		return st, fmt.Errorf("no entry line in %d lines", st.lines)
+	}
+	for i, u := range used {
+		if !u {
+			st.unlabelled = append(st.unlabelled, fmt.Sprintf("%s: %q", labels[i].entry, labels[i].gloss))
+			continue
+		}
+		st.labelled++
 	}
 	return st, nil
 }
@@ -225,8 +286,12 @@ func buildHanDeDict(src, version, dir string, out io.Writer) error {
 		return err
 	}
 	defer in.Close()
+	labels, err := parseGlossLabels(handedictLabelsTSV)
+	if err != nil {
+		return err
+	}
 	gz := newGzipWriter()
-	st, err := normaliseHanDeDict(in, gz)
+	st, err := normaliseHanDeDict(in, gz, labels)
 	if err != nil {
 		return fmt.Errorf("handedict: %s: %w", src, err)
 	}
@@ -275,11 +340,11 @@ Chinese–German dictionary, © the HanDeDict contributors, licensed under %[1]s
 Upstream: %[3]s (version %[4]s)
 
 Changed: normalised to the CC-CEDICT line format the cedict importer reads (white space, line ends, byte-order
-mark); %[5]d lines it would reject (not an entry line, no meaning, not UTF-8) are left out. The entries are
-otherwise unchanged. Built by server/tools/glosspacks.
+mark); %[5]d lines it would reject (not an entry line, no meaning, not UTF-8) are left out; %[6]d glosses that leave a
+vulgar word unmarked get HanDeDict's own label "(vulg)" (handedict-labels.tsv). The entries are otherwise unchanged. Built by server/tools/glosspacks.
 
 See LICENSE in this directory for the licence.
-`, lic.id(), lic.url(), handedictURL, version, st.notEntry+st.noGloss+st.notUTF8)
+`, lic.id(), lic.url(), handedictURL, version, st.notEntry+st.noGloss+st.notUTF8, st.labelled)
 	if err := writePack(dir, packFiles{
 		manifest: m, license: licence, attribution: attribution, report: report,
 		dataName: "dictionary.txt.gz", data: data,
@@ -302,7 +367,14 @@ func handedictReport(st handedictStats, lic ccLicence, version string, dated boo
 - Version: %s, from %s
 - Lines: %d read, %d entries kept (%d rewritten to single spaces)
 - Dropped: %d not entry lines, %d without a meaning, %d not UTF-8
-`, lic.id(), lic.url(), version, from, st.lines, st.kept, st.rewritten, st.notEntry, st.noGloss, st.notUTF8)
+- Labelled: %d glosses (handedict-labels.tsv)
+`, lic.id(), lic.url(), version, from, st.lines, st.kept, st.rewritten, st.notEntry, st.noGloss, st.notUTF8, st.labelled)
+	if len(st.unlabelled) > 0 {
+		fmt.Fprintf(&b, "\nhandedict-labels.tsv lines that found no gloss (upstream changed them: read and update the file):\n\n")
+		for _, d := range st.unlabelled {
+			fmt.Fprintf(&b, "- %s\n", d)
+		}
+	}
 	if len(st.dropped) > 0 {
 		fmt.Fprintf(&b, "\nThe first dropped lines:\n\n")
 		for _, d := range st.dropped {

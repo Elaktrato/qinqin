@@ -19,7 +19,7 @@ import (
 // "(inoffensive)" names none).
 var (
 	SlurLabelWords       = []string{"slur", "ethnophaulism", "homophob", "racist", "diskriminierend", "rassistisch"}
-	VulgarLabelWords     = []string{"vulgar", "expletive", "obscen", "vulgär", "obszön", "ordinär"}
+	VulgarLabelWords     = []string{"vulg", "expletive", "obscen", "obszön", "ordinär"}
 	DerogatoryLabelWords = []string{"derog", "pejorativ", "offensive", "disparag", "contemptu", "insult", "abwertend", "beleidigend", "abschätzig", "verächtlich", "schimpfwort"}
 	// NotLabelWords start like a label word and are none: the Latin of a
 	// species name ("chard (Beta vulgaris)", "fennel (Foeniculum vulgare)").

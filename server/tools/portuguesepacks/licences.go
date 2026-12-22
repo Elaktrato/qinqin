@@ -69,7 +69,7 @@ func meaningManifest(id, gloss, language, version string, filled bool) packkit.M
 	}
 	return packkit.Manifest{
 		ID: id, Name: "Wiktionary Portuguese–" + language, Version: version, Type: "dictionary",
-		Language: "pt", GlossLanguage: gloss, License: "CC BY-SA 4.0", Format: "glosses-json",
+		Language: "pt", GlossLanguage: gloss, RudeLabels: true, License: "CC BY-SA 4.0", Format: "glosses-json",
 		Attribution: credit,
 		Notice: "The " + language + " meanings of Portuguese words from [" + edition + " Wiktionary](" + url + ") via [kaikki.org](" + kaikkiURL +
 			"), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). They attach to the words of pt-words (install it first); the " +
