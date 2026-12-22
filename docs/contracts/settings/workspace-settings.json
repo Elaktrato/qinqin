@@ -77,6 +77,12 @@
    "owner": "apps/web/src/lib/languages/ipaCards.ts"
   },
   {
+   "key": "grammarLanguage",
+   "shape": "string: a language code (its lower-case primary subtag is read): the language grammar lessons are explained in (#766)",
+   "default": "absent: the workspace's meaning language, else the interface language; see grammar/explanation.json",
+   "owner": "apps/web/src/lib/features/grammar/explanation.ts"
+  },
+  {
    "key": "romanisation",
    "shape": "object: romanisation type (pinyin, bopomofo, romaji) -> \"always\" | \"never\"",
    "default": "each type always; see settings/romanisation.json",

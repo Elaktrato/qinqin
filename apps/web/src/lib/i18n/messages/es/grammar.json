@@ -2,6 +2,7 @@
 	"grammar.browse.allTopics": "Todos los temas",
 	"grammar.browse.due": "pendiente",
 	"grammar.browse.emptyTitle": "Aún no hay gramática",
+	"grammar.browse.explainedIn": "Explicaciones en",
 	"grammar.browse.learned": "{learned} de {total} aprendidos",
 	"grammar.browse.lessonDone": "Hecha",
 	"grammar.browse.noMatch": "Ningún punto gramatical coincide.",
