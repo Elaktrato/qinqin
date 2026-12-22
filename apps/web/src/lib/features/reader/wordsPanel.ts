@@ -15,8 +15,8 @@ const n = (x: number): string => formatNumber(x);
 
 /**
  * Word counts need segmentation: dictionary segmentation, or for an alphabetic language the server's whole-word
- * reading through a shipped lemmatizer table (de-lemma; docs/contracts/lemma/README.md, "Alphabetic languages"): the
- * profile's `wordCounts` (#199, #709).
+ * reading through a shipped lemmatizer table (de-lemma) or a form index pack (ru-forms, #728;
+ * docs/contracts/lemma/README.md, "Alphabetic languages"): the profile's `wordCounts` (#199, #709).
  */
 export function wordCountsSupported(lang: string): boolean {
 	return profileOf(lang).wordCounts;

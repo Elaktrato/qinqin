@@ -63,6 +63,7 @@ type buildStats struct {
 	skipped           map[string]int // reason -> words left out
 	skippedExamples   map[string][]string
 	overrides         int
+	posOverrides      int // words moved to another part of speech (posoverrides.go)
 	stress            stressStats
 	tables            tableStats
 }
@@ -113,6 +114,10 @@ func readWords(rows []row, ov overrides, st *buildStats) []word {
 		if fix, ok := ov.stress[r.pos+"\t"+accented]; ok {
 			written, stress = fix.written, fix.stress
 			st.overrides++
+		}
+		var moved bool
+		if r, moved = ov.pos.apply(r, accented); moved {
+			st.posOverrides++
 		}
 		k := key(stress, r.pos)
 		if utf8.RuneCountInString(k) > maxKeyRunes {

@@ -1,0 +1,9 @@
+{
+  "note": "OpenCorpora's dictionary as pymorphy3-dicts-ru compiled it (#822): opencorpora.org stopped serving dict.opcorpora.xml (the site answers with a bare nginx page, both export files 404, checked 2026-12-22). The russian-packs workflow downloads this source archive from PyPI and checks its size and SHA-256; go run ./tools/russianpacks forms reads it (pymorphy.go). Read on 2026-12-22 from the archive's README.rst: \"License for Python code in this package is MIT. The data is licensed under Creative Commons Attribution-Share Alike <http://creativecommons.org/licenses/by-sa/3.0/>\"; meta.json: source opencorpora.org, version 0.92, revision 417150, 391778 lexemes, compiled 2022-01-08.",
+  "package": "https://pypi.org/project/pymorphy3-dicts-ru/2.4.417150.4580142/",
+  "url": "https://files.pythonhosted.org/packages/ba/13/02ffe6893a777add5c8a43f212f31a3f6a03e7d44a484cf7b5ac5381fddb/pymorphy3-dicts-ru-2.4.417150.4580142.tar.gz",
+  "bytes": 8381569,
+  "sha256": "39ab379d4ca905bafed50f5afc3a3de6f9643605776fbcabc4d3088d4ed382b0",
+  "licence": "CC BY-SA 3.0 (the data; the package's Python code, not used, is MIT)",
+  "licenceRead": "2026-12-22"
+}

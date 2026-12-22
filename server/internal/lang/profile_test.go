@@ -80,8 +80,8 @@ func TestRussianAndGermanProfiles(t *testing.T) {
 	if ru.GenderAid != GenderGrammar {
 		t.Errorf("ru gender aid = %q, want %q", ru.GenderAid, GenderGrammar)
 	}
-	if ru.WordCounts || ru.Translation {
-		t.Errorf("ru has aids it has no data for yet: %+v", ru)
+	if !ru.WordCounts || !ru.Translation {
+		t.Errorf("ru reads whole words through ru-forms and has translation exercises (#728): %+v", ru)
 	}
 	if !de.Folds(FoldUmlauts) || de.Folds(FoldYo) || de.GenderAid != GenderArticle || !de.WordCounts || !de.Translation {
 		t.Errorf("de %+v", de)

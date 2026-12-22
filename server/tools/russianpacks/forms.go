@@ -25,7 +25,9 @@ import (
 // the tables a build wrote (ru-words, and ru-words-wiktionary when given:
 // the words ru-words lacks, #717); with --opencorpora, OpenCorpora's
 // dictionary adds its forms (opencorpora.go), when its licence statement
-// reads CC BY-SA (the R0.2 ruling in docs/sources.md).
+// reads CC BY-SA (the R0.2 ruling in docs/sources.md). --opencorpora also
+// takes pymorphy3-dicts-ru's source archive (a .tar.gz, pymorphy.go), the
+// same dictionary as pymorphy compiled it, whose README states the licence.
 
 const idForms = "ru-forms"
 
@@ -42,7 +44,8 @@ func (l *stringList) String() string     { return strings.Join(*l, ",") }
 func (l *stringList) Set(s string) error { *l = append(*l, s); return nil }
 
 const formsUsage = `  go run ./tools/russianpacks forms --words <ru-words dir> [--words <ru-words-wiktionary dir>] --version <version> --out <dir>
-      [--opencorpora <dict.opcorpora.xml[.zip|.bz2]> --opencorpora-statement <page> --by-sa-3 <legal code>]`
+      [--opencorpora <dict.opcorpora.xml[.zip|.bz2]> --opencorpora-statement <page> --by-sa-3 <legal code>]
+      [--opencorpora <pymorphy3-dicts-ru-<version>.tar.gz> --by-sa-3 <legal code>]`
 
 func runForms(args []string, out io.Writer) error {
 	fs := flag.NewFlagSet("forms", flag.ContinueOnError)
@@ -60,8 +63,8 @@ func runForms(args []string, out io.Writer) error {
 	if fs.NArg() > 0 || len(c.words) == 0 || c.version == "" || c.out == "" {
 		return fmt.Errorf("forms needs --words, --version and --out\n%s", formsUsage)
 	}
-	if c.openCorpora != "" && (c.statement == "" || c.bySA3 == "") {
-		return fmt.Errorf("--opencorpora needs --opencorpora-statement and --by-sa-3\n%s", formsUsage)
+	if c.openCorpora != "" && (c.bySA3 == "" || (c.statement == "") != isPymorphy(c.openCorpora)) {
+		return fmt.Errorf("--opencorpora needs --by-sa-3, and --opencorpora-statement unless it is pymorphy3-dicts-ru's .tar.gz\n%s", formsUsage)
 	}
 	return buildForms(c, out)
 }
@@ -274,8 +277,19 @@ func buildForms(c formsConfig, out io.Writer) error {
 	oc := ocResult{}
 	version := c.version
 	if c.openCorpora != "" {
-		statement, ok, err := readStatement(c.statement)
-		if err != nil {
+		var (
+			pm        *pmPackage
+			statement string
+			ok        bool
+			err       error
+		)
+		if isPymorphy(c.openCorpora) {
+			if pm, err = readPymorphyPackage(c.openCorpora); err != nil {
+				return err
+			}
+			statement, ok = readPymorphyStatement(pm)
+			oc.via = filepath.Base(c.openCorpora)
+		} else if statement, ok, err = readStatement(c.statement); err != nil {
 			return err
 		}
 		oc.statement = statement
@@ -291,14 +305,20 @@ func buildForms(c formsConfig, out io.Writer) error {
 			if oc.size, oc.sha256, err = fileHash(c.openCorpora); err != nil {
 				return err
 			}
-			if err := readOpenCorpora(c.openCorpora, &oc, func(r formRow) {
+			add := func(r formRow) {
 				if seen[r.form+"\t"+r.lemma+"\t"+r.pos] {
 					oc.known++
 					return
 				}
 				buf.WriteString(r.line())
 				oc.rows++
-			}); err != nil {
+			}
+			if pm != nil {
+				err = readPymorphy(pm, &oc, add)
+			} else {
+				err = readOpenCorpora(c.openCorpora, &oc, add)
+			}
+			if err != nil {
 				return err
 			}
 			oc.used = true
@@ -343,7 +363,11 @@ func buildForms(c formsConfig, out io.Writer) error {
 		extra = append(extra, "Input: the "+p.m.ID+" pack "+p.m.Version+" (its tables; "+p.m.Attribution+")")
 	}
 	if oc.used {
-		extra = append(extra, "Input: OpenCorpora's dictionary, version "+oc.version+", revision "+oc.revision+" ("+openCorporaDownloads+
+		from := openCorporaDownloads
+		if oc.via != "" {
+			from = "as compiled by pymorphy3-dicts-ru, " + pymorphyPyPI
+		}
+		extra = append(extra, "Input: OpenCorpora's dictionary, version "+oc.version+", revision "+oc.revision+" ("+from+
 			fmt.Sprintf("; %s, %d bytes, sha256 %s", filepath.Base(c.openCorpora), oc.size, oc.sha256)+
 			"), its licence statement as read at pin time: \""+oc.statement+"\"")
 	}
@@ -403,6 +427,9 @@ func formsReport(version string, packs []*wordsPack, oc ocResult, scanned lemmaf
 		fmt.Fprintf(&b, "- **left out**: the licence statement does not read CC BY-SA 3.0 (ruling R0.2: the pack holds the words packs' forms alone); it reads: \"%s\"\n", oc.statement)
 	default:
 		fmt.Fprintf(&b, "- dictionary version %s, revision %s (%d bytes, sha256 %s); licence statement: \"%s\"\n", oc.version, oc.revision, oc.size, oc.sha256, oc.statement)
+		if oc.via != "" {
+			fmt.Fprintf(&b, "- read from %s (%s), the dictionary as pymorphy compiled it: its joined lemmas split again where a form's lemma grammemes change\n", oc.via, pymorphyPyPI)
+		}
 		fmt.Fprintf(&b, "- lemmas read: %d; linked to another lemma (forms filed under it): %d; links read: %d\n", oc.lemmas, oc.linked, oc.links)
 		fmt.Fprintf(&b, "- form rows added: %d; rows the words packs give already (form, lemma and part of speech): %d\n", oc.rows, oc.known)
 		for _, reason := range slices.Sorted(maps.Keys(oc.skipped)) {
