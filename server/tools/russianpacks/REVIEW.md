@@ -263,6 +263,15 @@ other), 22 other (adverbs filed as adjectives, such as до́низу and впо
 has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The notes on wrong export meanings are
 #855.
 
+## Round 9 (2026-12-22): the wrong export meanings (#855)
+
+The 10 meaning notes of round 7, drafted as corrections and read by both teachers; the adjudicator decided the four
+they changed. `gloss-overrides.tsv` (the lines marked #855): Чита́ is the city Tschita, not the cheetah; Фре́дди a male
+name; телепа́т "telepath"; Сизи́ф Sisyphos, not a beetle; гликози́д Glykosid, not Glykogen; карати́ст "karate
+practitioner (karateka)"; альфо́нс "Gigolo (von einer Frau ausgehaltener Mann)", labelled abwertend; фи́фа loses FIFA (ФИФА́,
+another word), its leftover └ ┘ markup, and its glosses are labelled abwertend; мо's gloss gets the usual expansions of
+МО. тан and мо leave the frequency decks (`frequency-stoplist.tsv`): their counts come from fragments and names.
+
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 
 `ru-frequency` ranks the `ru-words` words by FrequencyWords' Russian subtitle counts (`frequency.go`); a Russian
