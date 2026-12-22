@@ -29,6 +29,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   example sentences are remote packs. They arrive with `make data` and the image once their zips are published on a
   `data-*` pre-release and pinned; until then a Russian workspace has its letters and grammar but no words
   ([Data and licences › Russian](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#russian)).
+- **Portuguese needs its data packs (#732).** The Portuguese course, grammar and sounds lessons, theme decks, clitic
+  rules and IPA font come with the server, but the words they use (`pt-words` and its meaning packs), the form index
+  the Reader looks inflected words up through (`pt-forms`), the frequency list and levels behind the ready-made decks
+  and the course's units, and the example sentences are remote packs. They arrive with `make data` and the image once
+  their zips are published on a `data-*` pre-release and pinned; until then a Portuguese workspace has its sounds and
+  grammar lessons but no words
+  ([Data and licences › Portuguese](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#portuguese)).
 - **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
   re-import one whose meanings are in another language to get its meaning language.
 
@@ -39,6 +46,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the Reader, and study the words in decks, with English or German meanings.
   [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-russian-from-the-alphabet)
   walks through it; the entries below say what each part does. An end-to-end test now goes through this path.
+- **European Portuguese from the first sounds (#732, #753).** A Portuguese workspace now goes the whole way: learn
+  how the Portuguese of Portugal sounds and is spelt in the course's start section (IPA, stress, the weak and nasal
+  vowels), follow the course to about B1, read with lookups of inflected words and of verbs with their pronouns
+  (chama-se, dar-lhe-ei) in the Reader, and study the words in decks, with English or German meanings.
+  [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-european-portuguese) walks
+  through it; the entries below say what each part does. An end-to-end test now goes through this path.
 - **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
   words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
   (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
@@ -87,6 +100,12 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
   A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
   dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
+- **Portuguese melhor, pior and vários are words, and Portugal's meanings come first (#835).** *melhor* (better,
+  best), *pior* (worse, worst) and *vários* (several) have entries of their own with English and German meanings, so
+  they reach the A2 level deck; *nos* reads "us; to us; ourselves" (no longer "we"), *scanner* is the word of Portugal
+  (*scâner* its Brazilian spelling), and Portugal's everyday sense comes first for *bicha* (queue), *pica* (kick,
+  buzz), *fação* (faction) and *manifestação* (demonstration). Brazilian slurs and vulgar senses (*boiola*, *buceta*,
+  *perereca*, *picudo*, *esporro*) are labelled and come last.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
