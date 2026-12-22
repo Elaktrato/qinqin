@@ -346,6 +346,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 			out[i].Senses = sensesOut(fixed[i].Senses, names)
 		}
 	}
+	reflexiveFirst(out)
 	if s.WithLevels {
 		ids := make([]int64, len(out))
 		for i, r := range out {

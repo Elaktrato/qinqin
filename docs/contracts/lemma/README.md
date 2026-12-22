@@ -431,6 +431,23 @@ lo, inside the verb)`.
 - **Segmentation** gives the whole word as one token whose lemma is the verb's.
 - **Bound.** The table has 672 rules; a word of the fixture costs at most 1,408 units (amamo-nos) and gives at most 3
   candidates (`pt-forms.json` `budget`).
+- **Reflexive senses first** (#752). A verb read with the pronoun se joined to it (a reason `pronoun se` or `pronoun se
+  (inside the verb)`: chama-se, chamar-se-á) lists, within each dictionary, the senses labelled reflexive or pronominal
+  first (a tag, or a first gloss starting with such a label in parentheses: "(pronominal, transitive) to be called";
+  German Wiktionary's "reflexiv"), the others after them in their order. Another pronoun (chama-me) changes nothing.
+
+### Older Portuguese spellings (#752)
+
+Most Portuguese books on Project Gutenberg predate the 1911, 1945 or 1990 reforms. A word no entry matches whole, in a
+language whose profile folds `ao1990`, is looked up (server, word mode, before any compound reading) by the spellings
+it may stand for (`lang.OlderSpellings`, at most 8): ph, th and rh written f, t and r, y written i and a doubled b, d,
+f, g, l, m, n, p or t written once, each letter keeping its case (pharmacia → farmacia, Estylo → Estilo, elle → ele;
+rr, ss and cc stay); then the current spellings of the word and of that spelling (`CurrentSpellings`: acção → ação).
+The first of them an entry matches whole wins; else the headwords and inflected forms (form index) whose search key
+(`FormFold`) is the word's or one of those spellings', at most 4 each (farmacia → farmácia, pharmacias → farmácias,
+êle → ele). Its results span the word as written (`matched` is the word) and their reasons start with `older
+spelling`. A word that matches as written is never rewritten (pacto stays pacto, never pato); one that matches none
+stays unmatched. Segmentation reads the same.
 
 ## Android notes
 

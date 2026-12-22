@@ -11,7 +11,7 @@ const japanese = (language: string) => language === 'ja';
 // A language with a profile of its own (not the fallback): the segmenter and the voices know it.
 const profiled = (language: string) => profileOf(language).code !== '*';
 const chineseOrJapanese = (language: string) => primary(language) === 'zh' || primary(language) === 'ja';
-// Translation exercises: the languages the AI review is written for (the profile's `translation`: zh, ja, de).
+// Translation exercises: the languages the AI review is written for (the profile's `translation`: zh, ja, de, ru, pt).
 const translated = (language: string) => profileOf(language).translation;
 
 /** The sample drill's id: the test harness, offered only behind the developer flag (drills.ts). */
