@@ -16,7 +16,6 @@ import (
 	"slices"
 	"strings"
 	"time"
-	"unicode"
 	"unicode/utf8"
 
 	"golang.org/x/net/html"
@@ -38,6 +37,11 @@ const (
 	// FullTextMin is how many Han and kana characters an item's own text needs to be read as the article itself
 	// instead of fetching the item's page.
 	FullTextMin = 400
+	// FullTextWordsMin is the same for a language written with words (German, Russian, Portuguese): how many words
+	// of letters other than Han and kana an item's own text needs. Only content:encoded or Atom content counts: a
+	// description or summary is where a feed puts its teaser (one or two sentences, 20 to 50 words, or a longer cut).
+	// A short news item carried whole is about 100.
+	FullTextWordsMin = 80
 	// maxContent caps an item's own text, in bytes; a longer one is left out (the item's page is read instead).
 	maxContent = 2 << 20
 )
@@ -64,10 +68,18 @@ type Item struct {
 	Content   string    // the item's own text as HTML ("" when none)
 	// Chars counts the Han and kana characters of Content's text.
 	Chars int
+	// Words counts the words of Content's text written in other letters (Latin, Cyrillic, ...); 0 when the item
+	// has no text of its own besides its description or summary.
+	Words int
+	// Excerpt: Content ends as a cut-off text does (an ellipsis, a "Read more" link).
+	Excerpt bool
 }
 
-// Full reports whether the item's own text is long enough to be read as the article.
-func (it Item) Full() bool { return it.Chars >= FullTextMin }
+// Full reports whether the item's own text is the article: not an excerpt, and FullTextMin Han and kana or
+// FullTextWordsMin words of other letters.
+func (it Item) Full() bool {
+	return !it.Excerpt && (it.Chars >= FullTextMin || it.Words >= FullTextWordsMin)
+}
 
 // The namespaces a feed's fields are read in: RSS 2.0 and 0.91 have none, RSS 1.0 and 0.90 their own; an element of
 // another namespace with the same local name (media:title, atom:link, itunes:summary) is not the field.
@@ -270,7 +282,8 @@ func (f *Feed) element(d *xml.Decoder, t *xml.StartElement, format, parent, feed
 func rssItem(n rawNode, base *url.URL) Item {
 	description := markup(n.first("description", rssSpaces))
 	content := markup(n.first("encoded", []string{nsContent}))
-	if strings.TrimSpace(content) == "" {
+	own := strings.TrimSpace(content) != ""
+	if !own {
 		content = description
 	}
 	date := n.first("pubDate", rssSpaces).Text
@@ -278,7 +291,7 @@ func rssItem(n rawNode, base *url.URL) Item {
 		date = n.first("date", []string{nsDC}).Text
 	}
 	return item(n.first("guid", rssSpaces).Text, n.first("title", rssSpaces).Text,
-		resolve(base, n.first("link", rssSpaces).Text), date, description, content)
+		resolve(base, n.first("link", rssSpaces).Text), date, description, content, own)
 }
 
 func atomEntry(n rawNode, base *url.URL) Item {
@@ -290,7 +303,8 @@ func atomEntry(n rawNode, base *url.URL) Item {
 	}
 	content := atomHTML(n.first("content", atomSpaces))
 	summary := atomHTML(n.first("summary", atomSpaces))
-	if strings.TrimSpace(content) == "" {
+	own := strings.TrimSpace(content) != ""
+	if !own {
 		content = summary
 	}
 	if strings.TrimSpace(summary) == "" {
@@ -300,7 +314,7 @@ func atomEntry(n rawNode, base *url.URL) Item {
 	if strings.TrimSpace(date) == "" {
 		date = n.first("updated", atomSpaces).Text
 	}
-	return item(n.first("id", atomSpaces).Text, atomHTML(n.first("title", atomSpaces)), alternate(links, base), date, summary, content)
+	return item(n.first("id", atomSpaces).Text, atomHTML(n.first("title", atomSpaces)), alternate(links, base), date, summary, content, own)
 }
 
 // alternate is the first rel="alternate" (or rel-less) link of Atom link elements.
@@ -322,7 +336,9 @@ func itemKey(feedURL, id string) string {
 	return hex.EncodeToString(sum[:])
 }
 
-func item(id, title, link, date, summary, content string) Item {
+// item builds an Item; own reports whether content is the item's own text (content:encoded, Atom content) rather
+// than its description or summary standing in for it.
+func item(id, title, link, date, summary, content string, own bool) Item {
 	it := Item{
 		Title:     clip(plain(title), MaxTitle),
 		Link:      link,
@@ -330,8 +346,13 @@ func item(id, title, link, date, summary, content string) Item {
 		Summary:   clip(plain(summary), MaxSummary),
 	}
 	if len(content) <= maxContent {
-		it.Content = strings.TrimSpace(content)
-		it.Chars = scriptChars(plain(it.Content))
+		it.Content = dropRelatedLinks(strings.TrimSpace(content))
+		text := plain(it.Content)
+		it.Chars = scriptChars(text)
+		if own {
+			it.Words = letterWords(text)
+		}
+		it.Excerpt = excerpt(text)
 	}
 	id = strings.TrimSpace(id)
 	if id == "" || len(id) > MaxURL {
@@ -445,15 +466,4 @@ func clip(s string, n int) string {
 	}
 	r := []rune(s)
 	return strings.TrimSpace(string(r[:n-1])) + "…"
-}
-
-// scriptChars counts Han and kana.
-func scriptChars(s string) int {
-	n := 0
-	for _, r := range s {
-		if unicode.Is(unicode.Han, r) || unicode.Is(unicode.Hiragana, r) || unicode.Is(unicode.Katakana, r) {
-			n++
-		}
-	}
-	return n
 }

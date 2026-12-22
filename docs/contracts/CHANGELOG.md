@@ -17,6 +17,13 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   word, a last written tier finds the forms written as a spelling of today of the query read as one printed before
   the 1918 reform (`lang.PreReformSearchSpellings`: `хлѣбъ` finds хлеб, `разсказъ` рассказ, `онѣ` они), before the
   reading and gloss tiers. The answer's shape is unchanged; a device search ports the tier (`offline/pre1918.ts`).
+## Feed articles carried whole in words (contract 259)
+
+- **`library/feeds.json` gains `fullTextWordsMin` (80)**: an item's own text is whole, and `full` true, from
+  `fullTextMin` Han and kana or from `fullTextWordsMin` words of other letters (German, Russian, Portuguese). Words
+  count only in `content:encoded` or Atom `content`, not in a description standing in for it, and a text that ends
+  cut off (an ellipsis, a "Read more" link) is never whole, in any language; a new case pins these. `POST /api/library/feeds/import` reads such an item from the feed instead of its
+  page. The answer's shape is unchanged; a client keeps showing **Full text** from `full`.
 ## European Portuguese course (contract 258)
 
 - **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start

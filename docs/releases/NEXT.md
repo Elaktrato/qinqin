@@ -313,6 +313,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
   beginner feed yet.
+- **Whole articles straight from the feed in German, Russian and Portuguese.** A feed that carries its articles in full
+  (Meduza, tagesschau) is now read from the feed for these languages too, marked **Full text**, instead of fetching
+  each article's page: an article's own text counts as whole from 80 words, as it did from 400 Chinese or Japanese
+  characters. A feed that carries a sentence or two, or a longer text cut off with "…" or a "Read more" link, still
+  reads the page, and a list of links to other articles inside a feed's text (Meduza's «Читайте также») is left out.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
