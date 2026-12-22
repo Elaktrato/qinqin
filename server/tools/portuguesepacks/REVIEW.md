@@ -401,3 +401,16 @@ labelled, never first; common slang is a normal meaning. Result: `gloss-override
   bicha adjective's "often derogatory" (which cancels the mark) becomes "usually derogatory"; mouro's north–south
   banter becomes "teasing, sometimes derogatory"; one gozar warning, on "to enjoy oneself". Left out: negada "(often
   derogatory)", not certain enough of current Brazilian usage (a second look later).
+
+## #750: the theme decks' words and meanings (2026-12-22)
+
+The review of the Portuguese theme decks (`plugins/data/pt-decks/REVIEW.md`, four rounds: the two teachers, native
+German and English reviewers, the adjudicator) corrected the meanings the decks' words show, in the lines of
+`gloss-overrides.tsv` whose reason ends "(#750)" (about 500): the sense used in Portugal first (bica, galão, conta,
+ementa, renda, pois), the Brazilian word of each Portugal and Brazil pair with its pair sense first, labelled and
+naming the word of Portugal (legal "— in Portugal fixe", carona "— in Portugal boleia"), false friends whose meanings
+no longer repeat the look-alike and name it ("— lunch is almoço", „— ein Sakko ist um casaco“), vulgar senses labelled
+(bacalhau, ovo), German definitions replaced by the plain German word, and wrong senses removed (rato „Hunger“,
+frango „Gurke“). For this the file gained two rules: the replacement `-` removes a gloss (a sense left with none goes),
+and a gloss a line replaced is final, so a later line only matches text the extract wrote (two lines can swap senses).
+Every line was checked against the build of 2026-12-22 (run 51056719839) together with the lines before it: all found.

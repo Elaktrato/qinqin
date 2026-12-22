@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Portuguese grammar drills: noun gender, plurals and verb forms (contract 251)
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 254)
 
 - **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
   `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
@@ -14,6 +14,44 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   `given` (the form picked).
 - **`grammarDrills` of Portuguese** (`languages/profiles.json`): `genders`, `plurals` and `verb-forms`. The `genders`
   drill asks a Portuguese noun by its article; `given` is the gender picked, `m` or `f`.
+
+## Portuguese theme decks (contract 253)
+
+- **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format
+  of `deck-packs/`, each word a `pt-words` entry key (`<word>|<part of speech>[|n]`) with its `form` and no `reading`
+  (the IPA comes from the dictionary). No change to the routes or the format; a client shows them as it shows
+  `ru-decks`.
+
+## Russian in the Reader, translation exercises and stories (contract 252)
+
+- **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole
+  words through the form index (`ru-forms`): word counts, word states, the Words tab, the Library and the upload
+  language; the translation exercises are offered. A client loads word states and coverage in every language whose
+  profile has `wordCounts` (German's Words tab too), not only Chinese and Japanese.
+- **`reader/coverage.json`** gains a Russian case: a combining mark after a word character continues its unmatched
+  run (кни́ги is one), and the Words list shows no reading written in the word (it spells the form, not the lemma).
+- **`translation/translation.json`** gains a Russian `translations` case: in a language whose reading is written in
+  the word the server drops the model's stress marks from translations and corrections (`journal/README.md`,
+  "Annotation"; a correction that only adds them is `noChange`), and the client draws stress from the dictionaries.
+- **`story/story.json`**: a `uses` case may name its `language`; Russian compares text, words and forms without stress
+  marks and with ё as е, and a story's paragraphs and title lose the model's stress marks.
+- The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
+  partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
+  letters Cyrillic) is refused as in the wrong script.
+
+## Grammar explanation language per workspace (contract 251)
+
+- **Grammar packs name their explanation language and the pack they translate** (`packages/` manifest, #766):
+  `glossLanguage` (now also for `grammar` packs; `en` when absent) and `translationOf` (grammar only: the pack whose
+  lessons this one explains under the same ids). `GET /api/grammar` and a lesson's `pack` carry `glossLanguage` always
+  and `translationOf` when set (migration 145 adds both columns to `grammar_packs`).
+- **One pack per group, one point per lesson** (`grammar/explanation.json`, new): a workspace sees, of a pack and its
+  translations, the one in its explanation language, and a run of a translation's lesson is recorded under the
+  source's point (`ru-grammar:<lessonId>`), so switching keeps the progress and the reviews.
+- **A new workspace-settings key `grammarLanguage`** (`settings/workspace-settings.json`): the chosen explanation
+  language; without it the meaning language, else the interface language.
+- **The entry answer's `grammar` links carry `glossLanguage`, and `point` is the source's** (`dictionary/entry.json`,
+  `grammar/README.md` "Key words"); a client links one lesson per point.
 
 ## Explicit words per gloss language and per dictionary (contract 250)
 

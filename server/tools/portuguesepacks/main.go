@@ -38,6 +38,12 @@
 // clitic-rules writes the clitic rule table of the pt-lemma pack (#741, clitics.go): the rules that lead chama-se,
 // fazê-lo and dar-lhe-ei back to their verb form.
 //
+//	go run ./tools/portuguesepacks decks --out ../plugins/data/pt-decks/decks.json [--words <build>/pt-words]
+//
+// decks (P17, #750, decks.go) writes the decks.json of pt-decks, the eight theme decks, from the reviewed
+// theme-decks.json; with --words it checks that every key is a word of that pt-words build and that Brazilian words
+// appear only in the Portugal and Brazil deck.
+//
 // The teacher review's fixes are read from variety-overrides.tsv (REVIEW.md); the extracts are never edited. The
 // upstream servers are not reachable from every sandbox: the portuguese-packs workflow downloads the extracts, records
 // their size, SHA-256 and kaikki.org's licence text, and runs build (docs/wiki/Data-and-licences.md).
@@ -61,7 +67,8 @@ func main() {
 const usage = `usage (from server/):
   go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
   go run ./tools/portuguesepacks coverage --packs <dir> [--filled <tsv>] [--top N] [--out <dir>]
-  go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]`
+  go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]
+  go run ./tools/portuguesepacks decks --out <decks.json> [--words <pt-words dir>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -72,6 +79,8 @@ func run(args []string, out io.Writer) error {
 	case "build":
 	case "coverage":
 		return runCoverage(rest, out)
+	case "decks":
+		return runDecks(rest, out)
 	case "clitic-rules":
 		fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 		fs.SetOutput(out)

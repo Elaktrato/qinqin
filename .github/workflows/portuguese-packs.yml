@@ -132,6 +132,15 @@ jobs:
           echo '--- filled.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
           echo '--- filled.tsv.gz.b64 end ---'
+      # The committed theme decks (pt-decks, #750) name pt-words keys: a build whose words lack one, or that marks one of
+      # them Brazilian outside the Portugal and Brazil deck, stops here, and a decks.json that differs from
+      # theme-decks.json fails too.
+      - name: Check pt-decks against pt-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/portuguesepacks decks --words "$RUNNER_TEMP/packs/pt-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/pt-decks/decks.json
       # pt-frequency and pt-levels, from the pt-words just built. The list is downloaded at the commit
       # server/tools/ptfrequency/pin.json names; the build refuses a file whose size or SHA-256 differs.
       - name: Build pt-frequency and pt-levels

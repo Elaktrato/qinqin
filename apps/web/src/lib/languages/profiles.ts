@@ -49,7 +49,10 @@ export interface LanguageProfile {
 	folding: readonly Folding[];
 	/** The gender aids' source: gender colours, the articles drill, the article on a reverse card (#709). */
 	genderAid: GenderAid;
-	/** The Reader reads whole words (dictionary segmentation or a shipped lemmatizer table): word counts, uploads. */
+	/**
+	 * The Reader reads whole words (dictionary segmentation, a shipped lemmatizer table, or a form index pack: Russian's
+	 * ru-forms, #728): word counts, word states, uploads.
+	 */
 	wordCounts: boolean;
 	/** The translation exercises' AI review is written for the language. */
 	translation: boolean;
@@ -253,8 +256,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: ['cyrillic'],
 		folding: ['stress', 'yo'],
 		genderAid: 'grammar',
-		wordCounts: false,
-		translation: false,
+		wordCounts: true,
+		translation: true,
 		compounds: true,
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},

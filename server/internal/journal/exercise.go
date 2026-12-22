@@ -182,13 +182,15 @@ func oneLine(s string) string {
 }
 
 // CleanTranslations is the model translations as stored (the contract's
-// `translations`): each one line, the empty ones, those over
+// `translations`): each one line without the stress marks of a language that
+// writes its reading in the word (Russian, #728: the app draws them from its
+// dictionaries), the empty ones, those over
 // MaxTranslationRunes and those not mostly in the language's script dropped,
 // duplicates dropped, at most MaxTranslations.
 func CleanTranslations(language string, raw []string) []string {
 	out := []string{}
 	for _, t := range raw {
-		t = oneLine(t)
+		t = oneLine(lang.WithoutWrittenReading(language, t))
 		if t == "" || utf8.RuneCountInString(t) > MaxTranslationRunes || !lang.MostlyInScript(language, t) || slices.Contains(out, t) {
 			continue
 		}

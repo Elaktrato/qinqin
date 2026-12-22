@@ -47,6 +47,9 @@ function state(point: string, reviews: number) {
 function data(points: string[]) {
 	return {
 		packs: [],
+		languages: [],
+		language: null,
+		lessons: new Map(),
 		progress: new Map(),
 		states: new Map(points.map((p) => [p, state(p, 0)])),
 		titles: new Map(points.map((p) => [p, `Lesson ${p}`])),
@@ -140,5 +143,20 @@ describe('the grammar review round (#181)', () => {
 		await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
 		await vi.waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
 		expect(onDone.mock.calls[0][0]).toMatchObject([{ point: 'basics:l1', mode: 'review', score: 1, total: 1 }]);
+	});
+});
+
+describe('the explanation language (#766)', () => {
+	it("opens a point's lesson in the workspace's language and records the run under the point", async () => {
+		vi.mocked(loadReview).mockResolvedValue({
+			...data(['basics:l1']),
+			lessons: new Map([['basics:l1', { packId: 'basics-de', lessonId: 'l1' }]])
+		} as never);
+		render(ReviewRound, { context: ctx.context });
+		await screen.findByRole('heading', { name: 'Lesson basics:l1' });
+		await vi.waitFor(() => expect(loadDisplayLesson).toHaveBeenCalledWith('basics-de', 'l1'));
+		await fireEvent.click(await screen.findByRole('button', { name: '学生' }));
+		await fireEvent.click(await screen.findByRole('button', { name: 'Finish' }));
+		await vi.waitFor(() => expect(recordReview).toHaveBeenCalledWith(expect.anything(), 1, 'basics', 'l1', 1, 1));
 	});
 });

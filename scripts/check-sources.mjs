@@ -75,6 +75,7 @@ export const PROJECT_PACKS = [
 	'ru-decks',
 	'pt-grammar',
 	'pt-grammar-de',
+	'pt-decks',
 	'ja-lemma',
 	'zh-course',
 	'ja-course',

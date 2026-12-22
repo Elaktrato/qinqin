@@ -169,7 +169,7 @@ func TestGrammarKeyWordLinks(t *testing.T) {
 	if resp.StatusCode != http.StatusOK || json.Unmarshal(body, &entry) != nil {
 		t.Fatalf("GET entry = %d %s", resp.StatusCode, body)
 	}
-	if len(entry.Grammar) != 1 || entry.Grammar[0] != (grammar.WordLesson{Point: "g:xuexi", Pack: "g", Lesson: "xuexi", Title: "学习", Level: "l1"}) {
+	if len(entry.Grammar) != 1 || entry.Grammar[0] != (grammar.WordLesson{Point: "g:xuexi", Pack: "g", Lesson: "xuexi", Title: "学习", Level: "l1", GlossLanguage: "en"}) {
 		t.Errorf("entry grammar = %+v", entry.Grammar)
 	}
 }

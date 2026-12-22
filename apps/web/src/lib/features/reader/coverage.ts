@@ -43,7 +43,12 @@ export type UnknownItem = TypeTally & { state: 'new' | 'learning' };
 const before = (a: Occurrence, b: Occurrence): boolean =>
 	a.chapter !== b.chapter ? a.chapter < b.chapter : a.p !== b.p ? a.p < b.p : a.start < b.start;
 
-/** unmatchedRuns counts maximal runs of word characters outside every match (code points). */
+const COMBINING = /^\p{Mn}$/u;
+
+/**
+ * unmatchedRuns counts maximal runs of word characters outside every match (code points); a combining mark after a word
+ * character continues its run.
+ */
 function unmatchedRuns(text: string, matches: readonly SegmentMatch[], lang: string): number {
 	const sorted = matches.length > 1 ? [...matches].sort((a, b) => a.start - b.start) : matches;
 	let runs = 0;
@@ -56,12 +61,23 @@ function unmatchedRuns(text: string, matches: readonly SegmentMatch[], lang: str
 		if (!covered && isWordChar(ch, lang)) {
 			if (!inRun) runs++;
 			inRun = true;
+		} else if (inRun && !covered && COMBINING.test(ch)) {
+			// A combining mark (a stress mark: кни́ги) belongs to the word it follows.
 		} else {
 			inRun = false;
 		}
 		i++;
 	}
 	return runs;
+}
+
+/**
+ * listedReading: whether the word list shows a match's reading beside its lemma: a reading over the word (pinyin,
+ * kana), not one written in it (Russian stress, #728), which spells the form in the text, not the lemma (кни́гами for
+ * книга).
+ */
+function listedReading(m: SegmentMatch): m is SegmentMatch & { reading: NonNullable<SegmentMatch['reading']> } {
+	return m.reading !== undefined && m.reading !== null && m.reading.type !== 'stress';
 }
 
 /** tallyChapter counts tokens per type (first candidate) and the unmatched runs of one chapter. */
@@ -89,11 +105,11 @@ export function tallyChapter(
 					lemma: m.lemma,
 					first: { chapter, p, start: m.start }
 				};
-				if (m.reading) item.reading = m.reading.value;
+				if (listedReading(m)) item.reading = m.reading.value;
 				types.set(first.id, item);
 			} else {
 				t.count++;
-				if (t.reading === undefined && m.reading) t.reading = m.reading.value;
+				if (t.reading === undefined && listedReading(m)) t.reading = m.reading.value;
 				if (before({ chapter, p, start: m.start }, t.first)) t.first = { chapter, p, start: m.start };
 			}
 		}

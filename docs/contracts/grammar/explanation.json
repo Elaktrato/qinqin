@@ -1,0 +1,52 @@
+{
+	"version": 1,
+	"rule": "grammar/explanation",
+	"note": "The explanation language of grammar lessons (#766). A grammar pack's `glossLanguage` is the language its lessons are explained in (en when absent); `translationOf` names the pack whose lessons it explains under the same ids. A pack and the packs that translate it are a group. `languages`: the languages a workspace can choose between (those of the groups of more than one explanation language, in pack order). `choose`: the first of `prefer` (the workspace-settings key `grammarLanguage`, the meaning language, the interface language) that is offered, else en when offered, else the first offered; null without a choice. `shown`: of each group the pack in that language, else the group's source, else its first pack; a pack of its own always; in the packs' order. `point`: a lesson run is recorded under the point of the group's source (\"<source>:<lessonId>\"), so switching keeps the progress. `parse`: the stored setting is a language code, read as its lower-case primary subtag; anything else is no choice. Go: grammar/translation_test.go (the bundled packs); web: lib/features/grammar/explanation.test.ts.",
+	"key": "grammarLanguage",
+	"packs": [
+		{ "packId": "ja-grammar" },
+		{ "packId": "ja-grammar-openjlpt" },
+		{ "packId": "ru-grammar" },
+		{ "packId": "ru-grammar-de", "glossLanguage": "de", "translationOf": "ru-grammar" },
+		{ "packId": "de-grammar-hr", "glossLanguage": "hr" },
+		{ "packId": "pt-grammar-de", "glossLanguage": "de", "translationOf": "pt-grammar" }
+	],
+	"languages": [
+		{ "name": "Japanese: two English packs, no choice", "packs": ["ja-grammar", "ja-grammar-openjlpt"], "expect": [] },
+		{ "name": "Russian: English and German", "packs": ["ru-grammar", "ru-grammar-de"], "expect": ["en", "de"] },
+		{ "name": "German explained in Croatian alone: no choice", "packs": ["de-grammar-hr"], "expect": [] },
+		{ "name": "a translation whose source is not installed: no choice", "packs": ["pt-grammar-de"], "expect": [] },
+		{ "name": "no packs", "packs": [], "expect": [] }
+	],
+	"choose": [
+		{ "name": "the stored choice", "packs": ["ru-grammar", "ru-grammar-de"], "prefer": ["de", "en", "en"], "expect": "de" },
+		{ "name": "a region subtag is read as its language", "packs": ["ru-grammar", "ru-grammar-de"], "prefer": ["de-AT"], "expect": "de" },
+		{ "name": "no stored choice: the meaning language", "packs": ["ru-grammar", "ru-grammar-de"], "prefer": [null, "de", "en"], "expect": "de" },
+		{ "name": "a stored language no pack offers falls to the next", "packs": ["ru-grammar", "ru-grammar-de"], "prefer": ["hr", null, "de"], "expect": "de" },
+		{ "name": "nothing offered of the preferences: English", "packs": ["ru-grammar", "ru-grammar-de"], "prefer": ["es", "fr"], "expect": "en" },
+		{ "name": "no choice offered", "packs": ["ja-grammar", "ja-grammar-openjlpt"], "prefer": ["de"], "expect": null }
+	],
+	"shown": [
+		{ "name": "Russian in German: the German pack only", "packs": ["ru-grammar", "ru-grammar-de"], "language": "de", "expect": ["ru-grammar-de"] },
+		{ "name": "Russian in English: the English pack only", "packs": ["ru-grammar", "ru-grammar-de"], "language": "en", "expect": ["ru-grammar"] },
+		{ "name": "a language the group lacks: its source", "packs": ["ru-grammar", "ru-grammar-de"], "language": "hr", "expect": ["ru-grammar"] },
+		{ "name": "no language: the source", "packs": ["ru-grammar", "ru-grammar-de"], "language": null, "expect": ["ru-grammar"] },
+		{ "name": "packs of their own stay, whatever the language", "packs": ["ja-grammar", "ja-grammar-openjlpt"], "language": "de", "expect": ["ja-grammar", "ja-grammar-openjlpt"] },
+		{ "name": "a pack in another language than the choice, alone in its group, stays", "packs": ["de-grammar-hr"], "language": "en", "expect": ["de-grammar-hr"] },
+		{ "name": "a translation whose source is not installed stays", "packs": ["pt-grammar-de"], "language": "en", "expect": ["pt-grammar-de"] }
+	],
+	"point": [
+		{ "name": "a source's lesson", "pack": "ru-grammar", "lesson": "cases-intro", "expect": "ru-grammar:cases-intro" },
+		{ "name": "a translation's lesson: the source's point", "pack": "ru-grammar-de", "lesson": "cases-intro", "expect": "ru-grammar:cases-intro" },
+		{ "name": "a pack of its own", "pack": "de-grammar-hr", "lesson": "a1-artikel", "expect": "de-grammar-hr:a1-artikel" }
+	],
+	"parse": [
+		{ "name": "no member", "settings": {}, "expect": null },
+		{ "name": "null settings", "settings": null, "expect": null },
+		{ "name": "a code", "settings": { "grammarLanguage": "de" }, "expect": "de" },
+		{ "name": "a tag: its primary subtag, lower case", "settings": { "grammarLanguage": "DE-at" }, "expect": "de" },
+		{ "name": "not a language code", "settings": { "grammarLanguage": "German" }, "expect": null },
+		{ "name": "empty", "settings": { "grammarLanguage": "" }, "expect": null },
+		{ "name": "not a string", "settings": { "grammarLanguage": 1 }, "expect": null }
+	]
+}

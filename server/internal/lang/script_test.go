@@ -15,6 +15,7 @@ func TestFitsScript(t *testing.T) {
 		{"ja", "行きました", true}, {"ja", "ikimashita", false},
 		{"es", "fuimos", true}, {"es", "去了", false},
 		{"ko", "갔어요", true}, {"ko", "went", false},
+		{"ru", "пошли", true}, {"ru", "went", false}, {"ru-RU", "poshli", false}, {"ru", "пошли в кафе Starbucks", true}, {"uk", "пішли", true},
 		{"zh", "", true}, {"zh", "。", true}, {"en", ";", true}, {"en", "", true}, {"ja", "、", true},
 		{"zh", "了 !", true}, {"zh", "A。", false}, {"en", "去了,", false},
 		{"xx", "anything", true}, {"xx", "去了", true},
@@ -38,6 +39,7 @@ func TestMostlyInScript(t *testing.T) {
 		{"zh", "你好！你今天去学校了吗？", true}, {"zh", "Sure! 你好", false}, {"zh", "我喜欢用 Go。", true},
 		{"ja", "これは学校です。", true}, {"ja", "This is 学校.", false},
 		{"es", "Me gusta comer.", true}, {"es", "我喜欢", false},
+		{"ru", "Я люблю читать.", true}, {"ru", "I like to read книги.", false}, {"ru", "Я пишу на Go.", true},
 		{"zh", "。！", true}, {"xx", "anything", true},
 	}
 	for _, c := range cases {
