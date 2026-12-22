@@ -39,6 +39,7 @@
 //
 //	go run ./tools/russianpacks forms --words <dir>/ru-words --version <version> --out <dir>
 //	    [--opencorpora <dict.opcorpora.xml.zip> --opencorpora-statement <page> --by-sa-3 <legal code>]
+//	    [--opencorpora <pymorphy3-dicts-ru-<version>.tar.gz> --by-sa-3 <legal code>] (pymorphy.go)
 //
 // frequency (R5a, #715; frequency.go) reads the ru-words pack build wrote and
 // FrequencyWords' Russian list and writes ru-frequency, the ranks that give

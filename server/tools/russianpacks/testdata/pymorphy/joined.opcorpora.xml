@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<dictionary version="0.92" revision="417150">
+<grammemes>
+<grammeme parent="" inflection="0"><name>POST</name><alias>ЧР</alias><description>часть речи</description></grammeme>
+</grammemes>
+<restrictions>
+</restrictions>
+<lemmata>
+<lemma id="1" rev="1"><l t="иванов"><g v="NOUN"/><g v="anim"/><g v="masc"/><g v="Sgtm"/><g v="Surn"/></l><f t="иванов"><g v="sing"/><g v="nomn"/></f><f t="иванова"><g v="sing"/><g v="gent"/></f></lemma>
+<lemma id="2" rev="2"><l t="иванова"><g v="NOUN"/><g v="anim"/><g v="femn"/><g v="Sgtm"/><g v="Surn"/></l><f t="иванова"><g v="sing"/><g v="nomn"/></f><f t="ивановой"><g v="sing"/><g v="gent"/></f></lemma>
+<lemma id="3" rev="3"><l t="делать"><g v="INFN"/><g v="impf"/><g v="tran"/></l><f t="делать"/></lemma>
+<lemma id="4" rev="4"><l t="сделать"><g v="INFN"/><g v="perf"/><g v="tran"/></l><f t="сделать"/></lemma>
+<lemma id="5" rev="5"><l t="делаю"><g v="VERB"/><g v="impf"/><g v="tran"/></l><f t="делаю"><g v="sing"/><g v="1per"/><g v="pres"/><g v="indc"/></f><f t="делал"><g v="masc"/><g v="sing"/><g v="past"/><g v="indc"/></f></lemma>
+<lemma id="6" rev="6"><l t="сделаю"><g v="VERB"/><g v="perf"/><g v="tran"/></l><f t="сделаю"><g v="sing"/><g v="1per"/><g v="futr"/><g v="indc"/></f><f t="сделал"><g v="masc"/><g v="sing"/><g v="past"/><g v="indc"/></f></lemma>
+<lemma id="7" rev="7"><l t="сделанный"><g v="PRTF"/><g v="perf"/><g v="tran"/><g v="past"/><g v="pssv"/></l><f t="сделанный"><g v="masc"/><g v="sing"/><g v="nomn"/></f></lemma>
+<lemma id="8" rev="8"><l t="сделан"><g v="PRTS"/><g v="perf"/><g v="past"/><g v="pssv"/></l><f t="сделан"><g v="masc"/><g v="sing"/></f></lemma>
+<lemma id="9" rev="9"><l t="красивый"><g v="ADJF"/><g v="Qual"/></l><f t="красивый"><g v="masc"/><g v="sing"/><g v="nomn"/></f></lemma>
+<lemma id="10" rev="10"><l t="красивейший"><g v="ADJF"/><g v="Supr"/><g v="Qual"/></l><f t="красивейший"><g v="masc"/><g v="sing"/><g v="nomn"/></f></lemma>
+<lemma id="11" rev="11"><l t="красив"><g v="ADJS"/><g v="Qual"/></l><f t="красив"><g v="masc"/><g v="sing"/></f></lemma>
+<lemma id="12" rev="12"><l t="подсудимый"><g v="NOUN"/><g v="anim"/><g v="masc"/></l><f t="подсудимый"><g v="sing"/><g v="nomn"/></f></lemma>
+<lemma id="13" rev="13"><l t="подсудимая"><g v="NOUN"/><g v="anim"/><g v="femn"/></l><f t="подсудимая"><g v="sing"/><g v="nomn"/></f></lemma>
+</lemmata>
+<link_types>
+<type id="1">ADJF-ADJS</type>
+<type id="3">INFN-VERB</type>
+<type id="4">INFN-PRTF</type>
+<type id="6">PRTF-PRTS</type>
+<type id="9">SURN_MASC-SURN_FEMN</type>
+<type id="11">PERF-IMPF</type>
+<type id="12">ADJF-SUPR_ejsh</type>
+<type id="24">SBST_MASC-SBST_FEMN</type>
+</link_types>
+<links>
+<link id="1" from="1" to="2" type="9"/>
+<link id="2" from="4" to="3" type="11"/>
+<link id="3" from="3" to="5" type="3"/>
+<link id="4" from="4" to="6" type="3"/>
+<link id="5" from="4" to="7" type="4"/>
+<link id="6" from="7" to="8" type="6"/>
+<link id="7" from="9" to="10" type="12"/>
+<link id="8" from="9" to="11" type="1"/>
+<link id="9" from="12" to="13" type="24"/>
+</links>
+</dictionary>
