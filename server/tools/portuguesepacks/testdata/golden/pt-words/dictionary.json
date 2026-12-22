@@ -93,6 +93,7 @@
     {"written":"ao","key":"ao|contraction","kind":"word","pos":["contraction"],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"a\",\"o\"]}"}},
     {"written":"bidê","key":"bidê|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"bidé","variety":"BR"}},
     {"written":"bidé","key":"bidé|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
+    {"written":"dahi","key":"dahi|contraction","kind":"word","pos":["contraction"],"attrs":{"grammar":"{\"pos\":\"other\"}","spelling":"do","variety":"pre1990"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}},
     {"written":"petiscar","key":"petiscar|verb","kind":"word","pos":["verb"],"attrs":{"grammar":"{\"pos\":\"verb\"}"}}

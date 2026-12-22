@@ -128,18 +128,22 @@ var plainSpellingTags = []string{
 	"alt-of", "alternative", "standard", "Portugal", "European-Portuguese", "Portugal-Portuguese", "masculine", "feminine",
 	"neuter", "singular", "plural", "plural-only", "singular-only", "countable", "uncountable", "invariable",
 	"comparable", "not-comparable", "by-personal-gender", "transitive", "intransitive", "ambitransitive", "reflexive",
-	"pronominal",
+	"pronominal", "usually", "numeral", "cardinal",
 }
 
 // isVariantForm reports whether a sense that points at another word is a variant form, not another spelling: it
 // carries a variant label, its gloss names one, or it is a European spelling with a label beyond the country and
-// grammar.
+// grammar. A gloss that says it is a spelling with no link (pointerOf: "pre-reform spelling … of daquele", tagged
+// contraction) is a spelling whatever its variant labels; as a European spelling it still passes the label check
+// ("(rare) European Portuguese standard spelling of ozônio" stays a word of its own).
 func isVariantForm(s kSense) bool {
-	if slices.ContainsFunc(s.Tags, func(t string) bool { return slices.Contains(variantTags, t) }) {
-		return true
-	}
-	if n := len(s.Glosses); n > 0 && variantGlossRe.MatchString(strings.TrimSpace(s.Glosses[n-1])) {
-		return true
+	if _, ptr := pointerOf(s); !ptr {
+		if slices.ContainsFunc(s.Tags, func(t string) bool { return slices.Contains(variantTags, t) }) {
+			return true
+		}
+		if n := len(s.Glosses); n > 0 && variantGlossRe.MatchString(strings.TrimSpace(s.Glosses[n-1])) {
+			return true
+		}
 	}
 	if altKindOf(s, glossOf(s)) != altPT {
 		return false

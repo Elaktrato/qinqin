@@ -100,3 +100,4 @@
 {"lang": "Portuguese", "lang_code": "pt", "word": "ao", "pos": "contraction", "senses": [{"glosses": ["contraction of a (“to”) + o m sg (“the”)"], "tags": ["abbreviation", "alt-of", "contraction"], "alt_of": [{"word": "a", "extra": "(“to”) + o m sg (“the”)"}]}]}
 {"lang": "Portuguese", "lang_code": "pt", "word": "bidê", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["bidet"], "tags": ["masculine"]}]}
 {"lang": "Portuguese", "lang_code": "pt", "word": "bidé", "pos": "noun", "tags": ["masculine"], "senses": [{"glosses": ["European Portuguese standard form of bidê"], "tags": ["masculine"]}]}
+{"lang": "Portuguese", "lang_code": "pt", "word": "dahi", "pos": "contraction", "senses": [{"glosses": ["pre-reform spelling (used until 1943 in Brazil and 1911 in Portugal) of do"], "tags": ["contraction"]}]}

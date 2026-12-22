@@ -52,6 +52,8 @@ func TestPointerGlosses(t *testing.T) {
 			{"acto|noun", varietyPre1990, "ato", "former spelling of ato (before the 1990 spelling reform)"},
 			{"óptimo|adjective", varietyPre1990, "ótimo", "former spelling of ótimo (before the 1990 spelling reform)"},
 			{"theatro|noun", varietyPre1990, "teatro", "obsolete spelling of teatro"},
+			// A pre-reform spelling of a contraction (tagged contraction) is still a spelling.
+			{"dahi|contraction", varietyPre1990, "do", "obsolete spelling of do"},
 		} {
 			l, ok := keys[c.key]
 			if !ok {
