@@ -4,7 +4,7 @@ European Portuguese words with their part of speech, gender, plural and feminine
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (75566 bytes, sha256 d9247192e7f474a0cac847d7ea3ddbcb0c86e0e2228cba9b03162de1f3c71ff0)
+- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (75915 bytes, sha256 8627b226ec2ce5e0767344c73852384a9daa557818c8d519ca301d6d9f3e0779)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Portugiesisch/ (5118 bytes, sha256 b71a4464b5396e7bd29306b42d92ffb694f7f091e4083d082235bcc17be25f6d)
-- 94 entries (BR 8, BR (a spelling) 8, PT 12, common 60, pre1990 (a spelling) 6); variety corrections from the teacher review: 9 (server/tools/portuguesepacks/variety-overrides.tsv)
+- 96 entries (BR 8, BR (a spelling) 9, PT 12, common 61, pre1990 (a spelling) 6); variety corrections from the teacher review: 10 (server/tools/portuguesepacks/variety-overrides.tsv)
 - Built by server/tools/portuguesepacks (docs/wiki/Data-and-licences.md).

@@ -44,6 +44,9 @@ func TestPointerGlosses(t *testing.T) {
 			{"planejar|verb", varietyBR, "", "(transitive) to plan"},
 			{"Madrid|name", varietyPT, "", "Madrid (the capital city of Spain)"},
 			{"Madri|name", varietyBR, "", "Madrid (the capital city of Spain)"},
+			// Wiktionary calls a double spelling a "form" too: accents only (bidé, bidê) make it a spelling.
+			{"bidé|noun", "", "", "bidet"},
+			{"bidê|noun", varietyBR, "bidé", "Brazilian spelling of bidé"},
 			// Pre-reform pages: Portugal used acção, acto, óptimo until 1990 (former), theatro until 1911 (obsolete).
 			{"acção|noun", varietyPre1990, "ação", "former spelling of ação (before the 1990 spelling reform)"},
 			{"acto|noun", varietyPre1990, "ato", "former spelling of ato (before the 1990 spelling reform)"},
@@ -106,5 +109,33 @@ func TestAlternativeFormsAreNoSpellings(t *testing.T) {
 	}
 	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 9") {
 		t.Errorf("REPORT.md lacks the count of alternative forms read as words:\n%s", report)
+	}
+}
+
+// An override that joins a European form to the Brazilian form it took its meanings from makes the European form the
+// headword of both countries.
+func TestOverrideJoinsForm(t *testing.T) {
+	lx := newLexicon()
+	head := &lemma{word: "registar", pos: "verb", variety: varietyPT, formOf: "registrar", en: []sense{{gloss: "to register"}}}
+	br := &lemma{word: "registrar", pos: "verb", variety: varietyBR, en: []sense{{gloss: "to register"}}}
+	lx.push(head)
+	lx.push(br)
+	lx.applyOverrides([]override{{word: "registrar", pos: "verb", variety: varietyBR, spelling: "registar"}})
+	if head.variety != "" || br.spelling != "registar" || br.variety != varietyBR {
+		t.Errorf("registar %+v, registrar %+v", head, br)
+	}
+}
+
+// An override naming as headword a word the extract makes a spelling of the line's word (espetador and espectador
+// name each other) makes it the headword, with the meanings.
+func TestOverrideBreaksSpellingCycle(t *testing.T) {
+	lx := newLexicon()
+	br := &lemma{word: "espectador", pos: "noun", en: []sense{{gloss: "spectator"}}}
+	pt := &lemma{word: "espetador", pos: "noun", spelling: "espectador"}
+	lx.push(br)
+	lx.push(pt)
+	lx.applyOverrides([]override{{word: "espectador", pos: "noun", variety: varietyBR, spelling: "espetador"}})
+	if pt.spelling != "" || len(pt.en) != 1 || br.spelling != "espetador" || br.variety != varietyBR {
+		t.Errorf("espetador %+v, espectador %+v", pt, br)
 	}
 }

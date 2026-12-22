@@ -119,10 +119,21 @@ func (lx *lexicon) applyOverrides(ovs []override) {
 				}
 				continue
 			}
+			// A headword the extract makes a spelling of this word (espetador and espectador name each other) is the
+			// headword the line names.
+			for _, h := range lx.byWord[o.spelling] {
+				if h.pos == o.pos && h.spelling == l.word && !h.varietyFixed {
+					h.spelling, h.variety = "", ""
+				}
+			}
 			switch hs := lx.sameWord(o.spelling, o.pos); len(hs) {
 			case 0:
 			case 1:
 				takeMeanings(hs[0], l)
+				// A European form that took this word's meanings is now its headword, of both countries.
+				if h := hs[0]; h.formOf == l.word && !h.varietyFixed {
+					h.variety, h.formOf = "", ""
+				}
 			default:
 				lx.st.overrideAmbiguous++
 			}

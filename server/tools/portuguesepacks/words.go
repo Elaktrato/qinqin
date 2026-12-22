@@ -44,8 +44,9 @@ type lemma struct {
 	altKind        string // what an alternative-spelling page says it is, until resolved
 	altTarget      string
 	altExtra       string
-	obsolete       bool // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
-	varietyFixed   bool // set by variety-overrides.tsv: finish leaves it
+	obsolete       bool   // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
+	formOf         string // the Brazilian form whose meanings a European form took (planear: planejar), until an override joins them
+	varietyFixed   bool   // set by variety-overrides.tsv: finish leaves it
 	fromGerman     bool
 	entry          kEntry // the English entry, for a page that gives its data to its pt-PT spelling
 }
@@ -452,7 +453,6 @@ func (lx *lexicon) resolveSpellings() {
 		if l.altKind != altPT && l.altKind != altPTForm {
 			continue
 		}
-		form := l.altKind == altPTForm
 		t := pickTarget(lx.sameWord(l.altTarget, l.pos), l.altExtra, true)
 		if t == nil {
 			lx.st.altUnresolved++
@@ -460,10 +460,13 @@ func (lx *lexicon) resolveSpellings() {
 			l.en = lx.englishSenses(l.entry, false)
 			continue
 		}
+		// Wiktionary calls double spellings "forms" too (contacto, perspetiva, bidé): a pair that differs only in its
+		// accents or in a c or p one country writes is a spelling.
+		form := l.altKind == altPTForm && !spellingPair(l.word, t.word)
 		l.altKind = ""
 		if form {
 			lx.st.formsCopied++
-			l.en, l.variety = unlabelBrazil(t.en), varietyPT
+			l.en, l.variety, l.formOf = unlabelBrazil(t.en), varietyPT, t.word
 			if t.variety == "" {
 				t.variety = varietyBR
 			}
@@ -521,6 +524,18 @@ func (lx *lexicon) resolveSpellings() {
 		}
 	}
 }
+
+// spellingPair reports whether a European and a Brazilian written form are two spellings of one word: the same once
+// accents are folded (bidé, bidê), or one with a c or p the other lacks before c, ç or t (contacto, contato;
+// perspetiva, perspectiva).
+func spellingPair(pt, br string) bool {
+	return foldAccents(pt) == foldAccents(br) || formerInPortugal(pt, br) || formerInPortugal(br, pt)
+}
+
+var accentFolder = strings.NewReplacer("á", "a", "à", "a", "â", "a", "ã", "a", "é", "e", "ê", "e", "í", "i", "ó", "o", "ô", "o",
+	"õ", "o", "ú", "u", "ü", "u")
+
+func foldAccents(s string) string { return accentFolder.Replace(strings.ToLower(s)) }
 
 // unlabelBrazil is the senses of a word filed under its Brazilian spelling, given to its European spelling: their
 // Brazil label named the spelling, not the word (fato "(Brazil) fact" is facto "fact").
