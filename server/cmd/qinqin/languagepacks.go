@@ -290,6 +290,15 @@ func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
 			c.Meanings = append(c.Meanings, g)
 		}
 	}
+	// A first-start seed that stopped partway resumes with the stored choice
+	// at the next start: its languages stay in it.
+	if marker, err := packs.SeedMarker(ctx, f.db); err != nil {
+		return err
+	} else if marker == packs.SeedRunning && ok {
+		c.Languages = append(c.Languages, stored.Languages...)
+		c.Meanings = append(c.Meanings, stored.Meanings...)
+		c = c.Normal()
+	}
 	sort.Strings(c.Languages)
 	sort.Strings(c.Meanings)
 	return packs.SaveSeedChoice(ctx, f.db, c)
