@@ -295,15 +295,15 @@ func TestLookupErrors(t *testing.T) {
 		{"empty text", lookupPath("ja", "", "0"), http.StatusBadRequest},
 		{"missing offset", "/api/lookup?lang=ja&text=%E3%81%97%E3%81%9F", http.StatusBadRequest},
 		{"non-integer offset", lookupPath("ja", "した", "x"), http.StatusBadRequest},
-		{"text too long", lookupPath("ja", strings.Repeat("あ", 65), "0"), http.StatusRequestEntityTooLarge},
+		{"text too long", lookupPath("ja", strings.Repeat("あ", 201), "0"), http.StatusRequestEntityTooLarge},
 	}
 	for _, c := range cases {
 		if status, body := lookupRaw(t, tsURL, c.path); status != c.want {
 			t.Errorf("%s: status = %d, want %d (%s)", c.name, status, c.want, body)
 		}
 	}
-	if status, _ := lookupRaw(t, tsURL, lookupPath("ja", strings.Repeat("あ", 64), "0")); status != http.StatusOK {
-		t.Errorf("64 code points: status = %d, want 200", status)
+	if status, _ := lookupRaw(t, tsURL, lookupPath("ja", strings.Repeat("あ", 200), "0")); status != http.StatusOK {
+		t.Errorf("200 code points: status = %d, want 200", status)
 	}
 }
 

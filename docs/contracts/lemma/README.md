@@ -187,6 +187,25 @@ German is the first, with the `de-lemma` table). Han, kana and Hangul keep the p
   `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
   case, capitalised, each with its deinflections): no work goes to its prefixes.
 
+## Separable verbs
+
+In a German main clause a separable verb leaves its particle at the end of the clause: "Er **steht** um sieben
+**auf**" is `aufstehen`, "Ich **mache** die Tür **zu**" is `zumachen` (`server/internal/lookup/separable.go`).
+
+- **The particles**: a profile's `separableParticles` (`languages/profiles.json`; German only, empty elsewhere).
+- **The clause**: in word mode a lookup of such a language sends the clause around the word, not the word alone
+  (`lookupWindow.ts`, at most **200** code points, `LOOKUP_CLAUSE`; a longer clause sends the word). The clause ends at
+  sentence or clause punctuation, a bracket, a quotation mark, a line break or a joining conjunction (`und`, `oder`,
+  `aber`, `dass`, `weil`, `wenn`, ...), and is read at most **16** words (`MaxClauseWords`) on each side of the word.
+- **A verb**: when the clause's last word is a particle, a lookup of a lower-case word before it also looks up the
+  particle written before the word (`steht` → `aufsteht`, a form of `aufstehen`) and before each verb the word
+  deinflects to; a result whose headword starts with the particle counts.
+- **The particle**: a lookup of the clause's last word, when it is a particle, tries the clause's first **8** words
+  (`maxSeparableVerbs`) in order the same way, and answers with the first that makes a verb.
+- **The answer**: those results come first, matched on the word looked up, with the reason `separable verb` after the
+  verb's own reasons; the plain results follow. A capitalised word that does not start the clause (a noun) is not read
+  as a verb, and a capitalised headword (the noun `Aufstand`) is never the answer.
+
 ## Ranking keys and the boundary rule
 
 Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **parts last** (#741: an

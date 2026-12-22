@@ -5,6 +5,14 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## German separable verbs: the clause in a lookup (contract 257)
+
+- **`separableParticles`** (`languages/profiles.json`): the particles a separable verb of the language leaves at the
+  end of a main clause; German's list, empty for every other language.
+- **`GET /api/lookup`** in word mode for such a language: the client sends the clause around the word (at most 200 code
+  points, `LOOKUP_CLAUSE`; a longer clause sends the word), and the server's text limit is 200 code points (was 64).
+  When the clause ends in a particle, the answer starts with the verb written with it, reason `separable verb`
+  (`lemma/README.md`, "Separable verbs").
 ## Older Russian spellings in the Reader (contract 257)
 
 - **`languages/profiles.json`: `ru` `folding` gains `pre1918`**: a Russian word no entry matches whole is looked up by

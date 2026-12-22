@@ -169,7 +169,9 @@ func toLookupResult(r lookup.Result, labels senseLabels) lookupResult {
 // outside the text is not an error: it finds nothing. At a Latin, Greek or
 // Cyrillic letter outside Chinese and Japanese the whole word around the
 // offset is read (the part of a compound holding it; lemma/README.md,
-// "Alphabetic languages").
+// "Alphabetic languages"); in a language with separable verbs (German) the
+// text is the clause around the word, and a clause ending in a particle
+// also finds the verb written with it ("Separable verbs").
 func (s *dictAPI) handleLookup(w http.ResponseWriter, r *http.Request) {
 	if !s.allowLookup(w, r) {
 		return
