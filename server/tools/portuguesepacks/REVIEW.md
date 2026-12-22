@@ -374,3 +374,30 @@ metrô to metro "underground" only (it lands on metre: an override cannot addres
 regional and archaic German table words (Schickermoos, Matte, Orlog, Deern, auserkiesen), the rude filter only for
 vulgär, derb and Schimpfwort, the gender and impersonal-verb drops, the D7 hold on BR entries, a form's frequency rank
 on its lemma.
+
+## #799: register labels and region warnings (2026-12-22)
+
+**Agent reviews only; `humanReviewed` stays false.** Material: the meaning packs of the second real build
+(51033609052): every word in the subtitle Top 15,000 with a region-marked rude label or an unlabelled coarse English or
+German word, plus the words the issue and the teachers named (rapariga, bicha, broche, paneleiro, cu, merda, porra,
+gajo/gaja, pica, veado, camisola, durex, puto …). Two native European Portuguese teacher agents (Lisbon; Porto, with
+years of Brazilian learners), two rounds each, and an adjudicator. The owner's rules were fixed: rude meanings stay,
+labelled, never first; common slang is a normal meaning. Result: `gloss-overrides.tsv`, 87 lines, read by the build
+(`--gloss-overrides`; a line that finds no gloss is listed in REPORT.md).
+
+- **Unlabelled vulgar meanings now labelled**, so they are folded and never first: cu (its "buttocks; arse" came
+  first), merda (every English and German line), foder (senses 2–4; "to sexually penetrate" came first), fodido, puta
+  (noun; German Schlampe, Fotze), leite (semen), picha, periquito, punheta, tesão, desistir, bimbar, caneco, rosca,
+  banana, rata (German "derb" alone does not fold), vagabunda, cadela, galdéria, polaca and bicha "prostitute", veado
+  (the slur), larilas, viado "bro" (else the first visible meaning of a slur), moleque "pickaninny".
+- **Region warnings on neutral meanings**, as plain text after " — " (never a rude label note, which would fold the
+  neutral meaning): rapariga (girl; rude in Brazil, say moça), broche (brooch; vulgar in Portugal, say pregadeira),
+  bicha (queue; a slur in Brazil, say fila), veado (deer), pica (jab, energy), polaca, puto (kid, son), gozar, paneleiro
+  (the rare craft meaning), rabo (the everyday word in Portugal), camisola and durex (false friends).
+- **English coarser than the Portuguese:** bichano ("pussycat, kitty"), teto ("teat"), ejacular, caca ("(childish)
+  poo"), gaja ("bitch" dropped; common slang keeps its place), transar (and German "tun", which was wrong), pila
+  ("colloquial", the everyday word in Portugal).
+- **Ruled by the adjudicator:** porra (interjection) keeps "fuck; crap" beside "damn!, bloody hell!", marked; the
+  bicha adjective's "often derogatory" (which cancels the mark) becomes "usually derogatory"; mouro's north–south
+  banter becomes "teasing, sometimes derogatory"; one gozar warning, on "to enjoy oneself". Left out: negada "(often
+  derogatory)", not certain enough of current Brazilian usage (a second look later).

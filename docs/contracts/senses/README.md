@@ -50,7 +50,7 @@ German lexicographers and an adjudicator (`REVIEW.md`).
    describes the word after it, not the headword, and is no label. A label note is read in items (split at commas and
    semicolons) and words (runs of letters and marks, lower case). A word that starts with one of the fixture's
    `labelWords.slur` (slur, ethnophaulism, homophob-, racist, diskriminierend, rassistisch) names `slur`; of
-   `labelWords.vulg` (vulgar, expletive, obscen-, vulgär, obszön, ordinär) `vulg`; of `labelWords.derog` (derog-,
+   `labelWords.vulg` (vulg-: vulgar, vulgär and HanDeDict's "(vulg)", #799; expletive, obscen-, obszön, ordinär) `vulg`; of `labelWords.derog` (derog-,
    pejorativ-, offensive, disparag-, contemptu-, insult-, abwertend, beleidigend, abschätzig, verächtlich,
    Schimpfwort) `derog`; `labelWords.notLabels` (vulgaris, vulgare: "chard (Beta vulgaris)") name nothing. A named
    label **does not count** when, in its item, a word before it is one of `labelWords.negations` (not, non, nicht,
@@ -61,11 +61,20 @@ German lexicographers and an adjudicator (`REVIEW.md`).
    `labelWords.diminutives` or the gloss's text starts with one ("(pejorative, diminutive) little house",
    "diminutive of дом"): a diminutive "pejorative" is a form, not an insult.
 3. **Explicit words**, only when no tag mark, no named label (counted or not) and no euphemism (a JMdict `euph` tag, a
-   label note with a word of `labelWords.euphemisms`: euphemis-, verhüllend) is there: the gloss contains one of the
-   `explicitWords` as a whole word (ASCII word boundaries, ignoring case; "Dickens" is not "dick") or one of the
-   `vulgarCharacters` (肏 屄 屌) → `vulg`. They catch the lines CC-CEDICT leaves unmarked: 黄色 "vulgar; lewd;
-   pornographic", 鸟 diǎo "penis", 烟花 "prostitute", 草 cào "variant of 肏[cao4]". A label decides over them:
-   "(Brazil, derogatory) prostitute" is `derog`.
+   label note with a word of `labelWords.euphemisms`: euphemis-, verhüllend) is there: the gloss contains one of its
+   language's `explicitWords` as a whole word (ASCII word boundaries, ignoring case; "Dickens" is not "dick") or one of
+   the `vulgarCharacters` (肏 屄 屌) → `vulg`. They catch the lines CC-CEDICT and HanDeDict leave unmarked: 黄色
+   "vulgar; lewd; pornographic", 鸟 diǎo "penis", 烟花 "prostitute", 草 cào "variant of 肏[cao4]". A label decides over
+   them: "(Brazil, derogatory) prostitute" is `derog`. Since #799 the lists go **by the gloss language** (a sense's
+   `glossLanguage`, absent reading as `en`; `en` and `de`, a gloss in another language has none: German "dick" is
+   "thick", HanDeDict 萃 and JMdict-de 太い) and come in two parts: `always` (fuck, cunt, Fotze, Nutte …: a gloss with
+   one names a vulgar word in any dictionary) and `topic` (penis, prostitute, Prostituierte, Porno …: words naming the
+   topic in a neutral register), which read only a sense **without** the tag `labelled`. The importer tags every sense
+   of a dictionary whose manifest says `rudeLabels` (the Wiktionary meaning packs, which label their rude senses
+   themselves) `labelled`: pénis "penis", prostituta "prostitute" and prepúcio are neutral there. A client shows the
+   tag nowhere as a chip. The German lists were settled by two native-German lexicographer agents and an adjudicator
+   (`REVIEW.md`, #799); Penis, Vagina, Hoden and the masturbation words are no German explicit words, since HanDeDict
+   glosses its neutral anatomical words with them (陰莖, 陰道, 睾丸, 手淫).
 
 The fixture's `glossMarks` is the **label audit**: every kind of label note in the shipped CC-CEDICT and in the
 Wiktionary meaning packs (#783, #779), and the reviewers' cases, each with the mark it gives (null for none).

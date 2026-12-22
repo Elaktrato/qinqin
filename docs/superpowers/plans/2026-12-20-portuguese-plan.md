@@ -859,7 +859,7 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
 - **P9.4 The drills never ask an entry of Brazil, of a pre-1990 spelling or of another spelling** (`variety`,
   `spelling`), nor a name. The skip lists are the drill data's (`nouns`, `genders`, `plurals`, `verb-forms`), chosen
   from pt-words' 3,000 most frequent forms (P13's frequency list) and reviewed by the teachers.
-- **P9.5 Contract 250** (develop was at 249): the registry, the rules, the notebook groups and Portuguese's
+- **P9.5 Contract 251** (develop was at 250): the registry, the rules, the notebook groups and Portuguese's
   `grammarDrills`.
 
 ## 9. Owner answers (2026-12-20)

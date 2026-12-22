@@ -631,3 +631,21 @@ their reasons; changed ones end in "(#799 merge with #726)". **Agent decisions o
   журна́л "magazine; periodical; journal (scholarly); logbook; register (e.g. class register)".
 - The file: 1,199 lines, all applied to the real export ("finding nothing: 0"); no labelled meaning first; no " ; "
   inside a gloss. **Blocking left: none.**
+
+## мат word families in the ru-frequency stoplist (#799, 2026-12-22)
+
+The #789 adjudicator asked for whole мат word families in `frequency-stoplist.tsv`, not single entries, so a мат word
+cannot enter a deck when the counts move. The stoplist gained `family:` lines (a regular expression over the written
+form in lower case, ё as е; whole lemmas) and `keep:` lines (words that only look like one). Seven families: хуй, пизда,
+блядь, ебать (only at the start or after a prefix, so небо, тебе, учебник, хлеб, ребёнок stay), мудак/мудила/мудо (not
+мудрый), манда/мандавошка (not мандарин, мандат), залупа. Checked by hand against the whole `ru-words` and
+`ru-words-wiktionary` of the 2026-12-22 build (run 51054792157): 205 written forms match; nine are kept (себе,
+себестоимость, себуано, втихую, всухую, бляшка, бляха, бляха-муха, блямба); the other 196 are all мат. The adjudicator's
+other examples (рубля, корабля, оскорблять, страхуй, команда, Херсон, хлеб, ребёнок, мудрый) match no family; хрен and
+хер are not stopped (coarse, not мат). No word of today's Top 2000 changes: its мат words were already stopped one by
+one; мудак (2994), ёбаный (3138) and пиздец (4774) were the nearest.
+
+Words shown with no meaning: of the 196, one (блядоход) has no English meaning and 183 have no German one; a German
+learner then sees the English meanings, labelled, where an English pack is installed. German meanings for them are not
+written here.
+

@@ -90,11 +90,16 @@ type Manifest struct {
 	// GlossLanguage is the language of a dictionary's meanings or of a
 	// sentences pack's translations ("" = en).
 	GlossLanguage string `json:"glossLanguage,omitempty"`
-	License       string `json:"license"`
-	Attribution   string `json:"attribution"`
-	Notice        string `json:"notice"`
-	Format        string `json:"format"`
-	Files         []File `json:"files,omitempty"`
+	// RudeLabels says a dictionary labels its vulgar, derogatory and slur
+	// senses itself (the Wiktionary packs): the importer tags its senses
+	// lexicon.TagLabelled, and topic words such as "penis" no longer mark
+	// them vulgar (#799, docs/contracts/senses). Dictionaries only.
+	RudeLabels  bool   `json:"rudeLabels,omitempty"`
+	License     string `json:"license"`
+	Attribution string `json:"attribution"`
+	Notice      string `json:"notice"`
+	Format      string `json:"format"`
+	Files       []File `json:"files,omitempty"`
 }
 
 // Validate reports whether m is a complete manifest: the identity,
@@ -130,6 +135,9 @@ func (m Manifest) Validate() error {
 	}
 	if err := m.validateGlossLanguage(); err != nil {
 		return err
+	}
+	if m.RudeLabels && m.Type != TypeDictionary {
+		return fmt.Errorf("manifest: rudeLabels is for %s packs only", TypeDictionary)
 	}
 	if m.Type == TypeSpeech {
 		if err := m.validateSpeech(); err != nil {

@@ -21,9 +21,13 @@ export {
 export type SenseClass = 'short' | 'everyday' | 'minor' | 'sensitive';
 export type SenseMark = RudeMark | 'sl';
 
-/** One sense as a dictionary gives it; tags and glosses, and the dictionary it comes from (absent: one dictionary). */
+/**
+ * One sense as a dictionary gives it; tags and glosses, the dictionary it comes from (absent: one dictionary) and the
+ * language of its glosses (absent: English).
+ */
 export interface SenseLike {
 	dictionaryId?: number;
+	glossLanguage?: string;
 	tags?: readonly string[];
 	glosses: readonly string[];
 }
@@ -38,32 +42,62 @@ export interface SenseUnit {
 	glosses: string[];
 }
 
-/** Whole words (any case) that mark a gloss vulgar where the dictionary left it unmarked. */
-export const EXPLICIT_WORDS = [
-	'fuck',
-	'fucking',
-	'fucked',
-	'fucker',
-	'cunt',
-	'dick',
-	'penis',
-	'vagina',
-	'testicles',
-	'prostitute',
-	'prostitutes',
-	'prostitution',
-	'whore',
-	'whores',
-	'slut',
-	'sluts',
-	'porn',
-	'porno',
-	'pornographic',
-	'pornography',
-	'lewd',
-	'masturbate',
-	'masturbation'
-] as const;
+/**
+ * Whole words (any case) that mark a gloss vulgar where the dictionary left it unmarked, by the gloss language (a
+ * sense's glossLanguage; absent reads as English; another language has none, #799: German "dick" is "thick"): `always`
+ * for every dictionary, `topic` (words naming a topic, not a register) only for a dictionary that does not label its
+ * rude senses itself (no `labelled` tag: pénis, prostituta are neutral in the Wiktionary packs).
+ */
+export const EXPLICIT_WORDS: Readonly<Record<string, { always: readonly string[]; topic: readonly string[] }>> = {
+	en: {
+		always: ['fuck', 'fucking', 'fucked', 'fucker', 'cunt', 'dick', 'whore', 'whores', 'slut', 'sluts'],
+		topic: [
+			'penis',
+			'vagina',
+			'testicles',
+			'prostitute',
+			'prostitutes',
+			'prostitution',
+			'porn',
+			'porno',
+			'pornographic',
+			'pornography',
+			'lewd',
+			'masturbate',
+			'masturbation'
+		]
+	},
+	de: {
+		always: [
+			'ficken',
+			'fickt',
+			'fickte',
+			'gefickt',
+			'Fotze',
+			'Fotzen',
+			'Möse',
+			'Wichser',
+			'Nutte',
+			'Nutten',
+			'Schlampe',
+			'Schlampen',
+			'Hurensohn',
+			'Schwuchtel'
+		],
+		topic: [
+			'Prostituierte',
+			'Prostituierter',
+			'Hure',
+			'Huren',
+			'Porno',
+			'Pornos',
+			'pornografisch',
+			'pornographisch',
+			'Pornografie',
+			'Pornographie'
+		]
+	}
+};
 
 /** Characters that mark a gloss vulgar wherever they appear (草 cào "variant of 肏"). */
 export const VULGAR_CHARACTERS = ['肏', '屄', '屌'] as const;
@@ -102,6 +136,9 @@ export const TAG_READING = 'reading:';
 /** The sense tag of a short sense (#373, a glosses-json dictionary's line): the one gloss of a list, in its place in the dictionary order (#503); never a chip. */
 export const TAG_SHORT = 'short';
 
+/** The sense tag of a dictionary that labels its rude senses itself (a manifest's rudeLabels, #799): only the `always` explicit words read it; never a chip. */
+export const TAG_LABELLED = 'labelled';
+
 /** The sense tag prefix naming an opposite of the sense ("ant:暑い", a JMdict <ant>; #276): shown in the word map, never as a chip. */
 export const TAG_ANTONYM = 'ant:';
 
@@ -127,7 +164,21 @@ function ofReading(sense: SenseLike, key: string): boolean {
 	return readings.length === 0 || readings.some((t) => readingKey(t.slice(TAG_READING.length)) === key);
 }
 
-const EXPLICIT = new RegExp(`\\b(?:${EXPLICIT_WORDS.join('|')})\\b`, 'i');
+// ASCII word boundaries, as the server's Go regexp: \b in a non-unicode JavaScript RegExp is ASCII too.
+const wordsRegExp = (words: readonly string[]) => new RegExp(`\\b(?:${words.join('|')})\\b`, 'i');
+const EXPLICIT = new Map(
+	Object.entries(EXPLICIT_WORDS).map(([lang, l]) => [
+		lang,
+		{ always: wordsRegExp(l.always), all: wordsRegExp([...l.always, ...l.topic]) }
+	])
+);
+
+/** explicit: the gloss has an explicit word of its language's list (topic words only for an unlabelled dictionary). */
+function explicit(sense: SenseLike, gloss: string): boolean {
+	const res = EXPLICIT.get(sense.glossLanguage || 'en');
+	if (res === undefined) return false;
+	return ((sense.tags ?? []).includes(TAG_LABELLED) ? res.always : res.all).test(gloss);
+}
 
 /** JMdict sense tags that mark every gloss of their sense rude; SLANG_TAGS label a sense slang, in place (#789). */
 const TAG_MARKS: Record<string, RudeMark> = { vulg: 'vulg', derog: 'derog' };
@@ -152,7 +203,7 @@ export function glossRudeMark(sense: SenseLike, gloss: string): RudeMark | null 
 	const labels = noteLabels(gloss);
 	mark = strongerRude(mark, labels.mark);
 	if (mark !== null || labels.named || labels.euphemism || tags.some((t) => EUPH_TAGS.includes(t))) return mark;
-	return EXPLICIT.test(gloss) || VULGAR_CHARACTERS.some((c) => gloss.includes(c)) ? 'vulg' : null;
+	return explicit(sense, gloss) || VULGAR_CHARACTERS.some((c) => gloss.includes(c)) ? 'vulg' : null;
 }
 
 /**

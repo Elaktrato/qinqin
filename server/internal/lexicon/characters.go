@@ -340,7 +340,7 @@ func firstMeaning(lists string) (string, error) {
 			if g == "" {
 				continue
 			}
-			if !isMetaGloss(g) && glossMark(g, nil) == "" {
+			if !isMetaGloss(g) && glossMark(g, Sense{}) == "" {
 				return g, nil
 			}
 			if first == "" {

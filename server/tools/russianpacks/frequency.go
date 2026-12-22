@@ -21,6 +21,7 @@ import (
 	"maps"
 	"os"
 	"path/filepath"
+	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -266,16 +267,38 @@ func yoVariants(form string) []string {
 // writes it: subtitle junk, or a form written with е that is a word of its
 // own ru-words lacks, so that it does not count for its ё spelling: чем is
 // not чём), each with its reason.
+//
+// "family:" lines (#799) name a мат word family by a regular expression over
+// the written form in lower case with ё as е: every word it matches takes no
+// count, whole lemmas only, unless a "keep:" line names the word's written
+// form (рубля, себе, команда: words that only look like one).
 type stoplist struct {
 	keys, written, forms map[string]string // entry -> reason
 	matched              map[string]bool
+	families             []family
+	keep                 map[string]string // written form (ё as е) -> reason
 }
 
-// listPrefix marks a stoplist line that names a listed form.
-const listPrefix = "list:"
+// family is a "family:" line of the stoplist.
+type family struct {
+	re  *regexp.Regexp
+	src string
+}
+
+// listPrefix marks a stoplist line that names a listed form; familyPrefix
+// and keepPrefix a мат family and a word it never stops.
+const (
+	listPrefix   = "list:"
+	familyPrefix = "family:"
+	keepPrefix   = "keep:"
+)
+
+// yoFold is a written form in lower case with ё as е, as the families read it.
+func yoFold(w string) string { return strings.ReplaceAll(strings.ToLower(w), "ё", "е") }
 
 func readStoplist(path string) (stoplist, error) {
-	s := stoplist{keys: map[string]string{}, written: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{}}
+	s := stoplist{keys: map[string]string{}, written: map[string]string{}, forms: map[string]string{}, matched: map[string]bool{},
+		keep: map[string]string{}}
 	if path == "" {
 		return s, nil
 	}
@@ -298,7 +321,17 @@ func readStoplist(path string) (stoplist, error) {
 		}
 		entry := cols[0]
 		m := s.written
+		if src, ok := strings.CutPrefix(entry, familyPrefix); ok {
+			re, err := regexp.Compile(src)
+			if err != nil {
+				return s, fmt.Errorf("%s:%d: %v", path, n, err)
+			}
+			s.families = append(s.families, family{re: re, src: src})
+			continue
+		}
 		switch {
+		case strings.HasPrefix(entry, keepPrefix):
+			m, entry = s.keep, yoFold(strings.TrimPrefix(entry, keepPrefix))
 		case strings.HasPrefix(entry, listPrefix):
 			m, entry = s.forms, strings.TrimPrefix(entry, listPrefix)
 		case strings.Contains(entry, "|"):
@@ -321,6 +354,17 @@ func (s stoplist) stops(l lemma) bool {
 	if _, ok := s.written[l.written]; ok {
 		s.matched[l.written] = true
 		return true
+	}
+	w := yoFold(l.written)
+	if _, ok := s.keep[w]; ok {
+		s.matched[keepPrefix+w] = true
+		return false
+	}
+	for _, f := range s.families {
+		if f.re.MatchString(w) {
+			s.matched[familyPrefix+f.src] = true
+			return true
+		}
 	}
 	return false
 }
@@ -615,6 +659,16 @@ func frequencyReport(c freqConfig, pin listPin, ix *lemmaIndex, stop stoplist, s
 	for _, e := range slices.Sorted(maps.Keys(stop.written)) {
 		if !stop.matched[e] {
 			unused = append(unused, e)
+		}
+	}
+	for _, e := range slices.Sorted(maps.Keys(stop.keep)) {
+		if !stop.matched[keepPrefix+e] {
+			unused = append(unused, keepPrefix+e)
+		}
+	}
+	for _, f := range stop.families {
+		if !stop.matched[familyPrefix+f.src] {
+			unused = append(unused, familyPrefix+f.src)
 		}
 	}
 	listed := map[string]bool{}

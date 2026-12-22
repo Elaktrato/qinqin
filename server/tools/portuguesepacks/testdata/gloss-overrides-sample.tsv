@@ -1,0 +1,5 @@
+# The sample build's gloss overrides (#799): one en line, one de line, one that finds no gloss.
+lang	key	gloss	new	reason
+en	dar|verb	(transitive with em) to hit; to strike	(transitive with em) to hit, to strike — test line	test
+de	ir|verb	gehen	gehen (test)	test
+en	cão|noun	cat	dog (test)	test: finds no gloss
