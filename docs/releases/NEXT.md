@@ -23,11 +23,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **Russian needs its data packs (#705).** The Russian course, grammar lessons, theme decks, Starter words, Cyrillic
+  trainer and fonts come with the server, but the words they use (`ru-words` and its meaning packs), the form index
+  the Reader looks words up through (`ru-forms`), the frequency list and levels behind the ready-made decks and the
+  example sentences are remote packs. They arrive with `make data` and the image once their zips are published on a
+  `data-*` pre-release and pinned; until then a Russian workspace has its letters and grammar but no words
+  ([Data and licences › Russian](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#russian)).
 - **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
   re-import one whose meanings are in another language to get its meaning language.
 
 ## Changed
 
+- **Russian from the alphabet (#705, #729).** A Russian workspace now goes the whole way: learn the letters in
+  Scripts, follow the course from "Before the words" to about B1, read with stress marks and inflected-word lookups in
+  the Reader, and study the words in decks, with English or German meanings.
+  [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-russian-from-the-alphabet)
+  walks through it; the entries below say what each part does. An end-to-end test now goes through this path.
 - **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
   words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
   (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the

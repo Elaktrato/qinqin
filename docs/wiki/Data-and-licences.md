@@ -301,6 +301,24 @@ Without `--enwiktionary` and `--dewiktionary` it builds the three OpenRussian pa
 `REPORT-forms.md` before pinning: the OpenCorpora section quotes the licence statement it read and says when
 OpenCorpora was left out.
 
+**What comes with the server.** The Russian content written or chosen for qinqin is committed and installed with the
+other bundled packs, each reviewed by agents acting as native Russian teachers (not yet by a person, `humanReviewed`
+false, notes in the `REVIEW.md` beside it): the course `ru-course` ([Courses](Courses), CC BY 4.0), the grammar
+lessons `ru-grammar` and `ru-grammar-de` and the theme decks `ru-decks` (the table above), the 150 Starter words
+(`server/internal/starter/sets/starter-ru.json`), the drills' pairs and frames (`docs/sources.md`, "Practice: the
+Russian grammar drills") and the Cyrillic trainer's letters, words and reading rules
+(`apps/web/src/lib/features/scripts/data/cyrillic.json`, CC BY 4.0, [Scripts](Scripts-trainer#data-and-licence)).
+Russian text is set in three committed font packs under the SIL Open Font License 1.1, the authors' files compressed
+to WOFF2 with nothing else changed: PT Sans (`pt-sans`, study text), PT Serif (`pt-serif`, the Reader's Serif and the
+trainer's italics) and Marck Script (`marck-script`, the trainer's handwritten letters) (`docs/sources.md`, "Cyrillic
+fonts"). The words all of these use come from the remote packs above.
+
+**Publishing.** The remote Russian packs (`ru-words`, `ru-words-wiktionary`, `ru-forms`, `ru-frequency`, `ru-levels`,
+the four meaning packs and the two sentence packs) reach a server only once their zips are uploaded to a `data-*`
+pre-release and their lines are committed to `plugins/data/remote-packs.tsv`; until then `make data` and the image
+fetch none of them, and an administrator who wants Russian builds them with the workflow or the commands above and
+installs them (an upload in Server admin → Packs, or `qinqin seed --packs <folder>`).
+
 ## Portuguese
 
 European Portuguese (Portugal) is a study language with English or German meanings (#732), with the same rules as

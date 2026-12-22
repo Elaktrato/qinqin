@@ -1,11 +1,11 @@
 // Screenshot baselines of the Russian course (#725, Russian plan R16): the course page with the start section "Before
-// the words", a note of the start section whose examples carry their stress marks (unstressed о), and the first unit's
-// reading text drawn with its stress, in qinqin Day and Night at phone and desktop width in English, and in Day at
-// phone width with a German and a Japanese interface (the browser's language, which a fresh account follows). The
-// server holds the bundled ru-course and ru-grammar(-de), filled from two small fixture packs
-// (e2e/fixtures/russian-course: seven words and a level list the course is pointed at), and the committed Cyrillic
-// sans (pt-sans). Compared with e2e/screenshots/baselines/<theme>/ru-course-<screen>[.<lang>].<width>.png.
-// Deterministic as baselines.spec.ts.
+// the words", a note of the start section whose examples carry their stress marks (unstressed о), a letters unit's
+// script lesson with its link to the Cyrillic trainer (#729), and the first unit's reading text drawn with its stress,
+// in qinqin Day and Night at phone and desktop width in English, and in Day at phone width with a German and a
+// Japanese interface (the browser's language, which a fresh account follows). The server holds the bundled ru-course
+// and ru-grammar(-de), filled from two small fixture packs (e2e/fixtures/russian-course: seven words and a level list
+// the course is pointed at), and the committed Cyrillic sans (pt-sans). Compared with
+// e2e/screenshots/baselines/<theme>/ru-course-<screen>[.<lang>].<width>.png. Deterministic as baselines.spec.ts.
 
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -47,7 +47,7 @@ const test = base.extend<object, { server: RunningServer }>({
 });
 
 type Lang = 'en' | 'de' | 'ja';
-type Screen = 'roadmap' | 'note' | 'reading';
+type Screen = 'roadmap' | 'note' | 'script' | 'reading';
 
 let at = 0;
 /** A course event a minute apart, before the page's clock. */
@@ -115,7 +115,12 @@ async function shoot(
 		const cont = text['courses.roadmap.continue'].replace('{lesson}', text['courses.lesson.reading'] ?? '');
 		await expect(page.getByRole('link', { name: cont }).first()).toBeVisible();
 	} else {
-		if (screen === 'note') {
+		if (screen === 'script') {
+			// A letters unit's script lesson: the link to the Cyrillic trainer (#729).
+			await page.goto(`/courses/play/${COURSE}/ru-start-letters-1/script`);
+			await startLesson(page, text);
+			await expect(page.locator('.links a[href^="/scripts"]')).toBeVisible();
+		} else if (screen === 'note') {
 			await page.goto(`/courses/play/${COURSE}/ru-start-stress/note-reduction`);
 			await startLesson(page, text);
 			// вода́, молоко́, хорошо́ …: each example draws its stress over the word.
@@ -134,7 +139,7 @@ async function shoot(
 	await expect(page).toHaveScreenshot([t.id, file]);
 }
 
-const SCREENS: Screen[] = ['roadmap', 'note', 'reading'];
+const SCREENS: Screen[] = ['roadmap', 'note', 'script', 'reading'];
 
 for (const width of Object.keys(WIDTHS) as Width[]) {
 	test.describe(width, () => {
