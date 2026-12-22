@@ -38,7 +38,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/upstream"
-          curl -fsSL --retry 3 -o "$RUNNER_TEMP/upstream/JMdict.gz" http://ftp.edrdg.org/pub/Nihongo/JMdict.gz
+          curl -fsSL --retry 6 --retry-delay 20 -o "$RUNNER_TEMP/upstream/JMdict.gz" http://ftp.edrdg.org/pub/Nihongo/JMdict.gz
           ls -l "$RUNNER_TEMP/upstream/JMdict.gz"
       - name: Build jmdict-es and jmdict-de
         working-directory: server
