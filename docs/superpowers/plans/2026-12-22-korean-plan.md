@@ -2,7 +2,7 @@
 
 It plans **Korean as a full study language** (issue **#209**, part of #201): the data packs, how inflected words
 and particles are looked up, Hangul in the Scripts trainer, Hanja, levels, frequency, sentences, the course and
-the decks. It is written for **after v0.14** and builds nothing yet. Merging, tagging, publishing data releases
+the decks. It is **v0.15 work**, kept on the `feature/korean` branch and out of `develop` until v0.14 is out (owner, 2026-12-22); it builds nothing yet. Merging, tagging, publishing data releases
 and pinning stay the owner's.
 
 Read against `origin/develop` at `79f967192` (after #863). The Russian plan (`2026-12-20-russian-plan.md`) and
@@ -379,6 +379,8 @@ machine: every source is reachable from the cloud or from Actions.
     untranslated example on a card is not.
 
 ## 9. Choices only the owner can make
+
+**Owner answer (2026-12-22): all eight recommendations taken** (Q1 a, Q2 b, Q3 b, Q4 b, Q5 a, Q6 a, Q7 a, Q8 b).
 
 | # | Question | Options | Recommendation |
 |---|---|---|---|
