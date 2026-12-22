@@ -1,8 +1,7 @@
 # European Portuguese topic labels: teacher review (#747)
 
 `server/internal/topics/labels/pt.json` gives the 2,659 European Portuguese words of the batches their topics (the 49
-themes of `docs/contracts/topics/topics.json`; 2,454 so far: 204 new words are still being labelled and *trem* has
-none), so the Portuguese course can fill its units by theme. Built by
+themes of `docs/contracts/topics/topics.json`; 2,658 labels: round 2 left *trem* without a topic), so the Portuguese course can fill its units by theme. Built by
 `node scripts/build-topic-labels.mjs` from the batches in this folder; the agent step is `scripts/topic-agents.mjs`
 (`plan pt` / `run pt <stage>` with `--pt <portuguesepacks build>` and `--cache <dir>`), the coverage report
 `node scripts/topic-coverage.mjs --pt <portuguesepacks build>`. CC BY-SA 4.0 (keyed to English Wiktionary's Portuguese
@@ -107,13 +106,33 @@ words; *nave* went to ≈ B2 but keeps its picture and its label), and `plan pt`
 *soldado*, *inteiro*, *secreto*, *bomba*, …). The round-1 counts above are those of the 2,655 words of the first build;
 2,454 of them keep their label.
 
-_Open: the 204 new words go through the same stages (suggest, a, b, c) and round 2; until then they have no label._
+## The new words of #873 (2026-12-22)
+
+The 204 words of batches 19 and 20 went through the stages of round 1 (`pt-labeller`, `pt-teacher-1`, `pt-teacher-2`,
+`pt-adjudicator`; their prompts apart from round 1's, the answers read back unchanged). Teacher 1 changed 28, teacher 2
+changed 22; the adjudicator decided the 19 words where they differed (13 batch 19, 6 batch 20).
+
+- **Outcome:** 170 confirmed by both (0.95), 15 changed the same way by both (0.90), 19 adjudicated to one teacher's
+  version (0.80: 13 teacher 1's, 6 teacher 2's), none to the adjudicator's own.
+- **Changes, by kind:** loose associations dropped (*fundo* adjective: qualities, not position; *rainha*, *virgem*,
+  *pecador* not people; *passo* not body; *bico* not body; *instinto* not animals; *palácio*, *pirata* not society;
+  *conceder* not law; *coroa* without money and health); the part of speech decides (*sobretudo* adverb: function, not
+  the overcoat; *modelo* noun: not qualities; *amante* adjective first: hobbies); Brazilianisms and words of Portugal
+  (*câmbio* is currency exchange, the gearbox sense is Brazilian; *sacar* is to download, not to withdraw cash;
+  *interesse* not money, interest is *juros*; *endereço* mostly an e-mail address, the home address is *morada*;
+  *asneira*: communication, *dizer asneiras*; *desastre* also the car crash: transport; *fio* also the necklace:
+  clothing); the unit a learner meets it in (*duplo*: travel, *quarto duplo*; *novidade*: communication, *Há
+  novidades?*, press news is *notícia*; *secundário*: school first; *comissário de bordo*: travel; *técnico*:
+  technology, not work; *ambiente*: nature, not weather; *glória*: culture, not feelings; *secção*: shopping).
+- **Not applied (adjudicator):** nothing of its own; each of the 19 decisions is one teacher's answer.
+
+Round 2 has not yet read these 204 words (below).
 
 ## Round 2: the whole result
 
-Both teachers (`pt-teacher-1`, `pt-teacher-2`) read all 2,655 labels of round 1, grouped by their first topic (three
-prompts each, the prompts of R13's round 2 with the teacher's role), blocking points only (a word in a clearly wrong
-unit, a plainly wrong or missing first topic), common slang counting as a normal meaning and vulgar or rare meanings
+Both teachers (`pt-teacher-1`, `pt-teacher-2`) read all 2,655 labels of round 1 (before the new words of #873),
+grouped by their first topic (three prompts each, the prompts of R13's round 2 with the teacher's role), blocking
+points only (a word in a clearly wrong unit, a plainly wrong or missing first topic), common slang counting as a normal meaning and vulgar or rare meanings
 choosing no topic (plan ruling P13.8: a point both name is applied, one only one names goes to the adjudicator).
 
 - **Named by both** (25 words): the forms and false lemmas of the old levels, no topic (*jack*, *henry*, *paul*,
@@ -127,12 +146,12 @@ choosing no topic (plan ruling P13.8: a point both name is applied, one only one
 - **Applied:** *trem* has no topic (the batch's `round2` entry; `buildLabels` leaves a word with no round-2 topic out,
   and `topic-coverage.test.mjs` names it).
 
-_Open: round 2 on the 204 new words once their labels are decided._
+_Open: round 2 on the 204 new words of #873 (their labels are decided above; round 2 reads them for blocking points)._
 
 ## Coverage
 
-`node scripts/topic-coverage.mjs --pt <build>` on the build above: ≈ A1 502/502, ≈ A2 763/763 (100 %), ≈ B1
-1,107/1,300 (85.2 %; the 193 new ≈ B1 words are open, above) rows have a topic, each row counted through the entry it resolves to, as the course fill reads the labels
+`node scripts/topic-coverage.mjs --pt <build>` on the build above: ≈ A1 502/502, ≈ A2 763/763, ≈ B1
+1,300/1,300 (100 %; 2,565/2,565 in all) rows have a topic, each row counted through the entry it resolves to, as the course fill reads the labels
 (`TopicsForKey`). `scripts/topic-coverage.test.mjs` checks in CI that every word of the batches has a label keyed to
 its `pt-words` entry (`pt-levels` is not in git, so the per-level floor runs only where a build is at hand).
 
