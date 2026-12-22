@@ -63,7 +63,7 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below). Go `drills.IDs` and the web's `DRILL_IDS`
+`case-endings` (Russian, #722), `plurals` and `verb-forms` (Portuguese, #746; `genders` too: "Grammar drills" below). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -83,8 +83,8 @@ source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tone
 
 ### Grammar drills (#722)
 
-Three web drills for a language whose profile names them (`languages/profiles.json`): `genders` where `genderAid` is
-`grammar`, `aspect-pairs` and `case-endings` where `grammarDrills` lists them (Russian). They read the learner's
+Web drills for a language whose profile names them in `grammarDrills` (`languages/profiles.json`): Russian's
+`genders`, `aspect-pairs` and `case-endings`; Portuguese's `genders`, `plurals` and `verb-forms` (#746, below). They read the learner's
 studied cards' entries (`POST /api/entries/bases`: the `stress` reading, the `grammar` and `declension` attrs,
 `inflection/`) and the language's drill data (`apps/web/src/lib/features/practice/grammarData/<language>.json`, written
 for the project, CC BY 4.0, reviewed by agents acting as native teachers): the aspect pairs and the verbs kept out of
@@ -110,6 +110,31 @@ with a problem is not used. Each answer is mode `choose`, grade 3 (right) or 1 (
   is not asked, and a case with no form left is not asked. The choices are the right forms of the six cases (the
   nominative's first), one per spelling (stress ignored), at least three, in an order fixed by the item. The candidate
   items come noun by noun in passes, each noun one case further on in the next pass. `given` is the form picked.
+
+#### Portuguese (#746)
+
+The Portuguese drills read `pt-words`' `grammar` and `conjugation` attrs (`inflection/`) and the attrs `variety` and
+`spelling`: an entry of Brazil (`BR`), of a spelling before the 1990 agreement (`pre1990`) or with a `spelling` (another
+spelling's) is never asked. Their drill data (`grammarData/pt.json`) holds the article of each gender (`articles`, `m`
+`o`, `f` `a`), one sentence frame per tense (`present`, `preterite`) and person (`1s`, `2s`, `3s`, `1p`, `3p`) with one
+gap `___`, and the skip lists `nouns` (both noun drills), `genders`, `plurals` and `verb-forms`, words matched by their
+letters in lower case, accents kept. A file with a problem is not used: the drills then have no items. Each answer is
+mode `choose`, grade 3 (right) or 1 (wrong), with `given`.
+
+- **`genders`** (item `<entryId>`): a noun whose `grammar` gives `m` or `f`; not common gender, plural-only, a name
+  (a capital letter first) or a skipped word. The choices are the articles; `given` is the gender picked (`m`, `f`).
+- **`plurals`** (item `<entryId>`): a noun with a plural whose first plural is not the singular and `s`, or whose
+  singular ends in `ão`; not plural-only, a compound (a hyphen or a space), a name or a skipped word. The first plural
+  is right. The wrong choices are built from the singular's ending, in this order: `-ão` → `-ões`, `-ães`, `-ãos`; `-m`
+  → `-ns`, `-ms`; `-il` → `-is`, `-eis`, `-ils`; another vowel and `-l` → `-is`, `-ls`, `-les`; `-r`, `-z` → `-es`,
+  `-s`; `-s`, `-x` → unchanged, `-es`; otherwise `-s`. A candidate whose letters without accents are those of a listed
+  plural or of an earlier choice is dropped; at most four choices, at least two, in an order fixed by the item. `given`
+  is the plural picked.
+- **`verb-forms`** (item `<entryId>:<tense>:<person>`): a verb with a `conjugation`, not written with a hyphen or a
+  space, not skipped; per tense whose five persons all have a form (a cell's first form without a hyphen or a space),
+  one item per person. The choices are the tense's five forms and the person's form in the other tense, each spelling
+  once (accents count: `falamos`, `falámos`), at least three, in an order fixed by the item. The candidate items come
+  verb by verb in passes, each verb one tense and person further on in the next pass. `given` is the form picked.
 
 ## Schedule (`schedule.json`)
 

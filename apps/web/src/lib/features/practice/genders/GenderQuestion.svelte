@@ -1,19 +1,20 @@
 <script lang="ts">
-	// One question of the gender drill (#722): the Russian noun with its stress and meaning, and masculine, feminine and
-	// neuter to choose from. The noun takes its gender colour only after the answer, so the colour never gives the
-	// gender away. The component stays mounted across items; a pick counts only for its own item.
+	// One question of the gender drill (#722, #746): the noun with its meaning (a Russian noun with its stress) and its
+	// language's genders to choose from: Russian's masculine, feminine and neuter by name, Portuguese's articles o and
+	// a (words of the studied language). The noun takes its gender colour only after the answer, so the colour never
+	// gives the gender away. The component stays mounted across items; a pick counts only for its own item.
 	import GenderWord from '#lib/aids/GenderWord.svelte';
 	import type { Article } from '#lib/aids/genders.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { ChoiceGrid } from '#lib/ui/index.ts';
 	import type { DrillQuestionProps } from '../types';
-	import { GENDERS, isRight, type Gender, type GenderItemData } from './items';
+	import { isRight, type Gender, type GenderItemData } from './items';
 
 	let { item, answered, onAnswer }: DrillQuestionProps = $props();
 
 	const data = $derived(item.data as GenderItemData);
-	const lang = studyLang('ru');
+	const lang = $derived(studyLang(data.language));
 	let chosen = $state<{ key: string; choice: string } | null>(null);
 	const picked = $derived(chosen !== null && chosen.key === item.key ? chosen.choice : null);
 
@@ -31,7 +32,13 @@
 		f: () => t('practice.genders.feminine'),
 		n: () => t('practice.genders.neuter')
 	};
-	const choices = $derived(GENDERS.map((value) => ({ value, label: NAME[value]() })));
+	// The articles where the drill asks them (o, a: study-language text), else the genders' names.
+	const byArticle = $derived(data.genders.every((g) => data.articles[g] !== undefined));
+	const choices = $derived(
+		data.genders.map((value) =>
+			byArticle ? { value, label: data.articles[value] ?? value, lang } : { value, label: NAME[value]() }
+		)
+	);
 </script>
 
 <div class="question">
@@ -40,15 +47,16 @@
 			text={data.written}
 			stressed={data.stressed}
 			gender={done ? SLOT[data.gender] : null}
-			language="ru"
+			language={data.language}
 		/>
 	</p>
 	{#if data.gloss}<p class="gloss">{data.gloss}</p>{/if}
-	<p class="ask">{t('practice.genders.ask')}</p>
+	<p class="ask">{byArticle ? t('practice.articles.ask') : t('practice.genders.ask')}</p>
 </div>
 <ChoiceGrid
-	label={t('practice.genders.choicesLabel')}
+	label={byArticle ? t('practice.articles.choicesLabel') : t('practice.genders.choicesLabel')}
 	{choices}
+	big={byArticle}
 	answered={done}
 	right={data.gender}
 	{picked}

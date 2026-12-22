@@ -841,6 +841,27 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
 - **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
 
+### P9 builder rulings (2026-12-22, #746)
+
+- **P9.1 The o/a drill is the `genders` drill**, not a new id: its items, rules and question read a language's genders
+  and their articles from the language's drill data (Russian: m, f, n by name; Portuguese: `articles` o, a of
+  `grammarData/pt.json`), and Portuguese's `grammarDrills` lists `genders` (P8.10). The Practice list's description
+  names o and a in a Portuguese workspace (a drill may describe itself per workspace language). Reason: one drill and
+  one schedule per noun; the choices are data of the studied language, as the pronouns.
+- **P9.2 Two new drills, `plurals` and `verb-forms`**, Portuguese's by `grammarDrills`. The plural drill asks a noun
+  whose plural is not its singular and -s, and every noun in -ão; its wrong choices are built by rule from the ending
+  (-ão: -ões, -ães, -ãos; -m: -ns, -ms; -l: -is, -s, -es …), never one that differs from a listed plural only in
+  accents. Reason: the issue's classes, and a multiple choice that asks the rule, not the spelling of an accent.
+- **P9.3 The verb-form drill asks the present and the preterite**, eu, tu, ele/ela, nós, eles/elas (vós folded, P8.6),
+  in one frame per tense and person; the choices are the tense's five forms and the person's form in the other tense
+  (falamos beside falámos, the European spelling). A cell's first form without a hyphen counts (estou, not tou); a
+  tense with a person missing is not asked (doer). ser/estar is left for later (the issue's "if time").
+- **P9.4 The drills never ask an entry of Brazil, of a pre-1990 spelling or of another spelling** (`variety`,
+  `spelling`), nor a name. The skip lists are the drill data's (`nouns`, `genders`, `plurals`, `verb-forms`), chosen
+  from pt-words' 3,000 most frequent forms (P13's frequency list) and reviewed by the teachers.
+- **P9.5 Contract 250** (develop was at 249): the registry, the rules, the notebook groups and Portuguese's
+  `grammarDrills`.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings

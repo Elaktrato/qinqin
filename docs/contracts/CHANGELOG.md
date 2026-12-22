@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 250)
+
+- **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
+  `verb-forms` (a verb's form for a person and tense in a sentence frame, item `<entryId>:<tense>:<person>`, the present
+  and the preterite, `1s` `2s` `3s` `1p` `3p`); mode `choose`, grade 3 or 1 with the extra member `given` (the form
+  picked).
+- **Portuguese's `grammarDrills`** (`languages/profiles.json`) become `genders`, `plurals`, `verb-forms`: the `genders`
+  drill asks a Portuguese noun's article, o or a (`given` `m` or `f`), from the Portuguese drill data.
+
 ## The Portuguese word page and cards: gender, IPA on cards (contract 249)
 
 - **Portuguese nouns take their gender from `grammar`** (`languages/profiles.json`: `pt` `genderAid` `grammar`, #745):

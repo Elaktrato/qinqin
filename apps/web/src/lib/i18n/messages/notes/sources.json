@@ -2,6 +2,7 @@
 	"sources.audio.aiVoice": "On the Sources page under Audio: how AI voices (#301) are made and that they are never redistributed.",
 	"sources.core.pdfjs": "Sources page, under pdf.js: what it does in the app and the licences of the parts the app ships. Keep the licence names in English.",
 	"sources.credit.grammarDrills": "Sources page, under Practice: the notice of the Russian grammar drills' own data (aspect pairs, sentence frames), credited to the project; reviewed by AI agents acting as native Russian teachers, not yet by a human.",
+	"sources.credit.grammarDrillsPt": "Sources page, under Practice: the notice of the Portuguese grammar drills' own data (sentence frames, skip lists), credited to the project; reviewed by AI agents acting as native European Portuguese teachers, not yet by a human.",
 	"sources.dictionaries.hint": "<code> wraps a command; keep it untranslated.",
 	"sources.error.glyphForms": "Error on the Sources page when the list of historical-forms packs fails to load (#312).",
 	"sources.error.origins": "Sources page: the list of character origin packs failed to load.",

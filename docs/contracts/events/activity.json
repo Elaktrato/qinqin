@@ -137,6 +137,18 @@
    "rule": {
     "feature": "practice"
    }
+  },
+  {
+   "type": "drill.plurals",
+   "rule": {
+    "feature": "practice"
+   }
+  },
+  {
+   "type": "drill.verb-forms",
+   "rule": {
+    "feature": "practice"
+   }
   }
  ],
  "cases": [

@@ -6,8 +6,9 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills), and Chinese, Japanese, German, Spanish, Korean and Russian
-with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
+[noun gender, aspect pairs and case endings](#russian-grammar-drills), Portuguese, with
+[noun gender, plurals and verb forms](#portuguese-grammar-drills), and Chinese, Japanese, German, Spanish, Korean,
+Russian and Portuguese with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
 
@@ -228,6 +229,30 @@ question is an item with its own schedule; a right answer is Good, a wrong one A
 The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY 4.0), reviewed by agents
 acting as native Russian teachers, not yet by a person; the words, their forms and meanings come from your Russian
 dictionary.
+
+## Portuguese grammar drills
+
+Three drills for a Portuguese workspace, built from the words of your cards, in European Portuguese. Each question is
+an item with its own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook). A word the dictionary marks as Brazilian, or as a spelling from before the 1990
+agreement, is never asked.
+
+- **Noun gender** asks whether a noun you study takes **o** or **a**. Nouns used with both (estudante), nouns with
+  only a plural (óculos), names, nouns whose gender goes with their meaning (capital) and a few words the dictionary
+  also lists as nouns (não, ser) are not asked. With [gender colours](Settings-tour#reading-aids) on, the answer shows
+  the noun in its gender's colour.
+- **Plurals** shows a noun you study and asks its plural among the plurals its ending could take: cão → cães, not
+  cões or cãos; papel → papéis; homem → homens; mulher → mulheres; mês → meses. A noun whose plural only adds -s
+  (casa → casas) is not asked, but every noun in -ão is (mão → mãos).
+- **Verb forms** shows a verb you study, a tense and a short sentence with a gap (Eu ___., Ontem, tu ___.), and you
+  choose the verb's form: the present and the preterite (*pretérito perfeito*), for eu, tu, ele/ela, nós and
+  eles/elas (vós is not asked). The choices are the tense's forms and the same person's form in the other tense, so
+  falamos and falámos stand side by side. Verbs said of no person (chover) and reflexive entries (chamar-se) are not
+  asked. After the answer the whole sentence is shown.
+
+The articles, sentences and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
+reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
+meanings come from your Portuguese dictionary (`pt-words`).
 
 ## What a drill answer counts for
 

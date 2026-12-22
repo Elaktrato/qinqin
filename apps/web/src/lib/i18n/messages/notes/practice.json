@@ -32,6 +32,7 @@
 	"practice.genders.ask": "Drill question above the three gender buttons (masculine, feminine, neuter).",
 	"practice.genders.choicesLabel": "Accessible name of the group of the three gender buttons.",
 	"practice.genders.description": "Practice list, drill description: the drill asks the grammatical gender of Russian nouns the learner studies.",
+	"practice.genders.descriptionPt": "Practice list, under the noun-gender drill's title in a Portuguese workspace: the drill asks the definite article o (masculine) or a (feminine). Keep o and a as they are: Portuguese articles.",
 	"practice.genders.feminine": "Button of the gender drill: the grammatical gender feminine (a Russian noun). Capitalised as a button label.",
 	"practice.genders.masculine": "Button of the gender drill: the grammatical gender masculine (a Russian noun). Capitalised as a button label.",
 	"practice.genders.neuter": "Button of the gender drill: the grammatical gender neuter (a Russian noun). Capitalised as a button label.",
@@ -47,6 +48,10 @@
 	"practice.hearPitch.right": "{answer} names the right pattern(s), as practice.hearPitch.choice.",
 	"practice.hearPitch.wrong": "{answer} names the right pattern(s), as practice.hearPitch.choice.",
 	"practice.hearTones.syllable": "Stands in for the hidden character above the tone buttons while the word is not answered; {n} is 1 or 2.",
+	"practice.plurals.ask": "The plural drill's question under a Portuguese noun and its meaning; the choices are plural forms.",
+	"practice.plurals.choicesLabel": "Accessible name of the plural drill's list of choices (screen readers).",
+	"practice.plurals.description": "Practice list, under the plural drill's title: a Portuguese noun's plural among wrong plurals. cães, papéis, homens are Portuguese plurals (of cão, papel, homem): keep them as they are.",
+	"practice.plurals.title": "Title of the Portuguese plural drill (Practice list, a round's title, the mistake notebook).",
 	"practice.result.line": "{drill} is the drill's or round's name, e.g. \"Tone pairs\".",
 	"practice.translation.askAboutReview": "Heading of the follow-up thread about the whole AI check of an exercise (like journal.followup on a review).",
 	"practice.translation.check": "Button: sends the answer to the learner's AI for corrections (one AI call).",
@@ -66,5 +71,7 @@
 	"practice.translation.source.tatoeba": "Source button: example sentences from Tatoeba (a proper name, the sentence collection tatoeba.org).",
 	"practice.translation.title": "Title of the translation drill (#307) on the Practice list and its rounds.",
 	"practice.translation.translations": "Heading over one to three translations the AI gives (and, in the drill, the original sentence).",
+	"practice.verbForms.description": "Practice list, under the verb-form drill's title: a sentence frame such as \"Ontem, tu ___.\" with a gap; the learner picks the verb form (present or preterite, eu, tu, ele/ela, nós, eles/elas).",
+	"practice.verbForms.title": "Title of the Portuguese verb-form drill (Practice list, a round's title, the mistake notebook).",
 	"practice.weakest.button": "{count} is the number of items in the round."
 }
