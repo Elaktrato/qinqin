@@ -492,7 +492,9 @@ both. The first an entry or the form index (`ru-forms`) matches whole wins, with
 no search keys, so no `other accents` and no key queries. The results span the word as written. A capitalised word
 inside a sentence is read only when it has one of those letters (ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ),
 since one without may be a name; the same budget, cache and cap as Portuguese apply. A word with ї, є, ґ or ў (Ukrainian or Belarusian:
-Київ) gets none; one with only і may still be read as Russian. Dictionary search does not read these spellings.
+Київ) gets none; one with only і may still be read as Russian. Dictionary search reads them too, as a last written
+tier when nothing else was found (`lang.PreReformSearchSpellings`, `offline/README.md`, Device search): there the
+query is also tried in lower case, so a capitalised query without an older letter (Новаго) is read too.
 
 ## Android notes
 
