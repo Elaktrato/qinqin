@@ -23,6 +23,21 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **From v0.13.0, tested end to end.** The first start of v0.14.0 on a v0.13.0 server applies migrations 127 to 145
+  and was up in about 5 seconds on a test server with three users, five workspaces, about 1,070 cards and 7,900
+  reviews; every account, card, review, deck, book, journal entry, group, token, authenticator, AI key, mail setting
+  and off-site backup setting was still there, and the data packages are rebuilt on their own. Three steps are yours
+  afterwards, and Server admin → Health lists what is left:
+  - **Run seed** on the Updates page (about a minute) brings the Chinese and Japanese grammar packs to version 1.1
+    (their key words, below).
+  - **New packs are not installed on their own.** Server admin → Packs → **Languages on this server** adds a whole
+    language or its meanings in another language (Kanji Kentei levels come with **Install** on Japanese). Packs of no
+    one language, such as the ancient character forms (`glyph-forms`), only come with `qinqin seed`
+    (`docker compose exec qinqin qinqin seed`, about 5 minutes), which on a server upgraded from v0.13.0 installs
+    every bundled pack: Russian, Portuguese and German too, and a font you uninstalled. Health names each missing
+    pack; ignore the ones you do not want.
+  - **A v0.13.0 server backup restored on a second machine keeps its off-site schedule** (only backups made by
+    v0.14.0 turn it off, #579): turn it off there yourself, or both servers write to and prune the same target.
 - **Russian needs its data packs (#705).** The Russian course, grammar lessons, theme decks, Starter words, Cyrillic
   trainer and fonts come with the server, but the words they use (`ru-words` and its meaning packs), the form index
   the Reader looks words up through (`ru-forms`), the frequency list and levels behind the ready-made decks and the
@@ -681,6 +696,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Syncing applies all of a device's changes or none of them (#587).** When the server failed partway through a sync,
   part of what a phone or browser sent was saved and the rest was not. Now a sync is saved whole or not at all, and the
   device simply sends it again. Large syncs are also faster.
+- **An older version no longer starts on a newer database.** Starting a qinqin on a database a newer version has
+  migrated (an older image put back after an update, before its backup was restored) used to serve it as if nothing
+  were wrong, writing rows the newer schema reads differently. The server and `qinqin seed` now refuse to start and
+  log which migration they do not know; restore the backup made before the upgrade, or run the newer image again.
+  v0.13.0 and older do not have this check.
 - **A restored server no longer takes over the old server's off-site backups (#579).** A server backup now turns
   scheduled off-site backups off in its copy of the database, so a restore on a second machine does not write to the
   same storage and delete the old server's backups. Server admin → Backups says so; turn the schedule on again there
