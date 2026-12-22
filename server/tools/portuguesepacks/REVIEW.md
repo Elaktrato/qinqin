@@ -414,3 +414,215 @@ no longer repeat the look-alike and name it ("— lunch is almoço", „— ein 
 frango „Gurke“). For this the file gained two rules: the replacement `-` removes a gloss (a sense left with none goes),
 and a gloss a line replaced is final, so a later line only matches text the extract wrote (two lines can swap senses).
 Every line was checked against the build of 2026-12-22 (run 51056719839) together with the lines before it: all found.
+
+## Starter meanings and the fill fix (2026-12-22)
+
+The Portuguese Starter review (P15 round 1, #748) found core words with no German meaning (mesa, filha, pé, família,
+cão …) and wrong first meanings (médico "consulting room", carro "cart", chá "tea plant"). Causes and fixes, checked
+on a local build of the extracts of 2026-12-22 against develop (tests `starter_test.go`, red first):
+
+- **The fill's D16 drop was too wide.** A table line that names a German word with several senses and no short sense
+  gloss was dropped (5,493 lines: Tisch for mesa, Tochter for filha, Fuß for pé). A line that names, by its sense
+  index, the first sense of a German word with one entry now gives the bare word, which a reader takes in its main
+  sense; a German word with two entries (Kontakt, Rock, Kiefer) keeps D16's protection unless a check word names it
+  (saia: Rock). Drops 5,493 → 2,156.
+- **Portuguese homographs took no fill** ("two entries"; metro, cão, irmã, jornal, mala, cavalo, bola). German
+  Wiktionary's table names the English words of each sense; the homograph whose English meanings name one of them is
+  meant (U-Bahn: subway, so metro|noun|2). 564 lines; "two entries" 517 → 257. The same moves a German Wiktionary page
+  joined to the first homograph for lack of IPA (meia "die Socke" from the old unit to meia|noun|2 "sock"; 2 pages).
+- **English main meanings were lost.** wiktextract writes only the sub-senses of a sense that has them, the parent's
+  gloss first in their glosses; the build read the last gloss, so médico lost "doctor, physician", casa "house", comer
+  "to eat". The parent now comes first as its own meaning (297 senses; a proper name's list headings and pointers
+  left out).
+- **gloss-overrides.tsv adds and removes**: `+` (first), `+last` and `-`, so the Starter list's fixes are lines of the
+  file: meanings moved (carro, chá, lua, rato, beber, amarelo labelled offensive), added where no table names the word
+  (Kopf, Gesicht, Saft, Haltestelle, Toilette, Frühstück, rosa, weiß, Erdbeere, Gabel, Orange), words for
+  definitions (Katze, Fisch, Winter, Lehrer, the numbers), one article style. The check words the fill now releases
+  drop their coarse or obsolete German words (boca, arame, notícia, ver).
+
+Result (local build): German meanings for 68.5 % of the 5,000 most frequent words (55.5 % before); every one of the
+152 Starter words has a correct first meaning in both packs.
+
+### The teacher round (2026-12-22)
+
+pt-teacher-1, pt-teacher-2, de-1 and de-2 (personas as above) read 26 prompts: the 103 Starter words whose meanings
+changed with the 109 override lines behind them and four questions (all four), the 1,439 German meanings that changed
+among the 5,000 most frequent words (9 batches, each by one Portuguese teacher and one German reviewer) and the 118
+English ones (2 batches, both Portuguese teachers). The adjudicator ruled per row: 255 APPLY, 15 REJECT, 300 FOLLOW-UP.
+
+- **Q1, rule 1 (all four agree):** a line that names the first sense of a German word with one entry now gives the bare
+  word even when the line carries a short gloss (Hund, Schwester, Ball, Musik, Zug; not "Hund (Haustier, …)"); the
+  bracket stays on other senses and on words with two entries (Bank (Geldinstitut), Rock). No articles (one style).
+  `fill.go`, tests in `fill_test.go` (comboio "Zug", aceitar "annehmen", merda, trem), seen red first; the golden
+  sample changes with them. On the real build 6,195 lines take the bare word (3,972 before); 13 Starter override lines
+  that did the same by hand (cão, irmã, ovo, batata, the numbers …) go, and four follow the new text (rabo, polaca,
+  cenoura, bebé).
+- **Q2** (avião): "(colloquial) attractive or well-endowed woman" is back, labelled and last (common in Portugal, never
+  removed). **Q3** (praia): REJECT, "Meer (ir à praia: ans Meer fahren)" stays second. **Q4** (homem): "man" before
+  "male".
+- **APPLY rows** are `gloss-overrides.tsv` lines ("fill review S…/E…/G…"): meanings out (wrong, dated, repeated or
+  misleading: Abend for tarde, Mister for senhor, Kreatur for criação, Hähnchen for galinha, Sessel for cadeira),
+  reordered (rennen before laufen for correr, Rückfahrt for volta, the spice first for pimenta, génio's temper before
+  the Roman spirit), labelled ((Brasilien) dein, (umgangssprachlich) raffen, (vulgär) kommen, (Militär) Kompanie), a
+  typo (professor), and five German Wiktionary meanings the five-meaning cap had pushed out put back (zustellen,
+  aufladen, Masse, gleichmütig). English beber undoes the earlier move: the alcohol sense is the everyday second
+  meaning (S37, E21), in German too. mão (S5) and música (S53) needed no line (already last; Q1 gives Musik).
+- **Hand-added meanings (61 lines, 48 words; single dictionary words, not Wiktionary text, `humanReviewed` false):**
+  the core German words no table gives, which both readers proposed or the adjudicator named: em in, muito sehr,
+  apenas nur, perceber verstehen, mal schlecht, lembrar and recordar sich erinnern, atrás hinten, sítio Ort, Stelle,
+  negro schwarz and Schwarzer, Schwarze (the labelled slur stays last), companhia Gesellschaft, Firma, nível Niveau,
+  código Code, mover bewegen, poupar sparen, buraco Loch, esgotar erschöpfen, ausverkauft sein; the words an APPLY drop
+  left with no German meaning get the readers' plain word (quarteirão Häuserblock, bastardo unehelich, encarar sich
+  stellen, gota Tropfen, ajustar anpassen, inferior untere(r, s), engravidar schwanger werden, boneco Puppe, liberar
+  freigeben, canto Ecke, ressaca Kater, atalho Abkürzung, isso das, só and sozinho allein, logo also, mente Geist,
+  idade Alter, gelo Eis, privar berauben, arrastar schleppen, pânico Panik, lamentar bedauern, vingar rächen, preencher
+  ausfüllen; Gicht, schwängern, Eckball, Zeitalter and jammern then stay behind them); and on the Starter card Vogel
+  (pássaro), Lied (música), Handtasche (mala), Professor (Hochschule) and Fach (Universität) (cadeira). reis keeps no
+  German meaning (a form of rei); the build now drops a word's line when overrides remove its last gloss (test
+  `TestGlossOverridesRemoveLastGloss`, red first).
+- **FOLLOW-UPs that only needed English Wiktionary's own lines moved:** banco bench, mala handbag, novo young, rede
+  network, quadro board second; seu's polite your (de você) second, its "Third-person … possessive determiner."
+  descriptions out (E8, E9), dar's grammar notes out (E6).
+- **Left (247 FOLLOW-UPs, none release-blocking):** meanings no table or Wiktionary line gives that are not single
+  core words, or need a gloss text checked first (boca's Maul label, chá Teestrauch, guitarra Portuguese guitar, tipo
+  guy, a gente we, depósito tank, and per word among the 5,000). fill-checks.tsv is unchanged (no ruling touched it).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 137, de 519; none finds no gloss),
+every APPLY row's meanings stand in the ruled order (a check script over the build), German meanings for 68.5 % of the
+5,000 most frequent words, and every Starter word has a German meaning (35 of the 151 had none on develop;
+paragem, out of the set now, has one too). The Starter
+list's round-2 points hold: chá "tea", pássaro "bird", cinema "Kino".
+
+## Merging #750 and the Starter rounds (2026-12-22)
+
+The theme decks' lines (#750) were written against develop's build; the Starter rounds' fill fix changed the text the
+build writes. On merging, one rule for `-` serves both: it removes the gloss alone, a sense left with none goes, and a
+word left with no sense keeps no line; every other line applies in file order to a gloss the extract wrote (a
+replacement is final). The #750 lines follow the Starter lines, and:
+
+- **Both rewrote a word (the later Starter teacher round stands, the #750 lines go):** en carne, chá, homem, paragem,
+  rato ("rat" line); de bebé, bolo ("Torte; Kuchen"), colega, comboio, contacto, massa ("Moos", "Teig"), ovo ("Ei (die
+  Hoden)"), pasta, perceber, professor (three lines; "Expert" and "Orchester" stay), senhor. Lines both wrote the same
+  were kept once (avó, avô, carne, chá, dois, hospital, irmão, leite, manteiga, massa's two, mulher, peixe, pão, rato's
+  "mouse", sete).
+- **The fill fix already writes the word (the line went):** de três, quatro, nove, dez, onze, oitenta, batata, cunhado,
+  cunhada, ovo ("Ei (Biologie …)"), entrada ("Einfahrt", Vorspeise already second).
+- **The line follows the fill fix's text** (the bare word): de entrada (Eingang), presunto, peão, menina, carta, local,
+  suco, sorte, legal, registo, chuveiro.
+- **No card doubled:** where a #750 line now wrote the word the fill fix gives as its own sense, the #750 line drops its
+  sense (en mapa, bolo; de ano, vinte); where the #750 sense says more, a `-` line drops the fill's bare word (en dia,
+  prato; de aberto, farmácia, ecrã, bilhete).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 435, de 671; none finds no gloss),
+and `decks --words` over the build's pt-words writes the committed `plugins/data/pt-decks/decks.json` unchanged.
+
+## The decks' word data (2026-12-22, #750 follow-ups)
+
+The reviewers of the ready-made decks (`plugins/data/pt-decks/REVIEW.md`) left points outside that pack: the genders of
+duche and mapa, the IPA of dezassete, camião, amanhã and equipa, odd plural fields (filha, avó), deck words with no
+German meaning (the card shows English) and repeated German senses (conta, esposa, receção). Each was traced to its
+cause and fixed there, red tests first (`deckwords_test.go`); the golden sample changes only by equipa's IPA (the
+sample's `ipa-overrides-sample.tsv`).
+
+- **duche f (should be m): the parser.** English Wiktionary files duche as "European Portuguese standard form of
+  ducha" with its gender on the sense; the European form took ducha's senses, and with them ducha's feminine. The
+  European page now keeps the gender its own page gives (`spellings.go`; also hormona adrenocorticotrófica f, mole
+  "mol" f, tempura f, caqui uniform). One Wiktionary page is itself wrong and now shows it: mestre de cerimónias is
+  marked f on its page (a follow-up for Wiktionary, not overridden).
+- **mapa common (should be m): the parser.** The head "mapa m or (obsolete) f" puts both genders on the senses. A
+  pt-noun head that qualifies a gender (`m,f<l:obsolete>`, `m<l:Brazil>,f<l:Portugal>`, `f,m<l:nonstandard>`) now gives
+  the genders with no qualifier or one naming Portugal (`tables.go`, `headGender`): about 90 nouns go from common to
+  one gender (drive, app, sitcom, quiche f; cônjuge, ioga, grama "gram" m). The fill's gender check (D13) still takes a
+  table line of either gender such a head names (Kaugummi: o chiclete, Brazil), so no meaning is lost.
+- **filha "filhas/filhos", avó "avós/avôs": the parser.** A feminine noun's masculine forms (its counterpart: filho,
+  filhos) were read as plurals. They are left out (`tables.go`); 49 nouns (filha, avó, tia, neta, rainha, égua …).
+- **IPA: the data.** Wiktionary's Portugal transcriptions are wrong for camião (/kaˈmjɐ̃w̃/: the unstressed a is [ɐ])
+  and amanhã (/a.mɐˈɲɐ̃/), equipa's first is the Brazilian /eˈki.pɐ/, and dezassete's first phonetic one is the
+  fast-speech [d͡zɐˈsɛt]. The tool had no IPA fix; `ipa-overrides.tsv` (new, the pattern of `variety-overrides.tsv`,
+  `--ipa-overrides`) gives six entries their transcriptions: dezassete /dɨ.zɐˈsɛ.tɨ/ [d͡zɐˈsɛ.tɨ], camião /kɐˈmjɐ̃w̃/,
+  amanhã /ɐ.mɐˈɲɐ̃/, equipa /iˈki.pɐ/. A line that finds no entry is listed in REPORT.md.
+- **Repeated German senses: the fill.** A Portuguese word named in several sense tables of one German word took each
+  as a meaning (conta: Konto (Bankwesen), Konto (Buchhaltung), Konto (EDV); Berlin five times). The fill now leaves
+  out another sense of the same German entry after one with a bracket, the bare word after it, and a word an earlier
+  bracket names (esposa: Ehefrau after "Frau (verheiratete Frau, Ehefrau)"); a bracketed sense after the bare word
+  stays (merda) and so does another German entry of the same word (Bank, Bank) (`fillapply.go`, `repeatsEarlier`).
+  About 180 words' German meanings get shorter. Nine override lines followed: the repeats they removed are gone (chá,
+  arroz, metro, carregar "belasten"), governo's and conta's lines now name the gloss the fill writes, and three senses
+  the rule left out are added back last as reviewed (vir's labelled "(vulgär) kommen", sorvete "(Portugal) Sorbet",
+  xícara "Tasse (Inhalt)"); a bare repeat the rule let in goes (carregar "aufladen").
+- **Deck words with no German meaning: the data** (no German table names them). **Hand-added (84 lines, 81 words;
+  plain German words or the deck's pair pattern, not Wiktionary text, `humanReviewed` false):** the survival and
+  number words (olá hallo, sim ja, não nein, por favor bitte, de nada gern geschehen, desculpar entschuldigen, polícia
+  Polizei, cem hundert, mil tausend, segundo zweiter …), family (sobrinho Neffe, namorado Freund, miúdo Kind), food
+  (salada Salat, ementa Speisekarte, fiambre Kochschinken, tosta Toast), the Portugal half of the pairs (travão Bremse,
+  duche Dusche, montra Schaufenster, equipa Mannschaft, Team …) and the Brazilian half as the deck's other Brazilian
+  words ("(Brasilien) Bus — in Portugal autocarro"). **Left** (38 deck rows): words whose German needs a description or
+  a trap note, for the teachers to write: the café and dishes (bica, pingado, meia de leite, imperial, fino, vinho
+  verde, pastel de nata, caldo verde, bifana, prego, francesinha, lanche), the forms of address (o senhor, senhora, a
+  gente, dona, doutor, excelentíssimo, atenciosamente, pá), the false friends (excitado, educado, assistir, atender,
+  colégio, deceção, intoxicação, novela, oficina, marmelada, renda, pastel), rapariga and camisola (a Brazil warning).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 435, de 753; none finds no gloss),
+every IPA line applies, and `decks --words` over the build's pt-words writes the committed
+`plugins/data/pt-decks/decks.json` unchanged. The changed rows went to the teachers (pt-teacher-1, pt-teacher-2) and
+de-1 for review (prompts outside the repository); their outcome follows in a later round.
+
+### Round 1 outcome and round 2 (2026-12-22, #860)
+
+Nine prompts (99 deck rows with Q1–Q4, 137 word-data rows, 169 German rows) went to pt-teacher-1, pt-teacher-2 and
+de-1; pt-adjudicator ruled 79 APPLY, 7 REJECT and 24 FOLLOW-UP. Applied, tests red first (`deckwords_test.go`):
+
+- **The repeat rule was too wide: narrowed (`fillapply.go`, `repeatsEarlier`).** The adjudicator found it kept only
+  the first sense table of each German word, dropping distinct real meanings (apagar: löschen the light and the data;
+  afundar, espírito, surfar, página, quieto, tom, representativo, pessoa, tratamento, vestir …), and that the places it
+  freed under the five-meaning limit (D23) let lower-ranked wrong meanings up (comum "platt (umgangssprachlich: sehr
+  erschöpft)", cacau "Schickermoos", posição "Stellung", trabalho's second "Job"). A filled meaning is now left out
+  only as a true repeat: the same German text, the same sense of the same German entry named by two table lines (the
+  line's sense indexes, else its table's gloss: `lineSense`), or the word an earlier meaning's bracket is ("Scheiße
+  (Kot)", then "Kot"; round 2). Another sense of a German entry, the bare word beside a bracketed sense and a word
+  named among others in a bracket (de novo: wiederum) are meanings again and take their places under the limit
+  (`TestRepeatedMeaningUnderCap`: apagar keeps its three löschen and the sixth candidate stays cut). The first build's
+  compensating override lines go back to their earlier form (vir, governo, carregar "belasten", sorvete, xícara, metro,
+  chá, arroz); conta keeps its bill line.
+- **German meanings (APPLY, 46 words):** each ruled list, written as `-` and `+` lines on the fill's own glosses
+  (reason "the decks' review <ID> (#860)"): the deck words café, conta, esposa, família, neta, receção, and G9–G165
+  (afundar, animado, aquisição, artigo, atmosfera, autêntico, cacau, cambiar, cerejeira, clarear, como, comum, de novo,
+  depois de, droga, em cima de, equipamento, espírito, gratuito, groselha, grão, imaturo, maciço, mesmo, metropolitano,
+  permanente, pessoa, ponto de vista, posição, quieto, recatado, representativo, seco, seguro, sentido, surfar, tom,
+  trabalho, tratamento, vestir). Where the narrowed rule brings a sense back that the ruled list leaves out, the line
+  removes it. apagar, cápsula, em ("auf (in einer bestimmten Sprache)"), esmalte and página need no line: the narrowed
+  rule restores exactly the ruled list. chiclete is labelled "(v. a. Brasilien)" (D19); polícia's officer meaning names
+  its articles, "Polizist, Polizistin (o polícia, a polícia)" and in English "police officer (o polícia, a polícia)"
+  (D70), and polícia|noun|2 reads "Polizist, Polizistin"; tosta reads "Toast, getoastetes Sandwich (…)" (D93).
+- **Hand-added German meanings (not Wiktionary text, `humanReviewed` false):** the 34 deck words still without German
+  (Q3: rapariga, bica, meia de leite, pingado, imperial, fino, vinho verde, lanche, pastel de nata, caldo verde, bifana,
+  prego, francesinha, camisola, o senhor, senhora, a gente, dona, doutor, excelentíssimo, atenciosamente, pá, excitado,
+  educado, assistir, atender, colégio, deceção, intoxicação, novela, oficina, marmelada, renda, pastel|noun|2), in the
+  readers' agreed wording; constipação's Brazilian "Verstopfung" (D24), tela "Leinwand; Gemälde" (D89) and técnico
+  "Techniker; Fachmann" (D96) last. Three release-blocking follow-ups, plain everyday words added by hand: **martelo
+  "Hammer"** first (the tool; every German table names only the ear bone and the sport), **melhorar "verbessern"**
+  first, and **depois de "nach"**, its only German meaning once every "hinter" goes (overrides apply after the fill,
+  so nothing refills it).
+- **Grammar (APPLY, 8 entries): the data.** Wiktionary's heads give genders of Brazil or of rare use for cookie (Portugal
+  f), patinete, time-lapse and wok (f first), síndrome da imunodeficiência adquirida (Portugal m), mestre de
+  cerimónias (f) and cover (plural coveres). `grammar-overrides.tsv` (new, `--grammar-overrides`, keyed by the packs'
+  key) gives cookie, patinete, time-lapse and wok m, the síndrome f, mestre de cerimónias common, cover m and cover|noun|2
+  common, both with plural covers.
+- **"metaphonic" as a plural: the parser.** wiktextract reads the head label of a metaphonic plural (desporto's open ó)
+  as a form; it stood in 570 plural and feminine lists (desporto "desportos/metaphonic"). Such labels are no form
+  (`tables.go`, `formLabels`; no other label word stands in a form list of the extract).
+- **English reorders:** comadre's godmother senses before "midwife" (dated, regional) and "bedpan"; diva's celebrity
+  before the goddess.
+- **Rejected** (kept as built): garota's German line, avestruz f, crisma f, tapa f, videocassete f, the four IPA lines
+  (Q4). **Follow-ups** (open, not applied): hand German lines the readers asked for outside the decks (abaixar,
+  afundar "versenken", apagar "ausschalten", baixo, banco "Hocker", cápsula "Kaffeekapsel", como "wie", esmalte, gratuito
+  "grundlos", grão "Kichererbse", melhorar's other senses, mesmo "sogar, selbst", número "Nummer", ponto de vista
+  "Standpunkt", posição "Haltung", quando "als", recatado "zurückhaltend", sentido "Richtung", tratamento "Anrede",
+  vestir "tragen"), comadre's German (only "Hebamme"), síndroma's gender (to check against VOP, Priberam, Infopédia).
+
+Result (local build, the extracts of 2026-12-22): every gloss override line applies (en 438, de 922; none finds no
+gloss), every IPA and grammar line applies, every APPLY list reads as ruled, no deck word lacks German, no form list
+holds "metaphonic", and `decks --words` writes the committed `plugins/data/pt-decks/decks.json` unchanged. Among the
+5,000 most frequent words 125 German lists differ from the first build: 44 are ruled words, 81 changed by the
+narrowed rule alone (a sense back, none with a new first meaning). Those 81 rows went to de-1 and pt-teacher-1 for a
+second round (prompts outside the repository); its outcome follows.

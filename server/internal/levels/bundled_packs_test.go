@@ -22,7 +22,8 @@ const bundledPacks = "../../../plugins/data"
 // scripts/prepare-level-packs.mjs (jlpt-kanji),
 // scripts/prepare-kanken-levels.mjs (kanken-kanji),
 // scripts/prepare-jlpt-words.mjs (jlpt-words) and
-// scripts/prepare-hsk-syllabus.mjs (hsk-words, hsk-chars) load as valid levels packs
+// scripts/prepare-hsk-syllabus.mjs (hsk-words, hsk-chars) and
+// server/tools/germanpacks levels (de-levels) load as valid levels packs
 // with their scheme names, units and levels in easy-to-hard order, carry
 // a licence statement and attribution (with the licence file, or for the
 // HSK syllabus, which grants no reuse licence, the CTI Legal Notice terms
@@ -62,6 +63,11 @@ func TestBundledLevelPacks(t *testing.T) {
 		{"jlpt-words", "JLPT words (approximate)", "ja", "word", jlptApprox, 9989,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE", "UNMATCHED.tsv"},
 			[]string{"approximate", "since 2010", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
+		// qinqin's own estimate (server/tools/germanpacks levels): every
+		// word placed by hand, ordered by de-frequency.
+		{"de-levels", "German levels, estimated (not official Goethe levels)", "de", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4959,
+			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
+			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an
 		// easier one (本1, 本2 běn).
 		{"hsk-words", "HSK 3.0 (words)", "zh", "word", hsk, 10959,

@@ -133,6 +133,15 @@ file (rule i). It copies no meaning, stress, gender or table of OpenRussian or a
 those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as
 native Russian teachers, not yet by a person (`REVIEW.md` beside it).
 
+### The Portuguese grammar drills' data: CC BY 4.0
+
+The data of the European Portuguese grammar drills (`apps/web/src/lib/features/practice/grammarData/pt.json`, #746: the
+articles, the tenses and person cues of the verb drill and the words the drills leave out) is chosen and written by the
+project and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule i). It copies no meaning,
+gender, plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed
+packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native European Portuguese teachers,
+not yet by a person (`REVIEW-pt.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220) and `ru.json` (#723)) are written for the project

@@ -326,6 +326,18 @@ installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0), which keep t
 acting as native Russian teachers, not yet by a person** (two teachers and an adjudicator; notes:
 `grammarData/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Portuguese grammar drills (#746)
+
+`apps/web/src/lib/features/practice/grammarData/pt.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the European Portuguese grammar drills: the definite articles of the gender and plural drills (o, os; a, as),
+the tenses and person cues of the verb drill (eu ___, tu ___ …) and the words the drills leave out (plural-only nouns,
+dictionary entries with a wrong or Brazilian article, verbs said of no person or only with a pronoun). The **project
+chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it holds no meaning, gender, plural or table
+of any dictionary: the drills read those at run time from the installed `pt-words` and meaning packs (Wiktionary via
+kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents acting as native European Portuguese
+teachers, not yet by a person** (two teachers and an adjudicator; notes: `grammarData/REVIEW-pt.md`); `humanReviewed`
+stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
@@ -631,6 +643,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
+| **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 4,959 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
 | **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
 - **Wiktionary.** The German edition's extract of German entries (JSONL), as kaikki.org publishes it; the workflow
@@ -654,6 +667,17 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   `{"word", "senses"}` per line, sorted by word), and the workflow's `germanpacks aipack` step turns the answers for
   that build's gaps into the pack. Being made from Wiktionary's definitions, the pack carries
   Wiktionary's licence and credits it; its notice says the meanings are AI-written and unchecked.
+- **Levels (`de-levels`).** No openly licensed German CEFR word list was found (read 2026-12-22): the Goethe-Institut's
+  word lists are copyrighted PDFs; DAFlex (CEFRLex, UCLouvain) and GerVLPro (LREC 2026, github.com/noahmanu/gervlpro)
+  name no licence. So, as `pt-levels` does for Portuguese, the levels are qinqin's own estimate, made without those
+  lists: agents acting as native-speaker teachers of German placed the 8,000 most frequent `de-frequency` words that the
+  German dictionary packs have (A1, A2, B1, B2, above B2, or not a card: forms, names, noise, vulgar words), then three
+  review rounds evened out each level and added basic words the subtitle list misses (numbers, transport, forms).
+  `server/tools/germanpacks/REVIEW-levels.md` records the rounds. `go run ./tools/germanpacks levels` checks every placed
+  word against `dewiktionary-hr` and `de-hr-ai` and orders each level by `de-frequency`; nothing is filled by
+  frequency alone. The pack is bundled (188 KB): its words are the placements, its order a ranking of a CC BY-SA list,
+  hence CC BY-SA 4.0. Some basic words have no entry in the German dictionaries yet and so no level (Abendessen,
+  T-Shirt, Klasse as a noun, Fest, Recht as a noun).
 
 ## Russian (#705)
 
@@ -993,8 +1017,11 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
 - **Teacher review.** Fixes of variety labels and spelling links are read from
   `server/tools/portuguesepacks/variety-overrides.tsv` (about a hundred lines: double spellings such as *setor/sector*
   and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
-  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), the review in `REVIEW.md`
-  beside it; the extracts are never edited. Each build writes `review-sample.tsv` (every word with a variety or a
+  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), of meanings from
+  `gloss-overrides.tsv`, of the IPA of Portugal from `ipa-overrides.tsv` (a handful of words whose Wiktionary
+  transcription is not Portugal's, such as *camião*) and of a noun's gender and plural from `grammar-overrides.tsv`
+  (a handful whose Wiktionary head gives Brazil's or a rare one, such as *wok*), the review in `REVIEW.md` beside them; the extracts are never
+  edited. Each build writes `review-sample.tsv` (every word with a variety or a
   spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
   real data.
 - **Test data.** `server/tools/portuguesepacks/testdata/` holds hand-written stand-ins for both extracts (about fifty

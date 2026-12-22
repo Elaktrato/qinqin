@@ -243,3 +243,6 @@ func WithSocialTestRoutes() Option {
 		}
 	}
 }
+
+// WithFirstSeedDone runs fn when a first-start seed or a per-language install ends.
+func WithFirstSeedDone(fn func()) Option { return func(s *server) { s.test.firstSeedDone = fn } }

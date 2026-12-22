@@ -3,7 +3,7 @@
 // workspace its Top 500/1000/2000 decks. Run it from server/:
 //
 //	go run ./tools/ptfrequency --words <dir>/pt-words --list pt_full.txt --version <version> --out <dir>
-//	    [--forms <dir>/pt-forms] [--rules ../plugins/data/pt-lemma/rules.json]
+//	    [--forms <dir>/pt-forms] [--glosses <dir>/enwiktionary-pt-en] [--rules ../plugins/data/pt-lemma/rules.json]
 //	    [--list-pin tools/ptfrequency/pin.json] [--stoplist tools/ptfrequency/stoplist.tsv]
 //	    [--spellings tools/ptfrequency/spellings.tsv] [--brazilian tools/ptfrequency/brazilian.tsv]
 //
@@ -21,7 +21,9 @@
 //   - a verb with clitic pronouns (deixa-me, fazê-lo, dar-lhe-ei) counts
 //     for its verb, as the pt-lemma pack's clitic rules read it (clitics.go,
 //     #741);
-//   - the words and listed forms of stoplist.tsv (names, subtitle junk,
+//   - an entry that is a form of another word (vamos, pais, velha, é: formentries.go, #743) takes no count of its
+//     own: the form counts for that word (ir, pai, velho, ser);
+//   - the words and listed forms of stoplist.tsv (a stoplisted name's lower-case form too: jack for Jack) (names, subtitle junk,
 //     vulgar words; REVIEW.md) take no count, and so do the Brazilian-only
 //     words of brazilian.tsv that pt-words does not mark as Brazilian.
 //
@@ -53,11 +55,11 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/ptfrequency --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]
-  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
+  go run ./tools/ptfrequency --words <pt-words dir> --list <pt_full.txt> --version <version> --out <dir> [--forms <pt-forms dir>] [--glosses <enwiktionary-pt-en dir>] [--rules <rules.json>] [--list-pin <json>] [--stoplist <tsv>] [--spellings <tsv>] [--brazilian <tsv>]
+  go run ./tools/ptfrequency levels --words <pt-words dir> --frequency <pt-frequency dir> --version <version> --out <dir> [--glosses <enwiktionary-pt-en dir>] [--placements <tsv>] [--brazilian <tsv>] [--b1 <words>] [--b2 <words>]`
 
 type config struct {
-	words, forms, rules, list, listPin, stoplist, spellings, brazilian, version, out string
+	words, forms, glosses, rules, list, listPin, stoplist, spellings, brazilian, version, out string
 }
 
 func run(args []string, out io.Writer) error {
@@ -72,6 +74,7 @@ func run(args []string, out io.Writer) error {
 	var c config
 	fs.StringVar(&c.words, "words", "", "the pt-words pack (a directory with dictionary.json), as portuguesepacks build writes it")
 	fs.StringVar(&c.forms, "forms", "", "the pt-forms pack (a directory with forms.tsv.gz or forms.tsv), as portuguesepacks build writes it; optional")
+	fs.StringVar(&c.glosses, "glosses", "", "the enwiktionary-pt-en pack (a directory with glosses.json): its senses say which pt-words entries are a form of another word (formentries.go); optional")
 	fs.StringVar(&c.rules, "rules", "../plugins/data/pt-lemma/rules.json", "the pt-lemma clitic rules (the verb a hyphenated form counts for)")
 	fs.StringVar(&c.list, "list", "", "FrequencyWords' pt_full.txt at the pinned commit")
 	fs.StringVar(&c.listPin, "list-pin", "tools/ptfrequency/pin.json", "the pin of the list (its commit, size and SHA-256)")
