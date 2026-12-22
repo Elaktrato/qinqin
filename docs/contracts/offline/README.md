@@ -190,8 +190,8 @@ server in `forms.fold`), then, only when no tier so far found a word, the forms 
 the query read as one from before the 1990 agreement (`lang.CurrentSpellings`: `acção` finds ação, `pacto` never
 pato; #735, `languages/diacritics.json`); in Russian, only when no tier so far found a word, the forms written as a
 spelling of today of the query read as one printed before the 1918 reform (`lang.PreReformSearchSpellings`, ported in
-`pre1918.ts`: the Reader's `lang.OlderSpellings` of the query without stress marks and in lower case, then each with
-its written spellings; `хлѣбъ` finds хлеб, `разсказъ` рассказ; the fixture's `preReform`); the exact
+`pre1918.ts`: the Reader's `lang.OlderSpellings` of the query without stress marks, as typed and in lower case, then
+their written spellings in turns; `хлѣбъ` finds хлеб, `разсказъ` рассказ; the fixture's `preReform`); the exact
 plain reading of the query normalised by the language pack (`SearchPlain`, ported in `searchPlain.ts`; the generic
 pack folds Russian stress marks and ё in the query and in a reading's plain form, `languages/stress.json`); in an
 alphabetic language the written forms the query begins (`lang.WrittenPrefixes`, from 2 code points, and in Portuguese

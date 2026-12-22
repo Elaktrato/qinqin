@@ -50,7 +50,7 @@ var spellingQueries = map[string][]string{
 // preReformQueries are the pre-1918 Russian spelling cases (lang.PreReformSearchSpellings) per language.
 var preReformQueries = map[string][]string{
 	"ru": {"хлѣбъ", "Хлѣбъ", "ХЛѢБЪ", "хлѣ́бъ", "Россія", "Россiя", "міръ", "каѳедра", "Ѳедоръ", "мѵро", "новаго", "Новаго", "синяго", "новыя",
-		"синія", "здания", "возка", "разсказаннаго", "iюня", "какъ-то", "какъ‑то", "онѣ", "ОНѢ", "Ея", "обезпеченіе", "небезпокойный",
+		"синія", "здания", "возка", "разсказаннаго", "iюня", "Iюня", "какъ-то", "какъ‑то", "онѣ", "ОНѢ", "Ея", "обезпеченіе", "небезпокойный",
 		"черезчуръ", "безопасный", "саго", "Живаго", "Київ", "дом", "хлеб", "съ", "ъ", "Thomas", ""},
 	"pt": {"pharmacia", "хлѣбъ"},
 	"de": {"хлѣбъ"},
@@ -256,7 +256,7 @@ func TestSearchFixture(t *testing.T) {
 			"found a word, the forms whose key is that of a current spelling of the query as one from before 1990 (lang.CurrentSpellings: " +
 			"acção finds ação, pacto never pato). Russian: then, only when no tier so far found a word, the forms written as a spelling of " +
 			"today of the query as one printed before the 1918 reform (preReform: lang.PreReformSearchSpellings, the query without stress " +
-			"marks and in lower case through the Reader's lang.OlderSpellings, then each with its written spellings: хлѣбъ finds хлеб). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
+			"marks, as typed and in lower case, through the Reader's lang.OlderSpellings, then their written spellings in turns: хлѣбъ finds хлеб). Go: server/internal/offlinedict/search_fixture_test.go (UPDATE_OFFLINE_SEARCH_FIXTURE=1); " +
 			"web: apps/web/src/lib/offline/search.test.ts.",
 		"plain":     plains,
 		"spellings": spellings,

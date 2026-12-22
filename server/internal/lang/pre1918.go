@@ -97,7 +97,7 @@ func russianModernSpellings(s string) []string {
 // without stress marks and in lower case (Хлѣбъ is хлеб), then each with its
 // other written spellings (WrittenSpellings: capitalised, е and ё as each
 // other), taken in turns, so the е and ё spellings of a first one that is no
-// word (обезпечение) leave room for the next (обеспечение). The lower-case
+// word (обезпечение) leave room for the next one's (Обеспечение). The lower-case
 // pass reads a capitalised query without an older letter too (Новаго is
 // нового): a search has no sentence to tell a name by. Never the query itself, at most maxSpellings; none in another
 // language. Some are not words, so search tries them only when no tier
