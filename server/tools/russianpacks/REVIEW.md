@@ -268,7 +268,7 @@ has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adject
 The 10 meaning notes of round 7, drafted as corrections and read by both teachers; the adjudicator decided the four
 they changed. `gloss-overrides.tsv` (the lines marked #855): Чита́ is the city Tschita, not the cheetah; Фре́дди a male
 name; телепа́т "telepath"; Сизи́ф Sisyphos, not a beetle; гликози́д Glykosid, not Glykogen; карати́ст "karate
-practitioner (karateka)"; альфо́нс "Gigolo (von einer Frau ausgehaltener Mann)", labelled abwertend; фи́фа loses FIFA (ФИФА́,
+practitioner (karateka)"; альфо́нс "von einer Frau ausgehaltener Mann", then Gigolo labelled abwertend (a labelled meaning never comes first); фи́фа loses FIFA (ФИФА́,
 another word), its leftover └ ┘ markup, and its glosses are labelled abwertend; мо's gloss gets the usual expansions of
 МО. тан and мо leave the frequency decks (`frequency-stoplist.tsv`): their counts come from fragments and names.
 
