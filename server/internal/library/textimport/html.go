@@ -37,11 +37,23 @@ func attr(n *html.Node, key string) (string, bool) {
 }
 
 // article reads a web page into its title and its article's chapters:
-// the page is decoded by its declared or sniffed charset, chrome and
+// the page is decoded by its declared or sniffed charset, checked
+// against the page caps (CheckPage, ErrTooLarge), chrome and
 // hidden elements are removed, the article root is chosen and its text
 // read by the epub extractor.
 func article(data []byte, ctype string) (string, []library.Chapter, error) {
 	r, err := charset.NewReader(bytes.NewReader(data), ctype)
+	if err != nil {
+		return "", nil, ErrEncoding
+	}
+	if err := CheckPage(r); err != nil {
+		if errors.Is(err, ErrTooLarge) {
+			return "", nil, ErrTooLarge
+		}
+		return "", nil, ErrUnsupported
+	}
+	// The same decoding again (the charset is chosen from the same bytes).
+	r, err = charset.NewReader(bytes.NewReader(data), ctype)
 	if err != nil {
 		return "", nil, ErrEncoding
 	}

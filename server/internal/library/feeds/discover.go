@@ -8,6 +8,8 @@ import (
 
 	"golang.org/x/net/html"
 	"golang.org/x/net/html/atom"
+
+	"qinqin/internal/library/textimport"
 )
 
 // feedTypes are the link types a page announces its feeds with.
@@ -31,8 +33,12 @@ func IsHTML(data []byte, ctype string) bool {
 }
 
 // Discover returns the first feed a web page announces (<link rel="alternate" type="application/rss+xml" href>),
-// made absolute against base, or "" when it announces none.
+// made absolute against base, or "" when it announces none or is over the page caps (textimport.CheckPage).
 func Discover(data []byte, base string) string {
+	// A page over the caps of a web page import is not read (it announces no feed).
+	if textimport.CheckPage(bytes.NewReader(data)) != nil {
+		return ""
+	}
 	doc, err := html.Parse(bytes.NewReader(data))
 	if err != nil {
 		return ""
