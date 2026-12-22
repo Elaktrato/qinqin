@@ -70,7 +70,7 @@ en	rosca|noun	(colloquial, euphemistic) anus	(Brazil, slang, vulgar) anus	crude 
 en	rata|noun	(chiefly Portugal, informal) vagina (woman's genitalia)	(chiefly Portugal, vulgar) pussy, vagina (woman's genitalia)	vulgar in PT, not just informal
 de	rata|noun	(derb) weibliche Geschlechtsteile	(vulgär, vor allem in Portugal) Muschi, weibliche Geschlechtsteile	vulgar in PT; derb does not fold
 en	pila|noun	(Portugal, slang) penis	(Portugal, colloquial) willy, penis	everyday familiar PT word, used with children; not vulgar
-en	pica|noun	(Portugal, childish) jab (medical injection)	(Portugal, childish) jab (medical injection) — in Brazil pica is a vulgar word for penis; say injeção there	neutral in PT, vulgar in BR
+en	pica|noun	(Portugal, childish) jab (medical injection)	(Portugal, colloquial) jab (medical injection) — in Brazil pica is a vulgar word for penis; say injeção there	neutral in PT, vulgar in BR; #835 review: levar uma pica is everyday Portuguese at every age, not childish (both teachers)
 en	pica|noun	(Portugal, colloquial) energy; power	(Portugal, colloquial) energy; power — in Brazil pica is a vulgar word for penis; avoid it there	neutral in PT (ter pica), vulgar in BR
 en	porra|interjection	(informal or vulgar, intensifier) fuck; crap (remark of anger and an unwelcome surprise)	(informal or vulgar, intensifier) damn!, bloody hell!; fuck!, crap! (remark of anger and an unwelcome surprise) — milder in Portugal, coarser in Brazil	a common swear in PT; fuck alone overstates it there
 en	polaca|noun	female equivalent of polaco	female equivalent of polaco: Polish woman — the normal word in Portugal; in Brazil it is offensive, say polonesa there	neutral in PT, pejorative in BR
@@ -1395,12 +1395,17 @@ en	nos|pronoun	+	(unstressed) us; to us; (reflexive) ourselves	#835: the clitic 
 en	scanner|noun	(informal) scanner (device to scan documents)	scanner (device that scans documents or images)	#835: in Portugal scanner is the normal word, not informal
 de	scanner|noun	+	Scanner	#835: scanner has its own meaning in Portugal
 en	fato|noun|2	(collective) a small goatherd; a flock	(collective) a small herd of goats; a flock	#835: a goatherd is a person; the word is the herd
-en	pica|noun	+	(Portugal, colloquial) kick, buzz, excitement (dar pica: to give a kick, to be exciting; ter pica: to be fun) — in Brazil pica is a vulgar word for penis; avoid it there	#835: the dar pica / ter pica sense was missing; Portugal's colloquial senses first
+en	pica|noun	+	(Portugal, colloquial) kick, buzz, excitement (dar pica: to give a kick, to be exciting; ter pica: to be exciting, to be a thrill) — in Brazil pica is a vulgar word for penis; avoid it there	#835: the dar pica / ter pica sense was missing; Portugal's colloquial senses first
 en	pica|noun	+	(Portugal, colloquial) energy; power — in Brazil pica is a vulgar word for penis; avoid it there	#835: Portugal's colloquial senses first, before "act of mincing"
 en	pica|noun	+	(Portugal, colloquial) enthusiasm, will	#835: Portugal's colloquial senses first
+en	pica|noun	+	(Portugal, colloquial) jab (medical injection) — in Brazil pica is a vulgar word for penis; say injeção there	#835 review (both teachers): the injection sense is common and comes before act of mincing and pike
 en	bicha|noun	+	(Portugal) queue; line — in Brazil bicha is a slur for a gay man; say fila there, which is also fine in Portugal	#835: Portugal's everyday sense first, not by Wiktionary's order
+en	bicha|noun	worm (any of several legless, elongated creatures), especially	worm (any of several legless, elongated creatures)	#835 review (pt-teacher-1): Wiktionary's text without the dangling "especially"
+en	bicha|noun	+	worm (any of several legless, elongated creatures)	#835 review (pt-teacher-2): worms (ter bichas) are commoner in Portugal than the uncommon "female bicho"
+en	bicha|noun	+	roundworm (intestinal parasite)	#835 review (pt-teacher-2): with worm, before the uncommon "female bicho"
 en	bicha|noun	+last	(colloquial, dated, derogatory) prostitute, whore	#835: the derogatory sense last, not by Wiktionary's order
 en	fação|noun	+	faction (group of people)	#835: faction before militia
+en	fação|noun	clipping of facção criminosa	(Brazil) clipping of facção criminosa (criminal gang)	#835 review (both teachers): the criminal-gang sense is Brazilian usage; "criminal gang" hand-added
 en	manifestação|noun	+	demonstration, protest	#835: the everyday sense (uma manifestação contra…) first
 en	melhor|adjective	comparative degree of bom: better	better (comparative of bom)	#835: melhor is a word of its own (A2); the meaning first, then the link
 en	melhor|adjective	(with definite article) superlative degree of bom: best	(with the definite article: o melhor, a melhor) best	#835: the superlative as learners meet it
@@ -1420,7 +1425,7 @@ en	buceta|noun	(Brazil, colloquial) pronunciation spelling of boceta	(Brazil, vu
 de	buceta|noun	(Brasilien) Muschi (Vulva, oft auch Vagina)	(Brasilien, vulgär) Muschi, Möse (Vulva, oft auch Vagina)	#835 (second build, blocking): vulgar, unlabelled
 en	boiola|noun	(Brazil) fag (male homosexual)	(Brazil, derogatory, offensive) fag (male homosexual)	#835 (second build, blocking): a slur, unlabelled
 en	boiola|noun	(Brazil) A fruity or effeminate man, especially a homosexual one.	(Brazil, derogatory) a fruity or effeminate man, especially a homosexual one	#835 (second build, blocking): derogatory, unlabelled
-de	boiola|noun	(Brasilien) Schwuler	(Brasilien, abwertend) Schwuchtel	#835 (second build, blocking): a slur; Schwuler is neutral in German
+de	boiola|noun	(Brasilien) Schwuler	(Brasilien, abwertend, beleidigend) Schwuchtel	#835 (second build, blocking): a slur; Schwuler is neutral in German; "beleidigend" from the review (de-1), as the English "offensive"
 en	perereca|noun	(Brazil) (slang) female genitals; vagina	(Brazil, vulgar) female genitals; pussy	#835 (second build, blocking): vulgar, unlabelled
 de	perereca|noun	(Brasilien) die äußeren und/oder ein Teil der inneren primären weiblichen Geschlechtsorgane	(Brasilien, vulgär) Muschi (die weiblichen Geschlechtsorgane)	#835 (second build, blocking): vulgar, unlabelled
 en	esporro|noun	+	(Brazil) (colloquial, figuratively) earful (intense scolding)	#835 (second build, blocking): the scolding first

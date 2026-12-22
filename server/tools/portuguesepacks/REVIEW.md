@@ -662,3 +662,46 @@ already lists acabar first when pt-frequency is installed (acabo has no rank, ac
 reads no form index, so the word page would need a new section; the second build's other follow-ups (German gaps,
 held check words, fill filters, link rules, frequency of forms) and the first comment's (proscribed label, the slash
 targets, salto à vara, estalinismo, Nova Jersey).
+
+### #835 review round (2026-12-22)
+
+**Agent reviews only; `humanReviewed` stays false.** Two native European Portuguese teacher agents (pt-teacher-1,
+pt-teacher-2) read the 20 changed words (old and new meanings, variety and gender) and four questions; one German
+reader (de-1) read the 10 changed German meanings (prompts outside the repository). 0 blocking findings, 9 advisory
+(pt-teacher-1 4, pt-teacher-2 3, de-1 2). Ruled as the adjudicator rules: applied where two readers agree, or where a
+finding is plainly right and uses Wiktionary's text or a plain hand-added word.
+
+Questions: melhor, pior and vários as entries (vários with várias in the form index), scâner "Brazilian spelling of
+scanner" and nos's three meanings are right for all three readers; Schwuchtel and "Muschi (vulgär)" are the right
+German words (de-1).
+
+Applied (`gloss-overrides.tsv`, 5 new lines and 3 changed):
+
+- **fação** (R06, both teachers): "clipping of facção criminosa" is Brazilian usage: "(Brazil) clipping of facção
+  criminosa (criminal gang)" ("criminal gang" hand-added).
+- **pica** (R12 and question 4, both teachers): the injection sense is everyday Portuguese at every age, not childish:
+  "(Portugal, colloquial) jab (medical injection)", moved before "act of mincing" and "pike" (after Portugal's other
+  colloquial senses). "ter pica" reads "to be exciting, to be a thrill" (pt-teacher-2: a thrill, not plain fun; the
+  line is hand-added).
+- **bicha** (R01): worm and roundworm come right after queue, before the "(uncommon) female bicho" (pt-teacher-2:
+  worms, ter bichas, are the commoner sense in Portugal; Wiktionary's text); worm loses its dangling "especially"
+  (pt-teacher-1).
+- **boiola** (de-1 R01): German "(Brasilien, abwertend, beleidigend) Schwuchtel", as the English "derogatory,
+  offensive".
+
+Local build (the extracts of 2026-12-22): every override line applies (gloss en 476, de 933; none finds nothing);
+against the build before the round only bicha|noun, fação|noun and pica|noun (English) and boiola|noun (German)
+change; pt-words unchanged; `decks --words` writes `plugins/data/pt-decks/decks.json` unchanged.
+
+Follow-ups (one reader, not plainly settled):
+
+- síndrome (R19, pt-teacher-1): o síndrome is common in Portugal; the entry stays f (the norm for both teachers); a
+  gender note "also m in Portugal" would need a grammar field.
+- perereca (de-1 R05): the German lines from the fill are definitions, not words ("Laubfrosch", "Gebiss,
+  Zahnprothese" proposed; "künstlicher Ersatz für Körperteile" does not say denture). One reader rewriting seven
+  meanings: for the German hand-meanings round.
+- bicha (pt-teacher-1): in Portugal too bicha is heard as a slur for a gay man, so the warning "in Brazil bicha is a
+  slur" understates it; the wording of the #799 warning is the teachers' and the owner's to change.
+- pica (pt-teacher-1): injection second, before "energy" and "enthusiasm"; pt-teacher-2 placed it after Portugal's
+  colloquial senses (applied).
+- nos (question 3, both teachers, optional): "(reciprocal) each other" (vemo-nos amanhã) could be added.
