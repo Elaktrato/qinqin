@@ -246,3 +246,21 @@ describe('Senses of a word without a meaning (#710)', () => {
 		expect(screen.queryByText(/No meaning/)).toBeNull();
 	});
 });
+
+describe('Senses of Brazil (#745)', () => {
+	it('labels a sense whose leading note names Brazil, and keeps its other labels', () => {
+		const senses = [
+			sense(1, 'Wiktionary', '(Portugal) girl; young woman'),
+			sense(1, 'Wiktionary', '(Brazil, derogatory) prostitute')
+		];
+		const { container } = render(Senses, { props: { senses }, context: ctx.context });
+		const items = [...container.querySelectorAll('li')];
+		const chips = (li: Element) => [...li.querySelectorAll('.mark')].map((m) => m.textContent?.trim());
+		expect(chips(items[0])).toEqual([]);
+		expect(items[0].textContent?.trim()).toBe('(Portugal) girl; young woman');
+		// The derogatory mark keeps its own chip (#789), and the note keeps its other label.
+		expect(chips(items[1])).toEqual(['derogatory', 'Brazil']);
+		expect(items[1].textContent?.trim()).toMatch(/Brazil\s*\(derogatory\) prostitute$/);
+		expect(items[1].textContent).not.toContain('Brazil,');
+	});
+});

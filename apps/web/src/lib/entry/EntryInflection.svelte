@@ -8,7 +8,8 @@
 	// other cue. The tables are folded under their heading until the person opens them (#721: the word page shows the
 	// word first). A Russian form's stress is drawn over its vowel (StressedText, plan ruling R7.1), so a copied form is
 	// plain; a past by gender gets a note that it agrees with the subject, an imperfective verb one on its compound
-	// future (бу́ду + infinitive, which the tables do not hold), both with the word's own forms (R2's teacher review).
+	// future (бу́ду + infinitive, which the tables do not hold), both with the word's own forms (R2's teacher review). A
+	// Portuguese verb's vós rows are folded as archaic or regional until asked for (#745).
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import StressedText from '#lib/components/StressedText.svelte';
 	import { t } from '#lib/i18n/index.ts';
@@ -26,6 +27,7 @@
 		pronounsOf,
 		pastAgreementOf,
 		compoundFutureOf,
+		foldedPersonsOf,
 		type Case,
 		type GrammaticalNumber,
 		type PersonForms,
@@ -45,6 +47,8 @@
 
 	const id = $props.id();
 	let open = $state(false);
+	// European Portuguese vós (#745): folded as archaic or regional, its rows shown when asked for.
+	let unfolded = $state(false);
 	const tables = $derived(inflectionOf(attrs));
 	const stressed = $derived(hasInWordReadings(language));
 	const past = $derived(pastAgreementOf(tables, language, word));
@@ -52,6 +56,19 @@
 	const lang = $derived(studyLang(language));
 	const pronouns = $derived(pronounsOf(language));
 	const imperativePronouns = $derived(imperativePronounsOf(language));
+	const folded = $derived(foldedPersonsOf(language));
+	const hasFolded = $derived(
+		tables.conjugation !== null &&
+			[
+				...tables.conjugation.tenses.flatMap((x) => x.rows),
+				...tables.conjugation.imperative,
+				...tables.conjugation.negativeImperative
+			].some((row) => folded.includes(row.person))
+	);
+	/** The rows shown: a folded person's only once unfolded. */
+	const rowsOf = (rows: readonly PersonForms[]): readonly PersonForms[] =>
+		unfolded ? rows : rows.filter((row) => !folded.includes(row.person));
+	const foldedPronoun = $derived(folded.map((p) => pronouns[p] ?? '').join(', '));
 	const view = useVisualAids();
 	const caseColor = (c: Case): string | undefined =>
 		view.aids.caseColors ? (view.caseColors?.[c] ?? undefined) : undefined;
@@ -118,7 +135,7 @@
 {#snippet studied(text: string)}<span {lang}>{@render form(text)}</span>{/snippet}
 
 {#snippet imperative(rows: readonly PersonForms[])}
-	{#each rows as row, i (row.person)}{#if i > 0}<span class="sep" aria-hidden="true">
+	{#each rowsOf(rows) as row, i (row.person)}{#if i > 0}<span class="sep" aria-hidden="true">
 				{' · '}
 			</span>{/if}{@render forms(row.forms)}
 		{#if imperativePronouns[row.person]}<span class="who" {lang}>
@@ -163,6 +180,15 @@
 				{#if tables.conjugation}
 					{@const c = tables.conjugation}
 					<h3 class="sub">{t('entry.inflection.conjugation')}</h3>
+					{#if hasFolded}
+						<p class="unfold">
+							<Button variant="plain" aria-expanded={unfolded} onclick={() => (unfolded = !unfolded)}>
+								{unfolded
+									? t('entry.inflection.hidePerson', { pronoun: foldedPronoun })
+									: t('entry.inflection.showPerson', { pronoun: foldedPronoun })}
+							</Button>
+						</p>
+					{/if}
 					{#if c.tenses.length > 0}
 						<div class="tenses">
 							{#each c.tenses as tense (tense.tense)}
@@ -170,7 +196,7 @@
 									<table class="grid">
 										<caption>{tenseLabel(tense.tense)}</caption>
 										<tbody>
-											{#each tense.rows as row (row.person)}
+											{#each rowsOf(tense.rows) as row (row.person)}
 												<tr>
 													<th scope="row" {lang}>
 														{#if stressed}<StressedText
@@ -289,6 +315,9 @@
 	.sub {
 		margin: var(--space-2) 0 var(--space-1);
 		font-size: var(--font-size-m);
+	}
+	.unfold {
+		margin: 0 0 var(--space-1);
 	}
 	.tenses {
 		display: flex;

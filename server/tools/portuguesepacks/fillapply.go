@@ -405,6 +405,7 @@ func fillReport(id, what string, f *filler) string {
 	fmt.Fprintf(&b, "\n## %s: the fill from %s\n\n", id, what)
 	fmt.Fprintf(&b, "- lines: %d (%d unreadable, %d of other languages); entries with a Portuguese translation: %d, translations: %d\n",
 		s.lines, s.bad, s.otherLang, s.entries, s.translations)
+	b.WriteString(badLinesLine("the extract", s.badLines))
 	fmt.Fprintf(&b, "- translations of a word with meanings already (left out): %d; of no pt-words word: %d; of a word of another part of speech: %d; "+
 		"of two entries of one form and part of speech (left out): %d; through another spelling to its headword: %d\n",
 		s.hasMeaning, s.unknown, s.otherPos, s.ambiguous, s.viaSpelling)

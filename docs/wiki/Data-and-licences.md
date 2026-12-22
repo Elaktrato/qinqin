@@ -346,7 +346,7 @@ entries (`https://kaikki.org/dewiktionary/Deutsch/`) and English Wiktionary's En
 about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
 from them, `pt-frequency` and `pt-levels`, below), writes the
 build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
-`pt-forms`, `de` for `dewiktionary-pt-de`) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
+`pt-forms`, `de` for `dewiktionary-pt-de`; the sentence packs below) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
 teachers' `review-sample.tsv`, `filled.tsv`, `REPORT-coverage.md` (how many of the 5,000 most frequent European Portuguese
 words have a meaning in each pair, before and after the fill-in) and `gaps.tsv` (those that have none) as
 `portuguese-packs-report` (the review sample, `filled.tsv` and `gaps.tsv` are also printed into the job log, gzipped and
@@ -404,6 +404,35 @@ go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-f
 
 Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before
 pinning.
+
+The example sentences come from Tatoeba (#744), one pack per translation language, as the Russian ones:
+`pt-sentences-tatoeba-en` and `pt-sentences-tatoeba-de` (`"glossLanguage": "de"`). `server/tools/tatoeba portuguese`
+files each sentence under the `pt-words` entries its words are forms of (through `pt-forms`, a headword, or the clitic
+rules of `pt-lemma` for *chama-se*), at most five a word, shortest first. A verb form spelled like another word (*como*,
+*gosto*, *casa*) is filed only when the word before it tells which it is (*a casa*, *ele casa*). Tatoeba has one code
+for both varieties and is mostly Brazilian, so a **variety filter** drops a sentence tagged Brazilian Portuguese or
+showing a marker: a Brazilian word or a spelling from before 1990, the progressive with a gerund (*estou falando*), an
+object pronoun before the verb at the start (*Me diga*, *Eu te amo*), or a phrase on the teachers' list. Words with a
+Brazilian meaning (*fato*, *propina*) get no example until the teachers have read their sentences. The rules are in
+`server/tools/tatoeba/rules.json` ("portuguese"), the teachers' review in `REVIEW-pt.md` beside it, and the sentences
+the review left out in `skip-pt.tsv`.
+
+The `portuguese-packs` workflow builds them after `pt-forms`: it downloads Tatoeba's Portuguese, English and German
+sentences, their links and the export's tags, user languages and reviews with Tatoeba's downloads page (it stops unless
+the page states CC BY 2.0 FR), and puts `report-pt.txt` into its summary and `review-pt.tsv`, `variety-pt.tsv` and
+`check-pt.tsv` into the report artifact and, gzipped and base64-encoded, into the job log. Their pins have language
+`pt` and gloss `-` (English) or `de`. Before the first pin the teachers read `review-pt.tsv` and `check-pt.tsv`
+(`REVIEW-pt.md` says how); the next run then builds the packs to pin. Locally, from `server/`, with the files the
+workflow downloads:
+
+```sh
+go run ./tools/tatoeba portuguese --sentences por_sentences_detailed.tsv.bz2 --sentences eng_sentences_detailed.tsv.bz2 \
+  --sentences deu_sentences_detailed.tsv.bz2 --cc0 por_sentences_CC0.tsv.bz2 --links por-eng_links.tsv.bz2 \
+  --links por-deu_links.tsv.bz2 --tags tags.csv --user-languages user_languages.csv --reviews users_sentences.csv \
+  --forms /tmp/pt-packs/pt-forms --words /tmp/pt-packs/pt-words \
+  --licence-page downloads.html --export-date <download day> --version tatoeba@<download day> \
+  --out /tmp/pt-packs --reports /tmp/pt-report
+```
 
 ## Local-only packs
 

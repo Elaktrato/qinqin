@@ -562,6 +562,26 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P2.10 P0's records are written here** (P0 #734 is still open): `docs/sources.md` "Portuguese (European)",
   `LICENSING.md`, and rule m of `check-sources` (`PORTUGUESE_PACKS`, rule l's checks shared by one function, the
   Russian messages unchanged).
+- **P2.11 Fixes after the first real build (2026-12-22)**, recorded in `server/tools/portuguesepacks/REVIEW.md`:
+  `etymology_number` read as a number or a string, the first unreadable lines named in REPORT.md; a gloss that only
+  points at a spelling ("European Portuguese standard spelling of X", "pre-reform spelling (…) of X") read as that
+  link, Portugal's date choosing "former" or "obsolete"; a European "standard form" that differs from the Brazilian one
+  only in accents or a c or p is a spelling, another one two words (PT and BR, each with the meanings); variant forms
+  (abbreviations, clippings, contractions, dialect, eye-dialect, colloquial, nonstandard forms, misspellings) and
+  European spellings with a label beyond country and grammar are words of their own with Wiktionary's line, never
+  spellings or headwords. Reason: the real extract's shapes; these change what the teachers read, so their round on the
+  real build follows.
+- **P2.12 Native-teacher round 1 on the real build (2026-12-22)**, the adjudicator's decisions D1–D19 in
+  `server/tools/portuguesepacks/REVIEW.md`: "(Portugal) alternative form of X" makes X a Brazilian spelling only for a
+  spelling pair (accents, a silent c or p); another pair is two words (the European one with PT and a copy of X's
+  meanings when every sense of X is Brazilian, else with Wiktionary's own line); "former spelling … (before the 1990
+  spelling reform)" only when Wiktionary names 1990 for Portugal or an override sets `pre1990`; archaic or obsolete
+  spellings, earlier reforms and the 1931 agreement's prescribed spellings are "obsolete spelling of X"; archaic, dated
+  and obsolete *forms* are words of their own with Wiktionary's line; an obsolete spelling or form whose written form is
+  a form of another word of the same part of speech is left to pt-forms; regions of Brazil and of Portugal count as the
+  country, a country inside a phrase ("proscribed in Portugal") as none; misspellings take no variety; eye-dialect
+  spellings take the country they represent; Brazil's pre-reform spellings of 1990 read "former Brazilian spelling of
+  X". Follow-ups in #835. Reason: both teachers' blocking points on the real build; the rulings 8.5, 8.7, P2.3, P2.4 and P2.11 stand.
 
 ### P3 builder rulings (2026-12-21, #741)
 
@@ -710,6 +730,49 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
   release zips. No contract change (the levels pack format and the server's import are unchanged).
 
+### P8 builder rulings (2026-12-22, #745)
+
+- **P8.1 Portuguese's gender aid is `grammar`**, as Russian's (R8.1): a noun's gender is the `gender` of its `grammar`
+  attr (pt-words), drawn in der's, die's and das's colours and underlines and named "masculine", "feminine"; a
+  common-gender noun is "masculine or feminine" (m/f on a card); a noun whose gender changes with its meaning (o/a
+  capital) has none in the data and shows none. The `articles` drill stays German's; the o/a drill is P9's.
+- **P8.2 The grammar line names the forms pt-words gives**: a noun's plural and feminine (cão: plural cães · feminine
+  cadela), an adjective's feminine, plural and feminine plural (bom: feminine boa · plural bons · feminine plural boas),
+  or "one form for both genders" (feliz). A contraction's parts are not repeated (the lookup lists them, P3.4).
+- **P8.3 The variety label leads the line, from the entry's `variety` and `spelling` attrs**: "Brazil" (a Brazilian
+  word), "Brazilian spelling · in Portugal: económico", "spelling before the 1990 agreement · today: ação", "other spelling · usual
+  spelling: …"; the named headword links to its entry once a search finds it written so and not itself another
+  spelling, and is plain text otherwise. A word of Portugal (`PT`) has no label: it is the norm taught. A Brazilian
+  *word* (ônibus) names no word of Portugal: pt-words has no link for it (its `spelling` is for spellings), so
+  "In Portugal: autocarro" there is a data follow-up (a column of `variety-overrides.tsv`, teacher-reviewed).
+- **P8.4 A sense of Brazil carries a "Brazil" label** in the interface language: a gloss whose leading note names
+  Brazil (Brazil, Brazilian, Brasilien, brasilianisch; P2.5's text labels) shows the label and the note without that
+  word ("(Brazil, derogatory) prostitute": the derogatory mark of #789, the Brazil label, "(derogatory) prostitute").
+  A note of Portugal stays text. The rule reads labels, not the language, as the rude marks do. Cards show glosses as
+  they are (the reverse card's prompt keeps "(Brazil)").
+- **P8.5 IPA on cards is a profile member and a workspace setting**: `ipa` (true for Portuguese only) and `ipaCards`
+  (`back`, the default, or `never`; `settings/ipa-cards.json`). On the front an IPA reading is never shown and never a
+  hint, whatever the mode: the plan's "back of the card only", and a front IPA on a reverse or listening card would give
+  the answer away. German keeps its IPA as a plain reading (a hint on the front, as before): applying the setting to
+  German changes German cards, the owner's call (follow-up). Not an administrator default (`defaults.SettingsKeys`)
+  yet. The lookup popup shows a Portuguese word's first IPA beside the word in the IPA face (P12.5). Settings → Reading
+  aids → IPA on cards.
+- **P8.6 vós is folded in every Portuguese table** (each tense's `2p` row and the imperatives' `2p`) behind one quiet
+  "Show vós (archaic or regional)" under the Conjugation heading; the folded persons are data per language
+  (`inflection.ts`), as the pronouns.
+- **P8.7 The correction's label (P1.9)**: a typed answer graded right as a slip says after "Correct!" what was
+  corrected: "Mind the accents.", "That is the spelling from before the 1990 agreement.", "Mind the hyphens." (reverse, dictation and
+  cloze cards). Ruling 8.6's "that is the Brazilian word" note for a Brazilian word typed for a European one is not
+  built here: the card would have to search the typed word's variety; a follow-up.
+- **P8.8 Contract 249** (develop was at 248 when it merged): the profile members, the settings key and the hints cases.
+- **P8.10 The `genders` drill moves into `grammarDrills`.** R9.1 had it follow `genderAid` `grammar`; with Portuguese's
+  gender aid that would offer the Russian three-gender drill (m, f, n, Russian drill data) for Portuguese. Russian's
+  `grammarDrills` now lists `genders` first; P9 adds it for Portuguese once the drill asks o/a. Reason: R9.1's own
+  rule, a profile member instead of a language check, keeps the drill off where its data does not fit.
+- **P8.9 Known, not changed**: in a Japanese or Chinese interface a card's big Portuguese word is set in the CJK face's
+  Latin letters (German's is too); setting it in the interface font made long words wrap at the card's size on a phone
+  (telemóvel), so it is a follow-up for every Latin study language.
+
 ### P4 builder rulings (2026-12-22, #742)
 
 The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4", decisions D1–D26).
@@ -753,6 +816,30 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   haver "es gibt", would need a new column: a follow-up if the read asks for it). FreeDict/WikDict are not used
   (A.4 has not recorded a clear licence); the AI-written pt→de pack for the remaining gaps is Q3, after the first real
   `gaps.tsv`.
+
+### P6 builder rulings (2026-12-22, #744)
+
+- **P6.1 The Russian filing code is shared**, not copied: `server/tools/tatoeba portuguese` runs the same filed-pack
+  build as `russian` (`filed_*.go`, renamed from `russian_*.go`), with a language description; the variety filter is
+  `server/tools/tatoeba/variety.go`, not `portuguesepacks/variety.go` as the scope said, because it works on the
+  filing's tokens and form rows. Reason: one filing to fix, the same report, review sample and skip list.
+- **P6.2 Headwords and clitics file too**: `pt-forms` has no row for a lemma itself, so a word spelled like a
+  `pt-words` headword is a form of it; a word with hyphens is read through the `pt-lemma` clitic rules (*chama-se*,
+  *dar-lhe-ei*: the verb). A contraction with an entry of its own (*do*) is filed under it.
+- **P6.3 A verb form spelled like another word is told by the word before it**, agreeing in gender, number or person,
+  else not filed (`rules.json`, "context"; *como*, *para*, *era* never). Reason: Russian's "the lemma written like the
+  word wins" files *Eu como pão* under the adverb *como*; a wrong example teaches a wrong word.
+- **P6.4 The variety rules are the teachers'** (`REVIEW-pt.md`, rules rounds 1 and 2): markers, phrases,
+  `brazilianWords`, `neverMarkers`, tags (a European tag saves a sentence from every marker but a pre-1990 spelling;
+  both kinds of tag leave it to the markers). *Você* alone and *a gente* are no markers; *você* counts only in the
+  phrases the teachers listed (*com você*, *para você* at a clause's end, *Onde você mora?*).
+- **P6.5 Held words**: words with a meaning only Brazil uses (*fato*, *propina*, *rapariga*, 16 in all, and *trem*) get
+  no example until the teachers have read their sentences (`heldWords`, listed in the review sample under rank 0).
+  The teachers' "file *fato* as suit only with a clothing signal" is not built: holding it is stricter.
+- **P6.6 The review sample ranks words by Tatoeba frequency** (the sentences filed under each), as R6: the starter set
+  and the A1–A2 course words do not exist yet and are among the most frequent words. Before the first release the
+  teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
+- **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
 
 ## 9. Owner answers (2026-12-20)
 

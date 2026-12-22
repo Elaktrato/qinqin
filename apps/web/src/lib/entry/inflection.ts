@@ -233,6 +233,17 @@ export function imperativePronounsOf(language: string): Readonly<Partial<Record<
 }
 
 /**
+ * The persons a conjugation folds until asked for (#745, Portuguese plan P8): European Portuguese vós, archaic or
+ * regional (the teaching uses vocês); data of the studied language, as the pronouns.
+ */
+const FOLDED_PERSONS: Readonly<Record<string, readonly Person[]>> = { pt: ['2p'] };
+
+/** foldedPersonsOf: the persons a study language's tables fold; empty for a language without. */
+export function foldedPersonsOf(language: string): readonly Person[] {
+	return FOLDED_PERSONS[language.toLowerCase().split('-')[0] ?? ''] ?? [];
+}
+
+/**
  * The notes under a Russian verb's tables (#721; R2's teacher review, round 3, and this item's, R8.4): the examples
  * are the word's own forms from its tables, never built by rule. Data in the studied language, as the pronouns.
  */

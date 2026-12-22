@@ -2,8 +2,10 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"io"
 	"slices"
+	"strconv"
 	"strings"
 
 	"qinqin/tools/internal/packkit"
@@ -13,15 +15,15 @@ import (
 // (src/wiktextract/extractor/en/type_utils.py, WordData) or German Wiktionary's (extractor/de/models.py, WordEntry);
 // the fields read are named alike in both. Other fields are ignored.
 type kEntry struct {
-	Word            string   `json:"word"`
-	LangCode        string   `json:"lang_code"`
-	Pos             string   `json:"pos"`
-	EtymologyNumber int      `json:"etymology_number"`
-	Tags            []string `json:"tags"`
-	RawTags         []string `json:"raw_tags"`
-	Senses          []kSense `json:"senses"`
-	Sounds          []kSound `json:"sounds"`
-	Forms           []kForm  `json:"forms"`
+	Word            string     `json:"word"`
+	LangCode        string     `json:"lang_code"`
+	Pos             string     `json:"pos"`
+	EtymologyNumber etymNumber `json:"etymology_number"`
+	Tags            []string   `json:"tags"`
+	RawTags         []string   `json:"raw_tags"`
+	Senses          []kSense   `json:"senses"`
+	Sounds          []kSound   `json:"sounds"`
+	Forms           []kForm    `json:"forms"`
 }
 
 type kSense struct {
@@ -51,18 +53,74 @@ type kForm struct {
 	RawTags []string `json:"raw_tags"`
 }
 
-// readStats counts the lines of one extract.
+// etymNumber is an entry's etymology number. English Wiktionary's extract wrote it as a number and, since December
+// 2026, writes it as a string ("1"); both read. A string that is no number reads as 0 (no number), never as an
+// unreadable line: the field only orders homographs.
+type etymNumber int
+
+func (n *etymNumber) UnmarshalJSON(b []byte) error {
+	var v any
+	if err := json.Unmarshal(b, &v); err != nil {
+		return err
+	}
+	switch x := v.(type) {
+	case float64:
+		*n = etymNumber(x)
+	case string:
+		i, _ := strconv.Atoi(strings.TrimSpace(x))
+		*n = etymNumber(i)
+	case nil:
+		*n = 0
+	default:
+		return fmt.Errorf("etymology_number: want a number or a string, got %s", b)
+	}
+	return nil
+}
+
+// readStats counts the lines of one extract, and keeps the first lines that do not decode (line number, word,
+// error) for REPORT.md, so a change of the extract's format is seen.
 type readStats struct {
 	lines, bad, otherLang, skippedPos, entries int
+	badLines                                   []string
+}
+
+// maxBadLines is how many unreadable lines REPORT.md names.
+const maxBadLines = 5
+
+// noteBad counts a line that does not decode and keeps the first few.
+func (st *readStats) noteBad(b []byte, n int, err error) {
+	st.bad++
+	keepBadLine(&st.badLines, b, n, err)
+}
+
+// keepBadLine adds "line n (word): error" to the list while it has fewer than maxBadLines lines.
+func keepBadLine(list *[]string, b []byte, n int, err error) {
+	if len(*list) >= maxBadLines {
+		return
+	}
+	var w struct {
+		Word string `json:"word"`
+	}
+	_ = json.Unmarshal(b, &w)
+	word := packkit.CleanText(w.Word)
+	if r := []rune(word); len(r) > 40 {
+		word = string(r[:40]) + "…"
+	}
+	msg := err.Error()
+	if r := []rune(msg); len(r) > 200 {
+		msg = string(r[:200]) + "…"
+	}
+	*list = append(*list, fmt.Sprintf("line %d (%s): %s", n, word, msg))
 }
 
 // readExtract calls fn for every Portuguese entry (lang_code pt) of a JSONL extract whose part of speech is a word's;
-// lines that do not decode, other languages and letters, affixes and symbols are counted.
+// lines that do not decode (the first few kept with their error), other languages and letters, affixes and symbols
+// are counted.
 func readExtract(r io.Reader, fn func(kEntry), st *readStats) error {
-	lines, err := packkit.EachLine(r, func(b []byte, _ int) error {
+	lines, err := packkit.EachLine(r, func(b []byte, n int) error {
 		var e kEntry
-		if json.Unmarshal(b, &e) != nil {
-			st.bad++
+		if err := json.Unmarshal(b, &e); err != nil {
+			st.noteBad(b, n, err)
 			return nil
 		}
 		if e.LangCode != "pt" {
@@ -139,4 +197,12 @@ func senseVariety(tags, raw []string) string {
 		return varietyPT
 	}
 	return ""
+}
+
+// badLinesLine is REPORT.md's line naming the first unreadable lines of an extract, "" when every line read.
+func badLinesLine(what string, lines []string) string {
+	if len(lines) == 0 {
+		return ""
+	}
+	return "- first unreadable lines of " + what + ": " + strings.Join(lines, "; ") + "\n"
 }

@@ -40,6 +40,11 @@ export const fixtureRussianDecks = resolve(here, '..', 'fixtures', 'russian-deck
  * meaning pack each and an English example: the Russian word page and cards specs (#721).
  */
 export const fixtureRussianWords = resolve(here, '..', 'fixtures', 'russian-words');
+/**
+ * Portuguese words in the shape of pt-words (grammar, variety, IPA and tables, no meanings), their English and German
+ * meanings as one meaning pack each and an English example: the Portuguese word page and cards specs (#745).
+ */
+export const fixturePortugueseWords = resolve(here, '..', 'fixtures', 'portuguese-words');
 /** Two small European Portuguese packs, one meaning language each (English, German): the Portuguese workspace spec (#735). */
 export const fixturePortuguese = resolve(here, '..', 'fixtures', 'portuguese');
 /** Portuguese words and a form index (lemma-forms) only the Portuguese Reader spec installs (#741). */

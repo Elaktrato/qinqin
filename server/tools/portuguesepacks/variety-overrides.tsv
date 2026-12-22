@@ -18,7 +18,7 @@ carácter	noun	pre1990	caráter	Portugal's spelling before it applied AO1990 (P2
 tênis	noun	BR	ténis	double spelling: Portugal writes ténis, Brazil tênis (P1 teacher review)
 bebê	noun	BR	bebé	double spelling: Portugal writes bebé, Brazil bebê (P1 teacher review)
 econômico	adjective	BR	económico	double spelling: Portugal writes económico, Brazil econômico (P1 teacher review)
-conosco	pronoun	BR	connosco	Brazil conosco, Portugal connosco (A1)
+conosco	adverb	BR	connosco	Brazil conosco, Portugal connosco (A1)
 dezesseis	numeral	BR	dezasseis	Brazilian form of the numeral (A1)
 dezessete	numeral	BR	dezassete	Brazilian form of the numeral (A1)
 dezenove	numeral	BR	dezanove	Brazilian form of the numeral (A1)
@@ -66,7 +66,7 @@ quilômetro	noun	BR	quilómetro	double accentuation (AO1990)
 sinônimo	noun	BR	sinónimo	double accentuation (AO1990)
 telefônico	adjective	BR	telefónico	double accentuation (AO1990)
 bidê	noun	BR	bidé	double accentuation (AO1990), final syllable
-clichê	noun	BR	cliché	double accentuation (AO1990), final syllable
+clichê	noun	BR		headword of its own: Wiktionary's cliché only points back to it, so a link would lose the meanings (second real build)
 comitê	noun	BR	comité	double accentuation (AO1990), final syllable
 purê	noun	BR	puré	double accentuation (AO1990), final syllable
 pôster	noun	BR	póster	double accentuation (AO1990)
@@ -114,3 +114,54 @@ bóia	noun	pre1990	boia	accent on oi dropped (AO1990; P3 teacher review)
 cinqüenta	numeral	pre1990	cinquenta	Brazilian diaeresis dropped (AO1990)
 freqüente	adjective	pre1990	frequente	Brazilian diaeresis dropped (AO1990)
 tranqüilo	adjective	pre1990	tranquilo	Brazilian diaeresis dropped (AO1990)
+pêras	noun	pre1990	peras	Portugal's spelling before AO1990 (differential accent); Wiktionary calls it a misspelling (round 1 on the real build, D6)
+coadopção	noun	pre1990	coadoção	Portugal's spelling before AO1990 (silent p); Wiktionary calls it a misspelling (round 1 on the real build, D6)
+# The teachers' read of the second real build (2026-12-22, REVIEW.md "P2/P4: the second real build"): words common to
+# both countries, spellings and Brazilian words of the review sample, the spelling links and the fill groups.
+bastante	adjective	-		adjective common to Portugal and Brazil (bastantes pessoas, tempo bastante)
+combinado	interjection	-		confirming an agreement is everyday pt-PT
+mate	noun	-		plant and drink are called mate in Portugal too
+hein	interjection	-		tag-question interjection common in Portugal
+jacaré	noun	-		the animal is called jacaré in Portugal too
+opa	noun	-		processional cape is common pt-PT
+curry	noun	-		used in Portugal beside caril
+Belize	name	-		same name in Portugal
+sutil	adjective	BR	subtil	Brazilian spelling of subtil
+pelúcia	noun	-		the fabric is common pt-PT; only the toy sense is chiefly Brazilian
+hovercraft	noun	-		same word in Portugal
+Madri	name	BR	Madrid	Brazilian spelling of Madrid
+cismado	adjective	-		used in Portugal too (ficar cismado)
+empata-foda	noun	-		vulgar term current in Portugal too; labels stay
+traje de banho	noun	-		formal term in Portugal too
+média	noun	-		pt-PT word (average; os média = mass media); Brazil writes mídia
+xixi	noun	-	chichi	used in both countries; alternative form of chichi
+espectro	noun	-	espetro	AO1990 double spelling, current in Portugal
+característica	noun	-	caraterística	AO1990 double spelling, both current in Portugal
+anime	noun	-	animé	used in Portugal too; alternative form of animé
+optimismo	noun	pre1990	otimismo	pre-1990 Portuguese spelling; Brazil writes otimismo
+conectar	verb	-	conetar	AO1990 double spelling, both current in Portugal
+cacto	noun	-	cato	AO1990 double spelling (cacto e cato)
+portfólio	noun	-		common in Portugal too; keeps its own meanings
+característico	adjective	-	caraterístico	AO1990 double spelling, both current in Portugal
+séptico	adjective	-	sético	current pt-PT spelling (p pronounced); alternative form of sético
+ticket	noun	-	tíquete	loan used in both countries; alternative form of tíquete
+toner	noun	-	tóner	usual form in Portugal and Brazil; alternative form of tóner
+Bahia	name	-		the state's name is spelled Bahia in Portugal and Brazil
+nos	pronoun	-		headword: object pronoun us, not only a form of os
+friolento	adjective	-	friorento	alternative form of friorento
+síndrome	noun	-		common to Portugal and Brazil
+Davi	name	BR		Brazilian form; pt-PT David
+esporte de contato	noun	BR		Brazilian form; pt-PT desporto de contacto
+eu te amo	phrase	BR		Brazilian clitic order; pt-PT amo-te
+gol contra	noun	BR		Brazilian term; pt-PT autogolo
+pasta de dente	noun	BR		Brazilian form; pt-PT pasta de dentes
+cabeçudo	noun	-		tadpole sense is Portuguese; not Brazil-only
+sem-vergonha	adjective	-		common in pt-PT too
+pagar boquete	verb	BR		Brazilian phrase
+papel higiênico	noun	BR	papel higiénico	Brazilian spelling
+porta-malas	noun	BR		Brazilian word; pt-PT bagageira
+cuzão	noun	BR		Brazilian vulgar word
+café da manhã	noun	BR		Brazilian word; pt-PT pequeno-almoço
+pedágio	noun	BR		Brazilian word; pt-PT portagem
+meio-fio	noun	BR		Brazilian word; pt-PT lancil
+ônibus	noun	BR		Brazilian word and spelling

@@ -7,15 +7,18 @@ name: portuguese-packs
 # pt-frequency (#737, `go run ./tools/ptfrequency`: the frequency ranks of the pt-words words, from FrequencyWords'
 # pinned pt_full.txt, with pt-forms' forms) and pt-levels (#743, `go run ./tools/ptfrequency levels`: estimated A1–B2
 # levels, "not official Camões levels", from pt-frequency and the teachers' placements in
-# server/tools/ptfrequency/levels-placements.tsv).
+# server/tools/ptfrequency/levels-placements.tsv), and pt-sentences-tatoeba-en and pt-sentences-tatoeba-de (#744,
+# `go run ./tools/tatoeba portuguese`: Tatoeba's Portuguese sentences with English or German translations, downloaded with
+# the downloads page as read on the day, which must state CC BY 2.0 FR; a variety filter keeps European and neutral
+# Portuguese only; filed under the pt-words entries through pt-forms; the teacher review's sample is in the log).
 # Words with no meaning in a pair take the German (English) words whose translation table lists them (#742, plan P4:
 # kaikki.org's extracts of German Wiktionary's German entries and English Wiktionary's English entries), and
 # `portuguesepacks coverage` reports, for the 5,000 most frequent words, the meanings before and after that fill, with
 # gaps.tsv of the words still without one.
-# It records each extract's URL, size and SHA-256 and kaikki.org's own text about the data (its licence statement,
-# read at pin time; the run stops when it names no CC BY-SA licence), uploads the pack folders, the report with the
-# teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines in the job
-# summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
+# It records each extract's URL, size and SHA-256, the Wiktionary edition's licence page (read at pin time; the run
+# stops when it names no CC BY-SA licence, #830) and kaikki.org's own text about the data, uploads the pack folders,
+# the report with the teachers' review sample and the release zips as workflow artifacts, with the report and the pin
+# lines in the job summary. Nothing is published or committed: a maintainer uploads the zips to the data release and commits the pins
 # (docs/wiki/Data-and-licences.md). A pull request runs it when labelled `portuguese-packs`.
 on:
   pull_request:
@@ -47,18 +50,31 @@ jobs:
         with:
           go-version-file: server/go.mod
           cache-dependency-path: server/go.sum
-      # extract BASE NAME OUT: the JSONL that kaikki.org's page BASE links for the language NAME (its file name has
-      # changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL, the size, the
-      # SHA-256 and the page's text about the data go into the summary, and the URL into OUT.url.
-      - name: Download the Wiktionary extracts
+      # extract BASE NAME OUT LICENCE: the JSONL that kaikki.org's page BASE links for the language NAME (its file name
+      # has changed over time: .jsonl or .jsonl.gz), downloaded to OUT with a generic User-Agent; the URL into OUT.url.
+      # The licence is read at pin time from the Wiktionary edition's own licence page LICENCE (kaikki.org's pages link
+      # the extracts but do not state the licence; #830, as russian-packs does): the run stops before the download
+      # unless it names CC BY-SA. The URL, the size, the SHA-256, the licence page's lines that name the licence and
+      # kaikki.org's page text go into the summary, and both pages' text into the report.
+      - name: Download the Wiktionary extracts and read their licences
         run: |
           set -euo pipefail
           up="$RUNNER_TEMP/upstream"
-          mkdir -p "$up"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
           printf '## Inputs\n\n' >> "$GITHUB_STEP_SUMMARY"
+          text() {
+            sed -e 's/<[^>]*>/ /g' "$1" | tr -s ' \t' ' ' | sed -e '/^ *$/d'
+          }
           extract() {
-            base="$1" name="$2" out="$3"
+            base="$1" name="$2" out="$3" licence="$4"
+            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.licence.html" "$licence"
+            text "$out.licence.html" > "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"
+            if ! grep -qiE 'CC[ -]BY-SA|Creative Commons (Attribution-ShareAlike|Namensnennung)' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"; then
+              echo "$licence does not name CC BY-SA: read it and docs/sources.md, 'Portuguese (European)', before building."
+              exit 1
+            fi
             curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.html" "$base"
+            text "$out.html" > "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
             # The JSONL of all the language's entries, not one of its by-part-of-speech files, when the page names it.
             file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
             if [ -z "$file" ]; then
@@ -76,25 +92,23 @@ jobs:
             esac
             curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out" "$url"
             printf '%s' "$url" > "$out.url"
-            text="$(sed -e 's/<[^>]*>/ /g' "$out.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d')"
             {
-              printf -- '- %s: %s (%s bytes, sha256 %s)\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)"
-              printf -- '- kaikki.org page text about the data (%s):\n\n```\n' "$base"
-              printf '%s' "$text" | head -c 4000
+              printf -- '- %s: %s (%s bytes, sha256 %s), read %s\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)" "$(date -u +%F)"
+              printf -- '- its licence page %s, the lines that name the licence:\n\n```\n' "$licence"
+              grep -iE 'CC[ -]BY-SA|Creative Commons|GFDL|GNU Free' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt" | head -c 1500 || true
+              printf '\n```\n- kaikki.org page text about the data (%s):\n\n```\n' "$base"
+              head -c 3000 "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
               printf '\n```\n'
             } >> "$GITHUB_STEP_SUMMARY"
-            # The licence is read at pin time: the page must name Wiktionary's CC BY-SA licence (docs/sources.md).
-            if ! printf '%s' "$text" | grep -qiE 'CC[- ]BY[- ]SA|Creative Commons Attribution-ShareAlike'; then
-              echo "$base names no CC BY-SA licence: read it and docs/sources.md, 'Portuguese (European)', before building."
-              exit 1
-            fi
           }
-          extract https://kaikki.org/dictionary/Portuguese/ Portuguese "$up/enwikt.download"
-          extract https://kaikki.org/dewiktionary/Portugiesisch/ Portugiesisch "$up/dewikt.download"
+          en=https://en.wiktionary.org/wiki/Wiktionary:Copyrights
+          de=https://de.wiktionary.org/wiki/Wiktionary:Lizenzbestimmungen
+          extract https://kaikki.org/dictionary/Portuguese/ Portuguese "$up/enwikt.download" "$en"
+          extract https://kaikki.org/dewiktionary/Portugiesisch/ Portugiesisch "$up/dewikt.download" "$de"
           # The translation tables of the fill-in (#742): German Wiktionary's German entries, English Wiktionary's
           # English entries (gigabytes; the build streams them).
-          extract https://kaikki.org/dewiktionary/Deutsch/ Deutsch "$up/dewikt-de.download"
-          extract https://kaikki.org/dictionary/English/ English "$up/enwikt-en.download"
+          extract https://kaikki.org/dewiktionary/Deutsch/ Deutsch "$up/dewikt-de.download" "$de"
+          extract https://kaikki.org/dictionary/English/ English "$up/enwikt-en.download" "$en"
       - name: Build the packs
         working-directory: server
         run: |
@@ -143,13 +157,108 @@ jobs:
           echo '--- gaps.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/gaps.tsv" | base64
           echo '--- gaps.tsv.gz.b64 end ---'
+      # Tatoeba publishes its exports at fixed addresses and refreshes them weekly: what this run read is recorded by URL,
+      # size and SHA-256 in the summary, the downloads page (its licence statement) goes into the report and the packs'
+      # ATTRIBUTION.md, and the release zips are what remote-packs.tsv pins. The per-language files where Tatoeba has
+      # them; the tags, user languages and reviews only exist for the whole export (#744, as russian-packs does for #720).
+      - name: Download Tatoeba's Portuguese, English and German sentences and read the licence
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/tatoeba"
+          mkdir -p "$up" "$RUNNER_TEMP/report"
+          tat=https://downloads.tatoeba.org/exports
+          printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
+          # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
+          fetch() {
+            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$1"))"; return 1; }
+            printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
+          }
+          fetch https://tatoeba.org/en/downloads "$up/downloads.html"
+          fetch https://tatoeba.org/en/terms_of_use "$up/terms.html"
+          for page in downloads terms; do
+            sed -e 's/<[^>]*>/ /g' "$up/$page.html" | tr -s ' \t' ' ' | sed -e '/^ *$/d' > "$RUNNER_TEMP/report/licence-tatoeba-$page.txt"
+          done
+          if ! grep -qiE 'CC[ -]?BY[ -]2\.0[ -]FR' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt"; then
+            echo "https://tatoeba.org/en/downloads does not state CC BY 2.0 FR: read the licence again before building"
+            exit 1
+          fi
+          {
+            printf -- '- the downloads page, the lines that name a licence:\n\n```\n'
+            grep -iE 'CC[ -]?BY|CC0|licen' "$RUNNER_TEMP/report/licence-tatoeba-downloads.txt" | head -c 1500 || true
+            printf '\n```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          for l in por eng deu; do
+            fetch "$tat/per_language/$l/${l}_sentences_detailed.tsv.bz2" "$up/${l}_sentences_detailed.tsv.bz2"
+          done
+          # CC0: the per-language lists of the three languages, else the whole export's list.
+          cc0=yes
+          for l in por eng deu; do
+            if ! curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+          done
+          if [ "$cc0" = yes ]; then
+            for l in por eng deu; do printf -- '- %s\n' "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"; done
+          else
+            rm -f "$up"/*_sentences_CC0.tsv.bz2
+            fetch "$tat/sentences_CC0.tar.bz2" "$up/sentences_CC0.tar.bz2"
+            tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
+          fi
+          # The links of the two pairs, else the whole links file (both directions, every language).
+          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/por-eng_links.tsv.bz2" "$tat/per_language/por/por-eng_links.tsv.bz2" &&
+            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/por-deu_links.tsv.bz2" "$tat/per_language/por/por-deu_links.tsv.bz2"; then
+            printf -- '- %s\n- %s\n' "$tat/per_language/por/por-eng_links.tsv.bz2" "$tat/per_language/por/por-deu_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
+          else
+            rm -f "$up"/por-*_links.tsv.bz2
+            fetch "$tat/links.tar.bz2" "$up/links.tar.bz2"
+            tar -xjf "$up/links.tar.bz2" -C "$up"
+          fi
+          fetch "$tat/tags.tar.bz2" "$up/tags.tar.bz2"
+          fetch "$tat/user_languages.tar.bz2" "$up/user_languages.tar.bz2"
+          fetch "$tat/users_sentences.csv" "$up/users_sentences.csv"
+          tar -xjf "$up/tags.tar.bz2" -C "$up"
+          tar -xjf "$up/user_languages.tar.bz2" -C "$up"
+          ls -l "$up"
+      # pt-sentences-tatoeba-en and -de (#744): filed under the pt-words entries through pt-forms and the committed pt-lemma
+      # clitic rules, after the variety filter (server/tools/tatoeba/variety.go). The teacher review's sample and the list
+      # of the sentences the filter dropped go into the log too (REVIEW-pt.md).
+      - name: Build the Tatoeba sentence packs
+        working-directory: server
+        run: |
+          set -euo pipefail
+          up="$RUNNER_TEMP/tatoeba"
+          day="$(date -u +%F)"
+          version="tatoeba@$day+qinqin@$(git log -1 --format=%h -- tools/tatoeba)"
+          args=()
+          for l in por eng deu; do args+=(--sentences "$up/${l}_sentences_detailed.tsv.bz2"); done
+          for f in "$up"/*_sentences_CC0.tsv.bz2 "$up"/sentences_CC0.csv; do
+            if [ -f "$f" ]; then args+=(--cc0 "$f"); fi
+          done
+          for f in "$up"/por-eng_links.tsv.bz2 "$up"/por-deu_links.tsv.bz2 "$up"/links.csv; do
+            if [ -f "$f" ]; then args+=(--links "$f"); fi
+          done
+          go run ./tools/tatoeba portuguese "${args[@]}" --forms "$RUNNER_TEMP/packs/pt-forms" --words "$RUNNER_TEMP/packs/pt-words" \
+            --tags "$up/tags.csv" --user-languages "$up/user_languages.csv" --reviews "$up/users_sentences.csv" \
+            --licence-page "$up/downloads.html" --export-date "$day" --version "$version" \
+            --out "$RUNNER_TEMP/packs" --reports "$RUNNER_TEMP/report"
+          {
+            printf '\n## Tatoeba sentence packs\n\n```\n'
+            cat "$RUNNER_TEMP/report/report-pt.txt"
+            printf '```\n'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # The teacher review's sample, the variety filter's list and its check sample in the log too (gzip, base64,
+          # between markers): some sandboxes can read job logs but not artifacts (server/tools/tatoeba/REVIEW-pt.md says
+          # how to decode them).
+          for f in review-pt.tsv variety-pt.tsv check-pt.tsv; do
+            echo "--- $f.gz.b64 begin ---"
+            gzip -9n < "$RUNNER_TEMP/report/$f" | base64
+            echo "--- $f.gz.b64 end ---"
+          done
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
         run: |
           set -euo pipefail
           release="data-$(date -u +%F)"
-          ids="pt-words enwiktionary-pt-en dewiktionary-pt-de pt-forms pt-frequency pt-levels"
+          ids="pt-words enwiktionary-pt-en dewiktionary-pt-de pt-forms pt-frequency pt-levels pt-sentences-tatoeba-en pt-sentences-tatoeba-de"
           for id in $ids; do
             # This build replaces any pin of the same pack.
             sed -i "/^$id\t/d" ../plugins/data/remote-packs.tsv

@@ -9,6 +9,7 @@ import {
 	moreLabel,
 	otherForms,
 	parseXref,
+	popupIpa,
 	popupStress,
 	readingLine,
 	rubyReading,
@@ -59,6 +60,20 @@ describe('rubyReading', () => {
 		expect(rubyReading(result({ term: 'する' }), 'ja')).toBe('');
 		expect(rubyReading(result({ kind: 'character', term: '学', reading: 'ガク' }), 'ja')).toBe('');
 		expect(rubyReading(result({ term: '行', reading: 'xíng' }), 'zh')).toBe('');
+	});
+});
+
+describe('popupIpa (#745)', () => {
+	const ipa = (value: string) => ({ type: 'ipa', value, plain: '', flags: [] });
+	it("shows a Portuguese word's first IPA reading", () => {
+		const r = result({ term: 'sede', readings: [ipa('[ˈse.ðɨ]'), ipa('[ˈsɛ.ðɨ]')] });
+		expect(popupIpa(r, 'pt')).toBe('[ˈse.ðɨ]');
+		expect(popupIpa(r, 'pt-PT')).toBe('[ˈse.ðɨ]');
+	});
+
+	it('shows none for a language whose profile has no ipa, or a word without one', () => {
+		expect(popupIpa(result({ term: 'Feuer', readings: [ipa('[ˈfɔʏ̯ɐ]')] }), 'de')).toBeNull();
+		expect(popupIpa(result({ term: 'casa', readings: [] }), 'pt')).toBeNull();
 	});
 });
 

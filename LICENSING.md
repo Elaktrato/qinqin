@@ -317,6 +317,12 @@ compiled into the binary, the web build or the APK. They are remote packs once t
 and `pt-levels` (#743, estimated levels from `pt-frequency` and the teachers' placements) are built by
 `server/tools/ptfrequency` and become remote packs once the maintainer pins them.
 
+The two sentence packs (#744) are built by `server/tools/tatoeba portuguese` in the same workflow, as the Russian ones:
+from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, states CC BY 2.0 FR, with each sentence's
+owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
+filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
+it chooses sentences and never edits them.
+
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 
 The oracle bone, bronze, seal and clerical script drawings (#312) come from the Ancient Chinese characters project on

@@ -10,6 +10,7 @@
 	import { Tag } from '#lib/ui/index.ts';
 	import { meaningLanguageOf, entrySenses as ownView, orderByDictionary } from '#lib/workspace/dictionaryPrefs.ts';
 	import { entrySenses, markLabel, pageGroups, scopeLabelKey, senseGlossLanguage } from './entrySenses';
+	import { glossVariety } from './glossVariety';
 	import { parseSenseRich, richGlossesFor } from './richGloss';
 	import { tagTitle } from './richView';
 	import RichGloss from './RichGloss.svelte';
@@ -103,6 +104,8 @@
 						{@const extra = parseSenseRich(unit.of.rich)}
 						{#each unit.glosses as gloss, index (index)}
 							{@const tree = rich[index]}
+							<!-- A sense of Brazil (#745): its leading note's Brazil is a label in the interface language. -->
+							{@const variety = tree ? null : glossVariety(gloss)}
 							<li lang={glossLangOf(unit.of)}>
 								{#if unit.mark}<span class="mark">
 										<Tag>{markLabel(unit.mark)}</Tag>
@@ -116,6 +119,8 @@
 													: 'entry.corrections.server'
 											)}
 										</Tag>
+									</span>{/if}{#if variety?.brazil}<span class="mark" lang={getLanguage()}>
+										<Tag>{t('entry.word.variety.brazil')}</Tag>
 									</span>{/if}{#if unit.of.pos.length > 0}<span
 										class="pos"
 										title={tagTitle(unit.of.pos, extra.tagNotes)}
@@ -123,7 +128,7 @@
 										{unit.of.pos.join(', ')}
 									</span>{/if}{#if tree}<span class="rich">
 										<RichGloss nodes={tree} dictionaryId={group.dictionaryId} />
-									</span>{:else}{gloss}{/if}
+									</span>{:else}{variety?.text ?? gloss}{/if}
 								{#if index === 0 && unit.firstOfSense}<RichInfo
 										info={extra.info}
 										lang={session.workspaces.current?.language}

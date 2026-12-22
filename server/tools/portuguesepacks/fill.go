@@ -177,6 +177,7 @@ type fillCand struct {
 // fillStats counts one fill.
 type fillStats struct {
 	lines, bad, otherLang, entries, translations                  int
+	badLines                                                      []string // the first unreadable lines (kaikki.go)
 	filled, hasMeaning, unknown, otherPos, ambiguous, viaSpelling int
 	checkTable, obsolete, noGloss, gender, impersonal             int
 	words, senses, cut, rude                                      int
@@ -240,8 +241,9 @@ func (f *filler) senses(l *lemma) []sense {
 func (f *filler) line(b []byte, n int) error {
 	f.st.lines++
 	var e tEntry
-	if json.Unmarshal(b, &e) != nil {
+	if err := json.Unmarshal(b, &e); err != nil {
 		f.st.bad++
+		keepBadLine(&f.st.badLines, b, n, err)
 		return nil
 	}
 	if e.LangCode != f.lang {

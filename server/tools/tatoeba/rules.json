@@ -60,6 +60,369 @@
       }
     ]
   },
+  "portuguese": {
+    "notes": [
+      "The European Portuguese packs (#744), built by `go run ./tools/tatoeba portuguese` in the portuguese-packs workflow from Tatoeba's per-language files, lemmatised through pt-forms (and the pt-lemma clitic rules: chama-se, dar-lhe-ei) and filed under the pt-words entries by their keys.",
+      "One pack per translation language (the one-pair rule); the shared rules above apply. Sentences are filed shortest first, at most 200 characters.",
+      "Tatoeba's por mixes Portugal and Brazil, mostly Brazil: the variety filter (variety.go) keeps sentences tagged European Portuguese and drops those tagged Brazilian Portuguese or showing a marker. report-pt.txt counts the markers and lists the tags; variety-pt.tsv lists every sentence dropped; check-pt.tsv holds the samples the teachers read before a release (REVIEW-pt.md).",
+      "skip-pt.tsv beside this file holds the sentences the teacher review left out (REVIEW-pt.md).",
+      "heldWords have a Brazilian meaning (fato, propina, rapariga): their sentences are filed for review-pt.tsv only, not the packs, until the teachers have read them; then the word leaves the list. A sentence with a held word goes to the review only, under every word it is filed under (rules round 3). trem stays on it: the dictionary's trem is the Brazilian train, and the sentences that pass the filter say trem de aterragem (rules round 2).",
+      "dropTags are added to the shared dropTags for the Portuguese packs only: the check tags of the real export (rules round 3); the Russian packs keep the shared list."
+    ],
+    "tatoeba": "por",
+    "minRunes": 4,
+    "maxRunes": 200,
+    "minCoverage": 1,
+    "nameShare": 0.5,
+    "nameMinCount": 3,
+    "denyWords": [],
+    "dropTags": ["@check translation", "@possible copyright infringement", "@unlink", "@change or unlink", "@check link", "@check links", "@change or delete", "@change homoglyphs", "@change hidden characters"],
+    "skipWords": [],
+    "reviewWords": 1500,
+    "packs": [
+      {"packId": "pt-sentences-tatoeba-en", "name": "Tatoeba European Portuguese sentences with English translations", "translation": "eng"},
+      {
+        "packId": "pt-sentences-tatoeba-de",
+        "name": "Tatoeba European Portuguese sentences with German translations",
+        "translation": "deu",
+        "glossLanguage": "de"
+      }
+    ],
+    "heldWords": ["fato", "apelido", "propina", "camisola", "rapariga", "bicha", "terno", "legal", "tela", "grama", "dirigir", "pegar", "peão", "sítio", "concreto", "trem", "esteira"],
+    "context": {
+      "notes": [
+        "A verb form spelled like another word (como, gosto, casa) is told by the word right before it (context.go), as the teacher review of the rules decided (REVIEW-pt.md, rules round 1): nounAfter with the gender and number the word must agree with (ms, fp, s, p; empty: none), verbAfter with the person and number (1s … 3p; empty: any).",
+        "notAfter: the signal (the key) says nothing right after one of the words listed (o, a, os, as, nos as object pronouns: Não o como; um after cada; a pronoun after a preposition: com ele).",
+        "In every other case the word is not filed. neverFiled are never told this way: they get hand-picked examples."
+      ],
+      "nounAfter": {
+        "o": "ms",
+        "a": "fs",
+        "os": "mp",
+        "as": "fp",
+        "um": "ms",
+        "uma": "fs",
+        "uns": "mp",
+        "umas": "fp",
+        "do": "ms",
+        "da": "fs",
+        "dos": "mp",
+        "das": "fp",
+        "no": "ms",
+        "na": "fs",
+        "nos": "mp",
+        "nas": "fp",
+        "ao": "ms",
+        "à": "fs",
+        "aos": "mp",
+        "às": "fp",
+        "pelo": "ms",
+        "pela": "fs",
+        "pelos": "mp",
+        "pelas": "fp",
+        "este": "ms",
+        "esta": "fs",
+        "estes": "mp",
+        "estas": "fp",
+        "esse": "ms",
+        "essa": "fs",
+        "esses": "mp",
+        "essas": "fp",
+        "aquele": "ms",
+        "aquela": "fs",
+        "aqueles": "mp",
+        "aquelas": "fp",
+        "neste": "ms",
+        "nesta": "fs",
+        "nestes": "mp",
+        "nestas": "fp",
+        "nesse": "ms",
+        "nessa": "fs",
+        "nesses": "mp",
+        "nessas": "fp",
+        "naquele": "ms",
+        "naquela": "fs",
+        "naqueles": "mp",
+        "naquelas": "fp",
+        "deste": "ms",
+        "desta": "fs",
+        "destes": "mp",
+        "destas": "fp",
+        "desse": "ms",
+        "dessa": "fs",
+        "desses": "mp",
+        "dessas": "fp",
+        "daquele": "ms",
+        "daquela": "fs",
+        "daqueles": "mp",
+        "daquelas": "fp",
+        "meu": "ms",
+        "minha": "fs",
+        "meus": "mp",
+        "minhas": "fp",
+        "teu": "ms",
+        "tua": "fs",
+        "teus": "mp",
+        "tuas": "fp",
+        "seu": "ms",
+        "sua": "fs",
+        "seus": "mp",
+        "suas": "fp",
+        "nosso": "ms",
+        "nossa": "fs",
+        "nossos": "mp",
+        "nossas": "fp",
+        "vosso": "ms",
+        "vossa": "fs",
+        "vossos": "mp",
+        "vossas": "fp",
+        "algum": "ms",
+        "alguma": "fs",
+        "alguns": "mp",
+        "algumas": "fp",
+        "nenhum": "ms",
+        "nenhuma": "fs",
+        "noutro": "ms",
+        "noutra": "fs",
+        "noutros": "mp",
+        "noutras": "fp",
+        "num": "ms",
+        "numa": "fs",
+        "dum": "ms",
+        "duma": "fs",
+        "qualquer": "s",
+        "cada": "s",
+        "muita": "fs",
+        "muitos": "mp",
+        "muitas": "fp",
+        "pouca": "fs",
+        "poucos": "mp",
+        "poucas": "fp",
+        "vários": "mp",
+        "várias": "fp",
+        "outros": "mp",
+        "outras": "fp",
+        "bom": "ms",
+        "dois": "mp",
+        "duas": "fp",
+        "três": "p",
+        "em": "",
+        "de": "",
+        "com": "",
+        "sem": "",
+        "por": "",
+        "para": ""
+      },
+      "verbAfter": {
+        "eu": "1s",
+        "tu": "2s",
+        "nós": "1p",
+        "vós": "2p",
+        "ele": "3s",
+        "ela": "3s",
+        "você": "3s",
+        "quem": "3s",
+        "ninguém": "3s",
+        "alguém": "3s",
+        "isto": "3s",
+        "isso": "3s",
+        "aquilo": "3s",
+        "eles": "3p",
+        "elas": "3p",
+        "vocês": "3p",
+        "não": "",
+        "nunca": "",
+        "já": "",
+        "onde": "",
+        "me": "",
+        "te": "",
+        "se": "",
+        "lhe": "",
+        "lhes": "",
+        "vos": ""
+      },
+      "subjects": ["eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+      "neverFiled": ["como", "para", "sobre", "entre", "nada", "fora", "cedo", "caso", "conforme", "segundo", "salvo", "visto", "logo", "cerca", "pelo", "pela", "pelos", "pelas", "deste", "destes", "desse", "desses", "disto", "era", "eras", "são", "vão", "vale"],
+      "infinitiveNotAfter": ["a", "ao", "em", "de", "com", "sem", "por", "para"],
+      "articlesBeforeInfinitive": ["o", "a", "os", "as"],
+      "prepositions": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+      "notAfter": {
+        "o": ["não", "nunca", "já", "também", "só", "ainda", "sempre", "talvez", "que", "quem", "se", "quando", "onde", "como", "porque", "enquanto", "ninguém", "alguém", "tudo", "eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+        "a": ["não", "nunca", "já", "também", "só", "ainda", "sempre", "talvez", "que", "quem", "se", "quando", "onde", "como", "porque", "enquanto", "ninguém", "alguém", "tudo", "eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+        "os": ["não", "nunca", "já", "também", "só", "ainda", "sempre", "talvez", "que", "quem", "se", "quando", "onde", "como", "porque", "enquanto", "ninguém", "alguém", "tudo", "eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+        "as": ["não", "nunca", "já", "também", "só", "ainda", "sempre", "talvez", "que", "quem", "se", "quando", "onde", "como", "porque", "enquanto", "ninguém", "alguém", "tudo", "eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+        "nos": ["não", "nunca", "já", "também", "só", "ainda", "sempre", "talvez", "que", "quem", "se", "quando", "onde", "como", "porque", "enquanto", "ninguém", "alguém", "tudo", "eu", "tu", "ele", "ela", "nós", "vós", "eles", "elas", "você", "vocês"],
+        "um": ["cada"],
+        "uma": ["cada"],
+        "ele": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "ela": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "nós": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "vós": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "eles": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "elas": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "você": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "vocês": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "quem": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "ninguém": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "alguém": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "isto": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "isso": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"],
+        "aquilo": ["a", "de", "para", "com", "por", "sem", "em", "sobre", "entre", "contra", "até", "desde", "perante"]
+      },
+      "onlyAfterSubject": ["já"],
+      "verbFrames": [
+        {
+          "word": "gosto",
+          "next": ["de", "muito de"]
+        }
+      ]
+    },
+    "variety": {
+      "notes": [
+        "The values of the teacher review of the rules (REVIEW-pt.md, rules round 1). Tag names are checked against the real export before the first release: report-pt.txt lists every tag that may name a variety or a check. A topic tag (Portugal, Brazil, Brasil) names no variety and is never used.",
+        "Phrases are RE2, matched case-insensitively against each sentence of a text (^ is a sentence's start), bounded by non-letters on both sides; no \\b (ASCII only in RE2).",
+        "progressive.gerundNotAfter leaves out nos, os and as: before a gerund they are the pronoun (está nos ajudando, Brazilian), and a gerund is singular (rules round 2).",
+        "Rules round 3 (2026-12-22) checked the lists against the real export (REVIEW-pt.md). A month name first in a sentence (Janeiro é o primeiro mês) is no spelling from before 1990: variety.go, no value here. The names in neverMarkers (Bahia, Antonio, Van Buren) stay until a rule for names lands (a follow-up)."
+      ],
+      "keepTags": ["European Portuguese", "Portuguese from Portugal", "Portuguese (Portugal)", "Portuguese (European)", "Portugal Portuguese", "Continental Portuguese", "Iberian Portuguese", "pt-PT", "português europeu", "português de Portugal", "português (Portugal)", "português lusitano"],
+      "brazilTags": ["Brazilian Portuguese", "Portuguese from Brazil", "Portuguese (Brazil)", "Portuguese (Brazilian)", "Brazil Portuguese", "pt-BR", "ptbr", "português brasileiro", "português do Brasil", "português (Brasil)", "brazilian saying", "regionalism:brazil"],
+      "proclisis": ["me", "te", "lhe", "lhes", "vos"],
+      "subjectProclisis": {
+        "subjects": ["eu", "tu", "ele", "ela", "nós", "eles", "elas", "você", "vocês", "a gente", "isso", "isto", "aquilo"],
+        "objects": ["me", "te", "lhe", "lhes", "se"],
+        "nos": true
+      },
+      "progressive": {
+        "window": 3,
+        "verbs": [
+          {"lemma": "estar", "next": false},
+          {"lemma": "ficar", "next": true},
+          {"lemma": "continuar", "next": true},
+          {"lemma": "andar", "next": true}
+        ],
+        "extraForms": {
+          "estar": ["tô", "tou", "tá", "tás", "tamos", "tava", "tavas", "távamos", "tavam"]
+        },
+        "notForms": ["estada", "estadas", "estados", "tão"],
+        "afterOnly": {
+          "estado": ["ter", "haver"]
+        },
+        "exempt": ["ficar sabendo", "ficar passando", "ficar virando"],
+        "stopWords": ["que", "quando", "e", "mas", "ou", "porque", "enquanto", "como"],
+        "stopLemmas": ["ir", "vir"],
+        "gerundNotAfter": ["o", "a", "um", "uma", "uns", "umas", "do", "da", "dos", "das", "no", "na", "nas", "num", "numa", "dum", "duma", "ao", "à", "aos", "às", "meu", "minha", "meus", "minhas", "teu", "tua", "teus", "tuas", "seu", "sua", "seus", "suas", "nosso", "nossa", "nossos", "nossas", "vosso", "vossa", "vossos", "vossas", "de", "em", "por", "pelo", "pela", "pelos", "pelas", "para", "com", "sem", "sobre", "entre", "neste", "nesta", "nesse", "nessa", "naquele", "naquela", "deste", "desta", "desse", "dessa", "daquele", "daquela"]
+      },
+      "phrases": [
+        {"pattern": "^de fato,", "why": "'in fact'; Portugal: de facto"},
+        {"pattern": "\\pL+, de fato,", "why": "'in fact' between commas; Portugal: de facto"},
+        {
+          "pattern": "fatos? de (?:não|eu|ele|ela|eles|elas|nós|você|vocês|ser|estar|ter|haver|existir|poder)",
+          "why": "'the fact of'; Portugal: o facto de"
+        },
+        {"pattern": "o fato é que", "why": "Portugal: o facto é que"},
+        {"pattern": "é fato que", "why": "Portugal: é facto que, é um facto que"},
+        {"pattern": "fatos? (?:científicos?|consumados?)", "why": "Portugal: facto científico, facto consumado"},
+        {"pattern": "basead[oa]s? em fatos", "why": "Portugal: baseado em factos"},
+        {
+          "pattern": "\\pL*[êô][mn][aeiouáéíóúâêôãõ]\\pL*",
+          "why": "Brazilian accent before m/n (econômico, gênero, Antônio); Portugal: ó, é. Exceptions are in neverMarkers",
+          "masked": true
+        },
+        {"pattern": "^por favor,? (?:me|te|lhe|lhes) \\pL+", "why": "Portugal: Por favor, ajude-me"},
+        {"pattern": "^\\pL+, (?:me|te|lhe|lhes) \\pL+", "why": "Tom, me ajude; Portugal: Tom, ajuda-me"},
+        {"pattern": "^nos (?:vemos|encontramos|conhecemos|divertimos|casamos|mudamos|falamos)", "why": "Portugal: Vemo-nos"},
+        {"pattern": "^(?:o |a )?(?:tom|mary|maria|john|joão) (?:me|te|lhe|lhes) \\pL+", "why": "Tom me disse; Portugal: O Tom disse-me"},
+        {
+          "pattern": "^(?:o |a |os |as )?(?:meu|minha|meus|minhas|teu|tua|teus|tuas|seu|sua|seus|suas|nosso|nossa|nossos|nossas) \\pL+ (?:me|te|lhe|lhes) \\pL+",
+          "why": "Meus colegas me receberam; Portugal: Os meus colegas receberam-me"
+        },
+        {
+          "pattern": "^(?:ele|ela|eles|elas|você|vocês) se (?:chama|chamam|chamava|chamavam|casou|casaram|sentou|sentaram|levantou|levantaram|esqueceu|esqueceram|lembra|lembram|lembrou|apaixonou|machucou|arrependeu)",
+          "why": "Ele se chama; Portugal: Ele chama-se. Closed list, because 'se' can mean 'if'"
+        },
+        {
+          "pattern": "(?:vou|vais|vai|vamos|vão|ia|iam|posso|podes|pode|podemos|podem|podia|podiam|poderia|poderiam|quero|queres|quer|queremos|querem|queria|queriam|devo|deves|deve|devemos|devem|devia|deviam) (?:me|te|lhe|lhes|nos) \\pL+r",
+          "why": "pode me ajudar; Portugal: pode ajudar-me, pode-me ajudar"
+        },
+        {
+          "pattern": "(?:vai|vão|pode|podem|quer|querem|deve|devem) se (?:casar|arrepender|divertir|tornar|machucar|safar|sentir|lembrar|esquecer|preocupar|acostumar|sentar|levantar|mudar|deitar|vestir|despedir|apaixonar)",
+          "why": "quer se casar; Portugal: quer casar-se. Closed list, because 'se' can mean 'if'"
+        },
+        {
+          "pattern": "(?:tenho|tens|tem|temos|têm|tinha|tinhas|tínhamos|tinham|havia|haviam) (?:me|te|lhe|lhes) (?:\\pL+[ai]do|dito|visto|feito|posto|escrito|aberto|ganho|pago)",
+          "why": "tinha me dito; Portugal: tinha-me dito"
+        },
+        {
+          "pattern": "^por que (?:você|vocês|eu|tu|ele|ela|eles|elas|nós|não|o|a|os|as|tom|todo)",
+          "why": "Portugal: Porque não...?, Porque é que ele...?"
+        },
+        {"pattern": "por quê", "why": "Portugal: porquê"},
+        {
+          "pattern": "^o que (?:você|vocês|eu|ele|ela|eles|elas|nós) \\pL+(?: \\pL+)?\\?",
+          "why": "Portugal: O que é que ele quer? At most two words, because 'O que ele disse é verdade?' is European"
+        },
+        {
+          "pattern": "^(?:onde|aonde|de onde|como|quanto|quantos|quantas|quem) (?:você|vocês|eu|ele|ela|eles|elas|nós) \\pL[^,;:?]*\\?",
+          "why": "Onde você mora?; Portugal: Onde mora?, Onde é que você mora?"
+        },
+        {"pattern": "com você", "why": "Portugal: consigo"},
+        {
+          "pattern": "(?:a|de|em|para|sem) você(?:[.,;:!?…]|$)",
+          "why": "Portugal: si after a preposition. Clause end only (para você ver is European)"
+        },
+        {
+          "pattern": "(?:amo|vi|vejo|conheço|conheci|encontrei) (?:você|ele|ela|eles|elas)(?:[.,;:!?…]|$)",
+          "why": "subject pronoun as object; Portugal: vi-o, amo-a"
+        },
+        {"pattern": "deix[ae] eu", "why": "Portugal: deixa-me"},
+        {"pattern": "todo mundo", "why": "Portugal: toda a gente, todo o mundo"},
+        {"pattern": "toda vez que", "why": "Portugal: sempre que, cada vez que"},
+        {"pattern": "^meu nome é", "why": "Portugal: O meu nome é, Chamo-me"},
+        {"pattern": "^que legal", "why": "'how cool'; Portugal: Que giro, Que fixe"},
+        {"pattern": "café da manhã", "why": "Portugal: pequeno-almoço"},
+        {"pattern": "(?:final|finais) de semana", "why": "Portugal: fim de semana"},
+        {
+          "pattern": "(?:telefone|o|um|meu|teu|seu|nosso|no|do|ao|pelo|num|este|esse|aquele|neste|nesse) celular",
+          "why": "noun; Portugal: telemóvel. The adjective (divisão celular) is not matched"
+        },
+        {
+          "pattern": "(?:telefones|os|uns|meus|teus|seus|nossos|nos|dos|aos|pelos|estes|esses|aqueles) celulares",
+          "why": "noun; Portugal: telemóveis"
+        },
+        {
+          "pattern": "(?:o|os|um|uns|do|ao|esse|esses|este|estes|aquele|aqueles|nenhum) caras?(?: (?:que|é|era|foi|está|estava|não|mais|do|da|com|muito|legal|tem|disse|se)|[.,;:!?…]|$)",
+          "why": "'guy'; Portugal: tipo, gajo. 'um cara de pau' is not matched"
+        },
+        {
+          "pattern": "(?:a|as|uma|umas|da|das|na|nas|à|às|pela|pelas|minha|tua|sua|nossa|esta|essa|aquela|cada|de|em|duas) equipes?",
+          "why": "Portugal: equipa. A phrase, because equipe is also a form of equipar"
+        },
+        {
+          "pattern": "(?:o|os|um|uns|do|dos|ao|aos|faixa de) pedestres?",
+          "why": "noun; Portugal: peão, passadeira. 'percurso pedestre' is not matched"
+        },
+        {"pattern": "carteira de (?:motorista|habilitação|identidade)", "why": "Portugal: carta de condução, cartão de cidadão"},
+        {
+          "pattern": "assist\\pL+ (?:tv|tevê|televisão|(?:o|um|este|esse) (?:filme|jogo|programa))",
+          "why": "Portugal: ver televisão, assistir a um filme"
+        },
+        {"pattern": "cheg\\pL+ em casa", "why": "Portugal: chegar a casa"},
+        {"pattern": "bat\\pL+ (?:um )?papo", "why": "Portugal: conversar"},
+        {"pattern": "bate-papos?", "why": "Portugal: conversa"},
+        {"pattern": "dirig\\pL+ (?:o |um |meu |teu |seu |este |esse )?carros?", "why": "Portugal: conduzir, guiar"},
+        {"pattern": "sucos? de (?:laranja|maçã|uva|limão|tomate|frutas?|abacaxi)", "why": "Portugal: sumo"},
+        {"pattern": "controles? remotos?", "why": "Portugal: comando, telecomando"},
+        {"pattern": "nova york", "why": "Portugal: Nova Iorque"},
+        {"pattern": "(?:eu|tu|ele|ela|você|nós|eles|elas|vocês|tom|mary|maria) precis\\pL+ (?:\\pL+[aei]r|pôr)", "why": "precisar + infinitive; Portugal: preciso de fazer. A subject first, so 'é preciso fazer' is not matched"},
+        {"pattern": "^oi(?:[,.!]| \\pL+)", "why": "greeting; Portugal: Olá. 'Oi?' (pardon?) is not matched"},
+        {"pattern": "(?:a|uma|na|numa|da|duma|à) rotatórias?", "why": "roundabout; Portugal: rotunda"},
+        {"pattern": "(?:(?:estou|estás|estamos|estava|estavas|estávamos|fiquei|ficaste|ficámos) (?:muito |tão |um pouco )?brav[oa]s?|(?:est|fic)\\pL+ (?:muito |tão |um pouco )?brav[oa]s? com)", "why": "'angry'; Portugal: zangado. 'O mar está bravo' is not matched"},
+        {"pattern": "(?:dou|dás|dá|damos|dão|dei|deu|deram|dava|davam|dar) a mínima(?: para|[.,;:!?…]|$)", "why": "'not care'; Portugal: não quero saber"}
+      ],
+      "brazilianWords": ["ônibus", "trem", "trens", "metrô", "bonde", "caminhão", "caminhões", "caminhoneiro", "caminhonete", "carona", "pedágio", "aeromoça", "aterrissar", "aterrissagem", "decolar", "decolagem", "banheiro", "geladeira", "xícara", "mamadeira", "xampu", "garçom", "garçons", "garçonete", "açougueiro", "encanador", "faxineira", "bebê", "mamãe", "papai", "cadê", "marrom", "câncer", "aids", "fumante", "terremoto", "esporte", "esportivo", "esportista", "gol", "gols", "goleiro", "zagueiro", "escanteio", "torcedor", "usuário", "mídia", "registro", "registrar", "contato", "contatar", "aluguel", "aluguéis", "loteria", "bilheteria", "aposentadoria", "planejar", "planejamento", "gerenciar", "gerenciamento", "parabenizar", "estresse", "estressar", "estressado", "estressante", "xingar", "maquiagem", "maquiar", "porcentagem", "seção", "seções", "úmido", "umidade", "sutil", "sutis", "anistia", "indenizar", "indenização", "conosco", "purê", "judô", "caratê", "crochê", "guichê", "quatorze", "dezesseis", "dezessete", "dezenove", "bilhão", "bilhões", "trilhão", "trilhões", "Moscou", "Amsterdã", "Irã", "Teerã", "Vietnã", "Cingapura", "Copenhague", "Madri", "Bagdá", "Islã", "Groenlândia", "Iugoslávia", "iugoslavo", "polonês", "canadense", "israelense", "tcheco", "Tchecoslováquia", "caráter", "suco", "sucos", "cachorro", "cachorros", "saquê"],
+      "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "espectador", "espectadores", "espectadora", "telespectador", "telespectadores", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé", "Rio de Janeiro", "Primeiro de Abril", "carácter", "bastantes", "periferia", "periferias", "ilha", "ilhas", "mina", "minas", "xixi", "jacaré", "jacarés", "mp", "hein", "Bahia", "Antonio", "Magdalena", "Lingua Franca Nova", "Van Buren", "Van Gogh", "experimento", "experimentos", "conectar", "curry", "suco gástrico", "sucos gástricos", "cachorro-quente", "cachorros-quentes"]
+    }
+  },
   "languages": {
     "ja": {
       "tatoeba": "jpn",

@@ -5,6 +5,19 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## The Portuguese word page and cards: gender, IPA on cards (contract 249)
+
+- **Portuguese nouns take their gender from `grammar`** (`languages/profiles.json`: `pt` `genderAid` `grammar`, #745):
+  gender colours and the gender's name on the word page and cards, as Russian's (`inflection/grammar.json`).
+- **The `genders` drill follows `grammarDrills`, no longer `genderAid`** (`languages/profiles.json`): Russian's list
+  becomes `genders`, `aspect-pairs`, `case-endings`; Portuguese has a gender aid but no gender drill yet (its o/a drill
+  is P9's), so the Russian three-gender drill is not offered for it.
+- **A new profile member `ipa`** (`languages/profiles.json`, true for Portuguese only): the language's IPA readings
+  follow the workspace's Show IPA on cards setting; German's IPA stays a plain reading.
+- **A new workspace-settings key `ipaCards`** (`settings/ipa-cards.json`, `settings/workspace-settings.json`): `back`
+  (the default: IPA with a card's answer only) or `never`. On a card's front an IPA reading of such a language is never
+  shown and never a hint (`cards/hints.json` gains two `entries` cases, which may name their `language`).
+
 ## Russian grammar drills: noun gender, aspect pairs and case endings (contract 248)
 
 - **Three drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;

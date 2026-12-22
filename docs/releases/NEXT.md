@@ -92,6 +92,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **The Portuguese word page and cards (#745).** A Portuguese noun shows its gender in its colour (with **Gender
+  colours** on) and its plural, an adjective its feminine and plurals; cards mark a noun m, f or m/f. Brazilian words
+  and spellings and spellings from before 1990 are labelled, with the word of Portugal as a link, and meanings used
+  only in Brazil carry a **Brazil** label. The IPA of Portugal shows in the reader's popup and on cards with the answer
+  (never as a hint on the front); Settings → Reading aids → **IPA on cards** can turn it off for cards. Conjugation
+  tables fold *vós* as archaic or regional. A typed answer accepted with a slip now says what was corrected: the
+  accents, a spelling from before 1990, or the hyphens.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
@@ -105,6 +112,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the `portuguese-packs` workflow now also downloads kaikki.org's German and English entries (gigabytes; the job may run
   up to two hours) and reports how many of the 5,000 most frequent words have a meaning before and after, with
   `gaps.tsv` of those that still have none.
+
+- **European Portuguese example sentences (#744).** Two new packs, `pt-sentences-tatoeba-en` and
+  `pt-sentences-tatoeba-de`, put Tatoeba's Portuguese sentences under the words they use, with an English or a German
+  translation (one pack per language; the German one comes with German meanings), each credited to its owner, at most
+  five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
+  Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
+  pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
+  no examples yet, and a sentence that uses one is shown under none of its words. The sentences are reviewed by agents acting as native European Portuguese teachers before the
+  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  data`); maintainers: the `portuguese-packs` workflow builds them.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated

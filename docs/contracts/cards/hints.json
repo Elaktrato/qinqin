@@ -1,7 +1,7 @@
 {
  "version": 1,
  "rule": "cards/hints",
- "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation, hasWritten} (hasRomanisation and hasWritten absent = false). written (#135) is the written form, a hint only on the listening card (whose front is the sound; on the dictation card #229 it is the answer, not applicable; on the speaking card #136 it is on the front, not applicable); an entry offers it when its written form is not blank and not one of its readings (a kana word has none; writtenEntries). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json); a reading written in the word (Russian stress, #719, languages/profiles.json) is never a reading or romanisation hint: it is the word itself with its stress marks, the answer of a reverse, dictation or cloze card, and on the other cards the word already shows with it.",
+ "note": "Hint kinds, their mode per card kind, the plan of one card and the grade rule (#215). Web: apps/web/src/lib/features/flashcards/face/hints.ts, decoded by hints.contract.test.ts. An entry is {hasReading, hasPicture, hasRomanisation, hasWritten} (hasRomanisation and hasWritten absent = false). written (#135) is the written form, a hint only on the listening card (whose front is the sound; on the dictation card #229 it is the answer, not applicable; on the speaking card #136 it is on the front, not applicable); an entry offers it when its written form is not blank and not one of its readings (a kana word has none; writtenEntries). romanisation (#284) is a derived kind: never stored, its mode follows `derived` (the reading kind: never stays never, always and hint become hint). entries: hintsForEntry with the hidden-romanisation setting (settings/romanisation.json); a reading written in the word (Russian stress, #719, languages/profiles.json) is never a reading or romanisation hint, nor is an IPA reading of a language whose profile has ipa (Portuguese, #745: a card shows it with the answer only, settings/ipa-cards.json; an entry case may name its language): it is the word itself with its stress marks, the answer of a reverse, dictation or cloze card, and on the other cards the word already shows with it.",
  "kinds": ["reading", "picture", "written", "romanisation"],
  "modes": ["always", "hint", "never"],
  "notApplicable": [{ "kind": "reading", "cardKind": "tone" }, { "kind": "romanisation", "cardKind": "tone" }, { "kind": "reading", "cardKind": "read" }, { "kind": "picture", "cardKind": "read" }, { "kind": "romanisation", "cardKind": "read" }, { "kind": "written", "cardKind": "vocab" }, { "kind": "written", "cardKind": "sentence" }, { "kind": "written", "cardKind": "writing" }, { "kind": "written", "cardKind": "tone" }, { "kind": "written", "cardKind": "reverse" }, { "kind": "written", "cardKind": "cloze" }, { "kind": "written", "cardKind": "read" }, { "kind": "written", "cardKind": "dictation" }, { "kind": "written", "cardKind": "speaking" }],
@@ -164,6 +164,20 @@
    "readings": ["stress"],
    "settings": {},
    "expect": { "hasReading": false, "hasRomanisation": false }
+  },
+  {
+   "name": "a Portuguese IPA reading is never a hint: the card shows it with the answer only (#745, settings/ipa-cards.json)",
+   "language": "pt",
+   "readings": ["ipa"],
+   "settings": {},
+   "expect": { "hasReading": false, "hasRomanisation": false }
+  },
+  {
+   "name": "German IPA stays a reading hint (its profile has no ipa)",
+   "language": "de",
+   "readings": ["ipa"],
+   "settings": {},
+   "expect": { "hasReading": true, "hasRomanisation": false }
   }
  ],
  "writtenEntries": [

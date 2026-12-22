@@ -71,6 +71,12 @@
    "owner": "apps/web/src/lib/aids/visualAids.ts"
   },
   {
+   "key": "ipaCards",
+   "shape": "\"back\" | \"never\": Show IPA on cards (#745), a language whose profile has ipa (Portuguese)",
+   "default": "back; see settings/ipa-cards.json",
+   "owner": "apps/web/src/lib/languages/ipaCards.ts"
+  },
+  {
    "key": "romanisation",
    "shape": "object: romanisation type (pinyin, bopomofo, romaji) -> \"always\" | \"never\"",
    "default": "each type always; see settings/romanisation.json",

@@ -20,11 +20,11 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
 export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
- * `grammar` attr, Russian, #721), or none.
+ * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'aspect-pairs' | 'case-endings';
+export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -56,8 +56,9 @@ export interface LanguageProfile {
 	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
 	compounds: boolean;
 	/**
-	 * The Practice drills of the language's grammar that read its own drill data (#722): `aspect-pairs` (a verb's aspect
-	 * partner) and `case-endings` (a noun's case in a short sentence), Russian's. The gender drill follows `genderAid`.
+	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
+	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
+	 * sentence), Russian's. Portuguese has a gender aid (#745) but none of these; its o/a drill is P9's.
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -66,6 +67,12 @@ export interface LanguageProfile {
 	 * rule's reason names. Empty elsewhere.
 	 */
 	clitics: Readonly<Record<string, string>>;
+	/**
+	 * The dictionaries give IPA transcriptions (readings of type `ipa`) that follow the workspace's Show IPA on cards
+	 * setting (Portuguese, #745, ipaCards.ts): never a hint on a card's front, shown with the answer unless the setting
+	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
+	 */
+	ipa: boolean;
 }
 
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
@@ -139,7 +146,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: true,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ja',
@@ -160,7 +168,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: true,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'es',
@@ -181,7 +190,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: false,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'de',
@@ -202,7 +212,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: true,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ko',
@@ -223,7 +234,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: false,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'ru',
@@ -243,8 +255,9 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: true,
-		grammarDrills: ['aspect-pairs', 'case-endings'],
-		clitics: {}
+		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
+		clitics: {},
+		ipa: false
 	},
 	{
 		code: 'pt',
@@ -260,12 +273,13 @@ export const PROFILES: readonly LanguageProfile[] = [
 		practiceModes: ['decks', 'levels'],
 		writingSystems: [],
 		folding: ['diacritics', 'ao1990'],
-		genderAid: '',
+		genderAid: 'grammar',
 		wordCounts: false,
 		translation: false,
 		compounds: false,
 		grammarDrills: [],
-		clitics: PT_CLITICS
+		clitics: PT_CLITICS,
+		ipa: true
 	},
 	{
 		code: '*',
@@ -286,7 +300,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		translation: false,
 		compounds: true,
 		grammarDrills: [],
-		clitics: {}
+		clitics: {},
+		ipa: false
 	}
 ];
 
