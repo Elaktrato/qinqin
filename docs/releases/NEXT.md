@@ -160,6 +160,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   your English or German Russian dictionary. The words, stress, English and German glosses and pictures were reviewed
   by agents acting as native Russian teachers (and German reviewers), not yet by a person. The pictures come with the
   images packs (`images-openmoji`, `images-mulberry`), which now also map these Russian words.
+- **Russian in the Reader, translation exercises and stories (#728).** A Russian workspace's library opens: import
+  texts, web pages and epubs, Project Gutenberg's Russian works, news feeds and a story from your words. With the
+  `ru-forms` pack installed, the Words tab counts the words you know (by dictionary form: книгами counts as книга), word
+  highlighting and Smart stress marks work, and the browser add-on looks up Russian words whole, stress marks and е for
+  ё included. Practice offers the translation exercises in Russian; the corrections, model translations and stories
+  show stress drawn from the dictionaries, never the AI's own. German books now get Words tab counts and word
+  highlighting too.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without

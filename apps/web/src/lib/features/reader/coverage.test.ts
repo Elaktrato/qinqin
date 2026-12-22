@@ -52,6 +52,25 @@ describe('coverage (reader/coverage.json)', () => {
 		});
 	});
 
+	it('a reading written in the word (Russian stress) is not listed: it spells the form, not the lemma (#728)', () => {
+		const m: SegmentMatch = {
+			surface: 'книгами',
+			start: 0,
+			end: 7,
+			lemma: 'книга',
+			reason: 'instrumental plural',
+			entries: [{ id: 9, kind: 'word' }],
+			reading: { type: 'stress', value: 'кни́гами' }
+		};
+		const tally = tallyChapter(0, 'ru', ['книгами'], new Map([[0, [m]]]));
+		expect(tally.types.get(9)).toEqual({
+			entryId: 9,
+			count: 1,
+			lemma: 'книга',
+			first: { chapter: 0, p: 0, start: 0 }
+		});
+	});
+
 	it('mergeTallies keeps the earliest first occurrence', () => {
 		const a = chapterTally(2, 'zh', ['你'], [[{ start: 0, end: 1, surface: '你', lemma: '你', entries: [1] }]]);
 		const b = chapterTally(0, 'zh', ['。你'], [[{ start: 1, end: 2, surface: '你', lemma: '你', entries: [1] }]]);

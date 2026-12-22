@@ -134,3 +134,18 @@ test('a Russian book draws stress over each word, copies without it, and Display
 		})
 		.toBe('never');
 });
+
+test('the Words tab of a Russian book counts words by their dictionary form (#728)', async ({ page, learner }) => {
+	const bookId = await addBook(learner, 'ru', 'Слова', [first]);
+	await page.goto(`/reader/book/${bookId}/0`);
+	await expect(page.getByText(first)).toBeVisible();
+	await page.getByRole('tab', { name: msg('reader.words.title') }).click();
+
+	// Она пошла с детьми за книгами: six words, none known; each listed by its lemma, without a stressed form.
+	await expect(page.getByText(msg('reader.words.coverageChapter', { percent: '0%' }))).toBeVisible();
+	const list = page.getByRole('group', { name: msg('reader.words.list') });
+	for (const lemma of ['пойти', 'ребёнок', 'книга'])
+		await expect(list.getByText(lemma, { exact: true })).toBeVisible();
+	await expect(list).not.toContainText('\u0301');
+	await expect(list.getByText('детьми', { exact: true })).toHaveCount(0);
+});
