@@ -207,6 +207,7 @@ func buildReport(c buildConfig, pin pinFile, rs readStats, st buildStats, en, de
 	fmt.Fprintf(&b, "- marks dropped: on ё %d, on a one-vowel word %d, after no vowel %d\n", s.yoDropped, s.oneVowel, s.stray)
 	fmt.Fprintf(&b, "- ё put back from the bare form: %d; bare and accented forms disagreeing (left unmarked): %d; letter case taken from the accented form: %d\n", s.yoRestored, s.conflicts, s.caseFromAcc)
 	fmt.Fprintf(&b, "- stress corrections from the teacher review: %d\n", st.overrides)
+	fmt.Fprintf(&b, "- part-of-speech corrections from the teacher review: %d (pos-overrides.tsv)\n", st.posOverrides)
 	t := st.tables
 	fmt.Fprintf(&b, "- tables: %d declensions, %d conjugations, %d comparisons\n", t.declensions, t.conjugations, t.comparisons)
 	fmt.Fprintf(&b, "- forms left out: rare (*) %d, not Russian letters %d (%s); columns or tenses left out for an empty cell: %d\n",

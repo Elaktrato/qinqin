@@ -13,6 +13,7 @@ import (
 type overrides struct {
 	stress map[string]stressFix // part of speech + tab + the export's accented form
 	remove map[string]string    // the same key -> the reason the word is left out
+	pos    posFixes             // the same key -> the decided part of speech (posoverrides.go)
 }
 
 type stressFix struct {
@@ -25,9 +26,16 @@ type stressFix struct {
 // out) or "-" (the word is left out of the pack), and the reason. A
 // corrected form must spell the same word (letter case, and е for ё, aside).
 func readOverrides(path string) (overrides, error) {
-	ov := overrides{stress: map[string]stressFix{}, remove: map[string]string{}}
+	ov := overrides{stress: map[string]stressFix{}, remove: map[string]string{}, pos: posFixes{}}
 	if path == "" {
 		return ov, nil
+	}
+	posPath, err := posOverridesPath(path)
+	if err != nil {
+		return ov, err
+	}
+	if ov.pos, err = readPosOverrides(posPath); err != nil {
+		return ov, err
 	}
 	f, err := os.Open(path)
 	if err != nil {

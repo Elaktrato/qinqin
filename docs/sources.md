@@ -721,7 +721,8 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
 - **Teacher review.** A sample of 300 headwords and the 314 frequent words the export gives no stress for were checked
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
-  `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+  `server/tools/russianpacks/stress-overrides.tsv`, and the 185 words the export files under the wrong part of speech
+  from `pos-overrides.tsv` beside it (#842), the review in `REVIEW.md` there; the export is never edited.
 - **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
   register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
   about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file

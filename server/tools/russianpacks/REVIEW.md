@@ -249,8 +249,19 @@ repository.
   participle вы́бранный filed as a noun; придти).
 - **Not applied, for a later change:** 264 lines say the export files a word under the wrong part of speech (adverbs filed
   as adjectives, such as до́низу and впотьма́х; nouns filed as other), and 10 notes on wrong export meanings (чита́ "cheetah"
-  in German, телепа́т "telepathy"). The build has no part-of-speech override yet. санкт-петербу́ржец (a different spelling)
+  in German, телепа́т "telepathy"). Round 8 applies the part-of-speech lines. санкт-петербу́ржец (a different spelling)
   and засне́жить (a disputed stress) were also left out.
+
+## Round 8 (2026-12-22): the words filed under the wrong part of speech (#842)
+
+The 264 part-of-speech lines of round 7 came down to 185 export words. Both teachers decided each word's part of speech
+and the grammar a card shows without a table: gender and animacy for a noun, aspect for a verb. They agreed on all but
+one; the adjudicator decided спонсировать (both aspects, like финансировать). Every word moves: 108 become nouns
+(виндсерфинг, names of languages and letters such as пашто and те́та, given names), 45 adjectives (mostly filed as
+other), 22 other (adverbs filed as adjectives, such as до́низу and впотьма́х) and 10 verbs. The build reads them from
+`pos-overrides.tsv` (`posoverrides.go`); a moved word keeps its meanings and gets no inflection table, since the export
+has none for it. `frequency-stoplist.tsv` follows бля́дский to `|adjective`. The 10 notes on wrong export meanings stay
+open in #842.
 
 # ru-frequency: teacher review of the Top 500, 1000 and 2000 (#715)
 

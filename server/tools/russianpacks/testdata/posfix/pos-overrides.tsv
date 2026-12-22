@@ -1,0 +1,3 @@
+# Test data for pos-overrides.tsv (#842): hand-made lines for words of the sample export.
+other	перебо'рот	noun	gender=m,animate=0	test: a noun filed as other
+adjective	сыскной	other	-	test: moved to other
