@@ -626,3 +626,39 @@ holds "metaphonic", and `decks --words` writes the committed `plugins/data/pt-de
 5,000 most frequent words 125 German lists differ from the first build: 44 are ruled words, 81 changed by the
 narrowed rule alone (a sense back, none with a new first meaning). Those 81 rows went to de-1 and pt-teacher-1 for a
 second round (prompts outside the repository); its outcome follows.
+
+## #835: hand meanings, sense order, melhor, pior and vários (2026-12-22)
+
+Issue #835 and its comments (the first and second real builds' follow-ups). Applied with the existing mechanisms
+(`gloss-overrides.tsv` `+`, `+last`, `-` and replacements; `variety-overrides.tsv`; `grammar-overrides.tsv`) and one
+rule of the extract reading; not yet reviewed (prompts outside the repository, `humanReviewed` false).
+
+- **Words of their own (the rule, `ownforms.go`).** English Wiktionary files melhor and pior as form pages
+  ("comparative degree of bom: better") and vários as one ("masculine plural of vário"), so pt-words had no headword
+  for three A2 placements of `levels-placements.tsv`. A form page with a comparative sense (only melhor and pior are
+  written so; maior and menor are entries already) and a determiner's form page whose word has no determiner page
+  (only vários: vário is an adjective; minha, meus of the determiner meu, and meos of the old spelling meo, stay
+  forms) are now entries; their form-index lines stay. Their meanings are written by hand: "better (comparative of
+  bom)", "(with the definite article: o melhor, a melhor) best", "several, various (feminine várias)", German "besser",
+  "schlechter, schlimmer", "mehrere, verschiedene".
+- **Hand meanings:** nos|pronoun "(unstressed) us; to us; (reflexive) ourselves" in place of nós's "we", "us" and
+  "(proscribed) us"; scanner the headword of Portugal (with "scanner" and German "Scanner"), scâner its Brazilian
+  spelling; fato|noun|2 "a small herd of goats" (not a goatherd); pica "kick, buzz, excitement (dar pica, ter pica)".
+- **Sense order:** Portugal's sense first for bicha (queue; the derogatory sense explicitly last), pica (its three
+  colloquial senses of Portugal before "act of mincing"), fação (faction before militia) and manifestação
+  (demonstration first). fato's suit was first already (#750).
+- **Labels (the second build's blocking rows):** buceta and perereca vulgar (EN and DE), boiola derogatory and
+  offensive (German "Schwuchtel"), esporro's scolding first and its vulgar sense last, picudo's vulgar sense labelled and
+  last, punhetagem "vulgar slang"; síndrome loses the "(Portugal)" of a gender note and is f.
+
+Result (local build, the extracts of 2026-12-22): every override line applies (gloss en 471, de 933; variety 155;
+grammar 9; none finds nothing); pt-words gains exactly melhor|adjective, melhor|adverb, pior|adjective, pior|adverb
+and vários|determiner, and changes only scanner, scâner and síndrome; the meaning packs change only the listed words.
+The level placements melhor, pior and vários (A2) now find their words (A2: 766 words); em frente, grelhado and
+calções still find none. `decks --words` writes the committed `plugins/data/pt-decks/decks.json` unchanged.
+
+Still open (#835): the inflection link before a variant-only entry on the word page (acabo): the reader's look-up
+already lists acabar first when pt-frequency is installed (acabo has no rank, acabar 146), but the Dictionary search
+reads no form index, so the word page would need a new section; the second build's other follow-ups (German gaps,
+held check words, fill filters, link rules, frequency of forms) and the first comment's (proscribed label, the slash
+targets, salto à vara, estalinismo, Nova Jersey).

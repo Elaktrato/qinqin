@@ -63,6 +63,7 @@ func build(c buildConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	lx.addOwnDeterminers()
 	if lx.st.lemmas == 0 {
 		return fmt.Errorf("%s: no Portuguese entry with a meaning: is this kaikki.org's extract of English Wiktionary's Portuguese entries?", c.enwikt)
 	}
@@ -257,7 +258,7 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 			r.name, r.st.lines, r.st.bad, r.st.otherLang, r.st.skippedPos, r.st.entries)
 		b.WriteString(badLinesLine("the "+r.name+" extract", r.st.badLines))
 	}
-	fmt.Fprintf(&b, "- form pages (no entry; the form index's): %d; English pages with meanings: %d\n", st.formPages, st.lemmas)
+	fmt.Fprintf(&b, "- form pages (the form index's; no entry unless a word of its own, below): %d; English pages with meanings: %d\n", st.formPages, st.lemmas)
 	fmt.Fprintf(&b, "- other-spelling pages: %d (%s)\n", st.altPages, mapLine(st.alt))
 	fmt.Fprintf(&b, "- European spellings made the headword of a word English Wiktionary files under its Brazilian spelling: %d\n", st.inverted)
 	fmt.Fprintf(&b, "- European forms given the meanings of the Brazilian form they name (another word: planear, planejar): %d\n", st.formsCopied)
@@ -265,6 +266,8 @@ func buildReport(c buildConfig, lx *lexicon, enSrc, deSrc source, enSt, deSt rea
 	fmt.Fprintf(&b, "- other-spelling pages read from a gloss that only points at the spelling (no alt_of link): %d\n", st.pointers)
 	fmt.Fprintf(&b, "- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): %d\n", st.variantPages)
 	fmt.Fprintf(&b, "- other spellings linked to a headword in the extract: %d; to one it lacks, or European spellings with no Brazilian page (kept as entries): %d\n", st.altResolved, st.altUnresolved)
+	fmt.Fprintf(&b, "- form pages that are words of their own (a comparative; a determiner form of a word with no determiner page): %d: %s\n",
+		len(st.ownForms), strings.Join(st.ownForms, ", "))
 	fmt.Fprintf(&b, "- obsolete spellings and forms left out as forms of another word (pt-forms links them): %d: %s\n", len(st.formSpellings), strings.Join(st.formSpellings, ", "))
 	fmt.Fprintf(&b, "- variety overrides applied: %d; naming a word not in the extracts: %d (%s); whose headword is ambiguous (two of its part of speech): %d\n",
 		st.overrides, st.overrideMissing, strings.Join(st.overrideExamples, ", "), st.overrideAmbiguous)
