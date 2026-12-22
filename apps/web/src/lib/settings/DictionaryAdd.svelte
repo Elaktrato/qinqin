@@ -4,13 +4,14 @@
 	// the person is a group admin of → Install uploads it again and opens the new dictionary's page. The formats the
 	// server reads are listed; the qinqin dictionary pack is a server admin's, for everyone (plan Rulings 1–3).
 	import { goto } from '$app/navigation';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { onMount } from 'svelte';
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { addScopedDictionary, checkScopedDictionary, type DictionaryCheck } from '#lib/api/dictionaries.ts';
 	import { myGroups, type GroupView } from '#lib/api/groups.ts';
 	import { listLanguages } from '#lib/api/languages.ts';
-	import { formatBytes } from '#lib/account/backupView.ts';
+
 	import { t } from '#lib/i18n/index.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';

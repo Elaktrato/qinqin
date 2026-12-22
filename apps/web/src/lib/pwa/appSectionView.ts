@@ -2,9 +2,10 @@
 // "Clear offline data" button deletes.
 
 import { forgetAllOffline, platformIndexedDB } from '#lib/offline/db.ts';
+import { formatBytes } from '#lib/i18n/format.ts';
 import { cleanupPartitions, type CachesLike } from './partitions';
 import { t } from '#lib/i18n/index.ts';
-import { formatBytes } from './install';
+
 import { clearPackages } from '#lib/packages/store.ts';
 import { clearReceipts } from './prepareOffline';
 import type { OfflineState } from './offlineState.svelte';

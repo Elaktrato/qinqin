@@ -3,12 +3,8 @@
 // Pure: the caller passes one workspace's history and the learner's day.
 // Rule and fixture: docs/contracts/stats/.
 
-import {
-	deckNumbers,
-	scheduleIndex,
-	STATS_WINDOW_DAYS,
-	type ScheduleIndex
-} from '#lib/features/flashcards/decks/deckStats.ts';
+import { deckNumbers, STATS_WINDOW_DAYS } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import { flashcardAmounts } from '#lib/goals/amounts.ts';
 import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import { dailyStreak } from '#lib/studycore/exp.ts';

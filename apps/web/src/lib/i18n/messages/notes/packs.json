@@ -28,7 +28,7 @@
 	"packs.list.buildFailed": "{error} is the server's build error text (English).",
 	"packs.list.filesMissing": "Installed pack list, a speech pack whose files are gone (a restored backup). \"Available to install\" must match packs.available.title.",
 	"packs.list.none": "<code> wraps a command; keep it untranslated.",
-	"packs.package.ready": "{id} is a technical package id (lexicon.zh); {mb} a formatted number with one decimal.",
+	"packs.package.ready": "{id} is a technical package id (lexicon.zh); {size} a formatted size with its unit (52 MB).",
 	"packs.removeDialog.inUse": "Confirm text before removing a language's packs while learners study it; {language} is a language name, {workspaces} and {cards} the counts of packs.languages.workspaces and packs.languages.cards.",
 	"packs.scoped.add": "Button: add the chosen dictionary file (#318).",
 	"packs.scoped.addError": "Adding a dictionary failed for a reason the server did not name (#318).",

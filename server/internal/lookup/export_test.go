@@ -62,3 +62,6 @@ func WordProbes(language string, rules *lemma.Table, window string) ([]WordProbe
 	}
 	return out, work
 }
+
+// SetOlderLeft sets how many more distinct words c lets olderParts read.
+func SetOlderLeft(c *Cache, n int) { c.olderLeft = n }

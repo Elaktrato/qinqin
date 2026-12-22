@@ -15,7 +15,7 @@ import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import type { StudyCardKind } from '#lib/studycore/types.ts';
 import { memoryStorage, testContext, type TestContext } from '#lib/testing/context.ts';
 import * as build from '#lib/testing/study.ts';
-import { scheduleIndex } from '../decks/deckStats';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { practiceSessionConfig } from './practiceSession';
 import { DEFAULT_CONFIG, SESSION_CONFIG_KEY, type StudySessionConfig } from './session';
 import type { StudySessionController } from './sessionController.svelte';

@@ -25,8 +25,6 @@
 	"account.backup.nothing": "nichts",
 	"account.backup.replaces": "Das ersetzt alles, was du jetzt hast: {counts}.",
 	"account.backup.restores": "Aus der Sicherung (vom {day}): {counts}.",
-	"account.backup.sizeKib": "{n} KiB",
-	"account.backup.sizeMib": "{n} MiB",
 	"account.backup.unknownWord": "(unbekanntes Wort)",
 	"account.backup.unresolvedWord": "{word} ({details})",
 	"account.confirmCode.again": "Neuen Code schicken",

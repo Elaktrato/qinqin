@@ -17,13 +17,14 @@ import (
 	"qinqin/internal/freq"
 	"qinqin/internal/lang"
 	"qinqin/internal/lemmaforms"
+	"qinqin/internal/lemmapack"
 	"qinqin/internal/lexicon"
 	"qinqin/internal/lookup"
 	"qinqin/internal/segment"
 )
 
 // bundledCourses are the shipped course packs (plugins/data).
-var bundledCourses = []string{"zh-course", "ja-course", "ru-course"}
+var bundledCourses = []string{"zh-course", "ja-course", "ru-course", "de-course"}
 
 // maxNewWords is how many words a unit's reading text may have that the learner has not reached by then: words the
 // segmenter finds whose entry is not among the words of this unit and the units before it (plan #223, ruling 12).
@@ -32,6 +33,13 @@ const maxNewWords = 4
 // grammarPOS are the parts of speech (first sense, JMdict tags) of the grammar words a text may use without the level
 // list: particles, the copula and auxiliaries, which the grammar lessons teach (plan #223, ruling 12).
 var grammarPOS = map[string]bool{"prt": true, "cop": true, "aux": true, "aux-v": true, "aux-adj": true}
+
+// grammarWords are the words of a language a text may use without the level list because the grammar lessons teach
+// them and the dictionaries have no entry of their own for them: German's contractions of a preposition and an article
+// (de-grammar-hr a1-time-prepositions, a1-place-in-nach-zu, a2-dative-prepositions).
+var grammarWords = map[string]map[string]bool{
+	"de": {"am": true, "im": true, "ins": true, "zum": true, "zur": true, "beim": true, "vom": true, "ans": true, "aufs": true},
+}
 
 // TestBundledCoursesRealFill fills the shipped courses from a database seeded with the bundled packs
 // (`qinqin seed --packs plugins/data`; for Russian, with the packs a local russianpacks build wrote, #725), when
@@ -55,6 +63,11 @@ func TestBundledCoursesRealFill(t *testing.T) {
 	lang.Register(lang.Ja{})
 	// Russian is looked up through its form index (lemma-forms packs), live once loaded (#716).
 	if err := lemmaforms.Reload(context.Background(), db); err != nil {
+		t.Fatal(err)
+	}
+	// Portuguese takes attached pronouns off a verb (chamo-me) and German finds a word's dictionary form by its
+	// lemma-rules pack, as the reader does (#741).
+	if err := lemmapack.Reload(context.Background(), db); err != nil {
 		t.Fatal(err)
 	}
 	root := os.Getenv("QINQIN_COURSE_PACKS")
@@ -159,12 +172,17 @@ func checkTexts(ctx context.Context, t *testing.T, seg segment.Service, language
 			for _, w := range u.Words {
 				reached[w.EntryID] = true
 				forms[w.Form] = true
+				// An inflected form of a reached word (bin, gefahren, Bücher) is not a new word: German entries keep
+				// their tables as attrs (docs/contracts/inflection).
+				for _, f := range tableForms(ctx, t, seg.Lookup.Lexicon, w.EntryID) {
+					forms[f] = true
+				}
 			}
 			if u.Text == nil {
 				continue
 			}
 			r := textReport{Unit: u.ID, Reached: len(reached)}
-			r.Reading, r.New = bestReading(ctx, t, seg.Lookup, language, u.Text.Body, reached, forms)
+			r.Reading, r.New = bestReading(ctx, t, seg.Lookup, language, u.Text.Body, reached, forms, grammarWords[language])
 			matches, err := seg.Segment(ctx, language, u.Text.Body)
 			if err != nil {
 				t.Fatal(err)
@@ -192,7 +210,7 @@ func checkTexts(ctx context.Context, t *testing.T, seg segment.Service, language
 
 // bestReading reads text with the fewest new words (then the fewest tokens) over every dictionary match at every
 // position, and returns its tokens and its distinct new words.
-func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language, text string, reached map[int64]bool, forms map[string]bool) ([]string, []string) {
+func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language, text string, reached map[int64]bool, forms, grammar map[string]bool) ([]string, []string) {
 	t.Helper()
 	type step struct {
 		cost, tokens, prev int
@@ -235,11 +253,21 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 			for j < len(runes) && (unicode.IsLetter(runes[j]) || runes[j] == '-' && j+1 < len(runes) && unicode.IsLetter(runes[j+1])) {
 				j++
 			}
-			relax(j, i, 1, string(runes[i:j]), "*", -1)
+			word := string(runes[i:j])
+			switch {
+			case grammar[strings.ToLower(word)]:
+				relax(j, i, 0, word, "+", -1)
+			case forms[strings.ToLower(word)] || forms[word]:
+				// a reached form the lookup does not find as written (a capital at the start of a sentence)
+				relax(j, i, 0, word, "", -1)
+			default:
+				relax(j, i, 1, word, "*", -1)
+			}
 		}
 		for _, res := range results {
 			switch {
-			case reached[res.EntryID] || forms[res.Matched] || forms[res.Lemma] || (res.Stem != "" && forms[res.Stem]):
+			case reached[res.EntryID] || forms[res.Matched] || forms[res.Lemma] || (res.Stem != "" && forms[res.Stem]) ||
+				(spaced && forms[strings.ToLower(res.Matched)]):
 				relax(res.End, i, 0, res.Matched, "", res.EntryID)
 			case len(res.Senses) > 0 && slices.ContainsFunc(res.Senses[0].POS, func(p string) bool { return grammarPOS[p] }):
 				relax(res.End, i, 0, res.Matched, "+", res.EntryID)
@@ -274,4 +302,42 @@ func bestReading(ctx context.Context, t *testing.T, ls lookup.Service, language,
 	slices.Reverse(tokens)
 	slices.Reverse(news)
 	return tokens, news
+}
+
+// tableForms returns the words of an entry's inflection tables (attrs declension, conjugation, comparison): each cell's
+// last word, without the article or pronoun ("die Häuser" → Häuser, "ich bin" → bin), and a participle's.
+func tableForms(ctx context.Context, t *testing.T, lx lexicon.Store, id int64) []string {
+	t.Helper()
+	e, err := lx.Get(ctx, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out []string
+	var walk func(v any)
+	walk = func(v any) {
+		switch x := v.(type) {
+		case string:
+			for _, w := range strings.Fields(x) {
+				w = strings.Trim(w, ",;()!.")
+				if w != "" {
+					out = append(out, w)
+				}
+			}
+		case []any:
+			for _, y := range x {
+				walk(y)
+			}
+		case map[string]any:
+			for _, y := range x {
+				walk(y)
+			}
+		}
+	}
+	for _, k := range []string{"declension", "conjugation", "comparison"} {
+		var v any
+		if raw := e.Attrs[k]; raw != "" && json.Unmarshal([]byte(raw), &v) == nil {
+			walk(v)
+		}
+	}
+	return out
 }

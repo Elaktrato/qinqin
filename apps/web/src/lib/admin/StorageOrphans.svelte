@@ -5,11 +5,12 @@
 	//
 	// API: <StorageOrphans confirm onchange? />
 	import { errorText } from '#lib/api/apiErrors.ts';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { getOrphans, removeOrphans, type OrphansAnswer } from '#lib/api/adminStorage.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Row } from '#lib/ui/index.ts';
 	import type { AdminConfirm } from './adminConfirm.svelte.ts';
-	import { CATEGORY_LABELS, formatSize } from './storageView';
+	import { CATEGORY_LABELS } from './storageView';
 
 	type Props = { confirm: AdminConfirm; onchange?: () => void };
 	let { confirm, onchange }: Props = $props();
@@ -39,13 +40,13 @@
 		confirm.ask({
 			id: 'orphans',
 			title: t('admin.storage.orphanFiles.removeTitle'),
-			text: t('admin.storage.orphanFiles.confirm', { count: f.files, size: formatSize(f.bytes) }),
+			text: t('admin.storage.orphanFiles.confirm', { count: f.files, size: formatBytes(f.bytes) }),
 			confirmLabel: t('admin.storage.orphanFiles.remove'),
 			reauth: true,
 			failed: t('admin.storage.actionError'),
 			run: async (proof) => {
 				const r = await removeOrphans(proof ?? { currentPassword: '' });
-				notice = t('admin.storage.orphanFiles.removed', { count: r.files, size: formatSize(r.bytes) });
+				notice = t('admin.storage.orphanFiles.removed', { count: r.files, size: formatBytes(r.bytes) });
 				found = null;
 				onchange?.();
 			}
@@ -67,7 +68,7 @@
 		<Row label={t('admin.storage.orphanFiles.title')} value={t('admin.storage.orphanFiles.none')} />
 	</div>
 {:else}
-	<Row label={t('admin.storage.orphanFiles.title')} value={formatSize(found.bytes)} />
+	<Row label={t('admin.storage.orphanFiles.title')} value={formatBytes(found.bytes)} />
 	<ul data-testid="storage-orphans">
 		{#each found.orphans as o, i (i)}
 			<li>
@@ -76,7 +77,7 @@
 					sub={o.userExists
 						? t('admin.storage.orphanFiles.strays')
 						: t('admin.storage.orphanFiles.deletedAccount')}
-					value={`${formatSize(o.bytes)} · ${t('admin.storage.files', { count: o.files })}`}
+					value={`${formatBytes(o.bytes)} · ${t('admin.storage.files', { count: o.files })}`}
 				/>
 			</li>
 		{/each}

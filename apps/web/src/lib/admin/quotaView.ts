@@ -1,8 +1,8 @@
 // Pure logic of the storage quotas (#317, docs/contracts/storage/quotas.json): the admin's quota forms and the
-// user's own usage. Limits are bytes; the forms edit them in megabytes (decimal, as formatSize shows them).
+// user's own usage. Limits are bytes; the forms edit them in megabytes (decimal, as formatBytes shows them).
 import { labelRecord, t } from '#lib/i18n/index.ts';
+import { formatBytes } from '#lib/i18n/format.ts';
 import { QUOTA_KEYS, type MyStorage, type QuotaKey, type QuotaLimits } from '#lib/api/adminStorage.ts';
-import { formatSize } from './storageView';
 
 export const QUOTA_KEY_LABELS: Readonly<Record<QuotaKey, string>> = labelRecord({
 	total: 'admin.storage.quota.key.total',
@@ -44,7 +44,7 @@ export function parseLimits(texts: Record<QuotaKey, string>): { limits: QuotaLim
 /** One limit for a list: "no limit", a size, or "" when not set. */
 export function limitLabel(limit: number | null): string {
 	if (limit === null) return '';
-	return limit === 0 ? t('admin.storage.quota.unlimited') : formatSize(limit);
+	return limit === 0 ? t('admin.storage.quota.unlimited') : formatBytes(limit);
 }
 
 /** A quota's set limits in one line: "Total 1 GB · Books no limit"; "Nothing set" when none is. */
@@ -66,8 +66,8 @@ export function usageNotice(mine: MyStorage): UsageNotice | null {
 			level: 'full',
 			text: t('settings.account.storage.full', {
 				what: QUOTA_KEY_LABELS[full.key],
-				used: formatSize(full.usedBytes),
-				limit: formatSize(full.limitBytes)
+				used: formatBytes(full.usedBytes),
+				limit: formatBytes(full.limitBytes)
 			})
 		};
 	}
@@ -77,8 +77,8 @@ export function usageNotice(mine: MyStorage): UsageNotice | null {
 			level: 'near',
 			text: t('settings.account.storage.near', {
 				what: QUOTA_KEY_LABELS[near.key],
-				used: formatSize(near.usedBytes),
-				limit: formatSize(near.limitBytes)
+				used: formatBytes(near.usedBytes),
+				limit: formatBytes(near.limitBytes)
 			})
 		};
 	}
@@ -88,8 +88,8 @@ export function usageNotice(mine: MyStorage): UsageNotice | null {
 /** One category's line for the user: "12 MB" or "12 MB of 50 MB". */
 export function usageLine(bytes: number, limitBytes: number): string {
 	return limitBytes > 0
-		? t('settings.account.storage.of', { used: formatSize(bytes), limit: formatSize(limitBytes) })
-		: formatSize(bytes);
+		? t('settings.account.storage.of', { used: formatBytes(bytes), limit: formatBytes(limitBytes) })
+		: formatBytes(bytes);
 }
 
 /** Where a user manages a category's files ('' when nowhere: a cache or a server copy). */

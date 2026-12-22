@@ -5,6 +5,7 @@
 	// Clearing a person's AI voice clips, removing orphaned files and pruning the safety copies remove data: each goes
 	// through the confirm sheet with the administrator's re-authentication (admin-reauth.json, contract 149).
 	import { onDestroy, onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import {
 		clearUserAIAudio,
@@ -30,7 +31,6 @@
 	import {
 		canClearAIAudio,
 		categoryRows,
-		formatSize,
 		groupRows,
 		itemLine,
 		packTitle,
@@ -120,7 +120,7 @@
 					const r = await pruneSafetyExports(proof ?? { currentPassword: '' });
 					notice =
 						r.files > 0
-							? t('admin.storage.pruned', { count: r.files, size: formatSize(r.bytes) })
+							? t('admin.storage.pruned', { count: r.files, size: formatBytes(r.bytes) })
 							: t('admin.storage.prunedNone');
 					await load();
 				}
@@ -137,7 +137,7 @@
 				failed: t('admin.storage.actionError'),
 				run: async (proof) => {
 					const r = await removeOrphans(proof ?? { currentPassword: '' });
-					notice = t('admin.storage.orphanFiles.removed', { count: r.files, size: formatSize(r.bytes) });
+					notice = t('admin.storage.orphanFiles.removed', { count: r.files, size: formatBytes(r.bytes) });
 					orphansKey++;
 					await refresh();
 				}
@@ -149,13 +149,13 @@
 		return {
 			id,
 			title: t('admin.storage.clear.title', { name: u.username }),
-			text: t('admin.storage.clearConfirm', { name: u.username, size: formatSize(u.aiAudio.bytes) }),
+			text: t('admin.storage.clearConfirm', { name: u.username, size: formatBytes(u.aiAudio.bytes) }),
 			confirmLabel: t('admin.storage.clear'),
 			reauth: true,
 			failed: t('admin.storage.actionError'),
 			run: async (proof) => {
 				const r = await clearUserAIAudio(u.id, proof ?? { currentPassword: '' });
-				notice = t('admin.storage.cleared', { name: u.username, size: formatSize(r.bytes) });
+				notice = t('admin.storage.cleared', { name: u.username, size: formatBytes(r.bytes) });
 				await load();
 			}
 		};
@@ -189,12 +189,12 @@
 
 {#if report}
 	<div class="total">
-		<strong data-testid="storage-total">{formatSize(report.totalBytes)}</strong>
+		<strong data-testid="storage-total">{formatBytes(report.totalBytes)}</strong>
 		{#if report.disk}
 			<span>
 				{t('admin.storage.diskFreeOf', {
-					free: formatSize(report.disk.freeBytes),
-					total: formatSize(report.disk.totalBytes)
+					free: formatBytes(report.disk.freeBytes),
+					total: formatBytes(report.disk.totalBytes)
 				})}
 			</span>
 		{/if}
@@ -221,7 +221,7 @@
 						sub={userParts(u)
 							.map((p) => `${p.label} ${p.size}`)
 							.join(' · ')}
-						value={formatSize(u.totalBytes)}
+						value={formatBytes(u.totalBytes)}
 					/>
 					{#if canClearAIAudio(u)}
 						<Button
@@ -260,7 +260,7 @@
 						]
 							.filter(Boolean)
 							.join(' · ')}
-						value={formatSize(p.totalBytes)}
+						value={formatBytes(p.totalBytes)}
 					/>
 				</li>
 			{/each}
@@ -273,7 +273,7 @@
 			<SectionHeading text={t('admin.storage.largest')} id="storage-largest" />
 			<ul class="rows" data-testid="storage-largest">
 				{#each report.largest as it, i (i)}
-					<li><Row label={itemLine(it)} value={formatSize(it.bytes)} /></li>
+					<li><Row label={itemLine(it)} value={formatBytes(it.bytes)} /></li>
 				{/each}
 			</ul>
 		</section>
@@ -283,8 +283,8 @@
 		<SectionHeading text={t('admin.storage.database')} id="storage-database" />
 		<p class="hint">
 			{t('admin.storage.databaseFiles', {
-				file: formatSize(report.database.fileBytes),
-				wal: formatSize(report.database.walBytes)
+				file: formatBytes(report.database.fileBytes),
+				wal: formatBytes(report.database.walBytes)
 			})}
 		</p>
 		<ul class="bars">
@@ -306,7 +306,7 @@
 						<li>
 							<Row
 								label={tb.name}
-								value={`${formatSize(tb.bytes)} · ${t('admin.storage.rows', { count: tb.rows })}`}
+								value={`${formatBytes(tb.bytes)} · ${t('admin.storage.rows', { count: tb.rows })}`}
 							/>
 						</li>
 					{/each}
