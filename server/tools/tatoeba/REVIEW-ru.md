@@ -77,6 +77,16 @@ round had read. Both teachers read them all and flagged 36; the adjudicator deci
 Russian, among them three violent ones one teacher kept, 19 filed under the wrong word, such as настоящий under
 настоя́щее "the present", 1 English and 2 German translations). 36 skip lines added, marked `(round 3)`.
 
+## Round 4 (2026-12-22): том and настоящее, and the last new sentences
+
+Run 51073264597 brought 33 sentences no round had read. 20 sat under том and настоя́щее, and every sentence shown
+under those two nouns was another word: в том, о том (the case of тот) and настоящее имя (the adjective настоящий).
+They are forms of both lemmas, and the lemma spelled like the word won the tie. Skip lines only brought the next five
+of the same kind, so the rules gain `preferLemmas` (`rules.json`): a form of several lemmas goes to the one named
+(том → тот, настоящее → настоящий). A form with one reading is filed as before, so the fixture's том "volume" keeps its
+sentence. The adjudicator decided the other 10 flagged lines: 9 skips (violent or suicide content, and Чьим сыном является
+Том?, stilted for kinship) and one kept (господина Пети: Petit, an indeclinable surname).
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the

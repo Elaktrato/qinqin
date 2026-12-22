@@ -103,6 +103,12 @@ type FiledRules struct {
 	DropTags []string `json:"dropTags,omitempty"`
 	// SkipWords are lemmas (as written) that get no group.
 	SkipWords []string `json:"skipWords"`
+	// PreferLemmas breaks a tie the other way: a word written so (lower
+	// case, no stress) that is a form of several lemmas goes to the named
+	// one, not to the lemma spelled like it (том: the case of тот, not том
+	// "volume"; настоящее: the adjective настоящий, not the noun "the
+	// present"; #842). A word with one reading is filed as before.
+	PreferLemmas map[string]string `json:"preferLemmas,omitempty"`
 	// ReviewWords is how many of the most frequent words the teacher
 	// review sample covers (review-<lang>.tsv).
 	ReviewWords int         `json:"reviewWords"`
@@ -155,6 +161,11 @@ func (r *FiledRules) check(name string) error {
 		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
 		return fmt.Errorf("%s: no packs", name)
+	}
+	for w, lemma := range r.PreferLemmas {
+		if w == "" || lemma == "" || w != strings.ToLower(w) || w == lemma {
+			return fmt.Errorf("%s: preferLemmas %q: %q: need a lower-case written form and another lemma", name, w, lemma)
+		}
 	}
 	ids, glosses := map[string]bool{}, map[string]bool{}
 	for i, p := range r.Packs {

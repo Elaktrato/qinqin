@@ -1,5 +1,5 @@
 Tatoeba Russian sentences (#720), downloaded 2026-12-21, version tatoeba@2026-12-21+qinqin@fixture
-rules SHA-256 d0c028c25576a6b3529d356fdf4ec7d5e6b4c18e8390676c5fe1ca4df2737154, max 5 per word, 4 to 200 characters
+rules SHA-256 daf8959c1dd77c3635e4531c7c9bf4dd6814322299146cdb036f36001f1eaf79, max 5 per word, 4 to 200 characters
 words: ru-words fixture; form index: ru-forms fixture (67 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
