@@ -614,5 +614,14 @@
   {"i":1948,"v":"ok"},
   {"i":1949,"v":"ok"},
   {"i":1950,"v":"ok"}
+ ],
+ "c": [
+  {"i":1801,"t":["relationships","feelings"],"n":"Trust is taught first with friends and getting on with others (ter confiança em alguém); the feeling of confidence comes second."},
+  {"i":1815,"t":["actions"],"n":"General verb 'to start'; time is only a loose association."},
+  {"i":1844,"t":["law","society"],"n":"A sword belongs with the military and with history; culture is a loose fit."},
+  {"i":1856,"t":["greetings"],"n":"Chamo-me is how one introduces oneself, taught in the greetings unit; people is a loose association."},
+  {"i":1867,"t":["body"],"n":"Soar is about sound and hearing (soa bem); arts is only a loose association."},
+  {"i":1879,"t":["clothing","arts"],"n":"Estilo is taught with fashion and with the arts; qualities is a loose association."},
+  {"i":1922,"t":["relationships","actions"],"n":"Atrair is met mostly in the sense of attracting a person; the general sense (atrair turistas) keeps actions as a second topic."}
  ]
 }

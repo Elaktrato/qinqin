@@ -614,5 +614,11 @@
   {"i":148,"v":"ok"},
   {"i":149,"v":"ok"},
   {"i":150,"v":"ok"}
+ ],
+ "c": [
+  {"i":6,"t":["function","position"],"n":"Copula/auxiliary first; 'estar em' for location is core A1 locating language."},
+  {"i":73,"t":["time","thinking"],"n":"At A1 'esperar' is first 'to wait' (time, appointments); 'to hope/expect' comes later."},
+  {"i":118,"t":["routine","people"],"n":"Taught as 'a vida diária' and personal life; society is too loose."},
+  {"i":123,"t":["communication","greetings"],"n":"Calling/naming; 'Como se chama? Chamo-me...' is taught in the first introductions unit."}
  ]
 }

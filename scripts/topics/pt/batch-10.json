@@ -614,5 +614,10 @@
   {"i":1498,"v":"ok"},
   {"i":1499,"v":"ok"},
   {"i":1500,"v":"ok"}
+ ],
+ "c": [
+  {"i":1374,"t":["language","time"],"n":"Full stop/point in writing, and 'às três em ponto' when telling the time; position is a loose link."},
+  {"i":1394,"t":["money","character"],"n":"A1-B1 uses are 'de graça' (free of charge) and 'ter graça' (funny); not a greeting."},
+  {"i":1473,"t":["law","work"],"n":"The forms learners actually meet are 'soldado' (soldier, the military); welding is a trade verb they rarely need."}
  ]
 }

@@ -614,5 +614,13 @@
   {"i":2248,"v":"ok"},
   {"i":2249,"v":"ok"},
   {"i":2250,"v":"ok"}
+ ],
+ "c": [
+  {"i":2104,"t":["arts","city"],"n":"Obra is a work of art and building works or roadworks (obras na rua); the workplace sense is trabalho, not obra."},
+  {"i":2105,"t":["qualities"],"n":"Sarilho is mess or trouble in general (meter-se num sarilho); it is not a crime word."},
+  {"i":2141,"t":["actions"],"n":"General verb 'to own, possess'; money is a loose association."},
+  {"i":2159,"t":["relationships"],"n":"A rare verb built on amante (lover); it has nothing to do with family."},
+  {"i":2194,"t":["business","sports"],"n":"Sócio is a business partner and, very commonly in Portugal, a club member (sócio do Benfica); work is loose."},
+  {"i":2212,"t":["body","health"],"n":"In Portugal mama is the breast, met mostly in health contexts (cancro da mama, amamentar); mum is mãe or mamã."}
  ]
 }

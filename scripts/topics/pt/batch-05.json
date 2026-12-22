@@ -614,5 +614,12 @@
   {"i":748,"v":"ok"},
   {"i":749,"v":"ok"},
   {"i":750,"v":"ok"}
+ ],
+ "c": [
+  {"i":643,"t":["law"],"n":"The noun is a right / law (Direito as a subject too); direction belongs to 'direita' and 'a direito'."},
+  {"i":644,"t":["feelings","law"],"n":"Mainly everyday blame and guilt ('a culpa é minha'); the guilt-in-crime sense still fits the law unit at B1."},
+  {"i":669,"t":["communication","hobbies","transport"],"n":"Letter, playing card, and 'carta de condução', a common meaning in Portugal."},
+  {"i":696,"t":["technology","city","arts"],"n":"Camera in Portuguese spelling, and 'câmara municipal' (town hall) is everyday in Portugal; society is loose."},
+  {"i":698,"t":["geography"],"n":"The adjective means native ('terra natal', 'cidade natal'); Christmas is the noun Natal."}
  ]
 }

@@ -614,5 +614,9 @@
   {"i":298,"v":"ok"},
   {"i":299,"v":"ok"},
   {"i":300,"v":"ok"}
+ ],
+ "c": [
+  {"i":163,"t":["greetings","people"],"n":"First met in introductions ('o meu nome é...'); the grammatical 'noun' sense is not A1-B1 core."},
+  {"i":219,"t":["language","hobbies","school"],"n":"Reading skill first; 'gosto de ler' is a staple of the free-time unit, and reading is also a school activity."}
  ]
 }

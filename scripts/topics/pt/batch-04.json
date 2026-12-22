@@ -614,5 +614,9 @@
   {"i":598,"v":"ok"},
   {"i":599,"v":"ok"},
   {"i":600,"v":"ok"}
+ ],
+ "c": [
+  {"i":496,"t":["qualities","weather"],"n":"Adjective 'ice-cold/frozen' describes drinks, hands and things generally; also used of cold weather. Ice cream is the noun."},
+  {"i":590,"t":["greetings","feelings"],"n":"Learners meet it first in the set phrase 'Boa sorte!'; luck as a mood/feeling is secondary."}
  ]
 }

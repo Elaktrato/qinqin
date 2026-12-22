@@ -61,24 +61,59 @@ Agents with no tools, the prompts of `topic-agents.mjs` (plan §4; `scripts/topi
 `claude -p` could not run in the builder's session, so the stages were run by hand (`run pt <stage> --answers <dir>`,
 plan ruling P13.6): each batch's prompt went to an agent as it is, and its reply was read back unchanged.
 
-## Round 1: every word
+## Round 1 (2026-12-22): every word
 
-_Pending: the stages `suggest`, `a`, `b` and `c` (18 batches of up to 150 words)._
+18 batches of up to 150 words. The two teachers reviewed every suggestion independently (teacher 1 changed 70,
+teacher 2 changed 93); the adjudicator decided the 83 words where they differed (batches 3 and 6 had none).
+
+- **Outcome:** 2,539 confirmed by both (confidence 0.95), 33 changed the same way by both (0.90), 77 adjudicated to one
+  teacher's version (0.80: 48 teacher 2's, 29 teacher 1's), 6 adjudicated to the adjudicator's own (0.70: *culpa* →
+  feelings, law; *estou* → communication, greetings; *passa* → food, the raisin of *passas de fim de ano*; *atrair* →
+  relationships, actions; *negra* → people, health, a bruise; *armadilha* → animals, law). The notes of every changed or
+  adjudicated word are in the labels file.
+- **Changes, by kind:** the unit a learner first meets the word in comes first (*nome*, *chamar*, *chamo-me*:
+  greetings; *sorte* in *Boa sorte!*; *esperar* as waiting: time; *vida* as *a vida diária*: routine; *confiança*:
+  relationships before feelings); the part of speech decides the meaning (*quarto*, *segundo* adjectives: numbers;
+  *laranja* adjective: colours; *natal* adjective: native, geography, not Christmas; *costa*: the coast, the back is
+  *costas*; *gelado* adjective: ice-cold, not ice cream); Brazilianisms dropped (*bala* is a bullet, not a sweet;
+  *dirigir* is to manage, driving is *conduzir*; *bravo* is brave, not angry; *peitar* is to bribe); everyday Portugal
+  added (*câmara municipal*: city; *carta de condução*: transport; *carreira* as a bus route; *a Baixa* and *estar de
+  baixa*; *água com gás*; *sócio do Benfica*: sports; *período* as the school term; *empregada de mesa*: food;
+  *pasta de dentes*: routine; *que seca!*: feelings); common slang kept (*massa* as money); rare senses choose no topic
+  (*raiva* as rabies, *acordar* as agree, *pena* as feather, *transmissão* as a gearbox); loose associations dropped
+  (*contrato*, *cigarro*, *descobrir*, *possuir*, *iniciar*, *surgir*, *dragão* out of animals).
+- **Not applied (adjudicator):** *massa* without money (slang counts as a normal meaning); *chuveiro* in routine (the
+  routine phrase is *tomar duche*); *quer* in thinking (the conjunction *quer… quer*, the verb form belongs to
+  *querer*); *inteirar*, *bolar* and *secretar* moved to the topics of *inteiro*, *bola* and *secreto* (a verb is not
+  labelled by the forms of another word).
+- **Odd entries kept:** some forms resolve to rare verbs in this build (*quartar*, *soldar*, *amantar*); they are
+  labelled for the words learners meet in those forms (*quarto*, *quarta-feira*; *soldado*) as the teachers agreed, and
+  a later build's `rekey` moves them.
 
 ## Round 2: the whole result
 
-_Pending: the adjudicator reads all labels grouped by their first topic, blocking points only._
+_Open: both teachers (`pt-teacher-1`, `pt-teacher-2`) read all 2,655 labels grouped by their first topic (three prompts
+each, the prompts of R13's round 2 with the teacher's role), blocking points only (a word in a clearly wrong unit, a
+plainly wrong or missing first topic), common slang counting as a normal meaning and vulgar or rare meanings choosing
+no topic. Their answers and what was applied go here._
 
 ## Coverage
 
-_Pending: `node scripts/topic-coverage.mjs --pt <build>` on the build above._
+`node scripts/topic-coverage.mjs --pt <build>` on the build above: ≈ A1 502/502, ≈ A2 762/762, ≈ B1 1,300/1,300 rows
+have a topic (100 %), each row counted through the entry it resolves to, as the course fill reads the labels
+(`TopicsForKey`). `scripts/topic-coverage.test.mjs` checks in CI that every word of the batches has a label keyed to
+its `pt-words` entry (`pt-levels` is not in git, so the per-level floor runs only where a build is at hand).
 
 ## Follow-ups
 
 - `pt-words` lists the letter *a* before the article, pronoun and preposition, and the nouns *mesmo* and *feio* before
   the adjective; ordering the homographs (or giving `pt-levels` rows a part of speech) would let the course word be the
   card, after which `rekey` moves the labels.
-- *melhor*, *pior* and *vários* (and three more placements) have no `pt-words` entry in this build.
+- The form *a* resolves to the letter (`a|noun`), so the course's article, pronoun and preposition *a* carries the
+  letter's label until the homographs are ordered (above).
+- *melhor*, *pior* and *vários* (with *em frente*, *grelhado* and *calções*) have no `pt-words` entry in this build, so
+  they have no label; they need an entry (or a form that resolves to *bom*, *mau*, *vário*) in a later build, then
+  `plan pt` labels them.
 - A Portuguese picture mapping for the images packs would let the build add picture-basis labels for words outside the
   levels; nothing here depends on it.
 - The owner's check (plan §6): the course units the labels fill.

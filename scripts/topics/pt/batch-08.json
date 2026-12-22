@@ -614,5 +614,11 @@
   {"i":1198,"v":"ok"},
   {"i":1199,"v":"ok"},
   {"i":1200,"v":"ok"}
+ ],
+ "c": [
+  {"i":1080,"t":["arts","work"],"n":"A music word, and also taught among professions with músico and pintor."},
+  {"i":1085,"t":["money","shopping"],"n":"Free of charge goes with prices and is met constantly in shops and offers."},
+  {"i":1132,"t":["home"],"n":"In Portugal chuveiro is the bathroom fixture; the routine verb phrase is 'tomar duche', so home only."},
+  {"i":1159,"t":["money","shopping"],"n":"Change is a money word and a key item in shop and café dialogues."}
  ]
 }

@@ -614,5 +614,14 @@
   {"i":1348,"v":"ok"},
   {"i":1349,"v":"ok"},
   {"i":1350,"v":"ok"}
+ ],
+ "c": [
+  {"i":1253,"t":["travel","transport"],"n":"In Portugal partida is mainly departure (partidas e chegadas); a match is usually 'jogo'."},
+  {"i":1268,"t":["communication","greetings"],"n":"As an interjection 'Estou?' is the set phrase for answering the phone; the verb-form reading is not this entry."},
+  {"i":1277,"t":["function"],"n":"Labelled as the conjunction 'quer... quer'; the verb form belongs to querer."},
+  {"i":1286,"t":["food"],"n":"The noun passa is a raisin (as passas de fim de ano); movement belongs to the verb passar."},
+  {"i":1294,"t":["thinking"],"n":"General verb 'find out / discover'; science is a loose association at A1-B1."},
+  {"i":1296,"t":["people","health"],"n":"In Portugal mainly a form of address for graduates; the medical sense comes second, médico being the usual word."},
+  {"i":1323,"t":["home","numbers","calendar"],"n":"Not a real learner verb; its forms stand for quarto (room, fourth, quarter) and quarta(-feira)."}
  ]
 }

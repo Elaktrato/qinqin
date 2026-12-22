@@ -614,5 +614,19 @@
   {"i":2098,"v":"ok"},
   {"i":2099,"v":"ok"},
   {"i":2100,"v":"ok"}
+ ],
+ "c": [
+  {"i":1964,"t":["people","health"],"n":"As a noun negra names a black woman, and in everyday Portuguese uma negra is also a bruise (fiquei com uma negra); the colour is the adjective."},
+  {"i":1980,"t":["language","people","arts"],"n":"Learners meet género first as grammatical gender, then as the gender of people and as a genre in film and books."},
+  {"i":1984,"t":["drink","home"],"n":"Água com gás is everyday A1 vocabulary in Portugal, and gas for cooking and heating (a botija de gás) belongs to the home; science is loose."},
+  {"i":2022,"t":["communication"],"n":"Ordenar is mainly to order or command; tidying up is arrumar, so home does not fit."},
+  {"i":2025,"t":["thinking"],"n":"Pessoalmente is taught for giving opinions (pessoalmente, acho que...); it is not a grammar word."},
+  {"i":2034,"t":["law"],"n":"In Portugal peitar means to bribe; the 'confront' sense is Brazilian slang."},
+  {"i":2037,"t":["health"],"n":"Cigarro belongs to the health and smoking unit; shopping is a loose association."},
+  {"i":2045,"t":["media","hobbies"],"n":"Assistir a means to watch TV or a match or to attend a show; actions adds nothing."},
+  {"i":2055,"t":["feelings"],"n":"At A1-B1 raiva is anger; rabies is not a learner sense."},
+  {"i":2069,"t":["movement"],"n":"Surgir means to appear or come up; time is a loose association."},
+  {"i":2088,"t":["society","law","family"],"n":"Civil belongs to society and law (direitos civis, código civil), and estado civil (solteiro, casado) is taught early in the family and personal details unit."},
+  {"i":2093,"t":["animals","law"],"n":"A trap is first for catching animals and also for catching criminals; hobbies is a loose association."}
  ]
 }

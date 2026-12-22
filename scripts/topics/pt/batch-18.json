@@ -434,5 +434,11 @@
   {"i":2653,"v":"ok"},
   {"i":2654,"v":"ok"},
   {"i":2655,"v":"ok"}
+ ],
+ "c": [
+  {"i":2574,"t":["culture"],"n":"A dragon is a mythical creature from legends; it does not belong in the animals unit."},
+  {"i":2577,"t":["school","technology","work"],"n":"In Portugal ficha is a worksheet or form (ficha de trabalho, ficha de inscrição) and an electric plug; health is a minor use."},
+  {"i":2579,"t":["media"],"n":"Broadcast (transmissão em direto) is the learner's meaning; the gearbox sense is technical."},
+  {"i":2581,"t":["school","technology","routine"],"n":"Pasta de dentes is A1 routine vocabulary, and the schoolbag and computer folder cover the other common uses; work is covered by the folder sense."}
  ]
 }

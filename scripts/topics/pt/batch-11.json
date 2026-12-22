@@ -614,5 +614,10 @@
   {"i":1648,"v":"ok"},
   {"i":1649,"v":"ok"},
   {"i":1650,"v":"ok"}
+ ],
+ "c": [
+  {"i":1507,"t":["thinking"],"n":"The verb inteirar(-se de) means to find out or get fully informed, so it is a knowing word; the forms of inteiro are a different word and do not label this verb."},
+  {"i":1509,"t":["communication","relationships"],"n":"Contar uma piada is taught with talking and social contact; the link to hobbies is weak."},
+  {"i":1534,"t":["law"],"n":"In Portugal the general adjective is geral; general survives only in military terms (quartel-general, o general), so it is taught with the military, not as a quality."}
  ]
 }

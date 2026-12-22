@@ -614,5 +614,13 @@
   {"i":2548,"v":"ok"},
   {"i":2549,"v":"ok"},
   {"i":2550,"v":"ok"}
+ ],
+ "c": [
+  {"i":2429,"t":["home","time","numbers"],"n":"Quartos are bedrooms, and um quarto in clock time (e um quarto, menos um quarto) is A1 time vocabulary; quarter as a fraction stays in numbers."},
+  {"i":2435,"t":["function","position"],"n":"A preposition is taught first as a function word; its meaning 'in front of' gives position second."},
+  {"i":2438,"t":["language"],"n":"The adjective velar is a phonetics term (consoante velar); culture and health have no basis."},
+  {"i":2461,"t":["feelings"],"n":"Encantar means to delight or charm (encantado!); the magic sense is rare at A1-B1."},
+  {"i":2484,"t":["weather","nature","feelings"],"n":"Besides drought, 'que seca!' (what a bore) is very common slang in Portugal and counts as a normal meaning."},
+  {"i":2538,"t":["actions"],"n":"General verb (aplicar um creme, uma regra); applying for a job is candidatar-se, so work does not fit."}
  ]
 }

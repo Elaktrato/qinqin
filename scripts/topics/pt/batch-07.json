@@ -614,5 +614,13 @@
   {"i":1048,"v":"ok"},
   {"i":1049,"v":"change","t":["function","feelings"],"n":"sentence adverb 'fortunately', taught with connectors rather than as an emotion word"},
   {"i":1050,"v":"ok"}
+ ],
+ "c": [
+  {"i":917,"t":["food","money"],"n":"Pasta/dough first; 'massa' for money is common colloquial Portuguese, so it counts as a normal meaning."},
+  {"i":933,"t":["work","business"],"n":"Taught with employment and rental contracts in the work unit; law is a loose link at A1-B1."},
+  {"i":984,"t":["arts","hobbies"],"n":"An art form, and 'ir ao teatro' is taught in the free-time unit alongside cinema and concerts."},
+  {"i":996,"t":["shopping","food"],"n":"In Portugal mainly a packet of goods ('pacote de leite, de bolachas'); a postal parcel is usually 'encomenda'."},
+  {"i":1007,"t":["actions","communication"],"n":"General verb (fill in a form, fill up); filling in forms is taught with paperwork and messages, not grammar."},
+  {"i":1049,"t":["function","feelings"],"n":"Sentence adverb 'fortunately', taught with discourse connectors; tied to the feelings word 'feliz'."}
  ]
 }

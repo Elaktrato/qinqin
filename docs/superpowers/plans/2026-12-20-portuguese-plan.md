@@ -875,6 +875,10 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   speech): *a* resolves to the letter (`a|noun`), *mesmo* and *feio* to their nouns. That is what a learner's card
   shows; ordering `pt-words`' homographs (article and preposition before the letter) is a `pt-words` follow-up, after
   which `rekey` moves the labels.
+- **P13.8 Round 2 is read by both teachers**: `pt-teacher-1` and `pt-teacher-2` each read all labels grouped by first
+  topic (R13's round-2 prompt with the teacher's role), blocking points only; a blocking word is applied when both
+  name it, else the adjudicator decides. The PR stays a draft until both answer `{"none": true}` or their points are
+  applied (`scripts/topics/pt/REVIEW.md`, "Round 2").
 
 ## 9. Owner answers (2026-12-20)
 

@@ -614,5 +614,14 @@
   {"i":2398,"v":"ok"},
   {"i":2399,"v":"ok"},
   {"i":2400,"v":"ok"}
+ ],
+ "c": [
+  {"i":2283,"t":["school","society"],"n":"Ser aprovado num exame is school; approving a law or a proposal is politics, not law enforcement."},
+  {"i":2336,"t":["clothing","nature"],"n":"A diamond is taught as jewellery (accessories) and as a natural stone; money is loose."},
+  {"i":2347,"t":["society","sports"],"n":"Cavaleiro is the knight of history and the rider of equestrian sport (and the cavaleiro of the Portuguese tourada); animals and culture are loose."},
+  {"i":2366,"t":["time","school"],"n":"Período is a period of time and, in Portugal, also the school term (o 1.º período)."},
+  {"i":2370,"t":["people"],"n":"Madame is not a form of address learners use in Portugal (that is senhora); greetings does not fit."},
+  {"i":2377,"t":["technology","arts"],"n":"Learners meet the software version and the film version (versão original, versão dobrada); qualities is loose."},
+  {"i":2398,"t":["work","food","home"],"n":"Empregada (de mesa) is core restaurant vocabulary in Portugal, and empregada (doméstica) is domestic help; both sit on the job sense."}
  ]
 }
