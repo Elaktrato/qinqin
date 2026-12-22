@@ -302,3 +302,75 @@ câimbra, Nuremberg); síndrome tagged PT from a gender note (an override); salt
 Portugal's terms (hand overrides to rule 1); spelling targets joined by a slash ("Quênia /Quénia"); carácter, which
 AO1990 Base IV 1c still admits beside caráter, so "former spelling" overstates (owner and teachers, with the open VOP
 check); estalinismo and Nova Jersey pointing to Brazilian forms.
+
+## P2/P4: the second real build (2026-12-22)
+
+The reads the plan asks of a real build (P2: the 300-word review; P4: "Before the packs are pinned"; the LATER items D5,
+D9, D11, D15, D26) were done on the second real build: GitHub run 51033609052 on develop b95a9a00e, kaikki.org extracts
+of 2026-12-22. They replace the note on the first real build (run 51006848694), whose reads were not run because of the
+tool faults fixed above (that note was never merged). Reviewers, as above: **pt-teacher-1** (Lisbon), **pt-teacher-2**
+(Porto, lived in Germany), for the German of the fill **de-1** and **de-2**, and **pt-adjudicator**, who decided every
+point raised (APPLY, REJECT or FOLLOW-UP; binding). **Reviewed by agents acting as native-speaker teachers, not yet by a
+person** (`humanReviewed: false`).
+
+| batch | what was read | rows | APPLY | REJECT | FOLLOW-UP |
+|---|---|---|---|---|---|
+| p2-01 … p2-03 | the 300 words of `review-sample.tsv` (253 BR, 47 PT) | 300 | 15 | 4 | 35 |
+| p2-spot-01 | whole entries of the words this file names for a real build | 89 | 3 | 1 | 10 |
+| p2-links-01, -02 | the 200 most frequent spelling links | 200 | 15 | 4 | 12 |
+| p4-01 … p4-03 | `filled.tsv`: held, dropped and "read:" groups (D5 colloquial words, unknown qualifiers); de-1, de-2 too | 363 | 50 | 4 | 46 |
+| p4-04 | D11: rapariga, bicha, puto, pica, broche, durex, terno, cueca, facto | 25 | 1 | 1 | 10 |
+| p4-05 … p4-07 | D9: every "possible Brazilian sense" (316) | 316 | 72 | 3 | 30 |
+| p4-08, p4-09 | D26: the 200 most frequent filled words (212 rows); de-1, de-2 too | 212 | 65 | 0 | 31 |
+| p4-10 | D15: the 100 most frequent homographs with no gloss, 20 "two entries" | 120 | 0 | 1 | 59 |
+| gaps | the 150 most frequent words still without a German meaning | 150 | 0 | 0 | 142 |
+| **total** | | | **221** | **18** | **375** |
+
+Applied (`variety-overrides.tsv`, `fill-checks.tsv`; checked on a local build of the same extracts with the fill):
+
+- **48 override lines** (47 new, clichê replaced; 153 applied): words common to both countries that Wiktionary labels
+  Brazilian (bastante adjective, combinado, mate, hein, jacaré, opa, curry, pelúcia, cismado, sem-vergonha, cabeçudo,
+  síndrome …), Brazilian spellings and words (sutil → subtil, Madri → Madrid, papel higiênico → papel higiénico; Davi,
+  gol contra, pasta de dente, eu te amo, café da manhã, pedágio, meio-fio, porta-malas, ônibus, cuzão, pagar boquete),
+  Portugal's double spellings as alternative forms (espectro, característica, característico, conectar, cacto, séptico;
+  xixi, anime, ticket, toner, friolento), optimismo `pre1990`, and headwords restored (média, portfólio, Bahia, nos).
+  clichê replaces its line: it is Wiktionary's lemma and cliché only points back to it, so the link lost the meanings.
+  Every line takes effect.
+- **162 check words** (172 decided lines; ver, sair, ligar, aqui, nada, rápido, arame, geleira, magrela, xota merged):
+  83 are filled with the ruled first meaning, the wrong one dropped and the Brazilian one labelled (limão "Zitrone",
+  "(Brasilien) Limette"; legal "rechtlich", "(Brasilien) toll"; frigorífico without Gefrierschrank); 79 are held until a
+  meaning is added by hand, as ruled ("held until sehen is offered": ver, boca, fogo, tia …). Three lines were written
+  so that they take effect: the tables write a reflexive verb without "sich" (sair drops ausloggen, desaparecer
+  verlaufen), and papel higiênico's line names papel higiénico, the headword the fill reaches after the override.
+- **Tool**: an override that makes a spelling a headword again takes its meanings back from the European page that
+  took them, also when that page has a homograph (Bahia from Baía|name|2, not the surname Baía); without it Bahia had
+  no meaning (test `TestOverrideRestoresHeadwordAmongHomographs`).
+
+The local build: German fill 9,804 → 9,714 words; "held: check word" 2 → 86; "held: only Brazilian meanings" 44 → 53.
+
+Not applied: **facto PT** (p4-04, one teacher, advisory): round 1 kept the headword of a Brazilian spelling without a
+variety (facto, contacto, ténis, bebé, económico; `TestDoubleSpellings`); PT would call "fact" a word of Portugal only.
+Open for the owner (#835).
+
+Checks after the build, as the adjudicator asked: **Bahia** shows the state ("Bahia (a state of the Northeast Region,
+Brazil; capital: Salvador)"). **nos|pronoun** is a headword with "us", but the meanings it takes back are those of
+*nós* ("we" first, "(colloquial, proscribed) … us"), and "them" (os after a nasal ending) is `nos|pronoun|2`: the clitic
+"us" first needs a hand meaning, #835 (a). média|noun|2 and clichê show their own meanings; portfólio shows "synonym of
+porta-fólio" (a tool point: follow "synonym of X").
+
+Consequences to know: the whole-word BR lines make the fill hold ônibus, café da manhã, pedágio, meio-fio,
+porta-malas, cuzão, pagar boquete, magrela, xota and clichê ("only Brazilian meanings", D7, because their English
+senses are not all labelled), and cliché, which only points to clichê, has no German meaning. The adjudicator's tool
+follow-up (do not apply the D7 hold to a BR entry) lifts this; until then these words have only English meanings.
+
+Follow-ups (all 375 rows and the adjudicators' lists, in #835 and the handoff's `followups-2026-12-22.tsv`): (a) hand
+meanings, the largest group: the 142 gaps with the teachers' German (the A1 function words first: e, que, de, em, do,
+os …), the held check words, the top-frequency words whose fill lacks the core sense, nos "us" first; (b) sense order
+and labels: duche gender m and "shower" first, buceta, boiola, perereca, picudo, punhetagem vulgar or derogatory labels,
+esporro scolding first, bicha, pica, fato; the "(Brazil)" label left on senses of words now common (combinado, hein,
+jacaré, opa, Belize, traje de banho); tool: strip "metaphonic" and like tags from form lists (jogos da velha), link
+metrô to metro "underground" only (it lands on metre: an override cannot address one homograph), follow or flag
+"synonym of X" links (portfólio, rutura, arsénico, hormónio), "Brazilian form of X" wording for pairs of two words,
+regional and archaic German table words (Schickermoos, Matte, Orlog, Deern, auserkiesen), the rude filter only for
+vulgär, derb and Schimpfwort, the gender and impersonal-verb drops, the D7 hold on BR entries, a form's frequency rank
+on its lemma.
