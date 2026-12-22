@@ -190,10 +190,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
   Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
   whole-word lookups; Chinese and Japanese are unchanged.
-- **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds, from news in
-  Einfache Sprache (nachrichtenleicht, ≈ A2–B1) and DW's slowly spoken news (≈ B2) to tagesschau, and Russian ones
-  (BBC News Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Russian has no
-  easy feed yet.
+- **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds (DW's Top-Thema
+  with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
+  Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
+  beginner feed yet.
 - **A new server asks which languages to install.** The first administrator's Setup opens with **Languages on this
   server**: pick the study languages (Chinese and Japanese start picked) and any meaning languages besides English,
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and

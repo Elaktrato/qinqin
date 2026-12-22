@@ -57,22 +57,31 @@
    "levelHint": "N1"
   },
   {
-   "id": "nachrichtenleicht",
-   "name": "nachrichtenleicht",
-   "url": "https://www.nachrichtenleicht.de/nachrichtenleicht-nachrichten-100.rss",
-   "siteUrl": "https://www.nachrichtenleicht.de/",
+   "id": "dw-top-thema",
+   "name": "DW Top-Thema mit Vokabeln",
+   "url": "https://rss.dw.com/xml/DKpodcast_topthemamitvokabeln_de",
+   "siteUrl": "https://www.dw.com/topthema",
    "language": "de",
-   "level": "beginner",
-   "levelHint": "A2–B1"
+   "level": "intermediate",
+   "levelHint": "B1"
   },
   {
    "id": "dw-langsam",
    "name": "DW Langsam gesprochene Nachrichten",
    "url": "https://rss.dw.com/xml/DKpodcast_lgn_de",
-   "siteUrl": "https://learngerman.dw.com/de/langsam-gesprochene-nachrichten/s-60040332",
+   "siteUrl": "https://www.dw.com/langsamenachrichten",
    "language": "de",
    "level": "intermediate",
    "levelHint": "B2"
+  },
+  {
+   "id": "dw-deutsch",
+   "name": "DW Deutsch",
+   "url": "https://rss.dw.com/rdf/rss-de-all",
+   "siteUrl": "https://www.dw.com/de/",
+   "language": "de",
+   "level": "advanced",
+   "levelHint": "C1+"
   },
   {
    "id": "tagesschau",

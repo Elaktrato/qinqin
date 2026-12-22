@@ -61,8 +61,8 @@ through their RSS or Atom feeds, in Chinese, Japanese, German and Russian worksp
 
 - **Suggested** lists feeds chosen for learners, easiest first, each with a rough level (**Beginner** ≈ HSK 1–3, N5–N4
   or CEFR A1–A2, **Intermediate** ≈ HSK 4–5, N3 or B1–B2, **Advanced** ≈ HSK 6 and up, N2–N1 or C1 and up) and the
-  site's own range ("HSK 2–4", "N3", "A2–B1"); the **Level** choice filters them. German starts with news in Einfache
-  Sprache; Russian has only full-level news so far. A beginner is pointed to the [graded readers](#importing-books) too. The
+  site's own range ("HSK 2–4", "N3", "B1"); the **Level** choice filters them. German starts at B1 (DW's learner
+  news) and Russian has only full-level news so far. A beginner is pointed to the [graded readers](#importing-books) too. The
   sites are not part of qinqin; their articles stay with their publishers, and the list may go out of date (the
   administrator can check it, [Development](Development#gates)). **Add** puts a feed under **Your feeds**.
 - **Your feeds** (per workspace, up to 20, kept in the workspace's settings so other devices follow): open one, or
