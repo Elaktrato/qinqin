@@ -5,6 +5,51 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Typed answers read pt-frequency (contract 257)
+
+- **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form
+  written without the accents of a more frequent form for that form's word (numero for número, not numerar), so it is
+  a decontaminated pack (`api.OthersFrequencyPacks`). A form of another word among its 5,000 most frequent is now in
+  `others`, unless the teachers' verdict on the pair (`server/internal/lemmaforms/reviewed-pt.tsv`, pairs ranked 2,000
+  to 8,000) makes it a slip; a verdict can also make a pair ranked beyond 5,000 block. The answer's shape is unchanged;
+  a client keeps reading `others` as before.
+## Portuguese Starter mode: the noun with its article (contract 257)
+
+- **Starter stages for Portuguese** (`starter/stages.json`, #748): the profile `pt` with Russian's thresholds `[0, 2, 4]`
+  and stages (the picture and the word, then the word with the picture as a hint, then the normal card). Its reading
+  is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o and a by gender, os and as for
+  a plural-only noun; a noun of common gender or with no gender, and every other word, stay bare); IPA is never on a
+  front. `starterProfile` gives `pt` for a Portuguese workspace, so the Starter offer, the Settings section and the
+  Starter deck `d-starter-pt` appear there. Three Portuguese histories.
+- `GET /api/starter-sets` lists the new set `starter-pt` (151 words named by `pt-words` key); its answers are unchanged.
+## German separable verbs: the clause in a lookup (contract 257)
+
+- **`separableParticles`** (`languages/profiles.json`): the particles a separable verb of the language leaves at the
+  end of a main clause; German's list, empty for every other language.
+- **`GET /api/lookup`** in word mode for such a language: the client sends the clause around the word (at most 200 code
+  points, `LOOKUP_CLAUSE`; a longer clause sends the word), and the server's text limit is 200 code points (was 64).
+  When the clause ends in a particle, the answer starts with the verb written with it, reason `separable verb`
+  (`lemma/README.md`, "Separable verbs").
+## Older Russian spellings in the Reader (contract 257)
+
+- **`languages/profiles.json`: `ru` `folding` gains `pre1918`**: a Russian word no entry matches whole is looked up by
+  today's spellings of a word printed before the 1918 reform (`lemma/README.md`, "Older Russian spellings": хлѣбъ is
+  хлеб, новаго нового, разсказъ рассказ); its results span the word as written and their `reasons` start with `older
+  spelling`.
+
+## Portuguese in the Reader, translation exercises and stories (contract 256)
+
+- **`languages/profiles.json`: `pt` `wordCounts` and `translation` are true** (#752): the Reader reads Portuguese whole
+  words through the form index (`pt-forms`) and the clitic rules (`pt-lemma`): word counts, word states, the Words tab,
+  the Library and the upload language; the translation exercises are offered.
+- **Lookups of older Portuguese spellings** (`lemma/README.md`, "Older Portuguese spellings"): a word no entry matches
+  whole is looked up by the spellings it stands for in a text from before the reforms (ph, th, rh, y, doubled
+  consonants, the silent c and p of 1990, accents by the search key); its results span the word as written and their
+  `reasons` start with `older spelling` (or `other accents` when only the word's own accents differ).
+- **Reflexive senses first**: a verb read with the pronoun se joined to it (chama-se) lists, per dictionary, the senses
+  labelled reflexive or pronominal first.
+- The AI prompts name Portuguese "European Portuguese"; the suggested feeds may be Portuguese (RTP Notícias).
+
 ## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
 
 - **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;

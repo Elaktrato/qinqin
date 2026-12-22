@@ -6,7 +6,7 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean and Russian
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, Portuguese, with translation, and Chinese, Japanese, German, Spanish, Korean and Russian
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -142,7 +142,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese, Japanese, German and Russian)
+## Translation (Chinese, Japanese, German, Russian and Portuguese)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
 (Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
@@ -172,6 +172,9 @@ In Russian the corrections, the model translations and the original show their s
 in the Reader (the AI's own stress marks are dropped, so a correction that only adds marks is no correction); your
 answer stays as you typed it, and a correction or a model translation not written in Cyrillic is refused as in the
 wrong language.
+
+In Portuguese the AI is asked for European Portuguese, as spoken and spelt in Portugal, in its sentences, model
+translations and corrections.
 
 ## Sentence dictation
 

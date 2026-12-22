@@ -22,7 +22,7 @@
 	import { aiClip } from '#lib/audio/player.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatNumber } from '#lib/i18n/format.ts';
+	import { formatBytes, formatNumber } from '#lib/i18n/format.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Section from '#lib/ui/Section.svelte';
 	import Select from '#lib/ui/Select.svelte';
@@ -62,8 +62,6 @@
 	// The server's key speaks with the provider's default model: no model to choose then.
 	const onServer = $derived(provider !== null && !ownKeyed.has(provider.id) && provider.id === serverProvider);
 	const sample = $derived(aiVoiceSample(language));
-	const mb = (bytes: number) =>
-		formatNumber(bytes / 1_000_000, { maximumFractionDigits: bytes > 0 && bytes < 100_000 ? 2 : 1 });
 
 	onMount(async () => {
 		try {
@@ -222,7 +220,9 @@
 		<p class="note">{t('settings.audio.ai.madeByAi')}</p>
 		<p class="note">{t('settings.audio.ai.storage')}</p>
 		{#if usage}
-			<p class="usage">{t('settings.audio.ai.usage', { used: mb(usage.bytes), cap: mb(usage.capBytes) })}</p>
+			<p class="usage">
+				{t('settings.audio.ai.usage', { used: formatBytes(usage.bytes), cap: formatBytes(usage.capBytes) })}
+			</p>
 			{#if usage.clips > 0}
 				<p><Button onclick={() => void clear()} disabled={busy}>{t('settings.audio.ai.clear')}</Button></p>
 			{/if}

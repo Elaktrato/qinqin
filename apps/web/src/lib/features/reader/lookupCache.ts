@@ -21,7 +21,7 @@ export type LookupFn = (
 export function cachedLookup(inner: LookupFn, size = 300): LookupFn {
 	const cache = new Map<string, LookupResult[]>();
 	return async (lang, text, offset, kinds, signal) => {
-		const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW);
+		const sent = lookupWindow(lang, text, offset, LOOKUP_WINDOW, true);
 		if (sent === null) return [];
 		const key = `${lang}\u0000${(kinds ?? []).join(',')}\u0000${sent.at}\u0000${sent.window}`;
 		let results = cache.get(key);

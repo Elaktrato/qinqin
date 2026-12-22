@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { onDestroy, tick } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { apiErrorBody } from '#lib/api/client.ts';
 	import {
 		applyRestore,
@@ -16,7 +17,6 @@
 		canApply,
 		clearLocalAfterRestore,
 		errorText,
-		formatBytes,
 		needsDropAck,
 		nextPollDelay,
 		replaceSentence,

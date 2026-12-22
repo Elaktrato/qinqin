@@ -50,7 +50,7 @@ beforeEach(() => {
 	});
 	secure(true);
 	Object.defineProperty(navigator, 'storage', {
-		value: { estimate: async () => ({ usage: 12.3 * 1024 * 1024, quota: 4.2 * 1024 ** 3 }) },
+		value: { estimate: async () => ({ usage: 12.3 * 1_000_000, quota: 4.2 * 1_000_000_000 }) },
 		configurable: true
 	});
 });
@@ -150,7 +150,7 @@ describe('Settings -> Account -> App', () => {
 
 	it('storage use appears from the estimate', async () => {
 		render(AppSection, { context: ctx.context });
-		expect(await screen.findByText('Storage used: 12.3 MB of 4.2 GB')).toBeTruthy();
+		expect(await screen.findByText('Storage used: 12 MB of 4.2 GB')).toBeTruthy();
 	});
 
 	it('Clear offline data removes receipts, keeps the review outbox, and says so', async () => {

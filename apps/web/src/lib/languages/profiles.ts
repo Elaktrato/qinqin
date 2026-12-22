@@ -15,9 +15,10 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other);
  * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
  * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
- * agreement is taken as the current one: acção is ação).
+ * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
+ * looked up as today's spelling by the server: хлѣбъ is хлеб).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
@@ -77,7 +78,101 @@ export interface LanguageProfile {
 	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
 	 */
 	ipa: boolean;
+	/**
+	 * The particles a separable verb leaves at the end of its clause (German: "Er steht um sieben auf" is aufstehen). A
+	 * lookup sends the clause around the word (lookupWindow.ts) and the server also finds the verb written with its
+	 * particle. Empty elsewhere.
+	 */
+	separableParticles: readonly string[];
 }
+
+/** German's separable verb particles (aufstehen, zurückgeben, kennenlernen); the inseparable prefixes are left out. */
+const DE_PARTICLES: readonly string[] = [
+	'ab',
+	'an',
+	'auf',
+	'aus',
+	'bei',
+	'beisammen',
+	'dabei',
+	'dagegen',
+	'daher',
+	'dahin',
+	'daneben',
+	'dar',
+	'daran',
+	'darauf',
+	'davon',
+	'dazu',
+	'dazwischen',
+	'durch',
+	'ein',
+	'empor',
+	'entgegen',
+	'entlang',
+	'entzwei',
+	'fehl',
+	'fern',
+	'fest',
+	'fort',
+	'frei',
+	'gegenüber',
+	'heim',
+	'her',
+	'herab',
+	'heran',
+	'herauf',
+	'heraus',
+	'herbei',
+	'herein',
+	'hernieder',
+	'herüber',
+	'herum',
+	'herunter',
+	'hervor',
+	'herzu',
+	'hin',
+	'hinab',
+	'hinauf',
+	'hinaus',
+	'hindurch',
+	'hinein',
+	'hinterher',
+	'hinüber',
+	'hinunter',
+	'hinweg',
+	'hinzu',
+	'hoch',
+	'kaputt',
+	'kennen',
+	'kund',
+	'los',
+	'mit',
+	'nach',
+	'nieder',
+	'offen',
+	'preis',
+	'statt',
+	'teil',
+	'um',
+	'unter',
+	'vor',
+	'voran',
+	'voraus',
+	'vorbei',
+	'vorher',
+	'vorüber',
+	'vorweg',
+	'weg',
+	'weiter',
+	'wieder',
+	'zu',
+	'zurecht',
+	'zurück',
+	'zusammen',
+	'zuvor',
+	'über'
+];
 
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
@@ -151,7 +246,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'ja',
@@ -173,7 +269,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'es',
@@ -195,7 +292,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'de',
@@ -217,7 +315,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: DE_PARTICLES
 	},
 	{
 		code: 'ko',
@@ -239,7 +338,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'ru',
@@ -254,14 +354,15 @@ export const PROFILES: readonly LanguageProfile[] = [
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['cyrillic'],
-		folding: ['stress', 'yo'],
+		folding: ['stress', 'yo', 'pre1918'],
 		genderAid: 'grammar',
 		wordCounts: true,
 		translation: true,
 		compounds: true,
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'pt',
@@ -278,12 +379,13 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: [],
 		folding: ['diacritics', 'ao1990'],
 		genderAid: 'grammar',
-		wordCounts: false,
-		translation: false,
+		wordCounts: true,
+		translation: true,
 		compounds: false,
 		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
-		ipa: true
+		ipa: true,
+		separableParticles: []
 	},
 	{
 		code: '*',
@@ -305,7 +407,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	}
 ];
 

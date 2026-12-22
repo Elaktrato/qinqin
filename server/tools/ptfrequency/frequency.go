@@ -415,6 +415,7 @@ type freqStats struct {
 	stoppedNames                      []string // listed forms of a stoplisted name (Jack: jack)
 	formEntries                       []string // entries that are a form of another word, with their headword's count
 	formsOf                           []string // entries a sense calls the plural or feminine of a word (markFormsOf)
+	unaccented                        []string // forms counted for the word they are written without its accents (unaccented.go)
 	notEstablished                    int      // counts not given to a word that is not established for the form
 	words, rows                       int
 	brazilian, pre1990                []string // untaught words with a count, the most frequent first
@@ -520,7 +521,7 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			if len(st.topUnmapped) < 60 && isLatinWord(form) {
 				st.topUnmapped = append(st.topUnmapped, formCount{form, n})
 			}
-			continue
+			ws = nil // no word: unaccented may still find the word it is written without its accents
 		}
 		mapped = append(mapped, listedForm{form, n, ws})
 	}
@@ -532,6 +533,8 @@ func (ix *index) rank(r io.Reader, stop stoplist, sp spellings, br brazilian, st
 			st.unusedSpellings = append(st.unusedSpellings, k)
 		}
 	}
+	mapped, st.unaccented = ix.unaccented(mapped)
+	mapped = slices.DeleteFunc(mapped, func(m listedForm) bool { return len(m.words) == 0 })
 	evidence := ix.evidence(mapped)
 	headCount := map[string]int64{}
 	for _, m := range mapped {
@@ -730,6 +733,7 @@ func frequencyReport(c config, pin listPin, ix *index, stop stoplist, st freqSta
 	fmt.Fprintf(&b, "- listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): %d (%s)\n", len(st.stoppedNames), first(st.stoppedNames, 40))
 	fmt.Fprintf(&b, "- entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): %s; the most frequent: %s\n", ix.formEntryCounts(), first(st.formEntries, 80))
 	fmt.Fprintf(&b, "- entries a sense calls the plural or feminine of a word with at least half their headword's count as evidence, no count of their own: %d: %s\n", len(st.formsOf), first(st.formsOf, 80))
+	fmt.Fprintf(&b, "- forms counted for the word they are written without its accents (unaccented.go: historia for história, not historiar): %d: %s\n", len(st.unaccented), strings.Join(st.unaccented, ", "))
 	fmt.Fprintf(&b, "- no word: %d (%s%%)\n", st.unmapped, pct(st.unmappedCount))
 	fmt.Fprintf(&b, "- counts not given to a word of the form that is not established (under half the best one's evidence): %d\n", st.notEstablished)
 	fmt.Fprintf(&b, "- spellings.tsv lines that matched no listed form or no word: %d %s\n", len(st.unusedSpellings), strings.Join(st.unusedSpellings, ", "))

@@ -8,9 +8,12 @@ import (
 )
 
 // languageNames maps the codes the app uses to English names for prompts.
+// Portuguese is the European variety the app teaches (Portuguese plan §1, #752):
+// stories, translation reviews, journal corrections and transcriptions follow
+// Portugal's usage and spelling, not Brazil's.
 var languageNames = map[string]string{
 	"en": "English", "de": "German", "fr": "French", "es": "Spanish", "hr": "Croatian", "it": "Italian",
-	"pt": "Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
+	"pt": "European Portuguese", "nl": "Dutch", "ru": "Russian", "ja": "Japanese", "ko": "Korean",
 	"zh": "Chinese", "zh-Hans": "Chinese (Simplified)", "zh-Hant": "Chinese (Traditional)",
 }
 

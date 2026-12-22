@@ -24,6 +24,8 @@ type bundledCourse struct {
 	// languages are the interface languages every title, note and translation of the course is written in (§9.3 of
 	// the Russian plan: English and German); empty: English only is required.
 	languages []string
+	// latin is whether the course's language is written in Latin letters (its texts may have them).
+	latin bool
 }
 
 var bundledCourseList = []bundledCourse{
@@ -34,6 +36,9 @@ var bundledCourseList = []bundledCourse{
 	// Russian (#725): no characters; titles, notes and translations in English and German.
 	{id: "ru-course", language: "ru", grammarPack: "ru-grammar", wordScheme: "ru-levels", written: []string{"a1", "a2"},
 		languages: []string{"en", "de"}},
+	// German, explained in Croatian: titles, notes and translations in English and Croatian.
+	{id: "de-course", language: "de", grammarPack: "de-grammar-hr", wordScheme: "de-levels", written: []string{"a1", "a2"},
+		languages: []string{"en", "hr"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
@@ -120,7 +125,7 @@ func TestBundledCourses(t *testing.T) {
 					if written[s.ID] != hasText {
 						t.Errorf("unit %s: reading text with a translation %v, want %v", u.ID, hasText, written[s.ID])
 					}
-					if u.Text != nil && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
+					if !b.latin && u.Text != nil && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
 				}

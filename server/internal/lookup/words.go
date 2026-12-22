@@ -182,6 +182,11 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if whole := ofLength(at[0], n); len(whole) > 0 {
 		return []Part{{Start: start, End: end, Results: shifted(whole, start)}}, nil
 	}
+	// A word of a text written before the spelling reforms (Portuguese,
+	// #752: pharmacia, theatro, elle, acção) by the spelling it stands for.
+	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
+		return older, err
+	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
 	// an unmatched word unmatched.
 	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {
@@ -238,10 +243,28 @@ func (s Service) lookupWord(ctx context.Context, l Lang, runes []rune, offset in
 	}
 	for _, p := range parts {
 		if offset >= p.Start && offset < p.End {
-			return p.Results, nil
+			if len(parts) > 1 {
+				return p.Results, nil
+			}
+			return s.withSeparable(ctx, l, runes, start, end, p.Results, kinds)
 		}
 	}
 	return []Result{}, nil
+}
+
+// withSeparable puts the separable verbs the word's clause makes of it
+// (separable.go) before the word's own results.
+func (s Service) withSeparable(ctx context.Context, l Lang, runes []rune, start, end int, results []Result, kinds []string) ([]Result, error) {
+	sep, err := s.separableResults(ctx, l, runes, start, end, results, kinds)
+	if err != nil || len(sep) == 0 {
+		return results, err
+	}
+	for _, r := range results {
+		if !slices.ContainsFunc(sep, func(x Result) bool { return x.EntryID == r.EntryID }) {
+			sep = append(sep, r)
+		}
+	}
+	return sep, nil
 }
 
 // lengths are the distinct matched lengths of results, longest first.

@@ -224,6 +224,17 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+  section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
+  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's
+  own, not taken from a textbook, a Goethe or ÖSD syllabus or a published list. The pack contains **no level-list
+  words**: each server fills the units from its installed `de-levels` (estimated levels, CC BY-SA 4.0, see "German for
+  Croatian speakers"), the German topic labels and `de-frequency`. The content was **reviewed by agents acting as
+  Croatian-speaking teachers of German, native German teachers and a Croatian copy editor, not yet by a person**
+  (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -269,20 +280,24 @@ Licence checks done at the time of writing (2026-11-26), for sources that were l
 
 ## Starter sets (Starter mode, #214)
 
-`server/internal/starter/sets/starter-zh.json`, `starter-ja.json` and `starter-ru.json` (embedded in
+`server/internal/starter/sets/starter-zh.json`, `starter-ja.json`, `starter-ru.json` and `starter-pt.json` (embedded in
 the server) are short word lists for Starter mode: a written form, an optional
 reading, a one-word English gloss and the picture each word should have in an
 images pack. The Russian list (#724) also names each word's `ru-words` entry by its key and carries a German
 gloss beside the English one; its 150 words come from the A1–A2 words of `ru-levels`, and the card shows the meaning
-of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The **project wrote them**: the choice and order of words, the
+of the installed meaning pack (`openrussian-en` or `openrussian-de`), not the list's gloss. The European Portuguese list
+(#748) names each word's `pt-words` entry by its key the same way, with an English and a German gloss; its 151 words
+are pt-PT words of `pt-levels` (A1–A2 but one), never a Brazilian word, and the card shows the meaning of
+`enwiktionary-pt-en` or `dewiktionary-pt-de` and the article the noun's `pt-words` grammar gives. The **project wrote them**: the choice and order of words, the
 glosses and the picture pairing. They copy no third-party text; the dictionary
 entries and the pictures they point at stay under their own licences (see
 "Pictures"), and each file's `license` is **CC BY 4.0** (credit "qinqin contributors, CC BY 4.0";
-the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese) and 150 (Russian, #724) words (#275; the owner's
+the owner decided on 2026-11-26 against a CC0 exception, `LICENSING.md`). They hold 146 (Chinese), 145 (Japanese), 150 (Russian, #724) and 151 (European Portuguese, #748) words (#275; the owner's
 target was about 150), each with the picture the server serves for it. They were
 **reviewed by agents acting as native-speaker teachers, not yet by a person**: two
 teacher agents per language and an adjudicator read every word, its dictionary entry
-and its picture (for Russian also the stress and both glosses, and two German reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
+and its picture (for Russian also the stress and both glosses, for Portuguese the article, IPA and both glosses, and two German
+reviewer agents the German glosses) (notes: `server/internal/starter/sets/REVIEW.md`); `humanReviewed` stays
 `false` until the owner has read them, and each file's `attribution` says so.
 Licence confirmed by the owner on 2026-11-26.
 
@@ -340,13 +355,13 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json`, `de.json` and `pt.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
-are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
-agents read, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the CC-CEDICT
-community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors) and OpenMoji, as each file's
-`attribution` gives it:
+are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict, OpenRussian, German Wiktionary and
+English Wiktionary words, all CC BY-SA 4.0. Credit: "qinqin contributors, CC BY-SA 4.0", with CC-CEDICT (MDBG and the
+CC-CEDICT community), JMdict (EDRDG), OpenRussian (OpenRussian.org and its contributors), German Wiktionary or English
+Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` gives it:
 
 - Words of HSK 1–4 (the bundled `hsk-words` list, used only to choose which words to label; no levels are copied)
   and ≈ N5–N3 (the estimated JLPT word list of #219) were labelled by an agent from their CC-CEDICT or JMdict senses
@@ -371,6 +386,25 @@ community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors)
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
+- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
+  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+  German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
+  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
+  an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
+- **European Portuguese** (#747, read 2026-12-22): the words of ≈ A1–≈ B1 of `pt-levels` (the teachers' placements and
+  FrequencyWords' `pt_full.txt` at commit `525f9b5`, CC BY-SA 4.0, #743; used only to choose the words) and the other
+  `pt-levels` words that have an OpenMoji picture, 2,659 words, each keyed to the `pt-words` entry its form resolves to
+  (`<headword>|<part of speech>`, `|<n>` for a numbered homograph; English Wiktionary via kaikki.org, CC BY-SA 4.0) and
+  labelled as a whole word (no sense rows, no reading). The agents read the word and its part of speech only; the
+  batches keep only the words and the answers. Portuguese has no picture mapping, so the words with a picture were found
+  as for Russian, from `enwiktionary-pt-en`'s English meanings and CLDR 49's emoji names of `pt` with those of `pt-PT`
+  over them (autocarro, not ônibus; `cldr-annotations-full/annotations/pt` and `pt-PT`, Unicode License v3, pinned in
+  `scripts/images/pins.json`, read only for this); the picture's group is a hint and every word is teacher-reviewed.
+  Reviewers: `pt-labeller`, two teacher agents of European Portuguese (Lisbon; Porto and Germany) and an adjudicator
+  (`scripts/topics/reviewers.json`; `scripts/topics/pt/REVIEW.md`). `pt-words`, `enwiktionary-pt-en` and `pt-levels`
+  are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a local `portuguesepacks` build (`--pt <dir>`), and
+  `topic-agents.mjs rekey pt` moves the batches to the keys of a later build.
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
@@ -643,7 +677,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
-| **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 4,959 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
+| **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 5,017 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
 | **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
 - **Wiktionary.** The German edition's extract of German entries (JSONL), as kaikki.org publishes it; the workflow
@@ -1019,8 +1053,8 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
   as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), of meanings from
   `gloss-overrides.tsv`, of the IPA of Portugal from `ipa-overrides.tsv` (a handful of words whose Wiktionary
-  transcription is not Portugal's, such as *camião*) and of a noun's gender and plural from `grammar-overrides.tsv`
-  (a handful whose Wiktionary head gives Brazil's or a rare one, such as *wok*), the review in `REVIEW.md` beside them; the extracts are never
+  transcription is not Portugal's, such as *camião*) and of a noun's gender, plural and number from `grammar-overrides.tsv`
+  (a handful whose Wiktionary head gives Brazil's or a rare one, such as *wok*, or no number for a plural-only noun such as *óculos*), the review in `REVIEW.md` beside them; the extracts are never
   edited. Each build writes `review-sample.tsv` (every word with a variety or a
   spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
   real data.
@@ -2012,11 +2046,12 @@ them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). For
 
 ## Suggested news feeds (Reader)
 
-`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German and Russian
-news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server fetches a
-feed when the learner opens it, and an article becomes a book of that learner's library when they read it, as a web
-page import does (the book keeps the article's link and the feed's name). The articles belong to their publishers.
-Check the list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from `server/`).
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian and
+Portuguese news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
+fetches a feed when the learner opens it, and an article becomes a book of that learner's library when they read it,
+as a web page import does (the book keeps the article's link and the feed's name). The articles belong to their
+publishers. Check the list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from
+`server/`).
 
 ## Reader text sources
 
@@ -2307,8 +2342,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
 
 | Pack | Upstream | Licence | Pictures | Word mappings |
 |---|---|---|---|---|
-| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 975 (1.7 MB of SVG) | 3,253 (zh 1,935, ja 1,230, ru 88) |
-| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,377 (zh 514, ja 1,801, ru 62) |
+| `images-openmoji` | [OpenMoji](https://openmoji.org) 17.0.0, black-outline SVGs (`openmoji-svg-black.zip`, 3,702,558 bytes) | CC BY-SA 4.0 (README and `LICENSE.txt`) | 978 (1.7 MB of SVG) | 3,353 (zh 1,935, ja 1,230, ru 88, pt 100) |
+| `images-mulberry` | [Mulberry Symbols](https://mulberrysymbols.org) v3.6.1 by Steve Lee (`mulberry-symbols.zip`, 52,347,398 bytes; 3,435 symbols) | CC BY-SA 4.0 (website and `LICENSE.txt`: "Copyright 2018-2026 Steve Lee ... Creative Commons Attribution-Share Alike License", link to `by-sa/4.0`), not 2.0 UK as an older note said | 720 (4.7 MB of SVG, in colour) | 2,428 (zh 514, ja 1,801, ru 62, pt 51) |
 
 - **Credit** (shown on the Sources page and in each pack's `ATTRIBUTION.md`): OpenMoji's own wording, "All emojis
   designed by OpenMoji – the open-source emoji and icon project. License: CC BY-SA 4.0"; Mulberry's, "Mulberry Symbols
@@ -2324,7 +2359,7 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   own pack directory with its licence text, is never `go:embed`ded (a Dockerfile test checks this), and is not part of
   the web build. Whether pictures inside an Android APK's assets would be more than a collection is unsettled (see
   the v0.8.0 data-sources audit); the APK's web assets carry none, it asks the server.
-- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 135 KB and 93 KB) is derived data: the Unicode CLDR
+- **The mapping** (`scripts/images/<pack>/map.tsv`, committed, 141 KB and 96 KB) is derived data: the Unicode CLDR
   emoji annotations of Chinese and Japanese (CLDR 49.0.0, Copyright Unicode, Inc., [Unicode License v3](https://www.unicode.org/license.txt);
   the annotations' names and keywords), the English glosses of CC-CEDICT and JMdict, OpenMoji's English annotations
   and tags, and Mulberry's English symbol names; it is distributed with the packs under CC BY-SA 4.0 and carries the
@@ -2336,7 +2371,8 @@ the device keeps under the pack's licence and notice). Licence evidence checked 
   selection gate at build time; no list data is copied); for Japanese, only JMdict words with a priority marking.
   **Russian** (#724) has only hand-made rows: the 150 Starter words, each mapped by its `ru-words` key
   (`ко́шка|noun`) in `manual.tsv` (88 OpenMoji, 62 Mulberry), every picture looked at and reviewed with the set by
-  teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data).
+  teacher agents; the matcher does not run for Russian (`ru-words` is a remote pack, not repository data). **European Portuguese**
+  (#748) likewise: the 151 Starter words by their `pt-words` key (`gato|noun`), 100 OpenMoji and 51 Mulberry rows.
 - **Mulberry** pictures with a `<style>` or another element outside the drawing vocabulary (346 of 3,435) are left out: the server accepts drawings only.
 - **Quality.** About 90% of a 60-word sample of the automatic OpenMoji rows was right at a glance; wrong ones are
   mostly a homonym or a near meaning (a "dress" for clothing). The base sets for the Starter mode (#214) are

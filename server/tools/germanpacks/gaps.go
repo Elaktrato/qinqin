@@ -18,7 +18,9 @@ import (
 //
 //	rank, word, parts of speech (comma separated), article line, IPA,
 //	irregular forms (kind:form, comma separated), German meanings
-//	("1) …" joined with " ¦ "), inflection tables (the entry attrs of
+//	("1) …" joined with " ¦ ", a meaning's Croatian register note in
+//	square brackets after its number: "5) [žargon, pogrdno] uncool"),
+//	inflection tables (the entry attrs of
 //	tables.go as one JSON object, "" when none)
 //
 // The fields never hold a tab or a line break (cleanText; JSON escapes
@@ -39,15 +41,17 @@ func onlyNames(l *headword) bool {
 	return true
 }
 
-// gapsTSV lists the lemmas among the first limit ranked ones that have no
-// translation and at least one German meaning.
-func (lx *lexicon) gapsTSV(rs []ranked, limit int, rules *lemma.Table) ([]byte, int) {
+// gapsTSV lists the lemmas among the first limit ranked ones, and the
+// later ranked ones in keep (words the AI has answered before, so a new
+// frequency ranking does not drop them), that have no translation and at
+// least one German meaning.
+func (lx *lexicon) gapsTSV(rs []ranked, limit int, keep map[string]bool, rules *lemma.Table) ([]byte, int) {
 	var buf bytes.Buffer
 	buf.WriteString(gapHeader + "\n")
 	n := 0
 	for i, r := range rs {
-		if i >= limit {
-			break
+		if i >= limit && !keep[r.word] {
+			continue
 		}
 		l := lx.lemmas[r.word]
 		if l == nil || len(l.trans) > 0 || len(l.senses) == 0 || onlyNames(l) {
@@ -66,7 +70,11 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, rules *lemma.Table) ([]byte, 
 			if k == "" {
 				k = strconv.Itoa(j + 1)
 			}
-			meanings = append(meanings, k+") "+strings.ReplaceAll(s.gloss, "¦", "|"))
+			m := k + ") "
+			if s.note != "" {
+				m += "[" + s.note + "] "
+			}
+			meanings = append(meanings, m+strings.ReplaceAll(s.gloss, "¦", "|"))
 		}
 		tables := ""
 		if a := l.tableAttrs(); a != nil {
@@ -133,6 +141,32 @@ func readGaps(r io.Reader) ([]gap, error) {
 		out = append(out, g)
 	}
 	return out, sc.Err()
+}
+
+// answeredWords is the words of an AI answers file (nil for no path).
+func answeredWords(path string) (map[string]bool, error) {
+	if path == "" {
+		return nil, nil
+	}
+	f, err := openMaybeGzip(path)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	words := map[string]bool{}
+	sc := bufio.NewScanner(f)
+	sc.Buffer(make([]byte, 0, 1<<16), 1<<20)
+	for line := 1; sc.Scan(); line++ {
+		if strings.TrimSpace(sc.Text()) == "" {
+			continue
+		}
+		var a aiGloss
+		if err := json.Unmarshal(sc.Bytes(), &a); err != nil {
+			return nil, fmt.Errorf("%s: line %d: %w", path, line, err)
+		}
+		words[a.Word] = true
+	}
+	return words, sc.Err()
 }
 
 // aiGloss is one line of the AI's answers (ai-glosses.jsonl): a gap's

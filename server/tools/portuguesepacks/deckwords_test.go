@@ -209,16 +209,19 @@ func TestFormLabelLeftOut(t *testing.T) {
 // grammar-overrides.tsv gives an entry the gender and plural of Portugal where Wiktionary's head does not (#860, the
 // decks' review: o wok, not a wok; os covers, not coveres); a field left empty keeps the build's.
 func TestGrammarOverrides(t *testing.T) {
-	ovs, err := parseGrammarOverrides(strings.NewReader("key\tgender\tplural\treason\nwok|noun\tm\t\tused masculine\n" +
-		"cover|noun\tm\tcovers\tthe plural in use\nnada|noun\tm\t\tnot in the extract\n"))
+	ovs, err := parseGrammarOverrides(strings.NewReader("key\tgender\tplural\tnumber\treason\nwok|noun\tm\t\t\tused masculine\n" +
+		"cover|noun\tm\tcovers\t\tthe plural in use\nnada|noun\tm\t\t\tnot in the extract\n" +
+		"óculos|noun\t\t\tplural-only\tos óculos (#748)\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	lx := newLexicon()
 	wok := &lemma{word: "wok", pos: "noun", key: "wok|noun", attrs: map[string]string{"grammar": encodeGrammar(grammar{POS: "noun", Gender: "f", Plural: []string{"woks"}})}}
 	cover := &lemma{word: "cover", pos: "noun", key: "cover|noun", attrs: map[string]string{"grammar": encodeGrammar(grammar{POS: "noun", Gender: "common", Plural: []string{"coveres"}})}}
+	oculos := &lemma{word: "óculos", pos: "noun", key: "óculos|noun", attrs: map[string]string{"grammar": encodeGrammar(grammar{POS: "noun", Gender: "m"})}}
 	lx.push(wok)
 	lx.push(cover)
+	lx.push(oculos)
 	missed := lx.applyGrammarOverrides(ovs)
 	for _, c := range []struct {
 		l    *lemma
@@ -226,6 +229,7 @@ func TestGrammarOverrides(t *testing.T) {
 	}{
 		{wok, grammar{POS: "noun", Gender: "m", Plural: []string{"woks"}}},
 		{cover, grammar{POS: "noun", Gender: "m", Plural: []string{"covers"}}},
+		{oculos, grammar{POS: "noun", Gender: "m", Number: "plural-only"}},
 	} {
 		if got := c.l.attrs["grammar"]; got != encodeGrammar(c.want) {
 			t.Errorf("%s: %s, want %s", c.l.key, got, encodeGrammar(c.want))
@@ -239,10 +243,13 @@ func TestGrammarOverrides(t *testing.T) {
 	}
 	for _, bad := range []string{
 		"key\tgender\n",
-		"key\tgender\tplural\treason\nwok|noun\tm\t\t\n",
-		"key\tgender\tplural\treason\nwok|noun\t\t\twhy\n",
-		"key\tgender\tplural\treason\nwok|noun\tn\t\twhy\n",
-		"key\tgender\tplural\treason\nwok\tm\t\twhy\n",
+		"key\tgender\tplural\treason\nwok|noun\tm\t\twhy\n",
+		"key\tgender\tplural\tnumber\treason\nwok|noun\tm\t\t\t\n",
+		"key\tgender\tplural\tnumber\treason\nwok|noun\t\t\t\twhy\n",
+		"key\tgender\tplural\tnumber\treason\nwok|noun\tn\t\t\twhy\n",
+		"key\tgender\tplural\tnumber\treason\nwok\tm\t\t\twhy\n",
+		"key\tgender\tplural\tnumber\treason\nwok|noun\t\t\tmany\twhy\n",
+		"key\tgender\tplural\tnumber\treason\nwok|noun\tm\t\t\n",
 	} {
 		if _, err := parseGrammarOverrides(strings.NewReader(bad)); err == nil {
 			t.Errorf("parseGrammarOverrides accepted %q", bad)

@@ -4,7 +4,8 @@
 // Pointing at each word of a Portuguese paragraph opens its dictionary entry: an inflected word its lemma's (meus → meu,
 // amigos → amigo) with the form named, an ambiguous form (fui) every lemma it can be, a verb with its pronouns joined by
 // hyphens (chama-se, dar-lhe-ei) the verb with the pronoun named and the pronoun's entry, and a contraction (à, do)
-// itself and its parts.
+// itself and its parts. The Words tab counts words by their lemma, and a word written before the spelling reforms opens
+// the word of today (#752).
 
 import { cpSync } from 'node:fs';
 import { join } from 'node:path';
@@ -12,6 +13,7 @@ import { expect, test as base } from '../support/fixtures';
 import { bundledPacks, fixturePortugueseReader, scratchDir } from '../support/build';
 import { pointAt } from '../support/pointer';
 import { startServer, type RunningServer } from '../support/server';
+import { msg } from '../support/messages';
 import { addBook } from '../support/study';
 
 const test = base.extend<object, { server: RunningServer }>({
@@ -91,6 +93,40 @@ test('each word of a Portuguese paragraph in the Reader opens its lemma', async 
 		await expect(popup.getByRole('link', { name: `Open the entry for ${headword}` }).first()).toBeVisible();
 		for (const s of shown) await expect(popup, `${text}: ${s}`).toContainText(s);
 		for (const s of hidden) await expect(popup, `${text}: not ${s}`).not.toContainText(s);
+		await page.keyboard.press('Escape');
+		await expect(popup).toBeHidden();
+	}
+});
+
+test('the Words tab of a Portuguese book counts words by their dictionary form (#752)', async ({ page, learner }) => {
+	const bookId = await addBook(learner, 'pt', 'Palavras', [first]);
+	await page.goto(`/reader/book/${bookId}/0`);
+	await expect(page.getByText(first)).toBeVisible();
+	await page.getByRole('tab', { name: msg('reader.words.title') }).click();
+
+	// None known; meus and amigos are listed as meu and amigo.
+	await expect(page.getByText(msg('reader.words.coverageChapter', { percent: '0%' }))).toBeVisible();
+	const list = page.getByRole('group', { name: msg('reader.words.list') });
+	for (const lemma of ['meu', 'amigo', 'praia']) await expect(list.getByText(lemma, { exact: true })).toBeVisible();
+	await expect(list.getByText('amigos', { exact: true })).toHaveCount(0);
+});
+
+test('a word of an older Portuguese spelling opens the word of today (#752)', async ({ page, learner }) => {
+	const older = 'Ella quer lêr o livro.';
+	const bookId = await addBook(learner, 'pt', 'Livro antigo', [older]);
+	await page.goto(`/reader/book/${bookId}/0`);
+	const paragraph = page.getByText(older);
+	await expect(paragraph).toBeVisible();
+	// [text pointed at, the word matched, the headword of today, the reason]: a doubled consonant, an accent written then.
+	for (const [text, matched, headword, reason] of [
+		['Ella', 'Ella', 'ela', 'older spelling'],
+		['lêr', 'lêr', 'ler', 'other accents']
+	]) {
+		await pointAt(page, paragraph, text);
+		const popup = page.getByRole('dialog', { name: `Dictionary: ${matched}` });
+		await expect(popup, `${text} → ${headword}`).toBeVisible();
+		await expect(popup.getByRole('link', { name: `Open the entry for ${headword}` }).first()).toBeVisible();
+		await expect(popup).toContainText(reason);
 		await page.keyboard.press('Escape');
 		await expect(popup).toBeHidden();
 	}

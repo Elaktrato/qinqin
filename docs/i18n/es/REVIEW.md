@@ -7,6 +7,12 @@ uninstall strings). Read by one native-Spanish reviewer agent (a localiser; `cla
 person has reviewed these strings.** Applied: `packs.uninstall.decks` «dejan de aparecer al instante en …», «ya hayan
 hecho», «mazos propios de cada estudiante» (clearer owner); the other three OK.
 
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`): the teachers' languages and the sources now include European Portuguese and
+English Wiktionary. Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no tools) with
+the English before and after. **Agent review only; no person has reviewed this string.** Applied: «docentes nativos de
+chino, japonés, ruso y portugués europeo», and «el Wiktionary en inglés» as the app names Wiktionary elsewhere.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`): the teachers' languages now "chino, japonés y ruso", the dictionaries
 "CC-CEDICT, JMdict y OpenRussian". Read by one native-Spanish reviewer agent (a localiser; `claude -p --effort high`, no
