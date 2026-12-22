@@ -81,6 +81,32 @@ the lemma ranking this round could not see. Before the pack is pinned, that list
 that reaches it through a lemma the forms did not show, Brazilian words `pt-words` does not mark, and the stoplist and
 spellings lines that matched nothing.
 
+## Builder fix (2026-12-22): the decontaminated count (#812, plan P5a.8)
+
+The P3 adjudicator asked for counts that leave out the forms that are another word written without its accents:
+subtitles write *numero* and *historia* for *número* and *história*, and the old count gave them to the rare verbs
+*numerar* and *historiar*, which then ranked among the 5,000 words whose forms block a typed answer. `unaccented.go`
+now counts such a form for the accented word when the form is rarer than the accented one, is no headword of its words
+(but a spelling from before 1990), and none of its words has a twentieth of the accented form's count as evidence of
+its own. The report lists every move ("forms counted for the word they are written without its accents").
+
+**Result** on the local build (pt-words of the round-2 deck fix, pinned list): 293 forms move (policia 9,548 →
+polícia, sitio → sítio, familia → família, numero 1,488 → número, historia 1,236 → história …). Eleven words leave the
+top 5,000: policiar (1,259 → 15,424), sitiar (2,086 → 14,416), noticiar (2,738 → 11,506), gloriar (2,955 → 25,322),
+ultimar (3,145 → 20,745), fossar (3,347 → 29,153), seriar (3,977 → 19,408), vitimar (4,196 → 13,129), vero (4,340 →
+16,683), to (4,413 → 17,696), numerar (4,512 → 11,602); musicar, politicar, obviar, amanhar, aguar, principiar,
+maquinar and magnificar fall from 5,000–8,000 to past 15,000. praticar (1,793), fabricar (3,149), criticar (3,423) and
+copiar keep their ranks. The Top 500 changes by one word (sítio in, magoar out).
+
+## Round 6 (pending): the blocking pairs ranked 2,000–8,000 (#812)
+
+With `pt-frequency` in `api.OthersFrequencyPacks`, a form of another word among the 5,000 most frequent blocks a typed
+answer. Before it does, two teachers (pt-teacher-1, Lisbon, PLE; pt-teacher-2, Porto) read the 128 pairs whose lemma
+ranks 2,000 to 8,000 on the decontaminated build: a card's answer, the form a learner might type for it, and that
+form's word. Each pair is *block* (another word: wrong) or *slip* (right with a correction).
+`server/internal/lemmaforms/reviewed-pt.tsv` takes their verdicts; a verdict stands over the 5,000 cut. The prompts
+are kept beside the worktree (`review-812/prompts/`, not committed).
+
 # pt-levels: level placements (P5b, #743)
 
 `pt-levels` is **Portuguese levels, estimated (not official Camões levels)**: four level decks, "≈ A1" to "≈ B2"

@@ -702,6 +702,16 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5a.7 One rule m, one Portuguese section** (integration, 2026-12-21): P2 (#736) and this item each added rule m
   (`PORTUGUESE_PACKS`) and a Portuguese section to `docs/sources.md` and `LICENSING.md`; they are folded into P2's
   (its table of every planned pack, `onePairProblems`), with `pt-frequency`'s build and source details added there.
+- **P5a.8 The decontaminated count (2026-12-22, #812).** A listed form without marks that is also a more frequent
+  listed form written without its marks (numero, número) counts for that form's word, when none of its own words has,
+  from its other forms, a twentieth of the accented form's count as evidence (`unaccented.go`, `accentShare`). It
+  stays with its own words when it is their headword (secretaria), more frequent than the accented form (pais, país),
+  or their word is established by other forms (pratica stays praticar's, esta este's). A form that is no form of
+  `pt-words` at all is left alone (estas, which `pt-words` lacks as este's, is no typo of estás); an entry that is an
+  obsolete spelling (historia) leads its form to the accented word. Reason: the P3 adjudicator's condition; on the
+  local build 293 forms move, and policiar, sitiar, noticiar, gloriar, ultimar, fossar, seriar, vitimar, numerar leave
+  the top 5,000. `pt-frequency` then joins `api.OthersFrequencyPacks`; the pairs ranked 2,000–8,000 get the teachers'
+  verdict (`server/internal/lemmaforms/reviewed-pt.tsv`), which stands over the 5,000 cut.
 
 ### P5b builder rulings (2026-12-21, #743)
 
