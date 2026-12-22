@@ -54,8 +54,11 @@ export function lookupWindow(
 	if (!Number.isInteger(offset) || offset < 0) return null;
 	const points = Array.from(text);
 	if (offset >= points.length) return null;
-	// A combining mark belongs to the letter before it (a stress mark: кни́гу, #728): the lookup starts there.
-	while (offset > 0 && MARK.test(points[offset]) && LETTER.test(points[offset - 1] ?? '')) offset--;
+	// A combining mark belongs to the letter before it (a stress mark: кни́гу, #728), also after another mark: the
+	// lookup starts at the letter.
+	let base = offset;
+	while (base > 0 && MARK.test(points[base])) base--;
+	if (base < offset && LETTER.test(points[base])) offset = base;
 	if (wordMode(lang, points[offset])) {
 		const { start, end } = wordSpan(points, offset);
 		return { window: points.slice(start, end).join(''), at: offset - start, base: start };

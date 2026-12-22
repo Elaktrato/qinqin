@@ -66,3 +66,17 @@ func TestCleanNeedsParagraphsAndHalfTheWords(t *testing.T) {
 		t.Errorf("fallback title = %q, %v", s.Title, ok)
 	}
 }
+
+// A Russian story loses the model's stress marks in its paragraphs and title (#728): the Reader draws stress from
+// the dictionaries. The words still count.
+func TestCleanDropsTheModelsStressMarksInRussian(t *testing.T) {
+	words := []string{"книга", "ещё"}
+	rep := ai.StoryReply{Title: "Кни́га", Paragraphs: []string{"Я ещё чита́ю кни́гу."}, Used: []ai.StoryUse{{Word: "книга", Form: "кни́гу"}}}
+	s, ok := Clean("ru", words, rep)
+	if !ok || s.Title != "Книга" || len(s.Paragraphs) != 1 || s.Paragraphs[0] != "Я ещё читаю книгу." || len(s.Used) != 2 {
+		t.Fatalf("story = %+v, %v", s, ok)
+	}
+	if s, _ := Clean("es", []string{"café", "más"}, ai.StoryReply{Title: "Café", Paragraphs: []string{"Un café más."}}); s.Title != "Café" || s.Paragraphs[0] != "Un café más." {
+		t.Errorf("Spanish accents changed: %+v", s)
+	}
+}
