@@ -7697,7 +7697,7 @@ Uses [SourcesResult](API-Types#sourcesresult).
 
 ### POST /api/library/upload
 
-Serves POST /api/library/upload: the multipart "file" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the "workspace" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the "language" form field only when the epub declares none; it must be the workspace's (422 otherwise).
+Serves POST /api/library/upload: the multipart "file" field carries an epub, which is parsed and stored in the library of the caller's workspace named by the "workspace" field (required; 404 when it is not the caller's). The book's language is the epub's dc:language, or the "language" form field only when the epub declares none; it must be the workspace's (422 otherwise). The parse takes the user's one import slot (429 import_busy while another import runs).
 
 Who: Signed-in user · Token: write (all) · Owner: own workspace
 

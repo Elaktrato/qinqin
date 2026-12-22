@@ -221,7 +221,7 @@ Every error body is JSON `{"error": code, "message": "English sentence"}`. Branc
 | `speech_busy` | 503 | POST /api/speech: the speech queue is full or the request waited too long; Retry-After: 5. The client uses its next voice and skips the natural voice until then. |
 | `speech_failed` | 502 | POST /api/speech: the speech engine failed (a crash, a timeout, or silence or invalid output twice). The client uses its next voice. |
 | `speech_clip_gone` | 404 | GET /api/speech/clips/{key}.wav: the clip was evicted from the cache. Ask for it again with POST /api/speech (once). |
-| `import_busy` | 429 | A library import from a source, or a text import fetching a web page (POST /api/library/import kind url), is already running for this user; wait for it to finish. |
+| `import_busy` | 429 | A library import from a source, a text import fetching a web page (POST /api/library/import kind url), a feed read or import, or an epub upload (POST /api/library/upload) is already running for this user; wait for it to finish. |
 | `theme_invalid` | 400 | Your themes (#311): the theme, or the imported theme file, breaks the theme-file rules (docs/contracts/themes/README.md, Validation) or its id does not start with own-; the body adds code and path of the first problem (a file that is not JSON text answers without them). |
 | `theme_contrast` | 422 | Your themes (#311): a text check of the theme is below 4.5:1, so it is not saved; the body adds checks (every review check) and blocking (the failing text checks). |
 | `theme_limit` | 409 | Your themes (#311): the account already keeps 32 themes; delete one first. |
