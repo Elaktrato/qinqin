@@ -2,7 +2,7 @@
 // How a typed answer is checked and marked, how replays count, the workspace setting and the playback rates.
 // The sound itself (clip or device voice, and the no-sound state) is the listening card's (./listening.ts).
 
-import { spelledOut, typedSlip } from '#lib/languages/typedSpelling.ts';
+import { spelledOut, typedSlip, type Slip } from '#lib/languages/typedSpelling.ts';
 import { parsePinyin } from '#lib/exercises/tones.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { SPEECH_RATE } from '#lib/native/speech.ts';
@@ -101,6 +101,8 @@ export interface DictationCheck {
 	answer: string;
 	typedMarks: MarkedChar[];
 	answerMarks: MarkedChar[];
+	/** A right answer that was a slip (#745): what it had wrong (its marks, an older spelling, its hyphens). */
+	slip?: Slip;
 }
 
 export interface DictationEntry {
@@ -218,9 +220,9 @@ export function checkDictation(args: {
 	}
 	// Portuguese (#735): a slip of the marks or a spelling from before 1990 is right, the differences marked so the
 	// learner sees the correction (typedSlip), unless it hits another word.
-	const slipped = keyed.find(({ key }) => typedSlip(typed, key, args.language, args.others) !== null);
-	if (slipped !== undefined) {
-		return { verdict: 'right', grade: 3, answer: slipped.form, ...markChars(typed, slipped.key) };
+	for (const { form, key } of keyed) {
+		const slip = typedSlip(typed, key, args.language, args.others);
+		if (slip !== null) return { verdict: 'right', grade: 3, answer: form, ...markChars(typed, key), slip };
 	}
 	const marks = best ?? { answer: '', ...markChars(typed, '') };
 	if (isReading(typed, soundReadings(args.language, args.entry, args.pinned))) {

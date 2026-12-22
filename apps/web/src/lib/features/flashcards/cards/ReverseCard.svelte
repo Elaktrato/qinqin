@@ -6,6 +6,7 @@
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 	import { onMount } from 'svelte';
 	import type { Entry } from '#lib/api/types.ts';
 	import PlayButton from '#lib/components/PlayButton.svelte';
@@ -15,7 +16,8 @@
 	import { buildVocabFaces, cardDictionaries } from './cardView';
 	import { existingApp } from '#lib/context/context.ts';
 	import CardGlosses from './CardGlosses.svelte';
-	import { acceptedReverseAnswers, buildReverseFront, suggestReverseGrade } from './reverse';
+	import { acceptedReverseAnswers, buildReverseFront, reverseSlip, suggestReverseGrade } from './reverse';
+	import SlipNote from './SlipNote.svelte';
 	import { cardSlipForms, cardSlipSearch, slipOthers } from './slips';
 	import type { ReviewMeta } from '#lib/studycore/types.ts';
 	import Field from '#lib/ui/Field.svelte';
@@ -62,6 +64,9 @@
 	const front = $derived(buildReverseFront(entry, item.card?.reading, prefs));
 	const faces = $derived(buildVocabFaces(entry, null, language, item.card?.reading, prefs).back);
 	const accepted = $derived(acceptedReverseAnswers(entry));
+	// Show IPA on cards (#745): a Portuguese word's IPA shows with the answer unless the workspace says never.
+	const ipa = useIpaCards();
+	const answerReadings = $derived(ipa.on(faces.readings, entry.language, 'back'));
 	const credit = $derived(audio ? creditLine(audio.clips) : '');
 
 	let typed = $state('');
@@ -75,6 +80,8 @@
 	const slipForms = cardSlipForms();
 	const typedGrade = $derived(suggestReverseGrade({ typed, accepted, language: entry.language, others }));
 	const verdict = $derived(typedGrade === null ? null : typedGrade === 1 ? 'wrong' : 'right');
+	// A slip graded right says what was corrected (#745).
+	const slip = $derived(reverseSlip({ typed, accepted, language: entry.language, others }));
 
 	onMount(() => {
 		field?.focus();
@@ -171,7 +178,11 @@
 		{#if verdict !== null}
 			<p class="feedback" class:bad={verdict === 'wrong'} role="status" aria-live="polite">
 				<Icon name={verdict === 'right' ? 'check' : 'close'} size="s" />
-				<span>{verdict === 'right' ? t('flashcards.card.correct') : t('flashcards.card.notQuite')}</span>
+				<span>
+					{verdict === 'right' ? t('flashcards.card.correct') : t('flashcards.card.notQuite')}<SlipNote
+						{slip}
+					/>
+				</span>
 			</p>
 		{/if}
 		<p class="fa-word" lang={studyLang(language)}>
@@ -181,11 +192,11 @@
 			/>
 		</p>
 		<AnswerAids {entry} />
-		{#if roman.shown(faces.readings).length > 0 || audio}
+		{#if roman.shown(answerReadings).length > 0 || audio}
 			<div class="fa-readings">
-				{#if roman.shown(faces.readings).length > 0}
+				{#if roman.shown(answerReadings).length > 0}
 					<ReadingTable
-						readings={faces.readings}
+						readings={answerReadings}
 						language={entry.language}
 						label={t('flashcards.card.readings')}
 					/>

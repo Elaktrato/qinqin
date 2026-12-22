@@ -143,10 +143,12 @@
 						{@const [
 							{ default: ScriptSettings },
 							{ default: RomanisationSettings },
+							{ default: IpaCardsSettings },
 							{ default: ToneSettings }
 						] = loaded.parts}
 						<ScriptSettings />
 						<RomanisationSettings />
+						<IpaCardsSettings />
 						<ToneSettings />
 						<Section>
 							<Row {...below.aids} />

@@ -5,7 +5,7 @@
 import type { Entry } from '#lib/api/types.ts';
 import { shownGlosses, unitsOf } from '#lib/entry/entrySenses.ts';
 import { answerKey } from '#lib/exercises/cloze.ts';
-import { typedSlip } from '#lib/languages/typedSpelling.ts';
+import { typedSlip, type Slip } from '#lib/languages/typedSpelling.ts';
 import { profileOf } from '#lib/languages/profiles.ts';
 import { nounArticles } from '#lib/aids/genders.ts';
 import type { ReviewGrade } from '#lib/studycore/types.ts';
@@ -71,6 +71,25 @@ export function acceptedReverseAnswers(
  * spelled as before 1990 (typedSlip; `others`: the dictionary's other words such a slip could hit, slips.ts): Good.
  * Not accepted: Again. Never Easy. A hint lowers it afterwards (hints.ts `lowerForHints`).
  */
+/**
+ * reverseSlip: what a typed answer graded right as a slip had wrong (#745: the card says so): its marks, an older
+ * spelling or its hyphens (typedSlip), or null when it is exact, wrong or empty.
+ */
+export function reverseSlip(result: {
+	typed: string;
+	accepted: ReadonlySet<string>;
+	language?: string | null;
+	others?: ReadonlySet<string>;
+}): Slip | null {
+	const typed = answerKey(result.typed, result.language);
+	if (typed === '' || result.accepted.has(typed)) return null;
+	for (const answer of result.accepted) {
+		const slip = typedSlip(typed, answer, result.language, result.others);
+		if (slip !== null) return slip;
+	}
+	return null;
+}
+
 export function suggestReverseGrade(result: {
 	typed: string;
 	accepted: ReadonlySet<string>;

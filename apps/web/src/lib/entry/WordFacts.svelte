@@ -1,10 +1,12 @@
 <script lang="ts">
-	// The line under a headword that names its grammar (#721), from the entry's `grammar` attr (ru-words,
+	// The line under a headword that names its grammar (#721), from the entry's `grammar` attr (ru-words, pt-words,
 	// docs/contracts/inflection/grammar.json): a noun's gender (in its gender colour with the Gender colours aid on, #429;
 	// the name is always written, so colour is never the only cue), animacy, singular or plural only and indeclinable; a
 	// verb's aspect and its aspect partner, a link to the partner's entry, shown only when the pairing is mutual
-	// (aspectPartners.ts, R8.2). A language whose
-	// gender aid is not `grammar` (German: its article line) or a word without grammar draws nothing.
+	// (aspectPartners.ts, R8.2). A Portuguese word (#745) adds its plural and feminine forms (an adjective with one form
+	// for both genders says so), and leads with its variety: a word or spelling of Brazil, or a spelling from before 1990,
+	// with the headword of Portugal it names linked to its entry (variety.ts). A language whose gender aid is not
+	// `grammar` (German: its article line) or a word without grammar or variety draws nothing.
 	import { genderOf } from '#lib/aids/genders.ts';
 	import { useVisualAids } from '#lib/aids/useAids.ts';
 	import { search } from '#lib/api/search.ts';
@@ -12,7 +14,9 @@
 	import { t } from '#lib/i18n/index.ts';
 	import { studyLang } from '#lib/i18n/lang.ts';
 	import { profileOf } from '#lib/languages/profiles.ts';
+	import Msg from '#lib/ui/Msg.svelte';
 	import { pairPartner, type PartnerHit, type PartnerLink } from './aspectPartners';
+	import { entryVariety, spellingHref, type VarietyLabel } from './variety';
 	import { wordGrammarOf, type WordGender } from './wordGrammar';
 
 	let {
@@ -25,7 +29,7 @@
 		attrs: Readonly<Record<string, string>> | undefined;
 		/** The headword (its written form or stressed spelling), which the partner's own list must name first. */
 		word: string;
-		/** A search of the study language for a partner's written form (a test passes its own). */
+		/** A search of the study language for a partner's or a spelling's written form (a test passes its own). */
 		find?: (written: string) => Promise<readonly PartnerHit[]>;
 	} = $props();
 
@@ -33,6 +37,7 @@
 	const grammar = $derived(profileOf(language).genderAid === 'grammar' ? wordGrammarOf(attrs) : null);
 	const slot = $derived(genderOf(language, [], attrs));
 	const lang = $derived(studyLang(language));
+	const variety = $derived(entryVariety(attrs));
 
 	const GENDER: Record<WordGender, () => string> = {
 		m: () => t('entry.word.gender.masculine'),
@@ -40,16 +45,49 @@
 		n: () => t('entry.word.gender.neuter'),
 		common: () => t('entry.word.gender.common')
 	};
+	const VARIETY: Record<VarietyLabel, () => string> = {
+		brazil: () => t('entry.word.variety.brazil'),
+		brazilianSpelling: () => t('entry.word.variety.brazilianSpelling'),
+		pre1990: () => t('entry.word.variety.pre1990'),
+		otherSpelling: () => t('entry.word.variety.otherSpelling')
+	};
 
-	/** The noun's facts after its gender, in the line's order. */
-	const nounFacts = $derived.by(() => {
+	/** One fact of the line: plain text, or a message whose <word> is study text. */
+	type Fact =
+		| { kind: 'text'; text: string }
+		| {
+				kind: 'forms';
+				key: 'entry.word.forms.plural' | 'entry.word.forms.feminine' | 'entry.word.forms.femininePlural';
+				forms: string;
+		  };
+
+	/** The facts before the gender: the variety label (#745). */
+	const before = $derived<Fact[]>(variety.label === null ? [] : [{ kind: 'text', text: VARIETY[variety.label]() }]);
+
+	/** The noun's or adjective's facts after its gender, in the line's order. */
+	const after = $derived.by((): Fact[] => {
 		const g = grammar;
-		if (g === null || g.pos !== 'noun') return [];
-		const out: string[] = [];
-		if (g.animate !== null) out.push(g.animate ? t('entry.word.animate') : t('entry.word.inanimate'));
-		if (g.number === 'singular-only') out.push(t('entry.word.singularOnly'));
-		if (g.number === 'plural-only') out.push(t('entry.word.pluralOnly'));
-		if (g.indeclinable) out.push(t('entry.word.indeclinable'));
+		if (g === null || (g.pos !== 'noun' && g.pos !== 'adjective')) return [];
+		const out: Fact[] = [];
+		if (g.pos === 'noun') {
+			if (g.animate !== null)
+				out.push({ kind: 'text', text: g.animate ? t('entry.word.animate') : t('entry.word.inanimate') });
+			if (g.number === 'singular-only') out.push({ kind: 'text', text: t('entry.word.singularOnly') });
+			if (g.number === 'plural-only') out.push({ kind: 'text', text: t('entry.word.pluralOnly') });
+			if (g.indeclinable) out.push({ kind: 'text', text: t('entry.word.indeclinable') });
+		}
+		if (g.pos === 'adjective' && g.uniform) out.push({ kind: 'text', text: t('entry.word.uniform') });
+		// A noun's feminine (cão: cadela) is another word, after its plural; an adjective's feminine comes first.
+		const feminine: Fact[] =
+			g.feminine.length > 0
+				? [{ kind: 'forms', key: 'entry.word.forms.feminine', forms: g.feminine.join(', ') }]
+				: [];
+		if (g.pos === 'adjective') out.push(...feminine);
+		if (g.plural.length > 0)
+			out.push({ kind: 'forms', key: 'entry.word.forms.plural', forms: g.plural.join(', ') });
+		if (g.pos === 'noun') out.push(...feminine);
+		if (g.pos === 'adjective' && g.femininePlural.length > 0)
+			out.push({ kind: 'forms', key: 'entry.word.forms.femininePlural', forms: g.femininePlural.join(', ') });
 		return out;
 	});
 	// A plural-only noun's gender is not shown: a learner never meets it (но́жницы).
@@ -87,30 +125,67 @@
 			live = false;
 		};
 	});
+
+	// The headword of Portugal an entry spells another way: named at once, linked once its entry is found (#745).
+	const spellingKey = $derived(
+		variety.spelling === null
+			? null
+			: variety.label === 'pre1990'
+				? 'entry.word.spelling.today'
+				: variety.label === 'otherSpelling'
+					? 'entry.word.spelling.usual'
+					: 'entry.word.spelling.inPortugal'
+	);
+	let spellingLink = $state<string | null>(null);
+	$effect(() => {
+		const spelling = variety.spelling;
+		spellingLink = null;
+		if (spelling === null) return;
+		let live = true;
+		void spellingHref(spelling, find).then((href) => {
+			if (live) spellingLink = href;
+		});
+		return () => {
+			live = false;
+		};
+	});
 	const genderColor = $derived(
 		slot !== null && view.aids.genderColors ? (view.genderColors?.[slot] ?? undefined) : undefined
 	);
+	const shown = $derived(
+		before.length > 0 || spellingKey !== null || gender !== null || after.length > 0 || aspect !== null
+	);
 </script>
 
-{#if gender !== null || nounFacts.length > 0 || aspect !== null}
+{#snippet studied(text: string)}<span {lang}>{text}</span>{/snippet}
+{#snippet linked(text: string)}{#if spellingLink !== null}<a href={spellingLink} {lang}>{text}</a>{:else}<span {lang}>
+			{text}
+		</span>{/if}{/snippet}
+{#snippet sep()}<span class="sep" aria-hidden="true">{' · '}</span>{/snippet}
+{#snippet fact(f: Fact)}<span class="fact">
+		{#if f.kind === 'text'}{f.text}{:else}<Msg key={f.key} args={{ forms: f.forms }} word={studied} />{/if}
+	</span>{/snippet}
+
+{#if shown}
 	<p class="word-facts" data-testid="word-facts">
-		{#if gender !== null}<span
+		{#each before as f, i (i)}{#if i > 0}{@render sep()}{/if}{@render fact(
+				f
+			)}{/each}{#if spellingKey !== null && variety.spelling !== null}{#if before.length > 0}{@render sep()}{/if}<span
+				class="fact"
+			>
+				<Msg key={spellingKey} args={{ word: variety.spelling }} word={linked} />
+			</span>{/if}{#if gender !== null}{#if before.length > 0 || spellingKey !== null}{@render sep()}{/if}<span
 				class="fact gender"
 				class:coloured={genderColor !== undefined}
 				data-gender={slot}
 				style:color={genderColor}
 			>
 				{gender}
-			</span>{/if}{#each nounFacts as fact, i (i)}{#if gender !== null || i > 0}<span
-					class="sep"
-					aria-hidden="true"
-				>
-					{' · '}
-				</span>{/if}<span class="fact">{fact}</span>{/each}{#if aspect !== null}<span class="fact">
+			</span>{/if}{#each after as f, i (i)}{#if gender !== null || before.length > 0 || spellingKey !== null || i > 0}{@render sep()}{/if}{@render fact(
+				f
+			)}{/each}{#if aspect !== null}<span class="fact">
 				{aspect}
-			</span>{#if partner !== null && partnerLabel !== null}<span class="sep" aria-hidden="true">
-					{' · '}
-				</span><span class="fact">
+			</span>{#if partner !== null && partnerLabel !== null}{@render sep()}<span class="fact">
 					{partnerLabel}
 					<a href={partner.href} {lang}>
 						<StressedText text={partner.text} stressed={partner.stressed} />

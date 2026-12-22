@@ -8,6 +8,7 @@
 	import type { Entry } from '#lib/api/types.ts';
 	import { useCardHints } from './cardHints.svelte';
 	import { useRomanisation } from '#lib/languages/useRomanisation.ts';
+	import { useIpaCards } from '#lib/languages/useIpaCards.ts';
 
 	import { studyLang } from '#lib/i18n/lang.ts';
 
@@ -16,8 +17,11 @@
 	// Hidden romanisation (#284): the reading hint is the readings the learner sees; the hidden ones are the
 	// romanisation hint, the last step, shown only when asked for.
 	const roman = useRomanisation();
-	const shown = $derived(roman.shown(entry.readings));
-	const hidden = $derived(roman.hidden(entry.readings));
+	// A Portuguese word's IPA is never a hint (#745, ipaCards.ts): the card shows it with the answer.
+	const ipa = useIpaCards();
+	const frontReadings = $derived(ipa.on(entry.readings, entry.language, 'front'));
+	const shown = $derived(roman.shown(frontReadings));
+	const hidden = $derived(roman.hidden(frontReadings));
 	// The words around {written} in the hint's label ("Written form: {written}", 「表記：{written}」).
 	const MARK = '\u0001';
 	const writtenLabel = $derived.by(() => {

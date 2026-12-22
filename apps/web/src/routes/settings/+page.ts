@@ -42,6 +42,7 @@ const screens = {
 		Promise.all([
 			import('#lib/settings/ScriptSettings.svelte'),
 			import('#lib/settings/RomanisationSettings.svelte'),
+			import('#lib/settings/IpaCardsSettings.svelte'),
 			import('#lib/settings/ToneSettings.svelte')
 		]),
 	aids: () => import('#lib/settings/VisualAidsSettings.svelte'),

@@ -104,3 +104,62 @@ describe('WordFacts (#721)', () => {
 		expect(screen.queryByTestId('word-facts')).toBeNull();
 	});
 });
+
+describe('WordFacts for Portuguese (#745)', () => {
+	const pt = (g: object, more: Record<string, string> = {}) => ({ grammar: JSON.stringify(g), ...more });
+
+	it("names a noun's gender in its colour, its plural and its feminine", () => {
+		open('pt', pt({ pos: 'noun', gender: 'm', plural: ['cães'], feminine: ['cadela'] }));
+		expect(line()).toBe('masculine · plural cães · feminine cadela');
+		const named = screen.getByTestId('word-facts').querySelector('[data-gender="der"]');
+		expect(named?.classList.contains('coloured')).toBe(true);
+		expect(screen.getByText('cães').getAttribute('lang')).toBe('pt-PT');
+		cleanup();
+		open('pt', pt({ pos: 'noun', gender: 'common', plural: ['estudantes'] }));
+		expect(line()).toBe('masculine or feminine · plural estudantes');
+		cleanup();
+		// A noun whose gender changes with its meaning (o/a capital) has none in the data: only its plural.
+		open('pt', pt({ pos: 'noun', plural: ['capitais'] }));
+		expect(line()).toBe('plural capitais');
+	});
+
+	it("names an adjective's feminine and plurals, or one form for both genders", () => {
+		open('pt', pt({ pos: 'adjective', plural: ['bons'], feminine: ['boa'], femininePlural: ['boas'] }));
+		expect(line()).toBe('feminine boa · plural bons · feminine plural boas');
+		cleanup();
+		open('pt', pt({ pos: 'adjective', uniform: true, plural: ['felizes'] }));
+		expect(line()).toBe('one form for both genders · plural felizes');
+	});
+
+	it('labels a Brazilian word, and a spelling of Brazil or from before 1990 with the word of Portugal linked', async () => {
+		open('pt', pt({ pos: 'noun', gender: 'm', plural: ['ônibus'] }, { variety: 'BR' }));
+		expect(line()).toBe('Brazil · masculine · plural ônibus');
+		cleanup();
+		const hits: Record<string, PartnerHit[]> = {
+			económico: [
+				{ id: 9, written: 'econômico', attrs: { variety: 'BR', spelling: 'económico' } },
+				{ id: 8, written: 'económico', attrs: {} }
+			],
+			ação: [{ id: 5, written: 'ação', attrs: {} }]
+		};
+		open('pt', pt({ pos: 'adjective' }, { variety: 'BR', spelling: 'económico' }), { hits });
+		const link = await screen.findByRole('link', { name: 'económico' });
+		expect(line()).toBe('Brazilian spelling · in Portugal: económico');
+		expect(link.getAttribute('href')).toBe('/entry/8');
+		expect(link.getAttribute('lang')).toBe('pt-PT');
+		cleanup();
+		open('pt', pt({ pos: 'noun' }, { variety: 'pre1990', spelling: 'ação' }), { hits });
+		await screen.findByRole('link', { name: 'ação' });
+		expect(line()).toBe('spelling before 1990 · today: ação');
+		cleanup();
+		// A word of Portugal needs no label: it is the norm taught.
+		open('pt', pt({ pos: 'noun', gender: 'm', plural: ['autocarros'] }, { variety: 'PT' }));
+		expect(line()).toBe('masculine · plural autocarros');
+	});
+
+	it('names the headword of Portugal as text when its entry cannot be found', async () => {
+		open('pt', pt({ pos: 'noun' }, { variety: 'BR', spelling: 'contacto' }));
+		await waitFor(() => expect(line()).toBe('Brazilian spelling · in Portugal: contacto'));
+		expect(screen.queryByRole('link')).toBeNull();
+	});
+});

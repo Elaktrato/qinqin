@@ -87,3 +87,16 @@ func TestRussianAndGermanProfiles(t *testing.T) {
 		t.Errorf("de %+v", de)
 	}
 }
+
+// The Portuguese word page and cards (#745): a noun's gender comes from the
+// grammar attr pt-words writes, and its IPA readings follow the workspace's
+// Show IPA on cards setting; German keeps its IPA as a reading hint.
+func TestPortugueseWordPageProfile(t *testing.T) {
+	pt, de := ProfileOf("pt-PT"), ProfileOf("de")
+	if pt.GenderAid != GenderGrammar {
+		t.Errorf("pt gender aid = %q, want %q", pt.GenderAid, GenderGrammar)
+	}
+	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
+		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
+	}
+}

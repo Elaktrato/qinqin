@@ -92,6 +92,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **The Portuguese word page and cards (#745).** A Portuguese noun shows its gender in its colour (with **Gender
+  colours** on) and its plural, an adjective its feminine and plurals; cards mark a noun m, f or m/f. Brazilian words
+  and spellings and spellings from before 1990 are labelled, with the word of Portugal as a link, and meanings used
+  only in Brazil carry a **Brazil** label. The IPA of Portugal shows in the reader's popup and on cards with the answer
+  (never as a hint on the front); Settings → Reading aids → **IPA on cards** can turn it off for cards. Conjugation
+  tables fold *vós* as archaic or regional. A typed answer accepted with a slip now says what was corrected: the
+  accents, a spelling from before 1990, or the hyphens.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
