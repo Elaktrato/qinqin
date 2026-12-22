@@ -372,13 +372,31 @@ spent the rest are dropped.
 - **Ambiguous forms** list every lemma (стали: сталь, стать); the usual ranking orders them (frequency first, then
   the headword).
 - **Variant yields** (#835): an exact match (no reason, not a part) of an entry with no meaning of its own, every gloss
-  of every sense only pointing at another word as one of its spellings or forms (`lexicon.VariantOnly`: after the
-  label notes at its start, at most four words that are no article, then `form of`, `spelling of`, `misspelling of`
-  or `variant of` and the word; German `Schreibweise`, `Form`, `Nebenform` or `Variante` with `von` or `zu`), ranks
-  after every same-length match of the index whose entry is no part and has a meaning of its own, whatever the later
-  keys say: acabo, "(Brazil) nonstandard form of acabado", comes after acabar, whose present 1st person singular it
-  is. An entry with a meaning of its own keeps its place (como: how, then comer). The dictionary search does the same
-  (`dictionary/README.md`).
+  of every sense only pointing at another word as one of its spellings or forms (`lexicon.VariantOnly`), is flagged
+  when a same-length match of the index has an entry that is no part and has a meaning of its own. A flagged match
+  ranks after **every** same-length candidate without the flag (the index's words and any other match), whatever the
+  later keys say: acabo, "(Brazil) nonstandard form of acabado", comes after acabar, whose present 1st person singular
+  it is. An entry with a meaning of its own keeps its place (como: how, then comer). The dictionary search does the
+  same (`dictionary/README.md`). A pointer gloss (`lexicon.VariantPointer`), once the label notes at its start are
+  taken off, is:
+  - up to four qualifier words, each from a fixed list: English `alternative`, `alternate`, `variant`, `obsolete`,
+    `archaic`, `dated`, `old`, `older`, `former`, `earlier`, `nonstandard`, `non-standard`, `standard`, `superseded`,
+    `deprecated`, `pre-reform`, `pre-1990`, `prescribed`, `proscribed`, `rare`, `uncommon`, `informal`,
+    `colloquial`, `eye`, `dialect`, `dialectal`, `misspelt`, `misspelled`, `letter-case`, `pronunciation`,
+    `spelling`, `euphemistic`, `abbreviated`, `contracted`, `Brazilian`, `Brazil`, `European`, `Portuguese`,
+    `Portugal`; German `alte`, `veraltete`, `frühere`, `seltene`, `ältere` (each also ending in `-n`), `nicht`,
+    `mehr`, `gültige`, `gültigen`, `falsche`, `umgangssprachliche`, `brasilianische`, `europäische`,
+    `portugiesische`; compared without case;
+  - a head: `form`, `spelling`, `variant` or `misspelling` with `of`; German `Schreibweise`, `Schreibung`, `Form`,
+    `Variante` or `Nebenform` with `von`, `zu` or `für`. Only `misspelling` and `Nebenform` stand without a
+    qualifier;
+  - then the word, which does not begin with an article (`the`, `a`, `an`, `one`, `der`, `die`, `das`, `den`, `dem`,
+    `des`, `ein`, `eine`, `einer`, `eines`, `einem`, `einen`).
+
+  So "alternative form of louro", "(Brazil) nonstandard form of acabado", "European Portuguese standard spelling of
+  econômico", "misspelling of companhia", "veraltete Schreibweise von ação" and "Nebenform von louro" point; "form of
+  payment", "polite form of address", "musical form of the Baroque", "regional variant of the game" and "in Form von
+  Geld" are meanings.
 - **Stressed forms** (#719): an inflected match carries `stressed`, the stressed spellings of the forms it named
   (their fifth column, rows without one left out, and only those that spell the window as written, its case aside:
   `languages/stress.json` apply), written in the window's case, one per distinct spelling in file order, each with

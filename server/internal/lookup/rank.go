@@ -73,8 +73,9 @@ type candidate struct {
 //     every inflected candidate (issue #165; before frequency, so the
 //     result does not depend on a frequency pack being installed), then
 //     variant yields: an exact match of an entry with no meaning of its
-//     own goes after the same-length words the form index makes the text
-//     a form of (#835, markVariants);
+//     own, flagged when the form index makes the text a form of a
+//     same-length word with a meaning (#835, markVariants), goes after
+//     every same-length candidate without the flag;
 //  3. frequency order: lower rank first, entries with data in the
 //     ranking pack before those without (with no frequency data at all
 //     every rank is 0 and the key is a no-op);
@@ -170,7 +171,9 @@ func markYields(cs []candidate, expression []bool) {
 // its entry is no part and has a meaning of its own: acabo, "(Brazil)
 // nonstandard form of acabado", yields to acabar, of which acabo is the
 // present 1st person singular (#835). An entry with a meaning of its own
-// never yields this way. matches[i] is cs[i]'s match.
+// never yields this way. A flagged candidate ranks after every same-length
+// candidate without the flag (compareCandidates). matches[i] is cs[i]'s
+// match.
 func markVariants(cs []candidate, matches []*match) {
 	lemma := map[int]bool{}
 	for _, c := range cs {

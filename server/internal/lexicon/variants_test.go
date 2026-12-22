@@ -28,6 +28,32 @@ func TestVariantPointer(t *testing.T) {
 		"Misspelling of companhia":                                              true,
 		"alte Schreibweise von ação (vor der Rechtschreibreform von 1990)":      true,
 		"Nebenform von louro":                                                   true,
+		"alternative spelling of econômico":                                     true,
+		"Brazilian spelling of econômico":                                       true,
+		"pre-reform spelling of ação":                                           true,
+		"(Northern Portugal) archaic form of louro":                             true,
+		"(prescriptive, proscribed in Portugal) alternative spelling of louro":  true,
+		"Brazilian Portuguese standard spelling of econômico":                   true,
+		"veraltete Schreibweise von ação":                                       true,
+		"brasilianische Schreibweise von econômico":                             true,
+		"alte Schreibung für ação":                                              true,
+		"nicht mehr gültige Schreibweise von ação":                              true,
+		"polite form of address":                                                false,
+		"short form of address":                                                 false,
+		"used as a form of address":                                             false,
+		"musical form of the Baroque":                                           false,
+		"dance form of Brazilian origin":                                        false,
+		"art form of Brazil":                                                    false,
+		"any form of payment":                                                   false,
+		"some form of payment":                                                  false,
+		"his form of speech":                                                    false,
+		"form of payment":                                                       false,
+		"regional variant of the game":                                          false,
+		"unusual spelling of words":                                             false,
+		"in Form von Geld":                                                      false,
+		"Form von etwas":                                                        false,
+		"alternative form of the word":                                          false,
+		"Contraction of per (obsolete form of por)":                             false,
 		"to finish, to end":                                                     false,
 		"a form of government":                                                  false,
 		"(politics) the form of a state":                                        false,
@@ -66,7 +92,9 @@ func TestVariantOnly(t *testing.T) {
 }
 
 // installForms installs a form index pack of language with the forms-tsv
-// body and puts the live set back afterwards.
+// body and empties the live set afterwards: the set names the languages of
+// this test's database, which no other test shares, and the tests of this
+// package start with none live.
 func installForms(t *testing.T, st lexicon.Store, language, body string) {
 	t.Helper()
 	dir := t.TempDir()
@@ -143,5 +171,28 @@ func TestSearchPutsTheWordOfAVariantOnlyFormFirst(t *testing.T) {
 	// The cap holds.
 	if got := mustSearch(t, st, lexicon.SearchQuery{Text: "acabo", Lang: "pt", Limit: 1}); !reflect.DeepEqual(got, []hitView{{acabar, "form"}}) {
 		t.Errorf("acabo, limit 1 = %+v", got)
+	}
+}
+
+// The documented order holds when a hit that is not written as the query
+// comes between two that are (#835): acabô, a fold of acabo, ranks between
+// acabo and ACABO in the search's fold tier; the query's own hit with a
+// meaning comes first (ACABO), then the word of the index, found by its key
+// though written Acabar, then the variant-only hit, then the rest (acabô).
+func TestSearchPutsTheWordFirstPastAFoldBetweenOwnHits(t *testing.T) {
+	st := newStore(t)
+	d := addDictionary(t, st, "pt-dict")
+	acabo := mustPut(t, st, ptWord("acabo", "adjective", "(Brazil) nonstandard form of acabado"), d)
+	acabô := mustPut(t, st, ptWord("acabô", "noun", "a made-up meaning"), d)
+	upper := mustPut(t, st, ptWord("ACABO", "noun", "a made-up acronym"), d)
+	acabar := mustPut(t, st, ptWord("Acabar", "verb", "to finish, to end"), d)
+	installForms(t, st, "pt", "acabo\tacabar\tverb\tVERB,pres,1per,sing\n")
+	want := []hitView{{upper, "written"}, {acabar, "form"}, {acabo, "written"}, {acabô, "written"}}
+	if got := mustSearch(t, st, lexicon.SearchQuery{Text: "acabo", Lang: "pt"}); !reflect.DeepEqual(got, want) {
+		t.Errorf("acabo = %+v, want %+v", got, want)
+	}
+	// The word keeps to the query's kind.
+	if got := mustSearch(t, st, lexicon.SearchQuery{Text: "acabo", Lang: "PT", Kind: "word"}); !reflect.DeepEqual(got, want) {
+		t.Errorf("acabo, words = %+v, want %+v", got, want)
 	}
 }
