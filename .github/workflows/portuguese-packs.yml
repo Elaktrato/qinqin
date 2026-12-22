@@ -69,13 +69,13 @@ jobs:
           }
           extract() {
             base="$1" name="$2" out="$3" licence="$4"
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.licence.html" "$licence"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out.licence.html" "$licence"
             text "$out.licence.html" > "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"
             if ! grep -qiE 'CC[ -]BY-SA|Creative Commons (Attribution-ShareAlike|Namensnennung)' "$RUNNER_TEMP/report/licence-$name-wiktionary.txt"; then
               echo "$licence does not name CC BY-SA: read it and docs/sources.md, 'Portuguese (European)', before building."
               exit 1
             fi
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out.html" "$base"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out.html" "$base"
             text "$out.html" > "$RUNNER_TEMP/report/licence-$name-kaikki.txt"
             # The JSONL of all the language's entries, not one of its by-part-of-speech files, when the page names it.
             file="$(grep -oE "href=\"[^\"]*kaikki\\.org-dictionary-$name\\.jsonl(\\.gz)?\"" "$out.html" | head -n 1 | sed -E 's/^href="//; s/"$//' || true)"
@@ -92,7 +92,7 @@ jobs:
               /*) url="https://kaikki.org$file" ;;
               *) url="$base$file" ;;
             esac
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$out" "$url"
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$out" "$url"
             printf '%s' "$url" > "$out.url"
             {
               printf -- '- %s: %s (%s bytes, sha256 %s), read %s\n' "$name" "$url" "$(stat -c %s "$out")" "$(sha256sum "$out" | cut -d' ' -f1)" "$(date -u +%F)"
@@ -122,7 +122,7 @@ jobs:
           commit="$(jq -r .commit tools/ptfrequency/pin.json)"
           path="$(jq -r .path tools/ptfrequency/pin.json)"
           url="https://raw.githubusercontent.com/hermitdave/FrequencyWords/$commit/$path"
-          curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
+          curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
           printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/pt_full.txt")" "$(sha256sum "$up/pt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           # The version names the extracts' download date and the tool's (overrides') last commit.
           version="kaikki-$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/portuguesepacks)"
@@ -189,7 +189,7 @@ jobs:
           printf '\n## Tatoeba\n\n' >> "$GITHUB_STEP_SUMMARY"
           # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
           fetch() {
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$1"))"; return 1; }
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$2" "$1" || { echo "::error::download failed ($?): $1 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$1"))"; return 1; }
             printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$1" "$(stat -c %s "$2")" "$(sha256sum "$2" | cut -d' ' -f1)" "$(date -u +%F)" >> "$GITHUB_STEP_SUMMARY"
           }
           fetch https://tatoeba.org/en/downloads "$up/downloads.html"
@@ -212,7 +212,7 @@ jobs:
           # CC0: the per-language lists of the three languages, else the whole export's list.
           cc0=yes
           for l in por eng deu; do
-            if ! curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
+            if ! curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/${l}_sentences_CC0.tsv.bz2" "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2"; then cc0=no; fi
           done
           if [ "$cc0" = yes ]; then
             for l in por eng deu; do printf -- '- %s\n' "$tat/per_language/$l/${l}_sentences_CC0.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"; done
@@ -222,8 +222,8 @@ jobs:
             tar -xjf "$up/sentences_CC0.tar.bz2" -C "$up"
           fi
           # The links of the two pairs, else the whole links file (both directions, every language).
-          if curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/por-eng_links.tsv.bz2" "$tat/per_language/por/por-eng_links.tsv.bz2" &&
-            curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/por-deu_links.tsv.bz2" "$tat/per_language/por/por-deu_links.tsv.bz2"; then
+          if curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/por-eng_links.tsv.bz2" "$tat/per_language/por/por-eng_links.tsv.bz2" &&
+            curl -fsSL --retry 6 --retry-delay 20 -A 'qinqin-data-build' -o "$up/por-deu_links.tsv.bz2" "$tat/per_language/por/por-deu_links.tsv.bz2"; then
             printf -- '- %s\n- %s\n' "$tat/per_language/por/por-eng_links.tsv.bz2" "$tat/per_language/por/por-deu_links.tsv.bz2" >> "$GITHUB_STEP_SUMMARY"
           else
             rm -f "$up"/por-*_links.tsv.bz2
