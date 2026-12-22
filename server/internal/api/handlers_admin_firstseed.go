@@ -75,6 +75,12 @@ type firstSeedState struct {
 	running     bool
 	failed      bool // the last run failed (the server waits again)
 	done, total int
+
+	// The per-language install and removal after the first start
+	// (WithLanguagePacks, handlers_admin_language_packs.go), under mu too.
+	languages LanguagePacks
+	job       *languageJob // the running per-language install or removal
+	jobFailed string       // the language whose last install failed ("" none)
 }
 
 // seedProgress is how far a running first-start seed is, in packs.
@@ -171,7 +177,7 @@ func (s *adminAPI) handleStartFirstSeed(w http.ResponseWriter, r *http.Request) 
 		return
 	}
 	switch {
-	case f.running || offer.State == SeedStateRunning:
+	case f.running || f.job != nil || offer.State == SeedStateRunning:
 		f.mu.Unlock()
 		writeError(w, http.StatusConflict, "seed_running", "A seed is already running.")
 		return
