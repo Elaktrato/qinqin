@@ -741,7 +741,7 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   "Show vós (archaic or regional)" under the Conjugation heading; the folded persons are data per language
   (`inflection.ts`), as the pronouns.
 - **P8.7 The correction's label (P1.9)**: a typed answer graded right as a slip says after "Correct!" what was
-  corrected: "Mind the accents.", "That is the spelling from before 1990.", "Mind the hyphens." (reverse, dictation and
+  corrected: "Mind the accents.", "That is the spelling from before the 1990 agreement.", "Mind the hyphens." (reverse, dictation and
   cloze cards). Ruling 8.6's "that is the Brazilian word" note for a Brazilian word typed for a European one is not
   built here: the card would have to search the typed word's variety; a follow-up.
 - **P8.8 Contract 248** (develop was at 247): the profile members, the settings key and the hints cases.
