@@ -76,6 +76,14 @@ func (c ProviderConfig) String() string { return c.LogLine() }
 
 func (c ProviderConfig) GoString() string { return "update.ProviderConfig{" + c.LogLine() + "}" }
 
+func (c ProviderConfig) Format(f fmt.State, verb rune) {
+	if verb == 'v' && f.Flag('#') {
+		fmt.Fprint(f, c.GoString())
+		return
+	}
+	fmt.Fprint(f, c.String())
+}
+
 // LogLine is the start-up log line: the kind and the problem only.
 func (c ProviderConfig) LogLine() string {
 	s := "update provider: " + c.Kind

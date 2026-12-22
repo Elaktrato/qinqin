@@ -175,10 +175,11 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
 /**
  * Whether a language's labels may have sense rows. Russian labels are whole words (#723): a Russian word's senses come
  * from its meaning pack (openrussian-en or openrussian-de, ruling 8.1), so a sense number would name another meaning in
- * an English and a German workspace.
+ * an English and a German workspace. German labels are whole words too: its meanings come from two packs
+ * (dewiktionary-hr, de-hr-ai) that number their senses differently.
  */
 export function senseRows(language) {
-	return language !== 'ru';
+	return language !== 'ru' && language !== 'de';
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;

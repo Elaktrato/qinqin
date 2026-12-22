@@ -25,8 +25,6 @@
 	"account.backup.nothing": "ništa",
 	"account.backup.replaces": "Ovo će zamijeniti sve što sada imaš: {counts}.",
 	"account.backup.restores": "Iz sigurnosne kopije od {day}: {counts}.",
-	"account.backup.sizeKib": "{n} KiB",
-	"account.backup.sizeMib": "{n} MiB",
 	"account.backup.unknownWord": "(nepoznata riječ)",
 	"account.backup.unresolvedWord": "{word} ({details})",
 	"account.confirmCode.again": "Pošalji novi kôd",

@@ -6,7 +6,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { useSession } from '#lib/context/context.ts';
 	import { featureEnabled, FLASHCARDS_ID } from '#lib/features/index.ts';
-	import { scheduleIndex, type ScheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+	import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 	import { sessionKinds } from '#lib/features/flashcards/decks/studyStart.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { formatDay, formatWeekday } from '#lib/i18n/format.ts';

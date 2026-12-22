@@ -4,8 +4,8 @@
 	import { onMount } from 'svelte';
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { listAdminScopedDictionaries, type AdminScopedDictionary } from '#lib/api/dictionaries.ts';
-	import { formatSize } from './storageView';
-	import { formatDate } from '#lib/i18n/format.ts';
+
+	import { formatDate, formatBytes } from '#lib/i18n/format.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { Row, SectionHeading } from '#lib/ui/index.ts';
@@ -42,7 +42,7 @@
 						<Row
 							label={d.name}
 							sub={`${owner(d)} · ${languageLabel(d.language)} · ${formatDate(d.updatedAt)}`}
-							value={formatSize(d.bytes)}
+							value={formatBytes(d.bytes)}
 						/>
 					</li>
 				{/each}

@@ -2421,6 +2421,29 @@
 				},
 				"type": "object"
 			},
+			"BundledMeaning": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"installed": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"packs",
+					"installed",
+					"bytes"
+				],
+				"type": "object"
+			},
 			"Cat": {
 				"properties": {
 					"id": {
@@ -7867,6 +7890,96 @@
 				],
 				"type": "object"
 			},
+			"LanguageJob": {
+				"properties": {
+					"language": {
+						"type": "string"
+					},
+					"kind": {
+						"type": "string"
+					},
+					"done": {
+						"type": "number"
+					},
+					"total": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"language",
+					"kind",
+					"done",
+					"total"
+				],
+				"type": "object"
+			},
+			"LanguagePackRow": {
+				"properties": {
+					"code": {
+						"type": "string"
+					},
+					"packs": {
+						"type": "number"
+					},
+					"installed": {
+						"type": "number"
+					},
+					"bytes": {
+						"type": "number"
+					},
+					"meanings": {
+						"items": {
+							"$ref": "#/components/schemas/BundledMeaning"
+						},
+						"type": "array"
+					},
+					"workspaces": {
+						"type": "number"
+					},
+					"cards": {
+						"type": "number"
+					}
+				},
+				"required": [
+					"code",
+					"packs",
+					"installed",
+					"bytes",
+					"meanings",
+					"workspaces",
+					"cards"
+				],
+				"type": "object"
+			},
+			"LanguagePacksAnswer": {
+				"properties": {
+					"languages": {
+						"items": {
+							"$ref": "#/components/schemas/LanguagePackRow"
+						},
+						"type": "array"
+					},
+					"running": {
+						"anyOf": [
+							{
+								"$ref": "#/components/schemas/LanguageJob"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"failed": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"languages",
+					"running",
+					"failed"
+				],
+				"type": "object"
+			},
 			"LastRequest": {
 				"properties": {
 					"requestId": {
@@ -10232,6 +10345,12 @@
 					"notice": {
 						"type": "string"
 					},
+					"glossLanguage": {
+						"type": "string"
+					},
+					"translationOf": {
+						"type": "string"
+					},
 					"levels": {
 						"items": {
 							"$ref": "#/components/schemas/GrammarLevel"
@@ -10253,6 +10372,7 @@
 					"license",
 					"attribution",
 					"notice",
+					"glossLanguage",
 					"levels"
 				],
 				"type": "object"
@@ -16352,6 +16472,9 @@
 					},
 					"level": {
 						"type": "string"
+					},
+					"glossLanguage": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -16359,7 +16482,8 @@
 					"pack",
 					"lesson",
 					"title",
-					"level"
+					"level",
+					"glossLanguage"
 				],
 				"type": "object"
 			},
@@ -22121,6 +22245,155 @@
 					}
 				],
 				"summary": "An administrator revokes an invite link so it can no longer be used",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/language-packs": {
+			"get": {
+				"description": "Serves GET /api/admin/language-packs: each study language the bundled packs offer, with how many of its packs (and of its dictionaries in other meaning languages) are installed and their size on disk, how many workspaces study it and their cards, and the per-language install running or the language whose last install failed.",
+				"operationId": "get_api_admin_language_packs",
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LanguagePacksAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Each study language the bundled packs offer, with how many of its packs…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			}
+		},
+		"/api/admin/language-packs/{code}": {
+			"delete": {
+				"description": "Serves DELETE /api/admin/language-packs/{code} {currentPassword | mfaCode}: uninstalls the installed bundled packs of one study language (its dictionaries in every meaning language too; a pack of several languages stays). The learners' workspaces, cards, notes and progress stay: they show no meanings until the language is installed again, which revives the packs' data. The acting administrator re-authenticates; each pack is audited pack_uninstalled. Answers the language list; 404 when none of its bundled packs is installed, 409 seed_running while an install runs.",
+				"operationId": "delete_api_admin_language_packs_code",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "code",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AdminProof"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LanguagePacksAnswer"
+								}
+							}
+						},
+						"description": "OK"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Uninstalls the installed bundled packs of one study language…",
+				"tags": [
+					"admin"
+				],
+				"x-qinqin-access": "admin",
+				"x-qinqin-owner": "admin"
+			},
+			"post": {
+				"description": "Serves POST /api/admin/language-packs/{code} {meanings}: installs, in the background, the bundled packs of one study language that are not installed yet, with its dictionaries in the meaning languages named besides English (each one the language offers). Answers 202 with the language list; 404 for a language the bundled packs do not offer, 409 seed_running while an install or the first-start seed runs. Audited packs_seeded.",
+				"operationId": "post_api_admin_language_packs_code",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "code",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"properties": {
+									"meanings": {
+										"items": {
+											"type": "string"
+										},
+										"type": "array"
+									}
+								},
+								"type": "object"
+							}
+						}
+					}
+				},
+				"responses": {
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/LanguagePacksAnswer"
+								}
+							}
+						},
+						"description": "Accepted"
+					},
+					"4XX": {
+						"$ref": "#/components/responses/Error"
+					},
+					"5XX": {
+						"$ref": "#/components/responses/Error"
+					}
+				},
+				"security": [
+					{
+						"session": []
+					}
+				],
+				"summary": "Installs, in the background, the bundled packs of one study language that are not installed yet…",
 				"tags": [
 					"admin"
 				],

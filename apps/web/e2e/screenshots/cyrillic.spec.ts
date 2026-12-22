@@ -1,6 +1,6 @@
-// Screenshot baselines of the Cyrillic trainer (#711, Russian plan R10): a letter's sheet with its italic form
-// (т drawn as m) and phonetic key, a reading rule's sheet with its stressed examples, an Italic round, and a Type
-// round with the phonetic layout chosen and its key shown. In qinqin Day and Night at phone and desktop width in
+// Screenshot baselines of the Cyrillic trainer (#711, Russian plan R10): the trainer's page (#729), a letter's sheet
+// with its italic form (т drawn as m) and phonetic key, a reading rule's sheet with its stressed examples, an Italic
+// round, and a Type round with the phonetic layout chosen and its key shown. In qinqin Day and Night at phone and desktop width in
 // English, and in Day at phone width with a German and a Japanese interface (the browser's language, which a fresh
 // account follows). Compared with e2e/screenshots/baselines/<theme>/cyrillic-<screen>[.<lang>].<width>.png.
 //
@@ -49,6 +49,15 @@ interface Screen {
 }
 
 const SCREENS: Screen[] = [
+	{
+		// The trainer's page as the course's letter units open it (#729): the chart, the practice modes, the reading rules.
+		name: 'overview',
+		path: '/scripts/cyrillic',
+		act: async (page) => {
+			await expect(page.locator('button.cell[aria-label^="Т"]')).toBeVisible();
+			await expect(page.locator('section[aria-labelledby="scripts-rules"] button').first()).toBeVisible();
+		}
+	},
 	{
 		name: 'letter',
 		path: '/scripts/cyrillic',

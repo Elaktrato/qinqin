@@ -245,11 +245,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416).
+      # Node 26, Go, apps/web's npm ci and the cached Chromium of the pinned Playwright (#416). The photo lookup (#467)
+      # reads its sign fixtures with the server's Tesseract, as the published image does; its packages come from the
+      # same package cache as Chromium's (#844).
       - uses: ./.github/actions/web-browser-setup
-      # The photo lookup (#467) reads its sign fixtures with the server's Tesseract, as the published image does.
-      - name: Install Tesseract
-        run: sudo apt-get install -y tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
+        with:
+          apt-packages: tesseract-ocr tesseract-ocr-jpn tesseract-ocr-jpn-vert tesseract-ocr-chi-sim tesseract-ocr-chi-tra
       # `make e2e` (the Makefile): the web build (`npm run build` in apps/web), then `npm run e2e` with
       # QINQIN_E2E_REUSE_BUILD=1, so the global setup builds the binary from server/ with that build embedded
       # instead of building the web app a second time.

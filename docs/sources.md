@@ -224,6 +224,17 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+  section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
+  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's
+  own, not taken from a textbook, a Goethe or ÖSD syllabus or a published list. The pack contains **no level-list
+  words**: each server fills the units from its installed `de-levels` (estimated levels, CC BY-SA 4.0, see "German for
+  Croatian speakers"), the German topic labels and `de-frequency`. The content was **reviewed by agents acting as
+  Croatian-speaking teachers of German, native German teachers and a Croatian copy editor, not yet by a person**
+  (`REVIEW.md`); errors are possible.
 - **European Portuguese course (≈ A1–B1)** (`pt-course`, type `course`; bundled, #749): the course skeleton (a start
   section "Sounds and spelling" that opens the `pt-grammar` pronunciation lessons, with first phrases and numbers;
   sections ≈ A1–B1, units, themes, the placement of the `pt-grammar` lessons, checkpoints), the start section's notes
@@ -340,9 +351,21 @@ installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0), which keep t
 acting as native Russian teachers, not yet by a person** (two teachers and an adjudicator; notes:
 `grammarData/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Portuguese grammar drills (#746)
+
+`apps/web/src/lib/features/practice/grammarData/pt.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the European Portuguese grammar drills: the definite articles of the gender and plural drills (o, os; a, as),
+the tenses and person cues of the verb drill (eu ___, tu ___ …) and the words the drills leave out (plural-only nouns,
+dictionary entries with a wrong or Brazilian article, verbs said of no person or only with a pronoun). The **project
+chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it holds no meaning, gender, plural or table
+of any dictionary: the drills read those at run time from the installed `pt-words` and meaning packs (Wiktionary via
+kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents acting as native European Portuguese
+teachers, not yet by a person** (two teachers and an adjudicator; notes: `grammarData/REVIEW-pt.md`); `humanReviewed`
+stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json` and `de.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
@@ -373,6 +396,12 @@ community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors)
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
+- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
+  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+  German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
+  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
+  an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under
@@ -645,6 +674,7 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
 | **Wiktionary German–Croatian** (`dewiktionary-hr`) | German words with the Croatian translations German Wiktionary lists, the article and plural of nouns, IPA, short Croatian entries for irregular forms (ging, gegangen, Häuser, besser), and the inflection tables (declension, conjugation, comparison) of German Wiktionary | CC BY-SA 4.0 (German Wiktionary contributors) | https://kaikki.org/dewiktionary/Deutsch/ (wiktextract extract of https://de.wiktionary.org) |
 | **German word frequency (subtitles)** (`de-frequency`) | Frequency ranks of German dictionary forms: each listed form's count added to every word it is a form of | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | https://github.com/hermitdave/FrequencyWords (`content/2018/de/de_full.txt`; README: "CC-by-sa-4.0 for content") |
 | **Tatoeba German sentences with Croatian translations** (`de-sentences-tatoeba-hr`) | German sentences that have a Croatian translation on Tatoeba, filed under dictionary forms (at most five per word, shortest first), each with its owners | CC BY 2.0 FR (Tatoeba); the filing CC BY-SA 4.0 (Wiktionary) | https://downloads.tatoeba.org/exports/per_language/ (`deu`, `hrv`, `deu-hrv_links`) |
+| **German levels, estimated** (`de-levels`, bundled) | Estimated A1–B2 word levels for German, labelled "not the official Goethe-Institut levels": 4,959 dictionary words placed by hand in four levels, each level in `de-frequency` order; gives the ≈ A1 to ≈ B2 level decks | CC BY-SA 4.0 (the order from `de-frequency`; the placements qinqin's own, CC BY 4.0, compatible) | the placements `server/tools/germanpacks/levels-placements.tsv`, `de-frequency` |
 | **AI German–Croatian meanings** (`de-hr-ai`) | Croatian meanings for frequent German words that Wiktionary gives no Croatian translation for, written by an AI model (Claude, Anthropic) from Wiktionary's German definitions; not checked one by one. The words' article, IPA and inflection tables come from German Wiktionary, as in `dewiktionary-hr` | CC BY-SA 4.0 (made from Wiktionary's text, so under its licence) | the AI's answers, committed as `server/tools/germanpacks/ai-glosses.jsonl.gz`, for the words of the build's `gaps.tsv` |
 
 - **Wiktionary.** The German edition's extract of German entries (JSONL), as kaikki.org publishes it; the workflow
@@ -668,6 +698,17 @@ become remote packs once a maintainer uploads the zips and pins them in `plugins
   `{"word", "senses"}` per line, sorted by word), and the workflow's `germanpacks aipack` step turns the answers for
   that build's gaps into the pack. Being made from Wiktionary's definitions, the pack carries
   Wiktionary's licence and credits it; its notice says the meanings are AI-written and unchecked.
+- **Levels (`de-levels`).** No openly licensed German CEFR word list was found (read 2026-12-22): the Goethe-Institut's
+  word lists are copyrighted PDFs; DAFlex (CEFRLex, UCLouvain) and GerVLPro (LREC 2026, github.com/noahmanu/gervlpro)
+  name no licence. So, as `pt-levels` does for Portuguese, the levels are qinqin's own estimate, made without those
+  lists: agents acting as native-speaker teachers of German placed the 8,000 most frequent `de-frequency` words that the
+  German dictionary packs have (A1, A2, B1, B2, above B2, or not a card: forms, names, noise, vulgar words), then three
+  review rounds evened out each level and added basic words the subtitle list misses (numbers, transport, forms).
+  `server/tools/germanpacks/REVIEW-levels.md` records the rounds. `go run ./tools/germanpacks levels` checks every placed
+  word against `dewiktionary-hr` and `de-hr-ai` and orders each level by `de-frequency`; nothing is filled by
+  frequency alone. The pack is bundled (188 KB): its words are the placements, its order a ranking of a CC BY-SA list,
+  hence CC BY-SA 4.0. Some basic words have no entry in the German dictionaries yet and so no level (Abendessen,
+  T-Shirt, Klasse as a noun, Fest, Recht as a noun).
 
 ## Russian (#705)
 
@@ -701,7 +742,7 @@ never pinned.
 | **Russian words** (`ru-words`) | language-only (`-`) | One entry per OpenRussian word: bare and stressed headword (reading type `stress`), part of speech, gender, animacy, aspect and partner, singular/plural-only, indeclinable, declension and conjugation tables with stress | CC BY-SA 4.0 (OpenRussian) | OpenRussian export, `github.com/Badestrand/russian-dictionary` | R2 #710 (built, see below) |
 | **OpenRussian, English meanings** (`openrussian-en`) | ru→en (`-`) | The English meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
 | **OpenRussian, German meanings** (`openrussian-de`) | ru→de (`de`) | The German meanings of the `ru-words` words, and nothing else | CC BY-SA 4.0 (OpenRussian) | same | R2 #710 |
-| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora `dict.opcorpora.xml` | R3 #716 (built, see below) |
+| **Russian word forms** (`ru-forms`) | language-only (`-`) | The form index (form → lemma, part of speech, grammemes) the Russian lemmatiser reads | CC BY-SA 4.0 (OpenRussian; OpenCorpora's CC BY-SA 3.0 data adapted under 4.0, ruling R0.2 below) | OpenRussian tables, then OpenCorpora's dictionary as `pymorphy3-dicts-ru` compiled it (PyPI, revision 417150, #822) | R3 #716 (built, see below) |
 | **Russian words from Wiktionary** (`ru-words-wiktionary`) | language-only (`-`) | Stressed head, part of speech, gender, aspect and tables for lemmas `ru-words` lacks | CC BY-SA 4.0 (Wiktionary contributors) | kaikki.org extracts of English and German Wiktionary, `kaikki.org/dictionary/Russian/`, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
 | **Wiktionary, English meanings** (`enwiktionary-ru-en`) | ru→en (`-`) | English meanings for words with none in `openrussian-en` | CC BY-SA 4.0 (Wiktionary contributors) | same | R4 #717 (built, see below) |
 | **Wiktionary, German meanings** (`dewiktionary-ru-de`) | ru→de (`de`) | German meanings for words with none in `openrussian-de` | CC BY-SA 4.0 (German Wiktionary contributors) | kaikki.org extract of German Wiktionary, `kaikki.org/dewiktionary/Russisch/` | R4 #717 (built, see below) |
@@ -738,7 +779,8 @@ maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (`d
 - **Teacher review.** A sample of 300 headwords and the 314 frequent words the export gives no stress for were checked
   by agents acting as native Russian teachers (not yet a person); their 219 stress, ё and letter-case corrections and
   102 removals (surnames, fragments, inflected forms, organisation names) are read from
-  `server/tools/russianpacks/stress-overrides.tsv`, the review in `REVIEW.md` beside it; the export is never edited.
+  `server/tools/russianpacks/stress-overrides.tsv`, and the 185 words the export files under the wrong part of speech
+  from `pos-overrides.tsv` beside it (#842), the review in `REVIEW.md` there; the export is never edited.
 - **Meaning corrections (#778).** `server/tools/russianpacks/gloss-overrides.tsv` lists the removals, corrections,
   register labels, added senses and sense order the teacher review decided for the meanings of the Top 2000 words,
   about 570 lines (`REVIEW.md`, "Meanings of the Top 2000"). The build applies the lines; the export is never edited. A pack the file
@@ -841,23 +883,36 @@ credits OpenRussian; its notice says the levels are not the official ТРКИ (T
 
 - **Input.** The `ru-words` and `ru-words-wiktionary` packs the build just wrote (every table cell: a form, its stress and its place in the
   table, written as OpenCorpora's grammemes, and the word itself where no cell gives it), and OpenCorpora's
-  `dict.opcorpora.xml.bz2` from `https://opencorpora.org/files/export/dict/`, downloaded by the workflow with the
-  downloads page and the CC BY-SA 3.0 legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). OpenCorpora
-  refreshes the file at one address, so a build pins what it read by the dictionary's revision, size and SHA-256 (in
-  the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`); the release zip is what `remote-packs.tsv` pins.
-- **Licence at pin time.** The build quotes the downloads page's statement in the report and the pack's credits and
+  dictionary. opencorpora.org stopped serving `dict.opcorpora.xml` in 2026 (the site answers with a bare nginx page and
+  both export files are 404, checked 2026-12-22, #822), so the workflow downloads the same dictionary as the PyPI package
+  `pymorphy3-dicts-ru` 2.4.417150.4580142 compiled it (revision 417150, 391,778 lemmas, compiled 2022-01-08), its source
+  archive pinned by URL, size and SHA-256 in `server/tools/russianpacks/opencorpora-pin.json`, with the CC BY-SA 3.0
+  legal code (`creativecommons.org/licenses/by-sa/3.0/legalcode.txt`). The package's README reads: "License for Python
+  code in this package is MIT. The data is licensed under Creative Commons Attribution-Share Alike
+  <http://creativecommons.org/licenses/by-sa/3.0/>"; only the data is used. The build reads the compiled dictionary
+  directly (`pymorphy.go`: its DAWG, paradigms and tags), and still reads `dict.opcorpora.xml` should the site serve it
+  again. The revision, size and SHA-256 go into the summary, `REPORT-forms.md` and the pack's `ATTRIBUTION.md`; the
+  release zip is what `remote-packs.tsv` pins.
+- **Licence at pin time.** The build quotes the statement (the package README's, or OpenCorpora's downloads page's for
+  the XML) in the report and the pack's credits and
   joins OpenCorpora only when it reads CC BY-SA 3.0 (a link to the licence or its name with the version); otherwise
   the pack holds the word packs' forms alone and the report says so (ruling R0.2). With OpenCorpora the pack is CC BY-SA
   4.0, its `LICENSE` holds both legal codes and its credit names OpenCorpora with CC BY-SA 3.0.
 - **What the build does.** OpenCorpora's linked lemmas are joined as pymorphy2 joins them (a verb's finite forms,
   participles and gerunds under its infinitive; an adjective's short forms, comparatives and superlatives under its
-  full form); a root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
+  full form). pymorphy joined more link types when it compiled the dictionary (masculine and feminine surnames, aspect
+  partners, a substantive's genders); every form's tag still carries its own lemma's grammemes, so the build splits a
+  compiled paradigm where those change and files a lemma under another only as above (a verb form under the infinitive
+  of its aspect). The split gives 391,838 lemmas for the 391,778 the dictionary has, and the hand-made test dictionary
+  gives the same rows from its XML and from its compiled form. A root that is a finite verb form without an infinitive, a lemma that is not letters (abbreviations
   with dots) and a form the word packs give already (form, lemma and part of speech) are left out; proper names get
   their capital back; a pronoun-adjective (мой, весь) is filed as `other`, as OpenRussian files it. Nothing else is
   changed; the counts are in `REPORT-forms.md`.
 - **Test data.** `server/tools/russianpacks/testdata/opencorpora/` is a hand-made file in OpenCorpora's XML format
   (thirteen lemmas written for the tests, not OpenCorpora's data) with stand-ins for the downloads page and the legal
-  code; the real ones are only read by the workflow.
+  code; the real ones are only read by the workflow. `server/tools/russianpacks/testdata/pymorphy/` is that dictionary and
+  a second hand-made one with the links pymorphy joins, compiled by pymorphy3's own compiler, in the package's archive
+  layout with a stand-in README.
 
 **Built: `ru-sentences-tatoeba-en`, `ru-sentences-tatoeba-de` (R6, #720)**
 
@@ -964,7 +1019,7 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start; titles, notes and text translations in English and German | CC BY 4.0 (qinqin contributors) | written for qinqin; reviewed by agents acting as native-speaker teachers and native German editors, not yet by a person | P16 #749 (bundled) |
-| **Portuguese theme decks** (`pt-decks`) | project | About eight word lists, *Portugal vs Brazil* among them | CC BY 4.0 (qinqin contributors; the selection) | written for qinqin | P17 #750 |
+| **Portuguese theme decks** (`pt-decks`) | project | Eight decks of `pt-words` entries by key: survival words and phrases, numbers and time, family, food and drink and the café, Portugal and Brazil (61 pairs), forms of address, false friends for English and for German speakers; their pronunciation and meanings come from the installed Wiktionary packs, with these words' meanings corrected in `server/tools/portuguesepacks/gloss-overrides.tsv` | CC BY 4.0 (qinqin contributors; the selection, titles and notes) | written for qinqin | P17 #750 (bundled: `plugins/data/pt-decks`; reviewed by agents acting as native European Portuguese teachers and native German and English speakers, `REVIEW.md`) |
 | **Lingua Libre recordings** (`commons-audio-pt`) | local-only | Word recordings by speakers from Portugal, each file's licence checked; never in git or a release | per file (as Commons states each) | `lingualibre.org`, `commons.wikimedia.org` | P18 #751 |
 
 **Built: `pt-words`, `enwiktionary-pt-en`, `dewiktionary-pt-de` (P2, #736)**
@@ -993,8 +1048,11 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
 - **Teacher review.** Fixes of variety labels and spelling links are read from
   `server/tools/portuguesepacks/variety-overrides.tsv` (about a hundred lines: double spellings such as *setor/sector*
   and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
-  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), the review in `REVIEW.md`
-  beside it; the extracts are never edited. Each build writes `review-sample.tsv` (every word with a variety or a
+  as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), of meanings from
+  `gloss-overrides.tsv`, of the IPA of Portugal from `ipa-overrides.tsv` (a handful of words whose Wiktionary
+  transcription is not Portugal's, such as *camião*) and of a noun's gender and plural from `grammar-overrides.tsv`
+  (a handful whose Wiktionary head gives Brazil's or a rare one, such as *wok*), the review in `REVIEW.md` beside them; the extracts are never
+  edited. Each build writes `review-sample.tsv` (every word with a variety or a
   spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
   real data.
 - **Test data.** `server/tools/portuguesepacks/testdata/` holds hand-written stand-ins for both extracts (about fifty
@@ -1985,11 +2043,12 @@ them under "Built into the app" (`apps/web/src/lib/sources/coreCredits.ts`). For
 
 ## Suggested news feeds (Reader)
 
-`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese and Japanese news and reading
-feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server fetches a feed when the
-learner opens it, and an article becomes a book of that learner's library when they read it, as a web page import
-does (the book keeps the article's link and the feed's name). The articles belong to their publishers. Check the
-list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from `server/`).
+`server/internal/library/feeds/suggested.json` lists the addresses of a few Chinese, Japanese, German, Russian and
+Portuguese news and reading feeds, with a rough level. **Only the addresses are shipped**, no text: a learner's server
+fetches a feed when the learner opens it, and an article becomes a book of that learner's library when they read it,
+as a web page import does (the book keeps the article's link and the feed's name). The articles belong to their
+publishers. Check the list with `QINQIN_FEED_CHECK=1 go test ./internal/library/feeds -run SuggestedLive` (from
+`server/`).
 
 ## Reader text sources
 

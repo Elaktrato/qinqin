@@ -312,7 +312,7 @@
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Svaki se isječak izrađuje jednom i čuva za tebe na ovom poslužitelju, ukupno do 200 MB; kad se to popuni, prvo se uklanjaju isječci koji se najdulje nisu reproducirali. AI zvuk nije dio sigurnosnih kopija ni izvoza poslužitelja i briše se zajedno s tvojim računom.",
 	"settings.audio.ai.title": "AI glas",
-	"settings.audio.ai.usage": "AI zvuk za tvoj račun pohranjen na ovom poslužitelju: {used} MB od {cap} MB",
+	"settings.audio.ai.usage": "AI zvuk za tvoj račun pohranjen na ovom poslužitelju: {used} od {cap}",
 	"settings.audio.ai.voice": "Glas",
 	"settings.audio.autoplay": "Reproduciraj zvuk pri otkrivanju",
 	"settings.audio.deviceVoice": "Koristi glas uređaja kad nema snimke",

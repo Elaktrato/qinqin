@@ -202,7 +202,7 @@ func TestSuggestedFeedsAreValidAndEasiestFirst(t *testing.T) {
 	if _, err := parseSuggestions(suggestedJSON); err != nil {
 		t.Fatal(err)
 	}
-	for _, lang := range []string{"zh", "ja"} {
+	for _, lang := range []string{"zh", "ja", "de", "ru", "pt"} {
 		list := Suggested(lang)
 		if len(list) == 0 {
 			t.Fatalf("%s: no suggestions", lang)

@@ -10,7 +10,6 @@ import (
 
 	"qinqin/internal/courses"
 	"qinqin/internal/grammar"
-	"qinqin/internal/lang"
 	"qinqin/internal/pack"
 )
 
@@ -25,6 +24,8 @@ type bundledCourse struct {
 	// languages are the interface languages every title, note and translation of the course is written in (§9.3 of
 	// the Russian plan: English and German); empty: English only is required.
 	languages []string
+	// latin is whether the course's language is written in Latin letters (its texts may have them).
+	latin bool
 }
 
 var bundledCourseList = []bundledCourse{
@@ -35,9 +36,12 @@ var bundledCourseList = []bundledCourse{
 	// Russian (#725): no characters; titles, notes and translations in English and German.
 	{id: "ru-course", language: "ru", grammarPack: "ru-grammar", wordScheme: "ru-levels", written: []string{"a1", "a2"},
 		languages: []string{"en", "de"}},
-	// European Portuguese (#749): as Russian; the start section opens pt-grammar's sounds lessons.
+	// German, explained in Croatian: titles, notes and translations in English and Croatian.
+	{id: "de-course", language: "de", grammarPack: "de-grammar-hr", wordScheme: "de-levels", written: []string{"a1", "a2"},
+		languages: []string{"en", "hr"}, latin: true},
+	// European Portuguese (#749): as Russian, in Latin letters; the start section opens pt-grammar's sounds lessons.
 	{id: "pt-course", language: "pt", grammarPack: "pt-grammar", wordScheme: "pt-levels", written: []string{"a1", "a2"},
-		languages: []string{"en", "de"}},
+		languages: []string{"en", "de"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is
@@ -100,8 +104,6 @@ func TestBundledCourses(t *testing.T) {
 				written[s] = true
 			}
 			used := map[string]int{}
-			// A text in a language written in Latin letters (Portuguese) has them; elsewhere they are romanisation.
-			latin := lang.ProfileOf(b.language).Script == lang.ScriptLatin
 			for _, s := range c.Sections {
 				levels := map[string]bool{}
 				for _, u := range s.Units {
@@ -126,7 +128,7 @@ func TestBundledCourses(t *testing.T) {
 					if written[s.ID] != hasText {
 						t.Errorf("unit %s: reading text with a translation %v, want %v", u.ID, hasText, written[s.ID])
 					}
-					if u.Text != nil && !latin && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
+					if !b.latin && u.Text != nil && strings.ContainsFunc(u.Text.Body, func(r rune) bool { return r < 0x80 && unicode.IsLetter(r) }) {
 						t.Errorf("unit %s: the text has Latin letters", u.ID)
 					}
 				}

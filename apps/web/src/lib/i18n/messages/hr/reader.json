@@ -396,7 +396,7 @@
 	"reader.library.retry": "Pokušaj ponovno",
 	"reader.library.switch": "Prijeđi u ovaj radni prostor",
 	"reader.library.unknownAuthor": "Nepoznat autor",
-	"reader.library.unsupported": "Čitač podržava knjige na kineskom i japanskom. Za dodavanje knjiga prijeđi u kineski ili japanski radni prostor.",
+	"reader.library.unsupported": "Čitač podržava knjige na kineskom, japanskom, njemačkom, ruskom i portugalskom. Za dodavanje knjiga prijeđi u radni prostor na jednom od tih jezika.",
 	"reader.library.videoSub": "Video · {name}",
 	"reader.lookup.offlineMatch": "Izvanmrežno podudaranje",
 	"reader.lookup.offlineMatchText": "Podudaranje na ovom uređaju: najdulja riječ koja počinje ovdje. Može se razlikovati od podudaranja poslužitelja.",
@@ -687,7 +687,7 @@
 	"reader.words.undo": "Poništi",
 	"reader.words.undone": "Poništeno: riječi više nisu označene kao poznate",
 	"reader.words.unmatched": "{count, plural, one {# odlomak nije u rječniku} few {# odlomka nisu u rječniku} other {# odlomaka nije u rječniku}}",
-	"reader.words.unsupported": "Brojenje riječi dostupno je za kineske i japanske knjige",
+	"reader.words.unsupported": "Brojenje riječi dostupno je za kineske, japanske, njemačke, ruske i portugalske knjige",
 	"reader.words.wholeBook": "Cijela knjiga",
 	"reader.words.wordsOf": "Opseg"
 }

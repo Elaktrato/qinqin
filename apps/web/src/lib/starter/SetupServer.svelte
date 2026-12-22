@@ -16,10 +16,9 @@
 		type SeedLanguage,
 		type ServerLanguages
 	} from '#lib/api/adminSetup.ts';
-	import { formatBytes } from '#lib/account/backupView.ts';
 	import Flag from '#lib/components/Flag.svelte';
 	import { getLanguage, t } from '#lib/i18n/index.ts';
-	import { formatList, languageName } from '#lib/i18n/format.ts';
+	import { formatBytes, formatList, languageName } from '#lib/i18n/format.ts';
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { reloadPage } from '#lib/i18n/reloadPage.ts';
 	import { Button, ProgressLine, SectionHeading, SwitchRow } from '#lib/ui/index.ts';

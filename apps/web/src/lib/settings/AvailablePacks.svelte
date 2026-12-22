@@ -9,6 +9,7 @@
 	//   onlist       called with the listed packs (the installed list marks a speech pack whose files are missing)
 	//   oninstalled  called after a pack was installed
 	import { onDestroy, onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { apiErrorText, errorText } from '#lib/api/apiErrors.ts';
 	import {
 		cancelFetch,
@@ -20,7 +21,7 @@
 		type AvailablePacks,
 		type FetchProgress
 	} from '#lib/api/adminSpeech.ts';
-	import { formatSize } from '#lib/admin/storageView.ts';
+
 	import { languageLabel } from '#lib/languages/index.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import Msg from '#lib/ui/Msg.svelte';
@@ -164,7 +165,7 @@
 					<Row
 						label={pack.name}
 						sub={[pack.id, languageLabel(pack.language)].join(' · ')}
-						value={[pack.version, formatSize(pack.bytes)].join(' · ')}
+						value={[pack.version, formatBytes(pack.bytes)].join(' · ')}
 					/>
 					<p>
 						<span class="label">{t('packs.list.licence', { label: licenceLabel() })}</span>

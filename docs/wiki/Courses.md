@@ -1,15 +1,15 @@
 # Courses
 
 **Courses** (`/courses`) is a guided path through a language: sections that follow the levels (≈ HSK 1–4 for
-Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, plus a start section), units with a theme, and small lessons of a few minutes
+Chinese, ≈ JLPT N5–N3 for Japanese, ≈ A1–B1 for Russian, ≈ A1–B2 for German, plus a start section), units with a theme, and small lessons of a few minutes
 each. The course of your workspace's language is the one the server has installed; a server with more than one
 course for a language lets you pick it at the top of the page (remembered on this device). A server without a course
 for your language says so.
 
 ## The bundled courses
 
-qinqin ships four courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
-`pt-course`):
+qinqin ships five courses, installed with the other bundled packs (`zh-course`, `ja-course`, `ru-course`,
+`de-course`, `pt-course`):
 
 - **Chinese (≈ HSK 1–4):** a start section that begins before the characters: it asks which characters you want to
   learn (simplified or traditional) and how you want to see the sounds (pinyin, bopomofo or both), explains what they
@@ -30,6 +30,13 @@ qinqin ships four courses, installed with the other bundled packs (`zh-course`, 
   explanations and translations are in English and in German (your interface language), and a German interface opens
   the German grammar lessons (`ru-grammar-de`) when they are installed. Examples and texts carry stress marks over the
   stressed vowel; ordinary Russian text does not.
+- **German (≈ A1–B2), for Croatian speakers:** a start section "Before the words" (Prije riječi): the alphabet and
+  spelling, long and short vowels, ä ö ü, ei ie eu au, consonants (the two kinds of ch, r, ng, final devoicing),
+  stress, words that differ in Austria, Switzerland and the north, du and Sie with first phrases, numbers and the
+  clock, with listening checks such as schon or schön; then ≈ A1 (13 units), ≈ A2 (15), ≈ B1 (13) and ≈ B2 (11),
+  with every Croatian-explained grammar lesson (`de-grammar-hr`). The words come from `de-levels` (estimated levels,
+  not the official Goethe levels). Titles, explanations and translations are in Croatian (and in English for an
+  English interface).
 - **European Portuguese (≈ A1–B1):** the Portuguese of Portugal. A start section "Sounds and spelling": stress and the
   written accents, the weak vowels, open and closed vowels, nasal vowels and the special consonants (the
   pronunciation lessons of the Portuguese grammar, each sound written in IPA), then first phrases (greetings, *tu*
@@ -40,7 +47,7 @@ qinqin ships four courses, installed with the other bundled packs (`zh-course`, 
   lessons (`pt-grammar-de`) when they are installed. The reading texts are set in Portugal.
 
 Every unit has a theme, the grammar lessons of its level and the characters it introduces. The units of ≈ HSK 1–2,
-≈ N5–N4 and ≈ A1–A2 each end with a short reading text written for the course, with a translation; it uses the words you have met
+≈ N5–N4 and ≈ A1–A2 (Russian and German) each end with a short reading text written for the course, with a translation; it uses the words you have met
 in the course so far and at most a few new ones, which the reading shows with their reading and meaning. The higher
 levels have their units, grammar and characters but no texts yet. The courses are written for qinqin (CC BY 4.0) and
 were reviewed by agents acting as native-speaker teachers, not yet by a person. With **Traditional** chosen (Settings →

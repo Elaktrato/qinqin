@@ -55,6 +55,10 @@ func (s *adminAPI) routes() []route {
 		// offer, and the first administrator's pick.
 		{"GET /api/admin/setup/languages", s.handleGetFirstSeed, accAdmin, nil, noTok, ownAdmin},
 		{"POST /api/admin/setup/languages", s.handleStartFirstSeed, accAdminSignedIn, nil, noTok, ownAdmin},
+		// Later, one language at a time (Server admin → Packs).
+		{"GET /api/admin/language-packs", s.handleGetLanguagePacks, accAdmin, nil, noTok, ownAdmin},
+		{"POST /api/admin/language-packs/{code}", s.handleInstallLanguagePacks, accAdmin, nil, noTok, ownAdmin},
+		{"DELETE /api/admin/language-packs/{code}", s.handleRemoveLanguagePacks, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/auth", s.handleGetAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"PATCH /api/admin/settings/auth", s.handlePatchAuthSettings, accAdmin, nil, noTok, ownAdmin},
 		{"GET /api/admin/settings/smtp", s.handleGetSMTP, accAdmin, nil, noTok, ownAdmin},

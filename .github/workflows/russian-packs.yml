@@ -8,10 +8,11 @@ name: russian-packs
 # in the summary), the stress of the export's unmarked words, ru-words-wiktionary (the words ru-words lacks) and
 # enwiktionary-ru-en and dewiktionary-ru-de (meanings for words with none in the pair), plus gaps.tsv and
 # stress-filled.tsv. Then `russianpacks forms` (#716) writes ru-forms, the form index, from the tables of ru-words and
-# ru-words-wiktionary and OpenCorpora's dictionary, downloaded here with its downloads page (the licence statement as read
-# at pin time: OpenCorpora is joined only when it reads CC BY-SA 3.0, ruling R0.2 in docs/sources.md) and the CC BY-SA
-# 3.0 legal code for the pack's LICENSE; the dictionary's size, SHA-256 and revision go into the summary, the report and
-# the pack's ATTRIBUTION.md. And ru-frequency (#715: Hermit Dave's FrequencyWords list for Russian, downloaded at the commit
+# ru-words-wiktionary and OpenCorpora's dictionary as pymorphy3-dicts-ru compiled it (#822: opencorpora.org no longer
+# serves it), downloaded here from PyPI at the pin in server/tools/russianpacks/opencorpora-pin.json (its README's licence
+# statement is read at build time: OpenCorpora is joined only when it reads CC BY-SA 3.0, ruling R0.2 in docs/sources.md)
+# with the CC BY-SA 3.0 legal code for the pack's LICENSE; the dictionary's size, SHA-256 and revision go into the summary,
+# the report and the pack's ATTRIBUTION.md. And ru-frequency (#715: Hermit Dave's FrequencyWords list for Russian, downloaded at the commit
 # server/tools/russianpacks/frequency-pin.json names and checked against its size and SHA-256, its counts grouped by the
 # words and tables of ru-words and ru-words-wiktionary). And ru-levels (#718: OpenRussian's A1–C2 levels, "not official
 # ТРКИ levels", downloaded from the release asset server/tools/russianpacks/levels-pin.json names and checked against its
@@ -126,22 +127,25 @@ jobs:
               printf '\n```\n'
             } >> "$GITHUB_STEP_SUMMARY"
           done
-      # OpenCorpora publishes its dictionary at a fixed address and refreshes it; what this run read is pinned by its
-      # revision (in the file), size and SHA-256, and the release zip of ru-forms is what remote-packs.tsv pins.
-      - name: Download OpenCorpora's dictionary, its licence statement and the CC BY-SA 3.0 legal code
+      # opencorpora.org no longer serves its dictionary (#822). The same dictionary, as pymorphy3-dicts-ru compiled it
+      # (revision 417150, 2022), is pinned by URL, size and SHA-256 in opencorpora-pin.json; its README states the data's
+      # licence, which the forms command reads; the release zip of ru-forms is what remote-packs.tsv pins.
+      - name: Download OpenCorpora's dictionary (pymorphy3-dicts-ru) and the CC BY-SA 3.0 legal code
         run: |
           set -euo pipefail
           oc="$RUNNER_TEMP/opencorpora"
           mkdir -p "$oc"
+          pin=server/tools/russianpacks/opencorpora-pin.json
           # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
           get() { curl -fsSL --retry 3 -o "$1" "$2" || { echo "::error::download failed ($?): $2 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$2"))"; return 1; }; }
-          get "$oc/statement.html" 'https://opencorpora.org/?page=downloads'
-          get "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2' || {
-            echo "The downloads page ($(wc -c < "$oc/statement.html") bytes) links:"; grep -oiE 'href="[^"]*"' "$oc/statement.html" | sort -u | head -80; exit 1; }
+          get "$oc/pymorphy3-dicts-ru.tar.gz" "$(jq -r .url "$pin")"
+          size="$(stat -c %s "$oc/pymorphy3-dicts-ru.tar.gz")"
+          if [ "$size" != "$(jq -r .bytes "$pin")" ]; then echo "::error::pymorphy3-dicts-ru is $size bytes, not the pinned $(jq -r .bytes "$pin")"; exit 1; fi
+          echo "$(jq -r .sha256 "$pin")  $oc/pymorphy3-dicts-ru.tar.gz" | sha256sum -c -
           get "$oc/by-sa-3.0.txt" 'https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt'
           {
             printf '\n## OpenCorpora\n\n'
-            for f in dict.opcorpora.xml.bz2 statement.html by-sa-3.0.txt; do
+            for f in pymorphy3-dicts-ru.tar.gz by-sa-3.0.txt; do
               printf -- '- %s (%s bytes, sha256 %s), read %s\n' "$f" "$(stat -c %s "$oc/$f")" "$(sha256sum "$oc/$f" | cut -d' ' -f1)" "$(date -u +%F)"
             done
           } >> "$GITHUB_STEP_SUMMARY"
@@ -168,7 +172,7 @@ jobs:
           words=(--words "$RUNNER_TEMP/packs/ru-words")
           if [ -d "$RUNNER_TEMP/packs/ru-words-wiktionary" ]; then words+=(--words "$RUNNER_TEMP/packs/ru-words-wiktionary"); fi
           go run ./tools/russianpacks forms "${words[@]}" --version "$version" --out "$RUNNER_TEMP/packs" \
-            --opencorpora "$oc/dict.opcorpora.xml.bz2" --opencorpora-statement "$oc/statement.html" --by-sa-3 "$oc/by-sa-3.0.txt"
+            --opencorpora "$oc/pymorphy3-dicts-ru.tar.gz" --by-sa-3 "$oc/by-sa-3.0.txt"
           mv "$RUNNER_TEMP/packs/REPORT-forms.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-forms.md" >> "$GITHUB_STEP_SUMMARY"
       - name: Download FrequencyWords' Russian list at the pinned commit

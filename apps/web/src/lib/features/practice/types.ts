@@ -63,6 +63,8 @@ export interface DrillDef {
 	/** The title in the list and on a round (catalogue text, read when shown). */
 	readonly title: string;
 	readonly description: string;
+	/** Optional: the description for a workspace language, where the drill asks languages differently (o or a). */
+	describe?: (language: string) => string;
 	appliesTo: (language: string) => boolean;
 	/** The items the learner can practise now, in the order new ones are introduced. */
 	items: (ctx: DrillContext) => Promise<DrillItem[]>;

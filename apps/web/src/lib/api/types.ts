@@ -197,11 +197,14 @@ export interface Entry extends EntryBase {
 
 /** A grammar lesson that names a word among its key words: the point, its pack and lesson ids, title and level id. */
 export interface GrammarLink {
+	/** The point the lesson's runs are recorded under: of the pack its pack translates, when it names one (#766). */
 	point: string;
 	pack: string;
 	lesson: string;
 	title: string;
 	level: string;
+	/** The language the pack explains its lessons in (#766); absent in an answer saved before. */
+	glossLanguage?: string;
 }
 
 /** A dictionary correction applied to an entry answer (#333, docs/contracts/corrections/). */

@@ -2,6 +2,7 @@
 	"grammar.browse.allTopics": "すべてのトピック",
 	"grammar.browse.due": "復習予定",
 	"grammar.browse.emptyTitle": "文法項目はまだありません",
+	"grammar.browse.explainedIn": "解説の言語",
 	"grammar.browse.learned": "{total}件中{learned}件習得",
 	"grammar.browse.lessonDone": "学習済み",
 	"grammar.browse.noMatch": "一致する文法項目はありません。",

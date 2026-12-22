@@ -2,7 +2,7 @@
 // one list per level (OpenJLPT plan, Task B).
 
 import type { Level, LessonSummary, PackInfo, Progress } from './types';
-import { progressKey } from './progress';
+import { pointOf } from './explanation';
 import { pointStatus, type PointStatus } from './review/review';
 import type { GrammarPointState } from '#lib/studycore/grammarReview.ts';
 import { grammarStage, type Stage } from '#lib/stages/stages.ts';
@@ -146,12 +146,14 @@ export function browseView(
 			const group: BrowseGroup = { packId: p.packId, packName: p.name, lessons: [] };
 			for (const l of (p.lessons ?? []).filter((x) => x.level === level.id)) {
 				const key = point(p.packId, l.id);
+				// Progress and reviews are kept under the point of the pack a translation explains (#766).
+				const recorded = pointOf(p, l.id);
 				const lesson: BrowseLesson = {
 					...l,
 					packId: p.packId,
-					progress: progress.get(progressKey(p.packId, l.id)) ?? null,
-					review: pointStatus(reviews.get(key), now),
-					stage: grammarStage(progress.has(progressKey(p.packId, l.id)), reviews.get(key) ?? null)
+					progress: progress.get(recorded) ?? null,
+					review: pointStatus(reviews.get(recorded), now),
+					stage: grammarStage(progress.has(recorded), reviews.get(recorded) ?? null)
 				};
 				const names = (l.sameAs ?? []).filter((s) => !s.startsWith(`${p.packId}:`));
 				const host = names.map((s) => rows.get(s)).find((r) => r !== undefined && r.level === level.id);

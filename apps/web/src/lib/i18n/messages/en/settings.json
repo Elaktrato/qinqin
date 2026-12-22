@@ -312,7 +312,7 @@
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Each clip is made once and kept on this server for you, up to 200 MB in total; when that is full, the clips played least recently are removed first. AI audio is not part of server backups or exports and is deleted with your account.",
 	"settings.audio.ai.title": "AI voice",
-	"settings.audio.ai.usage": "AI audio stored on this server for your account: {used} MB of {cap} MB",
+	"settings.audio.ai.usage": "AI audio stored on this server for your account: {used} of {cap}",
 	"settings.audio.ai.voice": "Voice",
 	"settings.audio.autoplay": "Play audio on reveal",
 	"settings.audio.deviceVoice": "Use device voice when no recording exists",

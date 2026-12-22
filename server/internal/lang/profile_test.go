@@ -80,8 +80,8 @@ func TestRussianAndGermanProfiles(t *testing.T) {
 	if ru.GenderAid != GenderGrammar {
 		t.Errorf("ru gender aid = %q, want %q", ru.GenderAid, GenderGrammar)
 	}
-	if ru.WordCounts || ru.Translation {
-		t.Errorf("ru has aids it has no data for yet: %+v", ru)
+	if !ru.WordCounts || !ru.Translation {
+		t.Errorf("ru reads whole words through ru-forms and has translation exercises (#728): %+v", ru)
 	}
 	if !de.Folds(FoldUmlauts) || de.Folds(FoldYo) || de.GenderAid != GenderArticle || !de.WordCounts || !de.Translation {
 		t.Errorf("de %+v", de)
@@ -95,6 +95,9 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 	pt, de := ProfileOf("pt-PT"), ProfileOf("de")
 	if pt.GenderAid != GenderGrammar {
 		t.Errorf("pt gender aid = %q, want %q", pt.GenderAid, GenderGrammar)
+	}
+	if !pt.WordCounts || !pt.Translation {
+		t.Errorf("pt reads whole words through pt-forms and pt-lemma and has translation exercises (#752): %+v", pt)
 	}
 	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
