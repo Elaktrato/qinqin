@@ -190,6 +190,9 @@ type probe struct {
 	part bool
 	// stressed: a form index probe's stressed spellings (Result.Stressed).
 	stressed []StressedForm
+	// indexed: the form index gave the probe (formProbes, hopProbes): its
+	// entry is a word the window is an inflected form of.
+	indexed bool
 }
 
 // StressedForm is one stressed spelling of a matched form and the reason
@@ -317,6 +320,7 @@ func (s Service) LookupIn(ctx context.Context, l Lang, text string, offset int, 
 		cands[i].expressionSense = anySenseTagged(m.entry, hints.ExpressionPOS)
 	}
 	markYields(cands, expression)
+	markVariants(cands, matches)
 	sortCandidates(cands)
 	cands = dropLoneParts(cands)
 	if len(cands) == 0 {

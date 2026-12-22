@@ -206,6 +206,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   take *fim-de-semana*, *hei-de*, *auto-estrada*, *pára-quedas* as older spellings of *fim de semana*, *hei de*,
   *autoestrada*, *paraquedas*. Server admins: the first start adds a column and an index to the word forms table (migration 143,
   instant; filled only by a Portuguese form index).
+- **A form before a spelling-only entry (#835).** When a word you look up or search for is a dictionary entry that only
+  points at another word and also a form of a word, the word comes first: *acabo* ("(Brazil) nonstandard form of
+  acabado") finds *acabar* (I finish) first, in the Reader's lookup, the browser add-on and the dictionary search
+  (online; the offline search keeps its order). An entry with a meaning of its own keeps its place (*como*: how, then
+  *comer*). Any language with a form index (Portuguese, Russian) does the same.
 - **The browser add-on gets new versions from GitHub releases (#754).** In Firefox the release's add-on is now
   signed by Mozilla (unlisted, not public on addons.mozilla.org): install `qinqin-addon-firefox-<version>.xpi` once, it
   stays installed across restarts and keeps its address (no more "Load Temporary Add-on" after each start), and Firefox
