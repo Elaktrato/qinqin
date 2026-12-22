@@ -106,8 +106,12 @@ func build(c buildConfig, out io.Writer) error {
 		return err
 	}
 	applied := map[string]int{}
-	enApplied, enMissed := applyGlossOverrides(enLines, "en", govs)
-	deApplied, deMissed := applyGlossOverrides(deLines, "de", govs)
+	keys := map[string]string{}
+	for _, l := range lines {
+		keys[l.Key] = l.Written
+	}
+	enLines, enApplied, enMissed := applyGlossOverrides(enLines, "en", govs, keys)
+	deLines, deApplied, deMissed := applyGlossOverrides(deLines, "de", govs, keys)
 	applied["en"], applied["de"] = enApplied, deApplied
 	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + glossOverridesReport(applied, append(enMissed, deMissed...))
 	fmt.Fprint(out, report)

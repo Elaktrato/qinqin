@@ -411,6 +411,8 @@ func fillReport(id, what string, f *filler) string {
 		s.hasMeaning, s.unknown, s.otherPos, s.ambiguous, s.viaSpelling)
 	fmt.Fprintf(&b, "- left out: tables still to be checked %d, obsolete senses %d, another gender %d, homographs with no gloss %d, impersonal German verbs %d\n",
 		s.checkTable, s.obsolete, s.gender, s.noGloss, s.impersonal)
+	fmt.Fprintf(&b, "- without a gloss: the first sense of a word with one entry %d, a check word's first meaning %d; homographs told apart by the "+
+		"table's English words %d; German pages moved to the homograph their German words mean %d\n", s.mainSense, s.checkSense, s.byEnglish, s.rejoined)
 	fmt.Fprintf(&b, "- words filled: %d with %d meanings (labelled rude: %d); past %d per word: %d\n", s.words, s.senses, s.rude, maxFill, s.cut)
 	counts := map[string]int{}
 	for _, x := range f.listed {

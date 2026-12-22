@@ -37,5 +37,11 @@
   reflexive verb, veraltet, veraltend and Austrian senses, a rude German word on a rude and on a neutral Portuguese word,
   a check word (`../fill-checks.tsv`), a table still to be checked, an English verb; `merda` was added to
   `enwiktionary-pt.jsonl` for them.
+- For the Starter words' gaps (build 51056719839, `../starter_test.go`), in the real extracts' shapes: sub-senses whose
+  parent has no sense of its own (médico, uva; a proper name's list heading, Como), German table lines that name the
+  first sense of a word with one entry (Tisch; Mahl names its second) or of one with two (Rock, whose second is the
+  music; saia is a check word), Portuguese homographs a German table's English words tell apart (metro: U-Bahn,
+  subway; meia: Socke, sock) and a German page among homographs with no usable IPA (meia "die Socke"); in
+  `gloss-overrides-sample.tsv`, a meaning removed and added first, one added last and one added to a word with none.
 - `golden/`: what `build` writes for them with `../variety-overrides.tsv` (`go test ./tools/portuguesepacks -run Golden
   -update` rewrites it after a deliberate change; read the diff).

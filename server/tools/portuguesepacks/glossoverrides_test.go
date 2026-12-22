@@ -22,7 +22,7 @@ func TestGlossOverrides(t *testing.T) {
 		t.Errorf("%d lines", len(ovs))
 	}
 	out, log := buildSample(t, sampleOverrides)
-	if !strings.Contains(log, "- applied: en 1, de 1; finding no gloss: 1") || !strings.Contains(log, `en cão|noun "cat"`) {
+	if !strings.Contains(log, "- applied: en 3, de 3; finding no gloss: 1") || !strings.Contains(log, `en cão|noun "cat"`) {
 		t.Errorf("report:\n%s", log)
 	}
 	b, err := os.ReadFile(filepath.Join(out, idMeaningEN, "glosses.json"))

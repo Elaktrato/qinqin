@@ -75,7 +75,8 @@ func TestFillFromTranslations(t *testing.T) {
 		"dropped: Portugal line on a Brazilian word\tdewiktionary-pt-de\tcelular|noun\tcelular\tMobiltelefon\t(Brazil) mobile phone; cell phone",
 		"dropped: another gender\tdewiktionary-pt-de\tação|noun\tação\tHandlung (o)\taction; act | share (unit of stock)",
 		"dropped: homograph with no gloss\tdewiktionary-pt-de\tcontacto|noun\tcontacto\tKontakt\tcontact",
-		"not filled: two entries\tdewiktionary-pt-de\tsede|noun sede|noun|2\tsede\t\tsede|noun: thirst | sede|noun|2: seat; headquarters",
+		// German Wiktionary's Durst names thirst beside sede: sede|noun, which has meanings (TestHomographsByEnglish).
+		"not filled: two entries\tenwiktionary-pt-en\tsede|noun sede|noun|2\tsede\t\tsede|noun: Durst | sede|noun|2: Sitz",
 		"dropped: impersonal German verb\tdewiktionary-pt-de\thaver|verb\thaver\tgeben\t(impersonal) there to be | (auxiliary, literary) to have",
 	} {
 		if !strings.Contains(string(b), line+"\n") {

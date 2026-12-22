@@ -20,7 +20,9 @@ type glossOverride struct {
 
 // readGlossOverrides reads gloss-overrides.tsv: a header line, then the meaning language (en or de), the word's key
 // (word|part of speech[|n], as the packs write it), the gloss exactly as the build writes it, its replacement and the
-// reason, tab-separated. Lines starting with # are comments. "" reads none.
+// reason, tab-separated. Lines starting with # are comments. "" reads none. A gloss "+" adds the new gloss as the
+// word's first meaning (the lines of one word in file order), "+last" as its last, also to a word with none in the
+// language; a new gloss "-" removes the gloss. A meaning moved is removed, then added where it belongs.
 func readGlossOverrides(path string) ([]glossOverride, error) {
 	if path == "" {
 		return nil, nil
@@ -64,6 +66,9 @@ func parseGlossOverrides(r io.Reader) ([]glossOverride, error) {
 		if f[2] == f[3] {
 			return nil, fmt.Errorf("line %d: the new gloss is the old one", n)
 		}
+		if strings.HasPrefix(f[2], "+") && (f[2] != addFirst && f[2] != addLast || f[3] == removeGloss) {
+			return nil, fmt.Errorf("line %d: the gloss %q: want + or +last, and a new gloss to add", n, f[2])
+		}
 		if len([]rune(f[3])) > 300 {
 			return nil, fmt.Errorf("line %d: the new gloss is longer than 300 characters", n)
 		}
@@ -72,15 +77,28 @@ func parseGlossOverrides(r io.Reader) ([]glossOverride, error) {
 	return out, sc.Err()
 }
 
-// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key. It
-// returns how many lines applied and the lines that found no gloss (the extract changed: read and update the file).
-func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (applied int, missed []string) {
+// The gloss-overrides.tsv values that add and remove a meaning.
+const (
+	addFirst    = "+"
+	addLast     = "+last"
+	removeGloss = "-"
+)
+
+// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key, removes
+// the glosses whose new gloss is "-", then adds the "+" and "+last" lines' glosses (a gloss the word has already
+// moves). words names pt-words' keys and their words: a key with no line in the language gets one. It returns the
+// lines, how many override lines applied and the lines that found no gloss or no key (the extract changed: read and
+// update the file).
+func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride, words map[string]string) (_ []glossLine, applied int, missed []string) {
 	byKey := map[string]int{}
 	for i, l := range lines {
 		byKey[l.Key] = i
 	}
+	miss := func(o glossOverride) {
+		missed = append(missed, fmt.Sprintf("line %d: %s %s %q", o.line, o.lang, o.key, o.gloss))
+	}
 	for _, o := range ovs {
-		if o.lang != lang {
+		if o.lang != lang || o.gloss == addFirst || o.gloss == addLast {
 			continue
 		}
 		found := false
@@ -93,14 +111,44 @@ func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (a
 					}
 				}
 			}
+			if o.repl == removeGloss {
+				lines[i].Senses = slices.DeleteFunc(lines[i].Senses, func(s []string) bool { return slices.Contains(s, removeGloss) })
+			}
 		}
 		if found {
 			applied++
 		} else {
-			missed = append(missed, fmt.Sprintf("line %d: %s %s %q", o.line, o.lang, o.key, o.gloss))
+			miss(o)
 		}
 	}
-	return applied, missed
+	added := map[string]int{}
+	for _, o := range ovs {
+		if o.lang != lang || o.gloss != addFirst && o.gloss != addLast {
+			continue
+		}
+		i, ok := byKey[o.key]
+		if !ok {
+			word, known := words[o.key]
+			if !known {
+				miss(o)
+				continue
+			}
+			lines = append(lines, glossLine{Word: word, Key: o.key})
+			i = len(lines) - 1
+			byKey[o.key] = i
+		}
+		l := &lines[i]
+		l.Senses = slices.DeleteFunc(l.Senses, func(s []string) bool { return slices.Contains(s, o.repl) })
+		if o.gloss == addLast {
+			l.Senses = append(l.Senses, []string{o.repl})
+		} else {
+			at := min(added[o.key], len(l.Senses))
+			l.Senses = slices.Insert(l.Senses, at, []string{o.repl})
+			added[o.key]++
+		}
+		applied++
+	}
+	return lines, applied, missed
 }
 
 // glossOverridesReport is the REPORT.md section of the gloss overrides.

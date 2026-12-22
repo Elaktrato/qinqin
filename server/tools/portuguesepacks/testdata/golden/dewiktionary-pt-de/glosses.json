@@ -67,8 +67,13 @@
     {"word":"pêras","key":"pêras|noun","senses":[["alte Schreibweise von peras (vor der Rechtschreibreform von 1990)"]]},
     {"word":"coadopção","key":"coadopção|noun","senses":[["alte Schreibweise von coadoção (vor der Rechtschreibreform von 1990)"]]},
     {"word":"carácter","key":"carácter|noun","senses":[["alte Schreibweise von caráter (vor der Rechtschreibreform von 1990)"]]},
+    {"word":"mesa","key":"mesa|noun","senses":[["Tisch"],["Mahl (festliches Essen)"]]},
+    {"word":"metro","key":"metro|noun|2","senses":[["U-Bahn"]]},
+    {"word":"meia","key":"meia|noun|2","senses":[["die Socke"]]},
+    {"word":"saia","key":"saia|noun","senses":[["Rock"],["Schürze (test)"]]},
     {"word":"bica","key":"bica|noun","senses":[["(Portugal, Lissabon) kleiner, starker Kaffee; Espresso"]]},
     {"word":"saudade","key":"saudade|noun","senses":[["Sehnsucht"],["Wehmut"]]},
-    {"word":"petiscar","key":"petiscar|verb","senses":[["naschen"]]}
+    {"word":"petiscar","key":"petiscar|verb","senses":[["naschen"]]},
+    {"word":"Como","key":"Como|name","senses":[["Como (test)"]]}
   ]
 }
