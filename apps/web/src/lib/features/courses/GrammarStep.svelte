@@ -14,6 +14,7 @@
 	import { buildExercises, clozeParts } from '#lib/features/grammar/exercises.ts';
 	import { loadDisplayLesson, type DisplayLesson } from '#lib/features/grammar/lessonData.ts';
 	import { recordRun } from '#lib/features/grammar/progress.ts';
+	import { sourceOf } from '#lib/features/grammar/explanation.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 
 	let {
@@ -90,8 +91,10 @@
 		}
 		const score = results.filter(Boolean).length;
 		if (ids !== null) {
-			// A run that cannot be sent now waits in the outbox; a deleted workspace loses it.
-			await recordRun(session, workspaceId, ids.packId, ids.lessonId, score, exercises.length, undefined).catch(
+			// A run that cannot be sent now waits in the outbox; a deleted workspace loses it. A lesson explained in
+			// another language is recorded under its source pack's point (#766).
+			const source = sourceOf({ packId: ids.packId, translationOf: data?.view.pack.translationOf });
+			await recordRun(session, workspaceId, source, ids.lessonId, score, exercises.length, undefined).catch(
 				() => undefined
 			);
 		}

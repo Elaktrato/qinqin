@@ -247,6 +247,7 @@
 				seed,
 				characters,
 				uiLanguage,
+				grammarLanguages: view.grammarLanguages(uiLanguage),
 				convert,
 				unit: unit.id,
 				lesson

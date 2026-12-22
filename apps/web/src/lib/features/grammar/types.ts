@@ -64,6 +64,10 @@ export interface PackInfo {
 	license: string;
 	attribution: string;
 	notice: string;
+	/** The language the lessons are explained in (#766; en when the manifest names none). */
+	glossLanguage?: string;
+	/** The pack whose lessons this one explains under the same ids (#766); absent for a pack of its own. */
+	translationOf?: string;
 	levels: Level[];
 	/** Omitted in a LessonView's pack. */
 	lessons?: LessonSummary[];

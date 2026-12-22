@@ -2,6 +2,7 @@
 	"grammar.browse.allTopics": "全部话题",
 	"grammar.browse.due": "待复习",
 	"grammar.browse.emptyTitle": "还没有语法内容",
+	"grammar.browse.explainedIn": "讲解语言",
 	"grammar.browse.learned": "已学 {learned} / {total}",
 	"grammar.browse.lessonDone": "已完成",
 	"grammar.browse.noMatch": "没有匹配的语法点。",
