@@ -798,6 +798,29 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   Latin letters (German's is too); setting it in the interface font made long words wrap at the card's size on a phone
   (telemóvel), so it is a follow-up for every Latin study language.
 
+### P9 builder rulings (2026-12-22, #746)
+
+- **P9.1 Three drills by the profile: `genders`, `plurals`, `verb-forms`** (`grammarDrills` of `pt`; contract 255).
+  `genders` is Russian's drill asked by the article: two buttons, o and a, from `grammarData/pt.json`, the noun shown
+  with its article after the answer. `plurals` item: the entry id; `verb-forms` item: `<entryId>:<tense>:<person>`.
+  Reason: R9.1's rule, one id per skill and a profile member instead of a language check.
+- **P9.2 Plurals of -ão, -l and -m only, nouns only, one listed plural.** The wrong choices are the forms the ending's
+  other rules make (cões, cãos; papeis, papeles, papels; homems, homemes), never one of the entry's own forms; a noun
+  with two plurals (vulcões, vulcãos) is not asked. Reason: the plan's scope; teacher review: no wrong choice is an
+  accepted plural, and two right plurals would make a wrong button right.
+- **P9.3 Verb forms: present, preterite, imperfect; eu, tu, ele, nós, eles; a bare person cue (`tu ___`).** The
+  choices are the tense's forms, one per spelling (accents count). Reason: teacher review round 1, adjudicated: a shared
+  frame with a time adverb (`Ontem, eu ___.`) made non-sentences for copulas, auxiliaries and verbs needing a
+  complement and false ones for nascer; the tense's name (with its Portuguese name, not German's Perfekt) is above the
+  cue, and time markers belong to a later tense-choice drill. No perfeito composto.
+- **P9.4 Skips by `word:detail`.** Entry ids differ between servers, so a homograph entry with a wrong article or
+  plural is skipped by its gender (`cor:m`) or plural (`cão:cãos`). Plural-only nouns are listed (no tag in the data).
+  Reason: teacher review (both, blocking): `o cor`, `a calças`.
+- **P9.5 Starter goals**: the words goal gains `drill:plurals`, the reading goal `drill:verb-forms`, as R9.7.
+- **P9.6 Interface strings in en, de and ja** (Spanish, Croatian and Chinese fall back to English, as the Russian
+  drills). Not built: ser/estar (the plan's "later if time"), an offensive-sense filter on the shown meaning, the data
+  fixes the review listed (`grammarData/REVIEW-pt.md`, follow-ups).
+
 ### P4 builder rulings (2026-12-22, #742)
 
 The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4", decisions D1–D26).
