@@ -44,6 +44,7 @@ type lemma struct {
 	altTarget      string
 	altExtra       string
 	obsolete       bool   // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
+	brazilFormer   bool   // a Brazilian pre-reform spelling of 1990 (traquéia), never Portugal's (D7)
 	formOf         string // the Brazilian form whose meanings a European form took (planear: planejar), until an override joins them
 	varietyFixed   bool   // set by variety-overrides.tsv: finish leaves it
 	fromGerman     bool
@@ -96,9 +97,11 @@ type wordStats struct {
 	formPages, altPages, lemmas                        int
 	alt                                                map[string]int // alternative-spelling pages by kind
 	inverted, altResolved, altUnresolved               int
-	formsCopied                                        int // European forms given the Brazilian form's meanings
-	pointers                                           int // senses read as a spelling link from their gloss alone
-	variantPages                                       int // pages of variant forms, read as words of their own
+	formsCopied                                        int      // European forms given the Brazilian form's meanings
+	ptFormsOwn                                         int      // "(Portugal) alternative form" pages of another word, kept with their line
+	formSpellings                                      []string // obsolete spellings left out as forms of another word
+	pointers                                           int      // senses read as a spelling link from their gloss alone
+	variantPages                                       int      // pages of variant forms, read as words of their own
 	overrides, overrideMissing, overrideAmbiguous      int
 	overrideExamples                                   []string
 	ipa                                                ipaStats
@@ -146,6 +149,9 @@ func (lx *lexicon) addEnglish(e kEntry) {
 		}
 		l.altKind, l.altTarget, l.altExtra = altKindOf(s, glossOf(s)), packkit.CleanText(link.Word), packkit.CleanText(link.Extra)
 		l.obsolete = isObsolete(glossOf(s))
+		if brazilFormerRe.MatchString(glossOf(s)) && !l.obsolete {
+			l.brazilFormer = true
+		}
 		lx.st.alt[l.altKind]++
 		lx.push(l)
 		return
@@ -170,9 +176,12 @@ func (lx *lexicon) englishSenses(e kEntry, skipSpelling bool) []sense {
 		if g == "" {
 			continue
 		}
-		v := senseVariety(s.Tags, s.RawTags)
+		v, named := englishVariety(s, g)
 		lx.st.senseLabels["en "+orNone(v)]++
-		out = append(out, sense{labelled(g, v, enLabels, labelNames), v})
+		if !named {
+			g = labelled(g, v, enLabels, labelNames)
+		}
+		out = append(out, sense{g, v})
 	}
 	return out
 }

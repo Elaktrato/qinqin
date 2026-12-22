@@ -3,7 +3,6 @@ package main
 import (
 	"regexp"
 	"slices"
-	"strconv"
 	"strings"
 )
 
@@ -21,7 +20,7 @@ const (
 )
 
 var (
-	pre1990Re = regexp.MustCompile(`(?i)pre-reform|pre-1990|pre-AO|superseded|former standard|obsolete spelling|archaic spelling|dated spelling|before the (1990|orthographic)`)
+	pre1990Re = regexp.MustCompile(`(?i)pre-reform|pre-1990|pre-AO|superseded|former standard|obsolete spelling|archaic spelling|dated spelling|before the (1990|orthographic)|prescribed spelling`)
 	brSpellRe = regexp.MustCompile(`(?i)brazil`)
 	ptSpellRe = regexp.MustCompile(`(?i)european portuguese|portugal`)
 	spellOfRe = regexp.MustCompile(`(?i)\b(spelling|form) of\b`)
@@ -30,15 +29,19 @@ var (
 	ptFormRe = regexp.MustCompile(`(?i)\b(european portuguese|portugal)( standard)? form of\b`)
 	// pointerRe: a sense whose only text points at another spelling, with no alt_of or form_of link (económico:
 	// "European Portuguese standard spelling of econômico"; acção: "pre-reform spelling (used until 1943 in Brazil and
-	// 1990 in Portugal) of ação; …"; the first real build, #736). The target ends at ":", ";", ",", " (" or "“".
-	pointerRe = regexp.MustCompile(`^(?:(?:European|Brazilian) Portuguese (?:standard )?(?:spelling|form)|pre-reform spelling \([^()]*\)) of (.+)$`)
+	// 1990 in Portugal) of ação; …"; the first real build, #736; "prescribed spelling of táxi under the Orthographic
+	// Agreement of 1931, …", D14). The target ends at ":", ";", ",", " (", "“", " under " or " /" ("pênis /pénis").
+	pointerRe = regexp.MustCompile(`^(?:(?:European|Brazilian) Portuguese (?:standard )?(?:spelling|form)|pre-reform spelling \([^()]*\)|prescribed spelling) of (.+)$`)
 	// usedUntilRe: a pre-reform gloss's dates, Portugal's when it names both countries.
 	usedUntilRe = regexp.MustCompile(`\(used until (\d{4})(?: in Brazil and (\d{4}) in Portugal)?\)`)
 	// variantGlossRe: a sense that names what kind of variant it is, when its tags do not (the gloss without labels).
 	variantGlossRe = regexp.MustCompile(`(?i)^(abbreviation|acronym|initialism|clipping|ellipsis|contraction|(apocopic|syncopic|apheretic|aphetic) form|eye dialect spelling|pronunciation spelling|(deliberate )?misspelling|misconstruction|nonstandard (form|spelling)|informal spelling|short for)\b`)
-	// obsoleteRe: a gloss that calls a spelling obsolete or dates it to a reform before 1990 (pharmacia: "Obsolete
-	// spelling of farmácia"), whose line then says "obsolete spelling" (teacher review).
-	obsoleteRe = regexp.MustCompile(`(?i)\bobsolete\b|\b(pre-|before )?19(11|43|45)\b`)
+	// ageFormRe: a gloss that calls a word an archaic, dated or obsolete form of another (pera: "archaic form of
+	// pedra"), not a spelling of it (round 1 on the real build, D2).
+	ageFormRe = regexp.MustCompile(`(?i)^(archaic|dated|obsolete|early modern) form of\b`)
+	// brazilFormerRe: a Brazilian pre-reform spelling ("(Brazilian Portuguese spelling) pre-reform spelling (used until
+	// 1990) of traqueia"), which Portugal did not use (D7).
+	brazilFormerRe = regexp.MustCompile(`^\([^()]*Brazilian Portuguese spelling[^()]*\) pre-reform spelling\b`)
 )
 
 // altKindOf reads what an alternative-spelling sense says it is: a spelling from before 1990 (checked first: "usage
@@ -104,6 +107,9 @@ func isVariantForm(s kSense) bool {
 		if n := len(s.Glosses); n > 0 && variantGlossRe.MatchString(strings.TrimSpace(s.Glosses[n-1])) {
 			return true
 		}
+		if ageForm(s) {
+			return true
+		}
 	}
 	if altKindOf(s, glossOf(s)) != altPT {
 		return false
@@ -115,6 +121,25 @@ func isVariantForm(s kSense) bool {
 		lt := strings.ToLower(t)
 		return !strings.Contains(lt, "portugal") && !strings.Contains(lt, "european portuguese")
 	})
+}
+
+// ageForm reports whether a sense is an archaic, dated or obsolete form of a word, a word of its own (round 1 on the
+// real build, D2: pera "archaic form of pedra", auga "(Northern Portugal) archaic form of água", "dated form",
+// "obsolete form", an "alternative form" labelled archaic, dated or obsolete): only an archaic or obsolete spelling
+// ("archaic spelling of Meca", "obsolete spelling of nós") or a pre-reform one is a spelling.
+func ageForm(s kSense) bool {
+	if len(s.Glosses) == 0 {
+		return false
+	}
+	g := strings.ToLower(strings.TrimSpace(s.Glosses[len(s.Glosses)-1]))
+	old := slices.Contains(s.Tags, "obsolete") || slices.Contains(s.Tags, "archaic")
+	if !old && !slices.Contains(s.Tags, "dated") && !ageFormRe.MatchString(g) {
+		return false
+	}
+	if strings.Contains(g, "pre-reform") || strings.Contains(g, "prescribed spelling") {
+		return false
+	}
+	return !(old && strings.Contains(g, "spelling of"))
 }
 
 // pointerOf reads a sense with no alt_of or form_of link whose gloss only points at another spelling (pointerRe).
@@ -130,8 +155,10 @@ func pointerOf(s kSense) (kLink, bool) {
 	if i := strings.IndexAny(target, ":;,“"); i >= 0 {
 		target = target[:i]
 	}
-	if i := strings.Index(target, " ("); i >= 0 {
-		target = target[:i]
+	for _, end := range []string{" (", " under ", " /"} {
+		if i := strings.Index(target, end); i >= 0 {
+			target = target[:i]
+		}
 	}
 	target = strings.TrimRight(strings.TrimSpace(target), ".")
 	if target == "" || len(target) > maxWordBytes {
@@ -141,18 +168,18 @@ func pointerOf(s kSense) (kLink, bool) {
 }
 
 // isObsolete reports whether a spelling page's gloss makes it obsolete in Portugal, not a spelling Portugal used
-// until 1990: a pre-reform gloss's date for Portugal ("used until 1943 in Brazil and 1911 in Portugal": obsolete;
-// "… and 1990 in Portugal": former), else obsoleteRe.
+// until 1990 (round 1 on the real build, D2): only a line that names 1990 for Portugal is "former" (a pre-reform
+// gloss's date for Portugal: "used until 1943 in Brazil and 1990 in Portugal"; "used until 1990"); an earlier date
+// (1911, 1920, 1945, 1971, 1973, the 1931 agreement), no date, or an archaic or obsolete spelling is obsolete.
 func isObsolete(gloss string) bool {
 	if m := usedUntilRe.FindStringSubmatch(gloss); m != nil {
 		year := m[1]
 		if m[2] != "" {
 			year = m[2]
 		}
-		n, _ := strconv.Atoi(year)
-		return n < 1990
+		return year != "1990"
 	}
-	return obsoleteRe.MatchString(gloss)
+	return !strings.Contains(gloss, "1990")
 }
 
 // isFormPage reports whether every sense of an entry is an inflected form of another word (pães: plural of pão);
@@ -242,6 +269,18 @@ func (lx *lexicon) resolveSpellings() {
 		// Wiktionary calls double spellings "forms" too (contacto, perspetiva, bidé): a pair that differs only in its
 		// accents or in a c or p one country writes is a spelling.
 		form := l.altKind == altPTForm && !spellingPair(l.word, t.word)
+		// "(Portugal) alternative form of X" names X's Brazilian spelling only for such a pair (aspeto, aspecto); another
+		// pair is two words (round 1 on the real build, D1): when every sense of X is Brazilian the European word takes
+		// a copy of them (brócolos, brócolis), else it keeps Wiktionary's line and X its meanings (terrar, aterrar).
+		if l.altKind == altPT && ptAlternativeForm(l.entry) && !spellingPair(l.word, t.word) {
+			if sensesVariety(t.en) != varietyBR {
+				lx.st.ptFormsOwn++
+				l.altKind = ""
+				l.en = lx.englishSenses(l.entry, false)
+				continue
+			}
+			form = true
+		}
 		l.altKind = ""
 		if form {
 			lx.st.formsCopied++
@@ -304,6 +343,13 @@ func (lx *lexicon) resolveSpellings() {
 	}
 }
 
+// ptAlternativeForm reports whether a European page's link is an alt_of "form of" (Wiktionary's "(Portugal)
+// alternative form of X"), not a page that calls itself a spelling ("European Portuguese standard spelling of X").
+func ptAlternativeForm(e kEntry) bool {
+	s := e.Senses[0]
+	return len(s.AltOf) > 0 && strings.Contains(strings.ToLower(glossOf(s)), "form of")
+}
+
 // spellingPair reports whether a European and a Brazilian written form are two spellings of one word: the same once
 // accents are folded (bidé, bidê), or one with a c or p the other lacks before c, ç or t (contacto, contato;
 // perspetiva, perspectiva).
@@ -356,6 +402,11 @@ func unlabel(g string) string {
 func spellingGloss(l *lemma, lang string) string {
 	x := l.spelling
 	switch {
+	case l.variety == varietyPre1990 && l.brazilFormer:
+		if lang == "de" {
+			return "alte brasilianische Schreibweise von " + x + " (vor der Rechtschreibreform von 1990)"
+		}
+		return "former Brazilian spelling of " + x + " (before the 1990 spelling reform)"
 	case l.variety == varietyBR && formerInPortugal(l.word, x):
 		if lang == "de" {
 			return "brasilianische Schreibweise von " + x + "; in Portugal die alte Schreibweise (vor der Rechtschreibreform von 1990)"
@@ -398,4 +449,27 @@ func formerInPortugal(br, head string) bool {
 		}
 	}
 	return false
+}
+
+// dropFormSpellings leaves out an obsolete spelling whose written form is a form of pt-forms of the same part of speech
+// (nos, a form of nós; chegarão, of chegar): the form index links it to its word (round 1 on the real build, D3). A
+// former spelling stays (dêem, pára).
+func (lx *lexicon) dropFormSpellings() {
+	forms := map[string]bool{}
+	for _, row := range strings.Split(string(formsFile(dictionary(lx), lx.formPages, &formsStats{})), "\n") {
+		if f := strings.Split(row, "\t"); len(f) == 4 {
+			forms[f[0]+"\t"+f[2]] = true
+		}
+	}
+	kept := lx.lemmas[:0]
+	for _, l := range lx.lemmas {
+		if l.spelling != "" && l.variety == varietyPre1990 && l.obsolete && !l.varietyFixed && forms[l.word+"\t"+l.pos] {
+			lx.st.formSpellings = append(lx.st.formSpellings, l.word+"|"+l.pos)
+			lx.byWord[l.word] = slices.DeleteFunc(lx.byWord[l.word], func(x *lemma) bool { return x == l })
+			continue
+		}
+		kept = append(kept, l)
+	}
+	lx.lemmas = kept
+	slices.Sort(lx.st.formSpellings)
 }

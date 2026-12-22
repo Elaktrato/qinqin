@@ -2,38 +2,40 @@
 
 ## Read
 
-- English Wiktionary: https://kaikki.org/dictionary/Portuguese/ (76125 bytes, sha256 f5e02deb8829f3b3aa1513c839093446fb7db8db9a261feefa7b0181deb507ba)
+- English Wiktionary: https://kaikki.org/dictionary/Portuguese/ (85452 bytes, sha256 a35bc7d32585b3e1ea9f3fc39a639226df9c3b043860af006ab030f37f8744d7)
 - German Wiktionary: https://kaikki.org/dewiktionary/Portugiesisch/ (5118 bytes, sha256 b71a4464b5396e7bd29306b42d92ffb694f7f091e4083d082235bcc17be25f6d)
-- English extract: 103 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 100 Portuguese entries read
+- English extract: 141 lines (1 unreadable), 1 of other languages, 1 letters, affixes or symbols, 138 Portuguese entries read
 - first unreadable lines of the English extract: line 65 (broken): json: cannot unmarshal string into Go struct field kEntry.senses of type []main.kSense
 - German extract: 27 lines (0 unreadable), 1 of other languages, 0 letters, affixes or symbols, 26 Portuguese entries read
-- form pages (no entry; the form index's): 7; English pages with meanings: 77
-- other-spelling pages: 17 (BR 1, PT 7, PT form 3, pre1990 6)
-- European spellings made the headword of a word English Wiktionary files under its Brazilian spelling: 8
-- European forms given the meanings of the Brazilian form they name (another word: planear, planejar): 2
-- other-spelling pages read from a gloss that only points at the spelling (no alt_of link): 10
-- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 9
-- other spellings linked to a headword in the extract: 7; to one it lacks, or European spellings with no Brazilian page (kept as entries): 0
-- variety overrides applied: 10; naming a word not in the extracts: 94 (caráter|noun, carácter|noun, dezesseis|numeral, dezessete|numeral, dezenove|numeral, quatorze|numeral, úmido|adjective, umidade|noun, contatar|verb, seção|noun); whose headword is ambiguous (two of its part of speech): 0
-- sense labels read: de BR 5, de PT 3, de common 25, en BR 10, en PT 11, en common 78
+- form pages (no entry; the form index's): 9; English pages with meanings: 101
+- other-spelling pages: 29 (BR 1, PT 11, PT form 3, pre1990 14)
+- European spellings made the headword of a word English Wiktionary files under its Brazilian spelling: 9
+- European forms given the meanings of the Brazilian form they name (another word: planear, planejar): 3
+- European alternative forms of another word kept with their own line (terrar, friolento): 2
+- other-spelling pages read from a gloss that only points at the spelling (no alt_of link): 15
+- alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 18
+- other spellings linked to a headword in the extract: 10; to one it lacks, or European spellings with no Brazilian page (kept as entries): 5
+- obsolete spellings left out as forms of another word (pt-forms links them): 2: darão|verb, nos|pronoun
+- variety overrides applied: 13; naming a word not in the extracts: 93 (caráter|noun, carácter|noun, dezesseis|numeral, dezessete|numeral, dezenove|numeral, quatorze|numeral, úmido|adjective, umidade|noun, contatar|verb, seção|noun); whose headword is ambiguous (two of its part of speech): 0
+- sense labels read: de BR 5, de PT 3, de common 25, en BR 15, en PT 18, en common 94
 - German pages: joined to an entry 22 (by IPA among homographs 2, via another spelling to its headword 1), new entries 3, without a meaning 0
 
 ## pt-words
 
-- entries: 97 (BR 8, BR (a spelling) 9, PT 12, common 61, pre1990 (a spelling) 7); keys over 100 characters left out: 0
-- IPA of Portugal: 55 entries; only a Brazilian pronunciation (none written): 10; none: 29; regional pronunciations left out: 1
-- grammar: 81; conjugations: 9; comparisons: 1
+- entries: 131 (BR 12, BR (a spelling) 10, PT 19, common 75, pre1990 (a spelling) 15); keys over 100 characters left out: 0
+- IPA of Portugal: 55 entries; only a Brazilian pronunciation (none written): 10; none: 65; regional pronunciations left out: 1
+- grammar: 106; conjugations: 9; comparisons: 1
 - tenses with fewer than six persons (kept, the cells empty): 9; Brazilian forms left out beside a European one: 2; verb forms with a space left out: 0
 - form tags read (the most common): noun|plural 33; verb|gerund 9; verb|participle,past,masculine,singular 9; verb|third-person,plural,present,indicative 9; verb|third-person,singular,present,indicative 9; verb|first-person,plural,present,indicative 8; verb|first-person,singular,present,indicative 8; verb|second-person,plural,present,indicative 8; verb|second-person,singular,present,indicative 8; verb|third-person,plural,conditional 8; verb|third-person,plural,future,indicative 8; verb|third-person,plural,future,subjunctive 8; verb|third-person,plural,imperfect,indicative 8; verb|third-person,plural,imperfect,subjunctive 8; verb|third-person,plural,infinitive,personal 8; verb|third-person,plural,present,subjunctive 8; verb|third-person,plural,preterite,indicative 8; verb|third-person,singular,conditional 8; verb|third-person,singular,future,indicative 8; verb|third-person,singular,future,subjunctive 8; verb|third-person,singular,imperfect,indicative 8; verb|third-person,singular,imperfect,subjunctive 8; verb|third-person,singular,infinitive,personal 8; verb|third-person,singular,present,subjunctive 8; verb|third-person,singular,preterite,indicative 8; verb|first-person,plural,conditional 7; verb|first-person,plural,future,indicative 7; verb|first-person,plural,future,subjunctive 7; verb|first-person,plural,imperative,affirmative 7; verb|first-person,plural,imperative,negative 7
 
 ## enwiktionary-pt-en
 
-- words with meanings: 81 (104 senses); other spellings with their line: 16; entries without a meaning: 0
+- words with meanings: 106 (131 senses); other spellings with their line: 25; entries without a meaning: 0
 - senses left out: over 300 characters 0, past 32 0
 
 ## dewiktionary-pt-de
 
-- words with meanings: 43 (57 senses); other spellings with their line: 16; entries without a meaning: 38
+- words with meanings: 43 (57 senses); other spellings with their line: 25; entries without a meaning: 63
 - senses left out: over 300 characters 0, past 32 0
 
 ## enwiktionary-pt-en: the fill from English Wiktionary's English entries' translation tables
@@ -56,6 +58,6 @@
 
 ## pt-forms
 
-- 623 forms of 53 lemmas (88 grammeme lists): 9 verbs, 38 nouns and adjectives, 4 contractions
-- from English Wiktionary's form pages: 4 forms; links to no word of the page's part of speech: 0
+- 625 forms of 55 lemmas (89 grammeme lists): 9 verbs, 38 nouns and adjectives, 4 contractions
+- from English Wiktionary's form pages: 7 forms; links to no word of the page's part of speech: 0
 - forms that are no single word, left out: 0 (); contraction parts with no preposition, article, pronoun, determiner or adverb entry: 1

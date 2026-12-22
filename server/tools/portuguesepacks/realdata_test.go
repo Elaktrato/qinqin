@@ -82,7 +82,8 @@ func TestAlternativeFormsAreNoSpellings(t *testing.T) {
 		{"estar|verb", "", "to be (in a place or a state)"},
 		{"tar|verb", varietyPT, "(chiefly Portugal) clipping of estar"},
 		{"bem|adverb", "", "well"},
-		{"bãim|adverb", "", "eye dialect spelling of bem, representing Portugal Portuguese"},
+		// An eye-dialect spelling takes the country it represents (round 1 on the real build, D16).
+		{"bãim|adverb", varietyPT, "eye dialect spelling of bem, representing Portugal Portuguese"},
 		{"telemóvel|noun", varietyPT, "(Portugal) mobile phone; cell phone"},
 		{"tlmv|noun", varietyPT, "(Portugal, Internet slang) abbreviation of telemóvel"},
 		{"outubro|noun", "", "October"},
@@ -109,7 +110,7 @@ func TestAlternativeFormsAreNoSpellings(t *testing.T) {
 	if g := keys["ao|contraction"].Attrs["grammar"]; !strings.Contains(g, `"parts":["a","o"]`) {
 		t.Errorf("ao grammar = %s, want parts a + o", g)
 	}
-	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 9") {
+	if !strings.Contains(report, "alternative forms read as words of their own (abbreviations, clippings, contractions, dialect and eye-dialect forms, …): 18") {
 		t.Errorf("REPORT.md lacks the count of alternative forms read as words:\n%s", report)
 	}
 }

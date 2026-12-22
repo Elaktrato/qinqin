@@ -4,7 +4,7 @@ European Portuguese word forms with their dictionary form, part of speech and gr
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (76125 bytes, sha256 f5e02deb8829f3b3aa1513c839093446fb7db8db9a261feefa7b0181deb507ba)
+- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (85452 bytes, sha256 a35bc7d32585b3e1ea9f3fc39a639226df9c3b043860af006ab030f37f8744d7)
 - German Wiktionary extract: https://kaikki.org/dewiktionary/Portugiesisch/ (5118 bytes, sha256 b71a4464b5396e7bd29306b42d92ffb694f7f091e4083d082235bcc17be25f6d)
-- 623 forms of 53 lemmas (88 grammeme lists): 9 verbs, 38 nouns and adjectives, 4 contractions
+- 625 forms of 55 lemmas (89 grammeme lists): 9 verbs, 38 nouns and adjectives, 4 contractions
 - Built by server/tools/portuguesepacks (docs/wiki/Data-and-licences.md).

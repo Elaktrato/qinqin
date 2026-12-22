@@ -19,6 +19,13 @@
   acção, acto, óptimo, dahi; planear and Madrid, "standard form" pairs that are two words; bidé, a "form" that is a
   spelling), an `alt_of` pre-reform spelling dated 1911 (theatro), and variant forms that are no spellings (tar, bãim,
   tlmv, oitubro, Madride, SE, PM, até, ao).
+  For the native-teacher round 1 on the real build (REVIEW.md, D1–D7, D14–D16) it holds, in the same shapes:
+  "(Portugal) alternative form" pairs (aspeto, a spelling pair; brócolos, terrar, friolento, other words), archaic,
+  dated and obsolete forms and spellings (pera, auga, durmir, Mecca), Brazilian and European pre-reform dates
+  (traquéia, sôbre, dêem), the 1931 agreement's prescribed spellings (taxi, lapis), obsolete spellings of forms (nos,
+  darão), region labels (guri, bagual, caneco, rapazio, mandinga), a country inside a phrase (anarcopunk, logar), a
+  misspelling (Azerbeijão), eye-dialect spellings (véio) and the misspellings an override makes former spellings
+  (pêras, coadopção).
 - `dewiktionary-pt.jsonl`: the same for German Wiktionary's Portuguese entries (German edition's schema): German
   meanings with Brasilien/Portugal labels and a register label, homographs with IPA, a Brazilian spelling's page
   (econômico), words English Wiktionary lacks (bica, saudade, with their forms table; petiscar, for the English fill), a form page and a German word.
