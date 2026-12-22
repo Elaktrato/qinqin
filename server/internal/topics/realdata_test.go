@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"slices"
 	"strconv"
+	"strings"
 	"testing"
 
 	"qinqin/internal/topics"
@@ -54,7 +55,7 @@ func levelList(t *testing.T, path string) (map[string][][2]string, []string) {
 
 // TestShippedFilesParse loads the embedded labels of every language that has them.
 func TestShippedFilesParse(t *testing.T) {
-	for _, language := range []string{"zh", "ja", "ru"} {
+	for _, language := range []string{"zh", "ja", "ru", "pt"} {
 		f, err := topics.Load(language)
 		if err != nil {
 			t.Fatalf("%s: %v", language, err)
@@ -128,5 +129,27 @@ func TestRussianLabels(t *testing.T) {
 	}
 	if got := f.TopicsFor("хлеб", "хлеб"); !slices.Contains(got, "food") {
 		t.Errorf("хлеб by form and reading: %v", got)
+	}
+}
+
+// TestPortugueseLabels: the Portuguese labels (#747) are keyed to pt-words entries (`<headword>|<part of speech>`, with
+// `|<n>` for a numbered homograph: the key the course fill passes to TopicsForKey), carry no reading (pt-levels names
+// none) and label whole words.
+func TestPortugueseLabels(t *testing.T) {
+	f, err := topics.Load("pt")
+	if err != nil || f == nil {
+		t.Fatalf("pt: %v %v", f, err)
+	}
+	key := regexp.MustCompile(`^[^|]+\|(noun|verb|adjective|adverb|pronoun|preposition|conjunction|determiner|article|numeral|interjection|contraction|phrase|particle)(\|[0-9]+)?$`)
+	for _, l := range f.Labels {
+		if !key.MatchString(l.Key) || l.Reading != "" || l.Sense != 0 || !strings.HasPrefix(l.Key, l.Form+"|") {
+			t.Fatalf("label %+v: want a pt-words key of its form, no reading and no sense", l)
+		}
+	}
+	if got := f.TopicsForKey("pão|noun"); !slices.Contains(got, "food") {
+		t.Errorf("pão: %v, want food among its topics", got)
+	}
+	if got := f.TopicsFor("autocarro", ""); !slices.Contains(got, "transport") {
+		t.Errorf("autocarro by form: %v, want transport", got)
 	}
 }

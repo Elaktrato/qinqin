@@ -6,7 +6,7 @@
 import type { Session } from '#lib/context/session.svelte.ts';
 import type { FeatureSwitch } from '#lib/features/switches.svelte.ts';
 import { flashcardAmounts } from '#lib/goals/amounts.ts';
-import { scheduleIndex, type ScheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import { loadStudyPlan, type PlanView } from '#lib/studyplan/load.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';

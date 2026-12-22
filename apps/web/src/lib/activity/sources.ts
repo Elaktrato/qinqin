@@ -57,7 +57,9 @@ export const DRILL_WORDS: Readonly<Record<string, { label: MessageKey; count: Me
 	'case-endings': {
 		label: 'activity.source.drill.caseEndings.label',
 		count: 'activity.source.drill.caseEndings.count'
-	}
+	},
+	plurals: { label: 'activity.source.drill.plurals.label', count: 'activity.source.drill.plurals.count' },
+	'verb-forms': { label: 'activity.source.drill.verbForms.label', count: 'activity.source.drill.verbForms.count' }
 };
 
 const WORDS: Readonly<Record<string, { label: MessageKey; count: MessageKey }>> = {

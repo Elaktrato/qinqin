@@ -25,8 +25,7 @@ import {
 	listBooks,
 	listSources,
 	searchSource,
-	setPosition,
-	uploadBook
+	setPosition
 } from './library';
 
 function jsonResponse(body: unknown, status = 200): Response {
@@ -97,31 +96,6 @@ describe('library client', () => {
 		const { url, init } = lastCall();
 		expect(url).toBe('/api/library/books/3');
 		expect(init.method).toBe('DELETE');
-	});
-
-	it('uploadBook sends FormData with file, workspace and language, without a JSON content type', async () => {
-		vi.mocked(fetch).mockResolvedValue(jsonResponse({ id: 1 }, 201));
-		const file = new File(['x'], 'b.epub', { type: 'application/epub+zip' });
-
-		await uploadBook(file, 7, 'ja');
-
-		const { url, init } = lastCall();
-		expect(url).toBe('/api/library/upload');
-		expect(init.method).toBe('POST');
-		expect(init.body).toBeInstanceOf(FormData);
-		const form = init.body as FormData;
-		expect((form.get('file') as File).name).toBe('b.epub');
-		expect(form.get('workspace')).toBe('7');
-		expect(form.get('language')).toBe('ja');
-		expect(new Headers(init.headers).get('content-type')).toBeNull();
-	});
-
-	it('uploadBook omits language when not given but always sends the workspace', async () => {
-		vi.mocked(fetch).mockResolvedValue(jsonResponse({ id: 1 }, 201));
-		await uploadBook(new File(['x'], 'b.epub'), 3);
-		const form = lastCall().init.body as FormData;
-		expect(form.has('language')).toBe(false);
-		expect(form.get('workspace')).toBe('3');
 	});
 
 	it('listSources GETs /api/library/sources', async () => {

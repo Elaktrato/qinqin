@@ -3,16 +3,14 @@
 // (addWords) for the chosen words. The page itself stays thin.
 
 import type { Session } from '#lib/context/session.svelte.ts';
+import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 import { loadEntryBases } from '#lib/api/entryBases.ts';
 import { listBooks } from '#lib/api/library.ts';
 import type { EntryBase } from '#lib/api/types.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
 import { addWords, type AddWordsResult } from '#lib/features/reader/wordActions.ts';
-import { contextForData } from '#lib/studycore/currentContext.ts';
-import { type KnownIndex, familiarity, knownIndex } from '#lib/studycore/known.ts';
-import { loadRawStudyData, loadStudyHistory } from '#lib/studycore/data.ts';
+import { type KnownIndex, familiarity } from '#lib/studycore/known.ts';
+import { loadRawStudyData } from '#lib/studycore/data.ts';
 import { pushStudy } from '#lib/studycore/commands/write.ts';
-import { activeWeights } from '#lib/studycore/readModel.ts';
 import type { Deck } from '#lib/studycore/types.ts';
 import type { LookupHistory, LookupState } from './lookups';
 import { loadHistory, loadLookupCfg } from './store';
@@ -29,14 +27,8 @@ export interface PageData {
 
 /** loadStates: the familiarity of every entry in the workspace (#68's predicate). */
 async function loadStates(session: Session, ws: number): Promise<{ decks: Deck[]; index: KnownIndex }> {
-	const data = await loadStudyHistory(session.study, ws, { force: true });
-	const schedules = scheduleIndex(
-		data.cards,
-		data.reviews,
-		activeWeights(data),
-		contextForData(session.zone, data, ws).clock
-	);
-	return { decks: data.decks, index: knownIndex(data.cards, (id) => schedules.get(id) ?? null, data.known) };
+	const { index, history } = await loadKnownIndex(session, ws, { force: true });
+	return { decks: history.decks, index };
 }
 
 /** Loads everything the lookup history page shows; a failed book list reads as none. */

@@ -4,7 +4,7 @@ European Portuguese words with their part of speech, gender, plural and feminine
 
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org); German Wiktionary contributors (https://de.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)
-- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (86972 bytes, sha256 9382490b9970db50d2121b7f9bc8ae5432ec1b4e8a63e54d70d8e23a1d3a2a9f)
-- German Wiktionary extract: https://kaikki.org/dewiktionary/Portugiesisch/ (5118 bytes, sha256 b71a4464b5396e7bd29306b42d92ffb694f7f091e4083d082235bcc17be25f6d)
-- 137 entries (BR 11, BR (a spelling) 11, PT 17, common 81, common (a spelling) 1, pre1990 (a spelling) 16); variety corrections from the teacher review: 19 (server/tools/portuguesepacks/variety-overrides.tsv)
+- English Wiktionary extract: https://kaikki.org/dictionary/Portuguese/ (90195 bytes, sha256 484c35c826d411b6212d8f5e454acf2bc4c7c5f2b4a9391192c82ac69e43a0c1)
+- German Wiktionary extract: https://kaikki.org/dewiktionary/Portugiesisch/ (5333 bytes, sha256 642778539b3f96d8c3b000beb1bbd1534571d47ba18a569218001fe03ea74a96)
+- 146 entries (BR 11, BR (a spelling) 11, PT 18, common 89, common (a spelling) 1, pre1990 (a spelling) 16); variety corrections from the teacher review: 19 (server/tools/portuguesepacks/variety-overrides.tsv)
 - Built by server/tools/portuguesepacks (docs/wiki/Data-and-licences.md).

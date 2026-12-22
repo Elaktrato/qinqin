@@ -96,6 +96,9 @@ func TestPortugueseWordPageProfile(t *testing.T) {
 	if pt.GenderAid != GenderGrammar {
 		t.Errorf("pt gender aid = %q, want %q", pt.GenderAid, GenderGrammar)
 	}
+	if !pt.WordCounts || !pt.Translation {
+		t.Errorf("pt reads whole words through pt-forms and pt-lemma and has translation exercises (#752): %+v", pt)
+	}
 	if !pt.IPA || de.IPA || ProfileOf("ru").IPA {
 		t.Errorf("ipa: pt %v, de %v", pt.IPA, de.IPA)
 	}

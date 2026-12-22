@@ -79,10 +79,24 @@ describe('the drill registry', () => {
 			'case-endings'
 		]);
 		expect(availableDrillIds('ru-RU', null)).toContain('case-endings');
-		for (const id of ['genders', 'aspect-pairs', 'case-endings']) {
-			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
-			expect(DRILL_LANGUAGES[id]('pt')).toBe(false);
-		}
+		for (const id of ['genders', 'aspect-pairs', 'case-endings']) expect(DRILL_LANGUAGES[id]('de')).toBe(false);
+		for (const id of ['aspect-pairs', 'case-endings']) expect(DRILL_LANGUAGES[id]('pt')).toBe(false);
 		expect(DRILL_LANGUAGES.articles('ru')).toBe(false);
+	});
+
+	it('offers Portuguese its gender, plural and verb-form drills by its profile (#746), and Russian and German none of the last two', () => {
+		expect(availableDrillIds('pt', null)).toEqual([
+			'translation',
+			'sentence-dictation',
+			'genders',
+			'plurals',
+			'verb-forms'
+		]);
+		expect(availableDrillIds('pt-BR', null)).toContain('verb-forms');
+		for (const id of ['plurals', 'verb-forms']) {
+			expect(DRILL_LANGUAGES[id]('ru')).toBe(false);
+			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
+		}
+		expect(DRILL_LANGUAGES.articles('pt')).toBe(false);
 	});
 });

@@ -4,7 +4,7 @@
 import { t } from '#lib/i18n/index.ts';
 import { formatNumber } from '#lib/i18n/format.ts';
 import { LESSON_RUN_XP, dailyStreak, levelProgress, xpByKind, xpFromReviews } from '#lib/studycore/exp.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { shortGloss } from '#lib/features/courses/flow.ts';
 import { gradeSplit, minutesOf, nextDue, troubleCards, type TroubleRow } from './doneSummary';
 import { longInterval } from './intervalText';

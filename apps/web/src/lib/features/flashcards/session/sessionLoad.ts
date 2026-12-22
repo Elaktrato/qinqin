@@ -5,7 +5,7 @@ import { UserError } from '#lib/api/userError.ts';
 import { t } from '#lib/i18n/index.ts';
 import { getSchemeEntries, getSchemes } from '#lib/api/schemes.ts';
 import type { EntryBase } from '#lib/api/types.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import {
 	deckSessionPlan,
 	fromCard,

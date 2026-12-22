@@ -13,7 +13,7 @@ import { cardScore } from '#lib/studycore/mastery.ts';
 import type { StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { WORD_STATES, type WordState } from '#lib/stats/wordStates.ts';
 import { wordStage } from '#lib/stages/stages.ts';
-import type { ScheduleIndex } from './deckStats';
+import type { ScheduleIndex } from '#lib/studycore/scheduler.ts';
 
 export interface DeckRow {
 	entryId: number;

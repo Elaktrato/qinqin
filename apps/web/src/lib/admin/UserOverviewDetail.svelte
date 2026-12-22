@@ -5,10 +5,10 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getUserOverviewDetail, type OverviewDetail } from '#lib/api/overview.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatDate, formatDateTime } from '#lib/i18n/format.ts';
+	import { formatDate, formatDateTime, formatBytes } from '#lib/i18n/format.ts';
 	import { adminUserHref } from './sections';
 	import { Sheet } from '#lib/ui/index.ts';
-	import { formatSize } from './storageView';
+
 	import { chartBars, reviewsLine, sinceLabel, twoStepLabel } from './overviewView';
 
 	let { id, onclose }: { id: number; onclose: () => void } = $props();
@@ -62,7 +62,7 @@
 			<li>
 				{u.storageBytes === null
 					? t('admin.overview.storageUnknown')
-					: t('admin.overview.storage', { size: formatSize(u.storageBytes) })}
+					: t('admin.overview.storage', { size: formatBytes(u.storageBytes) })}
 			</li>
 			<li>
 				{u.groups.length > 0

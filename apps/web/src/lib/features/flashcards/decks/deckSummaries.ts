@@ -5,7 +5,8 @@ import { GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { enabledKinds, type DeckSettings } from '#lib/studycore/deckSettings.ts';
 import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import { deckNumbers, type DeckNumbers, type ScheduleIndex } from './deckStats';
+import { deckNumbers, type DeckNumbers } from './deckStats';
+import { type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 
 export interface DeckSummary {
 	id: string;

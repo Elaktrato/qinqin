@@ -23,11 +23,22 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Servers upgraded from v0.12.x or earlier** lack the bundled pitch pack `wiktionary-pitch` (new in v0.13.0) until
   `qinqin seed` runs once (`docker compose exec qinqin qinqin seed`); Server admin → Health names it. **Run seed** on
   the Updates page refreshes installed packs only.
+- **Russian needs its data packs (#705).** The Russian course, grammar lessons, theme decks, Starter words, Cyrillic
+  trainer and fonts come with the server, but the words they use (`ru-words` and its meaning packs), the form index
+  the Reader looks words up through (`ru-forms`), the frequency list and levels behind the ready-made decks and the
+  example sentences are remote packs. They arrive with `make data` and the image once their zips are published on a
+  `data-*` pre-release and pinned; until then a Russian workspace has its letters and grammar but no words
+  ([Data and licences › Russian](https://github.com/Elaktrato/qinqin/wiki/Data-and-licences#russian)).
 - **Yomitan dictionaries imported before this release** count as English (their meaning language was not kept);
   re-import one whose meanings are in another language to get its meaning language.
 
 ## Changed
 
+- **Russian from the alphabet (#705, #729).** A Russian workspace now goes the whole way: learn the letters in
+  Scripts, follow the course from "Before the words" to about B1, read with stress marks and inflected-word lookups in
+  the Reader, and study the words in decks, with English or German meanings.
+  [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-russian-from-the-alphabet)
+  walks through it; the entries below say what each part does. An end-to-end test now goes through this path.
 - **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
   words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
   (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the
@@ -71,6 +82,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
   Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
   the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
+- **More and better first meanings in the Portuguese meaning packs (#742, #736).** About 2,400 more Portuguese words
+  have German meanings (*mesa* Tisch, *filha* Tochter, *pé* Fuß, *família* Familie, *metro* U-Bahn), and words whose
+  main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
+  A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
+  dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -101,6 +117,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Portuguese typed answers know more words apart (#812).** The `pt-frequency` list now counts a word the subtitles
+  wrote without its accents (*numero*, *policia*) for the word it is (*número*, *polícia*), not for a rare verb spelled
+  so. With that pack installed, a typed answer that drops the accents and lands on a form of another frequent word
+  (*pratica* for *prática*, *copia* for *cópia*) is marked wrong, as the curated pairs were; a slip that makes no
+  frequent word stays a slip with a correction. European Portuguese teachers checked the borderline pairs.
 - **The Portuguese word page and cards (#745).** A Portuguese noun shows its gender in its colour (with **Gender
   colours** on) and its plural, an adjective its feminine and plurals; cards mark a noun m, f or m/f. Brazilian words
   and spellings and spellings from before 1990 are labelled, with the word of Portugal as a link, and meanings used
@@ -111,7 +132,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Estimated German level decks.** A German workspace now has four level decks under Ready-made decks, "≈ A1" to
   "≈ B2" (697, 845, 1,402 and 2,015 words), from the bundled `de-levels` pack, "German levels, estimated (not official
   Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
-  placed the 8,000 most frequent German words and reviewed each level, not yet a person.
+  placed the 8,000 most frequent German words and reviewed each level, not yet a person. The German course fills its
+  units from them.
+- **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
+  about B2, explained in Croatian (English in an English interface). It starts with "Before the words" (Prije riječi):
+  spelling, long and short vowels, ä ö ü, ei and ie, the two kinds of ch, stress, words that differ in Austria and
+  Switzerland, du and Sie, numbers and the clock, with listening checks such as schon or schön. Then come ≈ A1, ≈ A2,
+  ≈ B1 and ≈ B2, filled from `de-levels` by theme, with every German grammar lesson in Croatian and, in ≈ A1 and ≈ A2,
+  a short reading text with Croatian and English translations. Written by AI and reviewed by AI agents acting as
+  Croatian and German teachers of German and a Croatian copy editor, not yet by a person.
+- **Topics for German words.** The server knows the themes of the 2,944 German words of ≈ A1 to ≈ B1, so the German
+  course fills its units by theme. Suggested by AI and reviewed by AI agents acting as teachers, not yet by a person.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
@@ -123,7 +154,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   forms of address, and false friends for English speakers (*constipação*, *puxar*, *pretender*) and for German
   speakers (*ginásio*, *marmelada*, *concurso*). The lists, and the meanings their words show (the sense used in
   Portugal first, Brazilian senses labelled), were reviewed by agents acting as native European Portuguese teachers and
-  native German and English speakers, not yet by a person.
+  native German and English speakers, not yet by a person. Their words' data was corrected after that review: German
+  meanings for every deck word that showed English (*olá* hallo, *bica* Espresso, *travão* Bremse, *ônibus*
+  "(Brasilien) Bus — in Portugal autocarro") and for *martelo* (Hammer), *melhorar* (verbessern) and *depois de*
+  (nach), the genders of *duche* and *mapa* (masculine) and of about 90 more nouns (*wok* and *cookie* masculine), no
+  more masculine forms or the label "metaphonic" listed as plurals (*filha*, *avó*, *desporto*), the Portugal IPA of
+  *dezassete*, *camião*, *amanhã* and *equipa*, and German meaning lists the reviewers corrected (*esposa* Ehefrau,
+  Gattin; *comum* without "platt"); a German word's other senses stay meanings of their own (*apagar*: löschen a fire,
+  a light, data).
 
 - **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
   Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose
@@ -139,8 +177,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
   Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
   pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
-  no examples yet, and a sentence that uses one is shown under none of its words. The sentences are reviewed by agents acting as native European Portuguese teachers before the
-  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
+  most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
+  (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
+  the wrong word are left out. Administrators: the packs become available once their zips are pinned (`make
   data`); maintainers: the `portuguese-packs` workflow builds them.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
@@ -164,6 +204,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for European Portuguese (#748).** A Portuguese workspace now gets Starter mode and its offer on Home:
+  151 common words of Portugal with pictures (autocarro, comboio, telemóvel, pequeno-almoço; never the Brazilian
+  word). Each card shows the picture and the word with its article (o gato, a casa, os óculos) first, then the word
+  with the picture as a hint, then the normal card; the back shows the meaning of your English or German Portuguese
+  dictionary and the IPA. The words, articles, English and German glosses and pictures were reviewed by agents acting
+  as native European Portuguese teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs, which now also map these Portuguese words. The Portuguese dictionary now marks óculos and calças as
+  plural-only and bebé as masculine, as Portugal uses them.
 - **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
   words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
   places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
@@ -178,6 +226,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   ё included. Practice offers the translation exercises in Russian; the corrections, model translations and stories
   show stress drawn from the dictionaries, never the AI's own. German books now get Words tab counts and word
   highlighting too.
+- **Portuguese in the Reader, translation exercises and stories (#752).** A Portuguese workspace's library opens:
+  import texts, web pages and epubs, Project Gutenberg's Portuguese works (marked "Older spelling"), RTP Notícias as a
+  suggested news feed, and a story from your words. With `pt-forms` and `pt-lemma` installed, the Words tab counts the
+  words you know by dictionary form (falámos counts as falar, chama-se as chamar), word highlighting works, and the
+  browser add-on looks up Portuguese words whole. A word written as before the spelling reforms, common in older
+  books, is looked up as today's (pharmacia is farmácia, elle ele, acção ação). A verb with se joined to it shows its reflexive
+  meanings first (chama-se: "to be called"). Practice offers the translation exercises in Portuguese, and every AI
+  feature of a Portuguese workspace is asked for European Portuguese.
+- **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
+  endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -194,6 +253,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
   Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
   whole-word lookups; Chinese and Japanese are unchanged.
+- **German separable verbs and missing basic words.** In the reader and the add-on, a German verb split in a sentence
+  is found from either part: in "Er steht um sieben auf" both *steht* and *auf* show *aufstehen* first (labelled
+  separable verb). The German–Croatian dictionary gains basic nouns it lacked because the frequency list writes every
+  word in lower case (*Abendessen*, *Klasse*, *T-Shirt*, *Fest*, *Recht*, *Schnupfen*, *S-Bahn* and about 530 more,
+  with AI-written Croatian meanings), 58 of them with an estimated level (≈ A1 *Abendessen*, *Klasse*, *T-Shirt*).
+  Slang and rude meanings in it now carry a Croatian note (*žargon*, *vulgarno*, *pogrdno*), so *schwul* in the sense
+  "uncool" and *geil* are marked; the new packs need the next German data release.
 - **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds (DW's Top-Thema
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
@@ -239,6 +305,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
+- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,659 Portuguese words: every
+  word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
+  theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
+  person; the Sources page credits English Wiktionary for them.
 - **Grammar lessons in one explanation language per workspace** (#766). When a language's grammar comes explained in
   more than one language (Russian and Portuguese, in English and in German), the Grammar page shows each lesson once,
   in the workspace's language: its meaning language at first, and any other from the new "Explanations in" choice at
@@ -295,6 +365,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   from a list of 100 common pairs) and **Case endings** (put a noun into a short sentence such as Э́то для ___. by
   choosing its form). Their pairs and sentences were reviewed by agents acting as native Russian teachers, not yet by a
   person.
+- **Portuguese drills (#746).** Practice has three drills for European Portuguese, built from the words you study:
+  **Noun gender** (o or a), **Plurals** (nouns in -ão, -l and -m: o cão → os cães, o papel → os papéis, o homem → os
+  homens) and **Verb forms** (the present, preterite and imperfect for eu, tu, ele, nós and eles). Their word lists and
+  person cues were reviewed by agents acting as native European Portuguese teachers, not yet by a person.
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the
@@ -618,6 +692,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   with a squashed lotus in some browsers; they spread over the row again.
 - **The Study all switches no longer flicker in a level session.** Each switch read the level again, and while it
   loaded every card type showed for a moment; the level is now read only when it changes.
+- **File sizes read the same everywhere.** The app showed sizes three ways (KB counted in 1,024s in Settings → App,
+  KiB on the Your data page, kB in Server admin). Every size now uses decimal units in your interface language's
+  number format (`1.5 kB`, `136 MB`, German `1,5 kB`), with one decimal under 10 and whole units above.
 - **Accessibility.** The grade buttons are named by what they show ("Good 10m"), so voice control finds them by
   what you see; screen readers still hear the next review and the key after it. The Settings and admin screens'
   headings follow the page outline (no level skipped), the Sources tables and the conversation partner's topic ideas

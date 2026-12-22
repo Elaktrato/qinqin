@@ -77,4 +77,7 @@ a `pt-words` key; every meaning line applies to the build it was written against
 - Cards have no note of their own (ruling R17.4): a false friend is taught by the meaning on the back.
 - Outside this pack (sent to the owner as follow-ups): the genders of duche and mapa, the IPA of dezassete, camião,
   amanhã and equipa, odd plural fields (filha, avó), words with no German meaning (the card shows English), and
-  repeated German senses (conta, esposa, receção).
+  repeated German senses (conta, esposa, receção). Fixed at their source after the merge
+  (`server/tools/portuguesepacks/REVIEW.md`, "The decks' word data"); after the teachers' round on that fix (#860) every
+  deck word has a German meaning (the café, dishes, forms of address and false friends hand-added in the readers'
+  wording).

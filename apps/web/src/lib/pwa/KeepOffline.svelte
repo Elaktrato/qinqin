@@ -6,11 +6,12 @@
 	// ruling 3). Hidden where the browser has no IndexedDB or the catalogue does not list the dictionary (the person
 	// may not see it).
 	import { onMount } from 'svelte';
+	import { formatBytes } from '#lib/i18n/format.ts';
 	import { t } from '#lib/i18n/index.ts';
 	import { useApp, useSession } from '#lib/context/context.ts';
 	import { dictionaryKey } from '#lib/offline/offline.svelte.ts';
 	import { Button, SwitchRow } from '#lib/ui/index.ts';
-	import { formatApproxBytes, formatBytes } from './install';
+
 	import { keepView } from './keepOfflineView';
 
 	let { id, label }: { id: number; label?: string } = $props();
@@ -43,7 +44,7 @@
 		onchange={toggle}
 	/>
 	{#if view.low && offline.free !== null}
-		<p class="low">{t('pwa.dictionaries.lowSpace', { free: formatApproxBytes(offline.free) })}</p>
+		<p class="low">{t('pwa.dictionaries.lowSpace', { free: formatBytes(offline.free) })}</p>
 	{/if}
 	{#if view.update !== null}
 		<p class="update">

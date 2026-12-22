@@ -81,6 +81,60 @@ the lemma ranking this round could not see. Before the pack is pinned, that list
 that reaches it through a lemma the forms did not show, Brazilian words `pt-words` does not mark, and the stoplist and
 spellings lines that matched nothing.
 
+## Builder fix (2026-12-22): the decontaminated count (#812, plan P5a.8)
+
+The P3 adjudicator asked for counts that leave out the forms that are another word written without its accents:
+subtitles write *numero* and *historia* for *número* and *história*, and the old count gave them to the rare verbs
+*numerar* and *historiar*, which then ranked among the 5,000 words whose forms block a typed answer. `unaccented.go`
+now counts such a form for the accented word when the form is rarer than the accented one, is no headword of its words
+(but a spelling from before 1990), and none of its words has a twentieth of the accented form's count as evidence of
+its own. The report lists every move ("forms counted for the word they are written without its accents").
+
+**Result** on the local build (pt-words of the round-2 deck fix, pinned list): 293 forms move (policia 9,548 →
+polícia, sitio → sítio, familia → família, numero 1,488 → número, historia 1,236 → história …). Eleven words leave the
+top 5,000: policiar (1,259 → 15,424), sitiar (2,086 → 14,416), noticiar (2,738 → 11,506), gloriar (2,955 → 25,322),
+ultimar (3,145 → 20,745), fossar (3,347 → 29,153), seriar (3,977 → 19,408), vitimar (4,196 → 13,129), vero (4,340 →
+16,683), to (4,413 → 17,696), numerar (4,512 → 11,602); musicar, politicar, obviar, amanhar, aguar, principiar,
+maquinar and magnificar fall from 5,000–8,000 to past 15,000. praticar (1,793), fabricar (3,149), criticar (3,423) and
+copiar keep their ranks. The Top 500 changes by one word (sítio in, magoar out).
+
+## Round 6 (2026-12-22): the blocking pairs ranked 2,000–8,000 (#812)
+
+With `pt-frequency` in `api.OthersFrequencyPacks`, a form of another word among the 5,000 most frequent blocks a typed
+answer. Before it does, two teachers (pt-teacher-1, Lisbon, PLE; pt-teacher-2, Porto) read the 128 pairs whose lemma
+ranks 2,000 to 8,000 on the decontaminated build: a card's answer, the form a learner might type for it, and that
+form's word. Each pair is *block* (another word: wrong) or *slip* (right with a correction).
+`server/internal/lemmaforms/reviewed-pt.tsv` takes their verdicts; a verdict stands over the 5,000 cut. The prompts
+are kept beside the worktree (`review-812/prompts/`, not committed).
+
+The teachers agreed on 110 pairs and split on 18. An adjudicator (head of a PLE department, Lisbon; same panel) took
+every agreed verdict and judged the splits: a typed form that is a real, common form of a different everyday word
+blocks (citará of citar, destroçar, fluído of fluir, mascara of mascarar, providencia, hospede, peca, matricula,
+distancia); a form only the first person singular has (anuncio, circulo, fotografo, deposito, acumulo, edito) or a
+form of a rare word (res and rês for rés) slips. Both teachers kept eu calculo and eu critico blocking.
+
+**Result**: 53 block, 75 slip (`server/internal/lemmaforms/reviewed-pt.tsv`, one line a pair, the reason in its note).
+Of the 77 pairs within the 5,000, 38 now slip (até/ate, vário/vario, médico/medico, hábito/habito, silêncio/silencio
+…) and 39 block; of the 51 beyond it, 14 now block (mama, seda, pasto, gala, troça, troçar, troço, vós for the common
+word the row names or misses; peca, tender, patina, matricula, distancia, mascara as common forms).
+
+- **Rows the teachers found wrong** (the form index or the dictionary, not this list): sua is above all the
+  possessive, not suar; gala, pia, seda, pasto, mama, saque and troço are common nouns the row did not show (the pair
+  blocks for the noun); aça is no form of aço; rés is the plural of ré, not of réu; vós is the pronoun, not the
+  plural of vó; remedio is no standard form of remediar (remedeio); SOs is a Brazilian acronym plural. galar (2,717)
+  and mainar (6,214) rank implausibly high.
+- **First meanings that mislead** (dictionary, P8): cálculo (calculation), citar (to quote), circular, auxiliar and
+  titular (the verb, not the adjective), vilão (villain), assédio (harassment), roçar (to brush, graze), cocó (pt-PT:
+  poo, childish).
+- **Cards that should not be cards** (Brazilian, obsolete or nonsense): atá, furô, balanco, colorê; Brazilian
+  spellings consomê, saquê, cômpito, tônica, câmpus, tênder, bufê, piá, sedã, ará.
+- **Rules the summaries point to (not built here)**: (1) a spelling variant of the same word never blocks (câmpus for
+  campus, tónica, führer); the list makes these three slips, but the form index cannot tell a variant from another
+  word written alike (trocar/troçar, calcar/calçar must block), so a general rule needs the dictionary's variety
+  marks. (2) A form only the first person singular has slips by default; the teachers kept calculo and critico
+  blocking, and the pairs ranked under 2,000 (which block unread) were not reviewed, so a default from the form's
+  tags would change unreviewed pairs. Both are follow-ups, to be read by the teachers on the pairs under 2,000.
+
 # pt-levels: level placements (P5b, #743)
 
 `pt-levels` is **Portuguese levels, estimated (not official Camões levels)**: four level decks, "≈ A1" to "≈ B2"
@@ -152,6 +206,83 @@ senses) and kept ruim `-` (in pt-PT it is marked, "wicked"; its subtitle frequen
 **Result** (`levels-placements.tsv`): 1,976 lines: A1 505, A2 765, B2 10, `-` 696 (526 names, 46 old spellings, 42
 English, 22 Brazilian, 19 abbreviations, 11 misspellings, 10 interjections, 8 subtitle-credit words, 7 strong
 obscenities and slurs, and a few others).
+
+## Builder fix (2026-12-22): forms, false lemmas and names in ≈ B1 (plan P5b.8)
+
+Two reviewer sets and the course's skip list (PR #848, 241 ≈ B1 words) found the ≈ B1 frequency fill full of inflected
+forms (é, estou, vamos, passa), rare verbs that took the count of common words (aquelar, quartar, humanar, soldar,
+secretar, ratar, inteirar, bolar), feminine nouns (velha, clara), English names filed as nouns (jack, henry, paul,
+nick), an obsolete form (far) and the letter *a*. The build now counts a form toward its real word
+(`formentries.go`, `evidence.go`, ruling P5b.8), keeps a stoplisted name's lower-case form out, and passes rude words
+over in the fill. Entries the counts cannot tell from real nouns (essa the catafalque, olha the stew, preciso the
+adjective, quero, era, boa, chega …) are key lines in `stoplist.tsv`, marked as the builder's. On the local build of
+develop's packs: ≈ A1 502, ≈ A2 762, ≈ B1 1,300, ≈ B2 2,000 (sizes unchanged); 149 ≈ B1 words changed; of the 241 skip
+words, 137 left the level decks (104 stay: the genre words the round-2 teachers kept as real B1 vocabulary, the
+contractions, garoto/garota, curtir, chance, and phrases such as chamo-me). Round 4 below read the changed rows
+and a sample of the new ≈ B1.
+
+Left for other items: `melhor`, `pior` and `vários` are no `pt-words` headword (melhor and pior are only forms of bom
+and mau there, vários of vário), so their A1/A2 lines match nothing; *em frente*, *grelhado* and *calções* likewise.
+The server's level import takes a form's first `pt-words` entry, which for *a* is the letter (P2's entry order).
+
+## Round 4 (2026-12-22): ≈ B1 after the forms fix
+
+Both teachers read the 149 words that left ≈ B1 and the 149 that entered, the builder's 37 stoplist lines, the 104
+course skip-list words still in ≈ B1, a random sample of 150 unchanged ≈ B1 words, and three questions (rude words,
+feminine nouns, melhor/pior/vários). The adjudicator ruled 135 rows: 123 APPLY, 9 REJECT, 3 FOLLOW-UP; six were
+blocking (ama, mate, mora, fala, puto, irar), and all six are applied.
+
+- **Kept out** (`-`, 33): forms and inflected contractions (feito, quantos, santa, gira, vário, daquelas, daqueles,
+  dessas, desses, destas, destes, duma, noutra), clitic phrases (amo-te, chamo-me), rare or archaic verbs whose rank
+  was a common word's count (finar, policiar, irar, minar, papar, sarar, danar, ripar), Brazilian-led cards (puto,
+  garoto, garota, curtir, mate, mama, super), and áfrico, sós, surpreendido. puto stays out until its card leads
+  with the pt-PT "kid".
+- **To ≈ B2** (34): the genre words the course skips (vampiro, feitiço, dragão, nave, maldição, senador, federal,
+  policial, meritíssimo …), chance, somente, quão, necessitar, mano (informal), sacana and imbecil (rude/informal),
+  prostituta (society), solo and chama (nature).
+- **Placed**: pais A2 (family; the card must lead with "parents"), grave and empregada B1; melhor and pior from A1 to
+  A2 beside vários (comparing, quantities). giro stays A1.
+- **Stoplist**: the builder's 37 lines confirmed (ás reason corrected: the count is misspelt *às*); added ama|noun,
+  mate (every entry), mora|noun, chama|noun, fala (every entry: the Brazilian greeting's entry had taken the row, so
+  fala|noun alone matched nothing), vazia|noun.
+- **Rejected** (stay in ≈ B1): velhote, assassinato, coronel, major, sargento, tenente, dum, noutro, suar; cabra and
+  maldito stay too (cabra leads with "goat").
+- **Builder changes** (red first, `formentries_test.go`): an inflected contraction counts for its masculine singular
+  (daquelas for daquele; da, na, pela, dela take no row of their own, as os); a hyphenated entry that pt-lemma's
+  clitic rules read as a verb with clitic pronouns counts for the verb (amo-te, chamo-me, ajudá-lo, chamar-se); the
+  personal infinitive's -es and -em forms (ires, irem; teres) count for their verb (irar's rank was ir's personal
+  infinitive, not irá); `spellings.tsv` leads grave and graves to the adjective (the counts cannot tell it from
+  gravar's subjunctive); a word whose card leads with a vulgar sense (puto, "(Brazil, vulgar) furious") is never
+  filled.
+- **Follow-ups (not this pack's)**: melhor, pior and vários have no pt-words entry (English Wiktionary files them as
+  forms of bom, mau and vário, and portuguesepacks makes no entry of a form page), so their A2 lines match nothing
+  until the dictionary gives them entries; preciso (lead with "necessary") and graças ("thanks", *graças a*) get B1
+  lines once their senses lead so; risco should lead with "risk"; giro to B1 once the pt-PT adjective leads;
+  empregada's card leads with "female equivalent of empregado"; escalar, branca and pais need their pt-PT sense first.
+
+**Result** on the local build (develop's packs): ≈ A1 502, ≈ A2 763, ≈ B1 1,300, ≈ B2 2,000; 69 words left ≈ B1 and
+69 entered (67 by frequency from the top of ≈ B2, grave and empregada by placement). **Round 5** (both teachers, the 69
+entrants only) follows.
+
+## Round 5 (2026-12-22): the round-4 entrants
+
+Two teachers read the 69 words that entered ≈ B1 in round 4. Both agreed on every blocking row; the orchestrator,
+acting as adjudicator, applied every change both proposed, and a change only one proposed when it moves a word to
+≈ B2 or keeps out a word whose card misleads or is rude.
+
+- **Kept out** (`-`, blocking, both teachers): adivinha (the count is adivinhar's "adivinha!", the card teaches the
+  noun "riddle", as ama, mate and mora in round 4), tecido (the card leads with "woven", tecer's participle, not the
+  noun "fabric; tissue"), travar (the card leads with a carpentry sense, "to join pieces of wood", not "to brake",
+  "to wage"). Each may come back once its card leads with the everyday sense.
+- **To ≈ B2** (film-inflated words and insults): desgraçado and besta (rude/informal: in speech both are insults),
+  algemar, lorde, conde, curvar (both teachers); cerebral (teacher 2 only: medical-drama count, relational gloss).
+- **Left, gloss notes for the cards (dictionary, P8)**: enfim should lead with the discourse marker "anyway, in
+  short" (both); procedimento with "procedure" (both); cobertura with topping, coverage, insurance cover (teacher 2);
+  empregada with *empregada de mesa*, *empregada (doméstica)*, employee (teacher 2; round 4's follow-up).
+
+**Result** on the local build: ≈ A1 502, ≈ A2 763, ≈ B1 1,300, ≈ B2 2,000 (unchanged); the 10 words that left ≈ B1
+were replaced by the next 10 by frequency from the top of ≈ B2: tranquilo, multidão, endereço, feia, decente,
+tradição, camarada, despedido, viciado, valioso. They have not been read by the teachers.
 
 ## To check at pin time (round 4, owner check)
 

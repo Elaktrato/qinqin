@@ -45,3 +45,33 @@ The top bar (on a phone, the bottom bar or the side menu) leads to the five plac
 4. Optional: check your time zone under Settings → Study, so that "today" matches your day ([Settings tour](Settings-tour#study)).
 5. Optional: pick your colours under Settings → Appearance and layout ([Appearance and themes](Appearance-and-themes)) and your interface language (English, German, Spanish, Croatian, Japanese or Simplified Chinese) under Settings → Account → Language (**Interface language**); a workspace can have its own ([Workspaces and languages](Workspaces-and-languages#creating-renaming-deleting)).
 6. Optional: add an authenticator app for two-step sign-in ([Accounts and sign-in](Accounts-and-sign-in)).
+
+## Learning Russian from the alphabet
+
+Russian has its meanings in English or German, and everything below works with either. A first path through it:
+
+1. **Make the workspace.** Pick Russian in Setup (offered once the server has a Russian dictionary), or under
+   Settings → Workspaces → **New workspace**. Its emblem in the top bar is the letter Я, and its meanings come from
+   the Russian dictionaries your server has, in your interface language first ([Workspaces and languages](Workspaces-and-languages#language-specific-features)).
+2. **Learn the letters.** **Scripts** teaches the Cyrillic alphabet: the chart, short reading rules (stress, unstressed
+   о, ё, hard and soft consonants) and rounds of Recognise, Recall, Read, Italic and Type ([Scripts](Scripts-trainer)).
+3. **Follow the course.** **Courses** opens the Russian course with its start section "Before the words": the letters
+   in five groups, each with a Script lesson that sends you to the trainer, then stress and reading rules; then units
+   from ≈ A1 to ≈ B1 whose word lessons put their words into the course's deck. **Already know some? Find your place**
+   skips what you know ([Courses](Courses)).
+4. **Read.** Import a text, an epub or a Project Gutenberg book into the [Reader](Reader). Russian is drawn with a
+   stress mark over each word's stressed vowel (Display → Stress marks), and pointing at an inflected word opens its
+   dictionary form with the form named (книгами: кни́га, instrumental plural); **Deck** adds it to a deck of your choice.
+5. **Study.** **Study this deck** on a deck's page, or **Study all**, goes through your cards; a card shows a noun's
+   gender or a verb's aspect as a small mark, and a typed answer takes е for ё and never needs the stress
+   ([Flashcards: study sessions](Flashcards-study-sessions)). Decks → Ready-made decks adds the Top 500/1000/2000
+   words, the A1–C2 level decks and eight theme decks in one click, and **Starter mode** begins with 150 picturable
+   words ([Decks](Flashcards-decks-limits-vacation)). Practice adds gender, aspect-pair and case-ending drills
+   ([Practice and drills](Practice-and-drills#russian-grammar-drills)).
+
+The course, the grammar lessons, the theme decks, the Starter words and the trainer come with the server; the words
+they use, the form index the Reader looks words up through, the frequency list and levels behind the ready-made decks
+and the example sentences are data packs an administrator installs ([Data and licences](Data-and-licences#russian)).
+Without them a Russian workspace has the letters, the course's notes and the grammar lessons, but no words to look up
+or study. The Russian content written for qinqin was reviewed by agents acting as native Russian teachers, not yet by
+a person.

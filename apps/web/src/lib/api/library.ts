@@ -168,20 +168,6 @@ export function deleteHighlight(bookId: number, id: number): Promise<void> {
 	);
 }
 
-/**
- * uploadBook uploads an epub into a workspace's library (multipart field
- * `file`, form field `workspace`). `language` is only used by the server
- * when the epub does not declare one; a book in another language than the
- * workspace's is refused (422).
- */
-export function uploadBook(file: File, workspaceId: number, language?: string): Promise<Book> {
-	const form = new FormData();
-	form.append('file', file);
-	form.append('workspace', String(workspaceId));
-	if (language) form.append('language', language);
-	return api<Book, 'POST /api/library/upload'>('/api/library/upload', { method: 'POST', body: form });
-}
-
 /** ImportKind is how a text comes in (docs/contracts/library/import.json `kinds`). */
 export type ImportKind = 'paste' | 'file' | 'url' | 'pdf';
 

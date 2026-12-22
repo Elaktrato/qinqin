@@ -1,5 +1,13 @@
 # Review record: German interface catalogue (de, #144)
 
+## Starter-Wörter: europäisches Portugiesisch (2026-12-22, #748)
+1 changed key (`sources.core.starterWords`: European Portuguese added to the languages of the Starter words and to the
+teachers who reviewed them), read by one native-German reviewer agent (an editor of interface texts) against the
+English and the glossary. **Agent review only; no person has reviewed this string.** No blocking points.
+- OK: „europäisches Portugiesisch“ (as in `settings.audio.voiceBrazilianOnly`), „Starter-Wörter“ / „Starter-Modus“
+  (glossary), „jeweils … für“ for "for each of".
+- Not applied: shortening the second list of languages (the English names all four twice).
+
 ## Russische Übungen: Genus, Aspektpaare, Kasusendungen (2026-12-21, #722)
 23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of Üben;
 `activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
@@ -57,6 +65,13 @@ high`, no tools). **Agent reviews only; no person has reviewed this string.** OK
 for group slurs (Neger, Zigeuner), an adjective like the other chips; „rassistisch“ (too narrow), „herabsetzend“ (=
 abwertend), „Beleidigung“ (a noun, any insult) and „Schimpfwort für eine Gruppe“ (too long) set aside. Both: the chip
 must not break inside the word (it does not: chips cut with an ellipsis and the button's text wraps between words).
+
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
+languages now „Chinesisch, Japanisch, Russisch und europäisches Portugiesisch“, the sources „CC-CEDICT, JMdict,
+OpenRussian und dem englischen Wiktionary“. Read by two native-German reviewer agents (`claude -p --effort high`, no
+tools) with the English before and after. **Agent reviews only; no person has reviewed this string.** Both: OK as
+drafted.
 
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under „qinqin topic labels“ on the Sources page): the teachers'
@@ -2130,3 +2145,15 @@ reviewed these strings.** Applied, from both:
   uses it; it does (14 strings), so „brasilianische Schreibung“, „andere Schreibung“ stay.
 - OK from both: the rest („IPA auf Karten“, „Mit der Antwort“, „Nie“, „Brasilien“, „in Portugal: …“, „heute: …“,
   „Plural …“, „feminin …“, „{pronoun} zeigen/ausblenden“, the two other slip notes).
+
+## Portuguese grammar drills (2026-12-22, #746)
+20 new keys (`practice.genders.askArticle`/`descriptionPt`, `practice.plurals.*`, `practice.verbForms.*`,
+`activity.source.drill.plurals.*`/`verbForms.*`, `sources.credit.ptGrammarDrills`), read by two reviewer agents (A,
+B) with the phone screens. **Agent reviews only; no person has reviewed these strings.** Applied, from both:
+- `practice.genders.askArticle` „Welchen Artikel hat dieses Nomen?“ (as `practice.genders.ask`; „es“ pointed nowhere).
+- `practice.plurals.description` „Der Plural der portugiesischen Nomen auf -ão, -l oder -m, die du lernst.“
+- Not applied: B proposed „Perfekt (pretérito perfeito)“, the name German grammars of Portuguese use. A and both
+  Portuguese teacher agents keep „Präteritum“ (the German Perfekt is a compound tense; Portugal's perfeito composto
+  means something else); the Portuguese name in brackets tells the two past tenses apart.
+- OK from both: the rest („Pluralformen“, „Verbformen“, „Präsens (presente)“, „Imperfekt (pretérito imperfeito)“, the
+  counts, the credit).

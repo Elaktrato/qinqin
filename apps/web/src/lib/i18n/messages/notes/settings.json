@@ -87,7 +87,7 @@
 	"settings.audio.ai.privacy": "{provider} is the provider's name, e.g. \"OpenAI\" or \"Google Gemini\".",
 	"settings.audio.ai.speedValue": "A playback speed in the speed menu; {speed} is a number such as 0.75 or 1.25.",
 	"settings.audio.ai.storage": "200 MB is the fixed per-user cache size (owner decision); keep the number.",
-	"settings.audio.ai.usage": "{used} and {cap} are numbers of megabytes formatted for the locale, e.g. \"3.2\" and \"200\". The figure covers the learner's AI audio in every workspace (the account), not only the current workspace.",
+	"settings.audio.ai.usage": "{used} and {cap} are sizes with their unit, formatted for the locale, e.g. \"3.2 MB\" and \"200 MB\". The figure covers the learner's AI audio in every workspace (the account), not only the current workspace.",
 	"settings.audio.natural.credit": "Credit line under the natural voice: {attribution} is the pack's credit as the server states it (English, e.g. \"Kokoro-82M v1.1-zh by hexgrad (ONNX: onnx-community); Chinese data by LongMaoData\"), {licence} its licence identifier (e.g. Apache-2.0). \"As stated\": the app never says a licence was checked.",
 	"settings.audio.natural.female": "Natural voice choice: the pack's female voice.",
 	"settings.audio.natural.male": "Natural voice choice: the pack's male voice.",

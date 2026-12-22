@@ -4,6 +4,8 @@
 
 It is **not a flashcard deck**. Nothing is added to your decks or the study queue, and the cards' scheduling never sees it. It keeps its own progress per workspace.
 
+In a Russian workspace the [course](Courses)'s start section, "Before the words", teaches the letters in five groups; each group's **Script** lesson links here, and the trainer keeps its own chart groups and progress. [Getting started](Getting-started#learning-russian-from-the-alphabet) walks through the whole Russian path.
+
 ## The chart
 
 Each writing system has a chart grouped as the system is taught:
@@ -41,7 +43,6 @@ Your progress is **derived from your answers**, which are stored as `script` stu
 ## Not here yet
 
 - **Write mode for Hangul and Cyrillic**: KanjiVG, the source of the kana strokes, has no Hangul or Cyrillic, and qinqin has not written stroke data for them.
-- **An on-screen Cyrillic keyboard** for the Type mode (#712).
 - **Audio recordings**: only the device voice.
 
 ## Data and licence

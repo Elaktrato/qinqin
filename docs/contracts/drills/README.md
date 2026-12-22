@@ -63,7 +63,8 @@ answer and counts nowhere.
 source (goals, the weekly summary): `tone-pairs` (#180, items and rules in `tones/pairs.json`), `conjugation`
 (#178, `conjugation/`), `measure-words`, `counters`, `counter-readings` (#179, `counters/`), `look-alikes` (#228,
 `lookalikes/`), `translation` (#307, `translation/`), `sentence-dictation` (`dictation/`), `hear-tones` and `hear-pitch` (contract 211, below), `articles` (German der/die/das), `genders`, `aspect-pairs` and
-`case-endings` (Russian, #722, "Grammar drills" below). Go `drills.IDs` and the web's `DRILL_IDS`
+`case-endings` (Russian, #722, "Grammar drills" below), `plurals` and `verb-forms` (Portuguese, #746, "Grammar
+drills"). Go `drills.IDs` and the web's `DRILL_IDS`
 (`lib/studycore/drills.ts`) must equal it (both decode the fixture).
 
 ### Adding a drill
@@ -110,6 +111,27 @@ with a problem is not used. Each answer is mode `choose`, grade 3 (right) or 1 (
   is not asked, and a case with no form left is not asked. The choices are the right forms of the six cases (the
   nominative's first), one per spelling (stress ignored), at least three, in an order fixed by the item. The candidate
   items come noun by noun in passes, each noun one case further on in the next pass. `given` is the form picked.
+
+**Portuguese (#746)** lists `genders`, `plurals` and `verb-forms`. Its drill data (`grammarData/pt.json`) holds each
+gender's definite articles (`m`: o, os; `f`: a, as), the tenses the verb drill asks (`present`, `preterite`,
+`imperfect`) with one frame per tense and person (`eu ___` …, one gap) and skip lists `all`, `genders`, `plurals` and
+`verb-forms`, matched by the word's letters lowercased with its accents kept; in `genders` and `plurals` an entry
+`word:detail` leaves out only the entries of the word with that gender (`cor:m`) or that plural (`cão:cãos`).
+
+- **`genders`** (Portuguese): a noun whose `grammar` gives `m` or `f`; the choices are the articles o and a. `given`
+  is the gender picked.
+- **`plurals`**: a noun with gender `m` or `f`, exactly one plural in `grammar`, no space or hyphen, ending in -ão,
+  -l after a vowel or -m. The choices are the plural and the forms the ending's other rules make (-ão: -ões, -ães,
+  -ãos; -al: -ais, -ales, -als; -el: -éis (none after a written accent), -eis, -eles, -els; -ol likewise with -óis,
+  -ois; -ul: -uis, -ules, -uls; -il: -is, -eis, -iles, -ils; -m: -ns, -ms, -mes), never one of the entry's own forms
+  (its plural, feminine or feminine plural), at most four and at least three, in an order fixed by the item. `given` is
+  the form picked.
+- **`verb-forms`**: per verb with a `conjugation` table (no space or hyphen, not skipped) one item per asked tense and
+  person `1s`, `2s`, `3s`, `1p`, `3p` (vós is not asked) whose cell has a form. The right form is the cell's first; the
+  choices are it and the first forms of the tense's other persons, one per spelling (accents count: falámos is not
+  falamos), never one of the cell's own forms, at least three, in an order fixed by the item. The items come verb by
+  verb in passes, each verb one slot (tense × person, in that order) further on in the next pass. `given` is the form
+  picked.
 
 ## Schedule (`schedule.json`)
 

@@ -5,5 +5,5 @@ How often European Portuguese words occur in film and TV subtitles: Hermit Dave'
 - Licence: CC BY-SA 4.0 (see LICENSE)
 - Credit: FrequencyWords by Hermit Dave (https://github.com/hermitdave/FrequencyWords, commit 525f9b5), from the OpenSubtitles 2018 corpus (opus.nlpl.eu); word forms grouped by the words and tables of English and German Wiktionary (the pt-words pack)
 - Input: https://github.com/hermitdave/FrequencyWords at commit 525f9b560de45753a5ea01069454e72e9aa541c6, testdata/list.txt (473 bytes, SHA-256 81c00ca1e6dc04a3780227faed8f1005e4a2327f67a65171d981c14607ca11b5; server/tools/ptfrequency/pin.json), and pt-words
-- 22 words ranked; words kept out by server/tools/ptfrequency/stoplist.tsv: 2
+- 22 words ranked; words kept out by server/tools/ptfrequency/stoplist.tsv: 1
 - Built by server/tools/ptfrequency (docs/wiki/Data-and-licences.md).

@@ -5,7 +5,7 @@
 	import { errorText } from '#lib/api/apiErrors.ts';
 	import { getDashboard, type DashboardAnswer, type DashboardDays } from '#lib/api/dashboard.ts';
 	import { t } from '#lib/i18n/index.ts';
-	import { formatDateTime, formatNumber } from '#lib/i18n/format.ts';
+	import { formatDateTime, formatNumber, formatBytes } from '#lib/i18n/format.ts';
 	import { ADMIN_SECTION_LABELS, adminSectionHref, type AdminSection } from './sections';
 	import { Button, Section, SectionHeading, Select, Stat } from '#lib/ui/index.ts';
 	import {
@@ -18,7 +18,7 @@
 		type UsageMetric
 	} from './dashboardView';
 	import { LEVEL_LABELS } from './healthView';
-	import { CATEGORY_LABELS, formatSize } from './storageView';
+	import { CATEGORY_LABELS } from './storageView';
 	import { auditActionText } from './securityView';
 
 	let answer = $state<DashboardAnswer | null>(null);
@@ -147,15 +147,18 @@
 				<SectionHeading text={t('admin.dashboard.storage')} level={3} id="dash-storage" />
 				{#if answer.storage}
 					<div class="stats">
-						<Stat value={formatSize(answer.storage.totalBytes)} label={t('admin.dashboard.storageTotal')} />
 						<Stat
-							value={formatSize(answer.storage.databaseBytes + answer.storage.walBytes)}
+							value={formatBytes(answer.storage.totalBytes)}
+							label={t('admin.dashboard.storageTotal')}
+						/>
+						<Stat
+							value={formatBytes(answer.storage.databaseBytes + answer.storage.walBytes)}
 							label={t('admin.dashboard.storageDatabase')}
 						/>
 					</div>
 					<ul class="plain">
 						{#each topCategories as c (c.id)}
-							<li>{CATEGORY_LABELS[c.id] ?? c.id}: {formatSize(c.bytes)}</li>
+							<li>{CATEGORY_LABELS[c.id] ?? c.id}: {formatBytes(c.bytes)}</li>
 						{/each}
 					</ul>
 				{:else}

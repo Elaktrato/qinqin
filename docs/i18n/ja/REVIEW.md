@@ -1,5 +1,13 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## スターター単語: 欧州ポルトガル語 (2026-12-22, #748)
+1 changed key (`sources.core.starterWords`: European Portuguese added to the languages of the Starter words and to the
+teachers who reviewed them), read by one native-Japanese reviewer agent (an editor of interface texts) against the
+English and the glossary. **Agent review only; no person has reviewed this string.** No blocking points.
+- OK: 「欧州ポルトガル語」 (as in `settings.audio.voiceBrazilianOnly`), 「スターター単語」／「スターターモード」 (glossary),
+  the list with 、 as in the other source credits.
+- Not applied: 「・」 for the list before 「のネイティブ教師役」 (the catalogue's credits use 、).
+
 ## ロシア語のドリル: 名詞の性・動詞の体のペア・格変化 (2026-12-21, #722)
 23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of 練習;
 `activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
@@ -56,6 +64,13 @@ before a search result's meaning), read by two native-Japanese reviewer agents (
 tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: the standard term for a
 word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
 (any insult) and 蔑称 (names only) set aside.
+
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語、ヨーロッパ・ポルトガル語」, the sources 「CC-CEDICT、JMdict、OpenRussian、英語版Wiktionary」.
+Read by two native-Japanese reviewer agents (`claude -p --effort high`, no tools) with the English before and after.
+**Agent reviews only; no person has reviewed this string.** Both: OK. Applied for consistency: 「英語版Wiktionary」, since
+the app writes Wiktionary in Latin letters everywhere.
 
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
@@ -2055,3 +2070,14 @@ both:
 - `flashcards.card.slip.marks` 「アクセント記号などに注意。」.
 - 綴り kept (the catalogue's term, 6 strings). Not applied: R1's 「ポルトガル：…」 for `spelling.inPortugal` (R2 OK; 「ポルトガルでは：…」 says
   where the spelling is used, beside 「現在の綴り：…」 and 「通常の綴り：…」; kept).
+
+## Portuguese grammar drills (2026-12-22, #746)
+20 new keys (`practice.genders.askArticle`/`descriptionPt`, `practice.plurals.*`, `practice.verbForms.*`,
+`activity.source.drill.plurals.*`/`verbForms.*`, `sources.credit.ptGrammarDrills`), read by two reviewer agents (A,
+B). **Agent reviews only; no person has reviewed these strings.** Applied:
+- `practice.genders.askArticle` 「この名詞の冠詞は？」 (both; as `practice.articles.ask`).
+- `practice.genders.descriptionPt` 「学習中のポルトガル語の名詞の性を、oかaで答えます。」 (B: the Russian description's pattern).
+- `practice.verbForms.description` 「学習中のポルトガル語の動詞について、現在・完全過去・不完全過去の、eu・tu・ele・nós・elesに合う活用形を選びます。」 (both found 「動詞の現在…で」 broken; B's wording).
+- `sources.credit.ptGrammarDrills`: 人称代名詞 for 人称 (both), 欧州ポルトガル語 as `settings.audio.voiceBrazilianOnly` (A).
+- Not applied: A's 学習している for 学習中: every practice description says 学習中の; a change belongs to all of them (follow-up).
+- OK from both: 現在・完全過去・不完全過去 with the Portuguese in brackets, the titles, labels and counts.

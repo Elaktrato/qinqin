@@ -15,8 +15,8 @@ const base = {
 
 describe('appSectionView: what is on the device and what waits (#455)', () => {
 	const held = {
-		dictionaries: { count: 2, bytes: 40 * 1024 * 1024 },
-		strokes: { count: 1, bytes: 2 * 1024 * 1024 },
+		dictionaries: { count: 2, bytes: 40 * 1_000_000 },
+		strokes: { count: 1, bytes: 2 * 1_000_000 },
 		pictures: { count: 0, bytes: 0 }
 	};
 
@@ -27,13 +27,13 @@ describe('appSectionView: what is on the device and what waits (#455)', () => {
 			device: held
 		});
 		expect(v.deviceLines).toEqual([
-			{ text: '2 dictionaries', size: '40.0 MB' },
+			{ text: '2 dictionaries', size: '40 MB' },
 			{ text: '12 cards for offline study', size: null },
-			{ text: 'Stroke order for 1 language', size: '2.0 MB' }
+			{ text: 'Stroke order for 1 language', size: '2 MB' }
 		]);
 		expect(v.deviceNothing).toBeNull();
-		const pictures = appSectionView({ ...base, device: { ...held, pictures: { count: 3, bytes: 1536 } } });
-		expect(pictures.deviceLines.at(-1)).toEqual({ text: '3 picture packages', size: '1.5 KB' });
+		const pictures = appSectionView({ ...base, device: { ...held, pictures: { count: 3, bytes: 1500 } } });
+		expect(pictures.deviceLines.at(-1)).toEqual({ text: '3 picture packages', size: '1.5 kB' });
 	});
 
 	it('says so when nothing is kept', () => {
@@ -106,8 +106,8 @@ describe('appSectionView', () => {
 
 	it('storage use from the estimate', () => {
 		expect(
-			appSectionView({ ...base, usage: { usage: 12.3 * 1024 * 1024, quota: 4.2 * 1024 ** 3 } }).storageLine
-		).toBe('Storage used: 12.3 MB of 4.2 GB');
+			appSectionView({ ...base, usage: { usage: 12.3 * 1_000_000, quota: 4.2 * 1_000_000_000 } }).storageLine
+		).toBe('Storage used: 12 MB of 4.2 GB');
 		expect(appSectionView({ ...base }).storageLine).toBeNull();
 	});
 });
