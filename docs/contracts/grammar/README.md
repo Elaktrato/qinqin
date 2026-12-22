@@ -104,8 +104,10 @@ entry or another word spelt the same (in Japanese, JMdict's homographs such as t
 
 - **The entry answer** (`GET /api/entries/{id}`, `dictionary/entry.json`) carries `grammar`: the active lessons of the
   installed grammar packs of the entry's language with a key word that is the entry's headword or one of its forms and names the entry,
-  `[{point, pack, lesson, title, level}]` (`level` the lesson's level id), each once, in pack id, then the pack's
-  lesson order; `[]` when none. The entry page links them while the Grammar feature is on.
+  `[{point, pack, lesson, title, level, glossLanguage}]` (`level` the lesson's level id, `glossLanguage` the language
+  the pack explains in; `point` is the source pack's for a pack that translates another, below), each once, in pack id,
+  then the pack's lesson order; `[]` when none. A client links one lesson per point, in the workspace's explanation
+  language. The entry page links them while the Grammar feature is on.
 - **The lesson answer** (`GET /api/grammar/{pack}/{lesson}`) carries `wordEntries`: the lesson's key words that a
   dictionary of the pack's language has, in the lesson's order, each `{word, entryId}` with the entry lookup picks
   for it (a word no dictionary has is left out); `[]` when none. The lesson page links them.
@@ -118,6 +120,25 @@ The bundled packs derive their key words from each lesson's title, keeping a wor
 non-contrast example's focus contains; lessons that list vocabulary (measure words, numbers, pronouns, compass words,
 result complements and the like) name none, nor do Japanese lessons about an ending or inflection written with one
 kana (ない, ば, て, い-adjectives), whose kana would name an unrelated word. The OpenJLPT pack names none yet.
+
+## Explanation language (`explanation.json`, #766)
+
+A grammar pack's manifest names the language its lessons are explained in (`glossLanguage`, `en` when absent) and,
+when it explains another pack's lessons under the same ids, that pack (`translationOf`: `ru-grammar-de` translates
+`ru-grammar`, `pt-grammar-de` translates `pt-grammar`). `GET /api/grammar` and a lesson's `pack` carry both
+(`glossLanguage` always, `translationOf` only when set). A pack and the packs that translate it are a **group**.
+
+- **One pack per group.** A workspace sees, of each group, the pack in its **explanation language**, else the group's
+  source, else its first pack; a pack of its own always (`shown`). The Grammar page, a lesson run, the review round,
+  the notebook's titles, a course's grammar lesson and the word page's lesson links follow it; a link to a lesson of
+  another pack of the group opens the workspace's.
+- **The choice** (`choose`): the workspace-settings key `grammarLanguage` (a language code, set on the Grammar page,
+  which offers it when a group has more than one explanation language: `languages`), else the workspace's meaning
+  language (its first dictionary of its language), else the interface language, else `en`, each only when a pack
+  offers it.
+- **One point per lesson** (`point`): a run of a translation's lesson is recorded under the **source's** point
+  (`ru-grammar:<lessonId>`), so switching keeps the progress, the reviews, the key-word rule and a course's or
+  class's done marks. A class assignment names the source's point.
 
 ## Old progress rows (`legacy`)
 
