@@ -994,8 +994,9 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   `server/tools/portuguesepacks/variety-overrides.tsv` (about a hundred lines: double spellings such as *setor/sector*
   and *caráter/carácter*, Brazilian spellings such as *contato*, *recepção*, *género/gênero*, Brazilian numerals such
   as *dezesseis*, spellings from before 1990 such as *actual*, *pêra*, *fim-de-semana*), of meanings from
-  `gloss-overrides.tsv` and of the IPA of Portugal from `ipa-overrides.tsv` (a handful of words whose Wiktionary
-  transcription is not Portugal's, such as *camião*), the review in `REVIEW.md` beside them; the extracts are never
+  `gloss-overrides.tsv`, of the IPA of Portugal from `ipa-overrides.tsv` (a handful of words whose Wiktionary
+  transcription is not Portugal's, such as *camião*) and of a noun's gender and plural from `grammar-overrides.tsv`
+  (a handful whose Wiktionary head gives Brazil's or a rare one, such as *wok*), the review in `REVIEW.md` beside them; the extracts are never
   edited. Each build writes `review-sample.tsv` (every word with a variety or a
   spelling link, every homograph, then the words with the most meanings, 300 lines) for the teachers' review of the
   real data.

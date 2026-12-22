@@ -111,10 +111,14 @@ type tableStats struct {
 	formTags                                                                                   map[string]int
 }
 
+// formLabels are the head labels wiktextract reads as forms: desporto's "metaphonic" (its plural's open ó) stands in
+// the plural list of about 570 nouns and adjectives (#860, the decks' review D29).
+var formLabels = []string{"metaphonic"}
+
 // formOK is a form's clean text, or "" when no table keeps it.
 func formOK(f kForm) string {
 	form := packkit.CleanText(f.Form)
-	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes {
+	if form == "" || form == "-" || form == "—" || len(form) > maxWordBytes || slices.Contains(formLabels, form) {
 		return ""
 	}
 	for _, t := range f.Tags {

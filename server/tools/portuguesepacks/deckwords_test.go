@@ -85,33 +85,70 @@ func TestEuropeanFormKeepsItsGender(t *testing.T) {
 	}
 }
 
-// A filled meaning that only repeats one before it is left out: another sense of the same German entry after one with
-// a bracket (conta: Konto (Bankwesen), Konto (Buchhaltung), Konto (EDV); receção: Empfang four times), or a word an
-// earlier bracket names (esposa: Frau (verheiratete Frau, Ehefrau), then Ehefrau). A bracketed sense after the bare
-// word stays (merda: Scheiße, then Scheiße (etwas sehr Schlechtes)), and so does another German entry of the same word
-// (banco: Bank the institute, Bank the seat).
+// A filled meaning that only repeats one before it is left out (#860, the decks' review round 2): the same German
+// gloss text, the same sense of the same German entry written again (one sense named by two table lines), or the word
+// an earlier meaning's bracket is (Scheiße (Kot), then Kot; round 2). Another sense of the same German entry is a
+// meaning of its own and stays (apagar: löschen the fire, the light, the data; conta: Konto (Bankwesen), Konto
+// (Buchhaltung)), and so does the bare word beside a bracketed sense (afundar: versinken, versinken (in einen Zustand
+// geraten)), a word named among others in a bracket (de novo: neuerdings (erneut, nochmals, wiederum), then wiederum)
+// and another German entry of the same word (banco: Bank the institute, Bank the seat).
 func TestRepeatedMeaning(t *testing.T) {
-	m := func(gloss, base string, entry int) shownMeaning { return shownMeaning{gloss, base, entry} }
+	m := func(gloss, base string, entry int, sense string) shownMeaning {
+		return shownMeaning{gloss, base, entry, sense}
+	}
 	for _, c := range []struct {
 		before []shownMeaning
 		next   shownMeaning
 		want   bool
 	}{
-		{[]shownMeaning{m("Konto (Bankwesen)", "Konto", 7)}, m("Konto (Buchhaltung)", "Konto", 7), true},
-		{[]shownMeaning{m("Empfang (Rezeption)", "Empfang", 3), m("Gesellschaft (festliche Veranstaltung)", "Gesellschaft", 9)},
-			m("Empfang (das Bekommen)", "Empfang", 3), true},
-		{[]shownMeaning{m("Berlin (Hauptstadt Deutschlands)", "Berlin", 2)}, m("Berlin", "Berlin", 2), true},
-		{[]shownMeaning{m("Frau (verheiratete Frau, Ehefrau)", "Frau", 1)}, m("Ehefrau", "Ehefrau", 4), true},
-		{[]shownMeaning{m("rechtlich (das Recht betreffend; gesetzlich)", "rechtlich", 1), m("legal", "legal", 2)}, m("gesetzlich", "gesetzlich", 3), true},
-		{[]shownMeaning{m("Scheiße (Kot)", "Scheiße", 1)}, m("Kot", "Kot", 2), true},
-		{[]shownMeaning{m("Scheiße", "Scheiße", 1)}, m("Scheiße (etwas sehr Schlechtes)", "Scheiße", 1), false},
-		{[]shownMeaning{m("Bank (Geldinstitut)", "Bank", 1)}, m("Bank (Sitzbank)", "Bank", 2), false},
-		{[]shownMeaning{m("Frau (verheiratete Frau, Ehefrau)", "Frau", 1)}, m("Gattin", "Gattin", 5), false},
-		{[]shownMeaning{m("Rechnung (Mathematik)", "Rechnung", 1)}, m("Konto (Bankwesen)", "Konto", 2), false},
+		{[]shownMeaning{m("Konto (Bankwesen)", "Konto", 7, "1")}, m("Konto (Bankwesen)", "Konto", 8, "2"), true},
+		{[]shownMeaning{m("Konto (Bankwesen)", "Konto", 7, "1")}, m("Konto (Geldkonto)", "Konto", 7, "1"), true},
+		{[]shownMeaning{m("Empfang (Rezeption)", "Empfang", 3, "4")}, m("Empfang (die Rezeption)", "Empfang", 3, "4"), true},
+		{[]shownMeaning{m("Scheiße (Kot)", "Scheiße", 1, "1")}, m("Kot", "Kot", 2, ""), true},
+		{[]shownMeaning{m("Konto (Bankwesen)", "Konto", 7, "1")}, m("Konto (Buchhaltung)", "Konto", 7, "2"), false},
+		{[]shownMeaning{m("löschen (ein Feuer vernichten)", "löschen", 5, "1")},
+			m("löschen (das Leuchten einer Lichtquelle beenden)", "löschen", 5, "2"), false},
+		{[]shownMeaning{m("versinken (in einen Zustand geraten)", "versinken", 2, "2")}, m("versinken", "versinken", 2, ""), false},
+		{[]shownMeaning{m("Berlin (Hauptstadt Deutschlands)", "Berlin", 2, "1")}, m("Berlin (deutsches Bundesland)", "Berlin", 2, "3"), false},
+		{[]shownMeaning{m("neuerdings (erneut, nochmals, wiederum)", "neuerdings", 1, "2")}, m("wiederum", "wiederum", 3, "1"), false},
+		{[]shownMeaning{m("Scheiße", "Scheiße", 1, "")}, m("Scheiße (etwas sehr Schlechtes)", "Scheiße", 1, "2"), false},
+		{[]shownMeaning{m("Bank (Geldinstitut)", "Bank", 1, "1")}, m("Bank (Sitzbank)", "Bank", 2, "1"), false},
+		{[]shownMeaning{m("Rechnung (Mathematik)", "Rechnung", 1, "1")}, m("Konto (Bankwesen)", "Konto", 2, "1"), false},
 	} {
 		if got := repeatsEarlier(c.before, c.next); got != c.want {
 			t.Errorf("%q after %v: %v, want %v", c.next.gloss, c.before, got, c.want)
 		}
+	}
+}
+
+// Another sense of a German entry takes a place under the meaning cap (D23) like any meaning, so a lower-ranked word
+// stays cut (#860: when the repeat rule left out apagar's second and third löschen, the freed places let comum's
+// "platt (erschöpft)", cacau's "Schickermoos" and posição's "Stellung" up); a true repeat takes none.
+func TestRepeatedMeaningUnderCap(t *testing.T) {
+	lx := newLexicon()
+	l := &lemma{word: "apagar", pos: "verb", key: "apagar|verb"}
+	lx.push(l)
+	f := newFiller(lx, "de", nil)
+	add := func(gloss, base string, order int, sense string, weight int) {
+		f.cands[l] = append(f.cands[l], fillCand{gloss: gloss, base: base, lineReg: -1, headReg: -1, weight: weight, order: order, sense: sense})
+	}
+	add("löschen (ein Feuer vernichten)", "löschen", 1, "1", 20)
+	add("löschen (Feuer bekämpfen)", "löschen", 1, "1", 19)
+	add("löschen (das Leuchten einer Lichtquelle beenden)", "löschen", 1, "2", 18)
+	add("löschen (Inhalte oder Daten entfernen)", "löschen", 1, "3", 17)
+	add("ausmachen", "ausmachen", 2, "", 16)
+	add("tilgen", "tilgen", 3, "", 15)
+	add("abwischen", "abwischen", 4, "", 14)
+	f.order = []*lemma{l}
+	f.apply()
+	var got []string
+	for _, s := range l.de {
+		got = append(got, s.gloss)
+	}
+	want := []string{"löschen (ein Feuer vernichten)", "löschen (das Leuchten einer Lichtquelle beenden)",
+		"löschen (Inhalte oder Daten entfernen)", "ausmachen", "tilgen"}
+	if !slices.Equal(got, want) {
+		t.Errorf("%q, want %q", got, want)
 	}
 }
 
@@ -149,6 +186,66 @@ func TestIPAOverrides(t *testing.T) {
 	} {
 		if _, err := parseIPAOverrides(strings.NewReader(bad)); err == nil {
 			t.Errorf("parseIPAOverrides accepted %q", bad)
+		}
+	}
+}
+
+// A label wiktextract reads as a form ("metaphonic", desporto's plural: the head's open ó) is no form of the word: it
+// never stands in a plural or feminine list (#860, the decks' review D29).
+func TestFormLabelLeftOut(t *testing.T) {
+	st := &tableStats{formTags: map[string]int{}}
+	noun := entryJSON(t, `{"word":"desporto","pos":"noun","forms":[{"form":"desportos","tags":["plural"]},{"form":"metaphonic","tags":["plural"]}],
+		"senses":[{"glosses":["sport"],"tags":["masculine"]}]}`)
+	if g := nominalGrammar("noun", noun, nil, st); !slices.Equal(g.Plural, []string{"desportos"}) {
+		t.Errorf("desporto plural %q, want desportos", g.Plural)
+	}
+	adj := entryJSON(t, `{"word":"novo","pos":"adj","forms":[{"form":"nova","tags":["feminine"]},{"form":"novos","tags":["masculine","plural"]},
+		{"form":"novas","tags":["feminine","plural"]},{"form":"metaphonic","tags":["feminine","plural"]}],"senses":[{"glosses":["new"]}]}`)
+	if g := nominalGrammar("adjective", adj, nil, st); !slices.Equal(g.FemininePlural, []string{"novas"}) || !slices.Equal(g.Plural, []string{"novos"}) {
+		t.Errorf("novo = %+v, want plural novos, feminine plural novas", g)
+	}
+}
+
+// grammar-overrides.tsv gives an entry the gender and plural of Portugal where Wiktionary's head does not (#860, the
+// decks' review: o wok, not a wok; os covers, not coveres); a field left empty keeps the build's.
+func TestGrammarOverrides(t *testing.T) {
+	ovs, err := parseGrammarOverrides(strings.NewReader("key\tgender\tplural\treason\nwok|noun\tm\t\tused masculine\n" +
+		"cover|noun\tm\tcovers\tthe plural in use\nnada|noun\tm\t\tnot in the extract\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	lx := newLexicon()
+	wok := &lemma{word: "wok", pos: "noun", key: "wok|noun", attrs: map[string]string{"grammar": encodeGrammar(grammar{POS: "noun", Gender: "f", Plural: []string{"woks"}})}}
+	cover := &lemma{word: "cover", pos: "noun", key: "cover|noun", attrs: map[string]string{"grammar": encodeGrammar(grammar{POS: "noun", Gender: "common", Plural: []string{"coveres"}})}}
+	lx.push(wok)
+	lx.push(cover)
+	missed := lx.applyGrammarOverrides(ovs)
+	for _, c := range []struct {
+		l    *lemma
+		want grammar
+	}{
+		{wok, grammar{POS: "noun", Gender: "m", Plural: []string{"woks"}}},
+		{cover, grammar{POS: "noun", Gender: "m", Plural: []string{"covers"}}},
+	} {
+		if got := c.l.attrs["grammar"]; got != encodeGrammar(c.want) {
+			t.Errorf("%s: %s, want %s", c.l.key, got, encodeGrammar(c.want))
+		}
+	}
+	if !slices.Equal(missed, []string{"nada|noun"}) {
+		t.Errorf("missed %v, want nada|noun", missed)
+	}
+	if ovs, err := readGrammarOverrides("grammar-overrides.tsv"); err != nil || len(ovs) == 0 {
+		t.Errorf("grammar-overrides.tsv: %v (%d lines)", err, len(ovs))
+	}
+	for _, bad := range []string{
+		"key\tgender\n",
+		"key\tgender\tplural\treason\nwok|noun\tm\t\t\n",
+		"key\tgender\tplural\treason\nwok|noun\t\t\twhy\n",
+		"key\tgender\tplural\treason\nwok|noun\tn\t\twhy\n",
+		"key\tgender\tplural\treason\nwok\tm\t\twhy\n",
+	} {
+		if _, err := parseGrammarOverrides(strings.NewReader(bad)); err == nil {
+			t.Errorf("parseGrammarOverrides accepted %q", bad)
 		}
 	}
 }

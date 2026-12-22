@@ -21,6 +21,7 @@ type buildConfig struct {
 	dewiktDE, enwiktEN, deDEURL, enENURL, fillChecks string
 	glossOverrides                                   string // gloss-overrides.tsv (#799)
 	ipaOverrides                                     string // ipa-overrides.tsv (#750)
+	grammarOverrides                                 string // grammar-overrides.tsv (#860)
 	sample                                           int
 }
 
@@ -52,6 +53,10 @@ func build(c buildConfig, out io.Writer) error {
 	if err != nil {
 		return err
 	}
+	grammarOvs, err := readGrammarOverrides(c.grammarOverrides)
+	if err != nil {
+		return err
+	}
 	lx := newLexicon()
 	var enSt, deSt readStats
 	enSrc, err := readFile(c.enwikt, lx.addEnglish, &enSt)
@@ -75,6 +80,7 @@ func build(c buildConfig, out io.Writer) error {
 	lx.finish()
 	lx.dropFormSpellings()
 	lx.assignKeys()
+	grammarMissed := lx.applyGrammarOverrides(grammarOvs)
 	enSrc.url, deSrc.url = c.enURL, c.deURL
 	fills := map[string]*filler{}
 	var checks []fillCheck
@@ -120,7 +126,7 @@ func build(c buildConfig, out io.Writer) error {
 	deLines, deApplied, deMissed := applyGlossOverrides(deLines, "de", govs, keys)
 	applied["en"], applied["de"] = enApplied, deApplied
 	report := buildReport(c, lx, enSrc, deSrc, enSt, deSt, en, de) + fillText + glossOverridesReport(applied, append(enMissed, deMissed...)) +
-		ipaOverridesReport(ipaOvs, ipaMissed)
+		ipaOverridesReport(ipaOvs, ipaMissed) + grammarOverridesReport(grammarOvs, grammarMissed)
 	fmt.Fprint(out, report)
 	if err := os.MkdirAll(c.out, 0o755); err != nil {
 		return err

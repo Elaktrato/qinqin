@@ -178,6 +178,7 @@ type fillCand struct {
 	weight      int
 	place       int
 	order       int
+	sense       string // the German (English) entry's senses the line names: its sense indexes, else its table's gloss
 	viaSpelling bool
 }
 
@@ -461,7 +462,7 @@ func (f *filler) candidates() {
 			continue
 		}
 		c := fillCand{variety: senseVariety(t.Tags, t.RawTags), lineReg: registerOf(t.Tags, t.RawTags), headReg: -1,
-			weight: ln.weight, place: ln.place, order: ln.order, viaSpelling: via}
+			weight: ln.weight, place: ln.place, order: ln.order, sense: lineSense(t), viaSpelling: via}
 		every := func(test func(tSense) bool) bool {
 			return len(ln.senses) > 0 && !slices.ContainsFunc(ln.senses, func(s tSense) bool { return !test(s) })
 		}
@@ -653,4 +654,14 @@ func (f *filler) rejoin() {
 			f.empty[to] = len(to.de) == 0
 		}
 	}
+}
+
+// lineSense names the senses of its entry a table line names: its sense indexes, else its table's gloss (#860: two
+// lines of one sense repeat each other; two senses of one entry do not).
+func lineSense(t tTranslation) string {
+	if idx := senseIndexes(t.SenseIndex); len(idx) > 0 {
+		slices.Sort(idx)
+		return strings.Join(idx, ",")
+	}
+	return "\x00" + packkit.CleanText(t.Sense)
 }

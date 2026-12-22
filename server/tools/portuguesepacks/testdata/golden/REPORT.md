@@ -68,6 +68,10 @@
 - applied: 1; finding no entry: 1
   - camião|noun
 
+## Grammar overrides (grammar-overrides.tsv, #860)
+
+- applied: 0; finding no entry: 0
+
 ## pt-forms
 
 - 633 forms of 62 lemmas (89 grammeme lists): 9 verbs, 45 nouns and adjectives, 4 contractions

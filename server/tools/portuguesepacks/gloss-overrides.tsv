@@ -179,7 +179,9 @@ de	bolo|noun	Torte; Kuchen	Kuchen, Torte	Starter (P15): Kuchen first
 de	igreja|noun	Kirche	Kirche (Gebäude)	Starter (P15): the building, beside the community
 de	galinha|noun	Henne	Huhn, Henne	Starter (P15): Huhn first
 de	chá|noun	Tee (Lebensmittel: Genussmittel)	Tee	Starter (P15): no "(Lebensmittel: …)"
+de	chá|noun	Tee (Lebensmittel: Heißgetränk)	Tee (Getränk)	Starter (P15): no "(Lebensmittel: …)"
 de	arroz|noun	Reis (Lebensmittel: Getreide)	Reis	Starter (P15): no "(Lebensmittel: …)"
+de	arroz|noun	Reis (Botanik: Gras)	Reis (Pflanze)	Starter (P15): plain bracket
 de	banana|noun	Frucht des Bananengewächses; Dessertbanane, Obstbanane f	Banane	Starter (P15): the word; a stray "f"
 de	banana|noun	Bananengewächs; Bananen f	Bananenstaude	Starter (P15): a stray "f"
 de	azul|adjective	die Farbe vom Himmel habend; blau	blau	Starter (P15): the word, not a definition
@@ -265,6 +267,7 @@ de	cadeira|noun	+	Stuhl	fill review S31: kept first
 de	cadeira|noun	+	Fach (Universität)	hand-added, fill review S31: cadeira as a university subject is everyday in Portugal
 de	beber|verb	+last	Geld für Getränke ausgeben; „Geld versaufen“	fill review S37: the money sense is marginal; last
 de	metro|noun|2	Untergrundbahn (U-Bahn-Linie)	-	fill review S63: a dated repeat of U-Bahn with a wrong bracket
+de	metro|noun|2	Untergrundbahn	-	fill review S63: a dated repeat of U-Bahn
 de	galinha|noun	Hähnchen	-	fill review S65: Hähnchen is frango in Portugal
 de	correr|verb	+	rennen	fill review S80: rennen first makes correr plainly to run; laufen is to walk for many Germans
 de	professor|noun	der jenige, der eine Kunst, ein Werk, eine Wissenschaft, Aktivität, Sprache, usw. lehrt; Lehrer; Meister	derjenige, der eine Kunst, ein Werk, eine Wissenschaft, Aktivität, Sprache, usw. lehrt; Lehrer; Meister	fill review S91: typo
@@ -331,7 +334,7 @@ de	porque|adverb	+	weshalb	fill review G21: reordered: the everyday meanings fir
 de	porque|adverb	+	wozu	fill review G21: reordered: the everyday meanings first
 de	então|adverb	+	dann	fill review G26: reordered: the everyday meanings first
 de	então|adverb	+	also	fill review G26: reordered: the everyday meanings first
-de	vir|verb	+last	(vulgär) kommen (einen Orgasmus erleben)	fill review G32: labelled; the fill now leaves out a repeated sense (#750, the decks' word data), so the labelled sense is added back last
+de	vir|verb	kommen (einen Orgasmus erleben)	(vulgär) kommen (einen Orgasmus erleben)	fill review G32: labelled
 de	vir|verb	+	kommen (beginnen, sich ereignen, sich ergeben)	fill review G32: reordered: the everyday meanings first
 de	vir|verb	+	herkommen	fill review G32: reordered: the everyday meanings first
 de	vir|verb	+	kommen (verursacht werden durch)	fill review G32: reordered: the everyday meanings first
@@ -413,7 +416,7 @@ de	ação|noun	+	Handeln	fill review G244: reordered: the everyday meanings firs
 de	agarrar|verb	+	greifen	fill review G249: reordered: the everyday meanings first
 de	agarrar|verb	+	greifen (jemanden fassen, gefangen nehmen)	fill review G249: reordered: the everyday meanings first
 de	agarrar|verb	+	raffen	fill review G249: reordered: the everyday meanings first
-de	governo|noun	Regierung (Politik: leitendes Organ eines Staates)	Regierung	fill review G250: the plain word; the fill now leaves out a repeated sense (#750, the decks' word data), so the bare Regierung is no longer written
+de	governo|noun	Regierung (Politik: leitendes Organ eines Staates)	-	fill review G250: a wrong, misleading, dated or repeated meaning out
 de	exército|noun	+	Armee	fill review G253: reordered: the everyday meanings first
 de	exército|noun	+	Heer	fill review G253: reordered: the everyday meanings first
 de	contacto|noun	Berührung (Handlung, Dinge in Kontakt zu bringen)	-	fill review G255: a wrong, misleading, dated or repeated meaning out
@@ -438,7 +441,7 @@ de	imagem|noun	+	Bild	fill review G289: reordered: the everyday meanings first
 de	inteligente|adjective	einsichtig	-	fill review G292: a wrong, misleading, dated or repeated meaning out
 de	inteligente|adjective	patent	-	fill review G292: a wrong, misleading, dated or repeated meaning out
 de	carregar|verb	herunterladen	-	fill review G294: a wrong, misleading, dated or repeated meaning out
-de	carregar|verb	aufladen	-	fill review G294: a bare repeat of the aufladen senses put back; the fill now leaves out a repeated sense (#750, the decks' word data)
+de	carregar|verb	belasten	-	fill review G294: a wrong, misleading, dated or repeated meaning out
 de	carregar|verb	+	tragen	fill review G294: reordered: the everyday meanings first
 de	carregar|verb	+	aufladen (etwas auf etwas heben/laden)	fill review G294: Wiktionary meaning put back
 de	carregar|verb	+	aufladen (etwas mit elektrischer Energie versehen)	fill review G294: Wiktionary meaning put back
@@ -682,7 +685,7 @@ en	farmácia|noun	pharmacy (a place where prescription drugs are dispensed)	medi
 de	farmácia|noun	Pharmazie	Apotheke; Pharmazie (Fach)	a traveller needs Apotheke; Pharmazie is the subject (#750)
 en	conta|noun	(mathematics) operation, calculation	bill; check (in a restaurant or shop: a conta, se faz favor)	the bill is why it is in survival and food (#750)
 en	conta|noun	bill; check (document that lists values to be paid)	sum, calculation	swapped with [1] (#750)
-de	conta|noun	Rechnung	Rechnung (im Restaurant: a conta, se faz favor); Berechnung	the bill first; the fill now leaves out a repeated sense (#750, the decks' word data)
+de	conta|noun	Rechnung	Rechnung (im Restaurant: a conta, se faz favor); Berechnung	the bill first (#750, the decks' word data)
 de	conta|noun	Rechnung (mathematische Operation oder Berechnung)	-	the bracket turned Rechnung into arithmetic, and repeated Rechnung (#750)
 en	estação|noun	season	station	survival needs station first (#750)
 en	estação|noun	station	season	swapped (#750)
@@ -699,7 +702,7 @@ de	bom dia|interjection	Grußwort vom frühen Morgen bis mittags um zwölf Uhr	g
 de	casa de banho|noun	Badezimmer	Toilette, WC; Badezimmer	onde é a casa de banho? asks for the toilet (#750)
 de	bilhete|noun	Eintrittskarte	Fahrkarte, Ticket; Eintrittskarte	in Portugal mainly a transport ticket (#750)
 de	adeus|interjection	Abschiedsgruß; Auf Wiedersehen; Lebewohl	auf Wiedersehen; tschüs	one spelling with tchau (#750)
-en	polícia|noun	police	police; police officer	o/a polícia is also the officer (#750)
+en	polícia|noun	police	police; police officer (o polícia, a polícia)	o/a polícia is also the officer (#750); the officer meaning names its articles, as one gender field cannot (the decks' review D70, #860)
 en	até logo|interjection	see you soon	see you later (later today)	how Portugal uses it (#750)
 en	dia|noun	period between sunrise and sunset	day; daytime (between sunrise and sunset)	the card never said "day" (#750)
 en	dia|noun	period from midnight to the following midnight	day (24 hours, midnight to midnight)	clearer (#750)
@@ -824,7 +827,7 @@ en	suco|noun	(Brazil) juice (liquid from a plant, especially a fruit)	(physiolog
 en	sorvete|noun	sorbet (frozen fruit juice)	(Brazil) ice cream — in Portugal gelado	pair labels (#750)
 en	sorvete|noun	ice cream (dessert)	(Portugal) sorbet	pair labels (#750)
 de	sorvete|noun	Eis (Speiseeis, eine gefrorene Süßspeise)	(Brasilien) Speiseeis, Eiscreme	pair label (#750)
-de	sorvete|noun	+last	(Portugal) Sorbet	Portugal sense (#750); the fill now leaves out a repeated sense (#750, the decks' word data) (Speiseeis after Eis (Speiseeis, …)), so it is added last
+de	sorvete|noun	Speiseeis	(Portugal) Sorbet	Portugal sense (#750)
 de	sorvete|noun	Eiscreme	-	duplicate (#750)
 en	bala|noun	bullet, projectile (part of the ammunition for firearms)	(Brazil) sweet, candy	pair sense first (#750)
 en	bala|noun	(Brazil) candy, sweet	bullet	swapped (#750)
@@ -1045,7 +1048,7 @@ en	posto de gasolina|noun	petrol station, garage, filling station, gas station, 
 en	xícara|noun	a teacup or mug (vessel with a handle for hot beverages)	(Brazil) cup — in Portugal chávena	label (#750)
 en	xícara|noun	cup, cupful (the amount of liquid that fits a cup)	cupful	shorter (#750)
 de	xícara|noun	Tasse (Inhalt eines solchen Trinkgefäßes)	(Brasilien) Tasse — in Portugal chávena	label; the cup itself first (#750)
-de	xícara|noun	+last	Tasse (Inhalt)	reordered (#750); the fill now leaves out a repeated sense (#750, the decks' word data), so it is added last
+de	xícara|noun	Tasse (Trinkgefäß mit dazugehöriger Untertasse)	Tasse (Inhalt)	reordered (#750)
 en	chiclete|noun	gum (single piece of chewing gum)	(chiefly Brazil) chewing gum — in Portugal pastilha elástica	label (#750)
 en	vitrine|noun	shop window (large window at the front of a shop used to display goods)	(Brazil) shop window — in Portugal montra (a vitrine there is a glass display case)	a real difference (#750)
 de	vitrine|noun	Schaufenster	(Brasilien) Schaufenster — in Portugal montra	label (#750)
@@ -1153,7 +1156,7 @@ de	como|adverb	+	wie	hand-added (#750, the decks' word data): no German table na
 de	porquê|adverb	+	warum (am Satzende: porquê?)	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	o que|pronoun	+	was (o que é isto?: was ist das?)	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	polícia|noun	+	Polizei	hand-added (#750, the decks' word data): no German table names it; the plain German word
-de	polícia|noun	+	Polizist, Polizistin	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	polícia|noun	+	Polizist, Polizistin (o polícia, a polícia)	hand-added (#750, the decks' word data): no German table names it; the officer meaning names its articles, as one gender field cannot (the decks' review D70, #860)
 de	multibanco|noun	+	(Portugal) Geldautomat; Kartenzahlung (pagar com multibanco)	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	esquerda|noun	+	linke Seite (à esquerda: links)	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	direita|noun	+	rechte Seite (à direita: rechts)	hand-added (#750, the decks' word data): no German table names it; the plain German word
@@ -1175,7 +1178,7 @@ de	salada|noun	+	Salat	hand-added (#750, the decks' word data): no German table 
 de	batata frita|noun	+	Pommes frites; Chips (batatas fritas de pacote)	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	ementa|noun	+	(Portugal) Speisekarte	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	fiambre|noun	+	(Portugal) Kochschinken (in Scheiben)	hand-added (#750, the decks' word data): no German table names it; the plain German word
-de	tosta|noun	+	Toast (tosta mista: mit Schinken und Käse)	hand-added (#750, the decks' word data): no German table names it; the plain German word
+de	tosta|noun	+	Toast, getoastetes Sandwich (tosta mista: mit Schinken und Käse)	hand-added (#750, the decks' word data): no German table names it; Toast alone is a slice of toasted bread, the English says toasted sandwich (the decks' review D93, #860)
 de	carrinha|noun	+	(Portugal) Lieferwagen, Kleintransporter	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	travão|noun	+	Bremse	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	talho|noun	+	(Portugal) Metzgerei, Fleischerei	hand-added (#750, the decks' word data): no German table names it; the plain German word
@@ -1214,3 +1217,174 @@ de	registro|noun	+	(Brasilien) Registrierung; Eintrag — in Portugal registo	ha
 de	constipação|noun	+	(Portugal) Erkältung	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	fixe|adjective	+	(Portugal, umgangssprachlich) cool, toll	hand-added (#750, the decks' word data): no German table names it; the plain German word
 de	gajo|noun	+	(Portugal, umgangssprachlich) Typ, Kerl	hand-added (#750, the decks' word data): no German table names it; the plain German word
+# The decks' review of the word data (#860; REVIEW.md "The decks' word data", round 1): the adjudicator's APPLY rulings.
+# Lines that only removed, reordered or rewrote the fill's own German glosses; the hand-added ones say so.
+de	café|noun	Kaffee (der Kaffeestrauch (Rubiaceae))	-	the decks' review D12 (#860): Kaffeehaus repeats Café; the ruled list
+de	café|noun	Kaffee (Kaffeebohne)	-	the decks' review D12 (#860): Kaffeehaus repeats Café; the ruled list
+de	café|noun	Kaffeehaus	-	the decks' review D12 (#860): Kaffeehaus repeats Café; the ruled list
+de	conta|noun	Konto (Bankwesen)	-	the decks' review D25 (#860): the bare Konto, the calmer line
+de	conta|noun	Konto (EDV)	-	the decks' review D25 (#860): the bare Konto, the calmer line
+de	esposa|noun	Frau (verheiratete Frau, Ehefrau)	-	the decks' review D37 (#860): esposa is the formal word; Frau first is mulher's; Ehegattin officialese, Gemahlin archaic
+de	esposa|noun	Ehegattin	-	the decks' review D37 (#860): esposa is the formal word; Frau first is mulher's; Ehegattin officialese, Gemahlin archaic
+de	esposa|noun	Gemahlin	-	the decks' review D37 (#860): esposa is the formal word; Frau first is mulher's; Ehegattin officialese, Gemahlin archaic
+de	família|noun	Geschlecht (Familie, Sippe)	-	the decks' review D41 (#860): Geschlecht is dated and reads as sex or gender
+de	família|noun	Geschlecht (Gattung, Art)	-	the decks' review D41 (#860): Geschlecht is dated and reads as sex or gender
+de	neta|noun	Enkelkind	-	the decks' review D62 (#860): Enkelkind is neto or neta of either sex, Enkeltochter a rare repeat
+de	neta|noun	Enkeltochter	-	the decks' review D62 (#860): Enkelkind is neto or neta of either sex, Enkeltochter a rare repeat
+de	receção|noun	Empfang (eine Rezeption in einer Empfangshalle)	-	the decks' review D76 (#860): Gesellschaft repeats the party sense; the ruled list
+de	receção|noun	Gesellschaft (festliche Veranstaltung)	-	the decks' review D76 (#860): Gesellschaft repeats the party sense; the ruled list
+de	afundar|verb	+	versinken	the decks' review G9 (#860): the literal sinking first
+de	animado|adjective	+	munter	the decks' review G12 (#860): the everyday belebt before the linguistics sense
+de	animado|adjective	+	belebt	the decks' review G12 (#860): the everyday belebt before the linguistics sense
+de	aquisição|noun	Erwerb	-	the decks' review G14 (#860): the ruled list; the bare Erwerb repeats the purchase
+de	aquisição|noun	+	Erwerb (der Kauf, das Kaufen)	the decks' review G14 (#860): the ruled list; the bare Erwerb repeats the purchase
+de	aquisição|noun	+	Anschaffung	the decks' review G14 (#860): the ruled list; the bare Erwerb repeats the purchase
+de	aquisição|noun	+	Erwerb (geistige Aneignung)	the decks' review G14 (#860): the ruled list; the bare Erwerb repeats the purchase
+de	artigo|noun	Geschlechtswort	-	the decks' review G17 (#860): Geschlechtswort and Begleiter repeat the grammar sense; the bare Artikel (newspaper, goods) leads
+de	artigo|noun	Begleiter (deutsche Bezeichnung für Artikel)	-	the decks' review G17 (#860): Geschlechtswort and Begleiter repeat the grammar sense; the bare Artikel (newspaper, goods) leads
+de	artigo|noun	+	Artikel	the decks' review G17 (#860): Geschlechtswort and Begleiter repeat the grammar sense; the bare Artikel (newspaper, goods) leads
+de	artigo|noun	+	Beitrag (Veröffentlichung in den Medien)	the decks' review G17 (#860): Geschlechtswort and Begleiter repeat the grammar sense; the bare Artikel (newspaper, goods) leads
+de	atmosfera|noun	Luft (Lufthülle)	-	the decks' review G21 (#860): the ruled order
+de	atmosfera|noun	Luft (metaphorisch)	-	the decks' review G21 (#860): the ruled order
+de	atmosfera|noun	+	Atmosphäre	the decks' review G21 (#860): the ruled order
+de	atmosfera|noun	+	Stimmung	the decks' review G21 (#860): the ruled order
+de	autêntico|adjective	echt	-	the decks' review G23 (#860): glaubwürdig is a shifted sense; the ruled order
+de	autêntico|adjective	echt (ohne Steigerung: typisch)	-	the decks' review G23 (#860): glaubwürdig is a shifted sense; the ruled order
+de	autêntico|adjective	+	authentisch	the decks' review G23 (#860): glaubwürdig is a shifted sense; the ruled order
+de	autêntico|adjective	+	echt (aufrichtig, wahr)	the decks' review G23 (#860): glaubwürdig is a shifted sense; the ruled order
+de	cacau|noun	(Portugal) Matte (umgangssprachlich: Geld)	-	the decks' review G34 (#860): the slang must not lead; Matte and Schickermoos regional or obscure
+de	cacau|noun	+	Kakao	the decks' review G34 (#860): the slang must not lead; Matte and Schickermoos regional or obscure
+de	cacau|noun	+	Kakaobaum	the decks' review G34 (#860): the slang must not lead; Matte and Schickermoos regional or obscure
+de	cacau|noun	+	Kakao (Getränk mit Kakao)	the decks' review G34 (#860): the slang must not lead; Matte and Schickermoos regional or obscure
+de	cambiar|verb	+	wechseln (Geld in eine andere Währung umtauschen)	the decks' review G35 (#860): the currency sense is the main use in Portugal
+de	cerejeira|noun	Kirsche (der in der Natur wachsende Kirschbaum)	-	the decks' review G41 (#860): Kirsche first reads as the fruit; Kirschbaumholz repeats Kirschholz
+de	cerejeira|noun	Kirsche (das Holz des Kirschbaums)	-	the decks' review G41 (#860): Kirsche first reads as the fruit; Kirschbaumholz repeats Kirschholz
+de	cerejeira|noun	Kirschbaumholz	-	the decks' review G41 (#860): Kirsche first reads as the fruit; Kirschbaumholz repeats Kirschholz
+de	clarear|verb	aufhellen (Klarheit in eine Sache bringen)	-	the decks' review G43 (#860): the ruled list
+de	como|conjunction	als (als Apposition in Form + Nominativ)	-	the decks' review G46 (#860): the bracket is unreadable for a learner
+de	comum|adjective	allgemein (unspezifisch)	-	the decks' review G47 (#860): the ruled list; platt (erschöpft) was a wrong meaning
+de	de novo|adverb	neuerdings (erneut, nochmals, wiederum)	-	the decks' review G55 (#860): neuerdings reads as recently
+de	depois de|preposition	hinter	-	the decks' review G57 (#860): depois de is nach, not hinter
+de	depois de|preposition	hinter (zeitlich: an etwas anschließend)	-	the decks' review G57 (#860): depois de is nach, not hinter
+de	depois de|preposition	hinter ((Satzstellung) folgend)	-	the decks' review G57 (#860): depois de is nach, not hinter
+de	droga|noun	Droge (übertragen)	-	the decks' review G67 (#860): the bare Droge first, the vague figurative line out
+de	droga|noun	+	Droge	the decks' review G67 (#860): the bare Droge first, the vague figurative line out
+de	em cima de|preposition	auf	-	the decks' review G71 (#860): the ruled list; über a time span is no sense of em cima de
+de	em cima de|preposition	auf (mit der bezeichneten Seite nach unten)	-	the decks' review G71 (#860): the ruled list; über a time span is no sense of em cima de
+de	em cima de|preposition	über (eine Zeitspanne ausdrückend)	-	the decks' review G71 (#860): the ruled list; über a time span is no sense of em cima de
+de	equipamento|noun	Ausrüstung (additionale Funktionswerkzeuge)	-	the decks' review G77 (#860): the bare Ausrüstung is the core; the bracket is not idiomatic German
+de	equipamento|noun	Arbeitsgerät	-	the decks' review G77 (#860): the bare Ausrüstung is the core; the bracket is not idiomatic German
+de	equipamento|noun	+	Ausrüstung	the decks' review G77 (#860): the bare Ausrüstung is the core; the bracket is not idiomatic German
+de	espírito|noun	Geist (alkoholhaltiges Getränk)	-	the decks' review G80 (#860): the ruled list
+de	gratuito|adjective	frei (kostenlos)	-	the decks' review G92 (#860): a repeat of kostenlos
+de	gratuito|adjective	frei (uneingeschränkt)	-	the decks' review G92 (#860): a repeat of kostenlos
+de	groselha|noun	Träuble	-	the decks' review G93 (#860): Träuble is Swabian dialect; the ruled list
+de	groselha|noun	Johannisbeere	-	the decks' review G93 (#860): Träuble is Swabian dialect; the ruled list
+de	grão|noun	Getreidekorn	-	the decks' review G94 (#860): Getreidekorn repeats the first; the ruled list
+de	grão|noun	Korn (Auflösungsvermögen von Fotopapier)	-	the decks' review G94 (#860): Getreidekorn repeats the first; the ruled list
+de	imaturo|adjective	+	grün (noch jung, unreif, unerfahren)	the decks' review G96 (#860): the people sense leads
+de	maciço|adjective	massiv (in Massivbauweise)	-	the decks' review G103 (#860): massiv is the direct equivalent of solid; the ruled order
+de	maciço|adjective	+	massiv	the decks' review G103 (#860): massiv is the direct equivalent of solid; the ruled order
+de	mesmo|adverb	doch (allerdings, jedoch)	-	the decks' review G108 (#860): doch is no sense of the adverb mesmo
+de	mesmo|adverb	doch (aber)	-	the decks' review G108 (#860): doch is no sense of the adverb mesmo
+de	metropolitano|noun	Untergrundbahn (U-Bahn-Linie)	-	the decks' review G109 (#860): U-Bahn is the everyday word, Untergrundbahn dated
+de	metropolitano|noun	Untergrundbahn	-	the decks' review G109 (#860): U-Bahn is the everyday word, Untergrundbahn dated
+de	permanente|adjective	fest (örtlich unveränderbar und unverändert)	-	the decks' review G120 (#860): fest is not the usual rendering; the ruled order
+de	permanente|adjective	+	permanent	the decks' review G120 (#860): fest is not the usual rendering; the ruled order
+de	pessoa|noun	Mensch (Spezies)	-	the decks' review G121 (#860): the species is o ser humano
+de	ponto de vista|noun	Stellungnahme	-	the decks' review G124 (#860): Stellungnahme is a wrong first meaning; Schau archaic
+de	ponto de vista|noun	Schau (Blickwinkel auf etwas)	-	the decks' review G124 (#860): Stellungnahme is a wrong first meaning; Schau archaic
+de	ponto de vista|noun	Schau (möglich gemachte Betrachtung)	-	the decks' review G124 (#860): Stellungnahme is a wrong first meaning; Schau archaic
+de	posição|noun	Position	-	the decks' review G127 (#860): place and location first, the job sense last
+de	posição|noun	Position (Meinung)	-	the decks' review G127 (#860): place and location first, the job sense last
+de	posição|noun	+	Position (Stellung, Lage)	the decks' review G127 (#860): place and location first, the job sense last
+de	posição|noun	+	Lage (Art, wie etwas liegt)	the decks' review G127 (#860): place and location first, the job sense last
+de	quieto|adjective	ruhig	-	the decks' review G138 (#860): in Portugal quieto is first still, motionless
+de	quieto|adjective	+	ruhig (frei von Bewegung)	the decks' review G138 (#860): in Portugal quieto is first still, motionless
+de	recatado|adjective	sittsam (Männern gegenüber zurückhaltend)	-	the decks' review G139 (#860): prüde first is too negative; the gendered bracket out
+de	recatado|adjective	+	sittsam	the decks' review G139 (#860): prüde first is too negative; the gendered bracket out
+de	representativo|adjective	repräsentativ (ansehnlich wirkend)	-	the decks' review G141 (#860): the bracket is the wrong sense
+de	seco|adjective	trocken (dürr, verdorrt, verdörrt)	-	the decks' review G149 (#860): vinho seco is everyday; the bracket repeats dürr
+de	seguro|adjective	sicher (selbstbewusst)	-	the decks' review G150 (#860): sicher is the core and leads
+de	seguro|adjective	+	sicher	the decks' review G150 (#860): sicher is the core and leads
+de	seguro|adjective	+	sicher (bestimmt, gewiss, unzweifelhaft)	the decks' review G150 (#860): sicher is the core and leads
+de	sentido|noun	Sinn (innere Beziehung, Verständnis für etwas)	-	the decks' review G151 (#860): Sinn first, the bracket out
+de	sentido|noun	Sinn (Ausrichtung der Gedanken)	-	the decks' review G151 (#860): Sinn first, the bracket out
+de	sentido|noun	+	Sinn	the decks' review G151 (#860): Sinn first, the bracket out
+de	sentido|noun	+	Bedeutung	the decks' review G151 (#860): Sinn first, the bracket out
+de	surfar|verb	surfen (mit Windsurfing irgendwohin gelangen)	-	the decks' review G155 (#860): the bracket is wrong; the bare surfen covers waves and the internet
+de	tom|noun	Tonus	-	the decks' review G156 (#860): Tonus is muscle tone
+de	tom|noun	Tonus (Musik: ein Ganzton)	-	the decks' review G156 (#860): Tonus is muscle tone
+de	trabalho|noun	Arbeit (einer der drei Produktionsfaktoren)	-	the decks' review G158 (#860): the ruled list
+de	trabalho|noun	Arbeit (Ergebnis einer Tätigkeit; Produkt, Werk)	-	the decks' review G158 (#860): the ruled list
+de	tratamento|noun	Behandlung (Medizin: Betreuung durch einen Arzt)	-	the decks' review G160 (#860): the bare Behandlung first
+de	tratamento|noun	+	Behandlung	the decks' review G160 (#860): the bare Behandlung first
+de	vestir|verb	antun (gehoben: Kleidung anziehen)	-	the decks' review G165 (#860): vestir is transitive first; antun elevated
+de	vestir|verb	+	anziehen (sich oder jemanden ankleiden, transitiv)	the decks' review G165 (#860): vestir is transitive first; antun elevated
+de	chiclete|noun	Kaugummi	(v. a. Brasilien) Kaugummi — in Portugal pastilha elástica	the decks' review D19 (#860): labelled as the English card
+de	constipação|noun	+last	(Brasilien, Medizin) Verstopfung — in Portugal prisão de ventre	hand-added (#860, the decks' review D24): the Brazilian sense the false-friend card shows in English, labelled and last
+de	polícia|noun|2	Polizistin	Polizist, Polizistin	the decks' review D70 (#860): o polícia is the usual officer
+de	tela|noun	+last	Leinwand; Gemälde	hand-added (#860, the decks' review D89): in Portugal tela is the canvas or painting; the pair sense stays first
+de	técnico|noun	+last	Techniker; Fachmann	hand-added (#860, the decks' review D96): o técnico do gás, the everyday sense in Portugal; the pair sense stays first
+de	rapariga|noun	+	(Portugal) Mädchen, junge Frau — in Brasilien ein derbes Wort für eine Prostituierte; dort moça oder garota	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	rapariga|noun	+	(Brasilien, abwertend) Hure, Prostituierte	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording; the rude sense labelled and last, as in English
+de	bica|noun	+	(Portugal, v. a. Lissabon) Espresso	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	bica|noun	+	Ausflussrohr, Wasserrohr	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	meia de leite|noun	+	(Portugal) Milchkaffee (in der Tasse)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	pingado|noun	+	(Portugal) Espresso mit einem Schuss Milch, in der kleinen Tasse (in Porto: um pingo)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	imperial|noun	+	(Portugal, Lissabon und Süden) kleines Bier vom Fass (in Porto: um fino)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	fino|noun	+	(Portugal, Porto und Norden) kleines Bier vom Fass (in Lissabon: uma imperial)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	vinho verde|noun	+	Vinho Verde: junger, leichter Wein aus dem Minho, Nordportugal (meist weiß)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	lanche|noun	+	Nachmittagsimbiss (leichte Zwischenmahlzeit am Nachmittag) — Mittagessen ist almoço	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	lanche|noun	+	(Portugal) Briochebrötchen, oft mit Schinken und Käse	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	pastel de nata|noun	+	Pastel de Nata (portugiesisches Puddingtörtchen)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	caldo verde|noun	+	Caldo Verde: Grünkohl-Kartoffel-Suppe aus Nordportugal, oft mit Chouriço-Scheiben	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	bifana|noun	+	(Portugal) Bifana: dünnes mariniertes Schweinesteak im Brötchen	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	prego|noun	+	(Portugal) Steak-Sandwich (dünnes Rindersteak im Brötchen)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	prego|noun	+	Nagel	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	francesinha|noun	+	Francesinha: Sandwich aus Porto mit mehreren Fleischsorten, mit Käse überbacken, in scharfer Bier-Tomaten-Soße	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	francesinha|noun	+	Verkleinerungsform von francesa	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	camisola|noun	+	(Portugal) Pullover; Trikot (Sport) — in Brasilien ist camisola ein Nachthemd; Pullover heißt dort suéter oder blusa de frio	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	camisola|noun	+	(Brasilien) Nachthemd	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	o senhor|pronoun	+	(förmlich) Sie (zu einem Mann)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	o senhor|pronoun	+	der Herr	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	senhora|noun	+	Dame (a senhora = förmliches „Sie“ zu einer Frau)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	senhora|noun	+	Frau (respektvolle Anrede)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	a gente|pronoun	+	(umgangssprachlich) wir (mit dem Verb in der 3. Person Singular: a gente vai)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	a gente|pronoun	+	die Leute	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	dona|noun	+	Besitzerin, Eigentümerin	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	dona|noun	+	Dona: respektvolle Anrede vor dem Vornamen einer Frau (a dona Maria)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	doutor|noun	+	(Portugal, als Titel) Doktor: Anrede für jeden mit Hochschulabschluss (o senhor doutor)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	doutor|noun	+	Arzt	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	excelentíssimo|adjective	+	(förmliche Briefe, Exmo./Exma.) sehr geehrte(r) (Exmo. Senhor = Sehr geehrter Herr)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	atenciosamente|adverb	+	mit freundlichen Grüßen (am Briefende)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	atenciosamente|adverb	+	aufmerksam	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	pá|interjection	+	(Portugal, umgangssprachlich) Mann; Alter (Füllwort)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	excitado|adjective	+	(sexuell) erregt — begeistert heißt entusiasmado	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	excitado|adjective	+	aufgewühlt, aufgebracht	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	educado|adjective	+	höflich, wohlerzogen	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	educado|adjective	+	(seltener) gebildet — gebildet heißt meist culto oder instruído	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	assistir|verb	+	sich ansehen; teilnehmen an [mit a] (assistir a um jogo, a uma aula)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	assistir|verb	+	(gehoben) beistehen, helfen (z. B. Arzt oder Pflegekraft)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	atender|verb	+	(Telefon) abnehmen, rangehen; (Tür) aufmachen — teilnehmen heißt assistir a	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	atender|verb	+	bedienen (am Schalter, im Kundendienst)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	colégio|noun	+	Privatschule (meist Grund- oder Sekundarschule) — eine Hochschule ist faculdade oder universidade	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	colégio|noun	+	Schulgebäude, Schulgelände	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	deceção|noun	+	Enttäuschung — Täuschung heißt engano	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	deceção|noun	+	Ernüchterung	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	intoxicação|noun	+	Vergiftung (intoxicação alimentar: Lebensmittelvergiftung) — nicht Trunkenheit	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	novela|noun	+	Seifenoper, Telenovela	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	novela|noun	+	Novelle (kurzer Roman)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	oficina|noun	+	Werkstatt — ein Büro ist escritório	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	oficina|noun	+	Autowerkstatt	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	marmelada|noun	+	Quittenbrot, Quittenpaste — Marmelade heißt doce oder compota	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	marmelada|noun	+	abgekartetes Spiel, Schiebung	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	renda|noun	+	Miete (a renda da casa) — Rente heißt reforma	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	renda|noun	+	(v. a. Brasilien) Einkommen — in Portugal meist rendimento	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	pastel|noun|2	+	Gebäck; Törtchen (pastel de nata: Puddingtörtchen; pastel de bacalhau: Stockfischkrokette)	hand-added (#860, the decks' review Q3): no German table names it; the readers' wording
+de	martelo|noun	+	Hammer	hand-added (#860, the decks' review G105, release-blocking): the tool, missing from every German table; the plain word first
+de	melhorar|verb	+	verbessern	hand-added (#860, the decks' review G107, release-blocking): the core verb, missing from every German table; the plain word first
+de	depois de|preposition	+	nach	hand-added (#860, the decks' review G57): depois de is nach; every German gloss (hinter) is removed above
+en	comadre|noun	+last	midwife	the decks' review W32 (#860): midwife is dated and regional, not the first sense; Wiktionary's own glosses reordered
+en	comadre|noun	+last	bedpan	the decks' review W32 (#860): kept last after midwife
+en	diva|noun	+	diva (female celebrity)	the decks' review W46 (#860): learners meet a diva do fado, not the goddess; reorder only

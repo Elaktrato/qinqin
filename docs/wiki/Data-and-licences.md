@@ -327,8 +327,9 @@ and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lh
 
 The teacher review's fixes of variety labels and spelling links are in
 `server/tools/portuguesepacks/variety-overrides.tsv`, and of meanings (a label, a meaning added, moved or removed) in
-`gloss-overrides.tsv`, and of the IPA of Portugal where Wiktionary's is not Portugal's in `ipa-overrides.tsv` (*camião*,
-*amanhã*, *equipa*, *dezassete*), with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A
+`gloss-overrides.tsv`, of the IPA of Portugal where Wiktionary's is not Portugal's in `ipa-overrides.tsv` (*camião*,
+*amanhã*, *equipa*, *dezassete*), and of a noun's gender and plural where Wiktionary's head gives others in
+`grammar-overrides.tsv` (*wok*, *cookie*, *cover*), with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A
 noun's gender is the one its head gives for Portugal (*mapa* is masculine: Wiktionary's "m or (obsolete) f"). A sense that
 English Wiktionary splits into sub-senses keeps its own meaning before them (*médico* "doctor, physician", then
 "consulting room").

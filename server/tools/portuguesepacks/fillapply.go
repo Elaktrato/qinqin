@@ -285,7 +285,7 @@ func (f *filler) apply() {
 			}
 			g := r.c.gloss
 			// A meaning that only repeats one before it (round 2; #750).
-			if repeatsEarlier(shown, shownMeaning{r.c.gloss, r.c.base, r.c.order}) {
+			if repeatsEarlier(shown, shownMeaning{r.c.gloss, r.c.base, r.c.order, r.c.sense}) {
 				continue
 			}
 			if len(parts) > 0 {
@@ -298,7 +298,7 @@ func (f *filler) apply() {
 				// The owner's rule (D23): a rude meaning keeps the last place rather than vanish.
 				if r.reg >= 0 && rude < 0 {
 					out[maxFill-1] = sense{g, r.c.variety}
-					shown[maxFill-1] = shownMeaning{r.c.gloss, r.c.base, r.c.order}
+					shown[maxFill-1] = shownMeaning{r.c.gloss, r.c.base, r.c.order, r.c.sense}
 					rude = maxFill - 1
 				}
 				f.st.cut++
@@ -308,7 +308,7 @@ func (f *filler) apply() {
 				rude = len(out)
 			}
 			out = append(out, sense{g, r.c.variety})
-			shown = append(shown, shownMeaning{r.c.gloss, r.c.base, r.c.order})
+			shown = append(shown, shownMeaning{r.c.gloss, r.c.base, r.c.order, r.c.sense})
 		}
 		if len(out) == 0 {
 			continue
@@ -431,34 +431,23 @@ func fillReport(id, what string, f *filler) string {
 	return b.String()
 }
 
-// shownMeaning is a filled meaning kept for a word: its gloss without labels, its German (English) word and the line
-// of that word's entry in the extract.
+// shownMeaning is a filled meaning kept for a word: its gloss without labels, its German (English) word, the line of
+// that word's entry in the extract and the entry's senses the table line names.
 type shownMeaning struct {
 	gloss, base string
 	entry       int
+	sense       string
 }
 
-// repeatsEarlier reports whether a filled meaning c only repeats one kept before it: a word an earlier meaning's
-// bracket names ("Scheiße (Kot)", then "Kot", round 2; "Frau (verheiratete Frau, Ehefrau)", then "Ehefrau"), or
-// another sense of the same German (English) entry as an earlier meaning with a bracket (conta: "Konto (Bankwesen)",
-// then "Konto (Buchhaltung)"; #750, the decks' review), or the bare word after one (Berlin (Hauptstadt …), then Berlin).
-// A bracketed sense after the entry's bare word stays (merda: "Scheiße", then "Scheiße (etwas sehr Schlechtes)"), and
-// so does a sense of another entry of the same word (banco: Bank the institute, Bank the seat).
+// repeatsEarlier reports whether a filled meaning c only repeats one kept before it (#860, the decks' review round 2):
+// the same gloss text, the same sense of the same German (English) entry written again, or the word an earlier
+// meaning's bracket is ("Scheiße (Kot)", then "Kot"; round 2). Another sense of the same entry is a meaning of its own
+// (apagar: löschen the fire, the light, the data), and so is the bare word beside a bracketed sense (afundar:
+// versinken) and a word named among others in a bracket (de novo: wiederum after "neuerdings (erneut, nochmals,
+// wiederum)"): the first build of #860 left those out, and lower-ranked meanings took their places under the cap.
 func repeatsEarlier(before []shownMeaning, c shownMeaning) bool {
-	bare := !strings.Contains(c.gloss, " (")
-	for _, b := range before {
-		_, bracket, ok := strings.Cut(b.gloss, " (")
-		if b.entry == c.entry && b.base == c.base && (ok || bare) {
-			return true
-		}
-		if !ok || !strings.HasSuffix(bracket, ")") {
-			continue
-		}
-		for _, item := range strings.FieldsFunc(strings.TrimSuffix(bracket, ")"), func(r rune) bool { return r == ',' || r == ';' }) {
-			if strings.TrimSpace(item) == c.base {
-				return true
-			}
-		}
-	}
-	return false
+	return slices.ContainsFunc(before, func(b shownMeaning) bool {
+		return b.gloss == c.gloss || b.entry == c.entry && b.base == c.base && b.sense == c.sense ||
+			strings.HasSuffix(b.gloss, " ("+c.base+")")
+	})
 }
