@@ -21,6 +21,11 @@ import (
 // reauthRouteOpts are the server options a route of adminReauthRoutes needs
 // beyond the mail environment (by the route's name).
 var reauthRouteOpts = map[string]func(*sql.DB) []api.Option{
+	"remove a language's packs": func(*sql.DB) []api.Option {
+		f := newFakeLanguagePacks()
+		f.sticky = true
+		return []api.Option{api.WithLanguagePacks(f)}
+	},
 	"remove a shared AI endpoint": func(db *sql.DB) []api.Option {
 		svc := testAIService(db, ai.Fake{}, ai.SecretOK, 7)
 		svc.Fake = true

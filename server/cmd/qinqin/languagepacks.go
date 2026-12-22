@@ -1,0 +1,246 @@
+package main
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"log"
+	"slices"
+	"sort"
+
+	"qinqin/internal/api"
+	"qinqin/internal/packs"
+	"qinqin/internal/seedchoice"
+)
+
+// bundledPack is one bundled pack as Server admin → Packs → Languages reads
+// it: the pack, its registry id (what packs.List names) and size on disk.
+type bundledPack struct {
+	seedPack
+	regID string
+	bytes int64
+}
+
+// study is the pack's study languages (none: a pack of no language).
+func (p bundledPack) study() []string {
+	m := p.pack.Manifest
+	if m.Language != "" {
+		return []string{m.Language}
+	}
+	return m.Languages
+}
+
+// only reports whether the pack serves code and no other language.
+func (p bundledPack) only(code string) bool {
+	s := p.study()
+	return len(s) == 1 && s[0] == code
+}
+
+// gloss is the pack's meaning language for the choice ("" English).
+func (p bundledPack) gloss() string {
+	if g := p.pack.ChoiceGloss(); g != "en" {
+		return g
+	}
+	return ""
+}
+
+// bundle reads the roots' packs once it succeeds (they do not change while
+// serving), with their sizes, and the languages offered: those with a
+// dictionary in English (offersLanguage).
+func (f *firstSeeder) bundle() ([]bundledPack, map[string]bool, error) {
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.bundled != nil {
+		return f.bundled, f.offered, nil
+	}
+	found, err := bundledPacks(f.roots, seedchoice.Every, "", nil)
+	if err != nil {
+		return nil, nil, err
+	}
+	sortSeedPacks(found)
+	list := make([]bundledPack, 0, len(found))
+	offered := map[string]bool{}
+	for _, p := range found {
+		id, _, _ := packs.RegistryTerms(p.pack.Manifest)
+		list = append(list, bundledPack{seedPack: p, regID: id, bytes: dirSize(p.dir)})
+		if offersLanguage(p.pack.Manifest) {
+			offered[p.pack.Language] = true
+		}
+	}
+	f.bundled, f.offered = list, offered
+	return list, offered, nil
+}
+
+// installedVersions maps "type/id" of every installed pack to its version.
+func installedVersions(ctx context.Context, f *firstSeeder) (map[string]string, error) {
+	installed, err := packs.List(ctx, f.db)
+	if err != nil {
+		return nil, err
+	}
+	out := make(map[string]string, len(installed))
+	for _, p := range installed {
+		out[p.Type+"/"+p.PackID] = p.Version
+	}
+	return out, nil
+}
+
+func (p bundledPack) key() string { return p.pack.Type + "/" + p.regID }
+
+// Bundled lists the offered study languages with their packs of that
+// language alone: English (or no) meanings in the language's counts, other
+// meaning languages apart.
+func (f *firstSeeder) Bundled(ctx context.Context) ([]api.BundledLanguage, error) {
+	list, offered, err := f.bundle()
+	if err != nil {
+		return nil, err
+	}
+	installed, err := installedVersions(ctx, f)
+	if err != nil {
+		return nil, err
+	}
+	byCode := map[string]*api.BundledLanguage{}
+	for code := range offered {
+		byCode[code] = &api.BundledLanguage{Code: code, Meanings: []api.BundledMeaning{}}
+	}
+	for _, p := range list {
+		s := p.study()
+		if len(s) != 1 || byCode[s[0]] == nil {
+			continue
+		}
+		l := byCode[s[0]]
+		_, in := installed[p.key()]
+		if g := p.gloss(); g != "" {
+			i := slices.IndexFunc(l.Meanings, func(m api.BundledMeaning) bool { return m.Code == g })
+			if i < 0 {
+				l.Meanings = append(l.Meanings, api.BundledMeaning{Code: g})
+				i = len(l.Meanings) - 1
+			}
+			m := &l.Meanings[i]
+			m.Packs++
+			m.Bytes += p.bytes
+			if in {
+				m.Installed++
+			}
+			continue
+		}
+		l.Packs++
+		l.Bytes += p.bytes
+		if in {
+			l.Installed++
+		}
+	}
+	out := make([]api.BundledLanguage, 0, len(byCode))
+	for _, l := range byCode {
+		sort.Slice(l.Meanings, func(i, j int) bool { return l.Meanings[i].Code < l.Meanings[j].Code })
+		out = append(out, *l)
+	}
+	sort.Slice(out, func(i, j int) bool { return out[i].Code < out[j].Code })
+	return out, nil
+}
+
+// Install imports, in seed's order, the bundled packs the choice of language
+// (with meanings) wants that serve it and are not installed in their
+// bundled version, then records the server's choice.
+func (f *firstSeeder) Install(ctx context.Context, language string, meanings []string, progress func(done, total int)) (int, error) {
+	list, offered, err := f.bundle()
+	if err != nil {
+		return 0, err
+	}
+	if !offered[language] {
+		return 0, fmt.Errorf("no bundled dictionary of %q", language)
+	}
+	installed, err := installedVersions(ctx, f)
+	if err != nil {
+		return 0, err
+	}
+	choice := seedchoice.Choice{Languages: []string{language}, Meanings: meanings}.Normal()
+	var todo []bundledPack
+	for _, p := range list {
+		m := p.pack.Manifest
+		if !slices.Contains(p.study(), language) || !choice.Wants(m.Language, m.Languages, m.ChoiceGloss()) {
+			continue
+		}
+		if v, ok := installed[p.key()]; ok && v == p.pack.Version {
+			continue
+		}
+		todo = append(todo, p)
+	}
+	progress(0, len(todo))
+	log.Printf("packs: installing %d bundled packs of %s", len(todo), choice)
+	for i, p := range todo {
+		line, err := packs.Import(ctx, f.db, p.pack, seedImportOptions(f.dataDir, f.onChange)...)
+		if err != nil {
+			return i, fmt.Errorf("pack %s (%s): %w", p.pack.ID, p.dir, err)
+		}
+		log.Printf("packs: %-14s %-10s %s", p.pack.ID, p.pack.Type, line)
+		progress(i+1, len(todo))
+	}
+	return len(todo), f.recordChoice(ctx)
+}
+
+// Remove uninstalls the installed bundled packs of language alone, in the
+// reverse of seed's order, then records the server's choice.
+func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(typ, packID string)) (int, error) {
+	list, _, err := f.bundle()
+	if err != nil {
+		return 0, err
+	}
+	installed, err := installedVersions(ctx, f)
+	if err != nil {
+		return 0, err
+	}
+	n := 0
+	for i := len(list) - 1; i >= 0; i-- {
+		p := list[i]
+		if !p.only(language) {
+			continue
+		}
+		if _, ok := installed[p.key()]; !ok {
+			continue
+		}
+		delete(installed, p.key()) // two bundled copies of one pack: uninstalled once
+		err := packs.Uninstall(ctx, f.db, p.pack.Type, p.regID, seedImportOptions(f.dataDir, f.onChange)...)
+		if err != nil && !errors.Is(err, packs.ErrNotFound) {
+			return n, fmt.Errorf("uninstall pack %s: %w", p.regID, err)
+		}
+		if err == nil {
+			n++
+			removed(p.pack.Type, p.regID)
+		}
+	}
+	log.Printf("packs: removed %d bundled packs of %s", n, language)
+	return n, f.recordChoice(ctx)
+}
+
+// recordChoice stores the languages whose bundled packs are installed now as
+// the server's choice (what `qinqin seed` installs without flags): each
+// offered language with a pack of its own installed, and the meaning
+// languages of its installed dictionaries.
+func (f *firstSeeder) recordChoice(ctx context.Context) error {
+	list, offered, err := f.bundle()
+	if err != nil {
+		return err
+	}
+	installed, err := installedVersions(ctx, f)
+	if err != nil {
+		return err
+	}
+	var c seedchoice.Choice
+	for _, p := range list {
+		s := p.study()
+		if len(s) != 1 || !offered[s[0]] {
+			continue
+		}
+		if _, ok := installed[p.key()]; !ok {
+			continue
+		}
+		c.Languages = append(c.Languages, s[0])
+		if g := p.gloss(); g != "" {
+			c.Meanings = append(c.Meanings, g)
+		}
+	}
+	c = c.Normal()
+	sort.Strings(c.Languages)
+	sort.Strings(c.Meanings)
+	return packs.SaveSeedChoice(ctx, f.db, c)
+}
