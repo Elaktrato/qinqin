@@ -118,6 +118,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
   next most frequent words. They are an estimate, not the official Camões / CAPLE lists. Maintainers: the
   `portuguese-packs` workflow now also builds `pt-frequency` and `pt-levels`.
+- **Portuguese theme decks (#750).** The bundled `pt-decks` pack gives a Portuguese workspace eight decks under
+  Ready-made decks: survival words and phrases, numbers and time, family, food and drink and the café (*bica*, *galão*,
+  *pastel de nata*), Portugal and Brazil (61 pairs, the word of Portugal first: *comboio*/*trem*, *autocarro*/*ônibus*),
+  forms of address, and false friends for English speakers (*constipação*, *puxar*, *pretender*) and for German
+  speakers (*ginásio*, *marmelada*, *concurso*). The lists, and the meanings their words show (the sense used in
+  Portugal first, Brazilian senses labelled), were reviewed by agents acting as native European Portuguese teachers and
+  native German and English speakers, not yet by a person.
 
 - **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
   Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose

@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese theme decks (contract 253)
+
+- **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format
+  of `deck-packs/`, each word a `pt-words` entry key (`<word>|<part of speech>[|n]`) with its `form` and no `reading`
+  (the IPA comes from the dictionary). No change to the routes or the format; a client shows them as it shows
+  `ru-decks`.
+
 ## Russian in the Reader, translation exercises and stories (contract 252)
 
 - **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole

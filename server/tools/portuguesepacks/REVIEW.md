@@ -402,6 +402,19 @@ labelled, never first; common slang is a normal meaning. Result: `gloss-override
   banter becomes "teasing, sometimes derogatory"; one gozar warning, on "to enjoy oneself". Left out: negada "(often
   derogatory)", not certain enough of current Brazilian usage (a second look later).
 
+## #750: the theme decks' words and meanings (2026-12-22)
+
+The review of the Portuguese theme decks (`plugins/data/pt-decks/REVIEW.md`, four rounds: the two teachers, native
+German and English reviewers, the adjudicator) corrected the meanings the decks' words show, in the lines of
+`gloss-overrides.tsv` whose reason ends "(#750)" (about 500): the sense used in Portugal first (bica, galão, conta,
+ementa, renda, pois), the Brazilian word of each Portugal and Brazil pair with its pair sense first, labelled and
+naming the word of Portugal (legal "— in Portugal fixe", carona "— in Portugal boleia"), false friends whose meanings
+no longer repeat the look-alike and name it ("— lunch is almoço", „— ein Sakko ist um casaco“), vulgar senses labelled
+(bacalhau, ovo), German definitions replaced by the plain German word, and wrong senses removed (rato „Hunger“,
+frango „Gurke“). For this the file gained two rules: the replacement `-` removes a gloss (a sense left with none goes),
+and a gloss a line replaced is final, so a later line only matches text the extract wrote (two lines can swap senses).
+Every line was checked against the build of 2026-12-22 (run 51056719839) together with the lines before it: all found.
+
 ## Starter meanings and the fill fix (2026-12-22)
 
 The Portuguese Starter review (P15 round 1, #748) found core words with no German meaning (mesa, filha, pé, família,
@@ -479,3 +492,26 @@ every APPLY row's meanings stand in the ruled order (a check script over the bui
 5,000 most frequent words, and every Starter word has a German meaning (35 of the 151 had none on develop;
 paragem, out of the set now, has one too). The Starter
 list's round-2 points hold: chá "tea", pássaro "bird", cinema "Kino".
+
+## Merging #750 and the Starter rounds (2026-12-22)
+
+The theme decks' lines (#750) were written against develop's build; the Starter rounds' fill fix changed the text the
+build writes. On merging, one rule for `-` serves both: it removes the gloss alone, a sense left with none goes, and a
+word left with no sense keeps no line; every other line applies in file order to a gloss the extract wrote (a
+replacement is final). The #750 lines follow the Starter lines, and:
+
+- **Both rewrote a word (the later Starter teacher round stands, the #750 lines go):** en carne, chá, homem, paragem,
+  rato ("rat" line); de bebé, bolo ("Torte; Kuchen"), colega, comboio, contacto, massa ("Moos", "Teig"), ovo ("Ei (die
+  Hoden)"), pasta, perceber, professor (three lines; "Expert" and "Orchester" stay), senhor. Lines both wrote the same
+  were kept once (avó, avô, carne, chá, dois, hospital, irmão, leite, manteiga, massa's two, mulher, peixe, pão, rato's
+  "mouse", sete).
+- **The fill fix already writes the word (the line went):** de três, quatro, nove, dez, onze, oitenta, batata, cunhado,
+  cunhada, ovo ("Ei (Biologie …)"), entrada ("Einfahrt", Vorspeise already second).
+- **The line follows the fill fix's text** (the bare word): de entrada (Eingang), presunto, peão, menina, carta, local,
+  suco, sorte, legal, registo, chuveiro.
+- **No card doubled:** where a #750 line now wrote the word the fill fix gives as its own sense, the #750 line drops its
+  sense (en mapa, bolo; de ano, vinte); where the #750 sense says more, a `-` line drops the fill's bare word (en dia,
+  prato; de aberto, farmácia, ecrã, bilhete).
+
+Result (local build, the extracts of 2026-12-22): every override line applies (en 435, de 671; none finds no gloss),
+and `decks --words` over the build's pt-words writes the committed `plugins/data/pt-decks/decks.json` unchanged.
