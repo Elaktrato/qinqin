@@ -5,6 +5,13 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Older Russian spellings in the Reader (contract 255)
+
+- **`languages/profiles.json`: `ru` `folding` gains `pre1918`**: a Russian word no entry matches whole is looked up by
+  today's spellings of a word printed before the 1918 reform (`lemma/README.md`, "Older Russian spellings": хлѣбъ is
+  хлеб, новаго нового, разсказъ рассказ); its results span the word as written and their `reasons` start with `older
+  spelling`.
+
 ## Portuguese in the Reader, translation exercises and stories (contract 254)
 
 - **`languages/profiles.json`: `pt` `wordCounts` and `translation` are true** (#752): the Reader reads Portuguese whole

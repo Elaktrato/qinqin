@@ -1,0 +1,51 @@
+package lang
+
+import (
+	"slices"
+	"testing"
+)
+
+// A Russian word printed before the 1918 reform gives the spellings of today
+// it may stand for; a word written as today gives none of its own letters
+// back, and Portuguese or German get none of these.
+func TestRussianOlderSpellings(t *testing.T) {
+	for s, want := range map[string][]string{
+		"хлѣбъ":         {"хлеб"},
+		"Хлѣбъ":         {"Хлеб"},
+		"ХЛѢБЪ":         {"ХЛЕБ"},
+		"Россія":        {"Россия", "Россие"},
+		"Россiя":        {"Россия", "Россие"}, // a Latin i, as some digitised books have it
+		"міръ":          {"мир"},
+		"ѳеатръ":        {"феатр"},
+		"мѵро":          {"миро"},
+		"новаго":        {"нового", "новего"},
+		"Добраго":       {"Доброго", "Добрего"},
+		"синяго":        {"синего"},
+		"новыя":         {"новые"},
+		"синія":         {"синия", "синие"},
+		"разсказъ":      {"разсказ", "рассказ"},
+		"безполезный":   {"бесполезный"},
+		"небезпокойный": {"небеспокойный"},
+		"какъ-то":       {"как-то"},
+		"онѣ":           {"они", "оне"},
+		"Ея":            {"Её"},
+		"дом":           nil,
+		"разве":         nil,
+		"съ":            {"с"},
+		"ъ":             nil,
+		"Thomas":        nil,
+	} {
+		if got := OlderSpellings("ru", s); !slices.Equal(got, want) {
+			t.Errorf("OlderSpellings(ru, %q) = %q, want %q", s, got, want)
+		}
+	}
+	if got := OlderSpellings("pt", "хлѣбъ"); got != nil {
+		t.Errorf("pt: %q", got)
+	}
+	if got := OlderSpellings("de", "хлѣбъ"); got != nil {
+		t.Errorf("de: %q", got)
+	}
+	if !ReadsOlderSpellings("ru") || !ReadsOlderSpellings("pt") || ReadsOlderSpellings("de") {
+		t.Error("ReadsOlderSpellings")
+	}
+}

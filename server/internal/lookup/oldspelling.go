@@ -27,19 +27,21 @@ const maxFoldSpellings = 4
 
 // olderParts reads the word [start, end) of runes, which no entry matches
 // whole, through the spellings it may stand for in a text written before the
-// spelling reforms (lang.OlderSpellings: Portuguese, #752): the first of them
+// spelling reforms (lang.OlderSpellings: Portuguese, #752; Russian before
+// 1918: хлѣбъ is хлеб, новаго нового): the first of them
 // that an entry matches whole, else the dictionary's spellings with the same
 // search key as the word itself (êle is ele, reason "other accents") or as
 // one of them (farmacia is farmácia; a form of the form index too: pharmacias
-// is farmácias). The results span the word as written and lead their reasons
-// with the reason. Nil when none matches, the language has no such spellings,
-// the word is capitalised inside a sentence (a name: Thomas, Henry), or the
+// is farmácias), in a language with such keys (Portuguese). The results
+// span the word as written and lead their reasons with the reason. Nil when none matches, the language has no such spellings,
+// the word is capitalised inside a sentence (a name: Thomas, Henry) without
+// a letter only an older spelling writes (Россія, Петръ are read), or the
 // request budget cannot pay for it: each lookup or query tried costs
 // ProbeCost. A request's cache remembers each word's answer, so a word met
 // again costs nothing, and reads at most MaxOlderWords distinct words.
 func (s Service) olderParts(ctx context.Context, l Lang, runes []rune, start, end int, kinds []string) ([]Part, error) {
 	word := string(runes[start:end])
-	if lang.FormFold(l.Code, word) == "" || nameInSentence(runes, start) {
+	if word == "" || !lang.ReadsOlderSpellings(l.Code) || nameInSentence(runes, start) && !lang.PreReformLetters(l.Code, word) {
 		return nil, nil
 	}
 	if l.Cache != nil && kinds == nil {

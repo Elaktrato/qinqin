@@ -95,3 +95,62 @@ func TestPortugueseOlderSpellings(t *testing.T) {
 		t.Fatalf("%+v", rs)
 	}
 }
+
+// A Russian word of a book printed before the 1918 reform that no entry
+// matches as written is read through today's spelling: ѣ, і and a final ъ
+// (хлѣбъ, Россія), the genitive -аго through the form index (новаго is the
+// form нового of новый), the plural -ыя (новыя), a prefix's з (разсказъ),
+// онѣ, and a Latin i some digitised books print for і. A word that matches
+// nothing stays unmatched.
+func TestRussianOlderSpellings(t *testing.T) {
+	sqlDB := dbtest.Open(t)
+	type entry struct {
+		Written string   `json:"written"`
+		Kind    string   `json:"kind"`
+		Glosses []string `json:"glosses"`
+	}
+	var entries []entry
+	for w, g := range map[string]string{"хлеб": "bread", "Россия": "Russia", "новый": "new", "рассказ": "story",
+		"они": "they", "мир": "world", "театр": "theatre"} {
+		entries = append(entries, entry{Written: w, Kind: "word", Glosses: []string{g}})
+	}
+	body, err := json.Marshal(map[string]any{"entries": entries})
+	if err != nil {
+		t.Fatal(err)
+	}
+	importPack(t, sqlDB, pack.Manifest{ID: "xr-words", Name: "words", Version: "1", Type: "dictionary", Language: "ru",
+		License: "CC0-1.0", Attribution: "test", Format: "json"}, "dictionary.json", string(body))
+	installForms(t, sqlDB, "xr-forms", "ru", "нового\tновый\tadjective\tADJF,masc,sing,gent\n"+
+		"новые\tновый\tadjective\tADJF,plur,nomn\n")
+	s := service(sqlDB)
+	for text, want := range map[string][]string{
+		"Нѣтъ хлѣбъ.":   {"хлеб (bread) [older spelling]"},
+		"Вся Россія.":   {"Россия (Russia) [older spelling]"},
+		"Вся Россiя.":   {"Россия (Russia) [older spelling]"},
+		"Это міръ.":     {"мир (world) [older spelling]"},
+		"Дом новаго.":   {"новый (new) [older spelling; genitive masculine singular]"},
+		"Дома новыя.":   {"новый (new) [older spelling; nominative plural]"},
+		"Мой разсказъ.": {"рассказ (story) [older spelling]"},
+		"И онѣ пошли.":  {"они (they) [older spelling]"},
+		"Это хлеб.":     {"хлеб (bread) []"},
+		"Это ксызззъ.":  nil,
+	} {
+		word := strings.Fields(text)[1]
+		word = strings.TrimRight(word, ".")
+		offset := len([]rune(text[:strings.Index(text, word)]))
+		got := describe(run(t, s, "ru", text, offset))
+		if !slices.Equal(got, want) {
+			t.Errorf("%q: %q, want %q", text, got, want)
+		}
+	}
+	// A capitalised word inside a sentence is read only with a letter of the
+	// older spelling (Россія above): Новаго there may be a name.
+	if got := describe(run(t, s, "ru", "Дом Новаго.", 4)); got != nil {
+		t.Errorf("Новаго inside a sentence: %q", got)
+	}
+	// The segmentation reads the word too, spanning it as written.
+	rs := run(t, s, "ru", "Мой хлѣбъ.", 4)
+	if len(rs) == 0 || rs[0].Start != 4 || rs[0].End != 9 || rs[0].Matched != "хлѣбъ" {
+		t.Fatalf("%+v", rs)
+	}
+}
