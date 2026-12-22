@@ -21,15 +21,15 @@ embedded in the binary, with an Android app and a browser add-on.
 - **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK, JLPT and Kanji Kentei level decks, vocab,
   Word Salad, writing (drawn or typed), tone, reverse and cloze cards, daily limits, vacation mode, an optimizer and a
   rescue for the cards you keep failing.
-- **Courses and grammar**: guided courses for Chinese, Japanese and Russian (a start section, then ≈ HSK 1–4, JLPT N5–N3
-  or A1–B1 in small lessons), grammar lessons with spaced review of the points you learned, theme decks and a
+- **Courses and grammar**: guided courses for Chinese, Japanese, German, Russian and Portuguese (a start section, then
+  units by level in small lessons), grammar lessons with spaced review of the points you learned, theme decks and a
   writing-system trainer for kana, Hangul and Cyrillic.
-- **Practice**: drills beside your cards: conjugation, measure words, counters, tone pairs, hearing tones and pitch,
-  look-alikes, German der/die/das, Russian gender, aspect and cases, translation, dictation, a mistake notebook.
-- **Reader**: Chinese, Japanese, German and Russian books: epubs, PDFs, Aozora Bunko and Project Gutenberg, news by RSS
-  (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a Yomitan-style
-  lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from your due
-  words, highlights and notes.
+- **Practice**: conjugation, measure words, counters, tone pairs, hearing tones and pitch, look-alikes, der/die/das,
+  Russian gender, aspect and cases, Portuguese plurals and verbs, translation, dictation, a mistake notebook.
+- **Reader**: Chinese, Japanese, German, Russian and Portuguese books: epubs, PDFs, Aozora Bunko and Project Gutenberg,
+  news by RSS (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a
+  Yomitan-style lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from
+  your due words, highlights and notes.
 - **Journal and Talk with the AI**: a journal with an optional AI review and a conversation partner at your level that
   you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral,
   xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and photo import

@@ -77,6 +77,7 @@ func (c ProviderConfig) String() string { return c.LogLine() }
 // GoString wraps the log line, so %#v shows no secret either.
 func (c ProviderConfig) GoString() string { return "update.ProviderConfig{" + c.LogLine() + "}" }
 
+// Format prints the log line for every verb, so no fmt verb shows a secret.
 func (c ProviderConfig) Format(f fmt.State, verb rune) {
 	if verb == 'v' && f.Flag('#') {
 		fmt.Fprint(f, c.GoString())

@@ -30,6 +30,22 @@ Settings → Workspaces (`/settings?tab=workspaces`) lists your workspaces in yo
 - **Dictionaries** (Settings → Dictionaries and packs): their order (it wins in lookups, on entry pages and on every card), a name of your own, on or off, and whether they show in the reader and hover lookup (and on cards), per workspace. This is a filter in the app (the server still sends them).
 - **Audio for this workspace**: **Play audio on reveal** (pronunciation after a flashcard's answer), **Use device voice when no recording exists** and the optional **AI voice** ([AI voices](Journal-and-AI#ai-voices)).
 
+## What each language has
+
+Any language can have a workspace; what it offers depends on the language's profile in the app and on the packs your server installed ([Data packs on the server](Admin-data-packs), [Data and licences](Data-and-licences)). Today:
+
+| Language | Dictionaries and meanings | Levels | Grammar, courses, decks | Practice | Reader | Writing and sound |
+|---|---|---|---|---|---|---|
+| Chinese (`zh`) | CC-CEDICT (English), HanDeDict (German), Unihan | HSK 3.0, 通用规范汉字表 | grammar ≈ HSK 1 to 7–9, [course](Courses) ≈ HSK 1–4 | tone pairs, hear the tones, measure words, look-alike characters, translation, dictation | yes, with graded readers, Gutenberg and [news feeds](Reader#news-and-feeds) | bopomofo trainer, stroke order, character map, tone cards, natural voice |
+| Japanese (`ja`) | JMdict (English, German, Spanish), KANJIDIC2 | estimated JLPT, jōyō grades, Kanji Kentei | grammar ≈ JLPT N5–N1 and OpenJLPT's points, course ≈ N5–N3 | conjugation, counters, counter readings, hear the pitch, look-alike characters, translation, dictation | yes, with graded readers, Aozora Bunko, Gutenberg and news feeds | kana trainer, stroke order, character map, pitch accent, natural voice |
+| German (`de`) | German Wiktionary with Croatian meanings (gaps filled by AI, marked), inflection tables | estimated A1–B2, a frequency list | grammar explained in Croatian ≈ A1–B2, [course](Courses) ≈ A1–B2 | der, die or das, translation, dictation | yes, whole words, Gutenberg and news feeds | gender colours, case colours |
+| Russian (`ru`) | OpenRussian words with stress and English or German meanings, Wiktionary meanings beside them, inflection tables, a form index | OpenRussian's A1–C2 | grammar in English or German ≈ A1–B1, course ≈ A1–B1, theme decks | noun gender, aspect pairs, case endings, translation, dictation | yes, through the form index, Gutenberg and news feeds | Cyrillic trainer, on-screen Cyrillic keys, gender and case colours |
+| European Portuguese (`pt`) | Wiktionary words with the IPA of Portugal, English or German meanings, conjugation tables, a form index | estimated A1–B2 | grammar in English or German ≈ A1–B1, course ≈ A1–B1, theme decks | noun gender, plurals, verb forms, translation, dictation | yes, through the form index, Gutenberg (older spellings marked) and the add-on | IPA on cards, gender colours |
+| Spanish (`es`) | a small demo dictionary | none | none | dictation | no | none |
+| Korean (`ko`) | none bundled | none | none | dictation | no | Hangul trainer |
+
+The Russian and Portuguese dictionary packs are built by their own workflows and published as release zips ([Russian](Data-and-licences#russian), [Portuguese](Data-and-licences#portuguese)); a server has them once its administrator installs them. Flashcards, decks, the journal, stats and the rest work in every language.
+
 ## Language-specific features
 
 - The **Characters** tab of Stats (the mastery map), character level sessions, the radical and part lookup and stroke order exist only in Chinese and Japanese workspaces.
