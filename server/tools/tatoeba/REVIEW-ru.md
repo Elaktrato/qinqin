@@ -48,6 +48,17 @@ answer are in `testdata/russian/review/`, the skip list `apply` wrote is `testda
   catches them word by word; if the first real round finds many, a rule that leaves the possessive readings unfiled is a
   follow-up (it is not made now: the rule would also drop good examples of the pronouns' genitive and accusative).
 
+## Round 1 (2026-12-22): the first real build
+
+`review-ru.tsv` of run 51054792157: 12,730 lines (every sentence shown for the 1,500 most frequent words). The two
+teachers each read every line, in twelve batches, run as agents because `claude -p` is not signed in on the cloud
+sandbox (the same task text as `scripts/ru-sentence-review.mjs`). The adjudicator decided the 840 lines either flagged.
+115 were kept, and 732 skips were decided: 260 Russian sentences (unnatural, bookish, truncated or unsuitable), 157 English
+and 169 German translations, and 146 sentences filed under the wrong word. Most of the wrong-word skips sit under rare
+nouns that share a form with a common verb or adjective (той, ра́да, нача́л, смог, победи́т, настоя́щее, но́вое). They are
+skipped line by line; a filing rule for them is a possible follow-up. After the lines `skip-ru.tsv` already had are
+taken out, 718 lines were added. The next run's `report-ru.txt` shows which lines matched.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the
