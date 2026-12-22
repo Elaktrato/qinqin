@@ -2463,7 +2463,9 @@
      },
      "topics": [
       "routine",
-      "time"
+      "time",
+      "calendar",
+      "numbers"
      ],
      "grammar": [
       "de-grammar-hr:a1-separable",
@@ -2556,7 +2558,8 @@
      },
      "topics": [
       "work",
-      "school"
+      "school",
+      "time"
      ],
      "grammar": [
       "de-grammar-hr:a1-modal-koennen-muessen"
