@@ -71,6 +71,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
   Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
   the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
+- **More and better first meanings in the Portuguese meaning packs (#742, #736).** About 2,400 more Portuguese words
+  have German meanings (*mesa* Tisch, *filha* Tochter, *pé* Fuß, *família* Familie, *metro* U-Bahn), and words whose
+  main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
+  A word's main German meaning is the plain word (*cão* Hund, not "Hund (Haustier, …)"), and core meanings no
+  dictionary table gave were added (*em* in, *muito* sehr, *perceber* verstehen).
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
@@ -123,7 +128,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   forms of address, and false friends for English speakers (*constipação*, *puxar*, *pretender*) and for German
   speakers (*ginásio*, *marmelada*, *concurso*). The lists, and the meanings their words show (the sense used in
   Portugal first, Brazilian senses labelled), were reviewed by agents acting as native European Portuguese teachers and
-  native German and English speakers, not yet by a person.
+  native German and English speakers, not yet by a person. Their words' data was corrected after that review: German
+  meanings for every deck word that showed English (*olá* hallo, *bica* Espresso, *travão* Bremse, *ônibus*
+  "(Brasilien) Bus — in Portugal autocarro") and for *martelo* (Hammer), *melhorar* (verbessern) and *depois de*
+  (nach), the genders of *duche* and *mapa* (masculine) and of about 90 more nouns (*wok* and *cookie* masculine), no
+  more masculine forms or the label "metaphonic" listed as plurals (*filha*, *avó*, *desporto*), the Portugal IPA of
+  *dezassete*, *camião*, *amanhã* and *equipa*, and German meaning lists the reviewers corrected (*esposa* Ehefrau,
+  Gattin; *comum* without "platt"); a German word's other senses stay meanings of their own (*apagar*: löschen a fire,
+  a light, data).
 
 - **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
   Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose
@@ -139,8 +151,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
   Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
   pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
-  no examples yet, and a sentence that uses one is shown under none of its words. The sentences are reviewed by agents acting as native European Portuguese teachers before the
-  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  no examples yet, and a sentence that uses one is shown under none of its words. The sentences shown for the 1,500
+  most frequent words and those with such a word were read by agents acting as native European Portuguese teachers
+  (not yet a person): about 4,300 Brazilian, unnatural or unsuitable sentences, wrong translations and sentences under
+  the wrong word are left out. Administrators: the packs become available once their zips are pinned (`make
   data`); maintainers: the `portuguese-packs` workflow builds them.
 
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,

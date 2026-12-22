@@ -35,11 +35,11 @@ de	atenção	Aufmerksamkeit			Acht alone misleads; held
 de	principal	hauptsächlich			übergeordnet is a narrow linguistics sense; held
 de	parir	gebären			kalben is animal-specific; held
 de	apoio	Unterstützung			Hinterhalt reads as ambush; held
-de	notícia	Nachricht			Hiobsbotschaft is bad news only; held
+de	notícia	Nachricht		Hiobsbotschaft, Zeitung	Hiobsbotschaft is bad news only; held; Zeitung is the obsolete sense (Starter fill fix)
 de	rejeitar	ablehnen			abblitzen is the wrong direction; held
 de	detenção	Haft			Knast is slang; held
 de	celular	Handy	Handy		Brazilian word; pt-PT telemóvel
-de	arame	Draht			money slang must not be the only meaning; held; held until Draht is offered
+de	arame	Draht		Schickermoos, Matte	money slang must not be the only meaning; held; held until Draht is offered; obsolete or obscure money slang as for grana (Starter fill fix)
 de	pia	Spüle, Waschbecken			holy-water font is a sub-sense; held
 de	patinho	Entchen, Entenküken			rubber duck is the wrong sense; held
 de	geleira	Kühlbox			Kühlschrank is African usage; held; held until Kühlbox is offered
@@ -56,11 +56,11 @@ de	despedida	Abschied			dismissal is despedimento; held
 de	leite moça	Kondensmilch	Kondensmilch, Büchsenmilch		Brazilian term
 de	papel higiénico	Toilettenpapier		WC-Papier, Klosettpapier	neutral word first (the fill reaches papel higiénico, the headword of papel higiênico)
 de	videoporteiro	Videogegensprechanlage			wrong device; held
-de	ver	sehen			held until sehen is offered; hold: main sense not offered
+de	ver	sehen		lugen	held until sehen is offered; hold: main sense not offered; lugen is regional (Starter fill fix)
 de	sair	weggehen		ausloggen	leave/go out is the main sense; main sense first
 de	ligar	anschalten, anschließen		verschwistern	turn on first; drop odd verschwistern; odd word; follow-up adds anrufen
 de	fogo	Feuer			held until Feuer is offered
-de	boca	Mund			held until Mund is offered
+de	boca	Mund		Fresse, Gusche, Schnauze	held until Mund is offered; boca is neutral, the coarse and regional German words go (D1; Starter fill fix)
 de	desistir	aufgeben			held until aufgeben is offered
 de	bocado	Bissen		Ende	drop misleading Ende
 de	esperança	Hoffnung			held until Hoffnung is offered
@@ -177,3 +177,4 @@ de	enviar	entsenden		expedieren	rare word; follow-up adds schicken, senden
 de	fechar	zumachen		zusammenschlagen	misleading; follow-up adds schließen first
 de	menina	Mädchen		Deern	regional word
 de	guardar	aufbewahren		versorgen	regional sense
+de	saia	Rock			the skirt; Rock has two German entries (the music), so the line needs a gloss it lacks: the teachers name it

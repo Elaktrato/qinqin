@@ -4,6 +4,8 @@
 # line each: the form as FrequencyWords writes it, a tab, the pt-words key or headword it counts for (or a form of
 # one: doutora reaches doutor), a tab, the reason. Decided by the teacher review's adjudicator, round 1 (2026-12-20);
 # never pôde, pôr, vêm, cor-de-rosa, facto, contacto, secção, which are today's spellings.
+# Round 4 (2026-12-22): a homograph the teachers gave to one word, where the counts cannot tell it from a rarer
+# verb form (grave, the adjective "serious", is gravar's present subjunctive too).
 nao	não	missing tilde
 näo	não	encoding error
 pára	parar	AO1990 dropped accent
@@ -60,3 +62,5 @@ pro	para	clipped "para o"
 tá	estar	clipped "está", everyday pt-PT speech
 tô	estar	clipped "estou" (pt-PT 'tou)
 registro	registo	Brazilian spelling of the same word
+grave	grave|adjective	homograph: the adjective (serious), not gravar's subjunctive (round 4)
+graves	grave|adjective	homograph: the adjective (serious), not gravar's subjunctive (round 4)

@@ -327,15 +327,24 @@ the Reader, lookups, the browser add-on and segmentation lead a verb with its pr
 and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
-`server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
-edited by hand.
+`server/tools/portuguesepacks/variety-overrides.tsv`, and of meanings (a label, a meaning added, moved or removed) in
+`gloss-overrides.tsv`, of the IPA of Portugal where Wiktionary's is not Portugal's in `ipa-overrides.tsv` (*camião*,
+*amanhã*, *equipa*, *dezassete*), and of a noun's gender and plural where Wiktionary's head gives others in
+`grammar-overrides.tsv` (*wok*, *cookie*, *cover*), with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A
+noun's gender is the one its head gives for Portugal (*mapa* is masculine: Wiktionary's "m or (obsolete) f"). A sense that
+English Wiktionary splits into sub-senses keeps its own meaning before them (*médico* "doctor, physician", then
+"consulting room").
 
 German Wiktionary has far fewer Portuguese entries than English Wiktionary, so a word with no meaning in a pair takes
 the German (English) words whose translation table lists it (#742): *Frühstück* → Portugiesisch: *pequeno-almoço*
 gives *pequeno-almoço* "(Portugal) Frühstück". Only a word with no meaning of its own is filled, only the one entry of
-the same written form and part of speech (two homographs take none). Labels in front describe the Portuguese word (the
+the same written form and part of speech; of two homographs, the one whose English meanings name an English word of
+the German table's sense (*U-Bahn*: subway gives *metro* "subway", not *metro* "metre"), else none. The same English
+words move a German Wiktionary page joined to the wrong homograph (*meia* "die Socke" to *meia* "sock"). Labels in front describe the Portuguese word (the
 table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
-the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"). At most five
+the other language); brackets behind describe the German word ("Bank (Geldinstitut)", "(österreichisch)"), and a German
+word with other senses needs one, unless the line names the first sense of a word with one entry: that one is always
+the bare word (*Tisch* for *mesa*, *Zug* for *comboio*). At most five
 per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
 check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
 first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's
@@ -370,7 +379,10 @@ go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-p
   FrequencyWords list for Portuguese (OpenSubtitles 2018, European; the commit, size and SHA-256 are in
   `server/tools/ptfrequency/pin.json`). Each listed form's count goes to every word it is a form of; a spelling from
   before 1990 counts for today's word, a verb with clitic pronouns (deixa-me, dar-lhe-ei) for the verb the bundled
-  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). It gives a
+  clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). An entry
+  that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table, an inflected
+  contraction such as *daquelas*, a verb written with a clitic such as *amo-te*; with `--glosses` the English meanings of
+  `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in
@@ -382,7 +394,7 @@ at the pinned commit and run, from `server/`:
 
 ```sh
 curl -sLo /tmp/pt_full.txt https://raw.githubusercontent.com/hermitdave/FrequencyWords/525f9b560de45753a5ea01069454e72e9aa541c6/content/2018/pt/pt_full.txt
-go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
+go run ./tools/ptfrequency --words <packs>/pt-words --forms <packs>/pt-forms --glosses <packs>/enwiktionary-pt-en --list /tmp/pt_full.txt --version frequencywords@525f9b5 --out /tmp/pt-freq
 ```
 
 The build refuses a list whose size or SHA-256 differs from the pin. Check `REPORT-frequency.md` (its "Top 500 as the
@@ -396,13 +408,15 @@ decks take it", the Brazilian words not marked in `pt-words`, the stoplist lines
   Camões / CAPLE levels", as four level decks "≈ A1" to "≈ B2" under Ready-made decks. A1 and A2 are the words agents
   acting as native European Portuguese teachers placed by hand, theme by theme (`server/tools/ptfrequency/
   levels-placements.tsv`, review in `REVIEW.md`); B1 and B2 add the most frequent remaining words of `pt-frequency` up
-  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level.
+  to 1,300 and 2,000 words. Brazilian words and spellings from before 1990 never get a level, and with `--glosses` the
+  fill passes over rude words (every entry's first meaning vulgar, offensive or a slur): only a placement line gives
+  one a level.
 
 The `portuguese-packs` workflow builds both after `pt-words` (the list downloaded at the pinned commit, the reports in
 `portuguese-packs-report`, the zips in `portuguese-packs-release`). Locally, after the command above:
 
 ```sh
-go run ./tools/ptfrequency levels --words <packs>/pt-words --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
+go run ./tools/ptfrequency levels --words <packs>/pt-words --glosses <packs>/enwiktionary-pt-en --frequency /tmp/pt-freq/pt-frequency --version <version> --out /tmp/pt-levels
 ```
 
 Check `REPORT-levels.md` (the placements refused or naming no word, the first B1 and B2 words by frequency) before

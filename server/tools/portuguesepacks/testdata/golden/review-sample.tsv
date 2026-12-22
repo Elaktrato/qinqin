@@ -2,11 +2,12 @@ word	key	pos	variety	spelling	ipa	en	de
 fato	fato|noun	noun	PT		[ˈfa.tu]	(Portugal) suit (matching jacket and trousers)	(Portugal) Anzug | (Brasilien) Tatsache
 autocarro	autocarro|noun	noun	PT		[ˌaw.tuˈka.ʁu]	(Portugal) bus	(Portugal) Bus
 ônibus	ônibus|noun	noun	BR			(Brazil) bus	(Brasilien) Bus
-equipa	equipa|noun	noun	PT		[iˈki.pɐ]	(Portugal) team	(Portugal) Mannschaft
+equipa	equipa|noun	noun	PT		/iˈki.pɐ/ [ɨˈki.pɐ]	(Portugal) team	(Portugal) Mannschaft
 time	time|noun	noun	BR			(Brazil) team	(Brasilien) Mannschaft
 pequeno-almoço	pequeno-almoço|noun	noun	PT		[pɨˌke.nu.aɫˈmo.su]	(Portugal) breakfast	(Portugal) Frühstück
 telemóvel	telemóvel|noun	noun	PT		[tɨ.lɨˈmɔ.vɛɫ]	(Portugal) mobile phone; cell phone	(Portugal) Handy
 celular	celular|noun	noun	BR			(Brazil) mobile phone; cell phone	(Brasilien) Handy
+metro	metro|noun|2	noun	PT		/ˈmɛ.tɾu/	(Portugal) metro, subway, underground	U-Bahn
 bica	bica|noun	noun	PT			(Portugal) espresso	(Portugal, Lissabon) kleiner, starker Kaffee; Espresso
 trem	trem|noun	noun	BR			(Brazil) train	
 planejar	planejar|verb	verb	BR			(transitive) to plan	
@@ -61,6 +62,7 @@ sede	sede|noun|2	noun			[ˈsɛ.ðɨ]	seat; headquarters | see (diocese)	Sitz | H
 colher	colher|noun	noun			[kuˈʎɛɾ]	spoon | spoonful	Löffel
 sede	sede|noun	noun			[ˈse.ðɨ]	thirst | (figuratively) craving; longing	Durst
 alemão	alemão|adjective	adjective			[ɐ.lɨˈmɐ̃w̃]	German (of Germany or its language)	deutsch
+meia	meia|noun|2	noun			/ˈmɐj.ɐ/	sock (covering for the foot)	die Socke
 o	o|article	article			/u/	the (masculine singular)	
 o	o|pronoun	pronoun			/u/	him; it (direct object)	
 celular	celular|adjective	adjective			[sɨ.luˈlaɾ]	cellular (relating to cells)	
@@ -68,26 +70,31 @@ pera	pera|noun	noun				pear
 pera	pera|noun|2	noun				archaic form of pedra	
 durmir	durmir|verb	verb				eye dialect spelling of dormir	
 durmir	durmir|verb|2	verb				obsolete form of dormir	
+metro	metro|noun	noun			/ˈmɛ.tɾu/	(measure) metre	
+meia	meia|noun	noun			/ˈmɐj.ɐ/	(Portugal) obsolete unit of measure for liquids, equivalent to six pints	
+merda	merda|noun	noun			/ˈmɛɾ.dɐ/	(vulgar) shit | (vulgar, figuratively) mess; rubbish	(vulgär) Scheiße | (vulgär) Scheiße (etwas sehr Schlechtes)
 pão	pão|noun	noun			[ˈpɐ̃w̃]	bread | loaf	Brot
 rapariga	rapariga|noun	noun			[ʁɐ.pɐˈɾi.ɣɐ]	(Portugal) girl; young woman | (Brazil, derogatory) prostitute	Mädchen | (Brasilien, abwertend) Prostituierte
 económico	económico|adjective	adjective			[i.kuˈnɔ.mi.ku]	economic | economical; thrifty	wirtschaftlich | sparsam
 ótimo	ótimo|adjective	adjective			[ˈɔ.ti.mu]	great; excellent	optimal | vortrefflich
-merda	merda|noun	noun			/ˈmɛɾ.dɐ/	(vulgar) shit | (vulgar, figuratively) mess; rubbish	(vulgär) Scheiße (Kot) | (vulgär) Scheiße (etwas sehr Schlechtes)
 capital	capital|noun	noun			[kɐ.piˈtaɫ]	capital (money or assets) | capital (city)	(a capital) Hauptstadt | (o capital) Kapital
+mesa	mesa|noun	noun			/ˈme.zɐ/	table (item of furniture) | meal, food	Tisch | Mahl (festliches Essen)
 saudade	saudade|noun	noun				longing (strong desire) | nostalgia	Sehnsucht | Wehmut
 ser	ser|verb	verb			[ˈseɾ]	to be (essential or defining characteristic) | to be (to have a certain time or date)	sein
 ir	ir|verb	verb			[ˈiɾ]	to go	gehen | fahren
 pôr	pôr|verb	verb			[ˈpoɾ]	to put; to place | (transitive) to lay (an egg)	setzen, stellen, legen
 dar	dar|verb	verb			[ˈdaɾ]	to give | (transitive with em) to hit; to strike	geben
 haver	haver|verb	verb			[ɐˈveɾ]	(impersonal) there to be | (auxiliary, literary) to have	sich ereignen
-aceitar	aceitar|verb	verb			[ɐ.sɐjˈtaɾ]	to accept	annehmen (entgegennehmen) | akzeptieren
+aceitar	aceitar|verb	verb			[ɐ.sɐjˈtaɾ]	to accept	annehmen | akzeptieren
 falar	falar|verb	verb			[fɐˈlaɾ]	to speak; to talk	sprechen | reden
 mão	mão|noun	noun			[ˈmɐ̃w̃]	hand | coat (of paint)	Hand
 casa	casa|noun	noun			[ˈka.zɐ]	house | home	Haus
 facto	facto|noun	noun			[ˈfak.tu]	fact | event; occurrence	(Portugal) Tatsache
 ação	ação|noun	noun			[aˈsɐ̃w̃]	action; act | share (unit of stock)	Aktion
-comboio	comboio|noun	noun			[kõˈbɔ.ju]	(Portugal) train | convoy	(Portugal) Zug (Eisenbahn)
+comboio	comboio|noun	noun			[kõˈbɔ.ju]	(Portugal) train | convoy	(Portugal) Zug
 feliz	feliz|adjective	adjective			[fɨˈliʃ]	happy | lucky; fortunate	glücklich
+médico	médico|noun	noun			/ˈmɛ.di.ku/	doctor, physician | (by extension, figurative) consulting room, clinic	
+uva	uva|noun	noun			/ˈu.vɐ/	grape | fruit of the genus Vitis	
 chover	chover|verb	verb			[ʃuˈveɾ]	(impersonal) to rain	regnen
 cão	cão|noun	noun			[ˈkɐ̃w̃]	dog	Hund
 guarda-chuva	guarda-chuva|noun	noun			[ˌɡwaɾ.ðɐˈʃu.vɐ]	umbrella	Regenschirm
@@ -98,6 +105,7 @@ farmácia	farmácia|noun	noun			[fɐɾˈma.sjɐ]	pharmacy; chemist's	Apotheke
 bidé	bidé|noun	noun				bidet | (South Brazil) bedside table	
 aterrar	aterrar|verb	verb				to land (of an aircraft) | to fill or cover with earth	
 mandinga	mandinga|noun	noun				(Madeira) trick | (Bahia) spell, charm	
+saia	saia|noun	noun			/ˈsaj.ɐ/	a woman's skirt	Rock
 petiscar	petiscar|verb	verb				to nibble	naschen
 de	de|preposition	preposition			/dɨ/	of; from	
 se	se|pronoun	pronoun			/sɨ/	oneself; himself; herself (reflexive pronoun)	
@@ -136,3 +144,4 @@ babaçu	babaçu|noun	noun				babassu palm
 uaçu	uaçu|noun	noun				rare form of babaçu	
 araçá	araçá|noun	noun				guava (of a native kind)	
 caráter	caráter|noun	noun				character, nature (of a person)	
+Como	Como|name	name				Como (a suburb of Perth)	
