@@ -76,7 +76,16 @@ export interface LanguageProfile {
 	 * says never, and the first one in the lookup popup. German's IPA stays a plain reading.
 	 */
 	ipa: boolean;
+	/**
+	 * The particles a separable verb leaves at the end of its clause (German: "Er steht um sieben auf" is aufstehen). A
+	 * lookup sends the clause around the word (lookupWindow.ts) and the server also finds the verb written with its
+	 * particle. Empty elsewhere.
+	 */
+	separableParticles: readonly string[];
 }
+
+/** German's separable verb particles (aufstehen, zurückgeben, kennenlernen); the inseparable prefixes are left out. */
+const DE_PARTICLES: readonly string[] = ['ab', 'an', 'auf', 'aus', 'bei', 'beisammen', 'dabei', 'dagegen', 'daher', 'dahin', 'daneben', 'dar', 'daran', 'darauf', 'davon', 'dazu', 'dazwischen', 'durch', 'ein', 'empor', 'entgegen', 'entlang', 'entzwei', 'fehl', 'fern', 'fest', 'fort', 'frei', 'gegenüber', 'heim', 'her', 'herab', 'heran', 'herauf', 'heraus', 'herbei', 'herein', 'hernieder', 'herüber', 'herum', 'herunter', 'hervor', 'herzu', 'hin', 'hinab', 'hinauf', 'hinaus', 'hindurch', 'hinein', 'hinterher', 'hinüber', 'hinunter', 'hinweg', 'hinzu', 'hoch', 'kaputt', 'kennen', 'kund', 'los', 'mit', 'nach', 'nieder', 'offen', 'preis', 'statt', 'teil', 'um', 'unter', 'vor', 'voran', 'voraus', 'vorbei', 'vorher', 'vorüber', 'vorweg', 'weg', 'weiter', 'wieder', 'zu', 'zurecht', 'zurück', 'zusammen', 'zuvor', 'über'];
 
 /** The European Portuguese object pronouns a clitic rule names (#741; o for -lo and -no too), and two joined (mo, lho). */
 const PT_CLITICS: Readonly<Record<string, string>> = {
@@ -150,7 +159,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'ja',
@@ -172,7 +182,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'es',
@@ -194,7 +205,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'de',
@@ -216,7 +228,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: DE_PARTICLES
 	},
 	{
 		code: 'ko',
@@ -238,7 +251,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'ru',
@@ -260,7 +274,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	},
 	{
 		code: 'pt',
@@ -282,7 +297,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: false,
 		grammarDrills: [],
 		clitics: PT_CLITICS,
-		ipa: true
+		ipa: true,
+		separableParticles: []
 	},
 	{
 		code: '*',
@@ -304,7 +320,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		compounds: true,
 		grammarDrills: [],
 		clitics: {},
-		ipa: false
+		ipa: false,
+		separableParticles: []
 	}
 ];
 

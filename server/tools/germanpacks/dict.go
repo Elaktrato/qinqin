@@ -97,12 +97,32 @@ func splitKey(k string) (part, n int, rest string) {
 func (l *headword) glossLines() [][]string {
 	groups := slices.Clone(l.trans)
 	slices.SortStableFunc(groups, func(a, b hrSense) int { return senseOrder(a.keys[0], b.keys[0]) })
-	var out [][]string
+	// A word some meaning without a register note translates gets none
+	// (Apfel: jabuka is the fruit and, colloquially, the tree).
+	plain := map[string]bool{}
 	for _, g := range groups {
-		if len(g.words) == 0 || slices.ContainsFunc(out, func(o []string) bool { return slices.Equal(o, g.words) }) {
+		if l.groupNote(g.keys) == "" {
+			for _, w := range g.words {
+				plain[w] = true
+			}
+		}
+	}
+	var out, bare [][]string
+	for _, g := range groups {
+		if len(g.words) == 0 || slices.ContainsFunc(bare, func(o []string) bool { return slices.Equal(o, g.words) }) {
 			continue
 		}
-		out = append(out, g.words)
+		words := g.words
+		if note := l.groupNote(g.keys); note != "" {
+			words = make([]string, len(g.words))
+			for i, w := range g.words {
+				if words[i] = w; !plain[w] {
+					words[i] = withNote(w, note)
+				}
+			}
+		}
+		bare = append(bare, g.words)
+		out = append(out, words)
 	}
 	return out
 }

@@ -172,9 +172,46 @@ func TestLemmasOfPrefersEstablishedWords(t *testing.T) {
 	}
 	idx := lx.formIndex()
 	for word, want := range map[string]string{"ist": "sein", "vater": "Vater", "Ist": "Ist"} {
-		if got := lx.lemmasOf(word, false, idx, nil); !slices.Equal(got, []string{want}) {
+		if got := lx.lemmasOf(word, false, false, idx, nil); !slices.Equal(got, []string{want}) {
 			t.Errorf("lemmasOf(%q) = %v, want [%s]", word, got, want)
 		}
+	}
+}
+
+// TestCaselessFrequency: a word of a lower-case list is also the noun
+// spelled with a capital when both are headwords, its count shared by how
+// the example sentences write it inside a sentence; a hyphenated word
+// capitalises each part; a word as written in a sentence stays the
+// headword spelled so.
+func TestCaselessFrequency(t *testing.T) {
+	src := `{"word":"abendessen","lang_code":"de","pos":"verb","senses":[{"glosses":["zu Abend essen"],"examples":[{"text":"Wir abendessen um sieben."}]}]}
+{"word":"Abendessen","lang_code":"de","pos":"noun","senses":[{"glosses":["a"],"examples":[{"text":"Das Abendessen ist fertig. Wir kochen das Abendessen, dann das Abendessen!"}]}]}
+{"word":"klasse","lang_code":"de","pos":"adj","senses":[{"glosses":["toll"]}],"translations":[{"word":"great","lang_code":"en"}]}
+{"word":"Klasse","lang_code":"de","pos":"noun","senses":[{"glosses":["a"]},{"glosses":["b"]}]}
+{"word":"T-Shirt","lang_code":"de","pos":"noun","senses":[{"glosses":["Hemd"]}]}
+`
+	lx, err := readExtract(strings.NewReader(src), "hr")
+	if err != nil {
+		t.Fatal(err)
+	}
+	idx := lx.formIndex()
+	for word, want := range map[string][]string{"abendessen": {"abendessen", "Abendessen"}, "klasse": {"klasse", "Klasse"}, "t-shirt": {"T-Shirt"}} {
+		if got := lx.lemmasOf(word, false, true, idx, nil); !slices.Equal(got, want) {
+			t.Errorf("caseless lemmasOf(%q) = %v, want %v", word, got, want)
+		}
+	}
+	if got := lx.lemmasOf("klasse", false, false, idx, nil); !slices.Equal(got, []string{"klasse"}) {
+		t.Errorf("lemmasOf(klasse) as written = %v, want [klasse]", got)
+	}
+	// Abendessen is written with a capital 3 times of 4 inside a sentence
+	// (the first word of a sentence does not count): (3+1)/(4+2) of 1000.
+	ranks, _ := lx.readFrequency(strings.NewReader("abendessen 1000\nklasse 10\n"), idx, nil)
+	got := map[string]int64{}
+	for _, r := range ranks {
+		got[r.word] = r.count
+	}
+	if got["Abendessen"] != 667 || got["abendessen"] != 333 || got["Klasse"] != 5 || got["klasse"] != 5 {
+		t.Errorf("counts = %v, want Abendessen 667, abendessen 333, Klasse 5, klasse 5", got)
 	}
 }
 

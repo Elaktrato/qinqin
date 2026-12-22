@@ -32,7 +32,11 @@ type wSense struct {
 	Glosses    []string `json:"glosses"`
 	SenseIndex string   `json:"sense_index"`
 	Tags       []string `json:"tags"`
-	FormOf     []struct {
+	RawTags    []string `json:"raw_tags"`
+	Examples   []struct {
+		Text string `json:"text"`
+	} `json:"examples"`
+	FormOf []struct {
 		Word string `json:"word"`
 	} `json:"form_of"`
 }
@@ -85,9 +89,10 @@ type headword struct {
 	tables   map[string]string // its declension, conjugation or comparison attrs (tables.go)
 }
 
-// gSense is one German meaning: its index ("1", "2a") and its gloss.
+// gSense is one German meaning: its index ("1", "2a"), its gloss and its
+// Croatian register note (register.go), "" for none.
 type gSense struct {
-	index, gloss string
+	index, gloss, note string
 }
 
 // hrSense is the target-language translations of one or more senses.
@@ -118,7 +123,11 @@ type lexicon struct {
 	lemmas map[string]*headword
 	order  []string            // lemma words in first-seen order
 	formOf map[string][]string // a form (as written) → the lemmas it is a form of
-	stats  extractStats
+	// cased counts, by the word in lower case, how often the example
+	// sentences write it in lower case [0] and with a capital [1] inside a
+	// sentence (casing.go).
+	cased map[string]*[2]int
+	stats extractStats
 }
 
 type extractStats struct {
@@ -132,13 +141,18 @@ var genderArticle = map[string]string{"masculine": "der", "feminine": "die", "ne
 // readExtract reads a German-edition extract and keeps the German entries.
 // lang is the translation language kept (hr).
 func readExtract(r io.Reader, lang string) (*lexicon, error) {
-	lx := &lexicon{lemmas: map[string]*headword{}, formOf: map[string][]string{}}
+	lx := &lexicon{lemmas: map[string]*headword{}, formOf: map[string][]string{}, cased: map[string]*[2]int{}}
 	lx.stats.otherCodes = map[string]int{}
 	lx.stats.formTags = map[string]int{}
 	lines, bad, err := eachEntry(r, func(e wEntry) {
 		if e.LangCode != "de" {
 			lx.stats.otherLang++
 			return
+		}
+		for _, s := range e.Senses {
+			for _, x := range s.Examples {
+				lx.countCase(x.Text)
+			}
 		}
 		word := cleanText(e.Word)
 		if word == "" || len(word) > maxWordBytes || slices.Contains(skippedPos, e.Pos) {
@@ -229,7 +243,7 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		if g == "" || len(g) > maxGlossBytes {
 			continue
 		}
-		l.senses = append(l.senses, gSense{index: prefix + s.SenseIndex, gloss: g})
+		l.senses = append(l.senses, gSense{index: prefix + s.SenseIndex, gloss: g, note: registerNote(s.Tags, s.RawTags)})
 	}
 	l.weight += len(e.Senses) + len(e.Translations)
 	l.trans = append(l.trans, translations(e.Translations, lang, prefix, lx.stats.otherCodes)...)
@@ -240,8 +254,16 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		if e.Pos == "verb" || e.Pos == "noun" || e.Pos == "adj" {
 			lx.stats.formTags[e.Pos+"|"+strings.Join(f.Tags, ",")]++
 		}
-		if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") || slices.Contains(f.Tags, "imperative") ||
+		if sub := subordinateForm(e.Pos, form, f.Tags); sub != "" {
+			// A separable verb's form of a subordinate clause, written as
+			// one word (aufstand): the reader joins a verb and its particle
+			// into it (separable verbs, lookup/separable.go).
+			form = sub
+		} else if !singleWord(form) || form == word || slices.Contains(f.Tags, "auxiliary") || slices.Contains(f.Tags, "imperative") ||
 			!slices.ContainsFunc(f.Tags, isInflectionTag) {
+			continue
+		}
+		if form == word {
 			continue
 		}
 		if !slices.Contains(l.allForms, form) {
@@ -256,6 +278,25 @@ func (lx *lexicon) add(word string, e wEntry, lang string) {
 		}
 	}
 	l.addTables(&in)
+}
+
+// subordinateForm is the one-word form of a verb's indicative or
+// subjunctive cell of a subordinate clause ("er/sie/es aufsteht",
+// "ich aufstand") without its pronoun, "" for any other form. Only a
+// separable verb writes it differently from the main clause's ("stand
+// auf"); for another verb it is the same word and adds nothing new.
+func subordinateForm(pos, form string, tags []string) string {
+	if pos != "verb" || !slices.Contains(tags, "subordinate-clause") || slices.Contains(tags, "imperative") ||
+		!slices.Contains(tags, "present") && !slices.Contains(tags, "past") {
+		return ""
+	}
+	if i := strings.LastIndexByte(form, ' '); i >= 0 {
+		form = form[i+1:]
+	}
+	if !singleWord(form) {
+		return ""
+	}
+	return form
 }
 
 // inflectionTags mark a form of an inflection table; a form without one

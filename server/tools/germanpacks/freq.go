@@ -7,6 +7,7 @@ import (
 	"encoding/csv"
 	"fmt"
 	"io"
+	"math"
 	"slices"
 	"strconv"
 	"strings"
@@ -61,7 +62,7 @@ func caseKeys(word string, start bool) []string {
 	case n == 0:
 		return nil
 	case unicode.IsLower(r):
-		return []string{word, string(unicode.ToUpper(r)) + word[n:]}
+		return []string{word, capitaliseParts(word)}
 	case unicode.IsUpper(r):
 		lower := string(unicode.ToLower(r)) + word[n:]
 		if start {
@@ -72,11 +73,25 @@ func caseKeys(word string, start bool) []string {
 	return []string{word}
 }
 
+// capitaliseParts writes each hyphen-joined part of a lower-case word with
+// a capital, as German writes a noun of such parts (t-shirt → T-Shirt,
+// e-mail → E-Mail); a word without a hyphen gets a capital first letter.
+func capitaliseParts(word string) string {
+	parts := strings.Split(word, "-")
+	for i, p := range parts {
+		if r, n := utf8.DecodeRuneInString(p); n > 0 {
+			parts[i] = string(unicode.ToUpper(r)) + p[n:]
+		}
+	}
+	return strings.Join(parts, "-")
+}
+
 // lemmasOf is the lemmas a word may be, from the first spelling
 // (caseKeys) that gives any: a headword spelled so or a listed form, else
 // a form the rule table leads to a headword. Only usable lemmas
-// count.
-func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, rules *lemma.Table) []string {
+// count. caseless: the word comes from a list that writes every word in
+// lower case, so its capitalised spelling is as likely.
+func (lx *lexicon) lemmasOf(word string, start, caseless bool, idx map[string][]string, rules *lemma.Table) []string {
 	keys := caseKeys(word, start)
 	var out []string
 	add := func(ws ...string) {
@@ -86,11 +101,18 @@ func (lx *lexicon) lemmasOf(word string, start bool, idx map[string][]string, ru
 			}
 		}
 	}
-	// A headword spelled as written wins. Otherwise the forms of that
-	// spelling and the headword of the other spelling compete, and the
-	// established ones win: "ist" is sein, not the noun Ist; "vater" is
-	// Vater, not a form of the rare verb vatern.
+	// A headword spelled as written wins, unless the list is caseless and
+	// the other spelling is a noun headword too: then the word is both, and
+	// readFrequency shares its count by how the examples write it
+	// (caseShare: a lower-case list's "abendessen" is mostly the noun
+	// Abendessen, not the rare verb abendessen). Otherwise the forms of
+	// that spelling and the headword of the other spelling compete: "ist"
+	// is sein, not the noun Ist; "vater" is Vater, not a form of the rare
+	// verb vatern.
 	if add(keys[0]); len(out) > 0 {
+		if l := lx.lemmas[keys[min(1, len(keys)-1)]]; caseless && len(keys) > 1 && l != nil && slices.Contains(l.pos, "noun") {
+			add(keys[1])
+		}
 		return out
 	}
 	add(idx[keys[0]]...)
@@ -139,7 +161,9 @@ type freqStats struct {
 
 // readFrequency reads a FrequencyWords list ("word count" per line, lower
 // case, most frequent first) and ranks the lemmas: each word's count goes
-// to every lemma it may be a form of (the index, else the rule table).
+// to every lemma it may be a form of (the index, else the rule table); a
+// word that is both a lower-case and a capitalised headword is shared
+// between them by caseShare.
 func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *lemma.Table) ([]ranked, freqStats) {
 	var st freqStats
 	counts := map[string]int64{}
@@ -156,18 +180,31 @@ func (lx *lexicon) readFrequency(r io.Reader, idx map[string][]string, rules *le
 			st.bad++
 			continue
 		}
-		ws := lx.lemmasOf(strings.ToLower(f[0]), false, idx, rules)
+		ws := lx.lemmasOf(strings.ToLower(f[0]), false, true, idx, rules)
 		if len(ws) == 0 {
 			st.unmapped++
 			continue
 		}
 		st.mapped++
+		lower := strings.ToLower(f[0])
+		capital := capitaliseParts(lower)
+		split := capital != lower && slices.Contains(ws, lower) && slices.Contains(ws, capital)
 		for _, w := range ws {
-			counts[w] += n
+			switch {
+			case split && w == lower:
+				counts[w] += int64(math.Round(float64(n) * (1 - lx.caseShare(lower))))
+			case split && w == capital:
+				counts[w] += int64(math.Round(float64(n) * lx.caseShare(lower)))
+			default:
+				counts[w] += n
+			}
 		}
 	}
 	out := make([]ranked, 0, len(counts))
 	for w, n := range counts {
+		if n <= 0 {
+			continue
+		}
 		out = append(out, ranked{w, n})
 	}
 	slices.SortFunc(out, func(a, b ranked) int { return cmp.Or(cmp.Compare(b.count, a.count), cmp.Compare(a.word, b.word)) })

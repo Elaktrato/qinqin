@@ -18,7 +18,9 @@ import (
 //
 //	rank, word, parts of speech (comma separated), article line, IPA,
 //	irregular forms (kind:form, comma separated), German meanings
-//	("1) …" joined with " ¦ "), inflection tables (the entry attrs of
+//	("1) …" joined with " ¦ ", a meaning's Croatian register note in
+//	square brackets after its number: "5) [žargon, pogrdno] uncool"),
+//	inflection tables (the entry attrs of
 //	tables.go as one JSON object, "" when none)
 //
 // The fields never hold a tab or a line break (cleanText; JSON escapes
@@ -66,7 +68,11 @@ func (lx *lexicon) gapsTSV(rs []ranked, limit int, rules *lemma.Table) ([]byte, 
 			if k == "" {
 				k = strconv.Itoa(j + 1)
 			}
-			meanings = append(meanings, k+") "+strings.ReplaceAll(s.gloss, "¦", "|"))
+			m := k + ") "
+			if s.note != "" {
+				m += "[" + s.note + "] "
+			}
+			meanings = append(meanings, m+strings.ReplaceAll(s.gloss, "¦", "|"))
 		}
 		tables := ""
 		if a := l.tableAttrs(); a != nil {
