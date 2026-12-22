@@ -938,6 +938,92 @@
      }
     ]
    }
+  },
+  {
+   "name": "ru: Cyrillic letters are word characters; a stress mark inside an unmatched word does not split it (кни́ги, мне́), digits and dashes are not words",
+   "lang": "ru",
+   "paragraphs": [
+    "Мама читала кни́ги, 5 книг и ещё, а мне́ — нет."
+   ],
+   "matches": [
+    [
+     {
+      "start": 0,
+      "end": 4,
+      "surface": "Мама",
+      "lemma": "мама",
+      "entries": [
+       1
+      ]
+     },
+     {
+      "start": 5,
+      "end": 11,
+      "surface": "читала",
+      "lemma": "читать",
+      "entries": [
+       2
+      ]
+     },
+     {
+      "start": 12,
+      "end": 18,
+      "surface": "кни́ги",
+      "lemma": "книга",
+      "entries": [
+       3
+      ]
+     },
+     {
+      "start": 22,
+      "end": 26,
+      "surface": "книг",
+      "lemma": "книга",
+      "entries": [
+       3
+      ]
+     },
+     {
+      "start": 29,
+      "end": 32,
+      "surface": "ещё",
+      "lemma": "ещё",
+      "entries": [
+       4
+      ]
+     }
+    ]
+   ],
+   "states": {
+    "1": "known",
+    "2": "learning",
+    "3": "new",
+    "4": "known"
+   },
+   "expect": {
+    "tokens": 5,
+    "known": 2,
+    "learning": 1,
+    "new": 2,
+    "types": {
+     "new": 1,
+     "learning": 1
+    },
+    "unmatched": 4,
+    "percent": 40,
+    "unknown": [
+     {
+      "entryId": 3,
+      "count": 2,
+      "state": "new"
+     },
+     {
+      "entryId": 2,
+      "count": 1,
+      "state": "learning"
+     }
+    ]
+   }
   }
  ]
 }
