@@ -6,6 +6,7 @@ import (
 	"strings"
 
 	"qinqin/internal/lang"
+	"qinqin/internal/pack"
 )
 
 // SpellingsByFold returns the written forms of language's live entries whose
@@ -22,7 +23,7 @@ func (s Store) SpellingsByFold(ctx context.Context, language, text string, limit
 		SELECT DISTINCT f.text FROM forms f
 		CROSS JOIN entries e ON e.id = f.entry_id
 		WHERE f.fold = ? AND f.fold != '' AND f.deleted_at IS NULL
-		  AND e.language = ? AND e.deleted_at IS NULL
+		  AND e.language = ? AND e.deleted_at IS NULL`+pack.LocalEntryCondition(ctx, "e")+`
 		ORDER BY f.text LIMIT ?`, fold, strings.ToLower(language), limit)
 	if err != nil {
 		return nil, fmt.Errorf("spellings by fold: %w", err)
