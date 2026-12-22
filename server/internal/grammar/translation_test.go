@@ -13,8 +13,9 @@ import (
 // TestBundledGrammarTranslations (#766): every committed grammar pack that
 // names translationOf explains the lessons of that committed pack of the same
 // language in another language: it has every lesson of the source, each at the
-// same level (a workspace sees only one pack of the group) (a run is recorded under the source's point, so the ids
-// must match). The explanation languages the Grammar page chooses between are
+// same level (a workspace sees only one pack of the group, and a run is
+// recorded under the source's point, so the ids must match). The explanation
+// languages the Grammar page chooses between are
 // the manifests' glossLanguage.
 func TestBundledGrammarTranslations(t *testing.T) {
 	root := filepath.Join("..", "..", "..", "plugins", "data")
