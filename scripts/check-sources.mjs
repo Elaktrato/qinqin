@@ -80,6 +80,7 @@ export const PROJECT_PACKS = [
 	'zh-course',
 	'ja-course',
 	'ru-course',
+	'de-course',
 	'qinqin',
 	'qinqin-extras'
 ];
