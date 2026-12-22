@@ -133,9 +133,12 @@ jobs:
           set -euo pipefail
           oc="$RUNNER_TEMP/opencorpora"
           mkdir -p "$oc"
-          curl -fsSL --retry 3 -o "$oc/statement.html" 'https://opencorpora.org/?page=downloads'
-          curl -fsSL --retry 3 -o "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2'
-          curl -fsSL --retry 3 -o "$oc/by-sa-3.0.txt" 'https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt'
+          # A failed download names its URL and HTTP status, so a moved file is found from the log alone.
+          get() { curl -fsSL --retry 3 -o "$1" "$2" || { echo "::error::download failed ($?): $2 (HTTP $(curl -s -o /dev/null -w '%{http_code}' "$2"))"; return 1; }; }
+          get "$oc/statement.html" 'https://opencorpora.org/?page=downloads'
+          get "$oc/dict.opcorpora.xml.bz2" 'https://opencorpora.org/files/export/dict/dict.opcorpora.xml.bz2' || {
+            echo "The downloads page ($(wc -c < "$oc/statement.html") bytes) links:"; grep -oiE 'href="[^"]*"' "$oc/statement.html" | sort -u | head -80; exit 1; }
+          get "$oc/by-sa-3.0.txt" 'https://creativecommons.org/licenses/by-sa/3.0/legalcode.txt'
           {
             printf '\n## OpenCorpora\n\n'
             for f in dict.opcorpora.xml.bz2 statement.html by-sa-3.0.txt; do
