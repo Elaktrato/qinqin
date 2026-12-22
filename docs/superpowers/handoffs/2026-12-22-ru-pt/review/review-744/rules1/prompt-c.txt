@@ -1,0 +1,349 @@
+You are pt-adjudicator.
+
+A language-learning app teaches European Portuguese (Portugal, the 1990 spelling as Portugal applies it). It takes example sentences from Tatoeba, whose Portuguese ("por") mixes Portugal and Brazil and is mostly Brazilian. A program filters them before learners see them; agents acting as native-speaker teachers will later review the sentences shown for the 1,500 most frequent words, but the filter runs on all of them (tens of thousands), so its rules must be right.
+
+THE FILTER (variety). A sentence tagged with one of keepTags is kept whatever else it shows; one tagged with brazilTags is dropped. Every other sentence is dropped when it shows a marker:
+1. a word whose every dictionary entry (English Wiktionary's labels) is Brazilian (ônibus, trem, time "team", celular, econômico); a word with a European meaning too (fato: "suit" in Portugal, "fact" in Brazil) is not a marker;
+2. a word whose every entry is a spelling from before 1990 (acção, óptimo, sector);
+3. "the progressive with a gerund": a form of estar (not its gerund estando) followed, at most 3 words later and with no punctuation between, by a gerund (estou falando, estava sempre comendo);
+4. at the very start of a sentence (or after . ! ?), one of these pronouns directly before a verb form: ['me', 'te', 'lhe', 'lhes', 'vos'] (Me diga, Te amo, Lhe disse). "se" and "nos" are left out because a sentence may start with se "if" or nos "in the";
+5. a phrase on this list (regular expressions, case-insensitive): [{"pattern": "\\bde fato\\b", "why": "Brazilian for de facto"}, {"pattern": "\\bo fato de\\b", "why": "Brazilian for o facto de"}];
+"a gente" and "você" are deliberately no markers. keepTags: ['European Portuguese', 'Portuguese from Portugal', 'pt-PT', 'português europeu', 'português de Portugal']; brazilTags: ['Brazilian Portuguese', 'pt-BR', 'português brasileiro', 'português do Brasil'] (Tatoeba's real tag names are not known yet; the build will list the tags that mention a variety).
+
+THE FILING RULE. A word that is both a verb form and another word (como: "I eat" and "how"; gosto: "I like" and "taste"; casa: "marries" and "house") is filed as the non-verb after a word of nounAfter, as the verb after a word of verbAfter, and not at all otherwise (a wrong example teaches a wrong word; a missing one costs nothing).
+nounAfter: ['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'ao', 'à', 'aos', 'às', 'pelo', 'pela', 'pelos', 'pelas', 'num', 'numa', 'dum', 'duma', 'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'aquele', 'aquela', 'aqueles', 'aquelas', 'meu', 'minha', 'meus', 'minhas', 'teu', 'tua', 'teus', 'tuas', 'seu', 'sua', 'seus', 'suas', 'nosso', 'nossa', 'nossos', 'nossas', 'cada', 'outro', 'outra', 'muito', 'muita', 'muitos', 'muitas', 'pouco', 'pouca', 'poucos', 'poucas', 'todo', 'toda', 'todos', 'todas']
+verbAfter: ['eu', 'tu', 'ele', 'ela', 'nós', 'vós', 'eles', 'elas', 'você', 'vocês', 'não', 'me', 'te', 'se', 'lhe', 'lhes', 'vos', 'já', 'também', 'nunca']
+
+BUILDER'S HARD FACTS (what the engine can and cannot do; decide within them):
+- The filter is Go code. Phrases are Go RE2 regular expressions: NO lookbehind or lookahead ((?<!...), (?=...), (?!...) are impossible). The builder will wrap every phrase so that it only matches whole words with Unicode letters (é, ã, ç count as letters), so phrases must NOT use \b; use \pL for a letter. The builder can split the text into sentences at . ! ? … and test each part, so "^" in a phrase means "start of a sentence" (after an optional opening quotation mark or dash). Matching is case-insensitive. Each phrase must also say why.
+- Each word is looked up in a form index built from English Wiktionary (pt-forms): rows "form, lemma, part of speech, grammemes", e.g. "falando falar verb GER", "como comer verb VERB,pres,1per,sing", "casas casa noun NOUN,plur", "boa bom adjective ADJ,fem,sing". Dictionary forms themselves (infinitives, singular nouns) have no row; the dictionary (pt-words) gives their part of speech and, for nouns, their gender. So: gerunds are recognised from the index (never by -ndo); person and number of a verb form and number of a noun form are known; a noun's gender is known from the dictionary.
+- A word's dictionary entries carry a variety label from Wiktionary: PT, BR, pre1990 (a spelling before 1990, with the current form) or none. The rule "every entry is BR or pre1990" is already one merged rule. Forms (econômicas, trens) are led to their lemma, so they inherit the lemma's label.
+- A hand list of words can be added: words that are markers whatever Wiktionary says, and words that are never markers.
+- The filter only drops sentences; it cannot rewrite them (Tatoeba's text is never edited) and cannot respell óptimo.
+- Tatoeba's export has tags, the owner's username and the owner's self-declared language level; no country. Ranking sentences by European evidence or by owner is possible later but changes the plan's "shortest first" order; say if you want it now or as a follow-up issue.
+- After the filter, the sentences shown for the 1,500 most frequent words go to a teacher review (two teachers and you), which removes what the filter misses; the words beyond that are not reviewed.
+- Time and risk: the filter must be simple enough to be tested with hand-made sentences; a rule that needs a parser is out of reach.
+
+
+TEACHER 1 (pt-teacher-1, Lisbon):
+
+# Review of the variety filter and the filing rule
+
+**Verdict:** don't run it yet. The two `fato` phrases drop core European vocabulary, dictionary labels alone will miss many Brazilian words, and the filing rule misreads *estar a* + infinitive. The commonest Brazilian clitic patterns also get through.
+
+I had no access to Wiktionary or Tatoeba here, so points about their content are marked "check".
+
+## A. False positives
+
+**A1. BLOCKING: `\bde fato\b` and `\bo fato de\b` hit the suit.**
+- Wrongly dropped: *Ele vai sempre de fato e gravata. Esqueci-me do saco e o fato de banho ficou em casa. O fato de treino está sujo.*
+- Remove both phrases and invert the rule: drop any sentence with `fato` or `fatos` unless it shows clothing.
+- Clothing means a match of this pattern, or a form of *vestir* or *despir*, or *gravata, camisa, casaco, calças, alfaiate, lavandaria* in the sentence:
+
+`\bfatos? (?:de (?:banho|treino|macaco|mergulho|gala|cerimónia|linho|lã)|e gravata|completo|escuro|preto|cinzento|azul|às riscas|por medida)\b`
+
+**A2. BLOCKING if gerunds are found by their ending.**
+- *Estava em casa quando ligaste. Está um dia lindo. Quem está no comando? O lume está brando.*
+- Use the dictionary's gerund forms, never `-ndo`.
+
+**A3. NOTE: European gerunds inside the window.**
+- *Quem está pronto vai andando. Estou a ir andando.* (*ir* + gerund is good European Portuguese.)
+- Keep the window of 3, but do not fire if a form of *ir* or *vir*, `a` + infinitive, or *que, quando, se, e* stands between.
+
+**A4. NOTE: `estado` is also a noun.**
+- *O estado dele vai melhorando.*
+- Count `estado` as a form of *estar* only after a form of *ter* or *haver*.
+
+**A5. NOTE: other gerund losses are acceptable.**
+- *Estás mais seguro ficando em casa* is correct. *Estou comendo* is native in the Alentejo, the Algarve and the islands, but it is not the standard you teach.
+
+**A6. NOTE: rule 4 after abbreviations and ellipses.**
+- *Foi o que o Dr. me disse. Quando ele... te viu, fugiu.*
+- After `. ! ?`, require a capitalised pronoun.
+
+**A7. NOTE: `sector`.**
+- The 1990 agreement itself lists *sector/setor* as optional, so it is not purely pre-1990. The loss is acceptable, since *setor* is the form to teach.
+- Make sure these are never markers: *facto, contacto, pacto, ficção, convicção, opção, corrupção, característica, espectador, subtil, húmido, amnistia, indemnizar, connosco* and *-ámos* preterites (*falámos*).
+
+**A8. NOTE: `trem`.**
+- *O trem de aterragem falhou. Comprei um trem de cozinha.*
+- Exempt `trem de (?:aterragem|cozinha)`.
+
+## B. Missed Brazilian sentences
+
+**B1. BLOCKING: merge rules 1 and 2.**
+- *Recepção, perspectiva, detectar* are current in Brazil and pre-1990 in Portugal. With one entry of each kind, a word passes both rules.
+- Drop a word when every entry is Brazilian **or** pre-1990. This should also catch *idéia, vôo, freqüente*.
+
+**B2. BLOCKING: resolve inflected forms to their lemma.**
+- *Econômicas* or *planejou* may be listed only as "form of", with no Brazilian label (check).
+- Also add this pattern, which covers names too (*Antônio, Polônia, prêmio, gênero*):
+
+`\b(?!estômago|fêmea|sêmola|sêmea|êmulo|cômoro)\w*[êô][mn][aeiou]\w*\b`
+
+**B3. BLOCKING: check that these words are markers, and add the missing ones by hand.**
+- **Everyday:** ônibus, metrô, bonde, caminhão, pedestre, carona, aeromoça, garçom, esporte, gol, goleiro, torcedor, equipe, bebê, mamãe, papai, mamadeira, xampu, xícara, geladeira, cadê
+- **Work and media:** usuário, mídia, registro, contato, aluguel, loteria, bilheteria, planejar, gerenciar, parabenizar, estresse, xingar
+- **Spelling:** úmido, sutil, anistia, indenizar, conosco
+- **Numbers:** quatorze, dezesseis, dezessete, dezenove, bilhão
+- **Places and peoples:** Moscou, Amsterdã, Irã, Vietnã, Cingapura, Nova York, Copenhague, polonês, canadense, israelense, tcheco
+
+*Celular* should fail your own test, because the adjective is European (*divisão celular*). The phrase list below catches the noun.
+
+**B4. BLOCKING: proclisis after a subject pronoun.**
+- *Eu te amo, Ele me disse, Você me viu* are the commonest Brazilian pattern, and rule 4 misses them.
+- Add: sentence start + `eu|tu|ele|ela|nós|eles|elas|você|vocês|a gente` + `me|te|lhe|lhes|vos` + verb form.
+- Leave out `se` (*Eu se fosse a ti não ia* is ours) and `nos`.
+- The only cost is formulas such as *Eu vos declaro marido e mulher*.
+
+**B5. NOTE: rule 4 itself.**
+- The list of five pronouns is right. Add `nos` only before a finite form that has no other dictionary entry (*Nos vemos amanhã*). Exclude participles (*Nos referidos casos*) and *termos* (*Nos termos da lei*).
+- Let a sentence start also follow an opening quotation mark, a dash or a colon, with a capitalised pronoun.
+
+**B6. BLOCKING: extend rule 3 to `ficar`, `continuar` and `andar`.**
+- *Continua chovendo, ficou olhando* are the same Brazilian structure.
+- Fire only when the gerund is the very next word, and exempt *ficar sabendo*. Do not add *ir, vir, viver* or *acabar*.
+
+**B7. BLOCKING: phrases.**
+
+```json
+[
+{"pattern":"(?:^|[.!?]\\s+)por favor, (?:me|te|lhe|lhes)\\b","why":"Portugal: Por favor, ajude-me"},
+{"pattern":"\\b(?:posso|podes|pode|podemos|podem|podia|poderia|vou|vais|vai|vamos|vão|quero|queres|quer|queremos|querem|queria|devo|deves|deve|devia) (?:me|te|lhe|lhes|nos) \\w+r\\b","why":"Portugal: pode ajudar-me or pode-me ajudar, with hyphen"},
+{"pattern":"\\b(?:tenho|tem|temos|têm|tinha|tinham|havia|haviam) (?:me|te|lhe|lhes) \\w+(?:ado|ido|to)\\b","why":"Portugal: tinha-me dito"},
+{"pattern":"(?:^|[.!?]\\s+)por que (?:você|vocês|eu|tu|ele|ela|eles|elas|nós|não)\\b","why":"Portugal: Porque não...? / Porque é que ele...?"},
+{"pattern":"\\bpor quê\\b","why":"Portugal: porquê"},
+{"pattern":"(?:^|[.!?]\\s+)(?:o que|onde|aonde|de onde|como|quando|quem|quanto) (?:você|vocês) \\w+(?: \\w+)?\\?","why":"question without inversion or é que"},
+{"pattern":"\\bcom você\\b","why":"Portugal: consigo"},
+{"pattern":"\\b(?:a|de|em|para|sem) você(?=\\s*(?:[.,;:!?…]|$))","why":"Portugal: si after a preposition"},
+{"pattern":"(?<!por )\\bvocê\\b[^.!?;:]*\\b(?:te|ti|contigo|teu|tua|teus|tuas)\\b","why":"mixes você and tu"},
+{"pattern":"\\b(?:te|ti|contigo|teu|tua|teus|tuas)\\b[^.!?;:]*(?<!por )\\bvocê\\b","why":"mixes tu and você"},
+{"pattern":"\\btodo mundo\\b","why":"Portugal: toda a gente, todo o mundo"},
+{"pattern":"\\bcafé da manhã\\b","why":"Portugal: pequeno-almoço"},
+{"pattern":"\\b(?:telefone|o|os|um|uns|no|do|dos|ao|num|pelo|meu|teu|seu|nosso|este|esse|aquele) celular(?:es)?\\b","why":"noun; Portugal: telemóvel"},
+{"pattern":"\\b(?:no|(?:ir|vou|vai|fui|foi) ao) banheiro\\b","why":"Portugal: casa de banho; other uses can mean lifeguard"},
+{"pattern":"\\b(?:o|os|um|uns|esse|esses|este|aquele|aqueles) caras?\\b(?![- ](?:de|ou|podre|metade)\\b)","why":"cara 'guy'; feminine in Portugal, except um cara de pau"},
+{"pattern":"\\bcarteira de (?:motorista|habilitação|identidade)\\b","why":"Portugal: carta de condução, bilhete de identidade"},
+{"pattern":"\\bassist\\w+ (?:TV|tevê|televisão|(?:o|um|este|esse) (?:filme|jogo|programa))\\b","why":"Portugal: ver televisão, assistir a um filme"},
+{"pattern":"\\bcheg\\w+ em casa\\b","why":"Portugal: chegar a casa"}
+]
+```
+
+**B8. BLOCKING: `\b` and accents.**
+- In JavaScript, `\b` and `\w` know only ASCII, so `\bvocê\b` never matches *você* followed by a space.
+- There, use the `u` flag with `(?<!\p{L})` and `(?!\p{L})`, and `[\p{L}]` for `\w`. Python's `re` handles this on normal strings.
+
+**B9. NOTE: is any "você + informal context" pattern safe?**
+- Three are, and all are listed above: *você* mixed with *te/teu/contigo*, *você* after certain prepositions, and short questions such as *Onde você mora?*
+- *Você* + slang or a colloquial verb is not safe.
+- Never include `por você`: *Não me trates por você* is entirely ours.
+- `para você` is unsafe before a verb (*Trouxe isto para você ver*), hence the end-of-clause condition.
+
+## C. The filing rule
+
+**C1. BLOCKING: `a` + infinitive.**
+- *Estou a jantar, Ela está a olhar, Começou a andar* would be filed as "dinner", "look" and "floor".
+- Never file an infinitive after `a` or `ao`.
+
+**C2. BLOCKING: require agreement.**
+- Noun: gender and number must match the word before it.
+- Verb: person must match the pronoun (*eu* + 1st singular, *ele* + 3rd singular). This blocks *ela como mãe*.
+
+**C3. BLOCKING: `o, a, os, as` are also object pronouns.**
+- *Não o corte. Ela já não a ajuda.*
+- Do not file when the word before them is *não, nunca, já, também, só, ainda, que, quem, se, ninguém, para, sem, por* or *de*.
+- Ignore hyphenated pronouns (*viu-o como amigo*).
+
+**C4. BLOCKING: function words must never be filed by this rule.**
+- *Falei com ele sobre isso* would become *sobrar*, *É para ti, não para mim* would become "stops", and *Ele nada disse* would become "swims".
+- Exclude: *como, para, sobre, entre, nada, fora, cedo, caso, conforme, segundo, salvo, visto*. They need hand-picked examples.
+
+**C5. BLOCKING: pronouns after a preposition.**
+- Do not use *ele, ela, nós, vós, eles, elas, você, vocês* as verb signals after *a, de, para, com, por, sem, em, sobre, entre, contra* or *até*.
+
+**C6. NOTE: remove from nounAfter.**
+- `nos`: also "us".
+- `outro, outra`: *uma canta e a outra dança*.
+- `muito, pouco`: *Há muito trabalho aqui* has two readings.
+- `todo, toda, todos, todas`: in Portugal an article normally follows.
+
+**C7. NOTE: add to nounAfter.**
+- *vosso, vossa, vossos, vossas*: alive and normal in Portugal.
+- *neste, nesta, nesse, nessa, naquele, naquela, deste, desta, desse, dessa, daquele, daquela* and their plurals.
+- *algum, alguma, alguns, algumas, nenhum, nenhuma*.
+- *com, sem, em, de, por, para*, but only when the word is not an infinitive (*em casa, com gosto, sem falta*).
+
+**C8. NOTE: verbAfter.**
+- Add *quem, ninguém, alguém, onde*.
+- Use `já` and `também` only at the start of a sentence or after a subject pronoun, because of *Há também falta de água*.
+- Do not add *ainda, sempre* or *só* (*Há sempre trabalho*).
+
+## D. Tags
+
+**D1. BLOCKING: a keepTag must not override the old-spelling rule.** A sentence tagged European may still say *acção*. Let the tag override the variety markers only.
+
+**D2. NOTE: likely names.** These are guesses until the build lists the real tags. Compare without case, accents, hyphens or underscores.
+- **Portugal:** *Portuguese (Portugal), Portuguese (European), European Portuguese, pt-PT, pt_PT, Português (Portugal), português lusitano*
+- **Brazil:** *Portuguese (Brazil), Brazilian, pt-BR, pt_BR, ptbr, Português (Brasil), português brasileiro*
+
+**D3. NOTE: bare *Portugal, Brazil, Brasil*** may mark the topic rather than the variety. Read a sample before adding them.
+
+**D4. NOTE: a sentence with both kinds of tag** should go through the normal markers.
+
+**D5. NOTE: quality tags.** Drop sentences tagged as needing a correction or a native check (names like *@change*, *@needs native check*; check).
+
+## E. What else would make Brazilian the norm
+
+**E1. NOTE, but first after the filter: rank, don't only filter.** Most Brazilian sentences carry no marker. Prefer those with positive European evidence: *estar a* + infinitive, hyphenated pronouns in main clauses, *tu* forms, *-ámos*, *facto, telemóvel, comboio, autocarro, connosco, vosso*.
+
+**E2. NOTE: *você* as the default.** Keeping it is right, but if it dominates, learners will address strangers in a way many Portuguese find brusque. Rank explicit *você* low, and prefer *tu*, *o senhor / a senhora* or no pronoun.
+
+**E3. NOTE: use the author.** If the export names contributors, measure each one's share of Brazilian markers. For clearly Brazilian authors, keep only sentences with positive European evidence. This may help more than any further phrase.
+
+**E4. NOTE: missing articles.** *Meu pai trabalha aqui* and *Tom chegou* are usually *O meu pai* and *O Tom* here. Literary Portuguese allows the bare form, so rank these lower rather than drop them.
+
+**E5. NOTE: words that change meaning.** Send all sentences for these to a teacher, whatever their frequency: *apelido, propina, camisola, rapariga, bicha, terno, legal, tela, grama, suco, dirigir, pegar, peão, sítio*.
+
+**E6. NOTE: checklist for the reviewing teachers.** No safe pattern exists for these:
+- *ter* for *haver* (*Tem um gato na mesa*)
+- *ele/ela* as object (*Vi ele*)
+- *ir em* or *ir no* for *ir a*
+- a noun subject + proclisis (*Meu pai me disse*)
+- *-amos* with a past meaning (*Ontem falamos*)
+
+
+TEACHER 2 (pt-teacher-2, Porto):
+
+# Review of the variety filter and the filing rule
+
+I wrote this from knowledge of the language. I haven't run the regexes or checked Wiktionary's labels or Tatoeba's tags, so test the list on the corpus and read a sample of the hits first.
+
+**Main changes needed:** both "fato" phrases, `estado` in the gerund rule, the missing patterns for "Eu te amo" and "pode me ajudar", and agreement in the filing rule.
+
+## A. False positives
+
+| European sentence | Marker | Verdict |
+|---|---|---|
+| Ele foi **de fato** e gravata. / Estava **de fato** de treino. | 5 | **BLOCKING.** Remove `\bde fato\b`. Use `START De fato,` (with the comma) and `, de fato,` instead. |
+| Onde está **o fato de** banho? / **O fato de** que te falei é azul. | 5 | **BLOCKING.** Replace with `\bfato de (não\|eu\|ele\|ela\|eles\|elas\|nós\|você\|vocês\|ser\|estar\|ter\|haver\|existir\|poder)\b`. Leave out "que", as the second example shows. |
+| O **estado** dela vai **melhorando**. / O **Estado** foi **aumentando** os impostos. | 3 | **BLOCKING.** "Ir + gerund" is standard in Portugal. Count `estado` as a form of estar only directly after a form of ter or haver. |
+| Estou em **Orlando**. / Está com o **Armando**. / Está com um **formando**. | 3 | **BLOCKING.** These look like gerunds of orlar, armar and formar. Ignore capitalised words, and gerunds directly after an article, possessive or preposition. |
+| Quem **está** pronto vai **andando**. | 3 | NOTE. Stop the search at any form of ir or vir. The 3-word window can stay. |
+| O **bem-estar** vai **aumentando**. | 3 | NOTE. Treat hyphenated compounds as one word. |
+| **Estou comendo**. (Alentejo, Algarve) | 3 | NOTE. Acceptable loss: the app should teach *estou a comer*. |
+| A que horas é que o Dr. **me** pode receber? | 4 | **BLOCKING.** After . ! ? require a capital letter (Me, Te, Lhe). |
+| O **trem** de aterragem avariou. / um **trem** de cozinha | 1 | NOTE. Exempt `trem de (aterragem\|cozinha)`. |
+| Comprei um **abacaxi**. / Bebi uma **caipirinha**. | 1 | **BLOCKING.** Only a plain "Brazil" label should count, not "chiefly Brazil". Words for Brazilian things (caipirinha, samba, favela) are not markers. |
+| O **sector** privado cresceu. | 2 | **BLOCKING.** Portugal accepts *sector* and *setor*. The same applies to *espectador, expectativa, característica, infeccioso*. Never mark *facto, contacto, secção, ficção, convicção, impacto, pacto*. Check against the Vocabulário Ortográfico do Português. |
+| Foi uma **óptima** ideia. | 2 | NOTE. Acceptable loss, but these sentences are reliably European. Save them in a list for respelling. |
+
+## B. Missed Brazilian sentences
+
+**Proclisis list:** add nothing (NOTE). It is complete. "Se" and "nos" are rightly left out.
+
+`START` means the start of the text or after `[.!?]` plus a space, allowing an opening quotation mark or dash.
+
+**BLOCKING additions** (very frequent on Tatoeba)
+
+| Pattern | Reason |
+|---|---|
+| `START(Eu\|Tu\|Ele\|Ela\|Nós\|Eles\|Elas\|Você\|Vocês) (me\|te\|lhe\|lhes)\b` | *Eu te amo*; Portugal: *Eu amo-te*. Only at the start, because *se eu te disser* is European. Leave out "se": *Eu se fosse a ti…* is European. |
+| `\b(vou\|vais\|vai\|vamos\|vão\|posso\|podes\|pode\|podemos\|podem\|podia\|poderia\|quero\|queres\|quer\|querem\|queria) (me\|te\|lhe\|lhes) \w+r\b` | *Pode me ajudar?*; Portugal: *Pode ajudar-me?* or *Pode-me ajudar?* Leave out "se": *vai se quiser*. |
+| `START(O que\|Onde\|Como\|Quanto\|Quantos\|Quantas) (você\|vocês\|ele\|ela\|eles\|elas) [^,?]*\?` | *O que você quer?*; Portugal: *O que é que você quer?* or *O que quer?* Without the question mark, *Como você sabe, …* is European. Leave out "Quando". |
+| `STARTPor que (você\|vocês\|ele\|ela\|eles\|elas\|eu\|nós\|não)\b` and `\bpor quê\b` | Portugal writes *Porque* and *Porquê*. Leave out "é" and "está": *Por que estás à espera?* is correct. |
+| `\btodo mundo\b` | Portugal: *toda a gente*, *todo o mundo*. |
+
+**NOTE additions**
+
+| Pattern | Reason |
+|---|---|
+| `START\w+, (me\|te\|lhe\|lhes)\b` | *Tom, me ajude*; *Desculpe, me enganei*. |
+| `\b(tinha\|tinham\|tenho\|tem\|têm\|havia) (me\|te\|lhe\|lhes) (\w+do\|dito\|visto\|feito\|posto\|escrito)\b` | *tinha me dito*; Portugal: *tinha-me dito*. |
+| `STARTNos (vemos\|encontramos\|conhecemos\|divertimos\|casamos\|mudamos)\b` | *Nos vemos amanhã*. Do not generalise to -mos: *Nos termos da lei*. |
+| `\b(amo\|vi\|vejo\|conheço\|conheci\|encontrei) (você\|ele\|ela)\b` | A stressed pronoun as object. |
+| `\bdeix[ae] eu\b` | *Deixa eu ver*; Portugal: *deixa-me ver*. |
+| `\bcheg\w+ em casa\b` | Portugal: *chegar a casa*. |
+| `\bcafé da manhã\b` | Portugal: *pequeno-almoço*. "Morning coffee" is possible but rare, so I accept that loss. |
+| `\b(o\|no\|um\|do\|este\|neste) final de semana\b(?! e mei)` | Portugal: *fim de semana*. |
+| `\b(o\|um\|meu\|teu\|seu\|no\|do\|pelo\|telefone) celular\b` | See E3. |
+| `\bbat\w+ papo\b`, `\btoda vez que\b`, `\bcarteira de motorista\b`, `STARTMeu nome é\b` | Brazilian idiom; Portugal: *O meu nome é*. |
+
+**Gerund after other verbs: BLOCKING.** Apply marker 3 to **continuar** and **ficar** when the gerund follows directly (*continua chovendo*, *ficou olhando*). Exempt *sabendo* (*fique sabendo que…*). Add the short forms tô, tá, tava and tavam to estar, and recognise gerunds with a pronoun attached (*fazendo-o*). Never add **ir** or **vir**.
+
+**"Você" plus informal context: no safe pattern.** *Não te trato por você* contains both te and você and is perfectly European. *Para você ver* and *com vocês* also occur in Portugal. The safe signals are word order (*O que você quer?*) and você as object (*amo você*), both covered above.
+
+## C. The filing rule
+
+**1. Require agreement (BLOCKING).** This prevents more errors than any change to the lists.
+- **Noun:** the determiner must match in gender and number. Otherwise *Estamos **a jantar*** files *jantar* as the noun.
+- **Verb:** the form must match the person. Otherwise *Ele **como** professor…* files *como* as "I eat".
+
+**2. Remove from nounAfter (BLOCKING):**
+- **este(s), esta(s), esse(s), essa(s), aquele(s), aquela(s):** *Esta **era** a casa*; *Estes **são** os meus pais*.
+- **todos, todas, muitos, muitas, poucos, poucas:** *Todos **são**…*
+- **muito, pouco, outro, outra:** *De pouco **vale***; *O outro **vale** mais*.
+
+**3. Restrict in nounAfter (BLOCKING):**
+- **o, a, os, as, nos** are also pronouns. Do not file after não, nunca, já, que, quem, se, também, só, ainda, quando or onde (*não a **compra***), or before an infinitive after a preposition (*sem o **saber***).
+- **a, ao** never count before an infinitive (*ao **olhar** para ele*).
+- **um, uma** do not count after cada (*cada um **vale** dez euros*).
+- **são, era, vão** are never nouns after a possessive (*A minha **era** azul*).
+
+**4. Restrict verbAfter (BLOCKING):**
+- **me, te, se, lhe, lhes, vos** count only as separate words, not after a hyphen: *Diz-me **como** se faz*; *Faz-me **falta***.
+- Remove **também**: *Vendem também **casas***.
+
+**5. Take these words out of the general rule (BLOCKING):** como, para, sobre, entre, nada, fora, cedo, caso, conforme, pelo, pela, pelas. Examples: *não **para** mim*, *já **nada** me surpreende*, *também **pelo** telefone*. File them as verbs only in fixed frames:
+- **para:** *(não|nunca|ele|ela) para de* + infinitive
+- **como:** *(eu|não|nunca) como* + article or a food word
+- **nada:** *(ele|ela) nada (bem|mal|muito)*
+
+**6. Safe additions (NOTE):**
+- **nounAfter:** em, de, com, sem, por (not before infinitives; *em casa* and *com gosto* are very frequent); neste(s), nesta(s), nesse(s), nessa(s), naquele(s), naquela(s); alguma, qualquer, boa, bom, nova; dois, duas, três.
+- **verbAfter:** quem, ninguém, alguém, isto, isso, aquilo.
+
+**7. Pronoun bias (NOTE).** European Portuguese normally drops the subject, so verbAfter favours sentences in a Brazilian style. Also file *gosto/gostas/gosta/gostam de* at the start of a sentence as the verb.
+
+## D. Tags
+
+These are likely names, not confirmed ones.
+
+- **NOTE. Matching:** ignore case, and treat hyphen, underscore and space as equal.
+- **NOTE. keepTags, add:** Portuguese (Portugal), Portugal Portuguese, Continental Portuguese, Iberian Portuguese, português lusitano, português (Portugal), PT-PT, pt_PT.
+- **NOTE. brazilTags, add:** Portuguese from Brazil, Portuguese (Brazil), Brazil Portuguese, português (Brasil), PT-BR, pt_BR, ptbr.
+- **BLOCKING. Plain "Portugal", "Brazil" or "Brasil":** do not use them until someone has read a sample. They may mark the topic.
+- **BLOCKING. Sentences with both kinds of tag:** define the result. I would keep them, since they are probably valid in both varieties.
+- **NOTE. Quality tags:** drop sentences tagged as needing a check or a change (such as "@needs native check").
+- **NOTE. Authors:** tags are probably sparse, and the author is a better signal. As I remember, Tatoeba exports usernames and self-declared language skills. A checked list of authors from Portugal would beat any tag.
+
+## E. Other risks
+
+1. **BLOCKING. Old spelling under keepTags.** "Kept whatever else it shows" lets *acção* and *óptimo* through. keepTags should override markers 1, 3, 4 and 5, but not 2.
+2. **BLOCKING. Inflected forms.** Wiktionary often lists *trens*, *econômicas* or *acções* only as "plural of…", with no regional label. They must inherit the label of the base word, or they pass.
+3. **BLOCKING. "Every entry" is too strict in two cases.**
+   - *Celular* is also a European adjective (*divisão celular*), so marker 1 probably misses it.
+   - *Recepção, aspecto, perspectiva, detectar* and *ruptura* are current in Brazil and pre-1990 in Portugal. Test markers 1 and 2 together: drop a word if each entry is either Brazilian or old.
+4. **BLOCKING. Brazilian meanings of shared words.** *Isso é um fato* passes and would illustrate "suit". Show such words only after review or with a clear context word: fato, apelido, camisola, propina, banheiro, sítio, concreto, terno.
+5. **BLOCKING. Accents in the code.** In JavaScript, `\b` and `\w` do not treat ê, é or ã as letters, so `\bcafé da manhã\b` fails. Use `(?<!\p{L})…(?!\p{L})` with the `u` flag, and `\p{L}` for `\w`. Never strip accents: esta/está, nos/nós and vos/vós must stay distinct.
+6. **BLOCKING. No marker does not mean European.** Most of the corpus is Brazilian, so many neutral-looking survivors will be too. Rank sentences with European evidence first: *estar a* + infinitive, a hyphenated pronoun (*disse-me*), tu forms, *-ámos*, *facto, connosco, equipa, telemóvel, autocarro, comboio*.
+7. **NOTE. "Você" as the default "you".** It is right not to mark it, but in Portugal it can sound distant or rude. Limit its share per word and prefer tu or no pronoun.
+8. **NOTE. Missing articles.** *Meu pai é médico* and *Tom chegou* are typically Brazilian, but older or literary European usage allows them. Rank them lower and don't drop them.
+9. **NOTE. Past tense without the accent.** *Ontem falamos com ele* should be *falámos* in Portugal. Send "ontem" plus -amos (not -ávamos) to the reviewers.
+10. **NOTE. For the reviewers, not the filter.** *Tem* for *há* (*Tem muita gente aqui*), *ir em* or *no* for *ir a*, and *Não fala isso!* for *Não fales*. All have valid European readings.
+11. **NOTE. Audio.** Do not use Tatoeba recordings unless the speaker is known to be from Portugal.
+12. **NOTE. Words beyond the first 1,500.** Nobody reviews these, so have a teacher read a random sample of kept and dropped sentences before release.
+
+
+You are pt-adjudicator: the head of a Português Língua Estrangeira department at a Portuguese university. Two teachers reviewed the filter rules above (their answers follow). Decide every point either raised. Output, in English:
+1. A table: point (teacher and number), decision ADOPT / ADOPT CHANGED / REJECT / LATER (a follow-up issue), and a one-line reason.
+2. The final values, ready to paste, as one JSON object with these keys:
+   "proclisis" (sentence-start pronouns), "subjectProclisis" (true/false: also catch a subject pronoun + pronoun + verb at the start, and which subject pronouns and object pronouns),
+   "progressive" (the verbs whose forms + gerund are a marker, and for each whether the gerund must be the very next word; "window"; any exemptions like "ficar sabendo"; words that stop the search),
+   "phrases" (array of {"pattern","why"}, RE2, no \b, no lookaround, case-insensitive, "^" = sentence start),
+   "brazilianWords" (words that are markers whatever the dictionary says, as written; only words that never appear in correct European Portuguese with the meaning they would have in Tatoeba sentences),
+   "neverMarkers" (words that must never be markers),
+   "keepTags", "brazilTags", "tagRules" (what a keep tag overrides; what happens with both kinds of tag),
+   "nounAfter", "verbAfter", "neverFiledByContext" (words never filed by the verb-or-not rule),
+   "filingConditions" (agreement or other conditions you require, in plain words the builder can code with the facts above).
+3. Anything BLOCKING left for a later round.
+Be decisive; when the teachers disagree, choose. Prefer rules that never drop a correct European sentence of common learner Portuguese, and accept that the teacher review catches the rest in the reviewed words.

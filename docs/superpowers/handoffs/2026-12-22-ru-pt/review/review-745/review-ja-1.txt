@@ -1,0 +1,43 @@
+I couldn't open the existing ja file here, so consistency with strings already in the app (綴り or つづり, 隠す or 非表示) is unchecked.
+
+## Settings: IPA on cards
+- **settings.ipaCards.title**: OK
+- **settings.ipaCards.legend**: OK
+- **settings.ipaCards.back**: `答えと一緒に表示`. The original stops mid-phrase; this forms a clean pair with 表示しない.
+- **settings.ipaCards.never**: OK. 表示しない is better here than a literal 決して….
+- **settings.ipaCards.note**: `IPA（国際音声記号）は単語の発音を示す記号です。単語ページとポップアップには常に表示されます。` Many Japanese learners know 発音記号 but not the abbreviation "IPA", so it should be spelled out once, and this is the place.
+
+## Labels under the headword
+- **entry.word.variety.brazil**: OK
+- **entry.word.variety.brazilianSpelling**: OK
+- **entry.word.variety.pre1990**: `1990年の改定前の綴り`. Strictly, 1990年以前 includes 1990. It also suggests the spelling ended that year, but acção stayed standard in Portugal well after 1990.
+- **entry.word.variety.otherSpelling**: OK
+- **entry.word.spelling.inPortugal**: `ポルトガル：<word>{word}</word>`. A colon straight after the particle では looks unfinished. The short form is clear after ブラジルでの綴り and saves space.
+- **entry.word.spelling.today**: OK
+- **entry.word.spelling.usual**: OK
+- **entry.word.forms.plural**: OK, standard textbook term
+- **entry.word.forms.feminine**: OK, standard textbook term
+- **entry.word.forms.femininePlural**: OK
+- **entry.word.uniform**: OK. 男女同形 is the usual grammar term and is compact.
+
+## Conjugation
+- **entry.inflection.showPerson**: `{pronoun}を表示（古風・一部地域のみ）`. 地方的 is unnatural as a usage label; 一部地域のみ says plainly that the form survives only in some regions.
+- **entry.inflection.hidePerson**: OK
+
+## Typed-card feedback
+- **flashcards.card.slip.marks**: `アクセント記号などに注意。` The tilde and cedilla are not strictly アクセント記号, and the typical case (acao for ação) lacks exactly those two. など covers them.
+- **flashcards.card.slip.older**: `1990年の正書法改定前の綴りです。` This has the same 以前 problem as the label, and それは reads like a translation. 正書法 is the usual term for the spelling rules.
+- **flashcards.card.slip.hyphen**: OK
+
+**English source:** "spelling before 1990" and "from before 1990" have the same factual problem. "Spelling before the 1990 agreement" would be more accurate.
+
+## Recommended changes
+```
+settings.ipaCards.back => 答えと一緒に表示
+settings.ipaCards.note => IPA（国際音声記号）は単語の発音を示す記号です。単語ページとポップアップには常に表示されます。
+entry.word.variety.pre1990 => 1990年の改定前の綴り
+entry.word.spelling.inPortugal => ポルトガル：<word>{word}</word>
+entry.inflection.showPerson => {pronoun}を表示（古風・一部地域のみ）
+flashcards.card.slip.marks => アクセント記号などに注意。
+flashcards.card.slip.older => 1990年の正書法改定前の綴りです。
+```

@@ -1,0 +1,86 @@
+You are a native German speaker and professional software localiser who writes calm, plain German UI text for a language-learning app (du-form, as the app uses). Review these new interface strings of qinqin, a self-hosted language-learning app (here: European Portuguese words studied from an English, German or Japanese interface). Placeholders in braces and tags like <word>…</word> must stay. Gender names in the line under a headword are lower case in English ("masculine · plural casas"), joined with " · ". For each string say OK, or give a better de text with a one-line reason. Check correctness, naturalness, consistency with the English, length on a phone, and terminology. End with a list of only the changes you recommend, as lines `key => new text`.
+
+- settings.ipaCards.title
+  English: IPA on cards
+  de: IPA auf Karten
+  Note: Section heading on Settings → Reading aids, only in a Portuguese workspace (#745): whether cards show the word's IPA (International Phonetic Alphabet) transcription.
+- settings.ipaCards.legend
+  English: Show IPA on cards
+  de: IPA auf Karten zeigen
+  Note: Legend of the radio group in the 'IPA on cards' section (#745).
+- settings.ipaCards.back
+  English: With the answer
+  de: Mit der Antwort
+  Note: Radio choice (the default, #745): a card shows the IPA only after the answer is shown, never on its front.
+- settings.ipaCards.never
+  English: Never
+  de: Nie
+  Note: Radio choice (#745): cards show no IPA at all.
+- settings.ipaCards.note
+  English: IPA shows how a word sounds. Word pages and pop-ups always show it.
+  de: IPA zeigt, wie ein Wort klingt. Wortseiten und Pop-ups zeigen sie immer.
+  Note: Note under the 'Show IPA on cards' choices (#745). IPA: the International Phonetic Alphabet (German: die IPA, Lautschrift).
+- entry.word.variety.brazil
+  English: Brazil
+  de: Brasilien
+  Note: Label of a Portuguese word or meaning used only in Brazil (#745): in the line under the headword, and as a tag before a meaning. The app teaches the Portuguese of Portugal.
+- entry.word.variety.brazilianSpelling
+  English: Brazilian spelling
+  de: brasilianische Schreibung
+  Note: Label of a Portuguese entry that is the Brazilian spelling of a word (#745: econômico for económico), first in the line under the headword; followed by entry.word.spelling.inPortugal.
+- entry.word.variety.pre1990
+  English: spelling before 1990
+  de: Schreibung vor 1990
+  Note: Label of a Portuguese entry that is a spelling from before the 1990 spelling agreement (#745: acção for ação), in the line under the headword (lower case, like the gender names there); followed by entry.word.spelling.today.
+- entry.word.variety.otherSpelling
+  English: other spelling
+  de: andere Schreibung
+  Note: Label of a Portuguese entry that is another accepted spelling of a word (#745), in the line under the headword; followed by entry.word.spelling.usual.
+- entry.word.spelling.inPortugal
+  English: in Portugal: <word>{word}</word>
+  de: in Portugal: <word>{word}</word>
+  Note: After 'Brazilian spelling' under a headword (#745): the spelling used in Portugal; <word> is the Portuguese word, a link to its entry.
+- entry.word.spelling.today
+  English: today: <word>{word}</word>
+  de: heute: <word>{word}</word>
+  Note: After 'spelling before 1990' under a headword (#745): the current spelling; <word> is the Portuguese word, a link to its entry.
+- entry.word.spelling.usual
+  English: usual spelling: <word>{word}</word>
+  de: übliche Schreibung: <word>{word}</word>
+  Note: After 'other spelling' under a headword (#745): the usual spelling; <word> is the Portuguese word, a link to its entry.
+- entry.word.forms.plural
+  English: plural <word>{forms}</word>
+  de: Plural <word>{forms}</word>
+  Note: In the line under a Portuguese noun or adjective (#745): its plural form(s), comma-separated Portuguese words in <word>.
+- entry.word.forms.feminine
+  English: feminine <word>{forms}</word>
+  de: feminin <word>{forms}</word>
+  Note: In the line under a Portuguese adjective or noun (#745): its feminine form(s) (boa for bom, cadela for cão); Portuguese words in <word>.
+- entry.word.forms.femininePlural
+  English: feminine plural <word>{forms}</word>
+  de: feminin Plural <word>{forms}</word>
+  Note: In the line under a Portuguese adjective (#745): its feminine plural form(s) (boas); Portuguese words in <word>.
+- entry.word.uniform
+  English: one form for both genders
+  de: eine Form für beide Genera
+  Note: In the line under a Portuguese adjective whose masculine and feminine are alike (#745: feliz).
+- entry.inflection.showPerson
+  English: Show {pronoun} (archaic or regional)
+  de: {pronoun} zeigen (veraltet oder regional)
+  Note: Button under the Conjugation heading of a Portuguese verb (#745): shows the rows of the pronoun {pronoun} (vós), folded because it is archaic or regional; the app teaches vocês.
+- entry.inflection.hidePerson
+  English: Hide {pronoun}
+  de: {pronoun} ausblenden
+  Note: The same button once the rows are shown (#745).
+- flashcards.card.slip.marks
+  English: Mind the accents.
+  de: Achte auf die Akzente.
+  Note: After 'Correct!' on a typed card (#745): the answer was accepted although its accents, tilde or cedilla were wrong or missing (Portuguese acao for ação); the card shows the right spelling.
+- flashcards.card.slip.older
+  English: That is the spelling from before 1990.
+  de: Das ist die Schreibung von vor 1990.
+  Note: After 'Correct!' on a typed card (#745): the answer was accepted in its spelling from before the 1990 Portuguese spelling agreement (acção for ação); the card shows today's spelling.
+- flashcards.card.slip.hyphen
+  English: Mind the hyphens.
+  de: Achte auf die Bindestriche.
+  Note: After 'Correct!' on a typed card (#745): the answer was accepted although its hyphens were wrong (cor de rosa for cor-de-rosa); the card shows the right spelling.

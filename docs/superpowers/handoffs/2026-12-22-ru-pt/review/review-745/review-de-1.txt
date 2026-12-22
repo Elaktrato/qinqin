@@ -1,0 +1,43 @@
+I reviewed only the strings you pasted and couldn't open the repo's locale files. If the app already uses "Schreibung" elsewhere, keep that word and ignore the "Schreibweise" changes.
+
+**Settings**
+- `settings.ipaCards.title`: OK
+- `settings.ipaCards.legend`: OK
+- `settings.ipaCards.back`: OK
+- `settings.ipaCards.never`: OK
+- `settings.ipaCards.note`: **Die IPA-Lautschrift zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie immer.** "Sie" has no clear referent after "IPA" without an article, and "Lautschrift" explains the abbreviation.
+
+**Line under the headword**
+- `entry.word.variety.brazil`: OK, works both in the line and as a tag before a meaning.
+- `entry.word.variety.brazilianSpelling`: **brasilianische Schreibweise**. "Schreibweise" is the everyday word; "Schreibung" sounds like a linguistics text.
+- `entry.word.variety.pre1990`: **Schreibweise vor 1990**. Same term.
+- `entry.word.variety.otherSpelling`: **andere Schreibweise**. Same term.
+- `entry.word.spelling.inPortugal`: OK
+- `entry.word.spelling.today`: OK
+- `entry.word.spelling.usual`: **üblich: <word>{word}</word>**. It always follows "andere Schreibweise", so repeating the noun only costs space, and it now matches "heute:" and "in Portugal:".
+- `entry.word.forms.plural`: OK, the capital is correct for a German noun.
+- `entry.word.forms.feminine`: OK, provided the gender names in this line are "maskulin/feminin".
+- `entry.word.forms.femininePlural`: **femininer Plural <word>{forms}</word>**. "feminin Plural" is ungrammatical because the adjective needs its ending.
+- `entry.word.uniform`: **maskulin und feminin gleich**. "Genera" is jargon, and this reuses terms the learner already sees in this line.
+
+**Conjugation**
+- `entry.inflection.showPerson`: OK
+- `entry.inflection.hidePerson`: OK
+
+**Flashcards**
+- `flashcards.card.slip.marks`: OK. A cedilla is not strictly an accent, but the English simplifies in the same way and the card shows the right spelling.
+- `flashcards.card.slip.older`: **So schrieb man es vor 1990.** This avoids the clumsy "von vor" and is shorter.
+- `flashcards.card.slip.hyphen`: OK
+
+**Recommended changes**
+
+```
+settings.ipaCards.note => Die IPA-Lautschrift zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie immer.
+entry.word.variety.brazilianSpelling => brasilianische Schreibweise
+entry.word.variety.pre1990 => Schreibweise vor 1990
+entry.word.variety.otherSpelling => andere Schreibweise
+entry.word.spelling.usual => üblich: <word>{word}</word>
+entry.word.forms.femininePlural => femininer Plural <word>{forms}</word>
+entry.word.uniform => maskulin und feminin gleich
+flashcards.card.slip.older => So schrieb man es vor 1990.
+```

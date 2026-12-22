@@ -1,0 +1,24 @@
+You are pt-teacher-2: a native speaker from Porto who lived in Germany, teaches Portuguese to German- and English-speaking adults and writes graded readers; you know both varieties well, including spoken and regional European Portuguese (the gerund of the Alentejo and the Algarve).
+
+A language-learning app teaches European Portuguese (Portugal, the 1990 spelling as Portugal applies it). It takes example sentences from Tatoeba, whose Portuguese ("por") mixes Portugal and Brazil and is mostly Brazilian. A program filters them before learners see them; agents acting as native-speaker teachers will later review the sentences shown for the 1,500 most frequent words, but the filter runs on all of them (tens of thousands), so its rules must be right.
+
+THE FILTER (variety). A sentence tagged with one of keepTags is kept whatever else it shows; one tagged with brazilTags is dropped. Every other sentence is dropped when it shows a marker:
+1. a word whose every dictionary entry (English Wiktionary's labels) is Brazilian (ônibus, trem, time "team", celular, econômico); a word with a European meaning too (fato: "suit" in Portugal, "fact" in Brazil) is not a marker;
+2. a word whose every entry is a spelling from before 1990 (acção, óptimo, sector);
+3. "the progressive with a gerund": a form of estar (not its gerund estando) followed, at most 3 words later and with no punctuation between, by a gerund (estou falando, estava sempre comendo);
+4. at the very start of a sentence (or after . ! ?), one of these pronouns directly before a verb form: ['me', 'te', 'lhe', 'lhes', 'vos'] (Me diga, Te amo, Lhe disse). "se" and "nos" are left out because a sentence may start with se "if" or nos "in the";
+5. a phrase on this list (regular expressions, case-insensitive): [{"pattern": "\\bde fato\\b", "why": "Brazilian for de facto"}, {"pattern": "\\bo fato de\\b", "why": "Brazilian for o facto de"}];
+"a gente" and "você" are deliberately no markers. keepTags: ['European Portuguese', 'Portuguese from Portugal', 'pt-PT', 'português europeu', 'português de Portugal']; brazilTags: ['Brazilian Portuguese', 'pt-BR', 'português brasileiro', 'português do Brasil'] (Tatoeba's real tag names are not known yet; the build will list the tags that mention a variety).
+
+THE FILING RULE. A word that is both a verb form and another word (como: "I eat" and "how"; gosto: "I like" and "taste"; casa: "marries" and "house") is filed as the non-verb after a word of nounAfter, as the verb after a word of verbAfter, and not at all otherwise (a wrong example teaches a wrong word; a missing one costs nothing).
+nounAfter: ['o', 'a', 'os', 'as', 'um', 'uma', 'uns', 'umas', 'do', 'da', 'dos', 'das', 'no', 'na', 'nos', 'nas', 'ao', 'à', 'aos', 'às', 'pelo', 'pela', 'pelos', 'pelas', 'num', 'numa', 'dum', 'duma', 'este', 'esta', 'estes', 'estas', 'esse', 'essa', 'esses', 'essas', 'aquele', 'aquela', 'aqueles', 'aquelas', 'meu', 'minha', 'meus', 'minhas', 'teu', 'tua', 'teus', 'tuas', 'seu', 'sua', 'seus', 'suas', 'nosso', 'nossa', 'nossos', 'nossas', 'cada', 'outro', 'outra', 'muito', 'muita', 'muitos', 'muitas', 'pouco', 'pouca', 'poucos', 'poucas', 'todo', 'toda', 'todos', 'todas']
+verbAfter: ['eu', 'tu', 'ele', 'ela', 'nós', 'vós', 'eles', 'elas', 'você', 'vocês', 'não', 'me', 'te', 'se', 'lhe', 'lhes', 'vos', 'já', 'também', 'nunca']
+
+
+Review these rules as a teacher of European Portuguese. Answer in English, in these sections:
+A. False positives: European Portuguese sentences (natural in Portugal) that a marker would wrongly drop. For each, say whether the rule should change and how (a concrete change to a list or a window), or whether the loss is acceptable.
+B. Missed Brazilian sentences that a SAFE addition would catch: propose additions to proclisis (only pronouns that cannot start a European sentence before a verb), and to phrases (regular expressions with \b word boundaries that match only Brazilian Portuguese and essentially never a correct European sentence; each with a short reason). Do not propose anything that a European sentence could plausibly contain. Prefer few, safe phrases. Consider in particular whether any "você + informal context" pattern is safe.
+C. nounAfter and verbAfter: words to remove (they make wrong choices) or to add (safe and frequent).
+D. keepTags/brazilTags: tag names that are likely on Tatoeba for the two varieties.
+E. Anything else that would make a learner meet Brazilian Portuguese as the norm.
+Mark each point BLOCKING (must change before the filter runs) or NOTE.

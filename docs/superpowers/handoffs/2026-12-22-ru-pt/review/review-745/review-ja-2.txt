@@ -1,0 +1,43 @@
+I reviewed only the strings in your message and could not check them against qinqin's existing ja file. If that file writes つづり instead of 綴り, follow it.
+
+## Settings
+- **settings.ipaCards.title**: OK.
+- **settings.ipaCards.legend**: OK.
+- **settings.ipaCards.back**: `答えと一緒に表示`. The current text stops mid-phrase, and this also pairs with 表示しない.
+- **settings.ipaCards.never**: OK. It is more natural here than a literal 決して.
+- **settings.ipaCards.note**: `IPA（国際音声記号）は単語の発音を表します。単語ページとポップアップには常に表示されます。` Many Japanese learners know 発音記号 but not the abbreviation IPA, so expand it once here.
+
+## Line under the headword
+- **entry.word.variety.brazil**: OK, also as a tag before a meaning.
+- **entry.word.variety.brazilianSpelling**: OK. It pairs well with ポルトガルでは：.
+- **entry.word.variety.pre1990**: `1990年正書法協定前の綴り`. 1990年以前 strictly includes 1990, and the dividing line is the agreement, not the year.
+- **entry.word.variety.otherSpelling**: OK.
+- **entry.word.spelling.inPortugal**: OK.
+- **entry.word.spelling.today**: OK. 現在の綴り is clearer than a literal 今日.
+- **entry.word.spelling.usual**: OK.
+- **entry.word.forms.plural**: OK, standard textbook term.
+- **entry.word.forms.feminine**: OK, standard textbook term.
+- **entry.word.forms.femininePlural**: OK, standard textbook term.
+- **entry.word.uniform**: OK. 男女同形 is the usual term, and it is short.
+
+## Conjugation
+- **entry.inflection.showPerson**: `{pronoun}を表示（古語・一部地域）`. 地方的 is unnatural as a usage label, while 古語 is a familiar dictionary label and 一部地域 is clear.
+- **entry.inflection.hidePerson**: OK.
+
+## Typed cards
+- **flashcards.card.slip.marks**: `アクセント記号などに注意。` The tilde and cedilla are not strictly アクセント記号, and acao for ação lacks exactly those two. など covers them.
+- **flashcards.card.slip.older**: `1990年の正書法協定より前の綴りです。` This has the same 以前 problem as above, and それは sounds translated and slightly blunt after 正解.
+- **flashcards.card.slip.hyphen**: OK.
+
+**English source:** "spelling before 1990" has a similar problem. Spellings like acção stayed standard in Portugal well after 1990, because the agreement was only applied there from around 2009. "Spelling before the 1990 agreement" would be more accurate, and the German text may need the same check.
+
+## Recommended changes
+
+```
+settings.ipaCards.back => 答えと一緒に表示
+settings.ipaCards.note => IPA（国際音声記号）は単語の発音を表します。単語ページとポップアップには常に表示されます。
+entry.word.variety.pre1990 => 1990年正書法協定前の綴り
+entry.inflection.showPerson => {pronoun}を表示（古語・一部地域）
+flashcards.card.slip.marks => アクセント記号などに注意。
+flashcards.card.slip.older => 1990年の正書法協定より前の綴りです。
+```

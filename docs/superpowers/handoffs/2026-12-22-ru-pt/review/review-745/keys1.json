@@ -1,0 +1,128 @@
+{
+ "settings.ipaCards.title": {
+  "en": "IPA on cards",
+  "de": "IPA auf Karten",
+  "ja": "カードのIPA",
+  "note": "Section heading on Settings → Reading aids, only in a Portuguese workspace (#745): whether cards show the word's IPA (International Phonetic Alphabet) transcription."
+ },
+ "settings.ipaCards.legend": {
+  "en": "Show IPA on cards",
+  "de": "IPA auf Karten zeigen",
+  "ja": "カードにIPAを表示",
+  "note": "Legend of the radio group in the 'IPA on cards' section (#745)."
+ },
+ "settings.ipaCards.back": {
+  "en": "With the answer",
+  "de": "Mit der Antwort",
+  "ja": "答えと一緒に表示",
+  "note": "Radio choice (the default, #745): a card shows the IPA only after the answer is shown, never on its front."
+ },
+ "settings.ipaCards.never": {
+  "en": "Never",
+  "de": "Nie",
+  "ja": "表示しない",
+  "note": "Radio choice (#745): cards show no IPA at all."
+ },
+ "settings.ipaCards.note": {
+  "en": "IPA shows how a word sounds. Word pages and pop-ups always show it.",
+  "de": "Die Lautschrift IPA zeigt, wie ein Wort klingt. Auf Wortseiten und in Pop-ups steht sie immer.",
+  "ja": "IPA（国際音声記号）は単語の発音を表します。単語ページとポップアップには常に表示されます。",
+  "note": "Note under the 'Show IPA on cards' choices (#745). IPA: the International Phonetic Alphabet (German: die IPA, Lautschrift)."
+ },
+ "entry.word.variety.brazil": {
+  "en": "Brazil",
+  "de": "Brasilien",
+  "ja": "ブラジル",
+  "note": "Label of a Portuguese word or meaning used only in Brazil (#745): in the line under the headword, and as a tag before a meaning. The app teaches the Portuguese of Portugal."
+ },
+ "entry.word.variety.brazilianSpelling": {
+  "en": "Brazilian spelling",
+  "de": "brasilianische Schreibung",
+  "ja": "ブラジルでの綴り",
+  "note": "Label of a Portuguese entry that is the Brazilian spelling of a word (#745: econômico for económico), first in the line under the headword; followed by entry.word.spelling.inPortugal."
+ },
+ "entry.word.variety.pre1990": {
+  "en": "spelling before the 1990 agreement",
+  "de": "Schreibung vor dem Abkommen von 1990",
+  "ja": "1990年正書法協定前の綴り",
+  "note": "Label of a Portuguese entry that is a spelling from before the 1990 spelling agreement (#745: acção for ação), in the line under the headword (lower case, like the gender names there; \"agreement\", not the year: Portugal applied it from about 2009, the ja and de reviewers); followed by entry.word.spelling.today."
+ },
+ "entry.word.variety.otherSpelling": {
+  "en": "other spelling",
+  "de": "andere Schreibung",
+  "ja": "別の綴り",
+  "note": "Label of a Portuguese entry that is another accepted spelling of a word (#745), in the line under the headword; followed by entry.word.spelling.usual."
+ },
+ "entry.word.spelling.inPortugal": {
+  "en": "in Portugal: <word>{word}</word>",
+  "de": "in Portugal: <word>{word}</word>",
+  "ja": "ポルトガルでは：<word>{word}</word>",
+  "note": "After 'Brazilian spelling' under a headword (#745): the spelling used in Portugal; <word> is the Portuguese word, a link to its entry."
+ },
+ "entry.word.spelling.today": {
+  "en": "today: <word>{word}</word>",
+  "de": "heute: <word>{word}</word>",
+  "ja": "現在の綴り：<word>{word}</word>",
+  "note": "After 'spelling before 1990' under a headword (#745): the current spelling; <word> is the Portuguese word, a link to its entry."
+ },
+ "entry.word.spelling.usual": {
+  "en": "usual spelling: <word>{word}</word>",
+  "de": "üblich: <word>{word}</word>",
+  "ja": "通常の綴り：<word>{word}</word>",
+  "note": "After 'other spelling' under a headword (#745): the usual spelling; <word> is the Portuguese word, a link to its entry."
+ },
+ "entry.word.forms.plural": {
+  "en": "plural <word>{forms}</word>",
+  "de": "Plural <word>{forms}</word>",
+  "ja": "複数形 <word>{forms}</word>",
+  "note": "In the line under a Portuguese noun or adjective (#745): its plural form(s), comma-separated Portuguese words in <word>."
+ },
+ "entry.word.forms.feminine": {
+  "en": "feminine <word>{forms}</word>",
+  "de": "feminin <word>{forms}</word>",
+  "ja": "女性形 <word>{forms}</word>",
+  "note": "In the line under a Portuguese adjective or noun (#745): its feminine form(s) (boa for bom, cadela for cão); Portuguese words in <word>."
+ },
+ "entry.word.forms.femininePlural": {
+  "en": "feminine plural <word>{forms}</word>",
+  "de": "femininer Plural <word>{forms}</word>",
+  "ja": "女性複数形 <word>{forms}</word>",
+  "note": "In the line under a Portuguese adjective (#745): its feminine plural form(s) (boas); Portuguese words in <word>."
+ },
+ "entry.word.uniform": {
+  "en": "one form for both genders",
+  "de": "maskulin und feminin gleich",
+  "ja": "男女同形",
+  "note": "In the line under a Portuguese adjective whose masculine and feminine are alike (#745: feliz)."
+ },
+ "entry.inflection.showPerson": {
+  "en": "Show {pronoun} (archaic or regional)",
+  "de": "{pronoun} zeigen (veraltet oder regional)",
+  "ja": "{pronoun}を表示（古語・一部地域）",
+  "note": "Button under the Conjugation heading of a Portuguese verb (#745): shows the rows of the pronoun {pronoun} (vós), folded because it is archaic or regional; the app teaches vocês."
+ },
+ "entry.inflection.hidePerson": {
+  "en": "Hide {pronoun}",
+  "de": "{pronoun} ausblenden",
+  "ja": "{pronoun}を隠す",
+  "note": "The same button once the rows are shown (#745)."
+ },
+ "flashcards.card.slip.marks": {
+  "en": "Mind the accents.",
+  "de": "Achte auf die Akzente.",
+  "ja": "アクセント記号などに注意。",
+  "note": "After 'Correct!' on a typed card (#745): the answer was accepted although its accents, tilde or cedilla were wrong or missing (Portuguese acao for ação); the card shows the right spelling."
+ },
+ "flashcards.card.slip.older": {
+  "en": "That is the spelling from before the 1990 agreement.",
+  "de": "So schrieb man es vor dem Abkommen von 1990.",
+  "ja": "1990年の正書法協定より前の綴りです。",
+  "note": "After 'Correct!' on a typed card (#745): the answer was accepted in its spelling from before the 1990 Portuguese spelling agreement (acção for ação); the card shows today's spelling."
+ },
+ "flashcards.card.slip.hyphen": {
+  "en": "Mind the hyphens.",
+  "de": "Achte auf die Bindestriche.",
+  "ja": "ハイフンに注意。",
+  "note": "After 'Correct!' on a typed card (#745): the answer was accepted although its hyphens were wrong (cor de rosa for cor-de-rosa); the card shows the right spelling."
+ }
+}
