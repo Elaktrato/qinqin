@@ -37,7 +37,8 @@
       "A word the form index leads to several lemmas, a lemma with several ru-words entries of its part of speech (за́мок, замо́к) and a name (Том) are not filed; the counts are in report-ru.txt.",
       "skip-ru.tsv beside this file holds the sentences the teacher review left out (REVIEW-ru.md).",
       "skipWords (review round 2, 2026-12-22): entries whose sentences were almost all filed wrongly, because a form spelled like an entry's headword is filed under it. These include the rare nouns смог, нача́л, наде́л, победи́т, той and ра́да beside common verb or adjective forms; the substantives но́вое, ма́ленькая and люби́мая; and the export's inflected forms filed as other words (и́мени, прие́хали, се́мью). Their sentences are not filed under any word.",
-      "preferLemmas (review round 4, #842): a form of several lemmas goes to the named one rather than to the lemma spelled like it: том is the case of тот (в том, о том), not том \"volume\"; настоящее is the adjective настоящий (настоящее имя), not the noun \"the present\". The sentences shown under those two nouns were all of the other word."
+      "preferLemmas (review round 4, #842): a form of several lemmas goes to the named one rather than to the lemma spelled like it: том is the case of тот (в том, о том), not том \"volume\"; настоящее is the adjective настоящий (настоящее имя), not the noun \"the present\". The sentences shown under those two nouns were all of the other word.",
+      "покончить joined skipWords in review round 6: nearly every Tatoeba sentence with it is about suicide (покончить с собой), so each skipped one only brought the next into its five; its sentences are filed under their other words as before."
     ],
     "tatoeba": "rus",
     "minRunes": 4,
@@ -46,7 +47,7 @@
     "nameShare": 0.5,
     "nameMinCount": 3,
     "denyWords": [],
-    "skipWords": ["смог", "начал", "рада", "той", "победит", "надел", "новое", "маленькая", "любимая", "имени", "приехали", "семью"],
+    "skipWords": ["смог", "начал", "рада", "той", "победит", "надел", "новое", "маленькая", "любимая", "имени", "приехали", "семью", "покончить"],
     "preferLemmas": { "том": "тот", "настоящее": "настоящий" },
     "reviewWords": 1500,
     "packs": [

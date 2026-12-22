@@ -94,7 +94,14 @@ next ones under уби́ть and поко́нчить, and two words that joined
 them all; the adjudicator decided the 9 they flagged: 8 skips (four about suicide, Терпение - мать наук, which is no
 Russian saying, доктор наук as "doctor", and Не переживай as "Don't work yourself into a tizzy") and Я убью Тома! kept
 as an everyday exclamation. Most Tatoeba sentences with поко́нчить are about suicide, so each skip brings the next one
-into its five; a later round reads what the final build shows there.
+into its five.
+
+## Round 6 (2026-12-22): the last new sentences
+
+Run 51081306332 brought 8 unread sentences: four more about suicide under поко́нчить, and four under нау́ка and
+пережива́ть. Both teachers skipped the four поко́нчить ones and Что есть наука? (bookish; Что такое наука? is the
+normal question); the adjudicator kept Английский - язык науки. with "eine Sprache der Wissenschaft" (Russian has no
+article to say which). 5 skip lines added, and поко́нчить joins `skipWords`, so its sentences no longer refill its five.
 
 ## Running the real review (after the first `russian-packs` run)
 
