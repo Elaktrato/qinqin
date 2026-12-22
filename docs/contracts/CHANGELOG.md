@@ -10,14 +10,16 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
   `auth/permissions.json`): each study language the bundled packs offer with its packs with English meanings
   (`packs`, `installed`, `bytes`), its dictionaries in other meaning languages (`meanings`), and every user's
-  `workspaces` and live `cards` in it (numbers only); `running` is the install or removal under way (`{language, kind,
-done, total}`, kind `install` or `remove`, progress in packs, null: none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the
-  background, the language's bundled packs that are not installed in their bundled version (202; `404 not_found` for
-  a language not offered, `400` for a meaning language it does not offer, `409 seed_running` while an install or the
-  first-start seed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
+  `workspaces` and live `cards` in it (numbers only); `running` is the job under way (`{language, kind, done, total}`,
+  kind `install` or `remove`, or `setup` with no language while the first-start seed runs; progress in packs; null:
+  none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the background, the
+  language's bundled packs that are not installed in their bundled version (202; `404 not_found` for a language not
+  offered, `400` for a meaning language it does not offer, `409 seed_running` while a job, the first-start seed or the
+  update's reseed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
   (`auth/admin-reauth.json`) and uninstalls the installed bundled packs of that language alone (`404` when none is,
-  `409 seed_running` while an install runs; each audited `pack_uninstalled`); learners' workspaces, cards and progress
-  stay. Both record the server's language choice from what is installed (an install leaves a stored or default "every pack" as it is), which a plain `qinqin seed` follows unless `QINQIN_SEED_LANGUAGES` is set.
+  `409 seed_running` as above; each audited `pack_uninstalled`); learners' workspaces, cards and progress stay. Both
+  record the server's language choice from what is installed (an install leaves a stored or default "every pack" as
+  it is), which a plain `qinqin seed` follows unless `QINQIN_SEED_LANGUAGES` is set.
 
 ## Portuguese theme decks (contract 253)
 
@@ -115,8 +117,8 @@ done, total}`, kind `install` or `remove`, progress in packs, null: none), `fail
   notes and sizes) and `GET /api/deck-packs/{id}` (signed in: every deck's words, resolved by key, then by form and
   reading, unknown and repeated words left out; each word the entry base fields plus `gloss`).
 - **A learner's copy** (`decks/system-deck-ids.json` gains cases of `kind` `theme`): `d-thm-<slug(packId)>-<fnv1a32(packId
-NUL deckId)>`, named "<title> · <pack name>", with the level source variant `{type: "level", packId, level: <the deck's
-English title>}`; the sync rows are unchanged.
+  NUL deckId)>`, named "<title> · <pack name>", with the level source variant `{type: "level", packId, level: <the deck's
+  English title>}`; the sync rows are unchanged.
 
 ## Russian word page and cards: gender from the grammar attr, six case colours (contract 245)
 
@@ -292,7 +294,6 @@ English title>}`; the sync rows are unchanged.
 - **Pack formats** (`docs/wiki/Data-pack-format.md`): a `json` dictionary line may give `key` and `pos`; a
   `glosses-json` line may give `key` and `senses` (several ordinary senses), and such a pack may state a
   `glossLanguage`.
-
 ## Russian: stress as a reading, folding in search and typed answers (contract 229)
 
 - **The `ru` profile** (`languages/profiles.json`, #709): `readings: ["stress"]`, the stressed form written in the word
@@ -402,7 +403,6 @@ English title>}`; the sync rows are unchanged.
 - **New route `POST /api/entries/{id}/mnemonic {explanationLanguage?}`**: the caller's AI provider writes a memory
   hook for the entry (its word, reading and meanings, read by the server), `{provider, model, text}` (AI task
   `mnemonic`); nothing stored but the usage row.
-
 ## Weekly group board (contract 219)
 
 - **New routes** `GET /api/groups/{id}/board?week=current|last` (`{on, week, others, people}`) and
@@ -488,7 +488,7 @@ English title>}`; the sync rows are unchanged.
   Setup's new study-goals step writes it (with the account's feature switches and the General deck's card types), and
   Settings → Features → Practice drills switches one drill at a time. Web `lib/features/practice/drillSwitches.ts`.
 - **New feature switch `ai`** (`features/README.md`, fixture `features/switches.json` `switchOnly`): `GET
-/api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
+  /api/features` lists it after `stats` and `PUT /api/features/ai` stores it (a workspace may override it under
   `features` like any other). It is no page: off, the client hides every AI-powered control and the translation
   drill. Setup step 4 shows it under the goals; Settings → Features and group defaults list it last.
 
@@ -517,7 +517,6 @@ English title>}`; the sync rows are unchanged.
 - **Changed: `POST /api/entries/bases`** takes `"pitch"` in `with`: every row then carries `pitch`, the pitch of the
   kana readings the row shows (the dictionary corrections and the caller's own edit applied) in the shape of `GET /api/entries/{id}/pitch`'s `pitch` (`[]` for none;
   `dictionary/entry-bases.json` `withPitch`).
-
 ## The version only for signed-in users (contract 210)
 
 - **`GET /api/version` without a full session drops `version`**: a signed-out answer is `{app, contract, bridge}`; a
@@ -630,7 +629,7 @@ English title>}`; the sync rows are unchanged.
   add-on). The server's gloss preference above takes it first (negotiated against the interface languages; an
   unknown value is ignored), then the account's setting, then `Accept-Language`. Those answers (search, the
   compounds, homophones and measure-word words answers included) vary on it (`Vary:
-X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` under
+  X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved `GET /api/entries/{id}` under
   its language, one copy per entry: while the language's own is missing, a copy saved before under the plain key or
   under another language answers, and saving the language's own deletes them (`pwa/README.md`).
 - A client without the installed dictionaries' list (still loading, or the browser add-on, which does not read
@@ -774,7 +773,6 @@ X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved
   `group_dictionary_removed` (`groupId`, `packId`); switching natural voices is `settings_changed` with
   `field: "speech"` and `enabled`. The detail vocabulary gains `bookId`. A client shows an action it does not know by
   its name, as before.
-
 ## #579 — off-site backups paused by a restore (contract 180)
 
 - **`GET /api/admin/offsite-backup`** (`offsite-backup/`): `status.pausedByRestore` is true on a server restored from
@@ -934,22 +932,22 @@ X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved
 
 - **New folder `speech/`** (plan `docs/superpowers/plans/2026-12-09-kokoro-speech-pack.md`): the server makes Kokoro
   speech in a sidecar and serves WAV clips; no engine runs in a client and the CSP is unchanged.
-    - `api.json`: `GET /api/speech` (`{enabled, languages: [{lang, voices, pack}], maxTextRunes}`), `POST /api/speech`
-      (a full session, no access token; `{lang, text | entryId, reading?, voice: female|male}` → `{clip, seconds}`; 200
-      code points, 400 tokens), `GET /api/speech/clips/{key}.wav` (64 lowercase hex, immutable, ETag, Range), and the
-      `limits` (one request in flight per user, a queue of 16 with a 15 s wait, a 30 s synthesis timeout, 120 new
-      clips and 1,200 requests per user and hour, a 500 MB cache).
-    - `order.json`: Say it's model sources clip → AI voice → natural → device audio → none, on every platform; Play
-      the model plays the wave's own clip.
-    - `ja-g2p.json`, `zh-g2p.json`, `kokoro.json`: the front ends (jpreprocess NJD → phonemes without misaki's
-      `ja_words.txt` grouping; pinyin → spoken tones by `tones/sandhi.json` → misaki's `ZH_MAP` tokens), token ids and
-      the style row, the quality guard and its retry, the silence trim, the WAV bytes.
-    - `cache.json`: the shared clip key (HMAC under a key derived from `QINQIN_SECRET`), rows with no text and no user,
-      least-recently-used eviction.
-    - `fetch.json`: pinned recipes and the admin routes `GET /api/admin/packs/available`,
-      `POST|GET|DELETE /api/admin/packs/available/{id}`, `GET|PUT /api/admin/speech`, `DELETE /api/admin/speech/cache`.
-    - `engine.json`: the sidecar's stdin/stdout protocol (server-internal). `manifest.json`: the `speech` pack manifest
-      (`kokoro-onnx-1`; roles `model`, `voice`, `tokenizer`, `g2p-dict`, `licence`).
+  - `api.json`: `GET /api/speech` (`{enabled, languages: [{lang, voices, pack}], maxTextRunes}`), `POST /api/speech`
+    (a full session, no access token; `{lang, text | entryId, reading?, voice: female|male}` → `{clip, seconds}`; 200
+    code points, 400 tokens), `GET /api/speech/clips/{key}.wav` (64 lowercase hex, immutable, ETag, Range), and the
+    `limits` (one request in flight per user, a queue of 16 with a 15 s wait, a 30 s synthesis timeout, 120 new
+    clips and 1,200 requests per user and hour, a 500 MB cache).
+  - `order.json`: Say it's model sources clip → AI voice → natural → device audio → none, on every platform; Play
+    the model plays the wave's own clip.
+  - `ja-g2p.json`, `zh-g2p.json`, `kokoro.json`: the front ends (jpreprocess NJD → phonemes without misaki's
+    `ja_words.txt` grouping; pinyin → spoken tones by `tones/sandhi.json` → misaki's `ZH_MAP` tokens), token ids and
+    the style row, the quality guard and its retry, the silence trim, the WAV bytes.
+  - `cache.json`: the shared clip key (HMAC under a key derived from `QINQIN_SECRET`), rows with no text and no user,
+    least-recently-used eviction.
+  - `fetch.json`: pinned recipes and the admin routes `GET /api/admin/packs/available`,
+    `POST|GET|DELETE /api/admin/packs/available/{id}`, `GET|PUT /api/admin/speech`, `DELETE /api/admin/speech/cache`.
+  - `engine.json`: the sidecar's stdin/stdout protocol (server-internal). `manifest.json`: the `speech` pack manifest
+    (`kokoro-onnx-1`; roles `model`, `voice`, `tokenizer`, `g2p-dict`, `licence`).
 - **`audio/ai-voice.json`** `order.natural`: the natural voice is a play step after the AI voice and before the device
   voice (cases for the web's player, task E3). **`settings/workspace-settings.json`**: the key `naturalVoice`
   (`female` default, `male`, `off`). **`auth/errors.json`**: `speech_unavailable` 404, `speech_no_reading` 422,
@@ -1031,7 +1029,7 @@ X-Qinqin-Interface-Language, Accept-Language`); the service worker keeps a saved
 ## #455 — the version-checked push (contract 159)
 
 - **`sync/push-versions.json`** (new): `POST /api/sync/push` takes `baseVersions: [{collection, workspaceId, id,
-version}]`, one condition per typed row (`version` the server version the client read, `null` for no row). A row
+  version}]`, one condition per typed row (`version` the server version the client read, `null` for no row). A row
   with a condition applies only while the stored row is still that version, else it is skipped and named in
   `skipped`. Additive: a row without a condition keeps last write wins, and an older server ignores the envelope
   member. A malformed condition is 400 `bad_request`. No migration (the typed tables already carry `version`).
@@ -1073,7 +1071,7 @@ test (members and value types) and decoded by the web module that reads it.
 - **New folder `dictionary/`**: `search.json` (`GET /api/search`), `lookup.json` (`GET /api/lookup`), `entry.json` (`GET /api/entries/{id}`, its characters
   under a radical, the own-sentence routes), `edit.json` (`PUT /api/entries/{id}`), `characters.json` (`GET /api/characters`), `entry-bases.json`
   (`POST /api/entries/bases`), `homophones.json` (`GET /api/entries/{id}/homophones`), `schemes.json` (`GET
-/api/schemes`, its characters and entries).
+  /api/schemes`, its characters and entries).
 - **`segment/api.json`**: the answers of `POST /api/segment` and `GET /api/segment/at`.
 - **`stats/activity-api.json`**: the answer of `GET /api/stats/activity`.
 - **`languages/api.json`** (`GET /api/languages`) and **`languages/admin-api.json`** (register a data-only language,
@@ -1124,7 +1122,7 @@ test (members and value types) and decoded by the web module that reads it.
 ## #364 and #365, part 2 — the rest of Community: the profile's Shared part, mnemonics for your words, a push for challenge phases (contract 152)
 
 - **`profiles/`**: a sixth part `shared` (the decks and named mnemonics a person shared), default `me`; `PUT
-/api/profile/privacy` takes `shared` as an optional member (absent: the stored audience stays, for an older client);
+  /api/profile/privacy` takes `shared` as an optional member (absent: the stored audience stays, for an older client);
   the profile answer gains `sharedItems` (`{decks, notes, noteCount}`, or null while the audience keeps it from the
   viewer): only what the viewer already sees in the shared lists, never an anonymous or hidden mnemonic, the preview only
   the server-wide items. Migration 118 (`friend_sharing.shared`). `backup/`: the profile's `privacy` gains the optional
@@ -1218,9 +1216,9 @@ test (members and value types) and decoded by the web module that reads it.
 - **`auth/admin-reauth.json`** `userPatch`: disabling any account and requiring a password change (which signs the
   account out) now need the acting administrator's re-authentication, also for a plain user (design §12: every
   destructive admin action). **`auth/admin-users.json`**, **`auth/avatar.json`**: `POST
-/api/admin/users/{id}/sessions/revoke` and `DELETE /api/admin/users/{id}/avatar` always re-authenticate (their
+  /api/admin/users/{id}/sessions/revoke` and `DELETE /api/admin/users/{id}/avatar` always re-authenticate (their
   requests carry the proof; an empty body is `422 password_required`); so does `DELETE
-/api/admin/groups/{id}/members/{userId}`. Every re-authenticated admin route also takes a `providerConfirmation`
+  /api/admin/groups/{id}/members/{userId}`. Every re-authenticated admin route also takes a `providerConfirmation`
   (a fresh sign-in at the administrator's linked account, #337) with `code` unless the provider is trusted for
   two-step sign-in. Every such action is in the activity log, as before. No migration.
 
@@ -1287,10 +1285,10 @@ test (members and value types) and decoded by the web module that reads it.
 - **`scheduler/fsrs.json`, `next-intervals.json`, `optimizer-steps.json`, `vacation-schedule.json`,
   `drills/schedule.json`, `drills/pick.json`, `grammar/review.json`** are regenerated from ts-fsrs 6.0.1 (`tsFsrs`),
   used as before (`fsrs({w})`, the FSRS-6 model, fuzz off). Two answers change, stability and difficulty do not:
-    - **Hard on a new card** is due after 5 min 30 s (330 000 ms), the mean of the 1 m and 10 m learning steps to the
-      second; ts-fsrs 5.4.2 rounded it to 6 min. Its short label stays `6m` (half up).
-    - **The maximum interval** is enforced exactly: a card at the cap gets `scheduled_days` 36500 and every grade
-      gives 36 500 days; 5.4.2 reported 36502 (and 36501/36502 for Good/Easy in `next-intervals.json`).
+  - **Hard on a new card** is due after 5 min 30 s (330 000 ms), the mean of the 1 m and 10 m learning steps to the
+    second; ts-fsrs 5.4.2 rounded it to 6 min. Its short label stays `6m` (half up).
+  - **The maximum interval** is enforced exactly: a card at the cap gets `scheduled_days` 36500 and every grade
+    gives 36 500 days; 5.4.2 reported 36502 (and 36501/36502 for Good/Easy in `next-intervals.json`).
 - Weight migration is ts-fsrs 6's `clipFSRS6Parameters` then `migrateFSRS6Parameters` (ts-fsrs 5's
   `migrateParameters` split in two; same results), retrievability its FSRS-6 `forgettingCurve`.
 
@@ -1624,10 +1622,10 @@ test (members and value types) and decoded by the web module that reads it.
 
 - **New fixture `auth/oidc.json`** and README section "Sign-in providers": the three-step flow (start → the
   provider → `GET /api/auth/oidc/callback`'s 303 with `#oidc=<handoff>` or `#oidc-error=<code>` → `POST
-/api/auth/oidc/complete {handoff, binding}`), linked accounts, provider confirmations and the admin routes.
+  /api/auth/oidc/complete {handoff, binding}`), linked accounts, provider confirmations and the admin routes.
 - **New routes:** `POST /api/auth/oidc/{slug}/start`, `GET /api/auth/oidc/callback`, `POST /api/auth/oidc/complete`,
   `GET /api/account/oidc`, `POST /api/account/oidc/{slug}/link`, `POST /api/account/oidc/{slug}/confirm`, `DELETE
-/api/account/oidc/links/{id}`, `GET|POST /api/admin/oidc/providers`, `PUT|DELETE /api/admin/oidc/providers/{id}`.
+  /api/account/oidc/links/{id}`, `GET|POST /api/admin/oidc/providers`, `PUT|DELETE /api/admin/oidc/providers/{id}`.
   None takes an access token or is cached by the service worker.
 - **`GET /api/auth/options`** gains `providers: [{slug, name}]`. **`GET /api/auth/me`** gains `hasPassword` (false for
   an account made through a provider; `needsCurrentPassword` is then false too).
@@ -1655,7 +1653,6 @@ test (members and value types) and decoded by the web module that reads it.
 - **Audit:** new actions `inactive_warned`, `inactive_notified`, `inactive_cleared`, `inactive_disabled`,
   `inactive_deleted` (actor "inactivity policy"), `inactivity_policy_changed`, `inactivity_exempt_set`.
 - **Mail:** new kinds `inactive_warning` and `inactive_disabled` (subjects name only the site).
-
 ## #315 — user overview (contract 100)
 
 - **New contract `user-overview/`**: numbers only per user (`overview.json`: what each viewer gets per row, the query
@@ -1677,16 +1674,15 @@ test (members and value types) and decoded by the web module that reads it.
 - **Web clients:** no inline script, inline style attribute, `<style>` element, `{@html}` or `innerHTML`; the
   first-paint scripts are `static/boot/*.js`.
 - **New route** `POST /api/csp-report` (public, never a token, server-owned; 204; 413 `too_large` over 16 KiB).
-
 ## #314 — defaults for new users and groups (contract 98)
 
 - **New contract `defaults/`**: the default profile (`profile.json`), the precedence (`precedence.json`: the user,
   the groups in join order, the server, the app) and what applying writes (`apply.json`: only values with no value,
   or still the value a default wrote; a tombstone is a choice; decks are granted once).
 - **New routes:** `GET|PUT /api/admin/defaults`, `POST /api/admin/defaults/apply`, `GET|PUT
-/api/admin/groups/{id}/defaults`, `POST /api/admin/groups/{id}/defaults/apply`, `GET|PUT
-/api/groups/{id}/defaults` and `POST /api/groups/{id}/defaults/apply` (group admins), `GET
-/api/account/default-decks`, `POST /api/account/default-decks/done`. No access tokens, no service-worker caching.
+  /api/admin/groups/{id}/defaults`, `POST /api/admin/groups/{id}/defaults/apply`, `GET|PUT
+  /api/groups/{id}/defaults` and `POST /api/groups/{id}/defaults/apply` (group admins), `GET
+  /api/account/default-decks`, `POST /api/account/default-decks/done`. No access tokens, no service-worker caching.
 - **Rows a default writes** (`appearance`, `study-setup`, `goals:workspace`) carry the edit time
   1970-01-01T00:00:00Z, so any pushed edit beats them. A client applies the granted decks with the add-to-deck plan
   and marks them done.
@@ -1698,9 +1694,9 @@ test (members and value types) and decoded by the web module that reads it.
   approval < open (`auth/admin-reauth.json`).
 - **New fixture `auth/registrations.json`:** `POST /api/auth/register` answers `202 {"status":"pending"}` in the
   approval mode (no account, no token; a honeypot field `website`); `POST /api/auth/login` answers `403
-account_pending` to the right password of a waiting sign-up; `GET /api/admin/registrations`, `POST
-/api/admin/registrations/{id}/approve {groupIds?, message?}` (201 `{user, notified}`), `POST
-.../{id}/deny {message?}` (200 `{notified}`). None takes an access token or is cached by the service worker.
+  account_pending` to the right password of a waiting sign-up; `GET /api/admin/registrations`, `POST
+  /api/admin/registrations/{id}/approve {groupIds?, message?}` (201 `{user, notified}`), `POST
+  .../{id}/deny {message?}` (200 `{notified}`). None takes an access token or is cached by the service worker.
 - **Errors:** new `account_pending` (403), `queue_full` (503), `invalid_message` (422).
 - **Invites (`auth/invites.json`):** every invite expires within 90 days; `expiresInDays: null` is refused (422
   `invalid_invite`). Existing invites without an expiry expire 30 days after the upgrade (migration 082).
@@ -1759,7 +1755,6 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
 - **Audit:** new actions `announcement_created`, `announcement_updated`, `announcement_deleted`; new detail key
   `announcementId`.
 - **Mail:** new kind `announcement` (subject names only the site).
-
 ## #316 — a password policy, bulk password resets and sign everyone out (contract 93)
 
 - **New fixture `auth/password-policy.json`** (README "Password and username policy"): new passwords need at least
@@ -1785,7 +1780,7 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
   groups (`resolve.json`: any deny wins, else any allow, else the server default; server administrators always
   granted; group admins only narrow), the answers (`api.json`).
 - **New routes:** `GET /api/account/permissions`, `GET|PUT /api/admin/permissions`, `GET|PUT
-/api/admin/groups/{id}/permissions`, `GET|PUT /api/groups/{id}/permissions` (group admins). No access tokens, no
+  /api/admin/groups/{id}/permissions`, `GET|PUT /api/groups/{id}/permissions` (group admins). No access tokens, no
   service-worker caching.
 - **Gated:** `POST /api/library/upload|import` (`uploadTexts`); the AI routes and every AI provider call
   (`aiOwnKey`); `PUT /api/me/interface-language` and a workspace's `interfaceLanguage` (`changeLanguage`); the
@@ -1802,9 +1797,9 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
   per role against the server), the answers (`groups.json`) and when the server administrator re-authenticates
   (`reauth.json`: granting group admin, allowing new accounts, deleting a group).
 - **New routes:** `GET /api/groups`, `POST /api/groups/join/check`, `POST /api/groups/join`, `GET|PATCH
-/api/groups/{id}`, `POST /api/groups/{id}/accept|leave`, `GET|POST /api/groups/{id}/members`, `DELETE
-/api/groups/{id}/members/{userId}`, `GET|POST /api/groups/{id}/invites`, `DELETE
-/api/groups/{id}/invites/{inviteId}`, `GET|POST /api/admin/groups`, `GET|PATCH|DELETE /api/admin/groups/{id}`,
+  /api/groups/{id}`, `POST /api/groups/{id}/accept|leave`, `GET|POST /api/groups/{id}/members`, `DELETE
+  /api/groups/{id}/members/{userId}`, `GET|POST /api/groups/{id}/invites`, `DELETE
+  /api/groups/{id}/invites/{inviteId}`, `GET|POST /api/admin/groups`, `GET|PATCH|DELETE /api/admin/groups/{id}`,
   `PUT|DELETE /api/admin/groups/{id}/members/{userId}`, `GET /api/admin/users/{id}/groups`. None takes an access
   token or is cached by the service worker.
 - **Permission table (`auth/permissions.json`):** the reserved owner `group` and access class `group-admin` are now
@@ -1820,14 +1815,13 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
   `group_role_changed`, `group_member_requested`, `group_member_accepted`, `group_member_declined`,
   `group_member_joined`, `group_member_left`, `group_member_removed`, `group_invite_created`,
   `group_invite_revoked`; new detail key `groupId`.
-
 ## #311 — your themes: the theme editor (contract 90)
 
 - **`themes/README.md`** "Your themes": up to 32 personal themes per account, each a theme of the theme file whose id
   starts with `own-`; a failing text check (4.5:1) blocks a save, 3:1 checks warn. New fixture **`themes/own-themes.json`**
   (rule `themes/own-themes`): limits, validation, blocking and warnings, import and export ids, CSS-injection cases.
 - **New routes** (signed in, own rows only, no access tokens): `GET /api/themes/own`, `PUT` and `DELETE
-/api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
+  /api/themes/own/{id}`, `POST /api/themes/own/import` (nothing stored), `GET /api/themes/own/{id}/export?as=file|pack`.
   New error codes `theme_invalid` (400), `theme_contrast` (422), `theme_limit` (409) (`auth/errors.json`).
 - **Theme packs:** an uploaded pack may not use a theme id starting with `own-` (400 `pack_invalid`).
 - **`uploads/intake.json`**: the rule `theme` (field `file`, 256 KiB, text, memory, 2 min; `too_large`, `theme_invalid`).
@@ -1842,9 +1836,8 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
   `POST /api/account/tokens`; the token then lives the server's default, 90 days unless the operator set
   `QINQIN_TOKEN_DAYS` (owner decision). The longest lifetime is 365 days unless the operator lowered it
   (`QINQIN_TOKEN_MAX_DAYS`); a longer request is `422 invalid_token_request` naming the limit. `GET
-/api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
+  /api/account/tokens` adds `defaultDays` and `maxDays`: offer lifetimes up to `maxDays`, preselect `defaultDays`,
   and flag a live token that expires within 7 days. New case `create_default`.
-
 ## #309 — health checks, `qinqin doctor` (contract 87)
 
 - **New folder `health/`** (README, fixture `report.json`): the 21 checks in report order with every code and its level,
@@ -1852,7 +1845,7 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
   (`full` for the command line, `quick` for the web) and the three safe repairs.
 - **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
   `GET /api/admin/health` (the quick checks with the request's view, and the repairs running) and `POST
-/api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
+  /api/admin/health/repair` (`checkpoint`, `rebuildPackages`, `reindexSearch`; audited `health_repair`).
 - **New error code** `repair_running` (409).
 - **New command** `qinqin doctor` (`--json` prints a report of this contract).
 - Nothing stored: a report is computed on request.
@@ -1893,7 +1886,7 @@ account_pending` to the right password of a waiting sign-up; `GET /api/admin/reg
 - **Email addresses belong to whoever proves them** (`auth/README.md`, migration 076): only verified addresses are
   unique. `POST /api/auth/register` and `PUT /api/account/email` no longer answer `409 email_taken`; an address
   another account uses is stored unverified, like a free one. `POST /api/account/email/verify` answers `409
-email_taken` when another account verified the address first. Reset links and sign-in codes go to the verified
+  email_taken` when another account verified the address first. Reset links and sign-in codes go to the verified
   holder only. Administrators still get `email_taken` (`errors.json` meaning updated).
 - **`POST /api/account/tokens` takes `code`**: a user with an authenticator also sends a current or recovery code
   (`403 code_invalid`); `tokens.json` gains the case `code_invalid`.
@@ -1953,7 +1946,7 @@ email_taken` when another account verified the address first. Reset links and si
   agent's `request.json` and `status.json`; the reseed after an update.
 - **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
   `GET /api/admin/update/apply`, `POST /api/admin/update/apply` (re-authentication; 202), `POST
-/api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
+  /api/admin/update/provider/test` (asks the provider for nothing), `POST /api/admin/update/seed` (202).
 - **New error codes**: `confirm_required` (422), `update_unavailable` (409, `reason`), `update_running` (409),
   `backup_required` (409, `backup`), `provider_failed` (502, `reason`, `attemptId`), `nothing_to_seed` (409),
   `seed_running` (409).
@@ -2026,7 +2019,6 @@ email_taken` when another account verified the address first. Reset links and si
   `import_unsupported`; zips that break an archive rule are `pack_invalid`, `epub_unreadable`, `backup_invalid` or
   `backup_too_large` with `archive refused (<reason>)` in the message.
 - Book titles and authors never keep bidi marks, overrides or isolates, and a file name is display metadata only.
-
 ## #310 — storage overview (contract 73)
 
 - **New folder `storage/`** (README, fixture `storage.json`): the twelve categories of the data directory, the
@@ -2036,7 +2028,7 @@ email_taken` when another account verified the address first. Reset links and si
 - **New routes** (administrators; anonymous 401, non-admin 403; never a token; never cached offline):
   `GET /api/admin/storage`, `POST /api/admin/storage/refresh`, `GET /api/admin/storage/users?offset=&limit=`,
   `DELETE /api/admin/storage/users/{id}/ai-audio` (audited `ai_audio_cleared`), `POST
-/api/admin/storage/backups/prune` (audited `safety_exports_pruned`: every safety export but each user's newest).
+  /api/admin/storage/backups/prune` (audited `safety_exports_pruned`: every safety export but each user's newest).
 - The audit detail vocabulary gains `bytes`.
 - Nothing stored: the report is kept in the server's memory.
 
@@ -2085,8 +2077,8 @@ email_taken` when another account verified the address first. Reset links and si
   3), its drill event, the translation drill's candidates and a client's lenient read of an exercise.
 - **New routes** under `/api/translation/` (signed-in users, `?workspace=`, never a token, never cached offline):
   `GET prompts?source=tatoeba|course`, `GET`/`POST prompts/ai`, `GET`/`POST exercises`, `GET`/`DELETE
-exercises/{id}`, and the follow-up routes of #298 on `exercises/{id}` (`GET followups`, `POST followups/ask`, `PUT
-followups/marks`).
+  exercises/{id}`, and the follow-up routes of #298 on `exercises/{id}` (`GET followups`, `POST followups/ask`, `PUT
+  followups/marks`).
 - **`drills/drills.json`**: `translation` joins the `registry` (Go `drills.IDs`, web `DRILL_IDS`);
   **`events/activity.json`**: the `drill.translation` count rule (feature `practice`).
 - **`journal/followups.json`**: the source `exercise` (a whole-review thread is allowed), an `ask` and a `reads` case.
@@ -2115,7 +2107,7 @@ followups/marks`).
   limits (200 MB per user, 300 code points, 8 MiB per clip, 200 speech calls an hour, 60 s cool-down), the
   least-recently-used eviction and the workspace setting `aiVoice {enabled, provider, model, voice, speed}`.
 - **New routes** `POST /api/ai/speech` (the audio of a text: cached or made with the caller's key), `GET
-/api/ai/speech` (`{bytes, clips, capBytes}`), `DELETE /api/ai/speech` (204); signed-in users, never a token.
+  /api/ai/speech` (`{bytes, clips, capBytes}`), `DELETE /api/ai/speech` (204); signed-in users, never a token.
 - **`GET /api/ai/providers`**: a provider may carry `speech {defaultModel, models, defaultVoice, voices}` (OpenAI and
   Google Gemini).
 - **New error code** `no_speech` (409, `auth/errors.json`).
@@ -2363,7 +2355,6 @@ followups/marks`).
 - **Local packs:** their senses, rich glosses and frequencies are left out of every answer to a caller without a full
   session, of the characters list, of the lexicon package and of the data package plan (no `frequency.<id>` package);
   `packages/README.md` is unchanged otherwise.
-
 ## #298 — Journal: follow-up questions about a correction (contract 50)
 
 - **New fixture `journal/followups.json`** (Go `followups_contract_test.go`; web `followups.contract.test.ts`): the
@@ -2427,7 +2418,7 @@ followups/marks`).
   unit text of the language), the count of a text (the reader's coverage token rule, names of a graded reader left
   out) and its figures against the known entries (`figures.json`, Go; the Go count also holds to
   `reader/coverage.json`), the answer and the suggestion rule (`suggest.json`: right when `T ≤ percent ≤ min(T + 3,
-100)` with a new word; web) and the workspace-settings key `readNext: {target}` (90–98, default 95; `target.json`,
+  100)` with a new word; web) and the workspace-settings key `readNext: {target}` (90–98, default 95; `target.json`,
   web).
 - **New route `POST /api/library/read-next`** `{workspace, known}` (signed in, no personal access token, not cached
   offline): the counted candidates with their figures, `pending` and `retryAfter`. The server counts for about two
@@ -2539,7 +2530,8 @@ followups/marks`).
   do not).
 - **`milestones/catalogue.json`:** seven families appended after `level-complete`, following the `courses` switch,
   source `course`: `course-started:<course>`, `course-unit:<course>:<unit>`, `course-section:<course>:<section>`,
-  `course-script:<course>:<script>`, `course-characters:<course>:<n>` (100 … 1000), `course-words:<course>:<n>` (50 … 3000) and `course-graduated:<course>`; id, parse, enabled, order and title cases (titles name the course's words).
+  `course-script:<course>:<script>`, `course-characters:<course>:<n>` (100 … 1000), `course-words:<course>:<n>` (50 …
+  3000) and `course-graduated:<course>`; id, parse, enabled, order and title cases (titles name the course's words).
 - **New fixture `milestones/course.json`** (rule `milestones/course`, web): when each course milestone is reached over
   a filled course and the workspace's course events. `milestones/README.md` "Course milestones".
 - **New fixture `courses/home.json`** (rule `courses/home`, web): the model of Home's "Continue course" widget.
@@ -2584,7 +2576,7 @@ followups/marks`).
 - **New routes** (signed in, no access token, not cached): `POST /api/drills/measure-words/words` `{"ids": [...]}`
   (1 to 500) and `GET /api/drills/counters`.
 - **`drills/drills.json` `registry`:** `["tone-pairs", "conjugation", "measure-words", "counters",
-"counter-readings"]`; **`events/activity.json`:** their count rules, feature `practice`; `GET /api/stats/activity`
+  "counter-readings"]`; **`events/activity.json`:** their count rules, feature `practice`; `GET /api/stats/activity`
   lists ten sources.
 
 ## #348 — Japanese reads whole sentences; function words (contract 36)
@@ -2735,7 +2727,7 @@ followups/marks`).
 - **EXP and streak:** a drill answer earns 5 XP plus the review grade bonus and counts as a study day for the streak
   and the milestones' `streak` and `days-active` families (`scheduler/`, `milestones/reached.json` gains a case).
 - **New core feature `practice`** (`features/switches.json`: seven ids, `practice` before `stats`); `PUT
-/api/features/practice` is accepted.
+  /api/features/practice` is accepted.
 - **Events:** `events/payloads.json` gains the `drill.<id>` builder. **i18n:** a new key area `practice`.
 - **Clients:** no route or stored-data changes. A client that does not know drills ignores `drill.<id>` events.
 
@@ -2843,7 +2835,7 @@ followups/marks`).
 ## #284 — hidden romanisation (contract 16)
 
 - **New workspace-settings key** `romanisation` (`settings/README.md`): `{"pinyin" | "bopomofo" | "romaji": "always" |
-"never"}`, default `always`, read member by member; written one type at a time by merge patch. New fixture
+  "never"}`, default `always`, read member by member; written one type at a time by merge patch. New fixture
   `settings/romanisation.json` (rule `settings/romanisation`), decoded by web and Go: the rule `isReadingShown`, a plain
   reading string typed by its script, and the switches of each language.
 - **Language profiles:** a new member `romanisations` (`zh`: `pinyin`, `bopomofo`; `ja`: `romaji`; others none).
@@ -2851,9 +2843,7 @@ followups/marks`).
   when the entry has one, never stored (its mode follows the `reading` kind: `never` stays `never`, else `hint`); the
   `reading` kind offers only the readings that are shown. An entry is now `{hasReading, hasPicture, hasRomanisation}`.
 - **Clients:** no route or stored data changes. A client that does not know the key shows every reading, as before.
-
 ## #290 — Serving held rows while a round runs (no contract number)
-
 - **Sync notes:** "Serving held rows" in [`sync/README.md`](sync/README.md#serving-held-rows-290): a client answers
   display reads at once from the rows it holds and refreshes them with a background delta round; a first load, an
   explicit refresh, a full round, rows marked stale and a write's planning read wait. A failed background round
@@ -2863,7 +2853,7 @@ followups/marks`).
 ## #277 — Grammar lesson runs are study events (contract 15)
 
 - **New event type:** `grammar`, one per finished lesson run, `{point: "<packId>:<lessonId>", mode: "lesson",
-score, total}` (member order pinned), written through `POST /api/events/batch` like a review. New fixture
+  score, total}` (member order pinned), written through `POST /api/events/batch` like a review. New fixture
   `grammar/runs.json` (rule `grammar/runs`: the payload, which events are runs, the progress replay, the conversion of
   old progress rows); `events/payloads.json` gains its `build` case. `mode` leaves room for grammar review (#181); a
   client ignores a mode it does not know.
@@ -2973,7 +2963,7 @@ score, total}` (member order pinned), written through `POST /api/events/batch` l
   client that lists packs meets the type in the admin list and the Sources page only.
 - **New routes:** `GET /api/images/entries/{id}[?sense=N]` (signed-in users, not access tokens): the best bundled
   picture of an entry as `{"picture": {packId, concept, label, credit, license, attribution, basis, sense, score,
-svg}}` or `{"picture": null}`; and `GET /api/image-packs` (public, not access tokens): the installed packs for the
+  svg}}` or `{"picture": null}`; and `GET /api/image-packs` (public, not access tokens): the installed packs for the
   Sources page. Neither is cached offline by the service worker (`routes.fixture.json`).
 - **New fixtures:** `images/resolve.json` (rule `images/resolve`: which mapping wins for an entry, sense and
   targets) and `images/svg.json` (rule `images/svg`: the picture vocabulary, what a client must refuse, and
@@ -2983,7 +2973,7 @@ svg}}` or `{"picture": null}`; and `GET /api/image-packs` (public, not access to
   (web: `entryPicture`), refuses active content in the svg (`safeSvg`), draws black outlines in the text colour
   (`themeSvg`) and shows the credit (`pictureCreditLine`).
 - **Amendment (v0.8.0 review, stored XSS; no contract renumbering, nothing of it was released):** the server stores
-  and serves the picture's _canonical form_ (`images/README.md`, "Pictures are drawings"), no longer the pack's bytes:
+  and serves the picture's *canonical form* (`images/README.md`, "Pictures are drawings"), no longer the pack's bytes:
   a comment, `style` element, unknown element or attribute, a non-`#id` reference, an escaped `url(` and nested
   `<use>` are refused. `images/svg.json` is version 2: each valid case carries its `canonical` form (Go and web must
   produce it byte for byte) and the payloads of the review are invalid cases. A client draws created DOM nodes
@@ -3033,7 +3023,7 @@ fields. The placement test itself is client-side (pure, seeded) and has no contr
 ## #36 — native device features advertised on the bridge (contract 4)
 
 - **Bridge:** `GET /api/version` now answers `bridge: {level: 1, features: ["files", "haptics", "keep-awake",
-"local-notifications", "share", "status-bar", "tts"]}`. The level stays 1: every new piece is optional (the web
+  "local-notifications", "share", "status-bar", "tts"]}`. The level stays 1: every new piece is optional (the web
   app also runs in a browser). A shell without one of them gets the "missing in this app" warning only. The
   Android shell advertises all of them (`SHELL_BRIDGE`, `apps/android/src/firstrun/verify.ts`).
   `bridge-compat.json` is unchanged; `version.json` follows. `local-notifications` is groundwork: the reminders
@@ -3063,7 +3053,7 @@ fields. The placement test itself is client-side (pure, seeded) and has no contr
   user-global row of it is 400 `bad_request` on the key routes and refused alone in a push.
 - **Study setup:** the row is the setup the study modal starts, saved per workspace and synced
   (`study/setup.json`, new fixture, rule `study/setup`): `{version: 1, decks: "all" | [deck id], mode, schemeId,
-levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, read member by member, repaired
+  levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, read member by member, repaired
   member by member, unknown members kept on write. It replaces the web's per-tab setup and the browser keys
   `qinqin.study.cardTypes` and `qinqin.study.extraTypes`, which are no longer read or written.
 
@@ -3090,7 +3080,7 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
   before this one count as contract 0.
 - **Routes:** new `GET /api/version` (public: `{app: "qinqin", version, contract, bridge: {level, features}}`;
   with a full session also `commit` and `buildDate`; `Cache-Control: no-store`), and the administrator routes `GET
-/api/admin/update`, `PATCH /api/admin/update/settings`, `POST /api/admin/update/check`, no access token
+  /api/admin/update`, `PATCH /api/admin/update/settings`, `POST /api/admin/update/check`, no access token
   (`version/version.json`, `version/update-check.json`, new fixtures).
 - **Native shell:** the compatibility rule between the server's `bridge` and the shell's own is the fixture
   `version/bridge-compat.json` (web: `bridgeCompatibility`).
@@ -3107,9 +3097,9 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
 
 - **Profile pictures:** new routes `POST /api/account/avatar` (multipart field `file`; JPEG, PNG or WebP, 5 MB,
   25 megapixels and 8192 px a side, not animated; 200 `{avatarUrl}`), `DELETE /api/account/avatar`, `GET
-/api/avatars/{user}/{hash}[?size=64]` (any signed-in user; `private, no-cache`) and `DELETE
-/api/admin/users/{id}/avatar` (audited `avatar_removed`), no access token (`auth/avatar.json`, new fixture). `GET
-/api/auth/me` and the administrator user object carry `avatarUrl` (string or null; `auth/me.json`,
+  /api/avatars/{user}/{hash}[?size=64]` (any signed-in user; `private, no-cache`) and `DELETE
+  /api/admin/users/{id}/avatar` (audited `avatar_removed`), no access token (`auth/avatar.json`, new fixture). `GET
+  /api/auth/me` and the administrator user object carry `avatarUrl` (string or null; `auth/me.json`,
   `auth/admin-users.json`); the deletion previews count `avatar`. New error code `animated_image` (415);
   `photo_too_large`, `unsupported_image` and `image_too_large` now also answer the picture upload.
 - **Backups:** a personal archive may hold `account/avatar.jpg` with the manifest count `avatar`; the server backup
@@ -3122,8 +3112,8 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
 
 - **AI examples:** new routes `GET/POST /api/entries/{id}/examples` (the caller's drafts; one AI call with the
   learner's own key, `{level, requestId}`, idempotent by `requestId`), `POST
-/api/entries/{id}/examples/{draftId}/keep`, `DELETE /api/entries/{id}/examples/{draftId}[?reason=]` and `DELETE
-/api/entries/{id}/sentences/{sentenceId}[?reason=]` (a kept AI example only), no access token
+  /api/entries/{id}/examples/{draftId}/keep`, `DELETE /api/entries/{id}/examples/{draftId}[?reason=]` and `DELETE
+  /api/entries/{id}/sentences/{sentenceId}[?reason=]` (a kept AI example only), no access token
   (`examples/README.md`). New fixture `examples/examples.json`, new error code `examples_full` (409).
 - **Sentences:** every sentence (the entry answer's `sentences`, the pull's `sentences` rows, the keep answer) has
   `ai`: `{provider, model}` for a kept AI example, else `null` (`sync/pull-page.json` shapes and rows). A backup
@@ -3138,7 +3128,7 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
 ## #185 — the conversation partner
 
 - **Journal conversations:** new routes `GET/POST /api/journal/conversations`, `GET/DELETE
-/api/journal/conversations/{id}`, `POST /api/journal/conversations/{id}/turn` (one AI call with the learner's own
+  /api/journal/conversations/{id}`, `POST /api/journal/conversations/{id}/turn` (one AI call with the learner's own
   key) and `POST /api/journal/conversations/{id}/save` (the conversation becomes an entry), all `?workspace=`,
   no access token (`journal/README.md#conversations`). New fixture: `journal/conversations.json`. New error codes
   `conversation_full` and `conversation_limit` (409). A backup carries each conversation as
@@ -3152,13 +3142,13 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
 
 - **Journal:** entries, reviews, topic ideas and settings are typed storage with their own routes
   (`GET /api/journal/entries`, `GET/PUT/DELETE /api/journal/entries/{id}`, `GET
-/api/journal/entries/{id}/review`, `GET /api/journal/suggestions`, `GET/PUT /api/journal/settings`;
+  /api/journal/entries/{id}/review`, `GET /api/journal/suggestions`, `GET/PUT /api/journal/settings`;
   `journal/README.md`). New fixture: `journal/entries.json`. The `qinqin-journal` plugin rows (`entry:`,
   `review:`, `suggestions`, `settings`) are gone; a backup carries the documents as `journal:entry:<id>`,
   `journal:review:<entryId>`, `journal:suggestions`, `journal:settings`. The deletion previews count
   `journalEntries`.
 - **Grammar:** lesson progress is typed storage: `GET /api/grammar/progress?workspace=` lists it, `POST
-/api/grammar/progress?workspace= {packId, lessonId, score, total}` records a run; the server keeps the best
+  /api/grammar/progress?workspace= {packId, lessonId, score, total}` records a run; the server keeps the best
   score (`grammar/README.md`). New fixture: `grammar/progress.json`. The `qinqin-grammar` plugin rows
   (`lesson:<packId>:<lessonId>`) are gone; a backup carries the rows as `grammar:progress:<packId>:<lessonId>`.
 - **Keyed rows replace plugin data:** the core's remaining rows (notes, lookups, known marks, milestones, goals,
@@ -3178,12 +3168,12 @@ levelName, cardTypes, unchecked, newLimit, reviewLimit, newOrder, typeOrder}`, r
   no longer lists them in the study setup.
 - **Feature switches replace plugin states; the code plugins are retired:** `GET /api/features` lists the
   caller's switch of the four core features (`flashcards`, `reader`, `journal`, `grammar`; no row is on), `PUT
-/api/features/{id} {enabled}` stores one (`features/README.md`, new fixture `features/switches.json`). Removed:
+  /api/features/{id} {enabled}` stores one (`features/README.md`, new fixture `features/switches.json`). Removed:
   `GET /api/plugins`, `PUT /api/plugins/{id}/state`, the admin registry route `POST /api/admin/plugins`,
   every plugin id (`qinqin-core`, `qinqin-flashcards`, `qinqin-reader`,
   `qinqin-journal`, `qinqin-grammar`) and the plugin manifest format. The pull collection `features` (`{id,
-enabled, updatedAt}`) replaces `pluginStates`; a backup's `account.json` carries `features: [{id,
-enabled}]`. The web's study pull no longer asks for the switches.
+  enabled, updatedAt}`) replaces `pluginStates`; a backup's `account.json` carries `features: [{id,
+  enabled}]`. The web's study pull no longer asks for the switches.
 - **Activity sources:** `GET /api/stats/activity` `sources` are `{type, feature, unit}` (no `plugin`, `label`
   or `describe`: a client words a source from its catalogue, `activity.source.<type>.*`); `events/activity.json`
   `rules` name the `feature`. The `plugin.*` catalogue keys are retired (`i18n/retired-keys.json`).
@@ -3217,7 +3207,7 @@ v0.3.x clients are no longer supported.
   with such a key is refused alone (`dataRefused`). Retired: `sync/legacy-pull.json`;
   `sync/push-result.json` replaces its two legacy cases with the refusal.
 - **Typed study rows:** the legacy view is gone. `GET`, `PUT` and `DELETE
-/api/plugins/qinqin-flashcards/data/{key}` of a typed-family key (`card:`, `deck:`, `deckcfg:`,
+  /api/plugins/qinqin-flashcards/data/{key}` of a typed-family key (`card:`, `deck:`, `deckcfg:`,
   `limits:workspace`, `limits:deck:`, `fsrs:set:`, `fsrs:active`) answer 404 `not_found`, and a prefix list
   leaves such keys out. Retired: `study/legacy-view.json`. The error code `study_row_invalid` leaves
   `auth/errors.json` (nothing sends it).

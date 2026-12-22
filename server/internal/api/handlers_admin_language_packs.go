@@ -61,7 +61,8 @@ func WithLanguagePacks(l LanguagePacks) Option {
 // languageJob is a running or failed per-language install.
 type languageJob struct {
 	Language string `json:"language"`
-	// Kind is install or remove (a removal shows no progress).
+	// Kind is install or remove (a removal shows no progress), or setup
+	// (no language) while the first-start seed from Setup runs.
 	Kind  string `json:"kind"`
 	Done  int    `json:"done"`
 	Total int    `json:"total"`
@@ -123,6 +124,8 @@ func (s *adminAPI) languagePacksAnswer(ctx context.Context) (languagePacksAnswer
 	if f.job != nil {
 		job := *f.job
 		out.Running = &job
+	} else if f.running {
+		out.Running = &languageJob{Kind: "setup"} // the first-start seed from Setup
 	}
 	out.Failed = f.jobFailed
 	return out, nil
@@ -203,8 +206,9 @@ func (s *adminAPI) handleInstallLanguagePacks(w http.ResponseWriter, r *http.Req
 		meanings = append(meanings, m)
 	}
 	f := &s.firstSeed
+	reseed := s.reseeding()
 	f.mu.Lock()
-	if f.running || f.job != nil {
+	if f.running || f.job != nil || reseed {
 		f.mu.Unlock()
 		writeError(w, http.StatusConflict, "seed_running", "Packs are already being installed.")
 		return
@@ -287,8 +291,9 @@ func (s *adminAPI) handleRemoveLanguagePacks(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	f := &s.firstSeed
+	reseed := s.reseeding()
 	f.mu.Lock()
-	if f.running || f.job != nil {
+	if f.running || f.job != nil || reseed {
 		f.mu.Unlock()
 		writeError(w, http.StatusConflict, "seed_running", "Packs are being installed; remove the language once that is done.")
 		return
@@ -329,6 +334,13 @@ func (s *adminAPI) handleRemoveLanguagePacks(w http.ResponseWriter, r *http.Requ
 	if out, ok := s.languagePacksOrError(w, r); ok {
 		writeJSON(w, http.StatusOK, out)
 	}
+}
+
+// reseeding reports whether the update's reseed runs (it imports packs too).
+func (s *adminAPI) reseeding() bool {
+	s.apply.mu.Lock()
+	defer s.apply.mu.Unlock()
+	return s.apply.seeding
 }
 
 func installedMeanings(b BundledLanguage) int {
