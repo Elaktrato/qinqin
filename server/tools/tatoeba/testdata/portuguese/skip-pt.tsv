@@ -1,0 +1,4 @@
+# Fixture skip list (hand-made for the tests): <Tatoeba id>\t<entry key or *>\t<en, de or *>\t<why>.
+9500014	*	*	fixture: left out of both packs
+9500006	autocarro|noun	en	fixture: left out under autocarro in the English pack only
+9599999	*	*	fixture: a sentence that is not in the files

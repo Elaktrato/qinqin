@@ -24,14 +24,14 @@ const (
 
 // ruFixtureConfig is a russian run over the hand-made fixture files with the
 // shipped rules.json.
-func ruFixtureConfig(t *testing.T) russianConfig {
+func ruFixtureConfig(t *testing.T) filedConfig {
 	t.Helper()
 	r, err := loadRules("rules.json")
 	if err != nil {
 		t.Fatal(err)
 	}
 	f := func(name string) string { return filepath.Join(ruFixture, name) }
-	return russianConfig{
+	return filedConfig{
 		Rules:     r,
 		Sentences: []string{f("rus_sentences_detailed.tsv"), f("eng_sentences_detailed.tsv"), f("deu_sentences_detailed.tsv")},
 		CC0:       []string{f("sentences_CC0.tsv")}, Links: []string{f("links.tsv")}, Tags: f("tags.tsv"),
@@ -42,7 +42,7 @@ func ruFixtureConfig(t *testing.T) russianConfig {
 	}
 }
 
-func buildRuFixture(t *testing.T, mutate func(*russianConfig)) russianConfig {
+func buildRuFixture(t *testing.T, mutate func(*filedConfig)) filedConfig {
 	t.Helper()
 	c := ruFixtureConfig(t)
 	if mutate != nil {
@@ -87,7 +87,7 @@ func TestRussianMatchesGolden(t *testing.T) {
 func ruGroups(t *testing.T, dir string) map[string][]int64 {
 	t.Helper()
 	var f struct {
-		Entries []ruOutGroup `json:"entries"`
+		Entries []keyedGroup `json:"entries"`
 	}
 	b, err := os.ReadFile(filepath.Join(dir, "sentences.json"))
 	if err != nil {
@@ -255,7 +255,7 @@ func TestRussianSkipListLines(t *testing.T) {
 // a gzip file reads like the plain one.
 func TestRussianReadsCompressedFiles(t *testing.T) {
 	plain := buildRuFixture(t, nil)
-	gz := buildRuFixture(t, func(c *russianConfig) {
+	gz := buildRuFixture(t, func(c *filedConfig) {
 		raw, err := os.ReadFile(c.Links[0])
 		if err != nil {
 			t.Fatal(err)
@@ -293,17 +293,17 @@ func TestRussianRules(t *testing.T) {
 	if r.Russian == nil || r.Russian.MaxRunes > 200 || r.MaxPerWord != 5 || len(r.Russian.Packs) != 2 {
 		t.Fatalf("shipped Russian rules = %+v, max per word %d; want two packs, at most 200 characters, five a word", r.Russian, r.MaxPerWord)
 	}
-	for name, mutate := range map[string]func(*RussianRules){
-		"over 200 characters":    func(x *RussianRules) { x.MaxRunes = 201 },
-		"two packs of one gloss": func(x *RussianRules) { x.Packs[1].GlossLanguage = "" },
-		"glossLanguage en":       func(x *RussianRules) { x.Packs[0].GlossLanguage = "en" },
-		"no packs":               func(x *RussianRules) { x.Packs = nil },
-		"coverage above 1":       func(x *RussianRules) { x.MinCoverage = 1.5 },
+	for name, mutate := range map[string]func(*FiledRules){
+		"over 200 characters":    func(x *FiledRules) { x.MaxRunes = 201 },
+		"two packs of one gloss": func(x *FiledRules) { x.Packs[1].GlossLanguage = "" },
+		"glossLanguage en":       func(x *FiledRules) { x.Packs[0].GlossLanguage = "en" },
+		"no packs":               func(x *FiledRules) { x.Packs = nil },
+		"coverage above 1":       func(x *FiledRules) { x.MinCoverage = 1.5 },
 	} {
 		x := *r.Russian
 		x.Packs = slices.Clone(r.Russian.Packs)
 		mutate(&x)
-		if err := x.check(); err == nil {
+		if err := x.check("russian"); err == nil {
 			t.Errorf("%s: check passed", name)
 		}
 	}
@@ -314,7 +314,7 @@ func TestRussianRules(t *testing.T) {
 // effect: a sentence skipped as Russian leaves both packs, one skipped under
 // a word leaves only that word's group.
 func TestRussianReviewSkipList(t *testing.T) {
-	c := buildRuFixture(t, func(c *russianConfig) { c.Skip = filepath.Join(ruFixture, "review", "skip-ru.tsv") })
+	c := buildRuFixture(t, func(c *filedConfig) { c.Skip = filepath.Join(ruFixture, "review", "skip-ru.tsv") })
 	for _, id := range []string{"ru-sentences-tatoeba-en", "ru-sentences-tatoeba-de"} {
 		g := ruGroups(t, filepath.Join(c.OutDir, id))
 		for key, ids := range g {

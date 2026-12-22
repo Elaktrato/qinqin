@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { batches, decide, flagged, itemLine, mergeSkip, parseSample, readVerdicts, skipLine } from './ru-sentence-review-lib.mjs';
+import { batches, decide, flagged, itemLine, mergeSkip, parseSample, readVerdicts, skipLine } from './sentence-review-lib.mjs';
 
 // The review sample the Tatoeba tool writes from its fixture (server/tools/tatoeba, TestRussianMatchesGolden).
 const SAMPLE = readFileSync(new URL('../server/tools/tatoeba/testdata/russian/golden/reports/review-ru.tsv', import.meta.url), 'utf8');
