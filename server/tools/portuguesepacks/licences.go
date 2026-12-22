@@ -53,13 +53,19 @@ func wordsManifest(version string, reviewed bool) packkit.Manifest {
 }
 
 // meaningManifest: an English pack states no glossLanguage (English is the default; the one-pair rule).
-func meaningManifest(id, gloss, language, version string) packkit.Manifest {
+func meaningManifest(id, gloss, language, version string, filled bool) packkit.Manifest {
 	credit, url, edition := enCredit, enWiktURL, "English"
 	if gloss == "de" {
 		credit, url, edition = deCredit, deWiktURL, "German"
 	}
 	if gloss == "en" {
 		gloss = ""
+	}
+	fill := ""
+	if filled {
+		// #742: the fill-in from translation tables.
+		fill = " Words " + edition + " Wiktionary has no Portuguese entry for take their meanings from the " + language + " word's " +
+			"translations: the " + language + " words whose translation table lists them."
 	}
 	return packkit.Manifest{
 		ID: id, Name: "Wiktionary Portuguese–" + language, Version: version, Type: "dictionary",
@@ -68,7 +74,7 @@ func meaningManifest(id, gloss, language, version string) packkit.Manifest {
 		Notice: "The " + language + " meanings of Portuguese words from [" + edition + " Wiktionary](" + url + ") via [kaikki.org](" + kaikkiURL +
 			"), shared under [CC BY-SA 4.0](" + packkit.BySA4URI + "). They attach to the words of pt-words (install it first); the " +
 			"words' IPA, gender and tables come from there. Meanings used in Portugal come first, Brazilian ones last with a " +
-			"label; qinqin wrote the one-line meanings of other spellings (\"Brazilian spelling of …\"). Nothing else was rewritten.",
+			"label; qinqin wrote the one-line meanings of other spellings (\"Brazilian spelling of …\")." + fill + " Nothing else was rewritten.",
 	}
 }
 

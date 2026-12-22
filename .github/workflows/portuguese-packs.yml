@@ -8,6 +8,10 @@ name: portuguese-packs
 # pinned pt_full.txt, with pt-forms' forms) and pt-levels (#743, `go run ./tools/ptfrequency levels`: estimated A1–B2
 # levels, "not official Camões levels", from pt-frequency and the teachers' placements in
 # server/tools/ptfrequency/levels-placements.tsv).
+# Words with no meaning in a pair take the German (English) words whose translation table lists them (#742, plan P4:
+# kaikki.org's extracts of German Wiktionary's German entries and English Wiktionary's English entries), and
+# `portuguesepacks coverage` reports, for the 5,000 most frequent words, the meanings before and after that fill, with
+# gaps.tsv of the words still without one.
 # It records each extract's URL, size and SHA-256 and kaikki.org's own text about the data (its licence statement,
 # read at pin time; the run stops when it names no CC BY-SA licence), uploads the pack folders, the report with the
 # teachers' review sample and the release zips as workflow artifacts, with the report and the pin lines in the job
@@ -31,7 +35,8 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-    timeout-minutes: 60
+    # The English entries' extract runs to gigabytes.
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -86,6 +91,10 @@ jobs:
           }
           extract https://kaikki.org/dictionary/Portuguese/ Portuguese "$up/enwikt.download"
           extract https://kaikki.org/dewiktionary/Portugiesisch/ Portugiesisch "$up/dewikt.download"
+          # The translation tables of the fill-in (#742): German Wiktionary's German entries, English Wiktionary's
+          # English entries (gigabytes; the build streams them).
+          extract https://kaikki.org/dewiktionary/Deutsch/ Deutsch "$up/dewikt-de.download"
+          extract https://kaikki.org/dictionary/English/ English "$up/enwikt-en.download"
       - name: Build the packs
         working-directory: server
         run: |
@@ -95,15 +104,20 @@ jobs:
           version="kaikki-$(date -u +%F)+qinqin@$(git log -1 --format=%h -- tools/portuguesepacks)"
           go run ./tools/portuguesepacks build --enwikt "$up/enwikt.download" --dewikt "$up/dewikt.download" \
             --enwikt-url "$(cat "$up/enwikt.download.url")" --dewikt-url "$(cat "$up/dewikt.download.url")" \
+            --dewikt-de "$up/dewikt-de.download" --dewikt-de-url "$(cat "$up/dewikt-de.download.url")" \
+            --enwikt-en "$up/enwikt-en.download" --enwikt-en-url "$(cat "$up/enwikt-en.download.url")" \
             --version "$version" --out "$RUNNER_TEMP/packs"
           mkdir -p "$RUNNER_TEMP/report"
-          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/packs/review-sample.tsv" "$RUNNER_TEMP/report/"
+          mv "$RUNNER_TEMP/packs/REPORT.md" "$RUNNER_TEMP/packs/review-sample.tsv" "$RUNNER_TEMP/packs/filled.tsv" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT.md" >> "$GITHUB_STEP_SUMMARY"
           # The review sample in the log too (gzip, base64, between markers): some sandboxes can read job logs but not
           # artifacts.
           echo '--- review-sample.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/review-sample.tsv" | base64
           echo '--- review-sample.tsv.gz.b64 end ---'
+          echo '--- filled.tsv.gz.b64 begin ---'
+          gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
+          echo '--- filled.tsv.gz.b64 end ---'
       # pt-frequency and pt-levels, from the pt-words just built. The list is downloaded at the commit
       # server/tools/ptfrequency/pin.json names; the build refuses a file whose size or SHA-256 differs.
       - name: Build pt-frequency and pt-levels
@@ -123,6 +137,12 @@ jobs:
             --version "$version+levels@$(git log -1 --format=%h -- tools/ptfrequency/levels-placements.tsv)" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/packs/REPORT-levels.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" "$RUNNER_TEMP/report/REPORT-levels.md" >> "$GITHUB_STEP_SUMMARY"
+          # The meanings of the 5,000 most frequent words before and after the fill-in (#742), and the gaps.
+          go run ./tools/portuguesepacks coverage --packs "$RUNNER_TEMP/packs" --filled "$RUNNER_TEMP/report/filled.tsv" --out "$RUNNER_TEMP/report"
+          cat "$RUNNER_TEMP/report/REPORT-coverage.md" >> "$GITHUB_STEP_SUMMARY"
+          echo '--- gaps.tsv.gz.b64 begin ---'
+          gzip -9n < "$RUNNER_TEMP/report/gaps.tsv" | base64
+          echo '--- gaps.tsv.gz.b64 end ---'
       # The zips a data release serves and the lines that pin them in plugins/data/remote-packs.tsv.
       - name: Build the release zips and their pins
         working-directory: server
