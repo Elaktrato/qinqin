@@ -1,0 +1,135 @@
+package feeds
+
+import (
+	"bytes"
+	"errors"
+	"runtime"
+	"strconv"
+	"strings"
+	"testing"
+	"time"
+)
+
+// peakHeap runs f and answers the most heap in use above the start while it ran, sampled every millisecond.
+func peakHeap(f func()) uint64 {
+	runtime.GC()
+	var start runtime.MemStats
+	runtime.ReadMemStats(&start)
+	var peak uint64
+	done, stopped := make(chan struct{}), make(chan struct{})
+	go func() {
+		defer close(stopped)
+		var m runtime.MemStats
+		for {
+			runtime.ReadMemStats(&m)
+			peak = max(peak, m.HeapInuse)
+			select {
+			case <-done:
+				return
+			case <-time.After(time.Millisecond):
+			}
+		}
+	}()
+	f()
+	close(done)
+	<-stopped
+	return peak - min(peak, start.HeapInuse)
+}
+
+func TestAttrsWithin(t *testing.T) {
+	attrs := func(n int, form string) string {
+		var b strings.Builder
+		for i := range n {
+			b.WriteString(" " + strings.ReplaceAll(form, "N", strconv.Itoa(i)))
+		}
+		return b.String()
+	}
+	cases := []struct {
+		name, doc string
+		want      bool
+	}{
+		{"an ordinary feed", `<?xml version="1.0"?><rss version="2.0"><channel><item><link href="x"/></item></channel></rss>`, true},
+		{"at the cap, quoted", `<a` + attrs(maxAttrs, `aN="1 2 > 3"`) + `>`, true},
+		{"over the cap, quoted", `<a` + attrs(maxAttrs+1, `aN='x'`) + `/>`, false},
+		{"over the cap, bare names", `<a` + attrs(maxAttrs+1, `a`) + `>`, false},
+		{"over the cap, bare values", `<a` + attrs(maxAttrs+1, `aN = v/N`) + `>`, false},
+		{"tags inside CDATA", `<a><![CDATA[<b` + attrs(maxAttrs+1, `a`) + `>]]></a>`, true},
+		{"tags inside a comment", `<a><!--<b` + attrs(maxAttrs+1, `a`) + `>--></a>`, true},
+		{"many attributes over many tags", strings.Repeat(`<a`+attrs(maxAttrs, `aN="1"`)+`/>`, 10), true},
+		{"an unterminated tag", `<a b="`, true},
+	}
+	for _, c := range cases {
+		if got := attrsWithin([]byte(c.doc), maxAttrs); got != c.want {
+			t.Errorf("%s: %v, want %v", c.name, got, c.want)
+		}
+	}
+}
+
+func TestParseShapeCaps(t *testing.T) {
+	item := func(inner string) string {
+		return `<rss><channel><title>T</title><item><title>一</title><guid>1</guid>` + inner + `</item></channel></rss>`
+	}
+	ok := []struct{ name, doc string }{
+		{"children at the cap", item(strings.Repeat(`<category>c</category>`, maxItemChildren-2))},
+		{"depth at the cap", item(`<description>` + strings.Repeat(`<p>`, maxDepth-4) + `x</description>`)},
+		{"many children of a description", item(`<description>` + strings.Repeat(`<br/>`, 10*maxItemChildren) + `</description>`)},
+	}
+	for _, c := range ok {
+		if f, err := Parse([]byte(c.doc), "https://example.com/feed", "application/rss+xml"); err != nil || len(f.Items) != 1 {
+			t.Errorf("%s: %d items, err %v", c.name, len(f.Items), err)
+		}
+	}
+	refused := []struct{ name, doc string }{
+		{"children over the cap", item(strings.Repeat(`<category>c</category>`, maxItemChildren-1))},
+		{"entry children over the cap", `<feed xmlns="http://www.w3.org/2005/Atom"><entry>` + strings.Repeat(`<a/>`, maxItemChildren+1) + `</entry></feed>`},
+		{"depth over the cap", item(`<description>` + strings.Repeat(`<p>`, maxDepth-3) + `x</description>`)},
+		{"attributes over the cap", item(`<title` + strings.Repeat(` a`, maxAttrs+1) + `>x</title>`)},
+	}
+	for _, c := range refused {
+		if _, err := Parse([]byte(c.doc), "https://example.com/feed", "application/rss+xml"); !errors.Is(err, ErrNotFeed) {
+			t.Errorf("%s: err = %v, want ErrNotFeed", c.name, err)
+		}
+	}
+}
+
+// A feed of MaxBytes is refused, before it is decoded into items, when it is one element with millions of attributes,
+// one item with millions of children or millions of open tags.
+func TestParseFeedShapesMemoryIsBounded(t *testing.T) {
+	attrs := func() []byte {
+		var b bytes.Buffer
+		b.WriteString(`<rss><channel><item><title`)
+		for b.Len() < MaxBytes-64 {
+			b.WriteString(" a")
+		}
+		b.WriteString(`>x</title></item></channel></rss>`)
+		return b.Bytes()
+	}
+	children := func() []byte {
+		var b bytes.Buffer
+		b.WriteString(`<rss><channel><item>`)
+		for b.Len() < MaxBytes-64 {
+			b.WriteString(`<a/>`)
+		}
+		b.WriteString(`</item></channel></rss>`)
+		return b.Bytes()
+	}
+	nested := func() []byte {
+		var b bytes.Buffer
+		b.WriteString(`<rss><channel>`)
+		for b.Len() < MaxBytes-64 {
+			b.WriteString(`<a>`)
+		}
+		return b.Bytes()
+	}
+	for name, doc := range map[string][]byte{"attributes": attrs(), "children": children(), "nested": nested()} {
+		var err error
+		peak := peakHeap(func() { _, err = Parse(doc, "https://example.com/feed", "application/rss+xml") })
+		t.Logf("%s: a %d KiB feed: err=%v, peak heap %d MiB", name, len(doc)>>10, err, peak>>20)
+		if !errors.Is(err, ErrNotFeed) {
+			t.Errorf("%s: err = %v, want ErrNotFeed", name, err)
+		}
+		if budget := uint64(32 * len(doc)); peak > budget {
+			t.Errorf("%s: a %d KiB feed needed %d MiB of heap, more than %d MiB (32x)", name, len(doc)>>10, peak>>20, budget>>20)
+		}
+	}
+}

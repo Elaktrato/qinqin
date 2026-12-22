@@ -152,24 +152,16 @@ func markup(e rawEl) string {
 // against it) with the media type ctype. The XML declaration's encoding wins; without one, the charset of ctype is
 // used (a GBK or Shift_JIS feed that says so only in its header), else UTF-8. Items are decoded one at a time, those
 // past MaxItems are skipped unread and an item whose key came before is dropped. ErrNotFeed: no RSS or Atom root,
-// or a document that does not decode.
+// a document that does not decode, or one over the shape caps (checkShape).
 func Parse(data []byte, base, ctype string) (Feed, error) {
 	baseURL, _ := url.Parse(base)
-	var src io.Reader = bytes.NewReader(data)
-	if _, params, err := mime.ParseMediaType(ctype); err == nil && params["charset"] != "" &&
-		!prologEncoding.Match(data[:min(len(data), 256)]) {
-		r, err := charset.NewReaderLabel(params["charset"], src)
-		if err != nil {
-			return Feed{}, ErrNotFeed
-		}
-		src = r
+	if err := checkShape(data, ctype); err != nil {
+		return Feed{}, err
 	}
-	d := xml.NewDecoder(src)
-	d.Strict = false
-	// HTML written unescaped in a description: its void elements close themselves (not link, a feed field).
-	d.AutoClose = voidElements
-	d.Entity = xml.HTMLEntity
-	d.CharsetReader = charset.NewReaderLabel
+	d, err := newDecoder(data, ctype)
+	if err != nil {
+		return Feed{}, ErrNotFeed
+	}
 	var (
 		f      Feed
 		format string
@@ -220,6 +212,27 @@ func Parse(data []byte, base, ctype string) (Feed, error) {
 		return Feed{}, ErrNotFeed
 	}
 	return f, nil
+}
+
+// newDecoder is the lenient decoder a feed is read with. The XML declaration's encoding wins; without one, the charset
+// of ctype is used, else UTF-8.
+func newDecoder(data []byte, ctype string) (*xml.Decoder, error) {
+	var src io.Reader = bytes.NewReader(data)
+	if _, params, err := mime.ParseMediaType(ctype); err == nil && params["charset"] != "" &&
+		!prologEncoding.Match(data[:min(len(data), 256)]) {
+		r, err := charset.NewReaderLabel(params["charset"], src)
+		if err != nil {
+			return nil, err
+		}
+		src = r
+	}
+	d := xml.NewDecoder(src)
+	d.Strict = false
+	// HTML written unescaped in a description: its void elements close themselves (not link, a feed field).
+	d.AutoClose = voidElements
+	d.Entity = xml.HTMLEntity
+	d.CharsetReader = charset.NewReaderLabel
+	return d, nil
 }
 
 // element reads the start element t if it is part of the feed (an item, an entry, the feed's title or link) and

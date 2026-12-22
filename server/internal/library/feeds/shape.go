@@ -1,0 +1,153 @@
+package feeds
+
+import (
+	"bytes"
+	"encoding/xml"
+	"io"
+	"strings"
+)
+
+// The shape a feed may have. Decoding keeps an attribute (twice) for every attribute of an element, an element with
+// its inner markup for every child of an item and the decoder's state for every open element, so a feed of a few MiB
+// of tiny attributes, children or open tags would cost far more memory than its size. Real feeds stay far below.
+const (
+	// maxAttrs caps the attributes of one element.
+	maxAttrs = 64
+	// maxItemChildren caps the child elements of one item or entry.
+	maxItemChildren = 256
+	// maxDepth caps how deep elements nest (HTML written unescaped in an item counts).
+	maxDepth = 128
+)
+
+// checkShape refuses (ErrNotFeed) a document over the shape caps, before anything of it is kept: first a scan of the
+// raw markup counts each tag's attributes without decoding them, then a decoder with Parse's settings reads the
+// tokens and counts depth and children, stopping at the first one over its cap.
+func checkShape(data []byte, ctype string) error {
+	if !attrsWithin(data, maxAttrs) {
+		return ErrNotFeed
+	}
+	d, err := newDecoder(data, ctype)
+	if err != nil {
+		return ErrNotFeed
+	}
+	// children[i] counts the child elements of the open element at depth i when it is an item or entry, else -1.
+	var children []int
+	for {
+		tok, err := d.Token()
+		if err == io.EOF {
+			return nil
+		}
+		if err != nil {
+			return ErrNotFeed
+		}
+		switch t := tok.(type) {
+		case xml.StartElement:
+			if n := len(children); n > 0 && children[n-1] >= 0 {
+				if children[n-1]++; children[n-1] > maxItemChildren {
+					return ErrNotFeed
+				}
+			}
+			if len(children) >= maxDepth {
+				return ErrNotFeed
+			}
+			count := -1
+			if local := strings.ToLower(t.Name.Local); local == "item" || local == "entry" {
+				count = 0
+			}
+			children = append(children, count)
+		case xml.EndElement:
+			if len(children) > 0 {
+				children = children[:len(children)-1]
+			}
+		}
+	}
+}
+
+// attrsWithin scans raw XML markup and reports whether no tag has more than max attributes. It skips comments,
+// CDATA sections, processing instructions, declarations and end tags, and counts a tag's attributes as the lenient
+// decoder reads them: a name, optionally = and a quoted or bare value. It allocates nothing.
+func attrsWithin(data []byte, max int) bool {
+	skipPast := func(i int, end string) int {
+		j := bytes.Index(data[i:], []byte(end))
+		if j < 0 {
+			return len(data)
+		}
+		return i + j + len(end)
+	}
+	isSpace := func(c byte) bool { return c == ' ' || c == '\t' || c == '\n' || c == '\r' }
+	for i := 0; i < len(data); {
+		lt := bytes.IndexByte(data[i:], '<')
+		if lt < 0 {
+			return true
+		}
+		i += lt
+		rest := data[i:]
+		switch {
+		case bytes.HasPrefix(rest, []byte("<!--")):
+			i = skipPast(i+4, "-->")
+			continue
+		case bytes.HasPrefix(rest, []byte("<![CDATA[")):
+			i = skipPast(i+9, "]]>")
+			continue
+		case bytes.HasPrefix(rest, []byte("<?")):
+			i = skipPast(i+2, "?>")
+			continue
+		case bytes.HasPrefix(rest, []byte("<!")), bytes.HasPrefix(rest, []byte("</")):
+			i = skipPast(i+2, ">")
+			continue
+		}
+		// A start tag: its name, then its attributes up to > or />.
+		i++
+		for i < len(data) && !isSpace(data[i]) && data[i] != '>' && data[i] != '/' {
+			i++
+		}
+		attrs := 0
+		for i < len(data) {
+			for i < len(data) && isSpace(data[i]) {
+				i++
+			}
+			if i >= len(data) || data[i] == '>' {
+				i++
+				break
+			}
+			if data[i] == '/' {
+				i++
+				continue
+			}
+			start := i
+			for i < len(data) && !isSpace(data[i]) && data[i] != '=' && data[i] != '>' && data[i] != '/' {
+				i++
+			}
+			if i == start {
+				i++ // a stray = or quote
+				continue
+			}
+			if attrs++; attrs > max {
+				return false
+			}
+			for i < len(data) && isSpace(data[i]) {
+				i++
+			}
+			if i >= len(data) || data[i] != '=' {
+				continue
+			}
+			i++
+			for i < len(data) && isSpace(data[i]) {
+				i++
+			}
+			if i < len(data) && (data[i] == '"' || data[i] == '\'') {
+				q := data[i]
+				j := bytes.IndexByte(data[i+1:], q)
+				if j < 0 {
+					return true
+				}
+				i += j + 2
+				continue
+			}
+			for i < len(data) && !isSpace(data[i]) && data[i] != '>' {
+				i++
+			}
+		}
+	}
+	return true
+}

@@ -189,7 +189,9 @@ and the device's reflow of a page's lines).
   `link` an absolute http(s) address or `''`; `published` RFC 3339 UTC or `''`; `summary` plain text of at most
   `maxSummary` code points; `full` when the item's own text holds at least `fullTextMin` Han and kana characters.
   At most `maxItems` items, in feed order; an item whose key came before is dropped. A feed's encoding is its XML
-  declaration's, else the charset of the answer's `Content-Type`, else UTF-8. The feed is kept in memory per user and address for `cacheMinutes`;
+  declaration's, else the charset of the answer's `Content-Type`, else UTF-8. A feed with an element of more than 64
+  attributes, an item of more than 256 child elements or elements nested more than 128 deep is `feed_unreadable`; a
+  page over the web page caps (above) announces no feed. The feed is kept in memory per user and address for `cacheMinutes`;
   `refresh` fetches again once it is `refreshAfterSeconds` old. Errors: 422 `url_blocked`, `feed_unreadable`;
   502 `fetch_failed`; 413 `too_large`; 429 `import_busy`.
 - **Reading an item** (`POST /api/library/feeds/import` `{workspaceId, url, key}`): the item (from the kept feed, or
