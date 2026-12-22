@@ -12,7 +12,7 @@ package main
 // made a blind fill unusable, so the teachers placed all four levels.
 // de-frequency only orders each level, most frequent first. The pack is
 // bundled (plugins/data/de-levels): a German workspace then has level
-// decks under Ready-made decks, and the German course fills from them.
+// decks under Ready-made decks.
 
 import (
 	"bufio"
