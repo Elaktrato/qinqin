@@ -72,6 +72,10 @@
 		"access": "admin"
 	},
 	{
+		"pattern": "DELETE /api/admin/language-packs/{code}",
+		"access": "admin"
+	},
+	{
 		"pattern": "DELETE /api/admin/languages/{code}",
 		"access": "admin"
 	},
@@ -409,6 +413,10 @@
 	},
 	{
 		"pattern": "GET /api/admin/invites",
+		"access": "admin"
+	},
+	{
+		"pattern": "GET /api/admin/language-packs",
 		"access": "admin"
 	},
 	{
@@ -1405,6 +1413,10 @@
 	},
 	{
 		"pattern": "POST /api/admin/invites",
+		"access": "admin"
+	},
+	{
+		"pattern": "POST /api/admin/language-packs/{code}",
 		"access": "admin"
 	},
 	{

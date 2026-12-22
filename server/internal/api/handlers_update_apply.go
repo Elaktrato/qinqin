@@ -613,6 +613,10 @@ func (s *adminAPI) handleRunSeed(w http.ResponseWriter, r *http.Request) {
 	s.goBackground(func() {
 		var n int
 		err := periodic.Call("update: seed", log.Printf, func() (err error) {
+			// One import at a time with the pack routes and the per-language
+			// installs and removals (a removal never races the reseed's list).
+			s.dictArea.packMu.Lock()
+			defer s.dictArea.packMu.Unlock()
 			n, err = s.apply.reseeder.Run(parent)
 			return err
 		})

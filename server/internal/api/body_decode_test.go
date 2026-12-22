@@ -265,6 +265,10 @@ var bodyCases = []bodyCase{
 	// The first start's languages (Setup); the test server has no first
 	// seeder, so nothing is installed.
 	{pattern: "POST /api/admin/setup/languages", as: "admin", body: `{"languages":["zh"],"meanings":[]}`, big: 4<<10 + 1},
+	// One language later (Packs); the test server has no LanguagePacks, so
+	// every language is unknown.
+	{pattern: "POST /api/admin/language-packs/{code}", path: "/api/admin/language-packs/zh", as: "admin", body: `{"meanings":[]}`, big: 4<<10 + 1},
+	{pattern: "DELETE /api/admin/language-packs/{code}", path: "/api/admin/language-packs/zh", as: "admin", body: `{` + reauthBody + `}`},
 
 	// Journal and translation (bob's workspace).
 	{pattern: "POST /api/journal/conversations", path: "/api/journal/conversations?workspace={wsB}", body: `{"topic":"","level":"none"}`},
