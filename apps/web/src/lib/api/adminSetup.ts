@@ -1,4 +1,5 @@
 import { api } from './client';
+import type { Reauth } from '#lib/admin/reauth.ts';
 
 /** A study language the bundled packs offer a new server: its packs and their size on disk (English meanings included). */
 export type SeedLanguage = { code: string; packs: number; bytes: number };
@@ -29,4 +30,50 @@ export function installServerLanguages(languages: string[], meanings: string[]):
 		method: 'POST',
 		body: { languages, meanings }
 	});
+}
+
+/** A meaning language besides English of one study language's bundled dictionaries, and how many are installed. */
+export type BundledMeaning = { code: string; packs: number; installed: number; bytes: number };
+
+/**
+ * A study language the bundled packs offer (GET /api/admin/language-packs): its packs with English meanings and how
+ * many are installed, their size on disk, its dictionaries in other meaning languages, and how many workspaces of all
+ * users study it with how many cards (numbers only).
+ */
+export type LanguagePackRow = {
+	code: string;
+	packs: number;
+	installed: number;
+	bytes: number;
+	meanings: BundledMeaning[];
+	workspaces: number;
+	cards: number;
+};
+
+/** The languages of Server admin → Packs, the install or removal (`kind`) running (null: none) and the language whose last install failed. */
+export type LanguagePacks = {
+	languages: LanguagePackRow[];
+	running: { language: string; kind: string; done: number; total: number } | null;
+	failed: string;
+};
+
+/** getLanguagePacks reads the bundled languages and what of them is installed (admin). */
+export function getLanguagePacks(): Promise<LanguagePacks> {
+	return api<LanguagePacks, 'GET /api/admin/language-packs'>('/api/admin/language-packs');
+}
+
+/** installLanguagePacks starts installing one language's bundled packs, with dictionaries in `meanings` (admin; 202). */
+export function installLanguagePacks(code: string, meanings: string[]): Promise<LanguagePacks> {
+	return api<LanguagePacks, 'POST /api/admin/language-packs/{code}'>(
+		`/api/admin/language-packs/${encodeURIComponent(code)}`,
+		{ method: 'POST', body: { meanings } }
+	);
+}
+
+/** removeLanguagePacks uninstalls one language's bundled packs; the administrator re-authenticates (admin-reauth.json). */
+export function removeLanguagePacks(code: string, reauth: Reauth): Promise<LanguagePacks> {
+	return api<LanguagePacks, 'DELETE /api/admin/language-packs/{code}'>(
+		`/api/admin/language-packs/${encodeURIComponent(code)}`,
+		{ method: 'DELETE', body: { ...reauth } }
+	);
 }

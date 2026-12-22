@@ -17,6 +17,11 @@ vi.mock('#lib/api/packs.ts', () => ({
 vi.mock('#lib/api/packages.ts', () => ({
 	getCatalogue: vi.fn(async () => ({ format: 1, languages: [], building: false, packages: [] }))
 }));
+vi.mock('#lib/api/adminSetup.ts', () => ({
+	getLanguagePacks: vi.fn(async () => ({ languages: [], running: null, failed: '' })),
+	installLanguagePacks: vi.fn(),
+	removeLanguagePacks: vi.fn()
+}));
 
 vi.mock('#lib/api/oidc.ts', () => ({
 	listLinkedAccounts: vi

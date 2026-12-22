@@ -113,6 +113,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (never as a hint on the front); Settings → Reading aids → **IPA on cards** can turn it off for cards. Conjugation
   tables fold *vós* as archaic or regional. A typed answer accepted with a slip now says what was corrected: the
   accents, a spelling from before 1990, or the hyphens.
+- **Estimated German level decks.** A German workspace now has four level decks under Ready-made decks, "≈ A1" to
+  "≈ B2" (697, 845, 1,402 and 2,015 words), from the bundled `de-levels` pack, "German levels, estimated (not official
+  Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
+  placed the 8,000 most frequent German words and reviewed each level, not yet a person.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
@@ -213,6 +217,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
   `QINQIN_SEED_MEANINGS`) decide it without asking, and an image built with `--build-arg DATA_LANGUAGES=...` only
   downloads those languages' packs. Existing servers are not affected.
+- **Add or remove one language later.** Server admin → Packs now starts with **Languages on this server**: each
+  language the image bundles, how much of it is installed and how many workspaces and cards use it. **Install** adds
+  one language (with meanings in other languages if you switch them on) and **Remove** takes its dictionaries and
+  data off again, after your password. Learners keep their workspaces, cards and progress; the meanings come back
+  when the language is installed again.
 - **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
   choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for
