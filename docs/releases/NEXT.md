@@ -98,6 +98,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   next most frequent words. They are an estimate, not the official Camões / CAPLE lists. Maintainers: the
   `portuguese-packs` workflow now also builds `pt-frequency` and `pt-levels`.
 
+- **More German meanings for Portuguese words (#742).** German Wiktionary has far fewer Portuguese entries than English
+  Wiktionary, so `dewiktionary-pt-de` now also gives a word with no German meaning of its own the German words whose
+  translation table lists it (*pequeno-almoço*: "(Portugal) Frühstück"), with Brazil and Portugal labels kept and rude
+  senses labelled (false friends such as *constipação* are checked); `enwiktionary-pt-en` does the same with English Wiktionary's English entries. Maintainers:
+  the `portuguese-packs` workflow now also downloads kaikki.org's German and English entries (gigabytes; the job may run
+  up to two hours) and reports how many of the 5,000 most frequent words have a meaning before and after, with
+  `gaps.tsv` of those that still have none.
+
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
   verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
@@ -474,6 +482,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   Each provider can name its groups claim and a list of rules: an exact group value at the provider gives a qinqin
   group or the server administrator role when the account is made. Only the listed values do anything, and an approval
   never makes an administrator.
+- **The Android app no longer closes when Google Play services restarts (#770).** The app used to load its emoji
+  font from Play services at start, and Android closes every app that does so whenever Play services restarts or
+  updates; on a phone this looked like a random crash. The app now loads no font from Play services; emoji look the
+  same, as the page draws its own.
 - **The Android app works offline on a plain-http server (#456).** On a server reached over plain `http://` on
   your own network, the app now runs the web app built into it, which Android lets keep its files and your cards
   offline: it starts, studies and looks words up without the server, as on an https server. It signs in with a

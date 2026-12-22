@@ -1,14 +1,14 @@
 word	key	pos	variety	spelling	ipa	en	de
+fato	fato|noun	noun	PT		[ˈfa.tu]	(Portugal) suit (matching jacket and trousers)	(Portugal) Anzug | (Brasilien) Tatsache
 autocarro	autocarro|noun	noun	PT		[ˌaw.tuˈka.ʁu]	(Portugal) bus	(Portugal) Bus
 ônibus	ônibus|noun	noun	BR			(Brazil) bus	(Brasilien) Bus
 equipa	equipa|noun	noun	PT		[iˈki.pɐ]	(Portugal) team	(Portugal) Mannschaft
 time	time|noun	noun	BR			(Brazil) team	(Brasilien) Mannschaft
-fato	fato|noun	noun	PT		[ˈfa.tu]	(Portugal) suit (matching jacket and trousers)	
-trem	trem|noun	noun	BR			(Brazil) train	
-pequeno-almoço	pequeno-almoço|noun	noun	PT		[pɨˌke.nu.aɫˈmo.su]	(Portugal) breakfast	
-telemóvel	telemóvel|noun	noun	PT		[tɨ.lɨˈmɔ.vɛɫ]	(Portugal) mobile phone; cell phone	
-celular	celular|noun	noun	BR			(Brazil) mobile phone; cell phone	
-bica	bica|noun	noun	PT				(Portugal, Lissabon) kleiner, starker Kaffee; Espresso
+trem	trem|noun	noun	BR			(Brazil) train	(Brasilien) Zug (Eisenbahn)
+pequeno-almoço	pequeno-almoço|noun	noun	PT		[pɨˌke.nu.aɫˈmo.su]	(Portugal) breakfast	(Portugal) Frühstück
+telemóvel	telemóvel|noun	noun	PT		[tɨ.lɨˈmɔ.vɛɫ]	(Portugal) mobile phone; cell phone	(Portugal) Handy
+celular	celular|noun	noun	BR			(Brazil) mobile phone; cell phone	(Brasilien) Handy
+bica	bica|noun	noun	PT			(Portugal) espresso	(Portugal, Lissabon) kleiner, starker Kaffee; Espresso
 fato	fato|noun|2	noun	BR	facto			
 acção	acção|noun	noun	pre1990	ação			
 econômico	econômico|adjective	adjective	BR	económico			
@@ -30,36 +30,38 @@ celular	celular|adjective	adjective			[sɨ.luˈlaɾ]	cellular (relating to cells
 pão	pão|noun	noun			[ˈpɐ̃w̃]	bread | loaf	Brot
 rapariga	rapariga|noun	noun			[ʁɐ.pɐˈɾi.ɣɐ]	(Portugal) girl; young woman | (Brazil, derogatory) prostitute	Mädchen | (Brasilien, abwertend) Prostituierte
 económico	económico|adjective	adjective			[i.kuˈnɔ.mi.ku]	economic | economical; thrifty	wirtschaftlich | sparsam
+ótimo	ótimo|adjective	adjective			[ˈɔ.ti.mu]	great; excellent	optimal | vortrefflich
+merda	merda|noun	noun			/ˈmɛɾ.dɐ/	(vulgar) shit | (vulgar, figuratively) mess; rubbish	(vulgär) Scheiße (Kot) | (vulgär) Scheiße (etwas sehr Schlechtes)
+capital	capital|noun	noun			[kɐ.piˈtaɫ]	capital (money or assets) | capital (city)	(a capital) Hauptstadt | (o capital) Kapital
+saudade	saudade|noun	noun				longing (strong desire) | nostalgia	Sehnsucht | Wehmut
 ser	ser|verb	verb			[ˈseɾ]	to be (essential or defining characteristic) | to be (to have a certain time or date)	sein
 ir	ir|verb	verb			[ˈiɾ]	to go	gehen | fahren
 pôr	pôr|verb	verb			[ˈpoɾ]	to put; to place | (transitive) to lay (an egg)	setzen, stellen, legen
 dar	dar|verb	verb			[ˈdaɾ]	to give | (transitive with em) to hit; to strike	geben
+haver	haver|verb	verb			[ɐˈveɾ]	(impersonal) there to be | (auxiliary, literary) to have	sich ereignen
+aceitar	aceitar|verb	verb			[ɐ.sɐjˈtaɾ]	to accept	annehmen (entgegennehmen) | akzeptieren
 falar	falar|verb	verb			[fɐˈlaɾ]	to speak; to talk	sprechen | reden
 mão	mão|noun	noun			[ˈmɐ̃w̃]	hand | coat (of paint)	Hand
 casa	casa|noun	noun			[ˈka.zɐ]	house | home	Haus
-haver	haver|verb	verb			[ɐˈveɾ]	(impersonal) there to be | (auxiliary, literary) to have	
+facto	facto|noun	noun			[ˈfak.tu]	fact | event; occurrence	(Portugal) Tatsache
+ação	ação|noun	noun			[aˈsɐ̃w̃]	action; act | share (unit of stock)	Aktion
+comboio	comboio|noun	noun			[kõˈbɔ.ju]	(Portugal) train | convoy	(Portugal) Zug (Eisenbahn)
+feliz	feliz|adjective	adjective			[fɨˈliʃ]	happy | lucky; fortunate	glücklich
+chover	chover|verb	verb			[ʃuˈveɾ]	(impersonal) to rain	regnen
 cão	cão|noun	noun			[ˈkɐ̃w̃]	dog	Hund
-facto	facto|noun	noun			[ˈfak.tu]	fact | event; occurrence	
-ação	ação|noun	noun			[aˈsɐ̃w̃]	action; act | share (unit of stock)	
+guarda-chuva	guarda-chuva|noun	noun			[ˌɡwaɾ.ðɐˈʃu.vɐ]	umbrella	Regenschirm
 ténis	ténis|noun	noun			[ˈtɛ.niʃ]	tennis | sneakers; trainers	
-comboio	comboio|noun	noun			[kõˈbɔ.ju]	(Portugal) train | convoy	
-feliz	feliz|adjective	adjective			[fɨˈliʃ]	happy | lucky; fortunate	
-capital	capital|noun	noun			[kɐ.piˈtaɫ]	capital (money or assets) | capital (city)	
+bebé	bebé|noun	noun			[bɛˈβɛ]	baby	Baby
+bom	bom|adjective	adjective			[ˈbõ]	good	gut
 farmácia	farmácia|noun	noun			[fɐɾˈma.sjɐ]	pharmacy; chemist's	Apotheke
-saudade	saudade|noun	noun					Sehnsucht | Wehmut
-chover	chover|verb	verb			[ʃuˈveɾ]	(impersonal) to rain	
-aceitar	aceitar|verb	verb			[ɐ.sɐjˈtaɾ]	to accept	
+petiscar	petiscar|verb	verb				to nibble	naschen
 de	de|preposition	preposition			/dɨ/	of; from	
 se	se|pronoun	pronoun			/sɨ/	oneself; himself; herself (reflexive pronoun)	
 lhe	lhe|pronoun	pronoun			/ʎɨ/	to him; to her; to you (indirect object)	
 do	do|contraction	contraction			[du]	Contraction of de (“of, from”) + o (“the”): of the; from the	
-guarda-chuva	guarda-chuva|noun	noun			[ˌɡwaɾ.ðɐˈʃu.vɐ]	umbrella	
 setor	setor|noun	noun			[sɛˈtoɾ]	sector	
 contacto	contacto|noun	noun			[kõˈtak.tu]	contact	
-bebé	bebé|noun	noun			[bɛˈβɛ]	baby	
-ótimo	ótimo|adjective	adjective			[ˈɔ.ti.mu]	great; excellent	
 estudante	estudante|noun	noun			[ɨʃ.tuˈðɐ̃.tɨ]	student	
-bom	bom|adjective	adjective			[ˈbõ]	good	
 meu	meu|determiner	determiner			/ˈmew/	my; mine	
 pelo	pelo|contraction	contraction			/ˈpe.lu/	Contraction of per (obsolete form of por) + lo (“the”): by the; through the	
 por	por|preposition	preposition			/puɾ/	by; through; for	

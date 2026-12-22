@@ -55,6 +55,7 @@
     {"written":"celular","key":"celular|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"[sɨ.luˈlaɾ]"}],"attrs":{"grammar":"{\"pos\":\"adjective\",\"uniform\":true,\"plural\":[\"celulares\"]}"}},
     {"written":"estudante","key":"estudante|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[ɨʃ.tuˈðɐ̃.tɨ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"common\",\"plural\":[\"estudantes\"]}"}},
     {"written":"feliz","key":"feliz|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"[fɨˈliʃ]"}],"attrs":{"grammar":"{\"pos\":\"adjective\",\"uniform\":true,\"plural\":[\"felizes\"]}"}},
+    {"written":"merda","key":"merda|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"/ˈmɛɾ.dɐ/"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"merdas\"]}"}},
     {"written":"bom","key":"bom|adjective","kind":"word","pos":["adjective"],"readings":[{"type":"ipa","value":"[ˈbõ]"}],"attrs":{"comparison":"{\"comparative\":[\"melhor\"],\"superlative\":[\"ótimo\",\"boníssimo\"]}","grammar":"{\"pos\":\"adjective\",\"plural\":[\"bons\"],\"feminine\":[\"boa\"],\"femininePlural\":[\"boas\"]}"}},
     {"written":"capital","key":"capital|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[kɐ.piˈtaɫ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"plural\":[\"capitais\"]}"}},
     {"written":"farmácia","key":"farmácia|noun","kind":"word","pos":["noun"],"readings":[{"type":"ipa","value":"[fɐɾˈma.sjɐ]"}],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"farmácias\"]}"}},
@@ -65,6 +66,7 @@
     {"written":"mo","key":"mo|contraction","kind":"word","pos":["contraction"],"readings":[{"type":"ipa","value":"/mu/"}],"attrs":{"grammar":"{\"pos\":\"other\",\"parts\":[\"me\",\"o\"]}"}},
     {"written":"me","key":"me|pronoun","kind":"word","pos":["pronoun"],"readings":[{"type":"ipa","value":"/mɨ/"}],"attrs":{"grammar":"{\"pos\":\"other\"}"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
-    {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}}
+    {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}},
+    {"written":"petiscar","key":"petiscar|verb","kind":"word","pos":["verb"],"attrs":{"grammar":"{\"pos\":\"verb\"}"}}
   ]
 }

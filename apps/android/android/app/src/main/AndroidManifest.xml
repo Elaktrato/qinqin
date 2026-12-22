@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
 
     <application
         android:allowBackup="false"
@@ -101,6 +102,21 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths"></meta-data>
+        </provider>
+
+        <!-- No emoji font from Google Play services (#770). AndroidX emoji2 (through appcompat) adds its initializer to
+             androidx.startup's provider; at start it loads the emoji font from Play services' fonts provider, and
+             Android kills every app bound to that provider when Play services restarts. The shell's own views need no
+             downloaded emoji font and the WebView draws its own emoji, so the initializer is removed; the provider and
+             its other initializers stay (tools:node="merge"). android-unit.yml checks the merged manifest. -->
+        <provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup"
+            android:exported="false"
+            tools:node="merge">
+            <meta-data
+                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+                tools:node="remove" />
         </provider>
     </application>
 

@@ -1,0 +1,13 @@
+# The fill's check words (#742, REVIEW.md "P4", D10): false friends between Portugal and Brazil, or between Portuguese
+# and German. When the fill gives such a word meanings, one of "first" must be among them and comes first, the words of
+# "brazil" carry the Brazil label, the words of "drop" are left out; when none of "first" is found, the word is not
+# filled and filled.tsv lists it. Lists are comma-separated German (or English) headwords as the tables write them.
+lang	word	first	brazil	drop	reason
+de	constipação	Erkältung, Schnupfen	Verstopfung		Portugal: a cold; Brazil: constipation
+de	propina	Studiengebühr, Studiengebühren	Bestechungsgeld, Schmiergeld		Portugal: tuition fee; Brazil: bribe
+de	apelido	Nachname, Familienname	Spitzname		Portugal: surname; Brazil: nickname
+de	camisola	Pullover	Nachthemd		Portugal: jumper; Brazil: nightdress
+de	fato	Anzug	Tatsache		Portugal: suit; Brazil: fact (Portugal facto)
+de	banheiro	Bademeister	Badezimmer, Bad, Toilette		Portugal: lifeguard; Brazil: bathroom
+de	puxar	ziehen		drücken	to pull, never to push
+de	pretender	beabsichtigen, vorhaben, wollen		vorgeben	to intend, not to pretend
