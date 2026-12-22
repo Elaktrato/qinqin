@@ -218,7 +218,7 @@
    "id": "food",
    "title": {
     "en": "Food, drink and the café",
-    "de": "Essen und Trinken"
+    "de": "Essen, Trinken und Café"
    },
    "note": {
     "en": "Across Portugal um café is an espresso; in Lisbon people also say uma bica, and in Porto traditionally um cimbalino. Um galão is a tall milky coffee in a glass and uma meia de leite a large white coffee in a cup. Uma imperial is a small draught beer; in Porto and the north it is um fino.",
@@ -479,7 +479,7 @@
    },
    "note": {
     "en": "Each word looks like an English word but usually means something else: constipação is a cold, not constipation; puxar means to pull, not to push; pretender means to intend, not to pretend.",
-    "de": "Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: constipação ist eine Erkältung (engl. constipation = Verstopfung), puxar heißt ziehen (nicht schieben, engl. push) und pretender beabsichtigen (nicht vortäuschen)."
+    "de": "Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: constipação ist eine Erkältung (engl. constipation = Verstopfung), puxar heißt ziehen (nicht schieben, engl. push) und pretender beabsichtigen (nicht vortäuschen, engl. pretend)."
    },
    "words": [
     "puxar|verb",
@@ -515,7 +515,6 @@
     "jornal|noun",
     "leitura|noun",
     "deceção|noun",
-    "propina|noun",
     "ordinário|adjective",
     "intoxicação|noun",
     "novela|noun",
@@ -538,8 +537,8 @@
     "de": "Falsche Freunde für Deutschsprachige"
    },
    "note": {
-    "en": "Each word looks like a German word but means something else: ginásio is a gym, not a Gymnasium (a German grammar school); marmelada is quince paste, not jam; and concurso is a competition, not a bankruptcy (Konkurs).",
-    "de": "Jedes Wort sieht aus wie ein deutsches, bedeutet aber etwas anderes: ginásio ist ein Fitnessstudio, kein Gymnasium; marmelada ist Quittenpaste, keine Marmelade; und concurso ist ein Wettbewerb, kein Konkurs."
+    "en": "Each word looks like a German word but usually means something else: ginásio is a gym, not a Gymnasium (a German grammar school); marmelada is quince paste, not jam; and concurso is a competition, not a bankruptcy (Konkurs).",
+    "de": "Jedes Wort sieht aus wie ein deutsches, bedeutet aber meist etwas anderes: ginásio ist ein Fitnessstudio, kein Gymnasium; marmelada ist Quittenpaste, keine Marmelade; und concurso ist ein Wettbewerb, kein Konkurs."
    },
    "words": [
     "aula|noun",
@@ -547,11 +546,13 @@
     "professor|noun",
     "carta|noun",
     "mapa|noun",
+    "sorte|noun",
     "salsa|noun",
     "pasta|noun",
     "massa|noun",
     "marmelada|noun",
     "tapete|noun",
+    "cola|noun",
     "dose|noun",
     "balcão|noun",
     "costume|noun",
@@ -568,14 +569,12 @@
     "bravo|adjective",
     "esquisito|adjective",
     "saco|noun",
-    "romance|noun",
     "novela|noun",
     "assistir|verb",
     "precisar|verb",
-    "esperto|adjective",
-    "taxa|noun",
     "pomada|noun",
-    "pastel|noun|2"
+    "pastel|noun|2",
+    "esperto|adjective"
    ]
   }
  ]

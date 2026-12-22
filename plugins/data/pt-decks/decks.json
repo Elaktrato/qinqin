@@ -183,7 +183,7 @@
       {"key":"rapaz|noun","form":"rapaz"},
       {"key":"rapariga|noun","form":"rapariga"}
     ]},
-    {"id":"food","note":{"de":"In ganz Portugal ist um café ein Espresso; in Lissabon sagt man auch uma bica, in Porto traditionell um cimbalino. Um galão ist ein Milchkaffee im Glas und uma meia de leite ein großer Milchkaffee in der Tasse. Uma imperial ist ein kleines Bier vom Fass, in Porto und im Norden um fino.","en":"Across Portugal um café is an espresso; in Lisbon people also say uma bica, and in Porto traditionally um cimbalino. Um galão is a tall milky coffee in a glass and uma meia de leite a large white coffee in a cup. Uma imperial is a small draught beer; in Porto and the north it is um fino."},"title":{"de":"Essen und Trinken","en":"Food, drink and the café"},"entries":[
+    {"id":"food","note":{"de":"In ganz Portugal ist um café ein Espresso; in Lissabon sagt man auch uma bica, in Porto traditionell um cimbalino. Um galão ist ein Milchkaffee im Glas und uma meia de leite ein großer Milchkaffee in der Tasse. Uma imperial ist ein kleines Bier vom Fass, in Porto und im Norden um fino.","en":"Across Portugal um café is an espresso; in Lisbon people also say uma bica, and in Porto traditionally um cimbalino. Um galão is a tall milky coffee in a glass and uma meia de leite a large white coffee in a cup. Uma imperial is a small draught beer; in Porto and the north it is um fino."},"title":{"de":"Essen, Trinken und Café","en":"Food, drink and the café"},"entries":[
       {"key":"café|noun","form":"café"},
       {"key":"bica|noun","form":"bica"},
       {"key":"galão|noun","form":"galão"},
@@ -407,7 +407,7 @@
       {"key":"abraço|noun","form":"abraço"},
       {"key":"pá|interjection","form":"pá"}
     ]},
-    {"id":"ff-en","note":{"de":"Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: constipação ist eine Erkältung (engl. constipation = Verstopfung), puxar heißt ziehen (nicht schieben, engl. push) und pretender beabsichtigen (nicht vortäuschen).","en":"Each word looks like an English word but usually means something else: constipação is a cold, not constipation; puxar means to pull, not to push; pretender means to intend, not to pretend."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
+    {"id":"ff-en","note":{"de":"Jedes Wort sieht aus wie ein englisches, bedeutet aber meist etwas anderes: constipação ist eine Erkältung (engl. constipation = Verstopfung), puxar heißt ziehen (nicht schieben, engl. push) und pretender beabsichtigen (nicht vortäuschen, engl. pretend).","en":"Each word looks like an English word but usually means something else: constipação is a cold, not constipation; puxar means to pull, not to push; pretender means to intend, not to pretend."},"title":{"de":"Falsche Freunde für Englischsprachige","en":"False friends for English speakers"},"entries":[
       {"key":"puxar|verb","form":"puxar"},
       {"key":"constipação|noun","form":"constipação"},
       {"key":"pretender|verb","form":"pretender"},
@@ -441,7 +441,6 @@
       {"key":"jornal|noun","form":"jornal"},
       {"key":"leitura|noun","form":"leitura"},
       {"key":"deceção|noun","form":"deceção"},
-      {"key":"propina|noun","form":"propina"},
       {"key":"ordinário|adjective","form":"ordinário"},
       {"key":"intoxicação|noun","form":"intoxicação"},
       {"key":"novela|noun","form":"novela"},
@@ -456,17 +455,19 @@
       {"key":"apontar|verb","form":"apontar"},
       {"key":"discussão|noun","form":"discussão"}
     ]},
-    {"id":"ff-de","note":{"de":"Jedes Wort sieht aus wie ein deutsches, bedeutet aber etwas anderes: ginásio ist ein Fitnessstudio, kein Gymnasium; marmelada ist Quittenpaste, keine Marmelade; und concurso ist ein Wettbewerb, kein Konkurs.","en":"Each word looks like a German word but means something else: ginásio is a gym, not a Gymnasium (a German grammar school); marmelada is quince paste, not jam; and concurso is a competition, not a bankruptcy (Konkurs)."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
+    {"id":"ff-de","note":{"de":"Jedes Wort sieht aus wie ein deutsches, bedeutet aber meist etwas anderes: ginásio ist ein Fitnessstudio, kein Gymnasium; marmelada ist Quittenpaste, keine Marmelade; und concurso ist ein Wettbewerb, kein Konkurs.","en":"Each word looks like a German word but usually means something else: ginásio is a gym, not a Gymnasium (a German grammar school); marmelada is quince paste, not jam; and concurso is a competition, not a bankruptcy (Konkurs)."},"title":{"de":"Falsche Freunde für Deutschsprachige","en":"False friends for German speakers"},"entries":[
       {"key":"aula|noun","form":"aula"},
       {"key":"ginásio|noun","form":"ginásio"},
       {"key":"professor|noun","form":"professor"},
       {"key":"carta|noun","form":"carta"},
       {"key":"mapa|noun","form":"mapa"},
+      {"key":"sorte|noun","form":"sorte"},
       {"key":"salsa|noun","form":"salsa"},
       {"key":"pasta|noun","form":"pasta"},
       {"key":"massa|noun","form":"massa"},
       {"key":"marmelada|noun","form":"marmelada"},
       {"key":"tapete|noun","form":"tapete"},
+      {"key":"cola|noun","form":"cola"},
       {"key":"dose|noun","form":"dose"},
       {"key":"balcão|noun","form":"balcão"},
       {"key":"costume|noun","form":"costume"},
@@ -483,14 +484,12 @@
       {"key":"bravo|adjective","form":"bravo"},
       {"key":"esquisito|adjective","form":"esquisito"},
       {"key":"saco|noun","form":"saco"},
-      {"key":"romance|noun","form":"romance"},
       {"key":"novela|noun","form":"novela"},
       {"key":"assistir|verb","form":"assistir"},
       {"key":"precisar|verb","form":"precisar"},
-      {"key":"esperto|adjective","form":"esperto"},
-      {"key":"taxa|noun","form":"taxa"},
       {"key":"pomada|noun","form":"pomada"},
-      {"key":"pastel|noun|2","form":"pastel"}
+      {"key":"pastel|noun|2","form":"pastel"},
+      {"key":"esperto|adjective","form":"esperto"}
     ]}
   ]
 }
