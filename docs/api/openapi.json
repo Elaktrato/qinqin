@@ -10232,6 +10232,12 @@
 					"notice": {
 						"type": "string"
 					},
+					"glossLanguage": {
+						"type": "string"
+					},
+					"translationOf": {
+						"type": "string"
+					},
 					"levels": {
 						"items": {
 							"$ref": "#/components/schemas/GrammarLevel"
@@ -10253,6 +10259,7 @@
 					"license",
 					"attribution",
 					"notice",
+					"glossLanguage",
 					"levels"
 				],
 				"type": "object"
@@ -16352,6 +16359,9 @@
 					},
 					"level": {
 						"type": "string"
+					},
+					"glossLanguage": {
+						"type": "string"
 					}
 				},
 				"required": [
@@ -16359,7 +16369,8 @@
 					"pack",
 					"lesson",
 					"title",
-					"level"
+					"level",
+					"glossLanguage"
 				],
 				"type": "object"
 			},

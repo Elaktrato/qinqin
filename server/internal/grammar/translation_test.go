@@ -1,0 +1,118 @@
+package grammar_test
+
+import (
+	"os"
+	"path/filepath"
+	"testing"
+
+	"qinqin/internal/dbtest"
+	"qinqin/internal/grammar"
+	"qinqin/internal/pack"
+)
+
+// TestBundledGrammarTranslations (#766): every committed grammar pack that
+// names translationOf explains the lessons of that committed pack of the same
+// language in another language: it has every lesson of the source, each at the
+// same level (a workspace sees only one pack of the group, and a run is
+// recorded under the source's point, so the ids must match). The explanation
+// languages the Grammar page chooses between are
+// the manifests' glossLanguage.
+func TestBundledGrammarTranslations(t *testing.T) {
+	root := filepath.Join("..", "..", "..", "plugins", "data")
+	dirs, err := os.ReadDir(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	load := func(id string) (pack.Pack, grammar.Data) {
+		pk, err := pack.LoadPack(filepath.Join(root, id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		data, err := grammar.ReadData(filepath.Join(root, id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		return pk, data
+	}
+	want := map[string][2]string{
+		"ru-grammar-de": {"de", "ru-grammar"},
+		"pt-grammar-de": {"de", "pt-grammar"},
+		"de-grammar-hr": {"hr", ""},
+		"ru-grammar":    {"en", ""},
+		"pt-grammar":    {"en", ""},
+		"zh-grammar":    {"en", ""},
+		"ja-grammar":    {"en", ""},
+	}
+	seen := 0
+	for _, d := range dirs {
+		pk, err := pack.LoadPack(filepath.Join(root, d.Name()))
+		if err != nil || pk.Manifest.Type != pack.TypeGrammar {
+			continue
+		}
+		m := pk.Manifest
+		if w, ok := want[m.ID]; ok {
+			seen++
+			if m.Gloss() != w[0] || m.TranslationOf != w[1] {
+				t.Errorf("%s: glossLanguage %q, translationOf %q; want %q, %q", m.ID, m.Gloss(), m.TranslationOf, w[0], w[1])
+			}
+		}
+		if m.TranslationOf == "" {
+			continue
+		}
+		src, srcData := load(m.TranslationOf)
+		_, data := load(m.ID)
+		if src.Manifest.Type != pack.TypeGrammar || src.Manifest.Language != m.Language || src.Manifest.Gloss() == m.Gloss() || src.Manifest.TranslationOf != "" {
+			t.Errorf("%s: translationOf %s is not a grammar pack of its own in %s in another explanation language", m.ID, m.TranslationOf, m.Language)
+			continue
+		}
+		levels := map[string]string{}
+		for _, l := range srcData.Lessons {
+			levels[l.ID] = l.Level
+		}
+		for _, l := range data.Lessons {
+			if lv, ok := levels[l.ID]; !ok || lv != l.Level {
+				t.Errorf("%s: lesson %s (%s) is not a lesson of %s at that level", m.ID, l.ID, l.Level, m.TranslationOf)
+			}
+		}
+		// A workspace sees one pack of the group, so a lesson the translation lacks would vanish for it.
+		if len(data.Lessons) != len(srcData.Lessons) {
+			t.Errorf("%s has %d lessons, %s %d: a translation has every lesson of its source", m.ID, len(data.Lessons), m.TranslationOf, len(srcData.Lessons))
+		}
+	}
+	if seen != len(want) {
+		t.Errorf("found %d of the %d expected grammar packs", seen, len(want))
+	}
+
+	// The listing carries both; with only the translation installed, a lesson
+	// of the source (a point names it) opens in the translation.
+	sqlDB := dbtest.Open(t)
+	onlyDE, _ := load("ru-grammar-de")
+	if _, err := grammar.Import(t.Context(), sqlDB, onlyDE); err != nil {
+		t.Fatal(err)
+	}
+	_, deData := load("ru-grammar-de")
+	first := deData.Lessons[0].ID
+	view, err := grammar.LessonByID(t.Context(), sqlDB, "ru-grammar", first)
+	if err != nil || view.Pack.PackID != "ru-grammar-de" || view.Lesson.ID != first {
+		t.Fatalf("LessonByID(ru-grammar, %s) with only ru-grammar-de = %s %s, %v", first, view.Pack.PackID, view.Lesson.ID, err)
+	}
+	if _, err := grammar.LessonByID(t.Context(), sqlDB, "ru-grammar", "no-such-lesson"); err != grammar.ErrNotFound {
+		t.Errorf("an unknown lesson = %v, want ErrNotFound", err)
+	}
+	for _, id := range []string{"ru-grammar", "ru-grammar-de"} {
+		pk, _ := load(id)
+		if _, err := grammar.Import(t.Context(), sqlDB, pk); err != nil {
+			t.Fatal(err)
+		}
+	}
+	packs, err := grammar.ListPacks(t.Context(), sqlDB, "ru")
+	if err != nil || len(packs) != 2 {
+		t.Fatalf("ListPacks = %d packs, %v", len(packs), err)
+	}
+	if p := packs[0]; p.PackID != "ru-grammar" || p.GlossLanguage != "en" || p.TranslationOf != "" {
+		t.Errorf("packs[0] = %s %q %q", p.PackID, p.GlossLanguage, p.TranslationOf)
+	}
+	if p := packs[1]; p.PackID != "ru-grammar-de" || p.GlossLanguage != "de" || p.TranslationOf != "ru-grammar" {
+		t.Errorf("packs[1] = %s %q %q", p.PackID, p.GlossLanguage, p.TranslationOf)
+	}
+}

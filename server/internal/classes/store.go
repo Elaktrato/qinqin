@@ -110,8 +110,10 @@ func (r *resolver) resolve(ctx context.Context, groupID int64, kind, target stri
 			WHERE s.book_id = ? AND s.group_id = ?`, target, groupID).Scan(&title)
 	case KindGrammarLesson:
 		p, l := splitTarget(kind, target)
+		// The point names the source pack (#766); a server with only a translation of it has the lesson too.
 		err = r.q.QueryRowContext(ctx, `SELECT l.title FROM grammar_lessons l JOIN grammar_packs p ON p.id = l.pack_id
-			WHERE p.pack_id = ? AND l.lesson_id = ? AND l.deleted_at IS NULL AND p.deleted_at IS NULL`, p, l).Scan(&title)
+			WHERE (p.pack_id = ? OR p.translation_of = ?) AND l.lesson_id = ? AND l.deleted_at IS NULL AND p.deleted_at IS NULL
+			ORDER BY p.pack_id = ? DESC, p.pack_id LIMIT 1`, p, p, l, p).Scan(&title)
 	case KindCourseUnit:
 		p, u := splitTarget(kind, target)
 		c, ok := r.courses[p]
