@@ -2,7 +2,6 @@ package main
 
 import (
 	"fmt"
-	"regexp"
 	"slices"
 	"strconv"
 	"strings"
@@ -44,43 +43,13 @@ type lemma struct {
 	altKind        string // what an alternative-spelling page says it is, until resolved
 	altTarget      string
 	altExtra       string
-	obsolete       bool // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
-	varietyFixed   bool // set by variety-overrides.tsv: finish leaves it
+	obsolete       bool   // the alternative page's gloss says obsolete or names a reform before 1990 (pharmacia)
+	brazilFormer   bool   // a Brazilian pre-reform spelling of 1990 (traquéia), never Portugal's (D7)
+	obsoleteForm   bool   // every sense is an obsolete form of another word (araçás), D3
+	formOf         string // the Brazilian form whose meanings a European form took (planear: planejar), until an override joins them
+	varietyFixed   bool   // set by variety-overrides.tsv: finish leaves it
 	fromGerman     bool
 	entry          kEntry // the English entry, for a page that gives its data to its pt-PT spelling
-}
-
-// Kinds of alternative-spelling pages (English Wiktionary's {{alt form}}, {{pt-pre-reform}} and the like).
-const (
-	altPre1990 = "pre1990"
-	altBR      = "BR"
-	altPT      = "PT"
-	altOther   = "alt"
-)
-
-var (
-	pre1990Re = regexp.MustCompile(`(?i)pre-reform|pre-1990|pre-AO|superseded|former standard|obsolete spelling|archaic spelling|dated spelling|before the (1990|orthographic)`)
-	brSpellRe = regexp.MustCompile(`(?i)brazil`)
-	ptSpellRe = regexp.MustCompile(`(?i)european portuguese|portugal`)
-	spellOfRe = regexp.MustCompile(`(?i)\b(spelling|form) of\b`)
-	// obsoleteRe: a gloss that calls a spelling obsolete or dates it to a reform before 1990 (pharmacia: "Obsolete
-	// spelling of farmácia"), whose line then says "obsolete spelling" (teacher review).
-	obsoleteRe = regexp.MustCompile(`(?i)\bobsolete\b|\b(pre-|before )?19(11|43|45)\b`)
-)
-
-// altKindOf reads what an alternative-spelling sense says it is: a spelling from before 1990 (checked first: "usage
-// abolished in Portugal" names Portugal too), a Brazilian or a European spelling, or another alternative form.
-func altKindOf(s kSense, gloss string) string {
-	tags := append(slices.Clone(s.Tags), s.RawTags...)
-	switch {
-	case pre1990Re.MatchString(gloss) || slices.Contains(tags, "obsolete") || slices.Contains(tags, "archaic") || slices.Contains(tags, "dated"):
-		return altPre1990
-	case brSpellRe.MatchString(gloss) || hasAny(s.Tags, s.RawTags, brazilTags, nil):
-		return altBR
-	case ptSpellRe.MatchString(gloss) || hasAny(s.Tags, s.RawTags, portugalTags, nil):
-		return altPT
-	}
-	return altOther
 }
 
 // glossOf is an English sense's text: its raw gloss (with Wiktionary's labels) when given, else its most specific
@@ -129,6 +98,11 @@ type wordStats struct {
 	formPages, altPages, lemmas                        int
 	alt                                                map[string]int // alternative-spelling pages by kind
 	inverted, altResolved, altUnresolved               int
+	formsCopied                                        int      // European forms given the Brazilian form's meanings
+	ptFormsOwn                                         int      // "(Portugal) alternative form" pages of another word, kept with their line
+	formSpellings                                      []string // obsolete spellings left out as forms of another word
+	pointers                                           int      // senses read as a spelling link from their gloss alone
+	variantPages                                       int      // pages of variant forms, read as words of their own
 	overrides, overrideMissing, overrideAmbiguous      int
 	overrideExamples                                   []string
 	ipa                                                ipaStats
@@ -136,48 +110,6 @@ type wordStats struct {
 	keysTooLong                                        int
 	tables                                             tableStats
 	deMatched, deByIPA, deNew, deRedirected, deDropped int
-}
-
-// isFormPage reports whether every sense of an entry is an inflected form of another word (pães: plural of pão);
-// form pages make no entry (the form index, P3, reads them).
-func isFormPage(e kEntry) bool {
-	if len(e.Senses) == 0 {
-		return false
-	}
-	for _, s := range e.Senses {
-		if len(s.FormOf) == 0 || isSpellingSense(s) {
-			return false
-		}
-	}
-	return true
-}
-
-// isSpellingSense: a sense that sends the reader to another spelling of the same word.
-func isSpellingSense(s kSense) bool {
-	if len(s.AltOf) > 0 {
-		return true
-	}
-	return len(s.FormOf) > 0 && spellOfRe.MatchString(glossOf(s))
-}
-
-// isAltPage reports whether every sense of an entry is another spelling of a word.
-func isAltPage(e kEntry) bool {
-	if len(e.Senses) == 0 {
-		return false
-	}
-	for _, s := range e.Senses {
-		if !isSpellingSense(s) {
-			return false
-		}
-	}
-	return true
-}
-
-func linkOf(s kSense) kLink {
-	if len(s.AltOf) > 0 {
-		return s.AltOf[0]
-	}
-	return s.FormOf[0]
 }
 
 // lexicon is the entries of pt-words in order, with an index by written form.
@@ -208,31 +140,55 @@ func (lx *lexicon) addEnglish(e kEntry) {
 		lx.formPages = append(lx.formPages, newFormPage(e))
 		return
 	}
-	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: e.EtymologyNumber, entry: e}
+	l := &lemma{word: e.Word, pos: posName(e.Pos), etym: int(e.EtymologyNumber), entry: e}
 	if isAltPage(e) {
 		lx.st.altPages++
 		s := e.Senses[0]
 		link := linkOf(s)
+		if _, ok := pointerOf(s); ok {
+			lx.st.pointers++
+		}
 		l.altKind, l.altTarget, l.altExtra = altKindOf(s, glossOf(s)), packkit.CleanText(link.Word), packkit.CleanText(link.Extra)
-		l.obsolete = obsoleteRe.MatchString(glossOf(s))
+		// Only a dated page's date makes it obsolete: an override's pre1990 on another page is a former spelling (D2).
+		l.obsolete = l.altKind == altPre1990 && isObsolete(glossOf(s))
+		if brazilFormerRe.MatchString(glossOf(s)) && !l.obsolete {
+			l.brazilFormer = true
+		}
 		lx.st.alt[l.altKind]++
 		lx.push(l)
 		return
 	}
+	if len(e.Senses) > 0 && !slices.ContainsFunc(e.Senses, func(s kSense) bool { return !pointsElsewhere(s) }) {
+		lx.st.variantPages++ // every sense points at another word, and one is a variant form (tar, SE, ao)
+	}
 	lx.st.lemmas++
+	l.obsoleteForm = len(e.Senses) > 0 && !slices.ContainsFunc(e.Senses, func(s kSense) bool {
+		return !pointsElsewhere(s) || !ageForm(s) || !slices.Contains(s.Tags, "obsolete")
+	})
+	l.en = lx.englishSenses(e, len(e.Senses) > 1)
+	lx.push(l)
+}
+
+// englishSenses is an English page's senses, labelled; with skipSpelling, a spelling note beside real senses ("also
+// spelled …") is left out: the senses are the word.
+func (lx *lexicon) englishSenses(e kEntry, skipSpelling bool) []sense {
+	var out []sense
 	for _, s := range e.Senses {
-		if isSpellingSense(s) && len(e.Senses) > 1 {
-			continue // a spelling note beside real senses ("also spelled …"): the senses are the word
+		if skipSpelling && isSpellingSense(s) {
+			continue
 		}
 		g := glossOf(s)
 		if g == "" {
 			continue
 		}
-		v := senseVariety(s.Tags, s.RawTags)
+		v, named := englishVariety(s, g)
 		lx.st.senseLabels["en "+orNone(v)]++
-		l.en = append(l.en, sense{labelled(g, v, enLabels, labelNames), v})
+		if !named {
+			g = labelled(g, v, enLabels, labelNames)
+		}
+		out = append(out, sense{g, v})
 	}
-	lx.push(l)
+	return out
 }
 
 func orNone(v string) string {
@@ -291,115 +247,6 @@ func sensesVariety(ss []sense) string {
 		}
 	}
 	return v
-}
-
-// resolveSpellings turns the alternative-spelling pages into entries (Portuguese plan §4, rulings 8.5 and 8.7):
-//
-//   - a European spelling of a word English Wiktionary files under its Brazilian spelling (económico, "European
-//     Portuguese standard spelling of econômico") becomes the headword, with that word's senses, forms and IPA; the
-//     Brazilian page becomes the Brazilian spelling of it;
-//   - a Brazilian spelling (BR) and a spelling from before 1990 (pre1990) of a headword are entries of their own with
-//     the attr variety and the attr spelling naming the headword;
-//   - another alternative form names its headword in spelling, with no variety.
-//
-// A European page whose headword is not in the extract stays an entry of its own; another page keeps its link (both
-// counted).
-func (lx *lexicon) resolveSpellings() {
-	for _, l := range lx.lemmas {
-		if l.altKind != altPT {
-			continue
-		}
-		t := pickTarget(lx.sameWord(l.altTarget, l.pos), l.altExtra, true)
-		if t == nil {
-			lx.st.altUnresolved++
-			l.altKind = ""
-			continue
-		}
-		lx.st.inverted++
-		l.altKind = ""
-		l.en, t.en = unlabelBrazil(t.en), nil
-		// The European page's own head: its forms (never the Brazilian page's, spelled the Brazilian way), its gender
-		// and IPA when it gives them, else the Brazilian page's.
-		own := l.entry
-		if g, _ := entryGender(own); g == "" {
-			own.Tags = append(slices.Clone(own.Tags), t.entry.Tags...)
-		}
-		if len(portugalIPA(own.Sounds, &ipaStats{})) == 0 {
-			own.Sounds = t.entry.Sounds
-		}
-		own.Senses = t.entry.Senses
-		l.entry = own
-		t.variety, t.spelling = varietyBR, l.word
-	}
-	for _, l := range lx.lemmas {
-		if l.altKind == "" {
-			continue
-		}
-		// The link stays when its headword is not in the extract (pharmacia, farmácia): it names the spelling.
-		target := l.altTarget
-		if len(lx.byWord[target]) == 0 {
-			lx.st.altUnresolved++
-		} else {
-			lx.st.altResolved++
-		}
-		switch l.altKind {
-		case altBR:
-			l.variety = varietyBR
-		case altPre1990:
-			l.variety = varietyPre1990
-		}
-		l.spelling, l.altKind = target, ""
-	}
-	// A spelling of a spelling names the headword (acção → ação, when ação is itself listed as another spelling).
-	for _, l := range lx.lemmas {
-		for i := 0; i < 3 && l.spelling != ""; i++ {
-			next := ""
-			for _, t := range lx.byWord[l.spelling] {
-				if t.pos == l.pos && t.spelling != "" && t.spelling != l.word {
-					next = t.spelling
-				}
-			}
-			if next == "" {
-				break
-			}
-			l.spelling = next
-		}
-	}
-}
-
-// unlabelBrazil is the senses of a word filed under its Brazilian spelling, given to its European spelling: their
-// Brazil label named the spelling, not the word (fato "(Brazil) fact" is facto "fact").
-func unlabelBrazil(ss []sense) []sense {
-	out := make([]sense, len(ss))
-	for i, s := range ss {
-		if s.variety == varietyBR {
-			s.gloss, s.variety = unlabel(s.gloss), ""
-		}
-		out[i] = s
-	}
-	return out
-}
-
-var leadLabel = regexp.MustCompile(`^\(([^()]*)\) `)
-
-// unlabel drops Brazil from a gloss's leading label: "(Brazil) fact" is "fact", "(Brazil, informal) x" is
-// "(informal) x", "(Brasilien) wirtschaftlich" is "wirtschaftlich".
-func unlabel(g string) string {
-	m := leadLabel.FindStringSubmatchIndex(g)
-	if m == nil {
-		return g
-	}
-	var keep []string
-	for _, part := range strings.Split(g[m[2]:m[3]], ",") {
-		part = strings.TrimSpace(part)
-		if lp := strings.ToLower(part); part != "" && !strings.Contains(lp, "brazil") && !strings.Contains(lp, "brasil") {
-			keep = append(keep, part)
-		}
-	}
-	if len(keep) == 0 {
-		return g[m[1]:]
-	}
-	return "(" + strings.Join(keep, ", ") + ") " + g[m[1]:]
 }
 
 // readIPA gives every English entry its IPA of Portugal.
@@ -595,55 +442,6 @@ func germanLabelled(g, variety string, raw []string) string {
 		}
 	}
 	return labelled(g, variety, map[string]string{variety: strings.Join(parts, ", ")}, labelNames)
-}
-
-// spellingGloss is the one meaning a spelling entry gets in each language: what spelling it is, and of which word
-// (the wording of the teacher review, REVIEW.md).
-func spellingGloss(l *lemma, lang string) string {
-	x := l.spelling
-	switch {
-	case l.variety == varietyBR && formerInPortugal(l.word, x):
-		if lang == "de" {
-			return "brasilianische Schreibweise von " + x + "; in Portugal die alte Schreibweise (vor der Rechtschreibreform von 1990)"
-		}
-		return "Brazilian spelling of " + x + "; in Portugal, the former spelling (before the 1990 spelling reform)"
-	case l.variety == varietyBR:
-		if lang == "de" {
-			return "brasilianische Schreibweise von " + x
-		}
-		return "Brazilian spelling of " + x
-	case l.variety == varietyPre1990 && l.obsolete:
-		if lang == "de" {
-			return "veraltete Schreibweise von " + x
-		}
-		return "obsolete spelling of " + x
-	case l.variety == varietyPre1990:
-		if lang == "de" {
-			return "alte Schreibweise von " + x + " (vor der Rechtschreibreform von 1990)"
-		}
-		return "former spelling of " + x + " (before the 1990 spelling reform)"
-	}
-	if lang == "de" {
-		return "Nebenform von " + x
-	}
-	return "alternative form of " + x
-}
-
-// formerInPortugal reports whether a Brazilian spelling is also Portugal's spelling from before 1990: the pt-PT
-// headword with one c or p put back after a vowel and before c, ç or t (recepção for receção, aspecto for aspeto).
-// A Brazilian spelling that drops a consonant Portugal keeps (contato, fato) is not.
-func formerInPortugal(br, head string) bool {
-	b, h := []rune(strings.ToLower(br)), []rune(strings.ToLower(head))
-	if len(b) != len(h)+1 {
-		return false
-	}
-	for i := 1; i < len(b)-1; i++ {
-		if (b[i] == 'c' || b[i] == 'p') && strings.ContainsRune("aeiouáéíóúâêôãõ", b[i-1]) && strings.ContainsRune("cçt", b[i+1]) &&
-			string(b[:i])+string(b[i+1:]) == string(h) {
-			return true
-		}
-	}
-	return false
 }
 
 // glossLine is one line of a meaning pack's glosses.json (format glosses-json): the word, its pt-words key and its

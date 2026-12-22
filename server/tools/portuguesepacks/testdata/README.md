@@ -14,6 +14,19 @@
   names), a hyphenated noun (guarda-chuva), form pages (pães, falámos, falaste of a verb with a table; minha and
   meus of the determiner meu, the diminutive casinha: pt-forms indexes them), a letter, another language and an
   unreadable line.
+  After the first real build (2026-12-22) it also holds lines in the real extract's shapes: `etymology_number` as a
+  string (fato), pages whose only meaning points at a spelling with no `alt_of` link (quilómetro, connosco, oxigênio,
+  acção, acto, óptimo, dahi; planear and Madrid, "standard form" pairs that are two words; bidé, a "form" that is a
+  spelling), an `alt_of` pre-reform spelling dated 1911 (theatro), and variant forms that are no spellings (tar, bãim,
+  tlmv, oitubro, Madride, SE, PM, até, ao).
+  For the native-teacher round 1 on the real build (REVIEW.md, D1–D7, D14–D16) it holds, in the same shapes:
+  "(Portugal) alternative form" pairs (aspeto, a spelling pair; brócolos, terrar, friolento, other words), archaic,
+  dated and obsolete forms and spellings (pera, auga, durmir, Mecca, uaçu), an obsolete form that is a plural (araçás),
+  a Brazilian region's sense on a page a European spelling takes (bidê), Brazilian and European pre-reform dates
+  (traquéia, sôbre, dêem), the 1931 agreement's prescribed spellings (taxi, lapis), obsolete spellings of forms (nos,
+  darão), region labels (guri, bagual, caneco, rapazio, mandinga), a country inside a phrase (anarcopunk, logar), a
+  misspelling (Azerbeijão), eye-dialect spellings (véio) and the misspellings an override makes former spellings
+  (pêras, coadopção) and a European "alternative form" an override dates to 1990 (carácter).
 - `dewiktionary-pt.jsonl`: the same for German Wiktionary's Portuguese entries (German edition's schema): German
   meanings with Brasilien/Portugal labels and a register label, homographs with IPA, a Brazilian spelling's page
   (econômico), words English Wiktionary lacks (bica, saudade, with their forms table; petiscar, for the English fill), a form page and a German word.
