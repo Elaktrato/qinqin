@@ -729,6 +729,31 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
   word, the first 150 B1 and B2 words by frequency) gets a teachers' round 3 before the pack is pinned (owner check, §6).
 - **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
   release zips. No contract change (the levels pack format and the server's import are unchanged).
+- **P5b.8 A form counts toward its real word; the ≈ B1 fill takes no form entries, names or rude words** (2026-12-22,
+  builder, after the ≈ B1 findings of two reviewer sets and the course's skip list, PR #848). Root cause: English
+  Wiktionary keeps pages for inflected forms that also have a sense of their own (vamos, pais, estou, é the letter),
+  `pt-words` keeps them as words, and `pt-frequency` ranked them; and its established-word rule gave a headword shared by
+  two entries (quarto, the room and the ordinal) no evidence, so a rare verb with one form of its own (quartar, aquelar,
+  suar, humanar) took the count of quarto, aquela, sua, humano. The false lemmas are real Wiktionary verbs (pt-words, not
+  pt-forms); `portuguesepacks` is unchanged. Now (`server/tools/ptfrequency/formentries.go`, `evidence.go`): an entry
+  that is only a form of another word takes no count, its form counting for that word (every English sense a form or a
+  variant, read from `enwiktionary-pt-en` with `--glosses`; a verb form with no table; an interjection or a closed-class
+  word that is a form; a sense "plural of"/"feminine of" a word with enough evidence); a headword shared by several
+  entries is their evidence unless another word of the form has a fifth of its count; a headword with a fifth of the
+  best evidence counts for its own word (rapariga beside rapaz); a stoplisted name keeps its lower-case form out (Jack:
+  jack); the level fill passes over a word whose every entry's first meaning is vulgar, offensive or a slur (owner,
+  2026-12-21: rude words stay in the dictionary, labelled, never first; only a placement line places one). The cases the
+  counts cannot tell from casa or forma (essa the catafalque, olha the stew, preciso, quero, era …) are key lines in
+  `stoplist.tsv`, added by the builder for the teachers' round 4. Effect on the local build: 149 of the 1,300 ≈ B1 words
+  change; of the course's 241 skip words, 137 leave the level decks.
+- **P5b.9 Round 4's builder changes** (2026-12-22, builder, on the adjudicator's round-4 rulings; REVIEW.md): an
+  inflected contraction counts for its masculine singular (daquelas for daquele, as os for o); an entry written as a
+  verb with clitic pronouns (amo-te, chamo-me) counts for the verb, as pt-lemma's clitic rules read it; a verb's
+  personal infinitive -es and -em forms (ires, irem) are its forms, since pt-words' tables leave them out (irar had taken
+  ir's; the -mos and -des forms are left out, being as often a noun's plural: termos, verdes); a homograph the counts
+  cannot split goes to one word by a `spellings.tsv` line (grave, the adjective, not gravar's subjunctive); and the
+  level fill passes over a word whose card (its first entry with meanings, Brazilian or not) leads with a vulgar sense
+  (puto). melhor, pior and vários need `pt-words` entries of their own (a portuguesepacks change, follow-up).
 
 ### P8 builder rulings (2026-12-22, #745)
 
@@ -772,6 +797,29 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P8.9 Known, not changed**: in a Japanese or Chinese interface a card's big Portuguese word is set in the CJK face's
   Latin letters (German's is too); setting it in the interface font made long words wrap at the card's size on a phone
   (telemóvel), so it is a follow-up for every Latin study language.
+
+### P9 builder rulings (2026-12-22, #746)
+
+- **P9.1 Three drills by the profile: `genders`, `plurals`, `verb-forms`** (`grammarDrills` of `pt`; contract 255).
+  `genders` is Russian's drill asked by the article: two buttons, o and a, from `grammarData/pt.json`, the noun shown
+  with its article after the answer. `plurals` item: the entry id; `verb-forms` item: `<entryId>:<tense>:<person>`.
+  Reason: R9.1's rule, one id per skill and a profile member instead of a language check.
+- **P9.2 Plurals of -ão, -l and -m only, nouns only, one listed plural.** The wrong choices are the forms the ending's
+  other rules make (cões, cãos; papeis, papeles, papels; homems, homemes), never one of the entry's own forms; a noun
+  with two plurals (vulcões, vulcãos) is not asked. Reason: the plan's scope; teacher review: no wrong choice is an
+  accepted plural, and two right plurals would make a wrong button right.
+- **P9.3 Verb forms: present, preterite, imperfect; eu, tu, ele, nós, eles; a bare person cue (`tu ___`).** The
+  choices are the tense's forms, one per spelling (accents count). Reason: teacher review round 1, adjudicated: a shared
+  frame with a time adverb (`Ontem, eu ___.`) made non-sentences for copulas, auxiliaries and verbs needing a
+  complement and false ones for nascer; the tense's name (with its Portuguese name, not German's Perfekt) is above the
+  cue, and time markers belong to a later tense-choice drill. No perfeito composto.
+- **P9.4 Skips by `word:detail`.** Entry ids differ between servers, so a homograph entry with a wrong article or
+  plural is skipped by its gender (`cor:m`) or plural (`cão:cãos`). Plural-only nouns are listed (no tag in the data).
+  Reason: teacher review (both, blocking): `o cor`, `a calças`.
+- **P9.5 Starter goals**: the words goal gains `drill:plurals`, the reading goal `drill:verb-forms`, as R9.7.
+- **P9.6 Interface strings in en, de and ja** (Spanish, Croatian and Chinese fall back to English, as the Russian
+  drills). Not built: ser/estar (the plan's "later if time"), an offensive-sense filter on the shown meaning, the data
+  fixes the review listed (`grammarData/REVIEW-pt.md`, follow-ups).
 
 ### P4 builder rulings (2026-12-22, #742)
 
@@ -840,6 +888,11 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   and the A1–A2 course words do not exist yet and are among the most frequent words. Before the first release the
   teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
 - **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
+- **P6.8 Sentence round 1 (2026-12-22)**: the review ran as agents with prompt files (`claude -p` is not signed in on
+  the cloud sandbox); the one-off prompt and import scripts are not committed, the method is in `REVIEW-pt.md`, and
+  the batch files stay out of the repository as in the Russian round 1. A held word leaves `heldWords` when most of
+  its sentences were kept: *rapariga* (24 of 25), *peão* (19 of 32, no skip for the Brazilian meaning) and *camisola*
+  (4 of 6, the two Brazilian ones skipped by line); the other 14 stay.
 
 ### P15 builder rulings (2026-12-22, #748)
 
@@ -849,13 +902,13 @@ The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P
   `docs/contracts/starter/stages.json` gains `pt` and a `ptArticles` table.
 - **P15.2 A set word names its `pt-words` entry by key** (`gato|noun`, `sumo|noun|2`) and carries no reading; the
   front is computed, so a gender fix in the pack fixes the card.
-- **P15.3 `server/tools/portuguesepacks/grammar-overrides.tsv`** sets a noun's gender or marks it plural-only where
-  Wiktionary's head templates don't (óculos, calças plural-only; bebé masculine), each line with a reason; the build
-  report counts them.
+- **P15.3 `server/tools/portuguesepacks/grammar-overrides.tsv`** (#860's format) gains a `number` column to mark a
+  noun plural-only where Wiktionary's head templates don't (óculos, calças plural-only; bebé masculine), each line
+  with a reason; the build report counts the lines applied.
 - **P15.4 Picture rows are hand-made, keyed by the `pt-words` key** (`scripts/images/<pack>/manual.tsv`); the matcher
   does not run for Portuguese.
 - **P15.5 The set test asks for a meaning in both meaning packs** (as Russian's): the German fill's gaps block the set.
-- **P15.6 Contract 251 at PR time** (develop was at 250); renumbered at merge.
+- **P15.6 Contract 256 at PR time** (develop was at 255); renumbered at merge.
 
 ## 9. Owner answers (2026-12-20)
 

@@ -59,7 +59,7 @@ pinyin, 3 hanzi with pinyin (picture a hint), 4 hanzi (picture a hint), 5 the no
 the stressed word, 2 the stressed word (picture a hint), 3 the normal card. Cyrillic is the only script, so the stages
 let go of the picture; the stressed word is the entry's `stress` reading (ко́шка), and there is no romanisation stage (no
 romanisation on cards, the Russian plan's owner answer 9.2). The picture stays on the front for two counted successes. European Portuguese (#748, contract
-251) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (o gato, a
+256) has Russian's stages; its reading is the word with its definite article from the entry's `grammar` attr (o gato, a
 casa, os óculos and as calças for a plural-only noun; `ptArticles` in `stages.json`): a noun of common gender (estudante)
 or with no gender in the data (capital) and every other word stay bare. IPA is never on a front (the Portuguese plan's
 P8.5).

@@ -77,7 +77,7 @@ are kept in the built files.
 
 Content written by the qinqin project is under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/).
-That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
+That covers the grammar packs (`zh-grammar`, `ja-grammar`, `de-grammar-hr`, `ru-grammar`, `ru-grammar-de`, `pt-grammar`, `pt-grammar-de`), the Russian theme decks (`ru-decks`: the choice of words, their order and the deck titles and notes; the words are named by their OpenRussian entry keys, and their stress and meanings are shown from the CC BY-SA dictionary packs), the Portuguese theme decks (`pt-decks`: the same; the words are named by their `pt-words` entry keys, and their pronunciation and meanings are shown from the CC BY-SA Wiktionary packs), the Japanese lemmatizer rule table (`ja-lemma`)
 and the qinqin colour themes (`qinqin`, `qinqin-extras`), in the packs under `plugins/data/` and in the copies
 embedded in the server (`server/internal/lemma/tables/ja.json`, `server/internal/themes/builtin/qinqin*`). Each pack carries the full legal code in its `LICENSE` file; the lemma table
 has a `NOTICE` next to it.
@@ -132,6 +132,15 @@ leave out) is chosen and written by the project and is under CC BY 4.0, with a `
 file (rule i). It copies no meaning, stress, gender or table of OpenRussian or any other dictionary: the drills read
 those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as
 native Russian teachers, not yet by a person (`REVIEW.md` beside it).
+
+### The Portuguese grammar drills' data: CC BY 4.0
+
+The data of the European Portuguese grammar drills (`apps/web/src/lib/features/practice/grammarData/pt.json`, #746: the
+articles, the tenses and person cues of the verb drill and the words the drills leave out) is chosen and written by the
+project and is under CC BY 4.0, with the `NOTICE` beside it and the credit in the file (rule i). It copies no meaning,
+gender, plural or table of Wiktionary or any other dictionary: the drills read those at run time from the installed
+packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as native European Portuguese teachers,
+not yet by a person (`REVIEW-pt.md` beside it).
 
 ### The topic labels: CC BY-SA 4.0
 
@@ -270,7 +279,7 @@ reachable and to be read again at every pin:
 | Packs | Licence | From |
 |---|---|---|
 | `ru-words`, `openrussian-en`, `openrussian-de` | CC BY-SA 4.0 | OpenRussian's dictionary data (`LICENSE` of `github.com/Badestrand/russian-dictionary`) |
-| `ru-forms` | CC BY-SA 4.0 | OpenRussian, and OpenCorpora's dictionary (CC BY-SA 3.0, adapted under 4.0 as its section 4(b) allows; credited with its own licence) |
+| `ru-forms` | CC BY-SA 4.0 | OpenRussian, and OpenCorpora's dictionary as `pymorphy3-dicts-ru` compiled it (CC BY-SA 3.0, adapted under 4.0 as its section 4(b) allows; credited with its own licence) |
 | `ru-words-wiktionary`, `enwiktionary-ru-en`, `dewiktionary-ru-de` | CC BY-SA 4.0 | English and German Wiktionary, via kaikki.org |
 | `ru-frequency`, `ru-levels` | CC BY-SA 4.0 | FrequencyWords' content (OpenSubtitles 2018); OpenRussian's levels (not official ТРКИ levels), with the placements of a teacher review (agents, not yet a person) |
 | OpenRussian levels (not official ТРКИ levels): `words-levels.csv`, a release asset of `data-2026-12-21` (pinned in `server/tools/russianpacks/levels-pin.json`; licence and README in `server/tools/russianpacks/openrussian-levels/`) | CC BY-SA 4.0 | OpenRussian's database (`openrussian_public`, table `words`: id, forms, rank, level), exported 2026-12-21; openrussian.org states CC BY-SA, the version is from `github.com/Badestrand/russian-dictionary` (its `README.md` and the folder's `README.md`); the input of `ru-levels` |

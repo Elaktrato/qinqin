@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"encoding/json"
 	"fmt"
 	"io"
 	"os"
@@ -9,20 +10,23 @@ import (
 	"strings"
 )
 
-// grammarOverride is one line of grammar-overrides.tsv (#748): the gender or number of a noun that Wiktionary's head
-// leaves unmarked or marks otherwise than Portugal says it (óculos and calças are plural-only, "o bebé" is masculine for
-// either sex in Portugal). The article a Starter card shows comes from these, so they are reviewed like the other
-// overrides; the extracts are never edited.
+// grammarOverride is one line of grammar-overrides.tsv (#860, the decks' review; the number from #748, the Starter
+// words): the gender, plural and number of Portugal of an entry whose Wiktionary head gives others (wok "f, m (less common)": o wok in Portugal; cover's plural coveres:
+// covers is the one in use). Reviewed by agents acting as native European Portuguese teachers (REVIEW.md); the
+// extracts are never edited.
 type grammarOverride struct {
-	word, pos, gender, number, reason string
+	key, gender, number, reason string
+	plural                      []string
+	line                        int
 }
 
 // maxGrammarOverrides bounds the file.
-const maxGrammarOverrides = 10000
+const maxGrammarOverrides = 1000
 
-// readGrammarOverrides reads grammar-overrides.tsv: a header line, then word, part of speech (one the build writes),
-// gender (m, f, common, or - to keep the extract's), number (plural-only, singular-only, or - to keep the extract's) and
-// the reason, tab-separated. Lines starting with # are comments. "" reads none.
+// readGrammarOverrides reads grammar-overrides.tsv: a header line, then the entry's key as the packs write it
+// (word|noun[|n]), its gender (m, f, common; empty keeps the build's), its plurals ("; " between two; empty keeps the
+// build's), its number (plural-only or singular-only, #748: os óculos; empty keeps the build's) and the reason,
+// tab-separated. Lines starting with # are comments. "" reads none.
 func readGrammarOverrides(path string) ([]grammarOverride, error) {
 	if path == "" {
 		return nil, nil
@@ -43,7 +47,6 @@ func parseGrammarOverrides(r io.Reader) ([]grammarOverride, error) {
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 1<<16), 1<<16)
 	var out []grammarOverride
-	seen := map[string]bool{}
 	header := false
 	for n := 1; sc.Scan(); n++ {
 		line := strings.TrimRight(sc.Text(), "\r")
@@ -52,8 +55,8 @@ func parseGrammarOverrides(r io.Reader) ([]grammarOverride, error) {
 		}
 		f := strings.Split(line, "\t")
 		if !header {
-			if strings.Join(f, "\t") != "word\tpos\tgender\tnumber\treason" {
-				return nil, fmt.Errorf("line %d: want the header word, pos, gender, number, reason", n)
+			if line != "key\tgender\tplural\tnumber\treason" {
+				return nil, fmt.Errorf("line %d: want the header key, gender, plural, number, reason", n)
 			}
 			header = true
 			continue
@@ -61,25 +64,26 @@ func parseGrammarOverrides(r io.Reader) ([]grammarOverride, error) {
 		if len(f) != 5 {
 			return nil, fmt.Errorf("line %d: want 5 tab-separated fields, got %d", n, len(f))
 		}
-		o := grammarOverride{word: strings.TrimSpace(f[0]), pos: strings.TrimSpace(f[1]), gender: strings.TrimSpace(f[2]),
-			number: strings.TrimSpace(f[3]), reason: strings.TrimSpace(f[4])}
+		o := grammarOverride{key: strings.TrimSpace(f[0]), gender: strings.TrimSpace(f[1]), number: strings.TrimSpace(f[3]),
+			reason: strings.TrimSpace(f[4]), line: n}
+		for p := range strings.SplitSeq(f[2], ";") {
+			if p = strings.TrimSpace(p); p != "" {
+				o.plural = append(o.plural, p)
+			}
+		}
+		parts := strings.Split(o.key, "|")
 		switch {
-		case o.word == "" || o.pos == "" || o.reason == "":
-			return nil, fmt.Errorf("line %d: a word, a part of speech and a reason are required", n)
-		case !knownPos(o.pos):
-			return nil, fmt.Errorf("line %d: part of speech %q is none the build writes (%s)", n, o.pos, strings.Join(allPos(), ", "))
-		case !slices.Contains([]string{"m", "f", "common", "-"}, o.gender):
-			return nil, fmt.Errorf("line %d: gender %q: want m, f, common or -", n, o.gender)
-		case !slices.Contains([]string{"plural-only", "singular-only", "-"}, o.number):
-			return nil, fmt.Errorf("line %d: number %q: want plural-only, singular-only or -", n, o.number)
-		case o.gender == "-" && o.number == "-":
-			return nil, fmt.Errorf("line %d: %s changes nothing", n, o.word)
-		case seen[o.word+"|"+o.pos]:
-			return nil, fmt.Errorf("line %d: %s %s is listed twice", n, o.word, o.pos)
+		case o.reason == "" || o.gender == "" && len(o.plural) == 0 && o.number == "":
+			return nil, fmt.Errorf("line %d: a key, a gender, a plural or a number, and a reason are required", n)
+		case len(parts) < 2 || len(parts) > 3 || parts[0] == "" || parts[1] != "noun":
+			return nil, fmt.Errorf("line %d: key %q: want a noun's key, word|noun[|n]", n, o.key)
+		case o.gender != "" && !slices.Contains([]string{"m", "f", "common"}, o.gender):
+			return nil, fmt.Errorf("line %d: gender %q: want m, f or common", n, o.gender)
+		case o.number != "" && !slices.Contains([]string{"plural-only", "singular-only"}, o.number):
+			return nil, fmt.Errorf("line %d: number %q: want plural-only or singular-only", n, o.number)
 		case len(out) == maxGrammarOverrides:
 			return nil, fmt.Errorf("more than %d lines", maxGrammarOverrides)
 		}
-		seen[o.word+"|"+o.pos] = true
 		out = append(out, o)
 	}
 	if err := sc.Err(); err != nil {
@@ -88,17 +92,40 @@ func parseGrammarOverrides(r io.Reader) ([]grammarOverride, error) {
 	return out, nil
 }
 
-// apply sets the gender and number a line names on the grammar of a word of its word and part of speech, and says
-// whether the line names it.
-func (o grammarOverride) apply(word, pos string, g *grammar) bool {
-	if o.word != word || o.pos != pos {
-		return false
+// applyGrammarOverrides gives each entry a line names its gender and plurals. It runs once the keys are assigned and
+// before the fill, whose gender check (D13) reads the gender. It returns the keys that found no entry, for REPORT.md.
+func (lx *lexicon) applyGrammarOverrides(ovs []grammarOverride) (missed []string) {
+	byKey := map[string]*lemma{}
+	for _, l := range lx.lemmas {
+		byKey[l.key] = l
 	}
-	if o.gender != "-" {
-		g.Gender = o.gender
+	for _, o := range ovs {
+		l := byKey[o.key]
+		var g grammar
+		if l == nil || json.Unmarshal([]byte(l.attrs["grammar"]), &g) != nil {
+			missed = append(missed, o.key)
+			continue
+		}
+		if o.gender != "" {
+			g.Gender = o.gender
+		}
+		if len(o.plural) > 0 {
+			g.Plural = slices.Clone(o.plural)
+		}
+		if o.number != "" {
+			g.Number = o.number
+		}
+		l.attrs["grammar"] = encodeGrammar(g)
 	}
-	if o.number != "-" {
-		g.Number = o.number
+	return missed
+}
+
+// grammarOverridesReport is the REPORT.md section of the grammar overrides.
+func grammarOverridesReport(ovs []grammarOverride, missed []string) string {
+	var b strings.Builder
+	fmt.Fprintf(&b, "\n## Grammar overrides (grammar-overrides.tsv, #860)\n\n- applied: %d; finding no entry: %d\n", len(ovs)-len(missed), len(missed))
+	for _, m := range missed {
+		fmt.Fprintf(&b, "  - %s\n", m)
 	}
-	return true
+	return b.String()
 }

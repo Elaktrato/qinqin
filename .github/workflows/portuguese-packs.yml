@@ -5,8 +5,9 @@ name: portuguese-packs
 # dewiktionary-pt-de (one meaning pack per language pair), and pt-forms (#741: the form index of pt-words' tables and
 # English Wiktionary's pages of inflected forms), from kaikki.org's extracts of English and German Wiktionary; then
 # pt-frequency (#737, `go run ./tools/ptfrequency`: the frequency ranks of the pt-words words, from FrequencyWords'
-# pinned pt_full.txt, with pt-forms' forms) and pt-levels (#743, `go run ./tools/ptfrequency levels`: estimated A1–B2
-# levels, "not official Camões levels", from pt-frequency and the teachers' placements in
+# pinned pt_full.txt, with pt-forms' forms and enwiktionary-pt-en's meanings) and pt-levels (#743, `go run
+# ./tools/ptfrequency levels`: estimated A1–B2 levels, "not official Camões levels", from pt-frequency and the teachers'
+# placements in
 # server/tools/ptfrequency/levels-placements.tsv), and pt-sentences-tatoeba-en and pt-sentences-tatoeba-de (#744,
 # `go run ./tools/tatoeba portuguese`: Tatoeba's Portuguese sentences with English or German translations, downloaded with
 # the downloads page as read on the day, which must state CC BY 2.0 FR; a variety filter keeps European and neutral
@@ -132,6 +133,15 @@ jobs:
           echo '--- filled.tsv.gz.b64 begin ---'
           gzip -9n < "$RUNNER_TEMP/report/filled.tsv" | base64
           echo '--- filled.tsv.gz.b64 end ---'
+      # The committed theme decks (pt-decks, #750) name pt-words keys: a build whose words lack one, or that marks one of
+      # them Brazilian outside the Portugal and Brazil deck, stops here, and a decks.json that differs from
+      # theme-decks.json fails too.
+      - name: Check pt-decks against pt-words
+        working-directory: server
+        run: |
+          set -euo pipefail
+          go run ./tools/portuguesepacks decks --words "$RUNNER_TEMP/packs/pt-words" --out "$RUNNER_TEMP/decks.json"
+          cmp "$RUNNER_TEMP/decks.json" ../plugins/data/pt-decks/decks.json
       # pt-frequency and pt-levels, from the pt-words just built. The list is downloaded at the commit
       # server/tools/ptfrequency/pin.json names; the build refuses a file whose size or SHA-256 differs.
       - name: Build pt-frequency and pt-levels
@@ -145,9 +155,13 @@ jobs:
           curl -fsSL --retry 3 -A 'qinqin-data-build' -o "$up/pt_full.txt" "$url"
           printf -- '- FrequencyWords: %s (%s bytes, sha256 %s)\n' "$url" "$(stat -c %s "$up/pt_full.txt")" "$(sha256sum "$up/pt_full.txt" | cut -d' ' -f1)" >> "$GITHUB_STEP_SUMMARY"
           version="frequencywords@${commit:0:7}+$(jq -r .version "$RUNNER_TEMP/packs/pt-words/manifest.json")"
-          go run ./tools/ptfrequency --words "$RUNNER_TEMP/packs/pt-words" --forms "$RUNNER_TEMP/packs/pt-forms" --list "$up/pt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
-          # The levels' version names the frequency build and the placements' last commit.
+          # The English meanings say which pt-words entries are a form of another word (#743: vamos, pais, é the letter).
+          go run ./tools/ptfrequency --words "$RUNNER_TEMP/packs/pt-words" --forms "$RUNNER_TEMP/packs/pt-forms" \
+            --glosses "$RUNNER_TEMP/packs/enwiktionary-pt-en" --list "$up/pt_full.txt" --version "$version" --out "$RUNNER_TEMP/packs"
+          # The levels' version names the frequency build and the placements' last commit; the meanings keep rude
+          # words out of the frequency fill.
           go run ./tools/ptfrequency levels --words "$RUNNER_TEMP/packs/pt-words" --frequency "$RUNNER_TEMP/packs/pt-frequency" \
+            --glosses "$RUNNER_TEMP/packs/enwiktionary-pt-en" \
             --version "$version+levels@$(git log -1 --format=%h -- tools/ptfrequency/levels-placements.tsv)" --out "$RUNNER_TEMP/packs"
           mv "$RUNNER_TEMP/packs/REPORT-frequency.md" "$RUNNER_TEMP/packs/REPORT-levels.md" "$RUNNER_TEMP/report/"
           cat "$RUNNER_TEMP/report/REPORT-frequency.md" "$RUNNER_TEMP/report/REPORT-levels.md" >> "$GITHUB_STEP_SUMMARY"

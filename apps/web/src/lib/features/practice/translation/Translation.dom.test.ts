@@ -27,6 +27,25 @@ vi.mock('#lib/features/journal/followups/api.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/features/journal/followups/api.ts')>()),
 	getFollowups: vi.fn(async () => null)
 }));
+// Russian stress on the model's sentences (#728): the server's segmentation gives each word's stressed reading.
+vi.mock('#lib/api/segment.ts', async (importOriginal) => ({
+	...(await importOriginal<typeof import('#lib/api/segment.ts')>()),
+	segmentWithReadings: vi.fn(async (_lang: string, text: string) =>
+		text.startsWith('Я читаю')
+			? [
+					{
+						surface: 'читаю',
+						start: 2,
+						end: 7,
+						lemma: 'читать',
+						reason: '',
+						entries: [{ id: 1, kind: 'word' }],
+						reading: { type: 'stress', value: 'чита́ю' }
+					}
+				]
+			: []
+	)
+}));
 vi.mock('#lib/studycore/data.ts', async (importOriginal) => ({
 	...(await importOriginal<typeof import('#lib/studycore/data.ts')>()),
 	loadStudyHistory: vi.fn()
@@ -89,14 +108,14 @@ let ctx: TestContext = testContext();
 let recorded: StudyEventBody[] = [];
 let posted: unknown[] = [];
 
-function open() {
+function open(language = 'zh', exercise: typeof EXERCISE = EXERCISE) {
 	ctx = testContext({
 		routes: {
 			'GET /api/drills/counters': { counters: [] },
 			'POST /api/drills/measure-words/words': { words: [], pools: {} }
 		}
 	});
-	const ex = parseExercise(EXERCISE) as Exercise;
+	const ex = parseExercise(exercise) as Exercise;
 	vi.mocked(listExercises).mockResolvedValue([ex]);
 	vi.mocked(getExercise).mockResolvedValue(ex);
 	vi.mocked(listDrafts).mockResolvedValue([]);
@@ -114,7 +133,7 @@ function open() {
 		return { ...ex, id: body.id, promptKey: body.promptKey, answer: body.answer };
 	});
 	vi.mocked(getAiStatus).mockResolvedValue(AI_STATUS as never);
-	const ws = { id: 1, language: 'zh', name: 'zh', settings: {}, updatedAt: 't' } as Workspace;
+	const ws = { id: 1, language, name: language, settings: {}, updatedAt: 't' } as Workspace;
 	ctx.session.workspaces.set({ list: [ws], current: ws });
 	vi.mocked(loadStudyHistory).mockResolvedValue({
 		decks: [],
@@ -188,6 +207,24 @@ describe('translation exercises', () => {
 		const credit = screen.getByRole('link', { name: /Tatoeba · ann/ });
 		expect(credit.getAttribute('href')).toBe('https://tatoeba.org/en/sentences/show/101');
 		expect(screen.getByText('Almost right.').getAttribute('lang')).toBe('de');
+	});
+
+	it('Russian: the model translations show their stress from the dictionaries, the answer stays as typed (#728)', async () => {
+		open('ru', {
+			...EXERCISE,
+			prompt: { ...EXERCISE.prompt, original: 'Я читаю книгу.' },
+			answer: 'Я читаю книга.',
+			annotations: [
+				{ ...EXERCISE.annotations[0], quote: 'книга', prefix: 'Я читаю ', suffix: '.', correction: 'книгу' }
+			],
+			translations: ['Я читаю книгу.']
+		});
+		show(`translation/${EX_ID}`);
+		await waitFor(() => {
+			const marks = [...document.querySelectorAll('ul.translations .stress-mark')].map((el) => el.textContent);
+			expect(marks).toEqual(['а']);
+		});
+		expect(document.querySelector('p.answer .stress-mark')).toBeNull();
 	});
 
 	it("the drill's question is self-graded against the model translations", async () => {

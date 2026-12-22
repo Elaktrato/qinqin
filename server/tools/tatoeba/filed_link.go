@@ -394,6 +394,11 @@ func (l *wordLinker) link(toks []wordToken, i int) (entryWord, linkKind, []strin
 			return ambiguous()
 		}
 	}
+	if pref, ok := l.rules.PreferLemmas[written]; ok && len(pairs) > 1 {
+		if chosen := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return p.lemma != pref }); len(chosen) > 0 {
+			pairs = chosen
+		}
+	}
 	if len(pairs) > 1 {
 		if same := slices.DeleteFunc(slices.Clone(pairs), func(p pair) bool { return strings.ToLower(p.lemma) != written }); len(same) > 0 {
 			pairs = same

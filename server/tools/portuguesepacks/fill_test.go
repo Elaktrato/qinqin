@@ -34,16 +34,16 @@ func TestFillFromTranslations(t *testing.T) {
 		want []string
 	}{
 		{"own meanings kept (P4.1)", de, "casa|noun", []string{"Haus"}},
-		{"Portugal qualifier, sense gloss", de, "comboio|noun", []string{"(Portugal) Zug (Eisenbahn)"}},
+		{"Portugal qualifier; the first sense of a one-entry word bare (Starter Q1)", de, "comboio|noun", []string{"(Portugal) Zug"}},
 		{"check word whose first meaning is not offered: held (trem: Satz, second real build)", de, "trem|noun", nil},
 		{"one sense, no gloss", de, "pequeno-almoço|noun", []string{"(Portugal) Frühstück"}},
 		{"Brazilian word", de, "celular|noun", []string{"(Brasilien) Handy"}},
 		{"another part of speech", de, "celular|adjective", nil},
 		{"line names every sense: no gloss", de, "bom|adjective", []string{"gut"}},
-		{"longest table first", de, "aceitar|verb", []string{"annehmen (entgegennehmen)", "akzeptieren"}},
+		{"longest table first; the first sense bare, not annehmen (entgegennehmen) (Starter Q1)", de, "aceitar|verb", []string{"annehmen", "akzeptieren"}},
 		{"through another spelling (D8)", de, "bebé|noun", []string{"Baby"}},
 		{"rude word: every meaning labelled, rude German first (D1)", de, "merda|noun",
-			[]string{"(vulgär) Scheiße (Kot)", "(vulgär) Scheiße (etwas sehr Schlechtes)"}},
+			[]string{"(vulgär) Scheiße", "(vulgär) Scheiße (etwas sehr Schlechtes)", "(vulgär) Kot"}},
 		{"rude German word on a word that is not: dropped (D1); a verb impersonal in every sense kept", de, "chover|verb", []string{"regnen"}},
 		{"homographs take none", de, "sede|noun", []string{"Durst"}},
 		{"article of an entry without one gender; another gender dropped (D13)", de, "capital|noun", []string{"(a capital) Hauptstadt", "(o capital) Kapital"}},
@@ -75,7 +75,8 @@ func TestFillFromTranslations(t *testing.T) {
 		"dropped: Portugal line on a Brazilian word\tdewiktionary-pt-de\tcelular|noun\tcelular\tMobiltelefon\t(Brazil) mobile phone; cell phone",
 		"dropped: another gender\tdewiktionary-pt-de\tação|noun\tação\tHandlung (o)\taction; act | share (unit of stock)",
 		"dropped: homograph with no gloss\tdewiktionary-pt-de\tcontacto|noun\tcontacto\tKontakt\tcontact",
-		"not filled: two entries\tdewiktionary-pt-de\tsede|noun sede|noun|2\tsede\t\tsede|noun: thirst | sede|noun|2: seat; headquarters",
+		// German Wiktionary's Durst names thirst beside sede: sede|noun, which has meanings (TestHomographsByEnglish).
+		"not filled: two entries\tenwiktionary-pt-en\tsede|noun sede|noun|2\tsede\t\tsede|noun: Durst | sede|noun|2: Sitz",
 		"dropped: impersonal German verb\tdewiktionary-pt-de\thaver|verb\thaver\tgeben\t(impersonal) there to be | (auxiliary, literary) to have",
 	} {
 		if !strings.Contains(string(b), line+"\n") {
@@ -99,7 +100,7 @@ func TestFillCheckWordHeld(t *testing.T) {
 	}
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--grammar-overrides", "",
+	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", "", "--grammar-overrides", "",
 		"--dewikt-de", sampleDEDE, "--fill-checks", checks}, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -108,7 +109,7 @@ func TestFillCheckWordHeld(t *testing.T) {
 		t.Errorf("bom filled with %q", got)
 	}
 	// The table line's Brazil qualifier (trem is a check word in the committed file).
-	if got, want := de["trem|noun"], []string{"(Brasilien) Zug (Eisenbahn)"}; !slices.Equal(got, want) {
+	if got, want := de["trem|noun"], []string{"(Brasilien) Zug"}; !slices.Equal(got, want) {
 		t.Errorf("Brazil qualifier: trem|noun: %q, want %q", got, want)
 	}
 	b, _ := os.ReadFile(filepath.Join(out, "filled.tsv"))
@@ -143,7 +144,7 @@ func TestFillCap(t *testing.T) {
 func TestFillOptional(t *testing.T) {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
-	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--grammar-overrides", ""}, &log); err != nil {
+	if err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", out, "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", "", "--grammar-overrides", ""}, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
 	if got := glossesOf(t, out, idMeaningDE)["feliz|adjective"]; got != nil {
@@ -158,7 +159,7 @@ func TestFillOptional(t *testing.T) {
 // translation (the Portuguese entries' extract given by mistake).
 func TestFillRefusesAnotherExtract(t *testing.T) {
 	var log bytes.Buffer
-	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", sampleOverrides, "--gloss-overrides", "", "--grammar-overrides", "",
+	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "v", "--out", t.TempDir(), "--overrides", sampleOverrides, "--gloss-overrides", "", "--ipa-overrides", "", "--grammar-overrides", "",
 		"--dewikt-de", sampleDE, "--fill-checks", "fill-checks.tsv"}, &log)
 	if err == nil || !strings.Contains(err.Error(), "German Wiktionary's German entries") {
 		t.Fatalf("err = %v", err)

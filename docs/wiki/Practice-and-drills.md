@@ -6,7 +6,7 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills), and Chinese, Japanese, German, Spanish, Korean and Russian
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean and Russian
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -142,7 +142,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese, Japanese and German)
+## Translation (Chinese, Japanese, German and Russian)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
 (Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
@@ -167,6 +167,11 @@ shows the sentence, you type or just think the translation, **Show translations*
 the original, and you say **I had it** or **Not yet** (no AI call); **Translate it again and ask the AI** opens a new
 exercise of the sentence. Only the sentence, its original and your answer are sent to your provider; the hourly AI
 limit applies.
+
+In Russian the corrections, the model translations and the original show their stress, drawn from the dictionaries as
+in the Reader (the AI's own stress marks are dropped, so a correction that only adds marks is no correction); your
+answer stays as you typed it, and a correction or a model translation not written in Cyrillic is refused as in the
+wrong language.
 
 ## Sentence dictation
 
@@ -228,6 +233,27 @@ question is an item with its own schedule; a right answer is Good, a wrong one A
 The pairs and sentences are in `apps/web/src/lib/features/practice/grammarData/ru.json` (CC BY 4.0), reviewed by agents
 acting as native Russian teachers, not yet by a person; the words, their forms and meanings come from your Russian
 dictionary.
+
+## Portuguese grammar drills
+
+Three drills for a European Portuguese workspace, built from the words of your cards. Each question is an item with its
+own schedule; a right answer is Good, a wrong one Again, and missed items go into the
+[mistake notebook](Mistake-notebook).
+
+- **Noun gender** shows a noun you study and two buttons, **o** and **a**; after the answer the noun is shown with its
+  article (o cão). Nouns that take both articles, nouns with only a plural (calças, óculos) and a few dictionary entries
+  that are no noun a learner studies (numerals, cima) are not asked.
+- **Plurals** shows a noun you study that ends in -ão, -l or -m with its article (o cão) and asks its plural (os ___)
+  among three or four forms: the right one and the ones the other rules of its ending would make (cões, cãos). A noun
+  with two plurals (vulcões, vulcãos) is not asked.
+- **Verb forms** shows a verb you study, a tense (present, preterite, imperfect, with its Portuguese name) and a person
+  (eu ___, tu ___, ele ___, nós ___, eles ___), and you choose the form among the tense's forms. Each verb has up to 15
+  items. Vós is not asked; verbs said of no person (chover) and verbs used only with a pronoun (queixar-se) are left
+  out. The accents count: falámos (preterite) is not falamos (present).
+
+The articles, person cues and word lists are in `apps/web/src/lib/features/practice/grammarData/pt.json` (CC BY 4.0),
+reviewed by agents acting as native European Portuguese teachers, not yet by a person; the words, their forms and
+meanings come from your Portuguese dictionary (`pt-words`).
 
 ## What a drill answer counts for
 

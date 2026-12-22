@@ -104,7 +104,6 @@ type wordStats struct {
 	pointers                                           int      // senses read as a spelling link from their gloss alone
 	variantPages                                       int      // pages of variant forms, read as words of their own
 	overrides, overrideMissing, overrideAmbiguous      int
-	grammarOverrides                                   int // the grammar-overrides.tsv lines that named a word (#748)
 	overrideExamples                                   []string
 	ipa                                                ipaStats
 	senseLabels                                        map[string]int // English and German senses by variety label
@@ -118,11 +117,19 @@ type lexicon struct {
 	lemmas []*lemma
 	byWord map[string][]*lemma
 	st     wordStats
+	// deGuesses are the German pages joined to the first of several homographs, their IPA telling none apart.
+	deGuesses []deGuess
 	// formPages are English Wiktionary's pages of an inflected form (minha: feminine singular of meu; casinha:
 	// diminutive of casa), which make no entry: pt-forms indexes them (#741).
 	formPages []formPage
-	// grammarOverrides are grammar-overrides.tsv's lines (#748), applied when finish writes the grammar.
-	grammarOverrides []grammarOverride
+}
+
+// deGuess is a German page joined to the first of several homographs (addGerman): its word, part of speech, entry
+// and senses.
+type deGuess struct {
+	word, pos string
+	target    *lemma
+	senses    []sense
 }
 
 func newLexicon() *lexicon {
@@ -176,7 +183,7 @@ func (lx *lexicon) addEnglish(e kEntry) {
 // spelled …") is left out: the senses are the word.
 func (lx *lexicon) englishSenses(e kEntry, skipSpelling bool) []sense {
 	var out []sense
-	for _, s := range e.Senses {
+	for _, s := range withParents(e) {
 		if skipSpelling && isSpellingSense(s) {
 			continue
 		}
@@ -190,6 +197,53 @@ func (lx *lexicon) englishSenses(e kEntry, skipSpelling bool) []sense {
 			g = labelled(g, v, enLabels, labelNames)
 		}
 		out = append(out, sense{g, v})
+	}
+	return out
+}
+
+// withParents is an English page's senses with the parent senses wiktextract leaves out: it writes only the leaves of
+// a sense with sub-senses, the parent's gloss first in their glosses (médico: "doctor, physician" › "consulting room,
+// clinic"), so the word's main meaning would be lost. A parent with no sense of its own comes before its first
+// sub-sense, with its own raw gloss (its labels) and the tags all its sub-senses share; a list heading's colon goes
+// ("grape:"). A proper name's parents are list headings ("a number of places in Australia:"), and a parent that points
+// at another word is no meaning: both are left out.
+func withParents(e kEntry) []kSense {
+	if e.Pos == "name" {
+		return e.Senses
+	}
+	path := func(gs []string) string { return strings.Join(gs, "\x00") }
+	own := map[string]bool{}
+	for _, s := range e.Senses {
+		own[path(s.Glosses)] = true
+	}
+	var out []kSense
+	for _, s := range e.Senses {
+		for i := 0; i < len(s.Glosses)-1; i++ {
+			p := path(s.Glosses[:i+1])
+			g := strings.TrimSpace(s.Glosses[i])
+			if own[p] || g == "" || strings.Contains(g, "\n") {
+				continue
+			}
+			own[p] = true
+			raw := g
+			if len(s.RawGlosses) == len(s.Glosses) {
+				raw = strings.TrimSpace(s.RawGlosses[i])
+			}
+			var tags []string
+			for _, t := range s.Tags {
+				if !slices.ContainsFunc(e.Senses, func(x kSense) bool {
+					return len(x.Glosses) > i+1 && path(x.Glosses[:i+1]) == p && !slices.Contains(x.Tags, t)
+				}) {
+					tags = append(tags, t)
+				}
+			}
+			ps := kSense{Glosses: []string{strings.TrimSuffix(g, ":")}, RawGlosses: []string{strings.TrimSpace(strings.TrimSuffix(raw, ":"))}, Tags: tags}
+			if pointsElsewhere(ps) || slices.Contains(tags, "form-of") || slices.Contains(tags, "alt-of") {
+				continue
+			}
+			out = append(out, ps)
+		}
+		out = append(out, s)
 	}
 	return out
 }
@@ -275,15 +329,12 @@ func (lx *lexicon) finish() {
 			if l.fromGerman {
 				// German Wiktionary's own forms table (Singular, Plural) gives the plural.
 				g := nominalGrammar(l.pos, l.entry, l.de, &lx.st.tables)
-				lx.overrideGrammar(l, &g)
 				l.attrs = map[string]string{"grammar": encodeGrammar(g)}
 				lx.st.tables.grammars++
 			}
 			continue
 		}
-		g := nominalGrammar(l.pos, l.entry, l.en, &lx.st.tables)
-		lx.overrideGrammar(l, &g)
-		l.attrs = map[string]string{"grammar": encodeGrammar(g)}
+		l.attrs = map[string]string{"grammar": encodeGrammar(nominalGrammar(l.pos, l.entry, l.en, &lx.st.tables))}
 		lx.st.tables.grammars++
 		switch l.pos {
 		case "verb":
@@ -294,16 +345,6 @@ func (lx *lexicon) finish() {
 			if c := comparison(l.entry.Forms, &lx.st.tables); c != "" {
 				l.attrs["comparison"] = c
 			}
-		}
-	}
-}
-
-// overrideGrammar applies the grammar-overrides.tsv line that names the word, if one does (#748).
-func (lx *lexicon) overrideGrammar(l *lemma, g *grammar) {
-	for _, o := range lx.grammarOverrides {
-		if o.apply(l.word, l.pos, g) {
-			lx.st.grammarOverrides++
-			return
 		}
 	}
 }
@@ -405,15 +446,21 @@ func (lx *lexicon) addGerman(e kEntry) {
 		target = cands[0]
 	default:
 		target = cands[0]
+		guessed := true
 		for _, s := range e.Sounds {
 			ipa := bareIPA(s.IPA)
 			if c := slices.IndexFunc(cands, func(l *lemma) bool {
 				return slices.ContainsFunc(l.ipa, func(x string) bool { return bareIPA(x) == ipa })
 			}); ipa != "" && c >= 0 {
 				target = cands[c]
+				guessed = false
 				lx.st.deByIPA++
 				break
 			}
+		}
+		if guessed && target.spelling == "" {
+			// The fill's German tables may tell the homographs apart (fill.go, rejoin).
+			lx.deGuesses = append(lx.deGuesses, deGuess{word: e.Word, pos: pos, target: target, senses: senses})
 		}
 	}
 	if target != nil && target.spelling != "" {

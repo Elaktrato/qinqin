@@ -3,7 +3,8 @@
 //
 //	go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir>
 //	    [--enwikt-url <url>] [--dewikt-url <url>] [--overrides tools/portuguesepacks/variety-overrides.tsv] [--sample 300]
-//	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--grammar-overrides <tsv>]
+//	    [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>]
+//	    [--gloss-overrides <tsv>] [--ipa-overrides <tsv>] [--grammar-overrides <tsv>]
 //
 // build reads kaikki.org's extracts (wiktextract JSONL, plain or .gz) of English Wiktionary's and German Wiktionary's
 // Portuguese entries and writes into <dir>:
@@ -38,9 +39,16 @@
 // clitic-rules writes the clitic rule table of the pt-lemma pack (#741, clitics.go): the rules that lead chama-se,
 // fazê-lo and dar-lhe-ei back to their verb form.
 //
-// The teacher review's fixes are read from variety-overrides.tsv (REVIEW.md); the extracts are never edited. The
-// upstream servers are not reachable from every sandbox: the portuguese-packs workflow downloads the extracts, records
-// their size, SHA-256 and kaikki.org's licence text, and runs build (docs/wiki/Data-and-licences.md).
+//	go run ./tools/portuguesepacks decks --out ../plugins/data/pt-decks/decks.json [--words <build>/pt-words]
+//
+// decks (P17, #750, decks.go) writes the decks.json of pt-decks, the eight theme decks, from the reviewed
+// theme-decks.json; with --words it checks that every key is a word of that pt-words build and that Brazilian words
+// appear only in the Portugal and Brazil deck.
+//
+// The teacher review's fixes are read from variety-overrides.tsv, gloss-overrides.tsv, ipa-overrides.tsv and grammar-overrides.tsv
+// (REVIEW.md); the extracts are never edited. The upstream servers are not reachable from every sandbox: the
+// portuguese-packs workflow downloads the extracts, records their size, SHA-256 and kaikki.org's licence text, and
+// runs build (docs/wiki/Data-and-licences.md).
 package main
 
 import (
@@ -59,9 +67,10 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--grammar-overrides <tsv>]
+  go run ./tools/portuguesepacks build --enwikt <extract> --dewikt <extract> --version <version> --out <dir> [--enwikt-url <url>] [--dewikt-url <url>] [--overrides <tsv>] [--sample N] [--dewikt-de <extract>] [--enwikt-en <extract>] [--dewikt-de-url <url>] [--enwikt-en-url <url>] [--fill-checks <tsv>] [--gloss-overrides <tsv>] [--ipa-overrides <tsv>] [--grammar-overrides <tsv>]
   go run ./tools/portuguesepacks coverage --packs <dir> [--filled <tsv>] [--top N] [--out <dir>]
-  go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]`
+  go run ./tools/portuguesepacks clitic-rules [--out <rules.json>]
+  go run ./tools/portuguesepacks decks --out <decks.json> [--words <pt-words dir>]`
 
 func run(args []string, out io.Writer) error {
 	if len(args) == 0 {
@@ -72,6 +81,8 @@ func run(args []string, out io.Writer) error {
 	case "build":
 	case "coverage":
 		return runCoverage(rest, out)
+	case "decks":
+		return runDecks(rest, out)
 	case "clitic-rules":
 		fs := flag.NewFlagSet(cmd, flag.ContinueOnError)
 		fs.SetOutput(out)
@@ -102,7 +113,8 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.enENURL, "enwikt-en-url", "https://kaikki.org/dictionary/English/", "where the English entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.fillChecks, "fill-checks", "tools/portuguesepacks/fill-checks.tsv", "the teacher review's check words for the fill (#742)")
 	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/portuguesepacks/gloss-overrides.tsv", "the teacher review's register labels and region warnings (#799)")
-	fs.StringVar(&c.grammarOverrides, "grammar-overrides", "tools/portuguesepacks/grammar-overrides.tsv", "the teacher review's genders and plural-only nouns (#748)")
+	fs.StringVar(&c.ipaOverrides, "ipa-overrides", "tools/portuguesepacks/ipa-overrides.tsv", "the teacher review's IPA of Portugal where Wiktionary's is not (#750)")
+	fs.StringVar(&c.grammarOverrides, "grammar-overrides", "tools/portuguesepacks/grammar-overrides.tsv", "the teacher review's genders and plurals of Portugal where Wiktionary's are not (#860)")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err

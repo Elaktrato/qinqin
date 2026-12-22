@@ -19,10 +19,11 @@ func TestStoryContract(t *testing.T) {
 	var fx struct {
 		Limits map[string]int `json:"limits"`
 		Uses   []struct {
-			Name  string   `json:"name"`
-			Words []string `json:"words"`
-			Text  string   `json:"text"`
-			Used  []struct {
+			Name     string   `json:"name"`
+			Language string   `json:"language"`
+			Words    []string `json:"words"`
+			Text     string   `json:"text"`
+			Used     []struct {
 				Word string `json:"word"`
 				Form string `json:"form"`
 			} `json:"used"`
@@ -51,7 +52,7 @@ func TestStoryContract(t *testing.T) {
 		for _, u := range c.Used {
 			used = append(used, ai.StoryUse{Word: u.Word, Form: u.Form})
 		}
-		in, out := Uses(c.Words, c.Text, used)
+		in, out := Uses(c.Language, c.Words, c.Text, used)
 		if !slices.Equal(in, c.In) || !slices.Equal(out, c.Out) {
 			t.Errorf("%s: in %q out %q, want %q %q", c.Name, in, out, c.In, c.Out)
 		}

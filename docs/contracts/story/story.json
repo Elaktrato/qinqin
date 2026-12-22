@@ -136,6 +136,16 @@
 			],
 			"in": ["行く", "comer"],
 			"out": []
+		},
+		{
+			"name": "Russian: stress marks and ё folded",
+			"note": "In a language whose profile folds them (lang.FoldPlain, #728) text, words and forms are compared without stress marks and with ё as е: the story's Еще is the card's ещё, and ру́чку starts with ручка's stem. Without a language nothing is folded.",
+			"language": "ru",
+			"words": ["ещё", "ручка", "дом"],
+			"text": "Еще одна ру́чку взяла.",
+			"used": [{ "word": "ручка (ру́чка)", "form": "ру́чку" }],
+			"in": ["ещё", "ручка"],
+			"out": ["дом"]
 		}
 	]
 }

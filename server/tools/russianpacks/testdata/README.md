@@ -34,6 +34,16 @@ name, a finite verb without its infinitive, an abbreviation with dots, a link ty
 not), and `by-sa-3.0.txt` for the legal code. `golden-forms/` is what `forms` writes for the sample (with the Wiktionary extracts' `ru-words-wiktionary`) and that file
 (`forms.tsv` uncompressed; `go test ./tools/russianpacks -run FormsGolden -update` rewrites it).
 
+`pymorphy/` is the same thirteen-lemma dictionary (`sample.tar.gz`, and `other.tar.gz` with a README that states no
+CC BY-SA) and `joined.opcorpora.xml` (hand-made: surnames, aspect partners, a participle and its short form, a
+superlative and a substantive's genders, linked by the types pymorphy joins) as `joined.tar.gz`, each compiled by
+pymorphy3 2.0.6's own compiler (`pymorphy3.opencorpora_dict.compile.convert_to_pymorphy2`, compile options as in the
+real package's meta.json) and packed in `pymorphy3-dicts-ru`'s archive layout with only the files `forms` reads and a
+hand-written stand-in README (`readme-by-sa.rst`, `readme-other.rst`). To rebuild one after changing its XML: compile
+it into a folder, copy `meta.json`, `words.dawg`, `paradigms.array`, `suffixes.json` and
+`gramtab-opencorpora-int.json` into `pymorphy3-dicts-ru-test/pymorphy3_dicts_ru/data/`, the README to
+`pymorphy3-dicts-ru-test/README.rst`, and tar and gzip that folder.
+
 `frequency/` is the frequency command's fixture: `ru_list.txt`, a hand-made twenty-line list in FrequencyWords' format
 (lower-case form, a space, a count; no upstream text) whose forms are the sample's words and table forms (люди for
 человек, лет for год, еще and идет written with е for ё, a homograph form замок, a name, junk and two malformed

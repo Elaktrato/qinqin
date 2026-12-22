@@ -300,6 +300,9 @@ export interface ApiAnswers {
 		path: string;
 	};
 	'DELETE /api/admin/invites/{id}': void;
+	'GET /api/admin/language-packs': LanguagePacksAnswer;
+	'DELETE /api/admin/language-packs/{code}': LanguagePacksAnswer;
+	'POST /api/admin/language-packs/{code}': LanguagePacksAnswer;
 	'POST /api/admin/languages': LanguageInfo;
 	'GET /api/admin/languages/usage': UsageJSON[];
 	'DELETE /api/admin/languages/{code}': void;
@@ -1574,6 +1577,10 @@ export interface ApiBodies {
 		expiresInDays: unknown;
 		note: string;
 		groupId: number | null;
+	};
+	'DELETE /api/admin/language-packs/{code}': AdminProof;
+	'POST /api/admin/language-packs/{code}': {
+		meanings: string[];
 	};
 	'POST /api/admin/languages': {
 		code: string;
@@ -2860,6 +2867,13 @@ export interface BulkScopeBody {
 	all: boolean;
 	userIds: number[];
 	groupId: number;
+}
+
+export interface BundledMeaning {
+	code: string;
+	packs: number;
+	installed: number;
+	bytes: number;
 }
 
 export interface Cat {
@@ -4333,6 +4347,29 @@ export interface LanguageInfo {
 	kind: string;
 }
 
+export interface LanguageJob {
+	language: string;
+	kind: string;
+	done: number;
+	total: number;
+}
+
+export interface LanguagePackRow {
+	code: string;
+	packs: number;
+	installed: number;
+	bytes: number;
+	meanings: BundledMeaning[];
+	workspaces: number;
+	cards: number;
+}
+
+export interface LanguagePacksAnswer {
+	languages: LanguagePackRow[];
+	running: LanguageJob | null;
+	failed: string;
+}
+
 export interface LastRequest {
 	requestId: string;
 	dropped: number;
@@ -4964,6 +5001,8 @@ export interface PackInfo {
 	license: string;
 	attribution: string;
 	notice: string;
+	glossLanguage: string;
+	translationOf?: string;
 	levels: GrammarLevel[];
 	lessons?: LessonSummary[];
 }
@@ -6615,6 +6654,7 @@ export interface WordLesson {
 	lesson: string;
 	title: string;
 	level: string;
+	glossLanguage: string;
 }
 
 export interface WordNote {

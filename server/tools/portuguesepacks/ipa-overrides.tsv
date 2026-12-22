@@ -1,0 +1,13 @@
+# The IPA of Portugal of words whose English Wiktionary transcription is not Portugal's or opens with a fast-speech
+# form (#750, the ready-made decks' review), read by `portuguesepacks build` (--ipa-overrides); the extracts are never
+# edited. One line per word and part of speech: the word, its part of speech as the packs write it, the transcriptions
+# in order ("; " between two, each in /…/ or […]; they replace every transcription of the entry) and the reason. A line
+# that finds no entry is listed in REPORT.md. Reviewed by agents acting as native European Portuguese teachers
+# (REVIEW.md "The decks' word data"), not yet by a person.
+word	pos	ipa	reason
+dezassete	numeral	/dɨ.zɐˈsɛ.tɨ/; [d͡zɐˈsɛ.tɨ]	Wiktionary's first Portugal transcription [d͡zɐˈsɛt] is a fast-speech form with the final vowel dropped; the careful form first, as dezoito /dɨˈzɔj.tu/
+dezassete	noun	/dɨ.zɐˈsɛ.tɨ/; [d͡zɐˈsɛ.tɨ]	as dezassete numeral
+camião	noun	/kɐˈmjɐ̃w̃/	Wiktionary writes /kaˈmjɐ̃w̃/ for Portugal: the unstressed a before the stress is [ɐ] in Portugal (caminho /kɐˈmi.ɲu/)
+amanhã	adverb	/ɐ.mɐˈɲɐ̃/	Wiktionary writes /a.mɐˈɲɐ̃/ for Portugal: the unstressed initial a is [ɐ] in Portugal (amanhecer /ɐ.mɐ.ɲɨˈseɾ/)
+amanhã	noun	/ɐ.mɐˈɲɐ̃/	as amanhã adverb
+equipa	noun	/iˈki.pɐ/	Wiktionary's first Portugal transcription /eˈki.pɐ/ is the Brazilian one; the unstressed initial e is [i] in Portugal (Wiktionary's second transcription)

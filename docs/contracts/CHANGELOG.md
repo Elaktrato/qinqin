@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## Portuguese Starter mode: the noun with its article (contract 251)
+## Portuguese Starter mode: the noun with its article (contract 256)
 
 - **Starter stages for Portuguese** (`starter/stages.json`, #748): the profile `pt` with Russian's thresholds `[0, 2, 4]`
   and stages (the picture and the word, then the word with the picture as a hint, then the normal card). Its reading
@@ -13,7 +13,71 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   a plural-only noun; a noun of common gender or with no gender, and every other word, stay bare); IPA is never on a
   front. `starterProfile` gives `pt` for a Portuguese workspace, so the Starter offer, the Settings section and the
   Starter deck `d-starter-pt` appear there. Three Portuguese histories.
-- `GET /api/starter-sets` lists the new set `starter-pt` (152 words named by `pt-words` key); its answers are unchanged.
+- `GET /api/starter-sets` lists the new set `starter-pt` (151 words named by `pt-words` key); its answers are unchanged.
+
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
+
+- **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
+  `verb-forms` (a Portuguese verb's form for a tense and person, item `<entryId>:<tense>:<person>`, tense `present`,
+  `preterite` or `imperfect`, person `1s`, `2s`, `3s`, `1p` or `3p`); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the form picked).
+- **`grammarDrills` of Portuguese** (`languages/profiles.json`): `genders`, `plurals` and `verb-forms`. The `genders`
+  drill asks a Portuguese noun by its article; `given` is the gender picked, `m` or `f`.
+
+## One language at a time on the Packs page (contract 254)
+
+- **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
+  `auth/permissions.json`): each study language the bundled packs offer with its packs with English meanings
+  (`packs`, `installed`, `bytes`), its dictionaries in other meaning languages (`meanings`), and every user's
+  `workspaces` and live `cards` in it (numbers only); `running` is the job under way (`{language, kind, done, total}`,
+  kind `install` or `remove`, or `setup` with no language while the first-start seed runs; progress in packs; null:
+  none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the background, the
+  language's bundled packs that are not installed in their bundled version (202; `404 not_found` for a language not
+  offered, `400` for a meaning language it does not offer, `409 seed_running` while a job, the first-start seed or the
+  update's reseed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
+  (`auth/admin-reauth.json`) and uninstalls the installed bundled packs of that language alone (`404` when none is,
+  `409 seed_running` as above; each audited `pack_uninstalled`); learners' workspaces, cards and progress stay. Both
+  record the server's language choice from what is installed (an install leaves a stored or default "every pack" as
+  it is), which a plain `qinqin seed` follows unless `QINQIN_SEED_LANGUAGES` is set.
+
+## Portuguese theme decks (contract 253)
+
+- **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format
+  of `deck-packs/`, each word a `pt-words` entry key (`<word>|<part of speech>[|n]`) with its `form` and no `reading`
+  (the IPA comes from the dictionary). No change to the routes or the format; a client shows them as it shows
+  `ru-decks`.
+
+## Russian in the Reader, translation exercises and stories (contract 252)
+
+- **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole
+  words through the form index (`ru-forms`): word counts, word states, the Words tab, the Library and the upload
+  language; the translation exercises are offered. A client loads word states and coverage in every language whose
+  profile has `wordCounts` (German's Words tab too), not only Chinese and Japanese.
+- **`reader/coverage.json`** gains a Russian case: a combining mark after a word character continues its unmatched
+  run (кни́ги is one), and the Words list shows no reading written in the word (it spells the form, not the lemma).
+- **`translation/translation.json`** gains a Russian `translations` case: in a language whose reading is written in
+  the word the server drops the model's stress marks from translations and corrections (`journal/README.md`,
+  "Annotation"; a correction that only adds them is `noChange`), and the client draws stress from the dictionaries.
+- **`story/story.json`**: a `uses` case may name its `language`; Russian compares text, words and forms without stress
+  marks and with ё as е, and a story's paragraphs and title lose the model's stress marks.
+- The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
+  partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
+  letters Cyrillic) is refused as in the wrong script.
+
+## Grammar explanation language per workspace (contract 251)
+
+- **Grammar packs name their explanation language and the pack they translate** (`packages/` manifest, #766):
+  `glossLanguage` (now also for `grammar` packs; `en` when absent) and `translationOf` (grammar only: the pack whose
+  lessons this one explains under the same ids). `GET /api/grammar` and a lesson's `pack` carry `glossLanguage` always
+  and `translationOf` when set (migration 145 adds both columns to `grammar_packs`).
+- **One pack per group, one point per lesson** (`grammar/explanation.json`, new): a workspace sees, of a pack and its
+  translations, the one in its explanation language, and a run of a translation's lesson is recorded under the
+  source's point (`ru-grammar:<lessonId>`), so switching keeps the progress and the reviews.
+- **A new workspace-settings key `grammarLanguage`** (`settings/workspace-settings.json`): the chosen explanation
+  language; without it the meaning language, else the interface language.
+- **The entry answer's `grammar` links carry `glossLanguage`, and `point` is the source's** (`dictionary/entry.json`,
+  `grammar/README.md` "Key words"); a client links one lesson per point.
 
 ## Explicit words per gloss language and per dictionary (contract 250)
 

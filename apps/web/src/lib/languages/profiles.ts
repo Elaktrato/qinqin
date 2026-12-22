@@ -24,7 +24,7 @@ export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
  */
 export type GenderAid = 'article' | 'grammar' | '';
 /** A grammar drill a profile can name (#722). */
-export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings';
+export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings' | 'plurals' | 'verb-forms';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -49,7 +49,10 @@ export interface LanguageProfile {
 	folding: readonly Folding[];
 	/** The gender aids' source: gender colours, the articles drill, the article on a reverse card (#709). */
 	genderAid: GenderAid;
-	/** The Reader reads whole words (dictionary segmentation or a shipped lemmatizer table): word counts, uploads. */
+	/**
+	 * The Reader reads whole words (dictionary segmentation, a shipped lemmatizer table, or a form index pack: Russian's
+	 * ru-forms, #728): word counts, word states, uploads.
+	 */
 	wordCounts: boolean;
 	/** The translation exercises' AI review is written for the language. */
 	translation: boolean;
@@ -58,7 +61,8 @@ export interface LanguageProfile {
 	/**
 	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
 	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
-	 * sentence), Russian's. Portuguese has a gender aid (#745) but none of these; its o/a drill is P9's.
+	 * sentence), Russian's; `genders` (by the article o or a), `plurals` (a noun's plural in -ão, -l or -m) and
+	 * `verb-forms` (a verb's form for a person and tense), Portuguese's (#746).
 	 */
 	grammarDrills: readonly GrammarDrill[];
 	/**
@@ -252,8 +256,8 @@ export const PROFILES: readonly LanguageProfile[] = [
 		writingSystems: ['cyrillic'],
 		folding: ['stress', 'yo'],
 		genderAid: 'grammar',
-		wordCounts: false,
-		translation: false,
+		wordCounts: true,
+		translation: true,
 		compounds: true,
 		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
@@ -277,7 +281,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: false,
-		grammarDrills: [],
+		grammarDrills: ['genders', 'plurals', 'verb-forms'],
 		clitics: PT_CLITICS,
 		ipa: true
 	},
