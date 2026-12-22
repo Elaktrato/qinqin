@@ -770,6 +770,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
   more than 128 deep. A text, PDF or subtitle file over 500,000 paragraphs or 2,000 chapters is refused as soon as it
   passes them. Real books, pages and feeds stay far below these.
+- **Problem-report reader keys.** Making a reader key asks for your password (or passkey) like other administrator
+  actions. Signing everyone out also revokes every reader key, and a key stops working once the administrator who
+  made it is no longer an administrator.
+- **Older spellings in the Reader** are looked up only in the dictionaries you can see.
 
 - **Hardening from the threat model:**
   - *Android:* moving to a new phone no longer copies the app's data, the saved server and the signed-in session

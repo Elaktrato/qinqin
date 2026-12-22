@@ -2292,7 +2292,7 @@ Uses [ReaderKeyInfo](API-Types#readerkeyinfo).
 
 ### POST /api/admin/problem-reports/keys
 
-Serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is in this answer only.
+Serves POST /api/admin/problem-reports/keys {name, ...proof}: 201 {key, info}; the key is in this answer only. A key outlives sessions, so the acting administrator re-authenticates (admin-reauth.json).
 
 Who: Administrator · Token: — · Owner: any (admin)
 
@@ -2301,6 +2301,10 @@ Body:
 ```ts
 {
 	name?: string;
+	currentPassword?: string;
+	code?: string;
+	passkeyConfirmation?: string;
+	providerConfirmation?: string;
 }
 ```
 

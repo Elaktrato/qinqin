@@ -1,12 +1,16 @@
 package api
 
 import (
+	"context"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
 	"os"
 	"strings"
 	"testing"
+
+	"qinqin/internal/auth"
+	"qinqin/internal/problemreports"
 )
 
 type problemReportFixture struct {
@@ -150,7 +154,10 @@ func TestProblemReportsContract(t *testing.T) {
 // addresses replaced, marks one filed with its issue, and stops working once revoked; a wrong key is 401
 // reader_key_invalid and no session or access token opens the reader routes.
 func TestProblemReportsInboxAndReaderKeys(t *testing.T) {
-	_, h, a, _ := newGateServer(t)
+	_, h, a, sqlDB := newGateServer(t)
+	if _, err := sqlDB.Exec(`UPDATE users SET hash = ? WHERE username = 'gate-admin'`, auth.Hash("gate-admin-password")); err != nil {
+		t.Fatal(err)
+	}
 	body := `{"kind":"bug","summary":"Mail me at someone@example.org","details":"It broke.","diagnostics":null}`
 	w := problemReportCall(t, h, http.MethodPost, "/api/problem-reports", a.user, body)
 	if w.Code != http.StatusCreated {
@@ -180,7 +187,12 @@ func TestProblemReportsInboxAndReaderKeys(t *testing.T) {
 		t.Errorf("export: %d %q\n%s", w.Code, w.Header().Get("Content-Type"), w.Body)
 	}
 
-	w = problemReportCall(t, h, http.MethodPost, "/api/admin/problem-reports/keys", a.admin, `{"name":"my AI"}`)
+	// A key outlives sessions: making one re-authenticates the administrator.
+	if w := problemReportCall(t, h, http.MethodPost, "/api/admin/problem-reports/keys", a.admin, `{"name":"my AI"}`); w.Code != http.StatusUnprocessableEntity ||
+		!strings.Contains(w.Body.String(), "password_required") {
+		t.Fatalf("a key without the password: %d %s", w.Code, w.Body)
+	}
+	w = problemReportCall(t, h, http.MethodPost, "/api/admin/problem-reports/keys", a.admin, `{"name":"my AI","currentPassword":"gate-admin-password"}`)
 	if w.Code != http.StatusCreated {
 		t.Fatalf("make a key: %d %s", w.Code, w.Body)
 	}
@@ -234,5 +246,27 @@ func TestProblemReportsInboxAndReaderKeys(t *testing.T) {
 	}
 	if w := problemReportCall(t, h, http.MethodDelete, path, a.admin, ""); w.Code != http.StatusNotFound {
 		t.Errorf("delete again: %d %s", w.Code, w.Body)
+	}
+}
+
+// Signing everyone out ends the reader keys too, like the access tokens.
+func TestSignOutEveryoneEndsReaderKeys(t *testing.T) {
+	_, h, _, sqlDB := newGateServer(t)
+	var adminID int64
+	if err := sqlDB.QueryRow(`SELECT id FROM users WHERE username = 'gate-admin'`).Scan(&adminID); err != nil {
+		t.Fatal(err)
+	}
+	key, _, err := (&problemreports.Store{DB: sqlDB}).CreateKey(context.Background(), adminID, "my AI")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if w := problemReportCall(t, h, http.MethodGet, "/api/problem-reports/reader", key, ""); w.Code != http.StatusOK {
+		t.Fatalf("before: %d %s", w.Code, w.Body)
+	}
+	if _, err := auth.RevokeAllExcept(context.Background(), sqlDB, adminID, 0); err != nil {
+		t.Fatal(err)
+	}
+	if w := problemReportCall(t, h, http.MethodGet, "/api/problem-reports/reader", key, ""); w.Code != http.StatusUnauthorized {
+		t.Errorf("after signing everyone out: %d %s", w.Code, w.Body)
 	}
 }

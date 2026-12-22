@@ -106,6 +106,9 @@ func TestIssueAddressMustBeHTTPS(t *testing.T) {
 func TestReaderKeys(t *testing.T) {
 	s, ann := newStore(t)
 	ctx := context.Background()
+	if _, err := s.DB.Exec(`UPDATE users SET admin = 1 WHERE id = ?`, ann); err != nil {
+		t.Fatal(err)
+	}
 	key, info, err := s.CreateKey(ctx, ann, "my AI")
 	if err != nil || !IsKeyShaped(key) || !strings.HasPrefix(key[len(KeyPrefix):], info.Hint) {
 		t.Fatalf("key %q %+v %v", key, info, err)
@@ -182,5 +185,35 @@ func TestOversizedDiagnosticsDropOldestErrors(t *testing.T) {
 	}
 	if last := kept[len(kept)-1].Message; !strings.HasSuffix(last, "j") {
 		t.Errorf("the newest error was dropped: last kept ends %q", last[len(last)-3:])
+	}
+}
+
+// A reader key works only while the administrator who made it still is one.
+func TestReaderKeyEndsWithItsMakersAdminRole(t *testing.T) {
+	ctx := context.Background()
+	for name, change := range map[string]string{
+		"demoted":  `UPDATE users SET admin = 0 WHERE id = ?`,
+		"disabled": `UPDATE users SET disabled_at = 't' WHERE id = ?`,
+		"deleted":  `DELETE FROM users WHERE id = ?`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			s, ann := newStore(t)
+			if _, err := s.DB.Exec(`UPDATE users SET admin = 1 WHERE id = ?`, ann); err != nil {
+				t.Fatal(err)
+			}
+			key, _, err := s.CreateKey(ctx, ann, "my AI")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.Authenticate(ctx, key); err != nil {
+				t.Fatalf("before: %v", err)
+			}
+			if _, err := s.DB.Exec(change, ann); err != nil {
+				t.Fatal(err)
+			}
+			if _, err := s.Authenticate(ctx, key); !errors.Is(err, ErrNotFound) {
+				t.Errorf("after the maker was %s: %v, want ErrNotFound", name, err)
+			}
+		})
 	}
 }

@@ -23928,7 +23928,7 @@
 				"x-qinqin-owner": "admin"
 			},
 			"post": {
-				"description": "Serves POST /api/admin/problem-reports/keys {name}: 201 {key, info}; the key is in this answer only.",
+				"description": "Serves POST /api/admin/problem-reports/keys {name, ...proof}: 201 {key, info}; the key is in this answer only. A key outlives sessions, so the acting administrator re-authenticates (admin-reauth.json).",
 				"operationId": "post_api_admin_problem_reports_keys",
 				"requestBody": {
 					"content": {
@@ -23936,6 +23936,18 @@
 							"schema": {
 								"properties": {
 									"name": {
+										"type": "string"
+									},
+									"currentPassword": {
+										"type": "string"
+									},
+									"code": {
+										"type": "string"
+									},
+									"passkeyConfirmation": {
+										"type": "string"
+									},
+									"providerConfirmation": {
 										"type": "string"
 									}
 								},

@@ -50,7 +50,7 @@ tile shows the count of new ones (`queues.newProblemReports` of the dashboard).
 | `DELETE /api/admin/problem-reports/{id}` | admin | 204 |
 | `GET /api/admin/problem-reports/export` | admin | the page (default limit 500) as one Markdown file, a download: no reporter, email addresses as `<email>`; everything people wrote is inert (the summary with Markdown and HTML characters backslash-escaped, the details and the note in fenced code blocks longer than any backtick run in them, error messages in code spans) |
 | `GET /api/admin/problem-reports/keys` | admin | `{keys: [{id, name, hint, createdAt, lastUsedAt}]}`, never a key |
-| `POST /api/admin/problem-reports/keys` | admin | `{name}` (1 to 60 characters): 201 `{key, info}`; the key is in this answer only. At most 5 keys (409 `problem_report_limit`) |
+| `POST /api/admin/problem-reports/keys` | admin | `{name}` (1 to 60 characters) and the administrator's re-authentication (`auth/admin-reauth.json`, contract 259): 201 `{key, info}`; the key is in this answer only. At most 5 keys (409 `problem_report_limit`) |
 | `DELETE /api/admin/problem-reports/keys/{id}` | admin | 204; the key stops working at once |
 | `GET /api/problem-reports/reader` | a reader key | `{reports: [report]}` with the inbox's query; never the reporter; email addresses in `summary`, `details` and `note` as `<email>` |
 | `PATCH /api/problem-reports/reader/{id}` | a reader key | as the admin's PATCH; 200 `{report}` in the reader's view |
@@ -67,6 +67,11 @@ wrong or revoked key is 401 `reader_key_invalid` with `WWW-Authenticate: Bearer 
 spend the sign-in budget of the client address (429 `rate_limited`); a good key gives its token back. Every accepted
 request records the key's last use (`lastUsedAt`), during maintenance too. Personal access
 tokens have no admin scope on purpose; a reader key reaches these two routes only.
+
+A key outlives sessions, so it ends with them where an administrator ends everything: signing everyone out (the
+two-step switch's **Sign everyone else out now**) deletes every reader key with the access tokens, and a key stops
+working (401 `reader_key_invalid`) once the administrator who made it is no longer an active administrator (demoted,
+disabled or deleted). Making a key re-authenticates the administrator (contract 259).
 
 ## Audit and accounts
 

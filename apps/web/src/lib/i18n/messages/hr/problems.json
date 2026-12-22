@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "Kopiraj primjer",
 	"problems.keys.copyKey": "Kopiraj ključ",
 	"problems.keys.create": "Izradi ključ",
+	"problems.keys.createConfirm": "Izraditi ključ za čitanje „{name}”?",
 	"problems.keys.createError": "Ključ nije moguće izraditi.",
 	"problems.keys.example": "Primjer zahtjeva",
 	"problems.keys.full": "Broj ključeva: {max}, najviše što poslužitelj čuva. Opozovi jedan da izradiš novi.",

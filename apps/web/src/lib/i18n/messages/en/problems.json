@@ -55,6 +55,7 @@
 	"problems.keys.copyExample": "Copy the example",
 	"problems.keys.copyKey": "Copy the key",
 	"problems.keys.create": "Make a key",
+	"problems.keys.createConfirm": "Make the reader key “{name}”?",
 	"problems.keys.createError": "The key could not be made.",
 	"problems.keys.example": "Example request",
 	"problems.keys.full": "There are {max} keys, the most a server keeps. Revoke one to make another.",
