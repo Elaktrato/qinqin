@@ -4,26 +4,23 @@ autocarro	autocarro|noun	noun	PT		[ˌaw.tuˈka.ʁu]	(Portugal) bus	(Portugal) Bu
 ônibus	ônibus|noun	noun	BR			(Brazil) bus	(Brasilien) Bus
 equipa	equipa|noun	noun	PT		[iˈki.pɐ]	(Portugal) team	(Portugal) Mannschaft
 time	time|noun	noun	BR			(Brazil) team	(Brasilien) Mannschaft
-trem	trem|noun	noun	BR			(Brazil) train	(Brasilien) Zug (Eisenbahn)
 pequeno-almoço	pequeno-almoço|noun	noun	PT		[pɨˌke.nu.aɫˈmo.su]	(Portugal) breakfast	(Portugal) Frühstück
 telemóvel	telemóvel|noun	noun	PT		[tɨ.lɨˈmɔ.vɛɫ]	(Portugal) mobile phone; cell phone	(Portugal) Handy
 celular	celular|noun	noun	BR			(Brazil) mobile phone; cell phone	(Brasilien) Handy
 bica	bica|noun	noun	PT			(Portugal) espresso	(Portugal, Lissabon) kleiner, starker Kaffee; Espresso
+trem	trem|noun	noun	BR			(Brazil) train	
 planejar	planejar|verb	verb	BR			(transitive) to plan	
 planear	planear|verb	verb	PT			(transitive) to plan	
 tar	tar|verb	verb	PT			(chiefly Portugal) clipping of estar	
 bãim	bãim|adverb	adverb	PT			eye dialect spelling of bem, representing Portugal Portuguese	
 tlmv	tlmv|noun	noun	PT			(Portugal, Internet slang) abbreviation of telemóvel	
 oitubro	oitubro|noun	noun	PT			(Portugal, dialectal) alternative form of outubro	
-Madri	Madri|name	name	BR			Madrid (the capital city of Spain)	
-Madrid	Madrid|name	name	PT			Madrid (the capital city of Spain)	
 Madride	Madride|name	name	PT			(Portugal, uncommon) alternative form of Madrid	
 PM	PM|noun	noun	BR			(Brazil) initialism of polícia militar	
 até	até|interjection	interjection	BR			(Brazil, informal) short for any farewell containing até (até logo, até já): see you	
 terrar	terrar|verb	verb	PT			(Portugal) alternative form of aterrar (“to fill or cover with earth”)	
 brócolis	brócolis|noun	noun	BR			(Brazil) broccoli	
 brócolos	brócolos|noun	noun	PT			broccoli	
-friolento	friolento|adjective	adjective	PT			(Portugal) alternative form of friorento	
 auga	auga|noun	noun	PT			(Northern Portugal) archaic form of água	
 guri	guri|noun	noun	BR			(South Brazil) kid, boy	
 bagual	bagual|adjective	adjective	BR			(Rio Grande do Sul) untamed (of a horse)	
@@ -44,8 +41,10 @@ conosco	conosco|adverb	adverb	BR	connosco
 oxigênio	oxigênio|noun	noun	BR	oxigénio			
 acto	acto|noun	noun	pre1990	ato			
 theatro	theatro|noun	noun	pre1990	teatro			
+Madri	Madri|name	name	BR	Madrid			
 bidê	bidê|noun	noun	BR	bidé			
 dahi	dahi|contraction	contraction	pre1990	do			
+friolento	friolento|adjective	adjective		friorento			
 aspecto	aspecto|noun	noun	BR	aspeto			
 Mecca	Mecca|name	name	pre1990	Meca			
 traquéia	traquéia|noun	noun	pre1990	traqueia			
@@ -120,12 +119,14 @@ teatro	teatro|noun	noun				theatre
 estar	estar|verb	verb			[ɨʃ.ˈtaɾ]	to be (in a place or a state)	
 bem	bem|adverb	adverb				well	
 outubro	outubro|noun	noun				October	
+Madrid	Madrid|name	name				Madrid (the capital city of Spain)	
 SE	SE|name	name				abbreviation of Sergipe: a state of Brazil	
 ao	ao|contraction	contraction				contraction of a (“to”) + o m sg (“the”)	
 friorento	friorento|adjective	adjective				easily feeling the cold (of a person)	
 aspeto	aspeto|noun	noun				aspect; look	
 traqueia	traqueia|noun	noun				windpipe	
 nós	nós|pronoun	pronoun				we	
+nos	nos|pronoun	pronoun				we	
 anarcopunk	anarcopunk|noun	noun				(prescriptive, proscribed in Portugal) alternative spelling of anarco-punk	
 logar	logar|verb	verb				(computing, informal, pronominal in Portugal) to log in	
 Azerbeijão	Azerbeijão|name	name				(Portugal) misspelling of Azerbaijão	

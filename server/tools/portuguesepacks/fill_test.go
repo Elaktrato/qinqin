@@ -35,7 +35,7 @@ func TestFillFromTranslations(t *testing.T) {
 	}{
 		{"own meanings kept (P4.1)", de, "casa|noun", []string{"Haus"}},
 		{"Portugal qualifier, sense gloss", de, "comboio|noun", []string{"(Portugal) Zug (Eisenbahn)"}},
-		{"Brazil qualifier", de, "trem|noun", []string{"(Brasilien) Zug (Eisenbahn)"}},
+		{"check word whose first meaning is not offered: held (trem: Satz, second real build)", de, "trem|noun", nil},
 		{"one sense, no gloss", de, "pequeno-almoço|noun", []string{"(Portugal) Frühstück"}},
 		{"Brazilian word", de, "celular|noun", []string{"(Brasilien) Handy"}},
 		{"another part of speech", de, "celular|adjective", nil},
@@ -103,8 +103,13 @@ func TestFillCheckWordHeld(t *testing.T) {
 		"--dewikt-de", sampleDEDE, "--fill-checks", checks}, &log); err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
-	if got := glossesOf(t, out, idMeaningDE)["bom|adjective"]; got != nil {
+	de := glossesOf(t, out, idMeaningDE)
+	if got := de["bom|adjective"]; got != nil {
 		t.Errorf("bom filled with %q", got)
+	}
+	// The table line's Brazil qualifier (trem is a check word in the committed file).
+	if got, want := de["trem|noun"], []string{"(Brasilien) Zug (Eisenbahn)"}; !slices.Equal(got, want) {
+		t.Errorf("Brazil qualifier: trem|noun: %q, want %q", got, want)
 	}
 	b, _ := os.ReadFile(filepath.Join(out, "filled.tsv"))
 	if !strings.Contains(string(b), "held: check word\tdewiktionary-pt-de\tbom|adjective\tbom\tgut\tgood\n") {

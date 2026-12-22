@@ -87,7 +87,8 @@ func parseOverrides(r io.Reader) ([]override, error) {
 // made a spelling of a headword (the headword with the line's part of speech; two such headwords are ambiguous and
 // counted, the link kept) gives the headword its meanings when the headword has none in that language, and keeps only
 // the line that names the headword. A word with no spelling on its line becomes a headword: a link it had is dropped,
-// and it takes its former headword's meanings when it has none (setor, once a spelling of sector). An override whose
+// and it takes its former headword's meanings when it has none (setor, once a spelling of sector; among homographs,
+// those of the European page that took them: Bahia from Baía, not the surname Baía). An override whose
 // word is not in the extract is counted.
 func (lx *lexicon) applyOverrides(ovs []override) {
 	for _, o := range ovs {
@@ -113,7 +114,12 @@ func (lx *lexicon) applyOverrides(ovs []override) {
 			if o.spelling == "" {
 				if old := l.spelling; old != "" {
 					l.spelling = ""
-					if hs := lx.sameWord(old, o.pos); len(hs) == 1 {
+					hs := lx.sameWord(old, o.pos)
+					if len(hs) > 1 {
+						// Among homographs, the European page that took this word's meanings (Baía, the state).
+						hs = slices.DeleteFunc(slices.Clone(hs), func(h *lemma) bool { return h.altTarget != l.word })
+					}
+					if len(hs) == 1 {
 						takeMeanings(l, hs[0])
 					}
 				}

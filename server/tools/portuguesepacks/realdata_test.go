@@ -31,6 +31,18 @@ func TestPointerGlosses(t *testing.T) {
 		out, _ := buildSample(t, overrides)
 		keys, _ := words(t, out)
 		en := meaningsOf(t, out, idMeaningEN)
+		// Madrid and Madri are two words by the rule; the teachers' override (second real build) joins them.
+		madrid := []wantEntry{
+			{"Madrid|name", varietyPT, "", "Madrid (the capital city of Spain)"},
+			{"Madri|name", varietyBR, "", "Madrid (the capital city of Spain)"},
+		}
+		if overrides != "" {
+			madrid = []wantEntry{
+				{"Madrid|name", "", "", "Madrid (the capital city of Spain)"},
+				{"Madri|name", varietyBR, "Madrid", "Brazilian spelling of Madrid"},
+			}
+		}
+		checkEntries(t, out, madrid)
 		for _, c := range []struct{ key, variety, spelling, meaning string }{
 			// A European spelling is the headword with the Brazilian page's meanings; the Brazilian page names it.
 			{"quilómetro|noun", "", "", "kilometre"},
@@ -42,8 +54,6 @@ func TestPointerGlosses(t *testing.T) {
 			// A European form is another word (planear/planejar, REVIEW.md): each keeps the meanings, labelled by country.
 			{"planear|verb", varietyPT, "", "(transitive) to plan"},
 			{"planejar|verb", varietyBR, "", "(transitive) to plan"},
-			{"Madrid|name", varietyPT, "", "Madrid (the capital city of Spain)"},
-			{"Madri|name", varietyBR, "", "Madrid (the capital city of Spain)"},
 			// Wiktionary calls a double spelling a "form" too: accents only (bidé, bidê) make it a spelling.
 			{"bidé|noun", "", "", "bidet"},
 			{"bidê|noun", varietyBR, "bidé", "Brazilian spelling of bidé"},
@@ -140,5 +150,22 @@ func TestOverrideBreaksSpellingCycle(t *testing.T) {
 	lx.applyOverrides([]override{{word: "espectador", pos: "noun", variety: varietyBR, spelling: "espetador"}})
 	if pt.spelling != "" || len(pt.en) != 1 || br.spelling != "espetador" || br.variety != varietyBR {
 		t.Errorf("espetador %+v, espectador %+v", pt, br)
+	}
+}
+
+// An override that makes a spelling a headword again takes its meanings back from the European page that took them,
+// also when that page has a homograph (Bahia, the state, and Baía, a surname and the state's European spelling; the
+// second real build's read).
+func TestOverrideRestoresHeadwordAmongHomographs(t *testing.T) {
+	lx := newLexicon()
+	surname := &lemma{word: "Baía", pos: "name", en: []sense{{gloss: "a surname"}}}
+	state := &lemma{word: "Baía", pos: "name", altTarget: "Bahia", en: []sense{{gloss: "Bahia (a state of Brazil)"}}}
+	br := &lemma{word: "Bahia", pos: "name", variety: varietyBR, spelling: "Baía"}
+	lx.push(surname)
+	lx.push(state)
+	lx.push(br)
+	lx.applyOverrides([]override{{word: "Bahia", pos: "name", variety: "-"}})
+	if br.spelling != "" || br.variety != "" || len(br.en) != 1 || br.en[0].gloss != "Bahia (a state of Brazil)" {
+		t.Errorf("Bahia %+v", br)
 	}
 }

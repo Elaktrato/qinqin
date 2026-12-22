@@ -44,9 +44,13 @@ func TestPortugalAlternativeForms(t *testing.T) {
 		{"brócolis|noun", varietyBR, "", "(Brazil) broccoli"},
 		{"terrar|verb", varietyPT, "", "(Portugal) alternative form of aterrar (“to fill or cover with earth”)"},
 		{"aterrar|verb", "", "", "to land (of an aircraft)"},
-		{"friolento|adjective", varietyPT, "", "(Portugal) alternative form of friorento"},
 		{"friorento|adjective", "", "", "easily feeling the cold (of a person)"},
 	})
+	// friolento by the rule, without the overrides; the teachers' override (second real build) makes it an
+	// alternative form of friorento, used in both countries.
+	noOverrides, _ := buildSample(t, "")
+	checkEntries(t, noOverrides, []wantEntry{{"friolento|adjective", varietyPT, "", "(Portugal) alternative form of friorento"}})
+	checkEntries(t, out, []wantEntry{{"friolento|adjective", "", "friorento", "alternative form of friorento"}})
 	keys, _ := words(t, out)
 	for _, k := range []string{"aterrar|verb|2", "friorento|adjective|2"} {
 		if _, ok := keys[k]; ok {
@@ -84,9 +88,10 @@ func TestSpellingDates(t *testing.T) {
 
 // D3: an obsolete spelling (or obsolete form: araçás) whose written form is a form of pt-forms with the same part of speech makes no entry (nos,
 // a form of nós; darão, a form of dar); the form keeps its link to the lemma and REPORT.md names the dropped entries.
-// A former spelling stays (dêem).
+// A former spelling stays (dêem). The rule is read without the overrides: the teachers' override (second real build)
+// keeps nos|pronoun a headword of its own.
 func TestObsoleteSpellingsOfForms(t *testing.T) {
-	out, report := buildSample(t, sampleOverrides)
+	out, report := buildSample(t, "")
 	keys, byWord := words(t, out)
 	for _, w := range []string{"nos", "darão", "araçás"} {
 		if ls := byWord[w]; len(ls) > 0 {
@@ -104,6 +109,11 @@ func TestObsoleteSpellingsOfForms(t *testing.T) {
 	}
 	if want := "- obsolete spellings and forms left out as forms of another word (pt-forms links them): 3: araçás|noun, darão|verb, nos|pronoun"; !strings.Contains(report, want) {
 		t.Errorf("REPORT.md lacks %q:\n%s", want, report)
+	}
+	withOverrides, _ := buildSample(t, sampleOverrides)
+	keys, _ = words(t, withOverrides)
+	if l, ok := keys["nos|pronoun"]; !ok || l.Attrs["spelling"] != "" || l.Attrs["variety"] != "" {
+		t.Errorf("nos|pronoun with the overrides = %+v, want a headword", l)
 	}
 }
 
