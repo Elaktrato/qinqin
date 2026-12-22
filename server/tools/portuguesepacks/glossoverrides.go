@@ -72,24 +72,38 @@ func parseGlossOverrides(r io.Reader) ([]glossOverride, error) {
 	return out, sc.Err()
 }
 
-// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key. It
-// returns how many lines applied and the lines that found no gloss (the extract changed: read and update the file).
+// dropGloss is the new gloss that removes a gloss (#750): a misleading first sense gives its place to the everyday one
+// by being rewritten as it and the rest of its glosses dropped. A sense left with no gloss is dropped.
+const dropGloss = "-"
+
+// applyGlossOverrides replaces, in the meaning lines of language lang, each listed gloss of the listed key, in file
+// order (a replacement is final: a later line matches only a gloss the extract wrote), and drops a gloss replaced by
+// dropGloss. It returns how many lines applied and the lines that found no gloss (the extract changed: read and update
+// the file).
 func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (applied int, missed []string) {
 	byKey := map[string]int{}
 	for i, l := range lines {
 		byKey[l.Key] = i
 	}
+	// replaced marks the glosses a line already rewrote, so that a swap of two senses does not undo itself.
+	type pos struct{ line, sense, gloss int }
+	replaced := map[pos]bool{}
+	dropped := map[int]bool{}
 	for _, o := range ovs {
 		if o.lang != lang {
 			continue
 		}
 		found := false
 		if i, ok := byKey[o.key]; ok {
-			for _, s := range lines[i].Senses {
+			for si, s := range lines[i].Senses {
 				for j, g := range s {
-					if g == o.gloss {
+					if g == o.gloss && !replaced[pos{i, si, j}] {
 						s[j] = o.repl
+						replaced[pos{i, si, j}] = true
 						found = true
+						if o.repl == dropGloss {
+							dropped[i] = true
+						}
 					}
 				}
 			}
@@ -99,6 +113,21 @@ func applyGlossOverrides(lines []glossLine, lang string, ovs []glossOverride) (a
 		} else {
 			missed = append(missed, fmt.Sprintf("line %d: %s %s %q", o.line, o.lang, o.key, o.gloss))
 		}
+	}
+	for i := range dropped {
+		var senses [][]string
+		for _, s := range lines[i].Senses {
+			var kept []string
+			for _, g := range s {
+				if g != dropGloss {
+					kept = append(kept, g)
+				}
+			}
+			if len(kept) > 0 {
+				senses = append(senses, kept)
+			}
+		}
+		lines[i].Senses = senses
 	}
 	return applied, missed
 }
