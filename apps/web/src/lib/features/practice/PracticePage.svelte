@@ -167,7 +167,14 @@
 		<PageHead title={headTitle} back={headBack} />
 		<Skeleton count={5} />
 	{:else if route.view === 'list'}
-		<PracticeList {summaries} {allHidden} weakestCount={weakest.length} states={data.states} {now} />
+		<PracticeList
+			{summaries}
+			language={workspace.language}
+			{allHidden}
+			weakestCount={weakest.length}
+			states={data.states}
+			{now}
+		/>
 	{:else}
 		{#key `${rest}:${generation}`}
 			<RoundView

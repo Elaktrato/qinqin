@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
+
+- **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;
+  `notebook/notebook.json` group `grammar`; #746): `plurals` (a Portuguese noun's plural, item `<entryId>`) and
+  `verb-forms` (a Portuguese verb's form for a tense and person, item `<entryId>:<tense>:<person>`, tense `present`,
+  `preterite` or `imperfect`, person `1s`, `2s`, `3s`, `1p` or `3p`); mode `choose`, grade 3 or 1 with the extra member
+  `given` (the form picked).
+- **`grammarDrills` of Portuguese** (`languages/profiles.json`): `genders`, `plurals` and `verb-forms`. The `genders`
+  drill asks a Portuguese noun by its article; `given` is the gender picked, `m` or `f`.
+
 ## One language at a time on the Packs page (contract 254)
 
 - **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
