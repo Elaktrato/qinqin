@@ -60,9 +60,16 @@ func (f *firstSeeder) bundle() ([]bundledPack, map[string]bool, error) {
 	sortSeedPacks(found)
 	list := make([]bundledPack, 0, len(found))
 	offered := map[string]bool{}
+	seen := map[string]bool{}
 	for _, p := range found {
 		id, _, _ := packs.RegistryTerms(p.pack.Manifest)
-		list = append(list, bundledPack{seedPack: p, regID: id, bytes: dirSize(p.dir)})
+		b := bundledPack{seedPack: p, regID: id}
+		if seen[b.key()] {
+			continue // the same pack in two roots: the first copy counts, as seed's order imports it first
+		}
+		seen[b.key()] = true
+		b.bytes = dirSize(p.dir)
+		list = append(list, b)
 		if offersLanguage(p.pack.Manifest) {
 			offered[p.pack.Language] = true
 		}
@@ -180,7 +187,13 @@ func (f *firstSeeder) Install(ctx context.Context, language string, meanings []s
 
 // Remove uninstalls the installed bundled packs of language alone, in the
 // reverse of seed's order, then records the server's choice.
-func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(typ, packID string)) (int, error) {
+func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(typ, packID string)) (n int, err error) {
+	// The choice follows what is installed, also after a removal that stopped partway.
+	defer func() {
+		if cErr := f.recordChoice(ctx, false); err == nil {
+			err = cErr
+		}
+	}()
 	list, _, err := f.bundle()
 	if err != nil {
 		return 0, err
@@ -189,7 +202,6 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 	if err != nil {
 		return 0, err
 	}
-	n := 0
 	for i := len(list) - 1; i >= 0; i-- {
 		p := list[i]
 		if !p.only(language) {
@@ -198,7 +210,7 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 		if _, ok := installed[p.key()]; !ok {
 			continue
 		}
-		delete(installed, p.key()) // two bundled copies of one pack: uninstalled once
+		delete(installed, p.key())
 		err := packs.Uninstall(ctx, f.db, p.pack.Type, p.regID, seedImportOptions(f.dataDir, f.onChange)...)
 		if err != nil && !errors.Is(err, packs.ErrNotFound) {
 			return n, fmt.Errorf("uninstall pack %s: %w", p.regID, err)
@@ -209,22 +221,23 @@ func (f *firstSeeder) Remove(ctx context.Context, language string, removed func(
 		}
 	}
 	log.Printf("packs: removed %d bundled packs of %s", n, language)
-	return n, f.recordChoice(ctx, false)
+	return n, nil
 }
 
 // recordChoice stores the languages whose bundled packs are installed now as
 // the server's choice (what `qinqin seed` installs without flags): each
 // offered language with a pack of its own installed and, since a choice's
 // meaning languages count for all its languages, each meaning language that
-// every chosen language offering it has installed. A stored "every pack"
-// stays while packs are only added.
+// every chosen language offering it has installed (or one has, when it was
+// chosen before). A stored "every pack", or none, stays while packs are
+// only added.
 func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
-	if adding {
-		if stored, ok, err := packs.StoredSeedChoice(ctx, f.db); err != nil {
-			return err
-		} else if ok && stored.All {
-			return nil
-		}
+	stored, ok, err := packs.StoredSeedChoice(ctx, f.db)
+	if err != nil {
+		return err
+	}
+	if adding && (!ok || stored.All) {
+		return nil // no choice stored is every pack too
 	}
 	list, offered, err := f.bundle()
 	if err != nil {
@@ -262,7 +275,10 @@ func (f *firstSeeder) recordChoice(ctx context.Context, adding bool) error {
 				all = all && in
 			}
 		}
-		if some && all {
+		// One meaning list serves every language of the choice: a meaning
+		// language goes in when each chosen language offering it has it, and
+		// stays when it was chosen before and one still has it.
+		if some && (all || slices.Contains(stored.Meanings, g)) {
 			c.Meanings = append(c.Meanings, g)
 		}
 	}

@@ -91,11 +91,13 @@
 	}
 
 	// Reads the list until the running install ends, then tells how it went.
-	async function follow(): Promise<void> {
+	// `started` names the language of an install this page started (it may have ended before the first answer).
+	async function follow(started = ''): Promise<void> {
 		if (following) return;
+		const language = started || list?.running?.language || '';
+		if (!language) return;
 		following = true;
-		const language = list?.running?.language ?? '';
-		const removing = list?.running?.kind === 'remove';
+		const removing = !started && list?.running?.kind === 'remove';
 		try {
 			let misses = 0;
 			while (!stopped && list?.running) {
@@ -136,7 +138,7 @@
 			await load();
 			return;
 		}
-		await follow();
+		await follow(row.code);
 	}
 
 	/** The removal of `id` ("remove-language:<code>"), also for the way back from a linked-account sign-in. */
@@ -152,7 +154,12 @@
 			reauth: true,
 			failed: t('packs.removeDialog.failed'),
 			run: async (proof) => {
-				list = normal(await deps.remove(row.code, proof ?? { currentPassword: '' }));
+				try {
+					list = normal(await deps.remove(row.code, proof ?? { currentPassword: '' }));
+				} catch (err) {
+					void load(); // a removal that stopped partway changed the list
+					throw err;
+				}
 				error = '';
 				notice = t('packs.languages.removedNotice', { language: name });
 				onchange?.();

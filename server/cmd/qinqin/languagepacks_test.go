@@ -56,8 +56,8 @@ func TestLanguagePacksInstallAndRemoveOneLanguage(t *testing.T) {
 	if got["ja"].Installed != got["ja"].Packs || got["zh"].Installed != got["zh"].Packs {
 		t.Errorf("after both installs: %+v", got)
 	}
-	if c, _, _ := packs.StoredSeedChoice(ctx, sqlDB); strings.Join(c.Languages, ",") != "ja,zh" {
-		t.Errorf("stored choice %+v, want ja,zh", c)
+	if _, ok, _ := packs.StoredSeedChoice(ctx, sqlDB); ok {
+		t.Error("installs stored a choice on a server that had none (every pack)")
 	}
 
 	var removed []string

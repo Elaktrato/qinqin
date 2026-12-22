@@ -75,6 +75,14 @@ describe('LanguagePacks', () => {
 		expect(onchange).toHaveBeenCalled();
 	});
 
+	it('an install that ended before its answer still says how it went', async () => {
+		const install = vi.fn(async () => answer([{ ...zh, installed: 2 }, ja]));
+		show({ get: async () => answer([ja, zh]), install });
+		await fireEvent.click(await screen.findByRole('button', { name: 'Install Chinese' }));
+		expect(await screen.findByText('Chinese is installed.')).toBeTruthy();
+		expect(screen.queryByText(/stopped partway/)).toBeNull();
+	});
+
 	it('says when an install failed', async () => {
 		let n = 0;
 		show({
