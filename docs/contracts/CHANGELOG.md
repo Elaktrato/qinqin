@@ -5,6 +5,15 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Typed answers read pt-frequency (contract 256)
+
+- **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form
+  written without the accents of a more frequent form for that form's word (numero for número, not numerar), so it is
+  a decontaminated pack (`api.OthersFrequencyPacks`). A form of another word among its 5,000 most frequent is now in
+  `others`, unless the teachers' verdict on the pair (`server/internal/lemmaforms/reviewed-pt.tsv`, pairs ranked 2,000
+  to 8,000) makes it a slip; a verdict can also make a pair ranked beyond 5,000 block. The answer's shape is unchanged;
+  a client keeps reading `others` as before.
+
 ## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
 
 - **Two drills** (`drills/drills.json` registry, `events/activity.json` rules, Go `drills.IDs`, web `DRILL_IDS`;

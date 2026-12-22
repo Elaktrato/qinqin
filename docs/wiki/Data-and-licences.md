@@ -382,7 +382,12 @@ go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-p
   clitic rules (`pt-lemma`) read in it, and with `--forms` every form of the `pt-forms` index counts too (#741). An entry
   that is only a form of another word (#743: *vamos*, *pais*, *é* the letter, a verb form with no table, an inflected
   contraction such as *daquelas*, a verb written with a clitic such as *amo-te*; with `--glosses` the English meanings of
-  `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. It gives a
+  `enwiktionary-pt-en` say which) takes no count of its own: its form counts for that word. A form written without the
+  accents of a more frequent listed form counts for that form's word when its own words have no evidence of their own
+  (#812: subtitles write *numero* and *historia* for *número* and *história*, so they count for those, not for the rare
+  *numerar*; *pratica* stays *praticar*'s). With this decontaminated count the typed-answer check reads the pack
+  (`api.OthersFrequencyPacks`): a form of another word among its 5,000 most frequent marks a typed answer wrong, as
+  the teachers' list of the pairs ranked 2,000 to 8,000 (`server/internal/lemmaforms/reviewed-pt.tsv`) allows. It gives a
   Portuguese workspace its Top 500/1000/2000 decks, which never take a word `pt-words` marks as Brazilian (`variety`
   `BR`) or as a pre-1990 spelling (`pre1990`). The stoplist (names, subtitle noise, the strongest obscenities), the
   spellings the automatic rule misses and the Brazilian-only words the dictionary may not mark yet are in

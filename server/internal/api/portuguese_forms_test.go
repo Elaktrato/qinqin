@@ -17,6 +17,10 @@ import (
 // conjugated verb and a verb with its pronouns to the verb; GET /api/lemma-forms/others gives the inflected forms a
 // typed answer could mean instead, only those of frequent lemmas.
 func TestPortugueseFormsAndClitics(t *testing.T) {
+	// pt-frequency counts the forms written without their marks for the word they are (#812): the check reads it.
+	if !api.OthersFrequencyPacks["pt-frequency"] {
+		t.Error("pt-frequency is not in OthersFrequencyPacks")
+	}
 	t.Cleanup(func() { lemmaforms.SetLive() })
 	raw, err := os.ReadFile("../../../plugins/data/pt-lemma/rules.json")
 	if err != nil {
@@ -36,12 +40,17 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 	 {"written": "prática", "kind": "word", "pos": ["noun"], "glosses": ["practice"]},
 	 {"written": "número", "kind": "word", "pos": ["noun"], "glosses": ["number"]},
 	 {"written": "praticar", "kind": "word", "pos": ["verb"], "glosses": ["to practise"]},
-	 {"written": "numerar", "kind": "word", "pos": ["verb"], "glosses": ["to number"]}]}`)
+	 {"written": "numerar", "kind": "word", "pos": ["verb"], "glosses": ["to number"]},
+	 {"written": "cópia", "kind": "word", "pos": ["noun"], "glosses": ["copy"]},
+	 {"written": "aliás", "kind": "word", "pos": ["adverb"], "glosses": ["by the way"]},
+	 {"written": "copiar", "kind": "word", "pos": ["verb"], "glosses": ["to copy"]},
+	 {"written": "aliar", "kind": "word", "pos": ["verb"], "glosses": ["to ally"]}]}`)
 	lookupImport(t, sqlDB, pack.Manifest{ID: "pt-forms", Name: "Forms", Version: "1", Type: lemmaforms.Type, Language: "pt",
 		License: "CC BY-SA 4.0", Attribution: "test", Format: lemmaforms.Format}, lemmaforms.File,
 		"chama\tchamar\tverb\tVERB,pres,3per,sing\npratica\tpraticar\tverb\tVERB,pres,3per,sing\nnumero\tnumerar\tverb\tVERB,pres,1per,sing\n"+
 			"mantém\tmanter\tverb\tVERB,pres,3per,sing\nmantêm\tmanter\tverb\tVERB,pres,3per,plur\npedia\tpedir\tverb\tVERB,imperf,1per,sing\n"+
-			"leem\tler\tverb\tVERB,pres,3per,plur\nlêem\tler\tverb\tVERB,pres,3per,plur\n")
+			"leem\tler\tverb\tVERB,pres,3per,plur\nlêem\tler\tverb\tVERB,pres,3per,plur\n"+
+			"copia\tcopiar\tverb\tVERB,pres,3per,sing\nalias\taliar\tverb\tVERB,pres,2per,sing\n")
 	tok := readerToken(t, ts.URL)
 
 	resp := doJSON(t, http.MethodGet, ts.URL, "/api/lookup?"+url.Values{"lang": {"pt"}, "text": {"Ele chama-se Rui."}, "offset": {"6"}}.Encode(), tok, nil)
@@ -99,7 +108,7 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 	}
 	lookupImport(t, sqlDB, pack.Manifest{ID: "pt-freq", Name: "Frequency", Version: "1", Type: "frequency", Language: "pt",
 		License: "CC BY-SA 4.0", Attribution: "test", Format: "freq-csv"}, "freq.csv",
-		"term,reading,rank\npraticar,,1800\nnumerar,,9000\n")
+		"term,reading,rank\npraticar,,1800\nnumerar,,9000\naliar,,2105\ncopiar,,6000\n")
 	// A pack not known to leave out the forms of other words without their marks is not read.
 	if got, _ := others("prática"); len(got) != 0 {
 		t.Errorf("others(prática) with a pack not marked decontaminated = %v, want none", got)
@@ -111,6 +120,27 @@ func TestPortugueseFormsAndClitics(t *testing.T) {
 	}
 	if got, _ := others("número"); len(got) != 0 {
 		t.Errorf("others(número) = %v, want none (numerar is rare)", got)
+	}
+	// The teachers' verdicts on the pairs ranked 2,000 to 8,000 (#812) stand over the rank: alias of aliar (2,105) is a
+	// slip for aliás, copia of copiar (6,000) blocks cópia. Without a verdict the rank decides.
+	committed := api.OthersReviewed["pt"]
+	t.Cleanup(func() { api.OthersReviewed["pt"] = committed })
+	api.OthersReviewed["pt"] = map[lemmaforms.ReviewedPair]bool{}
+	if got, _ := others("aliás"); !slices.Equal(got, []string{"alias"}) {
+		t.Errorf("others(aliás) unreviewed = %v, want [alias] (aliar is among the 5,000)", got)
+	}
+	if got, _ := others("cópia"); len(got) != 0 {
+		t.Errorf("others(cópia) unreviewed = %v, want none (copiar is not among the 5,000)", got)
+	}
+	api.OthersReviewed["pt"] = map[lemmaforms.ReviewedPair]bool{
+		{Answer: "aliás", Form: "alias", Lemma: "aliar"}:  false,
+		{Answer: "cópia", Form: "copia", Lemma: "copiar"}: true,
+	}
+	if got, _ := others("aliás"); len(got) != 0 {
+		t.Errorf("others(aliás) = %v, want none (reviewed: a slip)", got)
+	}
+	if got, _ := others("cópia"); !slices.Equal(got, []string{"copia"}) {
+		t.Errorf("others(cópia) = %v, want [copia] (reviewed: blocks)", got)
 	}
 	if got, _ := others("Rui"); len(got) != 0 {
 		t.Errorf("others(Rui) = %v", got)

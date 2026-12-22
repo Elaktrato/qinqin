@@ -13,6 +13,7 @@ FrequencyWords https://github.com/hermitdave/FrequencyWords at 525f9b5, testdata
 - listed forms of a stoplisted name, kept out (a lower-case word written alike takes no name's count): 1 (maria 3000)
 - entries that are a form of another word and take no count of their own (formentries.go; their form counts for that word): 0 (); the most frequent: 
 - entries a sense calls the plural or feminine of a word with at least half their headword's count as evidence, no count of their own: 0: 
+- forms counted for the word they are written without its accents (unaccented.go: historia for história, not historiar): 0: 
 - no word: 3 (0.4%)
 - counts not given to a word of the form that is not established (under half the best one's evidence): 2
 - spellings.tsv lines that matched no listed form or no word: 1 nada-disto
