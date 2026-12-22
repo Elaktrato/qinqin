@@ -71,6 +71,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Portuguese rude meanings labelled, with Brazil warnings (#799).** In the Portuguese meaning packs, vulgar meanings
   Wiktionary left unlabelled (cu, merda, foder, puta …) are now labelled and folded, and neutral words that are rude in
   the other country say so: *rapariga* (girl; rude in Brazil), *broche*, *bicha*, *pica*, *veado*, *camisola* and more.
+- **More and better first meanings in the Portuguese meaning packs (#742, #736).** About 2,400 more Portuguese words
+  have German meanings (*mesa* Tisch, *filha* Tochter, *pé* Fuß, *família* Familie, *metro* U-Bahn), and words whose
+  main meaning was lost now show it first (*médico* doctor, *casa* house, *comer* to eat, *carro* car, *chá* tea).
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the

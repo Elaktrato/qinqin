@@ -3,7 +3,9 @@
 # (en or de), the word's key as the packs write it, the gloss exactly as the build writes it, its replacement, and the
 # reason. A vulgar, derogatory or slur meaning gets a label note at its start, so the app folds it and never shows it
 # first; a warning on a neutral meaning (rude in the other country) is plain text after " — ", never a rude label note,
-# so the neutral meaning keeps its place. A line that finds no gloss is listed in REPORT.md.
+# so the neutral meaning keeps its place. A gloss "+" adds the new gloss as the word's first meaning (several "+" lines of
+# one word in file order), "+last" as its last, also to a word with none in the language; a new gloss "-" removes the
+# gloss. A line that finds no gloss (or no pt-words key) is listed in REPORT.md.
 # Reviewed by agents acting as native European Portuguese teachers (two, two rounds) and an adjudicator
 # (REVIEW.md "#799"), not yet by a person.
 lang	key	gloss	new	reason
@@ -94,3 +96,115 @@ en	fodido|adjective	fucked (irreparably or catastrophically broken)	(vulgar) fuc
 en	fodido|adjective	fucked up (damaged; injured)	(vulgar) fucked up (damaged; injured)	vulgar in PT and BR; unlabelled
 en	fodido|adjective	bad-tempered	(vulgar) pissed off, bad-tempered	estar fodido is vulgar in PT and BR; unlabelled
 en	fodido|noun	wretch (unhappy, unfortunate, or miserable person)	(vulgar) poor bastard, wretch (unhappy, unfortunate, or miserable person)	vulgar in PT and BR; unlabelled
+# The Portuguese Starter words' first meanings (P15 review round 1, pack-fixes-for-starter.md; #742, #736): a meaning
+# moved (removed with "-", added again with "+" first or "+last"), added where no table gives it, or the word put
+# for a definition. Reviewed by agents acting as native teachers (REVIEW.md "Starter meanings"), not yet by a person.
+en	carro|noun	car; automobile	-	Starter (P15): carro is the everyday word for car in PT and BR; Wiktionary lists the cart first
+en	carro|noun	+	car; automobile	Starter (P15): moved first
+en	chá|noun	(uncountable) tea (drink made by infusing parts of plants)	-	Starter (P15): the drink first; the plant (Wiktionary's first) second
+en	chá|noun	+	(uncountable) tea (drink made by infusing parts of plants)	Starter (P15): moved first
+en	lua|noun	moonlight, moonshine	-	Starter (P15): the moon first; moonlight out of the first two
+en	lua|noun	+last	moonlight, moonshine	Starter (P15): moved last
+en	rato|noun	mouse (any rodent of the genus Mus)	-	Starter (P15): in Portugal rato is the mouse; a rat is a ratazana
+en	rato|noun	+	mouse (any rodent of the genus Mus)	Starter (P15): moved first
+en	avião|noun	(colloquial) attractive or well-endowed woman	-	Starter (P15): a slang sense (Brazil mostly) out of the first two; avião has only two meanings, so it goes
+en	amarelo|adjective	(proscribed, of a person) Oriental (of East Asian descent)	-	Starter (P15): offensive for a person; labelled and moved last
+en	amarelo|adjective	+last	(offensive, of a person) Oriental (of East Asian descent)	Starter (P15): labelled offensive (folds, never first) and last
+en	beber|verb	(intransitive) to consume alcoholic beverages	-	Starter (P15): the drinking of alcohol out of the first two
+en	beber|verb	+last	(intransitive) to consume alcoholic beverages	Starter (P15): moved last
+en	pássaro|noun	(colloquial, somewhat proscribed) bird (any member of the class Aves, especially a small one)	-	Starter (P15): pássaro is the everyday word for bird in Portugal, not colloquial; the passerine is the technical sense
+en	pássaro|noun	+	bird (any member of the class Aves, especially a small one)	Starter (P15): first, unlabelled
+en	guitarra|noun	+	guitar	Starter (P15): the instrument in general first (in Portugal also the Portuguese guitar), not only the classical guitar
+en	cão|noun	(colloquial, epithetic) the Devil	-	Starter (P15): the Devil out of the first two
+en	cão|noun	+last	(colloquial, epithetic) the Devil	Starter (P15): moved last
+en	branco|adjective	(of a person) white; Caucasian	-	Starter (P15): the race sense out of the first two
+en	branco|adjective	+last	(of a person) white; Caucasian	Starter (P15): moved last
+de	professor|noun	derjenige, der lehrt; lehrend	-	Starter (P15): an adjective's sense on the noun
+de	professor|noun	kundig oder sachverständig	-	Starter (P15): an adjective's sense on the noun
+de	professor|noun	+	Lehrer, Lehrerin	Starter (P15): the word first
+de	inverno|noun	eine der vier Jahreszeiten	Winter	Starter (P15): the word, not a definition that fits every season
+de	ovo|noun	Ei (Biologie: eine Keimzelle)	Ei	Starter (P15): plain Ei first
+de	ovo|noun	Ei (die Hoden)	(vulgär) Eier (Hoden)	Starter (P15): vulgar slang (os ovos), labelled so it folds and is never first
+de	peixe|noun	unter Wasser lebendes Wirbeltier mit Kiemen und Flossen	Fisch	Starter (P15): the word first
+de	peixe|noun	(Portugal) ansehnliche Frau	-	Starter (P15): slang, labelled and moved down
+de	peixe|noun	+last	(Portugal, umgangssprachlich) ansehnliche Frau	Starter (P15): labelled umgangssprachlich, last
+de	porco|noun	das Schwein	Schwein	Starter (P15): one article style (none)
+de	porco|noun	für eine unordentliche Person oder für jemanden, welcher obszöne Dinge sagt	(abwertend) Schwein (unordentliche Person; jemand, der obszöne Dinge sagt)	Starter (P15): the insult labelled abwertend (folds, never first)
+de	beber|verb	alkoholische Getränke zu sich nehmen; saufen	-	Starter (P15): saufen is colloquial; moved down
+de	beber|verb	+last	alkoholische Getränke zu sich nehmen; (umgangssprachlich) saufen	Starter (P15): labelled, last
+de	beber|verb	Flüssigkeiten zu sich nehmen; schlucken (Flüssigkeiten); trinken	trinken	Starter (P15): the word, not a definition
+de	praia|noun	in ein Gewässer hineinragender, langgestreckter, flacher, sandiger oder kiesiger Streifen Land, besonders der bespülte Saum des Meeres	Strand	Starter (P15): the word, not a definition; the Brazilian sense stays second of two
+de	dente|noun	Zehe	(Knoblauch-)Zehe	Starter (P15): um dente de alho; Zehe alone reads as a toe
+de	música|noun	Musiker	Musikerin	Starter (P15): a música is a woman; the musician is o músico
+de	cabeça|noun	+	Kopf	Starter (P15): Kopf's table names cabeça for the head and for the leader (cabeça|noun|2), so the fill cannot choose
+de	laranja|noun	+	Orange	Starter (P15): Orange has two German entries (the fruit and the colour); the fruit is the word
+de	sumo|noun|2	+	Saft	Starter (P15): Saft's table names only Brazil's suco
+de	paragem|noun	+	Haltestelle	Starter (P15): no German table names paragem
+de	sanita|noun	+	Toilette, Klo	Starter (P15): no German table names sanita (Portugal's word for the toilet bowl)
+de	pequeno-almoço|noun	+	Frühstück	Starter (P15): Frühstück's table writes pequeno almoço without the hyphen
+de	cor-de-rosa|adjective	+	rosa	Starter (P15): rosa's table names rosa and rosado only
+de	branco|adjective	+	weiß	Starter (P15): weiß's table writes "branco, -a", which names no word
+de	morango|noun	+	Erdbeere	Starter (P15): Erdbeere's table marks morango feminine, so the fill drops it (another gender)
+de	garfo|noun	+	Gabel	Starter (P15): Gabel's table names garfo under its second sense, so the line needs a gloss it lacks
+de	meia|noun|2	die Socke	Socke	Starter (P15): one article style (none)
+de	pão|noun	das Brot	Brot	Starter (P15): one article style (none)
+de	casa|noun	das Haus	Haus	Starter (P15): one article style (none)
+de	casa|noun	die Wohnung	Wohnung	Starter (P15): one article style (none)
+de	flor|noun	die Blume	Blume	Starter (P15): one article style (none)
+de	leite|noun	die Milch	Milch	Starter (P15): one article style (none)
+de	avião|noun	das Flugzeug	Flugzeug	Starter (P15): one article style (none)
+de	manteiga|noun	die Butter	Butter	Starter (P15): one article style (none)
+de	gato|noun	zur Familie der Katzen gehörendes Haustier (Felis silvestris catus)	Katze	Starter (P15): the word, not a definition
+de	gato|noun	männliche Katze	Kater	Starter (P15): the word, not a definition
+de	carne|noun	Fleisch (Nahrungsmittel); Fleischstück; totes Tier	Fleisch	Starter (P15): the word first
+de	irmão|noun	männliches Geschwisterteil; Bruder	Bruder	Starter (P15): the word, not a definition
+de	avó|noun	Mutter von der Mutter oder vom Vater; Großmutter	Großmutter, Oma	Starter (P15): the word, not a definition
+de	avô|noun	Vater von der Mutter oder vom Vater; Großvater	Großvater, Opa	Starter (P15): the word, not a definition
+de	mulher|noun	erwachsener Mensch weiblichen Geschlechts; Frau	Frau	Starter (P15): the word, not a definition
+de	mulher|noun	verheiratete Frau; Frau, Ehefrau, Gattin, Ehegattin, Gemahlin	Ehefrau, Frau	Starter (P15): the word, not a definition
+de	mão|noun	Extremität des oberen Gliedes des Primaten; Hand	Hand	Starter (P15): the word, not a definition
+de	hospital|noun	größeres Gebäude oder Gebäudekomplex mit einer medizinischen Einrichtung, in dem Krankheiten, Leiden oder körperliche Schäden bei Menschen festgestellt und jene durch stationäre oder ambulante Behandlung geheilt oder gelindert sowie Geburtshilfe und Sterbebegleitung geleistet werden	Krankenhaus	Starter (P15): the word, not a definition
+de	loja|noun	Raum, in dem Waren zum Verkauf angeboten werden	Laden, Geschäft	Starter (P15): the word, not a definition
+de	mar|noun	große Masse von Salzwasser, die den größten Teil der Erdoberfläche bedeckt; Meer	Meer	Starter (P15): the word, not a definition
+de	sol|noun	Stern oder Himmelskörper, der der Mittelpunkt eines Planetensystems darstellt; Sonne	Sonne	Starter (P15): the word, not a definition
+de	verão|noun	die Jahreszeit nach dem Frühling und vor dem Herbst; Sommer	Sommer	Starter (P15): the word, not a definition
+de	cenoura|noun	Möhre (Botanik: zweijährige krautige Pflanze)	Karotte, Möhre	Starter (P15): the word, not a botanical definition
+de	batata|noun	Kartoffel (Botanik: ausdauernde krautige Pflanze)	Kartoffel	Starter (P15): the word, not a botanical definition
+de	bebé|noun	Säugling (neugeborenes Kind)	-	Starter (P15): Baby is enough
+de	comboio|noun	Bahn (ein schienengebundenes Verkehrsmittel)	-	Starter (P15): Zug is the word; Bahn as a definition repeats it
+de	cinema|noun	Lichtspiel (veraltend, im Plural: Kino)	-	Starter (P15): dated
+de	coelho|noun	Hase (Kaninchen)	-	Starter (P15): coelho is the rabbit, the hare is lebre
+de	autocarro|noun	(Portugal, Verkehr) Omnibus, Bus	(Portugal) Bus	Starter (P15): the everyday word
+de	uva|noun	Weintraube, Wein	Weintraube, Traube	Starter (P15): uva is not the wine
+de	bolo|noun	Torte; Kuchen	Kuchen, Torte	Starter (P15): Kuchen first
+de	igreja|noun	Kirche	Kirche (Gebäude)	Starter (P15): the building, beside the community
+de	galinha|noun	Henne	Huhn, Henne	Starter (P15): Huhn first
+de	chá|noun	Tee (Lebensmittel: Genussmittel)	Tee	Starter (P15): no "(Lebensmittel: …)"
+de	chá|noun	Tee (Lebensmittel: Heißgetränk)	Tee (Getränk)	Starter (P15): no "(Lebensmittel: …)"
+de	arroz|noun	Reis (Lebensmittel: Getreide)	Reis	Starter (P15): no "(Lebensmittel: …)"
+de	arroz|noun	Reis (Botanik: Gras)	Reis (Pflanze)	Starter (P15): plain bracket
+de	banana|noun	Frucht des Bananengewächses; Dessertbanane, Obstbanane f	Banane	Starter (P15): the word; a stray "f"
+de	banana|noun	Bananengewächs; Bananen f	Bananenstaude	Starter (P15): a stray "f"
+de	azul|adjective	die Farbe vom Himmel habend; blau	blau	Starter (P15): the word, not a definition
+de	azul|adjective	sehr erschrocken, sehr bestrürzt	sehr erschrocken, sehr bestürzt	Starter (P15): typo
+de	porta|noun	Tor (Skisport)	-	Starter (P15): a skiing gate out of the first two
+de	porta|noun	+last	Tor (Skisport)	Starter (P15): moved last
+de	um|numeral	eins (die Kardinalzahl zwischen null und zwei)	eins	Starter (P15): numbers as plain words
+de	dois|numeral	Kardinalzahl zwischen eins und drei; zwei	zwei	Starter (P15): numbers as plain words
+de	três|numeral	drei (die Kardinalzahl zwischen zwei und vier)	drei	Starter (P15): numbers as plain words
+de	quatro|numeral	vier (die Kardinalzahl zwischen drei und fünf)	vier	Starter (P15): numbers as plain words
+de	sete|numeral	Kardinalzahl zwischen sechs und acht; sieben	sieben	Starter (P15): numbers as plain words
+de	nove|numeral	neun (die Kardinalzahl zwischen acht und zehn)	neun	Starter (P15): numbers as plain words
+de	dez|numeral	zehn (die Kardinalzahl zwischen neun und elf)	zehn	Starter (P15): numbers as plain words
+en	carne|noun	meat	-	Starter (P15): meat first on a food card; flesh second
+en	carne|noun	+	meat	Starter (P15): moved first
+de	cão|noun	Hund (Haustier, dessen Vorfahre der Wolf ist)	Hund	Starter (P15): the word; the bracket is a definition
+de	irmã|noun	Schwester (weibliches Kind derselben Eltern)	Schwester	Starter (P15): the word; the bracket is a definition
+de	bola|noun	Ball (kugelförmiges Objekt)	Ball	Starter (P15): the word; the bracket is a definition
+de	cara|noun	+	Gesicht	Starter (P15): Gesicht's table names rosto only; cara is the everyday word for face
+de	metro|noun|2	+	U-Bahn	Starter (P15): the everyday word first
+de	copo|noun	+	Glas (Gefäß für Getränke)	Starter (P15): copo is a drinking glass first, a Becher second
+de	banco|noun	+	Bank (Geldinstitut für Finanzdienstleistungen)	Starter (P15): the order bank, seat
+de	banco|noun	+	Bank (Sitzbank)	Starter (P15): the seat second (banco de jardim)
+de	praia|noun	+	Strand	Starter (P15): Strand first (already the word, kept first by this line)
+de	praia|noun	+	Meer (ir à praia: ans Meer fahren)	Starter (P15): the seaside sense second, so the Brazilian slaughterhouse sense is out of the first two

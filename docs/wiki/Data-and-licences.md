@@ -324,15 +324,20 @@ the Reader, lookups, the browser add-on and segmentation lead a verb with its pr
 and name the pronoun (*chama-se*: *chamar* and *se*; *dar-lhe-ei*: *dar* and *lhe*).
 
 The teacher review's fixes of variety labels and spelling links are in
-`server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
-edited by hand.
+`server/tools/portuguesepacks/variety-overrides.tsv`, and of meanings (a label, a meaning added, moved or removed) in
+`gloss-overrides.tsv`, with the review in `REVIEW.md` beside them; the extracts are never edited by hand. A sense that
+English Wiktionary splits into sub-senses keeps its own meaning before them (*médico* "doctor, physician", then
+"consulting room").
 
 German Wiktionary has far fewer Portuguese entries than English Wiktionary, so a word with no meaning in a pair takes
 the German (English) words whose translation table lists it (#742): *Frühstück* → Portugiesisch: *pequeno-almoço*
 gives *pequeno-almoço* "(Portugal) Frühstück". Only a word with no meaning of its own is filled, only the one entry of
-the same written form and part of speech (two homographs take none). Labels in front describe the Portuguese word (the
+the same written form and part of speech; of two homographs, the one whose English meanings name an English word of
+the German table's sense (*U-Bahn*: subway gives *metro* "subway", not *metro* "metre"), else none. The same English
+words move a German Wiktionary page joined to the wrong homograph (*meia* "die Socke" to *meia* "sock"). Labels in front describe the Portuguese word (the
 table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
-the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"). At most five
+the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"), and a German
+word with other senses needs one, unless the line names the first sense of a word with one entry (*Tisch* for *mesa*). At most five
 per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
 check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
 first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's

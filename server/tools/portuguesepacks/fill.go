@@ -22,12 +22,14 @@ import (
 //
 //   - only a word with no meaning in the pair is filled (P4.1);
 //   - a table line joins only the one full entry of its written form and part of speech, whole and in the same case;
-//     another spelling's entry leads to its headword; two entries (sede) take none; a line whose gender is not the
+//     another spelling's entry leads to its headword; of two entries, the one whose English meanings name an English
+//     word of the German table's sense (U-Bahn: subway, so metro|noun|2), else none; a line whose gender is not the
 //     entry's is left out; an entry without one gender shows the line's article ("(a capital) Hauptstadt"; D13);
 //   - the meaning is the German (English) headword, with "sich" for a reflexive German sense (D19) and "to" before an
 //     English verb (D21), and a short gloss of the sense in brackets when the word, counting every entry of its
 //     spelling and part of speech, has senses the line does not name ("Zug (Eisenbahn)"; D16, D17); a line that would
-//     need one and has none usable is left out;
+//     need one and has none usable is left out, unless it names the first sense of a word with one entry (Tisch for
+//     mesa: the bare headword reads in its main sense) or a check word names the headword as its first meaning;
 //   - German senses marked veraltet are left out; veraltend, regional, Austrian and Swiss ones come after the others, the
 //     last two marked behind ("Paradeiser (österreichisch)"; D20); "to be checked" tables are not read (D14);
 //   - labels in front describe the Portuguese word: the table's Brazil/Portugal qualifier, Brasilien for every meaning of
