@@ -39,6 +39,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the Reader, and study the words in decks, with English or German meanings.
   [Getting started](https://github.com/Elaktrato/qinqin/wiki/Getting-started#learning-russian-from-the-alphabet)
   walks through it; the entries below say what each part does. An end-to-end test now goes through this path.
+- **Russian course and verb pairs tidied (#721, #725).** Everyday words the level list put at B1 (тот, свой, сам,
+  тут, дать, взять, жизнь, мо́ре) come earlier, до́лжен replaces the bookish до́лжный, the directions, classroom things
+  and nature words land in the units about them, and about 220 frequent verbs now show their aspect partner on the
+  word page (ви́деть – уви́деть, идти́ – пойти́). Reviewed by agents acting as native Russian teachers, not yet by a
+  person. Needs the next Russian data packs.
 - **Learning Cyrillic.** The Russian alphabet in Scripts now teaches reading as well as letters: about 65 everyday
   words shown with their stress mark (молоко́) and their meaning in English or German, hard and soft syllables
   (ма or мя), **Reading rules** on stress, unstressed vowels, ё, the soft and hard signs and voiced consonants at the

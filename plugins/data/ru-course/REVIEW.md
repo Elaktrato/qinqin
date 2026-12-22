@@ -171,13 +171,10 @@ Kept after discussion (the teachers wanted them taught: news and everyday words)
 
 ## Follow-ups (outside this pack)
 
-- **`ru-words`:** добрый вечер has no stress marks in the export (до́брый ве́чер), raised in every round; it needs a
-  line in `stress-overrides.tsv` with the matching `levels-overrides.tsv` and topic-label keys (R5b's follow-up).
-- **`ru-levels`:** core words at ≈ B1 (тот, свой, сам, тут, дать, взять, жизнь, мо́ре) and до́лжный as the headword of
-  до́лжен.
-- **`ru-levels`** (round 4): рубль in a1-likes (its text needs рубле́й in a1-numbers), банкома́т in a1-days, the
-  off-topic words of a2-nature (каранда́ш, уче́бник, тетра́дь, эскала́тор, Петербу́рг, креди́тная ка́рта), a2-free-time
-  (напра́во, сле́ва, спра́ва, недалеко́) and a2-health (поли́ция, хотя́, почти́), ча́сто in a2-work (needed earlier).
+- **Done (2026-12-22):** до́брый ве́чер has its stress in `ru-words` and the levels; the core words, до́лжен, рубль,
+  банкома́т and the off-topic words of a2-nature, a2-free-time and a2-health moved by `ru-levels` and topic labels, and
+  a1-what-i-do and a1-town gained the topics school and position (`server/tools/russianpacks/REVIEW.md`, "Course
+  follow-ups and aspect partners").
 - **`ru-grammar`:** the titles of b1-cause-concession (из-за), b1-nekogo (only не́кого named; round 4 proposes „Niemand,
   nichts, keine Zeit + Infinitiv“ and "No one, nothing, no time + infinitive"), b1-reported (a present-tense original
   shows the rule better), b1-esli („verwendet“ for „nimmt“), b1-carry („transportieren“ for „fahren“), a2-dative-to
