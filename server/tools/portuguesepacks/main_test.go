@@ -34,7 +34,7 @@ func buildSample(t *testing.T, overrides string) (string, string) {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
 	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "kaikki-sample", "--out", out,
-		"--overrides", overrides, "--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv"}, &log)
+		"--overrides", overrides, "--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv", "--gloss-overrides", "testdata/gloss-overrides-sample.tsv"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}

@@ -101,6 +101,7 @@ func run(args []string, out io.Writer) error {
 	fs.StringVar(&c.deDEURL, "dewikt-de-url", "https://kaikki.org/dewiktionary/Deutsch/", "where the German entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.enENURL, "enwikt-en-url", "https://kaikki.org/dictionary/English/", "where the English entries' extract was downloaded (for ATTRIBUTION.md)")
 	fs.StringVar(&c.fillChecks, "fill-checks", "tools/portuguesepacks/fill-checks.tsv", "the teacher review's check words for the fill (#742)")
+	fs.StringVar(&c.glossOverrides, "gloss-overrides", "tools/portuguesepacks/gloss-overrides.tsv", "the teacher review's register labels and region warnings (#799)")
 	fs.IntVar(&c.sample, "sample", 300, "the lines of review-sample.tsv")
 	if err := fs.Parse(rest); err != nil {
 		return err

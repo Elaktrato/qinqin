@@ -79,7 +79,7 @@ func wiktMeaningManifest(id, gloss, version string) manifest {
 	}
 	m := manifest{
 		ID: id, Name: "Wiktionary Russian–" + language, Version: version, Type: "dictionary",
-		Language: "ru", License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: editionCredit(gloss),
+		Language: "ru", RudeLabels: true, License: "CC BY-SA 4.0", Format: "glosses-json", Attribution: editionCredit(gloss),
 		Notice: "The " + language + " meanings " + from + " gives Russian words that have none in openrussian-" + gloss + ", via " +
 			"[kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](" + bySA4URI + "). They attach to the words of ru-words " +
 			"and ru-words-wiktionary (install those first). Each sense is Wiktionary's gloss as written; nothing was rewritten. " +

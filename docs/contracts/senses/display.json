@@ -1,11 +1,20 @@
 {
-  "version": 2,
+  "version": 3,
   "rule": "senses/display",
-  "explicitWords": ["fuck", "fucking", "fucked", "fucker", "cunt", "dick", "penis", "vagina", "testicles", "prostitute", "prostitutes", "prostitution", "whore", "whores", "slut", "sluts", "porn", "porno", "pornographic", "pornography", "lewd", "masturbate", "masturbation"],
+  "explicitWords": {
+    "en": {
+      "always": ["fuck", "fucking", "fucked", "fucker", "cunt", "dick", "whore", "whores", "slut", "sluts"],
+      "topic": ["penis", "vagina", "testicles", "prostitute", "prostitutes", "prostitution", "porn", "porno", "pornographic", "pornography", "lewd", "masturbate", "masturbation"]
+    },
+    "de": {
+      "always": ["ficken", "fickt", "fickte", "gefickt", "Fotze", "Fotzen", "Möse", "Wichser", "Nutte", "Nutten", "Schlampe", "Schlampen", "Hurensohn", "Schwuchtel"],
+      "topic": ["Prostituierte", "Prostituierter", "Hure", "Huren", "Porno", "Pornos", "pornografisch", "pornographisch", "Pornografie", "Pornographie"]
+    }
+  },
   "vulgarCharacters": ["肏", "屄", "屌"],
   "labelWords": {
     "slur": ["slur", "ethnophaulism", "homophob", "racist", "diskriminierend", "rassistisch"],
-    "vulg": ["vulgar", "expletive", "obscen", "vulgär", "obszön", "ordinär"],
+    "vulg": ["vulg", "expletive", "obscen", "obszön", "ordinär"],
     "derog": ["derog", "pejorativ", "offensive", "disparag", "contemptu", "insult", "abwertend", "beleidigend", "abschätzig", "verächtlich", "schimpfwort"],
     "notLabels": ["vulgaris", "vulgare"],
     "qualifiers": ["sometimes", "often", "can", "originally", "formerly", "occasionally", "manchmal", "oft", "teilweise", "ursprünglich", "mitunter"],
@@ -88,7 +97,25 @@
     {"gloss": "crude joke", "tags": ["vulg"], "mark": "vulg"},
     {"gloss": "lol", "tags": ["net-sl"], "mark": null},
     {"gloss": "to do it (have sex)", "tags": ["euph"], "mark": null},
-    {"gloss": "penis", "tags": ["euph"], "mark": null}
+    {"gloss": "penis", "tags": ["euph"], "mark": null},
+    {"gloss": "dick", "glossLanguage": "de", "mark": null, "note": "#799: German \"dick\" is \"thick\" (HanDeDict 萃, JMdict-de 太い); the English list never reads a German gloss"},
+    {"gloss": "dick auftragen (V)", "glossLanguage": "de", "mark": null},
+    {"gloss": "dick", "mark": "vulg", "note": "English, any dictionary: an always word"},
+    {"gloss": "penis", "tags": ["labelled"], "mark": null, "note": "#799: pénis in the Wiktionary pt-en pack; a dictionary that labels its rude senses itself gets no topic words"},
+    {"gloss": "prostitute", "tags": ["labelled"], "mark": null, "note": "prostituta, Wiktionary pt-en"},
+    {"gloss": "penis", "mark": "vulg", "note": "CC-CEDICT 鸟 diǎo: an unlabelled dictionary keeps the topic words"},
+    {"gloss": "to fuck", "tags": ["labelled"], "mark": "vulg", "note": "an always word reads a labelling dictionary's unlabelled gloss too"},
+    {"gloss": "Penis (S, Bio)", "glossLanguage": "de", "mark": null, "note": "HanDeDict 陰莖: Penis is no German explicit word (adjudicator, #799)"},
+    {"gloss": "Prostituierte", "glossLanguage": "de", "mark": "vulg", "note": "HanDeDict 婊: a German topic word"},
+    {"gloss": "Prostituierte", "glossLanguage": "de", "tags": ["labelled"], "mark": null, "note": "German Wiktionary or JMdict-de: topic words off"},
+    {"gloss": "Hure", "glossLanguage": "de", "tags": ["labelled"], "mark": null},
+    {"gloss": "Nutte", "glossLanguage": "de", "tags": ["labelled"], "mark": "vulg", "note": "JMdict-de: an always word"},
+    {"gloss": "MÖSE", "glossLanguage": "de", "mark": "vulg", "note": "case is ignored for a word with ö"},
+    {"gloss": "Hurensohn", "glossLanguage": "de", "mark": "vulg"},
+    {"gloss": "Muschi (vulg) (S)", "glossLanguage": "de", "mark": "vulg", "note": "HanDeDict's own label (vulg), 201 lines"},
+    {"gloss": "Schwanz, Schniedel, Penis (S, vulg)", "glossLanguage": "de", "mark": "vulg"},
+    {"gloss": "Kohl (lat: Brassica oleracea var. capitata, Beta vulgaris)", "glossLanguage": "de", "mark": null, "note": "vulgaris stays no label"},
+    {"gloss": "prostitute", "glossLanguage": "es", "mark": null, "note": "no explicit words in a language without a list"}
   ],
   "cases": [
     {
@@ -752,10 +779,35 @@
     {
       "name": "no senses",
       "senses": [
+
       ],
       "units": [
+
       ],
       "gloss": ""
+    },
+    {
+      "name": "pénis: a neutral word of a labelling dictionary is not folded (#799)",
+      "note": "enwiktionary-pt-en, rudeLabels: its senses carry the tag labelled, so the topic word penis marks nothing.",
+      "senses": [
+        {"tags": ["labelled"], "glosses": ["penis"]},
+        {"tags": ["labelled"], "glosses": ["(vulgar) dick, cock"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["penis"]},
+        {"sense": 1, "class": "sensitive", "mark": "vulg", "folded": true, "glosses": ["(vulgar) dick, cock"]}
+      ],
+      "gloss": "penis"
+    },
+    {
+      "name": "粗: German dick is thick, not vulgar (#799)",
+      "senses": [
+        {"glossLanguage": "de", "glosses": ["dick", "grob", "rau"]}
+      ],
+      "units": [
+        {"sense": 0, "class": "everyday", "mark": null, "folded": false, "glosses": ["dick", "grob", "rau"]}
+      ],
+      "gloss": "dick"
     }
   ]
 }

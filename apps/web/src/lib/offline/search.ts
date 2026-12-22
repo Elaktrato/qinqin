@@ -284,14 +284,17 @@ async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRe
 	// The longest word narrows best.
 	const key = words.reduce((a, b) => (b.length > a.length ? b : a));
 	const candidates = await db.entriesByGlossWord(key, TIER_CAP);
+	const dicts = await keptDictionaries(db);
 	const out: { entry: EntryRecord; mark: RudeMark | null }[] = [];
 	for (const entry of candidates) {
 		let plain = false;
 		let mark: RudeMark | null = null;
+		// The explicit words read a gloss in its own language (#799).
+		const glossLanguage = glossLanguageOf(dicts.get(entry.dict));
 		for (const sense of await db.sensesOf(entry.dict, entry.rev, entry.id))
 			for (const gloss of sense.glosses) {
 				if (!startsAtWord(gloss.toLowerCase(), lower)) continue;
-				const m = glossRudeMark(sense, gloss);
+				const m = glossRudeMark({ ...sense, glossLanguage }, gloss);
 				if (m === null) plain = true;
 				else mark = stronger(mark, m);
 			}
@@ -302,10 +305,15 @@ async function glossTier(db: OfflineDB, lower: string): Promise<{ entry: EntryRe
 }
 
 /** rudeGlossOf: the first rude gloss of senses a word of which the query starts; undefined without one. */
-function rudeGlossOf(senses: readonly { tags: string[]; glosses: string[] }[], lower: string): string | undefined {
+function rudeGlossOf(
+	senses: readonly { tags: string[]; glosses: string[] }[],
+	lower: string,
+	glossLanguage: string | undefined
+): string | undefined {
 	for (const sense of senses)
 		for (const gloss of sense.glosses)
-			if (startsAtWord(gloss.toLowerCase(), lower) && glossRudeMark(sense, gloss) !== null) return gloss;
+			if (startsAtWord(gloss.toLowerCase(), lower) && glossRudeMark({ ...sense, glossLanguage }, gloss) !== null)
+				return gloss;
 	return undefined;
 }
 
@@ -325,10 +333,10 @@ export async function offlineSearch(db: OfflineDB, q: OfflineSearchQuery): Promi
 			const senses = await db.sensesOf(r.dict, r.rev, id);
 			firstSense ??= senses[0];
 			// A hit found only by rude meanings shows the one it was found by (the server's rudeGlosses, #789).
-			const gloss = mark
-				? (rudeGlossOf(senses, lower) ?? senses.flatMap((s) => s.glosses)[0])
-				: senses.flatMap((s) => s.glosses)[0];
 			const glossLanguage = glossLanguageOf(dicts.get(r.dict));
+			const gloss = mark
+				? (rudeGlossOf(senses, lower, glossLanguage) ?? senses.flatMap((s) => s.glosses)[0])
+				: senses.flatMap((s) => s.glosses)[0];
 			if (gloss !== undefined)
 				glosses.push(
 					glossLanguage === undefined

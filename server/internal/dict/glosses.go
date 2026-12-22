@@ -162,6 +162,7 @@ func importGlosses(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID 
 		} else {
 			senses = []lexicon.Sense{{Tags: append([]string{lexicon.TagShort}, readingTags(l.Reading)...), Glosses: l.Glosses}}
 		}
+		tagLabelled(senses, m.RudeLabels)
 		if _, ok := wanted[id]; !ok {
 			order = append(order, id)
 		}

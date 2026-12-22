@@ -81,6 +81,9 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 			return Result{}, err
 		}
 		es, stats := cedictLexiconEntries(lines, m.Language)
+		for _, e := range es {
+			tagLabelled(e.Senses, m.RudeLabels)
+		}
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			result := Result{Skipped: stats.skipped, Unconverted: stats.unconverted}
 			for _, e := range es {
@@ -142,6 +145,7 @@ func ImportLexicon(ctx context.Context, sqlDB *sql.DB, p *pack.Pack) (Result, er
 		src.write = func(ctx context.Context, tx *sql.Tx, store lexicon.Store, dictID int64) (Result, error) {
 			var result Result
 			for _, le := range jsonLexiconEntries(es, m.Language) {
+				tagLabelled(le.Senses, m.RudeLabels)
 				if _, err := putMerged(ctx, tx, store, le, dictID, owned); err != nil {
 					return Result{}, err
 				}
@@ -700,4 +704,18 @@ func jsonLexiconEntry(e entry, language string) *lexicon.Entry {
 		le.Senses = []lexicon.Sense{{POS: e.POS, Glosses: e.Glosses, Tags: tags}}
 	}
 	return le
+}
+
+// tagLabelled tags every sense lexicon.TagLabelled when its dictionary
+// labels its rude senses itself (on: a manifest's rudeLabels; #799,
+// docs/contracts/senses "Marks").
+func tagLabelled(senses []lexicon.Sense, on bool) {
+	if !on {
+		return
+	}
+	for i := range senses {
+		if !slices.Contains(senses[i].Tags, lexicon.TagLabelled) {
+			senses[i].Tags = append(senses[i].Tags, lexicon.TagLabelled)
+		}
+	}
 }

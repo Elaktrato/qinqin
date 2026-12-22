@@ -1,0 +1,11 @@
+# Labels added to HanDeDict glosses that leave a vulgar word unmarked and that no explicit word can catch safely
+# (#799, docs/contracts/senses/REVIEW.md: two native-German lexicographer agents and an adjudicator). Each line names
+# an entry line (traditional, simplified, pinyin as written) and one of its glosses, exactly; the build appends the
+# label to that gloss as HanDeDict writes its own ("Muschi (vulg) (S)"), and lists a line that finds no gloss in REPORT.md.
+# traditional	simplified	pinyin	gloss	label
+雞巴	鸡巴	ji1 ba5	Pimmel (S, Bio)	vulg
+雞巴	鸡巴	ji1 ba5	Schwanz (S)	vulg
+屌	屌	diao3	Glied, Penis, Rüssel (S, Anat)	vulg
+㞗	㞗	qiu2	(Dialekt) Penis, Schwanz (S, Anat)	vulg
+屪	屪	liao2	Glied, Penis (S, Anat)	vulg
+五打一	五打一	wu3 da3 yi1	wichsen, onanieren ("fünf gegen einen") (V)	vulg
