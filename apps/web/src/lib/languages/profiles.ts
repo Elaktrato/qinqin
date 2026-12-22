@@ -15,9 +15,10 @@ export type PracticeMode = 'decks' | 'levels' | 'characterMap';
  * (German ä ö ü ß also typed ae oe ue ss), `stress` (stress marks ignored), `yo` (ё and е match each other);
  * Portuguese (#735, docs/contracts/languages/diacritics.json): `diacritics` (accents, tilde and cedilla ignored in
  * search; a typed slip in them is corrected unless it spells another word), `ao1990` (a spelling from before the 1990
- * agreement is taken as the current one: acção is ação).
+ * agreement is taken as the current one: acção is ação); Russian: `pre1918` (a word printed before the 1918 reform is
+ * looked up as today's spelling by the server: хлѣбъ is хлеб).
  */
-export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
+export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990' | 'pre1918';
 /**
  * Where a noun's gender comes from for the gender aids: `article` (German's article reading), `grammar` (the entry's
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
@@ -254,7 +255,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		cardKinds: PLAIN_KINDS,
 		practiceModes: ['decks', 'levels'],
 		writingSystems: ['cyrillic'],
-		folding: ['stress', 'yo'],
+		folding: ['stress', 'yo', 'pre1918'],
 		genderAid: 'grammar',
 		wordCounts: true,
 		translation: true,
