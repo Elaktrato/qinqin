@@ -69,6 +69,7 @@ export async function readBounded(response: Response, max: number): Promise<stri
 	return new TextDecoder().decode(all);
 }
 
+/** UpdateChecker: the background's daily check for a newer add-on release; one check runs at a time. */
 export class UpdateChecker {
 	readonly #deps: UpdateCheckDeps;
 	#running: Promise<CheckOutcome> | null = null;

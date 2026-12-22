@@ -91,6 +91,7 @@ export interface ReaderKey {
 	lastUsedAt: string | null;
 }
 
+/** sendProblem: sends a problem report to the server's administrators; the answer is the stored report. */
 export async function sendProblem(input: ProblemInput): Promise<OwnProblem> {
 	const out = await api<{ report: OwnProblem }, 'POST /api/problem-reports'>('/api/problem-reports', {
 		method: 'POST',
@@ -99,6 +100,7 @@ export async function sendProblem(input: ProblemInput): Promise<OwnProblem> {
 	return out.report;
 }
 
+/** myProblems: the reports the signed-in person sent, with their status. */
 export async function myProblems(): Promise<OwnProblem[]> {
 	return (await api<{ reports: OwnProblem[] }, 'GET /api/problem-reports'>('/api/problem-reports')).reports;
 }
@@ -109,6 +111,7 @@ function inboxQuery(filter: ProblemFilter, before?: number): string {
 	return q.toString();
 }
 
+/** problemInbox: one page of the administrators' inbox with status `filter`, older than report `before` when given. */
 export async function problemInbox(filter: ProblemFilter, before?: number): Promise<InboxProblem[]> {
 	const out = await api<{ reports: InboxProblem[] }, 'GET /api/admin/problem-reports'>(
 		`/api/admin/problem-reports?${inboxQuery(filter, before)}`
@@ -116,6 +119,7 @@ export async function problemInbox(filter: ProblemFilter, before?: number): Prom
 	return out.reports;
 }
 
+/** updateProblem: changes a report's status, issue link or note (administrators). */
 export async function updateProblem(id: number, patch: ProblemPatch): Promise<InboxProblem> {
 	const out = await api<{ report: InboxProblem }, 'PATCH /api/admin/problem-reports/{id}'>(
 		`/api/admin/problem-reports/${id}`,
@@ -124,6 +128,7 @@ export async function updateProblem(id: number, patch: ProblemPatch): Promise<In
 	return out.report;
 }
 
+/** deleteProblem: deletes a report for good (administrators). */
 export async function deleteProblem(id: number): Promise<void> {
 	await api<void, 'DELETE /api/admin/problem-reports/{id}'>(`/api/admin/problem-reports/${id}`, {
 		method: 'DELETE'
@@ -135,6 +140,7 @@ export async function exportProblems(filter: ProblemFilter): Promise<Blob> {
 	return apiBlob(`/api/admin/problem-reports/export?${inboxQuery(filter)}`);
 }
 
+/** readerKeys: the reader keys that let a script read the inbox, each with its hint (the key itself is shown only once). */
 export async function readerKeys(): Promise<ReaderKey[]> {
 	return (await api<{ keys: ReaderKey[] }, 'GET /api/admin/problem-reports/keys'>('/api/admin/problem-reports/keys'))
 		.keys;
@@ -148,6 +154,7 @@ export async function createReaderKey(name: string): Promise<{ key: string; info
 	);
 }
 
+/** revokeReaderKey: revokes a reader key; a script using it is refused from then on. */
 export async function revokeReaderKey(id: number): Promise<void> {
 	await api<void, 'DELETE /api/admin/problem-reports/keys/{id}'>(`/api/admin/problem-reports/keys/${id}`, {
 		method: 'DELETE'

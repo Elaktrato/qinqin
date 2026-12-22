@@ -16,6 +16,7 @@ export const modeHint = (m: Mode): string => MODE_HINTS[m];
 export const keyboardNote = (id: string): string => (Object.hasOwn(KEYBOARD, id) ? KEYBOARD[id as SystemId] : '');
 /** The question prompt of a practice mode. */
 export const promptLabel = (m: Mode): string => PROMPTS[m];
+/** The name of an on-screen keyboard order (ЙЦУКЕН, phonetic). */
 export const layoutLabel = (l: KeyOrder): string => LAYOUTS[l];
 
 const SYSTEMS = labelRecord({

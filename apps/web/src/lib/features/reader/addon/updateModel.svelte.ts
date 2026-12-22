@@ -12,6 +12,7 @@ export interface UpdateDeps {
 	>;
 }
 
+/** UpdateModel: the add-on's update notice and its switch, as the panel and the options page show them. */
 export class UpdateModel {
 	readonly #deps: UpdateDeps;
 	/** "Version X is available", or null. */

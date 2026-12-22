@@ -68,7 +68,7 @@ An entry is one dictionary headword, either a **word** or a **character** (kanji
   vulgär)", JMdict's `vulg` and `derog` senses, and a short list of explicit words the dictionaries leave unmarked,
   such as 黄色 "pornographic"), are shown last, marked "vulgar", "derogatory" or "slur". On cards they are folded
   behind **Show n more meanings · vulgar** (the button names the strongest it hides), in the Reader's lookup they come
-  after **Show more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
+  after **Show n more senses**, and lists that show one meaning (Starter words, a word's characters) never pick them;
   the word page shows them all. A word whose only meaning is vulgar shows it, marked. **Slang and colloquial meanings
   are normal meanings** (owner, 2026-12-21): they keep their place and their label ("(slang)", "umgangssprachlich",
   "salopp", "derb"; a JMdict slang sense is marked "slang") and are never folded, and a qualified label ("sometimes

@@ -127,6 +127,7 @@ func (w storyWire) reply(model string, usage Usage, calls []CallUsage) StoryRepl
 // tokens a character, its "used" list and the JSON around them.
 const storyMaxTokens = 4000
 
+// Story writes a short story from the due words through the Anthropic Messages API.
 func (c *Claude) Story(ctx context.Context, cr Credentials, r StoryRequest) (StoryReply, error) {
 	text, model, usage, err := c.call(ctx, "story", cr, storySystemPrompt, storySchema, storyMaxTokens, anthropic.BetaOutputConfigEffortLow,
 		[]anthropic.BetaContentBlockParamUnion{anthropic.NewBetaTextBlock(storyUserMessage(r, newNonce()))})
@@ -140,6 +141,7 @@ func (c *Claude) Story(ctx context.Context, cr Credentials, r StoryRequest) (Sto
 	return out.reply(model, usage, nil), nil
 }
 
+// Story writes a short story from the due words through the OpenAI-compatible chat API.
 func (o *OpenAICompat) Story(ctx context.Context, cr Credentials, r StoryRequest) (StoryReply, error) {
 	var out storyWire
 	msg := storyUserMessage(r, newNonce())
@@ -150,6 +152,7 @@ func (o *OpenAICompat) Story(ctx context.Context, cr Credentials, r StoryRequest
 	return out.reply(model, usage, calls), nil
 }
 
+// Story writes a short story from the due words through the Gemini API.
 func (g *Gemini) Story(ctx context.Context, cr Credentials, r StoryRequest) (StoryReply, error) {
 	var out storyWire
 	msg := storyUserMessage(r, newNonce())

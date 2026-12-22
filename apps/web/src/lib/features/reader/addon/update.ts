@@ -72,6 +72,7 @@ export function compareVersions(a: string, b: string): -1 | 0 | 1 | null {
 /** How the installed version stands against the newest release (docs/contracts/version/update-check.json). */
 export type ReleaseRelation = 'available' | 'current' | 'ahead' | 'unknown';
 
+/** releaseRelation: whether `latest` is newer than, the same as or older than `installed`; unknown when either is no version. */
 export function releaseRelation(installed: string, latest: string): ReleaseRelation {
 	const c = compareVersions(installed, latest);
 	if (c === null) return 'unknown';

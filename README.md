@@ -5,55 +5,55 @@
 [![release](https://img.shields.io/github/v/release/Elaktrato/qinqin?sort=semver)](https://github.com/Elaktrato/qinqin/releases/latest)
 [![licence: MIT](https://img.shields.io/badge/licence-MIT-blue)](LICENSE)
 
-qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying Chinese and Japanese. It brings
-dictionary lookup, character readings and stroke order, FSRS flashcards, courses and drills, a reader for books,
-news and videos, a journal and conversation partner with optional AI and your study statistics together in one small
-Docker stack: a Go server with a SQLite database and the SvelteKit web app embedded in the binary, with an Android
-app and a browser add-on beside it.
+qinqin (勤勤, pronounced qínqín) is a self-hosted platform for studying languages: Chinese and Japanese in the most depth,
+German, Russian and European Portuguese too. It brings dictionary lookup, character readings and stroke order, FSRS
+flashcards, courses and drills, a reader for books, news and videos, a journal and conversation partner with optional AI
+and your study statistics in one small Docker stack: a Go server with a SQLite database and the SvelteKit web app
+embedded in the binary, with an Android app and a browser add-on.
 
 ## Features
 
-- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2 and Unihan bundled, plus JMdict with German or
-  Spanish meanings and HanDeDict (Chinese–German); every meaning keeps its dictionary's name and licence. Search by
-  written form, reading or meaning (pinyin ranks the tones you typed first), plus radical and part lookup, lookup
-  history, personal notes, your own corrections, character origins with oracle bone, bronze and seal script forms and,
-  with an AI key, example sentences written at your level (marked as AI-written).
+- **Dictionaries with their sources**: CC-CEDICT, JMdict, KANJIDIC2 and Unihan bundled, JMdict in German or Spanish,
+  HanDeDict, and Wiktionary-based German, Russian and Portuguese ones with inflection tables; every meaning keeps its
+  dictionary's name and licence, rude ones come last. Search by written form, reading or meaning (pinyin ranks typed
+  tones first), radical and part lookup, lookup history, personal notes, your own corrections, character origins and AI
+  example sentences at your level.
 - **Flashcards with FSRS**: decks, starter decks from a frequency list, HSK, JLPT and Kanji Kentei level decks, vocab,
   Word Salad, writing (drawn or typed), tone, reverse and cloze cards, daily limits, vacation mode, an optimizer and a
   rescue for the cards you keep failing.
-- **Courses and grammar**: a guided course per language (a start section, then ≈ HSK 1–4 or JLPT N5–N3 in small
-  lessons), grammar lessons with spaced review of the points you learned, and a writing-system trainer for kana,
-  Hangul and Cyrillic.
-- **Practice**: drills apart from your cards: Japanese conjugation, measure words and counters, tone pairs, hear the
-  tones and hear the pitch, look-alike characters, sentence dictation and a mistake notebook.
-- **Reader**: epubs, PDFs, Aozora Bunko and Project Gutenberg, news by RSS (with graded feeds built in), and videos
-  or audio with subtitles (made automatically if you like); a Yomitan-style lookup popup, pinyin or furigana, coverage
-  of what you know, "read next" at your level, AI stories from your due words, highlights and notes.
+- **Courses and grammar**: guided courses for Chinese, Japanese and Russian (a start section, then ≈ HSK 1–4, JLPT N5–N3
+  or A1–B1 in small lessons), grammar lessons with spaced review of the points you learned, theme decks and a
+  writing-system trainer for kana, Hangul and Cyrillic.
+- **Practice**: drills beside your cards: conjugation, measure words, counters, tone pairs, hearing tones and pitch,
+  look-alikes, German der/die/das, Russian gender, aspect and cases, translation, dictation, a mistake notebook.
+- **Reader**: Chinese, Japanese, German and Russian books: epubs, PDFs, Aozora Bunko and Project Gutenberg, news by RSS
+  (with graded feeds built in), and videos or audio with subtitles (made automatically if you like); a Yomitan-style
+  lookup popup, pinyin or furigana, coverage of what you know, "read next" at your level, AI stories from your due
+  words, highlights and notes.
 - **Journal and Talk with the AI**: a journal with an optional AI review and a conversation partner at your level that
-  you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek,
-  Mistral, xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and
-  photo import read offline (Tesseract) or by AI.
+  you can answer out loud, using your own key for the provider you choose (Anthropic, OpenAI, Gemini, DeepSeek, Mistral,
+  xAI, Groq, OpenRouter or a custom endpoint) or one your administrator provides with a monthly budget, and photo import
+  read offline (Tesseract) or by AI.
 - **Speaking and sound**: a natural voice the server runs itself (Kokoro, for Japanese and Chinese), recorded audio,
   pitch accent, and a check whether your spoken take was understood.
 - **Progress**: an activity heatmap, daily goals, an exam target with a study plan, recall by card type, words known
   over time, a weekly summary with a coach for next week, a character mastery map and a full list of achievements.
 - **Together**: friends and profiles, groups with a weekly board, challenges, shared decks, books, journals and
   mnemonics, corrections, classes with assignments and an activity feed, all on your own server.
-- **Workspaces and themes**: keep Chinese and Japanese apart or split one language into several workspaces; a light
-  and a dark theme of your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
-- **Interface language**: English, German, Japanese, Spanish and Simplified Chinese, from one catalogue that people
-  translate and review through pull requests; the language is a per-user setting, and each workspace may choose its own.
-- **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in,
-  passkeys (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail,
-  personal backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates
-  from the app and problem reports from your users.
-- **Installable app**: the web app installs as a PWA and keeps studying offline (needs https); dictionaries kept on
-  the device answer lookups offline, and cards added offline sync when you are back online.
-- **Android app**: the web app in a native shell with a home-screen widget and study reminders, offline on a plain
-  http server too; the APK comes with each release, for sideloading.
-- **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point),
-  with Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends
-  only the sentence you point at. Installed by hand from the release zip.
+- **Workspaces and themes**: one workspace per language, or split one language into several; a light and a dark theme of
+  your choice, accent, corners, spacing and the hanzi font, usable with a keyboard alone.
+- **Interface language**: English, German, Spanish, Croatian, Japanese and Simplified Chinese, per person or workspace.
+- **Accounts and administration**: registration modes and invites, approval of new accounts, two-step sign-in, passkeys
+  (post-quantum ML-DSA first), sign-in with OpenID Connect, GitHub, Discord or X, password reset by mail, personal
+  backup and restore, a server backup, your server's own name, logo and legal pages, health checks, updates from the app
+  and problem reports from your users.
+- **Installable app**: the web app installs as a PWA and keeps studying offline (needs https); dictionaries kept on the
+  device answer lookups offline, and cards added offline sync when you are back online.
+- **Android app**: the web app in a native shell with a home-screen widget and study reminders, offline on a plain http
+  server too; the APK comes with each release, for sideloading.
+- **Browser add-on**: the reader's lookup popup on any web page in Chrome, Edge and Firefox (hold Shift and point), with
+  Add to deck and the page sentence; it talks only to your own server with a revocable access token and sends only the
+  sentence you point at. Installed by hand from the release zip.
 
 ## Screenshots
 
