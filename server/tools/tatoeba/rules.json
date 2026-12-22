@@ -66,7 +66,8 @@
       "One pack per translation language (the one-pair rule); the shared rules above apply. Sentences are filed shortest first, at most 200 characters.",
       "Tatoeba's por mixes Portugal and Brazil, mostly Brazil: the variety filter (variety.go) keeps sentences tagged European Portuguese and drops those tagged Brazilian Portuguese or showing a marker. report-pt.txt counts the markers and lists the tags; variety-pt.tsv lists every sentence dropped; check-pt.tsv holds the samples the teachers read before a release (REVIEW-pt.md).",
       "skip-pt.tsv beside this file holds the sentences the teacher review left out (REVIEW-pt.md).",
-      "heldWords have a Brazilian meaning (fato, propina, rapariga): their sentences are filed for review-pt.tsv only, not the packs, until the teachers have read them; then the word leaves the list. trem stays on it: the dictionary's trem is the Brazilian train, and the sentences that pass the filter say trem de aterragem (rules round 2)."
+      "heldWords have a Brazilian meaning (fato, propina, rapariga): their sentences are filed for review-pt.tsv only, not the packs, until the teachers have read them; then the word leaves the list. A sentence with a held word goes to the review only, under every word it is filed under (rules round 3). trem stays on it: the dictionary's trem is the Brazilian train, and the sentences that pass the filter say trem de aterragem (rules round 2).",
+      "dropTags are added to the shared dropTags for the Portuguese packs only: the check tags of the real export (rules round 3); the Russian packs keep the shared list."
     ],
     "tatoeba": "por",
     "minRunes": 4,
@@ -75,6 +76,7 @@
     "nameShare": 0.5,
     "nameMinCount": 3,
     "denyWords": [],
+    "dropTags": ["@check translation", "@possible copyright infringement", "@unlink", "@change or unlink", "@check link", "@check links", "@change or delete", "@change homoglyphs", "@change hidden characters"],
     "skipWords": [],
     "reviewWords": 1500,
     "packs": [
@@ -86,7 +88,7 @@
         "glossLanguage": "de"
       }
     ],
-    "heldWords": ["fato", "apelido", "propina", "camisola", "rapariga", "bicha", "terno", "legal", "tela", "grama", "suco", "dirigir", "pegar", "peão", "sítio", "concreto", "trem"],
+    "heldWords": ["fato", "apelido", "propina", "camisola", "rapariga", "bicha", "terno", "legal", "tela", "grama", "dirigir", "pegar", "peão", "sítio", "concreto", "trem", "esteira"],
     "context": {
       "notes": [
         "A verb form spelled like another word (como, gosto, casa) is told by the word right before it (context.go), as the teacher review of the rules decided (REVIEW-pt.md, rules round 1): nounAfter with the gender and number the word must agree with (ms, fp, s, p; empty: none), verbAfter with the person and number (1s … 3p; empty: any).",
@@ -279,14 +281,15 @@
       "notes": [
         "The values of the teacher review of the rules (REVIEW-pt.md, rules round 1). Tag names are checked against the real export before the first release: report-pt.txt lists every tag that may name a variety or a check. A topic tag (Portugal, Brazil, Brasil) names no variety and is never used.",
         "Phrases are RE2, matched case-insensitively against each sentence of a text (^ is a sentence's start), bounded by non-letters on both sides; no \\b (ASCII only in RE2).",
-        "progressive.gerundNotAfter leaves out nos, os and as: before a gerund they are the pronoun (está nos ajudando, Brazilian), and a gerund is singular (rules round 2)."
+        "progressive.gerundNotAfter leaves out nos, os and as: before a gerund they are the pronoun (está nos ajudando, Brazilian), and a gerund is singular (rules round 2).",
+        "Rules round 3 (2026-12-22) checked the lists against the real export (REVIEW-pt.md). A month name first in a sentence (Janeiro é o primeiro mês) is no spelling from before 1990: variety.go, no value here. The names in neverMarkers (Bahia, Antonio, Van Buren) stay until a rule for names lands (a follow-up)."
       ],
       "keepTags": ["European Portuguese", "Portuguese from Portugal", "Portuguese (Portugal)", "Portuguese (European)", "Portugal Portuguese", "Continental Portuguese", "Iberian Portuguese", "pt-PT", "português europeu", "português de Portugal", "português (Portugal)", "português lusitano"],
-      "brazilTags": ["Brazilian Portuguese", "Portuguese from Brazil", "Portuguese (Brazil)", "Portuguese (Brazilian)", "Brazil Portuguese", "pt-BR", "ptbr", "português brasileiro", "português do Brasil", "português (Brasil)"],
+      "brazilTags": ["Brazilian Portuguese", "Portuguese from Brazil", "Portuguese (Brazil)", "Portuguese (Brazilian)", "Brazil Portuguese", "pt-BR", "ptbr", "português brasileiro", "português do Brasil", "português (Brasil)", "brazilian saying", "regionalism:brazil"],
       "proclisis": ["me", "te", "lhe", "lhes", "vos"],
       "subjectProclisis": {
-        "subjects": ["eu", "tu", "ele", "ela", "nós", "eles", "elas", "você", "vocês", "a gente"],
-        "objects": ["me", "te", "lhe", "lhes"],
+        "subjects": ["eu", "tu", "ele", "ela", "nós", "eles", "elas", "você", "vocês", "a gente", "isso", "isto", "aquilo"],
+        "objects": ["me", "te", "lhe", "lhes", "se"],
         "nos": true
       },
       "progressive": {
@@ -330,8 +333,8 @@
         {"pattern": "^nos (?:vemos|encontramos|conhecemos|divertimos|casamos|mudamos|falamos)", "why": "Portugal: Vemo-nos"},
         {"pattern": "^(?:o |a )?(?:tom|mary|maria|john|joão) (?:me|te|lhe|lhes) \\pL+", "why": "Tom me disse; Portugal: O Tom disse-me"},
         {
-          "pattern": "^(?:o |a )?(?:meu|minha|teu|tua|seu|sua|nosso|nossa) (?:pai|mãe|irmão|irmã|filho|filha|avô|avó|tio|tia|marido|mulher|amigo|amiga|chefe|professor|professora) (?:me|te|lhe|lhes) \\pL+",
-          "why": "Meu pai me disse; Portugal: O meu pai disse-me"
+          "pattern": "^(?:o |a |os |as )?(?:meu|minha|meus|minhas|teu|tua|teus|tuas|seu|sua|seus|suas|nosso|nossa|nossos|nossas) \\pL+ (?:me|te|lhe|lhes) \\pL+",
+          "why": "Meus colegas me receberam; Portugal: Os meus colegas receberam-me"
         },
         {
           "pattern": "^(?:ele|ela|eles|elas|você|vocês) se (?:chama|chamam|chamava|chamavam|casou|casaram|sentou|sentaram|levantou|levantaram|esqueceu|esqueceram|lembra|lembram|lembrou|apaixonou|machucou|arrependeu)",
@@ -342,7 +345,7 @@
           "why": "pode me ajudar; Portugal: pode ajudar-me, pode-me ajudar"
         },
         {
-          "pattern": "(?:vai|vão|pode|podem|quer|querem|deve|devem) se (?:casar|arrepender|divertir|tornar|machucar)",
+          "pattern": "(?:vai|vão|pode|podem|quer|querem|deve|devem) se (?:casar|arrepender|divertir|tornar|machucar|safar|sentir|lembrar|esquecer|preocupar|acostumar|sentar|levantar|mudar|deitar|vestir|despedir|apaixonar)",
           "why": "quer se casar; Portugal: quer casar-se. Closed list, because 'se' can mean 'if'"
         },
         {
@@ -355,11 +358,11 @@
         },
         {"pattern": "por quê", "why": "Portugal: porquê"},
         {
-          "pattern": "^o que (?:você|vocês|eu|tu|ele|ela|eles|elas|nós) \\pL+(?: \\pL+)?\\?",
+          "pattern": "^o que (?:você|vocês|eu|ele|ela|eles|elas|nós) \\pL+(?: \\pL+)?\\?",
           "why": "Portugal: O que é que ele quer? At most two words, because 'O que ele disse é verdade?' is European"
         },
         {
-          "pattern": "^(?:onde|aonde|de onde|como|quanto|quantos|quantas|quem) (?:você|vocês|eu|tu|ele|ela|eles|elas|nós) \\pL[^,;:?]*\\?",
+          "pattern": "^(?:onde|aonde|de onde|como|quanto|quantos|quantas|quem) (?:você|vocês|eu|ele|ela|eles|elas|nós) \\pL[^,;:?]*\\?",
           "why": "Onde você mora?; Portugal: Onde mora?, Onde é que você mora?"
         },
         {"pattern": "com você", "why": "Portugal: consigo"},
@@ -409,10 +412,15 @@
         {"pattern": "dirig\\pL+ (?:o |um |meu |teu |seu |este |esse )?carros?", "why": "Portugal: conduzir, guiar"},
         {"pattern": "sucos? de (?:laranja|maçã|uva|limão|tomate|frutas?|abacaxi)", "why": "Portugal: sumo"},
         {"pattern": "controles? remotos?", "why": "Portugal: comando, telecomando"},
-        {"pattern": "nova york", "why": "Portugal: Nova Iorque"}
+        {"pattern": "nova york", "why": "Portugal: Nova Iorque"},
+        {"pattern": "(?:eu|tu|ele|ela|você|nós|eles|elas|vocês|tom|mary|maria) precis\\pL+ (?:\\pL+[aei]r|pôr)", "why": "precisar + infinitive; Portugal: preciso de fazer. A subject first, so 'é preciso fazer' is not matched"},
+        {"pattern": "^oi(?:[,.!]| \\pL+)", "why": "greeting; Portugal: Olá. 'Oi?' (pardon?) is not matched"},
+        {"pattern": "(?:a|uma|na|numa|da|duma|à) rotatórias?", "why": "roundabout; Portugal: rotunda"},
+        {"pattern": "(?:(?:estou|estás|estamos|estava|estavas|estávamos|fiquei|ficaste|ficámos) (?:muito |tão |um pouco )?brav[oa]s?|(?:est|fic)\\pL+ (?:muito |tão |um pouco )?brav[oa]s? com)", "why": "'angry'; Portugal: zangado. 'O mar está bravo' is not matched"},
+        {"pattern": "(?:dou|dás|dá|damos|dão|dei|deu|deram|dava|davam|dar) a mínima(?: para|[.,;:!?…]|$)", "why": "'not care'; Portugal: não quero saber"}
       ],
-      "brazilianWords": ["ônibus", "trem", "trens", "metrô", "bonde", "caminhão", "caminhões", "caminhoneiro", "caminhonete", "carona", "pedágio", "aeromoça", "aterrissar", "aterrissagem", "decolar", "decolagem", "banheiro", "geladeira", "xícara", "mamadeira", "xampu", "garçom", "garçons", "garçonete", "açougueiro", "encanador", "faxineira", "bebê", "mamãe", "papai", "cadê", "marrom", "câncer", "aids", "fumante", "terremoto", "esporte", "esportivo", "esportista", "gol", "gols", "goleiro", "zagueiro", "escanteio", "torcedor", "usuário", "mídia", "registro", "registrar", "contato", "contatar", "aluguel", "aluguéis", "loteria", "bilheteria", "aposentadoria", "planejar", "planejamento", "gerenciar", "gerenciamento", "parabenizar", "estresse", "estressar", "estressado", "estressante", "xingar", "maquiagem", "maquiar", "porcentagem", "seção", "seções", "úmido", "umidade", "sutil", "sutis", "anistia", "indenizar", "indenização", "conosco", "purê", "judô", "caratê", "crochê", "guichê", "quatorze", "dezesseis", "dezessete", "dezenove", "bilhão", "bilhões", "trilhão", "trilhões", "Moscou", "Amsterdã", "Irã", "Teerã", "Vietnã", "Cingapura", "Copenhague", "Madri", "Bagdá", "Islã", "Groenlândia", "Iugoslávia", "iugoslavo", "polonês", "canadense", "israelense", "tcheco", "Tchecoslováquia"],
-      "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "espectador", "espectadores", "espectadora", "telespectador", "telespectadores", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "infeccioso", "infecciosa", "infecciosos", "infecciosas", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé"]
+      "brazilianWords": ["ônibus", "trem", "trens", "metrô", "bonde", "caminhão", "caminhões", "caminhoneiro", "caminhonete", "carona", "pedágio", "aeromoça", "aterrissar", "aterrissagem", "decolar", "decolagem", "banheiro", "geladeira", "xícara", "mamadeira", "xampu", "garçom", "garçons", "garçonete", "açougueiro", "encanador", "faxineira", "bebê", "mamãe", "papai", "cadê", "marrom", "câncer", "aids", "fumante", "terremoto", "esporte", "esportivo", "esportista", "gol", "gols", "goleiro", "zagueiro", "escanteio", "torcedor", "usuário", "mídia", "registro", "registrar", "contato", "contatar", "aluguel", "aluguéis", "loteria", "bilheteria", "aposentadoria", "planejar", "planejamento", "gerenciar", "gerenciamento", "parabenizar", "estresse", "estressar", "estressado", "estressante", "xingar", "maquiagem", "maquiar", "porcentagem", "seção", "seções", "úmido", "umidade", "sutil", "sutis", "anistia", "indenizar", "indenização", "conosco", "purê", "judô", "caratê", "crochê", "guichê", "quatorze", "dezesseis", "dezessete", "dezenove", "bilhão", "bilhões", "trilhão", "trilhões", "Moscou", "Amsterdã", "Irã", "Teerã", "Vietnã", "Cingapura", "Copenhague", "Madri", "Bagdá", "Islã", "Groenlândia", "Iugoslávia", "iugoslavo", "polonês", "canadense", "israelense", "tcheco", "Tchecoslováquia", "caráter", "suco", "sucos", "cachorro", "cachorros", "saquê"],
+      "neverMarkers": ["facto", "factos", "contacto", "contactos", "contactar", "pacto", "pactos", "impacto", "impactos", "secção", "secções", "ficção", "convicção", "convicções", "opção", "opções", "corrupção", "dicção", "intersecção", "sector", "sectores", "sectorial", "espectador", "espectadores", "espectadora", "telespectador", "telespectadores", "expectativa", "expectativas", "característica", "características", "característico", "característicos", "caracterizar", "subtil", "subtis", "húmido", "húmida", "humidade", "amnistia", "indemnizar", "indemnização", "connosco", "estômago", "estômagos", "fêmea", "fêmeas", "sêmola", "sêmolas", "sêmea", "sêmeas", "êmulo", "êmulos", "cômoro", "cômoros", "dêmos", "Jérôme", "trem de aterragem", "trens de aterragem", "trem de cozinha", "trens de cozinha", "abacaxi", "abacaxis", "caipirinha", "caipirinhas", "cachaça", "samba", "sambas", "favela", "favelas", "capoeira", "feijoada", "forró", "açaí", "guaraná", "maracujá", "caju", "mandioca", "tapioca", "piranha", "capivara", "carioca", "paulista", "gaúcho", "candomblé", "Rio de Janeiro", "Primeiro de Abril", "carácter", "bastantes", "periferia", "periferias", "ilha", "ilhas", "mina", "minas", "xixi", "jacaré", "jacarés", "mp", "hein", "Bahia", "Antonio", "Magdalena", "Lingua Franca Nova", "Van Buren", "Van Gogh", "experimento", "experimentos", "conectar", "curry", "suco gástrico", "sucos gástricos", "cachorro-quente", "cachorros-quentes"]
     }
   },
   "languages": {

@@ -18,10 +18,21 @@ test('parseSample reads the Portuguese review sample with one translation column
 	assert.equal(held?.rank, 0, 'a held word (heldWords) is in the sample under rank 0');
 });
 
-test('itemLine tells the teachers a held word has a Brazilian meaning', () => {
+test('itemLine tells the teachers the sentence has a held word, also under its other words', () => {
+	const held = ', held: a word of this sentence has a meaning only Brazil uses; check that it is used in its European meaning';
 	assert.equal(
 		itemLine({ n: 1, rank: 0, key: 'fato|noun', word: 'fato', text: 'O fato é novo.', en: 'x', de: 'y' }, ['en', 'de']),
-		'1 | word: fato (noun), held: check that the sentence uses its European meaning | O fato é novo. | en: x | de: y'
+		`1 | word: fato (noun)${held} | O fato é novo. | en: x | de: y`
+	);
+	// Rules round 3: a sentence with a held word is in the sample under every word, never in a pack.
+	const { items } = parseSample(SAMPLE);
+	assert.deepEqual(
+		items.filter((i) => i.id === 9500019).map((i) => `${i.rank} ${i.key}`),
+		['0 fato|noun', '0 novo|adjective', '0 ser|verb']
+	);
+	assert.equal(
+		itemLine({ n: 2, rank: 0, key: 'novo|adjective', word: 'novo', text: 'O fato é novo.', en: 'x', de: 'y' }, ['en', 'de']),
+		`2 | word: novo (adjective)${held} | O fato é novo. | en: x | de: y`
 	);
 });
 

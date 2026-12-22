@@ -99,5 +99,9 @@
 {"written":"time","key":"time|noun","kind":"word","pos":["noun"],"attrs":{"variety":"BR","grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
 {"written":"celular","key":"celular|noun","kind":"word","pos":["noun"],"attrs":{"variety":"BR","grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
 {"written":"acção","key":"acção|noun","kind":"word","pos":["noun"],"attrs":{"spelling":"ação","variety":"pre1990","grammar":"{\"pos\":\"noun\",\"gender\":\"f\"}"}},
-{"written":"óptimo","key":"óptimo|adjective","kind":"word","pos":["adjective"],"attrs":{"spelling":"ótimo","variety":"pre1990","grammar":"{\"pos\":\"adjective\"}"}}
+{"written":"óptimo","key":"óptimo|adjective","kind":"word","pos":["adjective"],"attrs":{"spelling":"ótimo","variety":"pre1990","grammar":"{\"pos\":\"adjective\"}"}},
+{"written":"pegar","key":"pegar|verb","kind":"word","pos":["verb"]},
+{"written":"primeiro","key":"primeiro|adjective","kind":"word","pos":["adjective"]},
+{"written":"mês","key":"mês|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
+{"written":"Janeiro","key":"Janeiro|noun","kind":"word","pos":["noun"],"attrs":{"spelling":"janeiro","variety":"pre1990","grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}}
 ]}
