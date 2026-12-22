@@ -1331,6 +1331,13 @@ somente	B2	general
 sumir	B2	general
 vampiro	B2	general
 necessitar	B2	general
+desgraçado	B2	rude/informal
+besta	B2	rude/informal
+algemar	B2	general
+lorde	B2	general
+conde	B2	general
+curvar	B2	general
+cerebral	B2	general
 
 # Kept out of the level decks (they stay in the dictionary)
 óptimo	-	old spelling
@@ -2063,3 +2070,7 @@ sarar	-	keep-out
 super	-	keep-out
 surpreendido	-	keep-out
 vário	-	keep-out
+# Round 5 (2026-12-22, REVIEW.md): cards that lead with a wrong first meaning
+adivinha	-	keep-out
+tecido	-	keep-out
+travar	-	keep-out

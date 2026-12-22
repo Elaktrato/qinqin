@@ -210,6 +210,26 @@ blocking (ama, mate, mora, fala, puto, irar), and all six are applied.
 69 entered (67 by frequency from the top of ≈ B2, grave and empregada by placement). **Round 5** (both teachers, the 69
 entrants only) follows.
 
+## Round 5 (2026-12-22): the round-4 entrants
+
+Two teachers read the 69 words that entered ≈ B1 in round 4. Both agreed on every blocking row; the orchestrator,
+acting as adjudicator, applied every change both proposed, and a change only one proposed when it moves a word to
+≈ B2 or keeps out a word whose card misleads or is rude.
+
+- **Kept out** (`-`, blocking, both teachers): adivinha (the count is adivinhar's "adivinha!", the card teaches the
+  noun "riddle", as ama, mate and mora in round 4), tecido (the card leads with "woven", tecer's participle, not the
+  noun "fabric; tissue"), travar (the card leads with a carpentry sense, "to join pieces of wood", not "to brake",
+  "to wage"). Each may come back once its card leads with the everyday sense.
+- **To ≈ B2** (film-inflated words and insults): desgraçado and besta (rude/informal: in speech both are insults),
+  algemar, lorde, conde, curvar (both teachers); cerebral (teacher 2 only: medical-drama count, relational gloss).
+- **Left, gloss notes for the cards (dictionary, P8)**: enfim should lead with the discourse marker "anyway, in
+  short" (both); procedimento with "procedure" (both); cobertura with topping, coverage, insurance cover (teacher 2);
+  empregada with *empregada de mesa*, *empregada (doméstica)*, employee (teacher 2; round 4's follow-up).
+
+**Result** on the local build: ≈ A1 502, ≈ A2 763, ≈ B1 1,300, ≈ B2 2,000 (unchanged); the 10 words that left ≈ B1
+were replaced by the next 10 by frequency from the top of ≈ B2: tranquilo, multidão, endereço, feia, decente,
+tradição, camarada, despedido, viciado, valioso. They have not been read by the teachers.
+
 ## To check at pin time (round 4, owner check)
 
 The real build's `REPORT-levels.md` lists the placements naming no `pt-words` word (feminine forms, multiword phrases
