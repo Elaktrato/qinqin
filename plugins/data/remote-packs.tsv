@@ -9,6 +9,8 @@ de-frequency	2026-12-18	803690	ec9032dfbc393bc4444e030d58fb3ef8a615bfff05fa6feeb
 de-hr-ai	2026-12-19	1745999	75b1be305db0b0204ca5307290c46f300bb3bdd1c993f57e93eee531ca560fcb	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-19/de-hr-ai.zip	de	hr
 de-sentences-tatoeba-hr	2026-12-18	120544	72d7d35405f0f9fb2724474fa68378ccc2b65da590e65773e1f3d9f56dd1f46c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-18/de-sentences-tatoeba-hr.zip	de	-
 dewiktionary-hr	2026-12-19	603087	a5743155664d1b2d922d8bdf789cd0212afe6df46f5a1379052ca2f193fdaf48	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-19/dewiktionary-hr.zip	de	hr
+dewiktionary-pt-de	kaikki-2026-12-22+qinqin@3f77de005	416749	e818034115189c7eec871d15ef74f9a08e715f2b9c26a12d65db37b7275607f3	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/dewiktionary-pt-de.zip	pt	de
+enwiktionary-pt-en	kaikki-2026-12-22+qinqin@3f77de005	2604179	c420b45b5af6c7082d5f338338cf0476a14462b8482259a7bdbb150693ce7a04	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/enwiktionary-pt-en.zip	pt	-
 glyph-forms	2026-12-16	7311234	e2b576c5f016d6100e840757b7ce67dca02aeae1204c0aa21d5e5a8ad721def8	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-16/glyph-forms.zip	-	-
 handedict	2026-12-17	11007093	420b64dbd8a2f464b4da955645f087d57c2d5d8d7035063578917d8ae10ec2c2	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-17/handedict.zip	zh	de
 ja-glosses-openjlpt	openjlpt@0d1d341+fixes@7e43b6c	179247	69ce3007584a32e1d766e36d9a9f4082195525aced6c7460e6cc05f8ec73d7d5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/ja-glosses-openjlpt.zip	ja	-
@@ -20,6 +22,12 @@ jmdict-de	2026-12-16	6544413	a06004120c23140e9caa61b614d777bb25aba0b61a65dade7d1
 jmdict-es	2026-12-16	1466727	ee8d89831e9c371558ce016f1f853dfb66bc2dcfef94ea204bc66c725fe51e15	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-17/jmdict-es.zip	ja	es
 kanjidic2	2026-11-11	1495767	2a905392dee3fcd3a769b6928fbe9f63f4bad69e417e584a2cf0dbfb59d443b4	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/kanjidic2.zip	ja	-
 kanjivg-components	r20260714	63031	1644dd339ed50e3cf7b9209d4aac925370ff8a71b5e728ee8b0ff7771ca03a31	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/kanjivg-components.zip	ja	-
+pt-forms	kaikki-2026-12-22+qinqin@3f77de005	2814109	972eb5abb96c9b0317ef9655c4d4cfc8e3f201f8f66221dbcf4b1bc7c4a859a9	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-forms.zip	pt	-
+pt-frequency	frequencywords@525f9b5+kaikki-2026-12-22+qinqin@3f77de005	290762	9610ce8f8a83f64d4af6bf5ebf293ad4983db7f2304a8049d09e9d7a32ee4909	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-frequency.zip	pt	-
+pt-levels	frequencywords@525f9b5+kaikki-2026-12-22+qinqin@3f77de005+levels@2e80b74d4	28874	6ea7361e24128e68422ba75458a6ea8f09c0c1d0146f12a16581e7cfb1f7352c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-levels.zip	pt	-
+pt-sentences-tatoeba-de	tatoeba@2026-12-22+qinqin@bddf1f95c	1119279	10811bdfbf6a1e9a58d32605f27c315c4a3322d4ff6ec303fb952e18153ee944	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-sentences-tatoeba-de.zip	pt	de
+pt-sentences-tatoeba-en	tatoeba@2026-12-22+qinqin@bddf1f95c	3710639	83f944607acb93d8fe65b9136572156377f062e788646978f14137a6d32c167c	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-sentences-tatoeba-en.zip	pt	-
+pt-words	kaikki-2026-12-22+qinqin@3f77de005	3145617	6bc33bbc1d801b4e6653f1c17fe27947afb9a84cf80fa46aa6dab823138ddff5	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-22/pt-words.zip	pt	-
 unidic-pitch	2.1.2	1422587	0b4b4e898eeb161f0fd84c9d2c854cfb807f10b18cf5f084ba5df7da0b08f16b	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/unidic-pitch.zip	ja	-
 unihan	2026-11-11	8342704	e4b0f9d20609c781c5a6dc96515d19a6c18a6110d8103d5b8db5954072dc39a8	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/unihan.zip	zh	-
 wiktionary-pitch	2026-12-01	388385	75e590b45617215a307db391a3520af6ecf1eac98851a13e00d218fd9631a490	https://github.com/Elaktrato/qinqin/releases/download/data-2026-12-15/wiktionary-pitch.zip	ja	-
