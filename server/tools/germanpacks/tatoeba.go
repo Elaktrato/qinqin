@@ -103,7 +103,7 @@ func (lx *lexicon) sentenceLemmas(text string, idx map[string][]string, rules *l
 		if t = strings.Trim(t, "-"); t == "" {
 			continue
 		}
-		for _, w := range lx.lemmasOf(t, i == 0, idx, rules) {
+		for _, w := range lx.lemmasOf(t, i == 0, false, idx, rules) {
 			if !slices.Contains(out, w) {
 				out = append(out, w)
 			}

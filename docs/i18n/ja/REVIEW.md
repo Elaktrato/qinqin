@@ -1,5 +1,13 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## スターター単語: 欧州ポルトガル語 (2026-12-22, #748)
+1 changed key (`sources.core.starterWords`: European Portuguese added to the languages of the Starter words and to the
+teachers who reviewed them), read by one native-Japanese reviewer agent (an editor of interface texts) against the
+English and the glossary. **Agent review only; no person has reviewed this string.** No blocking points.
+- OK: 「欧州ポルトガル語」 (as in `settings.audio.voiceBrazilianOnly`), 「スターター単語」／「スターターモード」 (glossary),
+  the list with 、 as in the other source credits.
+- Not applied: 「・」 for the list before 「のネイティブ教師役」 (the catalogue's credits use 、).
+
 ## ロシア語のドリル: 名詞の性・動詞の体のペア・格変化 (2026-12-21, #722)
 23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of 練習;
 `activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
@@ -56,6 +64,13 @@ before a search result's meaning), read by two native-Japanese reviewer agents (
 tools). **Agent reviews only; no person has reviewed this string.** OK from both, as drafted: the standard term for a
 word that disparages a group, stronger than 軽蔑的, in the 〜語 series of 卑語 and 俗語; 差別的 (a tone, milder), 侮蔑語
 (any insult) and 蔑称 (names only) set aside.
+
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'
+languages now 「中国語、日本語、ロシア語、ヨーロッパ・ポルトガル語」, the sources 「CC-CEDICT、JMdict、OpenRussian、英語版Wiktionary」.
+Read by two native-Japanese reviewer agents (`claude -p --effort high`, no tools) with the English before and after.
+**Agent reviews only; no person has reviewed this string.** Both: OK. Applied for consistency: 「英語版Wiktionary」, since
+the app writes Wiktionary in Latin letters everywhere.
 
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`, the notice under "qinqin topic labels" on the Sources page): the teachers'

@@ -1,0 +1,135 @@
+# The teachers' verdicts on the Portuguese blocking pairs (#812; Portuguese plan P3.9): a card's answer, a form of
+# pt-forms written like it but for its marks, that form's lemma, ranked 2,000 to 8,000 in pt-frequency, and whether
+# typing the form for the answer is another word (block: wrong) or a slip of the marks (slip: right with a
+# correction). GET /api/lemma-forms/others takes a verdict over the rank (lemmaforms.Reviewed, api.OthersReviewed);
+# a pair without one blocks when its lemma is among the 5,000 most frequent. Written by agents acting as European
+# Portuguese teachers (server/tools/ptfrequency/REVIEW.md); the project's own selection, CC BY 4.0.
+answer	typed	lemma	verdict	note
+denúncia	denuncia	denunciar	block	both teachers: denuncia is an everyday 3sg form
+anúncio	anuncio	anunciar	slip	teachers split, adjudicated: anuncio is a 1sg-only form, slips by default; learner means the noun
+consomé	consome	consumir	block	both teachers: consome (consumir) is a very common form
+consomê	consome	consumir	block	both teachers: consome common; card consomê is Brazilian (pt-PT consomé)
+divórcio	divorcio	divorciar	slip	both teachers: 1sg divorcio rare (divorciar-se)
+cálculo	calculo	calcular	block	both teachers: calculo que... is an everyday 1sg; cálculo's first meaning 'calculus' misleads (calculation)
+aliás	alias	aliar	slip	both teachers: alias of aliar never meant
+piça	pica	picar	block	both teachers: pica (picar) everyday
+suã	sua	suar	block	both teachers: sua is the possessive; other word suar is wrong in the row, block is right
+saqué	saque	sacar	block	both teachers: saque is a common noun the row misses
+saquê	saque	sacar	block	both teachers: as B0010; card saquê is Brazilian (pt-PT saké/saqué)
+alívio	alivio	aliviar	slip	both teachers: 1sg alivio rare
+cágado	cagado	cagar	block	both teachers: cágado/cagado classic pair
+intérprete	interprete	interpretar	block	both teachers: interprete (subjunctive/imperative) common
+cirurgia	cirurgiã	cirurgião	block	both teachers: cirurgiã is a known word
+choça	choca	chocar	block	both teachers: choca (chocar) everyday
+crista	cristã	cristão	block	both teachers: cristã common
+cômpito	compito	competir	slip	both teachers: compito never meant; card cômpito is Brazilian
+galã	gala	galar	block	both teachers: gala is a common noun (de gala); other word galar is wrong in the row, galar rank 2717 implausible
+galé	gale	galar	slip	both teachers: gale of galar never meant; galar rank suspicious
+galês	gales	galar	slip	both teachers: gales of galar never meant (País de Gales is a proper noun)
+balanco	balanço	balançar	block	both teachers: balanço common; card balanco (a weed) obscure, should not be a card
+balancé	balance	balançar	slip	both teachers: subjunctive balance rarely meant
+atá	ata	atar	block	both teachers: ata is a real word; card atá obsolete, should be removed
+até	ate	atar	slip	both teachers: até rank 103; ate of atar never meant
+secretaria	secretária	secretário	block	both teachers: secretária common
+acá	aça	aço	slip	both teachers: aça is not a form of aço (row wrong); card archaic
+acã	aça	aço	slip	both teachers: aça not a form of aço (row wrong); card obscure
+furô	furo	furar	block	both teachers: furo common; card furô is eye dialect, should not be a card
+vário	vario	variar	slip	both teachers: 1sg vario rare
+sós	SOs	SO	slip	both teachers: SOs is a bogus Brazilian acronym plural
+fábrica	fabrica	fabricar	block	both teachers: agreed rule fabrica/fábrica
+círculo	circulo	circular	slip	teachers split, adjudicated: circulo is 1sg-only, slips by default; circular's first meaning given is the adjective
+ralé	rale	ralar	slip	both teachers: rale rarely meant
+cópia	copia	copiar	block	both teachers: copia/cópia agreed pattern
+calcar	calçar	calçar	block	both teachers: calçar everyday; card calcar rare
+cítara	citara	citar	slip	both teachers: citara (pluperfect) literary; citar's first meaning should be to quote/cite
+cítara	citará	citar	block	teachers split, adjudicated: citará is a real 3sg future of the everyday verb citar (not first-person, not a variant); first meaning of citar misleads
+crítica	critica	criticar	block	both teachers: agreed rule critica/crítica
+crítico	critico	criticar	block	both teachers: eu critico common, consistent with critica (kept despite 1sg default)
+aná	anã	anão	block	both teachers: anã known; card aná obscure
+res	rés	réu	slip	teachers split, adjudicated: rés alone is not salient (rés-do-chão); rés is plural of ré, not of réu (row wrong); card res is slang
+rês	rés	réu	slip	teachers split, adjudicated: rês and rés both rare for learners; rés maps to ré, not réu (row wrong)
+fotógrafo	fotografo	fotografar	slip	teachers split, adjudicated: fotografo is 1sg-only, slips by default
+influência	influencia	influenciar	block	both teachers: influencia everyday 3sg
+refúgio	refugio	refugiar	slip	both teachers: 1sg refugio rare
+vila	vilã	vilão	block	both teachers: vilã known; vilão's first meaning should be villain, not townsperson
+auxílio	auxilio	auxiliar	slip	both teachers: 1sg auxilio rare; auxiliar shown with adjective meaning
+maca	maça	maçar	slip	both teachers: maça rarely meant
+maçã	maça	maçar	slip	both teachers: maça for maçã is a lost tilde
+coca	coça	coçar	block	both teachers: coça everyday (verb and pt-PT noun)
+cocada	coçada	coçar	slip	both teachers: coçada never meant
+cocar	coçar	coçar	block	both teachers: coçar known; card cocar rare
+coco	coço	coçar	slip	both teachers: 1sg coço rare
+cocó	coço	coçar	slip	both teachers: coço rare; cocó's first meaning misleads (pt-PT: poo, childish)
+renúncia	renuncia	renunciar	block	both teachers: renuncia common 3sg
+ará	ara	arar	slip	both teachers: ara of arar rare; card ará Brazilian
+moca	moça	moço	block	both teachers: moça common
+benefício	beneficio	beneficiar	slip	both teachers: 1sg beneficio rare
+pronúncia	pronuncia	pronunciar	block	both teachers: pronuncia/pronúncia classic
+depósito	deposito	depositar	slip	teachers split, adjudicated: deposito is 1sg-only, slips by default
+destrocar	destroçar	destroçar	block	teachers split, adjudicated: destroçar is a real infinitive of a known verb (not first-person, not a variant); card destrocar rare
+acúmulo	acumulo	acumular	slip	teachers split, adjudicated: acumulo is 1sg-only, slips by default; acúmulo Brazilian-leaning
+súplica	suplica	suplicar	block	both teachers: suplica known 3sg
+pólis	polis	polir	slip	both teachers: polis never meant
+fluido	fluído	fluir	block	teachers split, adjudicated: fluído is the participle of fluir, a different word and a classic fluido/fluído error a teacher marks
+máscara	mascara	mascarar	block	teachers split, adjudicated: mascara is a real 3sg of mascarar (mascarar a verdade) and a classic pair; same typed as B0114, must agree
+piá	pia	piar	block	both teachers: pia is a common noun the row misses; card piá Brazilian-only
+câmpus	campus	campus	slip	both teachers: câmpus is a spelling variant of the same word campus
+líbero	libero	liberar	slip	both teachers: 1sg libero rare
+providência	providencia	providenciar	block	teachers split, adjudicated: providencia is a real, common 3sg (providenciar, pt-PT officialese)
+íntegro	integro	integrar	slip	both teachers: 1sg integro rare
+colorê	colore	colorir	slip	both teachers: colore never meant; card colorê is a nonsense word, remove
+hóspede	hospede	hospedar	block	teachers split, adjudicated: hospede is a 3sg subjunctive/imperative (hospede-se), textbook pair like interprete
+diagnóstico	diagnostico	diagnosticar	slip	both teachers: 1sg diagnostico rare
+rapé	rape	rapar	slip	both teachers: rape of rapar rarely meant
+tráfico	trafico	traficar	slip	both teachers: 1sg trafico rare
+hábito	habito	habitar	slip	both teachers: 1sg habito rare
+mamã	mama	mamar	block	both teachers: mama is a common noun the row misses
+silêncio	silencio	silenciar	slip	both teachers: 1sg silencio rare
+bufê	bufe	bufar	slip	both teachers: bufe rare; card bufê Brazilian
+estímulo	estimulo	estimular	slip	both teachers: 1sg estimulo rare
+contrário	contrario	contrariar	slip	both teachers: 1sg contrario rare
+reinício	reinicio	reiniciar	slip	both teachers: 1sg reinicio rare
+próspero	prospero	prosperar	slip	both teachers: 1sg prospero rare
+líquido	liquido	liquidar	slip	both teachers: 1sg liquido rare
+tripé	tripe	tripar	slip	both teachers: tripar colloquial and rare
+pecã	peca	pecar	block	teachers split, adjudicated: peca is a real 3sg of the known verb pecar; card pecã rare
+las	lãs	lã	slip	both teachers: lãs never meant
+remédio	remedio	remediar	slip	both teachers: remedio rarely meant; teacher 1: remedio is not a form of remediar (remedeio), row wrong
+tênder	tender	tender	block	both teachers: tender is a known verb; card tênder Brazilian
+matrícula	matricula	matricular	block	teachers split, adjudicated: matricula (matricular-se) is a real, common 3sg for students
+distância	distancia	distanciar	block	teachers split, adjudicated: distancia (distanciar-se) is a real, common 3sg, like influencia
+fuhrer	führer	führer	slip	both teachers: führer is the same word (spelling variant)
+édito	edito	editar	slip	teachers split, adjudicated: edito is 1sg-only, slips by default
+roçar	rocar	rocar	slip	both teachers: rocar rare; roçar's first meaning should be to brush/graze
+mainá	maina	mainar	slip	both teachers: mainar gamer slang; rank 6214 implausible
+assédio	assedio	assediar	slip	both teachers: 1sg assedio rare; assédio's first meaning should be harassment
+sedã	seda	sedar	block	both teachers: seda is a common noun the row misses; card sedã Brazilian
+equívoco	equivoco	equivocar	slip	both teachers: equivoco rare
+específico	especifico	especificar	slip	both teachers: 1sg especifico rare
+espéculo	especulo	especular	slip	both teachers: 1sg especulo rare
+pátina	patina	patinar	block	both teachers: patina (patinar) everyday
+íntimo	intimo	intimar	slip	both teachers: intimo rare
+credência	credencia	credenciar	slip	both teachers: credenciar rare
+autógrafo	autografo	autografar	slip	both teachers: 1sg autografo rare
+órbita	orbita	orbitar	slip	both teachers: orbitar rare
+pastó	pasto	pastar	block	both teachers: pasto is a common noun the row misses
+dízima	dizima	dizimar	slip	both teachers: dizimar rare
+dízimo	dizimo	dizimar	slip	both teachers: dizimar rare
+tônica	tónica	tónico	slip	both teachers: tónica is the pt-PT spelling of the same word; card tônica Brazilian
+póvoa	povoa	povoar	slip	both teachers: povoa rarely meant
+adúltero	adultero	adulterar	slip	both teachers: 1sg adultero rare
+máscara	mascara	mascar	block	teachers split, adjudicated: same typed mascara as B0067 (blocks via mascarar there), so it must block here too
+máscara	mascará	mascar	slip	both teachers: mascará (mascar) never meant
+título	titulo	titular	slip	both teachers: 1sg titulo rare; titular shown with adjective meaning
+exército	exercito	exercitar	slip	both teachers: 1sg exercito rare
+galã	gala	galo	block	both teachers: gala is a common noun; it is not a form of galo (row wrong)
+médico	medico	medicar	slip	both teachers: 1sg medico rare
+negligência	negligencia	negligenciar	slip	both teachers: negligenciar formal
+dígito	digito	digitar	slip	both teachers: digitar mainly Brazilian; 1sg rare
+vos	vós	vó	block	both teachers: vos/vós real error; vós is the pronoun, not plural of vó (row wrong)
+troca	troça	troçar	block	both teachers: troça common pt-PT noun
+trocar	troçar	troçar	block	both teachers: troçar is a known pt-PT word
+troco	troço	troçar	block	both teachers: troço common pt-PT noun the row misses
+indício	indicio	indiciar	slip	both teachers: 1sg indicio rare
+catálogo	catalogo	catalogar	slip	both teachers: 1sg catalogo rare
+desânimo	desanimo	desanimar	slip	both teachers: 1sg desanimo rare

@@ -61,7 +61,7 @@ func main() {
 }
 
 const usage = `usage (from server/):
-  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--per-word N]
+  go run ./tools/germanpacks build --wiktionary <extract> --version YYYY-MM-DD --out <dir> [--freq <list>] [--tatoeba-de <tsv> --tatoeba-hr <tsv> --tatoeba-links <tsv> --tatoeba-version YYYY-MM-DD] [--rules <rules.json>] [--gap-limit N] [--answered <ai-glosses>] [--per-word N]
   go run ./tools/germanpacks aipack --gaps gaps.tsv --glosses ai-glosses.jsonl --version YYYY-MM-DD --out <dir>
   go run ./tools/germanpacks levels --frequency <de-frequency dir> --dict <dictionary pack dir> [--dict <dir> ...] --version YYYY-MM-DD --out <dir>`
 
@@ -90,6 +90,7 @@ func run(args []string, out io.Writer) error {
 		fs.StringVar(&c.tatoebaVersion, "tatoeba-version", "", "the Tatoeba export date (YYYY-MM-DD)")
 		fs.StringVar(&c.rules, "rules", "../plugins/data/de-lemma/rules.json", "the German rule table")
 		fs.IntVar(&c.gapLimit, "gap-limit", 20000, "how many of the most frequent words gaps.tsv considers")
+		fs.StringVar(&c.answered, "answered", "", "the AI answers (ai-glosses.jsonl, plain or .gz): their words stay in gaps.tsv past --gap-limit")
 		fs.IntVar(&c.perWord, "per-word", 5, "sentences per word")
 		if err := parseFlags(fs, rest); err != nil {
 			return err

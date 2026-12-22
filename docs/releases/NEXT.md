@@ -117,6 +117,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   the strongest obscenities are left out. The decks never take a word the dictionary marks as Brazilian or as a
   spelling from before 1990 (the same rule holds for any language whose dictionary marks words so). Maintainers: the
   pack is built with `server/tools/ptfrequency` from `pt-words` and published like the other remote packs.
+- **Portuguese typed answers know more words apart (#812).** The `pt-frequency` list now counts a word the subtitles
+  wrote without its accents (*numero*, *policia*) for the word it is (*número*, *polícia*), not for a rare verb spelled
+  so. With that pack installed, a typed answer that drops the accents and lands on a form of another frequent word
+  (*pratica* for *prática*, *copia* for *cópia*) is marked wrong, as the curated pairs were; a slip that makes no
+  frequent word stays a slip with a correction. European Portuguese teachers checked the borderline pairs.
 - **The Portuguese word page and cards (#745).** A Portuguese noun shows its gender in its colour (with **Gender
   colours** on) and its plural, an adjective its feminine and plurals; cards mark a noun m, f or m/f. Brazilian words
   and spellings and spellings from before 1990 are labelled, with the word of Portugal as a link, and meanings used
@@ -210,6 +215,14 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   browser's IP address and the browser, nothing of you or your server. No new permission. For the owner: two repository secrets from
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
+- **Starter mode for European Portuguese (#748).** A Portuguese workspace now gets Starter mode and its offer on Home:
+  151 common words of Portugal with pictures (autocarro, comboio, telemóvel, pequeno-almoço; never the Brazilian
+  word). Each card shows the picture and the word with its article (o gato, a casa, os óculos) first, then the word
+  with the picture as a hint, then the normal card; the back shows the meaning of your English or German Portuguese
+  dictionary and the IPA. The words, articles, English and German glosses and pictures were reviewed by agents acting
+  as native European Portuguese teachers (and German reviewers), not yet by a person. The pictures come with the
+  images packs, which now also map these Portuguese words. The Portuguese dictionary now marks óculos and calças as
+  plural-only and bebé as masculine, as Portugal uses them.
 - **Starter mode for Russian (#724).** A Russian workspace now gets Starter mode and its offer on Home: 150 common
   words with pictures from the A1–A2 words (people and family, numbers, food, the home, the body, clothes, transport,
   places, nature, colours, a few verbs and animals). Each card shows the picture and the word with its stress mark
@@ -232,6 +245,9 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   books, is looked up as today's (pharmacia is farmácia, elle ele, acção ação). A verb with se joined to it shows its reflexive
   meanings first (chama-se: "to be called"). Practice offers the translation exercises in Portuguese, and every AI
   feature of a Portuguese workspace is asked for European Portuguese.
+- **Older Russian books in the Reader.** A word printed in the spelling from before 1918 (ѣ, і, ѳ, ѵ, a final ъ,
+  endings such as -аго and -ыя), as in most of Project Gutenberg's Russian books, is looked up and counted as today's
+  word: хлѣбъ is хлеб, Россія Россия, новаго нового, разсказъ рассказ. The browser add-on reads them the same way.
 - **On-screen Russian keyboard (#712).** In a Russian workspace the answer field of reverse, cloze and dictation
   cards, the Cyrillic trainer's Type mode and Search have a keyboard button that opens on-screen Cyrillic keys under
   the field (ЙЦУКЕН with ё and ъ, or the phonetic ЯВЕРТЫ order with the Phonetic key), for a computer or phone without
@@ -248,6 +264,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   never cut into a shorter one (no Kinder inside Kindergarten). New and learning German words are underlined, and the
   Words tab counts how much of a chapter you know. Other alphabetic languages (Spanish, Russian) get the same
   whole-word lookups; Chinese and Japanese are unchanged.
+- **German separable verbs and missing basic words.** In the reader and the add-on, a German verb split in a sentence
+  is found from either part: in "Er steht um sieben auf" both *steht* and *auf* show *aufstehen* first (labelled
+  separable verb). The German–Croatian dictionary gains basic nouns it lacked because the frequency list writes every
+  word in lower case (*Abendessen*, *Klasse*, *T-Shirt*, *Fest*, *Recht*, *Schnupfen*, *S-Bahn* and about 530 more,
+  with AI-written Croatian meanings), 58 of them with an estimated level (≈ A1 *Abendessen*, *Klasse*, *T-Shirt*).
+  Slang and rude meanings in it now carry a Croatian note (*žargon*, *vulgarno*, *pogrdno*), so *schwul* in the sense
+  "uncool" and *geil* are marked; the new packs need the next German data release.
 - **Suggested news feeds in German and Russian.** The reader's News page now suggests German feeds (DW's Top-Thema
   with vocabulary, ≈ B1, and its slowly spoken news, ≈ B2, then DW Deutsch and tagesschau) and Russian ones (BBC News
   Русская служба, DW на русском, Медуза), with CEFR levels beside the HSK and JLPT ones. Neither language has a
@@ -293,6 +316,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   words: every word of A1 to B1 and the other levelled words that have a picture, so a Russian course can fill its units
   by theme. Suggested by AI and reviewed by AI agents acting as native Russian teachers, not yet by a person; the
   Sources page credits OpenRussian for them.
+- **Topics for European Portuguese words** (#747). The server now knows the themes of 2,659 Portuguese words: every
+  word of ≈ A1 to ≈ B1 and the other levelled words that have a picture, so a Portuguese course can fill its units by
+  theme. Suggested by AI and reviewed by AI agents acting as native teachers of European Portuguese, not yet by a
+  person; the Sources page credits English Wiktionary for them.
 - **Grammar lessons in one explanation language per workspace** (#766). When a language's grammar comes explained in
   more than one language (Russian and Portuguese, in English and in German), the Grammar page shows each lesson once,
   in the workspace's language: its meaning language at first, and any other from the new "Explanations in" choice at

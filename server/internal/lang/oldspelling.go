@@ -30,8 +30,18 @@ const doubledConsonants = "bdfglmnpt"
 // accents may still differ from the current word's (farmacia for farmácia):
 // a caller matches them by FormFold. Some are not words, so a caller tries
 // them only when s itself matched nothing.
+//
+// In a language whose profile folds pre1918 (Russian) they are the spellings
+// of today a word printed before the 1918 reform may stand for
+// (russianModernSpellings: хлѣбъ is хлеб, новаго нового).
 func OlderSpellings(language, s string) []string {
-	if !ProfileOf(language).Folds(FoldAO1990) || s == "" {
+	if s == "" {
+		return nil
+	}
+	if ProfileOf(language).Folds(FoldPre1918) {
+		return russianModernSpellings(s)
+	}
+	if !ProfileOf(language).Folds(FoldAO1990) {
 		return nil
 	}
 	var out []string
@@ -51,6 +61,13 @@ func OlderSpellings(language, s string) []string {
 		}
 	}
 	return out
+}
+
+// ReadsOlderSpellings reports whether OlderSpellings may give a word of the
+// language other spellings: its profile folds ao1990 or pre1918.
+func ReadsOlderSpellings(language string) bool {
+	p := ProfileOf(language)
+	return p.Folds(FoldAO1990) || p.Folds(FoldPre1918)
 }
 
 // etymologicalSpelling rewrites the letters the 1911 reform dropped: ph and

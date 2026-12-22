@@ -40167,7 +40167,7 @@
 		},
 		"/api/lemma-forms/others": {
 			"get": {
-				"description": "Serves GET /api/lemma-forms/others?lang=&q= (#741, docs/contracts/cards/typed-answers.json): the forms of the language's form index that differ from q only in their accents, tilde or cedilla and count as another word in a typed answer — every other form of q's own word (mantém for mantêm; not the same form spelled with other marks, lêem for leem), and a form of another word when that word is among the OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks (pratica of praticar for prática; not numero of the rare numerar for número) — as {\"others\": [form, ...], \"known\": bool}, each once, in the index's order; known says whether q itself is a form of the index. Empty for a language whose profile does not fold diacritics or without a form index. lang and q are required (400), q at most 64 code points (413).",
+				"description": "Serves GET /api/lemma-forms/others?lang=&q= (#741, docs/contracts/cards/typed-answers.json): the forms of the language's form index that differ from q only in their accents, tilde or cedilla and count as another word in a typed answer — every other form of q's own word (mantém for mantêm; not the same form spelled with other marks, lêem for leem), and a form of another word when that word is among the OthersBlockRank most frequent of a frequency pack in OthersFrequencyPacks (pratica of praticar for prática; not numero of the rare numerar for número), or, for a ranked word, as the teachers' verdict on the pair says (OthersReviewed, #812) — as {\"others\": [form, ...], \"known\": bool}, each once, in the index's order; known says whether q itself is a form of the index. Empty for a language whose profile does not fold diacritics or without a form index. lang and q are required (400), q at most 64 code points (413).",
 				"operationId": "get_api_lemma_forms_others",
 				"parameters": [
 					{
@@ -42022,7 +42022,7 @@
 		},
 		"/api/lookup": {
 			"get": {
-				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, \"Alphabetic languages\").",
+				"description": "Serves GET /api/lookup?lang=&text=&offset=&kind= with the ranked dictionary entries for the text at the code-point offset, as {\"results\": [...]}, for a signed-in caller. lang, text and an integer offset are required and kind (word or character, repeatable) is optional, otherwise 400; text over maxLookupRunes is 413. An offset outside the text is not an error: it finds nothing. At a Latin, Greek or Cyrillic letter outside Chinese and Japanese the whole word around the offset is read (the part of a compound holding it; lemma/README.md, \"Alphabetic languages\"); in a language with separable verbs (German) the text is the clause around the word, and a clause ending in a particle also finds the verb written with it (\"Separable verbs\").",
 				"operationId": "get_api_lookup",
 				"parameters": [
 					{

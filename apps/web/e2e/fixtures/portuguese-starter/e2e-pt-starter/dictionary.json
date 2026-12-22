@@ -1,0 +1,6 @@
+{
+  "entries": [
+    {"written": "gato", "key": "gato|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "ipa", "value": "/ˈɡa.tu/"}], "glosses": ["cat"], "attrs": {"grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"gatos\"]}"}},
+    {"written": "óculos", "key": "óculos|noun", "kind": "word", "pos": ["noun"], "readings": [{"type": "ipa", "value": "/ˈɔ.ku.luʃ/"}], "glosses": ["glasses, spectacles"], "attrs": {"grammar": "{\"pos\":\"noun\",\"gender\":\"m\",\"number\":\"plural-only\"}"}}
+  ]
+}

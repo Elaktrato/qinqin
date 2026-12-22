@@ -7,6 +7,13 @@ uninstall strings). Read by one native-Croatian reviewer agent (a localiser; `cl
 no person has reviewed these strings.** Applied: `packs.uninstall.decks` „iz odjeljka „Gotovi špilovi““ (the label as on
 screen) and „zajedno s karticama“; the other three OK.
 
+## Topic labels credit names European Portuguese (2026-12-22, #747)
+1 changed key (`sources.core.topicLabels`): the teachers' languages now "kineskog, japanskog, ruskog i europskog
+portugalskog", the sources "CC-CEDICT-a, JMdicta, OpenRussiana i engleskog Wiktionaryja". Read by one native-Croatian
+reviewer agent (a localiser; `claude -p --effort high`, no tools) with the English before and after. **Agent review
+only; no person has reviewed this string.** Not applied: "Wječnik" for Wiktionary, because the app writes
+"Wiktionaryja" elsewhere; otherwise OK.
+
 ## Topic labels credit names Russian (2026-12-21, #723)
 1 changed key (`sources.core.topicLabels`): the teachers' languages now "kineskog, japanskog i ruskog", the dictionaries
 "iz CC-CEDICT-a, JMdicta i OpenRussiana". Read by one native-Croatian reviewer agent (a localiser; `claude -p --effort
