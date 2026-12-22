@@ -20,8 +20,8 @@ export type PtGender = (typeof PT_GENDERS)[number];
 export const PT_PERSONS = ['1s', '2s', '3s', '1p', '3p'] as const;
 export type PtPerson = (typeof PT_PERSONS)[number];
 
-/** The tenses a verb drill file may name: the indicative's simple tenses of the tables. */
-const VERB_TENSES = ['present', 'preterite', 'imperfect', 'pluperfect', 'future', 'conditional'] as const;
+/** The tenses a verb drill file may name (teacher review: the A1–B1 tenses; not the perfeito composto). */
+const VERB_TENSES = ['present', 'preterite', 'imperfect'] as const;
 export type PtTense = (typeof VERB_TENSES)[number] & Tense;
 
 export interface PtDrillData {

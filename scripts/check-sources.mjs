@@ -190,7 +190,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['server/internal/counters/table', true],
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
-	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722), bundled in the web app.
+	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722) and the Portuguese ones' articles,
+	// person cues and skip lists (#746), bundled in the web app.
 	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]

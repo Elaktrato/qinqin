@@ -326,6 +326,18 @@ installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0), which keep t
 acting as native Russian teachers, not yet by a person** (two teachers and an adjudicator; notes:
 `grammarData/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Portuguese grammar drills (#746)
+
+`apps/web/src/lib/features/practice/grammarData/pt.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the European Portuguese grammar drills: the definite articles of the gender and plural drills (o, os; a, as),
+the tenses and person cues of the verb drill (eu ___, tu ___ …) and the words the drills leave out (plural-only nouns,
+dictionary entries with a wrong or Brazilian article, verbs said of no person or only with a pronoun). The **project
+chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC BY 4.0"); it holds no meaning, gender, plural or table
+of any dictionary: the drills read those at run time from the installed `pt-words` and meaning packs (Wiktionary via
+kaikki.org, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents acting as native European Portuguese
+teachers, not yet by a person** (two teachers and an adjudicator; notes: `grammarData/REVIEW-pt.md`); `humanReviewed`
+stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49

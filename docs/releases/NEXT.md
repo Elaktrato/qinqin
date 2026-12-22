@@ -262,6 +262,10 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   from a list of 100 common pairs) and **Case endings** (put a noun into a short sentence such as Э́то для ___. by
   choosing its form). Their pairs and sentences were reviewed by agents acting as native Russian teachers, not yet by a
   person.
+- **Portuguese drills (#746).** Practice has three drills for European Portuguese, built from the words you study:
+  **Noun gender** (o or a), **Plurals** (nouns in -ão, -l and -m: o cão → os cães, o papel → os papéis, o homem → os
+  homens) and **Verb forms** (the present, preterite and imperfect for eu, tu, ele, nós and eles). Their word lists and
+  person cues were reviewed by agents acting as native European Portuguese teachers, not yet by a person.
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the

@@ -38,6 +38,11 @@ export const gendersDrill: DrillDef = {
 	get description() {
 		return t('practice.genders.description');
 	},
+	// A Portuguese workspace's nouns are asked as o or a.
+	describe: (language) =>
+		language.trim().toLowerCase().split(/[-_]/)[0] === 'pt'
+			? t('practice.genders.descriptionPt')
+			: t('practice.genders.description'),
 	appliesTo: drillAppliesTo(GENDERS_DRILL),
 	items: async ({ session, workspace, history }): Promise<DrillItem[]> => {
 		const ids = studiedNounIds(history, false);
