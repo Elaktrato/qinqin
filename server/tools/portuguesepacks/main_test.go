@@ -24,6 +24,9 @@ const (
 	sampleEN        = "testdata/enwiktionary-pt.jsonl"
 	sampleDE        = "testdata/dewiktionary-pt.jsonl"
 	sampleOverrides = "variety-overrides.tsv"
+	// The fill-in's extracts (#742): German Wiktionary's German entries, English Wiktionary's English entries.
+	sampleDEDE = "testdata/dewiktionary-de.jsonl"
+	sampleENEN = "testdata/enwiktionary-en.jsonl"
 )
 
 func buildSample(t *testing.T, overrides string) (string, string) {
@@ -31,7 +34,7 @@ func buildSample(t *testing.T, overrides string) (string, string) {
 	out := filepath.Join(t.TempDir(), "packs")
 	var log bytes.Buffer
 	err := run([]string{"build", "--enwikt", sampleEN, "--dewikt", sampleDE, "--version", "kaikki-sample", "--out", out,
-		"--overrides", overrides}, &log)
+		"--overrides", overrides, "--dewikt-de", sampleDEDE, "--enwikt-en", sampleENEN, "--fill-checks", "fill-checks.tsv"}, &log)
 	if err != nil {
 		t.Fatalf("build: %v\n%s", err, log.String())
 	}
@@ -341,7 +344,7 @@ func TestWordsAndIPA(t *testing.T) {
 			t.Errorf("%s plural = %v, want %v", k, g.Plural, want)
 		}
 	}
-	for _, want := range []string{"tenses with fewer than six persons (kept, the cells empty): 9", "regional pronunciations left out: 1", "new entries 2"} {
+	for _, want := range []string{"tenses with fewer than six persons (kept, the cells empty): 9", "regional pronunciations left out: 1", "new entries 3"} {
 		if !strings.Contains(report, want) {
 			t.Errorf("REPORT.md lacks %q:\n%s", want, report)
 		}

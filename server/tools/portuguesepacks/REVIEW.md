@@ -95,3 +95,73 @@ For later items:
   never carácteres); autocarro and telemóvel as Wiktionary transcribes them.
 
 The adjudicator's blocking points are applied, except the VOP lookup for caráter (an owner check, above).
+
+## P4: the fill-in from translation tables (#742, 2026-12-22)
+
+What was reviewed: the rules by which a Portuguese word with no German (English) meaning takes the German (English)
+words whose translation table lists it, and their output on the test sample (`testdata/dewiktionary-de.jsonl`,
+`testdata/enwiktionary-en.jsonl`). The bulk fill itself is Wiktionary's text and is not reviewed line by line (plan P4:
+no teacher review for bulk data); the first real build's `filled.tsv` is read instead (below). Reviewers, as above:
+**pt-teacher-1**, **pt-teacher-2**, **pt-adjudicator**, and for the German two native-German reviewer agents (**de-1**,
+a Portuguese–German dictionary editor; **de-2**, an Austrian translator and German-as-a-foreign-language teacher).
+**Reviewed by agents acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`). The inputs and
+outputs were kept beside the worktree (`review-742/`); what matters is summarised here.
+
+### Round 1 (rules and sample; all four reviewers, then the adjudicator)
+
+The first rules (fill only words without a meaning; German headword plus the table's sense gloss; the table's
+Brazil/Portugal qualifier; a rude German sense labelled and last; longest table first; at most eight) were judged sound,
+with blocking points from every reviewer. The adjudicator decided D1–D26; applied:
+
+- **D1 Labels in front describe the Portuguese word.** Its register comes from its meanings in the other language: all
+  rude → every filled meaning gets the first meaning's strongest label, rude German words first (merda: "(vulgär)
+  Scheiße"); none rude → a rude German word is dropped and listed (chover: "pissen"), unless the table line marks the
+  Portuguese word; mixed or unknown → the German word's own mark, last, listed. D2 (a hand-made rude list) rejected.
+- **D3, D4 Marks:** slur, diskriminierend, rassistisch → "(diskriminierend)"; Schimpfwort → "(beleidigend)"; obszön,
+  derb, vulg. → "(vulgär)"; pejorativ, abw. → "(abwertend)"; country first, then one register label.
+- **D6–D8 Brazil:** a Brazilian word's meanings all carry "(Brasilien)" (a Portugal line on it is dropped); a word with
+  only Brazilian meanings but a sense of Portugal in the other language is held; a Brazilian spelling's qualifier is
+  dropped only when the table names the European spelling beside it (bebê/bebé).
+- **D10 Check words:** `fill-checks.tsv` (constipação, propina, apelido, camisola, fato, banheiro, puxar, pretender):
+  the meaning of Portugal first, the Brazilian one labelled, the wrong one dropped; else the word is held.
+- **D13 Gender:** a line of the other gender is dropped; an entry with no one gender shows the line's article ("(a
+  capital) Hauptstadt | (o capital) Kapital").
+- **D14** "to be checked" tables are not read; matching stays whole and exact (prisão de ventre never gives prisão).
+- **D16–D18 Sense glosses:** counted over every entry of the German spelling and part of speech (Kiefer); at most 40
+  characters, no "[1]", not the headword; a homograph without one is dropped and listed; two senses of one German word
+  stay two meanings.
+- **D19–D21:** "sich" for a reflexive sense; veraltet dropped, veraltend and regional after, Austrian and Swiss marked
+  behind; "to" before English verbs.
+- **D22, D23 Order and cap:** normal, dated/regional, Brazil-only, rude; the sense's table length, then the line's order;
+  at most five, a rude meaning keeping the fifth place.
+- **D25** `filled.tsv` lists every filled word and, by reason, what was held, dropped or should be read, with the word's
+  meanings in the other language.
+
+Not applied, as decided: the English sense order for ranking (the program cannot match senses), checking unlabelled
+lines against English senses, pointers from trem to comboio, removing "(Portugal)", prepositions (gostar de), changing
+the sample's bica and saudade (made-up test lines), "Kiefer (die)". LATER, for the first real build's read: colloquial
+words (D5), Brazilian words neither source marks, possible Brazilian senses (D9), skipped homographs (D15, sede by hand),
+the words rapariga, bicha, puto, pica, broche, durex, terno, cueca, facto (D11).
+
+### Round 2 (the adjudicator and both German reviewers on the new output)
+
+The adjudicator found every decision applied: **no blocking point left**. de-1 raised one blocking point: haver
+"geben (vorhanden sein)" reads as *dar* ("geben" means *haver* only with "es"). Applied with de-1's and de-2's
+advisory points: a German verb sense marked impersonal (unpersönlich) is dropped and listed when the verb has personal
+senses too (a verb impersonal in every sense, regnen, schneien, stays its own meaning: de-1, round 3); a meaning that
+only repeats the bracket gloss of an earlier one is left out (merda: "(vulgär) Kot"); a regional word that is also
+colloquial says so ("leiwand (österreichisch, umgangssprachlich)"); the skipped homographs' rows show each entry's
+meaning. Not applied: keeping a line of the other gender without its mark (de-2; D13 stands); "(feminin: a capital)"
+(the pair is clear as shown, de-2 and the adjudicator).
+
+### Round 3 (de-1)
+
+de-1 confirmed the haver change: **no blocking point left**. Advisory: haver keeps only "sich ereignen" until the
+teachers add "es gibt"; setor (held as Brazil-only in the sample) can be released by the teachers.
+
+### Before the packs are pinned
+
+The `portuguese-packs` job prints `filled.tsv` and `gaps.tsv` into its log. The teachers read the held, dropped and
+"read:" groups, the D11 words and the 200 most frequent filled words (D26). Fixes the check words can express (a meaning first, a Brazil label, a meaning dropped, a word held) go
+into `fill-checks.tsv`; a meaning to add by hand (haver "es gibt", sede "Durst") needs a new column, a follow-up if the
+read asks for it.

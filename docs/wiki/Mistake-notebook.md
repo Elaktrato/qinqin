@@ -6,7 +6,8 @@ the Decks page, the Practice page or the Grammar page (**Mistake notebook**).
 ## What goes in
 
 - A **flashcard** you answered **Again** (in a study session, or a course lesson's first review).
-- A **drill item** you answered wrong (tone pairs, conjugation, measure words, counters, look-alike characters).
+- A **drill item** you answered wrong (tone pairs, conjugation, measure words, counters, look-alike characters, the
+  Russian noun gender, aspect pairs and case endings).
 - A **grammar point** whose lesson or review run scored below 80 %.
 - A **course lesson** whose check scored below 80 %, a **unit test** or a **section exam** you did not pass. A test
   taken early to skip ahead, and a placement exam ("Find your place"), are not mistakes.

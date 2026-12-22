@@ -21,6 +21,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   },
   {
@@ -41,6 +42,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   },
   {
@@ -61,6 +63,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   },
   {
@@ -81,6 +84,7 @@
    "wordCounts": true,
    "translation": true,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   },
   {
@@ -101,6 +105,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   },
   {
@@ -121,6 +126,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": true,
+   "grammarDrills": ["aspect-pairs", "case-endings"],
    "clitics": {}
   },
   {
@@ -141,6 +147,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": false,
+   "grammarDrills": [],
    "clitics": {"me": "pronoun", "te": "pronoun", "se": "pronoun", "nos": "pronoun", "vos": "pronoun", "lhe": "pronoun", "lhes": "pronoun", "o": "pronoun", "a": "pronoun", "os": "pronoun", "as": "pronoun", "mo": "contraction", "ma": "contraction", "mos": "contraction", "mas": "contraction", "to": "contraction", "ta": "contraction", "tos": "contraction", "tas": "contraction", "lho": "contraction", "lha": "contraction", "lhos": "contraction", "lhas": "contraction"}
   },
   {
@@ -161,6 +168,7 @@
    "wordCounts": false,
    "translation": false,
    "compounds": true,
+   "grammarDrills": [],
    "clitics": {}
   }
  ],

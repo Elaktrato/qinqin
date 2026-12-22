@@ -5,12 +5,15 @@
 	// says it in its accessible name ("故乡, right"): never colour alone. A list, so a screen reader counts them. The
 	// caller owns the keys (the `choice` shortcut scope) and passes each one's key to show and announce.
 	//
-	// API: <ChoiceGrid label choices answered right? picked? columns? big? lang? onpick />
+	// API: <ChoiceGrid label choices answered right? picked? columns? big? lang? text? onpick />
 	//   choices   { value, label?, lang?, key? }[] — key { key, text }: aria-keyshortcuts and the small key shown
 	//   answered  the question is over: buttons disabled, the right and the picked marked
 	//   right     the right value, or several (marked once answered); picked the person's pick
 	//   columns   2 (default) | 3
 	//   big       the choices are words in the studied language (20px)
+	//   text      optional snippet that draws a choice's text (a Russian word with its stress marks); the
+	//             accessible name stays its label or value
+	import type { Snippet } from 'svelte';
 	import { t } from '#lib/i18n/index.ts';
 	import Icon from './Icon.svelte';
 
@@ -24,6 +27,7 @@
 		columns = 2,
 		big = false,
 		lang,
+		text,
 		onpick
 	}: {
 		label: string;
@@ -34,6 +38,7 @@
 		columns?: 2 | 3;
 		big?: boolean;
 		lang?: string;
+		text?: Snippet<[Choice]>;
 		onpick: (value: string) => void;
 	} = $props();
 
@@ -67,7 +72,9 @@
 				onclick={() => onpick(choice.value)}
 			>
 				{#if choice.key && !answered}<kbd aria-hidden="true">{choice.key.text}</kbd>{/if}
-				<span class="text">{choice.label ?? choice.value}</span>
+				<span class="text">
+					{#if text}{@render text(choice)}{:else}{choice.label ?? choice.value}{/if}
+				</span>
 				{#if state === 'right'}<Icon name="check" size="s" />{:else if state === 'wrong'}<Icon
 						name="close"
 						size="s"

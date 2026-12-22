@@ -58,6 +58,7 @@ The first screen ("Welcome to qinqin") asks for your server's address; it speaks
 - **Links to other websites** open in your browser, never inside the app.
 - The **status and navigation bars** follow the theme (qinqin Day and Night, or yours); the page draws under them and keeps clear of notches and the gesture bar. The keyboard does not cover the field you type in.
 - Only your server's address gets the app's native features; no other site can use them.
+- The app loads no font from Google Play services (the page draws its own emoji), so an update or restart of Play services does not close it.
 
 ### Phone features
 

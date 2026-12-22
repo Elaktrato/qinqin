@@ -710,6 +710,50 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
   release zips. No contract change (the levels pack format and the server's import are unchanged).
 
+### P4 builder rulings (2026-12-22, #742)
+
+The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4", decisions D1–D26).
+
+- **P4.1 The fill gives meanings only to a word with none of its own in the pair.** A word German (English) Wiktionary
+  has a Portuguese entry for keeps that entry's senses as they are. Reason: an entry's senses are ordered and
+  labelled by its editors; translation tables read backwards are a list of words, less precise (plan R4's "words
+  already meant in the pair are not repeated").
+- **P4.2 A translation joins only the one full entry of its written form and part of speech**, whole and in the same
+  case; another spelling's entry leads to its headword (*bebê* → *bebé*; the qualifier is dropped when the table names
+  the headword beside it, D8); two entries of one form and part of speech (*sede*) take nothing; a line whose gender
+  is not the entry's is left out, and an entry with no one gender shows the line's article in front ("(a capital)
+  Hauptstadt", D13). No entry is made from a translation. Reason: a meaning on the wrong homograph teaches a wrong word.
+- **P4.3 Labels in front describe the Portuguese word** (D1, D4, D6): the table's Brazil/Portugal qualifier, Brasilien
+  on every meaning of a Brazilian word, and one register label (vulgär, abwertend, beleidigend, diskriminierend) from
+  the word's meanings in the other language: all rude, every meaning labelled; none rude, a rude German (English) word
+  is left out unless the table line marks the Portuguese word; otherwise the German word's own mark. Rude meanings come
+  last unless every meaning is rude (owner, 2026-12-21). Brackets behind describe the German (English) word: the short
+  sense gloss when its spelling has senses the line does not name ("Zug (Eisenbahn)"; a line that would need one and
+  has none of at most 40 characters is left out, D16, D17), "(österreichisch)", "(schweizerisch)" (D20); "sich" for a
+  reflexive sense (D19), "to" before an English verb (D21). Veraltet senses are left out; slang and colloquial marks
+  are not labelled (D5: listed for the owner).
+- **P4.4 Order and limit** (D22, D23): normal, then dated or regional, Brazil-only, rude; within a group the words
+  whose sense has the longest translation table first, then the line's order; at most five per word, a rude one keeping
+  the fifth place when any. A word with only Brazilian meanings but a sense of Portugal in the other language is not
+  filled (D7); the check words of `fill-checks.tsv` (*constipação*, *propina*, *fato*, *puxar* …) must get their
+  Portuguese meaning first, else they are not filled (D10).
+- **P4.5 Two more extracts**: kaikki.org's German Wiktionary German entries (`/dewiktionary/Deutsch/`) and English
+  Wiktionary English entries (`/dictionary/English/`), optional flags `--dewikt-de` and `--enwikt-en`; every line is
+  read (the homograph rule counts every entry's senses). The workflow's timeout goes from 60 to 120 minutes for the
+  download.
+- **P4.6 Coverage is measured after `pt-frequency`** by `portuguesepacks coverage`: the first 5,000 `pt-frequency`
+  headwords with a taught entry (no `BR`, `pre1990` or spelling entry), covered in a pair when any taught entry of the
+  headword has a meaning; "before" leaves out the entries `filled.tsv` lists as filled. `gaps.tsv` (pair, rank, word,
+  keys) lists the rest. Reason: the frequency ranks need the `pt-words` just built.
+- **P4.7 No teacher review of the bulk fill** (plan P4: no TR for bulk data); the rules and the sample's output were
+  reviewed by two European Portuguese teacher agents and an adjudicator, the German by two native-German reviewer
+  agents. `filled.tsv` (every filled word and, by reason, what was held back, dropped or is to be read, with the word's
+  meanings in the other language) and `gaps.tsv` are printed into the job log; the teachers read the groups and the
+  words of D11 before the packs are pinned (D26), fixes going into `fill-checks.tsv` (meanings added by hand, such as
+  haver "es gibt", would need a new column: a follow-up if the read asks for it). FreeDict/WikDict are not used
+  (A.4 has not recorded a clear licence); the AI-written pt→de pack for the remaining gaps is Q3, after the first real
+  `gaps.tsv`.
+
 ### P6 builder rulings (2026-12-22, #744)
 
 - **P6.1 The Russian filing code is shared**, not copied: `server/tools/tatoeba portuguese` runs the same filed-pack

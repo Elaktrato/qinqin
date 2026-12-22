@@ -327,19 +327,38 @@ The teacher review's fixes of variety labels and spelling links are in
 `server/tools/portuguesepacks/variety-overrides.tsv`, with the review in `REVIEW.md` beside it; the extracts are never
 edited by hand.
 
+German Wiktionary has far fewer Portuguese entries than English Wiktionary, so a word with no meaning in a pair takes
+the German (English) words whose translation table lists it (#742): *Frühstück* → Portugiesisch: *pequeno-almoço*
+gives *pequeno-almoço* "(Portugal) Frühstück". Only a word with no meaning of its own is filled, only the one entry of
+the same written form and part of speech (two homographs take none). Labels in front describe the Portuguese word (the
+table's Brazil/Portugal qualifier, and vulgär, abwertend, beleidigend or diskriminierend from the word's meanings in
+the other language); brackets behind describe the German word ("Zug (Eisenbahn)", "(österreichisch)"). At most five
+per word, rude ones last. The rules are the teacher review's (`server/tools/portuguesepacks/REVIEW.md`, "P4"); the
+check words of `fill-checks.tsv` (false friends such as *constipação*, *propina*) must get their meaning of Portugal
+first. The meaning packs' `ATTRIBUTION.md` count them as "from the German word's translations", and the build's
+`filled.tsv` lists every filled word and, by reason, what was held back, dropped or should be read.
+
 **Building them** (maintainers): label a pull request `portuguese-packs` (or run the `portuguese-packs` workflow by
 hand once it is on the default branch). It downloads both extracts named on `https://kaikki.org/dictionary/Portuguese/`
-and `https://kaikki.org/dewiktionary/Portugiesisch/`, records each file's URL, size and SHA-256 and kaikki.org's text
+and `https://kaikki.org/dewiktionary/Portugiesisch/`, and for the fill-in the extracts of German Wiktionary's German
+entries (`https://kaikki.org/dewiktionary/Deutsch/`) and English Wiktionary's English entries
+(`https://kaikki.org/dictionary/English/`, gigabytes), records each file's URL, size and SHA-256 and kaikki.org's text
 about the data in its summary (and stops when that text names no CC BY-SA licence), builds the four packs (and,
 from them, `pt-frequency` and `pt-levels`, below), writes the
 build report and the `remote-packs.tsv` lines (language `pt`; gloss `-` for `pt-words`, `enwiktionary-pt-en` and
 `pt-forms`, `de` for `dewiktionary-pt-de`; the sentence packs below) into its summary, and uploads the pack folders as `portuguese-packs`, the report and the
-teachers' `review-sample.tsv` as `portuguese-packs-report` and the zips as `portuguese-packs-release`. Upload the zips to
+teachers' `review-sample.tsv`, `filled.tsv`, `REPORT-coverage.md` (how many of the 5,000 most frequent European Portuguese
+words have a meaning in each pair, before and after the fill-in) and `gaps.tsv` (those that have none) as
+`portuguese-packs-report` (the review sample, `filled.tsv` and `gaps.tsv` are also printed into the job log, gzipped and
+base64-encoded, between marker lines) and the zips as `portuguese-packs-release`. Upload the zips to
 the `data-<run date>` pre-release and commit the pins as in [Refreshing a remote pack](#refreshing-a-remote-pack).
 Locally, from `server/`:
 
 ```sh
-go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs
+go run ./tools/portuguesepacks build --enwikt kaikki.org-dictionary-Portuguese.jsonl.gz --dewikt kaikki.org-dictionary-Portugiesisch.jsonl.gz --version kaikki-YYYY-MM-DD --out /tmp/pt-packs \
+  --dewikt-de kaikki.org-dictionary-Deutsch.jsonl.gz --enwikt-en kaikki.org-dictionary-English.jsonl.gz
+# after ptfrequency has written /tmp/pt-packs/pt-frequency:
+go run ./tools/portuguesepacks coverage --packs /tmp/pt-packs --filled /tmp/pt-packs/filled.tsv
 ```
 
 `server/tools/ptfrequency` (#737) builds one more, from FrequencyWords:

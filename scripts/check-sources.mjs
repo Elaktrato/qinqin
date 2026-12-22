@@ -37,7 +37,8 @@
 //   i. the project-written data embedded in the code (the script charts under
 //      apps/web/src/lib/features/scripts/data, the Starter lists under
 //      server/internal/starter/sets, the counters table under server/internal/counters/table, the look-alike sets
-//      under apps/web/src/lib/features/practice/lookAlikes/data and the JLPT word lists
+//      under apps/web/src/lib/features/practice/lookAlikes/data, the grammar drills' data under
+//      apps/web/src/lib/features/practice/grammarData and the JLPT word lists
 //      under scripts/jlpt-words) state license "CC-BY-4.0" (Starter lists also carry
 //      the credit) and have a NOTICE beside them; there is no CC0 exception (LICENSING.md).
 //   j. every font pack under plugins/data (type font; #234's Latin reading faces)
@@ -189,6 +190,8 @@ const EMBEDDED_PROJECT_DATA = [
 	['server/internal/counters/table', true],
 	// The look-alike character sets (#228), bundled in the web app.
 	['apps/web/src/lib/features/practice/lookAlikes/data', true],
+	// The Russian grammar drills' aspect pairs, sentence frames and skip list (#722), bundled in the web app.
+	['apps/web/src/lib/features/practice/grammarData', true],
 	// The estimated JLPT word list's project lists (#219): TSV files, so only their NOTICE is checked.
 	['scripts/jlpt-words', false]
 ];
