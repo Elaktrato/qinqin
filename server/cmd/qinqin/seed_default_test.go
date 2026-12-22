@@ -86,7 +86,7 @@ func TestSeedRealPacksRanksWithJiten(t *testing.T) {
 
 	// The derived level packs resolve every character against the bundled
 	// KANJIDIC2 / Unihan entries: no unknown forms may be skipped.
-	for _, id := range []string{"joyo-grades", "kanken-kanji", "tgh-chars"} {
+	for _, id := range []string{"de-levels", "joyo-grades", "kanken-kanji", "tgh-chars"} {
 		re := regexp.MustCompile(`(?m)^` + id + `\s+levels\s+0 unknown forms skipped$`)
 		if !re.MatchString(out.String()) {
 			t.Errorf("seed output lacks %q with 0 unknown forms skipped:\n%s", id, out.String())
