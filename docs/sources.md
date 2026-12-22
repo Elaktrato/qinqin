@@ -1138,13 +1138,16 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
   `pt-words` headword, or a clitic form such as *chama-se*) knows. Each word is filed under its `pt-words` entry; a
   word that leads to several lemmas is not filed, except that a verb form spelled like another word (*como*, *gosto*,
   *casa*) is told by the word before it, agreeing in gender, number or person (*a casa*, *ele casa*), and is otherwise
-  not filed. At most five sentences a word, shortest first.
+  not filed. At most five sentences a word: first those without a usage less common in Portugal (*você*, *em um*,
+  *colocar*: the teachers' `rankLower` phrases), then the shortest.
 - **Variety filter.** Tatoeba has one code (`por`) for both varieties and most of it is Brazilian. A sentence is
   dropped when it is tagged Brazilian Portuguese or shows a marker: a word all of whose `pt-words` entries are
-  Brazilian or spelled before 1990 (or on the teachers' list of Brazilian words), the progressive with a gerund
-  (*estou falando*), an object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*), or one of
-  the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A sentence tagged European Portuguese is kept
-  unless it spells a word the pre-1990 way. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
+  Brazilian or spelled before 1990 (or on the teachers' lists of Brazilian words and of spellings from before 1990,
+  such as *recepção*), or written without its accent (*taxi*), the progressive with a gerund (*estou falando*), an
+  object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*, *As coisas se acalmaram*), or one
+  of the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A name (*Van Buren*, *Oscar Wilde*) is no marker
+  by the dictionary's labels. A sentence tagged European Portuguese is kept unless it spells a word the pre-1990 way
+  or without its accent. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
   example until the teachers have read their sentences. The rules are the teachers' (`server/tools/tatoeba/
   REVIEW-pt.md`); `report-pt.txt` counts every step, `variety-pt.tsv` lists every sentence dropped.
 - **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-pt.tsv`) are reviewed by agents

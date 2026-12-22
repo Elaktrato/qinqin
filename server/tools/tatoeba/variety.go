@@ -19,27 +19,34 @@ import (
 //   - a Brazilian tag (brazilTags);
 //   - a word all of whose lemmas are Brazilian (ônibus, trem, econômico:
 //     pt-words' variety BR, or on brazilianWords), or spellings from before
-//     1990 (acção, óptimo); neverMarkers never are (sector, estômago, the
-//     trem of trem de aterragem), nor a form in -ámos, nor a month
-//     name first in a sentence (Janeiro é o primeiro mês);
+//     1990 (acção, óptimo; recepção, aspecto on pre1990Words), or a word
+//     pt-words spells today with an accent it lacks (taxi: táxi);
+//     neverMarkers never are (sector, estômago, the trem of trem de
+//     aterragem), nor a form in -ámos, nor a month name first in a
+//     sentence (Janeiro é o primeiro mês), nor a name by pt-words' labels
+//     (nameWord: Van Buren, Oscar Wilde, Antonio);
 //   - a progressive with a gerund (estou falando, continua chovendo:
 //     European Portuguese says estou a falar), within a few words and no
 //     punctuation, unless the search meets a stop word, a form of ir or
 //     vir or a + infinitive first;
 //   - an object pronoun before the verb at the start of a sentence (Me
-//     diga, Eu te amo: European Portuguese says Diga-me, Eu amo-te);
+//     diga, Eu te amo, As coisas se acalmaram: European Portuguese says
+//     Diga-me, Eu amo-te, As coisas acalmaram-se);
 //   - a phrase the teachers listed (de fato, todo mundo, café da manhã).
 //
 // A sentence with a European tag (keepTags) is kept whatever the markers
-// say, except a spelling from before 1990; one with both kinds of tag goes
-// through the markers. What the filter cannot see is the teacher review's
-// to find (skip-pt.tsv).
+// say, except a spelling from before 1990 or without its accent; one with
+// both kinds of tag goes through the markers. The rankLower phrases (você,
+// em um) drop nothing: under each word such a sentence comes after the
+// others (filed_build.go). What the filter cannot see is the teacher
+// review's to find (skip-pt.tsv).
 
 // The markers, as variety-pt.tsv and the report name them.
 const (
 	markBrazilTag     = "tagged Brazilian Portuguese"
 	markBrazilianWord = "a Brazilian word or spelling"
 	markPre1990       = "a spelling from before 1990"
+	markAccent        = "a word written without its accent"
 	markProgressive   = "the progressive with a gerund"
 	markProclisis     = "a pronoun before the verb at the start of a sentence"
 	markPhrase        = "a phrase on the teachers' list"
@@ -54,7 +61,7 @@ var varietyTagRe = regexp.MustCompile(`portug|brazil|brasil|europe|lusitan|angol
 func varietyTag(t string) bool { return varietyTagRe.MatchString(normTag(t)) }
 
 // varietyMarks are the markers in report order.
-var varietyMarks = []string{markBrazilTag, markBrazilianWord, markPre1990, markProgressive, markProclisis, markPhrase}
+var varietyMarks = []string{markBrazilTag, markBrazilianWord, markPre1990, markAccent, markProgressive, markProclisis, markPhrase}
 
 // notLetter is what bounds a phrase: no letter, combining mark or digit.
 const notLetter = `[^\pL\pM\pN]`
@@ -95,12 +102,14 @@ type varietyFilter struct {
 	rules                              *VarietyRules
 	keepTags, brazilTags               map[string]bool
 	proclisis, objects, brazilianWords map[string]bool
+	pre1990Words                       map[string]bool
 	never                              map[string]bool // one-word neverMarkers
 	neverPhrases                       []*regexp.Regexp
 	stopWords, stopLemmas, notForms    map[string]bool
 	gerundNotAfter, exempt             map[string]bool
 	subjects                           [][]string
-	phrases                            []*regexp.Regexp
+	nounSubject                        *nounSubject
+	phrases, rankLower                 []*regexp.Regexp
 	linker                             *wordLinker
 }
 
@@ -111,6 +120,7 @@ func newVarietyFilter(v *VarietyRules, l *wordLinker) *varietyFilter {
 		objects: lowerSet(v.SubjectProclisis.Objects), brazilianWords: lowerSet(v.BrazilianWords), never: map[string]bool{},
 		stopWords: lowerSet(p.StopWords), stopLemmas: lowerSet(p.StopLemmas), notForms: lowerSet(p.NotForms),
 		gerundNotAfter: lowerSet(p.GerundNotAfter), exempt: lowerSet(p.Exempt), linker: l,
+		pre1990Words: lowerSet(v.Pre1990Words), nounSubject: newNounSubject(v.NounSubjectProclisis),
 	}
 	for _, s := range v.SubjectProclisis.Subjects {
 		f.subjects = append(f.subjects, strings.Fields(strings.ToLower(s)))
@@ -127,6 +137,10 @@ func newVarietyFilter(v *VarietyRules, l *wordLinker) *varietyFilter {
 		re, _ := compilePhrase(ph.Pattern) // checkPortuguese compiled every one
 		f.phrases = append(f.phrases, re)
 	}
+	for _, ph := range v.RankLower {
+		re, _ := compilePhrase(ph.Pattern) // checkPortuguese compiled every one
+		f.rankLower = append(f.rankLower, re)
+	}
 	return f
 }
 
@@ -139,6 +153,7 @@ type varietyResult struct {
 	keptByTag    bool
 	words        []string    // words the dictionary rule found: "word (marker)"
 	phrases      []phraseHit // phrases that matched
+	lower        []int       // the rankLower phrases that matched (indices): the sentence ranks lower
 }
 
 // phraseHit is a phrase that matched a sentence: its index and the text.
@@ -187,7 +202,10 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 	for i, t := range toks {
 		w := strings.ToLower(t.text)
 		if !exempt[w] && !strings.HasSuffix(w, "ámos") {
-			switch f.wordVariety(w, rows[i]) {
+			switch f.wordVariety(w, rows[i], t.capital, nameWord(toks, i)) {
+			case varietyAccent:
+				note(markAccent, t.text)
+				res.words = append(res.words, w+" ("+markAccent+")")
 			case varietyBR:
 				note(markBrazilianWord, t.text)
 				res.words = append(res.words, w+" ("+markBrazilianWord+")")
@@ -204,6 +222,8 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 		}
 		if d := f.proclitic(toks, rows, i); d != "" {
 			note(markProclisis, d)
+		} else if d := f.nounSubject.proclitic(toks, rows, i); d != "" {
+			note(markProclisis, d)
 		}
 	}
 	for _, part := range sentenceParts(text) {
@@ -218,13 +238,22 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 				note(markPhrase, m[1]+" ("+f.rules.Phrases[k].Why+")")
 			}
 		}
-	}
-	if keep != "" {
-		if d, ok := found[markPre1990]; ok {
-			res.mark, res.detail = markPre1990, d
-		} else {
-			res.keptByTag = true
+		for k, re := range f.rankLower {
+			if re.MatchString(part) && !slices.Contains(res.lower, k) {
+				res.lower = append(res.lower, k)
+			}
 		}
+	}
+	slices.Sort(res.lower)
+	if keep != "" {
+		// A spelling error is one whatever the tag says.
+		for _, m := range []string{markPre1990, markAccent} {
+			if d, ok := found[m]; ok {
+				res.mark, res.detail = m, d
+				return res
+			}
+		}
+		res.keptByTag = true
 		return res
 	}
 	for _, m := range varietyMarks {
@@ -325,25 +354,40 @@ func sentenceParts(text string) []string {
 // (rules round 3; no rules.json value can say this).
 var monthNames = lowerSet([]string{"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"})
 
-// The entry variety values a marker looks at (pt-words' attr variety).
+// The entry variety values a marker looks at (pt-words' attr variety), and
+// varietyAccent: a pre1990 entry whose spelling of today only adds an
+// accent (taxi: táxi) is a missing accent, no spelling from before 1990
+// (rules round 4).
 const (
 	varietyBR      = "BR"
 	varietyPre1990 = "pre1990"
+	varietyAccent  = "accent"
 )
 
 // wordVariety is BR when every lemma the word leads to is Brazilian (on
 // brazilianWords, or all of its entries BR), pre1990 when every one is
-// Brazilian or a spelling from before 1990 and one at least the latter,
-// else "". A word the index leads nowhere counts when it is on
-// brazilianWords itself (Moscou, a name).
-func (f *varietyFilter) wordVariety(w string, rows []formRow) string {
+// Brazilian or a spelling from before 1990 (on pre1990Words, or the
+// entry's variety) and one at least the latter, accent when those are all
+// a missing accent, else "". A word the index leads nowhere counts when
+// it is on brazilianWords or pre1990Words itself (Moscou, a name).
+//
+// A name is never a marker by pt-words' labels (rules round 4), only by
+// the two lists: a word that nameWord finds in a run of names (Van Buren,
+// Oscar Wilde), or one written with a capital whose entries are all names
+// from before 1990 (Antonio, Magdalena: the old spellings of António,
+// Madalena are today foreign names). The award Oscar (Portugal: Óscar),
+// alone, stays a marker.
+func (f *varietyFilter) wordVariety(w string, rows []formRow, capital, name bool) string {
 	if len(rows) == 0 {
-		if f.brazilianWords[w] {
+		switch {
+		case f.brazilianWords[w]:
 			return varietyBR
+		case f.pre1990Words[w]:
+			return varietyPre1990
 		}
 		return ""
 	}
-	n, br, old := 0, 0, 0
+	n, br, old, accent, oldNames := 0, 0, 0, 0, 0
 	seen := map[string]bool{}
 	for _, r := range rows {
 		k := r.lemma + "\t" + r.pos
@@ -351,13 +395,18 @@ func (f *varietyFilter) wordVariety(w string, rows []formRow) string {
 			continue
 		}
 		seen[k] = true
-		if f.brazilianWords[strings.ToLower(r.lemma)] {
+		switch lemma := strings.ToLower(r.lemma); {
+		case f.brazilianWords[lemma]:
 			n, br = n+1, br+1
+			continue
+		case f.pre1990Words[lemma]:
+			n, old = n+1, old+1
 			continue
 		}
 		entries := f.linker.words.byLemma[k]
-		if len(entries) == 0 {
-			n++ // a lemma without an entry: not known to be Brazilian
+		if len(entries) == 0 || name {
+			n++ // a lemma without an entry, or a name: not known to be Brazilian
+			continue
 		}
 		for _, e := range entries {
 			n++
@@ -366,17 +415,70 @@ func (f *varietyFilter) wordVariety(w string, rows []formRow) string {
 				br++
 			case varietyPre1990:
 				old++
+				if missingAccent(e.written, e.spelling) {
+					accent++
+				}
+				if e.pos == "name" {
+					oldNames++
+				}
 			}
 		}
 	}
 	switch {
-	case br+old < n:
+	case br+old < n, capital && oldNames == n:
 		return ""
+	case old > 0 && accent == old && br == 0:
+		return varietyAccent
 	case old > 0:
 		return varietyPre1990
 	}
 	return varietyBR
 }
+
+// missingAccent: today's spelling is the written one with an accent more
+// (taxi: táxi; not idéia: ideia, whose accent went).
+func missingAccent(written, spelling string) bool {
+	marks := func(s string) (folded string, n int) {
+		var b strings.Builder
+		for _, c := range norm.NFD.String(strings.ToLower(s)) {
+			if unicode.Is(unicode.Mn, c) {
+				n++
+			} else {
+				b.WriteRune(c)
+			}
+		}
+		return b.String(), n
+	}
+	fw, nw := marks(written)
+	fs, ns := marks(spelling)
+	return spelling != "" && fw == fs && nw < ns
+}
+
+// nameWord: toks[i] is part of a run of names, never a marker by pt-words'
+// labels: written with a capital (not an abbreviation in capitals: RG)
+// next to another such word with no punctuation between them (Van Buren,
+// Oscar Wilde, Lingua Franca Nova, Antonio Guzmán), or a particle between
+// two (Vincent van Gogh). The first word of a sentence counts only as the
+// first of the run: before a name it is an article or a preposition as
+// often (O Havaí, Em Abril).
+func nameWord(toks []wordToken, i int) bool {
+	capital := func(k int) bool {
+		return k >= 0 && k < len(toks) && toks[k].capital && strings.ToUpper(toks[k].text) != toks[k].text
+	}
+	joined := func(k int) bool { return k > 0 && k < len(toks) && !toks[k].pause } // toks[k-1] and toks[k]
+	t := toks[i]
+	if !t.capital {
+		return nameParticles[strings.ToLower(t.text)] && capital(i-1) && joined(i) && capital(i+1) && joined(i+1)
+	}
+	if !capital(i) {
+		return false
+	}
+	return capital(i+1) && joined(i+1) || capital(i-1) && joined(i) && !toks[i-1].start
+}
+
+// nameParticles join the words of a name (Vincent van Gogh, Ludwig van
+// Beethoven).
+var nameParticles = lowerSet([]string{"van", "von", "der", "den", "ten", "ter", "de", "da", "das", "do", "dos", "di", "du", "del", "della", "le", "la"})
 
 // progressive finds a progressive with a gerund that starts at toks[i]: a
 // form of one of the verbs (not its gerund), then the gerund within the
