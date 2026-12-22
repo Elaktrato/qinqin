@@ -41,10 +41,14 @@ export function batches(items, size) {
 	return out;
 }
 
-/** itemLine: one item as the agents read it; a held word (rank 0, the Portuguese heldWords) says so. */
+/**
+ * itemLine: one item as the agents read it; a sentence with a held word (rank 0, the Portuguese heldWords: listed
+ * under each of its words) says so.
+ */
 export function itemLine(it, packs) {
 	const tr = packs.map((p) => `${p}: ${it[p] ? it[p] : '(not in this pack)'}`).join(' | ');
-	const held = it.rank === 0 ? ', held: check that the sentence uses its European meaning' : '';
+	const held =
+		it.rank === 0 ? ', held: a word of this sentence has a meaning only Brazil uses; check that it is used in its European meaning' : '';
 	return `${it.n} | word: ${it.word} (${it.key.split('|')[1] ?? ''})${held} | ${it.text} | ${tr}`;
 }
 

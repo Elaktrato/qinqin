@@ -30,7 +30,7 @@ const (
 	stepFiledCoverage = "words the form index does not know"
 	stepFiledNoWord   = "no word that files"
 	stepFiledSkip     = "skip list (teacher review)"
-	stepFiledHeld     = "only words held for the teacher review (heldWords)"
+	stepFiledHeld     = "a word held for the teacher review (heldWords)"
 )
 
 // filedSentence is a sentence that passed the text filters of at
@@ -38,7 +38,7 @@ const (
 type filedSentence struct {
 	tokens   []wordToken
 	words    []entryWord // the entries it is filed under, in sentence order
-	held     []entryWord // the heldWords entries it would be filed under (the review only)
+	held     []entryWord // the heldWords entries it would be filed under: the whole sentence goes to the review only
 	coverage float64
 	variety  varietyResult // the variety filter's finding (Portuguese)
 }
@@ -50,7 +50,7 @@ type filedPack struct {
 	drops    *counter
 	filtered int
 	groups   []filedGroup
-	held     []filedGroup // the heldWords' groups: in the review sample, not in the pack
+	held     []filedGroup // the groups of the sentences with a held word, under all their words: in the review sample, not in the pack
 	bundled  []*candidate // every sentence in some group, by id
 }
 
@@ -117,6 +117,7 @@ func buildFiled(c filedConfig) error {
 	for _, p := range rr.Packs {
 		rules := c.Rules
 		rules.TranslationLanguage = p.Translation
+		rules.DropTags = append(slices.Clone(c.Rules.DropTags), rr.DropTags...)
 		list, read, drops := filterLanguage(ex, rules, lr)
 		kept[p.PackID] = list
 		run.packs = append(run.packs, &filedPack{rules: p, read: read, drops: drops, filtered: len(list)})
@@ -262,10 +263,16 @@ func (r *filedRun) file(p *filedPack, list []*candidate) {
 			p.drops.add(s.variety.mark, 1)
 			continue
 		}
-		for _, w := range s.held {
-			if !r.skipped(c.s.ID, w.key, p.rules.gloss()) {
-				heldKey[w.key] = append(heldKey[w.key], c)
+		if len(s.held) > 0 {
+			// A held word holds the whole sentence: the review sample lists
+			// it under every word, no pack shows it (rules round 3).
+			for _, w := range append(slices.Clone(s.held), s.words...) {
+				if !r.skipped(c.s.ID, w.key, p.rules.gloss()) {
+					heldKey[w.key] = append(heldKey[w.key], c)
+				}
 			}
+			p.drops.add(stepFiledHeld, 1)
+			continue
 		}
 		filed := false
 		for _, w := range s.words {
@@ -276,12 +283,9 @@ func (r *filedRun) file(p *filedPack, list []*candidate) {
 			filed = true
 		}
 		if !filed {
-			switch {
-			case len(s.words) > 0:
+			if len(s.words) > 0 {
 				p.drops.add(stepFiledSkip, 1)
-			case len(s.held) > 0:
-				p.drops.add(stepFiledHeld, 1)
-			default:
+			} else {
 				p.drops.add(stepFiledNoWord, 1)
 			}
 		}
