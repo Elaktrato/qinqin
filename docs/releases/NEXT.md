@@ -113,6 +113,16 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   up to two hours) and reports how many of the 5,000 most frequent words have a meaning before and after, with
   `gaps.tsv` of those that still have none.
 
+- **European Portuguese example sentences (#744).** Two new packs, `pt-sentences-tatoeba-en` and
+  `pt-sentences-tatoeba-de`, put Tatoeba's Portuguese sentences under the words they use, with an English or a German
+  translation (one pack per language; the German one comes with German meanings), each credited to its owner, at most
+  five a word, shortest first. Tatoeba mixes Portugal and Brazil, mostly Brazil, so only European and neutral
+  Portuguese is kept: a sentence with a Brazilian word or spelling, a spelling from before 1990, *estou falando* or a
+  pronoun before the verb at the start (*Me diga*) is left out. Words with a Brazilian meaning (*fato*, *propina*) get
+  no examples yet. The sentences are reviewed by agents acting as native European Portuguese teachers before the
+  packs are pinned (not yet a person). Administrators: the packs become available once their zips are pinned (`make
+  data`); maintainers: the `portuguese-packs` workflow builds them.
+
 - **Portuguese word forms and clitics (#741).** With the new `pt-forms` pack (built by the same workflow) the Reader,
   lookups, the browser add-on and the server's segmentation lead a Portuguese word to its dictionary word: a conjugated
   verb with the form named (*fui*: *ir* and *ser*, both listed), a plural, a feminine, a diminutive (*minha*: *meu*),
@@ -238,6 +248,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and Portuguese too) is now folded until you press **Show forms**. Cards show a Russian word's gender or aspect as a
   small mark beside it (m, f, n, m/f, pl; impf, pf). "No meaning in … yet" names the workspace's meaning language. In a Russian
   book, the Reader's Display tab offers Font again: the app setting, Sans (PT Sans) or Serif (PT Serif).
+- **Russian drills (#722).** Practice has three drills for Russian, built from the words you study: **Noun gender**
+  (masculine, feminine or neuter), **Aspect pairs** (pick a verb's partner of the other aspect, говори́ть → сказа́ть,
+  from a list of 100 common pairs) and **Case endings** (put a noun into a short sentence such as Э́то для ___. by
+  choosing its form). Their pairs and sentences were reviewed by agents acting as native Russian teachers, not yet by a
+  person.
 - **Russian example sentences (#720).** Two new packs, `ru-sentences-tatoeba-en` and `ru-sentences-tatoeba-de`, put
   Tatoeba's Russian sentences under the words they use, with an English or a German translation (one pack per
   language; the German one comes with German meanings), each credited to its owner. A sentence is filed under the

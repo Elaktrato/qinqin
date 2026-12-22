@@ -1,0 +1,5 @@
+# Sentences of pt-sentences-tatoeba-en and pt-sentences-tatoeba-de left out after the teacher review (#744,
+# REVIEW-pt.md): <Tatoeba id>\t<the pt-words entry key it is filed under, or * for every word>\t<en, de or * for both
+# packs>\t<why>. Written by scripts/pt-sentence-review.mjs apply from the review of the sentences shown for the most
+# frequent words and the held words (review-pt.tsv of a portuguese-packs run); a line may also be added by hand, with
+# its reason. The report lists the lines that matched no sentence.

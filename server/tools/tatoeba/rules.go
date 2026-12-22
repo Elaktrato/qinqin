@@ -9,6 +9,7 @@ import (
 	"os"
 	"regexp"
 	"sort"
+	"strings"
 )
 
 // Rules is rules.json, the one tunable file of the filter: everything a
@@ -39,7 +40,10 @@ type Rules struct {
 	// russian command from per-language files the russian-packs workflow
 	// downloads; the shared fields above (tags, reviews, orphans, the cap)
 	// apply to them too.
-	Russian *RussianRules `json:"russian,omitempty"`
+	Russian *FiledRules `json:"russian,omitempty"`
+	// Portuguese are the rules of the European Portuguese packs (#744),
+	// built by the portuguese command the same way, with a variety filter.
+	Portuguese *FiledRules `json:"portuguese,omitempty"`
 
 	sum string // SHA-256 of the file, recorded in ATTRIBUTION.md
 }
@@ -71,15 +75,16 @@ type LangRules struct {
 	DefaultReadings map[string]string `json:"defaultReadings"`
 }
 
-// RussianRules are the rules of the Russian packs (#720): one Tatoeba
-// language (rus), lemmatised through the ru-forms index and filed under the
-// ru-words entries, one pack per translation language (the one-pair rule).
-type RussianRules struct {
+// FiledRules are the rules of the filed packs of one language (Russian
+// #720, European Portuguese #744): one Tatoeba language (rus, por),
+// lemmatised through the language's form index and filed under its words
+// pack entries, one pack per translation language (the one-pair rule).
+type FiledRules struct {
 	Notes    []string `json:"notes,omitempty"`
 	Tatoeba  string   `json:"tatoeba"`
 	MinRunes int      `json:"minRunes"`
 	// MaxRunes bounds a sentence (and maxTranslationRunes its
-	// translation); at most 200 (plan R6).
+	// translation); at most 200 (plans R6, P6).
 	MaxRunes int `json:"maxRunes"`
 	// MinCoverage is the share of a sentence's words the form index must
 	// know (a name counts as known).
@@ -95,14 +100,25 @@ type RussianRules struct {
 	// SkipWords are lemmas (as written) that get no group.
 	SkipWords []string `json:"skipWords"`
 	// ReviewWords is how many of the most frequent words the teacher
-	// review sample covers (review-ru.tsv).
-	ReviewWords int           `json:"reviewWords"`
-	Packs       []RussianPack `json:"packs"`
+	// review sample covers (review-<lang>.tsv).
+	ReviewWords int         `json:"reviewWords"`
+	Packs       []FiledPack `json:"packs"`
+	// Context (Portuguese, #744) tells a verb form from another word spelled
+	// the same by the word before it (context.go); nil (Russian): a lemma
+	// spelled like the word wins, as for the other ties.
+	Context *ContextRules `json:"context,omitempty"`
+	// HeldWords are lemmas whose sentences are held out of the packs until
+	// the teacher review has read them all (words with a Brazilian meaning:
+	// fato, propina); the review sample always lists them.
+	HeldWords []string `json:"heldWords,omitempty"`
+	// Variety is the European Portuguese variety filter (#744); the
+	// portuguese section must have it, the russian one has none.
+	Variety *VarietyRules `json:"variety,omitempty"`
 }
 
-// RussianPack is one Russian pack: its translations' Tatoeba code and its
+// FiledPack is one filed pack: its translations' Tatoeba code and its
 // glossLanguage ("" for English, the default).
-type RussianPack struct {
+type FiledPack struct {
 	PackID        string `json:"packId"`
 	Name          string `json:"name"`
 	Translation   string `json:"translation"`
@@ -111,47 +127,215 @@ type RussianPack struct {
 
 // gloss is the pack's meaning language as the skip list and the review
 // name it: its glossLanguage, else en.
-func (p RussianPack) gloss() string {
+func (p FiledPack) gloss() string {
 	if p.GlossLanguage == "" {
 		return "en"
 	}
 	return p.GlossLanguage
 }
 
-// maxRussianRunes is the plan's bound on a Russian sentence (R6).
-const maxRussianRunes = 200
+// maxFiledRunes is the plans' bound on a filed sentence (R6, P6).
+const maxFiledRunes = 200
 
-func (r *RussianRules) check() error {
+func (r *FiledRules) check(name string) error {
 	switch {
 	case r.Tatoeba == "":
-		return fmt.Errorf("russian: tatoeba is required")
-	case r.MinRunes < 1 || r.MaxRunes < r.MinRunes || r.MaxRunes > maxRussianRunes:
-		return fmt.Errorf("russian: need 1 <= minRunes <= maxRunes <= %d", maxRussianRunes)
+		return fmt.Errorf("%s: tatoeba is required", name)
+	case r.MinRunes < 1 || r.MaxRunes < r.MinRunes || r.MaxRunes > maxFiledRunes:
+		return fmt.Errorf("%s: need 1 <= minRunes <= maxRunes <= %d", name, maxFiledRunes)
 	case r.MinCoverage < 0 || r.MinCoverage > 1:
-		return fmt.Errorf("russian: minCoverage must be between 0 and 1")
+		return fmt.Errorf("%s: minCoverage must be between 0 and 1", name)
 	case r.NameShare <= 0 || r.NameShare > 1 || r.NameMinCount < 1:
-		return fmt.Errorf("russian: need 0 < nameShare <= 1 and nameMinCount >= 1")
+		return fmt.Errorf("%s: need 0 < nameShare <= 1 and nameMinCount >= 1", name)
 	case r.ReviewWords < 1:
-		return fmt.Errorf("russian: reviewWords must be at least 1")
+		return fmt.Errorf("%s: reviewWords must be at least 1", name)
 	case len(r.Packs) == 0:
-		return fmt.Errorf("russian: no packs")
+		return fmt.Errorf("%s: no packs", name)
 	}
 	ids, glosses := map[string]bool{}, map[string]bool{}
 	for i, p := range r.Packs {
 		switch {
 		case p.PackID == "" || p.Name == "" || p.Translation == "":
-			return fmt.Errorf("russian: pack %d: packId, name and translation are required", i)
+			return fmt.Errorf("%s: pack %d: packId, name and translation are required", name, i)
 		case ids[p.PackID] || glosses[p.gloss()]:
-			return fmt.Errorf("russian: pack %s: one pack per id and per translation language", p.PackID)
+			return fmt.Errorf("%s: pack %s: one pack per id and per translation language", name, p.PackID)
 		case p.GlossLanguage == "en":
-			return fmt.Errorf("russian: pack %s: English is the default; leave glossLanguage out", p.PackID)
+			return fmt.Errorf("%s: pack %s: English is the default; leave glossLanguage out", name, p.PackID)
 		case p.GlossLanguage != "" && !glossCode.MatchString(p.GlossLanguage):
-			return fmt.Errorf("russian: pack %s: glossLanguage %q is not a code like de", p.PackID, p.GlossLanguage)
+			return fmt.Errorf("%s: pack %s: glossLanguage %q is not a code like de", name, p.PackID, p.GlossLanguage)
 		}
 		ids[p.PackID], glosses[p.gloss()] = true, true
 	}
 	return nil
 }
+
+// VarietyRules drop the Portuguese sentences that show Brazilian Portuguese
+// or a spelling from before 1990 (plan P6, ruling 8.11; variety.go). The
+// values were decided by the teacher review of the rules (REVIEW-pt.md).
+type VarietyRules struct {
+	Notes []string `json:"notes,omitempty"`
+	// KeepTags: a sentence with one of these tags is European Portuguese
+	// and kept whatever the markers say, except a spelling from before
+	// 1990; BrazilTags: a sentence with one is dropped. A sentence with
+	// both kinds goes through the markers. Tags are compared without case,
+	// accents and brackets, with hyphen, underscore and space equal.
+	KeepTags   []string `json:"keepTags"`
+	BrazilTags []string `json:"brazilTags"`
+	// Proclisis are the object pronouns that, first in a sentence and
+	// before a verb form, are Brazilian (Me diga; European Diga-me).
+	Proclisis []string `json:"proclisis"`
+	// SubjectProclisis: a subject pronoun, one of Objects and a verb form
+	// at the start of a sentence (Eu te amo; European Eu amo-te). Nos
+	// counts too when the word after it is a verb form only and ends in
+	// -mos or in no -s (Nós nos vemos, Ele nos ajudou; not Eu nos sábados).
+	SubjectProclisis SubjectProclisis `json:"subjectProclisis"`
+	Progressive      ProgressiveRules `json:"progressive"`
+	// Phrases are Brazilian phrases the teachers listed: RE2 expressions,
+	// matched case-insensitively against each sentence of the text as
+	// whole words (no \b: the build adds Unicode word bounds), ^ being the
+	// start of a sentence; each with the reason.
+	Phrases []VarietyPhrase `json:"phrases"`
+	// BrazilianWords are markers whatever the dictionary says (a form
+	// counts when every lemma it leads to is one); NeverMarkers are never
+	// markers, by the dictionary rule or a one-word phrase match (sector,
+	// estômago; "trem de aterragem" protects the trem in it).
+	BrazilianWords []string `json:"brazilianWords"`
+	NeverMarkers   []string `json:"neverMarkers"`
+}
+
+// SubjectProclisis is the subject + pronoun + verb marker.
+type SubjectProclisis struct {
+	Subjects []string `json:"subjects"`
+	Objects  []string `json:"objects"`
+	Nos      bool     `json:"nos"`
+}
+
+// ProgressiveRules find a progressive with a gerund (estou falando,
+// continua chovendo; European estou a falar).
+type ProgressiveRules struct {
+	// Window: the gerund at most this many words after the verb form.
+	Window int               `json:"window"`
+	Verbs  []ProgressiveVerb `json:"verbs"`
+	// ExtraForms are spoken forms of a verb the form index lacks (tá, tava).
+	ExtraForms map[string][]string `json:"extraForms"`
+	// NotForms are words that are no form of the verbs here (estados, tão);
+	// AfterOnly are forms that count only directly after a form of one of
+	// the lemmas named (estado after ter or haver).
+	NotForms  []string            `json:"notForms"`
+	AfterOnly map[string][]string `json:"afterOnly"`
+	// Exempt: a verb (any form) with this gerund is European (ficar
+	// sabendo), written "lemma gerund".
+	Exempt []string `json:"exempt"`
+	// StopWords and the forms of StopLemmas (ir, vir) end the search; a
+	// gerund written with a capital or right after one of GerundNotAfter
+	// (articles, possessives, prepositions) is none (Orlando, o formando).
+	StopWords      []string `json:"stopWords"`
+	StopLemmas     []string `json:"stopLemmas"`
+	GerundNotAfter []string `json:"gerundNotAfter"`
+}
+
+// ProgressiveVerb is one verb of the progressive: with Next, the gerund must
+// be the very next word.
+type ProgressiveVerb struct {
+	Lemma string `json:"lemma"`
+	Next  bool   `json:"next"`
+}
+
+// VarietyPhrase is one phrase of the teachers' list.
+type VarietyPhrase struct {
+	Pattern string `json:"pattern"`
+	Why     string `json:"why"`
+	// Masked: matched against the text with its one-word neverMarkers
+	// hidden (the ê/ô phrase, which estômago must not match); the other
+	// phrases see the text as written (suco de abacaxi).
+	Masked bool `json:"masked,omitempty"`
+}
+
+// ContextRules tell a verb form from another word spelled the same (como:
+// comer and the adverb; gosto: gostar and the noun) by the word before it
+// (context.go; the values from the teacher review of the rules).
+type ContextRules struct {
+	Notes []string `json:"notes,omitempty"`
+	// NounAfter: after one of these the word is the noun (or adjective),
+	// which must agree with the gender and number given: "ms", "fp", "s"
+	// (singular, any gender), "p", "" (no agreement).
+	NounAfter map[string]string `json:"nounAfter"`
+	// VerbAfter: after one of these it is the verb, whose form must have the
+	// person and number given ("1s" … "3p"; "" any).
+	VerbAfter map[string]string `json:"verbAfter"`
+	// Subjects are the subject pronouns (já counts only after one).
+	Subjects []string `json:"subjects"`
+	// NeverFiled are never told by the word before them (como, para, era):
+	// not filed when their spelling is also another word's.
+	NeverFiled []string `json:"neverFiled"`
+	// InfinitiveNotAfter: an infinitive is never the noun after these (a
+	// jantar, para jantar); nor after one of ArticlesBeforeInfinitive with
+	// one of Prepositions before it (sem o saber, para o jantar).
+	InfinitiveNotAfter       []string `json:"infinitiveNotAfter"`
+	ArticlesBeforeInfinitive []string `json:"articlesBeforeInfinitive"`
+	Prepositions             []string `json:"prepositions"`
+	// NotAfter: a signal (the key) does not count right after one of these
+	// words (o, a, os, as, nos after não or a subject: a pronoun; um after
+	// cada; ele, ela … after a preposition).
+	NotAfter map[string][]string `json:"notAfter"`
+	// OnlyAfterSubject: signals (já) that count only first in a sentence or
+	// right after a subject.
+	OnlyAfterSubject []string `json:"onlyAfterSubject"`
+	// VerbFrames: a word first in a sentence and followed by one of the
+	// phrases is the verb (Gosto de, Gosto muito de).
+	VerbFrames []VerbFrame `json:"verbFrames"`
+}
+
+// VerbFrame is a word that is the verb at the start of a sentence before
+// one of Next.
+type VerbFrame struct {
+	Word string   `json:"word"`
+	Next []string `json:"next"`
+}
+
+// checkPortuguese checks the portuguese section: the filed packs' checks,
+// a variety filter whose phrases compile, and the context rules.
+func (r *FiledRules) checkPortuguese() error {
+	if err := r.check("portuguese"); err != nil {
+		return err
+	}
+	v := r.Variety
+	switch {
+	case v == nil:
+		return fmt.Errorf("portuguese: the variety filter is required (plan P6)")
+	case len(v.Progressive.Verbs) == 0 || v.Progressive.Window < 1:
+		return fmt.Errorf("portuguese: variety: progressive needs verbs and a window of at least 1")
+	case r.Context == nil:
+		return fmt.Errorf("portuguese: the context rules are required (a verb form spelled like another word)")
+	}
+	for i, ph := range v.Phrases {
+		switch {
+		case strings.TrimSpace(ph.Why) == "":
+			return fmt.Errorf("portuguese: variety: phrase %d (%s) has no reason", i, ph.Pattern)
+		case strings.Contains(ph.Pattern, `\b`):
+			return fmt.Errorf("portuguese: variety: phrase %d (%s): no \\b (ASCII only in RE2); the build bounds every phrase by letters", i, ph.Pattern)
+		}
+		if _, err := compilePhrase(ph.Pattern); err != nil {
+			return fmt.Errorf("portuguese: variety: phrase %d: %w", i, err)
+		}
+	}
+	for w, agr := range r.Context.NounAfter {
+		if !agreementRe.MatchString(agr) {
+			return fmt.Errorf("portuguese: context: nounAfter %s: %q is not m/f and s/p (ms, fp, s, p or empty)", w, agr)
+		}
+	}
+	for w, per := range r.Context.VerbAfter {
+		if !personRe.MatchString(per) {
+			return fmt.Errorf("portuguese: context: verbAfter %s: %q is not a person and number (1s … 3p or empty)", w, per)
+		}
+	}
+	return nil
+}
+
+var (
+	agreementRe = regexp.MustCompile(`^[mf]?[sp]?$`)
+	personRe    = regexp.MustCompile(`^([123][sp])?$`)
+)
 
 var glossCode = regexp.MustCompile(`^[a-z]{2,3}(-[a-z0-9]{2,8})*$`)
 
@@ -193,7 +377,15 @@ func (r Rules) check() error {
 		return fmt.Errorf("no languages")
 	}
 	if r.Russian != nil {
-		if err := r.Russian.check(); err != nil {
+		if err := r.Russian.check("russian"); err != nil {
+			return err
+		}
+		if r.Russian.Variety != nil || r.Russian.Context != nil || len(r.Russian.HeldWords) > 0 {
+			return fmt.Errorf("russian: the variety filter, the context rules and heldWords are Portuguese only")
+		}
+	}
+	if r.Portuguese != nil {
+		if err := r.Portuguese.checkPortuguese(); err != nil {
 			return err
 		}
 	}

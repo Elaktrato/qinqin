@@ -1,12 +1,17 @@
-// The pure parts of the Russian example sentence review (#720, scripts/ru-sentence-review.mjs): reading the review
-// sample a russian-packs run writes (review-ru.tsv), batching it, reading the agents' answers, deciding, and turning
-// the decisions into lines of server/tools/tatoeba/skip-ru.tsv.
+// The pure parts of the example sentence review of the filed Tatoeba packs (Russian #720,
+// scripts/ru-sentence-review.mjs; European Portuguese #744, scripts/pt-sentence-review.mjs): reading the review sample
+// a packs run writes (review-<lang>.tsv), batching it, reading the agents' answers, deciding, and turning the
+// decisions into lines of server/tools/tatoeba/skip-<lang>.tsv. The scope that leaves the sentence itself out is named
+// by the language's code (ru, pt); the default is Russian.
 
 /** The columns of review-ru.tsv before the translations (one column per pack, named by its meaning language). */
 const SAMPLE_HEAD = ['rank', 'key', 'word', 'id', 'text'];
 
-/** What a verdict's scope leaves out: the Russian sentence everywhere, one pack's translation, or the sentence under one word. */
-export const SCOPES = new Set(['ru', 'en', 'de', 'word']);
+/** What a verdict's scope leaves out: the sentence everywhere (its language's code), one pack's translation, or the sentence under one word. */
+export const scopes = (lang) => new Set([lang, 'en', 'de', 'word']);
+
+/** The language names a skip line's reason starts with. */
+const SENTENCE = { ru: 'the Russian sentence', pt: 'the Portuguese sentence' };
 const VERDICTS = new Set(['keep', 'skip']);
 export const MAX_REASON = 300;
 
@@ -36,17 +41,20 @@ export function batches(items, size) {
 	return out;
 }
 
-/** itemLine: one item as the agents read it. */
+/** itemLine: one item as the agents read it; a held word (rank 0, the Portuguese heldWords) says so. */
 export function itemLine(it, packs) {
 	const tr = packs.map((p) => `${p}: ${it[p] ? it[p] : '(not in this pack)'}`).join(' | ');
-	return `${it.n} | word: ${it.word} (${it.key.split('|')[1] ?? ''}) | ${it.text} | ${tr}`;
+	const held = it.rank === 0 ? ', held: check that the sentence uses its European meaning' : '';
+	return `${it.n} | word: ${it.word} (${it.key.split('|')[1] ?? ''})${held} | ${it.text} | ${tr}`;
 }
 
 /**
  * readVerdicts: an agent's answer text -> item number -> {v, s?, r?}. One JSON object a line; other lines are ignored.
- * A skip needs a scope and a reason; a line that does not parse is left out (the item is asked again).
+ * A skip needs a scope (lang names the sentence's own) and a reason; a line that does not parse is left out (the item
+ * is asked again).
  */
-export function readVerdicts(text) {
+export function readVerdicts(text, lang = 'ru') {
+	const valid = scopes(lang);
 	const out = new Map();
 	for (const line of String(text).split('\n')) {
 		const t = line.trim().replace(/^```(json)?$/, '');
@@ -63,7 +71,7 @@ export function readVerdicts(text) {
 			continue;
 		}
 		const r = typeof a.r === 'string' ? a.r.trim().replace(/\s+/g, ' ').slice(0, MAX_REASON) : '';
-		if (!SCOPES.has(a.s) || !r) continue;
+		if (!valid.has(a.s) || !r) continue;
 		out.set(a.n, { v: 'skip', s: a.s, r });
 	}
 	return out;
@@ -85,11 +93,11 @@ export function decide(a, b, c) {
 	return { ...c, by: 'adjudicator' };
 }
 
-/** skipLine: a decided skip -> its skip-ru.tsv line (id, key or *, pack or *, reason). */
-export function skipLine(it, d) {
+/** skipLine: a decided skip -> its skip-<lang>.tsv line (id, key or *, pack or *, reason). */
+export function skipLine(it, d, lang = 'ru') {
 	const key = d.s === 'word' ? it.key : '*';
 	const pack = d.s === 'en' || d.s === 'de' ? d.s : '*';
-	const what = { ru: 'the Russian sentence', en: 'the English translation', de: 'the German translation', word: `as an example of ${it.word}` }[d.s];
+	const what = { [lang]: SENTENCE[lang], en: 'the English translation', de: 'the German translation', word: `as an example of ${it.word}` }[d.s];
 	return `${it.id}\t${key}\t${pack}\t${what}: ${d.r.replace(/\t/g, ' ')}`;
 }
 

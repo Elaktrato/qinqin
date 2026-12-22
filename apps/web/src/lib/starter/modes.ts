@@ -43,10 +43,20 @@ export const GOAL_MODES: Readonly<Record<Goal, readonly string[]>> = Object.free
 		'drill:measure-words',
 		'drill:counters',
 		'drill:counter-readings',
-		'drill:articles'
+		'drill:articles',
+		'drill:genders',
+		'drill:aspect-pairs'
 	],
-	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating and conjugating.
-	reading: ['area:reader', 'area:grammar', 'card:cloze', 'drill:translation', 'drill:conjugation'],
+	// Read real texts: the reader (and its news feeds), grammar, sentences with a gap, translating, conjugating and
+	// putting nouns into their case.
+	reading: [
+		'area:reader',
+		'area:grammar',
+		'card:cloze',
+		'drill:translation',
+		'drill:conjugation',
+		'drill:case-endings'
+	],
 	// Listen and speak: cards by ear and out loud, the tone and pitch drills, dictation, talking with the AI partner.
 	listening: [
 		'area:journal',

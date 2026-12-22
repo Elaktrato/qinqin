@@ -124,6 +124,15 @@ CC BY-SA 3.0 and stays its own pack), Unihan or a dictionary. The stroke data th
 the installed strokes packs and keeps its own licence. Reviewed by agents acting as teachers, not yet by a person
 (`REVIEW.md` beside them).
 
+### The Russian grammar drills' data: CC BY 4.0
+
+The data of the Russian grammar drills (`apps/web/src/lib/features/practice/grammarData/ru.json`, #722: the aspect
+pairs, the sentence frames of the case drill, the other form of the preposition before the gap and the words the drills
+leave out) is chosen and written by the project and is under CC BY 4.0, with a `NOTICE` beside it and the credit in the
+file (rule i). It copies no meaning, stress, gender or table of OpenRussian or any other dictionary: the drills read
+those at run time from the installed packs, which keep their own licence (CC BY-SA 4.0). Reviewed by agents acting as
+native Russian teachers, not yet by a person (`REVIEW.md` beside it).
+
 ### The topic labels: CC BY-SA 4.0
 
 The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220) and `ru.json` (#723)) are written for the project
@@ -307,6 +316,12 @@ Wiktionaries' contributors and kaikki.org. Like every BY-SA pack they are served
 compiled into the binary, the web build or the APK. They are remote packs once their zips are pinned. `pt-frequency` (#737)
 and `pt-levels` (#743, estimated levels from `pt-frequency` and the teachers' placements) are built by
 `server/tools/ptfrequency` and become remote packs once the maintainer pins them.
+
+The two sentence packs (#744) are built by `server/tools/tatoeba portuguese` in the same workflow, as the Russian ones:
+from Tatoeba's files of the day, only when Tatoeba's downloads page, read then, states CC BY 2.0 FR, with each sentence's
+owner, Tatoeba id and licence (`credits.tsv`), the CC BY 2.0 FR URI and the CC0 1.0 legal code in `LICENSE`, and the
+filing under words credited to `pt-forms` (CC BY-SA 4.0). A variety filter keeps European and neutral Portuguese only;
+it chooses sentences and never edits them.
 
 ### Historical character forms (`glyph-forms`): per drawing, from Wikimedia Commons
 

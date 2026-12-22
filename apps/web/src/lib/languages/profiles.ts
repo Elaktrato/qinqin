@@ -23,6 +23,8 @@ export type Folding = 'umlauts' | 'stress' | 'yo' | 'diacritics' | 'ao1990';
  * `grammar` attr, Russian, #721, and Portuguese, #745), or none.
  */
 export type GenderAid = 'article' | 'grammar' | '';
+/** A grammar drill a profile can name (#722). */
+export type GrammarDrill = 'genders' | 'aspect-pairs' | 'case-endings';
 
 export interface LanguageProfile {
 	/** The primary subtag, or `*` for the fallback. */
@@ -53,6 +55,12 @@ export interface LanguageProfile {
 	translation: boolean;
 	/** The server reads an unmatched word of an alphabet as a compound of dictionary words (not Portuguese, #735). */
 	compounds: boolean;
+	/**
+	 * The Practice drills of the language's grammar that read its own drill data (#722): `genders` (a noun's masculine,
+	 * feminine or neuter gender), `aspect-pairs` (a verb's aspect partner) and `case-endings` (a noun's case in a short
+	 * sentence), Russian's. Portuguese has a gender aid (#745) but none of these; its o/a drill is P9's.
+	 */
+	grammarDrills: readonly GrammarDrill[];
 	/**
 	 * The object pronouns a clitic rule can take off a verb joined to it by a hyphen (Portuguese, #741: chama-se, fazê-lo),
 	 * each with the part of speech of its dictionary entry; the server's lookup lists, after the verb, the pronoun each
@@ -137,6 +145,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	},
@@ -158,6 +167,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	},
@@ -179,6 +189,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	},
@@ -200,6 +211,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: true,
 		translation: true,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	},
@@ -221,6 +233,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	},
@@ -242,6 +255,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: true,
+		grammarDrills: ['genders', 'aspect-pairs', 'case-endings'],
 		clitics: {},
 		ipa: false
 	},
@@ -263,6 +277,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: false,
+		grammarDrills: [],
 		clitics: PT_CLITICS,
 		ipa: true
 	},
@@ -284,6 +299,7 @@ export const PROFILES: readonly LanguageProfile[] = [
 		wordCounts: false,
 		translation: false,
 		compounds: true,
+		grammarDrills: [],
 		clitics: {},
 		ipa: false
 	}

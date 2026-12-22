@@ -313,6 +313,19 @@ copied). The answer draws the highlights on the installed strokes packs at run t
 teachers, not yet by a person** (two Chinese and two Japanese teachers and an adjudicator; notes:
 `lookAlikes/data/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
 
+## Practice: the Russian grammar drills (#722)
+
+`apps/web/src/lib/features/practice/grammarData/ru.json` (bundled in the web app, loaded when a drill needs it) is the
+data of the Russian grammar drills: 100 aspect pairs of the aspect-pair drill (the list of the "100 common aspect pairs"
+deck of `ru-decks`, #726, as its teacher review left it) and the verbs kept out of its wrong choices, one sentence frame
+per case of the case-ending drill (Э́то для ___.), the other form of the preposition before the gap (о → об, с → со) and
+the words and cases the gender and case drills leave out (numerals and other words the dictionary tags as nouns, and
+sentences that would be odd for a noun). The **project chose and wrote it** (CC BY 4.0, credit "qinqin contributors, CC
+BY 4.0"); it holds no meaning, stress, gender or table of any dictionary: the drills read those at run time from the
+installed `ru-words` and meaning packs (OpenRussian, CC BY-SA 4.0), which keep their own licence. **Reviewed by agents
+acting as native Russian teachers, not yet by a person** (two teachers and an adjudicator; notes:
+`grammarData/REVIEW.md`); `humanReviewed` stays `false`. Credited on the Sources page under Practice.
+
 ## Topic labels (courses, #220)
 
 `server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
@@ -929,8 +942,8 @@ the one below, and a local-only pack is never pinned.
 | **Portuguese clitic rules** (`pt-lemma`) | project (`-`) | The rules that take *chama-se*, *dar-lhe-ei* back to their verb | CC BY 4.0 (qinqin contributors) | written for qinqin | P3 #741 (bundled: `plugins/data/pt-lemma`; reviewed by agents acting as native European Portuguese teachers, `REVIEW.md`) |
 | **Portuguese word frequency (subtitles)** (`pt-frequency`) | language-only (`-`) | Frequency ranks of dictionary forms (the Top 500/1000/2000 decks skip `BR` and `pre1990` entries) | CC BY-SA 4.0 (FrequencyWords content, Hermit Dave; OpenSubtitles 2018) | `github.com/hermitdave/FrequencyWords`, `content/2018/pt/pt_full.txt` | P5a #737 (built, see below) |
 | **Portuguese levels (estimated)** (`pt-levels`) | language-only (`-`) | Estimated A1–B2 word lists, labelled "estimated, not the official Camões / CAPLE levels" | CC BY-SA 4.0 (derived from `pt-frequency`) | the frequency list and the teacher placement | P5b #743 (built, see below) |
-| **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`) | P6 #744 |
-| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`) | P6 #744 |
+| **Tatoeba sentences, English** (`pt-sentences-tatoeba-en`) | sentences, en (`-`) | European Portuguese sentences with an English translation (variety-filtered) | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | `downloads.tatoeba.org/exports/per_language/` (`por`, `eng`, `por-eng_links`), the export's tags, user languages and reviews | P6 #744 (built, see below) |
+| **Tatoeba sentences, German** (`pt-sentences-tatoeba-de`) | sentences, de (`de`) | The same with a German translation | CC BY 2.0 FR (Tatoeba; some CC0 1.0); the filing CC BY-SA 4.0 | same (`por`, `deu`, `por-deu_links`) | P6 #744 (built, see below) |
 | **Portuguese grammar** (`pt-grammar`) | project, English | Grammar lessons ≈ A1–B1 and the sounds-and-spelling lessons, explained in English | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese grammar in German** (`pt-grammar-de`) | project, German (`de`) | The same explained in German | CC BY 4.0 (qinqin contributors) | written for qinqin | P14 #740, P10 #738 |
 | **Portuguese course** (`pt-course`) | project | The course ≈ A1–B1 with its sounds-and-spelling start | CC BY 4.0 (qinqin contributors) | written for qinqin | P16 #749 |
@@ -1017,6 +1030,37 @@ a maintainer uploads the zips and pins them in `plugins/data/remote-packs.tsv` (
 - **Teacher review.** Placed and reviewed by agents acting as native European Portuguese teachers (two teachers and an
   adjudicator, two rounds), not yet by a person (`server/tools/ptfrequency/REVIEW.md`, "pt-levels").
 
+**Built: `pt-sentences-tatoeba-en`, `pt-sentences-tatoeba-de` (P6, #744)**
+
+`server/tools/tatoeba portuguese` builds both in the `portuguese-packs` workflow, after `pt-forms`, the way
+`server/tools/tatoeba russian` builds the Russian ones (above).
+
+- **Input.** Tatoeba's per-language `por`, `eng` and `deu` sentence files (`sentences_detailed` and, where Tatoeba has
+  them, `sentences_CC0`), the `por-eng` and `por-deu` links (else the whole links file), and the whole export's tags,
+  user languages and reviews, downloaded by the workflow on the day it builds, with each file's URL, size and SHA-256
+  in the summary; `pt-words`, `pt-forms` and the clitic rules of `pt-lemma`.
+- **Licence at pin time.** As for the Russian packs: the build stops unless Tatoeba's downloads page, read that day,
+  states CC BY 2.0 FR; each sentence keeps its owner and Tatoeba id, and `credits.tsv` lists every sentence with its
+  licence (CC0 1.0 where Tatoeba's CC0 list has it). The filing under words derives from `pt-forms` (CC BY-SA 4.0).
+- **What the build does.** The shared filter of `rules.json`, then only sentences every word of which `pt-forms` (or a
+  `pt-words` headword, or a clitic form such as *chama-se*) knows. Each word is filed under its `pt-words` entry; a
+  word that leads to several lemmas is not filed, except that a verb form spelled like another word (*como*, *gosto*,
+  *casa*) is told by the word before it, agreeing in gender, number or person (*a casa*, *ele casa*), and is otherwise
+  not filed. At most five sentences a word, shortest first.
+- **Variety filter.** Tatoeba has one code (`por`) for both varieties and most of it is Brazilian. A sentence is
+  dropped when it is tagged Brazilian Portuguese or shows a marker: a word all of whose `pt-words` entries are
+  Brazilian or spelled before 1990 (or on the teachers' list of Brazilian words), the progressive with a gerund
+  (*estou falando*), an object pronoun before the verb at the start of a sentence (*Me diga*, *Eu te amo*), or one of
+  the teachers' phrases (*de fato*, *todo mundo*, *café da manhã*). A sentence tagged European Portuguese is kept
+  unless it spells a word the pre-1990 way. Words with a Brazilian meaning (*fato*, *propina*, *rapariga*) get no
+  example until the teachers have read their sentences. The rules are the teachers' (`server/tools/tatoeba/
+  REVIEW-pt.md`); `report-pt.txt` counts every step, `variety-pt.tsv` lists every sentence dropped.
+- **Teacher review.** The sentences shown for the 1,500 most frequent words (`review-pt.tsv`) are reviewed by agents
+  acting as native European Portuguese teachers (`scripts/pt-sentence-review.mjs`); the ones left out are in
+  `server/tools/tatoeba/skip-pt.tsv` with the reason, never edited in Tatoeba's text. Before the first release the
+  teachers also read `check-pt.tsv` (the words and phrases that drop most, a sample of kept and dropped sentences).
+  Reviewed by agents, not yet by a person.
+
 **Sources** (plan §3; kaikki.org, dumps.wikimedia.org, pt.wiktionary.org, tatoeba.org, linguateca.pt and the other
 Portuguese hosts answer 403 to the cloud sessions and are read at pin time by the `portuguese-packs` workflow or the
 owner's local session, which record what they read)
@@ -1027,7 +1071,7 @@ owner's local session, which record what they read)
 | **German Wiktionary** via kaikki.org | **Used**: `dewiktionary-pt-de`, words `pt-words` lacks | CC BY-SA 4.0 (German Wiktionary contributors, as for `dewiktionary-hr`) | https://kaikki.org/dewiktionary/Portugiesisch/ | at pin time (workflow summary) |
 | **Portuguese Wiktionary** | Fallback only (Appendix A.2 of the plan) | CC BY-SA 4.0 / GFDL | https://pt.wiktionary.org | to be read at pin time |
 | **FrequencyWords**, commit `525f9b560de45753a5ea01069454e72e9aa541c6` (2022-02-07), `content/2018/pt/pt_full.txt` (9,531,379 bytes, SHA-256 `21ac5ba5840001d522f2a7b91cc7cd0b25d24a8dcea3ecf997277662859b8f2f`) | **Used**: `pt-frequency` (OpenSubtitles 2018). European, not Brazilian (comboio 14,127 vs trem 1,824; telemóvel 22,142 vs celular 1,536 on the full list; `pt_br` is the Brazilian list); mixed pre- and post-1990 spelling (óptimo 69,875, ótimo 19,343) | README: "MIT License for code. CC-by-sa-4.0 for content." | https://github.com/hermitdave/FrequencyWords | 2026-12-20 |
-| **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | to be read at pin time |
+| **Tatoeba** (`por`, `eng`, `deu`, links, tags) | **Used**: the two sentence packs, filtered for European Portuguese | CC BY 2.0 FR, some sentences CC0 1.0 | https://tatoeba.org/en/downloads | read by the `portuguese-packs` workflow at each download (the build stops unless it states CC BY 2.0 FR) |
 | **Lingua Libre / Wikimedia Commons** | **Used, local only**: `commons-audio-pt`, speakers from Portugal only | Per file | https://lingualibre.org | per file, at build time |
 | **OpenWordnet-PT** | Not planned (synset-level, Brazilian-leaning) | CC BY 4.0 (`LICENSE`, read 2026-12-20); built on Princeton WordNet 3.0 | https://github.com/own-pt/openWordnet-PT | 2026-12-20 |
 | **MorphoBr** | **Rejected** (the plan's ruling 8.3): Apache 2.0 file, but derived from DELAF-PB (LGPLLR) and FreeLing's dictionary (AGPL); the chain is unclear | — | https://github.com/LR-POR/MorphoBr | 2026-12-20 |

@@ -69,4 +69,19 @@ describe('the drill registry', () => {
 		expect(availableDrillIds('de-AT', null)).toContain('sentence-dictation');
 		expect(availableDrillIds('fr', null)).toEqual([]);
 	});
+
+	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), and German none of them', () => {
+		expect(availableDrillIds('ru', null)).toEqual([
+			'sentence-dictation',
+			'genders',
+			'aspect-pairs',
+			'case-endings'
+		]);
+		expect(availableDrillIds('ru-RU', null)).toContain('case-endings');
+		for (const id of ['genders', 'aspect-pairs', 'case-endings']) {
+			expect(DRILL_LANGUAGES[id]('de')).toBe(false);
+			expect(DRILL_LANGUAGES[id]('pt')).toBe(false);
+		}
+		expect(DRILL_LANGUAGES.articles('ru')).toBe(false);
+	});
 });
