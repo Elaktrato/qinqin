@@ -43,6 +43,7 @@ type manifestInfo struct {
 	Language      string   `json:"language"`
 	Languages     []string `json:"languages"`
 	GlossLanguage string   `json:"glossLanguage"`
+	Type          string   `json:"type"`
 }
 
 // pinLanguage is the list's language column for m: its language, or its
@@ -57,9 +58,11 @@ func (m manifestInfo) pinLanguage() string {
 	return "-"
 }
 
-// pinGloss is the list's meaning-language column for m: "-" for English.
+// pinGloss is the list's meaning-language column for m: "-" for English,
+// and for a grammar pack, whose explanation language does not narrow which
+// packs a server installs (#766, pack.Manifest.ChoiceGloss).
 func (m manifestInfo) pinGloss() string {
-	if m.GlossLanguage == "" || m.GlossLanguage == "en" {
+	if m.GlossLanguage == "" || m.GlossLanguage == "en" || m.Type == "grammar" {
 		return "-"
 	}
 	return m.GlossLanguage
