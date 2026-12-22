@@ -5,6 +5,30 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese theme decks (contract 253)
+
+- **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format
+  of `deck-packs/`, each word a `pt-words` entry key (`<word>|<part of speech>[|n]`) with its `form` and no `reading`
+  (the IPA comes from the dictionary). No change to the routes or the format; a client shows them as it shows
+  `ru-decks`.
+
+## Russian in the Reader, translation exercises and stories (contract 252)
+
+- **`languages/profiles.json`: `ru` `wordCounts` and `translation` are true** (#728): the Reader reads Russian whole
+  words through the form index (`ru-forms`): word counts, word states, the Words tab, the Library and the upload
+  language; the translation exercises are offered. A client loads word states and coverage in every language whose
+  profile has `wordCounts` (German's Words tab too), not only Chinese and Japanese.
+- **`reader/coverage.json`** gains a Russian case: a combining mark after a word character continues its unmatched
+  run (кни́ги is one), and the Words list shows no reading written in the word (it spells the form, not the lemma).
+- **`translation/translation.json`** gains a Russian `translations` case: in a language whose reading is written in
+  the word the server drops the model's stress marks from translations and corrections (`journal/README.md`,
+  "Annotation"; a correction that only adds them is `noChange`), and the client draws stress from the dictionaries.
+- **`story/story.json`**: a `uses` case may name its `language`; Russian compares text, words and forms without stress
+  marks and with ё as е, and a story's paragraphs and title lose the model's stress marks.
+- The script checks of AI output know Cyrillic (ru, uk, be, bg, mk): a correction, model translation, conversation
+  partner reply or AI example sentence without a Cyrillic letter (a translation or reply: with fewer than half its
+  letters Cyrillic) is refused as in the wrong script.
+
 ## Grammar explanation language per workspace (contract 251)
 
 - **Grammar packs name their explanation language and the pack they translate** (`packages/` manifest, #766):

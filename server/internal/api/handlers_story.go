@@ -137,7 +137,7 @@ func (s *studyAPI) handleStory(w http.ResponseWriter, r *http.Request) {
 			return call, err
 		}
 		var ok bool
-		if st, ok = story.Clean(written, reply); !ok {
+		if st, ok = story.Clean(lang, written, reply); !ok {
 			return call, ai.ErrBadReply
 		}
 		model = firstNonEmpty(reply.Model, cr.Model)
