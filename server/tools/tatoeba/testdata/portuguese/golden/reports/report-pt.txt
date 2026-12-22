@@ -1,14 +1,14 @@
 Tatoeba European Portuguese sentences (#744), downloaded 2026-12-22, version tatoeba@2026-12-22+qinqin@fixture
-rules SHA-256 fccb555dab68519f136ff8287bda9bafdca921f42dcfbd5e01404216c915020b, max 5 per word, 4 to 200 characters
-words: pt-words fixture; form index: pt-forms fixture (50 rows read)
+rules SHA-256 85736c717e232af6464ac413a1d649571a2d05a3eb54482e07a7fb2dc71d4220, max 5 per word, 4 to 200 characters
+words: pt-words fixture; form index: pt-forms fixture (51 rows read)
 licence statement as read: These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 
 pt-sentences-tatoeba-en (translations: eng)
-  sentences read (por): 74, past the text filters: 74
+  sentences read (por): 78, past the text filters: 77
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
-    unreliable tag: 0
+    unreliable tag: 1
     deny tag: 0
     negative review: 0
     control characters in the text: 0
@@ -19,21 +19,21 @@ pt-sentences-tatoeba-en (translations: eng)
     words the form index does not know: 1
     tagged Brazilian Portuguese: 2
     a Brazilian word or spelling: 6
-    a spelling from before 1990: 3
+    a spelling from before 1990: 4
     the progressive with a gerund: 5
     a pronoun before the verb at the start of a sentence: 5
     a phrase on the teachers' list: 4
     no word that files: 0
     skip list (teacher review): 1
-    only words held for the teacher review (heldWords): 0
-  bundled: 47 sentences under 65 words (135 sentence rows after import)
+    a word held for the teacher review (heldWords): 3
+  bundled: 46 sentences under 66 words (135 sentence rows after import)
 
 pt-sentences-tatoeba-de (translations: deu)
-  sentences read (por): 74, past the text filters: 72
+  sentences read (por): 78, past the text filters: 75
   dropped:
     orphan (no owner): 0
     owner not native (nativeOnly): 0
-    unreliable tag: 0
+    unreliable tag: 1
     deny tag: 0
     negative review: 0
     control characters in the text: 0
@@ -44,27 +44,27 @@ pt-sentences-tatoeba-de (translations: deu)
     words the form index does not know: 1
     tagged Brazilian Portuguese: 2
     a Brazilian word or spelling: 5
-    a spelling from before 1990: 3
+    a spelling from before 1990: 4
     the progressive with a gerund: 5
     a pronoun before the verb at the start of a sentence: 5
     a phrase on the teachers' list: 4
     no word that files: 0
     skip list (teacher review): 1
-    only words held for the teacher review (heldWords): 0
-  bundled: 46 sentences under 65 words (133 sentence rows after import)
+    a word held for the teacher review (heldWords): 3
+  bundled: 45 sentences under 65 words (133 sentence rows after import)
 
 filing (each word of the sentences past the text filters):
-  filed under one word: 234 (85.4%)
-  names (not filed): 4 (1.5%)
-  forms of several words (not filed): 31 (11.3%)
+  filed under one word: 245 (85.1%)
+  names (not filed): 4 (1.4%)
+  forms of several words (not filed): 33 (11.5%)
   lemmas with several entries of their part of speech (not filed): 0 (0.0%)
   lemmas without a pt-words entry (not filed): 0 (0.0%)
   skipWords (not filed): 0 (0.0%)
-  heldWords (filed for the review only): 4 (1.5%)
-  not in the form index: 1 (0.4%)
+  heldWords (filed for the review only): 5 (1.7%)
+  not in the form index: 1 (0.3%)
 
 most frequent ambiguous words:
-  o: o (article), o (pronoun) (14)
+  o: o (article), o (pronoun) (16)
   a: a (article), a (preposition), a (pronoun) (11)
   como:  (3)
   português: português (noun), português (adjective) (1)
@@ -89,19 +89,19 @@ held for the teacher review (heldWords; review-pt.tsv lists their sentences unde
   legal: 0 (no sentence to review: hand-pick its examples)
   tela: 0 (no sentence to review: hand-pick its examples)
   grama: 0 (no sentence to review: hand-pick its examples)
-  suco: 0 (no sentence to review: hand-pick its examples)
   dirigir: 0 (no sentence to review: hand-pick its examples)
-  pegar: 0 (no sentence to review: hand-pick its examples)
+  pegar: 1
   peão: 0 (no sentence to review: hand-pick its examples)
   sítio: 0 (no sentence to review: hand-pick its examples)
   concreto: 0 (no sentence to review: hand-pick its examples)
   trem: 1
+  esteira: 0 (no sentence to review: hand-pick its examples)
 
 variety filter (sentences past the text filters and the coverage rule; variety-pt.tsv lists every one dropped):
   kept, tagged European Portuguese: 1
   tagged Brazilian Portuguese: 2
   a Brazilian word or spelling: 6
-  a spelling from before 1990: 3
+  a spelling from before 1990: 4
   the progressive with a gerund: 5
   a pronoun before the verb at the start of a sentence: 5
   a phrase on the teachers' list: 4
@@ -122,6 +122,7 @@ first sentences dropped for a spelling from before 1990:
   9500061 É uma acção boa. [acção]
   9500062 Está óptimo! [óptimo]
   9500090 Isto está óptimo! [óptimo]
+  9500101 Ele chegou em Janeiro. [Janeiro]
 
 first sentences dropped for the progressive with a gerund:
   9500045 Estou falando com ela. [Estou … falando]
@@ -145,6 +146,7 @@ first sentences dropped for a phrase on the teachers' list:
 
 tags that may name a variety (sentences; check keepTags and brazilTags against them):
   european portuguese (2)
+  @check translation (1)
   brazil (1)
   brazilian portuguese (1)
   portuguese (brazil) (1)

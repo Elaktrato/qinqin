@@ -114,6 +114,9 @@ func TestPortugueseVarietyFilter(t *testing.T) {
 		"9500081": markProgressive, "9500084": markProclisis, "9500085": markProclisis, "9500086": markPhrase,
 		"9500094": markPhrase, "9500095": markPhrase, "9500089": markBrazilianWord, "9500090": markPre1990,
 		"9500091": markProgressive, "9500092": markBrazilTag,
+		// Rules round 3: a month capitalised inside a sentence is still a
+		// spelling from before 1990.
+		"9500101": markPre1990,
 	}
 	for id, m := range want {
 		if got[id] != m {
@@ -147,8 +150,8 @@ func TestPortugueseVarietyFilter(t *testing.T) {
 		9500023: "se at the start is if", 9500025: "a comma between estar and the gerund", 9500026: "enclisis",
 		9500013: "a gente is no marker", 9500017: "você alone is no marker",
 		9500071: "a topic tag Brazil is no variety tag", 9500082: "ficar sabendo is exempt",
-		9500083: "e ends the search for a gerund", 9500087: "estômago is a neverMarker", 9500088: "trem de aterragem is a neverMarker",
-		9500093: "a gerund after an article is none",
+		9500083: "e ends the search for a gerund", 9500087: "estômago is a neverMarker",
+		9500093: "a gerund after an article is none", 9500100: "a month name first in a sentence is no spelling from before 1990",
 	} {
 		if !bundled[id] {
 			t.Errorf("sentence %d is in no pack; it must stay (%s)", id, why)
@@ -197,8 +200,11 @@ func TestPortugueseFiling(t *testing.T) {
 	if got := en["trem|noun"]; got != nil {
 		t.Errorf("en trem|noun = %v, want nothing (trem is held: trem de aterragem passes the filter, the entry is the Brazilian train)", got)
 	}
-	if got := en["aterragem|noun"]; !slices.Equal(got, []int64{9500088}) {
-		t.Errorf("en aterragem|noun = %v, want 9500088 (trem de aterragem is European: a neverMarker)", got)
+	if got := en["aterragem|noun"]; got != nil {
+		t.Errorf("en aterragem|noun = %v, want nothing (9500088 passes the filter, trem de aterragem is a neverMarker, but trem is held: the sentence goes to the review only)", got)
+	}
+	if got := en["Janeiro|noun"]; !slices.Equal(got, []int64{9500100}) {
+		t.Errorf("en Janeiro|noun = %v, want 9500100 (a month first in a sentence; 9500101 has it inside, before 1990)", got)
 	}
 	if !slices.Contains(en["casa|noun"], 9500096) {
 		t.Errorf("en casa|noun = %v, want 9500096 (casa after esta: feminine singular)", en["casa|noun"])
@@ -313,6 +319,38 @@ func TestPortugueseRules(t *testing.T) {
 	}
 	if _, err := readSkipList("skip-pt.tsv", p); err != nil {
 		t.Errorf("skip-pt.tsv: %v", err)
+	}
+}
+
+// TestPortugueseDropTags: the Portuguese section's dropTags are added to
+// the shared ones for the Portuguese packs only (rules round 3: the real
+// export's check tags, @check translation); the Russian section has none,
+// so the Russian packs keep the shared list.
+func TestPortugueseDropTags(t *testing.T) {
+	r, err := loadRules("rules.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !slices.Contains(r.Portuguese.DropTags, "@check translation") {
+		t.Errorf("portuguese.dropTags = %q, want @check translation (the real tag name)", r.Portuguese.DropTags)
+	}
+	if len(r.Russian.DropTags) != 0 {
+		t.Errorf("russian.dropTags = %q, want none (the Russian packs keep the shared list)", r.Russian.DropTags)
+	}
+	c := buildPtFixture(t, nil)
+	for _, pack := range []string{"pt-sentences-tatoeba-en", "pt-sentences-tatoeba-de"} {
+		for key, ids := range ruGroups(t, filepath.Join(c.OutDir, pack)) {
+			if slices.Contains(ids, 9500103) {
+				t.Errorf("%s: 9500103 under %s; it is tagged @check translation", pack, key)
+			}
+		}
+	}
+	report, err := os.ReadFile(filepath.Join(c.ReportDir, "report-pt.txt"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(report), "unreliable tag: 1\n") {
+		t.Errorf("report-pt.txt does not count 9500103 as an unreliable tag")
 	}
 }
 

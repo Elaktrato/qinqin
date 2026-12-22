@@ -157,8 +157,26 @@ func TestVarietyPhrases(t *testing.T) {
 		"Por que você não vem?":        true,
 		"Bebo suco de abacaxi.":        true, // abacaxi is a neverMarker for the words, not for this phrase
 		"Porque não vem?":              false,
+		// Rules round 3 (the real data).
+		"O que tu me deste?":                  false, // tu with its own verb: European
+		"O que você me deu?":                  true,
+		"Meus colegas me receberam.":          true,
+		"Eu preciso estudar mais.":            true,
+		"É preciso ter paciência.":            false,
+		"Eu preciso de estudar.":              false,
+		"Oi, Tom!":                            true,
+		"Oi?":                                 false, // pardon?
+		"Vire na rotatória.":                  true,
+		"A força rotatória.":                  false,
+		"Estou muito brava com ele.":          true,
+		"O mar está bravo.":                   false,
+		"Ele não dá a mínima.":                true,
+		"Ele não dá a mínima para isso.":      true,
+		"Não dá a mínima importância.":        false,
+		"Ele pode se safar.":                  true,
+		"Ela vai se chegar a tempo, não sei.": false, // se = if: not on the closed list
 	} {
-		got := f.check(nil, text, splitWords(text, ptLangForTest())).mark == markPhrase
+		got := len(f.check(nil, text, splitWords(text, ptLangForTest())).phrases) > 0
 		if got != want {
 			t.Errorf("%s: a phrase marker %v, want %v", text, got, want)
 		}
@@ -207,11 +225,36 @@ func TestPortugueseHeldWords(t *testing.T) {
 	if !strings.Contains(string(raw), "\n0\tfato|noun\tfato\t9500019\tO fato é novo.\t") {
 		t.Errorf("review-pt.tsv does not list 9500019 under the held fato (rank 0):\n%s", raw)
 	}
+	// A sentence with a held word goes to the review only, under every word
+	// it is filed under, never into a pack (rules round 3: Gato de luvas não
+	// pega rato reached the pack under its other words).
+	for _, id := range []string{"pt-sentences-tatoeba-en", "pt-sentences-tatoeba-de"} {
+		for key, ids := range ruGroups(t, filepath.Join(c.OutDir, id)) {
+			for _, s := range ids {
+				if s == 9500019 || s == 9500102 || s == 9500088 {
+					t.Errorf("%s: %d under %s; a sentence with a held word goes into no pack", id, s, key)
+				}
+			}
+		}
+	}
+	for _, line := range []string{
+		"\n0\tpegar|verb\tpegar\t9500102\tEle não pega o livro.\t",
+		"\n0\tlivro|noun\tlivro\t9500102\tEle não pega o livro.\t",
+		"\n0\tser|verb\tser\t9500019\tO fato é novo.\t",
+		"\n0\tnovo|adjective\tnovo\t9500019\tO fato é novo.\t",
+	} {
+		if !strings.Contains(string(raw), line) {
+			t.Errorf("review-pt.tsv lacks %q (rank 0: under every word of a sentence with a held word)", line)
+		}
+	}
+	if strings.Contains(string(raw), "\n2\tser|verb\tser\t9500019\t") {
+		t.Errorf("review-pt.tsv lists 9500019 under a ranked word; it is in no pack")
+	}
 	report, err := os.ReadFile(filepath.Join(c.ReportDir, "report-pt.txt"))
 	if err != nil {
 		t.Fatal(err)
 	}
-	for _, line := range []string{"\n  fato: 1\n", "\n  trem: 1\n", "\n  propina: 0 (no sentence to review: hand-pick its examples)\n"} {
+	for _, line := range []string{"\n  fato: 1\n", "\n  pegar: 1\n", "\n  trem: 1\n", "\n  propina: 0 (no sentence to review: hand-pick its examples)\n"} {
 		if !strings.Contains(string(report), line) {
 			t.Errorf("report-pt.txt lacks the held word line %q", line)
 		}
@@ -293,6 +336,9 @@ func TestVarietyMarkers(t *testing.T) {
 		"polonesas":  {row("polonesas", "polonês", "adjective", "ADJ,femn,plur"), row("polonesas", "polonesa", "noun", "NOUN,plur")},
 		"poloneses":  {row("poloneses", "polonês", "adjective", "ADJ,plur")},
 	}}
+	// A month capitalised as before 1990 (rules round 3): pt-words' Janeiro.
+	words.byLemma["Janeiro\tnoun"] = []entryWord{{key: "Janeiro|noun", written: "Janeiro", pos: "noun", variety: varietyPre1990}}
+	words.headwords["janeiro"] = []formRow{{form: "Janeiro", lemma: "Janeiro", pos: "noun"}}
 	names := newNameCounts()
 	l := &wordLinker{forms: forms, words: words, names: names, rules: r.Portuguese, headwords: true}
 	f := newVarietyFilter(r.Portuguese.Variety, l)
@@ -311,6 +357,9 @@ func TestVarietyMarkers(t *testing.T) {
 		"Eu nos sábados fico.":               "", // sábados is no verb
 		"Polonesas.":                         "", // polonesa is also the dance
 		"Poloneses.":                         markBrazilianWord,
+		"Janeiro é o primeiro mês do ano.":   "",          // a month first in a sentence: a capital for the start
+		"Está frio. Janeiro é frio.":         "",          // the start of the second sentence too
+		"Ele chegou em Janeiro.":             markPre1990, // a capitalised month inside a sentence
 	} {
 		toks := splitWords(text, ptLangForTest())
 		if got := f.check(nil, text, toks).mark; got != want {

@@ -25,7 +25,7 @@ written by its contributors.
 - Licence check: Tatoeba's downloads page as read on 2026-12-22:
   These files are released under CC BY 2.0 FR. A part of our sentences are also available under CC0 1.0.
 - Changes: qinqin's tool server/tools/tatoeba selected the sentences with
-  rules.json (SHA-256 fccb555dab68519f136ff8287bda9bafdca921f42dcfbd5e01404216c915020b): only sentences with a German
+  rules.json (SHA-256 85736c717e232af6464ac413a1d649571a2d05a3eb54482e07a7fb2dc71d4220): only sentences with a German
   translation; orphaned, flagged, negatively reviewed, deny-listed,
   near-duplicate and too short or long (over 200 characters)
   sentences dropped, and those with a word the form index does not know.
@@ -43,4 +43,4 @@ written by its contributors.
   unnatural, wrong or unsuitable, are left out; no person has reviewed them
   yet. The selection and the filing were made by a program and may contain
   errors.
-- Contents: 46 sentences under 65 words.
+- Contents: 45 sentences under 65 words.
