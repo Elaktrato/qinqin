@@ -95,13 +95,13 @@ and say if you changed it. The same credit line is used on the Sources page.
 
 The data of the writing-system trainer (kana, Hangul and Cyrillic charts, their example words and keyboard key hints:
 `apps/web/src/lib/features/scripts/data/`) and the Starter word lists (`server/internal/starter/sets/starter-zh.json`,
-`starter-ja.json` and `starter-ru.json`, #214, #724) are written by the project and are under CC BY 4.0 like the rest of its written content.
+`starter-ja.json`, `starter-ru.json` and `starter-pt.json`, #214, #724, #748) are written by the project and are under CC BY 4.0 like the rest of its written content.
 Issue #204 asked for CC0 for the charts and an earlier version of this file made them an exception; the owner decided on
 2026-11-26 that there is **no exception**: credit "qinqin contributors, CC BY 4.0". The files carry
 `"license": "CC-BY-4.0"`; a `NOTICE` next to each (the copies in the web build and in the server binary) names the
 licence and points at the legal code in `plugins/data/ja-lemma/LICENSE`, as the lemma table does.
 The Starter lists copy no third-party text; the dictionary entries and pictures they point at keep their own
-licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, `server/internal/starter/sets/REVIEW.md`),
+licences. They were reviewed by agents acting as native-speaker teachers (#275, #724, #748, `server/internal/starter/sets/REVIEW.md`),
 not yet by a person. `scripts/check-sources.mjs` (rule i) checks the licence field, the credit and the notices.
 
 ### The counters table and the measure-word corrections: CC BY 4.0
@@ -144,13 +144,14 @@ not yet by a person (`REVIEW-pt.md` beside it).
 
 ### The topic labels: CC BY-SA 4.0
 
-The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723) and `de.json`) are written for the project
+The topic labels of words (`server/internal/topics/labels/zh.json`, `ja.json` (#220), `ru.json` (#723), `de.json` and `pt.json` (#747)) are written for the project
 (the topics were suggested by an agent and reviewed by agents acting as native-language teachers, or taken from the
 group of the word's OpenMoji picture through the project's own group → topic table) and are shared under
 **CC BY-SA 4.0**, not the project's CC BY 4.0 (orchestrator ruling, 2026-11-28, under the owner's "licensing first"
-rule): they are adapted in part from OpenMoji's emoji groups and are keyed to CC-CEDICT, JMdict, OpenRussian and German Wiktionary words
-whose senses the agents read, all CC BY-SA 4.0. Each file's `attribution` credits qinqin contributors, CC-CEDICT,
-JMdict or OpenRussian, and OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
+rule): they are adapted in part from OpenMoji's emoji groups and are keyed to CC-CEDICT, JMdict, OpenRussian, German
+Wiktionary and English Wiktionary words, all CC BY-SA 4.0 (the Portuguese words were chosen with FrequencyWords' list,
+CC BY-SA 4.0). Each file's `attribution` credits qinqin contributors, CC-CEDICT, JMdict, OpenRussian, German Wiktionary
+or English Wiktionary (with FrequencyWords), and OpenMoji; the group table `scripts/topics/openmoji-groups.tsv`, the group → topic table and the review batches in
 `scripts/topics/` are under the same licence (`scripts/topics/NOTICE.md`). The owner may loosen this later. The topic
 list itself (`docs/contracts/topics/topics.json`, ids and scopes) is the project's and stays CC BY 4.0.
 

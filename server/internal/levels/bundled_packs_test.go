@@ -65,7 +65,7 @@ func TestBundledLevelPacks(t *testing.T) {
 			[]string{"approximate", "since 2010", "(https://web.archive.org/web/20251114165345/https://www.tanos.co.uk/jlpt/sharing/)", "(https://github.com/evanclan/OpenJLPT)", "(https://jiten.moe/frequency-dictionaries)", "JMdict"}},
 		// qinqin's own estimate (server/tools/germanpacks levels): every
 		// word placed by hand, ordered by de-frequency.
-		{"de-levels", "German levels, estimated (not official Goethe levels)", "de", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 4959,
+		{"de-levels", "German levels, estimated (not official Goethe levels)", "de", "word", []string{"≈ A1", "≈ A2", "≈ B1", "≈ B2"}, 5017,
 			"CC BY-SA 4.0", []string{"ATTRIBUTION.md", "LICENSE"},
 			[]string{"not the official Goethe-Institut levels", "(https://github.com/hermitdave/FrequencyWords)", "not yet by a person"}},
 		// 11,000 syllabus rows less 41 homographs with the reading of an

@@ -187,6 +187,25 @@ German is the first, with the `de-lemma` table). Han, kana and Hangul keep the p
   `compounds: false`, Portuguese) only a whole match counts, so only the whole word is probed (as written, in lower
   case, capitalised, each with its deinflections): no work goes to its prefixes.
 
+## Separable verbs
+
+In a German main clause a separable verb leaves its particle at the end of the clause: "Er **steht** um sieben
+**auf**" is `aufstehen`, "Ich **mache** die Tür **zu**" is `zumachen` (`server/internal/lookup/separable.go`).
+
+- **The particles**: a profile's `separableParticles` (`languages/profiles.json`; German only, empty elsewhere).
+- **The clause**: in word mode a lookup of such a language sends the clause around the word, not the word alone
+  (`lookupWindow.ts`, at most **200** code points, `LOOKUP_CLAUSE`; a longer clause sends the word). The clause ends at
+  sentence or clause punctuation, a bracket, a quotation mark, a line break or a joining conjunction (`und`, `oder`,
+  `aber`, `dass`, `weil`, `wenn`, ...), and is read at most **16** words (`MaxClauseWords`) on each side of the word.
+- **A verb**: when the clause's last word is a particle, a lookup of a lower-case word before it also looks up the
+  particle written before the word (`steht` → `aufsteht`, a form of `aufstehen`) and before each verb the word
+  deinflects to; a result whose headword starts with the particle counts.
+- **The particle**: a lookup of the clause's last word, when it is a particle, tries the clause's first **8** words
+  (`maxSeparableVerbs`) in order the same way, and answers with the first that makes a verb.
+- **The answer**: those results come first, matched on the word looked up, with the reason `separable verb` after the
+  verb's own reasons; the plain results follow. A capitalised word that does not start the clause (a noun) is not read
+  as a verb, and a capitalised headword (the noun `Aufstand`) is never the answer.
+
 ## Ranking keys and the boundary rule
 
 Lookup ranks entries (`server/internal/lookup/rank.go`, keys in order): matched length; **parts last** (#741: an
@@ -392,7 +411,8 @@ each (form, lemma, part of speech) once, in pack and file order, at most 32. `GE
 answers, as other words a typed answer could hit, every other form of q's own word (mantém for mantêm) and the forms
 of a word among the **5,000** most frequent of a frequency pack whose lemma counts leave out the forms that are another
 word's form without its marks (historia counted for história, not for historiar: a *decontaminated* pack, listed in
-`api.OthersFrequencyPacks`; none yet), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
+`api.OthersFrequencyPacks`: `pt-frequency` since #812; the teachers' verdict on a pair ranked 2,000 to 8,000,
+`server/internal/lemmaforms/reviewed-pt.tsv`, stands over the rank), and whether q itself is a form of the index (`known`: pedia, for pedi-a typed
 without its hyphen).
 
 ### Portuguese clitics (#741)
@@ -455,6 +475,24 @@ learner points at (which sends the word alone) reads it. Each lookup or search-k
 once it is spent), and a request's cache keeps each word's answer, so a word met again costs nothing; a request reads at most 256
 distinct words this way (`MaxOlderWords`), the others staying unmatched. Segmentation
 reads the same.
+
+### Older Russian spellings
+
+Most Russian books on Project Gutenberg were printed before the 1918 reform. In a language whose profile folds
+`pre1918` (Russian), a word no entry matches whole is looked up the same way (`lookup.Parts`, after the word as
+written, before any compound reading) by today's spellings it may stand for (`lang.OlderSpellings`, at most 8, each
+letter keeping its case): first the word with ѣ, і, ѳ, ѵ written е, и, ф, и (a Latin i in a Cyrillic word, as some
+digitised books print it, written и) and a ъ at its end or before a hyphen dropped (хлѣбъ → хлеб, Россія → Россия,
+каѳедра → кафедра, какъ-то → как-то); онѣ, однѣ (and their forms) and ея, нея as они, одни, её, неё; then that
+spelling with (after at least two letters, and in a capitalised word, even at a sentence's start, only when it had one of those letters: саго and Живаго stay) the ending -аго written -ого then -его (новаго → нового, хорошаго → хорошего), -яго -его, -ыя -ые and,
+only when the word had one of those letters, -ия -ие (синія → синие; здания stays), and with the з of a prefix (at the
+start or after не) written с: без, обез, чрез, через before any voiceless consonant (безполезный → бесполезный,
+обезпеченіе → обеспечение), and every зс anywhere in the word as сс (воз, вз, из, низ, раз, роз kept з only before с: разсказъ → рассказ, предразсудокъ → предрассудок; возка stays), each and
+both. The first an entry or the form index (`ru-forms`) matches whole wins, with reason `older spelling`; Russian has
+no search keys, so no `other accents` and no key queries. The results span the word as written. A capitalised word
+inside a sentence is read only when it has one of those letters (ѣ, і, ѳ, ѵ, a final ъ, a Latin i: Россія, Петръ),
+since one without may be a name; the same budget, cache and cap as Portuguese apply. A word with ї, є, ґ or ў (Ukrainian or Belarusian:
+Київ) gets none; one with only і may still be read as Russian. Dictionary search does not read these spellings.
 
 ## Android notes
 

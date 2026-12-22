@@ -1,6 +1,7 @@
-# Starter words: review notes (#275, #724)
+# Starter words: review notes (#275, #724, #748)
 
-The Russian set (#724) has its own section, "Russian (#724)", at the end.
+The Russian set (#724) and the European Portuguese set (#748) have their own sections, "Russian (#724)" and
+"European Portuguese (#748)", at the end.
 
 `starter-zh.json` (146 words) and `starter-ja.json` (145 words) were chosen for qinqin and **reviewed by agents
 acting as native-speaker teachers, not yet by a person** (`humanReviewed: false`; the `attribution` says so). The owner
@@ -307,3 +308,78 @@ The card shows the installed meaning pack's meaning, not the set's gloss, so the
 день (to pair with ночь), кварти́ра, друг, нож, голубо́й ("hellblau", with си́ний), есть ("to eat"), чита́ть, де́рево
 (the seasons are trees), мяч, игру́шка, пти́ца, ло́шадь, мо́ре, ноутбу́к; pictures: a plain cup (ча́шка), an airport
 (аэропо́рт), sugar cubes, a neutral face.
+
+## European Portuguese (#748)
+
+`starter-pt.json` (151 words) was chosen for qinqin and **reviewed by agents acting as native-speaker teachers, not yet
+by a person** (`humanReviewed: false`; the `attribution` says so). Licence: CC BY 4.0 (`NOTICE`).
+
+### How it was made
+
+1. **Pool.** Common, picturable words of Portugal from `pt-words` (the portuguese-packs build), pt-PT vocabulary only
+   (autocarro, comboio, pequeno-almoço, telemóvel, frigorífico, never the Brazilian word) and AO1990 spelling as used in
+   Portugal. Each word names its `pt-words` entry by key (`gato|noun`; `sumo|noun|2`, `metro|noun|2` and `meia|noun|2`
+   pick juice, the underground and sock). The card front is the noun with its definite article, from the entry's
+   gender (`o gato`, `a casa`, `os óculos`); verbs, adjectives and numbers are bare.
+2. **Draft (the builder, 2026-12-22).** 183 words. Pictures from `images-openmoji` and `images-mulberry` only, every one
+   rendered and looked at; hand-made map rows keyed by the `pt-words` key (`scripts/images/<pack>/manual.tsv`); the
+   matcher does not run for Portuguese.
+3. **Round 1, two teachers, independently**, with the list, each word's article, IPA, English and German set gloss, the
+   pictures as drawn, and the first two meanings of `enwiktionary-pt-en` and `dewiktionary-pt-de` (what the card shows):
+   - `pt-teacher-1`: a native speaker from Lisbon, twenty years teaching Portuguese to beginners, adults and children;
+   - `pt-teacher-2`: a native speaker from Porto who taught Portuguese in Germany and makes children's picture
+     materials; strict about pt-PT against pt-BR.
+   Two native German reviewer agents (`de-reviewer-1`, a translator and editor from Hamburg; `de-reviewer-2`, an editor
+   of children's picture dictionaries from Vienna and Munich) read every German gloss and German card meaning.
+4. **`pt-adjudicator`** (a Lisbon teacher-trainer) decided every point with the builder's hard facts (which pictures
+   exist, that the meaning packs cannot be edited in this item) and cut the list to 153.
+5. **Builder changes after round 1.** `ler` out (its only picture, Mulberry `read_to`, is not a plain drawing the server
+   accepts); `comer` takes OpenMoji 1F37D (fork and knife with plate) for the same reason. The pack build marks
+   plural-only nouns and fixes one gender (`server/tools/portuguesepacks/grammar-overrides.tsv`: óculos, calças
+   plural-only; bebé masculine), so the fronts read `os óculos`, `as calças`, `o bebé`.
+6. **Round 2** on the applied 152 words: both teachers and a German reviewer, then the adjudicator. Teacher 2 called
+   three pictures blocking; the adjudicator ruled: laranja takes Mulberry `orange` (the outline tangerine read as maçã);
+   paragem out (OpenMoji's bus stop is an "H" sign, which in Portugal means hospital, and no other picture exists);
+   comer keeps its picture and moves next to beber, far from garfo and faca; professor moves away from óculos (the
+   teacher wears glasses). **No blocking point remained.**
+7. **Checked by the tests**: every word resolves to its key in a cut of the real packs (`../testdata/pt`), the front
+   carries the article its gender gives (óculos, calças, bebé checked by name), the variety is not Brazilian or
+   pre-1990, the word has a meaning in both meaning packs, it gets the picture the set names, and no English gloss,
+   German gloss or picture is used twice (`dictionaries_test.go`, `ptfixture_test.go`, `starter_test.go`).
+
+### What the review changed
+
+- **Out (round 1):** marido, menina, armário, banheira, telefone, lápis, caderno, jornal, passaporte,
+  cachecol, bota (its German meaning), luva, cara, estação, táxi, navio, museu, teatro, noite, primavera, outono,
+  festa, limão, salada, sal, manhã (the sunrise reads as sunset), prato and açúcar (bowls like sopa), estudante, casaco,
+  trabalhar, tomate ("Hoden" among its German meanings). **Round 2:** paragem; `ler` for want of a picture.
+- **Kept against one teacher:** rapaz (a core word, 20+ places from the other faces), computador (the laptop is distinct
+  from the screens), saia, cor-de-rosa, guitarra (in Portugal guitarra covers the electric guitar of the picture).
+- **Glosses:** ouvir en "to hear"; metro en "metro"; correr de "rennen"; bilhete de "Ticket"; loja de "Laden".
+- **Order:** 0-5 and 6-10 apart; colours in two groups; the Mulberry family diagrams (which differ only by the
+  highlighted face) at least 18 places apart; faces, sky, bowls, round foods, trees, screens, vehicles and buildings
+  spread; long compounds (guarda-chuva, pequeno-almoço) last.
+
+### Not applied, and why
+
+- A person-eating picture for comer and a reading picture for ler: Mulberry's `eat_to`, `eat_1_to`, `eat_2_to`,
+  `bite_to`, `chew_to` and `read_to` are refused by the server's SVG check; OpenMoji "face savoring food" means
+  "delicious" (it is 美味しい in Japanese).
+- Other pictures named by the teachers (a male teacher, a potato less like an egg, a glass of water for beber, a plain
+  train front for comboio): kept, as no clearer plain picture exists or the look-alikes are far apart.
+
+### Follow-ups for the meaning packs (before the Portuguese packs are published)
+
+The card shows the installed meaning pack's meaning. Release-blocking: en médico "doctor" (today "consulting room"),
+carro "car", lua "moon", chá "tea", pássaro "bird", rato "mouse" first; de chave "Schlüssel", nariz "Nase", cadeira
+"Stuhl", inverno "Winter", cinema "Kino", correr "laufen, rennen", professor "Lehrer", dente "(Knoblauch-)Zehe"; and,
+for children, the slang second meanings of ovo, avião, peixe, beber, amarelo, porco and praia labelled and moved down.
+German meanings missing for 35 words (`dewiktionary-pt-de`'s fill) are being added; the test asks for both packs.
+Non-blocking: en carne "meat", homem "man", guitarra "guitar"; de comboio "Zug", coelho "Kaninchen", plain words for
+loja, hospital, verão; música "Musiker" and uva "Wein" out; IPA (ɨ) in escola, estrela, escrever, one main stress in
+guarda-chuva.
+
+### Wanted
+
+ler (a plain reading picture), paragem (a bus-pictogram stop sign), comer (a person eating), noite and manhã (pictures
+that do not read as sunset), prato (a flat plate).

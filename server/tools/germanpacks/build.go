@@ -16,6 +16,7 @@ import (
 type buildConfig struct {
 	wiktionary, freq, tatoebaDE, tatoebaHR, tatoebaLinks, tatoebaVersion string
 	rules, out, version                                                  string
+	answered                                                             string // ai-glosses.jsonl(.gz): words kept as gaps past gapLimit
 	gapLimit, perWord                                                    int
 }
 
@@ -97,11 +98,15 @@ func build(c buildConfig, out io.Writer) error {
 			top = append(top, r.word)
 		}
 		fmt.Fprintf(&rep, "- top 50: %s\n", strings.Join(top, ", "))
-		gaps, n := lx.gapsTSV(ranks, c.gapLimit, rules)
+		keep, err := answeredWords(c.answered)
+		if err != nil {
+			return err
+		}
+		gaps, n := lx.gapsTSV(ranks, c.gapLimit, keep, rules)
 		if err := os.WriteFile(filepath.Join(c.out, "gaps.tsv"), gaps, 0o644); err != nil {
 			return err
 		}
-		fmt.Fprintf(&rep, "\n## gaps.tsv\n\n- %d of the %d most frequent lemmas have no Croatian translation\n", n, c.gapLimit)
+		fmt.Fprintf(&rep, "\n## gaps.tsv\n\n- %d lemmas without a Croatian translation, of the %d most frequent and the ones with an AI answer\n", n, c.gapLimit)
 	}
 
 	if c.tatoebaDE != "" {
