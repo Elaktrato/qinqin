@@ -6,7 +6,7 @@ and counters, tone pairs (Mandarin) and look-alike characters. Practice shows in
 to your workspace's language (today: Chinese, with tone pairs, hear the tones, measure words and look-alike characters,
 Japanese, with conjugation, counters, counter readings, hear the pitch and look-alike characters, German, with
 [der, die or das](#der-die-or-das-german) and translation, Russian, with
-[noun gender, aspect pairs and case endings](#russian-grammar-drills), and Chinese, Japanese, German, Spanish, Korean and Russian
+[noun gender, aspect pairs and case endings](#russian-grammar-drills) and translation, and Chinese, Japanese, German, Spanish, Korean and Russian
 with [sentence dictation](#sentence-dictation)); until then `/practice` says "No drills for this language yet".
 
 ## How it works
@@ -142,7 +142,7 @@ are there from the start. A traditional-Chinese workspace (zh-Hant) gets the tra
 The sets (53 Chinese, 56 Japanese) are written for qinqin (CC BY 4.0) and were reviewed by agents acting as Chinese and
 Japanese teachers, not yet by a person.
 
-## Translation (Chinese, Japanese and German)
+## Translation (Chinese, Japanese, German and Russian)
 
 **Translation** (#307) asks you to translate a sentence into the language you study and has your own AI check it
 (Settings → AI; the [journal's](Journal-and-AI) explanation language and guidance apply). **Translate a sentence**
@@ -167,6 +167,11 @@ shows the sentence, you type or just think the translation, **Show translations*
 the original, and you say **I had it** or **Not yet** (no AI call); **Translate it again and ask the AI** opens a new
 exercise of the sentence. Only the sentence, its original and your answer are sent to your provider; the hourly AI
 limit applies.
+
+In Russian the corrections, the model translations and the original show their stress, drawn from the dictionaries as
+in the Reader (the AI's own stress marks are dropped, so a correction that only adds marks is no correction); your
+answer stays as you typed it, and an answer or a model translation without Cyrillic letters is refused as in the wrong
+language.
 
 ## Sentence dictation
 
