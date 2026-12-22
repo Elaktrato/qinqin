@@ -79,17 +79,100 @@ seguro*); a held word with two entries of one part of speech gets no sentence. C
 The shared filter already drops the quality tags `@change`, `@check`, `@delete` and `@needs native check` (also when a
 European tag is present), as the adjudicator required.
 
+## Rules round 3 (2026-12-22): the real data
+
+The first `portuguese-packs` run on the real export (workflow run 51033609052, Tatoeba of 2026-12-22) wrote
+`report-pt.txt` and `check-pt.tsv`; both teachers read them independently and the adjudicator decided every point
+(the prompts and answers stayed in the builder's session; this section is their summary). What was read:
+
+- **The tag names**: the 25 tags of `report-pt.txt`, "tags that may name a variety", with their counts (*@change* 703,
+  *@check* 166, *brazilian portuguese* 110, *portuguese from portugal* 90, *brazil* 37, *portuguese from brazil* 35,
+  *@check translation* 27 … down to *@delete* 2).
+- **`check-pt.tsv`**: 300 "word" lines (the words that drop the most sentences by the dictionary rule, each with its
+  marker and one example), 397 "phrase" lines (up to 10 sentences for each of the 43 phrases that matched), 200 "kept"
+  sentences (of 35,454) and 200 "dropped" ones (of 11,718) with a word outside the first 1,500.
+
+`pt-teacher-1` raised 44 points (21 blocking), `pt-teacher-2` 45 (19 blocking). The adjudicator merged them into 50
+decisions: **42 applied, 5 rejected, 3 follow-ups**; no blocking point is left.
+
+**Applied** (all in `rules.json` unless said otherwise):
+
+- **Tags.** `brazilTags` gets *brazilian saying* and *regionalism:brazil* (3 sentences each). The check tags are
+  matched by their exact name, so the real names are added: *@check translation* (the configured *@translation check*
+  never occurs), *@possible copyright infringement*, *@unlink*, *@change or unlink*, *@check link*, *@check links*,
+  *@change or delete*, *@change homoglyphs*, *@change hidden characters*.
+- **Words that are no marker** (`neverMarkers`): *Rio de Janeiro*, *Primeiro de Abril*, *carácter* (Portugal keeps the
+  c), *bastantes*, *periferia(s)*, *ilha(s)*, *mina(s)*, *xixi*, *jacaré(s)*, *mp* (MP3), *hein*, *experimento(s)*,
+  *conectar*, *curry*, *suco(s) gástrico(s)*, *cachorro(s)-quente(s)*, and the names *Bahia*, *Antonio*, *Magdalena*,
+  *Lingua Franca Nova*, *Van Buren*, *Van Gogh* (until the names rule below). *infeccioso* and its forms leave the
+  list: Portugal writes *infecioso* under the 1990 agreement.
+- **Brazilian words** (`brazilianWords`): *caráter*, *suco(s)* (Portugal: *sumo*; *suco* leaves `heldWords`, the
+  evidence settles it), *cachorro(s)* (dog; Portugal: *cão*), *saquê*.
+- **A month name first in a sentence** (*Janeiro é o primeiro mês do ano.*, 405337, 736202, 870590) is no spelling
+  from before 1990: a capital for the start. No value can say this, so it is code (`variety.go`); a capitalised month
+  inside a sentence stays a marker.
+- **Pronoun before the verb**: `subjectProclisis.objects` gets *se* (*Eles se apaixonaram*), `subjects` gets *isso*,
+  *isto*, *aquilo* (*Isso me fez*). The possessive phrase takes any noun and the plural possessives (*Meus colegas me
+  receberam*). *tu* leaves the subjects of the two question phrases (*O que tu me deste?* is colloquial European). The
+  closed list after a modal + *se* gets *safar*, *sentir*, *lembrar*, *esquecer*, *preocupar*, *acostumar*, *sentar*,
+  *levantar*, *mudar*, *deitar*, *vestir*, *despedir*, *apaixonar*.
+- **New phrases**: *precisar* + infinitive after a subject (*Eu preciso estudar*; *é preciso fazer* is European), the
+  greeting *Oi* (not *Oi?*, pardon?), *rotatória* after an article or preposition (the adjective *força rotatória* is
+  European), *bravo* = angry in the first and second person or with *com* (*O mar está bravo* is European), *dar a
+  mínima* at a clause's end or before *para*.
+- **Held words.** *esteira* joins `heldWords` (treadmill, conveyor: Brazil only; mat, wake: European). **A sentence
+  with a held word now goes to the review sample only, under every word it is filed under, and into no pack** (code,
+  `filed_build.go`): before, it still reached the pack under its other words (2,844 held filings, only 131 sentences
+  held back; *Gato de luvas não pega rato.* 13365400 under *luva*). `review-pt.tsv` lists such a sentence under rank 0
+  for each of its words, and the review prompt says that a word of the sentence is held.
+
+**Rejected**: *opa* (mainly Brazilian as an interjection, and the example is Brazilian anyway; unsure, so no change),
+*ensolarado* (no regional label in European dictionaries, used beside *soalheiro*), *acostumar com* (European grammars
+admit it), *ao invés de* (correct European Portuguese; a regex cannot tell the "instead of" reading, so ranking only),
+*tão … quanto* (accepted in European grammars, only less usual than *como*).
+
+**How the builder applied it, where it differs in detail:**
+
+- The new check tags are a `dropTags` list in the Portuguese section, added to the shared one for the Portuguese packs
+  only. The shared list is also the Russian packs', whose fixture uses *@translation check*; the Russian review decides
+  whether the Russian packs take the real names too (#837). The shared list is unchanged.
+- The *precisar* phrase is applied without its last group `(?:[ .,;:!?…]|$)`: every phrase is already bounded by a
+  non-letter, and with the group the phrase matched only at a clause's end (*Eu preciso estudar mais.* did not match).
+
+**Follow-ups** (#837; the build is run again before the packs are pinned):
+
+- Names: one rule in `variety.go` so that capitalised names pt-words does not know (*Van Buren*, *Antonio*, *Oscar
+  Wilde*, *Bahia*) are never dictionary or pre-1990 markers; then this round's name entries leave `neverMarkers`.
+- The 37 sentences tagged bare *brazil*: sample them and decide whether owners use the tag as a variety tag (never into
+  `keepTags`).
+- A clause-level rule for the pronoun before the verb after a noun subject with no attractor (*As coisas se
+  acalmaram* 4031495, 8076602, 8463494), then measured.
+- The 1990 agreement's silent consonants (*recepção*, *aspecto*, *perspectiva*, *excepcional* …) are classed Brazilian
+  but are European spellings from before 1990: reclassify them as pre-1990; decide *espectador* (Portugal's vocabulary
+  gives *espetador*) with them.
+- Ranking (round 1's later list): *você* without another marker (before the packs are pinned if possible), *em um*,
+  *ao invés de*, *tão … quanto*, *colocar* for *pôr*, *leva para*, a missing article before a possessive (6177155).
+- For the sentence review, not the rules: 904095, 5812556, 1459696, 13365400, 11061192 (*eventualmente*, a false
+  friend), 12071183 (*Presentemente*); the minor quality tags (*@change punctuation* 23, *@change capitalization*,
+  *@change spacing*, *@punctuation*) are not dropped, the review sees them.
+- `report-pt.txt` labels *taxi* pre-1990; it is a missing accent (*táxi*). The drop is harmless, only the label is
+  wrong.
+- After these changes the build runs again: compare the per-marker counts (pre-1990: *Rio de Janeiro*, the months;
+  the pronoun at the start: *se*, *isso*; how many sentences the held-word rule takes out of the packs) and check that
+  the new *se* subject rule drops no sentence where *se* means "if".
+
 ## Before the first release (blocking)
 
-The adjudicator has not seen the real export: the values are reasoned, not measured. On the first `portuguese-packs`
-run, and before its packs are pinned, the teachers read:
+Before the packs are pinned, the teachers read:
 
 1. **The real tag names**: `report-pt.txt`, "tags that may name a variety"; the tag lists are corrected against it.
+   **Done** in rules round 3 (above).
 2. **`check-pt.tsv`**, which the build writes: the 300 words that drop the most sentences by the dictionary rule, each
    with its marker and one example (a wrong one goes into `neverMarkers`); up to 10 sentences per phrase (a phrase that
    drops a correct, ordinary European sentence is narrowed or removed); 200 kept and 200 dropped sentences with words
-   outside the first 1,500.
-3. **`review-pt.tsv`**: the sentence review below, held words included.
+   outside the first 1,500. **Done** in rules round 3 (above).
+3. **`review-pt.tsv`**: the sentence review below, held words included. **Next**, on the `review-pt.tsv` of the
+   following `portuguese-packs` run, the one built with rules round 3.
 
 ## Round 0 (2026-12-22): the fixture
 

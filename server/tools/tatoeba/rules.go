@@ -97,6 +97,10 @@ type FiledRules struct {
 	// NameShare decides.
 	NameMinCount int      `json:"nameMinCount"`
 	DenyWords    []string `json:"denyWords"`
+	// DropTags are added to the shared dropTags for this language's packs
+	// only (Portuguese: the check tags of the real export, rules round 3;
+	// the Russian packs keep the shared list).
+	DropTags []string `json:"dropTags,omitempty"`
 	// SkipWords are lemmas (as written) that get no group.
 	SkipWords []string `json:"skipWords"`
 	// ReviewWords is how many of the most frequent words the teacher
