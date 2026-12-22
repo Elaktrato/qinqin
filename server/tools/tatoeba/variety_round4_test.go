@@ -76,6 +76,10 @@ func TestVarietyNames(t *testing.T) {
 		"Ganhou no Egipto.":                markPre1990,       // on pre1990Words
 		"Ganhou em Moscou.":                markBrazilianWord, // on brazilianWords
 		"O ônibus Van Buren ganhou.":       markBrazilianWord,
+		"Comi uma Pizza Havaí.":            markBrazilianWord, // on brazilianWords, even in a name (Portugal: Havai)
+		"Estou na India.":                  markPre1990,       // on pre1990Words (Portugal: Índia)
+		"Borneo é uma ilha.":               markPre1990,       // on pre1990Words (Portugal: Bornéu)
+		"O espectro é largo.":              "",                // espectro or espetro, both today's Portugal
 	} {
 		if got := f.check(nil, text, splitWords(text, portugueseLang)).mark; got != want {
 			t.Errorf("%s: marker %q, want %q", text, got, want)
@@ -122,7 +126,7 @@ func TestVarietySpellings(t *testing.T) {
 		t.Fatal(err)
 	}
 	v := r.Portuguese.Variety
-	for _, w := range []string{"recepção", "aspecto", "perspectiva", "excepcional", "respectivamente", "decepção", "detectar", "percepção", "espectro", "espectador"} {
+	for _, w := range []string{"recepção", "aspecto", "perspectiva", "excepcional", "respectivamente", "decepção", "detectar", "percepção", "espectador"} {
 		if !slices.Contains(v.Pre1990Words, w) || slices.Contains(v.BrazilianWords, w) || slices.Contains(v.NeverMarkers, w) {
 			t.Errorf("rules.json: %s must be on pre1990Words only", w)
 		}

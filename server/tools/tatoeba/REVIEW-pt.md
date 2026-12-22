@@ -397,3 +397,13 @@ later build's new sentences with them are no longer held.
    that run are the ones to pin (gloss `-` for the English pack, `de` for the German one).
 5. **Later builds** bring new and changed sentences: review the lines of the new `review-pt.tsv` whose id is not in the
    last round's sample, and add a round here.
+
+### Rules round 4: the teachers' round
+
+Two agents acting as native teachers of European Portuguese read the 135 sentences round 4 newly drops, the 10 it newly
+keeps and the notice's wording; an adjudicator decided the point only one raised. Applied: *India* (Portugal:
+*Índia*; both teachers, blocking), *Borneo* (*Bornéu*) and *Havaí* (*Havai*; Pizza Havaí twice) are markers again
+(on `pre1990Words` and `brazilianWords`, which count inside a name), so those four sentences stay out; *espectro* left
+`pre1990Words` (adjudicator: AO90 gives Portugal both *espectro* and *espetro*), so 2616797, 10775716 and 11690377 come
+back (11510563 stays out by the review's skip list, *transtorno do espectro autista* being Brazil's term). No sentence
+of the noun-subject rule was named, and the notice's wording stands.
