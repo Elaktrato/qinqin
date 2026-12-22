@@ -113,6 +113,15 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 		s.importSubtitleLines(w, r, up, in, lines)
 		return
 	}
+	// Every import takes the user's one import slot (shared with the
+	// source and feed imports and the book upload): one person parses one
+	// text at a time, and a fetch's outbound requests stay bounded.
+	releaseImport, ok := s.imports.acquire(u.ID, 1)
+	if !ok {
+		writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
+		return
+	}
+	defer releaseImport()
 	switch in.Kind {
 	case textimport.KindPaste, textimport.KindFile, textimport.KindPDF:
 		if !up.Present {
@@ -125,14 +134,6 @@ func (s *studyAPI) handleImportText(w http.ResponseWriter, r *http.Request) {
 			writeError(w, http.StatusBadRequest, "bad_request", "Form field \"url\" required.")
 			return
 		}
-		// A fetch takes the user's one import slot (shared with the
-		// source import), which bounds outbound requests.
-		releaseImport, ok := s.imports.acquire(u.ID, 1)
-		if !ok {
-			writeError(w, http.StatusTooManyRequests, "import_busy", "Another import is already running.")
-			return
-		}
-		defer releaseImport()
 	default:
 		importError(w, r, textimport.ErrBadKind)
 		return

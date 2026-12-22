@@ -301,13 +301,17 @@ func RevokeAllTokens(ctx context.Context, sqlDB *sql.DB, userID int64) (int64, e
 }
 
 // revokeTokens deletes every access token of userID in the caller's
-// transaction.
+// transaction, and the problem-report reader keys userID made (#685): they
+// outlive sessions like a token. The count is of access tokens.
 func revokeTokens(ctx context.Context, ex dbx.Execer, userID int64) (int64, error) {
 	res, err := ex.ExecContext(ctx, `DELETE FROM access_tokens WHERE user_id = ?`, userID)
 	if err != nil {
 		return 0, fmt.Errorf("revoke tokens: %w", err)
 	}
 	n, _ := res.RowsAffected()
+	if _, err := ex.ExecContext(ctx, `DELETE FROM problem_report_keys WHERE created_by = ?`, userID); err != nil {
+		return 0, fmt.Errorf("revoke reader keys: %w", err)
+	}
 	return n, nil
 }
 

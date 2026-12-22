@@ -48,7 +48,7 @@ var lim = limits{
 	Runs:       2_000_000,
 	Paragraphs: 500_000,
 	Chapters:   2000,
-	Token:      1 << 20,
+	Token:      4 << 20,
 }
 
 // Meta is the book metadata from the package document.

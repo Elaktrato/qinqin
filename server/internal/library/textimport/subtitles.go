@@ -135,14 +135,19 @@ func parseTime(s string) (int64, bool) {
 	return total*1000 + ms, true
 }
 
-// addCue appends c to cues when it has text: a cue becomes at most one
-// paragraph, so more than maxParagraphs of them is ErrTooLarge, found
-// while the file is read rather than after.
+// maxCues bounds the cues read from one file: a cue becomes at most one
+// paragraph, but repeated lines (layered or karaoke styles) are merged
+// later, so the file may hold several cues per paragraph. finish still
+// counts the paragraphs exactly.
+const maxCues = 4 * maxParagraphs
+
+// addCue appends c to cues when it has text; more than maxCues of them is
+// ErrTooLarge, found while the file is read rather than after.
 func addCue(cues []cue, c cue) ([]cue, error) {
 	if c.text == "" {
 		return cues, nil
 	}
-	if len(cues) >= maxParagraphs {
+	if len(cues) >= maxCues {
 		return nil, ErrTooLarge
 	}
 	return append(cues, c), nil

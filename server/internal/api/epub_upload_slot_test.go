@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"net/http"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -56,6 +57,11 @@ func TestLibraryUploadTakesTheImportSlot(t *testing.T) {
 	resp := uploadBook(t, ts.URL, alice, book, "", zh)
 	if body := bodyOf(t, resp); resp.StatusCode != http.StatusTooManyRequests || !strings.Contains(body, `"import_busy"`) {
 		t.Errorf("upload during an import: status = %d %s, want 429 import_busy", resp.StatusCode, body)
+	}
+	// The text import (an epub, a text or a PDF file, a paste) takes the same slot.
+	resp = importText(t, ts.URL, alice, map[string]string{"workspace": strconv.FormatInt(zh, 10), "kind": "file"}, "book.epub", book)
+	if body := bodyOf(t, resp); resp.StatusCode != http.StatusTooManyRequests || !strings.Contains(body, `"import_busy"`) {
+		t.Errorf("text import during an import: status = %d %s, want 429 import_busy", resp.StatusCode, body)
 	}
 	if resp := uploadBook(t, ts.URL, bob, book, "", bobZh); resp.StatusCode != http.StatusCreated {
 		t.Errorf("another user's upload: status = %d, want 201", resp.StatusCode)

@@ -51,16 +51,21 @@ func TestTextChaptersCaps(t *testing.T) {
 	}
 }
 
-// A subtitle file is refused as soon as it has more cues with text than a
-// text may have paragraphs; cues without text do not count.
+// A subtitle file is refused as soon as it has more cues with text than
+// maxCues; cues without text do not count, and repeated lines, which are
+// merged into one paragraph, do not make a file too large on their own.
 func TestSubtitleCueCap(t *testing.T) {
-	srt := strings.Repeat("0:1-->\nx\n\n", maxParagraphs+1)
+	srt := strings.Repeat("0:1-->\nx\n\n", maxCues+1)
 	if _, err := subtitleChapters(srt, FormatSRT); !errors.Is(err, ErrTooLarge) {
 		t.Errorf("srt: err = %v, want ErrTooLarge", err)
 	}
-	ass := "[Events]\nFormat: Start, End, Text\n" + strings.Repeat("Dialogue: 0:0:1.00,0:0:2.00,x\n", maxParagraphs+1)
+	ass := "[Events]\nFormat: Start, End, Text\n" + strings.Repeat("Dialogue: 0:0:1.00,0:0:2.00,x\n", maxCues+1)
 	if _, err := subtitleChapters(ass, FormatASS); !errors.Is(err, ErrTooLarge) {
 		t.Errorf("ass: err = %v, want ErrTooLarge", err)
+	}
+	repeated := strings.Repeat("0:1-->\nx\n\n", maxParagraphs+1)
+	if chs, err := subtitleChapters(repeated, FormatSRT); err != nil || len(chs) == 0 {
+		t.Errorf("repeated cues: %d chapters, err %v", len(chs), err)
 	}
 	empty := strings.Repeat("0:1-->\n\n", maxParagraphs+1) + "0:2-->\n你好\n"
 	if chs, err := subtitleChapters(empty, FormatSRT); err != nil || len(chs) != 1 || len(chs[0].Paragraphs) != 1 {

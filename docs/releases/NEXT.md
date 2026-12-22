@@ -764,12 +764,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   link or sits inside a directory the container owns: keep it outside the data volume, as the install steps show
   (`/srv/qinqin/updates`).
 
-- **Import limits.** An epub upload now waits for the same one-import-at-a-time slot as the other imports, and one
-  tag or text run of an epub chapter is at most 1 MiB. A web page is not imported (nor read for its feed) when one
+- **Import limits.** Every import (a file, a paste, a web page, an epub upload) now takes your one import slot: while
+  another import of yours runs, a new one is refused with "another import is running". One tag or text run of an epub
+  chapter is at most 4 MiB. A web page is not imported (nor read for its feed) when one
   element has more than 64 attributes, the page more than 200,000 elements or one tag or text run over 4 MiB; a feed
   is not read when an element has more than 64 attributes, an item more than 256 child elements or elements nest
-  more than 128 deep. A text, PDF or subtitle file over 500,000 paragraphs or 2,000 chapters is refused as soon as it
-  passes them. Real books, pages and feeds stay far below these.
+  more than 128 deep. A text or PDF over 500,000 paragraphs or 2,000 chapters, or a subtitle file over 2,000,000 cues, is refused as
+  soon as it passes them. Real books, pages and feeds stay far below these.
 - **Problem-report reader keys.** Making a reader key asks for your password (or passkey) like other administrator
   actions. Signing everyone out also revokes every reader key, and a key stops working once the administrator who
   made it is no longer an administrator.

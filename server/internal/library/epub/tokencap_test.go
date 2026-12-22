@@ -76,3 +76,20 @@ func TestParseManyAttributesMemoryIsBounded(t *testing.T) {
 		t.Errorf("a %d KiB epub needed %d MiB of heap, more than 512 MiB", len(data)>>10, grew>>20)
 	}
 }
+
+// A picture written into the chapter as a data address of a few MiB is one
+// long tag, still under the cap: the chapter reads.
+func TestParseInlinePictureReads(t *testing.T) {
+	const b64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+	data := make([]byte, 3<<20)
+	x := uint32(1)
+	for i := range data {
+		x = x*1664525 + 1013904223 // a picture's bytes do not compress
+		data[i] = b64[x>>26]
+	}
+	img := `<img src="data:image/png;base64,` + string(data) + `"/>`
+	_, chs, err := parse(t, simple(t, `<p>你好</p>`+img+`<p>再见</p>`))
+	if err != nil || len(chs) != 1 {
+		t.Fatalf("a chapter with an inline picture: %d chapters, err %v", len(chs), err)
+	}
+}

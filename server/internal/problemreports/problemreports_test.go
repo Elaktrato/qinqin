@@ -214,6 +214,14 @@ func TestReaderKeyEndsWithItsMakersAdminRole(t *testing.T) {
 			if _, err := s.Authenticate(ctx, key); !errors.Is(err, ErrNotFound) {
 				t.Errorf("after the maker was %s: %v, want ErrNotFound", name, err)
 			}
+			// Promoting or enabling the maker again does not bring the key back.
+			_, _ = s.DB.Exec(`UPDATE users SET admin = 1, disabled_at = NULL WHERE id = ?`, ann)
+			if _, err := s.Authenticate(ctx, key); !errors.Is(err, ErrNotFound) {
+				t.Errorf("after the maker, %s, is an administrator again: %v, want ErrNotFound", name, err)
+			}
+			if keys, _ := s.Keys(ctx); len(keys) != 0 {
+				t.Errorf("the key list still holds %d keys", len(keys))
+			}
 		})
 	}
 }

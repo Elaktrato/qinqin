@@ -10,9 +10,10 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
 - **`POST /api/admin/problem-reports/keys` re-authenticates the administrator** (`auth/admin-reauth.json`): the body
   carries the proof beside `{name}`, as every re-authenticated route. Signing everyone out deletes every reader key, and
   a key stops working once its maker is no longer an active administrator (`problem-reports/README.md`).
-- **`POST /api/library/upload` takes the per-user import slot**: a second import or upload while one runs is 429
-  `import_busy`, as the other imports already answer. A book, web page, feed or text over the parser limits
+- **Every import takes the per-user import slot**: `POST /api/library/upload` and `POST /api/library/import` of any
+  kind (not only `url`) answer 429 `import_busy` while another import of the user runs (`auth/errors.json`). A book, web page, feed or text over the parser limits
   (`library/README.md`) is refused as too large or invalid; the answers' shapes are unchanged.
+
 ## European Portuguese course (contract 258)
 
 - **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start

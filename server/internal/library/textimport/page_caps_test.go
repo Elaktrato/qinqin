@@ -106,3 +106,14 @@ func TestURLImportManyElementsIsRefused(t *testing.T) {
 		t.Errorf("err = %v, want ErrTooLarge", err)
 	}
 }
+
+// A web page whose article holds a picture as a data address of a few MiB
+// still imports.
+func TestArticleWithInlinePictureImports(t *testing.T) {
+	img := `<img src="data:image/png;base64,` + strings.Repeat("A", 3<<20) + `"/>`
+	page := `<html><body><article><p>你好你好你好你好你好</p>` + img + `<p>再见再见再见再见再见</p></article></body></html>`
+	_, chs, err := article([]byte(page), "text/html; charset=utf-8")
+	if err != nil || len(chs) == 0 {
+		t.Fatalf("a page with an inline picture: %d chapters, err %v", len(chs), err)
+	}
+}

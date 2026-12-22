@@ -125,7 +125,7 @@ first `previewChapters`: `{title, paragraphs}` with the paragraph count). A clie
   checked after DNS, each redirect (at most 5) before it is followed, no proxy; 20 s and `maxBytes`. Private
   addresses only with `QINQIN_IMPORT_ALLOW_PRIVATE`; link-local, metadata, unspecified and multicast never. A refused
   address 422 `url_blocked`; no answer, a timeout, too many redirects or a non-2xx status 502 `fetch_failed`. A fetch
-  holds the user's one import slot (429 `import_busy`). A page with a tag or text run over 4 MiB, an element with
+  holds the user's one import slot (429 `import_busy`), as every import kind does (a paste, a file, a PDF too). A page with a tag or text run over 4 MiB, an element with
   more than 64 attributes or more than 200,000 elements is 413 `too_large` before it is parsed. The article: chrome (`nav`, `header`, `footer`, `aside`,
   forms, scripts, hidden elements and their roles) removed, the longest `<article>`, else `<main>`, else `<body>`;
   the title `og:title`, `<title>`, the first heading, the host.
