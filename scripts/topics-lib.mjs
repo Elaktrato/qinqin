@@ -173,12 +173,12 @@ export function jaTargets(levels, jmdict, picture, levelNames) {
 }
 
 /**
- * Whether a language's labels may have sense rows. Russian labels are whole words (#723): a Russian word's senses come
- * from its meaning pack (openrussian-en or openrussian-de, ruling 8.1), so a sense number would name another meaning in
- * an English and a German workspace.
+ * Whether a language's labels may have sense rows. Russian (#723) and Portuguese (#747) labels are whole words: their
+ * senses come from the meaning pack (openrussian-en or openrussian-de; enwiktionary-pt-en or dewiktionary-pt-de), so a
+ * sense number would name another meaning in an English and a German workspace.
  */
 export function senseRows(language) {
-	return language !== 'ru';
+	return language !== 'ru' && language !== 'pt';
 }
 
 const stressOf = (w) => w.readings?.find((r) => r.type === 'stress')?.value ?? w.written;
@@ -215,6 +215,90 @@ export function ruTargets(levels, words, glosses, picture, levelNames) {
 		if (levelNames.includes(level.name)) continue;
 		for (const e of entriesOf(level)) if (pictureHint(picture.get(first.get(e.form)?.key)).length) add(e);
 	}
+	return out;
+}
+
+// The parts of speech pt-words writes (server/tools/portuguesepacks/kaikki.go posNames), as a pt key names them.
+export const PT_POS = ['noun', 'verb', 'adjective', 'adverb', 'pronoun', 'preposition', 'conjunction', 'determiner', 'article', 'numeral', 'interjection', 'contraction', 'phrase', 'particle'];
+
+/**
+ * Portuguese (#747), from a built pt-words and English Wiktionary's meanings (enwiktionary-pt-en: key -> senses): written
+ * form -> {key, pos, senses} of the form's first entry, the entry the server resolves a level row to (no priorities, so
+ * the first in dictionary order).
+ */
+export function ptWordInfo(words, glosses) {
+	const out = new Map();
+	for (const w of words) {
+		if (out.has(w.written)) continue;
+		out.set(w.written, { key: w.key, pos: w.key.split('|')[1] ?? '', senses: glosses.get(w.key) ?? [] });
+	}
+	return out;
+}
+
+/**
+ * Portuguese without a build (kaikki.org is not reachable from every session): the builder's word list, a TSV of form,
+ * part of speech (a pt-words name) and a short English gloss, gives the key pt-words writes for a headword,
+ * `<form>|<part of speech>`. `ptRekey` moves the keys to a real build's entries once there is one.
+ */
+export function ptListInfo(text) {
+	const out = new Map();
+	const [head, ...lines] = text.split('\n').filter((l) => l && !l.startsWith('#'));
+	if (head !== 'form\tpos\tgloss') throw new Error(`the word list's header is ${JSON.stringify(head)}, want form, pos, gloss`);
+	for (const line of lines) {
+		const [form, pos, gloss = ''] = line.split('\t');
+		if (!PT_POS.includes(pos)) throw new Error(`${form}: part of speech ${JSON.stringify(pos)} is not one pt-words writes`);
+		if (!out.has(form)) out.set(form, { key: `${form}|${pos}`, pos, senses: gloss ? [[gloss]] : [] });
+	}
+	return out;
+}
+
+/**
+ * The Portuguese words to label (#747): the forms of the levels named (≈ A1-≈ B1 of pt-levels), then the forms of the
+ * other levels whose word has a picture, in list order, once each. `info` (ptWordInfo or ptListInfo) gives each form's
+ * key; a form it lacks is left out. `picture`: form -> the picture matcher's rows ({sense, topics}).
+ */
+export function ptTargets(levels, info, picture, levelNames) {
+	const out = [];
+	const seen = new Set();
+	const add = (e) => {
+		const w = info.get(e.form);
+		if (!w || seen.has(e.form)) return;
+		seen.add(e.form);
+		out.push({ key: w.key, form: e.form, pos: w.pos, senses: numbered(w.senses), picture: pictureHint(picture.get(e.form)) });
+	};
+	for (const level of levels.levels) if (levelNames.includes(level.name)) for (const e of entriesOf(level)) add(e);
+	for (const level of levels.levels) {
+		if (levelNames.includes(level.name)) continue;
+		for (const e of entriesOf(level)) if (pictureHint(picture.get(e.form)).length) add(e);
+	}
+	return out;
+}
+
+/**
+ * Batch items keyed from the builder's word list -> the keys of a real build (ptWordInfo): each item takes the key of the
+ * entry its form resolves to. Returns the items, the keys that changed and the forms no entry has (left as they are).
+ */
+export function ptRekey(items, info) {
+	const changed = [];
+	const missing = [];
+	const out = items.map((it) => {
+		const w = info.get(it.form);
+		if (!w) {
+			missing.push(it.form);
+			return it;
+		}
+		if (w.key === it.key) return it;
+		changed.push({ form: it.form, from: it.key, to: w.key });
+		return { ...it, key: w.key };
+	});
+	return { items: out, changed, missing };
+}
+
+/** CLDR annotations of pt (Brazil's names) with those of pt-PT over them, emoji by emoji and field by field. */
+export function overlayAnnotations(pt, ptPT) {
+	const out = {};
+	for (const [e, a] of Object.entries(pt)) out[e] = { ...a };
+	for (const [e, a] of Object.entries(ptPT)) out[e] = { ...(out[e] ?? {}), ...a };
 	return out;
 }
 

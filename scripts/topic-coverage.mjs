@@ -3,14 +3,17 @@
 // level list's words that have a topic (the lookup rule of
 // docs/contracts/topics/README.md), on the shipped labels files.
 //
-//   node scripts/topic-coverage.mjs [--ja-list <levels.json>] [--ru <dir>] [--missing]
+//   node scripts/topic-coverage.mjs [--ja-list <levels.json>] [--ru <dir>] [--pt <dir> | --pt-list <levels.json>] [--missing]
 //
 // Chinese: HSK 1-4 of plugins/data/hsk-words. Japanese: ≈ N5-N3 of
 // plugins/data/jlpt-words (#219) or --ja-list. Russian (#723): A1-B1 of
 // ru-levels from --ru <dir> (a russianpacks build with ru-words and
 // ru-levels; neither is in git), each row counted through the ru-words
 // entry it resolves to (the first of its written form), as the course
-// fill reads the labels. --missing prints the words without a topic.
+// fill reads the labels. Portuguese (#747): ≈ A1-≈ B1 of pt-levels from
+// --pt <dir> (a portuguesepacks build with pt-words and pt-levels), counted
+// through the pt-words entry each row resolves to, or of any levels file
+// (--pt-list), counted by form. --missing prints the words without a topic.
 // Rerun it whenever a list or the labels change.
 import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
@@ -18,24 +21,24 @@ import { fileURLToPath } from 'node:url';
 import { coverage } from './topics-lib.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const LEVELS = { zh: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4'], ja: ['≈ N5', '≈ N4', '≈ N3'], ru: ['A1', 'A2', 'B1'] };
+export const LEVELS = { zh: ['HSK 1', 'HSK 2', 'HSK 3', 'HSK 4'], ja: ['≈ N5', '≈ N4', '≈ N3'], ru: ['A1', 'A2', 'B1'], pt: ['≈ A1', '≈ A2', '≈ B1'] };
 export const LISTS = { zh: join(root, 'plugins/data/hsk-words/levels.json'), ja: join(root, 'plugins/data/jlpt-words/levels.json') };
 
-/** Russian: the ru-levels file of a russianpacks build and the key of the ru-words entry each row resolves to. */
-function russian(dir) {
-	const list = join(dir, 'ru-levels', 'levels.json');
-	const words = join(dir, 'ru-words', 'dictionary.json');
+/** Russian: the ru-levels file of a russianpacks build and the key of the ru-words entry each row resolves to (Portuguese:
+ * pt-levels and pt-words of a portuguesepacks build, the same rule). */
+function fromBuild(dir, words = join(dir, 'ru-words', 'dictionary.json'), list = join(dir, 'ru-levels', 'levels.json')) {
 	if (!existsSync(list) || !existsSync(words)) return null;
 	const first = new Map();
 	for (const w of JSON.parse(readFileSync(words, 'utf8')).entries) if (!first.has(w.written)) first.set(w.written, w.key);
 	return { list, keyOf: (e) => first.get(e.form) ?? '' };
 }
 
-/** The coverage rows of one language's shipped labels against a levels file (Russian: a russianpacks build directory), or null when the list is missing. */
-export function report(lang, listPath = LISTS[lang]) {
+/** The coverage rows of one language's shipped labels against a levels file (Russian, and Portuguese with `build`: a
+ * build directory), or null when the list is missing. */
+export function report(lang, listPath = LISTS[lang], { build = lang === 'ru' } = {}) {
 	if (!listPath) return null;
-	const ru = lang === 'ru' ? russian(listPath) : null;
-	if (lang === 'ru' && !ru) return null;
+	const ru = !build ? null : lang === 'pt' ? fromBuild(listPath, join(listPath, 'pt-words', 'dictionary.json'), join(listPath, 'pt-levels', 'levels.json')) : fromBuild(listPath);
+	if (build && !ru) return null;
 	const path = ru ? ru.list : listPath;
 	if (!existsSync(path)) return null;
 	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels', `${lang}.json`), 'utf8'));
@@ -48,11 +51,13 @@ function main() {
 	const a = process.argv.slice(2);
 	const i = a.indexOf('--ja-list');
 	const r = a.indexOf('--ru');
-	const paths = { zh: LISTS.zh, ja: i >= 0 ? a[i + 1] : LISTS.ja, ru: r >= 0 ? a[r + 1] : '' };
-	for (const lang of ['zh', 'ja', 'ru']) {
-		const rows = report(lang, paths[lang]);
+	const p = a.indexOf('--pt');
+	const pl = a.indexOf('--pt-list');
+	const paths = { zh: LISTS.zh, ja: i >= 0 ? a[i + 1] : LISTS.ja, ru: r >= 0 ? a[r + 1] : '', pt: p >= 0 ? a[p + 1] : pl >= 0 ? a[pl + 1] : '' };
+	for (const lang of ['zh', 'ja', 'ru', 'pt']) {
+		const rows = report(lang, paths[lang], { build: lang === 'ru' || (lang === 'pt' && p >= 0) });
 		if (!rows) {
-			console.log(`${lang}: no list at ${paths[lang] || '(none)'} (pass --ja-list for Japanese, --ru <russianpacks build> for Russian)`);
+			console.log(`${lang}: no list at ${paths[lang] || '(none)'} (pass --ja-list for Japanese, --ru <russianpacks build> for Russian, --pt <portuguesepacks build> or --pt-list <levels.json> for Portuguese)`);
 			continue;
 		}
 		let words = 0;

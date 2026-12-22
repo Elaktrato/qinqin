@@ -26,5 +26,14 @@
    { "id": "ru-teacher-2", "kind": "agent", "stage": "review", "role": "A native Russian speaker from Saint Petersburg who grew up partly in Germany, teaches Russian to German- and English-speaking adults at levels A1-B1 and writes graded readers; checks the English and German meanings and false friends as well as the Russian." },
    { "id": "ru-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native Russian speaker who heads a department of Russian as a foreign language (РКИ) and designs its A1-B1 curriculum; decides where the two teachers disagree." }
   ]
+ },
+ "pt": {
+  "attribution": "Topic labels for European Portuguese words, by qinqin contributors (https://github.com/Elaktrato/qinqin), CC BY-SA 4.0: topics suggested by an agent and reviewed by agents acting as native-speaker teachers of European Portuguese, not yet by a person. Adapted from: English Wiktionary (Wiktionary contributors, https://en.wiktionary.org, CC BY-SA 4.0), whose Portuguese entries key the labels (the pt-words pack, <headword>|<part of speech>); FrequencyWords (Hermit Dave, https://github.com/hermitdave/FrequencyWords, from OpenSubtitles 2018, CC BY-SA 4.0), whose Portuguese list and the pt-levels placements chose the words; OpenMoji 17.0.0 (OpenMoji – the open-source emoji and icon project, https://openmoji.org, CC BY-SA 4.0), whose emoji groups gave the agents a hint for words with a picture. Licence: https://creativecommons.org/licenses/by-sa/4.0/",
+  "reviewers": [
+   { "id": "pt-labeller", "kind": "agent", "stage": "suggest", "role": "An experienced lexicographer and teacher of Portuguese as a foreign language (Português Língua Estrangeira) in Portugal who labels each European Portuguese word with topics from the list, using its part of speech and the topic of its OpenMoji picture as a hint." },
+   { "id": "pt-teacher-1", "kind": "agent", "stage": "review", "role": "A native speaker of European Portuguese from Lisbon who has taught Português Língua Estrangeira to adults for fifteen years (A1-B2, CAPLE exam preparation), strict about the Portuguese of Portugal, the 1990 spelling as Portugal applies it, clitic placement and register, quick to flag Brazilianisms, and who builds theme-based units for learners at these levels." },
+   { "id": "pt-teacher-2", "kind": "agent", "stage": "review", "role": "A native speaker of European Portuguese from Porto who lived in Germany, teaches Portuguese to German- and English-speaking adults at levels A1-B1 and writes graded readers; checks the English and German meanings a learner brings, false friends (constipação, puxar, pretender) and the Portuguese." },
+   { "id": "pt-adjudicator", "kind": "agent", "stage": "adjudicate", "role": "A native speaker of European Portuguese who heads a Português Língua Estrangeira department at a Portuguese university and designs its A1-B1 curriculum; decides where the two teachers disagree." }
+  ]
  }
 }

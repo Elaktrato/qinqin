@@ -13,8 +13,13 @@ import {
 	groupRows,
 	groupTopics,
 	jaTargets,
+	overlayAnnotations,
 	parseJsonLines,
 	pictureTopics,
+	ptListInfo,
+	ptRekey,
+	ptTargets,
+	ptWordInfo,
 	readAnswers,
 	ruTargets,
 	senseRows,
@@ -326,4 +331,88 @@ test('topicsForKey and coverage by key: a level row counts through the entry it 
 	const keyOf = (e) => RU_WORDS.find((w) => w.written === e.form)?.key ?? '';
 	const levels = { levels: [{ name: 'B1', entries: [{ form: 'писать', reading: 'пи́сать' }, { form: 'яблоко', reading: 'я́блоко' }] }] };
 	assert.deepEqual(coverage(levels, file, keyOf), [{ level: 'B1', words: 2, labelled: 1, share: 0.5, missing: ['яблоко'] }]);
+});
+
+// Portuguese (#747): pt-words entries in dictionary order (a level row resolves to the first entry of its written form),
+// English Wiktionary's meanings, and pt-levels rows (level names "≈ A1" …, no readings).
+const PT_WORDS = [
+	{ written: 'colher', key: 'colher|verb', pos: ['verb'] },
+	{ written: 'colher', key: 'colher|noun', pos: ['noun'] },
+	{ written: 'pão', key: 'pão|noun', pos: ['noun'] },
+	{ written: 'cão', key: 'cão|noun', pos: ['noun'] },
+	{ written: 'sede', key: 'sede|noun|2', pos: ['noun'] },
+	{ written: 'sede', key: 'sede|noun', pos: ['noun'] },
+	{ written: 'gato', key: 'gato|noun', pos: ['noun'] }
+];
+const PT_GLOSSES = new Map([['pão|noun', [['bread']]], ['cão|noun', [['dog']]], ['colher|verb', [['to pick'], ['to gather']]]]);
+const PT_LEVELS = { unit: 'word', levels: [
+	{ name: '≈ A1', entries: [{ form: 'pão', reading: '' }, { form: 'colher', reading: '' }] },
+	{ name: '≈ A2', entries: [{ form: 'sede', reading: '' }, { form: 'nenhuma-palavra', reading: '' }] },
+	{ name: '≈ B1', entries: [{ form: 'pão', reading: '' }] },
+	{ name: '≈ B2', entries: [{ form: 'cão', reading: '' }, { form: 'gato', reading: '' }] }
+] };
+
+test('ptWordInfo: a built pt-words resolves each form to its first entry, with that entry\'s English meanings', () => {
+	const info = ptWordInfo(PT_WORDS, PT_GLOSSES);
+	assert.deepEqual(info.get('colher'), { key: 'colher|verb', pos: 'verb', senses: [['to pick'], ['to gather']] });
+	assert.deepEqual(info.get('sede'), { key: 'sede|noun|2', pos: 'noun', senses: [] }, 'a numbered homograph key is kept as the build writes it');
+});
+
+test('ptListInfo: without a build, the builder\'s word list gives the key <form>|<part of speech> and a gloss', () => {
+	const info = ptListInfo('form\tpos\tgloss\npão\tnoun\tbread\ncolher\tnoun\tspoon\nbom dia\tinterjection\tgood morning\n');
+	assert.deepEqual(info.get('colher'), { key: 'colher|noun', pos: 'noun', senses: [['spoon']] });
+	assert.equal(info.get('bom dia').key, 'bom dia|interjection');
+	assert.throws(() => ptListInfo('form\tpos\tgloss\ncasa\tnome\thouse\n'), /part of speech/);
+});
+
+test('ptTargets: the forms of ≈ A1-≈ B1 once, in list order, then the other levels\' forms with a picture; unknown forms left out', () => {
+	const picture = new Map([['cão', [{ sense: 1, topics: ['animals'] }]], ['pão', [{ sense: 1, topics: ['food'] }]]]);
+	const t = ptTargets(PT_LEVELS, ptWordInfo(PT_WORDS, PT_GLOSSES), picture, ['≈ A1', '≈ A2', '≈ B1']);
+	assert.deepEqual(t.map((w) => [w.key, w.form]), [
+		['pão|noun', 'pão'],
+		['colher|verb', 'colher'],
+		['sede|noun|2', 'sede'],
+		['cão|noun', 'cão']
+	], 'pão once; nenhuma-palavra names no word; gato (≈ B2) has no picture');
+	assert.deepEqual(t[0], { key: 'pão|noun', form: 'pão', pos: 'noun', senses: [{ n: 1, glosses: ['bread'] }], picture: ['food'] });
+});
+
+test('ptRekey: items take the key of the entry their form resolves to in a real build; the changes and the forms no entry has are reported', () => {
+	const items = [
+		{ i: 1, key: 'colher|noun', form: 'colher' },
+		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
+	];
+	const r = ptRekey(items, ptWordInfo(PT_WORDS, PT_GLOSSES));
+	assert.deepEqual(r.items, [
+		{ i: 1, key: 'colher|verb', form: 'colher' },
+		{ i: 2, key: 'pão|noun', form: 'pão', picture: ['food'] },
+		{ i: 3, key: 'bom dia|phrase', form: 'bom dia' }
+	]);
+	assert.deepEqual(r.changed, [{ form: 'colher', from: 'colher|noun', to: 'colher|verb' }]);
+	assert.deepEqual(r.missing, ['bom dia']);
+});
+
+test('overlayAnnotations: CLDR\'s pt-PT names and keywords win over pt\'s (Brazilian) ones, emoji by emoji', () => {
+	const pt = { '🚌': { default: ['ônibus', 'veículo'], tts: ['ônibus'] }, '🍞': { default: ['pão'], tts: ['pão'] } };
+	const ptPT = { '🚌': { default: ['autocarro', 'veículo'], tts: ['autocarro'] }, '🍞': { default: ['pão', 'torrada'] } };
+	assert.deepEqual(overlayAnnotations(pt, ptPT), {
+		'🚌': { default: ['autocarro', 'veículo'], tts: ['autocarro'] },
+		'🍞': { default: ['pão', 'torrada'], tts: ['pão'] }
+	});
+});
+
+test('senseRows: Portuguese labels are whole words too; buildLabels writes them without reading or sense', () => {
+	assert.equal(senseRows('pt'), false);
+	const batch = {
+		language: 'pt',
+		batch: 1,
+		reviewers: { suggest: 'pt-labeller', a: 'pt-teacher-1', b: 'pt-teacher-2', c: 'pt-adjudicator' },
+		items: [{ i: 1, key: 'pão|noun', form: 'pão', picture: ['food'] }],
+		suggest: [{ i: 1, t: ['food'], s: { 1: ['shopping'] } }],
+		a: [{ i: 1, v: 'ok' }],
+		b: [{ i: 1, v: 'ok' }]
+	};
+	const file = buildLabels('pt', [batch], new Map(), IDS, { attribution: 'A', reviewers: [] });
+	assert.deepEqual(file.labels, [{ key: 'pão|noun', form: 'pão', topics: ['food'], confidence: 0.95, basis: 'agent', review: 'confirmed', by: ['pt-teacher-1', 'pt-teacher-2'] }]);
 });

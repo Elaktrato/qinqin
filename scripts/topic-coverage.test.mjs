@@ -38,3 +38,26 @@ test('Russian: every word of the batches (A1-B1 and the words with a picture) ha
 		assert.equal(l.sense, undefined, `${l.form}: Russian labels are whole words`);
 	}
 });
+
+test('Portuguese: every word of the batches has a label keyed to a pt-words entry of its form, and every ≈ A1 and ≈ A2 placement has one (#747)', () => {
+	const file = JSON.parse(readFileSync(join(root, 'server/internal/topics/labels/pt.json'), 'utf8'));
+	const keys = new Set(file.labels.map((l) => l.key));
+	const items = batchFiles('pt').flatMap((f) => JSON.parse(readFileSync(f, 'utf8')).items);
+	assert.ok(items.length > 2000, `${items.length} words`);
+	const missing = items.filter((it) => !keys.has(it.key)).map((it) => it.form);
+	assert.deepEqual(missing, [], 'run the agent stages again for these words (scripts/topic-agents.mjs run pt …)');
+	for (const l of file.labels) {
+		assert.ok(l.key.startsWith(`${l.form}|`), `${l.form}: a pt-words key is <headword>|<part of speech>`);
+		assert.equal(l.reading, undefined, `${l.form}: pt-levels names no reading`);
+		assert.equal(l.sense, undefined, `${l.form}: Portuguese labels are whole words`);
+	}
+	// the teachers' placements are in git (pt-levels itself is not): ≈ A1 and ≈ A2 are exactly these words
+	const placed = readFileSync(join(root, 'server/tools/ptfrequency/levels-placements.tsv'), 'utf8')
+		.split('\n')
+		.map((l) => l.split('\t'))
+		.filter((r) => r[1] === 'A1' || r[1] === 'A2')
+		.map((r) => r[0]);
+	assert.ok(placed.length > 1200, `${placed.length} placements`);
+	const forms = new Set(file.labels.map((l) => l.form));
+	assert.deepEqual(placed.filter((w) => !forms.has(w)), [], 'every ≈ A1 and ≈ A2 word needs a label');
+});
