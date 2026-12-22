@@ -106,8 +106,13 @@ test('report and block a group admin, the queues, a warning', async ({ page, bro
 	await expect(banner).toContainText(msg('safety.warning.fromServer'));
 	await expect(banner).not.toContainText(me.username);
 	await expectNoSidewaysScroll(teacherPage, 'the warning banner');
+	// Closing hides the banner at once and records it after: wait for the record before reloading (#846).
+	const seen = teacherPage.waitForResponse(
+		(r) => r.request().method() === 'POST' && /\/api\/safety\/warnings\/\d+\/seen$/.test(r.url())
+	);
 	await teacherPage.getByRole('button', { name: msg('safety.warning.close') }).click();
 	await expect(banner).toHaveCount(0);
+	expect((await seen).ok()).toBe(true);
 	await teacherPage.reload();
 	await expect(teacherPage.getByRole('heading', { level: 1 }).first()).toBeVisible();
 	await expect(teacherPage.getByRole('region', { name: msg('safety.warning.title') })).toHaveCount(0);
