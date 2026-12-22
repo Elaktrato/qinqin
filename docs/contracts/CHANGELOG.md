@@ -5,6 +5,20 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## One language at a time on the Packs page (contract 254)
+
+- **`GET /api/admin/language-packs`, `POST` and `DELETE /api/admin/language-packs/{code}`** (admin;
+  `auth/permissions.json`): each study language the bundled packs offer with its packs with English meanings
+  (`packs`, `installed`, `bytes`), its dictionaries in other meaning languages (`meanings`), and every user's
+  `workspaces` and live `cards` in it (numbers only); `running` is the install under way (`{language, done, total}`
+  in packs, null: none), `failed` the language whose last install failed. The POST `{meanings}` installs, in the
+  background, the language's bundled packs that are not installed in their bundled version (202; `404 not_found` for
+  a language not offered, `400` for a meaning language it does not offer, `409 seed_running` while an install or the
+  first-start seed runs; audited `packs_seeded` with the `language`). The DELETE re-authenticates
+  (`auth/admin-reauth.json`) and uninstalls the installed bundled packs of that language alone (`404` when none is,
+  `409 seed_running` while an install runs; each audited `pack_uninstalled`); learners' workspaces, cards and progress
+  stay. Both record the server's language choice, which a plain `qinqin seed` follows.
+
 ## Portuguese theme decks (contract 253)
 
 - **A second bundled deck pack, `pt-decks`** (#750): eight European Portuguese theme decks in the `decks-json` format

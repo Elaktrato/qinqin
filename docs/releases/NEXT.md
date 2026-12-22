@@ -195,6 +195,11 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   and only their dictionaries and data are installed, with the progress on screen. `QINQIN_SEED_LANGUAGES=zh,ja` (and
   `QINQIN_SEED_MEANINGS`) decide it without asking, and an image built with `--build-arg DATA_LANGUAGES=...` only
   downloads those languages' packs. Existing servers are not affected.
+- **Add or remove one language later.** Server admin → Packs now starts with **Languages on this server**: each
+  language the image bundles, how much of it is installed and how many workspaces and cards use it. **Install** adds
+  one language (with meanings in other languages if you switch them on) and **Remove** takes its dictionaries and
+  data off again, after your password. Learners keep their workspaces, cards and progress; the meanings come back
+  when the language is installed again.
 - **The interface in Croatian.** qinqin now speaks hrvatski: the web app, the server's mails, the Android widget and
   shortcuts, and the Android first-run screen. A browser or phone set to Croatian gets it by default; anyone can
   choose it in Settings → Account (Interface language) or per workspace. Croatian is also an explanation language for

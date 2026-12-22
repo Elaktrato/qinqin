@@ -32,6 +32,7 @@
 	import AdminConfirmSheet from '#lib/admin/AdminConfirmSheet.svelte';
 	import type { AvailablePack } from '#lib/api/adminSpeech.ts';
 	import AvailablePacks from './AvailablePacks.svelte';
+	import LanguagePacks from './LanguagePacks.svelte';
 	import { AdminConfirm, type AdminAction } from '#lib/admin/adminConfirm.svelte.ts';
 	import { adminSectionHref } from '#lib/admin/sections.ts';
 	import {
@@ -299,6 +300,8 @@
 	{:else if catalogueFailed}
 		<p class="hint">{packagesUnavailable()}</p>
 	{/if}
+
+	<LanguagePacks onchange={() => void changed()} />
 
 	{#if loading}
 		<p class="hint">{t('packs.list.loading')}</p>

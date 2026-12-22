@@ -36,6 +36,17 @@ docker compose exec qinqin qinqin seed --packs /opt/qinqin/packs,/opt/qinqin/aud
 
 Packs and study languages have their own places in Server admin (#367): **Packs** lists the installed packs under tabs by type, with **Upload a pack** below, and **Languages** lists the study languages. Uninstalling a pack or removing a language asks for your own password again in the confirm sheet. Installing a pack (uploaded, staged or fetched from the catalogue), uninstalling one, and adding or removing a language are all in the activity log (#583).
 
+### Languages on this server
+
+The top of **Packs** lists each study language the image bundles, with how much of it is installed and its size on disk ("Installed · 210.4 MiB", "2 of 9 packs installed", "Not installed"), and how many workspaces of all users study it with how many cards (numbers only, never whose). Under it, a switch per meaning language besides English that its bundled dictionaries offer ("Meanings also in German").
+
+- **Install** brings the language's bundled packs that are not installed yet (and the dictionaries of the meaning languages switched on), in the background, one language at a time; the row shows "Pack 3 of 9". Packs of several languages (the stroke data) come along. A pack already installed in its bundled version is skipped, so **Install** on a partly installed language completes it.
+- **Remove** uninstalls every installed bundled pack of that language alone, its dictionaries in other meaning languages included; a pack that also serves another language (the stroke data) stays. The confirm sheet says first how many workspaces and cards use the language, and asks for your password. **Nothing of the learners' goes**: workspaces, cards, notes and progress stay; while the language is removed its words show no meanings, sentences or levels, and installing it again brings them back.
+- Either way the server's language choice follows, so a later plain `qinqin seed` installs the languages that are installed now. Each removed pack is in the activity log as an uninstall, an install as "packs installed" with the language.
+- Only bundled languages are listed: a language whose packs are not in the image (an image built with `DATA_LANGUAGES`) does not show up, and an uploaded pack is uninstalled from the list below. The section is empty when the image bundles no dictionaries.
+
+The API behind it: `GET /api/admin/language-packs`, `POST /api/admin/language-packs/{code}` with `{"meanings": [...]}` (202; `409 seed_running` while an install runs) and `DELETE /api/admin/language-packs/{code}` with the re-authentication ([API reference](API-Reference#administration)).
+
 ### Installing a pack from the web
 
 1. Under **Pack zip** choose the zip and press **Upload**. A progress bar shows the upload, then "Uploaded, checking the pack…". The server extracts and validates it into a stage; nothing is installed yet.
