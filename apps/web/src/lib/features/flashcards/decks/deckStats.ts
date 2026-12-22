@@ -10,18 +10,13 @@ import { t } from '#lib/i18n/index.ts';
 import { CARD_KINDS, GENERAL_DECK_ID } from '#lib/studycore/types.ts';
 import { cardScore, MASTERY_THRESHOLD } from '#lib/studycore/mastery.ts';
 import { isSuspended } from '#lib/studycore/suspend.ts';
-import { soonerSchedule } from '#lib/studycore/sooner.ts';
 import { dueCounts } from '../session/dueCounts';
-import { isValidReview, scheduleFor, type Schedule } from '#lib/studycore/scheduler.ts';
+import { isValidReview, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
 import type { Deck, ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import { emptyCounts, type WordStateCounts } from '#lib/stats/wordStates.ts';
 import { wordStage } from '#lib/stages/stages.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import type { StudyClock } from '#lib/studycore/studyClock.ts';
-
-/** Reviewed card ids only; a missing id means "never reviewed". */
-export type ScheduleIndex = Map<string, Schedule | null>;
 
 /** Fewer eligible reviews than this show no retention figure. */
 export const RETENTION_MIN_REVIEWS = 10;
@@ -32,8 +27,6 @@ export const STATS_WINDOW_DAYS = 30;
 const HOUR_MS = 3_600_000;
 // A learner's day is at most 25 hours long; burying only reads today's reviews.
 const RECENT_MS = 48 * HOUR_MS;
-
-type ScheduleFn = typeof scheduleFor;
 
 export interface DeckNumbers {
 	words: number;
@@ -67,37 +60,6 @@ export interface DeckNumbersInput {
 	/** The learner's day, study clock and vacation state (one object, see decksData). */
 	ctx: StudyContext;
 	addDays: (day: string, n: number) => string;
-}
-
-/**
- * scheduleIndex replays every reviewed card once. `schedule` is injectable
- * so a test can count the replays.
- */
-export function scheduleIndex(
-	cards: readonly StudyCard[],
-	reviews: readonly ReviewEvent[],
-	w: readonly number[],
-	clock: StudyClock,
-	schedule: ScheduleFn = scheduleFor
-): ScheduleIndex {
-	const byCard = new Map<string, ReviewEvent[]>();
-	for (const review of reviews) {
-		if (!isValidReview(review)) continue;
-		const list = byCard.get(review.payload.cardId);
-		if (list === undefined) byCard.set(review.payload.cardId, [review]);
-		else list.push(review);
-	}
-	const index: ScheduleIndex = new Map();
-	// The replay depends only on the history; `now` is a stable placeholder.
-	const asOf = new Date(0);
-	for (const card of cards) {
-		const history = byCard.get(card.id);
-		if (history === undefined) continue;
-		// A word missed in a sentence dictation brings the card forward (study/sooner.json).
-		const result = soonerSchedule(card, schedule(card.id, history, asOf, w, clock), history);
-		if (result !== null) index.set(card.id, result);
-	}
-	return index;
 }
 
 interface Fact {

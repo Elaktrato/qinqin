@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { formatApproxBytes, formatBytes, isIos, isStandalone, requestPersistOnce } from './install';
+import { isIos, isStandalone, requestPersistOnce } from './install';
 import { InstallPrompt } from './installPrompt.svelte';
 
 describe('isIos', () => {
@@ -19,26 +19,6 @@ describe('isStandalone', () => {
 		expect(isStandalone({ matchMedia: () => ({ matches: false }), standalone: true })).toBe(true);
 		expect(isStandalone({ matchMedia: () => ({ matches: false }), standalone: undefined })).toBe(false);
 		expect(isStandalone({ matchMedia: undefined, standalone: undefined })).toBe(false);
-	});
-});
-
-describe('formatBytes', () => {
-	it('formats with one decimal from KB up', () => {
-		expect(formatBytes(0)).toBe('0 B');
-		expect(formatBytes(999)).toBe('999 B');
-		expect(formatBytes(1536)).toBe('1.5 KB');
-		expect(formatBytes(12.3 * 1024 * 1024)).toBe('12.3 MB');
-		expect(formatBytes(4.2 * 1024 ** 3)).toBe('4.2 GB');
-	});
-});
-
-describe('formatApproxBytes', () => {
-	it('drops the decimal of an estimate from 10 units up', () => {
-		expect(formatApproxBytes(999)).toBe('999 B');
-		expect(formatApproxBytes(7.2 * 1024 * 1024)).toBe('7.2 MB');
-		expect(formatApproxBytes(10_900_880)).toBe('10 MB');
-		expect(formatApproxBytes(142_113_600)).toBe('136 MB');
-		expect(formatApproxBytes(9.97 * 1024 * 1024)).toBe('10.0 MB');
 	});
 });
 

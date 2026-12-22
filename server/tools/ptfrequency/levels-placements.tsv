@@ -408,8 +408,6 @@ gordo	A1	adjectives
 magro	A1	adjectives
 jovem	A1	adjectives
 ótimo	A1	adjectives
-melhor	A1	adjectives
-pior	A1	adjectives
 giro	A1	adjectives
 fixe	A1	adjectives
 importante	A1	adjectives
@@ -1181,7 +1179,6 @@ concordar	A2	core verbs
 sonhar	A2	core verbs
 cada	A2	function words
 qualquer	A2	function words
-vários	A2	function words
 apenas	A2	function words
 quase	A2	function words
 bastante	A2	function words
@@ -1280,6 +1277,14 @@ documento	A2	personal details
 banho	A2	daily routine
 escovar	A2	daily routine
 direito	A2	directions
+pais	A2	family
+melhor	A2	comparing
+pior	A2	comparing
+vários	A2	quantities
+
+# B1
+grave	B1	describing situations
+empregada	B1	work
 
 # B2
 merda	B2	rude/informal
@@ -1292,6 +1297,47 @@ vós	B2	pronouns
 ma	B2	pronouns
 mo	B2	pronouns
 dólar	B2	money
+solo	B2	nature
+chama	B2	nature
+dragão	B2	general
+escalar	B2	general
+policial	B2	general
+meritíssimo	B2	law
+cachorro	B2	animals
+abaixar	B2	general
+acercar	B2	general
+aliar	B2	general
+alvejar	B2	general
+brigar	B2	general
+chance	B2	general
+detalhar	B2	general
+drogar	B2	general
+excitar	B2	general
+federal	B2	general
+feitiço	B2	general
+imbecil	B2	rude/informal
+madame	B2	general
+maldição	B2	general
+mano	B2	informal
+nave	B2	general
+parir	B2	general
+prostituta	B2	society
+quão	B2	general
+sacana	B2	rude/informal
+senador	B2	general
+sexy	B2	general
+sitiar	B2	general
+somente	B2	general
+sumir	B2	general
+vampiro	B2	general
+necessitar	B2	general
+desgraçado	B2	rude/informal
+besta	B2	rude/informal
+algemar	B2	general
+lorde	B2	general
+conde	B2	general
+curvar	B2	general
+cerebral	B2	general
 
 # Kept out of the level decks (they stay in the dictionary)
 óptimo	-	old spelling
@@ -1990,3 +2036,41 @@ jules	-	name
 hal	-	name
 serena	-	name
 la	-	clitic fragment
+# Round 4 (2026-12-22, REVIEW.md): forms, contractions, clitic phrases, rare verbs and Brazilian-led cards
+finar	-	keep-out
+policiar	-	keep-out
+puto	-	keep-out
+áfrico	-	keep-out
+mate	-	keep-out
+noutra	-	keep-out
+sós	-	keep-out
+ripar	-	keep-out
+amo-te	-	keep-out
+chamo-me	-	keep-out
+curtir	-	keep-out
+danar	-	keep-out
+daquelas	-	keep-out
+daqueles	-	keep-out
+dessas	-	keep-out
+desses	-	keep-out
+destas	-	keep-out
+destes	-	keep-out
+duma	-	keep-out
+feito	-	keep-out
+garota	-	keep-out
+garoto	-	keep-out
+gira	-	keep-out
+irar	-	keep-out
+mama	-	keep-out
+minar	-	keep-out
+papar	-	keep-out
+quantos	-	keep-out
+santa	-	keep-out
+sarar	-	keep-out
+super	-	keep-out
+surpreendido	-	keep-out
+vário	-	keep-out
+# Round 5 (2026-12-22, REVIEW.md): cards that lead with a wrong first meaning
+adivinha	-	keep-out
+tecido	-	keep-out
+travar	-	keep-out

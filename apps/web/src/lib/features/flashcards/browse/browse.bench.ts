@@ -8,7 +8,7 @@ import { describe, test } from 'vitest';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';
 import { IDENTITY_CLOCK } from '#lib/studycore/studyClock.ts';
 import { bigEnv, bigWorkspace } from '#lib/testing/bigWorkspace.ts';
-import { scheduleIndex } from '../decks/deckStats';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { buildRows, cardFacts } from './browseRows';
 import { filterRows, parseQuery } from './query';
 

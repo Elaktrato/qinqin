@@ -5,7 +5,7 @@
 
 # Web: the SvelteKit SPA. adapter-static emits build/index.html plus hashed
 # assets; the Go builder embeds that directory into the binary.
-FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e AS web
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS web
 WORKDIR /src/apps/web
 COPY apps/web/package.json apps/web/package-lock.json ./
 RUN npm ci
@@ -25,7 +25,7 @@ RUN QINQIN_COMMIT="${COMMIT}" npm run build
 
 # Builder: Go >= 1.27.5 is required (server/go.mod). Pure Go, no CGO,
 # so the binary is static.
-FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS build
+FROM golang:1.27-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS build
 WORKDIR /src
 COPY server/go.mod server/go.sum ./
 RUN go mod download
@@ -64,7 +64,7 @@ RUN GOBIN=/tmp/tools go install "github.com/google/go-licenses/v2@${GO_LICENSES_
 # only those languages' packs, and the image then installs exactly those at its first start (QINQIN_DATA_LANGUAGES
 # and QINQIN_DATA_MEANINGS below), without asking the first administrator. Empty (the default): every pack, and the
 # first administrator picks the languages in Setup.
-FROM golang:1.27-alpine3.25@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d AS data
+FROM golang:1.27-alpine3.25@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS data
 ARG DATA_LANGUAGES=
 ARG DATA_MEANINGS=
 WORKDIR /src/server
@@ -79,7 +79,7 @@ RUN go run ./tools/datapacks fetch --root /src --packs /out/packs --languages "$
 # and built here rather than committed (see docs/sources.md, "Audio").
 # --build-arg WITH_AUDIO=0 skips the download; /out then stays empty, so the
 # runtime stage always has an /opt/qinqin/audio root for `qinqin seed`.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS audio
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS audio
 ARG WITH_AUDIO=1
 # Optional overrides of the pins in scripts/fetch-audio-kanjialive.sh (empty =
 # the script's own value); a new upstream snapshot needs them, or a mirror.
@@ -102,7 +102,7 @@ RUN mkdir -p /out && if [ "$WITH_AUDIO" = "1" ]; then sh /src/scripts/fetch-audi
 # are kept. They are shipped as separate packs next to the binary, never compiled
 # into it or into the web build (docs/sources.md, "Pictures"). --build-arg
 # WITH_IMAGES=0 skips the download; /out then stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS images
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS images
 ARG WITH_IMAGES=1
 RUN apk add --no-cache unzip nodejs ca-certificates
 COPY scripts/images-lib.mjs scripts/images-io.mjs scripts/prepare-images-pack.mjs /src/scripts/
@@ -117,7 +117,7 @@ RUN mkdir -p /out && if [ "$WITH_IMAGES" = "1" ]; then \
 # is shipped as a separate data pack next to the binary, never compiled into it or into
 # the web build (docs/sources.md, "Stroke-order data"). --build-arg WITH_KANJIVG=0 skips
 # the download; /out then stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS kanjivg
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS kanjivg
 ARG WITH_KANJIVG=1
 RUN apk add --no-cache bash git nodejs ca-certificates
 COPY scripts/fetch-kanjivg-strokes.sh scripts/prepare-kanjivg-strokes.mjs /src/scripts/
@@ -128,7 +128,7 @@ RUN mkdir -p /out && if [ "$WITH_KANJIVG" = "1" ]; then bash /src/scripts/fetch-
 # fetches it (3.0 MB, Apache-2.0) from tessdata at the tag Alpine builds its
 # other models from, pinned by commit and SHA-256 (scripts/fetch-tessdata-vert.sh).
 # It follows WITH_OCR: with WITH_OCR=0 nothing is downloaded and /out stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS tessdata
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS tessdata
 ARG WITH_OCR=1
 RUN apk add --no-cache curl ca-certificates
 COPY scripts/fetch-tessdata-vert.sh /src/scripts/
@@ -144,7 +144,7 @@ RUN mkdir -p /out && if [ "$WITH_OCR" = "1" ]; then sh /src/scripts/fetch-tessda
 # speech-engine/licences/alpine, utf8_range's MIT text among them; abseil-cpp's is the Apache-2.0 text; the notices of
 # the code protobuf bundles also come from Alpine's own `protoc --notices`). --build-arg WITH_SPEECH=0 skips the build; /out then
 # stays empty.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS speech
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS speech
 ARG WITH_SPEECH=1
 WORKDIR /src/speech-engine
 COPY speech-engine/ ./
@@ -162,7 +162,7 @@ RUN mkdir -p /out && if [ "$WITH_SPEECH" = "1" ]; then \
     fi
 
 # Runtime: alpine, not scratch — the compose healthcheck needs busybox wget.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 # The runtime takes the Alpine security fixes released since the pinned base digest was built (#327); the
 # digest itself moves through Dependabot.
 RUN apk upgrade --no-cache

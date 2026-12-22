@@ -62,7 +62,7 @@ test('the AI voice is off by default; switched on it plays a sample from the lea
 	await page.getByRole('button', { name: 'Listen' }).click();
 	await expect.poll(async () => (await usage(learner)).clips).toBe(1);
 	await expect(
-		page.getByText(/^AI audio stored on this server for your account: [\d.]+ MB of 200 MB$/)
+		page.getByText(/^AI audio stored on this server for your account: [\d.]+ (B|kB|MB) of 200 MB$/)
 	).toBeVisible();
 	await expect(page.getByRole('button', { name: 'Listen' })).toBeEnabled();
 	await page.getByRole('button', { name: 'Listen' }).click();

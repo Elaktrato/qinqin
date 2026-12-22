@@ -4,7 +4,7 @@
 
 import type { Session } from '#lib/context/session.svelte.ts';
 import type { StoryWord } from '#lib/api/story.ts';
-import { scheduleIndex } from '#lib/features/flashcards/decks/deckStats.ts';
+import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import { loadStudyHistory } from '#lib/studycore/data.ts';
 import { DEFAULT_W } from '#lib/studycore/fsrsParams.ts';

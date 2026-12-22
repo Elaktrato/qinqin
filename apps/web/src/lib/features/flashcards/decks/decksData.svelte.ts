@@ -19,7 +19,7 @@ import type { LeechPolicy } from '#lib/studycore/leech.ts';
 import { addDays } from '#lib/time/studyDay.ts';
 import { contextForData } from '#lib/studycore/currentContext.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
-import { scheduleIndex, type ScheduleIndex } from './deckStats';
+import { scheduleIndex, type ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import { heldValue, holdValue } from '#lib/widgets/widgetLoad.svelte.ts';
 
 export interface DecksSnapshot {

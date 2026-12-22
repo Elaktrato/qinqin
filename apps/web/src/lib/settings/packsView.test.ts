@@ -187,10 +187,10 @@ describe('replaceLines', () => {
 
 describe('progressText', () => {
 	it('shows megabytes and a percentage', () => {
-		expect(progressText({ loaded: 3355443, total: 11114906 })).toBe('3.2 of 10.6 MB (30 %)');
+		expect(progressText({ loaded: 3355443, total: 11114906 })).toBe('3.4 MB of 11 MB (30 %)');
 	});
-	it('uses kilobytes for small files and copes with an unknown total', () => {
-		expect(progressText({ loaded: 2048, total: 10240 })).toBe('2.0 of 10.0 KB (20 %)');
+	it('uses kilobytes for small files (decimal units, formatBytes) and copes with an unknown total', () => {
+		expect(progressText({ loaded: 2048, total: 10240 })).toBe('2 kB of 10 kB (20 %)');
 		expect(progressText({ loaded: 0, total: 0 })).toBe('0 bytes');
 	});
 });
@@ -252,7 +252,7 @@ function row(over: Partial<CatalogueRow> & { id: string; packId: string }): Cata
 		revision: 3,
 		contentHash: `sha256:${'a'.repeat(64)}`,
 		sha256: 'b'.repeat(64),
-		bytes: 24117248,
+		bytes: 23_000_000,
 		url: `/api/packages/${over.id}/3`,
 		state: 'ready',
 		builtAt: '2026-11-16T10:00:00Z',
@@ -305,7 +305,7 @@ describe('packagesOf', () => {
 describe('packageLine', () => {
 	it('shows revision, size in MB and state of a ready package', () => {
 		expect(packageLine(row({ id: 'lexicon.zh', packId: 'cedict' }))).toEqual({
-			text: 'lexicon.zh: revision 3, 23.0 MB, ready',
+			text: 'lexicon.zh: revision 3, 23 MB, ready',
 			error: null
 		});
 	});
@@ -320,7 +320,7 @@ describe('packageLine', () => {
 	});
 	it('carries the administrator error text, also on a ready row of an older revision', () => {
 		expect(packageLine(row({ id: 'lexicon.zh', packId: 'c', error: 'disk full' }))).toEqual({
-			text: 'lexicon.zh: revision 3, 23.0 MB, ready',
+			text: 'lexicon.zh: revision 3, 23 MB, ready',
 			error: 'disk full'
 		});
 	});

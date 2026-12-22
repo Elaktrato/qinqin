@@ -6,7 +6,7 @@
 	// modal, which starts the session. Phone first: every group wraps; no romanised text is shown.
 	import { t } from '#lib/i18n/index.ts';
 	import { Button, Field, InlineChoice, SwitchRow } from '#lib/ui/index.ts';
-	import { scheduleIndex } from '../decks/deckStats';
+	import { scheduleIndex } from '#lib/studycore/scheduler.ts';
 	import {
 		DEFAULT_PRACTICE_SIZE,
 		MAX_PRACTICE_DAYS,

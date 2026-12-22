@@ -182,6 +182,11 @@ func (s Service) Parts(ctx context.Context, l Lang, runes []rune, start, end int
 	if whole := ofLength(at[0], n); len(whole) > 0 {
 		return []Part{{Start: start, End: end, Results: shifted(whole, start)}}, nil
 	}
+	// A word of a text written before the spelling reforms (Portuguese,
+	// #752: pharmacia, theatro, elle, acção) by the spelling it stands for.
+	if older, err := s.olderParts(ctx, l, runes, start, end, kinds); older != nil || err != nil {
+		return older, err
+	}
 	// A language whose profile reads no compounds (Portuguese, #735) keeps
 	// an unmatched word unmatched.
 	if n > MaxCoverRunes || !lang.ProfileOf(l.Code).Compounds {

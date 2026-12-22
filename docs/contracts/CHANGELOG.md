@@ -5,7 +5,7 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
-## German separable verbs: the clause in a lookup (contract 256)
+## German separable verbs: the clause in a lookup (contract 257)
 
 - **`separableParticles`** (`languages/profiles.json`): the particles a separable verb of the language leaves at the
   end of a main clause; German's list, empty for every other language.
@@ -13,6 +13,19 @@ logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md
   points, `LOOKUP_CLAUSE`; a longer clause sends the word), and the server's text limit is 200 code points (was 64).
   When the clause ends in a particle, the answer starts with the verb written with it, reason `separable verb`
   (`lemma/README.md`, "Separable verbs").
+
+## Portuguese in the Reader, translation exercises and stories (contract 256)
+
+- **`languages/profiles.json`: `pt` `wordCounts` and `translation` are true** (#752): the Reader reads Portuguese whole
+  words through the form index (`pt-forms`) and the clitic rules (`pt-lemma`): word counts, word states, the Words tab,
+  the Library and the upload language; the translation exercises are offered.
+- **Lookups of older Portuguese spellings** (`lemma/README.md`, "Older Portuguese spellings"): a word no entry matches
+  whole is looked up by the spellings it stands for in a text from before the reforms (ph, th, rh, y, doubled
+  consonants, the silent c and p of 1990, accents by the search key); its results span the word as written and their
+  `reasons` start with `older spelling` (or `other accents` when only the word's own accents differ).
+- **Reflexive senses first**: a verb read with the pronoun se joined to it (chama-se) lists, per dictionary, the senses
+  labelled reflexive or pronominal first.
+- The AI prompts name Portuguese "European Portuguese"; the suggested feeds may be Portuguese (RTP Notícias).
 
 ## Portuguese grammar drills: noun gender, plurals and verb forms (contract 255)
 

@@ -5,7 +5,7 @@ import { dayCountsCached } from '#lib/studycore/limits.ts';
 import { leftToday } from '../session/dueCounts';
 import { limitsOf } from '#lib/studycore/scheduler.ts';
 import type { DeckSettings } from '#lib/studycore/deckSettings.ts';
-import type { ScheduleIndex } from './deckStats';
+import type { ScheduleIndex } from '#lib/studycore/scheduler.ts';
 import type { StudyContext } from '#lib/studycore/studyContext.ts';
 import type { ReviewEvent, StudyCard, StudyCardKind } from '#lib/studycore/types.ts';
 import type { LimitsLeftToday } from './DeckLimitsSlot';

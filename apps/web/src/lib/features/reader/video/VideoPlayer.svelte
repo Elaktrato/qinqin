@@ -29,7 +29,7 @@
 	import { apiErrorMessage } from '../errors';
 	import PopupStackView from '../PopupStackView.svelte';
 	import { displayPatch, parseDisplay, type ReadingsMode } from '../displaySettings';
-	import { loadKnownIndex } from '../knownIndexLoad';
+	import { loadKnownIndex } from '#lib/studycore/knownHistory.ts';
 	import { formatPosition } from '../position';
 	import { PositionSaver } from '../positionSaver';
 	import { browserStorage, loadPrefs } from '../prefs';

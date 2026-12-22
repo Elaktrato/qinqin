@@ -312,7 +312,7 @@
 	"settings.audio.ai.speedValue": "{speed}×",
 	"settings.audio.ai.storage": "Jeder Clip wird einmal erzeugt und für dich auf diesem Server gespeichert, insgesamt bis zu 200 MB; ist das voll, werden die am längsten nicht abgespielten Clips zuerst entfernt. KI-Audio ist nicht Teil von Serversicherungen oder Exporten und wird mit deinem Konto gelöscht.",
 	"settings.audio.ai.title": "KI-Stimme",
-	"settings.audio.ai.usage": "KI-Audio für dein Konto auf diesem Server: {used} MB von {cap} MB",
+	"settings.audio.ai.usage": "KI-Audio für dein Konto auf diesem Server: {used} von {cap}",
 	"settings.audio.ai.voice": "Stimme",
 	"settings.audio.autoplay": "Audio beim Aufdecken abspielen",
 	"settings.audio.deviceVoice": "Gerätestimme nutzen, wenn es keine Aufnahme gibt",
