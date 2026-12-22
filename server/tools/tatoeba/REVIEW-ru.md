@@ -87,6 +87,15 @@ of the same kind, so the rules gain `preferLemmas` (`rules.json`): a form of sev
 sentence. The adjudicator decided the other 10 flagged lines: 9 skips (violent or suicide content, and Чьим сыном является
 Том?, stilted for kinship) and one kept (господина Пети: Petit, an indeclinable surname).
 
+## Round 5 (2026-12-22): after `preferLemmas`
+
+Run 51076293480 shows no sentence under том or настоя́щее any more. It brought 29 sentences no round had read: the
+next ones under уби́ть and поко́нчить, and two words that joined the sample (нау́ка, пережива́ть). Both teachers read
+them all; the adjudicator decided the 9 they flagged: 8 skips (four about suicide, Терпение - мать наук, which is no
+Russian saying, доктор наук as "doctor", and Не переживай as "Don't work yourself into a tizzy") and Я убью Тома! kept
+as an everyday exclamation. Most Tatoeba sentences with поко́нчить are about suicide, so each skip brings the next one
+into its five; a later round reads what the final build shows there.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the
