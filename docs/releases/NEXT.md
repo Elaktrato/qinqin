@@ -106,6 +106,13 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   (*scâner* its Brazilian spelling), and Portugal's everyday sense comes first for *bicha* (queue), *pica* (kick,
   buzz), *fação* (faction) and *manifestação* (demonstration). Brazilian slurs and vulgar senses (*boiola*, *buceta*,
   *perereca*, *picudo*, *esporro*) are labelled and come last.
+- **Portuguese lookups no longer name rare verbs for common words.** The Portuguese form index stops leading common
+  words to rare verbs that share their spelling (*aquela* to *aquelar*, *quarto* and *quarta* to *quartar*, *humana*
+  to *humanar*, *começo* to *comedir*) and drops the made-up forms of obsolete verb spellings (*far*: *fada*, *fado*),
+  so the Reader and lookups show the word you are reading. Real verb forms stay (*nada* still finds *nadar*). The
+  dictionary labels *bica* (Lisbon), *garoto* (Portugal's small coffee with milk), *propina* (tuition in Portugal,
+  a bribe in Brazil), *baixa* (sick leave), *mano* (brother) and the insults of *cabra* and Brazilian *rapariga*
+  (vulgar, never first), in English and German.
 - **Russian groundwork (#709).** A Russian workspace shows the letter Я instead of a flag. Search in Russian ignores
   stress marks and takes е for ё (`еще` finds ещё, `молоко́` finds молоко), on the server and in the offline
   dictionary, and typed answers on cards do the same: stress is never typed, е is right for ё, and the card shows the
