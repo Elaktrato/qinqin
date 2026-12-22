@@ -400,7 +400,7 @@ Wiktionary (Wiktionary contributors) and OpenMoji, as each file's `attribution` 
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
-- **German** (2026-12-22): the 4,974 words of ≈ A1–B2 of `de-levels` (used only to choose the words), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+- **German** (2026-12-22): the 5,017 words of ≈ A1–B2 of `de-levels` (used only to choose the words), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
   German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
   differently). The agents read the packs' Croatian meanings (for ≈ B2 also the English ones of
   `enwiktionary-de-en`); the batches keep only the words and the answers.

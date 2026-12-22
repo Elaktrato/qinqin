@@ -157,7 +157,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   about 91,000 German words their English meanings, with the article and plural of nouns, so German no longer needs
   Croatian. Inflected forms (ging, wurde, mir) say what they are a form of and what that word means. The order of
   meanings was reviewed by agents acting as native-speaker teachers, not yet by a person.
-- **Topics for ≈ B2 German words.** The 2,030 ≈ B2 words of the German levels now have topics too (4,974 German words
+- **Topics for ≈ B2 German words.** The 2,030 ≈ B2 words of the German levels now have topics too (5,017 German words
   in all), so the German course can fill its ≈ B2 units by theme. Labelled and reviewed by
   agents acting as teachers of German, not yet by a person.
 - **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
