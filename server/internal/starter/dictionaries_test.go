@@ -30,7 +30,8 @@ var repoRoot = filepath.Join("..", "..", "..")
 // TestShippedSetsResolveInTheCommittedDictionaries resolves every shipped set against the dictionaries the repository
 // ships (plugins/data/cedict and plugins/data/jmdict), imported with the real importer but cut down to the entries
 // that carry one of the set's forms or readings (every entry the resolver could choose between), and the Russian set
-// against its cut of ru-words and the two OpenRussian meaning packs (testdata/ru, rufixture_test.go). Every word must
+// against its cut of ru-words and the two OpenRussian meaning packs (testdata/ru, rufixture_test.go), the Portuguese
+// set against its cut of pt-words and the two Wiktionary meaning packs (testdata/pt, ptfixture_test.go). Every word must
 // resolve, to its own entry (its key's, when it names one), carrying the word's form (or kana) and its reading when
 // the set names one, and the picture
 // the server would serve for that entry (the best row of the committed images mappings for its targets,
@@ -73,9 +74,15 @@ func TestShippedSetsResolveInTheCommittedDictionaries(t *testing.T) {
 			t.Fatalf("%s: %v", src.dir, err)
 		}
 	}
-	if words["ru"] != nil {
-		for _, src := range ruFixturePacks {
-			p, err := pack.LoadPack(filepath.Join(ruFixture, src.dir))
+	for _, fx := range []struct {
+		language, dir string
+		packs     []struct{ dir, file string }
+	}{{"ru", ruFixture, ruFixturePacks}, {"pt", ptFixture, ptFixturePacks}} {
+		if words[fx.language] == nil {
+			continue
+		}
+		for _, src := range fx.packs {
+			p, err := pack.LoadPack(filepath.Join(fx.dir, src.dir))
 			if err != nil {
 				t.Fatal(err)
 			}

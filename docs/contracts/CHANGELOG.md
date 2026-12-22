@@ -5,6 +5,16 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## Portuguese Starter mode: the noun with its article (contract 251)
+
+- **Starter stages for Portuguese** (`starter/stages.json`, #748): the profile `pt` with Russian's thresholds `[0, 2, 4]`
+  and stages (the picture and the word, then the word with the picture as a hint, then the normal card). Its reading
+  is the word with its definite article from the entry's `grammar` attr (`ptArticles`: o and a by gender, os and as for
+  a plural-only noun; a noun of common gender or with no gender, and every other word, stay bare); IPA is never on a
+  front. `starterProfile` gives `pt` for a Portuguese workspace, so the Starter offer, the Settings section and the
+  Starter deck `d-starter-pt` appear there. Three Portuguese histories.
+- `GET /api/starter-sets` lists the new set `starter-pt` (152 words named by `pt-words` key); its answers are unchanged.
+
 ## Explicit words per gloss language and per dictionary (contract 250)
 
 - **`senses/display.json` version 3** (#799): `explicitWords` is an object by gloss language (`en`, `de`), each with

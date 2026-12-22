@@ -1,0 +1,11 @@
+{
+  "id": "enwiktionary-pt-en",
+  "name": "Wiktionary Portuguese–English",
+  "version": "kaikki-2026-12-22+qinqin@f686923a1",
+  "type": "dictionary",
+  "language": "pt",
+  "license": "CC BY-SA 4.0",
+  "attribution": "English Wiktionary contributors (https://en.wiktionary.org), via kaikki.org's wiktextract extract (https://kaikki.org)",
+  "notice": "The English meanings of Portuguese words from [English Wiktionary](https://en.wiktionary.org) via [kaikki.org](https://kaikki.org), shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). They attach to the words of pt-words (install it first); the words' IPA, gender and tables come from there. Meanings used in Portugal come first, Brazilian ones last with a label; qinqin wrote the one-line meanings of other spellings (\"Brazilian spelling of …\"). Words English Wiktionary has no Portuguese entry for take their meanings from the English word's translations: the English words whose translation table lists them. Nothing else was rewritten.",
+  "format": "glosses-json"
+}
