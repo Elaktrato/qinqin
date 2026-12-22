@@ -39,6 +39,9 @@ var bundledCourseList = []bundledCourse{
 	// German, explained in Croatian: titles, notes and translations in English and Croatian.
 	{id: "de-course", language: "de", grammarPack: "de-grammar-hr", wordScheme: "de-levels", written: []string{"a1", "a2"},
 		languages: []string{"en", "hr"}, latin: true},
+	// European Portuguese (#749): as Russian, in Latin letters; the start section opens pt-grammar's sounds lessons.
+	{id: "pt-course", language: "pt", grammarPack: "pt-grammar", wordScheme: "pt-levels", written: []string{"a1", "a2"},
+		languages: []string{"en", "de"}, latin: true},
 }
 
 // TestBundledCourses checks the shipped course packs without a database: each loads and passes the import check, is

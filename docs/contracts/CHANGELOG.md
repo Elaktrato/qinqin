@@ -5,6 +5,11 @@ follow (a removed route form, a new or retired fixture, a changed answer); typo 
 logged. Earlier changes: the error catalogue's own changelog in [`auth/README.md`](auth/README.md#changelog)
 (#168).
 
+## European Portuguese course (contract 258)
+
+- **A bundled `pt-course`** (#749): the course list (`GET /api/courses`) can now hold a Portuguese course, with a start
+  section whose units open `pt-grammar`'s sounds lessons and level sections filled from `pt-levels`. The course format
+  and the answers are unchanged; a client shows it as any other course.
 ## Typed answers read pt-frequency (contract 257)
 
 - **`GET /api/lemma-forms/others` reads `pt-frequency`** (#812, `cards/typed-answers.json`): the pack now counts a form
