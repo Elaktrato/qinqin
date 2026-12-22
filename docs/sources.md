@@ -615,7 +615,10 @@ HanDeDict export of 2026-12-17).**
   in its summary). The tool reads the licence from the file's header and refuses
   anything but a Creative Commons BY-SA licence; it normalises white space and line ends to what the cedict importer
   reads and leaves out, and counts, the lines that importer would reject. The version is the date in the file header,
-  else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict.
+  else the download date. `LICENSE` names the licence and links its text; `ATTRIBUTION.md` credits HanDeDict. Glosses
+  that leave a vulgar word unmarked get HanDeDict's own label "(vulg)" from `server/tools/glosspacks/handedict-labels.tsv`
+  (#799, six glosses; a line that finds no gloss is listed in `REPORT.md`). Since 2026-12-22 the pack is rebuilt from
+  the 2026-12-17 export with those labels.
 
 ## German for Croatian speakers
 
