@@ -103,6 +103,12 @@ Run 51081306332 brought 8 unread sentences: four more about suicide under пок
 normal question); the adjudicator kept Английский - язык науки. with "eine Sprache der Wissenschaft" (Russian has no
 article to say which). 5 skip lines added, and поко́нчить joins `skipWords`, so its sentences no longer refill its five.
 
+## Round 7 (2026-12-22): the sample's last word
+
+Run 51083833012 brought 7 unread sentences, all at the end of the sample (Что такое наука?, and сыр, which became its
+1,500th word). The adjudicator left out the German translations Iß Käse! and Eßt den Käse! (spelling from before 1996)
+and kept the rest. The sentences that come in after a round sit at the sample's end; the next data refresh reads them.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the
