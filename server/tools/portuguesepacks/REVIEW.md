@@ -401,3 +401,33 @@ labelled, never first; common slang is a normal meaning. Result: `gloss-override
   bicha adjective's "often derogatory" (which cancels the mark) becomes "usually derogatory"; mouro's north–south
   banter becomes "teasing, sometimes derogatory"; one gozar warning, on "to enjoy oneself". Left out: negada "(often
   derogatory)", not certain enough of current Brazilian usage (a second look later).
+
+## Starter meanings and the fill fix (2026-12-22)
+
+The Portuguese Starter review (P15 round 1, #748) found core words with no German meaning (mesa, filha, pé, família,
+cão …) and wrong first meanings (médico "consulting room", carro "cart", chá "tea plant"). Causes and fixes, checked
+on a local build of the extracts of 2026-12-22 against develop (tests `starter_test.go`, red first):
+
+- **The fill's D16 drop was too wide.** A table line that names a German word with several senses and no short sense
+  gloss was dropped (5,493 lines: Tisch for mesa, Tochter for filha, Fuß for pé). A line that names, by its sense
+  index, the first sense of a German word with one entry now gives the bare word, which a reader takes in its main
+  sense; a German word with two entries (Kontakt, Rock, Kiefer) keeps D16's protection unless a check word names it
+  (saia: Rock). Drops 5,493 → 2,156.
+- **Portuguese homographs took no fill** ("two entries"; metro, cão, irmã, jornal, mala, cavalo, bola). German
+  Wiktionary's table names the English words of each sense; the homograph whose English meanings name one of them is
+  meant (U-Bahn: subway, so metro|noun|2). 564 lines; "two entries" 517 → 257. The same moves a German Wiktionary page
+  joined to the first homograph for lack of IPA (meia "die Socke" from the old unit to meia|noun|2 "sock"; 2 pages).
+- **English main meanings were lost.** wiktextract writes only the sub-senses of a sense that has them, the parent's
+  gloss first in their glosses; the build read the last gloss, so médico lost "doctor, physician", casa "house", comer
+  "to eat". The parent now comes first as its own meaning (297 senses; a proper name's list headings and pointers
+  left out).
+- **gloss-overrides.tsv adds and removes**: `+` (first), `+last` and `-`, so the Starter list's fixes are lines of the
+  file: meanings moved (carro, chá, lua, rato, beber, amarelo labelled offensive), added where no table names the word
+  (Kopf, Gesicht, Saft, Haltestelle, Toilette, Frühstück, rosa, weiß, Erdbeere, Gabel, Orange), words for
+  definitions (Katze, Fisch, Winter, Lehrer, the numbers), one article style. The check words the fill now releases
+  drop their coarse or obsolete German words (boca, arame, notícia, ver).
+
+Result (local build): German meanings for 68.5 % of the 5,000 most frequent words (55.5 % before); every one of the
+152 Starter words has a correct first meaning in both packs. **The teacher round on these changes is still to come**
+(pt-teacher-1, pt-teacher-2, de-1, de-2 on the Starter rows and on every German meaning that changed among the 5,000
+most frequent words; then the adjudicator).
