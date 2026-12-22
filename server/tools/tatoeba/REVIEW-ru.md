@@ -48,6 +48,67 @@ answer are in `testdata/russian/review/`, the skip list `apply` wrote is `testda
   catches them word by word; if the first real round finds many, a rule that leaves the possessive readings unfiled is a
   follow-up (it is not made now: the rule would also drop good examples of the pronouns' genitive and accusative).
 
+## Round 1 (2026-12-22): the first real build
+
+`review-ru.tsv` of run 51054792157: 12,730 lines (every sentence shown for the 1,500 most frequent words). The two
+teachers each read every line, in twelve batches, run as agents because `claude -p` is not signed in on the cloud
+sandbox (the same task text as `scripts/ru-sentence-review.mjs`). The adjudicator decided the 840 lines either flagged.
+115 were kept, and 732 skips were decided: 260 Russian sentences (unnatural, bookish, truncated or unsuitable), 157 English
+and 169 German translations, and 146 sentences filed under the wrong word. Most of the wrong-word skips sit under rare
+nouns that share a form with a common verb or adjective (той, ра́да, нача́л, смог, победи́т, настоя́щее, но́вое). They are
+skipped line by line; a filing rule for them is a possible follow-up. After the lines `skip-ru.tsv` already had are
+taken out, 718 lines were added. The next run's `report-ru.txt` shows which lines matched.
+
+## Round 2 (2026-12-22): the sentences that came in after round 1
+
+Run 51063307112 brought 725 sentences into `review-ru.tsv` in place of those round 1 skipped. Both teachers read them
+all. Most of their skips were sentences filed under the wrong word, and nearly all of those sat under 13 entries. The
+cause is that a form spelled like an entry's headword is filed under that entry (смог the noun "smog", not the verb
+смочь), so every skipped sentence was replaced by another of the same kind. The rules' `skipWords` now has 12 of
+them (смог, нача́л, наде́л, победи́т, той, ра́да; но́вое, ма́ленькая, люби́мая; and the export's inflected forms
+и́мени, прие́хали, се́мью). The test fixture's том "volume" keeps its sentences, so том got 10 skip lines (sentences
+about the name Том, which both teachers marked). The adjudicator decided the other 77 flagged lines: 17 kept, 60 skip
+lines added.
+
+## Round 3 (2026-12-22): the sentences after round 2 and the part-of-speech corrections
+
+Run 51070054817 (with the part-of-speech corrections of #842) had 116 sentences in `review-ru.tsv` that no earlier
+round had read. Both teachers read them all and flagged 36; the adjudicator decided all 36 as skips (14 for the
+Russian, among them three violent ones one teacher kept, 19 filed under the wrong word, such as настоящий under
+настоя́щее "the present", 1 English and 2 German translations). 36 skip lines added, marked `(round 3)`.
+
+## Round 4 (2026-12-22): том and настоящее, and the last new sentences
+
+Run 51073264597 brought 33 sentences no round had read. 20 sat under том and настоя́щее, and every sentence shown
+under those two nouns was another word: в том, о том (the case of тот) and настоящее имя (the adjective настоящий).
+They are forms of both lemmas, and the lemma spelled like the word won the tie. Skip lines only brought the next five
+of the same kind, so the rules gain `preferLemmas` (`rules.json`): a form of several lemmas goes to the one named
+(том → тот, настоящее → настоящий). A form with one reading is filed as before, so the fixture's том "volume" keeps its
+sentence. The adjudicator decided the other 10 flagged lines: 9 skips (violent or suicide content, and Чьим сыном является
+Том?, stilted for kinship) and one kept (господина Пети: Petit, an indeclinable surname).
+
+## Round 5 (2026-12-22): after `preferLemmas`
+
+Run 51076293480 shows no sentence under том or настоя́щее any more. It brought 29 sentences no round had read: the
+next ones under уби́ть and поко́нчить, and two words that joined the sample (нау́ка, пережива́ть). Both teachers read
+them all; the adjudicator decided the 9 they flagged: 8 skips (four about suicide, Терпение - мать наук, which is no
+Russian saying, доктор наук as "doctor", and Не переживай as "Don't work yourself into a tizzy") and Я убью Тома! kept
+as an everyday exclamation. Most Tatoeba sentences with поко́нчить are about suicide, so each skip brings the next one
+into its five.
+
+## Round 6 (2026-12-22): the last new sentences
+
+Run 51081306332 brought 8 unread sentences: four more about suicide under поко́нчить, and four under нау́ка and
+пережива́ть. Both teachers skipped the four поко́нчить ones and Что есть наука? (bookish; Что такое наука? is the
+normal question); the adjudicator kept Английский - язык науки. with "eine Sprache der Wissenschaft" (Russian has no
+article to say which). 5 skip lines added, and поко́нчить joins `skipWords`, so its sentences no longer refill its five.
+
+## Round 7 (2026-12-22): the sample's last word
+
+Run 51083833012 brought 7 unread sentences, all at the end of the sample (Что такое наука?, and сыр, which became its
+1,500th word). The adjudicator left out the German translations Iß Käse! and Eßt den Käse! (spelling from before 1996)
+and kept the rest. The sentences that come in after a round sit at the sample's end; the next data refresh reads them.
+
 ## Running the real review (after the first `russian-packs` run)
 
 1. **Get the sample.** From the run's `russian-packs-report` artifact (`review-ru.tsv`), or from the job log, where the

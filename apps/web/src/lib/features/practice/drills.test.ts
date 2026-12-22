@@ -70,8 +70,9 @@ describe('the drill registry', () => {
 		expect(availableDrillIds('fr', null)).toEqual([]);
 	});
 
-	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), and German none of them', () => {
+	it('offers Russian its gender, aspect-pair and case-ending drills by its profile (#722), translation (#728), and German none of them', () => {
 		expect(availableDrillIds('ru', null)).toEqual([
+			'translation',
 			'sentence-dictation',
 			'genders',
 			'aspect-pairs',

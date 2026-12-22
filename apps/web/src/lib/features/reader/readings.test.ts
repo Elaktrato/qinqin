@@ -138,6 +138,76 @@ describe('ReadingsController as the one match source', () => {
 		expect(c.matches.get(0)?.length).toBe(1);
 	});
 
+	it('Russian and German: word states and coverage from whole words (#728); German has no readings to draw', async () => {
+		const ruMatch: SegmentMatch = {
+			surface: 'книгами',
+			start: 0,
+			end: 7,
+			lemma: 'книга',
+			reason: 'instrumental plural',
+			entries: [{ id: 7, kind: 'word' }],
+			reading: { type: 'stress', value: 'кни́гами' }
+		};
+		const ru = new ReadingsController(vi.fn(async () => [ruMatch]));
+		const d = display({ readings: 'always', highlightWords: true });
+		await ru.run({
+			key: 'r',
+			lang: 'ru',
+			runs: [[{ text: 'книгами' }]],
+			start: 0,
+			display: d,
+			index: EMPTY_KNOWN_INDEX,
+			want: both
+		});
+		expect(ru.words.get(0)).toEqual([{ start: 0, end: 7, state: 'new' }]);
+		expect(ru.matches.get(0)?.length).toBe(1);
+		expect(ru.pieces.get(0)?.some((p) => p.source === 'stress')).toBe(true);
+
+		const deMatch: SegmentMatch = { ...ruMatch, surface: 'Kindern', lemma: 'Kind', reason: '', reading: undefined };
+		const deSegment = vi.fn(async () => [deMatch]);
+		const de = new ReadingsController(deSegment);
+		await de.run({
+			key: 'd',
+			lang: 'de',
+			runs: [[{ text: 'Kindern' }]],
+			start: 0,
+			display: d,
+			index: EMPTY_KNOWN_INDEX,
+			want: wordsOnly
+		});
+		expect(deSegment).toHaveBeenCalled();
+		expect(de.words.get(0)).toEqual([{ start: 0, end: 7, state: 'new' }]);
+
+		// Readings alone in German: nothing to draw, no request.
+		const deReadings = vi.fn(async () => [deMatch]);
+		const de2 = new ReadingsController(deReadings);
+		await de2.run({
+			key: 'd',
+			lang: 'de',
+			runs: [[{ text: 'Kindern' }]],
+			start: 0,
+			display: d,
+			index: EMPTY_KNOWN_INDEX,
+			want: { readings: true, words: false }
+		});
+		expect(deReadings).not.toHaveBeenCalled();
+	});
+
+	it('a language whose words the Reader does not read (Spanish): no word states', async () => {
+		const segment = vi.fn(async () => []);
+		const c = new ReadingsController(segment);
+		await c.run({
+			key: 'e',
+			lang: 'es',
+			runs,
+			start: 0,
+			display: display({ highlightWords: true }),
+			index: EMPTY_KNOWN_INDEX,
+			want: both
+		});
+		expect(segment).not.toHaveBeenCalled();
+	});
+
 	it('neither wanted: no request', async () => {
 		const segment = vi.fn(async () => []);
 		const c = new ReadingsController(segment);
