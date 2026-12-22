@@ -15,6 +15,16 @@ Nothing is running: every builder stopped at a safe point, branches are pushed, 
   left open for its other parts) · #825 (npm advisories; #824) · #823 (OpenCorpora download errors; #822 open) ·
   #826 (P4, #742) · #827 (#770 Play services fonts provider) · #821 (R9 drills, 248, #722).
 
+## Progress after the pause (new session, 2026-12-22 from ~07:00 UTC)
+
+- #829 merged 07:12 UTC as `131d63e8e`, #744 closed.
+- #828 merged as `08bd670f4` with **contract 249**, #745 closed. In the develop merge the `genders` drill moved from
+  `genderAid === 'grammar'` to the profile's `grammarDrills` list (Russian: genders, aspect-pairs, case-endings), ruling
+  P8.10: otherwise Portuguese's new gender aid offered the Russian m/f/n drill. **P9 adds `genders` to pt's
+  `grammarDrills`** when its o/a drill exists. Next contract number: **250**.
+- portuguese-packs dispatched on develop `131d63e8e` (run 51000205241). P13 waits for it so that it can key and level
+  from the real build instead of the approximate ≈ B1 (handoff-747 "Left" 1 becomes `plan pt --pt <build>`).
+
 ## Merge queue (next contract number: 249)
 
 1. **#829** P6 example sentences (#744), branch `feature/744-pt-sentences`, head `399add105`. Up to date with develop
