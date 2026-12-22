@@ -339,3 +339,29 @@ describe('the topic filter (#373)', () => {
 		expect(screen.queryByRole('combobox', { name: 'Topic' })).toBeNull();
 	});
 });
+
+describe('the explanation language (#766)', () => {
+	it('offers no choice when the lessons come in one explanation language', async () => {
+		render(GrammarBrowse, { context: ctx.context });
+		await screen.findByRole('heading', { name: 'N5' });
+		expect(screen.queryByRole('combobox', { name: 'Explanations in' })).toBeNull();
+	});
+
+	it('shows the workspace choice and saves another one to the workspace', async () => {
+		vi.mocked(loadReview).mockResolvedValue({
+			...nothingLearned,
+			languages: ['en', 'de'],
+			language: 'de',
+			lessons: new Map()
+		} as never);
+		const save = vi.spyOn(ctx.session.workspaces, 'setSettings').mockResolvedValue({} as never);
+		render(GrammarBrowse, { context: ctx.context });
+		const select = (await screen.findByRole('combobox', { name: 'Explanations in' })) as HTMLSelectElement;
+		expect(select.value).toBe('de');
+		expect([...select.options].map((o) => o.value)).toEqual(['en', 'de']);
+		expect([...select.options].map((o) => o.textContent)).toEqual(['English', 'German']);
+		select.value = 'en';
+		select.dispatchEvent(new Event('change', { bubbles: true }));
+		await vi.waitFor(() => expect(save).toHaveBeenCalledWith(1, { grammarLanguage: 'en' }));
+	});
+});

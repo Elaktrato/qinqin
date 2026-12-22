@@ -515,6 +515,7 @@
 					{#if related.length > 0}<EntryRelated words={related} language={entry.language} />{/if}
 					{#if grammarOn && entry.grammar && entry.grammar.length > 0}<EntryGrammar
 							lessons={entry.grammar}
+							language={entry.language}
 						/>{/if}
 				</div>
 				<aside class="side">

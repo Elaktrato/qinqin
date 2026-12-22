@@ -4274,6 +4274,8 @@ interface PackInfo {
 	license: string;
 	attribution: string;
 	notice: string;
+	glossLanguage: string;
+	translationOf?: string;
 	levels: GrammarLevel[];
 	lessons?: LessonSummary[];
 }
@@ -6863,6 +6865,7 @@ interface WordLesson {
 	lesson: string;
 	title: string;
 	level: string;
+	glossLanguage: string;
 }
 ```
 

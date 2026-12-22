@@ -57,7 +57,7 @@ func bundledPacks(roots []string, choice seedchoice.Choice, warn string, logf fu
 		}
 		for _, p := range in {
 			m := p.pack.Manifest
-			if !demoPacks[m.ID] && choice.Wants(m.Language, m.Languages, m.GlossLanguage) {
+			if !demoPacks[m.ID] && choice.Wants(m.Language, m.Languages, m.ChoiceGloss()) {
 				found = append(found, p)
 			}
 		}

@@ -5,14 +5,25 @@
 	import type { GrammarLink } from '#lib/api/types.ts';
 	import { grammarHref } from '#lib/features/grammar/route.ts';
 	import SectionHeading from '#lib/ui/SectionHeading.svelte';
+	import { oneLessonEach } from '#lib/features/grammar/explanation.ts';
+	import { explanationPrefs } from '#lib/features/grammar/review/review.ts';
+	import { useSession } from '#lib/context/context.ts';
 
-	let { lessons }: { lessons: readonly GrammarLink[] } = $props();
+	let { lessons, language }: { lessons: readonly GrammarLink[]; language: string } = $props();
+	const session = useSession();
+	// One link per lesson (#766): of a lesson in several explanation languages, the workspace's.
+	const shown = $derived(
+		oneLessonEach(
+			lessons,
+			explanationPrefs(session, { language, settings: session.workspaces.current?.settings ?? {} })
+		)
+	);
 </script>
 
 <section class="section grammar" aria-labelledby="grammar-heading">
 	<SectionHeading id="grammar-heading" text={t('entry.grammar.heading')} />
 	<ul class="grammar-list">
-		{#each lessons as lesson (lesson.point)}
+		{#each shown as lesson (lesson.point)}
 			<li>
 				<a href={grammarHref({ view: 'lesson', pack: lesson.pack, lesson: lesson.lesson })}>{lesson.title}</a>
 			</li>

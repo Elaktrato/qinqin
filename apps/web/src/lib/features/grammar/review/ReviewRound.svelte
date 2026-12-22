@@ -87,7 +87,9 @@
 		const pair = ids;
 		if (status !== 'ready' || point === undefined || pair === null) return;
 		let cancelled = false;
-		void loadDisplayLesson(pair.packId, pair.lessonId).then(
+		// The point's lesson in the workspace's explanation language (#766); the run is recorded under the point.
+		const shown = data?.lessons.get(point.point) ?? pair;
+		void loadDisplayLesson(shown.packId, shown.lessonId).then(
 			(display) => {
 				if (cancelled) return;
 				const list =
