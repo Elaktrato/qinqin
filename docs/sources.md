@@ -224,6 +224,17 @@ unverified facts marked unverified) must stay the same in both places.
   points name `ru-grammar` and, for a German interface, `ru-grammar-de`. The content was **reviewed by agents acting
   as native-speaker teachers of Russian, and its German by agents acting as native German editors, not yet by a
   person** (`REVIEW.md`); errors are possible.
+- **German course (≈ A1–B2)** (`de-course`, type `course`; bundled): the course skeleton for Croatian speakers (a start
+  section on German sounds, spelling, regional words, greetings, numbers and the clock; sections ≈ A1–B2, units,
+  themes, the placement of every `de-grammar-hr` lesson, checkpoints), the start section's notes and checks and the
+  reading texts of ≈ A1–A2 with their English and Croatian translations, **written for qinqin by the project and
+  released under CC BY 4.0** (credit: "qinqin contributors, CC BY 4.0", https://github.com/Elaktrato/qinqin;
+  `plugins/data/de-course` with `LICENSE`, `ATTRIBUTION.md` and `REVIEW.md`). The selection and order are qinqin's
+  own, not taken from a textbook, a Goethe or ÖSD syllabus or a published list. The pack contains **no level-list
+  words**: each server fills the units from its installed `de-levels` (estimated levels, CC BY-SA 4.0, see "German for
+  Croatian speakers"), the German topic labels and `de-frequency`. The content was **reviewed by agents acting as
+  Croatian-speaking teachers of German, native German teachers and a Croatian copy editor, not yet by a person**
+  (`REVIEW.md`); errors are possible.
 
 ## Writing-system trainer data (kana, Hangul, Cyrillic)
 
@@ -340,7 +351,7 @@ stays `false`. Credited on the Sources page under Practice.
 
 ## Topic labels (courses, #220)
 
-`server/internal/topics/labels/zh.json`, `ja.json` and `ru.json` (embedded in the server) give words their **topics** (49
+`server/internal/topics/labels/zh.json`, `ja.json`, `ru.json` and `de.json` (embedded in the server) give words their **topics** (49
 themes such as food, family, travel, `docs/contracts/topics/topics.json`), so a course can fill its units by theme.
 The **project wrote them**, and they are shared under **CC BY-SA 4.0** (not the project's usual CC BY 4.0): they
 are adapted in part from OpenMoji's emoji groups and keyed to CC-CEDICT, JMdict and OpenRussian words whose senses the
@@ -371,6 +382,12 @@ community), JMdict (EDRDG) or OpenRussian (OpenRussian.org and its contributors)
   native-Russian teacher agents and an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/ru/REVIEW.md`).
   `ru-words`, the meaning packs and `ru-levels` are not in git; `topic-agents.mjs` and `topic-coverage.mjs` read a
   local `russianpacks` build (`--ru <dir>`).
+- **German** (2026-12-22): the 2,944 words of ≈ A1–B1 of `de-levels` (used only to choose the words; ≈ B2 is not
+  labelled yet and fills by order), keyed to the German dictionary packs' headwords (`dewiktionary-hr`, adapted from
+  German Wiktionary, CC BY-SA 4.0; `de-hr-ai`) and labelled as whole words (the two packs number their senses
+  differently). The agents read the packs' Croatian meanings; the batches keep only the words and the answers.
+  Reviewers: `de-labeller`, two teacher agents (a Croatian teacher of German, a native German teacher in Croatia) and
+  an adjudicator (`scripts/topics/reviewers.json`; `scripts/topics/de/REVIEW.md`).
 
 They are built by `scripts/build-topic-labels.mjs` from the committed batches (`scripts/topics/`); the agent step is
 `scripts/topic-agents.mjs`, the coverage report `scripts/topic-coverage.mjs`. The Sources page credits them under

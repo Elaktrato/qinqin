@@ -116,7 +116,17 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
 - **Estimated German level decks.** A German workspace now has four level decks under Ready-made decks, "≈ A1" to
   "≈ B2" (697, 845, 1,402 and 2,015 words), from the bundled `de-levels` pack, "German levels, estimated (not official
   Goethe levels)": no openly licensed German word list by level exists, so agents acting as native-speaker teachers
-  placed the 8,000 most frequent German words and reviewed each level, not yet a person.
+  placed the 8,000 most frequent German words and reviewed each level, not yet a person. The German course fills its
+  units from them.
+- **A German course for Croatian speakers.** A German workspace gets a course, `de-course`, from the first sounds to
+  about B2, explained in Croatian (English in an English interface). It starts with "Before the words" (Prije riječi):
+  spelling, long and short vowels, ä ö ü, ei and ie, the two kinds of ch, stress, words that differ in Austria and
+  Switzerland, du and Sie, numbers and the clock, with listening checks such as schon or schön. Then come ≈ A1, ≈ A2,
+  ≈ B1 and ≈ B2, filled from `de-levels` by theme, with every German grammar lesson in Croatian and, in ≈ A1 and ≈ A2,
+  a short reading text with Croatian and English translations. Written by AI and reviewed by AI agents acting as
+  Croatian and German teachers of German and a Croatian copy editor, not yet by a person.
+- **Topics for German words.** The server knows the themes of the 2,944 German words of ≈ A1 to ≈ B1, so the German
+  course fills its units by theme. Suggested by AI and reviewed by AI agents acting as teachers, not yet by a person.
 - **Estimated Portuguese level decks (#743).** Once the `pt-levels` pack is installed, a Portuguese workspace has four
   level decks under Ready-made decks, "≈ A1" to "≈ B2", named "Portuguese levels, estimated (not official Camões
   levels)": European Portuguese words only, A1 and A2 placed theme by theme (numbers, family, food, …), B1 and B2 the
