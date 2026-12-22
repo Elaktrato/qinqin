@@ -1,6 +1,7 @@
 package textimport
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"net/http"
@@ -10,6 +11,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	"golang.org/x/net/html"
 )
 
 // peakHeap runs f and answers the most heap in use above the start while
@@ -39,7 +42,7 @@ func peakHeap(f func()) uint64 {
 	return peak - min(peak, start.HeapInuse)
 }
 
-func TestCheckPageCaps(t *testing.T) {
+func TestCleanPageCaps(t *testing.T) {
 	attrs := func(n int) string {
 		var b strings.Builder
 		b.WriteString("<p")
@@ -63,7 +66,7 @@ func TestCheckPageCaps(t *testing.T) {
 		{"a tag over the buffer", `<p title="` + strings.Repeat("x", PageMaxToken+1) + `">`, ErrTooLarge},
 	}
 	for _, c := range cases {
-		if err := CheckPage(strings.NewReader(c.page)); !errors.Is(err, c.want) || (c.want == nil && err != nil) {
+		if _, err := cleanPage(strings.NewReader(c.page)); !errors.Is(err, c.want) || (c.want == nil && err != nil) {
 			t.Errorf("%s: err = %v, want %v", c.name, err, c.want)
 		}
 	}
@@ -118,24 +121,81 @@ func TestArticleWithInlinePictureImports(t *testing.T) {
 	}
 }
 
-// Inside svg the parser builds a <style>'s content as elements, so the
-// check counts them there too.
-func TestCheckPageCountsInsideSVGStyle(t *testing.T) {
-	page := `<html><body><svg><style>` + strings.Repeat("<g/>", PageMaxElements) + `</style></svg></body></html>`
-	if err := CheckPage(strings.NewReader(page)); !errors.Is(err, ErrTooLarge) {
-		t.Errorf("elements inside svg style: err = %v, want ErrTooLarge", err)
+// parsedCost builds clean with html.Parse and answers its elements and the
+// most attributes one of them has.
+func parsedCost(t *testing.T, clean []byte) (elements, attrs int) {
+	t.Helper()
+	doc, err := html.Parse(bytes.NewReader(clean))
+	if err != nil {
+		t.Fatal(err)
 	}
-	var many strings.Builder
-	for i := range PageMaxAttrs + 1 {
-		many.WriteString(" a" + strconv.Itoa(i))
+	var walk func(*html.Node)
+	walk = func(n *html.Node) {
+		if n.Type == html.ElementNode {
+			elements++
+			attrs = max(attrs, len(n.Attr))
+		}
+		for c := n.FirstChild; c != nil; c = c.NextSibling {
+			walk(c)
+		}
 	}
-	attrs := `<html><body><math><title><mi` + many.String() + `/></title></math></body></html>`
-	if err := CheckPage(strings.NewReader(attrs)); !errors.Is(err, ErrTooLarge) {
-		t.Errorf("attributes inside math title: err = %v, want ErrTooLarge", err)
+	walk(doc)
+	return elements, attrs
+}
+
+// checkCleanBounds: whatever cleanPage lets through, the parser builds at
+// most a few elements per element it wrote, each with at most the kept
+// attributes.
+func checkCleanBounds(t *testing.T, page string) {
+	t.Helper()
+	clean, err := cleanPage(strings.NewReader(page))
+	if err != nil {
+		return
 	}
-	// Outside foreign content a style's text stays text.
-	css := `<html><head><style>` + strings.Repeat("a<b{}", PageMaxElements) + `</style></head><body><p>x</p></body></html>`
-	if err := CheckPage(strings.NewReader(css)); err != nil {
-		t.Errorf("a long stylesheet: err = %v", err)
+	written := bytes.Count(clean, []byte("<")) - bytes.Count(clean, []byte("</"))
+	elements, attrs := parsedCost(t, clean)
+	if elements > 2*written+8 {
+		t.Errorf("%d elements written, %d built", written, elements)
 	}
+	if attrs > len(keptAttrs) {
+		t.Errorf("an element with %d attributes", attrs)
+	}
+}
+
+// Pages the tokenizer and the parser read differently (foreign content,
+// stray end tags, formatting elements the parser copies) cost no more than
+// what cleanPage wrote.
+func TestCleanPageBoundsTheParser(t *testing.T) {
+	var attrs strings.Builder
+	for i := range PageMaxAttrs {
+		attrs.WriteString(" a" + strconv.Itoa(i) + "=1")
+	}
+	for name, page := range map[string]string{
+		"stray end tags":    strings.Repeat("</p>", 100_000) + strings.Repeat("</br>", 1000),
+		"svg style":         `<svg><style>` + strings.Repeat("<g/>", 100_000) + `</style></svg>`,
+		"wrong closing tag": `<svg></math><style>` + strings.Repeat("<g/>", 100_000),
+		"other way":         `<math></svg><style>` + strings.Repeat("<g/>", 100_000),
+		"cdata":             `<svg><![CDATA[></svg>]]><style>` + strings.Repeat("<g/>", 100_000),
+		"breakout":          `<svg><p><style><!--</style>` + strings.Repeat("<br>", 100_000) + `-->`,
+		"textarea breakout": `<svg><p><textarea><!--</textarea>` + strings.Repeat("<br>", 100_000) + `-->`,
+		"formatting clones": strings.Repeat("<b"+attrs.String()+">", 500) + "</p>" + strings.Repeat("<p>x</p>", 20_000),
+		"links kept open":   strings.Repeat(`<a href="x">`, 500) + strings.Repeat("<div>x</div>", 20_000),
+		"self-closing divs": strings.Repeat("<div/>", 100_000),
+		"attributes in svg": `<svg><style><g` + attrs.String() + `/></style></svg>`,
+		"tables":            `<table>` + strings.Repeat("<td>x", 50_000) + `</table>`,
+	} {
+		t.Run(name, func(t *testing.T) { checkCleanBounds(t, page) })
+	}
+}
+
+// FuzzCleanPage: cleanPage's bound holds for any page.
+func FuzzCleanPage(f *testing.F) {
+	for _, seed := range []string{
+		`<svg></math><style><g/><g/></style>`, `<svg><![CDATA[></svg>]]><style><g/>`, `</p></p></br>`,
+		`<b a=1><i b=2></p><p>x</p><p>y</p>`, `<math><mi><style><b/></style></mi></math>`, `<table><td><td><tr>`,
+		`<title><b>x</b></title><p a b c>y`, `<plaintext><p>`, `<template><p>x</template><p>y`,
+	} {
+		f.Add(seed)
+	}
+	f.Fuzz(func(t *testing.T, page string) { checkCleanBounds(t, page) })
 }

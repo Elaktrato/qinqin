@@ -42,6 +42,9 @@ func checkShape(data []byte, ctype string) error {
 		}
 		switch t := tok.(type) {
 		case xml.StartElement:
+			if len(t.Attr) > maxAttrs {
+				return ErrNotFeed
+			}
 			if n := len(children); n > 0 && children[n-1] >= 0 {
 				if children[n-1]++; children[n-1] > maxItemChildren {
 					return ErrNotFeed
@@ -144,10 +147,17 @@ func attrsWithin(data []byte, max int) bool {
 				i += j + 2
 				continue
 			}
-			for i < len(data) && !isSpace(data[i]) && data[i] != '>' {
+			// A bare value ends where encoding/xml's lenient reader ends it: at the first byte that is not a
+			// letter, digit, _, : or -; what follows starts the next attribute.
+			for i < len(data) && isBareValueByte(data[i]) {
 				i++
 			}
 		}
 	}
 	return true
+}
+
+// isBareValueByte: the bytes encoding/xml reads into an unquoted attribute value.
+func isBareValueByte(c byte) bool {
+	return 'a' <= c && c <= 'z' || 'A' <= c && c <= 'Z' || '0' <= c && c <= '9' || c == '_' || c == ':' || c == '-'
 }

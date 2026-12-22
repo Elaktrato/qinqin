@@ -57,6 +57,8 @@ func TestAttrsWithin(t *testing.T) {
 		{"tags inside a comment", `<a><!--<b` + attrs(maxAttrs+1, `a`) + `>--></a>`, true},
 		{"many attributes over many tags", strings.Repeat(`<a`+attrs(maxAttrs, `aN="1"`)+`/>`, 10), true},
 		{"an unterminated tag", `<a b="`, true},
+		{"bare values running into names", `<title x=1` + strings.Repeat("é=1", maxAttrs+1) + `>`, false},
+		{"bare values running into dots", `<title x=1` + strings.Repeat(".=1", maxAttrs+1) + `>`, false},
 	}
 	for _, c := range cases {
 		if got := attrsWithin([]byte(c.doc), maxAttrs); got != c.want {
