@@ -20,7 +20,8 @@ import (
 //   - a word all of whose lemmas are Brazilian (ônibus, trem, econômico:
 //     pt-words' variety BR, or on brazilianWords), or spellings from before
 //     1990 (acção, óptimo); neverMarkers never are (sector, estômago, the
-//     trem of trem de aterragem), nor a form in -ámos;
+//     trem of trem de aterragem), nor a form in -ámos, nor a month
+//     name first in a sentence (Janeiro é o primeiro mês);
 //   - a progressive with a gerund (estou falando, continua chovendo:
 //     European Portuguese says estou a falar), within a few words and no
 //     punctuation, unless the search meets a stop word, a form of ir or
@@ -191,6 +192,9 @@ func (f *varietyFilter) check(tags []string, text string, toks []wordToken) vari
 				note(markBrazilianWord, t.text)
 				res.words = append(res.words, w+" ("+markBrazilianWord+")")
 			case varietyPre1990:
+				if t.start && monthNames[w] {
+					break // Janeiro é o primeiro mês: a capital for the start (rules round 3)
+				}
 				note(markPre1990, t.text)
 				res.words = append(res.words, w+" ("+markPre1990+")")
 			}
@@ -314,6 +318,12 @@ func sentenceParts(text string) []string {
 	}
 	return out
 }
+
+// monthNames: before 1990 Portugal wrote the months with a capital
+// (Janeiro), so pt-words marks the capitalised month pre1990; as the first
+// word of a sentence it is written so today too, and is no marker there
+// (rules round 3; no rules.json value can say this).
+var monthNames = lowerSet([]string{"janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"})
 
 // The entry variety values a marker looks at (pt-words' attr variety).
 const (
