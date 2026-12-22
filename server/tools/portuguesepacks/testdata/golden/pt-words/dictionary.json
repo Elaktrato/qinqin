@@ -131,6 +131,8 @@
     {"written":"babaçu","key":"babaçu|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
     {"written":"uaçu","key":"uaçu|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
     {"written":"araçá","key":"araçá|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\",\"plural\":[\"araçás\"]}"}},
+    {"written":"caráter","key":"caráter|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"m\"}"}},
+    {"written":"carácter","key":"carácter|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\"}","spelling":"caráter","variety":"pre1990"}},
     {"written":"bica","key":"bica|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"bicas\"]}","variety":"PT"}},
     {"written":"saudade","key":"saudade|noun","kind":"word","pos":["noun"],"attrs":{"grammar":"{\"pos\":\"noun\",\"gender\":\"f\",\"plural\":[\"saudades\"]}"}},
     {"written":"petiscar","key":"petiscar|verb","kind":"word","pos":["verb"],"attrs":{"grammar":"{\"pos\":\"verb\"}"}}

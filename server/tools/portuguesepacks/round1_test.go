@@ -138,6 +138,8 @@ func TestOverrideOnVariantForm(t *testing.T) {
 		{"pêras|noun", varietyPre1990, "peras", "former spelling of peras (before the 1990 spelling reform)"},
 		{"coadopção|noun", varietyPre1990, "coadoção", "former spelling of coadoção (before the 1990 spelling reform)"},
 		{"coadoção|noun", "", "", "co-adoption"},
+		// An override's pre1990 on a page Wiktionary does not date is a former spelling (D2: carácter).
+		{"carácter|noun", varietyPre1990, "caráter", "former spelling of caráter (before the 1990 spelling reform)"},
 	})
 }
 

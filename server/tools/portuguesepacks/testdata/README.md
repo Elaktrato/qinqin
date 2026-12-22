@@ -26,7 +26,7 @@
   (traquéia, sôbre, dêem), the 1931 agreement's prescribed spellings (taxi, lapis), obsolete spellings of forms (nos,
   darão), region labels (guri, bagual, caneco, rapazio, mandinga), a country inside a phrase (anarcopunk, logar), a
   misspelling (Azerbeijão), eye-dialect spellings (véio) and the misspellings an override makes former spellings
-  (pêras, coadopção).
+  (pêras, coadopção) and a European "alternative form" an override dates to 1990 (carácter).
 - `dewiktionary-pt.jsonl`: the same for German Wiktionary's Portuguese entries (German edition's schema): German
   meanings with Brasilien/Portugal labels and a register label, homographs with IPA, a Brazilian spelling's page
   (econômico), words English Wiktionary lacks (bica, saudade, with their forms table; petiscar, for the English fill), a form page and a German word.

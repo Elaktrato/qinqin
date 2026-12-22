@@ -149,7 +149,8 @@ func (lx *lexicon) addEnglish(e kEntry) {
 			lx.st.pointers++
 		}
 		l.altKind, l.altTarget, l.altExtra = altKindOf(s, glossOf(s)), packkit.CleanText(link.Word), packkit.CleanText(link.Extra)
-		l.obsolete = isObsolete(glossOf(s))
+		// Only a dated page's date makes it obsolete: an override's pre1990 on another page is a former spelling (D2).
+		l.obsolete = l.altKind == altPre1990 && isObsolete(glossOf(s))
 		if brazilFormerRe.MatchString(glossOf(s)) && !l.obsolete {
 			l.brazilFormer = true
 		}
