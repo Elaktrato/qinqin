@@ -34,7 +34,7 @@
      "id": "de-start-welcome",
      "title": {
       "en": "Welcome to German",
-      "hr": "Dobro došli u njemački"
+      "hr": "Uvod u njemački"
      },
      "test": false,
      "notes": [
@@ -127,8 +127,8 @@
         },
         {
          "body": {
-          "en": "ä, ö and ü are vowels of their own (the umlauts); the next units teach how they sound. ß (eszett, or scharfes s) is a sharp s: Straße. It is never written at the start of a word. Switzerland and Liechtenstein do not use ß; they write ss.\n\nWithout a German keyboard you can type ae, oe, ue and ss. This app accepts them in typed answers: Strasse for Straße, schoen for schön. On a phone, hold a, o, u or s down to get the German letter.",
-          "hr": "Slova ä, ö i ü zasebni su samoglasnici (prijeglasi, njem. Umlaut); u sljedećim jedinicama naučit ćeš kako se izgovaraju. Slovo ß (eszett ili scharfes s) bezvučno je s, kao hrvatsko s: Straße. Nikad ne stoji na početku riječi. U Švicarskoj i Lihtenštajnu ß se ne piše, nego ss.\n\nBez njemačke tipkovnice možeš pisati ae, oe, ue i ss. Ova aplikacija to prihvaća u upisanim odgovorima: Strasse za Straße, schoen za schön. Na mobitelu drži pritisnutu tipku a, o, u ili s i pojavit će se njemačko slovo."
+          "en": "The letters ä, ö and ü are vowels of their own (the umlauts); the next units teach how they sound. The letter ß (eszett, or scharfes s) is a sharp s: Straße. It is never written at the start of a word. In capital letters it is written SS (STRASSE) or, more rarely, ẞ. Switzerland and Liechtenstein do not use ß; they write ss.\n\nWithout a German keyboard you can type ae, oe, ue and ss. This app accepts them in typed answers: Strasse for Straße, schoen for schön. On a phone, hold a, o, u or s down to get the German letter.",
+          "hr": "Slova ä, ö i ü zasebni su samoglasnici (prijeglasi, njem. Umlaut); u sljedećim jedinicama naučit ćeš kako se izgovaraju. Slovo ß (eszett ili scharfes s) bezvučno je s, kao hrvatsko s: Straße. Nikad ne stoji na početku riječi. Velikim slovima piše se SS (STRASSE), a rjeđe ẞ. U Švicarskoj i Lihtenštajnu ß se ne piše, nego ss.\n\nBez njemačke tipkovnice možeš pisati ae, oe, ue i ss. Ova aplikacija to prihvaća u upisanim odgovorima: Strasse za Straße, schoen za schön. Na mobitelu drži pritisnutu tipku a, o, u ili s i pojavit će se njemačko slovo."
          },
          "examples": [
           {
@@ -238,8 +238,8 @@
        "pages": [
         {
          "body": {
-          "en": "At a hotel desk or on the phone you will be asked: Wie schreibt man das? (How do you spell that?). Most letter names are easy; these differ from Croatian:\n\nH is ha, J is jot, Q is ku, V is fau, W is we (said like Croatian ve), Y is üpsilon, Z is zett (said cet), ß is eszett (said es-cet). E is said like a long Croatian e, I like a long i.\n\nÄ, Ö, Ü are spelled a-Umlaut, o-Umlaut, u-Umlaut, and for a capital letter you say groß (großes A). Germans rarely know the Croatian letters, so say what they look like: Ivić is I, V, I, C mit Akzent; Šimić is S mit Häkchen. In the same way Č is C mit Häkchen and Đ is D mit Strich.",
-          "hr": "Na recepciji hotela ili telefonom pitat će te: Wie schreibt man das? (Kako se to piše?). Većina je naziva slova jednostavna, a ovi se razlikuju od hrvatskih:\n\nH je ha, J je jot, Q je ku, V je fau, W je we (čita se ve), Y je üpsilon, Z je zett (čita se cet), ß je eszett (čita se es-cet). E se izgovara kao dugo hrvatsko e, a I kao dugo i.\n\nÄ, Ö, Ü sričeš kao a-Umlaut, o-Umlaut, u-Umlaut, a za veliko slovo kažeš groß (großes A). Nijemci rijetko poznaju hrvatska slova, pa reci kako izgledaju: Ivić se sriče I, V, I, C mit Akzent (s kosom crticom), a Šimić S mit Häkchen (s kvačicom). Isto tako Č je C mit Häkchen, a Đ je D mit Strich (s crticom)."
+          "en": "At a hotel desk or on the phone you will be asked: Wie schreibt man das? (How do you spell that?). Most letter names are easy; these differ from Croatian:\n\nH is ha, J is jot, Q is ku, V is fau, W is we (said like Croatian ve), Y is Ypsilon (said üpsilon), Z is zett (said cet), ß is eszett (said es-cet). E is said as a long, closed e (close to i), I as a long i. In Austria J is called je and Q kwe.\n\nÄ, Ö, Ü are spelled a-Umlaut, o-Umlaut, u-Umlaut, and for a capital letter you say groß (großes A). Germans rarely know the Croatian letters, so say what they look like: Ivić is I, V, I, C mit Akzent; Šimić is S mit Häkchen. In the same way Č is C mit Häkchen and Đ is D mit Strich.",
+          "hr": "Na recepciji hotela ili telefonom pitat će te: Wie schreibt man das? (Kako se to piše?). Većina je naziva slova jednostavna, a ovi se razlikuju od hrvatskih:\n\nH je ha, J je jot, Q je ku, V je fau, W je we (čita se ve), Y je Ypsilon (čita se üpsilon), Z je zett (čita se cet), ß je eszett (čita se es-cet). E se izgovara kao dugo, zatvoreno e (blizu i), a I kao dugo i. U Austriji se J zove je, a Q kwe.\n\nÄ, Ö, Ü sričeš kao a-Umlaut, o-Umlaut, u-Umlaut, a za veliko slovo kažeš groß (großes A). Nijemci rijetko poznaju hrvatska slova, pa reci kako izgledaju: Ivić se sriče I, V, I, C mit Akzent (s kosom crticom), a Šimić S mit Häkchen (s kvačicom). Isto tako Č je C mit Häkchen, a Đ je D mit Strich (s crticom)."
          },
          "examples": [
           {
@@ -297,7 +297,7 @@
          },
          "answer": {
           "en": "we (said like Croatian ve)",
-          "hr": "we (izgovara se kao hrvatsko ve)"
+          "hr": "we (čita se ve)"
          },
          "wrong": [
           {
@@ -307,6 +307,129 @@
           {
            "en": "fau",
            "hr": "fau"
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "other-words",
+       "title": {
+        "en": "Same thing, other word",
+        "hr": "Ista stvar, druga riječ"
+       },
+       "pages": [
+        {
+         "body": {
+          "en": "Some everyday things have another name in Austria, Switzerland or northern Germany. In this course you learn the word used in most of Germany; these are the other words you will hear most often. Some will sound familiar: Croatian took žemlja and paradajz from Austrian German.",
+          "hr": "Neke svakodnevne stvari u Austriji, Švicarskoj ili sjevernoj Njemačkoj imaju drugo ime. U ovom tečaju učiš riječ kakva se govori u većem dijelu Njemačke; ovo su druge riječi koje ćeš najčešće čuti. Neke će ti zvučati poznato: hrvatski je žemlju i paradajz preuzeo iz austrijskog njemačkog."
+         },
+         "examples": [
+          {
+           "text": "das Brötchen – die Semmel (AT, Bayern)",
+           "reading": "",
+           "translation": {
+            "en": "bread roll",
+            "hr": "pecivo, žemlja"
+           }
+          },
+          {
+           "text": "die Tomate – der Paradeiser (AT)",
+           "reading": "",
+           "translation": {
+            "en": "tomato",
+            "hr": "rajčica (usp. paradajz)"
+           }
+          },
+          {
+           "text": "die Kartoffel – der Erdapfel (AT)",
+           "reading": "",
+           "translation": {
+            "en": "potato",
+            "hr": "krumpir"
+           }
+          },
+          {
+           "text": "der Januar – der Jänner (AT)",
+           "reading": "",
+           "translation": {
+            "en": "January",
+            "hr": "siječanj"
+           }
+          },
+          {
+           "text": "der Samstag – der Sonnabend (Nord- und Ostdeutschland)",
+           "reading": "",
+           "translation": {
+            "en": "Saturday",
+            "hr": "subota"
+           }
+          },
+          {
+           "text": "die Mütze – die Haube (AT)",
+           "reading": "",
+           "translation": {
+            "en": "woolly hat",
+            "hr": "kapa"
+           }
+          },
+          {
+           "text": "die Mail – das Mail (AT, CH)",
+           "reading": "",
+           "translation": {
+            "en": "the email",
+            "hr": "e-poruka"
+           }
+          },
+          {
+           "text": "das Fahrrad – das Velo (CH)",
+           "reading": "",
+           "translation": {
+            "en": "bicycle",
+            "hr": "bicikl"
+           }
+          }
+         ]
+        }
+       ],
+       "checks": [
+        {
+         "prompt": {
+          "en": "In Vienna you hear der Paradeiser. What is it?",
+          "hr": "U Beču čuješ der Paradeiser. Što je to?"
+         },
+         "answer": {
+          "en": "a tomato",
+          "hr": "rajčica"
+         },
+         "wrong": [
+          {
+           "en": "a potato",
+           "hr": "krumpir"
+          },
+          {
+           "en": "a bread roll",
+           "hr": "pecivo"
+          }
+         ]
+        },
+        {
+         "prompt": {
+          "en": "Which word for January do you hear in Austria?",
+          "hr": "Koju riječ za siječanj čuješ u Austriji?"
+         },
+         "answer": {
+          "en": "der Jänner",
+          "hr": "der Jänner"
+         },
+         "wrong": [
+          {
+           "en": "der Sonnabend",
+           "hr": "der Sonnabend"
+          },
+          {
+           "en": "die Semmel",
+           "hr": "die Semmel"
           }
          ]
         }
@@ -331,8 +454,8 @@
        "pages": [
         {
          "body": {
-          "en": "Every German vowel is either long or short, and the difference changes the meaning: der Staat (the state) and die Stadt (the city), die Miete (the rent) and die Mitte (the middle). A long vowel is held longer and is more tense; a short vowel is quick, and a short i, ü, u, o, ö and e are also more open (the short i in die Mitte lies between Croatian i and e).\n\nThe spelling tells you which: a vowel is long when it is doubled (das Meer, der Tee), followed by h (die Bahn, sehr, der Sohn), or, for i, written ie (die Liebe). A vowel is usually short before a double consonant or ck (der Mann, das Bett, kommen, der Zucker), and often before two different consonants (die Hand, der Kopf).\n\nAfter a long vowel or a diphthong a sharp s is written ß, after a short vowel ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass.",
-          "hr": "Svaki je njemački samoglasnik ili dug ili kratak, a razlika mijenja značenje: der Staat (država) i die Stadt (grad), die Miete (stanarina) i die Mitte (sredina). Dugi samoglasnik traje dulje i napetiji je, a kratki je brz; kratki i, ü, u, o, ö i e pritom su otvoreniji (kratko i u die Mitte zvuči između hrvatskog i i e).\n\nPravopis ti kaže koji je koji: samoglasnik je dug kad je udvostručen (das Meer, der Tee), kad iza njega stoji h (die Bahn, sehr, der Sohn) ili, za i, kad se piše ie (die Liebe). Samoglasnik je obično kratak ispred udvostručenog suglasnika ili ck (der Mann, das Bett, kommen, der Zucker), a često i ispred dvaju različitih suglasnika (die Hand, der Kopf).\n\nIza dugog samoglasnika ili dvoglasa bezvučno s piše se ß, a iza kratkog ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass."
+          "en": "Every German vowel is either long or short, and the difference changes the meaning: der Staat (the state) and die Stadt (the city), die Miete (the rent) and die Mitte (the middle). A long vowel is held longer and is more tense; a short vowel is quick, and a short i, ü, u, o, ö and e are also more open (the short i in die Mitte lies between Croatian i and e). Long e and long o are closer than Croatian e and o: for long e (der Tee, sehr) the tongue is almost where it is for i; for long o (der Sohn, das Brot) the lips are rounder, almost as for u.\n\nThe spelling tells you which: a vowel is long when it is doubled (das Meer, der Tee), followed by h (die Bahn, sehr, der Sohn), or, for i, written ie (die Liebe). A vowel is usually short before a double consonant or ck (der Mann, das Bett, kommen, der Zucker), and often before two different consonants (die Hand, der Kopf).\n\nAfter a long vowel or a diphthong a sharp s is written ß, after a short vowel ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass.",
+          "hr": "Svaki je njemački samoglasnik ili dug ili kratak, a razlika mijenja značenje: der Staat (država) i die Stadt (grad), die Miete (stanarina) i die Mitte (sredina). Dugi samoglasnik traje dulje i napetiji je, a kratki je brz; kratki i, ü, u, o, ö i e pritom su otvoreniji (kratko i u die Mitte zvuči između hrvatskog i i e). Dugo e i dugo o zatvoreniji su od hrvatskih e i o: za dugo e (der Tee, sehr) jezik je gotovo kao za i, a za dugo o (der Sohn, das Brot) usne su zaobljenije, gotovo kao za u.\n\nPravopis ti kaže koji je koji: samoglasnik je dug kad je udvostručen (das Meer, der Tee), kad iza njega stoji h (die Bahn, sehr, der Sohn) ili, za i, kad se piše ie (die Liebe). Samoglasnik je obično kratak ispred udvostručenog suglasnika ili ck (der Mann, das Bett, kommen, der Zucker), a često i ispred dvaju različitih suglasnika (die Hand, der Kopf).\n\nIza dugog samoglasnika ili dvoglasa bezvučno s piše se ß, a iza kratkog ss: die Straße, der Fuß, heißen – das Wasser, der Fluss, dass."
          },
          "examples": [
           {
@@ -387,8 +510,8 @@
         },
         {
          "body": {
-          "en": "The h after a vowel is not said: it only shows that the vowel is long. sehen is se-en, gehen is ge-en, die Uhr has a long u and no h sound.\n\nA single consonant after a stressed vowel usually means a long vowel: der Name, gut, das Brot, der Tag. There are short exceptions among small words: in, an, mit, das, was, ob.",
-          "hr": "Slovo h iza samoglasnika ne izgovara se: samo pokazuje da je samoglasnik dug. sehen se čita se-en, gehen ge-en, a die Uhr ima dugo u i nema glasa h.\n\nJedan suglasnik iza naglašenog samoglasnika obično znači da je samoglasnik dug: der Name, gut, das Brot, der Tag. Iznimke s kratkim samoglasnikom česte su među malim, čestim riječima: in, an, mit, das, was, ob."
+          "en": "The h after a vowel is not said: it only shows that the vowel is long. The word sehen is se-en, gehen is ge-en, die Uhr has a long u and no h sound.\n\nA single consonant after a stressed vowel usually means a long vowel: der Name, gut, das Brot, der Tag. There are short exceptions among small words: in, an, mit, das, was, ob.",
+          "hr": "Slovo h iza samoglasnika ne izgovara se: samo pokazuje da je samoglasnik dug. Riječ sehen čita se se-en, gehen ge-en, a die Uhr ima dugo u i nema glasa h.\n\nJedan suglasnik iza naglašenog samoglasnika obično znači da je samoglasnik dug: der Name, gut, das Brot, der Tag. Među kratkim čestim riječima ima iznimaka s kratkim samoglasnikom: in, an, mit, das, was, ob."
          },
          "examples": [
           {
@@ -412,7 +535,7 @@
            "reading": "",
            "translation": {
             "en": "in, with, the/that, what",
-            "hr": "u, s, taj/to, što"
+            "hr": "u, s, član (sr. rod) / to, što"
            }
           }
          ]
@@ -527,8 +650,8 @@
        "pages": [
         {
          "body": {
-          "en": "In unstressed endings (-e, -en, -el, -em) the e is weak and short, like the a in English about: die Tasche, haben, der Apfel. Do not give it a full Croatian e, but do not drop it either: die Tasche, not Tasch. In -en it often almost disappears: haben sounds like hab'n.\n\n-er at the end of a word is not said with an r: it sounds like a short, dark a. der Lehrer ends like Croatian a in Lehra, and so do der Vater, aber and die Butter.",
-          "hr": "U nenaglašenim nastavcima (-e, -en, -el, -em) e je slabo i kratko, kao a u engleskom about: die Tasche, haben, der Apfel. Ne izgovaraj ga kao puno hrvatsko e, ali ga ni ne ispuštaj: die Tasche, a ne Tasch. U nastavku -en često gotovo nestaje: haben zvuči kao hab'n.\n\nNastavak -er na kraju riječi ne izgovara se s r, nego kao kratko, tamno a: der Lehrer zvuči kao da se piše Lehra, a tako i der Vater, aber i die Butter."
+          "en": "In unstressed endings (-e, -en, -el, -em) the e is weak and short, like the a in English about: die Tasche, haben, der Apfel. Do not give it a full Croatian e, but do not drop it either: die Tasche, not Tasch. In -en it often almost disappears: haben sounds like hab'n.\n\nThe ending -er at the end of a word is not said with an r: it sounds like a short, dark a: der Lehrer sounds as if it were written Lehra, and so do the endings of der Vater, aber and die Butter.",
+          "hr": "U nenaglašenim nastavcima (-e, -en, -el, -em) e je slabo i kratko, kao a u engleskoj riječi about: die Tasche, haben, der Apfel. Ne izgovaraj ga kao puno hrvatsko e, ali ga ni ne ispuštaj: die Tasche, a ne Tasch. U nastavku -en često gotovo nestaje: haben zvuči kao hab'n.\n\nNastavak -er na kraju riječi ne izgovara se s r, nego kao kratko, tamno a: der Lehrer zvuči kao da se piše Lehra, a tako i der Vater, aber i die Butter."
          },
          "examples": [
           {
@@ -621,8 +744,8 @@
        "pages": [
         {
          "body": {
-          "en": "ä is an e: short ä is a short open e (die Äpfel, kälter), long ä is a long open e (der Käse, spät). Many Germans say long ä like long e.\n\nö and ü are new for a Croatian speaker. For ö, say e and round your lips as for o: schön, hören, können. For ü, say i and round your lips as for u: über, die Tür, müde. Keep the tongue where it was for e or i; only the lips move. y in words from Greek is said like ü: typisch, die Physik.",
-          "hr": "Slovo ä izgovara se kao e: kratko ä kao kratko otvoreno e (die Äpfel, kälter), a dugo ä kao dugo otvoreno e (der Käse, spät). Mnogi Nijemci dugo ä izgovaraju kao dugo e.\n\nGlasovi ö i ü novi su za govornike hrvatskoga. Za ö izgovori e i zaokruži usne kao za o: schön, hören, können. Za ü izgovori i i zaokruži usne kao za u: über, die Tür, müde. Jezik ostaje gdje je bio za e ili i; pomiču se samo usne. Slovo y u riječima grčkoga podrijetla izgovara se kao ü: typisch, die Physik."
+          "en": "The letter ä is an e: short ä is a short open e (die Äpfel, kälter), long ä is a long open e (der Käse, spät). Many Germans, above all in the north, say long ä like long e.\n\nThe sounds ö and ü are new for a Croatian speaker. For ö, say e and round your lips as for o: schön, hören, können. For ü, say i and round your lips as for u: über, die Tür, müde. Keep the tongue where it was for e or i; only the lips move. The letter y in words from Greek is said like ü: typisch, die Physik.",
+          "hr": "Slovo ä izgovara se kao e: kratko ä kao kratko otvoreno e (die Äpfel, kälter), a dugo ä kao dugo otvoreno e (der Käse, spät). Mnogi Nijemci, osobito na sjeveru, dugo ä izgovaraju kao dugo e.\n\nGlasovi ö i ü novi su za govornike hrvatskoga. Za ö izgovori e i zaokruži usne kao za o: schön, hören, können. Za ü izgovori i i zaokruži usne kao za u: über, die Tür, müde. Jezik ostaje gdje je bio za e ili i; pomiču se samo usne. Slovo y u riječima grčkoga podrijetla izgovara se kao ü: typisch, die Physik."
          },
          "examples": [
           {
@@ -780,8 +903,8 @@
        "pages": [
         {
          "body": {
-          "en": "Two vowels together often make one sound:\n\nei (also ai) is said like Croatian aj: mein, drei, der Wein, der Mai. ie is a long i: die, vier, das Bier, lieben. In ei you hear an i at the end; ie is only a long i.\n\neu and äu are said like Croatian oj: neu, heute, die Häuser. au is said like the au in Croatian auto, in one syllable: das Haus, die Frau, auch.",
-          "hr": "Dva samoglasnika zajedno često daju jedan glas:\n\nSkupina ei (a i ai) izgovara se kao hrvatsko aj: mein, drei, der Wein, der Mai. Skupina ie dugo je i: die, vier, das Bier, lieben. U ei na kraju čuješ i, a ie je samo dugo i.\n\nSkupine eu i äu izgovaraju se kao hrvatsko oj: neu, heute, die Häuser. Skupina au izgovara se kao au u hrvatskom auto, u jednom slogu: das Haus, die Frau, auch."
+          "en": "Two vowels together often make one sound:\n\nThe group ei (also ai) is said like Croatian aj: mein, drei, der Wein, der Mai. The group ie is a long i: die, vier, das Bier, lieben. In ei you hear an i at the end; ie is only a long i. In some words from Latin, unstressed ie at the end is a short i and a weak e, almost like Croatian je: die Familie, Italien, die Ferien.\n\nThe groups eu and äu are said like Croatian oj: neu, heute, die Häuser. The group au is said like the au in Croatian auto, in one syllable: das Haus, die Frau, auch.",
+          "hr": "Dva samoglasnika zajedno često daju jedan glas:\n\nSkupine ei i ai izgovaraju se kao hrvatsko aj: mein, drei, der Wein, der Mai. Skupina ie dugo je i: die, vier, das Bier, lieben. U ei na kraju čuješ i, a ie je samo dugo i. U nekim riječima latinskoga podrijetla nenaglašeno ie na kraju čita se kao kratko i i slabo e, gotovo kao hrvatsko je: die Familie, Italien, die Ferien.\n\nSkupine eu i äu izgovaraju se kao hrvatsko oj: neu, heute, die Häuser. Skupina au izgovara se kao au u hrvatskoj riječi auto, u jednom slogu: das Haus, die Frau, auch."
          },
          "examples": [
           {
@@ -926,8 +1049,8 @@
        "pages": [
         {
          "body": {
-          "en": "Most consonants sound as in Croatian. These do not:\n\nz and tz are Croatian c: die Zeit, zehn, die Katze. w is Croatian v: das Wasser, wie. v is usually f: der Vater, viel (but v in many foreign words: die Vase, das Klavier). j is Croatian j: ja. s before a vowel is Croatian z: die Sonne, sie, die Hose. In southern Germany, Austria and Switzerland this s is usually voiceless, like Croatian s; both are right. ss and ß are always a sharp s: das Wasser, die Straße.",
-          "hr": "Većina suglasnika izgovara se kao u hrvatskom. Ovi ne:\n\nSlova z i tz čitaju se kao hrvatsko c: die Zeit, zehn, die Katze. Slovo w čita se kao hrvatsko v: das Wasser, wie. Slovo v obično se čita kao f: der Vater, viel (ali se u mnogim stranim riječima čita kao v: die Vase, das Klavier). Slovo j čita se kao hrvatsko j: ja. Slovo s ispred samoglasnika čita se kao hrvatsko z: die Sonne, sie, die Hose. U južnoj Njemačkoj, Austriji i Švicarskoj to se s obično izgovara bezvučno, kao hrvatsko s; oboje je točno. Slova ss i ß uvijek se čitaju kao bezvučno s: das Wasser, die Straße."
+          "en": "Most consonants sound as in Croatian. These do not:\n\nThe letters z and tz are Croatian c: die Zeit, zehn, die Katze. The letter w is Croatian v: das Wasser, wie. The letter v is usually f: der Vater, viel (but v in many foreign words: die Vase, das Klavier). The letter j is Croatian j: ja. The letter s before a vowel is Croatian z: die Sonne, sie, die Hose. In southern Germany, Austria and Switzerland this s is usually voiceless, like Croatian s; both are right. The letters ss and ß are always a sharp s: das Wasser, die Straße.",
+          "hr": "Većina suglasnika izgovara se kao u hrvatskom. Ovi ne:\n\nSlova z i tz čitaju se kao hrvatsko c: die Zeit, zehn, die Katze. Slovo w čita se kao hrvatsko v: das Wasser, wie. Slovo v obično se čita kao f: der Vater, viel (ali se u mnogim stranim riječima čita kao v: die Vase, das Klavier). Slovo j čita se kao hrvatsko j: ja. Slovo s ispred samoglasnika čita se kao hrvatsko z: die Sonne, sie, die Hose. U južnoj Njemačkoj, Austriji i Švicarskoj to se s obično izgovara bezvučno, kao hrvatsko s; oba su izgovora pravilna. Slova ss i ß uvijek se čitaju kao bezvučno s: das Wasser, die Straße."
          },
          "examples": [
           {
@@ -966,8 +1089,8 @@
         },
         {
          "body": {
-          "en": "sch is š: die Schule, der Tisch. tsch is č: Deutsch, tschüss. At the start of a word or a word part, sp and st are said šp and št: der Sport, die Straße, verstehen. Elsewhere they are sp and st: die Wespe, das Fenster, ist.\n\npf is p and f together: der Apfel, das Pferd. qu is kv: die Qualität. ck is k: der Zucker. h at the start of a word or word part is a soft breath, softer than Croatian h: das Haus, hier.",
-          "hr": "Skupina sch čita se kao š: die Schule, der Tisch. Skupina tsch čita se kao č: Deutsch, tschüss. Na početku riječi ili dijela riječi sp i st izgovaraju se šp i št: der Sport, die Straße, verstehen. Drugdje se čitaju sp i st: die Wespe, das Fenster, ist.\n\nSkupina pf čita se kao p i f zajedno: der Apfel, das Pferd. Skupina qu čita se kao kv: die Qualität. Skupina ck čita se kao k: der Zucker. Slovo h na početku riječi ili dijela riječi lagan je izdah, mekši od hrvatskog h: das Haus, hier."
+          "en": "The group sch is š: die Schule, der Tisch. The group tsch is č: Deutsch, tschüss. At the start of a word or a word part, sp and st are said šp and št: der Sport, die Straße, verstehen. Elsewhere they are sp and st: die Wespe, das Fenster, ist.\n\nThe group pf is p and f together: der Apfel, das Pferd. The group qu is kv: die Qualität. The group ck is k: der Zucker. The letter h at the start of a word or word part is a soft breath, softer than Croatian h: das Haus, hier.",
+          "hr": "Skupina sch čita se kao š: die Schule, der Tisch. Skupina tsch čita se kao č: Deutsch, tschüss. Na početku riječi ili dijela riječi sp i st izgovaraju se kao šp i št: der Sport, die Straße, verstehen. Drugdje se čitaju sp i st: die Wespe, das Fenster, ist.\n\nSkupina pf čita se kao p i f zajedno: der Apfel, das Pferd. Skupina qu čita se kao kv: die Qualität. Skupina ck čita se kao k: der Zucker. Slovo h na početku riječi ili dijela riječi lagan je izdah, mekši od hrvatskog h: das Haus, hier."
          },
          "examples": [
           {
@@ -1014,8 +1137,8 @@
         },
         {
          "body": {
-          "en": "Some spellings come from other languages: ph is f (das Foto), th is t (das Theater), dt is t (die Stadt), x is ks (das Taxi), and -tion is said cjon, in one syllable (die Station).\n\nch at the start of a word: der Chef with š, der Chor with k. c alone is k before a, o and u: das Café, der Computer. j in English words is dž: der Job.",
-          "hr": "Neka pisanja dolaze iz drugih jezika: ph se čita kao f (das Foto), th kao t (das Theater), dt kao t (die Stadt), x kao ks (das Taxi), a -tion kao cjon, u jednom slogu (die Station).\n\nSkupina ch na početku riječi: der Chef čita se sa š, a der Chor s k. Samo slovo c ispred a, o i u čita se kao k: das Café, der Computer. Slovo j u engleskim riječima čita se kao dž: der Job."
+          "en": "Some spellings come from other languages: ph is f (das Foto), th is t (das Theater), dt is t (die Stadt), x is ks (das Taxi), and -tion is said cjon, in one syllable (die Station).\n\nThe group ch at the start of a word: der Chef with š, der Chor with k. The letter c without h is k before a, o and u: das Café, der Computer. The letter j in English words is dž: der Job.",
+          "hr": "Neka slova i skupine slova potječu iz drugih jezika: ph se čita kao f (das Foto), th kao t (das Theater), dt kao t (die Stadt), x kao ks (das Taxi), a -tion kao cjon, u jednom slogu (die Station).\n\nSkupina ch na početku riječi: der Chef čita se sa š, a der Chor s k. Slovo c bez h ispred a, o i u čita se kao k: das Café, der Computer. Slovo j u engleskim riječima čita se kao dž: der Job."
          },
          "examples": [
           {
@@ -1165,8 +1288,8 @@
        "pages": [
         {
          "body": {
-          "en": "After a, o, u and au, ch is a hard sound at the back of the mouth, like Croatian h in kruh, only stronger: das Buch, acht, auch, noch.\n\nEverywhere else (after e, i, ä, ö, ü, ei, eu, after a consonant, and in -chen) ch is soft: put your tongue as for j and breathe out hard, as if you whispered a j. It is not š: ich, nicht, die Milch, das Mädchen. Practise ich: if it sounds like iš, push the tongue towards j.",
-          "hr": "Iza a, o, u i au slovo ch tvrd je glas straga u ustima, kao hrvatsko h u riječi kruh, samo jači: das Buch, acht, auch, noch.\n\nSvugdje drugdje (iza e, i, ä, ö, ü, ei, eu, iza suglasnika i u nastavku -chen) ch je mek glas: postavi jezik kao za j i snažno izdahni, kao da šapćeš j. To nije š: ich, nicht, die Milch, das Mädchen. Vježbaj ich: ako zvuči kao iš, pomakni jezik prema j."
+          "en": "After a, o, u and au, ch is a hard sound at the back of the mouth, like Croatian h in kruh, only stronger: das Buch, acht, auch, noch.\n\nEverywhere else (after e, i, ä, ö, ü, ei, eu, after a consonant, and in -chen) ch is soft: put your tongue as for j and breathe out hard, as if you whispered a j. It is not š: ich, nicht, die Milch, das Mädchen. Practise ich: if it sounds like iš, push the tongue towards j; if it sounds like Croatian ih, with the hard sound of kruh, move the tongue forward to where you say j.",
+          "hr": "Iza a, o, u i au skupina ch tvrd je glas straga u ustima, kao hrvatsko h u riječi kruh, samo jači: das Buch, acht, auch, noch.\n\nSvugdje drugdje (iza e, i, ä, ö, ü, ei, eu, iza suglasnika i u nastavku -chen) ch je mek glas: postavi jezik kao za j i snažno izdahni, kao da šapćeš j. To nije š: ich, nicht, die Milch, das Mädchen. Vježbaj ich: ako zvuči kao iš, pomakni jezik prema j; ako zvuči kao hrvatsko ih, s tvrdim glasom iz riječi kruh, pomakni jezik naprijed, na mjesto gdje izgovaraš j."
          },
          "examples": [
           {
@@ -1205,8 +1328,8 @@
         },
         {
          "body": {
-          "en": "chs is ks: sechs, wachsen. -ig at the end of a word is said like ich in the standard of Germany (zwanzig, der König, richtig); in southern Germany, Austria and Switzerland you hear -ik, and both are right. In Swiss speech ch is often hard everywhere, even in ich.",
-          "hr": "Skupina chs čita se kao ks: sechs, wachsen. Nastavak -ig na kraju riječi u standardnom njemačkom u Njemačkoj izgovara se kao ich (zwanzig, der König, richtig); u južnoj Njemačkoj, Austriji i Švicarskoj čuješ -ik, i oba su izgovora pravilna. U Švicarskoj je ch često tvrd posvuda, čak i u ich."
+          "en": "The group chs is ks: sechs, wachsen. The ending -ig at the end of a word is said like ich in the standard of Germany (zwanzig, der König, richtig); in southern Germany, Austria and Switzerland you hear -ik, and both are right. In Swiss speech ch is often hard everywhere, even in ich.",
+          "hr": "Skupina chs čita se kao ks: sechs, wachsen. Nastavak -ig na kraju riječi u standardnom njemačkom u Njemačkoj izgovara se kao ich (zwanzig, der König, richtig); u južnoj Njemačkoj, Austriji i Švicarskoj čuješ -ik, i oba su izgovora pravilna. U švicarskom govoru ch je često tvrd posvuda, čak i u ich."
          },
          "examples": [
           {
@@ -1297,8 +1420,8 @@
        "pages": [
         {
          "body": {
-          "en": "German r is usually made at the back of the mouth, close to where you say the hard ch, but softer and voiced: rot, die Reise. A rolled r like the Croatian one is also heard in the south, in Austria and above all in Switzerland, and it is understood everywhere. After a long vowel, and in -er, the r turns into a short a: der, hier, die Uhr, der Lehrer.\n\nng is one sound, as in English sing, with no g after it: singen, lang, die Zeitung. Say sing-en, not sin-gen.",
-          "hr": "Njemačko r obično se tvori straga u ustima, blizu mjesta gdje izgovaraš tvrdo ch, ali mekše i zvučno: rot, die Reise. Treptajno r, kakvo je hrvatsko, čuje se na jugu Njemačke, u Austriji, a osobito u Švicarskoj, a razumiju ga posvuda. Iza dugog samoglasnika i u nastavku -er r se izgovara kao kratko a: der, hier, die Uhr, der Lehrer.\n\nSkupina ng jedan je glas: onaj n koji izgovaraš u hrvatskom banka, ali iza njega ne slijedi ni k ni g: singen, lang, die Zeitung. Izgovori sing-en, a ne sin-gen."
+          "en": "German r is usually made at the back of the mouth, close to where you say the hard ch, but softer and voiced: rot, die Reise. A rolled r like the Croatian one is also heard in the south, in Austria and above all in Switzerland, and it is understood everywhere. After a long vowel, and in -er, the r turns into a short a: der, hier, die Uhr, der Lehrer.\n\nThe group ng is one sound, as in English sing, with no g after it: singen, lang, die Zeitung. Say sing-en, not sin-gen.",
+          "hr": "Njemačko r obično se tvori straga u ustima, blizu mjesta gdje izgovaraš tvrdo ch, ali mekše i zvučno: rot, die Reise. Treptajno r, kao u hrvatskom, čuje se i na jugu Njemačke, u Austriji, a osobito u Švicarskoj, i razumiju ga posvuda. Iza dugog samoglasnika i u nastavku -er r se izgovara kao kratko a: der, hier, die Uhr, der Lehrer.\n\nSkupina ng jedan je glas: onaj n koji izgovaraš u hrvatskoj riječi banka, ali iza njega ne slijedi ni k ni g: singen, lang, die Zeitung. Izgovori sing-en, a ne sin-gen."
          },
          "examples": [
           {
@@ -1330,7 +1453,7 @@
         {
          "body": {
           "en": "At the end of a word or of a word part, b, d, g and s are said voiceless, as p, t, k and s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. When an ending follows, the voiced sound comes back: die Hunde (hunde), die Tage.\n\nStandard Croatian keeps the d in grad (even if many speakers from Zagreb say grat); German always says t: das Rad and der Rat (the wheel and the advice) sound the same.",
-          "hr": "Na kraju riječi ili dijela riječi b, d, g i s izgovaraju se bezvučno, kao p, t, k i s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. Kad slijedi nastavak, zvučni glas se vraća: die Hunde (hunde), die Tage.\n\nStandardni hrvatski u riječi grad zadržava d (iako mnogi Zagrepčani kažu grat); njemački uvijek kaže t: das Rad i der Rat (kotač i savjet) zvuče isto."
+          "hr": "Na kraju riječi ili dijela riječi b, d, g i s izgovaraju se bezvučno, kao p, t, k i s: der Hund (hunt), gelb (gelp), der Tag (tak), das Haus. Kad slijedi nastavak, vraća se zvučni glas: die Hunde (hunde), die Tage.\n\nStandardni hrvatski u riječi grad zadržava d (iako mnogi Zagrepčani kažu grat); njemački uvijek kaže t: das Rad i der Rat (kotač i savjet) zvuče isto."
          },
          "examples": [
           {
@@ -1403,8 +1526,8 @@
         },
         {
          "prompt": {
-          "en": "How does the r sound at the end of hier?",
-          "hr": "Kako zvuči r na kraju riječi hier?"
+          "en": "In the standard of Germany, how does the r sound at the end of hier?",
+          "hr": "Kako u standardnom njemačkom u Njemačkoj zvuči r na kraju riječi hier?"
          },
          "answer": {
           "en": "like a short a",
@@ -1442,8 +1565,8 @@
        "pages": [
         {
          "body": {
-          "en": "German has stress, not rising and falling tones: one syllable is louder, longer and clearer, and the others are weaker. Most German words are stressed on the first syllable: der Vater, die Sprache, arbeiten, Deutschland.\n\nThese prefixes are never stressed: be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefixes that can split from the verb are stressed: anrufen, aufstehen, einkaufen. In a compound noun the first part is stressed: die Haustür, der Kühlschrank.",
-          "hr": "Njemački nema uzlaznih i silaznih naglasaka kao hrvatski standardni jezik: naglašen je slog glasniji, dulji i jasniji, a ostali su slabiji. Većina njemačkih riječi naglašena je na prvom slogu: der Vater, die Sprache, arbeiten, Deutschland.\n\nOvi prefiksi nikad nisu naglašeni: be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefiksi koji se mogu odvojiti od glagola naglašeni su: anrufen, aufstehen, einkaufen. U složenoj imenici naglašen je prvi dio: die Haustür, der Kühlschrank."
+          "en": "German has stress, not rising and falling tones: one syllable is louder, longer and clearer, and the others are weaker. Most German words are stressed on the first syllable: der Vater, die Sprache, arbeiten, Deutschland.\n\nThese prefixes are never stressed – be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefixes that can split from the verb are stressed: anrufen, aufstehen, einkaufen. In a compound noun the first part is stressed: die Haustür, der Kühlschrank.",
+          "hr": "Njemački nema uzlaznih i silaznih naglasaka kao hrvatski standardni jezik: naglašen je slog glasniji, dulji i jasniji, a ostali su slabiji. Većina njemačkih riječi naglašena je na prvom slogu: der Vater, die Sprache, arbeiten, Deutschland.\n\nOvi prefiksi nikad nisu naglašeni – be-, ge-, er-, ver-, zer-, ent-, emp-: bezahlen, verstehen, das Geschenk. Prefiksi koji se mogu odvojiti od glagola naglašeni su: anrufen, aufstehen, einkaufen. U složenoj imenici naglašen je prvi dio: die Haustür, der Kühlschrank."
          },
          "examples": [
           {
@@ -1591,7 +1714,7 @@
        "pages": [
         {
          "body": {
-          "en": "German has two words for you, as Croatian has ti and Vi. du is for family, friends, children and, often, colleagues and young people; Sie (always with a capital S) is for adults you don't know, shop staff, officials and teachers. Sie takes the verb of they: Sind Sie Frau Horvat? ihr is you for several people you call du.\n\nWith Sie, use the family name: Guten Tag, Frau Weber! Guten Tag, Herr Novak! With du, the first name.",
+          "en": "German has two words for you, as Croatian has ti and Vi. The word du is for family, friends, children and, often, colleagues and young people; Sie (always with a capital S) is for adults you don't know, shop staff, officials and teachers. Sie takes the verb of they: Sind Sie Frau Horvat? The word ihr is you for several people you call du.\n\nWith Sie, use the family name: Guten Tag, Frau Weber! Guten Tag, Herr Novak! With du, the first name.",
           "hr": "Njemački, kao i hrvatski, ima dva oblika obraćanja: du (ti) i Sie (Vi). Riječ du upotrebljavaš za obitelj, prijatelje, djecu i često za kolege i mlade ljude; Sie (uvijek s velikim S) za odrasle koje ne poznaješ, prodavače, službenike i nastavnike. Uz Sie glagol stoji u 3. licu množine (kao uz sie, oni): Sind Sie Frau Horvat? Zamjenica ihr znači vi kad se obraćaš većem broju ljudi s kojima si na ti.\n\nUz Sie osobi se obraćaš prezimenom: Guten Tag, Frau Weber! Guten Tag, Herr Novak! Uz du obraćaš se imenom."
          },
          "examples": [
@@ -1690,7 +1813,7 @@
         {
          "prompt": {
           "en": "You meet your teacher, Frau Weber, at 9 in the morning. What do you say?",
-          "hr": "U 9 ujutro sretneš svoju nastavnicu, gospođu Weber. Što kažeš?"
+          "hr": "U 9 sati ujutro sretneš svoju nastavnicu, gospođu Weber. Što kažeš?"
          },
          "answer": {
           "en": "Guten Morgen, Frau Weber!",
@@ -1758,7 +1881,7 @@
        "pages": [
         {
          "body": {
-          "en": "bitte is please, and also you're welcome after danke, and here you are when you hand something over. Wie bitte? (or just Bitte? with a rising voice) is sorry, what did you say?",
+          "en": "The word bitte is please, and also you're welcome after danke, and here you are when you hand something over. Wie bitte? (or just Bitte? with a rising voice) is sorry, what did you say?",
           "hr": "Riječ bitte znači molim, ali i nema na čemu (kao odgovor na danke) te izvoli (kad nekome nešto pružaš). Wie bitte? (ili samo Bitte? s uzlaznom intonacijom) znači Molim? (Oprostite, što ste rekli?)."
          },
          "examples": [
@@ -1799,7 +1922,7 @@
         {
          "body": {
           "en": "Your name: Ich heiße … or Mein Name ist … Ask Wie heißen Sie? (Sie) or Wie heißt du? (du).\n\nWie geht's? is for people you call du; to someone you call Sie, ask Wie geht es Ihnen? The answer is short: Gut, danke. Und dir? (du) or Und Ihnen? (Sie).",
-          "hr": "Kad kažeš kako se zoveš: Ich heiße … ili Mein Name ist … Pitaš Wie heißen Sie? (Sie) ili Wie heißt du? (du).\n\nWie geht's? pitaš one s kojima si na ti; nekoga s kim si na Vi pitaš Wie geht es Ihnen? Odgovor je kratak: Gut, danke. Und dir? (du) ili Und Ihnen? (Sie)."
+          "hr": "Svoje ime kažeš ovako: Ich heiße … ili Mein Name ist … Pitaš Wie heißen Sie? (Sie) ili Wie heißt du? (du).\n\nWie geht's? pitaš one s kojima si na ti; nekoga s kim si na Vi pitaš Wie geht es Ihnen? Odgovor je kratak: Gut, danke. Und dir? (du) ili Und Ihnen? (Sie)."
          },
          "examples": [
           {
@@ -1861,8 +1984,8 @@
            "hr": "Gute Nacht!"
           },
           {
-           "en": "Tschüss!",
-           "hr": "Tschüss!"
+           "en": "Entschuldigung!",
+           "hr": "Entschuldigung!"
           }
          ]
         },
@@ -1948,8 +2071,8 @@
        "pages": [
         {
          "body": {
-          "en": "Counting: eins, zwei, drei … Before a noun, one is ein or eine: ein Kaffee, eine Cola. On the phone and when it could be confused with drei, people in Germany say zwo for zwei; in Austria you rarely hear zwo.\n\n13 to 19 put the unit first, then -zehn: dreizehn, vierzehn. Two of them drop letters: sechzehn (not sechszehn) and siebzehn (not siebenzehn).",
-          "hr": "Brojanje: eins, zwei, drei … Ispred imenice broj jedan glasi ein ili eine: ein Kaffee, eine Cola. Na telefonu i kad bi se zwei moglo zamijeniti s drei, u Njemačkoj se kaže zwo; u Austriji se zwo rijetko čuje.\n\nOd 13 do 19 jedinica dolazi prva, a zatim -zehn: dreizehn, vierzehn. Dva broja nešto gube: sechzehn (ne sechszehn) i siebzehn (ne siebenzehn)."
+          "en": "Counting: eins, zwei, drei … Before a noun, one is ein or eine: ein Kaffee, eine Cola. On the phone and when it could be confused with drei, people in Germany say zwo for zwei; in Austria you rarely hear zwo.\n\nThe numbers 13 to 19 put the unit first, then -zehn: dreizehn, vierzehn. Two of them drop letters: sechzehn (not sechszehn) and siebzehn (not siebenzehn).",
+          "hr": "Brojanje: eins, zwei, drei … Ispred imenice broj jedan glasi ein ili eine: ein Kaffee, eine Cola. U telefonskom razgovoru i kad bi se zwei moglo zamijeniti s drei, u Njemačkoj se kaže zwo; u Austriji se zwo rijetko čuje.\n\nOd 13 do 19 jedinica dolazi prva, a zatim -zehn: dreizehn, vierzehn. Dva broja nešto gube: sechzehn (ne sechszehn) i siebzehn (ne siebenzehn)."
          },
          "examples": [
           {
@@ -2204,8 +2327,8 @@
        "pages": [
         {
          "body": {
-          "en": "Asking the time: Wie spät ist es? Es ist acht Uhr. halb acht is 7:30, as Croatian pola osam. Viertel nach acht is 8:15, Viertel vor acht is 7:45.\n\nTimetables and the radio use the 24-hour clock: 19:30 is neunzehn Uhr dreißig. At what time? um: um acht Uhr.",
-          "hr": "Pitanje za vrijeme: Wie spät ist es? Es ist acht Uhr. halb acht je 7:30, kao hrvatsko pola osam. Viertel nach acht je 8:15, Viertel vor acht je 7:45.\n\nVozni redovi i radio koriste 24 sata: 19:30 je neunzehn Uhr dreißig. U koliko sati? um: um acht Uhr."
+          "en": "Asking the time: Wie spät ist es? Es ist acht Uhr. The phrase halb acht is 7:30, as Croatian pola osam. Viertel nach acht is 8:15, Viertel vor acht is 7:45. In Austria and in parts of southern and eastern Germany you also hear viertel neun for 8:15 and dreiviertel neun for 8:45: like halb, they count towards the next hour. Wie viel Uhr ist es? means the same as Wie spät ist es?\n\nTimetables and the radio use the 24-hour clock: 19:30 is neunzehn Uhr dreißig. At what time? With um: um acht Uhr.",
+          "hr": "Kad pitaš koliko je sati: Wie spät ist es? Es ist acht Uhr. Izraz halb acht znači 7:30, kao hrvatsko pola osam. Viertel nach acht je 8:15, a Viertel vor acht 7:45. U Austriji i dijelovima južne i istočne Njemačke čut ćeš i viertel neun za 8:15 i dreiviertel neun za 8:45: kao i halb, broje prema sljedećem satu. Wie viel Uhr ist es? znači isto što i Wie spät ist es?\n\nU voznim redovima i na radiju vrijeme se izriče u 24-satnom obliku: 19:30 je neunzehn Uhr dreißig. U koliko sati? S prijedlogom um: um acht Uhr."
          },
          "examples": [
           {
@@ -2237,7 +2360,15 @@
            "reading": "",
            "translation": {
             "en": "quarter past eight – quarter to eight",
-            "hr": "osam i petnaest – petnaest do osam"
+            "hr": "osam i četvrt – četvrt do osam"
+           }
+          },
+          {
+           "text": "viertel neun – dreiviertel neun",
+           "reading": "",
+           "translation": {
+            "en": "8:15 – 8:45 (Austria, parts of Germany)",
+            "hr": "8:15 – 8:45 (Austrija, dijelovi Njemačke)"
            }
           },
           {
@@ -2276,7 +2407,7 @@
         {
          "prompt": {
           "en": "What time is Viertel nach acht?",
-          "hr": "Koliko je sati Viertel nach acht?"
+          "hr": "Koje vrijeme znači Viertel nach acht?"
          },
          "answer": {
           "en": "8:15",
@@ -2351,10 +2482,10 @@
      ],
      "text": {
       "title": "Ich spreche Deutsch",
-      "body": "Ich heiße Marko und ich arbeite im Büro. Ich spreche Kroatisch und Englisch, aber Deutsch spreche ich nicht so gut. Meine Nachbarin heißt Frau Weber. Sie spricht Deutsch und Französisch. Wir sprechen nur Deutsch, und sie sagt: „Sie machen das gut!“",
+      "body": "Ich heiße Marko und ich arbeite im Büro. Ich spreche Kroatisch und Englisch, aber Deutsch spreche ich nicht so gut. Meine Nachbarin heißt Frau Weber. Sie kommt aus Deutschland. Wir sprechen nur Deutsch, und sie sagt: „Sie machen das gut!“",
       "translation": {
-       "en": "My name is Marko and I work in an office. I speak Croatian and English, but I don't speak German so well. My neighbour is called Mrs Weber. She speaks German and French. We only speak German, and she says: ‘You're doing well!’",
-       "hr": "Zovem se Marko i radim u uredu. Govorim hrvatski i engleski, ali njemački ne govorim tako dobro. Moja susjeda zove se gospođa Weber. Ona govori njemački i francuski. Govorimo samo njemački, a ona kaže: „Dobro vam ide!“"
+       "en": "My name is Marko and I work in an office. I speak Croatian and English, but I don't speak German very well. My neighbour is called Mrs Weber. She's from Germany. We only speak German, and she says: ‘You're doing well!’",
+       "hr": "Zovem se Marko i radim u uredu. Govorim hrvatski i engleski, ali njemački ne govorim tako dobro. Moja susjeda zove se gospođa Weber. Ona je iz Njemačke. Govorimo samo njemački, a ona kaže: „Dobro vam ide!“"
       }
      }
     },
@@ -2379,7 +2510,7 @@
       "title": "Was ist das?",
       "body": "— Was ist das?\n— Das ist ein Handy.\n— Und das?\n— Das ist eine Lampe. Die Lampe ist neu.\n— Und die Bücher hier?\n— Das sind Deutschbücher. Sie sind gut!",
       "translation": {
-       "en": "“What's that?”\n“That's a mobile phone.”\n“And that?”\n“That's a lamp. The lamp is new.”\n“And the books here?”\n“Those are German books. They're good!”",
+       "en": "“What's that?”\n“That's a mobile phone.”\n“And that?”\n“That's a lamp. The lamp is new.”\n“And the books here?”\n“Those are German coursebooks. They're good!”",
        "hr": "– Što je to?\n– To je mobitel.\n– A to?\n– To je svjetiljka. Svjetiljka je nova.\n– A ove knjige ovdje?\n– To su knjige za njemački. Dobre su!"
       }
      }
@@ -2441,7 +2572,9 @@
       "shopping",
       "money",
       "clothing",
-      "colours"
+      "colours",
+      "food",
+      "measures"
      ],
      "grammar": [
       "de-grammar-hr:a1-accusative-pronouns"
@@ -2476,7 +2609,7 @@
       "body": "Von Montag bis Freitag stehe ich um sechs auf. Ich dusche und frühstücke, und um sieben gehe ich ins Büro. Um fünf kaufe ich ein und koche. Um elf gehe ich schlafen. Am Samstag und am Sonntag stehe ich um neun auf.",
       "translation": {
        "en": "From Monday to Friday I get up at six. I shower and have breakfast, and at seven I go to the office. At five I go shopping and cook. At eleven I go to bed. On Saturday and Sunday I get up at nine.",
-       "hr": "Od ponedjeljka do petka ustajem u šest. Tuširam se i doručkujem, a u sedam idem u ured. U pet idem u kupnju i kuham. U jedanaest idem spavati. U subotu i nedjelju ustajem u devet."
+       "hr": "Od ponedjeljka do petka ustajem u šest. Tuširam se i doručkujem, a u sedam idem u ured. U pet idem u kupnju i kuham. U jedanaest idem spavati. Subotom i nedjeljom ustajem u devet."
       }
      }
     },
@@ -2497,10 +2630,10 @@
      ],
      "text": {
       "title": "Am Wochenende",
-      "body": "Lena spielt gern Fußball, aber ihr Freund Paul liest lieber. Am Samstag läuft Lena. Paul sieht fern oder er spielt Gitarre. Am Sonntag schwimmen sie zusammen.",
+      "body": "Lena spielt gern Fußball, aber ihr Freund Paul liest lieber. Am Samstag geht Lena laufen. Paul sieht fern oder er spielt Gitarre. Am Sonntag schwimmen sie zusammen.",
       "translation": {
        "en": "Lena likes playing football, but her boyfriend Paul prefers reading. On Saturday Lena goes running. Paul watches TV or plays the guitar. On Sunday they go swimming together.",
-       "hr": "Lena rado igra nogomet, ali njezin dečko Paul radije čita. U subotu Lena trči. Paul gleda televiziju ili svira gitaru. U nedjelju zajedno plivaju."
+       "hr": "Lena rado igra nogomet, ali njezin dečko Paul radije čita. Subotom Lena trči. Paul gleda televiziju ili svira gitaru. Nedjeljom zajedno plivaju."
       }
      }
     },
@@ -2522,10 +2655,10 @@
      ],
      "text": {
       "title": "Wie komme ich zum Bahnhof?",
-      "body": "— Entschuldigung, wie komme ich zum Bahnhof?\n— Gehen Sie hier geradeaus und dann links.\n— Ist das weit?\n— Nein, zehn Minuten. Oder nehmen Sie den Bus. Das Ticket kauft man im Bus.\n— Danke schön!",
+      "body": "— Entschuldigung, wie komme ich zum Bahnhof?\n— Gehen Sie hier geradeaus und dann links.\n— Ist das weit?\n— Nein, nur zehn Minuten. Oder nehmen Sie den Bus. Das Ticket kauft man im Bus.\n— Danke schön!",
       "translation": {
-       "en": "“Excuse me, how do I get to the station?”\n“Go straight on here and then left.”\n“Is it far?”\n“No, ten minutes. Or take the bus. You buy the ticket on the bus.”\n“Thank you very much!”",
-       "hr": "– Oprostite, kako da dođem do kolodvora?\n– Idite ovdje ravno, a zatim lijevo.\n– Je li daleko?\n– Nije, deset minuta. Ili uzmite autobus. Karta se kupuje u autobusu.\n– Hvala lijepa!"
+       "en": "“Excuse me, how do I get to the station?”\n“Go straight on here and then left.”\n“Is it far?”\n“No, only ten minutes. Or take the bus. You buy the ticket on the bus.”\n“Thank you very much!”",
+       "hr": "– Oprostite, kako da dođem do kolodvora?\n– Idite ovdje ravno, a zatim lijevo.\n– Je li daleko?\n– Nije, samo deset minuta. Ili uzmite autobus. Karta se kupuje u autobusu.\n– Hvala lijepa!"
       }
      }
     },
@@ -2566,10 +2699,10 @@
      ],
      "text": {
       "title": "Heute kann ich nicht",
-      "body": "— Kannst du heute Abend ins Kino kommen?\n— Nein, leider nicht. Ich muss lange arbeiten.\n— Und morgen?\n— Morgen muss ich lernen. Ich habe am Freitag eine Prüfung.\n— Schade! Dann am Samstag?\n— Ja, am Samstag kann ich.",
+      "body": "— Kannst du heute Abend ins Kino kommen?\n— Nein, leider nicht. Ich muss lange arbeiten.\n— Und morgen?\n— Morgen muss ich lernen. Ich habe am Freitag eine Prüfung.\n— Schade! Willst du dann am Samstag kommen?\n— Ja, am Samstag kann ich.",
       "translation": {
-       "en": "“Can you come to the cinema tonight?”\n“No, I'm afraid not. I have to work late.”\n“And tomorrow?”\n“Tomorrow I have to study. I have an exam on Friday.”\n“Pity! Saturday, then?”\n“Yes, on Saturday I can.”",
-       "hr": "– Možeš li večeras doći u kino?\n– Nažalost ne mogu. Moram dugo raditi.\n– A sutra?\n– Sutra moram učiti. U petak imam ispit.\n– Šteta! Onda u subotu?\n– Da, u subotu mogu."
+       "en": "“Can you come to the cinema tonight?”\n“No, I'm afraid not. I have to work late.”\n“And tomorrow?”\n“Tomorrow I have to study. I have an exam on Friday.”\n“Pity! Do you want to come on Saturday, then?”\n“Yes, on Saturday I can.”",
+       "hr": "– Možeš li večeras doći u kino?\n– Nažalost ne mogu. Moram dugo raditi.\n– A sutra?\n– Sutra moram učiti. U petak imam ispit.\n– Šteta! Hoćeš li onda doći u subotu?\n– Da, u subotu mogu."
       }
      }
     },
@@ -2582,7 +2715,8 @@
      "topics": [
       "travel",
       "hobbies",
-      "time"
+      "time",
+      "weather"
      ],
      "grammar": [
       "de-grammar-hr:a1-partizip",
@@ -2618,7 +2752,7 @@
       "body": "— Hallo, Sara! Wie geht es dir?\n— Jetzt gut, danke. Aber letzte Woche war ich krank. Ich hatte Fieber.\n— Und deine Mutter? Wie geht es ihr?\n— Ihr geht es auch gut.",
       "translation": {
        "en": "“Hi, Sara! How are you?”\n“Fine now, thanks. But last week I was ill. I had a fever.”\n“And your mother? How is she?”\n“She's fine too.”",
-       "hr": "– Bok, Sara! Kako si?\n– Sada dobro, hvala. Ali prošloga tjedna bila sam bolesna. Imala sam temperaturu.\n– A tvoja mama? Kako je ona?\n– I ona je dobro."
+       "hr": "– Bok, Sara! Kako si?\n– Sada dobro, hvala. Ali prošloga tjedna bila sam bolesna. Imala sam temperaturu.\n– A tvoja majka? Kako je ona?\n– I ona je dobro."
       }
      }
     }
@@ -2700,7 +2834,7 @@
       "body": "Früher bin ich jeden Tag mit der Straßenbahn zur Arbeit gefahren. Seit einem Monat gehe ich aber zu Fuß, durch den Park. Das ist gut für mich, und ich bin ohne Stress um acht im Büro. Nach der Arbeit gehe ich zum Supermarkt.",
       "translation": {
        "en": "I used to take the tram to work every day. For a month, though, I've been walking, through the park. That's good for me, and I'm at the office at eight without any stress. After work I go to the supermarket.",
-       "hr": "Prije sam svaki dan išao tramvajem na posao. Ali već mjesec dana idem pješice, kroz park. To mi dobro čini, a u osam sam bez stresa u uredu. Poslije posla idem u supermarket."
+       "hr": "Prije sam svaki dan išao tramvajem na posao. Ali već mjesec dana idem pješice, kroz park. To mi godi, a u osam sam bez stresa u uredu. Poslije posla idem u supermarket."
       }
      }
     },
@@ -2758,7 +2892,9 @@
      },
      "topics": [
       "health",
-      "body"
+      "body",
+      "sports",
+      "hobbies"
      ],
      "grammar": [
       "de-grammar-hr:a2-sollen-duerfen",
@@ -2768,7 +2904,7 @@
       "title": "Beim Arzt",
       "body": "— Was fehlt Ihnen?\n— Mir tut der Kopf weh, weil ich schlecht schlafe. Soll ich weniger Kaffee trinken?\n— Ja. Und Sie dürfen nicht so lange am Computer sitzen.\n— Darf ich Sport machen?\n— Ja, das ist sogar gut.",
       "translation": {
-       "en": "“What's the matter?”\n“I have a headache, because I sleep badly. Should I drink less coffee?”\n“Yes. And you mustn't sit at the computer for so long.”\n“May I do sport?”\n“Yes, that's actually good.”",
+       "en": "“What's the matter?”\n“I have a headache because I'm sleeping badly. Should I drink less coffee?”\n“Yes. And you mustn't sit at the computer for so long.”\n“May I do sport?”\n“Yes, that's actually good.”",
        "hr": "– Što vas muči?\n– Boli me glava jer loše spavam. Trebam li piti manje kave?\n– Da. I ne smijete toliko dugo sjediti za računalom.\n– Smijem li se baviti sportom?\n– Smijete, to vam je čak i dobro."
       }
      }
@@ -2791,8 +2927,8 @@
       "title": "Ich glaube, dass …",
       "body": "— Weißt du, ob Petra heute kommt?\n— Ich glaube, dass sie krank ist.\n— Schade. Ich weiß nicht, wann wir mit dem Projekt fertig sind.\n— Ich denke, dass wir es auch ohne sie schaffen.",
       "translation": {
-       "en": "“Do you know if Petra is coming today?”\n“I think she's ill.”\n“Pity. I don't know when we'll finish the project.”\n“I think we'll manage it without her, too.”",
-       "hr": "– Znaš li dolazi li Petra danas?\n– Mislim da je bolesna.\n– Šteta. Ne znam kada ćemo završiti projekt.\n– Mislim da ćemo uspjeti i bez nje."
+       "en": "“Do you know if Petra is coming today?”\n“I think she's ill.”\n“Pity. I don't know when we'll finish the project.”\n“I think we'll manage even without her.”",
+       "hr": "– Znaš li hoće li Petra danas doći?\n– Mislim da je bolesna.\n– Šteta. Ne znam kada ćemo završiti projekt.\n– Mislim da ćemo uspjeti i bez nje."
       }
      }
     },
@@ -2838,10 +2974,10 @@
      ],
      "text": {
       "title": "Berlin oder Wien?",
-      "body": "Berlin ist größer als Wien, aber Wien ist nicht so laut wie Berlin. In Wien ist das Leben teurer. Der Kaffee schmeckt mir in Wien am besten. Und Zagreb? Zagreb ist kleiner, aber genauso schön!",
+      "body": "Berlin ist größer als Wien, aber Wien ist nicht so laut wie Berlin. In Wien ist der Kaffee teurer, aber er schmeckt mir dort am besten. Und Zagreb? Zagreb ist kleiner, aber genauso schön!",
       "translation": {
-       "en": "Berlin is bigger than Vienna, but Vienna isn't as loud as Berlin. Life is more expensive in Vienna. I like the coffee in Vienna best. And Zagreb? Zagreb is smaller, but just as beautiful!",
-       "hr": "Berlin je veći od Beča, ali Beč nije tako bučan kao Berlin. U Beču je život skuplji. Kava mi je najbolja u Beču. A Zagreb? Zagreb je manji, ali jednako lijep!"
+       "en": "Berlin is bigger than Vienna, but Vienna isn't as loud as Berlin. Coffee is more expensive in Vienna, but I like it best there. And Zagreb? Zagreb is smaller, but just as beautiful!",
+       "hr": "Berlin je veći od Beča, ali Beč nije tako bučan kao Berlin. U Beču je kava skuplja, ali mi je ondje najbolja. A Zagreb? Zagreb je manji, ali jednako lijep!"
       }
      }
     },
@@ -2865,8 +3001,8 @@
       "title": "Im Kleidergeschäft",
       "body": "— Ich suche einen warmen Mantel.\n— Wie gefällt Ihnen dieser blaue Mantel?\n— Er ist schön, aber haben Sie ihn auch in Schwarz?\n— Ja, hier ist der schwarze Mantel.\n— Den nehme ich. Und diese Mütze dazu!\n— Gern. Jede Mütze kostet heute nur zehn Euro.",
       "translation": {
-       "en": "“I'm looking for a warm coat.”\n“How do you like this blue coat?”\n“It's nice, but do you also have it in black?”\n“Yes, here's the black coat.”\n“I'll take that one. And this hat as well!”\n“Certainly. Every hat is only ten euros today.”",
-       "hr": "– Tražim topao kaput.\n– Kako vam se sviđa ovaj plavi kaput?\n– Lijep je, ali imate li ga i u crnoj boji?\n– Imamo, evo crnog kaputa.\n– Taj uzimam. I još ovu kapu!\n– Rado. Svaka kapa danas košta samo deset eura."
+       "en": "“I'm looking for a warm coat.”\n“How do you like this blue coat?”\n“It's nice, but do you also have it in black?”\n“Yes, here's the black coat.”\n“I'll take that one. And this woolly hat as well!”\n“Certainly. Every woolly hat is only ten euros today.”",
+       "hr": "– Tražim topao kaput.\n– Kako vam se sviđa ovaj plavi kaput?\n– Lijep je, ali imate li ga i u crnoj boji?\n– Imamo, evo crnog kaputa.\n– Taj uzimam. I još ovu kapu!\n– Naravno. Svaka kapa danas košta samo deset eura."
       }
      }
     },
@@ -2890,7 +3026,7 @@
       "body": "Heute kochen wir zusammen. Wir brauchen frisches Gemüse, frischen Fisch und gutes Olivenöl. Hat jemand Salz gekauft? Nein, niemand. Egal, wir haben noch etwas zu Hause. Alle helfen, und am Ende essen wir viel und trinken kaltes Wasser.",
       "translation": {
        "en": "Today we're cooking together. We need fresh vegetables, fresh fish and good olive oil. Did anyone buy salt? No, no one. Never mind, we still have some at home. Everyone helps, and in the end we eat a lot and drink cold water.",
-       "hr": "Danas kuhamo zajedno. Trebamo svježe povrće, svježu ribu i dobro maslinovo ulje. Je li netko kupio sol? Nije, nitko. Nema veze, kod kuće imamo još malo. Svi pomažu, a na kraju puno jedemo i pijemo hladnu vodu."
+       "hr": "Danas kuhamo zajedno. Trebamo svježe povrće, svježu ribu i dobro maslinovo ulje. Je li netko kupio sol? Ne, nitko. Nema veze, kod kuće imamo još malo. Svi pomažu, a na kraju puno jedemo i pijemo hladnu vodu."
       }
      }
     },
@@ -2903,7 +3039,8 @@
      "topics": [
       "family",
       "school",
-      "time"
+      "time",
+      "language"
      ],
      "grammar": [
       "de-grammar-hr:a2-modal-past",
@@ -2938,7 +3075,7 @@
       "body": "Wir sind am Freitag mit dem Zug zu einem Konzert nach München gefahren. Um sieben sind wir angekommen und haben im Hotel eingecheckt. Am Samstag haben wir eingekauft und in einem Biergarten gegessen. Ich habe nicht alles verstanden, aber es war toll.",
       "translation": {
        "en": "On Friday we went to Munich by train for a concert. We arrived at seven and checked in at the hotel. On Saturday we did some shopping and ate in a beer garden. I didn't understand everything, but it was great.",
-       "hr": "U petak smo išli vlakom u München na koncert. Stigli smo u sedam i prijavili se u hotel. U subotu smo išli u kupnju i jeli u pivnici na otvorenom. Nisam sve razumio, ali je bilo sjajno."
+       "hr": "U petak smo išli vlakom u München na koncert. Stigli smo u sedam i prijavili se u hotelu. U subotu smo išli u kupnju i jeli u pivnici na otvorenom. Nisam sve razumio, ali je bilo sjajno."
       }
      }
     },
@@ -2961,7 +3098,7 @@
       "body": "— Ich hätte gern die Suppe, bitte.\n— Und was möchten Sie trinken?\n— Ein Glas Wein, bitte. Könnten Sie mir auch etwas Brot bringen?\n— Natürlich.\n— Und würden Sie mir später die Rechnung bringen? Ich muss um neun gehen.",
       "translation": {
        "en": "“I'd like the soup, please.”\n“And what would you like to drink?”\n“A glass of wine, please. Could you bring me some bread too?”\n“Of course.”\n“And would you bring me the bill later? I have to leave at nine.”",
-       "hr": "– Ja bih juhu, molim.\n– A što želite piti?\n– Čašu vina, molim. Biste li mi mogli donijeti i malo kruha?\n– Naravno.\n– A biste li mi kasnije donijeli i račun? Moram otići u devet."
+       "hr": "– Za mene juhu, molim.\n– A što želite piti?\n– Čašu vina, molim. Biste li mi mogli donijeti i malo kruha?\n– Naravno.\n– A biste li mi kasnije donijeli račun? Moram otići u devet."
       }
      }
     },
@@ -2974,7 +3111,9 @@
      "topics": [
       "work",
       "business",
-      "communication"
+      "communication",
+      "technology",
+      "media"
      ],
      "grammar": [
       "de-grammar-hr:a2-deshalb-trotzdem",
@@ -2982,10 +3121,10 @@
      ],
      "text": {
       "title": "Ein langer Tag",
-      "body": "Heute hatte ich viel Arbeit, deshalb bin ich erst um acht nach Hause gekommen. Ich war müde, trotzdem habe ich noch Annas Mail gelesen. Das Projekt von meinem Chef ist sehr wichtig. Dann habe ich gegessen, und danach bin ich sofort eingeschlafen.",
+      "body": "Heute hatte ich viel Arbeit, deshalb bin ich erst um acht nach Hause gekommen. Ich war müde, trotzdem habe ich noch Annas Mail zum Projekt von meinem Chef gelesen. Das Projekt ist sehr wichtig. Dann habe ich gegessen, und danach bin ich sofort eingeschlafen.",
       "translation": {
-       "en": "Today I had a lot of work, so I only got home at eight. I was tired, but I still read Anna's email. My boss's project is very important. Then I ate, and after that I fell asleep at once.",
-       "hr": "Danas sam imao puno posla, zato sam tek u osam došao kući. Bio sam umoran, ali sam ipak pročitao Anninu e-poruku. Projekt mog šefa vrlo je važan. Onda sam jeo, a nakon toga sam odmah zaspao."
+       "en": "Today I had a lot of work, so I only got home at eight. I was tired, but I still read Anna's email about my boss's project. The project is very important. Then I ate, and after that I fell asleep at once.",
+       "hr": "Danas sam imao puno posla, zato sam tek u osam došao kući. Bio sam umoran, ali sam ipak pročitao Anninu e-poruku o projektu mog šefa. Projekt je vrlo važan. Onda sam jeo, a nakon toga sam odmah zaspao."
       }
      }
     }
@@ -3084,7 +3223,8 @@
      "topics": [
       "time",
       "family",
-      "calendar"
+      "calendar",
+      "festivals"
      ],
      "grammar": [
       "de-grammar-hr:b1-als-wenn-past",
@@ -3130,7 +3270,9 @@
      "topics": [
       "feelings",
       "hobbies",
-      "travel"
+      "travel",
+      "nature",
+      "animals"
      ],
      "grammar": [
       "de-grammar-hr:b1-irreal-condition",
@@ -3162,7 +3304,8 @@
      "topics": [
       "business",
       "home",
-      "money"
+      "money",
+      "transport"
      ],
      "grammar": [
       "de-grammar-hr:b1-lassen",
@@ -3178,7 +3321,8 @@
      "topics": [
       "society",
       "relationships",
-      "people"
+      "people",
+      "food"
      ],
      "grammar": [
       "de-grammar-hr:b1-adjective-nouns",
@@ -3213,7 +3357,7 @@
      "id": "b2-reports",
      "title": {
       "en": "Reports",
-      "hr": "Izvještaji"
+      "hr": "Izvješća"
      },
      "topics": [
       "media",
@@ -3248,7 +3392,9 @@
      "topics": [
       "qualities",
       "arts",
-      "nature"
+      "nature",
+      "animals",
+      "plants"
      ],
      "grammar": [
       "de-grammar-hr:b2-participle-adjectives",
