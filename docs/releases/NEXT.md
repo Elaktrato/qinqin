@@ -154,7 +154,7 @@ Notes collected for the next release; they move into its `vX.Y.Z.md` when it is 
   addons.mozilla.org, `AMO_JWT_ISSUER` and `AMO_JWT_SECRET` ([release checklist](../release-checklist.md), "Firefox
   signing"); a release published without them keeps its unsigned zip.
 - **Starter mode for European Portuguese (#748).** A Portuguese workspace now gets Starter mode and its offer on Home:
-  152 common words of Portugal with pictures (autocarro, comboio, telemóvel, pequeno-almoço; never the Brazilian
+  151 common words of Portugal with pictures (autocarro, comboio, telemóvel, pequeno-almoço; never the Brazilian
   word). Each card shows the picture and the word with its article (o gato, a casa, os óculos) first, then the word
   with the picture as a hint, then the normal card; the back shows the meaning of your English or German Portuguese
   dictionary and the IPA. The words, articles, English and German glosses and pictures were reviewed by agents acting

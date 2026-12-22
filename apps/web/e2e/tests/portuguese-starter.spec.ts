@@ -29,7 +29,7 @@ test('a Portuguese Starter word shows its picture and its article, then its mean
 	await page.goto('/settings?tab=studymore');
 	const add = page.getByTestId('starter-add');
 	await expect(add.getByTestId('starter-set-note')).toHaveText(
-		/^152 everyday words with pictures\. Reviewed by agents acting as native-speaker teachers, not yet by a person\.$/
+		/^151 everyday words with pictures\. Reviewed by agents acting as native-speaker teachers, not yet by a person\.$/
 	);
 	await add.getByRole('button', { name: 'Add the Starter words to my decks' }).click();
 	await expect(add.getByRole('status')).toContainText('Added 2 Starter words. Starter mode is on.');

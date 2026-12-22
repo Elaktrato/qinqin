@@ -1,5 +1,13 @@
 # Review record: Japanese interface catalogue (ja, #145)
 
+## スターター単語: 欧州ポルトガル語 (2026-12-22, #748)
+1 changed key (`sources.core.starterWords`: European Portuguese added to the languages of the Starter words and to the
+teachers who reviewed them), read by one native-Japanese reviewer agent (an editor of interface texts) against the
+English and the glossary. **Agent review only; no person has reviewed this string.** No blocking points.
+- OK: 「欧州ポルトガル語」 (as in `settings.audio.voiceBrazilianOnly`), 「スターター単語」／「スターターモード」 (glossary),
+  the list with 、 as in the other source credits.
+- Not applied: 「・」 for the list before 「のネイティブ教師役」 (the catalogue's credits use 、).
+
 ## ロシア語のドリル: 名詞の性・動詞の体のペア・格変化 (2026-12-21, #722)
 23 keys (`practice.genders.*`, `practice.aspectPairs.*`, `practice.caseEndings.*`: the three Russian drills of 練習;
 `activity.source.drill.genders|aspectPairs|caseEndings.label|count`; `sources.credit.grammarDrills`), read by two
