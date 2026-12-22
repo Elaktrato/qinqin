@@ -710,6 +710,30 @@ behind Russian**; P10, P12 and P14 can start early against existing packs.
 - **P5b.7 The `portuguese-packs` workflow builds `pt-frequency` and `pt-levels`** after `pt-words` and adds both to the
   release zips. No contract change (the levels pack format and the server's import are unchanged).
 
+### P6 builder rulings (2026-12-22, #744)
+
+- **P6.1 The Russian filing code is shared**, not copied: `server/tools/tatoeba portuguese` runs the same filed-pack
+  build as `russian` (`filed_*.go`, renamed from `russian_*.go`), with a language description; the variety filter is
+  `server/tools/tatoeba/variety.go`, not `portuguesepacks/variety.go` as the scope said, because it works on the
+  filing's tokens and form rows. Reason: one filing to fix, the same report, review sample and skip list.
+- **P6.2 Headwords and clitics file too**: `pt-forms` has no row for a lemma itself, so a word spelled like a
+  `pt-words` headword is a form of it; a word with hyphens is read through the `pt-lemma` clitic rules (*chama-se*,
+  *dar-lhe-ei*: the verb). A contraction with an entry of its own (*do*) is filed under it.
+- **P6.3 A verb form spelled like another word is told by the word before it**, agreeing in gender, number or person,
+  else not filed (`rules.json`, "context"; *como*, *para*, *era* never). Reason: Russian's "the lemma written like the
+  word wins" files *Eu como pão* under the adverb *como*; a wrong example teaches a wrong word.
+- **P6.4 The variety rules are the teachers'** (`REVIEW-pt.md`, rules rounds 1 and 2): markers, phrases,
+  `brazilianWords`, `neverMarkers`, tags (a European tag saves a sentence from every marker but a pre-1990 spelling;
+  both kinds of tag leave it to the markers). *Você* alone and *a gente* are no markers; *você* counts only in the
+  phrases the teachers listed (*com você*, *para você* at a clause's end, *Onde você mora?*).
+- **P6.5 Held words**: words with a meaning only Brazil uses (*fato*, *propina*, *rapariga*, 16 in all, and *trem*) get
+  no example until the teachers have read their sentences (`heldWords`, listed in the review sample under rank 0).
+  The teachers' "file *fato* as suit only with a clothing signal" is not built: holding it is stricter.
+- **P6.6 The review sample ranks words by Tatoeba frequency** (the sentences filed under each), as R6: the starter set
+  and the A1–A2 course words do not exist yet and are among the most frequent words. Before the first release the
+  teachers also read `check-pt.tsv` and the real tag names (blocking, `REVIEW-pt.md`).
+- **P6.7 No contract change**: the packs use the sentences pack format and the entry keys of #720 as they are.
+
 ## 9. Owner answers (2026-12-20)
 
 1. **Spelling:** the 1990 agreement as Portugal applies it (ação, ótimo, but facto, receção). Pre-1990 spellings

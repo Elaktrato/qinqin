@@ -17,9 +17,17 @@ type filedLang struct {
 	// letter reports a letter of the language's script: a word with any
 	// other letter is not in the form index.
 	letter func(rune) bool
+	// stress: the groups carry the entry's stressed form as their reading
+	// (Russian); without it they carry none.
+	stress bool
 	// headwords: a word spelled like a headword of the words packs is a
 	// form of it (a form index that holds no row for the lemma itself).
 	headwords bool
+	// clitics: words with a hyphen are led to their verb forms by the
+	// language's clitic rules (the pt-lemma pack, filedConfig.Lemma).
+	clitics bool
+	// variety: the sentences go through the variety filter (variety.go).
+	variety bool
 	// The packs' licence, credit, notice, LICENSE and ATTRIBUTION.md.
 	licence, attribution string
 	notice               func(p FiledPack, date string, perWord int) string
@@ -34,6 +42,7 @@ var russianLang = &filedLang{
 	code: "ru", name: "Russian", issue: "#720",
 	section:     func(r Rules) *FiledRules { return r.Russian },
 	letter:      func(c rune) bool { return unicode.Is(unicode.Cyrillic, c) },
+	stress:      true,
 	licence:     ruLicence,
 	attribution: ruAttribution(),
 	notice:      ruNotice, licenceText: ruLicenceText, attributionTemplate: ruAttributionTemplate,

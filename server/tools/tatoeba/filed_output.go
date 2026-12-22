@@ -166,15 +166,19 @@ func (r *filedRun) writeReports() error {
 		total += n
 	}
 	b.WriteString("\nfiling (each word of the sentences past the text filters):\n")
-	for _, l := range []struct {
+	type kind struct {
 		how  linkKind
 		what string
-	}{
+	}
+	kinds := []kind{
 		{linkFiled, "filed under one word"}, {linkName, "names (not filed)"}, {linkAmbiguous, "forms of several words (not filed)"},
 		{linkHomograph, "lemmas with several entries of their part of speech (not filed)"},
 		{linkNoWord, "lemmas without a " + r.cfg.lang.code + "-words entry (not filed)"}, {linkSkipWord, "skipWords (not filed)"},
-		{linkUnknown, "not in the form index"},
-	} {
+	}
+	if len(rr.HeldWords) > 0 {
+		kinds = append(kinds, kind{linkHeld, "heldWords (filed for the review only)"})
+	}
+	for _, l := range append(kinds, kind{linkUnknown, "not in the form index"}) {
 		fmt.Fprintf(&b, "  %s: %d (%s)\n", l.what, r.links[l.how], percent(r.links[l.how], total))
 	}
 	for _, t := range []struct {
@@ -192,6 +196,20 @@ func (r *filedRun) writeReports() error {
 			fmt.Fprintf(&b, "  %s (%d)\n", k, t.m[k])
 		}
 	}
+	if len(rr.HeldWords) > 0 {
+		b.WriteString("\nheld for the teacher review (heldWords; review-" + r.cfg.lang.code + ".tsv lists their sentences under rank 0):\n")
+		held := r.heldCounts()
+		for _, w := range rr.HeldWords {
+			if n := held[w]; n > 0 {
+				fmt.Fprintf(&b, "  %s: %d\n", w, n)
+			} else {
+				fmt.Fprintf(&b, "  %s: 0 (no sentence to review: hand-pick its examples)\n", w)
+			}
+		}
+	}
+	if r.cfg.lang.variety {
+		r.varietyReport(&b)
+	}
 	fmt.Fprintf(&b, "\nskip list: %d lines, %d matched a sentence\n", len(r.skips), len(r.skipUsed))
 	for _, s := range r.skips {
 		if !r.skipUsed[s.line] {
@@ -201,7 +219,81 @@ func (r *filedRun) writeReports() error {
 	if err := os.WriteFile(filepath.Join(r.cfg.ReportDir, "report-"+r.cfg.lang.code+".txt"), []byte(b.String()), 0o644); err != nil {
 		return err
 	}
+	if r.cfg.lang.variety {
+		if err := os.WriteFile(filepath.Join(r.cfg.ReportDir, "variety-"+r.cfg.lang.code+".tsv"), r.varietyList(), 0o644); err != nil {
+			return err
+		}
+		if err := os.WriteFile(filepath.Join(r.cfg.ReportDir, "check-"+r.cfg.lang.code+".tsv"), r.checkSample(), 0o644); err != nil {
+			return err
+		}
+	}
 	return os.WriteFile(filepath.Join(r.cfg.ReportDir, "review-"+r.cfg.lang.code+".tsv"), r.reviewSample(), 0o644)
+}
+
+// varietyDropped are the sentences the variety filter drops: those past
+// the text filters and the coverage rule with a marker, by id.
+func (r *filedRun) varietyDropped() []int64 {
+	rr := r.cfg.lang.section(r.cfg.Rules)
+	var out []int64
+	for _, id := range sortedIDs(r.sentences) {
+		if s := r.sentences[id]; s.variety.mark != "" && len(s.tokens) > 0 && s.coverage >= rr.MinCoverage {
+			out = append(out, id)
+		}
+	}
+	return out
+}
+
+// varietyReport writes the variety filter's counts, a few sentences of
+// each marker and the tags that may name a variety into the report.
+func (r *filedRun) varietyReport(b *strings.Builder) {
+	rr := r.cfg.lang.section(r.cfg.Rules)
+	byMark := map[string][]int64{}
+	kept := 0
+	for _, id := range r.varietyDropped() {
+		m := r.sentences[id].variety.mark
+		byMark[m] = append(byMark[m], id)
+	}
+	for _, id := range sortedIDs(r.sentences) {
+		if s := r.sentences[id]; s.variety.keptByTag && len(s.tokens) > 0 && s.coverage >= rr.MinCoverage {
+			kept++
+		}
+	}
+	b.WriteString("\nvariety filter (sentences past the text filters and the coverage rule; variety-" + r.cfg.lang.code + ".tsv lists every one dropped):\n")
+	fmt.Fprintf(b, "  kept, tagged European Portuguese: %d\n", kept)
+	for _, m := range varietyMarks {
+		fmt.Fprintf(b, "  %s: %d\n", m, len(byMark[m]))
+	}
+	for _, m := range varietyMarks {
+		if len(byMark[m]) == 0 {
+			continue
+		}
+		fmt.Fprintf(b, "\nfirst sentences dropped for %s:\n", m)
+		for i, id := range byMark[m] {
+			if i == 10 {
+				break
+			}
+			fmt.Fprintf(b, "  %d %s [%s]\n", id, r.text[id], r.sentences[id].variety.detail)
+		}
+	}
+	b.WriteString("\ntags that may name a variety (sentences; check keepTags and brazilTags against them):\n")
+	for i, t := range sortedReview(r.tagCounts) {
+		if i == 25 {
+			break
+		}
+		fmt.Fprintf(b, "  %s (%d)\n", t, r.tagCounts[t])
+	}
+}
+
+// varietyList is variety-<lang>.tsv: every sentence the variety filter
+// drops, with the marker and what showed it.
+func (r *filedRun) varietyList() []byte {
+	var b strings.Builder
+	b.WriteString("id\tmarker\tdetail\ttext\n")
+	for _, id := range r.varietyDropped() {
+		v := r.sentences[id].variety
+		fmt.Fprintf(&b, "%d\t%s\t%s\t%s\n", id, v.mark, strings.ReplaceAll(v.detail, "\t", " "), r.text[id])
+	}
+	return []byte(b.String())
 }
 
 // reviewSample lists, for the reviewWords most frequent words, every
@@ -215,20 +307,18 @@ func (r *filedRun) reviewSample() []byte {
 		b.WriteString("\t" + p.rules.gloss())
 	}
 	b.WriteString("\n")
-	keys := sortedKeys(r.frequency)
-	slices.SortStableFunc(keys, func(a, b string) int { return r.frequency[b] - r.frequency[a] })
 	shown := make([]map[string][]*candidate, len(r.packs))
+	held := make([]map[string][]*candidate, len(r.packs))
 	for i, p := range r.packs {
-		shown[i] = map[string][]*candidate{}
+		shown[i], held[i] = map[string][]*candidate{}, map[string][]*candidate{}
 		for _, g := range p.groups {
 			shown[i][g.word.key] = g.sentences
 		}
-	}
-	rank := 0
-	for _, key := range keys {
-		if rank == r.cfg.lang.section(r.cfg.Rules).ReviewWords {
-			break
+		for _, g := range p.held {
+			held[i][g.word.key] = g.sentences
 		}
+	}
+	write := func(rank int, key string, shown []map[string][]*candidate) bool {
 		var ids []int64
 		texts := map[int64]string{}
 		trs := map[int64][]string{}
@@ -242,15 +332,59 @@ func (r *filedRun) reviewSample() []byte {
 				trs[c.s.ID][i] = c.tr.Text
 			}
 		}
-		if len(ids) == 0 {
-			continue
-		}
-		rank++
 		for _, id := range ids {
 			fmt.Fprintf(&b, "%d\t%s\t%s\t%d\t%s\t%s\n", rank, key, r.byKey[key].written, id, texts[id], strings.Join(trs[id], "\t"))
 		}
+		return len(ids) > 0
+	}
+	rank := 0
+	for _, key := range r.rankedKeys() {
+		if rank == r.cfg.lang.section(r.cfg.Rules).ReviewWords {
+			break
+		}
+		if write(rank+1, key, shown) {
+			rank++
+		}
+	}
+	// The heldWords, whatever their frequency: rank 0.
+	var heldKeys []string
+	for i := range r.packs {
+		heldKeys = append(heldKeys, sortedKeys(held[i])...)
+	}
+	slices.Sort(heldKeys)
+	for _, key := range slices.Compact(heldKeys) {
+		write(0, key, held)
 	}
 	return []byte(b.String())
+}
+
+// rankedKeys are the entries filed under, the most frequent first.
+func (r *filedRun) rankedKeys() []string {
+	keys := sortedKeys(r.frequency)
+	slices.SortStableFunc(keys, func(a, b string) int { return r.frequency[b] - r.frequency[a] })
+	return keys
+}
+
+// heldCounts are the heldWords (as written) and the sentences either pack
+// would show under them.
+func (r *filedRun) heldCounts() map[string]int {
+	ids := map[string]map[int64]bool{}
+	for _, p := range r.packs {
+		for _, g := range p.held {
+			w := g.word.written
+			if ids[w] == nil {
+				ids[w] = map[int64]bool{}
+			}
+			for _, c := range g.sentences {
+				ids[w][c.s.ID] = true
+			}
+		}
+	}
+	out := map[string]int{}
+	for k, v := range ids {
+		out[k] = len(v)
+	}
+	return out
 }
 
 func sha256Hex(b []byte) string {

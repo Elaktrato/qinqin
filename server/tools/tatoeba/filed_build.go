@@ -8,13 +8,29 @@ import (
 	"strconv"
 	"strings"
 	"unicode/utf8"
+
+	"qinqin/internal/lemma"
+	"qinqin/internal/lemmaforms"
 )
+
+// cliticVerbForms are the verb forms the clitic rules lead a word with a
+// hyphen to (Dá-me: dá; dar-lhe-ei: darei), lower case.
+func cliticVerbForms(t *lemma.Table, word string) []string {
+	var out []string
+	for _, c := range t.Deinflect(strings.ToLower(word)) {
+		if t.ClassMatches(c.Class, []string{"verb"}) && !slices.Contains(out, c.Form) {
+			out = append(out, c.Form)
+		}
+	}
+	return out
+}
 
 // Further filter steps of the filed packs, after filterLanguage's.
 const (
 	stepFiledCoverage = "words the form index does not know"
 	stepFiledNoWord   = "no word that files"
 	stepFiledSkip     = "skip list (teacher review)"
+	stepFiledHeld     = "only words held for the teacher review (heldWords)"
 )
 
 // filedSentence is a sentence that passed the text filters of at
@@ -22,7 +38,9 @@ const (
 type filedSentence struct {
 	tokens   []wordToken
 	words    []entryWord // the entries it is filed under, in sentence order
+	held     []entryWord // the heldWords entries it would be filed under (the review only)
 	coverage float64
+	variety  varietyResult // the variety filter's finding (Portuguese)
 }
 
 // filedPack is one pack's result.
@@ -32,6 +50,7 @@ type filedPack struct {
 	drops    *counter
 	filtered int
 	groups   []filedGroup
+	held     []filedGroup // the heldWords' groups: in the review sample, not in the pack
 	bundled  []*candidate // every sentence in some group, by id
 }
 
@@ -56,6 +75,8 @@ type filedRun struct {
 	skips     []skipLine           // the skip list
 	skipUsed  map[int]bool         // skip lines that matched a sentence
 	sentences map[int64]*filedSentence
+	text      map[int64]string // the sentences' text (the variety report)
+	tagCounts map[string]int   // tags that may name a variety → sentences of the language with them
 }
 
 // buildFiled reads the files, filters, files and writes the language's
@@ -84,9 +105,9 @@ func buildFiled(c filedConfig) error {
 	run := &filedRun{
 		cfg: c, links: map[linkKind]int{}, ambiguous: map[string]int{}, homograph: map[string]int{}, noWord: map[string]int{},
 		unknown: map[string]int{}, frequency: map[string]int{}, byKey: map[string]entryWord{}, skips: skips, skipUsed: map[int]bool{},
-		sentences: map[int64]*filedSentence{},
+		sentences: map[int64]*filedSentence{}, text: map[int64]string{}, tagCounts: map[string]int{},
 	}
-	if run.words, err = loadWords(c.Words, c.lang.code); err != nil {
+	if run.words, err = loadWords(c.Words, c.lang); err != nil {
 		return err
 	}
 
@@ -102,6 +123,7 @@ func buildFiled(c filedConfig) error {
 		for _, cand := range list {
 			if run.sentences[cand.s.ID] == nil {
 				run.sentences[cand.s.ID] = &filedSentence{tokens: splitWords(cand.s.Text, c.lang)}
+				run.text[cand.s.ID] = cand.s.Text
 			}
 		}
 	}
@@ -116,9 +138,22 @@ func buildFiled(c filedConfig) error {
 		}
 		toks := splitWords(s.Text, c.lang)
 		names.add(toks)
-		if run.sentences[s.ID] != nil {
-			for _, t := range toks {
+		if fs := run.sentences[s.ID]; fs != nil {
+			for i, t := range fs.tokens {
 				need[t.key] = true
+				if c.clitics != nil && strings.ContainsAny(t.text, "-\u2011") {
+					fs.tokens[i].verbForms = cliticVerbForms(c.clitics, t.text)
+					for _, f := range fs.tokens[i].verbForms {
+						need[lemmaforms.Key(c.lang.code, f)] = true
+					}
+				}
+			}
+		}
+		if c.lang.variety {
+			for _, t := range ex.tags[s.ID] {
+				if varietyTag(t) {
+					run.tagCounts[t]++
+				}
 			}
 		}
 	}
@@ -130,14 +165,30 @@ func buildFiled(c filedConfig) error {
 	for _, w := range rr.SkipWords {
 		skipWords[w] = true
 	}
-	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords}
+	linker := &wordLinker{forms: run.forms, words: run.words, names: names, rules: rr, skip: skipWords, headwords: c.lang.headwords, held: map[string]bool{}}
+	for _, w := range rr.HeldWords {
+		linker.held[w] = true
+	}
+	if rr.Context != nil {
+		linker.context = newContextLinker(rr.Context, run.words)
+	}
+	var vf *varietyFilter
+	if c.lang.variety {
+		vf = newVarietyFilter(rr.Variety, linker)
+	}
 	for _, id := range sortedIDs(run.sentences) {
 		s := run.sentences[id]
 		known := 0
-		for _, t := range s.tokens {
-			w, how, detail := linker.link(t)
+		for i, t := range s.tokens {
+			w, how, detail := linker.link(s.tokens, i)
 			run.links[how]++
 			switch how {
+			case linkHeld:
+				known++
+				if !slices.ContainsFunc(s.held, func(o entryWord) bool { return o.key == w.key }) {
+					s.held = append(s.held, w)
+				}
+				run.byKey[w.key] = w
 			case linkFiled:
 				known++
 				if !slices.ContainsFunc(s.words, func(o entryWord) bool { return o.key == w.key }) {
@@ -162,9 +213,12 @@ func buildFiled(c filedConfig) error {
 		if len(s.tokens) > 0 {
 			s.coverage = float64(known) / float64(len(s.tokens))
 		}
+		if vf != nil {
+			s.variety = vf.check(ex.tags[id], run.text[id], s.tokens)
+		}
 		// How often a word is met: the sentences filed under it, before
 		// the cap and the skip list (ranks the review sample).
-		if s.coverage >= rr.MinCoverage {
+		if s.coverage >= rr.MinCoverage && s.variety.mark == "" {
 			for _, w := range s.words {
 				run.frequency[w.key]++
 			}
@@ -186,15 +240,32 @@ func buildFiled(c filedConfig) error {
 // owner, then the lower id).
 func (r *filedRun) file(p *filedPack, list []*candidate) {
 	rr := r.cfg.lang.section(r.cfg.Rules)
-	for _, step := range []string{stepFiledCoverage, stepFiledNoWord, stepFiledSkip} {
+	steps := []string{stepFiledCoverage}
+	if r.cfg.lang.variety {
+		steps = append(steps, varietyMarks...)
+	}
+	steps = append(steps, stepFiledNoWord, stepFiledSkip)
+	if len(rr.HeldWords) > 0 {
+		steps = append(steps, stepFiledHeld)
+	}
+	for _, step := range steps {
 		p.drops.add(step, 0)
 	}
-	byKey := map[string][]*candidate{}
+	byKey, heldKey := map[string][]*candidate{}, map[string][]*candidate{}
 	for _, c := range list {
 		s := r.sentences[c.s.ID]
 		if s.coverage < rr.MinCoverage || len(s.tokens) == 0 {
 			p.drops.add(stepFiledCoverage, 1)
 			continue
+		}
+		if s.variety.mark != "" {
+			p.drops.add(s.variety.mark, 1)
+			continue
+		}
+		for _, w := range s.held {
+			if !r.skipped(c.s.ID, w.key, p.rules.gloss()) {
+				heldKey[w.key] = append(heldKey[w.key], c)
+			}
 		}
 		filed := false
 		for _, w := range s.words {
@@ -205,14 +276,34 @@ func (r *filedRun) file(p *filedPack, list []*candidate) {
 			filed = true
 		}
 		if !filed {
-			if len(s.words) > 0 {
+			switch {
+			case len(s.words) > 0:
 				p.drops.add(stepFiledSkip, 1)
-			} else {
+			case len(s.held) > 0:
+				p.drops.add(stepFiledHeld, 1)
+			default:
 				p.drops.add(stepFiledNoWord, 1)
 			}
 		}
 	}
+	p.groups = r.groups(byKey)
+	p.held = r.groups(heldKey)
 	inPack := map[int64]*candidate{}
+	for _, g := range p.groups {
+		for _, c := range g.sentences {
+			inPack[c.s.ID] = c
+		}
+	}
+	for _, c := range inPack {
+		p.bundled = append(p.bundled, c)
+	}
+	slices.SortFunc(p.bundled, func(a, b *candidate) int { return compareID(a.s.ID, b.s.ID) })
+}
+
+// groups are the word groups of byKey: at most maxPerWord sentences a word,
+// shortest first (then a native owner, then the lower id).
+func (r *filedRun) groups(byKey map[string][]*candidate) []filedGroup {
+	var out []filedGroup
 	for _, key := range sortedKeys(byKey) {
 		cs := byKey[key]
 		slices.SortStableFunc(cs, func(a, b *candidate) int {
@@ -234,15 +325,9 @@ func (r *filedRun) file(p *filedPack, list []*candidate) {
 		if len(cs) > r.cfg.Rules.MaxPerWord {
 			cs = cs[:r.cfg.Rules.MaxPerWord]
 		}
-		p.groups = append(p.groups, filedGroup{word: r.byKey[key], sentences: cs})
-		for _, c := range cs {
-			inPack[c.s.ID] = c
-		}
+		out = append(out, filedGroup{word: r.byKey[key], sentences: cs})
 	}
-	for _, c := range inPack {
-		p.bundled = append(p.bundled, c)
-	}
-	slices.SortFunc(p.bundled, func(a, b *candidate) int { return compareID(a.s.ID, b.s.ID) })
+	return out
 }
 
 func compareID(a, b int64) int {

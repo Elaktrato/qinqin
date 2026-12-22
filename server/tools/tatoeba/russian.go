@@ -10,6 +10,8 @@ import (
 	"path/filepath"
 	"regexp"
 	"strings"
+
+	"qinqin/internal/lemma"
 )
 
 // The russian command (#720) builds ru-sentences-tatoeba-en and
@@ -38,8 +40,11 @@ type filedConfig struct {
 	LicencePage, ExportDate, Version string
 	OutDir, ReportDir                string
 	Log                              io.Writer
-	licenceStatement                 string     // the licence lines of the page, set by checkLicencePage
-	lang                             *filedLang // set by buildRussian or buildPortuguese
+	// Lemma is the clitic rules pack (pt-lemma) of a language that has one.
+	Lemma            string
+	licenceStatement string       // the licence lines of the page, set by checkLicencePage
+	lang             *filedLang   // set by buildRussian or buildPortuguese
+	clitics          *lemma.Table // Lemma's rules, set by buildPortuguese
 }
 
 // fileList is a flag that may be given several times.

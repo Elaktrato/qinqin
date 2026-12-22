@@ -1,0 +1,12 @@
+{
+  "id": "pt-sentences-tatoeba-de",
+  "name": "Tatoeba European Portuguese sentences with German translations",
+  "version": "tatoeba@2026-12-22+qinqin@fixture",
+  "type": "sentences",
+  "language": "pt",
+  "glossLanguage": "de",
+  "format": "json",
+  "license": "CC BY 2.0 FR (some sentences CC0 1.0); filing under words from pt-forms, CC BY-SA 4.0",
+  "attribution": "Tatoeba (https://tatoeba.org) and its contributors; each sentence shows its owner and links to its Tatoeba page (full list: the pack's credits.tsv); filed under words with the pt-forms index (English and German Wiktionary contributors via kaikki.org, CC BY-SA 4.0)",
+  "notice": "European Portuguese example sentences with German translations from [Tatoeba](https://tatoeba.org), downloaded on 2026-12-22, written by Tatoeba's contributors and shared under [CC BY 2.0 FR](https://creativecommons.org/licenses/by/2.0/fr/); some are [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). Each sentence shows its owner (as listed by Tatoeba) and links to its page on Tatoeba, where it is shown in the app; all of them are also listed in the pack's credits.tsv.\n\nTatoeba does not tell the Portuguese of Portugal and of Brazil apart, so qinqin kept only sentences that show no sign of Brazilian Portuguese: it dropped those tagged Brazilian and those with a Brazilian word or spelling, a spelling from before 1990, the progressive with a gerund (estou falando), a pronoun before the verb at the start (Me diga) or a phrase the teachers listed (todo mundo). It kept sentences with a German translation, dropped flagged, negatively reviewed, duplicate and unsuitable ones and those with words its form index does not know, and filed each under the dictionary words its words are forms of, through the pt-forms index (Wiktionary, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), at most 5 a word, shortest first; a word that could be a form of several words is not filed unless the word before it tells which. Sentences that a review by agents acting as native-speaker teachers of European Portuguese found Brazilian, unnatural, wrong or unsuitable are left out; no person has reviewed them yet. The selection and the filing were made automatically and may contain errors."
+}

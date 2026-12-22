@@ -1,0 +1,10 @@
+{
+  "id": "pt-words",
+  "name": "Portuguese words (test fixture)",
+  "version": "fixture",
+  "type": "dictionary",
+  "language": "pt",
+  "license": "CC0 1.0",
+  "attribution": "qinqin test fixtures",
+  "format": "json"
+}
